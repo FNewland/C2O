@@ -366,7 +366,9 @@ def render(md_path: pathlib.Path, html_out: pathlib.Path | None) -> pathlib.Path
         html_out.write_text(doc, encoding="utf-8")
 
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
-    HTML(string=doc, base_url=SP.LEGACY_BASE).write_pdf(OUT_PDF)
+    import a11y_html
+    doc = a11y_html.fill(doc, TITLE, "en")
+    HTML(string=doc, base_url=SP.LEGACY_BASE).write_pdf(OUT_PDF, pdf_tags=True)
     try:
         prepped.unlink(missing_ok=True)
     except OSError:
@@ -580,7 +582,9 @@ def render_fr(md_path: pathlib.Path, html_out: pathlib.Path | None) -> pathlib.P
         html_out.write_text(doc, encoding="utf-8")
     out = FR["out_pdf"]
     out.parent.mkdir(parents=True, exist_ok=True)
-    HTML(string=doc, base_url=SP.LEGACY_BASE).write_pdf(out)
+    import a11y_html
+    doc = a11y_html.fill(doc, SER.t(SER.volume(BOOK_ID)["title"], "fr"), "fr")
+    HTML(string=doc, base_url=SP.LEGACY_BASE).write_pdf(out, pdf_tags=True)
     md_path.unlink(missing_ok=True)   # intermediate only; the English book.md stays as before
     return out
 
@@ -627,6 +631,8 @@ def main() -> None:
     out = render(combined, args.html)
     if INTERIOR:
         print(f"  interior padded to {pad_to_four(out)} pages (multiple of 4)")
+    import fix_fonts                                   # books/kit: font flags Acrobat rejects; title, language, tab order
+    fix_fonts.fix_pdfs([str(out)])
     print(f"-> {out} ({out.stat().st_size/1e6:.1f} MB)")
 
 

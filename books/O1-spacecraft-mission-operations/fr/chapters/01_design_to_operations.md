@@ -265,7 +265,7 @@ La méthode se transpose presque entièrement à EOSAT-1 ; très peu de valeur
 
 EOSat-3U ne réapparaît que dans les exercices, qui demandent au lecteur de prendre un produit d'EOSAT-1 (une fiche, un plan de passage, une règle de surveillance) et d'en déduire l'équivalent pour EOSat-3U. C'est l'inverse du parcours de conception, et cela vérifie si le lecteur comprend pourquoi chaque ligne d'une fiche d'EOSAT-1 est là.
 
-Tout au long du livre, les sous-systèmes sont vus du point de vue de l'opérateur : ce que l'on surveille, ce que l'on commande et ce qui tombe en panne. La chaîne radiofréquence est traitée au niveau dont un opérateur a besoin ; sa physique relève de *Signals from Space* (« Les signaux venus de l'espace »). Les conjonctions apparaissent sous l'angle de la réponse de l'opérateur ; leur analyse relève de *Space Situational Awareness Analysis* (surveillance, catalogage et analyse des rapprochements à partir de données publiques). Les pages liminaires expliquent comment les parties du livre s'articulent.
+Tout au long du livre, les sous-systèmes sont vus du point de vue de l'opérateur : ce que l'on surveille, ce que l'on commande et ce qui tombe en panne. La chaîne radiofréquence est traitée au niveau dont un opérateur a besoin ; sa physique relève de *Signals from Orbit* (« Les signaux venus de l’orbite »). Les conjonctions apparaissent sous l'angle de la réponse de l'opérateur ; leur analyse relève de *Space Situational Awareness Analysis* (surveillance, catalogage et analyse des rapprochements à partir de données publiques). Les pages liminaires expliquent comment les parties du livre s'articulent.
 
 ---
 

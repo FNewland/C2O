@@ -72,7 +72,7 @@ Three items have no spare, and the operator must know which: the magnetometer, t
 
 ## 2.2 How to read the subsystem sections
 
-Each subsystem section answers the same questions in the same order: what it is (just enough design to make sense of the telemetry), what you monitor, what you command, and what goes wrong, with the card that handles each failure. Parameter names such as eps.bat_soc and command names such as EPS_POWER_ON are EOSAT-1's own identifiers, used on the cards and displays. Limits are given as yellow (warn) and red (act) bands; Chapter 6 explains how the ground processes them and Appendix B gives the full reference. Why each subsystem is designed as it is belongs to *Concurrent Spacecraft Design* and, for the radio, *Signals from Space*.
+Each subsystem section answers the same questions in the same order: what it is (just enough design to make sense of the telemetry), what you monitor, what you command, and what goes wrong, with the card that handles each failure. Parameter names such as eps.bat_soc and command names such as EPS_POWER_ON are EOSAT-1's own identifiers, used on the cards and displays. Limits are given as yellow (warn) and red (act) bands; Chapter 6 explains how the ground processes them and Appendix B gives the full reference. Why each subsystem is designed as it is belongs to *Concurrent Spacecraft Design* and, for the radio, *Signals from Orbit*.
 
 ---
 
@@ -491,7 +491,7 @@ The stations are one of the five functional blocks of a ground segment described
 
 ## 2.12 The telemetry rate ladder
 
-EOSAT-1 has three downlink rates. They form a ladder, and choosing the rung is one of the most frequent decisions an operator makes. This section treats the ladder at operations level. Why the rungs are where they are, in terms of link budget, modulation and coding, is a question for *Signals from Space*.
+EOSAT-1 has three downlink rates. They form a ladder, and choosing the rung is one of the most frequent decisions an operator makes. This section treats the ladder at operations level. Why the rungs are where they are, in terms of link budget, modulation and coding, is a question for *Signals from Orbit*.
 
 ### 2.12.1 The three rungs
 

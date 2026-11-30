@@ -72,7 +72,7 @@ Trois équipements n'ont pas de secours, et l'opérateur doit savoir lesquels :
 
 ## 2.2 Comment lire les sections consacrées aux sous-systèmes
 
-Chaque section consacrée à un sous-système répond aux mêmes questions dans le même ordre : ce qu'il est (juste assez de conception pour donner un sens à la télémesure), ce que vous surveillez, ce que vous commandez et ce qui tombe en panne, avec la fiche qui traite chaque défaillance. Les noms de paramètres comme eps.bat_soc et les noms de commandes comme EPS_POWER_ON sont les identifiants propres d'EOSAT-1, employés sur les fiches et les synoptiques. Les limites sont données sous forme de bandes jaune (avertir) et rouge (agir) ; le chapitre 6 explique comment le sol les traite et l'annexe B donne la référence complète. La raison pour laquelle chaque sous-système est conçu comme il l'est relève de *Conception concourante d'engins spatiaux* et, pour la radio, de *Signals from Space* (« Les signaux venus de l'espace »).
+Chaque section consacrée à un sous-système répond aux mêmes questions dans le même ordre : ce qu'il est (juste assez de conception pour donner un sens à la télémesure), ce que vous surveillez, ce que vous commandez et ce qui tombe en panne, avec la fiche qui traite chaque défaillance. Les noms de paramètres comme eps.bat_soc et les noms de commandes comme EPS_POWER_ON sont les identifiants propres d'EOSAT-1, employés sur les fiches et les synoptiques. Les limites sont données sous forme de bandes jaune (avertir) et rouge (agir) ; le chapitre 6 explique comment le sol les traite et l'annexe B donne la référence complète. La raison pour laquelle chaque sous-système est conçu comme il l'est relève de *Conception concourante d'engins spatiaux* et, pour la radio, de *Signals from Orbit* (« Les signaux venus de l’orbite »).
 
 ---
 
@@ -491,7 +491,7 @@ Les stations sont l'un des cinq blocs fonctionnels d'un segment sol décrits dan
 
 ## 2.12 L'échelle de débits de télémesure
 
-EOSAT-1 dispose de trois débits de liaison descendante. Ils forment une échelle, et le choix du palier est l'une des décisions les plus fréquentes d'un opérateur. Cette section traite l'échelle au niveau de l'exploitation. La raison pour laquelle les paliers sont placés où ils sont, en termes de bilan de liaison, de modulation et de codage, relève de *Signals from Space*.
+EOSAT-1 dispose de trois débits de liaison descendante. Ils forment une échelle, et le choix du palier est l'une des décisions les plus fréquentes d'un opérateur. Cette section traite l'échelle au niveau de l'exploitation. La raison pour laquelle les paliers sont placés où ils sont, en termes de bilan de liaison, de modulation et de codage, relève de *Signals from Orbit*.
 
 ### 2.12.1 Les trois paliers
 

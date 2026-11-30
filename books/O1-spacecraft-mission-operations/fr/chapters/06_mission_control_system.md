@@ -61,7 +61,7 @@ La figure 6.1 montre les étapes que traverse la télémesure entre la station e
 
 ### 6.2.1 De la station au paquet
 
-La station sol démodule le signal, synchronise et décode les trames de transfert, puis les transmet au MCS, généralement par une liaison réseau. La couche trame relève de la liaison physique et est traitée dans *Signals from Space* (« Les signaux venus de l'espace ») ; pour l'opérateur, elle compte de trois façons.
+La station sol démodule le signal, synchronise et décode les trames de transfert, puis les transmet au MCS, généralement par une liaison réseau. La couche trame relève de la liaison physique et est traitée dans *Signals from Orbit* (« Les signaux venus de l’orbite ») ; pour l'opérateur, elle compte de trois façons.
 
 - **État de verrouillage.** La station signale le verrouillage de la porteuse, la synchronisation bit et la synchronisation trame, dans cet ordre. Un passage avec porteuse mais sans trames est un problème différent d'un passage sans porteuse (chapitre 10).
 - **Canaux virtuels.** La télémesure temps réel et la télémesure enregistrée relue circulent généralement sur des canaux virtuels différents, ce qui permet au MCS de distinguer « maintenant » de « plus tôt ». La distinction compte pour les alarmes (§6.7.4).
@@ -415,7 +415,7 @@ Une télécommande passe par une série de contrôles entre la décision de l'op
 | Criticité | Les commandes critiques exigent deux actions distinctes de l'opérateur | Une commande critique envoyée d'un seul clic |
 | Empilement et libération | La commande attend dans une pile jusqu'à sa libération, une à la fois | Un envoi avant le GO ; l'envoi de plusieurs commandes sans vérifier chacune |
 | Codage | Le paquet est construit avec son compteur de séquence et sa somme de contrôle | Paquets corrompus ou dupliqués |
-| Liaison montante | La station émet ; la couche trame confirme l'acceptation par le récepteur du satellite | Une commande perdue sur la liaison (traité dans *Signals from Space*) |
+| Liaison montante | La station émet ; la couche trame confirme l'acceptation par le récepteur du satellite | Une commande perdue sur la liaison (traité dans *Signals from Orbit*) |
 | Acceptation à bord | Le satellite vérifie le paquet et l'applicabilité de la commande | Une commande non valide dans le mode ou l'état actuel |
 | Exécution | Le satellite exécute et signale le début, la progression et la fin | Une commande qui commence mais échoue |
 | Vérification par la télémesure | L'effet est visible dans la télémesure de servitude | Une commande qui se termine mais n'a pas l'effet voulu |

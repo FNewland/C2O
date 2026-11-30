@@ -265,7 +265,7 @@ Most of the method carries over to EOSAT-1, and very few of the numbers do.
 
 EOSat-3U appears again only in problem sets, which ask the reader to take an EOSAT-1 product (a card, a pass plan, a monitoring rule) and derive the EOSat-3U equivalent. That is the reverse of the design walk-through, and it tests whether the reader understands why each line of an EOSAT-1 card is there.
 
-Throughout the book, subsystems appear from the operator's view: what is monitored, what is commanded, and what goes wrong. The radio-frequency chain is treated at the level an operator needs; its physics belongs to *Signals from Space*. Conjunctions appear as an operator's response; their analysis belongs to *Space Situational Awareness Analysis*. The front matter explains how the parts of the book fit together.
+Throughout the book, subsystems appear from the operator's view: what is monitored, what is commanded, and what goes wrong. The radio-frequency chain is treated at the level an operator needs; its physics belongs to *Signals from Orbit*. Conjunctions appear as an operator's response; their analysis belongs to *Space Situational Awareness Analysis*. The front matter explains how the parts of the book fit together.
 
 ---
 

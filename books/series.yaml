@@ -37,7 +37,7 @@ volumes:
 
   - id: O1
     folder: O1-spacecraft-mission-operations
-    status: in-production
+    status: forthcoming
     date: {en: "January 2027", fr: "janvier 2027"}
     authors: ["Franz Newland"]
     accent: "#1b7f6b"
@@ -47,9 +47,9 @@ volumes:
                fr: "Un manuel ouvert sur l’exploitation d’un petit satellite"}
     about: {en: "How a small satellite is flown: the mission operations centre and its tools, procedures and ops cards, launch and commissioning, routine operations, anomalies, contingencies and end of life. In English and French.",
             fr: "Comment on exploite un petit satellite : le centre de contrôle et ses outils, les procédures et les fiches, le lancement et la mise en service, l’exploitation courante, les anomalies, les contingences et la fin de vie. En anglais et en français."}
-    isbn:              # waiting for the new ISBN prefix
-      en: {print: null, ebook: null}
-      fr: {print: null, ebook: null}
+    isbn:              # ISBN Canada, new prefix 978-1-0660423 (30 Nov 2026)
+      en: {print: "978-1-0660423-0-2", ebook: "978-1-0660423-1-9"}
+      fr: {print: "978-1-0660423-2-6", ebook: "978-1-0660423-3-3"}
     pdf: {en: Spacecraft_Mission_Operations, fr: Spacecraft_Mission_Operations_FR}
 
   - id: O2

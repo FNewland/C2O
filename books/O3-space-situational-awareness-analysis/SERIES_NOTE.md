@@ -3,7 +3,7 @@
 Written 28 Nov 2026 from the C2O session. This book, *Space Situational Awareness Analysis*, is one volume of a planned series of open space textbooks by Franz Newland. The other volumes are:
 - *Concurrent Spacecraft Design* (Book 1, EN+FR, ISBNs issued);
 - *Mission Operations* (Book 2, in production for Winter 2027);
-- *Signals from Space* (the RF chain, built from satlink-rx and the SatGroundSegment project).
+- *Signals from Orbit* (the RF chain, built from satlink-rx and the SatGroundSegment project).
 
 The full style guide is in the SpaceMissionSimulation Claude project: `series/Open space book series - shared look and feel.md`. The reference implementation is `C2O/design/docs/oer/build_oer.py`.
 

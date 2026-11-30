@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths as SP  # noqa: E402
 import series as SER  # noqa: E402
+import fix_fonts  # noqa: E402
 
 BOOKS = {
     # print_defs: TeX defined before \documentclass in the print build; swap: print-only folder links
@@ -120,6 +121,7 @@ def main() -> None:
         pdf = latexmk(book, "main.tex", "main", book / "build" / "ebook", logs / "ebook.log")
         out = SP.PDF / f"{stem}.pdf"
         shutil.copyfile(pdf, out)
+        fix_fonts.fix_pdfs([str(out)])
         print(f"{a.book}: e-book -> {out}")
     if a.only in (None, "print"):
         src = book / "build" / "print-src"
@@ -130,6 +132,7 @@ def main() -> None:
         shutil.copyfile(pdf, out)
         n = pad_to_four(out)
         set_print_boxes(out)
+        fix_fonts.fix_pdfs([str(out)])
         print(f"{a.book}: print -> {out} ({n} pages, multiple of 4)")
 
 

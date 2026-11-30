@@ -517,7 +517,22 @@ L = {
 }
 
 
+ICON_NAMES = {"en": {"tri_up": "Triangle (LEOP card)", "tri_down": "Inverted triangle (end-of-life card)",
+                      "diamond": "Diamond (commissioning card)", "circle": "Circle (nominal card)",
+                      "warn": "Warning triangle (contingency card)", "octagon": "Octagon (emergency or abort)"},
+              "fr": {"tri_up": "Triangle (fiche LEOP)", "tri_down": "Triangle inversé (fiche de fin de vie)",
+                      "diamond": "Losange (fiche de mise en service)", "circle": "Cercle (fiche nominale)",
+                      "warn": "Triangle d’avertissement (fiche de contingence)", "octagon": "Octogone (urgence ou abandon)"}}
+
+
 def icon(kind: str, colour: str, emg_stroke: bool = False) -> str:
+    """Card family symbol. The <title> becomes its alternate text in the tagged PDF."""
+    svg = _icon(kind, colour, emg_stroke)
+    name = ICON_NAMES.get(globals().get("LANG", "en"), ICON_NAMES["en"]).get(kind)
+    return svg.replace('<svg viewBox="0 0 20 20">', f'<svg viewBox="0 0 20 20"><title>{name}</title>', 1) if svg and name else svg
+
+
+def _icon(kind: str, colour: str, emg_stroke: bool = False) -> str:
     if kind == "tri_up":
         return f'<svg viewBox="0 0 20 20"><polygon points="10,2 19,18 1,18" fill="{colour}"/></svg>'
     if kind == "tri_down":
@@ -536,7 +551,7 @@ def icon(kind: str, colour: str, emg_stroke: bool = False) -> str:
     return ""
 
 
-ABORT_ICON = icon("octagon", "#1a1a1a")
+ABORT_ICON = icon("octagon", "#1a1a1a")   # import-time copy (English title); cards call icon() so the title follows LANG
 CARD_ID_RE = re.compile(r"\b(?:LEOP|COM|NOM|CTG|EMG|EOL)-\d{3}\b")
 
 
@@ -726,7 +741,7 @@ def brief_blocks(c: dict) -> str:
             k = a.get("kind", "ABORT")
             kl = {"ABORT": "ABORT", "HOLD": t["hold"], "IF": t["ifw"]}.get(k, k)
             items.append(f'<li><b class="k">{kl}</b> {inline(tx(a.get("text")))}</li>')
-        b.append(f'<div class="abort"><div class="stripe"></div><div class="body"><div class="lab">{ABORT_ICON}{t["abort"]}</div>'
+        b.append(f'<div class="abort"><div class="stripe"></div><div class="body"><div class="lab">{icon("octagon", "#1a1a1a")}{t["abort"]}</div>'
                  f'<ul>{"".join(items)}</ul></div></div>')
     if c.get("off_nominal") and BRIEF_OFFNOM:
         b.append(f'<div class="sec offnom"><div class="lab">{t["offnom"]}</div><ul class="small">'
@@ -864,7 +879,7 @@ def card_key_html() -> str:
         "EMG": '<rect x="0" y="0" width="34" height="14" fill="#2a1a1a"/><polygon points="7.4,3.5 10.6,3.5 12.8,5.7 12.8,8.9 10.6,11.1 7.4,11.1 5.2,8.9 5.2,5.7" fill="#9b1c1c" stroke="#fff" stroke-width="0.7"/>',
         "EOL": '<rect x="0" y="0" width="34" height="3" fill="#5f5f5f"/><rect x="0" y="3" width="34" height="11" fill="#f4eed2"/><polygon points="5,5 13,5 9,12" fill="#5f5f5f"/>',
     }
-    rows = "".join(f'<tr><td class="sw"><svg width="34" height="14" viewBox="0 0 34 14">{sw[f]}</svg></td>'
+    rows = "".join(f'<tr><td class="sw"><svg width="34" height="14" viewBox="0 0 34 14"><title>{f}</title>{sw[f]}</svg></td>'
                    f'<td class="fam">{f}</td><td>{html.escape(used[f])}</td><td>{html.escape(cue[f])}</td></tr>' for f in FAMILY)
     return (f'<table class="key"><thead><tr><th>{hdr[0]}</th><th>{hdr[1]}</th><th>{hdr[2]}</th><th>{hdr[3]}</th></tr></thead>'
             f"<tbody>{rows}</tbody></table>")
@@ -1216,8 +1231,8 @@ BACK = {
         "the way a console operator reads them under time pressure: what must be true first, what to send, what to see, "
         "when to stop and where to go next.",
         "Grounded in ECSS, CCSDS and NASA practice, the book treats every subsystem from the operator’s view: what you "
-        "monitor, what you command and what goes wrong. It is the second volume of an open series that begins with "
-        "<em>Concurrent Spacecraft Design</em>. Free to read, share and adapt under CC BY 4.0, in English and French.",
+        "monitor, what you command and what goes wrong. It is volume O1 of the open space book series, which "
+        "begins with <em>Concurrent Spacecraft Design</em>. Free to read, share and adapt under CC BY 4.0, in English and French.",
     ],
     "fr": [
         "Que faut-il pour conduire un petit satellite une fois qu’il a quitté son lanceur&#8239;? <em>Exploitation des missions "
@@ -1229,8 +1244,8 @@ BACK = {
         "sous forme de fiches de référence d’exploitation, lues comme les lit un opérateur en console sous la pression du temps&#8239;: ce qui doit être "
         "vrai d’abord, ce qu’il faut envoyer, ce qu’il faut voir, quand s’arrêter et où aller ensuite.",
         "Ancré dans les pratiques de l’ECSS, du CCSDS et de la NASA, le manuel traite chaque sous-système du point de vue de "
-        "l’opérateur&#8239;: ce que l’on surveille, ce que l’on commande et ce qui tourne mal. C’est le deuxième volume d’une "
-        "collection ouverte qui commence par <em>Conception concourante d’engins spatiaux</em>. Libre de lecture, de partage et "
+        "l’opérateur&#8239;: ce que l’on surveille, ce que l’on commande et ce qui tourne mal. C’est le volume O1 de la "
+        "collection ouverte de manuels spatiaux, qui commence par <em>Conception concourante d’engins spatiaux</em>. Libre de lecture, de partage et "
         "d’adaptation sous licence CC BY 4.0, en français et en anglais.",
     ],
 }
@@ -1365,7 +1380,7 @@ def render(md_text: str, out_pdf: pathlib.Path, html_out: pathlib.Path | None, r
             break
         print(f"  fit rules applied: {'; '.join(changed)}; laying out again")
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
-    doc.write_pdf(out_pdf)
+    doc.write_pdf(out_pdf, pdf_tags=True)
 
     def _tags(cid):
         t = [x for x, on in (("console notes dropped", cid in NO_NOTES), ("tight brief", cid in TIGHT_BRIEF),
@@ -1418,6 +1433,8 @@ def _layout(prepped: str, part_re: str, html_out, HTML):
                 f'{front_pages(lang)}{toc}{body}{back_cover(lang)}</body></html>')
     if html_out:
         html_out.write_text(doc_html, encoding="utf-8")
+    import a11y_html                                    # books/kit: alt text for covers and inline SVG
+    doc_html = a11y_html.fill(doc_html, SER.t(SER.volume(BOOK_ID)["title"], LANG), LANG)
     doc = HTML(string=doc_html, base_url=str(HERE) + "/").render()
     return doc, body, rendered
 
@@ -1493,6 +1510,8 @@ def main() -> None:
     pdf = render(md, out, args.html, args.report)
     if INTERIOR:
         print(f"  interior padded to {pad_to_four(pdf)} pages (multiple of 4)")
+    import fix_fonts                                   # books/kit: font flags Acrobat rejects; title, language, tab order
+    fix_fonts.fix_pdfs([str(pdf)])
     print(f"-> {pdf} ({pdf.stat().st_size / 1e6:.1f} MB)")
 
 

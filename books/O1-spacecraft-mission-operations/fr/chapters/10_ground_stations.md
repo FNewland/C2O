@@ -1,6 +1,6 @@
 # Chapitre 10 — Stations sol et réseaux
 
-> **Lectures préalables conseillées.** ECSS-E-ST-70C (Ground systems and operations), article 5.6.2 (essais de disponibilité des stations sol et essais de flux de données) ; NASA, *State-of-the-Art of Small Spacecraft Technology*, chapitre 11, §11.3–§11.4 (licences de fréquences ; réseaux sol et station sol en tant que service). Ce chapitre s'appuie sur les composants de la station sol, la géométrie des contacts et le dimensionnement du réseau du chapitre 17 de *Conception concourante d'engins spatiaux*, ainsi que sur les prédictions de passages du chapitre 9. Il ne traite la liaison radio qu'au niveau de l'exploitation : ce qu'il faut choisir, ce qu'il faut lire sur un écran et ce qu'il faut faire quand la liaison défaille. La physique de la liaison, du récepteur et de la modulation relève du volume compagnon *Signals from Space* (signaux venus de l'espace).
+> **Lectures préalables conseillées.** ECSS-E-ST-70C (Ground systems and operations), article 5.6.2 (essais de disponibilité des stations sol et essais de flux de données) ; NASA, *State-of-the-Art of Small Spacecraft Technology*, chapitre 11, §11.3–§11.4 (licences de fréquences ; réseaux sol et station sol en tant que service). Ce chapitre s'appuie sur les composants de la station sol, la géométrie des contacts et le dimensionnement du réseau du chapitre 17 de *Conception concourante d'engins spatiaux*, ainsi que sur les prédictions de passages du chapitre 9. Il ne traite la liaison radio qu'au niveau de l'exploitation : ce qu'il faut choisir, ce qu'il faut lire sur un écran et ce qu'il faut faire quand la liaison défaille. La physique de la liaison, du récepteur et de la modulation relève du volume compagnon *Signals from Orbit* (signaux venus de l’orbite).
 
 La station sol est le point où la radio du satellite rencontre les ordinateurs de l'équipe d'exploitation, et, dans la plupart des missions, c'est la partie du système que l'équipe maîtrise le moins. Les stations appartiennent souvent à quelqu'un d'autre, sont partagées avec d'autres missions et sont pilotées par des automatismes à l'autre bout d'un réseau. Ce chapitre explique comment les passages sont réservés, comment une station est configurée pour chaque passage, comment une équipe travaille avec plusieurs stations et avec des réseaux commerciaux et bénévoles, et comment décider, quand un passage reste muet, si le défaut est au sol ou dans l'espace.
 
@@ -223,7 +223,7 @@ Si aucune station n'entend le satellite pendant plus longtemps que le tri ne peu
 
 ## 10.6 La liaison radio au niveau de l'exploitation
 
-La liaison est conçue avant le lancement ; l'opérateur la lit, choisit parmi les configurations qu'elle permet et reconnaît quand elle défaille. Le tableau 10.5 énumère ce qui est lu, dans les termes de ce livre ; *Signals from Space* explique chaque grandeur.
+La liaison est conçue avant le lancement ; l'opérateur la lit, choisit parmi les configurations qu'elle permet et reconnaît quand elle défaille. Le tableau 10.5 énumère ce qui est lu, dans les termes de ce livre ; *Signals from Orbit* explique chaque grandeur.
 
 **Tableau 10.5** — Indicateurs de liaison lus par l'opérateur, et valeurs des fiches d'EOSAT-1.
 

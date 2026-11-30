@@ -61,7 +61,7 @@ Figure 6.1 shows the stages through which telemetry passes on its way from the s
 
 ### 6.2.1 From station to packet
 
-The ground station demodulates the signal, synchronises and decodes the transfer frames, and passes them to the MCS, usually over a network link. The frame layer belongs to the physical link and is treated in *Signals from Space*; for the operator it matters in three ways.
+The ground station demodulates the signal, synchronises and decodes the transfer frames, and passes them to the MCS, usually over a network link. The frame layer belongs to the physical link and is treated in *Signals from Orbit*; for the operator it matters in three ways.
 
 - **Lock state.** The station reports carrier lock, bit synchronisation and frame synchronisation in that order. A pass with carrier but no frames is a different problem from a pass with no carrier (Chapter 10).
 - **Virtual channels.** Real-time telemetry and played-back stored telemetry usually travel on different virtual channels, so the MCS can tell "now" from "earlier". The distinction matters for alarms (§6.7.4).
@@ -415,7 +415,7 @@ A telecommand passes through a series of checks between the operator's decision 
 | Criticality | Critical commands require two separate operator actions | A critical command sent with a single click |
 | Stack and release | The command waits in a stack until released, one at a time | Sending ahead of the GO; sending several commands without verifying each |
 | Encode | The packet is built with its sequence count and checksum | Corrupted or duplicated packets |
-| Uplink | The station transmits; the frame layer confirms acceptance by the spacecraft's receiver | A command lost on the link (treated in *Signals from Space*) |
+| Uplink | The station transmits; the frame layer confirms acceptance by the spacecraft's receiver | A command lost on the link (treated in *Signals from Orbit*) |
 | On-board acceptance | The spacecraft checks the packet and the command's applicability | A command not valid in the current mode or state |
 | Execution | The spacecraft executes and reports start, progress and completion | A command that starts but fails |
 | Telemetry verification | The effect is seen in housekeeping | A command that completes but does not have the intended effect |

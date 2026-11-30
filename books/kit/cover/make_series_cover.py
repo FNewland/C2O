@@ -566,6 +566,8 @@ def build(vid: str, lang: str, geo: Geo, prof: dict, out: Path, fmt: str, keep_h
     from weasyprint import HTML
     HTML(string=doc, base_url=str(HERE) + "/").write_pdf(out)
     set_boxes(out, geo)
+    import fix_fonts                                     # clear the overlap flags Acrobat rejects
+    fix_fonts.fix_pdfs([str(out)])
     art.unlink()
     return dict(isbn=isbn, title_pt=size, spine_type=spine_info, barcode=(bc_x, bc_y, bc_w, bc_h))
 

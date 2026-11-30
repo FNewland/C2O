@@ -1,6 +1,6 @@
 # Chapter 10 — Ground Stations and Networks
 
-> **Recommended background.** ECSS-E-ST-70C (Ground systems and operations), clause 5.6.2 (ground-station readiness and data-flow tests); NASA, *State-of-the-Art of Small Spacecraft Technology*, Chapter 11, §11.3–§11.4 (frequency licensing; ground networks and ground station as a service). This chapter builds on the ground-station components, contact geometry and network sizing of *Concurrent Spacecraft Design* Chapter 17 and on the pass predictions of Chapter 9. It treats the radio link only at operations level: what to choose, what to read on a display, and what to do when the link fails. The physics of the link, the receiver and the modulation belongs to the companion volume *Signals from Space*.
+> **Recommended background.** ECSS-E-ST-70C (Ground systems and operations), clause 5.6.2 (ground-station readiness and data-flow tests); NASA, *State-of-the-Art of Small Spacecraft Technology*, Chapter 11, §11.3–§11.4 (frequency licensing; ground networks and ground station as a service). This chapter builds on the ground-station components, contact geometry and network sizing of *Concurrent Spacecraft Design* Chapter 17 and on the pass predictions of Chapter 9. It treats the radio link only at operations level: what to choose, what to read on a display, and what to do when the link fails. The physics of the link, the receiver and the modulation belongs to the companion volume *Signals from Orbit*.
 
 The ground station is where the spacecraft's radio meets the operations team's computers, and on most missions it is the part of the system the operations team controls least. Stations are often owned by someone else, shared with other missions, and run by automation at the far end of a network. This chapter covers how passes are booked, how a station is configured for each pass, how a team works with several stations and with commercial and volunteer networks, and how to decide, when a pass goes silent, whether the fault is on the ground or in space.
 
@@ -223,7 +223,7 @@ If no station hears the spacecraft for longer than the triage can explain, the e
 
 ## 10.6 The radio link at operations level
 
-The link is designed before launch; the operator reads it, chooses among the configurations it allows, and recognises when it is failing. Table 10.5 lists what is read, in this book's terms; *Signals from Space* explains each quantity.
+The link is designed before launch; the operator reads it, chooses among the configurations it allows, and recognises when it is failing. Table 10.5 lists what is read, in this book's terms; *Signals from Orbit* explains each quantity.
 
 **Table 10.5** — Link indicators the operator reads, and EOSAT-1 card values.
 
