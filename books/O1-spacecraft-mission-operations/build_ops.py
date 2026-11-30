@@ -257,6 +257,11 @@ pre code { background: none; padding: 0; }
 
 img { max-width: 100%; height: auto; display: block; margin: 12pt auto 5pt auto; page-break-inside: avoid;
       page-break-after: avoid; }
+.figblock { break-inside: avoid; page-break-inside: avoid; }
+.tblblock.keep { break-inside: avoid; page-break-inside: avoid; }
+.tblblock > p.figcap { break-after: avoid; page-break-after: avoid; margin-bottom: 0; }
+.tblblock > table { margin-top: 4pt; }
+p.srcline { break-before: avoid; page-break-before: avoid; }
 p.figcap { font-size: 9.2pt; line-height: 1.5; color: #434343; margin: 0 0 13pt 0; }
 p.figcap strong { font-family: 'Montserrat'; font-weight: 600; font-size: 8pt; color: #1a1a1a; }
 img.math-display { margin: 6pt auto; page-break-after: auto; }
@@ -1140,6 +1145,19 @@ def md_to_body(md_text: str, part_re: str = r"^# (Part [IVX]+ — .*)$") -> tupl
         return t.replace("<table>", f'<table class="{cls}">', 1) if cls else t
     body = re.sub(r"<table>[\s\S]*?</table>", _tag_wide, body)
     body = re.sub(r'<p><strong>((?:Figure|Table|Tableau)\s+[A-Z]?[\d.]+[a-z]?)</strong>', r'<p class="figcap"><strong>\1</strong>', body)
+    # keep each figure with its caption, a table's caption with the table (or its start), and a
+    # source line straight after either with it
+    SRC = r'(\s*<p><em>\[Sources?\b(?:(?!</p>)[\s\S])*</p>)?'
+    def _src(x):
+        return x.replace("<p>", '<p class="srcline">', 1) if x else ""
+    body = re.sub(r'(<p>\s*<img\b(?![^>]*class="math)[^>]*>\s*</p>|<div class="inline-svg">(?:(?!<div class="inline-svg">)[\s\S])*?</svg>\s*</div>)\s*(<p class="figcap">(?:(?!</p>)[\s\S])*</p>)' + SRC,
+                  lambda m: f'<div class="figblock">{m.group(1)}{m.group(2)}{_src(m.group(3))}</div>', body)
+    def _tblock(m):
+        rows = m.group(2).count("<tr")
+        cls = "tblblock keep" if rows <= 16 else "tblblock"
+        return f'<div class="{cls}">{m.group(1)}{m.group(2)}{_src(m.group(3))}</div>'
+    body = re.sub(r'(<p class="figcap"><strong>(?:Table|Tableau)[^<]*</strong>(?:(?!</p>)[\s\S])*</p>)\s*(<table\b[\s\S]*?</table>)' + SRC, _tblock, body)
+    body = re.sub(r'<p><em>\[(Sources?\b)', r'<p class="srcline"><em>[\1', body)   # any other source line stays with its paragraph
     # identifiers in running text: `eps.bus_voltage` -> book font, not monospace (ruling 24)
     body = re.sub(r"<code>((?:LEOP|COM|NOM|CTG|EMG|EOL)-\d{3})</code>", r'<span class="go-to">\1</span>', body)
     body = re.sub(r"<code>([A-Za-z][A-Za-z0-9_.\[\],()=-]*)</code>", r'<span class="idf">\1</span>', body)
@@ -1348,11 +1366,19 @@ def card_report(doc, rendered: set, blocks_order: list[str]) -> list[str]:
 
 
 # ----------------------------------------------------------------------------------- render
+def _math_src(text: str) -> str:
+    """_render_math writes src="../assets/figures/_math/…", relative to design/docs/oer. This book
+    lays out from books/O1-…, where that path finds nothing and WeasyPrint prints the alt text
+    (the TeX source) in place of the equation. Point the images at the cache itself."""
+    cache = (DOCS / "assets" / "figures" / "_math").as_uri()
+    return text.replace('src="../assets/figures/_math/', f'src="{cache}/')
+
+
 def render(md_text: str, out_pdf: pathlib.Path, html_out: pathlib.Path | None, report: pathlib.Path | None = None) -> pathlib.Path:
     from weasyprint import HTML
     sys.path.insert(0, str(DOCS))
     from _render_math import transform
-    prepped = transform(md_text)[0]
+    prepped = _math_src(transform(md_text)[0])
     part_re = FR["part_re"] if LANG == "fr" else r"^# (Part [IVX]+ — .*)$"
     # Fit rules for spreads, applied card by card after a layout, in this order (author ruling 27; the text is never cut):
     #   1. brief runs past the verso and carries the console-notes lines -> drop the console-notes lines;

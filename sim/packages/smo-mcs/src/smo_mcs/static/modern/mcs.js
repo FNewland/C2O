@@ -4914,7 +4914,7 @@ function drawTrendChart(series) {
   if (!cv) return;
   const norm = $("trnd-norm") && $("trnd-norm").checked;
   const datasets = series.filter((s2) => !s2.context).map((s2, i) => {
-    let pts = s2.rows.map((r) => ({ x: (r.ts ?? r.t ?? r[0]) * 1000, y: r.value ?? r.v ?? r[1] }));
+    let pts = s2.rows.map((r) => ({ x: (r.utc_epoch ?? r.ts ?? r.t ?? r[0]) * 1000, y: r.value ?? r.v ?? r[1] }));
     if (norm && pts.length) {
       const ys = pts.map((p) => p.y), mn = Math.min(...ys), mx = Math.max(...ys), sp = (mx - mn) || 1;
       pts = pts.map((p) => ({ x: p.x, y: ((p.y - mn) / sp) * 100 }));

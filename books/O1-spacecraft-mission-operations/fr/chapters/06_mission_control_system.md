@@ -195,6 +195,8 @@ Les MCS de satellites utilisent un petit nombre de types de vues. Chacun répond
 
 Le MCS d'EOSAT-1 construit ses vues configurées à partir de cinq types de widgets (jauges, voyants d'état, tableaux de valeurs, courbes et journaux d'événements) et y ajoute des vues imagées (un schéma de flux de puissance, une vue d'attitude, une vue d'ensemble du satellite, une trace au sol et une carte du ciel du passage) partagées avec les outils de conception de la même suite logicielle, afin qu'une image ait le même aspect et le même comportement en conception et en exploitation.
 
+![Figure 6.2](figures/out/fig_b2_06_2_mcs_displays.png)
+
 **Figure 6.2** — Quatre types de vues du MCS ouvert d'EOSAT-1 : a) la vue d'ensemble du satellite, où les sous-systèmes sont dessinés en gris lorsqu'ils sont nominaux et colorés seulement là où l'attention est requise ; b) le schéma de flux de puissance, montrant les générateurs, la batterie, le bus et les charges avec le flux d'énergie ; c) un tableau de paramètres avec valeur, unité, état de limite et âge ; d) une courbe temporelle de l'état de charge sur deux cycles d'éclipse.
 
 <!-- FIG: Four-panel screenshot composite of the author's own SMO MCS (modern UI, EN): (a) overview synoptic, (b) EPS power-flow mimic, (c) a parameter table showing a stale value dimmed with its age and a "no data" cell, (d) TRENDS plot of eps.bat_soc over ~3 h showing the eclipse sawtooth. Capture at 1440x900 or larger; crop to content; no API paths, hex IDs or instructor elements visible. FR variant from the FR UI. Source: sim MCS (GPL, author's software). -->

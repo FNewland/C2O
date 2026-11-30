@@ -181,7 +181,8 @@ avec $P$ la charge en éclipse (W), $t_{ecl}$ la durée de l'éclipse (h) et $E_
 
 **Exemple traité.** La batterie d'EOSAT-1 stocke 100 Wh. La charge moyenne sur l'orbite du profil nominal est de 22,9 W, et l'éclipse la plus longue de l'année dure 35,2 min (0,587 h). À partir d'un état de charge d'entrée de 85 % :
 
-$$SoC_{exit} = 85\,\% - \frac{22.9 \times 0.587}{100} \times 100\,\% = 85\,\% - 13.4\,\% = 71.6\,\%$$
+$$SoC_{exit} = 85\,\% - \frac{22.9 \times 0.587}{100} \times 100\,\%
+= 85\,\% - 13.4\,\% = 71.6\,\%$$
 
 Cela fait environ 0,38 % par minute d'éclipse. Sur la courbe à vide de la batterie, linéaire de 24,0 V à vide à 33,6 V à pleine charge, 71,6 % correspond à environ 30,9 V.
 
@@ -247,7 +248,8 @@ La télémesure de servitude qui n'est pas vue en direct est enregistrée à bor
 
 La marge de liaison est la différence entre l'énergie par bit qui atteint la station et l'énergie par bit dont le démodulateur a besoin. En décibels :
 
-$$M = EIRP + \frac{G}{T} + 228.6 - L_{fs} - L_{atm} - L_{pol} - L_{impl} - 10\log_{10} R_b - \left[\left(\frac{E_b}{N_0}\right)_{req} - G_{code}\right]$$
+$$M = EIRP + \frac{G}{T} + 228.6 - L_{fs} - L_{atm} - L_{pol} - L_{impl}
+\qquad - 10\log_{10} R_b - \left[\left(\frac{E_b}{N_0}\right)_{req} - G_{code}\right]$$
 
 où 228,6 dB est l'opposé de la constante de Boltzmann en décibels, $L_{fs}$ l'affaiblissement en espace libre à la distance oblique, et $R_b$ le débit binaire. La démonstration relève de *Signals from Orbit* ; l'opérateur a besoin du résultat, de son ordre de grandeur et des quelques termes qui varient en cours d'exploitation.
 

@@ -181,7 +181,8 @@ with $P$ the load in eclipse (W), $t_{ecl}$ the eclipse length (h) and $E_{bat}$
 
 **Worked example.** EOSAT-1's battery stores 100 Wh. The nominal profile's orbit-average load is 22.9 W, and the longest eclipse of the year is 35.2 min (0.587 h). From an entry state of charge of 85 %:
 
-$$SoC_{exit} = 85\,\% - \frac{22.9 \times 0.587}{100} \times 100\,\% = 85\,\% - 13.4\,\% = 71.6\,\%$$
+$$SoC_{exit} = 85\,\% - \frac{22.9 \times 0.587}{100} \times 100\,\%
+= 85\,\% - 13.4\,\% = 71.6\,\%$$
 
 That is about 0.38 % per minute of eclipse. On the battery's open-circuit curve, which runs linearly from 24.0 V empty to 33.6 V full, 71.6 % corresponds to about 30.9 V.
 
@@ -247,7 +248,8 @@ Housekeeping that is not seen live is stored on board and retrieved later. Two c
 
 The link margin is the difference between the energy per bit that reaches the station and the energy per bit the demodulator needs. In decibels:
 
-$$M = EIRP + \frac{G}{T} + 228.6 - L_{fs} - L_{atm} - L_{pol} - L_{impl} - 10\log_{10} R_b - \left[\left(\frac{E_b}{N_0}\right)_{req} - G_{code}\right]$$
+$$M = EIRP + \frac{G}{T} + 228.6 - L_{fs} - L_{atm} - L_{pol} - L_{impl}
+\qquad - 10\log_{10} R_b - \left[\left(\frac{E_b}{N_0}\right)_{req} - G_{code}\right]$$
 
 where 228.6 dB is the negative of Boltzmann's constant in decibels, $L_{fs}$ is the free-space loss at the slant range, and $R_b$ the bit rate. The derivation belongs to *Signals from Orbit*; the operator needs the result, its size, and the few terms that move during operations.
 

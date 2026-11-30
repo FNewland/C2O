@@ -195,6 +195,8 @@ Spacecraft MCSs use a small number of display types. Each answers a different qu
 
 The EOSAT-1 MCS builds its configured displays from five widget types (gauges, status indicators, value tables, line charts and event logs) and adds pictorial views (a power-flow mimic, an attitude view, a spacecraft overview, a ground track and a pass sky plot) shared with the design tools of the same software suite, so that a picture looks and behaves the same in design and in operations.
 
+![Figure 6.2](figures/out/fig_b2_06_2_mcs_displays.png)
+
 **Figure 6.2** — Four display types from the open EOSAT-1 MCS: (a) the spacecraft overview, with subsystems drawn grey when nominal and coloured only where attention is needed; (b) the power-flow mimic, showing arrays, battery, bus and loads with energy flow; (c) a parameter table with value, unit, limit state and age; (d) a time-series plot of state of charge through two eclipse cycles.
 
 <!-- FIG: Four-panel screenshot composite of the author's own SMO MCS (modern UI, EN): (a) overview synoptic, (b) EPS power-flow mimic, (c) a parameter table showing a stale value dimmed with its age and a "no data" cell, (d) TRENDS plot of eps.bat_soc over ~3 h showing the eclipse sawtooth. Capture at 1440x900 or larger; crop to content; no API paths, hex IDs or instructor elements visible. FR variant from the FR UI. Source: sim MCS (GPL, author's software). -->
