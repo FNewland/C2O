@@ -50,6 +50,20 @@ DOCS = SP.DOCS
 FONTS = SP.FONTS
 PAPER, INK, GREY, GRID, LAND = "#fffce9", "#1a1a1a", "#434343", "#d8cfa8", "#e7dfbf"
 NAVY = "#1f4e79"
+TICK = "#6b6b6b"
+O3_CMAP = ["#dbe7fb", "#8fb8f6", "#3d82ee", "#1f6feb", "#0d3b8f", "#081f4d"]
+O3_LINE = "#1f6feb"
+DARK = False                 # set by set_dark(); the series default since 30 Nov 2026 (--cream for the old look)
+
+
+def set_dark() -> None:
+    """Switch the motifs and type to the dark series ground (O2's #05060f)."""
+    global PAPER, INK, GRID, LAND, NAVY, TICK, O3_CMAP, O3_LINE, DARK
+    PAPER, INK, GRID, LAND = "#05060f", "#e9ecf5", "#262b40", "#1a1f33"
+    NAVY, TICK = "#8fb4e6", "#9aa3bd"
+    O3_CMAP = ["#0e1b3d", "#173f86", "#1f6feb", "#4f93ff", "#9cc3ff", "#e3eeff"]
+    O3_LINE = "#4f93ff"
+    DARK = True
 PANEL, HEIGHT = 6.14, 9.21
 DPI = 300
 
@@ -220,7 +234,7 @@ def motif_b2(geo: Geo, path: Path, lift: float = 0.0, **_) -> None:
     for az in range(0, 360, 30):
         ax.plot([math.radians(az)] * 2, [0, 90], color=GRID, lw=0.6, zorder=1)
     ax.set_xticks([math.radians(a) for a in (0, 90, 180, 270)])
-    ax.set_xticklabels(["N", "E", "S", "W"], fontsize=11, color="#6b6b6b", fontweight="semibold")
+    ax.set_xticklabels(["N", "E", "S", "W"], fontsize=11, color=TICK, fontweight="semibold")
     ax.tick_params(axis="x", pad=6)
     ax.set_yticks([])
     for i, p in enumerate(sky):
@@ -295,7 +309,7 @@ def motif_o3(geo: Geo, path: Path, band: tuple[float, float] = (1.45, 4.3), **_)
     ax.set_ylim(alt0, alt1)
     ax.set_facecolor(PAPER)
     from scipy.ndimage import gaussian_filter, zoom
-    cmap = LinearSegmentedColormap.from_list("o3", ["#dbe7fb", "#8fb8f6", "#3d82ee", "#1f6feb", "#0d3b8f", "#081f4d"])
+    cmap = LinearSegmentedColormap.from_list("o3", O3_CMAP)
     z = gaussian_filter(np.log10(1 + g), sigma=(0.9, 0.7))
     z = zoom(z, 4, order=3)                              # smooth contours from the 2 deg x 25 km grid
     ny, nx = z.shape
@@ -304,7 +318,7 @@ def motif_o3(geo: Geo, path: Path, band: tuple[float, float] = (1.45, 4.3), **_)
     top = z.max()
     levels = [0.18 * top, 0.30 * top, 0.42 * top, 0.54 * top, 0.66 * top, 0.80 * top, top * 1.01]
     ax.contourf(xs, ys, z, levels=levels, cmap=cmap, zorder=1, antialiased=True)
-    ax.contour(xs, ys, z, levels=levels[:-1], colors=["#1f6feb"], linewidths=0.35, alpha=0.55, zorder=1.5)
+    ax.contour(xs, ys, z, levels=levels[:-1], colors=[O3_LINE], linewidths=0.35, alpha=0.55, zorder=1.5)
     for inc in range(30, 180, 30):
         ax.plot([inc, inc], [alt0, alt1], color=GRID, lw=0.5, zorder=2)
     for alt in (500, 1000, 1500):
@@ -354,6 +368,13 @@ O3_BACK = [
 
 def spec_for(vid: str, lang: str) -> dict:
     """Theme, motif, front type and back copy of a volume."""
+    sp = _spec_for(vid, lang)
+    if DARK:
+        sp["theme"] = "dark"
+    return sp
+
+
+def _spec_for(vid: str, lang: str) -> dict:
     if vid == "D1":
         b = _load("build_oer_cov", SP.book("D1") / "build_oer.py")
         return dict(theme="paper", motif=motif_b1, front=dict(mc.TEXT[lang]), back=b.BACK[lang])
@@ -553,6 +574,7 @@ def panels(vid: str, lang: str, outdir: Path) -> tuple[Path, Path]:
     """E-book front and back covers (trim size, no bleed) cut from a paperback-style wrap with the
     e-book ISBN on the back. Returns (front.png, back.png)."""
     import fitz
+    outdir.mkdir(parents=True, exist_ok=True)
     geo = Geo(spine=0.5, bleed=0.0, hinge=0.0)
     tmp = outdir / f"_panels_{vid}_{lang}.pdf"
     build(vid, lang, geo, PRINTERS[("ebook", "panels")], tmp, "ebook")
@@ -620,7 +642,10 @@ def main(argv=None) -> None:
     g.add_argument("--kdp-paper", choices=["white", "cream"], help="KDP paperback spine formula")
     ap.add_argument("--outdir", type=Path, default=None)
     ap.add_argument("--keep-html", action="store_true")
+    ap.add_argument("--cream", action="store_true", help="the earlier cream ground instead of the series' dark ground")
     a = ap.parse_args(argv)
+    if not a.cream:
+        set_dark()
     v = SER.volume(a.book)
     if a.panels:
         outdir = a.outdir or (SP.book(a.book) / "cover")

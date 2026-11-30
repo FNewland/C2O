@@ -100,6 +100,7 @@ def series_html(vid: str, lang: str) -> str:
 
 
 SERIES_CSS = """
+.backcover img.art { position: absolute; top: 0; left: 0; width: 6.14in; height: 9.21in; margin: 0; max-width: none; }
 .seriespage { break-before: page; break-after: page; }
 .seriespage h2 { font-family: 'Montserrat'; font-weight: 600; font-size: 14.5pt; margin: 0 0 10pt; }
 .seriespage p.intro { font-size: 9.6pt; line-height: 1.55; margin: 0 0 14pt; }

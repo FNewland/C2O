@@ -82,6 +82,12 @@ CSS = r"""
 @font-face { font-family: 'Crimson Text'; src: url(FONTDIR/CrimsonText-SemiBoldItalic.ttf); font-weight: 600; font-style: italic; }
 @font-face { font-family: 'Crimson Text'; src: url(FONTDIR/CrimsonText-Bold.ttf); font-weight: 700; font-style: normal; }
 @font-face { font-family: 'Crimson Text'; src: url(FONTDIR/CrimsonText-BoldItalic.ttf); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'DejaVu Sans Mono'; src: url(FONTDIR/DejaVuSansMono.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'DejaVu Sans Mono'; src: url(FONTDIR/DejaVuSansMono-Bold.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'DejaVu Sans Mono'; src: url(FONTDIR/DejaVuSansMono-Oblique.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'DejaVu Serif'; src: url(FONTDIR/DejaVuSerif.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'DejaVu Serif'; src: url(FONTDIR/DejaVuSerif-Bold.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'DejaVu Serif'; src: url(FONTDIR/DejaVuSerif-Italic.ttf); font-weight: 400; font-style: italic; }
 @font-face { font-family: 'Montserrat'; src: url(FONTDIR/Montserrat-Regular.ttf); font-weight: 400; font-style: normal; }
 @font-face { font-family: 'Montserrat'; src: url(FONTDIR/Montserrat-Italic.ttf); font-weight: 400; font-style: italic; }
 @font-face { font-family: 'Montserrat'; src: url(FONTDIR/Montserrat-Medium.ttf); font-weight: 500; font-style: normal; }
@@ -229,18 +235,11 @@ hr { border: none; border-top: 0.5pt solid #b9b29a; width: 30%; margin: 16pt aut
 
 
 def check_fonts() -> None:
-    """Refuse to build unless the two families named in CSS resolve via fontconfig.
-    (A fallback to a random system font — e.g. a macOS .dfont seen through a
-    mounted volume — produced an unreadable PDF once.)"""
-    import shutil, subprocess
-    if not shutil.which("fc-match"):
-        print("warning: fontconfig (fc-match) not found; cannot verify fonts", file=sys.stderr)
-        return
-    for fam in ("DejaVu Sans Mono",):
-        got = subprocess.run(["fc-match", "-f", "%{family}", fam], capture_output=True, text=True).stdout
-        if fam.split()[0] not in got:
-            sys.exit(f"font '{fam}' not installed (fc-match gave '{got}'). "
-                     "Install fonts-crosextra-carlito and fonts-dejavu-core (see Makefile 'deps').")
+    """Refuse to build unless every bundled font file named in the CSS is present (no system fonts are used)."""
+    need = ["CrimsonText-Regular.ttf", "Montserrat-Regular.ttf", "DejaVuSansMono.ttf", "DejaVuSerif.ttf"]
+    missing = [f for f in need if not (FONT_DIR / f).is_file()]
+    if missing:
+        sys.exit(f"bundled fonts missing from {FONT_DIR}: {', '.join(missing)}")
 
 
 def chapter_files(lang: str | None = None) -> list[pathlib.Path]:
@@ -388,6 +387,9 @@ def front_pages(lang: str) -> str:
     art = COVER_DIR / (f"cover_{lang}_bleed.png" if PRINT else f"cover_{lang}.png")
     if PRINT and not art.is_file():
         art = COVER_DIR / f"cover_{lang}.png"
+    panel = HERE / "cover" / f"series_front_{lang}.png"   # series e-book panel (make_series_cover.py --panels)
+    if not PRINT and panel.is_file():
+        art = panel
     if art.is_file():
         cover = f'<div class="cover"><img class="art" src="{art.as_uri()}" alt=""></div>'
     else:
@@ -486,6 +488,9 @@ def back_cover(lang: str) -> str:
     """Back cover: description, licence line and the EAN-13 barcode of this copy's ISBN."""
     if INTERIOR:
         return ""
+    panel = HERE / "cover" / f"series_back_{lang}.png"    # series e-book panel (make_series_cover.py --panels)
+    if panel.is_file():
+        return f'<div class="backcover"><img class="art" src="{panel.as_uri()}" alt=""></div>'
     fr = lang == "fr"
     title = FR["title"] if fr else TITLE
     num = ISBN[(lang, "print" if PRINT else "ebook")]
