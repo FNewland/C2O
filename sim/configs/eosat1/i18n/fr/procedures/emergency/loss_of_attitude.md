@@ -9,7 +9,7 @@ Procédure de reprise d'EOSAT-1 lorsque le satellite est en culbutage avec des v
 2 deg/s sur un axe quelconque. Cette procédure commande une séquence maîtrisée d'amortissement des vitesses angulaires, déleste les charges
 non essentielles pour préserver la puissance face à une géométrie solaire potentiellement défavorable, et rétablit une attitude sûre
 de pointage solaire. Contrainte critique : l'attitude doit être stabilisée avant l'épuisement de la batterie pendant les
-éclipses (~36 min d'éclipse au maximum, SoC minimal de survie = 10 %).
+éclipses (~35 min d'éclipse au maximum, SoC minimal de survie = 10 %).
 
 ## Prérequis
 - [ ] La télémesure confirme `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205) ou `aocs.rate_yaw` (0x0206) > 2.0 deg/s
@@ -24,7 +24,7 @@ de pointage solaire. Contrainte critique : l'attitude doit être stabilisée av
 **TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 26) --- charge utile OFF.
 **TC:** `HEATER_OBC(on=0)` (Service 8, Subtype 1, func_id 41) --- réchauffeur de l'OBC sur OFF (seule charge de réchauffage non critique ; le réchauffeur de la batterie reste sous thermostat).
 **Verify:** `payload.mode` (0x0600) = OFF sous 5 s.
-**Verify:** `eps.power_cons` (0x0106) diminue de >= 15 W sous 10 s.
+**Verify:** `eps.power_cons` (0x0106) diminue d'au plus 9,5 W sous 10 s (charge utile 5,5 W + réchauffeur OBC 4 W).
 **Justification :** Réduire la consommation pour prolonger l'autonomie de la batterie pendant le culbutage, lorsque la production
 du générateur solaire peut être fortement dégradée par une orientation défavorable.
 **GO/NO-GO:** Consommation < 60 W confirmée avant de continuer.
@@ -40,8 +40,8 @@ les vitesses doivent commencer à baisser dans les 2--3 minutes.
 ### Étape 3 --- Évaluer l'état des roues de réaction
 **Surveiller :** `aocs.rw1_speed` (0x0207), `aocs.rw2_speed` (0x0208), `aocs.rw3_speed` (0x0209),
 `aocs.rw4_speed` (0x020A).
-**Verify:** au moins 3 roues sur 4 répondent, avec des vitesses dans les limites opérationnelles (< 6000 tr/min).
-**Action:** Si une roue indique une vitesse > 6000 tr/min ou ne répond pas, noter l'identifiant de la roue pour une analyse
+**Verify:** au moins 3 roues sur 4 répondent, avec des vitesses dans les limites opérationnelles (< 5000 tr/min, la limite S12 ; rouge à 5500 tr/min).
+**Action:** Si une roue indique une vitesse > 5500 tr/min ou ne répond pas, noter l'identifiant de la roue pour une analyse
 ultérieure. Le mode d'amortissement n'utilise que les magnétocoupleurs et n'a pas besoin des roues.
 **GO/NO-GO:** Amortissement par magnétocoupleurs confirmé actif, quel que soit l'état des roues.
 
@@ -90,7 +90,7 @@ poursuivre l'amortissement pendant une orbite supplémentaire avant de continuer
 | Condition | Seuil | Action |
 |---|---|---|
 | SoC de la batterie pendant le culbutage | < 15 % | Exécuter EMG-002 en parallèle |
-| Entrée en éclipse avec des vitesses > 1 deg/s | ~36 min avant épuisement | Priorité : réduire les vitesses avant l'éclipse |
+| Entrée en éclipse avec des vitesses > 1 deg/s | ~35 min avant épuisement | Priorité : réduire les vitesses avant l'éclipse |
 | Amortissement qui ne converge pas (vitesses constantes après 2 orbites) | ~190 min | Rechercher une panne de magnétocoupleur, envisager un secours par les roues |
 | Délai d'acquisition du Soleil dépassé | > 20 min avec att_error > 10 deg | Commander de nouveau COARSE_SUN, vérifier les données du senseur solaire |
 
@@ -109,3 +109,5 @@ poursuivre l'amortissement pendant une orbite supplémentaire avant de continuer
 - [ ] État des roues de réaction évalué --- au moins 3 sur 4 opérationnelles
 - [ ] Cause racine de la perte d'attitude en cours d'analyse
 - [ ] Transition vers EMG-001 pour le rétablissement par étapes vers les opérations nominales
+
+**PROCÉDURE SUIVANTE :** EMG-001 (Mode survie d'urgence, reprise échelonnée)

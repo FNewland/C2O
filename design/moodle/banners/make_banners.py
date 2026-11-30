@@ -1,13 +1,18 @@
 """Section banners for the ORBIT NORTH Moodle course (card course format).
 
-Text-free so they serve both languages; only the week.day number appears.
+Text-free so they serve both languages; only the section number appears: the week
+(1-12) in the 12-week term, week.day (1.1-3.5) in the three-week intensive.
 Palette matches the lecture decks. Writes out/<nn>_<key>.png at 1200x675.
 
-    python make_banners.py
+    python make_banners.py                       # 12-week term (default; $C2O_COURSE_LAYOUT)
+    python make_banners.py --layout intensive    # three-week summer intensive
+    python make_banners.py --out /tmp/banners
 """
 from __future__ import annotations
 
+import argparse
 import math
+import os
 from pathlib import Path
 
 NIGHT, NIGHT2, SNOW, ORANGE, BLUE, ICE = "#0f1c2e", "#16273d", "#f5f3ee", "#d9682b", "#2f6f9f", "#a9c7de"
@@ -208,19 +213,40 @@ BANNERS = [
 ]
 
 
+# The 12-week term (design/docs/orbit_north/syllabus_12week_en.md): the intensive's twelve days
+# map one to one onto weeks 1-12, as in course/manifest.py, so the motifs stay in the same order.
+TERM_NAMES = ["01_week01", "02_week02", "03_week03", "04_week04", "05_week05", "06_week06",
+              "07_week07", "08_week08", "09_week09", "10_week10", "11_week11", "12_week12"]
+
+
+def banners(layout: str) -> list:
+    if layout == "intensive":
+        return BANNERS
+    days = [b for b in BANNERS if b[1]]
+    assert len(days) == len(TERM_NAMES)
+    return ([BANNERS[0]] + [(n, str(i), fn) for i, (n, (_, _, fn)) in enumerate(zip(TERM_NAMES, days), 1)]
+            + [b for b in BANNERS[1:] if not b[1]])
+
+
 def main() -> None:
     from playwright.sync_api import sync_playwright
-    OUT.mkdir(exist_ok=True)
+    ap = argparse.ArgumentParser(description="Draw the section banners.")
+    ap.add_argument("--layout", choices=("term", "intensive"), default=os.environ.get("C2O_COURSE_LAYOUT", "term"))
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    out = a.out
+    out.mkdir(parents=True, exist_ok=True)
+    todo = banners(a.layout)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H})
-        for name, label, fn in BANNERS:
+        for name, label, fn in todo:
             svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{fn()}{tag(label)}</svg>'
-            (OUT / f"{name}.svg").write_text(svg)
+            (out / f"{name}.svg").write_text(svg)
             pg.set_content(f'<html><body style="margin:0">{svg}</body></html>')
-            pg.screenshot(path=str(OUT / f"{name}.png"), clip={"x": 0, "y": 0, "width": W, "height": H})
+            pg.screenshot(path=str(out / f"{name}.png"), clip={"x": 0, "y": 0, "width": W, "height": H})
         b.close()
-    print("wrote", len(BANNERS), "banners to", OUT)
+    print(f"wrote {len(todo)} banners ({a.layout}) to {out}")
 
 
 if __name__ == "__main__":

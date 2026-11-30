@@ -1315,7 +1315,7 @@ class AOCSBasicModel(SubsystemModel):
         # composite magnitude, clamped to 0..1 — near 1 with one face square
         # to the sun, degrading toward 0 in eclipse, at grazing geometry or
         # with failed heads. Declared in the catalogue but never written
-        # before (S20.3 returned a plausible 0.0).
+        # before (S20.1 returned a plausible 0.0).
         self._css_sun_confidence = max(0.0, min(1.0, mag))
         if mag > 0.01:
             s.css_sun_x /= mag
@@ -3474,7 +3474,7 @@ class AOCSBasicModel(SubsystemModel):
         shared_params[p.get("css_sun_z", 0x0247)] = s.css_sun_z
         shared_params[p.get("css_valid", 0x0248)] = 1 if s.css_valid else 0
         # Sun-pointing confidence 0x0215 (declared on-demand; never written
-        # before — S20.3 returned a plausible 0.0).
+        # before — S20.1 returned a plausible 0.0).
         shared_params[p.get("css_sun_confidence", 0x0215)] = float(
             getattr(self, "_css_sun_confidence", 0.0))
 

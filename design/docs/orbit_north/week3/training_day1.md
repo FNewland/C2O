@@ -1,9 +1,9 @@
 ---
-title: "Week 3 — Training Day 1: Operations Concept Development"
-subtitle: "ORBIT NORTH · Mon 17 August 2026 · uOttawa Cyberrange"
+title: "Training Day 1: Operations Concept Development"
+subtitle: "ORBIT NORTH · Operations training 1 (Week 8 studio) · uOttawa Cyberrange"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Summer 2026"
-version: "v1 — 2026-05-05"
+term: "Winter 2027"
+version: "v2 — 2026-11-29"
 language: en
 brand: uottawa-horizon
 publisher: "Faculty of Engineering · School of Engineering Design and Teaching Innovation (SEDTI)"
@@ -52,13 +52,14 @@ Telemetry runs on a three-rung ladder: BEACON 1 kbps, LOW 16 kbps
 for routine operations, HIGH 128 kbps for image dumps above 10°
 elevation.
 
-The full brief is textbook Part 2, §5.7. The canonical values are in
+The full brief is the open textbook *Spacecraft Mission Operations*
+(Book 2), Chapter 2 (§2.1, EOSAT-1 at a glance). The canonical values are in
 `configs/eosat1/mission.yaml` and `orbit.yaml`.
 
 ### 1.1 The four ground-segment elements
 
-Textbook Part 2, §8.2, walks the four elements as they appear in the
-room: **ground stations** (five polar S-band sites on a 5° mask —
+Book 2 §2.11 (the ground segment) and §10.1 (the station from the
+operator's view) walk the four elements as they appear in the room: **ground stations** (five polar S-band sites on a 5° mask —
 Iqaluit 63.7° N, Inuvik 68.3° N, Svalbard 78.2° N, Troll 72.0° S and
 O'Higgins 63.3° S; `ttc.active_gs`, 0x0523, names the live one),
 **baseband** (the RF and baseband health feed: Eb/N0 and frame
@@ -69,9 +70,8 @@ in `orbit.yaml`.
 
 ### 1.2 Pass geometry — the polar S-band picture
 
-Textbook Part 2, §8.2.1, with Figure 8.1 (one orbit with the five
-stations' visibility cones, lit and eclipsed segments shaded), is
-the session text. The point to land: the stations sit at high
+Book 2 §2.10 (orbit, eclipses and passes) and §9.3 (pass and
+eclipse prediction) are the session text. The point to land: the stations sit at high
 latitude, where the ground tracks of a polar sun-synchronous orbit
 converge, so most orbits bring the spacecraft over at least one of
 them. Over 48 h that gives 103 passes, a median gap of 33 minutes
@@ -82,7 +82,7 @@ overhead maximum with the 5° mask is 9.3 minutes at 513 km.
 
 Walk through `procedures/leop/first_acquisition.md` using the
 *Procedure Quick-Reference*, "How to read a procedure file", and
-textbook Part 2, §7.4. Highlight the header with its entry state,
+Book 2 §7.2 (the anatomy of a procedure) and Appendix C, §C.6. Highlight the header with its entry state,
 the Prerequisites checklist, steps built from **TC**, **Action**,
 **Verify** and **Note** labels, Off-Nominal Handling, and the Exit
 state and Post-Conditions that form the exit criterion. Ownership
@@ -94,7 +94,8 @@ them.
 
 Use the seven-service list in the *Student MCS & MPS Reference*, §3
 (S1, S3, S5, S8, S9, S11 and S17, one line each). The full primer is
-textbook Part 2, §7.6, and the source is `mcs/pus_services.yaml`.
+Book 2 §3.4 (the Packet Utilisation Standard for operators), and the
+source is `mcs/pus_services.yaml`.
 Students command through the MCS; PUS knowledge is context only.
 
 ---
@@ -103,10 +104,12 @@ Students command through the MCS; PUS knowledge is context only.
 
 > **Read before Day 1.** Approximate reading time 25 minutes.
 
-The expected reading is textbook Part 2, §5.7 (*What we are flying —
-EOSAT-1 in 600 words*), with §§5.2–5.5 for the operations concept:
-the arc of the mission, what an operator must be able to do, the
-control-room positions, and how passes and shifts work. On the
+The expected reading is Book 2 §2.1 (*EOSAT-1 at a glance*) and
+§2.9–2.12 (modes, orbit and passes, the ground segment, the rate
+ladder), with §1.2 (the operations lifecycle), §4.3 (the positions)
+and §8.7 (the daily cycle) for the operations concept: the arc of the
+mission, what an operator must be able to do, the control-room
+positions, and how passes and shifts work. On the
 orbit: a sun-synchronous orbit keeps the local solar time of each
 pass the same, so images of a target are taken under comparable
 light; EOSAT-1's is at 513 km with the ascending node at 10:00, so
@@ -142,8 +145,8 @@ dissolved organic carbon and surface chlorophyll) is explained in
 > open the 24 h station schedule, pick three ocean-current targets,
 > drop one imaging activity per target into a viable window, run the
 > conflict check (slew time, power, thermal), resolve and export the
-> plan, then open it in the MCS Procedures page. Textbook Part 2,
-> §8.5, has a ten-step version that can serve as the base.
+> plan, then open it in the MCS Procedures page. Book 2 §8.4 (the pass
+> plan, with the worked example of §8.4.3) is the background.
 
 ---
 

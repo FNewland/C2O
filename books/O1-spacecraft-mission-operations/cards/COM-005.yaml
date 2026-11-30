@@ -1,0 +1,316 @@
+# COM-005 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/aocs_mode_transitions.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-005
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: AOCS Mode Transitions
+  fr: Transitions de modes SCAO
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: aocs
+support: []
+go_authority: flight_director
+duration:
+  en: 2–3 orbits (automatic steps verified on later passes)
+  fr: 2 à 3 orbites (étapes automatiques vérifiées aux passages suivants)
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      rewritten 2026-08c against the definitive transitions table. Revision 1.0 used a five-mode numbering that
+      has never matched the flight software (it called mode 2 COARSE_SUN and mode 3 NOMINAL, tested an "IDLE" that
+      is mode 0 OFF, and assumed the card STARTS in COARSE_SUN — it does not: COARSE_SUN is a transient hold, and
+      by COM-005 the AOCS has long been in NOMINAL, commanded by COM-004 since the 2026-10-30 ruling Q16).
+    fr: >-
+      réécrite en 2026-08c d'après la table définitive des transitions. La révision 1.0 utilisait une numérotation
+      à cinq modes qui n'a jamais correspondu au logiciel de vol (elle appelait le mode 2 COARSE_SUN et le mode
+      3 NOMINAL, essayait un « IDLE » qui est le mode 0 OFF, et supposait que la fiche COMMENCE en COARSE_SUN —
+      ce n'est pas le cas : COARSE_SUN est un maintien transitoire, et lorsque COM-005 arrive, l'AOCS est depuis
+      longtemps en NOMINAL, commandé par COM-004 depuis la décision Q16 du 2026-10-30).
+objective:
+  en: Fly every commanded AOCS mode transition the operations concept uses and observe the automatic ones.
+  fr: >-
+    Exécuter chaque transition de mode AOCS commandée prévue par le concept d'opérations et observer les transitions
+    automatiques.
+trigger: null
+entry_state:
+  en: >-
+    COM-003 end state. NOMINAL on the wheels (8 in eclipse); tracker aiding; gyros calibrated. Rule: command what
+    is commanded, wait for what is automatic.
+  fr: >-
+    État final de COM-003. NOMINAL sur roues (8 en éclipse) ; viseur actif ; gyromètres étalonnés. Règle : commander
+    ce qui se commande, attendre ce qui est automatique.
+preconditions:
+- en: COM-003 and COM-004 complete
+  fr: COM-003 et COM-004 terminées
+- en: '`aocs.wheels_enabled` = 4; tracker ≥ 5 stars'
+  fr: '`aocs.wheels_enabled` = 4 ; viseur ≥ 5 étoiles'
+- en: '`eps.bat_soc` > 65 %; `obdh.mode` = 0'
+  fr: '`eps.bat_soc` > 65 % ; `obdh.mode` = 0'
+telemetry:
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: per step
+    fr: selon l'étape
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.commanded_mode
+  label:
+    en: Commanded mode
+    fr: Mode commandé
+  expected:
+    en: 4 at start and end
+    fr: 4 au début et à la fin
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.att_error
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 1° NOMINAL; < 0.1° FINE_POINT
+    fr: < 1° NOMINAL ; < 0,1° FINE_POINT
+  watch_for: null
+  red_line: < -2 or > 2 °
+  derived: false
+- parameter: aocs.fine_ready
+  label:
+    en: FINE_POINT readiness mask
+    fr: Masque de préparation FINE_POINT
+  expected:
+    en: 0 before FINE_POINT
+    fr: 0 avant FINE_POINT
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.mode_demoted
+  label:
+    en: Below commanded mode
+    fr: En dessous du mode commandé
+  expected:
+    en: 1 in the hold, then 0
+    fr: 1 pendant le maintien, puis 0
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: HOLD
+  text:
+    en: >-
+      No automatic promotion in step 5 within 60 min of sunlight: check CSS valid, sun error < 15° and the tracker;
+      do not force the mode; tracker lost means CTG-008.
+    fr: >-
+      ATTENTE : pas de promotion automatique à l'étape 5 en 60 min de soleil : vérifier CSS valide, erreur solaire
+      < 15° et viseur ; ne pas forcer le mode ; viseur perdu, alors CTG-008.
+  goto:
+  - CTG-008
+- kind: IF
+  text:
+    en: >-
+      Body rates diverge: the automatic detumble acts first; after recovery restart at step 1; see CTG-002.
+    fr: >-
+      SI : divergence des vitesses : l'amortissement automatique agit d'abord ; après la reprise, reprendre à
+      l'étape 1 ; voir CTG-002.
+  goto:
+  - CTG-002
+- kind: IF
+  text:
+    en: 'DESAT ineffective (event logged): check magnetorquers; repeat step 7 over a polar arc.'
+    fr: >-
+      SI : DESAT inefficace (événement consigné) : vérifier les magnétocoupleurs ; reprendre l'étape 7 au-dessus
+      d'un arc polaire.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Latch NOMINAL as the commanded mode
+    fr: Mémoriser NOMINAL comme mode commandé
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=4 (NOMINAL)
+  expected:
+  - en: '`aocs.commanded_mode` = 4 (≤ 10 s)'
+    fr: '`aocs.commanded_mode` = 4 (≤ 10 s)'
+  - en: '`aocs.att_error` < 1° ≤ 600 s (sunlit)'
+    fr: '`aocs.att_error` < 1° ≤ 600 s (au soleil)'
+- n: '2'
+  title:
+    en: NOMINAL → FINE_POINT (gated)
+    fr: NOMINAL → FINE_POINT (verrouillée)
+  who: aocs
+  caution:
+  - en: Send mode 5 only when the mask reads 0 (sunlit side).
+    fr: N'envoyer le mode 5 que si le masque vaut 0 (côté soleil).
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_FINE_READY_CHECK
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=5 (FINE_POINT)
+  expected:
+  - en: '`aocs.fine_ready` = 0, then `aocs.mode` = 5 (≤ 30 s)'
+    fr: '`aocs.fine_ready` = 0, puis `aocs.mode` = 5 (≤ 30 s)'
+  - en: '`aocs.att_error` < 0.1° ≤ 300 s'
+    fr: '`aocs.att_error` < 0,1° ≤ 300 s'
+  if_not:
+    en: 'Refused: fix the leg the mask names; retry'
+    fr: 'Refusée : corriger la condition indiquée par le masque ; réessayer'
+- n: '3'
+  title:
+    en: FINE_POINT → NOMINAL
+    fr: FINE_POINT → NOMINAL
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=4 (NOMINAL)
+  expected:
+  - en: '`aocs.mode` = 4 (≤ 30 s)'
+    fr: '`aocs.mode` = 4 (≤ 30 s)'
+- n: '4'
+  title:
+    en: NOMINAL → INERTIAL → NOMINAL
+    fr: NOMINAL → INERTIAL → NOMINAL
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=9 (INERTIAL)
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=4 (NOMINAL)
+  expected:
+  - en: '`aocs.mode` = 9 (≤ 30 s), then 4 ≤ 30 s'
+    fr: '`aocs.mode` = 9 (≤ 30 s), puis 4 ≤ 30 s'
+- n: '5'
+  title:
+    en: Enter COARSE_SUN; wait for the automatic return
+    fr: Entrer en COARSE_SUN ; attendre le retour automatique
+  who: aocs
+  caution:
+  - en: Verify the promoted mode, not the hold.
+    fr: Vérifier le mode promu, pas le maintien.
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=3 (COARSE_SUN)
+  expected:
+  - en: '`aocs.mode` = 3; `aocs.mode_demoted` = 1 (≤ 30 s)'
+    fr: '`aocs.mode` = 3 ; `aocs.mode_demoted` = 1 (≤ 30 s)'
+  - en: '`aocs.mode` = 4 (≤ 60 min) (automatic); demoted flag 0'
+    fr: '`aocs.mode` = 4 (≤ 60 min) (automatique) ; indicateur à 0'
+- n: '6'
+  title:
+    en: Eclipse handover (from the archive)
+    fr: Passage en éclipse (depuis l'archive)
+  who: aocs
+  expected:
+  - en: '`aocs.mode` 4 ↔ 8 at the terminator; `aocs.commanded_mode` = 4 throughout'
+    fr: '`aocs.mode` 4 ↔ 8 au terminateur ; `aocs.commanded_mode` = 4 en permanence'
+- n: '7'
+  title:
+    en: Desaturation with automatic exit
+    fr: Désaturation à sortie automatique
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_DESATURATE
+  expected:
+  - en: '`aocs.mode` = 7 (≤ 30 s), then 4 ≤ 900 s by itself'
+    fr: '`aocs.mode` = 7 (≤ 30 s), puis 4 ≤ 900 s de lui-même'
+- n: '8'
+  title:
+    en: Complete the transition matrix
+    fr: Compléter la matrice des transitions
+  who: aocs
+  action:
+  - en: Commanded rows with TC and check; automatic rows with trigger and time.
+    fr: Lignes commandées avec TC et contrôle ; lignes automatiques avec déclencheur et heure.
+  expected: []
+  go:
+    en: AOCS mode management commissioned
+    fr: Gestion des modes AOCS mise en service
+end_state:
+- en: NOMINAL (8 in eclipse); `aocs.commanded_mode` = 4; `aocs.mode_demoted` = 0
+  fr: NOMINAL (8 en éclipse) ; `aocs.commanded_mode` = 4 ; `aocs.mode_demoted` = 0
+- en: Momentum unloaded; tracker aiding; nothing else changed
+  fr: Moment déchargé ; viseur actif ; rien d'autre modifié
+next_card:
+  id: COM-006
+  title:
+    en: TTC Link Verification
+    fr: Vérification de la liaison TTC
+  note: null
+signoff:
+  lead: aocs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: Every commanded transition demonstrated with its gate behaviour / Every automatic transition
+    OBSERVED with trigger and timing recorded / Transition matrix archived in the Mode Transition Report / AOCS
+    left in commanded NOMINAL, momentum unloaded
+  fr: null
+- en: >-
+    C1 cut, background: The rule throughout, from the transitions table: **command what is commanded, wait-and-verify
+    what is automatic, and never verify the mode you just left.** Canonical mode codes: 0 OFF, 1 SAFE_BOOT, 2 DETUMBLE,
+    3 COARSE_SUN, 4 NOMINAL, 5 FINE_POINT, 6 SLEW, 7 DESAT, 8 ECLIPSE, 9 INERTIAL. `aocs.commanded_mode` latches
+    ground INTENT (set only when 4, 5, 9 or OFF is commanded); `aocs.mode_demoted` = 1 whenever the flying mode
+    differs from the commanded one.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `AOCS_SET_MODE(mode=5)` refused with 0x0A22: read the mask in the TM[1,8] reply and
+    fix the named leg (tracker, wheels, convergence, rates, momentum, eclipse, slew-idle). Momentum ≥ 70% (bit4)
+    is what Step 7 exists for — desaturate and retry.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If DESAT ends with `aocs.desat_ineffective` = 1 / event AOCS_DESAT_INEFFECTIVE: the magnetorquer
+    authority could not unload in time. Check MTQ enable/health and orbit position (equatorial arcs unload slowly);
+    re-run over a polar arc.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If body rates diverge in any mode: emergency detumble is AUTOMATIC above the emergency
+    rate threshold — do not race it. If it fires, re-enter this card at Step 1 after recovery.
+  fr: null
+position_roles:
+  flight_director: Authorize mode changes
+  aocs: Execute mode transitions, verify stability
+source:
+  en: sim/configs/eosat1/procedures/commissioning/aocs_mode_transitions.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/aocs_mode_transitions.md
+  baseline: 4a59821
+  index_name: AOCS Mode Transitions
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (8 steps, 8 TCs, 343 words on the do side)
+  stats:
+    steps: 8
+    tc: 8
+    branches: 0
+    tlm_rows: 5
+    do_words: 343
+    brief_words: 322
+  flags:
+  - 'quote-to-notes: Step 2 --- COMMANDED: NOMINAL -> FINE_PO'
+  - 'hex-left: 0x0A22'
+  - 'table-in-step: Step 8 --- Document the Transition Matrix'
+  - 'tlm-derived: 5 of 5 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 1

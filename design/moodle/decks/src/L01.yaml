@@ -1,13 +1,16 @@
 slot: {en: "Week 1 · Day 1 · Morning", fr: "Semaine 1 · Jour 1 · matin"}
+slot_term: {en: "Week 1 · Lecture and seminar", fr: "Semaine 1 · cours et séminaire"}
 title: {en: "Canada in space, and how this course works", fr: "Le Canada dans l'espace, et le fonctionnement du cours"}
-subtitle: {en: "Past, present and emerging Canadian space activity; teams, roles and tools for the next three weeks", fr: "Activités spatiales canadiennes d'hier, d'aujourd'hui et de demain ; équipes, rôles et outils pour les trois semaines à venir"}
+subtitle:
+  term: {en: "Past, present and emerging Canadian space activity; teams, roles and tools for the term", fr: "Activités spatiales canadiennes d'hier, d'aujourd'hui et de demain ; équipes, rôles et outils pour la session"}
+  intensive: {en: "Past, present and emerging Canadian space activity; teams, roles and tools for the next three weeks", fr: "Activités spatiales canadiennes d'hier, d'aujourd'hui et de demain ; équipes, rôles et outils pour les trois semaines à venir"}
 slides:
 - kind: objectives
   k: {en: "By the end of this session", fr: "À la fin de cette séance"}
   h: {en: "You will be able to", fr: "Vous saurez"}
   items:
   - {en: "Name the Canadian missions and companies that shaped the sector, and say what each is known for", fr: "Nommer les missions et entreprises canadiennes qui ont façonné le secteur, et dire ce qui fait la réputation de chacune"}
-  - {en: "Describe the three-week arc of ORBIT NORTH: concept, preliminary design, operations", fr: "Décrire l'arc des trois semaines d'ORBIT NORTH : concept, conception préliminaire, exploitation"}
+  - {en: "Describe the arc of ORBIT NORTH: concept, preliminary design, operations", fr: "Décrire l'arc d'ORBIT NORTH : concept, conception préliminaire, exploitation"}
   - {en: "Explain your team, your discipline role and the tools you will use", fr: "Expliquer votre équipe, votre rôle disciplinaire et les outils que vous utiliserez"}
   - {en: "Choose a mission area with your team", fr: "Choisir un domaine de mission avec votre équipe"}
 - kind: statement
@@ -41,6 +44,17 @@ slides:
   - {en: "Small, focused science and surveillance missions in the NEOSSat class", fr: "Petites missions ciblées de science et de surveillance de la classe NEOSSat"}
   - {en: "Commercial Earth observation and communications built on government seed funding", fr: "Observation de la Terre et télécommunications commerciales bâties sur un financement public d'amorçage"}
 - kind: table
+  layout: term
+  k: {en: "The course", fr: "Le cours"}
+  h: {en: "Twelve weeks, one mission arc", fr: "Douze semaines, un seul arc de mission"}
+  header: [{en: "Weeks", fr: "Semaines"}, {en: "Focus", fr: "Thème"}, {en: "You finish with", fr: "Vous terminez avec"}]
+  rows:
+  - [{en: "1–2 · Introduction", fr: "1 et 2 · Introduction"}, {en: "Canadian context, concurrent design, from need to concept", fr: "Contexte canadien, conception concourante, du besoin au concept"}, {en: "Concept v0, ConOps v0, informal Mission Concept Review (week 2)", fr: "Concept v0, ConOps v0, revue de concept de mission informelle (semaine 2)"}]
+  - [{en: "3–7 · Concurrent design", fr: "3 à 7 · Conception concourante"}, {en: "Regulation, then one CDF week per design stage", fr: "Réglementation, puis une semaine de CDF par étape de conception"}, {en: "Preliminary design and a PDR-style review (week 7)", fr: "Conception préliminaire et revue de type PDR (semaine 7)"}]
+  - [{en: "8–11 · Operations", fr: "8 à 11 · Exploitation"}, {en: "Two training weeks, then two simulation weeks", fr: "Deux semaines de formation, puis deux semaines de simulation"}, {en: "Two simulated shifts flying EOSAT-1", fr: "Deux quarts simulés aux commandes d'EOSAT-1"}]
+  - [{en: "12 · Review", fr: "12 · Revue"}, {en: "The whole mission, from the need to the last pass", fr: "Toute la mission, du besoin au dernier passage"}, {en: "Debrief and final mission review", fr: "Débriefing et revue de mission finale"}]
+- kind: table
+  layout: intensive
   k: {en: "The course", fr: "Le cours"}
   h: {en: "Three weeks, one mission arc", fr: "Trois semaines, un seul arc de mission"}
   header: [{en: "Week", fr: "Semaine"}, {en: "Focus", fr: "Thème"}, {en: "You finish with", fr: "Vous terminez avec"}]
@@ -52,29 +66,36 @@ slides:
   k: {en: "Your team", fr: "Votre équipe"}
   h: {en: "Each of you owns a domain", fr: "Chacun de vous est responsable d'un domaine"}
   left:
-    t: {en: "Weeks 1–2: design positions", fr: "Semaines 1 et 2 : postes de conception"}
+    t:
+      term: {en: "Weeks 2–7: design positions", fr: "Semaines 2 à 7 : postes de conception"}
+      intensive: {en: "Weeks 1–2: design positions", fr: "Semaines 1 et 2 : postes de conception"}
     items:
     - {en: "Systems engineer, mission analyst, payload lead", fr: "Ingénieur système, analyste de mission, responsable charge utile"}
     - {en: "Power, AOCS, thermal, comms, propulsion, structures", fr: "Énergie, SCAO, thermique, télécoms, propulsion, structures"}
     - {en: "Cost, compliance, operations, ground segment", fr: "Coûts, conformité, exploitation, segment sol"}
     - {en: "Each position owns parameters; conflicts surface at interfaces", fr: "Chaque poste possède des paramètres ; les conflits apparaissent aux interfaces"}
   right:
-    t: {en: "Week 3: control-room positions", fr: "Semaine 3 : postes de la salle de contrôle"}
+    t:
+      term: {en: "Weeks 8–11: control-room positions", fr: "Semaines 8 à 11 : postes de la salle de contrôle"}
+      intensive: {en: "Week 3: control-room positions", fr: "Semaine 3 : postes de la salle de contrôle"}
     items:
     - {en: "Flight Director, SPACON (FDIR and systems)", fr: "Directeur de vol, SPACON (FDIR et systèmes)"}
     - {en: "AOCS, EPS, thermal, TT&C, payload", fr: "SCAO, EPS, thermique, TT&C, charge utile"}
-    - {en: "Flight dynamics, ground segment, mission manager", fr: "Dynamique du vol, segment sol, gestionnaire de mission"}
+    - {en: "Flight dynamics, ground segment, mission manager", fr: "Dynamique du vol, segment sol, responsable de mission"}
     - {en: "Teams alternate operator and observer roles", fr: "Les équipes alternent les rôles d'opérateur et d'observateur"}
 - kind: cards
   k: {en: "Tools", fr: "Outils"}
   h: {en: "What you will use", fr: "Ce que vous utiliserez"}
   cards:
   - {t: "SpaceCDF", d: {en: "Concurrent design platform: shared parameters, budgets, trade studies, requirements and document export", fr: "Plateforme de conception concurrente : paramètres partagés, bilans, études de compromis, exigences et export de documents"}}
-  - {t: {en: "EOSAT-1 simulator and MCS", fr: "Simulateur EOSAT-1 et MCS"}, d: {en: "A 6U Earth-observation CubeSat you will operate in Week 3 from a mission control system", fr: "Un CubeSat 6U d'observation de la Terre que vous exploiterez en semaine 3 depuis un système de contrôle de mission"}}
+  - {t: {en: "EOSAT-1 simulator and MCS", fr: "Simulateur EOSAT-1 et MCS"}, d: {en: "A 6U Earth-observation CubeSat you will operate in the operations weeks from a mission control system", fr: "Un CubeSat 6U d'observation de la Terre que vous exploiterez pendant les semaines d'exploitation depuis un système de contrôle de mission"}}
   - {t: {en: "This Moodle course", fr: "Ce cours Moodle"}, d: {en: "Videos with questions, lecture slides, handouts and your team workspace; nothing here is graded", fr: "Vidéos avec questions, diapositives, documents et espace d'équipe ; rien ici n'est noté"}}
 - kind: close
-  h: {en: "This afternoon and tomorrow", fr: "Cet après-midi et demain"}
+  h:
+    term: {en: "This week and next", fr: "Cette semaine et la suivante"}
+    intensive: {en: "This afternoon and tomorrow", fr: "Cet après-midi et demain"}
   items:
   - {en: "Form your team, take your role and choose a mission area", fr: "Formez votre équipe, prenez votre rôle et choisissez un domaine de mission"}
   - {en: "Watch: The Canadian space landscape; The systems engineering process", fr: "À regarder : Le paysage spatial canadien ; Le processus d’ingénierie système"}
-  - {en: "This afternoon: regulatory teaser, then open your mission file", fr: "Cet après-midi : survol réglementaire, puis ouverture de votre dossier de mission"}
+  - term: {en: "Studio: regulatory teaser, then open your mission file", fr: "Atelier : survol réglementaire, puis ouverture de votre dossier de mission"}
+    intensive: {en: "This afternoon: regulatory teaser, then open your mission file", fr: "Cet après-midi : survol réglementaire, puis ouverture de votre dossier de mission"}

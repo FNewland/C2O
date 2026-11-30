@@ -715,15 +715,15 @@ class MCSServer:
         # ── FDIR window state (defect #76) ──────────────────────────
         # The observed FDIR model. Seeded with the ground reference database
         # (monitor/rule names, event names, S8 function names, parameter
-        # names — none of which are downlinked), then driven by TM(12,13),
-        # TM(19,128), TM(12,9)/(12,10) and S5 events.
+        # names — none of which are downlinked), then driven by TM(12,9),
+        # TM(19,11), TM(12,12) and S5 events.
         self._fdir_model = FDIRDisplayModel()
         #: event_id -> {name, severity, subsystem, description} from the event
         #: catalogue; filled by _load_fdir_reference().
         self._event_meta: dict[int, dict] = {}
         self._load_fdir_reference()
 
-        # Latest on-board schedule as reported by TM(11,18) (defect #77).
+        # Latest on-board schedule as reported by TM(11,10) (defect #77).
         self._schedule_report: dict = {}
         # Latest S6 memory dump / check results (defect #78), newest first.
         self._memory_dumps: deque[dict] = deque(maxlen=20)
@@ -832,7 +832,7 @@ class MCSServer:
     def _load_fdir_reference(self) -> None:
         """Seed the FDIR model with names the spacecraft does not downlink.
 
-        TM(12,13) carries mon_id / param_id / limits and TM(19,128) carries
+        TM(12,9) carries mon_id / param_id / limits and TM(19,11) carries
         ea_id / trigger / func — no names. Those live in the mission database
         on the ground, exactly as they would on a real programme, so the MCS
         reads them from the same YAML the spacecraft was built from and uses
@@ -856,7 +856,7 @@ class MCSServer:
                 raw = _yaml.safe_load(f) or {}
             # mon_id defaults to the loader's base + file index; mirror
             # smo_simulator.monitoring_loader.S12_CONFIG_MON_ID_BASE so the
-            # ids line up with the ones the spacecraft reports in TM(12,13).
+            # ids line up with the ones the spacecraft reports in TM(12,9).
             base = 0x8000
             for idx, rule in enumerate(raw.get("s12_definitions", []) or []):
                 mon_id = _as_int(rule.get("mon_id"), base + idx)
@@ -1942,7 +1942,7 @@ class MCSServer:
         A report whose record count outgrows a 256-octet packet is segmented by
         the spacecraft using the CCSDS grouping flags in the primary header
         (01 first, 00 continuation, 10 last, 11 standalone). Without this, each
-        segment simply REPLACED the ground's table, so the 41-monitor TM(12,13)
+        segment simply REPLACED the ground's table, so the 41-monitor TM(12,9)
         would have left the console showing only the final nine monitors — and
         looking perfectly healthy while doing it. (Raised 2026-08-21.)
         """
@@ -2036,7 +2036,7 @@ class MCSServer:
         # x60 made nothing ever stale.
         now = self.sim_now_ts()
         # First real-time packet after a silence (a new pass / AOS): any
-        # TM(12,10) generated during LOS went into the on-board store, and
+        # TM(12,12) generated during LOS went into the on-board store, and
         # stored TM never clears a live alarm, so reconcile S12 alarms
         # against the fresh values instead.
         prev_rx = self._last_rt_rx_ts
@@ -2238,25 +2238,27 @@ class MCSServer:
         # memory reports, so no display could ever show them.
         svc, sub = pkt.secondary.service, pkt.secondary.subtype
 
-        # S12.9 / S12.10 — check transition reports (now the full 18-byte form)
-        if svc == 12 and sub in (9, 10):
+        # S12.12 — check transition reports (19-byte form; the direction is
+        # the `entered` octet — it was the subtype, 9/10, before the 2026-11
+        # PUS-C renumbering)
+        if svc == 12 and sub == 12:
             mon = pus_reports.parse_s12_transition(pkt.data_field, sub)
             if mon:
                 info["monitoring"] = mon
                 journal_entry = self._fdir_model.ingest_s12_transition(mon, ts=now)
                 info["fdir_journal"] = journal_entry
-                if sub == 10:
-                    # TM(12,10) back to limits: the S12 alarm's condition
+                if not mon.get("entered", True):
+                    # TM(12,12) back to limits: the S12 alarm's condition
                     # is gone. It used to stay in the drawer for ever.
                     await self._rtn_alarms(
                         lambda a: self._s12_alarm_matches(a, mon),
-                        reason="S12 back to limits (TM 12,10)",
+                        reason="S12 back to limits (TM 12,12)",
                         value=mon.get("value"))
                 self._sync_legacy_fdir_panel()
 
-        # S12.13 — full on-board monitoring definition table
-        elif svc == 12 and sub == 13:
-            defs = self._reassemble_report(pkt, 12, 13,
+        # S12.9 — full on-board monitoring definition table
+        elif svc == 12 and sub == 9:
+            defs = self._reassemble_report(pkt, 12, 9,
                                            pus_reports.parse_s12_definitions)
             if defs is not None:
                 self._fdir_model.ingest_s12_definitions(defs, ts=now)
@@ -2264,17 +2266,17 @@ class MCSServer:
                 self._sync_legacy_fdir_panel()
                 info["monitor_defs"] = {"count": len(defs)}
 
-        # S19.128 — full event-action rule table
-        elif svc == 19 and sub == 128:
-            rules = self._reassemble_report(pkt, 19, 128,
+        # S19.11 — full event-action rule table
+        elif svc == 19 and sub == 11:
+            rules = self._reassemble_report(pkt, 19, 11,
                                             pus_reports.parse_s19_definitions)
             if rules is not None:
                 self._fdir_model.ingest_s19_definitions(rules, ts=now)
                 self._sync_legacy_fdir_panel()
                 info["ea_defs"] = {"count": len(rules)}
 
-        # S11.18 — detailed on-board schedule report
-        elif svc == 11 and sub == 18:
+        # S11.10 — detailed on-board schedule report
+        elif svc == 11 and sub == 10:
             report = pus_reports.parse_s11_schedule(pkt.data_field)
             if report is not None:
                 self._annotate_schedule(report)
@@ -2322,7 +2324,7 @@ class MCSServer:
                 pass
 
             # 0x9xxx / 0xAxxx are the S5 mirrors of an S12 transition. The
-            # TM(12,9) beside each one already raises (and TM(12,10) clears)
+            # TM(12,12) beside each one already raises (and TM(12,12) clears)
             # the alarm for that monitor; raising the mirror as well filed a
             # second, point-event alarm for the same condition that no
             # back-to-limits report could ever clear.
@@ -2339,20 +2341,21 @@ class MCSServer:
                     "source": "S5",
                 })
 
-        if pkt.secondary.service == 12 and pkt.secondary.subtype == 9:
+        if pkt.secondary.service == 12 and pkt.secondary.subtype == 12 \
+                and (info.get("monitoring") or {}).get("entered", False):
             mon = info.get("monitoring")
             if mon:
                 # Trace back to the on-board monitor that fired, so an
-                # operator can disable the right one (S12.2 / S12.6 by mon_id).
+                # operator can disable the right one (S12.16 / S12.5 by mon_id).
                 mon_id = mon.get("mon_id")
                 ref = (getattr(self, "_s12_ref", {}) or {}).get(mon_id, {}) \
                     if mon_id is not None else {}
-                # A repeat TM(12,9) for the same monitor (e.g. after a sim
+                # A repeat TM(12,12) for the same monitor (e.g. after a sim
                 # reset re-arms the on-board check) replaces the old alarm
                 # rather than stacking a second one for the same condition.
                 await self._rtn_alarms(
                     lambda a: self._s12_alarm_matches(a, mon),
-                    reason="superseded by a new TM(12,9)",
+                    reason="superseded by a new TM(12,12)",
                     value=mon.get("value"))
                 lim = "OOL"
                 lo, hi = mon.get("low_limit", ref.get("low_limit")), \
@@ -2428,11 +2431,11 @@ class MCSServer:
         if fresh_params:
             await self._reconcile_alarms_with_values(fresh_params, now)
 
-        # Parse S15.14 storage status reports and update cached store counts.
+        # Parse S15.13 storage status reports and update cached store counts.
         # The record is VARIABLE length (12 + name_len); the previous
         # divide-the-payload stride guess only worked while every store's name
         # happened to be the same length (defect #73).
-        if pkt.secondary.service == 15 and pkt.secondary.subtype == 14:
+        if pkt.secondary.service == 15 and pkt.secondary.subtype == 13:
             try:
                 stores = pus_reports.parse_s15_store_status(pkt.data_field)
                 if stores:
@@ -2440,7 +2443,7 @@ class MCSServer:
                     async with self._param_cache_lock:
                         self._storage_status = stores
             except Exception as e:
-                logger.debug("S15.14 parse failed: %s", e)
+                logger.debug("S15.13 parse failed: %s", e)
 
         # Broadcast to WebSocket clients
         msg = json.dumps({"type": "tm", "packet": info})
@@ -2668,7 +2671,7 @@ class MCSServer:
         self._memory_dumps.clear()
         self._memory_checks.clear()
         # A reset / scenario restart / breakpoint load also resets the
-        # on-board monitors without any TM(12,10): reconcile S12 alarms
+        # on-board monitors without any TM(12,12): reconcile S12 alarms
         # against the next real-time values (alarm_state docstring).
         self._arm_alarm_reconcile("sim clock discontinuity")
         # Re-propagate immediately at the new epoch rather than waiting for the
@@ -3081,7 +3084,7 @@ class MCSServer:
                         "last_delta_s": round(self._last_jump_delta_s, 2),
                     }
                 # Latest on-board schedule, so the S11 display survives a tab
-                # switch without re-issuing TC(11,17).
+                # switch without re-issuing TC(11,16).
                 if self._schedule_report:
                     data["schedule"] = self._schedule_report
 
@@ -3176,7 +3179,7 @@ class MCSServer:
         else:
             link = "stale"
 
-        # On-board store fill: prefer the S15.14 store report (authoritative,
+        # On-board store fill: prefer the S15.13 store report (authoritative,
         # per store); fall back to the OBDH buffer-fill parameters.
         stores = list(self._storage_status or [])
         fill_pct = None
@@ -3184,7 +3187,7 @@ class MCSServer:
         if stores:
             fill_pct = max((float(s.get("fill_pct", 0.0)) for s in stores),
                            default=None)
-            fill_source = "S15.14"
+            fill_source = "S15.13"
         else:
             buf = [obdh.get(k) for k in
                    ("hktm_buf_fill", "event_buf_fill", "alarm_buf_fill")]
@@ -3825,10 +3828,10 @@ class MCSServer:
 
         Each entry includes: id, name, subsystem, units, description, plus
         ``in_hk`` (bool — appears in at least one HK structure) and
-        ``on_demand`` (bool — explicitly tagged for S20.3 one-shot fetch).
+        ``on_demand`` (bool — explicitly tagged for S20.1 one-shot fetch).
         Used by the MCS ON-DEMAND TM tab to let operators pick diagnostic
         parameters that are not part of any periodic HK packet and request
-        a live value via PUS Service 20 subtype 3.
+        a live value via PUS Service 20 subtype 1.
         """
         try:
             import yaml  # local import; config layer already uses yaml
@@ -3865,7 +3868,7 @@ class MCSServer:
                 # ...EXCEPT the station receiver's own readings (M1), which a
                 # real control centre does receive — from the station, not the
                 # spacecraft. They are listed with `origin: "station"` so no
-                # console offers a TC(20,3) fetch or HK cadence for them.
+                # console offers a TC(20,1) fetch or HK cadence for them.
                 from smo_mcs.station_link import STATION_PARAMS
                 if vis == "ground_derived" and pid in STATION_PARAMS:
                     out.append({
@@ -3900,7 +3903,7 @@ class MCSServer:
                     # The cadence join: which HK structures carry this
                     # parameter and how often the fastest of them is sent.
                     # `None` means aperiodic — no structure carries it, so its
-                    # only source is an on-demand TC(20,3) fetch and it must
+                    # only source is an on-demand TC(20,1) fetch and it must
                     # not be judged against any HK interval.
                     "hk_sids": list(cad["sids"]) if cad else [],
                     "hk_interval_s": cad["interval_s"] if cad else None,
@@ -5164,7 +5167,7 @@ class MCSServer:
         return f"S{service}.{subtype}"
 
     def _annotate_schedule(self, report: dict) -> None:
-        """Add ground-side resolution to a parsed TM(11,18) report.
+        """Add ground-side resolution to a parsed TM(11,10) report.
 
         The spacecraft reports ids and bytes. The operator needs a mnemonic
         and a wall-clock time — both are ground knowledge (tc_catalog.yaml and
@@ -5256,7 +5259,7 @@ class MCSServer:
         return web.json_response(data)
 
     async def _handle_schedule_report(self, request):
-        """GET /api/schedule — the last TM(11,18) on-board schedule report."""
+        """GET /api/schedule — the last TM(11,10) on-board schedule report."""
         if not self._schedule_report:
             return web.json_response({
                 "count": 0, "entries": [], "enabled": None, "next_id": None,
@@ -5421,8 +5424,8 @@ class MCSServer:
             return False
 
     async def _rtn_s12_alarms_for_definitions(self, defs: list[dict]) -> None:
-        """TM(12,13): an S12 alarm whose monitor is now disabled or deleted
-        can never receive its TM(12,10), so its condition is over."""
+        """TM(12,9): an S12 alarm whose monitor is now disabled or deleted
+        can never receive its TM(12,12), so its condition is over."""
         enabled = {int(d["mon_id"]) for d in defs
                    if d.get("mon_id") is not None and d.get("enabled", True)}
         known = {int(d["mon_id"]) for d in defs if d.get("mon_id") is not None}
@@ -5434,9 +5437,9 @@ class MCSServer:
 
         for a in list(self._alarm_journal):
             if gone(a) and alarm_state.is_active(a):
-                why = ("monitor disabled (TM 12,13)"
+                why = ("monitor disabled (TM 12,9)"
                        if int(a["mon_id"]) in known
-                       else "monitor deleted (TM 12,13)")
+                       else "monitor deleted (TM 12,9)")
                 await self._rtn_alarms(
                     lambda x, _id=a["id"]: x.get("id") == _id, reason=why)
 
@@ -5448,7 +5451,7 @@ class MCSServer:
         """Open a reconcile window (TM reconnect, sim reset/scenario restart,
         breakpoint load, time jump): until it closes, fresh real-time
         telemetry may return S12 alarms to normal on value, because the
-        TM(12,10) that should have done it may never come."""
+        TM(12,12) that should have done it may never come."""
         now = self.sim_now_ts()
         self._alarm_reconcile = {"reason": reason, "armed_ts": now,
                                  "until_ts": now + float(window_s)}
@@ -6079,7 +6082,7 @@ class MCSServer:
     # ── Stored TM dump (Feature 3) ────────────────────────────────────
 
     async def _handle_tm_dump(self, request):
-        """Send S15.9 dump command and return acknowledgment."""
+        """Send S15.128 dump command and return acknowledgment."""
         store_id, subsystem, seq = 1, "unknown", None
         try:
             body = await request.json()
@@ -6090,20 +6093,20 @@ class MCSServer:
                 actor = await self._actor(request, body.get("position"))
             except SeatHttpError as e:
                 return e.response()
-            ok_dump, why = self._check_position_access(actor.position, 15, 9, "")
+            ok_dump, why = self._check_position_access(actor.position, 15, 128, "")
             if not ok_dump:
                 return web.json_response({"status": "denied", "message": why}, status=403)
 
-            # Send S15.9 (start dump) command
+            # Send S15.128 (start dump) command
             data = bytes([store_id])
-            pkt = self._tc_manager.build_command(15, 9, data)
+            pkt = self._tc_manager.build_command(15, 128, data)
             seq = self._tc_manager._seq_count
 
             entry = {
                 "seq": seq,
-                "name": f"TM_DUMP_S15.9_store{store_id}",
+                "name": f"TM_DUMP_S15.128_store{store_id}",
                 "service": 15,
-                "subtype": 9,
+                "subtype": 128,
                 "state": "SENT",
                 "timestamp": self.sim_now_ts(),
                 "error_code": 0,

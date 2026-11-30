@@ -205,7 +205,7 @@ class PassAnalysis:
                 "cuc": cuc, "subtype": sub, "event_id": event_id,
                 "severity": sub, "description": desc,
             })
-        elif svc == 12 and sub in (9, 10):
+        elif svc == 12 and sub == 12:
             tr = decode_s12_transition(pkt.data_field, sub)
             if tr:
                 meta = params_by_id.get(tr["param_id"], {})
@@ -219,7 +219,7 @@ class PassAnalysis:
                     "band": s12_limit_band(tr),
                 })
                 self.s12_transitions.append(tr)
-        elif svc == 12 and sub == 13:
+        elif svc == 12 and sub == 9:
             for d in decode_s12_definitions(pkt.data_field):
                 meta = params_by_id.get(d["param_id"], {})
                 d.update({
@@ -319,7 +319,7 @@ def _render_s12(an: "PassAnalysis") -> str:
             f"<td style='text-align:right;'>{d['low_limit']:.3f}</td>"
             f"<td style='text-align:right;'>{d['high_limit']:.3f}</td></tr>"
             for d in an.s12_definitions)
-        out.append("<h3>Monitoring definitions (TM 12,13)</h3>"
+        out.append("<h3>Monitoring definitions (TM 12,9)</h3>"
                    "<table><thead><tr><th>Mon</th><th>Parameter</th><th>Check</th>"
                    "<th>State</th><th>Low</th><th>High</th></tr></thead><tbody>"
                    + rows + "</tbody></table>")

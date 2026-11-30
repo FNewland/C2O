@@ -1,0 +1,248 @@
+% Appendix A: Notation (writer W4)
+% Built from book/notation.tex and the symbols used in chapters 00-17 as drafted on 13 Nov 2026 (chapter numbers below include the separation chapter added on 15 Nov).
+\sloppy
+\chapter{Notation}\label{ch:A}
+
+This appendix lists the notation used in the book: first the conventions, then every shared macro
+defined in \texttt{notation.tex}, then the macros that individual chapters define locally (candidates
+for the shared file), and finally the symbols of each topic with their units and the chapter where
+they are introduced. Where a letter is reused with different meanings in different chapters (the
+alphabet is short and the literature's conventions differ), the table gives each meaning with its
+chapter; the local meaning is always defined on first use.
+
+\section{Conventions}\label{sec:A-conventions}
+
+\begin{itemize}
+  \item Scalars are italic ($a$, $e$, $i$); vectors are bold italic ($\vect{r}$, $\vect{v}$);
+        matrices are upright bold ($\mat{C}$, $\mat{P}$). A hat marks an estimate ($\hat\lambda$),
+        a bar a mean ($\bar n$) and angle brackets an average over a distribution
+        ($\mean{\vrel}$).
+  \item Units follow SI with the exceptions that are standard in the field: kilometres for
+        orbital distances, days and years for times longer than an hour, solar flux units
+        ($1\,\mathrm{sfu}=10^{-22}\,\si{\watt\per\metre\squared\per\hertz}$) for $\Ften$,
+        tonnes for masses of the population. ``Per year'' always means per Julian year of
+        365.25 days.
+  \item Times are UTC unless a time system is named (\cref{ch:02}). Dates are written day, month,
+        year.
+  \item Probabilities are numbers between 0 and 1; percentages are used only in prose.
+        Intervals are 90\,\% (5th to 95th percentile) unless stated.
+  \item Scores are on Orrery's 0--10 scale where higher is worse; bands are 1 Healthy
+        ($<2$), 2 Watch, 3 Strained, 4 Severe, 5 Critical ($\ge8$) (\cref{ch:13}).
+  \item Logarithms: $\ln$ is natural, $\log_{10}$ decimal; $\log$ without a base appears only
+        where the base cancels.
+\end{itemize}
+
+\section{Shared macros}\label{sec:A-shared}
+
+\Cref{tab:A-shared} lists every macro defined in \texttt{book/notation.tex}.
+
+\begin{longtable}{@{}>{\ttfamily}l l >{\raggedright\arraybackslash}p{0.42\textwidth} l@{}}
+\caption{Macros of \texttt{notation.tex}.}\label{tab:A-shared}\\
+\toprule
+\normalfont Macro & Renders & Meaning & Unit \\
+\midrule
+\endfirsthead
+\toprule
+\normalfont Macro & Renders & Meaning & Unit \\
+\midrule
+\endhead
+\string\vect\{r\} & $\vect{r}$ & vector (bold italic) & -- \\
+\string\mat\{C\} & $\mat{C}$ & matrix (upright bold) & -- \\
+\string\E & $\E$ & expectation & -- \\
+\string\Var & $\Var$ & variance & -- \\
+\string\Prob & $\Prob$ & probability & -- \\
+\string\dd & $\dd x$ & differential (upright d) & -- \\
+\string\mean\{x\} & $\mean{x}$ & average of $x$ over a distribution & as $x$ \\
+\string\Rearth & $\Rearth$ & Earth equatorial radius, 6378.137 km & km \\
+\string\GM & $\GM$ & Earth gravitational parameter, $398\,600.4418$ & \si{\kilo\metre\cubed\per\second\squared} \\
+\string\Ften & $\Ften$ & solar radio flux at 10.7 cm & sfu \\
+\string\Ap & $\Ap$ & daily planetary geomagnetic amplitude index & 2 nT units \\
+\string\Kp & $\Kp$ & three-hourly planetary geomagnetic index (0--9) & -- \\
+\string\Bstar & $\Bstar$ & SGP4 drag term of a general-perturbations element set & $\Rearth^{-1}$ \\
+\string\BC & $\BC$ & ballistic coefficient $m/(C_DA)$ & \si{\kilo\gram\per\metre\squared} \\
+\string\Pc & $\Pc$ & probability of collision of one conjunction & -- \\
+\string\HBR & $\HBR$ & hard-body radius of a conjunction & m \\
+\string\vrel & $\vrel$ & relative speed of two objects & \si{\kilo\metre\per\second} \\
+\string\Ec & $\Ec$ & casualty expectation of a re-entry & casualties \\
+\string\Ac & $\Ac$ & casualty area of a re-entering object & \si{\metre\squared} \\
+\string\Tcrash & $\Tcrash$ & CRASH clock: expected time to a collision involving a manoeuvrable satellite if manoeuvres stopped & days \\
+\string\orrery\{x\} & \orrery{x} & Orrery module, function or command name & -- \\
+\string\unitarg\{x\} & $\unitarg{x}$ & upright unit in maths & -- \\
+\bottomrule
+\end{longtable}
+
+\section{Chapter-local macros}\label{sec:A-local}
+
+The following macros are defined with \texttt{\textbackslash providecommand} at the top of the
+chapters that use them. They are listed here so that they can be moved to \texttt{notation.tex}; where
+two chapters define the same name they agree.
+
+\begin{longtable}{@{}>{\ttfamily}l l >{\raggedright\arraybackslash}p{0.48\textwidth} l@{}}
+\caption{Chapter-local macros.}\label{tab:A-local}\\
+\toprule
+\normalfont Macro & Renders & Meaning & Ch. \\
+\midrule
+\endfirsthead
+\toprule
+\normalfont Macro & Renders & Meaning & Ch. \\
+\midrule
+\endhead
+\string\Feff & $F_{\mathrm{eff}}$ & effective solar flux for density, $\bar F_{81}+0.4(F-\bar F_{81})$ (sfu) & 10, 11 \\
+\string\Fbar & $\bar F_{81}$ & 81-day centred mean of $\Ften$ (sfu) & 10 \\
+\string\DSI & $\mathrm{DSI}$ & Drag Stress Index (ratio of densities) & 10 \\
+\string\rhoSGP & $\rho_{\mathrm{SGP4}}$ & SGP4 reference atmospheric density & 10 \\
+\string\hp & $h_p$ & perigee altitude (km) & 10 \\
+\string\PI & $P_I$ & impact-latitude-weighted population density (people per \si{\metre\squared}) & 11 \\
+\string\HHI & $\mathrm{HHI}$ & Herfindahl--Hirschman index (0--10,000) & 12, 13 \\
+\string\Nreq & $N_{\mathrm{req}}$ & required number of satellites of a system & 12 \\
+\string\Nh & $N_{\mathrm{h}}$ & healthy members of a system & 12 \\
+\string\Ploss & $P_{\mathrm{loss}}$ & probability of mission loss in a year & 13 \\
+\string\Fsmall & $F_{\mathrm{s}}$ & flux of 1--10 cm debris (m$^{-2}$\,yr$^{-1}$) & 13 \\
+\string\score & $s$ & score of one indicator (0--10) & 14 \\
+\string\good, \string\bad & $g$, $b$ & good and bad goalposts of an indicator & 14 \\
+\string\dimscore & $D$ & score of a dimension (0--10) & 14 \\
+\string\composite & $S$ & composite status score (0--10) & 14 \\
+\string\clip & $\operatorname{clip}$ & clipping to an interval & 14 \\
+\string\Sk & $S_{\mathrm{MK}}$ & Mann--Kendall statistic & 15 \\
+\string\sgn & $\operatorname{sgn}$ & sign function & 15 \\
+\string\OSI & $\mathrm{OSI}$ & Orrery Severity Index (0--5) & 15 \\
+\string\Tcross & $T_{\times}$ & first year a forecast member crosses a boundary & 16 \\
+\bottomrule
+\end{longtable}
+
+\section{Symbols by topic}\label{sec:A-symbols}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} l@{}}
+\caption{Symbols, by topic.}\label{tab:A-symbols}\\
+\toprule
+Symbol & Meaning & Unit & Ch. \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Unit & Ch. \\
+\midrule
+\endhead
+\multicolumn{4}{@{}l}{\emph{Orbits, frames and time}}\\
+$a$, $e$, $i$ & semi-major axis, eccentricity, inclination & km, --, deg & 2 \\
+$\Omega$, $\omega$, $\nu$, $M$ & right ascension of the ascending node, argument of perigee, true anomaly, mean anomaly & deg & 2 \\
+$E$ & eccentric anomaly & rad & 2, 5 \\
+$n$ & mean motion & rev/day & 2 \\
+$r_p$, $r_a$ & perigee and apogee radius & km & 2, 5 \\
+$h$, $h_0$ & altitude; reference altitude & km & 2, 10 \\
+$J_2$, $J_n$ & zonal harmonic coefficients of the geopotential & -- & 2 \\
+$P_n$ & Legendre polynomial of degree $n$ & -- & 2 \\
+$\vect{r}$, $\vect{v}$ & position and velocity & km, km/s & 2 \\
+$\vect{a}_D$ & acceleration due to drag & \si{\metre\per\second\squared} & 2, 10 \\
+$C_D$, $C_R$ & drag and radiation-pressure coefficients & -- & 2, 10 \\
+$A$, $m$ & cross-sectional area and mass of an object & \si{\metre\squared}, kg & 2, 6 \\
+$\rho$, $\rho_0$ & atmospheric density; reference density & \si{\kilo\gram\per\metre\cubed} & 2, 10 \\
+$t_0$ & epoch or start time & -- & 2, 4, 16 \\
+$\sigma_R$, $\sigma_T$, $\sigma_N$ & radial, along-track and cross-track position uncertainty & km & 4 \\
+$\mat{P}$, $\mat{R}$, $\mat{H}$ & state covariance, measurement covariance, measurement Jacobian & -- & 4 \\
+$\vect{x}$, $\delta\vect{x}$, $\vect{z}$ & state vector; state correction; stacked measurements & --, --, as measured & 4 \\
+$\vect{h}_k$, $\vect{\epsilon}$ & measurement function; measurement noise & as measured & 4 \\
+$\mat{\Phi}(t_k,t_0)$ & state transition matrix & -- & 4 \\
+$\mat{Q}$ & process-noise covariance & as $\mat{P}$ & 4 \\
+$\Delta t$ & propagation span from the element set's epoch & day & 4 \\
+$\tau$ (light time), $\rho$ (range) & light time; observer--object range & s, km & 4 \\
+$\operatorname{MAD}$, $x_{\mathrm{floor}}$ & median absolute deviation; physical noise floor of a manoeuvre test & as $x$ & 4 \\
+$\Pc$, $\HBR$, $d$ & collision probability; combined hard-body radius; miss distance & --, m, km & 4, 6 \\
+$m$ (budget) & time margin of one encounter, $T_\mathrm{warn}-T_\mathrm{decide}-T_\mathrm{wait}-T_\mathrm{lead}$ & h & 8 \\
+$T_\mathrm{warn}$, $T_\mathrm{decide}$ & actionable warning time; operator decision time & h & 8 \\
+$T_\mathrm{wait}$, $T_\mathrm{lead}$ & wait for ground contact; burn lead time to open the required separation & h & 8 \\
+$A$ (avoidance) & probability an encounter that should be avoided is avoided in time & -- & 8 \\
+$\sigma_c$, $k$ & combined position error at the decision point; separation in sigmas & km, -- & 8 \\
+$a_t$ & continuous tangential acceleration & \si{m/s^2} & 8 \\
+$\lambda$ (contact) & Earth central angle of a ground station's visibility circle & rad & 8 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Population, flux and collision rates}}\\
+$\phi$ & geodetic or geocentric latitude & deg & 5, 11 \\
+$f_{kh}$ & residence fraction of object $k$ in shell $h$ & -- & 5 \\
+$N_h$, $V_h$ & residence-weighted count and volume of shell $h$ & --, \si{\kilo\metre\cubed} & 5 \\
+$\bar n_h$ & mean spatial density of shell $h$ & \si{\per\kilo\metre\cubed} & 5 \\
+$F$ & flux of objects through a cross-section & m$^{-2}$\,yr$^{-1}$ & 5, 6 \\
+$K_{ij}$, $K_{h,ij}$ & pair kernel of families $i$, $j$ (latitude-resolved mean relative speed) & km/s & 5, 6 \\
+$\sigma_{ij}$ & collision cross-section of a pair & \si{\metre\squared} & 6 \\
+$C$, $C_h$ & expected collisions per year, total and in shell $h$ & yr$^{-1}$ & 6, 7 \\
+$c_{ij}$ & collision rate of the pair $(i,j)$ & yr$^{-1}$ & 13 \\
+$\lambda$, $\lambda_i$ & collision (or event) rate; rate faced by object or group $i$ & yr$^{-1}$ & 5, 13 \\
+$\epsilon$, $\varepsilon_{\mathrm{op}}$ & avoidance residual: share of risk left after avoidance & -- & 7, 13 \\
+$P_0$ & peak collision probability density in the encounter plane & -- & 6 \\
+$\sigma_x$, $\sigma_y$ & standard deviations of the combined covariance in the encounter plane & m & 6 \\
+$\mat{C}_1$, $\mat{C}_2$ & position covariances of the two objects & \si{\metre\squared} & 6 \\
+$N_f$, $L_c$ & fragments per breakup above size $L_c$; characteristic length & --, m & 9, 16 \\
+$N(>L_c)$ & cumulative number of fragments larger than $L_c$ (NASA standard breakup model) & -- & 9 \\
+$S$ (breakup) & explosion scaling factor, 1 for a typical rocket body & -- & 9 \\
+$M$ (breakup) & collision mass parameter: $m_t+m_p$ if catastrophic, $m_p v_{\mathrm{rel}}^2$ otherwise & kg & 9 \\
+$m_t$, $m_p$, $v_{\mathrm{rel}}$ & target and projectile mass; relative speed & kg, kg, km/s & 6, 9 \\
+$\chi$, $\lambda_c$ & $\log_{10}(A/m)$; $\log_{10}L_c$ & -- & 9 \\
+$\Delta v$ & fragment ejection speed & m/s & 9 \\
+$\BC$ & ballistic coefficient $m/(C_D A)$ & \si{\kilo\gram\per\metre\squared} & 9, 10 \\
+$S$, $S_u$, $D$, $N$ (species) & active manoeuvrable, active non-manoeuvrable, derelict, debris & -- & 9, 16 \\
+$\tau$ & drag residence time in a shell & year & 9, 16 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Drag, space weather, re-entry and the atmosphere}}\\
+$F$, $\Ften$ & daily solar flux & sfu & 10 \\
+$t_L$ & orbital lifetime & year & 10, 11 \\
+$t_{\mathrm{nom}}$, $t_{10}$, $t_{90}$ & nominal re-entry time and its 10th and 90th percentiles & -- & 11 \\
+$w_I(\phi_b)$ & probability that the impact point lies in latitude band $b$ & -- & 11 \\
+$D(\phi_b)$ & population density of latitude band $b$ & people per \si{\metre\squared} & 11 \\
+$w_{\mathrm{Al}}$, $f_{\mathrm{ox}}$ & aluminium mass fraction; oxidised fraction & -- & 11 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Infrastructure, assets and attribution}}\\
+$A$ (availability) & healthy over required members, $N_{\mathrm{h}}/N_{\mathrm{req}}$ & -- & 12 \\
+$k$, $\lambda$ (Weibull) & Weibull shape and scale & --, year & 12, 16 \\
+$S(t)$ & survival function & -- & 12 \\
+$s_i$ & market or contribution share of actor $i$ & -- & 12, 13 \\
+$N_{\mathrm{eq}}$ & equivalent number of equal actors, $10^4/\mathrm{HHI}$ & -- & 12, 13 \\
+$\phi_i$, $\phi_g$ & Shapley value of player or group & as the total & 13, 15 \\
+$\mat{Z}$, $\mat{U}$, $\mat{\Sigma}$, $\mat{V}$ & standardised indicator matrix and its singular value decomposition & -- & 13 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Indicators and uncertainty}}\\
+$x$, $\vect{x}$ & indicator value; vector of indicator values & as indicator & 14 \\
+$w_i$, $u_k$ & indicator weights within a dimension; dimension weights & -- & 14 \\
+$f$ & floor of the geometric mean (1.0) & score & 14 \\
+$\theta$, $\delta$ & min-override threshold (6) and drop (2) & score & 14 \\
+$r$ & ratio of bad to good goalpost & -- & 14 \\
+$\sigma$ (structural) & one-sigma structural uncertainty, log or absolute & -- & 14 \\
+$z$ & normal quantile, 1.645 for 90\,\% & -- & 14 \\
+$c$ & Dirichlet concentration of the weights (20) & -- & 14 \\
+$c$ (coverage) & fraction of a past population still catalogued & -- & 14 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Change, trends and incidents}}\\
+$\hat\beta_{\mathrm{TS}}$ & Theil--Sen slope & unit per year & 15 \\
+$Z$, $p$ & standardised test statistic; $p$-value & -- & 15 \\
+$t_g$ & size of tie group $g$ & -- & 15 \\
+$\tau_k$, $m$, $\beta$ & change points, their number, penalty per change point & --, --, cost units & 15 \\
+$\mathcal{C}$, $F(t)$ & segment cost; optimal cost of the first $t$ points & cost units & 15 \\
+$r_t$, $H$ & run length; hazard of a change & --, -- & 15 \\
+$\pi_t^{(r)}$ & predictive density of $y_t$ given run length $r$ & -- & 15 \\
+$L(a,b)$ & logarithmic mean & as $a$ & 15 \\
+$v(S)$ & value of a coalition $S$ & as the total & 15 \\
+$N$, $E$ & event count; exposure & --, e.g.\ object-years & 15 \\
+$\hat\phi$ & dispersion (variance over mean) & -- & 15 \\
+$\mu$, $\alpha$ & negative-binomial mean and dispersion, $\Var=\mu+\alpha\mu^2$ & --, -- & 15 \\
+$u$, $\xi$, $\sigma$ (GPD) & threshold, shape and scale of a generalised Pareto tail & as size & 15 \\
+$\lambda_u$ & rate of exceedances of $u$ & yr$^{-1}$ & 15 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Forecasting}}\\
+$\ell_t$, $b_t$ & level and trend of the damped-trend method & as $y$ & 16 \\
+$\alpha$, $\beta^{*}$, $\phi$ & smoothing parameters and damping factor & -- & 16 \\
+$\Lambda$ & random (uncertain) rate & yr$^{-1}$ & 16 \\
+$M$, $H$ & number of Monte Carlo members; forecast horizon & --, year & 16 \\
+$p(y)$ & share of members that crossed a boundary within $y$ years & -- & 16 \\
+$L_m$, $S_m(t)$ & member's structural level factor; its modelled no-avoidance rate of manoeuvrable pairs & --, yr$^{-1}$ & 16 \\
+$\mathrm{SS}$ & hindcast skill score against a no-change forecast & -- & 17 \\
+\bottomrule
+\end{longtable}
+
+\section{Reused letters}\label{sec:A-reused}
+
+The commonest reuses, each defined where it is used, are: $\phi$ (latitude in \cref{ch:05,ch:10};
+Shapley value in \cref{ch:12,ch:14}; dispersion $\hat\phi$ in \cref{ch:14}; damping factor in
+\cref{ch:15}); $\lambda$ (collision rate, Poisson rate, Weibull scale); $\sigma$ (standard deviation,
+collision cross-section $\sigma_{ij}$, structural uncertainty, GPD scale); $S$ (composite score in
+\cref{ch:13}, the manoeuvrable-active species in \cref{ch:08,ch:15}, the survival function in
+\cref{ch:11}, a coalition in \cref{ch:14}); $C$ (collision rate, segment cost $\mathcal{C}$); $c$
+(Dirichlet concentration, catalogue coverage); and $\tau$ (drag residence time, change point,
+time constant).

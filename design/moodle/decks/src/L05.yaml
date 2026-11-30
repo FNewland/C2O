@@ -1,4 +1,5 @@
 slot: {en: "Week 2 · Day 1 · Afternoon", fr: "Semaine 2 · Jour 1 · après-midi"}
+slot_term: {en: "Week 3 · Lecture and seminar", fr: "Semaine 3 · cours et séminaire"}
 title: {en: "The Canadian regulatory landscape", fr: "Le paysage réglementaire canadien"}
 subtitle: {en: "Remote sensing licences, spectrum, export control, debris and registration, and when each one bites", fr: "Licences de télédétection, spectre, contrôle des exportations, débris et immatriculation, et quand chacun entre en jeu"}
 slides:
@@ -89,7 +90,10 @@ slides:
   - {en: "The regulatory risks, entered in your register", fr: "Les risques réglementaires, inscrits dans votre registre"}
   - {en: "Plus a draft ISED application", fr: "Ainsi qu'une ébauche de demande à ISDE"}
 - kind: close
-  h: {en: "This afternoon", fr: "Cet après-midi"}
+  h:
+    term: {en: "In the studio", fr: "En atelier"}
+    intensive: {en: "This afternoon", fr: "Cet après-midi"}
   items:
   - {en: "Write the regulatory brief as a team; draft the ISED application", fr: "Rédigez la note réglementaire en équipe ; ébauchez la demande à ISDE"}
-  - {en: "Tomorrow: CDF Day 1, the System-V and requirements", fr: "Demain : jour 1 de CDF, le cycle en V et les exigences"}
+  - term: {en: "Next week: CDF 1, the System-V and requirements", fr: "La semaine prochaine : CDF 1, le cycle en V et les exigences"}
+    intensive: {en: "Tomorrow: CDF Day 1, the System-V and requirements", fr: "Demain : jour 1 de CDF, le cycle en V et les exigences"}

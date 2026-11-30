@@ -25,7 +25,7 @@ verification, PA commanding, antenna deployment checks, and transponder switchov
 | Parameter | ID | Expected Value |
 |---|---|---|
 | ttc.link_status | 0x0501 | 2 (LOCKED) — currently 0 (NO_LINK) or 1 (ACQUIRING) (triggering condition) |
-| ttc.rssi | 0x0502 | > -126 dBm when link is active |
+| ttc.rssi | 0x0502 | > -133 dBm when link is active |
 | ttc.link_margin | 0x0503 | > 3.0 dB when link is active |
 | ttc.pa_on | 0x0516 | 1 (PA enabled) |
 | ttc.pa_temp | 0x050F | < 55 C |
@@ -36,7 +36,7 @@ verification, PA commanding, antenna deployment checks, and transponder switchov
 | ttc.eb_n0 | 0x0519 | > 10 dB when link is active |
 | ttc.ber | 0x050C | < -5 when link is active |
 | eps.pl_ttc_tx | 0x0112 | 1 (TX power line energised) |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 
 ## Required Commands
 | Command | Service | Subtype | Func ID | Description |
@@ -149,7 +149,7 @@ produce a dramatic improvement in signal level (15-25 dB gain increase).
 **LABEL:** `STEP-6`
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) — Request TTC housekeeping
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED)
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm (nominal signal strength)
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm (nominal signal strength)
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB
 **Verify:** `ttc.pa_on` (0x0516) = 1
 **Verify:** `ttc.pa_temp` (0x050F) < 55 C
@@ -158,7 +158,7 @@ produce a dramatic improvement in signal level (15-25 dB gain increase).
 **Verify:** `ttc.bit_sync` (0x0511) = 1
 **Verify:** radio page (ground): `ttc.eb_n0` (0x0519) > 10 dB
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — Request EPS housekeeping
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V — confirm no EPS anomaly
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V — confirm no EPS anomaly
 **Verify:** `eps.pl_ttc_tx` (0x0112) = 1 — TX power line confirmed ON
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Request OBDH housekeeping
 **Verify:** `obdh.mode` (0x0300) — confirm OBC did not enter safe/emergency mode
@@ -173,7 +173,7 @@ produce a dramatic improvement in signal level (15-25 dB gain increase).
 **LABEL:** `STEP-7`
 **Action:** Log all blind commands sent with timestamps.
 **Action:** Notify Flight Director and Mission Director of sustained no-TM condition.
-**Action:** Confirm spacecraft autonomous safe mode timer is active (24h no-contact trigger).
+**Action:** Note the time of the last accepted telecommand: 24 h after it the on-board command-loss rule (S19 ea 4003, FDIR TTC-01) switches to the other transponder, and repeats every 24 h. There is no no-contact safe-mode timer.
 **Action:** Schedule next available ground station pass for re-acquisition attempt.
 **TC:** `TTC_SET_TX_POWER(level=2)` (Service 8, Subtype 1, func_id 68) — high power mode for the next attempt, for an improved link budget.
 **GO/NO-GO:** If no link after two consecutive pass attempts, escalate to EMG-004
@@ -182,7 +182,7 @@ produce a dramatic improvement in signal level (15-25 dB gain increase).
 ## Verification Criteria
 **LABEL:** `STEP-END`
 - [ ] `ttc.link_status` (0x0501) = 2 (LOCKED link established)
-- [ ] `ttc.rssi` (0x0502) > -126 dBm
+- [ ] `ttc.rssi` (0x0502) > -133 dBm
 - [ ] `ttc.link_margin` (0x0503) > 3.0 dB
 - [ ] `ttc.pa_on` (0x0516) = 1
 - [ ] `ttc.antenna_deployed` (0x0520) = 1
@@ -191,7 +191,7 @@ produce a dramatic improvement in signal level (15-25 dB gain increase).
 - [ ] If unrecovered: EMG-004 escalation initiated
 
 ## Contingency
-- If link restores but RSSI < -126 dBm or margin < 1.5 dB: Step down to LOW
+- If link restores but RSSI < -133 dBm or margin < 1.5 dB: Step down to LOW
   (16 kbps) via `TTC_SET_DATA_RATE(rate=0)` (func_id 65) to gain 9.03 dB of Eb/N0
   plus 1.5 dB of coding gain. LOW is the routine operations rate, so this costs
   nothing but the ability to dump. Investigate antenna or PA degradation.
@@ -207,3 +207,5 @@ produce a dramatic improvement in signal level (15-25 dB gain increase).
 - If signal is intermittent (toggling on/off): Suspect attitude issue causing
   antenna null pattern. Request AOCS telemetry: check `aocs.att_error` (0x0217)
   and `aocs.mode` (0x020F).
+
+**NEXT:** NOM-001 (Pass Startup, then the pass plan)

@@ -19,8 +19,8 @@
   },
   {
    "id": "leop-007-sequential-power-on/prerequisites",
-   "en_hash": "0753816a2e02e009",
-   "fr_hash": "c0a8d23e649bf6ca"
+   "en_hash": "66504e7cc0ee2b53",
+   "fr_hash": "131494ad0785cec8"
   },
   {
    "id": "leop-007-sequential-power-on/what-this-card-does-not-power-and-who-does",
@@ -34,8 +34,8 @@
   },
   {
    "id": "leop-007-sequential-power-on/procedure-steps/step-1-verify-eps-baseline",
-   "en_hash": "d5dd9c4e69062fa7",
-   "fr_hash": "63790270fb2080f1"
+   "en_hash": "493a49047965dc99",
+   "fr_hash": "ff5b9656687b1831"
   },
   {
    "id": "leop-007-sequential-power-on/procedure-steps/step-2-energise-heater-lines-as-needed-conditional",
@@ -59,13 +59,13 @@
   },
   {
    "id": "leop-007-sequential-power-on/procedure-steps/step-6-confirm-the-exit-power-state",
-   "en_hash": "5566209dd84bc036",
-   "fr_hash": "3305e9dc03cf3297"
+   "en_hash": "7e44c0987fb22db6",
+   "fr_hash": "fa629198be2a57aa"
   },
   {
    "id": "leop-007-sequential-power-on/off-nominal-handling",
-   "en_hash": "deb866f590f32f0c",
-   "fr_hash": "b4c17ba0faa9c247"
+   "en_hash": "be250e29998fac37",
+   "fr_hash": "f2a11fa81d4dc88a"
   },
   {
    "id": "leop-007-sequential-power-on/exit-state",
@@ -78,5 +78,5 @@
    "fr_hash": "011d52389cc5f80f"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "c14c476"
 }

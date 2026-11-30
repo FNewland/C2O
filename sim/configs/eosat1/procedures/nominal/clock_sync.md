@@ -38,7 +38,7 @@ side effects are covered by CTG-027.
 **LABEL:** `STEP-1`
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- Platform/OBDH housekeeping: the clock, its reference and the time since sync
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- TT&C housekeeping, for the link state
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- explicit TM(9,2) time report
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- explicit TM(9,2) time report
 **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- NOMINAL
 **Note:** Record the onboard time as T_obc = `obdh.obc_time` (0x0309) +
 `obdh.obc_time_fine` (0x0A12) / 65536. 0x0309 is the COARSE CUC second and
@@ -113,12 +113,12 @@ discipline, not from this card.
 the step clean rather than smeared across a tick.
 
 ### Step 4 --- Send the Time Correction
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) --- set the OBC clock
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) --- set the OBC clock
 **Verify:** Command acceptance (Service 1, Subtype 1) received within 5 s
 **Verify:** No command rejection (Service 1, Subtype 2) received
 **Note:** The spacecraft raises event **`OBC_TIME_SET` (0x030C)** carrying the
 SIGNED jump in seconds and the resulting reference, in the form
-`OBC clock set by ground (S9,1): jump +12.345s, time_ref=GROUND`. Record that
+`OBC clock set by ground (S9,128): jump +12.345s, time_ref=GROUND`. Record that
 jump: it is the spacecraft's own measurement of how far the clock was out, and
 it should agree with your delta_t.
 **Note:** Jumps smaller than the configured event threshold (1.0 s) are
@@ -130,12 +130,12 @@ cuc_seconds = 0 --- an epoch reset, not a synchronisation.
 
 ### Step 5 --- Verify the Correction
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- Platform/OBDH housekeeping
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- confirmation time report
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- confirmation time report
 **Verify:** `obdh.time_ref == 1` (0x0A13, timeout 15 s) --- GROUND, i.e. the set was applied
 **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- OBC unaffected by the time step
 **Action:** Recompute the residual:
   delta_residual = T_obc_new - (T_ground_verify - OWLT)
-**Verify:** |delta_residual| < 0.1 s (correction applied successfully)
+**Verify:** |delta_residual| ≤ 1 s (correction applied successfully)
 **Note:** `obdh.time_since_sync_s` (0x0A14) must have restarted from ~0. If it
 still reads 4294967295 or a large value, the clock was not set, whatever 0x0309
 shows.
@@ -202,7 +202,7 @@ loop, not the oscillator.
   for trending, and record the measured ppm so a trend exists.
 
 ## Post-Conditions
-- [ ] Onboard clock within 0.1 s of ground UTC (or confirmed already within tolerance)
+- [ ] Onboard clock within 1 s of ground UTC (or confirmed already within tolerance)
 - [ ] `obdh.time_ref` (0x0A13) = 1 (GROUND) after a ground set, unchanged otherwise
 - [ ] `obdh.time_since_sync_s` (0x0A14) restarted from ~0 after a correction
 - [ ] Oscillator drift measured and logged (nominally ~12 ppm, < 50 ppm)
@@ -210,3 +210,5 @@ loop, not the oscillator.
 - [ ] Time synchronisation log entry completed
 - [ ] No disruption to onboard autonomy or time-tagged command execution
 - [ ] OBDH remains in NOMINAL mode
+
+**NEXT:** NOM-001 (Pass Startup)

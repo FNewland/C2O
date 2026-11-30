@@ -19,8 +19,8 @@
   },
   {
    "id": "eosat-1-time-and-clocks/2-the-clocks",
-   "en_hash": "a3040184c260cddf",
-   "fr_hash": "543000a948fffccd"
+   "en_hash": "7659df413c0c85eb",
+   "fr_hash": "8fc875135ed53111"
   },
   {
    "id": "eosat-1-time-and-clocks/3-the-cuc-time-format",
@@ -29,8 +29,8 @@
   },
   {
    "id": "eosat-1-time-and-clocks/4-time_ref--how-the-obc-believes-it-knows-the-time",
-   "en_hash": "8eb9baa75063b8ae",
-   "fr_hash": "05df5bb479b3bca5"
+   "en_hash": "13936c82fe87b7b5",
+   "fr_hash": "c6c200b04dc6f17c"
   },
   {
    "id": "eosat-1-time-and-clocks/5-the-drift-model",
@@ -39,13 +39,13 @@
   },
   {
    "id": "eosat-1-time-and-clocks/6-gps-discipline-and-holdover",
-   "en_hash": "77d3c732c941db92",
-   "fr_hash": "b6e51690adf1c1af"
+   "en_hash": "e3f5dfe2d624be4a",
+   "fr_hash": "44e6c968713cccff"
   },
   {
    "id": "eosat-1-time-and-clocks/7-clock-events",
-   "en_hash": "9d9fc7d7e717c6e3",
-   "fr_hash": "9d94ff7727a111da"
+   "en_hash": "a8a17cea340021d5",
+   "fr_hash": "d26daa5d1b81b77c"
   },
   {
    "id": "eosat-1-time-and-clocks/8-reboot-behaviour",
@@ -69,8 +69,8 @@
   },
   {
    "id": "eosat-1-time-and-clocks/12-caveats",
-   "en_hash": "1efd398dcad59cc7",
-   "fr_hash": "a5d5acde3a82638a"
+   "en_hash": "22e8dd006ba11087",
+   "fr_hash": "8b132607afaf1e81"
   },
   {
    "id": "eosat-1-time-and-clocks/13-quick-diagnosis",
@@ -80,7 +80,7 @@
   {
    "id": "eosat-1-time-and-clocks/appendix-a--training-system-time-source",
    "en_hash": "c8a792427124b494",
-   "fr_hash": "d538c347bbc25b12"
+   "fr_hash": "7a1afdfc01b9dcbe"
   },
   {
    "id": "eosat-1-time-and-clocks/appendix-a--training-system-time-source/a1-precedence",
@@ -103,5 +103,5 @@
    "fr_hash": "4488f91b11cddda2"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

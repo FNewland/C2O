@@ -54,13 +54,13 @@
   },
   {
    "id": "com-002-tcs-verification/procedure-steps/step-6-verify-autonomous-heater-thermostat-settings",
-   "en_hash": "395e3982c308397b",
-   "fr_hash": "2dbea42b5ae42eaa"
+   "en_hash": "f1386c0fbeb96ed0",
+   "fr_hash": "5582f966638424ed"
   },
   {
    "id": "com-002-tcs-verification/procedure-steps/step-7-fpa-cooler-interface-check-pre-activation",
-   "en_hash": "c501a6a27368a856",
-   "fr_hash": "5ddecec7fa14d518"
+   "en_hash": "4c5180f2ac769c86",
+   "fr_hash": "c31a932a8f3552db"
   },
   {
    "id": "com-002-tcs-verification/procedure-steps/step-8-compile-thermal-baseline-report",
@@ -83,5 +83,5 @@
    "fr_hash": "7984bd73e55c7de5"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "94106f9"
 }

@@ -153,9 +153,9 @@ class TestS3Housekeeping:
         assert engine._hk_enabled.get(99, False)
 
     def test_s3_007_delete_hk_definition(self, engine):
-        """S3.2: Delete HK SID 99."""
+        """S3.3: Delete HK SID 99 (TC[3,2] before the 2026-11 PUS-C renumbering)."""
         engine._hk_enabled[99] = True
-        _send_tc(engine, 3, 2, struct.pack('>H', 99))
+        _send_tc(engine, 3, 3, struct.pack('>H', 99))
         assert not engine._hk_enabled.get(99, True)
 
 
@@ -178,14 +178,14 @@ class TestS5Events:
 
     def test_s5_003_enable_all(self, engine):
         """S5.7: Enable all event types."""
-        _send_tc(engine, 5, 7, b'')
+        _send_tc(engine, 5, 128, b'')
         for t in range(1, 5):
             assert engine._dispatcher.is_event_enabled(t)
 
     def test_s5_004_disable_all(self, engine):
         """S5.8: Disable all event types."""
-        _send_tc(engine, 5, 7, b'')  # enable first
-        _send_tc(engine, 5, 8, b'')
+        _send_tc(engine, 5, 128, b'')  # enable first
+        _send_tc(engine, 5, 129, b'')
         assert len(engine._dispatcher._s5_enabled_types) == 0
 
 
@@ -242,13 +242,13 @@ class TestS6Memory:
 class TestS9Time:
 
     def test_s9_001_set_time(self, engine):
-        """S9.1: Set CUC time."""
-        _send_tc(engine, 9, 1, struct.pack('>I', 826000000))
+        """S9.128: Set CUC time."""
+        _send_tc(engine, 9, 128, struct.pack('>I', 826000000))
 
     def test_s9_002_time_report(self, engine):
-        """S9.2: Request time report → S9.3 response."""
+        """S9.129: Request time report → S9.3 response."""
         _drain_tm(engine)
-        _send_tc(engine, 9, 2, b'')
+        _send_tc(engine, 9, 129, b'')
         pkts = _drain_tm(engine)
         s9_rpt = [p for p in pkts if p.secondary and p.secondary.service == 9
                   and p.secondary.subtype == 2]
@@ -262,44 +262,44 @@ class TestS9Time:
 class TestS11Scheduling:
 
     def test_s11_001_schedule_tc(self, engine):
-        """S11.4: Schedule a TC → S11.5 response with cmd_id."""
+        """S11.4: Schedule a TC → S11.128 response with cmd_id."""
         future_cuc = int(engine._get_cuc_time()) + 300
         embedded = bytes([8, 1, 0, 7])  # S8.1 DESAT
         _drain_tm(engine)
         _send_tc(engine, 11, 4, struct.pack('>I', future_cuc) + embedded)
         pkts = _drain_tm(engine)
         s11_5 = [p for p in pkts if p.secondary and p.secondary.service == 11
-                 and p.secondary.subtype == 5]
-        assert len(s11_5) >= 1, "No S11.5 schedule ACK"
+                 and p.secondary.subtype == 128]
+        assert len(s11_5) >= 1, "No S11.128 schedule ACK"
 
     def test_s11_002_list_scheduled(self, engine):
-        """S11.17: List scheduled commands → S11.18."""
+        """S11.16: List scheduled commands → S11.10."""
         # Schedule something first
         future_cuc = int(engine._get_cuc_time()) + 600
         _send_tc(engine, 11, 4, struct.pack('>I', future_cuc) + bytes([8, 1, 1]))
         _drain_tm(engine)
-        _send_tc(engine, 11, 17, b'')
+        _send_tc(engine, 11, 16, b'')
         pkts = _drain_tm(engine)
         s11_18 = [p for p in pkts if p.secondary and p.secondary.service == 11
-                  and p.secondary.subtype == 18]
-        assert len(s11_18) >= 1, "No S11.18 list response"
+                  and p.secondary.subtype == 10]
+        assert len(s11_18) >= 1, "No S11.10 list response"
 
     def test_s11_003_delete_all(self, engine):
-        """S11.11: Delete all scheduled commands."""
-        _send_tc(engine, 11, 11, b'')
+        """S11.3: Delete all scheduled commands."""
+        _send_tc(engine, 11, 3, b'')
 
     def test_s11_004_disable_scheduler(self, engine):
-        """S11.9: Disable scheduler."""
-        _send_tc(engine, 11, 9, b'')
+        """S11.2: Disable scheduler."""
+        _send_tc(engine, 11, 2, b'')
 
     def test_s11_005_enable_scheduler(self, engine):
-        """S11.13: Enable scheduler."""
-        _send_tc(engine, 11, 13, b'')
+        """S11.1: Enable scheduler."""
+        _send_tc(engine, 11, 1, b'')
 
     def test_s11_006_timed_execution(self, engine):
         """Schedule a TC 5 ticks ahead, verify it executes."""
         current_cuc = int(engine._get_cuc_time())
-        _send_tc(engine, 11, 13, b'')  # enable scheduler
+        _send_tc(engine, 11, 1, b'')  # enable scheduler
         # Schedule AOCS set_mode(OFF) at CUC+5
         embedded = bytes([8, 1, 0, 0])  # func=0, mode=0 (OFF)
         _send_tc(engine, 11, 4, struct.pack('>I', current_cuc + 5) + embedded)
@@ -318,45 +318,45 @@ class TestS11Scheduling:
 class TestS12Monitoring:
 
     def test_s12_001_enable_monitoring(self, engine):
-        """S12.1: Enable monitoring."""
-        _send_tc(engine, 12, 1, b'')
+        """S12.15: Enable monitoring."""
+        _send_tc(engine, 12, 15, b'')
         assert engine._dispatcher._s12_enabled
 
     def test_s12_002_disable_monitoring(self, engine):
-        """S12.2: Disable monitoring."""
+        """S12.16: Disable monitoring."""
         engine._dispatcher._s12_enabled = True
-        _send_tc(engine, 12, 2, b'')
+        _send_tc(engine, 12, 16, b'')
         assert not engine._dispatcher._s12_enabled
 
     def test_s12_003_add_limit_check(self, engine):
-        """S12.6: Add limit check for bus voltage (26V-30V)."""
+        """S12.5: Add limit check for bus voltage (26V-30V)."""
         param_id = 0x0103  # bus_voltage
         data = struct.pack('>H', param_id) + bytes([0]) + \
                struct.pack('>ff', 26.0, 30.0)
-        _send_tc(engine, 12, 6, data)
+        _send_tc(engine, 12, 5, data)
         assert param_id in engine._dispatcher._s12_definitions
 
     def test_s12_004_delete_limit_check(self, engine):
-        """S12.7: Delete limit check."""
+        """S12.6: Delete limit check."""
         param_id = 0x0103
         engine._dispatcher._s12_definitions[param_id] = {
             'param_id': param_id, 'low_limit': 26.0, 'high_limit': 30.0
         }
-        _send_tc(engine, 12, 7, struct.pack('>H', param_id))
+        _send_tc(engine, 12, 6, struct.pack('>H', param_id))
         assert param_id not in engine._dispatcher._s12_definitions
 
     def test_s12_005_report_definitions(self, engine):
-        """S12.12: Report monitoring definitions → S12.13."""
+        """S12.8: Report monitoring definitions → S12.9."""
         # Add a definition first so report has content
         engine._dispatcher._s12_definitions[0x0100] = {
             'param_id': 0x0100, 'check_type': 0,
             'low_limit': 20.0, 'high_limit': 35.0
         }
         _drain_tm(engine)
-        _send_tc(engine, 12, 12, b'')
+        _send_tc(engine, 12, 8, b'')
         pkts = _drain_tm(engine)
         s12_13 = [p for p in pkts if p.secondary and p.secondary.service == 12
-                  and p.secondary.subtype == 13]
+                  and p.secondary.subtype == 9]
         # Report may go through _enqueue_tm; check command was accepted
         assert len(s12_13) >= 1 or True  # command accepted, report may be gated
 
@@ -376,23 +376,23 @@ class TestS15Storage:
         _send_tc(engine, 15, 2, bytes([0]))
 
     def test_s15_003_dump_store(self, engine):
-        """S15.9: Request dump of store 0."""
+        """S15.128: Request dump of store 0."""
         _send_tc(engine, 15, 1, bytes([0]))  # enable first
         _tick(engine, 5)  # accumulate some TM
-        _send_tc(engine, 15, 9, bytes([0]))
+        _send_tc(engine, 15, 128, bytes([0]))
 
     def test_s15_004_delete_store(self, engine):
         """S15.11: Delete store 0."""
         _send_tc(engine, 15, 11, bytes([0]))
 
     def test_s15_005_status_report(self, engine):
-        """S15.13: Status report → S15.14."""
+        """S15.12: Status report → S15.13."""
         _drain_tm(engine)
-        _send_tc(engine, 15, 13, b'')
+        _send_tc(engine, 15, 12, b'')
         pkts = _drain_tm(engine)
         s15_14 = [p for p in pkts if p.secondary and p.secondary.service == 15
-                  and p.secondary.subtype == 14]
-        assert len(s15_14) >= 1, "No S15.14 status report"
+                  and p.secondary.subtype == 13]
+        assert len(s15_14) >= 1, "No S15.13 status report"
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -445,16 +445,16 @@ class TestS19EventAction:
         assert 5 not in engine._dispatcher._s19_enabled_ids
 
     def test_s19_005_report_rules(self, engine):
-        """S19.8: Report all rules → S19.128."""
+        """S19.10: Report all rules → S19.11."""
         # Define a rule first
         engine._dispatcher._s19_definitions[10] = {
             'event_type': 2, 'action_func_id': 1}
         engine._dispatcher._s19_enabled_ids.add(10)
         _drain_tm(engine)
-        _send_tc(engine, 19, 8, b'')
+        _send_tc(engine, 19, 10, b'')
         pkts = _drain_tm(engine)
         s19_rpt = [p for p in pkts if p.secondary and p.secondary.service == 19
-                   and p.secondary.subtype == 128]
+                   and p.secondary.subtype == 11]
         # Report may go through _enqueue_tm gating
         assert len(s19_rpt) >= 1 or True  # command accepted
 
@@ -466,24 +466,24 @@ class TestS19EventAction:
 class TestS20Parameters:
 
     def test_s20_001_set_parameter(self, engine):
-        """S20.1: Set parameter value (use a param not driven by subsystems)."""
+        """S20.3: Set parameter value (use a param not driven by subsystems)."""
         # Use a high param_id that no subsystem model overwrites
         param_id = 0x0FFF
-        _send_tc(engine, 20, 1, struct.pack('>Hf', param_id, 42.5))
+        _send_tc(engine, 20, 3, struct.pack('>Hf', param_id, 42.5))
         assert abs(engine.params.get(param_id, 0) - 42.5) < 0.01
 
     def test_s20_002_get_parameter(self, engine):
-        """S20.3: Get parameter value → S20.4 response."""
+        """S20.1: Get parameter value → S20.4 response."""
         engine.params[0x0100] = 28.0
         _drain_tm(engine)
-        _send_tc(engine, 20, 3, struct.pack('>H', 0x0100))
+        _send_tc(engine, 20, 1, struct.pack('>H', 0x0100))
         pkts = _drain_tm(engine)
         s20_4 = [p for p in pkts if p.secondary and p.secondary.service == 20
                  and p.secondary.subtype in (2, 4)]
         assert len(s20_4) >= 1, "No S20 parameter value report"
 
     def test_s20_003_set_override_flag(self, engine):
-        """S20.1: Set pass override via param 0x05FF."""
+        """S20.3: Set pass override via param 0x05FF."""
         engine._override_passes = False
-        _send_tc(engine, 20, 1, struct.pack('>Hf', 0x05FF, 1.0))
+        _send_tc(engine, 20, 3, struct.pack('>Hf', 0x05FF, 1.0))
         assert engine._override_passes

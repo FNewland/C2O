@@ -1,0 +1,213 @@
+\section{Lab~13: Classify signals from their features}\label{page:lab13}
+\begin{lede}Simulate BPSK, QPSK, GMSK and 2-FSK, compute three features that tell them apart, build a decision tree, measure its confusion matrix at three SNRs, and then ask it what a real satellite burst is.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have a 20-line feature classifier, its confusion matrices at 12, 4 and 0~dB, and a label for a recorded T-MicroSat-2 burst, together with a sense of how close that label was to going the other way. You will also have seen why a classifier's accuracy means nothing without the SNR at which it was measured (\cref{page:ch13}, \S\ref{sec:ch13-13.6} and \S\ref{sec:ch13-13.10}).
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{Python 3} with numpy, scipy and matplotlib (\hyperref[appB:python]{Appendix~B: Python setup}).
+\item \textbf{The T-MicroSat-2 recording}, \code{tmicrosat2\_\allowbreak{}chan100k.cf32}: complex float32 at 100~kS/s, 0~Hz = 401.025~MHz (\hyperref[appB:station-recordings]{Appendix~B: station recordings}). Only step 5 uses it.
+\item The whole lab is one script, \code{lab13\_\allowbreak{}classify.py} (about 5 s;(not yet published with the book's sources). The steps below show it piece by piece.
+\end{itemize}
+
+\begin{workedbox}{Steps: From four simulated modulations to a label on a real burst}
+\begin{steps}
+\item \phantomsection\label{lab13:step-1}\textbf{Four modulators.} BPSK and QPSK use root-raised-cosine pulses (roll-off 0.35); GMSK is binary CPM with $h = 0.5$ and a Gaussian filter of $BT = 0.3$; 2-FSK is CPM with $h = 1$ and no filter. Everything is at 8 samples per symbol and unit power, and \code{noisy()} adds complex noise at a stated $E_s/N_0$. The channel filter keeps $|f| < 0.75R_s$, as any receiver would before measuring a feature.
+
+\begin{codeblock}
+"""Lab 13: classify signals from their features.
+
+Run:  python3 scripts/lab13_classify.py      (about 5 s)
+Self-contained: numpy, scipy, matplotlib.  The last step reads the T-MicroSat-2 recording.
+"""
+import numpy as np
+from scipy.signal import resample_poly
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+SPS = 8                                   # samples per symbol
+\end{codeblock}
+
+\begin{codeblock}
+def rrc(beta, sps, span=8):
+    t = np.arange(-span * sps, span * sps + 1) / sps
+    with np.errstate(divide="ignore", invalid="ignore"):
+        h = (np.sin(np.pi * t * (1 - beta)) + 4 * beta * t * np.cos(np.pi * t * (1 + beta))) / (
+            np.pi * t * (1 - (4 * beta * t) ** 2))
+    h[t == 0] = 1 - beta + 4 * beta / np.pi
+    k = np.isclose(np.abs(t), 1 / (4 * beta))
+    h[k] = beta / np.sqrt(2) * ((1 + 2 / np.pi) * np.sin(np.pi / (4 * beta)) + (1 - 2 / np.pi) * np.cos(np.pi / (4 * beta)))
+    return h / np.sqrt(np.sum(h ** 2))
+
+
+H = rrc(0.35, SPS)
+
+
+def modulate(kind, nsym):
+    if kind in ("BPSK", "QPSK"):
+        a = rng.choice([-1.0, 1.0], nsym).astype(complex)
+        if kind == "QPSK":
+            a = (a + 1j * rng.choice([-1.0, 1.0], nsym)) / np.sqrt(2)
+        up = np.zeros(nsym * SPS, complex); up[::SPS] = a
+        x = np.convolve(up, H)[len(H) // 2: len(H) // 2 + len(up)]
+    else:                                  # binary CPM: GMSK (h 0.5, BT 0.3) or 2-FSK (h 1, no filter)
+        h, bt = (0.5, 0.3) if kind == "GMSK" else (1.0, None)
+        f = np.repeat(rng.choice([-1.0, 1.0], nsym), SPS)
+        if bt:
+            t = (np.arange(-2 * SPS, 2 * SPS) + 0.5) / SPS
+            s = np.sqrt(np.log(2)) / (2 * np.pi * bt)
+            g = np.exp(-t ** 2 / (2 * s ** 2))   # Gaussian filter; np.repeat already gives the rectangle
+            f = np.convolve(f, g / g.sum(), "same")
+        x = np.exp(1j * np.pi * h * np.cumsum(f) / SPS)
+    return x / np.sqrt(np.mean(np.abs(x) ** 2))
+
+
+def noisy(x, esn0_db):
+    n = (rng.standard_normal(len(x)) + 1j * rng.standard_normal(len(x))) / np.sqrt(2)
+    return x + np.sqrt(SPS / 10 ** (esn0_db / 10)) * n
+
+
+def chan_filter(x, cut=0.75):
+    X = np.fft.fft(x)
+    X[np.abs(np.fft.fftfreq(len(x))) > cut / SPS] = 0
+    return np.fft.ifft(X)
+\end{codeblock}
+
+Check: plot \code{np.angle(modulate("GMSK", 50))} unwrapped; it should step by $\pm\pi/2$ per symbol, smoothly.
+\item \phantomsection\label{lab13:step-2}\textbf{Compute the features.} $|C_{20}|/S$ is large only for BPSK. $C_{42}/S^2$ is about $-1$ for constant-envelope signals, $-0.8$ for QPSK and $-1.6$ for BPSK. The spread of the instantaneous frequency (in cycles per symbol) splits GMSK from 2-FSK. $S$ is the signal power: the frame power minus the noise power $N$ measured on a signal-free stretch through the same filter (\cref{page:ch13}, \S\ref{sec:ch13-13.4}).
+
+\begin{codeblock}
+def features(y, N):
+    """y: channel-filtered frame; N: noise power after the same filter, measured on a quiet stretch."""
+    a2 = np.abs(y) ** 2
+    S = max(a2.mean() - N, 1e-3 * a2.mean())
+    c20 = np.mean(y ** 2)
+    c42 = np.mean(a2 ** 2) - abs(c20) ** 2 - 2 * a2.mean() ** 2
+    ifq = np.angle(y[1:] * np.conj(y[:-1])) * SPS / (2 * np.pi)       # cycles per symbol
+    return dict(c20=abs(c20) / S, c42=c42 / S ** 2, ifstd=np.std(ifq))
+
+
+def noise_power(esn0_db):
+    return np.mean(np.abs(chan_filter(noisy(np.zeros(8192, complex), esn0_db))) ** 2)
+
+
+CLASSES = ["BPSK", "QPSK", "GMSK", "2FSK"]
+
+
+def frame_features(kind, esn0_db, nsym=256):
+    return features(chan_filter(noisy(modulate(kind, nsym), esn0_db)), noise_power(esn0_db))
+
+
+print("step 2: mean features at Es/N0 = 10 dB")
+for k in CLASSES:
+    F = [frame_features(k, 10) for _ in range(100)]
+    print(f"  {k:5s}", "  ".join(f"{q} {np.mean([f[q] for f in F]):6.3f} ± {np.std([f[q] for f in F]):.3f}" for q in F[0]))
+\end{codeblock}
+
+You should see, at 10~dB:
+
+\begin{codeblock}
+  BPSK  c20  1.001 ± 0.011  c42 -1.626 ± 0.051  ifstd  0.628 ± 0.025
+  QPSK  c20  0.055 ± 0.030  c42 -0.799 ± 0.034  ifstd  0.504 ± 0.026
+  GMSK  c20  0.061 ± 0.035  c42 -1.005 ± 0.025  ifstd  0.233 ± 0.008
+  2FSK  c20  0.074 ± 0.026  c42 -0.917 ± 0.025  ifstd  0.525 ± 0.011
+\end{codeblock}
+
+Compare with Figure~\ref{fig:ch13-7}. Why is BPSK's $C_{42}$ $-1.63$ and not $-2$? Because these are oversampled, filtered samples, not symbol samples: between symbols the RRC waveform takes intermediate values.
+\item \phantomsection\label{lab13:step-3}\textbf{A decision tree.} Three questions, thresholds set halfway between the clusters at 10~dB:
+
+\begin{codeblock}
+def tree(f):
+    if f["c20"] > 0.5:
+        return "BPSK"
+    if f["c42"] < -0.87:
+        return "GMSK" if f["ifstd"] < 0.42 else "2FSK"
+    return "QPSK"
+\end{codeblock}
+\item \phantomsection\label{lab13:step-4}\textbf{Confusion matrices.} Run 200 frames of each class through the tree at 12, 4 and 0~dB. Rows are the true class, columns the label.
+
+\begin{codeblock}
+def confusion(esn0_db, n=200):
+    M = np.zeros((4, 4))
+    for i, k in enumerate(CLASSES):
+        for _ in range(n):
+            M[i, CLASSES.index(tree(frame_features(k, esn0_db)))] += 1
+    return M / n
+
+
+fig, axs = plt.subplots(1, 3, figsize=(9.6, 3.5))
+for ax, e in zip(axs, (12, 4, 0)):
+    M = confusion(e)
+    print(f"step 4: Es/N0 {e:2d} dB  accuracy {np.trace(M) / 4:.3f}\n", np.round(M, 2))
+    ax.imshow(M, cmap="Blues", vmin=0, vmax=1)
+    for i in range(4):
+        for j in range(4):
+            if M[i, j] >= 0.005:
+                ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=8.5,
+                        color="white" if M[i, j] > .6 else "#16222c")
+    ax.set_xticks(range(4)); ax.set_xticklabels(CLASSES, fontsize=8.5, rotation=30)
+    ax.set_yticks(range(4)); ax.set_yticklabels(CLASSES, fontsize=8.5)
+    ax.set_title(f"Es/N0 = {e} dB, accuracy {np.trace(M) / 4:.2f}", fontsize=10); ax.grid(False)
+axs[0].set_ylabel("true class"); axs[1].set_xlabel("predicted class")
+fig.tight_layout()
+fig.savefig("fig/lab13_confusion.png", dpi=150)
+\end{codeblock}
+
+You should see accuracy 1.000 at 12~dB, 0.690 at 4~dB and 0.522 at 0~dB. At 4~dB about half the GMSK frames are called 2-FSK (0.54) and a third GMSK (0.325, 65 of 200), and a quarter of QPSK frames are called 2-FSK. Compute the precision of the 2FSK column at 4~dB from your own matrix: add the column and divide its diagonal entry by the sum (Worked example~13.2).
+\item \phantomsection\label{lab13:step-5}\textbf{Classify a recorded burst.} Cut the strong part of the T-MicroSat-2 burst (102.37–102.46 s) and a noise-only stretch just before it (102.05–102.33 s), move the carrier to 0~Hz, resample from 100~kS/s to 76.8~kS/s (exactly 8 samples per 9600-baud symbol), filter, and apply the same features and tree.
+
+\begin{codeblock}
+fs = 100e3
+x = np.memmap("tmicrosat2_chan100k.cf32", np.complex64, "r")
+burst = np.asarray(x[int(102.37 * fs):int(102.46 * fs)]).astype(complex)       # the strong part of the burst
+quiet = np.asarray(x[int(102.05 * fs):int(102.33 * fs)]).astype(complex)     # just before it: noise only
+fc = -572.0                                    # carrier from the x^2 lines (Lab 11 / Lab 14 step 2)
+mix = lambda v: v * np.exp(-2j * np.pi * fc * np.arange(len(v)) / fs)
+to8 = lambda v: resample_poly(mix(v), 96, 125)  # 100 kS/s -> 76.8 kS/s = 8 samples per 9600-Bd symbol
+yb, yq = chan_filter(to8(burst)), chan_filter(to8(quiet))
+f_real = features(yb, np.mean(np.abs(yq) ** 2))
+snr = 10 * np.log10(np.mean(np.abs(yb) ** 2) / np.mean(np.abs(yq) ** 2) - 1)
+print("step 5: real burst features", {k: round(float(v), 3) for k, v in f_real.items()},
+      f"  S/N in the 1.5 Rs filter {snr:.1f} dB  ->  tree says {tree(f_real)}")
+\end{codeblock}
+
+You should see
+
+\begin{codeblock}
+step 5: real burst features {'c20': 0.068, 'c42': -0.889, 'ifstd': 0.302}   S/N in the 1.5 Rs filter 9.4 dB  ->  tree says GMSK
+\end{codeblock}
+
+The label is right: this is a 9600-baud $h = 1/2$ FSK with Gaussian-like pulse shaping. But look at $C_{42}$: $-0.889$ against a threshold of $-0.87$. A slightly fading burst, or a noise measurement taken in the wrong place, would have tipped it to QPSK. Try the noise stretch 100.0–101.0 s instead: it contains another signal, the noise power comes out 3.1~dB too high, and the features change.
+\end{steps}
+\end{workedbox}
+
+\needspace{0.5\textheight}\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab13_confusion.png}
+\caption{Step 4: the four-class tree at $E_s/N_0 = 12$, 4 and 0~dB, 200 frames per class, rows normalised. BPSK survives everything because its $x^2$ line is so strong; the frequency-spread feature is the first to fail. Source: \emph{scripts/ch10-17-labs-appendices/lab13\_confusion.py}.}\label{fig:lab13-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{GMSK's $\boldsymbol{C_{42}}$ is far from $\boldsymbol{-1}$ and its frequency spread is huge.} The Gaussian pulse must have unit area: normalise \code{g} by its sum, and do not multiply by the samples per symbol. A frequency pulse that is 8 times too large gives $h = 4$.
+\item \textbf{Arrays of length 129 instead of 128.} The RRC filter is longer than a short frame; use the full convolution and cut it, as in step 1, rather than \code{mode="same"}.
+\item \textbf{Every feature drifts with SNR.} You forgot to subtract the noise power, or measured it through a different filter.
+\item \textbf{The real burst comes out QPSK or 16QAM.} Check the time window (the burst is only about 100~ms long) and that the noise stretch is really quiet: plot the filtered power against time first.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Add OQPSK and 16QAM and reproduce Figure~\ref{fig:ch13-9}. Which pairs confuse first as the SNR drops, and why (\S\ref{sec:ch13-13.9})?
+\item Train a random forest (\code{sklearn.ensemble.RandomForestClassifier}) on the same features at all SNRs and compare with the tree, as in Figure~\ref{fig:ch13-11}.
+\item Make thresholds that depend on a measured SNR. How much of the forest's advantage do you recover?
+\item For a learned classifier on a real benchmark, and what its accuracy does and does not mean, read \hyperref[appE:rml24]{Appendix~E} on the RML24 satellite dataset.
+\end{itemize}

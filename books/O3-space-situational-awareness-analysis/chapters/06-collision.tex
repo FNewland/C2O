@@ -1,0 +1,601 @@
+% Chapter 06 - Collision probability and rates (writer W2)
+\chapter{Collision probability and rates}\label{ch:06}
+
+Two very different questions are both called ``collision risk''. The first is
+statistical: how many collisions should we expect per year among the objects in a shell,
+given how crowded it is? The second is specific: will these two objects, which will pass
+within a kilometre of each other at 03:14 next Tuesday, actually hit? The first is answered
+by the kinetic theory of gases and drives environment indicators, the CRASH clock and the
+long-term models of \cref{ch:08}. The second is answered by conjunction screening and the
+probability of collision $\Pc$, and drives operators' manoeuvre decisions (\cref{ch:07}).
+They share a vocabulary (cross-section, relative speed, hard-body radius) and they are
+often confused, especially when counts of ``high-probability conjunctions'' are quoted as if
+they measured the statistical rate. This chapter derives both, shows how Orrery computes
+them on public data, and spends some time on how to count high-$\Pc$ events without fooling
+yourself.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Derive the particle-in-a-box collision rate for a shell and compute it from
+        residence-weighted counts, cross-sections and pair kernels.
+  \item Apply the \SI{40}{J/g} catastrophic criterion and explain why a collision count is
+        an upper bound on catastrophic collisions.
+  \item Compute the CRASH clock from shell rates and critique comparisons between
+        clocks built with different collision definitions.
+  \item Derive the two-dimensional short-encounter $\Pc$, its small-radius approximation
+        and Alfano's maximum $\Pc$, and explain covariance dilution.
+  \item Interpret counts of high-$\Pc$ events from screening, SOCRATES and public
+        conjunction data messages, and explain why they cannot be added up.
+\end{itemize}
+\end{outcomes}
+
+\section{The particle in a box}\label{sec:06-pib}
+
+Think of the objects in one altitude band as molecules of a gas in a container of volume
+$V$. A target of cross-section $\sigma$ moving at speed $v_\mathrm{rel}$ relative to a
+uniform population of density $n$ sweeps a volume $\sigma v_\mathrm{rel}\,\dd t$ in time
+$\dd t$ and meets, on average, $n\sigma v_\mathrm{rel}\,\dd t$ objects. That is the flux
+argument of \cref{sec:05-flux}. Summing over all targets in the box and dividing by two,
+because each collision involves two objects, gives the expected number of collisions per
+unit time:
+
+\begin{derivation}{collision rate in a shell}
+Let families $i=1,\dots,I$ have residence-weighted counts $n_i$ in band $h$ of volume
+$V_h$. A member of family $i$ meets members of family $j$ at the rate
+$(n_j/V_h)\sigma_{ij}K_{ij}$, where $K_{ij}$ is the pair kernel (the latitude-resolved mean
+relative speed of \cref{eq:05-L}) and $\sigma_{ij}=(\sqrt{A_i}+\sqrt{A_j})^2$ the
+combined cross-section. There are $n_i$ such members. Summing over $i$ and $j$ counts every
+pair twice, so
+\begin{equation}
+  C_h = \frac12\sum_{i}\sum_{j}\frac{n_i\,n_j\,\sigma_{ij}\,K_{ij}}{V_h},
+  \label{eq:06-pib}
+\end{equation}
+in collisions per unit time. With members of different areas inside a family the
+cross-section is averaged exactly through the moments of \cref{eq:05-sigma}:
+$\sum_{k\in i}\sum_{l\in j}(\sqrt{A_k}+\sqrt{A_l})^2 = S^{(2)}_in_j + 2S^{(1)}_iS^{(1)}_j
++ n_iS^{(2)}_j$. If collisions are rare and independent, the number in time $t$ is Poisson
+with mean $C t$, the waiting time to the first is exponential with mean $1/C$, and
+$P(\text{at least one in } t) = 1-e^{-Ct}$.
+\end{derivation}
+
+Two features of \cref{eq:06-pib} govern everything that follows. The rate grows with the
+\emph{square} of the number of objects in a band: doubling a shell's population
+quadruples its internal collision rate. And it is linear in cross-section, so the
+choice of areas (\cref{sec:06-cross}) is as important as the counts.
+
+\begin{workedexample}{the busiest band}
+On 13 November 2026 the band \SIrange{450}{475}{km} holds \num{6226} residence-weighted
+objects, almost all Starlink satellites. Treat them as one family of mean area
+\SI{25}{m^2} (a mix of V1.5 at \SI{12}{m^2} and V2 Mini at \SI{30}{m^2}), so
+$\sigma\approx4\times\SI{25}{m^2}=\SI{1.0e-4}{km^2}$, with the \ang{53} self-kernel
+$K=\SI{6.1}{km/s}$ and $V=\SI{1.47e10}{km^3}$:
+\[
+  C \approx \frac12\frac{6226^2\times1.0\times10^{-4}\times6.1}{1.47\times10^{10}}
+  \;\si{s^{-1}} = \SI{8.0e-7}{s^{-1}} \approx 25 \text{ per year.}
+\]
+Orrery's full calculation, with the band's actual mix of inclinations (\ang{43} and \ang{53}
+shells) and areas, gives \num{30.2} per year for this band alone, out of \num{41.1} for all
+of LEO. With no avoidance, the shell would see a collision every fortnight. It does not,
+because the satellites manoeuvre; \cref{ch:07} quantifies how much that removes.
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch06_shell_rates}
+  \caption{Expected collisions per year among catalogued objects in each \SI{25}{km} band,
+  no avoidance, with the latitude-resolved and the shell-average pair kernels. Orrery live
+  snapshot, 13 Nov 2026.}
+  \label{fig:06-shell-rates}
+\end{figure}
+
+\Cref{fig:06-shell-rates} shows the profile. Two bands near \SI{475}{km} carry more than
+95~\% of the no-avoidance rate; the next peak, near \SI{360}{km}, is another group of
+Starlink satellites (870 of the 925 objects in that band), most of them raising or lowering
+their orbits. The historical debris belt between 750 and \SI{1000}{km},
+which dominated every collision estimate until 2020, now contributes about 0.16 collisions per year. That does not make it harmless: its collisions are between derelicts
+that cannot dodge, and their debris lasts for centuries (\cref{ch:08}).
+
+\begin{orrerybox}[: particle in a box per shell]
+\orrery{flux.pairwise\_collision\_rate\_per\_shell(table, involving=None,
+catastrophic\_fraction=1.0)} evaluates \cref{eq:06-pib} on a flux table
+(\texttt{orrery/risk/core/flux.py}):
+\begin{lstlisting}
+def _pair_term(table, ma, mb):
+    """T(A, B) per band: sum_ij v_ij (S2a_i nb_j + 2 S1a_i S1b_j + na_i S2b_j) / V"""
+    na, s1a, s2a = table.n[ma].sum(0), table.s1[ma].sum(0), table.s2[ma].sum(0)
+    nb, s1b, s2b = table.n[mb].sum(0), table.s1[mb].sum(0), table.s2[mb].sum(0)
+    v = table.v_rel
+    t = (np.einsum("aij,ai,aj->a", v, s2a, nb)
+         + 2 * np.einsum("aij,ai,aj->a", v, s1a, s1b)
+         + np.einsum("aij,ai,aj->a", v, na, s2b))
+    return t / table.volume_km3 * KM_PER_YEAR * M2_TO_KM2
+
+def pairwise_collision_rate_per_shell(table, involving=None, catastrophic_fraction=1.0):
+    allm = np.ones(len(table.groups), dtype=bool)
+    rate = 0.5 * _pair_term(table, allm, allm)
+    if involving is not None:
+        inv = table._gmask(involving)
+        rate = rate - 0.5 * _pair_term(table, ~inv, ~inv) if (~inv).any() else rate
+    rate = np.maximum(rate, 0.0) * catastrophic_fraction
+    return {bid: float(r) for bid, r in zip(table.band_ids, rate) if r > 0}
+\end{lstlisting}
+The \texttt{involving} argument counts only pairs with at least one member of the named
+groups, as all pairs minus pairs with neither: $\tfrac12[T(\text{all},\text{all}) -
+T(\text{others},\text{others})]$. The CRASH clock (\cref{sec:06-crash}) uses it with the
+manoeuvrable group S.
+\end{orrerybox}
+
+\section{Cross-sections, hard bodies and bus tables}\label{sec:06-cross}
+
+A collision happens when two bodies touch. Statistical models replace each body by a
+sphere, so a collision is a pass with centre distance below $r_1+r_2$, and the combined
+cross-section is $\sigma=\pi(r_1+r_2)^2$. Which radius? Two conventions are in use.
+\begin{description}
+  \item[Equal-area radius] $r=\sqrt{A/\pi}$, with $A$ the attitude-averaged projected
+        area. Then $\sigma=(\sqrt{A_1}+\sqrt{A_2})^2$, which reduces to $4A$ for equal
+        bodies. This is the right choice for \emph{expected} rates: averaged over random
+        orientations, a convex body presents its mean projected area.
+  \item[Circumscribing radius] the radius of the sphere that encloses the whole body,
+        solar arrays included. It can never miss a contact, so operators use it for
+        conjunction screening, where missing a collision is worse than a false alarm.
+\end{description}
+For a Starlink V2 Mini the bus table gives $A\approx\SI{30}{m^2}$ (equal-area radius
+\SI{3.1}{m}) and a circumscribing radius of about \SI{15}{m}, because its two arrays span
+about \SI{30}{m} tip to tip. For a pair of V2 Minis the hard-body radius $\HBR$ is
+\SI{6.2}{m} in one convention and \SI{30}{m} in the other, and $\HBR^2$ differs by a factor
+of 23.
+
+The public catalogue does not give areas. Orrery's \emph{bus table}
+(\texttt{orrery/data/buses.json}, read by \orrery{flux.area\_for}) matches names and launch
+dates to average cross-section, mass, circumscribing radius and demise class for the main
+constellation buses and upper stages; each row carries its basis and is marked
+approximate or estimate where the figure is not from a primary source. Objects not in the
+table take a DISCOS area, then the SATCAT radar cross-section clipped to
+\SIrange{0.01}{50}{m^2}, then a type default (payload \SI{2}{m^2}, rocket body
+\SI{10}{m^2}, debris \SI{0.05}{m^2}, unknown \SI{0.1}{m^2}). Masses follow the same order,
+with \SI{0.2}{kg} for debris of unknown mass, the breakup-model mass of a fragment at the
+\SI{10}{cm} catalogue threshold.
+
+\section{When is a collision catastrophic?}\label{sec:06-catastrophic}
+
+Not every collision destroys both bodies. The NASA standard breakup model
+\citep{johnson2001nasa} calls a collision \emph{catastrophic} when the specific energy
+of the projectile relative to the target exceeds \SI{40}{J/g}:
+\begin{equation}
+  E^* = \frac{\tfrac12 m_p v_\mathrm{rel}^2}{m_t} > \SI{40}{J\per\gram},
+  \label{eq:06-40jg}
+\end{equation}
+where $m_p$ is the mass of the lighter body (projectile) and $m_t$ that of the heavier
+(target). Above the threshold both bodies fragment completely; below it the target is
+cratered or loses an appendage and only the projectile is destroyed (\cref{ch:08}).
+
+\begin{workedexample}{how small a projectile is lethal?}
+At \SI{10}{km/s} a \SI{1}{kg} fragment carries
+$\tfrac12\times1\times(10^4)^2=\SI{5e7}{J}$. Dividing by \SI{40}{J/g} gives
+$\SI{1.25e6}{g}$: it breaks up any target lighter than \SI{1250}{kg} catastrophically.
+A \SI{0.2}{kg} fragment at the same speed breaks up targets up to \SI{250}{kg}: a CubeSat
+or a Starlink V1.0, but not a V2 Mini (\SI{800}{kg}) or an SL-16 stage (\SI{9}{t}).
+Between two intact satellites at LEO speeds the test is almost always passed.
+\end{workedexample}
+
+The particle-in-a-box rate counts \emph{all} collisions. Applying \cref{eq:06-40jg} needs
+masses for every pair, which the flux table does not keep, so Orrery's environment
+indicators treat the rate as an upper bound on catastrophic collisions. The source-sink
+model of \cref{ch:08} applies the test per species pair, drawing masses from the
+catalogue's mass distributions. On the snapshot it finds that intact-on-intact pairs are
+catastrophic in more than 98~\% of collisions, while debris hitting an active manoeuvrable
+satellite is catastrophic in only 14~\% (the satellites are heavy, the fragments light).
+Overall 96~\% of the year-0 rate is catastrophic.
+
+\section{The CRASH clock}\label{sec:06-crash}
+
+\citet{thiele2025orbital} proposed the \emph{Collision Realisation And Significant Harm}
+(CRASH) clock: the expected time to the first collision if every operator stopped
+manoeuvring today. It is the reciprocal of a total rate,
+\begin{equation}
+  \Tcrash = \frac{1}{\sum_h C_h} ,
+  \label{eq:06-crash}
+\end{equation}
+and it measures how much the environment depends on continuous, error-free collision
+avoidance. A short clock does not mean a collision is imminent (operators do manoeuvre); it
+means that a loss of situational awareness or control, from a solar storm or a ground
+segment failure, would very quickly turn into collisions.
+
+Definitions matter enormously here. In version 3 of their paper, Thiele et al.\ use
+\SI{1}{km} radial shells, the isotropic mean relative speed $\tfrac43v$, and
+cross-sections of \SI{300}{m^2} for satellite and rocket-body pairs, \SI{79}{m^2} for
+debris against intact objects and \SI{0.03}{m^2} for debris pairs; these correspond to
+close-approach distances of 10, 5 and \SI{0.1}{m} and are deliberately illustrative. They
+report \num{5.5} days for June 2025 against 164 days for 2018, and \num{2.5} days by May 2026.
+An earlier version of the same paper reported \num{2.8} and 121 days with different
+choices, so any citation must name the version.
+
+\begin{orrerybox}[: CRASH clock]
+Orrery computes the clock from physical cross-sections (bus table and fall-backs),
+counting only pairs that involve at least one manoeuvrable satellite (group S), because
+those are the pairs that avoidance protects:
+\begin{lstlisting}
+crash_rates = fx.pairwise_collision_rate_per_shell(table, involving=["S"])
+crash = om.crash_clock_days(crash_rates)    # 365.25 / sum(rates)
+\end{lstlisting}
+(\texttt{orrery/risk/environment/orbits\_data.py, snapshot}). On the snapshot the
+latitude-resolved rate of pairs involving S is \num{40.8} per year, so
+$\Tcrash=365.25/40.8=\num{9.0}$ days; with the shell-average kernel it is \num{48.4} per year
+and \num{7.5} days. Pairs with no manoeuvrable member contribute only \num{0.33} collisions
+per year. The goalpost is Orrery's own 2018 survivor reconstruction (the paper's reference
+year), with ``critical'' at a thirtieth of it, on a log scale.
+\end{orrerybox}
+
+\begin{workedexample}{why Orrery's 2018 clock is so long}
+Orrery's raw 2018 reconstruction gives a CRASH clock of about \num{31000} days, against the
+paper's 164. Three factors explain the gap. (i) In 2018 few active satellites are
+classified manoeuvrable (Starlink had not launched), and Orrery counts only pairs involving
+them: the all-pairs rate of the 2018 reconstruction is \num{0.142} per year, a clock of
+about \num{2600} days. (ii) The paper's \SI{300}{m^2} cross-section is about 40 times
+Orrery's typical physical $\sigma$ for intact pairs of a few square metres each, which takes
+\num{2600} days to about 65. (iii) Coverage: the 2018 reconstruction misses 37~\% of the
+objects then in orbit ($c=0.63$), and pair rates scale with $c^2$, which accounts for
+another factor of about 2.5. The two clocks agree once definitions are aligned; they
+measure different things until then. The lesson generalises: compare trends of a clock
+within one definition, never levels across definitions.
+\end{workedexample}
+
+\section{Conjunction screening}\label{sec:06-screening}
+
+The statistical rate says nothing about which pairs will meet. For that you must
+propagate every pair and find their close approaches, which for \num{33000} objects means
+about $5\times10^8$ pairs. Screening is a cascade of cheap filters followed by an
+expensive search \citep{hoots1984analytic}:
+\begin{enumerate}
+  \item \textbf{Apogee/perigee filter.} Two orbits can only meet if their radial ranges
+        $[r_p,r_a]$ overlap within a pad $D$. A sorted sweep finds all overlapping pairs in
+        $O(N\log N)$ time plus the output size.
+  \item \textbf{Orbit path (geometric) filter.} Near the mutual line of nodes of two
+        orbit planes, the two paths must come within $D$; otherwise they never meet,
+        whatever the timing.
+  \item \textbf{Time filter.} Both objects must be inside a small angular window around
+        the same node at overlapping times. Crossing times follow from Kepler's equation
+        with secular rates.
+  \item \textbf{Fine search.} For surviving intervals, propagate both objects, find the
+        time of closest approach (TCA) by minimising the range, and keep events with miss
+        distance below the screening distance.
+\end{enumerate}
+
+\begin{orrerybox}[: screening]
+\orrery{orrery.analytics.conjunction.run} screens a 7-day window with a \SI{5}{km}
+screening distance (\texttt{DEFAULT\_SCREEN\_KM}). The filters work on $D+\SI{25}{km}$
+(\texttt{FILTER\_MARGIN\_KM}) to cover SGP4 short-period terms that the secular filter
+model ignores, and re-anchor elements from SGP4 every three hours so that drag and $J_2$
+are carried by SGP4. The fine search samples SGP4 and refines TCA by bounded Brent
+minimisation; a test compares the filtered screen with a brute-force sampled one. Measured
+throughput is about \num{2300} apogee/perigee-surviving pairs per second per core; a full
+catalogue screen is estimated at about 36 core-hours, so Orrery screens incrementally
+(objects with new element sets each hour) and runs the full screen daily. The classical
+path filter is weak inside dense same-plane shells such as Starlink's, where many pairs are
+nearly coplanar.
+\end{orrerybox}
+
+\section{Probability of collision}\label{sec:06-pc}
+
+At TCA the two objects have positions $\vect{r}_1,\vect{r}_2$ known only to within their
+position covariances $\mat{C}_1,\mat{C}_2$ (\cref{ch:04}). For most LEO encounters the
+relative speed is several kilometres per second and the encounter lasts a fraction of a
+second, which justifies the \emph{short-encounter} assumptions: relative motion is a
+straight line at constant velocity during the encounter, position uncertainty is Gaussian
+and constant over it, and velocity uncertainty is negligible
+\citep{foster1992parametric,akella2000probability,chan2008spacecraft}.
+
+\begin{derivation}{the two-dimensional short-encounter Pc}
+Let $\vect{d}=\vect{r}_2-\vect{r}_1$ be the relative position at TCA and
+$\vect{u}=\vect{v}_2-\vect{v}_1$ the relative velocity. With independent errors the
+relative position error has covariance $\mat{C}=\mat{C}_1+\mat{C}_2$. Define the
+\emph{encounter frame}: $\hat{\vect z}$ along $\vect u$, $\hat{\vect x}$ along the part of
+$\vect d$ normal to $\vect u$, and $\hat{\vect y}=\hat{\vect z}\times\hat{\vect x}$.
+Under straight-line motion the objects collide if the relative trajectory pierces the
+disc of radius $\HBR$ centred on the primary in the $x$--$y$ plane (the encounter plane).
+Integrating along $z$ removes the time dimension, leaving a two-dimensional Gaussian with
+mean $\vect m=(d_x,d_y)$ (the projected miss) and covariance $\mat{C}_{xy}$ (the projection
+of $\mat C$):
+\begin{equation}
+  \Pc = \iint_{x^2+y^2\le\HBR^2}
+  \frac{1}{2\pi\sqrt{\det\mat{C}_{xy}}}
+  \exp\!\left[-\tfrac12(\vect{x}-\vect{m})^{\mathsf T}\mat{C}_{xy}^{-1}(\vect{x}-\vect{m})\right]\dd x\,\dd y .
+  \label{eq:06-pc}
+\end{equation}
+Rotating to the principal axes of $\mat{C}_{xy}$ (standard deviations $\sigma_x,\sigma_y$,
+miss components $m_x,m_y$) and integrating $y$ across each chord of the disc analytically
+gives a one-dimensional integral \citep{alfano2005numerical}, with the half-chord
+$h(x)=\sqrt{\HBR^2-x^2}$:
+\begin{equation}
+  \Pc = \int_{-\HBR}^{\HBR}\frac{e^{-(x-m_x)^2/2\sigma_x^2}}{\sqrt{2\pi}\,\sigma_x}\,
+  \tfrac12\left[\operatorname{erf}\frac{h(x)-m_y}{\sqrt2\sigma_y}+\operatorname{erf}\frac{h(x)+m_y}{\sqrt2\sigma_y}\right]\dd x,
+  \label{eq:06-pc1d}
+\end{equation}
+When $\HBR$ is small compared with $\sigma_x,\sigma_y$, the density is nearly constant over
+the disc and
+\begin{equation}
+  \Pc \approx \frac{\HBR^2}{2\sigma_x\sigma_y}\exp\!\left[-\tfrac12\left(\frac{m_x^2}{\sigma_x^2}+\frac{m_y^2}{\sigma_y^2}\right)\right] .
+  \label{eq:06-pcsmall}
+\end{equation}
+\end{derivation}
+
+Chan's series expansion \citep{chan2008spacecraft} and Patera's contour integral
+\citep{patera2001general} are equivalent formulations; Orrery uses Chan's series only as a
+cross-check. The short-encounter assumptions fail for slow encounters (GEO, or two
+satellites of the same shell meeting at a shallow angle), where the relative trajectory
+curves during the encounter and long-encounter methods are needed
+\citep{nasa2023ca}.
+
+\begin{orrerybox}[: Pc in Orrery]
+\orrery{conjunction.pc\_circle\_2d} implements \cref{eq:06-pc1d}, with the substitution
+$x=\HBR\sin t$ to remove the square-root endpoint singularity of the chord
+(\texttt{orrery/analytics/conjunction.py}):
+\begin{lstlisting}
+def pc_circle_2d(miss_xy, cov_xy, hbr: float) -> float:
+    cov = np.asarray(cov_xy, float)
+    w, V = np.linalg.eigh(0.5 * (cov + cov.T))
+    w = np.maximum(w, 1e-30 * max(w.max(), 1e-30))
+    sx, sy = np.sqrt(w)
+    mx, my = V.T @ np.asarray(miss_xy, float)
+    R = float(hbr)
+    r2 = math.sqrt(2.0)
+
+    def f(t):
+        x = R * math.sin(t)
+        half = R * math.cos(t)
+        gx = math.exp(-0.5 * ((x - mx) / sx) ** 2) / (math.sqrt(2 * math.pi) * sx)
+        py = 0.5 * (math.erf((half - my) / (r2 * sy)) + math.erf((half + my) / (r2 * sy)))
+        return gx * py * half
+
+    pts = [math.asin(max(-1.0, min(1.0, mx / R)))]
+    val, _ = integrate.quad(f, -math.pi / 2, math.pi / 2, points=pts,
+                            epsabs=0.0, epsrel=1e-10, limit=400)
+    return float(min(max(val, 0.0), 1.0))
+\end{lstlisting}
+\orrery{characterise} builds the encounter frame at TCA, takes each object's covariance
+from its state if supplied, else from Orrery's empirical GP error model
+(\orrery{orrery.state.errors}, \cref{ch:04}), grown to the TCA, and records the radius
+convention and the dilution flag with the event.
+\end{orrerybox}
+
+\subsection{Maximum Pc and covariance dilution}\label{sec:06-dilution}
+
+What if the covariance is unknown? \citet{alfano2005relating} asked for the largest $\Pc$
+any covariance could produce for a given geometry. For an isotropic covariance
+$\sigma_x=\sigma_y=\sigma$ and miss $d$, \cref{eq:06-pcsmall} is
+$\Pc\approx(\HBR^2/2\sigma^2)\,e^{-d^2/2\sigma^2}$. Setting the derivative with respect to
+$\sigma$ to zero gives $\sigma^\star=d/\sqrt2$ and
+\begin{equation}
+  \Pc^{\max} = \frac{\HBR^2}{e\,d^2} .
+  \label{eq:06-pcmax}
+\end{equation}
+This is what CelesTrak's SOCRATES reports as MAX PROB for every conjunction of active
+payloads it finds on GP data \citep{kelso2006socrates}. It is an \emph{upper bound over
+covariance sizes}, not a probability.
+
+The same calculation exposes a trap. For $\sigma<\sigma^\star$, a larger covariance raises
+$\Pc$; for $\sigma>\sigma^\star$, a larger covariance \emph{lowers} it, and as
+$\sigma\to\infty$, $\Pc\to0$ like $1/\sigma^2$. That region is the \emph{dilution region}:
+there a small $\Pc$ says that we do not know where the objects are, not that they are safe
+\citep{hejduk2019dilution}. \citet{balch2019satellite} show this is a case of a general
+result, the false confidence theorem: a probability computed from poor data can assign low
+probability to a dangerous event with high confidence. In a general (non-isotropic) case
+the relevant scale is $\sigma_c=|\vect m|/\sqrt{\vect m^{\mathsf T}\mat{C}_{xy}^{-1}\vect m}$,
+the combined standard deviation along the miss direction.
+
+\begin{workedexample}{dilution for a 1 km miss}
+Take $d=\SI{1}{km}$, $\HBR=\SI{20}{m}$. Then $\Pc^{\max}=(0.02)^2/(e\times1)=\num{1.5e-4}$
+at $\sigma^\star=\SI{0.71}{km}$. At $\sigma=\SI{0.5}{km}$,
+$\Pc=(4\times10^{-4}/0.5)\,e^{-2}=\num{1.1e-4}$. At $\sigma=\SI{1.41}{km}$ (twice
+$\sigma^\star$), $\Pc=(4\times10^{-4}/4)\,e^{-1/4}=\num{7.8e-5}$, about half the maximum;
+at $\sigma=\SI{5}{km}$ it is \num{8e-6}. GP orbits propagated three days ahead in LEO have
+along-track errors of several kilometres (\cref{ch:04}), so many public-orbit conjunctions
+sit far into the dilution region. \Cref{fig:06-dilution} shows the curves.
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch06_dilution}
+  \caption{$\Pc$ against the ratio of the combined 1-sigma to the miss distance, for an
+  isotropic covariance, a \SI{1}{km} miss and three hard-body radii, from
+  \orrery{pc\_circle\_2d}. Open circles: Alfano's maximum \cref{eq:06-pcmax}. Shaded:
+  Orrery's dilution flag. Analytic.}
+  \label{fig:06-dilution}
+\end{figure}
+
+\begin{orrerybox}[: event flags]
+Every stored conjunction carries flags from \orrery{conjunction.event\_flags}:
+\begin{lstlisting}
+kind = "max_pc" if pc is None and pc_max is not None else "pc"
+...
+if miss_km is not None and miss_km > 0:
+    s_max = miss_km / math.sqrt(2.0)
+    out["sigma_at_max_km"] = s_max
+    if hbr_km and hbr_km < 0.5 * miss_km:
+        out["pc_max_bound"] = pc_max_alfano(miss_km, hbr_km)
+    if kind == "pc" and sigma_combined_km is not None and math.isfinite(sigma_combined_km):
+        ratio = sigma_combined_km / s_max
+        out.update(dilution_known=True, dilution_ratio=ratio, diluted=bool(ratio > factor))
+\end{lstlisting}
+\texttt{pc\_kind} is \texttt{"max\_pc"} for SOCRATES rows (stored in \texttt{pc\_max},
+never used as a $\Pc$); \texttt{diluted} is set when $\sigma_c>2\,d/\sqrt2$
+(\texttt{DILUTION\_FACTOR = 2}), where $\Pc$ has fallen to about half its maximum and is
+still falling. Each event also records \texttt{hbr:equal\_area} or
+\texttt{hbr:circumscribing}; the equal-area radius is the default because it is the same
+area the statistical rates use, and the alternative $\Pc$ is stored when a circumscribing
+radius is known.
+\end{orrerybox}
+
+\subsection{Do conjunctions add up to the rate?}\label{sec:06-sum}
+
+If every pair were screened with realistic covariances, the sum of $\Pc$ over all
+conjunctions in a period would estimate the expected number of collisions in that period,
+the same quantity as the particle-in-a-box rate times the period
+\citep{hall2021expected}. The identity is a useful check on both calculations, and the
+snapshot shows how far public data is from satisfying it. The no-avoidance rate of
+\num{41.1} per year implies about \num{0.79} expected collisions in seven days. Orrery's
+seven-day screening sums to about \num{0.004}; the public CDMs (a few days ahead) to about
+\num{0.12}; SOCRATES maximum $\Pc$ values to about 44, which is meaningless because a sum
+of upper bounds bounds nothing useful.
+
+\begin{holebox}[: incomplete screening]
+\textbf{What is missing.} Most pairs. Orrery screens a configured set of primary objects
+against the catalogue and refreshes incrementally, so its \num{22255} events are about
+5~\% of the conjunctions SOCRATES lists for active payloads; its $\Pc$ values are diluted
+by GP errors; and it uses equal-area radii.
+\textbf{Which way it biases.} Summed public-orbit $\Pc$ understates expected collisions,
+here by a factor of about 200.
+\textbf{How big.} Two orders of magnitude on the snapshot; the shortfall from screening
+coverage alone is a factor of about 20, the rest is dilution and radius convention.
+\textbf{What would fix it.} Full-catalogue screening with calibrated covariances, then the
+comparison becomes a validation of both the flux model and the error model.
+\end{holebox}
+
+\section{Counting high-Pc events honestly}\label{sec:06-counting}
+
+A popular indicator of congestion is the number of conjunctions above some $\Pc$ threshold,
+often \num{e-4}, the threshold at which many operators plan a manoeuvre \citep{nasa2023ca}.
+Orrery holds three kinds of probability number, and the snapshot shows how differently
+they behave (\cref{fig:06-pc-hist}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch06_pc_hist}
+  \caption{Distributions of the probability numbers Orrery holds, by source: Orrery's
+  screening of public orbits ($\Pc$, diluted events hatched), CelesTrak SOCRATES maximum
+  possible $\Pc$, and Space-Track public conjunction data messages. Dashed line
+  \num{e-4}; dotted \num{3e-7}. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:06-pc-hist}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Orrery screening} (next 7 days): \num{22255} events with a $\Pc$ from GP orbits
+        and the empirical error model. None reaches \num{e-4}; 8 exceed \num{e-5}; median
+        $\Pc$ \num{3.5e-8}. \num{3838} (17~\%) are flagged diluted. Median miss distance
+        \SI{3.5}{km}.
+  \item \textbf{SOCRATES}: \num{397629} rows, all with a maximum possible $\Pc$ only;
+        \num{28664} (7.2~\%) have MAX PROB $\geq$ \num{e-4}.
+  \item \textbf{Public CDMs} from Space-Track: 226 messages, all 213 with a $\Pc$ above
+        \num{e-4}, median miss \SI{163}{m}. Public CDMs are released only for the most
+        serious events, so their distribution is selected by construction.
+\end{itemize}
+The three counts of ``events above \num{e-4}'' are 0, \num{28664} and 213. None is wrong,
+and none can be added to another. A maximum $\Pc$ is a bound and counts the geometry, not
+the risk. A public-orbit $\Pc$ is diluted by large GP errors, so it rarely reaches any
+operator's threshold. CDMs come from precise orbits and real covariances but are a
+filtered sample.
+
+\begin{orrerybox}[: high-Pc indicator]
+\orrery{orbits\_data.conjunction\_metrics} counts distinct events (same pair, TCA within
+ten minutes) over the last 30 days and keeps four numbers apart: \texttt{high\_pc}
+(covariance-based $\Pc\geq\num{e-4}$), \texttt{high\_max\_pc} (only a maximum possible
+$\Pc\geq\num{e-4}$), \texttt{diluted}, and \texttt{diluted\_high\_max}. On the snapshot,
+for the 30 days to 13 November 2026, \texttt{high\_pc} is 9 and \texttt{high\_max\_pc} is
+\num{2135}. Before November 2026 the indicator counted $\max(\Pc,\Pc^{\max})$, so older
+values are not comparable one for one.
+\end{orrerybox}
+
+\begin{holebox}[: Pc from public orbits]
+\textbf{What is missing.} Real covariances. GP element sets carry none; Orrery's error
+model (\cref{ch:04}) was built from literature coefficients and is being refitted against
+SupGP.
+\textbf{Which way it biases.} With errors of kilometres, most public-orbit $\Pc$ values sit in
+or near the dilution region: they understate the risk of the closest approaches and
+overstate it for wide misses. The count of events above a threshold is biased low.
+\textbf{How big.} On the snapshot no public-orbit event reaches \num{e-4}, while 213 CDMs
+from precise orbits do.
+\textbf{What would fix it.} Operator ephemerides with covariance (SupGP covers some
+constellations), calibrated error models, and reporting the dilution ratio with every
+$\Pc$.
+\end{holebox}
+
+\begin{holebox}[: hard-body radius and attitude]
+\textbf{What is missing.} Shapes and attitudes. A sphere of equal area is right on average
+and wrong for any one encounter; a circumscribing sphere is safe and grossly pessimistic
+for a satellite with long arrays.
+\textbf{Which way it biases.} For small $\HBR$, $\Pc\propto\HBR^2$: switching a V2 Mini
+pair from equal-area to circumscribing radii multiplies $\Pc$ by about 23.
+\textbf{How big.} More than an order of magnitude for flat-panel constellation buses; a
+factor of 2--4 for compact bodies.
+\textbf{What would fix it.} Operators' published hard-body radii and attitude laws;
+Orrery records which convention set each $\Pc$ and stores the other, so analyses can show
+both.
+\end{holebox}
+
+\begin{holebox}[: rates are not risks of catastrophe]
+\textbf{What is missing.} Masses and the catastrophic test in the flux table, and the
+untracked 1--\SI{10}{cm} population.
+\textbf{Which way it biases.} The particle-in-a-box rate counts all catalogued
+collisions, so it overstates catastrophic collisions (by about 4~\% on the snapshot) and
+understates mission-ending impacts, which are dominated by small debris.
+\textbf{How big.} Small; and up to an order of magnitude, respectively.
+\textbf{What would fix it.} Masses for every object, and a cited small-debris flux model
+(Orrery's mission-loss indicator uses an approximate one, \cref{ch:12}).
+\end{holebox}
+
+\section{Summary}\label{sec:06-summary}
+
+The expected number of collisions in a shell is a kinetic-gas sum over pairs of families,
+quadratic in counts and linear in cross-section; the choice between equal-area and
+circumscribing radii and the size of constellation buses move it by large factors. The
+\SI{40}{J/g} test separates catastrophic from non-catastrophic collisions; among intact
+objects nearly all are catastrophic. The CRASH clock is the reciprocal of the rate of
+pairs that avoidance protects; on 13 November 2026 Orrery puts it at nine days, and
+comparisons across definitions are meaningless. For a specific encounter, $\Pc$ integrates
+the combined position uncertainty over the hard-body disc in the encounter plane. Alfano's
+maximum $\Pc$ is a bound, not a probability, and beyond $\sigma=d/\sqrt2$ a poorer covariance
+gives a smaller $\Pc$. Counts of high-$\Pc$ events depend on whose orbits and whose
+probabilities are counted; keep them apart and say which one you show.
+
+\begin{exercises}
+  \item Derive \cref{eq:06-pib} from the flux on one target, and show that the expected
+        waiting time to the first collision is $1/C$ for a Poisson process.
+  \item A band holds two families: 800 satellites of \SI{12}{m^2} at \ang{53} and 400
+        derelicts of \SI{6}{m^2} at \ang{82.5}. With $V=\SI{1.6e10}{km^3}$,
+        $K_{11}=\SI{6}{km/s}$, $K_{22}=\SI{8.2}{km/s}$ and $K_{12}=\SI{9}{km/s}$, compute
+        the collision rate of each pair type per year.
+  \item By how much does the rate in the previous exercise change if the satellite area is
+        \SI{30}{m^2}? If the satellite count doubles?
+  \item Show that for equal-area radii $\sigma=(\sqrt{A_1}+\sqrt{A_2})^2$, and compute the
+        ratio of circumscribing to equal-area $\sigma$ for a V2 Mini pair.
+  \item A \SI{50}{g} fragment hits a \SI{4}{kg} CubeSat at \SI{12}{km/s}. Is the
+        collision catastrophic? What is the smallest catastrophic projectile at
+        \SI{1}{km/s}?
+  \item Derive \cref{eq:06-pcmax} from \cref{eq:06-pcsmall}, and show that at
+        $\sigma=2\sigma^\star$, $\Pc/\Pc^{\max}=\tfrac14e^{3/4}\approx0.53$.
+  \item For a miss of \SI{300}{m} with $\sigma_x=\SI{100}{m}$, $\sigma_y=\SI{2}{km}$ and the
+        miss along $x$, compute $\Pc$ for $\HBR=\SI{10}{m}$ with \cref{eq:06-pcsmall}, then
+        with \orrery{conjunction.pc\_circle\_2d}. Is the event diluted under Orrery's rule?
+  \item (Coding.) Using \orrery{flux.build\_flux\_table} with \texttt{latitude=False},
+        reproduce Orrery's shell-average CRASH clock for the snapshot, then replace the
+        cross-sections by the paper's \SI{300}{m^2} and $\tfrac43v$ kernel. How close do
+        you get to 5.5 days?
+  \item (Coding.) Query the stored conjunctions and plot the dilution ratio against miss
+        distance for Orrery-screened events. What share of events with a miss below
+        \SI{1}{km} is diluted?
+  \item ($\star$) Explain why the short-encounter assumption fails for two Starlink
+        satellites of the same shell meeting at a crossing angle of \ang{2}. Estimate the
+        encounter duration for a \SI{30}{m} hard-body radius.
+  \item (Critique.) A news article reports ``Starlink had \num{28000} high-risk
+        conjunctions last week''. Which of Orrery's numbers is this likely to be, and what
+        is wrong with the claim?
+  \item (Critique.) Why is an equal-area radius the right choice for expected rates and a
+        circumscribing radius the usual choice for manoeuvre decisions? Can the same
+        organisation consistently use both?
+\end{exercises}
+
+\begin{furtherreading}
+\citet{kessler1978collision} set out the kinetic-gas view of satellite collisions;
+\citet{hall2021expected} computes expected rates from ephemerides and is the best modern
+treatment of the link between rates and conjunction statistics. The 2-D $\Pc$ goes back to
+\citet{foster1992parametric}; \citet{akella2000probability}, \citet{patera2001general},
+\citet{alfano2005numerical} and \citet{chan2008spacecraft} give the main derivations and
+numerical methods. \citet{alfano2005relating} derives the maximum $\Pc$;
+\citet{balch2019satellite} and \citet{hejduk2019dilution} explain why low $\Pc$ in the
+dilution region is not reassurance. NASA's handbook \citep{nasa2023ca} describes
+operational practice and thresholds. \citet{hoots1984analytic} is the classic screening
+paper; \citet{kelso2006socrates} describes SOCRATES. The breakup model behind the
+\SI{40}{J/g} test is \citet{johnson2001nasa}, and \citet{thiele2025orbital} define the
+CRASH clock. For the Iridium~33--Cosmos~2251 collision, the only accidental catastrophic
+collision between intact catalogued objects so far, see \citet{kelso2009analysis}.
+\end{furtherreading}

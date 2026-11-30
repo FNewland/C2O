@@ -1,0 +1,205 @@
+\section{Lab~3: Follow one frame down the stack}\label{page:lab03}
+\begin{lede}Decode one AX.25 frame from the T-MicroSat-2 recording, name every field, check its CRC by hand, then rebuild its on-air bits and find them inside the real burst.\end{lede}
+
+\subsection{Goal}
+
+\cref{page:ch03} drew the stack as a diagram. Here you do it on a real frame. A decoder does the hard part (Chapters~10--16 explain how); you then work with its output by hand, in plain Python: read the address field, verify the frame check sequence, push the frame back down through bit stuffing, NRZI and the G3RUH scrambler, and show that the resulting bit pattern really is in the recorded waveform, at a level chance cannot explain.
+
+\subsection{You need}
+
+\begin{itemize}
+\item \code{tmicrosat2\_chan100k.cf32} (\hyperref[appB:station-recordings]{Appendix~B: station recordings}).
+\item A checkout of the satlink-rx repository; its field tools need only numpy (\hyperref[page:appC]{Appendix~C}).
+\item Optional, for step~6: gr-satellites 5.9 (\hyperref[appB:gr-satellites]{Appendix~B: gr-satellites}).
+\end{itemize}
+
+\begin{workedbox}{Steps: Decode, dissect, rebuild, verify}
+\begin{steps}
+\item \phantomsection\label{lab03:step-1}\textbf{Cut out 30 seconds.} The first group of bursts lies between about 35 and 45~s. Copy 30–60~s into its own file so that the decoder runs in a few seconds:
+
+\begin{codeblock}
+python3 -c "
+import numpy as np
+x = np.memmap('tmicrosat2_chan100k.cf32', dtype=np.complex64, mode='r')
+np.asarray(x[3_000_000:6_000_000]).tofile('tms_30s.cf32')"
+\end{codeblock}
+
+Time 0 in the new file is 30.0~s in the original.
+\item \phantomsection\label{lab03:step-2}\textbf{Decode it, with a control.} From the satlink-rx checkout, run the G3RUH/AX.25 burst decoder. \code{--control} runs the identical chain over quiet stretches of the same file, so that you can see how many ``frames'' the machinery produces from noise.
+
+\begin{codeblock}
+python3 satlink/field/decode_g3ruh.py tms_30s.cf32 --fs 100000 --baud 9600 \
+        --control --json-out tms30.json
+\end{codeblock}
+
+The end of the output, as run for this book (4~s on one core):
+
+\begin{codeblock}
+SIGNAL
+  signal  5431 candidates, 5027 distinct, 6 FCS-valid, 1 unique  (chance expects 0.08 — 78x chance)
+    TRON 2-0>TRONGS-0  82 B  LEGAL  baud 9600  BT 1.0  a8a49e9c8ea6e0a8a49e9c4064e103f0b3110133f6050151...
+CONTROL — same chain, same hypothesis count, quiet stretches (rule: away)
+  21 control segments placed, 0 unplaceable (21 signal segments)
+  control 5459 candidates, 5248 distinct, 0 FCS-valid, 0 unique  (chance expects 0.08 — CONSISTENT WITH CHANCE)
+LEDGER  signal: 5027 distinct trials, E[false FCS] = 0.077, E[false FCS+legal address] = 4.67e-12
+\end{codeblock}
+
+Read it from the bottom. The decoder tried 5027 distinct ways of turning bursts into frames (different pulse shapes, timing phases and bit conventions). By chance alone, a 16-bit check passes one random block in 65\,536, so about 0.08 of those trials would pass. One frame passed, and it also has a legal AX.25 address, which chance would produce about $5 \times 10^{-12}$ times. The noise-only control, with the same number of trials, produced nothing. The frame came from the decoder segment that starts 12.87~s into the file (42.87~s into the pass; each segment begins 40~ms before its burst): the burst you measured in Lab~1.
+\item \phantomsection\label{lab03:step-3}\textbf{Name the fields.} AX.25 stores each call-sign character shifted left by one bit; shift right to read it. The seventh byte of each address holds the SSID in bits 1–4, and its lowest bit is 1 on the last address.
+
+\begin{codeblock}
+import json
+b = bytes.fromhex(json.load(open('tms30.json'))['legal_hex'][0])
+print(len(b), 'bytes')
+def call(a):                      # 7 address bytes -> "CALL-SSID"
+    s = ''.join(chr(c >> 1) for c in a[:6]).strip()
+    return f'{s}-{(a[6] >> 1) & 0x0F}', a[6] & 1
+dest, _ = call(b[0:7]); src, last = call(b[7:14])
+print('destination', dest, '| source', src, '| last-address bit', last)
+print('control 0x%02x  PID 0x%02x' % (b[14], b[15]))
+info, fcs = b[16:-2], b[-2:]
+print('information', len(info), 'bytes:', info[:16].hex(' '), '...')
+\end{codeblock}
+
+\begin{codeblock}
+82 bytes
+destination TRONGS-0 | source TRON 2-0 | last-address bit 1
+control 0x03  PID 0xf0
+information 64 bytes: b3 11 01 33 f6 05 01 51 00 01 21 5c 3e 3e 22 22 ...
+\end{codeblock}
+
+Label each part with its layer (\cref{page:ch03}, Figure~\ref{fig:ch03-4}). \textbf{Data link:} destination \code{TRONGS} (a ground-station call sign), source \code{TRON 2} (the satellite); control 0x03 means a UI frame, a broadcast with no acknowledgement; PID 0xF0 means ``no layer-3 protocol''. \textbf{Application:} the 64-byte information field is the satellite's own telemetry. Its first byte changes by one from frame to frame, like a counter; the meaning of the rest is defined by the operators, not by AX.25. \textbf{Data link again:} the last two bytes are the FCS.
+\item \phantomsection\label{lab03:step-4}\textbf{Check the FCS yourself.} The AX.25 FCS is CRC-16/X.25 over everything between the flags except the FCS itself, sent low byte first.
+
+\begin{codeblock}
+def crc_x25(data):
+    c = 0xFFFF
+    for byte in data:
+        c ^= byte
+        for _ in range(8):
+            c = (c >> 1) ^ 0x8408 if c & 1 else c >> 1
+    return c ^ 0xFFFF
+c = crc_x25(b[:-2])
+print('FCS on air', fcs.hex(' '), '| computed 0x%04x | match:' % c, c == fcs[0] | fcs[1] << 8)
+# FCS on air 98 3f | computed 0x3f98 | match: True
+\end{codeblock}
+
+Now change any one byte of \code{info} and run it again: the check fails. Then think about the other direction. For a corrupted frame, exactly one of the 65\,536 possible two-byte FCS values would pass. That is the ``one in 65\,536'' behind step~2's chance expectation, and why a CRC on its own is not proof (\cref{page:ch03}, last pitfall).
+\item \phantomsection\label{lab03:step-5}\textbf{Go back down the stack.} Rebuild the bits the satellite sent: least-significant bit of each byte first, a 0 stuffed after every five 1s, flags around the frame, NRZI coding (a 0 toggles the line, a 1 leaves it), then the G3RUH scrambler $y[n] = x[n] \oplus y[n-12] \oplus y[n-17]$.
+
+\begin{codeblock}
+import numpy as np
+bits, ones, stuffed = [], 0, 0
+for byte in b:
+    for k in range(8):                       # least significant bit first
+        v = (byte >> k) & 1
+        bits.append(v); ones = ones + 1 if v else 0
+        if ones == 5:
+            bits.append(0); ones = 0; stuffed += 1
+FLAG = [0, 1, 1, 1, 1, 1, 1, 0]
+hdlc = np.array(FLAG * 16 + bits + FLAG * 2, np.uint8)   # 16 preamble flags, closing flags
+print('frame bits', 8 * len(b), '+ stuffed zeros', stuffed, '=', len(bits))
+nrzi, s = np.empty_like(hdlc), 0
+for i, v in enumerate(hdlc):                 # NRZI: a 0 toggles the line, a 1 leaves it
+    if v == 0: s ^= 1
+    nrzi[i] = s
+scr, st = np.empty_like(nrzi), np.zeros(17, np.uint8)
+for i, v in enumerate(nrzi):                 # G3RUH: y[n] = x[n] ^ y[n-12] ^ y[n-17]
+    o = v ^ st[11] ^ st[16]
+    scr[i] = o; st = np.r_[o, st[:-1]]
+print('channel bits', len(scr), '-> airtime at 9600 Bd: %.1f ms' % (len(scr) / 9.6))
+print('first 32 HDLC bits ', ''.join(map(str, hdlc[128:160])))
+print('same after NRZI    ', ''.join(map(str, nrzi[128:160])))
+print('same after scramble', ''.join(map(str, scr[128:160])))
+\end{codeblock}
+
+\begin{codeblock}
+frame bits 656 + stuffed zeros 6 = 662
+channel bits 806 -> airtime at 9600 Bd: 84.0 ms
+first 32 HDLC bits  00010101001001010111100100111001
+same after NRZI     10110011011011001111101101111011
+same after scramble 01010100011011010001011110011100
+\end{codeblock}
+
+The first eight HDLC bits, \code{00010101}, are 0xA8 (the shifted ``T'') read least-significant bit first. After NRZI and scrambling they are unrecognisable, which is the point of scrambling (\cref{page:ch15}). The total, 806 channel bits, is 84~ms at 9600~Bd, against the 87~ms burst you measured in Lab~1: the frame fills the burst.
+
+The receiver goes the other way: descramble with $x[n] = y[n] \oplus y[n-12] \oplus y[n-17]$, which needs no knowledge of the transmitter's starting state, then NRZI-decode. Check that it works on your rebuilt stream:
+
+\begin{codeblock}
+x = scr[17:] ^ scr[5:-12] ^ scr[:-17]
+back = (x[1:] == x[:-1]).astype(np.uint8)
+print(np.array_equal(back[-len(bits)-16:], hdlc[-len(bits)-16:]))   # True
+\end{codeblock}
+\item \phantomsection\label{lab03:step-6}\textbf{Is the frame really in the burst?} Demodulate the burst crudely (an FM discriminator, one average per symbol, a hard decision at the median), descramble and NRZI-decode, then slide the frame's expected HDLC pattern, flag + stuffed bits + flag (678 bits), along the result and count agreeing bits at each offset. Do the same on a noise-only stretch. The full script, \code{lab03\_figs.py}, is not yet published with the book's sources; its core is the descrambler and NRZI decoder of step~5 applied to hard bits from the recording.
+
+\begin{codeblock}
+burst: best 666/678 at offset 649; median 387
+control: best 380/678; median 343
+chance: mean 339, s.d. 13.0; burst peak is 25 s.d. above chance
+\end{codeblock}
+
+At one offset, 666 of 678 bits agree: the frame is in this burst, with a dozen bit errors from this crude demodulator. (The decoder in step~2 used a better one and got every bit right, or the FCS would have failed.) Everywhere else, and everywhere in the noise control, the agreement sits near the 339 a coin would give. The burst's median, 387, is a little above chance because its long run of preamble flags partly matches the pattern's own flags. That position also fixes where every field of the frame lies in time: it is how \cref{page:ch03}, Figure~\ref{fig:ch03-7} was drawn.
+\item \phantomsection\label{lab03:step-7}\textbf{Cross-check with a second decoder (optional).} gr-satellites does not know T-MicroSat-2, so give it a SatYAML description:
+
+\begin{codeblock}
+name: TRON-2
+alternative_names:
+  - T.MicroSat-2
+norad: 68433
+data:
+  &tlm Telemetry:
+    unknown:
+transmitters:
+  9k6 GFSK downlink:
+    frequency: 401.025e+6
+    modulation: FSK
+    baudrate: 9600
+    framing: AX.25 G3RUH
+    data:
+      - *tlm
+\end{codeblock}
+
+Its command line has no Doppler input, and on the raw window it found no frames (tried for this book with the carrier shifted to 0~Hz and three deviation and clock-bandwidth settings). It needs the Doppler removed first. The repository's \code{analysis/ws1\_realdata/dopfit.py} fits a flyby Doppler curve to every burst of the full pass (6.0~Hz rms residual over 101 bursts) and writes a corrected copy:
+
+\begin{codeblock}
+python3 satlink/field/decode_g3ruh.py tmicrosat2_chan100k.cf32 --fs 100000 --baud 9600 \
+        --control --json-out full.json                       # 67 s; 20 frames, control 0
+python3 analysis/ws1_realdata/dopfit.py tmicrosat2_chan100k.cf32 --fs 100000 \
+        --bursts full.json --baud 9600 --out tms_dop.cf32 --json fit.json
+gr_satellites tron2.yml --rawfile tms_dop.cf32 --samp_rate 100e3 --iq --kiss_out tms.kiss \
+        --deviation 1000 --clk_bw 0.1 --use_agc --disable_dc_block
+\end{codeblock}
+
+gr-satellites then printed 13 frames, all \code{TRON 2-0 → TRONGS-0}. Ten of them are byte-identical to frames in satlink-rx's 20 from the same full pass; three are found only by gr-satellites and ten only by satlink-rx. Neither finds everything. Notice also that the frame from step~2 is in neither list: the full-pass decoder fits one Doppler curve to all 103 bursts, the 30~s window fitted its own, and this burst decoded only with the latter. Comparing receivers fairly is the subject of \cref{page:ch17}.
+
+One of the shared frames is short and carries the ASCII text \code{Tron 2} (bytes \code{54 72 6f 6e 20 32}) in its information field: a second, independent sign that the source address is right.
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab03_match.png}
+\caption{Step 6. Sliding the frame's expected bits along the descrambled, NRZI-decoded hard bits of the burst (orange) and of a noise-only stretch (grey). One sharp peak at 666 of 678; chance is 339 ± 13. Source: \emph{scripts/labs-recordings/lab03\_match.py}.}\label{fig:lab03-1}
+\end{figure}
+
+\cref{page:ch03}, Figure~\ref{fig:ch03-7} shows the same burst with every field located in time.
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{No frames in step~2.} Check the window: 30–60~s of the pass, not the first 30~s, which hold no bursts. Check the sample rate (\code{--fs 100000}). Without \code{--baud 9600} the decoder also tries other rates and runs longer, but should find the same frame.
+\item \textbf{Call signs come out as gibberish.} You forgot the right shift (\code{c >> 1}), or read the address from the wrong byte.
+\item \textbf{The CRC does not match.} The FCS is sent low byte first: compare with \code{fcs[0] | fcs[1] << 8}, not \code{fcs[0] << 8 | fcs[1]}. And compute it over the frame without the FCS.
+\item \textbf{Step 6 finds no peak.} The carrier offset used before the discriminator must be close (about +2.16~kHz for this burst; see Lab~2, step~4), and the window must start before the burst.
+\item \textbf{Counting gr-satellites frames.} Its KISS output interleaves timestamp records (KISS command byte 0x09) with the frames (command 0x00). The 13 frames above are 26 KISS records.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Decode the whole pass (step~7's first command) and list the first byte of the information field for each frame against its time. Does it behave like a counter? How many counts per second?
+\item Repeat step~3 on the short frame containing \code{Tron 2} (28 bytes with its FCS; gr-satellites reports 26 because it strips the FCS). Which fields are the same as in the 82-byte frame?
+\item Take the CANVAS SatNOGS audio of Lab~2 and decode it with gr-satellites and a CANVAS SatYAML (framing \code{AX.25 G3RUH}, 9600~Bd, 437.25~MHz). Read the address field of one frame by hand. \cref{page:ch16} continues from here.
+\end{itemize}

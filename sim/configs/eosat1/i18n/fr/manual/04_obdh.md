@@ -119,8 +119,8 @@ Seules les commandes suivantes sont acceptées tant que `sw_image` = 0 :
 |----------------------|--------------------------------------------------|
 | OBC_BOOT_APP (S8.1 fonction 55) | Amorcer l'image applicative             |
 | OBC_REBOOT, OBC_SWITCH_UNIT, OBC_SELECT_BUS, OBC_BOOT_INHIBIT, OBC_CLEAR_REBOOT_CNT, OBC_DIAGNOSTIC (S8.1 fonctions 52–54, 56, 57, 61) | Maintenance du chargeur d'amorçage |
-| SET_TIME (S9.1)      | Acceptée, mais échoue à l'exécution tant que l'application ne tourne pas — régler l'heure après OBC_BOOT_APP |
-| HK_REQUEST (SID 11), S17.1, S20.1/S20.3 | Paquet de balise, test de connexion, lecture/écriture de paramètres |
+| SET_TIME (S9.128)      | Acceptée, mais échoue à l'exécution tant que l'application ne tourne pas — régler l'heure après OBC_BOOT_APP |
+| HK_REQUEST (SID 11), S17.1, S20.3/S20.1 | Paquet de balise, test de connexion, lecture/écriture de paramètres |
 | EPS_POWER_ON / EPS_POWER_OFF (fonctions 19/20), TTC_PA_ON / TTC_PA_OFF (66/67), TTC_DEPLOY_ANTENNA (69) | Lignes d'alimentation, émetteur et antenne pour le premier contact |
 | SYS_SET_MISSION_PHASE (fonction 120) | Déclaration de la phase de mission (phases applicatives refusées tant que l'OBC n'a pas amorcé) |
 
@@ -268,9 +268,9 @@ analyser les tâches en cours. Au-delà de 98 %, le chien de garde risque d'exp
 |-------------------|----------|--------------------|------------------------------------|
 | OBC_SET_MODE      | S8,S1    | mode (0/1/2)       | Régler le mode de fonctionnement de l'OBC |
 | HK_REQUEST        | S3,S27   | sid=3              | Demander le paquet de servitude OBDH |
-| SET_TIME          | S9,S1    | cuc_seconds        | Régler le temps bord (format CUC)  |
-| GET_PARAM         | S20,S3   | param_id           | Lire un paramètre OBDH individuel  |
-| SET_PARAM         | S20,S1   | param_id, value    | Modifier un paramètre de configuration OBDH |
+| SET_TIME          | S9,S128  | cuc_seconds        | Régler le temps bord (format CUC)  |
+| GET_PARAM         | S20,S1   | param_id           | Lire un paramètre OBDH individuel  |
+| SET_PARAM         | S20,S3   | param_id, value    | Modifier un paramètre de configuration OBDH |
 
 ### 8.1 Gestion du temps {#81-time-management}
 

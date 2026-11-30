@@ -30,11 +30,11 @@ and serves as the primary tool for early anomaly detection and trend analysis.
 **Action:** If any packet missing, re-request once after 15 s timeout.
 
 ### Step 2 --- EPS Health Assessment
-**Verify:** `eps.bat_soc` (0x0101) > 40 % --- NOMINAL range 40-100 %
-**Verify:** `eps.bus_voltage` (0x0105) in range 30.9 - 34.0 V
+**Verify:** `eps.bat_soc` (0x0101) > 50 % --- NOMINAL range 50-100 % (shed level 28.4 V ≈ 45.8 %)
+**Verify:** `eps.bus_voltage` (0x0105) in range 28.8 - 34.0 V
 **Verify:** `eps.power_gen` (0x0107) > 0 W (if in sunlight; 0 W acceptable in eclipse)
-**Verify:** `eps.power_cons` (0x0106) < 350 W (nominal bus budget)
-**Verify:** Power margin: `eps.power_gen` - `eps.power_cons` > -50 W
+**Verify:** `eps.power_cons` (0x0106) < 50 W (nominal bus budget)
+**Verify:** Power margin: `eps.power_gen` - `eps.power_cons` > 0 W
 **Trend:** Compare SoC with previous pass --- expected variation < 10 % per orbit.
 **Flag:** If SoC trending downward over multiple passes, investigate power balance.
 
@@ -74,7 +74,7 @@ and serves as the primary tool for early anomaly detection and trend analysis.
 
 ### Step 6 --- TTC Health Assessment
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED)
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 2.0 dB
 **Trend:** RSSI should follow expected pass profile (increase to TCA, decrease
   after). Consistent low RSSI may indicate antenna degradation.
@@ -118,3 +118,5 @@ and serves as the primary tool for early anomaly detection and trend analysis.
 - [ ] Anomaly log updated (entries added if any flags raised)
 - [ ] Flight Director briefed on overall spacecraft health status
 - [ ] Corrective actions scheduled if any CAUTION flags raised
+
+**NEXT:** NOM-002 (Imaging Session)

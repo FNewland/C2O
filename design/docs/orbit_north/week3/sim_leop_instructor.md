@@ -118,8 +118,9 @@ the simulator tree on 2026-10-30). The console lists them by their
 `name:` field: *No Telemetry at AOS*, *LCL Overcurrent Trip*,
 *Reaction Wheel Stuck at Speed*, *Star Tracker Failure*, *OBC
 Watchdog Reset*, *CAN Bus A Failure* and *Ground Station Antenna
-Failure*. The instructor book's catalogue (§5.10.2) gives CTG-026
-alongside CTG-007 for `aocs_actuator_stuck.yaml`.
+Failure*. The instructor book's catalogue (§5.10.2) gives CTG-007 for
+`aocs_actuator_stuck.yaml`; CTG-026 (actuator stuck) has been merged
+into CTG-007 (Book 2 §18.8, retired cards).
 
 ### Injection cue card
 

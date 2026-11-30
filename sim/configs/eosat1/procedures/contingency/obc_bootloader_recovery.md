@@ -39,7 +39,7 @@ before considering a memory reload or OBC unit switchover.
 | obdh.boot_count_b | 0x0318 | OBC-B total boot count |
 | obdh.bus_a_status | 0x030F | 0 (OK) or 1 (ERROR) |
 | obdh.bus_b_status | 0x0310 | 0 (OK) or 1 (ERROR) |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 | ttc.link_status | 0x0501 | 2 (LOCKED) |
 
 ## Required Commands
@@ -60,7 +60,7 @@ before considering a memory reload or OBC unit switchover.
 **Note:** In bootloader mode, only SID 11 (beacon) may respond. If SID 4 does not
 return, request SID 11 instead.
 **Verify:** `obdh.sw_image` (0x0311) = 0 (bootloader, application not running)
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
 **Verify:** `obdh.last_reboot_cause` (0x0316) — record value:
 - 0 = none (unexpected — should not be in bootloader without cause)
 - 1 = commanded (operator-initiated reboot)
@@ -69,12 +69,12 @@ return, request SID 11 instead.
 - 4 = switchover (OBC unit switchover occurred)
 **Verify:** `obdh.reboot_count` (0x030A) — record and compare with last known value
 **Verify:** `obdh.active_obc` (0x030C) — record which OBC unit is active
-**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 3) — `obdh.temp` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 1) — `obdh.temp` (on-demand: no HK SID carries it)
 **Verify:** `obdh.temp` (0x0301) — within limits (< 50 C)
 **Verify:** `obdh.cpu_load` (0x0302) — record (should be low in bootloader)
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — Request EPS housekeeping
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V — confirm power is stable
-**Note:** If bus voltage is marginal (< 31.5 V), a brown-out may have caused the crash.
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V — confirm power is stable
+**Note:** If bus voltage is marginal (< 28.8 V), a brown-out may have caused the crash.
 Address EPS before attempting application boot.
 **GO/NO-GO:** Bootloader state confirmed, diagnostics recorded — proceed to assessment.
 
@@ -98,7 +98,7 @@ Address EPS before attempting application boot.
 
 **Action:** Record assessment rationale in operations log.
 **GO/NO-GO:** Assessment complete — follow appropriate path.
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
 **BRANCH:** `obdh.last_reboot_cause == 3` -> GO `STEP-4` | NO-GO `STEP-2B` (timeout 10 s)
 **LABEL:** `STEP-2B`
 **BRANCH:** `obdh.last_reboot_cause == 0` -> GO `STEP-4` | NO-GO `STEP-3` (timeout 10 s)
@@ -111,7 +111,7 @@ This takes approximately 10-30 seconds.
 **Verify:** Wait 30 s for application initialization.
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Request OBDH housekeeping
 **Verify:** `obdh.sw_image` (0x0311) = 1 (application running)
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (on-demand: no HK SID carries it)
 **Verify:** `obdh.sw_version` (0x030B) — correct application version
 **Verify:** `obdh.mode` (0x0300) — OBC should enter SAFE or NOMINAL mode
 **Verify:** `obdh.cpu_load` (0x0302) < 80% — normal post-boot load
@@ -168,7 +168,7 @@ on the actual memory map.
 **Verify:** Wait 30 s for application initialization.
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Request OBDH housekeeping
 **Verify:** `obdh.sw_image` (0x0311) = 1 (application running)
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (on-demand: no HK SID carries it)
 **Verify:** `obdh.sw_version` (0x030B) — correct application version
 **Action:** If boot succeeds: proceed to Step 3a (clear beacon mode), then Step 7 (full system verification).
 **Action:** If boot fails again: proceed to Step 6 (memory reload or OBC switch).
@@ -221,13 +221,15 @@ If neither option succeeds, escalate to EMG-003.
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — Payload
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Platform/OBDH housekeeping
 **Verify:** All five HK responses received within 30 s.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V
 **Verify:** `aocs.mode` (0x020F) — record and restore if needed
 **Verify:** `payload.mode` (0x0600) — record and restore if needed
 **Verify:** `obdh.mode` (0x0300) — if SAFE, consider restoring to NOMINAL:
 `OBC_SET_MODE(mode=0)` (func_id 50)
 **Note:** Verify onboard time against ground reference:
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) — if drift > 5 s, synchronise the onboard time with this command
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — always re-set the onboard time after a reboot (the clock restarts at J2000)
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — re-declare NOMINAL: the application boot leaves the phase at 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 within 10 s
 **Action:** Log recovery event:
 - Reboot cause and count
 - Number of boot attempts required
@@ -270,3 +272,5 @@ If neither option succeeds, escalate to EMG-003.
 - If memory check reveals corruption in the bootloader region: Do NOT attempt to
   write to the bootloader region. Switch to redundant OBC. Bootloader corruption
   is not safely recoverable from ground.
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

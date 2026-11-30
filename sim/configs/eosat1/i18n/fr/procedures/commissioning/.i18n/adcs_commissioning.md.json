@@ -29,8 +29,8 @@
   },
   {
    "id": "com-013-adcs-commissioning-closure-nominal-declaration/procedure-steps/step-1-consolidated-aocs-end-state-readback",
-   "en_hash": "9dd4fc4987909961",
-   "fr_hash": "3b05e6ef0327cec3"
+   "en_hash": "9347b8eb843d9c64",
+   "fr_hash": "f4bddf183dec33a1"
   },
   {
    "id": "com-013-adcs-commissioning-closure-nominal-declaration/procedure-steps/step-2-consolidated-platform-end-state-readback",
@@ -44,8 +44,8 @@
   },
   {
    "id": "com-013-adcs-commissioning-closure-nominal-declaration/procedure-steps/step-4-declare-nominal-operations-phase-6",
-   "en_hash": "9156b352b6de4fd2",
-   "fr_hash": "85505bced949f519"
+   "en_hash": "a8ddd79700a01e16",
+   "fr_hash": "9a09dcba3e362cbe"
   },
   {
    "id": "com-013-adcs-commissioning-closure-nominal-declaration/procedure-steps/step-5-hold-and-hand-over",
@@ -60,7 +60,7 @@
   {
    "id": "com-013-adcs-commissioning-closure-nominal-declaration/exit-state",
    "en_hash": "d65575865419349a",
-   "fr_hash": "f534fc7b966929e9"
+   "fr_hash": "4ccfea9609d709c0"
   },
   {
    "id": "com-013-adcs-commissioning-closure-nominal-declaration/post-conditions",
@@ -68,5 +68,5 @@
    "fr_hash": "4c735488e70ca893"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "94106f9"
 }

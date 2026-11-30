@@ -84,7 +84,7 @@ LOW is the routine operations rate and is always acceptable. Skip to Step 4.
 **Action:** For a change **up to HIGH (128 kbps)**, all four must hold:
 - `ttc.antenna_deployed` (0x0520) = 1
 - `ttc.contact_elevation` (0x050A) >= 10.0 deg **and** staying above 10 deg for the
-  planned dump duration (a 4 MiB image is 328 s of contact at HIGH)
+  planned dump duration (a 4 MiB image is 262 s of contact at HIGH)
 - `ttc.link_margin` (0x0503) > 3.0 dB and `ttc.eb_n0` (0x0519) > 10.0 dB
 - Ground station modem reconfigured for 64 kBd QPSK RS(255,223)
 **Note:** The tier step from LOW to HIGH is 9.03 dB of the link budget
@@ -175,3 +175,5 @@ routine operations belong.
   modulation, then check transponder health — follow CTG-014.
 - If contact is about to end (< 1 min remaining): do NOT attempt a rate change. Wait
   for the next contact.
+
+**NEXT:** NOM-003 (Data Downlink)

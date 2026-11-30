@@ -34,7 +34,7 @@ the affected power line, and verifies nominal operation of the downstream subsys
 | eps.pl_payload | 0x0113 | Power line Payload status |
 | eps.pl_fpa_cooler | 0x0114 | Power line FPA cooler status |
 | eps.pl_aocs_wheels | 0x0117 | Power line AOCS wheels status |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 | eps.bat_soc | 0x0101 | Record current value |
 
 ## Required Commands
@@ -69,7 +69,7 @@ the affected power line, and verifies nominal operation of the downstream subsys
   investigate.
 **Verify:** Check power line status registers (0x0110 through 0x0117) to confirm line
 is OFF after the trip.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V — bus is stable without the tripped load.
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V — bus is stable without the tripped load.
 **Action:** Record all line currents for anomaly report.
 **GO/NO-GO:** If persistent overcurrent detected on the line, do NOT proceed to reset.
 Escalate to engineering team. If current is nominal (near 0), proceed.
@@ -91,7 +91,7 @@ damage suspected, HOLD and escalate.
 
 ### Step 4: Reset Overcurrent Flag
 **Note:** Reset the overcurrent trip flag for the affected line:
-**TC:** `EPS_RESET_OC_FLAG(line_index=N)` (Service 8, Subtype 1, func_id 21) — where N is the tripped line index (0-7).
+**TC:** `EPS_RESET_OC_FLAG(line_index=N)` (Service 8, Subtype 1, func_id 21) — where N is the tripped line index (0-8).
 **Verify:** `eps.oc_trip_flags` (0x010D) — confirm the bit for the affected line has cleared.
 **Verify:** Wait 5 s and re-check `eps.oc_trip_flags` to confirm flag remains cleared.
 **GO/NO-GO:** OC flag cleared — proceed to re-enable.
@@ -117,7 +117,7 @@ non-switchable and cannot trip this way.
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — EPS housekeeping
 **Verify:** Downstream subsystem is functioning nominally.
 **Verify:** `eps.power_cons` (0x0106) reflects the re-added load.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V with load restored.
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V with load restored.
 **GO/NO-GO:** Subsystem nominal and power budget stable — procedure complete.
 
 ## Verification Criteria
@@ -125,7 +125,7 @@ non-switchable and cannot trip this way.
 - [ ] Affected power line status = ON
 - [ ] Per-line current within expected nominal range
 - [ ] Downstream subsystem operating nominally
-- [ ] Bus voltage stable > 30.9 V
+- [ ] Bus voltage stable > 28.4 V
 - [ ] No re-trip within 5 minutes of re-enable
 
 ## Contingency
@@ -146,3 +146,5 @@ non-switchable and cannot trip this way.
 
 ## Recovery Path — Re-Powering Shed Loads
 After this procedure has stabilised the bus and the root cause is understood, **any subsystems whose power lines were de-energised during load shed must be brought back up in the controlled order defined by LEOP-007 (Sequential Power-On)**. Do **not** simply re-enable lines ad-hoc: LEOP-007 enforces the correct subsystem→line→mode sequencing, the inrush spacing, the thermal pre-conditioning of the OBC/battery heaters, and the AOCS/payload set_mode exemptions to the two-stage TC power gate. Cross-reference: `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**NEXT:** NOM-009 (Routine Health Check, then the interrupted card)

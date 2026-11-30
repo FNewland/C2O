@@ -1,0 +1,49 @@
+<svg viewBox="0 0 460 176" role="img" aria-label="CCSDS TM transfer frame: ASM, 6-byte primary header, optional secondary header, data field with packets, optional operational control field, optional frame error control field; the primary header expanded into version, spacecraft ID, virtual channel ID, OCF flag, master and virtual channel frame counts, and data field status">
+<text x="230" y="12" font-size="10.5" text-anchor="middle" fill="currentColor">fixed-length transfer frame, protected by RS / conv / LDPC on the channel</text>
+<rect x="2" y="20" width="62" height="36" class="fig-acc" fill-opacity=".18"/>
+<text x="33.0" y="35" font-size="10.5" text-anchor="middle" fill="currentColor" >ASM</text>
+<text x="33.0" y="49" font-size="10.5" text-anchor="middle" fill="currentColor">1ACFFC1D</text>
+<rect x="64" y="20" width="70" height="36" fill="none" stroke="currentColor"/>
+<text x="99.0" y="35" font-size="10.5" text-anchor="middle" fill="currentColor" >primary</text>
+<text x="99.0" y="49" font-size="10.5" text-anchor="middle" fill="currentColor" >header 6 B</text>
+<rect x="134" y="20" width="66" height="36" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="167.0" y="35" font-size="10.5" text-anchor="middle" fill="currentColor" >secondary</text>
+<text x="167.0" y="49" font-size="10.5" text-anchor="middle" fill="currentColor" >hdr (opt.)</text>
+<rect x="200" y="20" width="140" height="36" class="fig-soft" stroke="currentColor"/>
+<text x="270.0" y="35" font-size="10.5" text-anchor="middle" fill="currentColor" >data field:</text>
+<text x="270.0" y="49" font-size="10.5" text-anchor="middle" fill="currentColor" >space packets</text>
+<rect x="340" y="20" width="54" height="36" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="367.0" y="35" font-size="10.5" text-anchor="middle" fill="currentColor" >OCF 4 B</text>
+<text x="367.0" y="49" font-size="10.5" text-anchor="middle" fill="currentColor" >(opt.)</text>
+<rect x="394" y="20" width="62" height="36" class="fig-sig" fill-opacity=".14"/>
+<text x="425.0" y="35" font-size="10.5" text-anchor="middle" fill="currentColor" >FECF 2 B</text>
+<text x="425.0" y="49" font-size="10.5" text-anchor="middle" fill="currentColor" >CRC (opt.)</text>
+<rect x="4" y="96" width="34" height="52" fill="none" stroke="currentColor"/>
+<text x="21.0" y="111" font-size="10.5" text-anchor="middle" fill="currentColor">ver</text>
+<text x="21.0" y="141" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">2</text>
+<rect x="38" y="96" width="78" height="52" fill="none" stroke="currentColor"/>
+<text x="77.0" y="111" font-size="10.5" text-anchor="middle" fill="currentColor">spacecraft</text>
+<text x="77.0" y="124" font-size="10.5" text-anchor="middle" fill="currentColor">ID</text>
+<text x="77.0" y="141" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">10</text>
+<rect x="116" y="96" width="44" height="52" fill="none" stroke="currentColor"/>
+<text x="138.0" y="111" font-size="10.5" text-anchor="middle" fill="currentColor">VC ID</text>
+<text x="138.0" y="141" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">3</text>
+<rect x="160" y="96" width="36" height="52" fill="none" stroke="currentColor"/>
+<text x="178.0" y="111" font-size="10.5" text-anchor="middle" fill="currentColor">OCF</text>
+<text x="178.0" y="124" font-size="10.5" text-anchor="middle" fill="currentColor">flag</text>
+<text x="178.0" y="141" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">1</text>
+<rect x="196" y="96" width="66" height="52" fill="none" stroke="currentColor"/>
+<text x="229.0" y="111" font-size="10.5" text-anchor="middle" fill="currentColor">MC frame</text>
+<text x="229.0" y="124" font-size="10.5" text-anchor="middle" fill="currentColor">count</text>
+<text x="229.0" y="141" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">8</text>
+<rect x="262" y="96" width="66" height="52" fill="none" stroke="currentColor"/>
+<text x="295.0" y="111" font-size="10.5" text-anchor="middle" fill="currentColor">VC frame</text>
+<text x="295.0" y="124" font-size="10.5" text-anchor="middle" fill="currentColor">count</text>
+<text x="295.0" y="141" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">8</text>
+<rect x="328" y="96" width="128" height="52" class="fig-soft" stroke="currentColor"/>
+<text x="392.0" y="111" font-size="10.5" text-anchor="middle" fill="currentColor">data field status</text>
+<text x="392.0" y="124" font-size="10.5" text-anchor="middle" fill="currentColor">incl. first-header ptr</text>
+<text x="392.0" y="141" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">16</text>
+<path d="M64 56 L4 96 M134 56 L456 96" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 3"/>
+<text x="230" y="168" font-size="10.5" text-anchor="middle" fill="currentColor">primary header: 48 bits (field widths in bits, bold)</text>
+</svg>

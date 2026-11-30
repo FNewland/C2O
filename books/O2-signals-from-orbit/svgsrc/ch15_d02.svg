@@ -1,0 +1,26 @@
+<svg viewBox="0 0 440 214" role="img" aria-label="The bits 1 0 1 1 0 0 0 1 in three line codes. NRZ-L is high for each 1 and low for each 0. NRZI changes level at every 0 and holds at every 1. Manchester has a transition in the middle of every bit: low to high for 1, high to low for 0.">
+<line x1="100" y1="24" x2="100" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="142" y1="24" x2="142" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="184" y1="24" x2="184" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="226" y1="24" x2="226" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="268" y1="24" x2="268" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="310" y1="24" x2="310" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="352" y1="24" x2="352" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="394" y1="24" x2="394" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<line x1="436" y1="24" x2="436" y2="206" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 3"/>
+<text x="121.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1</text>
+<text x="163.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">0</text>
+<text x="205.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1</text>
+<text x="247.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1</text>
+<text x="289.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">0</text>
+<text x="331.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">0</text>
+<text x="373.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">0</text>
+<text x="415.0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1</text>
+<text x="2" y="60" font-size="11" fill="currentColor">NRZ-L</text>
+<path d="M100.0 40.0 L142.0 40.0 L142.0 72.0 L184.0 72.0 L184.0 40.0 L226.0 40.0 L268.0 40.0 L268.0 72.0 L310.0 72.0 L352.0 72.0 L394.0 72.0 L394.0 40.0 L436.0 40.0" fill="none" class="fig-sig" stroke-width="2"/>
+<text x="2" y="114" font-size="11" fill="currentColor">NRZI (AX.25)</text>
+<text x="2" y="134" font-size="10.5" fill="currentColor">0 = change</text>
+<path d="M100.0 132.0 L142.0 132.0 L142.0 100.0 L184.0 100.0 L226.0 100.0 L268.0 100.0 L268.0 132.0 L310.0 132.0 L310.0 100.0 L352.0 100.0 L352.0 132.0 L394.0 132.0 L436.0 132.0" fill="none" class="fig-sig" stroke-width="2"/>
+<text x="2" y="180" font-size="11" fill="currentColor">Manchester</text>
+<path d="M100.0 192.0 L121.0 192.0 L121.0 160.0 L142.0 160.0 L163.0 160.0 L163.0 192.0 L184.0 192.0 L205.0 192.0 L205.0 160.0 L226.0 160.0 L226.0 192.0 L247.0 192.0 L247.0 160.0 L268.0 160.0 L289.0 160.0 L289.0 192.0 L310.0 192.0 L310.0 160.0 L331.0 160.0 L331.0 192.0 L352.0 192.0 L352.0 160.0 L373.0 160.0 L373.0 192.0 L394.0 192.0 L415.0 192.0 L415.0 160.0 L436.0 160.0" fill="none" class="fig-sig" stroke-width="2"/>
+</svg>

@@ -1,0 +1,348 @@
+# COM-002 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/tcs_verification.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-002
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: TCS Verification
+  fr: Vérification du TCS
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: eps_tcs
+support: []
+go_authority: flight_director
+duration:
+  en: 1–2 orbits
+  fr: 1 à 2 orbites
+revision:
+  id: '2.1'
+  date: '2026-11-02'
+  note:
+    en: >-
+      2026-11-02 (finding P1, Franz's ruling): the card no longer switches the heater lines back OFF. With lines
+      5/6 dark for the whole nominal phase the battery drifted from +17 C to the red (-0.3 C) in eclipse, and every
+      emergency card's heater command was refused. A smallsat leaves its battery and OBC heater lines powered under
+      thermostat control after commissioning; so does EOSAT-1 now. Each test ends with `HEATER_AUTO_MODE`, which
+      hands the circuit back to its thermostat.
+    fr: >-
+      2026-11-02 (constat P1, décision de Franz) : la fiche ne remet plus les lignes de réchauffeurs sur OFF. Avec
+      les lignes 5/6 hors tension pendant toute la phase nominale, la batterie dérivait de +17 C jusqu'au rouge
+      (-0,3 C) en éclipse, et toutes les commandes de réchauffeur des fiches d'urgence étaient refusées. Un petit
+      satellite laisse ses lignes de réchauffeurs batterie et OBC sous tension, sous contrôle thermostatique, après
+      la mise en service ; EOSAT-1 aussi, désormais. Chaque essai se termine par `HEATER_AUTO_MODE`, qui rend le
+      circuit à son thermostat.
+objective:
+  en: >-
+    Check every thermal zone over an orbit, prove both heater circuits, and leave them under thermostat control.
+  fr: >-
+    Contrôler chaque zone thermique sur une orbite, éprouver les deux circuits de réchauffeurs et les laisser sous
+    contrôle par thermostat.
+trigger: null
+entry_state:
+  en: >-
+    COM-001 end state. Heater lines off unless LEOP-007 powered one; record `eps.pl_htr_bat` and `eps.pl_htr_obc`
+    first.
+  fr: >-
+    État final de COM-001. Lignes de réchauffeurs coupées sauf si LEOP-007 en a alimenté une ; consigner d'abord
+    `eps.pl_htr_bat` et `eps.pl_htr_obc`.
+preconditions:
+- en: COM-001 complete; power budget positive
+  fr: COM-001 terminée ; bilan de puissance positif
+- en: COARSE_SUN, stable sun-pointing
+  fr: COARSE_SUN, pointage solaire stable
+- en: One orbit of thermal telemetry archived
+  fr: Une orbite de télémesure thermique archivée
+- en: '`eps.bat_soc` > 60 %'
+  fr: '`eps.bat_soc` > 60 %'
+telemetry:
+- parameter: tcs.temp_battery
+  label:
+    en: null
+    fr: null
+  expected:
+    en: +5 to +35 °C
+    fr: +5 à +35 °C
+  watch_for: null
+  red_line: < 0 or > 45 °C
+  derived: false
+- parameter: tcs.temp_obc
+  label:
+    en: null
+    fr: null
+  expected:
+    en: −10 to +50 °C
+    fr: −10 à +50 °C
+  watch_for: null
+  red_line: < -20 or > 70 °C
+  derived: false
+- parameter: tcs.temp_fpa
+  label:
+    en: null
+    fr: null
+  expected:
+    en: uncooled ≈ −5 to +7 °C
+    fr: non refroidi ≈ −5 à +7 °C
+  watch_for: null
+  red_line: < -25.5 or > 17.5 °C
+  derived: false
+- parameter: eps.pl_htr_bat
+  label:
+    en: Power line Battery heater
+    fr: Ligne d'alimentation réchauffeur batterie
+  expected:
+    en: 1 at end
+    fr: 1 en fin de fiche
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.pl_htr_obc
+  label:
+    en: Power line OBC heater
+    fr: Ligne d'alimentation réchauffeur OBC
+  expected:
+    en: 1 at end
+    fr: 1 en fin de fiche
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: tcs.setpoint_bat
+  label:
+    en: Battery heater setpoint
+    fr: Consigne du réchauffeur batterie
+  expected:
+    en: +5 °C
+    fr: +5 °C
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: >-
+      `tcs.temp_battery` < +5 °C and the heater does not respond: no redundant circuit; shed loads; call the thermal
+      engineer; see CTG-004.
+    fr: >-
+      SI : `tcs.temp_battery` < +5 °C et le réchauffeur ne répond pas : pas de circuit redondant ; délester ; appeler
+      l'ingénieur thermique ; voir CTG-004.
+  goto:
+  - CTG-004
+- kind: IF
+  text:
+    en: '`tcs.temp_obc` > +45 °C: check the OBC heater is not stuck on; consider an attitude offset.'
+    fr: >-
+      SI : `tcs.temp_obc` > +45 °C : vérifier que le réchauffeur OBC n'est pas bloqué allumé ; envisager un décalage
+      d'attitude.
+  goto: []
+- kind: IF
+  text:
+    en: 'FPA reading out of band with the cooler off: cross-check `payload.fpa_temp` (reads 0.5 K colder).'
+    fr: >-
+      SI : mesure FPA hors plage, refroidisseur arrêté : recouper avec `payload.fpa_temp` (0,5 K plus froid).
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Request thermal housekeeping
+    fr: Demander les données de servitude thermiques
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TCS HK
+    args_fr: HK TCS
+  expected:
+  - en: Battery +5 to +35 °C; OBC −10 to +50 °C
+    fr: Batterie +5 à +35 °C ; OBC −10 à +50 °C
+  - en: '`tcs.temp_fpa` ≈ −5 to +7 °C'
+    fr: '`tcs.temp_fpa` ≈ −5 à +7 °C'
+- n: '2'
+  title:
+    en: Sunlit profile (every 2 min, 30 min)
+    fr: Profil au soleil (toutes les 2 min, 30 min)
+  who: eps_tcs
+  expected:
+  - en: OBC rising < 1 °C/min; battery steady
+    fr: OBC en hausse < 1 °C/min ; batterie stable
+- n: '3'
+  title:
+    en: Eclipse profile (entry, middle, exit)
+    fr: Profil en éclipse (entrée, milieu, sortie)
+  who: eps_tcs
+  expected:
+  - en: OBC > −10 °C; battery > +5 °C throughout
+    fr: OBC > −10 °C ; batterie > +5 °C en permanence
+- n: '4'
+  title:
+    en: Test the battery heater
+    fr: Essayer le réchauffeur batterie
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=5 (htr_bat)
+  - pus: TC[8,1]
+    name: HEATER_BATTERY
+    args: on=1
+  - pus: TC[8,1]
+    name: HEATER_BATTERY
+    args: on=0
+  - pus: TC[8,1]
+    name: HEATER_AUTO_MODE
+    args: circuit=0 (battery)
+    args_fr: circuit=0 (batterie)
+  expected:
+  - en: '`eps.pl_htr_bat` = 1 (≤ 5 s)'
+    fr: '`eps.pl_htr_bat` = 1 (≤ 5 s)'
+  - en: Battery temperature steady or rising ≤ 180 s
+    fr: Température batterie stable ou en hausse ≤ 180 s
+  go:
+    en: Line stays on, circuit in auto
+    fr: Ligne maintenue, circuit en automatique
+- n: '5'
+  title:
+    en: Test the OBC heater
+    fr: Essayer le réchauffeur OBC
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=6 (htr_obc)
+  - pus: TC[8,1]
+    name: HEATER_OBC
+    args: on=1
+  - pus: TC[8,1]
+    name: HEATER_OBC
+    args: on=0
+  - pus: TC[8,1]
+    name: HEATER_AUTO_MODE
+    args: circuit=1 (OBC)
+  expected:
+  - en: '`eps.pl_htr_obc` = 1 (≤ 5 s)'
+    fr: '`eps.pl_htr_obc` = 1 (≤ 5 s)'
+  - en: OBC temperature steady or rising ≤ 120 s
+    fr: Température OBC stable ou en hausse ≤ 120 s
+  go:
+    en: Line stays on, circuit in auto
+    fr: Ligne maintenue, circuit en automatique
+- n: '6'
+  title:
+    en: Read the thermostat set-points
+    fr: Lire les seuils des thermostats
+  who: eps_tcs
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: tcs.setpoint_bat
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: tcs.setpoint_obc
+  expected:
+  - en: Battery on at +5 °C (off at +10 °C)
+    fr: 'Batterie : marche à +5 °C (arrêt à +10 °C)'
+  - en: OBC on at −10 °C (off at −5 °C)
+    fr: 'OBC : marche à −10 °C (arrêt à −5 °C)'
+- n: '7'
+  title:
+    en: Check the FPA cooler interface (cooler off)
+    fr: Contrôler l'interface du refroidisseur FPA (arrêté)
+  who: eps_tcs
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: tcs.cooler_fpa
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: eps.pl_fpa_cooler
+  expected:
+  - en: Both = 0; record `tcs.temp_fpa` for COM-010
+    fr: Les deux = 0 ; consigner `tcs.temp_fpa` pour COM-010
+- n: '8'
+  title:
+    en: Report the thermal baseline
+    fr: Rendre compte de la référence thermique
+  who: eps_tcs
+  expected:
+  - en: Each zone within ± 5 °C of the thermal model
+    fr: Chaque zone à ± 5 °C du modèle thermique
+end_state:
+- en: Both heater lines on, circuits under thermostat control (the mission configuration)
+  fr: Deux lignes de réchauffeurs alimentées, circuits sous thermostat (configuration de mission)
+- en: No mode or rate changed
+  fr: Aucun mode ni débit modifié
+next_card:
+  id: COM-004
+  title:
+    en: AOCS Actuator Checkout
+    fr: Vérification des actionneurs SCAO
+  note: null
+signoff:
+  lead: eps_tcs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: All thermal zones verified within operational limits / Full orbit thermal profile recorded
+    and archived / Battery heater circuit verified operational / OBC heater circuit verified operational / Autonomous
+    heater thresholds confirmed correct / FPA cooler interface checked, baseline temperature recorded / Thermal
+    Baseline Report generated
+  fr: null
+- en: >-
+    C1 cut, background: Validate heater circuit operation for battery and propulsion (if applicable). Establish
+    baseline thermal profiles over a full orbit (sunlit and eclipse) and verify FPA cooler interface before payload
+    activation.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `tcs.temp_battery` < +5C and heater does not respond: There is NO redundant battery
+    heater circuit: declares three circuits only — 0 battery, 1 obc, 2 thruster. Consider an attitude adjustment
+    to increase solar heating, and shed loads to protect the cell. Alert thermal engineer.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `tcs.temp_obc` > +45C: Verify sun-pointing attitude is not causing excessive solar heating
+    on OBC panel. Consider temporary attitude offset. Check if the OBC heater is stuck ON via `GET_PARAM(tcs.htr_obc)`
+    (`tcs.htr_obc`).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If eclipse temperatures drop faster than predicted: Thermal model may need updating. Check
+    for MLI damage indicators. Increase heater duty cycle if approaching survival limits.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If FPA temperature reading invalid (outside the -25.5C to +17.5C service 12 alarm band
+    with the cooler off): cross-check `payload.fpa_temp`, which reads the same physical chain 0.5 K colder. Agreement
+    means the FPA really is out of band; disagreement points at one of the two sensors. If the TCS thermistor has
+    failed, payload commissioning can proceed on `payload.fpa_temp` with the loss of redundancy logged.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If thermal zones show unexpected asymmetry: May indicate partial MLI blanket detachment
+    or view factor change. Document and monitor trend over multiple orbits.
+  fr: null
+position_roles:
+  flight_director: Authorize heater activation
+  eps_tcs: Verify thermal control loops and heater operation
+source:
+  en: sim/configs/eosat1/procedures/commissioning/tcs_verification.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/tcs_verification.md
+  baseline: 4a59821
+  index_name: TCS Verification
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (8 steps, 15 TCs, 371 words on the do side)
+  stats:
+    steps: 8
+    tc: 15
+    branches: 0
+    tlm_rows: 6
+    do_words: 371
+    brief_words: 273
+  flags:
+  - 'code-ref: `subsystems/tcs.yaml`'
+  - 'tlm-derived: 6 of 9 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 3

@@ -1,0 +1,670 @@
+{
+ "as_of": "2026-11-14T01:12:32.635577+00:00",
+ "boundaries": [
+  {
+   "id": "crash-clock-1d",
+   "name": "CRASH clock below 1 day",
+   "status": "projected",
+   "now_value": 8.952760612768904,
+   "threshold": 1.0,
+   "direction": "below",
+   "crossed_on": null,
+   "unit": "days",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.01,
+      "50": 0.07
+     },
+     "median_year": null,
+     "lo_year": 2065,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0,
+      "50": 0.05
+     },
+     "median_year": null,
+     "lo_year": null,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0,
+      "50": 0.0
+     },
+     "median_year": null,
+     "lo_year": null,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0,
+      "50": 0.02
+     },
+     "median_year": null,
+     "lo_year": null,
+     "hi_year": null,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "crash-clock-1w",
+   "name": "CRASH clock below 1 week",
+   "status": "projected",
+   "now_value": 8.952760612768904,
+   "threshold": 7.0,
+   "direction": "below",
+   "crossed_on": null,
+   "unit": "days",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 0.38,
+      "5": 0.67,
+      "10": 0.76,
+      "20": 0.82,
+      "50": 0.87
+     },
+     "median_year": 2029,
+     "lo_year": 2026,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 0.32,
+      "5": 0.69,
+      "10": 0.78,
+      "20": 0.8,
+      "50": 0.84
+     },
+     "median_year": 2029,
+     "lo_year": 2026,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 0.35,
+      "5": 0.66,
+      "10": 0.7,
+      "20": 0.71,
+      "50": 0.73
+     },
+     "median_year": 2030,
+     "lo_year": 2026,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 0.39,
+      "5": 0.66,
+      "10": 0.74,
+      "20": 0.81,
+      "50": 0.85
+     },
+     "median_year": 2028,
+     "lo_year": 2026,
+     "hi_year": null,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "catastrophic-collisions-1py",
+   "name": "One catastrophic catalogued collision per year",
+   "status": "crossed",
+   "now_value": 1.1591147875475838,
+   "threshold": 1.0,
+   "direction": "above",
+   "crossed_on": "2026-11-13",
+   "unit": "collisions per year",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 0.66,
+      "5": 0.9,
+      "10": 0.96,
+      "20": 0.98,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2033,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 0.59,
+      "5": 0.89,
+      "10": 0.93,
+      "20": 0.99,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2040,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 0.59,
+      "5": 0.71,
+      "10": 0.77,
+      "20": 0.84,
+      "50": 0.85
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 0.72,
+      "5": 0.92,
+      "10": 0.95,
+      "20": 0.99,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2033,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "runaway-leo-shell",
+   "name": "Runaway in a LEO shell",
+   "status": "crossed",
+   "now_value": 53.10064083859834,
+   "threshold": 1.0,
+   "direction": "above",
+   "crossed_on": "2026-11-14",
+   "unit": "ratio (collision fragments added / fragments removed by drag, worst 50 km shell)",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2027,
+     "lo_year": 2027,
+     "hi_year": 2027,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2027,
+     "lo_year": 2027,
+     "hi_year": 2027,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2027,
+     "lo_year": 2027,
+     "hi_year": 2027,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "catalogued-objects-100k",
+   "name": "More than 100,000 catalogued objects in orbit",
+   "status": "projected",
+   "now_value": 36599.0,
+   "threshold": 100000,
+   "direction": "above",
+   "crossed_on": null,
+   "unit": "objects",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.01,
+      "20": 0.14,
+      "50": 0.87
+     },
+     "median_year": 2063,
+     "lo_year": 2041,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.01,
+      "20": 0.21,
+      "50": 0.89
+     },
+     "median_year": 2062,
+     "lo_year": 2041,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.02,
+      "50": 0.05
+     },
+     "median_year": null,
+     "lo_year": null,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.11,
+      "50": 0.85
+     },
+     "median_year": 2063,
+     "lo_year": 2042,
+     "hi_year": null,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "environment-index-2x2014",
+   "name": "Environmental index proxy at twice its 2014 level",
+   "status": "crossed",
+   "now_value": 57.06186351577499,
+   "threshold": 15.273216852665001,
+   "direction": "above",
+   "crossed_on": "2019-07-01",
+   "unit": "proxy units",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "gnss-core-below-required",
+   "name": "A core GNSS constellation below its required number",
+   "status": "projected",
+   "now_value": 1.0,
+   "threshold": 1.0,
+   "direction": "below",
+   "crossed_on": null,
+   "unit": "healthy / required (worst core system)",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 0.925,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2027,
+     "lo_year": 2027,
+     "hi_year": 2028,
+     "n_members": 400
+    },
+    "no_replenishment": {
+     "p_by": {
+      "1": 0.9975,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2027,
+     "lo_year": 2027,
+     "hi_year": 2027,
+     "n_members": 400
+    }
+   }
+  },
+  {
+   "id": "alumina-10pct-meteoric",
+   "name": "Re-entry alumina above 10 % of natural meteoric input",
+   "status": "crossed",
+   "now_value": 84.92068554000001,
+   "threshold": 5.6,
+   "direction": "above",
+   "crossed_on": "1991-01-01",
+   "unit": "t per year",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "alumina-equal-meteoric",
+   "name": "Re-entry alumina equal to natural meteoric input",
+   "status": "crossed",
+   "now_value": 84.92068554000001,
+   "threshold": 56.0,
+   "direction": "above",
+   "crossed_on": "1991-01-01",
+   "unit": "t per year",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "casualty-aggregate-1pct",
+   "name": "Expected re-entry casualties above 0.01 per year (about a 1 % chance a year of someone being hurt)",
+   "status": "crossed",
+   "now_value": 0.03484631215058379,
+   "threshold": 0.01,
+   "direction": "above",
+   "crossed_on": "2000-01-01",
+   "unit": "expected casualties per year",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0,
+      "20": 1.0,
+      "50": 1.0
+     },
+     "median_year": 2026,
+     "lo_year": 2026,
+     "hi_year": 2026,
+     "n_members": 100
+    }
+   }
+  },
+  {
+   "id": "casualty-aggregate-10pct",
+   "name": "A 10 % chance per year of someone being hurt by re-entering debris",
+   "status": "projected",
+   "now_value": 0.03484631215058379,
+   "threshold": 0.105,
+   "direction": "above",
+   "crossed_on": null,
+   "unit": "expected casualties per year",
+   "by_scenario": {
+    "bau": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.54,
+      "20": 0.8,
+      "50": 0.98
+     },
+     "median_year": 2036,
+     "lo_year": 2035,
+     "hi_year": 2058,
+     "n_members": 100
+    },
+    "buildout": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.66,
+      "20": 0.82,
+      "50": 0.98
+     },
+     "median_year": 2036,
+     "lo_year": 2034,
+     "hi_year": 2058,
+     "n_members": 100
+    },
+    "mitigation": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0,
+      "50": 0.0
+     },
+     "median_year": null,
+     "lo_year": null,
+     "hi_year": null,
+     "n_members": 100
+    },
+    "shock": {
+     "p_by": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.6,
+      "20": 0.85,
+      "50": 0.99
+     },
+     "median_year": 2036,
+     "lo_year": 2034,
+     "hi_year": 2057,
+     "n_members": 100
+    }
+   }
+  }
+ ]
+}

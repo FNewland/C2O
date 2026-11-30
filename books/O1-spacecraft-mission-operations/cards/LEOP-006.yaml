@@ -1,0 +1,355 @@
+# LEOP-006 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/leop/time_sync.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: LEOP-006
+family: LEOP
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Time Synchronisation
+  fr: Synchronisation temporelle
+phase:
+  en: LEOP
+  fr: LEOP
+lead: flight_director
+support: []
+go_authority: flight_director
+duration:
+  en: 1–2 passes
+  fr: 1 à 2 passages
+revision:
+  id: '3.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c flow redesign. This ONE card now owns the whole LEOP boot-then-sync logic, both paths: the GROUND
+      set (TC[9,128]) as the immediate action, then GPS discipline (TC[8,1]) once the receiver — powered in LEOP-007
+      — holds a fix. The duplicate `SET_TIME` step that used to live in LEOP-001 is gone; NOM-008 remains the routine-ops
+      clock card.
+    fr: >-
+      refonte du déroulement 2026-08c. Cette fiche UNIQUE porte désormais toute la logique LEOP « amorcer puis synchroniser »,
+      selon les deux voies : le réglage SOL (TC[9,128]) comme action immédiate, puis l'asservissement GPS (TC[8,1])
+      dès que le récepteur — alimenté dans LEOP-007 — dispose d'un point. L'étape `SET_TIME` en double qui figurait
+      autrefois dans LEOP-001 a été supprimée ; NOM-008 reste la fiche d'horloge de l'exploitation courante.
+objective:
+  en: >-
+    Set the on-board clock for the first time from the ground, then put it under GPS discipline once the receiver
+    has a fix.
+  fr: >-
+    Régler l'horloge de bord pour la première fois depuis le sol, puis la placer sous asservissement GPS dès que
+    le récepteur a un point.
+trigger: null
+entry_state:
+  en: >-
+    LEOP-005 end state. Clock unset (`obdh.time_ref` = 0, counting from J2000); GPS receiver on and acquiring.
+  fr: >-
+    État final de LEOP-005. Horloge non réglée (`obdh.time_ref` = 0, comptée depuis J2000) ; récepteur GPS allumé,
+    en acquisition.
+preconditions:
+- en: OBC in the application image (`obdh.sw_image` = 1)
+  fr: OBC sur l'image applicative (`obdh.sw_image` = 1)
+- en: '`ttc.link_status` = 2'
+  fr: '`ttc.link_status` = 2'
+- en: Ground UTC reference available
+  fr: Référence UTC sol disponible
+- en: No time-tagged commands loaded on board
+  fr: Aucune commande datée chargée à bord
+- en: FD has authorised the time set
+  fr: Le DV a autorisé la mise à l'heure
+telemetry:
+- parameter: obdh.time_ref
+  label:
+    en: Onboard time reference
+    fr: Référence de temps bord
+  expected:
+    en: 0 → 1 (ground) → 2 (GPS)
+    fr: 0 → 1 (sol) → 2 (GPS)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.time_since_sync_s
+  label:
+    en: Onboard seconds since the last successful…
+    fr: Secondes bord écoulées depuis la dernière…
+  expected:
+    en: small after the set
+    fr: faible après le réglage
+  watch_for: null
+  red_line: '> 86400 s'
+  derived: false
+- parameter: aocs.gps_fix
+  label:
+    en: GPS fix
+    fr: Point GPS
+  expected:
+    en: ≥ 2 (3D) for path B
+    fr: ≥ 2 (3D) pour la voie B
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.mode
+  label:
+    en: null
+    fr: null
+  expected:
+    en: 0 or 1, unchanged
+    fr: 0 ou 1, inchangé
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.uptime
+  label:
+    en: OBC uptime
+    fr: Temps de fonctionnement OBC
+  expected:
+    en: rising (no reboot)
+    fr: en hausse (pas de redémarrage)
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: '`SET_TIME` refused: check `obdh.sw_image`; bootloader means CTG-021.'
+    fr: 'ABANDON : `SET_TIME` refusée : vérifier `obdh.sw_image` ; chargeur d''amorçage, alors CTG-021.'
+  goto:
+  - CTG-021
+- kind: HOLD
+  text:
+    en: >-
+      |Δt| ≥ 24 h with `obdh.time_ref` = 1: a set clock days out; consult the OBDH engineer before correcting.
+    fr: >-
+      ATTENTE : |Δt| ≥ 24 h avec `obdh.time_ref` = 1 : horloge réglée mais décalée de plusieurs jours ; consulter
+      l'ingénieur OBDH avant de corriger.
+  goto: []
+- kind: IF
+  text:
+    en: 'AOCS drops to SAFE_BOOT after the GPS sync: go to CTG-027.'
+    fr: 'SI : l''AOCS passe en SAFE_BOOT après la synchronisation GPS : passer à CTG-027.'
+  goto:
+  - CTG-027
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Check OBC state and link
+    fr: Vérifier l'état de l'OBC et la liaison
+  who: flight_director
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: '`obdh.mode` ≤ 1; `obdh.cpu_load` < 80 %'
+    fr: '`obdh.mode` ≤ 1 ; `obdh.cpu_load` < 80 %'
+  - en: Record `obdh.uptime`, `obdh.reboot_count`
+    fr: Consigner `obdh.uptime`, `obdh.reboot_count`
+- n: '2'
+  title:
+    en: Read the clock and its reference
+    fr: Lire l'horloge et sa référence
+  who: flight_director
+  tc:
+  - pus: TC[9,129]
+    name: REQUEST_TIME
+  expected:
+  - en: TM[9,2] ≤ 10 s; record T_obc, T_ground, OWLT
+    fr: TM[9,2] ≤ 10 s ; consigner T_obc, T_ground, OWLT
+  - en: '`obdh.time_ref` = 0; never synced'
+    fr: '`obdh.time_ref` = 0 ; jamais synchronisée'
+- n: '3'
+  title:
+    en: Compute the offset
+    fr: Calculer l'écart
+  who: flight_director
+  action:
+  - en: Δt = T_obc − (T_ground − OWLT).
+    fr: Δt = T_obc − (T_ground − OWLT).
+  expected:
+  - en: Large negative Δt (unset clock) is normal
+    fr: 'Δt fortement négatif (horloge non réglée) : normal'
+  go:
+    en: FD approves the correction
+    fr: Le DV approuve la correction
+- n: '4'
+  title:
+    en: Send the time set
+    fr: Envoyer la mise à l'heure
+  who: flight_director
+  action:
+  - en: T = ground time at send + OWLT + 50 ms, in CUC seconds since J2000.
+    fr: T = heure sol à l'envoi + OWLT + 50 ms, en secondes CUC depuis J2000.
+  caution:
+  - en: A Unix-epoch value is ~9.5 × 10⁸ s too large.
+    fr: Une valeur à l'époque Unix est trop grande d'environ 9,5 × 10⁸ s.
+  tc:
+  - pus: TC[9,128]
+    name: SET_TIME
+    args: cuc_seconds=T
+    criticality: critical
+  expected:
+  - en: TM[1,1], no rejection ≤ 5 s
+    fr: TM[1,1], aucun rejet ≤ 5 s
+- n: '5'
+  title:
+    en: Verify the residual
+    fr: Vérifier le résidu
+  who: flight_director
+  tc:
+  - pus: TC[9,129]
+    name: REQUEST_TIME
+  expected:
+  - en: '`obdh.time_ref` = 1 (≤ 15 s); `obdh.mode` unchanged'
+    fr: '`obdh.time_ref` = 1 (≤ 15 s) ; `obdh.mode` inchangé'
+  - en: '|residual| < 1.0 s'
+    fr: '|résidu| < 1,0 s'
+  if_not:
+    en: Re-send `SET_TIME` with a new T
+    fr: Renvoyer `SET_TIME` avec un nouveau T
+- n: '6'
+  title:
+    en: Check the clock rate
+    fr: Contrôler la dérive de l'horloge
+  who: flight_director
+  action:
+  - en: Second sample, longest interval the pass allows.
+    fr: Second échantillon, sur l'intervalle le plus long possible.
+  tc:
+  - pus: TC[9,129]
+    name: REQUEST_TIME
+  expected:
+  - en: Rate error < 100 ppm (≈ 12 ppm typical)
+    fr: Dérive < 100 ppm (≈ 12 ppm typique)
+- n: '7'
+  title:
+    en: 'Path B: GPS discipline (once fixed)'
+    fr: 'Voie B : asservissement GPS (dès le point)'
+  who: flight_director
+  caution:
+  - en: Only after step 5. A GPS jump > 5 s forces AOCS to SAFE_BOOT.
+    fr: Seulement après l'étape 5. Un saut GPS > 5 s force l'AOCS en SAFE_BOOT.
+  tc:
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: GPS navigation HK
+    args_fr: HK navigation GPS
+  - pus: TC[8,1]
+    name: OBC_GPS_TIME_SYNC
+  expected:
+  - en: '`aocs.gps_fix` ≥ 2 (≤ 15 min from power-on)'
+    fr: '`aocs.gps_fix` ≥ 2 (≤ 15 min après mise sous tension)'
+  - en: '`obdh.time_ref` = 2 (3 acceptable) ≤ 15 s'
+    fr: '`obdh.time_ref` = 2 (3 acceptable) ≤ 15 s'
+  if_not:
+    en: 'No fix yet: send on the next pass'
+    fr: 'Pas encore de point : envoyer au passage suivant'
+- n: '8'
+  title:
+    en: Confirm time-stamps; log
+    fr: Confirmer l'horodatage ; consigner
+  who: flight_director
+  expected:
+  - en: HK packets carry mission-date time-stamps
+    fr: Les paquets HK portent la date de mission
+  - en: '`obdh.uptime` > 0 (no reboot)'
+    fr: '`obdh.uptime` > 0 (pas de redémarrage)'
+  if_not:
+    en: '`obdh.time_ref` = 0: OBC rebooted; repeat this card'
+    fr: '`obdh.time_ref` = 0 : l''OBC a redémarré ; refaire cette fiche'
+end_state:
+- en: Clock within 1.0 s of UTC; `obdh.time_ref` = 2 (or 1 if path B deferred)
+  fr: Horloge à moins de 1,0 s d'UTC ; `obdh.time_ref` = 2 (ou 1 si la voie B est reportée)
+- en: GPS navigation HK enabled; AOCS still in COARSE_SUN
+  fr: HK navigation GPS activées ; AOCS toujours en COARSE_SUN
+next_card:
+  id: LEOP-003
+  title:
+    en: Initial Orbit Determination
+    fr: Restitution d'orbite initiale
+  note: null
+signoff:
+  lead: flight_director
+  third: pass
+notes:
+- en: >-
+    Post-conditions: Onboard clock synchronised to UTC within 1.0 s (LEOP accuracy threshold) / `obdh.time_ref`
+    (0x0A13) has a reference (1 GROUND / 2 GPS / 3 HOLDOVER) / `obdh.time_since_sync_s` (0x0A14) reads a small value,
+    no longer 4294967295 / Clock drift rate verified < 100 ppm (measured BEFORE GPS discipline), with the measurement
+    interval recorded / Time synchronisation log entry completed for the LEOP record / Housekeeping telemetry packets
+    carry mission-date CUC timestamps / OBC mode unchanged and no reboot during the sync / OWLT recorded (PUS page,
+    S9 TIME) / `obdh.obc_time` (0x0309) agrees with the TM(9,2) report declaration) / *AIG --- Artificial Intelligence
+    Generated Content* *Reference: https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
+  fr: null
+- en: >-
+    C1 cut, background: Until this card is run, the OBC clock is **not merely inaccurate — it has never been set**.
+    The bootloader starts the clock at CUC 0, which is the mission epoch J2000 (2000-01-01T12:00:00 UTC), and `obdh.time_ref`
+    reads 0 (NONE). Every housekeeping packet, every event and every stored-TM record produced before this card
+    carries a timestamp in the year 2000, and that is correct behaviour, not a decoding fault. The same is true
+    after **every** OBC reboot: the bootloader resets the clock and booting the application image does not restore
+    it, so a reboot during LEOP means running this card again. This procedure establishes the initial reference
+    that all subsequent time-tagged operations, event logs and science data depend upon.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `REQUEST_TIME` (TC[9,129]) is not acknowledged: verify TTC link integrity. Re-send once.
+    If still no response, the OBC time management service may not be initialised — with FD approval cycle the OBC
+    through SAFE and back: `OBC_SET_MODE(mode=1)` (SAFE) then `OBC_SET_MODE(mode=0)` (NOMINAL — always restore;
+    never leave the card with a SAFE OBC) and retry. Note that a FULL reboot resets the clock again, so a reboot
+    means re-running this card afterwards.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `obdh.time_ref` reads 0 (NONE) again after a successful sync: the OBC rebooted. Check
+    `obdh.uptime` and `obdh.reboot_count`. The bootloader resets the clock to J2000 on every reset and booting the
+    application image does not restore it — a reboot always means a re-sync.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `SET_TIME` is rejected: check `obdh.sw_image` first — the command is refused while the
+    OBC is in the bootloader. Otherwise check the onboard validation bounds and consult the OBDH engineer.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If |delta_t| is not explained by the time reference: an epoch error on the ground is the
+    usual cause. The mission epoch is J2000 (2000-01-01T12:00:00 UTC), declared once in as `time_epoch` and used
+    by the whole ground segment. A Unix-epoch value differs by about 9.46e8 s; a GPS-epoch value by about 6.3e8 s.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If |delta_residual| > 1.0 s after the correction: the correction may not have been applied
+    at the expected PPS edge. Confirm `obdh.time_since_sync_s` restarted, then re-send `SET_TIME` with an updated
+    T_corrected.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If clock rate error > 100 ppm: the OBC oscillator may be degraded or operating outside
+    thermal qualification. Check `obdh.temp` is within -20 C to +60 C, schedule more frequent time syncs, and flag
+    it for commissioning investigation.
+  fr: null
+position_roles:
+  flight_director: Execute time sync (ground then GPS), verify accuracy
+source:
+  en: sim/configs/eosat1/procedures/leop/time_sync.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/leop/time_sync.md
+  baseline: 4a59821
+  index_name: Time Synchronisation
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (8 steps, 13 TCs, 791 words on the do side)
+  stats:
+    steps: 8
+    tc: 13
+    branches: 0
+    tlm_rows: 6
+    do_words: 791
+    brief_words: 636
+  flags:
+  - 'ui-ref: page (ground)'
+  - 'ui-ref: tab'
+  - 'ui-ref: onglet'
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'code-ref: `mission.yaml`'
+  - 'background-long: 124 words (spec ≤ 80)'
+  - 'tlm-derived: 6 of 6 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 3

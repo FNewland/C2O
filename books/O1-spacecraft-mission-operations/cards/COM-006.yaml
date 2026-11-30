@@ -1,0 +1,369 @@
+# COM-006 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/ttc_link_verification.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-006
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: TTC Link Verification
+  fr: Vérification de la liaison TTC
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: ttc
+support:
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: 1 pass, plus later passes per station
+  fr: 1 passage, puis passages suivants par station
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c: rate-tier naming (the 1 kbps rung is SAFE, ex-BEACON — "beacon" always means the UHF whip now);
+      the HIGH-tier elevation check rewritten — there is NO on-board elevation gate any more, the 10-deg rule is
+      GROUND arm-through policy; entry/exit states declared.
+    fr: >-
+      2026-08c : nommage des paliers de débit (le palier à 1 kbit/s est SAFE, ex-BEACON — « balise » désigne désormais
+      toujours l'antenne fouet UHF) ; le contrôle d'élévation du palier HIGH est réécrit — il n'existe PLUS de verrou
+      bord sur l'élévation, la règle des 10° relève de la politique d'autorisation SOL ; états d'entrée et de sortie
+      déclarés.
+objective:
+  en: >-
+    Configure and deploy the S-band chain, then measure the link on every rung, on both transponders and from every
+    station.
+  fr: >-
+    Configurer la chaîne bande S et déployer l'antenne, puis mesurer la liaison sur chaque palier, sur les deux
+    transpondeurs et depuis chaque station.
+trigger: null
+entry_state:
+  en: COM-005 end state. Downlink on LOW; antenna stowed; `ttc_tx` may have dropped since the last TC.
+  fr: >-
+    État final de COM-005. Liaison descendante sur LOW ; antenne repliée ; `ttc_tx` a pu tomber depuis la dernière
+    TC.
+preconditions:
+- en: COM-005 complete; OBC in the application image, NOMINAL
+  fr: COM-005 terminée ; OBC sur l'image applicative, NOMINAL
+- en: AOCS stable in NOMINAL (4)
+  fr: AOCS stable en NOMINAL (4)
+- en: Primary transponder active; `ttc.link_status` = 2
+  fr: Transpondeur principal actif ; `ttc.link_status` = 2
+- en: Passes booked at two or more stations
+  fr: Passages réservés sur au moins deux stations
+telemetry:
+- parameter: ttc.antenna_deployed
+  label:
+    en: Antenna deployed
+    fr: Antenne déployée
+  expected:
+    en: 0 → 1 (one-way)
+    fr: 0 → 1 (irréversible)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.tx_active
+  label:
+    en: S-band transmitting
+    fr: Émission bande S
+  expected:
+    en: 1 (else read the TX gate status)
+    fr: 1 (sinon lire l'état des autorisations TX)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.link_margin
+  label:
+    en: Link margin
+    fr: Marge de liaison
+  expected:
+    en: '> 6 dB (LOW ≈ 47–51 dB at 30°)'
+    fr: '> 6 dB (LOW ≈ 47–51 dB à 30°)'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.tm_data_rate
+  label:
+    en: Active TM information rate
+    fr: Débit d'information TM actif
+  expected:
+    en: 16000; 128000 in the HIGH test
+    fr: 16000 ; 128000 pendant l'essai HIGH
+  watch_for: null
+  red_line: < 900 or > 130000 bps
+  derived: false
+- parameter: ttc.downlink_mode
+  label:
+    en: DOWNLINK / payload-dump mode
+    fr: Mode DOWNLINK / vidage charge utile
+  expected:
+    en: 0 at end
+    fr: 0 en fin de fiche
+  watch_for: null
+  red_line: '> 1'
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: 'Redundant transponder no lock in 120 s: switch back to primary; log; continue on primary.'
+    fr: >-
+      SI : transpondeur redondant sans verrouillage en 120 s : revenir au principal ; consigner ; poursuivre sur
+      le principal.
+  goto: []
+- kind: IF
+  text:
+    en: 'Margin < 3 dB above 10°: suspect attitude or station tracking, not geometry; check both.'
+    fr: >-
+      SI : marge < 3 dB au-dessus de 10° : suspecter l'attitude ou la poursuite station, pas la géométrie ; vérifier
+      les deux.
+  goto: []
+- kind: ABORT
+  text:
+    en: 'Link lost after a transponder switch: go to CTG-003.'
+    fr: 'ABANDON : liaison perdue après un basculement de transpondeur : passer à CTG-003.'
+  goto:
+  - CTG-003
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Power and configure the S-band chain
+    fr: Alimenter et configurer la chaîne bande S
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=2 (ttc_tx)
+  - pus: TC[8,1]
+    name: TTC_PA_ON
+  - pus: TC[8,1]
+    name: TTC_SET_BEACON_MODE
+    args: on=0
+  - pus: TC[8,1]
+    name: TTC_DEPLOY_ANTENNA
+    criticality: critical
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: ttc.antenna_deployed
+  expected:
+  - en: '`eps.pl_ttc_tx`, `ttc.pa_on` = 1 (≤ 10 s)'
+    fr: '`eps.pl_ttc_tx`, `ttc.pa_on` = 1 (≤ 10 s)'
+  - en: '`ttc.antenna_deployed` = 1 (≤ 30 s); `ttc.tx_active` = 1'
+    fr: '`ttc.antenna_deployed` = 1 (≤ 30 s) ; `ttc.tx_active` = 1'
+- n: '2'
+  title:
+    en: Primary baseline and elevation profile
+    fr: Référence du principal et profil en élévation
+  who: ttc
+  action:
+  - en: Record RSSI and margin at 10°, 30° and > 60°.
+    fr: Consigner RSSI et marge à 10°, 30° et > 60°.
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  expected:
+  - en: '`ttc.link_status` = 2; margin > 6 dB'
+    fr: '`ttc.link_status` = 2 ; marge > 6 dB'
+  - en: Profile within ± 3 dB of the link budget
+    fr: Profil à ± 3 dB du bilan de liaison
+- n: '3'
+  title:
+    en: Measure LOW and HIGH (above 30°)
+    fr: Mesurer LOW et HIGH (au-dessus de 30°)
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=1
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=1 (HIGH)
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=0 (LOW)
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=0
+  expected:
+  - en: LOW margin ≈ 47–51 dB; HIGH ≈ 37–40 dB; `ttc.tm_data_rate` = 128000 at HIGH
+    fr: Marge LOW ≈ 47–51 dB ; HIGH ≈ 37–40 dB ; `ttc.tm_data_rate` = 128000 en HIGH
+  - en: Step LOW − HIGH = 10.5 ± 0.5 dB
+    fr: Écart LOW − HIGH = 10,5 ± 0,5 dB
+  - en: Back on LOW; `ttc.downlink_mode` = 0
+    fr: Retour sur LOW ; `ttc.downlink_mode` = 0
+- n: '4'
+  title:
+    en: Check the ground HIGH policy below 10°
+    fr: Contrôler la règle sol HIGH sous 10°
+  who: ttc
+  action:
+  - en: Arm HIGH below 10° without confirming.
+    fr: Préparer HIGH sous 10° sans confirmer.
+  expected:
+  - en: MCS warns; nothing is sent; link stays LOW
+    fr: Le MCS avertit ; rien n'est envoyé ; liaison maintenue sur LOW
+- n: '5'
+  title:
+    en: Test the redundant transponder, then restore
+    fr: Essayer le transpondeur redondant, puis rétablir
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SWITCH_REDUNDANT
+  - pus: TC[8,1]
+    name: TTC_SWITCH_PRIMARY
+  expected:
+  - en: 'Each: `ttc.link_status` = 2 (≤ 60 s)'
+    fr: 'Chacun : `ttc.link_status` = 2 (≤ 60 s)'
+  - en: Redundant RSSI within 2 dB of primary
+    fr: RSSI du redondant à moins de 2 dB du principal
+- n: '6'
+  title:
+    en: Command throughput (6 rapid reads)
+    fr: Débit de commandes (6 lectures rapides)
+  who: ttc
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: eps.bus_voltage (×6)
+  expected:
+  - en: Six replies ≤ 30 s; `obdh.tc_rej_count` unchanged
+    fr: Six réponses ≤ 30 s ; `obdh.tc_rej_count` inchangé
+- n: '7'
+  title:
+    en: Repeat step 2 at every other station
+    fr: Reprendre l'étape 2 sur chaque autre station
+  who: ttc
+  expected:
+  - en: Margin > 3 dB at 10° at each station
+    fr: Marge > 3 dB à 10° sur chaque station
+- n: '8'
+  title:
+    en: Leave the link safe
+    fr: Laisser la liaison en configuration sûre
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: ttc.downlink_mode
+  expected:
+  - en: LOW (`ttc.tm_data_rate` = 16000); `ttc.downlink_mode` = 0; `ttc.beacon_mode` = 0
+    fr: LOW (`ttc.tm_data_rate` = 16000) ; `ttc.downlink_mode` = 0 ; `ttc.beacon_mode` = 0
+  - en: Primary transponder; PA on
+    fr: Transpondeur principal ; PA allumé
+  go:
+    en: Link verified; report compiled
+    fr: Liaison vérifiée ; rapport établi
+end_state:
+- en: Primary transponder; LOW; DOWNLINK mode off; PA on
+  fr: Transpondeur principal ; LOW ; mode DOWNLINK désactivé ; PA allumé
+- en: Antenna deployed (irreversible), so HIGH is available to later cards
+  fr: 'Antenne déployée (irréversible) : HIGH disponible pour les fiches suivantes'
+next_card:
+  id: COM-007
+  title:
+    en: OBDH Checkout
+    fr: Vérification de l'OBDH
+  note: null
+signoff:
+  lead: ttc
+  third: pass
+notes:
+- en: >-
+    [Link Margin Baselines (re-measured 2026-07-29)] This card is where the mission's link-budget baselines are
+    *established*, so the numbers it verifies against must be the ones the flight model actually produces. They
+    were re-measured with `python tools/link_budget_ladder.py`, which drives the same `TTCBasicModel.link_margin_for`
+    the simulator flies, against the shipped `subsystems/ttc.yaml` (3.0 dBW at the antenna port + 3 dBi patch = EIRP 6 dBW, corrected 2026-11-28; atm 0.5 / pol 0.3 / impl
+    2.0 dB, G/T de-rated -1.5 dB below 10 deg and -0.5 dB below 30 deg, 9.6 dB uncoded requirement less the tier's
+    coding gain).  [table] **Worst case in the whole matrix: HIGH at Troll, 5 deg = 26.0 dB** (tools/link_budget_ladder.py, 2026-11-29; at 30 deg LOW 47.5–51.0 dB and HIGH 36.9–40.4 dB across the five stations). Every rung closes
+    with tens of dB at every station and every geometry — this link is not power-limited. Two consequences for this
+    card: The GO/NO-GO thresholds below (3 dB, 6 dB) are *sanity* thresholds. A measurement anywhere near them means
+    something is wrong with the model, the attitude or the ground station — not that the geometry is marginal. The
+    **10 deg gate on the HIGH tier is a policy gate, not a margin gate.** HIGH closes with 26.0 dB at 5 deg. It
+    is withheld below 10 deg because bulk downlink is a planned, earned activity, and because tracking, Doppler
+    rate and multipath at low elevation make a 64 kBd QPSK dump a poor bet — not because the link fails. The rungs
+    are separated by exactly what the budget says: SAFE to LOW is -12.04 dB (16x rate), LOW to HIGH is -10.53 dB
+    (8x rate = -9.03 dB, plus conv+RS 7.5 dB -> RS 6.0 dB = -1.5 dB of coding). Any measured set that does not show
+    those two steps indicates a modelling error, not a link problem.
+  fr: null
+- en: >-
+    Post-conditions: Primary transponder verified — RSSI and link margin nominal / Redundant transponder verified
+    — performance comparable to primary / RSSI vs elevation profile characterized / Link margin measured at LOW
+    and HIGH, and the 10.5 dB rung step confirmed / HIGH-tier 10 deg ground rule verified: the MCS warns below 10
+    deg (the spacecraft does not reject HIGH on elevation) / Spacecraft left at LOW with `ttc.downlink_mode` (0x053C)
+    = 0 — COMMANDED by Step 9, not merely assumed / `ttc.antenna_deployed` (0x0520) = 1 and `ttc.beacon_mode` (0x0521)
+    = 0 / `ttc.tx_active` (0x0525) = 1 during contact, `ttc.tx_gate_status` (0x052B) = 0xFF / Command throughput
+    nominal / Multi-station verification completed (or scheduled) / Link Budget Report generated / Primary transponder
+    active for nominal operations
+  fr: null
+- en: >-
+    C1 cut, background: Measure received signal strength (RSSI), link margin at various elevation angles, and confirm
+    reliable command/telemetry exchange through both ground stations (Iqaluit and Troll). Validate link budget predictions
+    against measured values.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If redundant transponder fails to lock: Allow up to 120 s. If no lock, switch back to primary
+    via `TTC_SWITCH_PRIMARY`. Log redundant transponder as anomalous. Continue commissioning on primary — schedule
+    transponder investigation.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If link margin < 3 dB at any elevation > 10°: Check spacecraft attitude — mispointing reduces
+    antenna gain. Verify ground station antenna tracking. If margin consistently low, investigate on-board antenna
+    pattern.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If RSSI differs from prediction by > 5 dB: Check for interference at ground station. Verify
+    transponder output power via `GET_PARAM(ttc.tx_fwd_power)` — `ttc.tx_fwd_power` in dBm — and the live EIRP at
+    `ttc.eirp_dbw`. (This card read `ttc.carrier_lock`, which is `ttc.carrier_lock`, a 0/1 flag: an operator checking
+    for "low output power" was reading a boolean.) If the forward power is 0, check `ttc.tx_active` and `ttc.tx_gate_status`
+    before suspecting the hardware.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If TC rejected during throughput test: Reduce command rate. Check for authentication or
+    sequence counter errors. Verify TC packet formatting.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If one ground station cannot achieve lock: Verify station frequency configuration. Check
+    TLE accuracy for pass prediction. Attempt next pass. If persistent, investigate station-specific issues.
+  fr: null
+position_roles:
+  flight_director: Coordinate link test
+  ttc: Verify uplink/downlink at all data rates
+  eps_tcs: Power the ttc_tx line for the link test (Step 0, EPS_POWER_ON)
+source:
+  en: sim/configs/eosat1/procedures/commissioning/ttc_link_verification.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/ttc_link_verification.md
+  baseline: 4a59821
+  index_name: TTC Link Verification
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (12 steps, 21 TCs, 737 words on the do side)
+  stats:
+    steps: 12
+    tc: 21
+    branches: 0
+    tlm_rows: 6
+    do_words: 737
+    brief_words: 332
+  flags:
+  - 'section-unmapped: ''Link Margin Baselines (re-measured 2026-07-29)'' kept in notes'
+  - 'code-ref: `configs/eosat1/aocs/aocs_mode_codes.yaml`'
+  - 'hex-left: 0x0007'
+  - 'ui-ref: page (ground)'
+  - 'tc-multi: `GET_PARAM(param_id=0x0105)` through `GET_PARAM(param_id=0x010A)` (Ser'
+  - 'tlm-derived: 6 of 10 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 2

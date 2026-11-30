@@ -21,11 +21,11 @@ This class owns the *observed* FDIR state:
 * the **reference database** — S12 monitor and S19 rule definitions read from
   ``configs/<mission>/monitoring/*.yaml``. This is ground knowledge: names and
   descriptions are not downlinked, only ids and limits are.
-* the **on-board truth** — the same tables as reported by TM(12,13) and
-  TM(19,128). When a report arrives it *replaces* the on-board view, so a
+* the **on-board truth** — the same tables as reported by TM(12,9) and
+  TM(19,11). When a report arrives it *replaces* the on-board view, so a
   monitor deleted on board disappears here and a ground/on-board divergence is
   visible rather than assumed away.
-* the **live layer** — per-monitor in/out-of-limit status from TM(12,9)/(12,10),
+* the **live layer** — per-monitor in/out-of-limit status from TM(12,12),
   per-rule fire history inferred by correlating the trigger that fired, and a
   journal of S5 events and S12 transitions in one time-ordered stream.
 
@@ -103,7 +103,7 @@ class FDIRDisplayModel:
 
     def ingest_s12_definitions(self, defs: list[dict],
                                ts: Optional[float] = None) -> None:
-        """Absorb a TM(12,13) report — replaces the on-board monitor table."""
+        """Absorb a TM(12,9) report — replaces the on-board monitor table."""
         now = _time.time() if ts is None else ts
         self._s12_onboard = {int(d["mon_id"]): dict(d) for d in defs}
         self._s12_report_ts = now
@@ -114,14 +114,14 @@ class FDIRDisplayModel:
 
     def ingest_s19_definitions(self, defs: list[dict],
                                ts: Optional[float] = None) -> None:
-        """Absorb a TM(19,128) report — replaces the on-board rule table."""
+        """Absorb a TM(19,11) report — replaces the on-board rule table."""
         now = _time.time() if ts is None else ts
         self._s19_onboard = {int(d["ea_id"]): dict(d) for d in defs}
         self._s19_report_ts = now
 
     def ingest_s12_transition(self, transition: dict,
                               ts: Optional[float] = None) -> dict:
-        """Absorb a TM(12,9)/(12,10) check transition.
+        """Absorb a TM(12,12) check transition.
 
         Returns the journal entry it created so the caller can broadcast it.
         """
@@ -163,7 +163,7 @@ class FDIRDisplayModel:
         0xAxxx event so the on-board alarm store and the S19 dispatcher see it.
         Those are recorded against the parameter/monitor they encode rather
         than as an unknown event id, and are not duplicated in the journal —
-        the real TM(12,9)/(12,10) report already produced that entry.
+        the real TM(12,12) report already produced that entry.
         """
         now = _time.time() if ts is None else ts
         from smo_mcs.pus_reports import s12_event_to_param_id

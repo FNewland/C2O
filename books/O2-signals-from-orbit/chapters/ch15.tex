@@ -1,0 +1,371 @@
+\chapter{Scrambling, line codes and differential coding}\label{page:ch15}
+\begin{lede}The bits out of a demodulator are channel bits, not data. This chapter explains the simple, reversible transformations that sit between them, resolves the 180° ambiguity left by \cref{page:ch12}, and then takes the bits of a real satellite burst through descrambling, line decoding and destuffing to the bytes the satellite sent.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Explain why links scramble or randomise their bits (transition density, spectral whitening), and why scrambling is not encryption.
+\item Encode and decode NRZ-L, NRZ-I and Manchester by hand, and use differential coding to remove the 180° phase ambiguity of \cref{page:ch12}.
+\item Implement a self-synchronising scrambler (G3RUH, $1 + x^{12} + x^{17}$) and an additive randomiser (CCSDS, PN9) and their inverses, and predict how each spreads a channel error.
+\item Stuff and destuff an HDLC bit stream and find its flags.
+\item Take a real burst from channel bits to a checked frame, and predict what a bit slip or a gap in the recording does to that chain.
+\item Identify the scrambling and line code a satellite uses from its documentation.
+\end{itemize}
+\end{keybox}
+
+\cref{page:ch14} ended with a decision for every symbol: a stream of ones and zeros. Those are \phantomsection\label{ch15:t-channel-bits}\term{channel bits}. Between the satellite's data and the radio wave sit several simple, reversible transformations, each solving a practical problem of the radio link. This chapter takes them one at a time, in the order a receiver undoes them.
+
+The running example is the 9600-baud amateur standard used by many cubesats, including T-MicroSat-2 and CANVAS in this book's recordings. Its chain is: AX.25 bytes, then HDLC framing with bit stuffing, then NRZI line coding, then the G3RUH scrambler, then an FSK or GMSK modulator (Figure~\ref{fig:ch15-1}). CCSDS links use a different set of blocks for the same jobs, and the chapter covers those too.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch15_d01}
+\caption{The 9600-baud G3RUH/AX.25 chain. Every transmit block is undone by a receive block in the opposite order. \cref{page:ch16} covers the left-hand blocks (bytes and the frame check sequence).}\label{fig:ch15-1}
+\end{figure}
+
+\section{Why bits need a line code}\label{sec:ch15-15.1}\label{ch15:s15-1}
+
+A \phantomsection\label{ch15:t-line-code}\term{line code} maps data bits to the levels or transitions actually put on the wire or the radio. Three problems drive the choice.
+
+\begin{itemize}
+\item \textbf{Clock recovery.} The timing loop of \cref{page:ch12} needs level changes to lock on. A long run of identical bits gives it nothing to measure, and its clock drifts.
+\item \textbf{DC and low-frequency content.} Many FM receivers and audio paths block DC. A long run of ones shifts the average level, the DC blocker removes it, and the decision threshold wanders. This is \phantomsection\label{ch15:t-baseline-wander}\term{baseline wander}.
+\item \textbf{Polarity ambiguity.} A frequency demodulator does not know which way is ``up'': swap I and Q, tune to the other side of the carrier, or let a coherent receiver lock 180° out of phase (\cref{page:ch12}), and every bit comes out inverted.
+\end{itemize}
+
+\section{NRZ, NRZI and Manchester}\label{sec:ch15-15.2}\label{ch15:s15-2}
+
+\phantomsection\label{ch15:t-nrz-l}\term{NRZ-L} (non-return-to-zero, level) is the plain mapping: 1 is the high level, 0 the low level, for the whole bit. It is the most bandwidth-efficient of the three, and it has all three problems above.
+
+\phantomsection\label{ch15:t-nrzi}\term{NRZI} (non-return-to-zero, inverted) codes each bit as a change or no change of level. In the AX.25 convention a 0 is a change and a 1 is no change. (CCSDS calls a closely related code NRZ-M, ``mark'', in which a 1 is a change; the idea is identical with the roles of 0 and 1 swapped.) The receiver decodes by comparing each level with the previous one:
+
+\begin{align}
+\text{transmit:}\quad \mathit{level}[n] &= \mathit{level}[n-1] \mathbin{\mathrm{XOR}} \bigl(\mathrm{NOT}\; d[n]\bigr),\label{eq:ch15-nrzi-tx}\\
+\text{receive:}\quad d[n] &= \mathrm{NOT}\,\bigl(r[n] \mathbin{\mathrm{XOR}} r[n-1]\bigr),\label{eq:ch15-nrzi-rx}
+\end{align}
+where $d$ is the data bit and $r$ the received level (0 or 1).
+
+\phantomsection\label{ch15:t-manchester-code}\term{Manchester} coding (bi-phase) puts a transition in the middle of every bit: here 1 is low-then-high and 0 is high-then-low (the IEEE 802.3 convention; some systems use the opposite). There is always a transition to lock to and no DC, but the waveform changes twice as fast, so it needs about twice the bandwidth.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch15_d02}
+\caption{The bits 1 0 1 1 0 0 0 1 in three line codes. NRZ-L follows the data. NRZI changes level only on zeros (starting from low), so the run ``1 1'' at bits 3–4 is flat and the run ``0 0 0'' toggles three times. Manchester always has a mid-bit transition.}\label{fig:ch15-2}
+\end{figure}
+
+\subsection{Why differential coding removes the polarity ambiguity}
+
+NRZI is a \phantomsection\label{ch15:t-differential-code}\term{differential code}: the information is in the \emph{difference} between neighbouring levels. If the receiver inverts every level, every difference is unchanged, because $(\mathrm{NOT}\,a) \mathbin{\mathrm{XOR}} (\mathrm{NOT}\,b) = a \mathbin{\mathrm{XOR}} b$. An inverted NRZ-L stream decodes to the complement of every bit; an inverted NRZI stream decodes to the right bits, except possibly the first, which has no previous level to compare with (Figure~\ref{fig:ch15-3}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch15_d03}
+\caption{Polarity inversion. Inverted NRZ-L (second row) decodes to the complement of every bit. Inverted NRZI (bottom row) keeps its transitions where they were and decodes to the same bits; the first bit is right here because the decoder assumed the level before it was high, which it was in the inverted stream.}\label{fig:ch15-3}
+\end{figure}
+
+\subsection{The 180° ambiguity of \cref{page:ch12}, resolved}
+
+\cref{page:ch12} ended with a problem: a squaring or Costas loop for BPSK cannot tell a phase of 0 from 180°, because the squared signal is the same for both. Half the time it locks the ``wrong'' way and every bit is inverted. \phantomsection\label{ch15:t-differential-encoding}\term{Differential encoding} solves this the same way NRZI does: the transmitter sends $e[k] = e[k-1] \mathbin{\mathrm{XOR}} d[k]$, so the data are in the phase \emph{changes}, and the receiver decodes $d[k] = \hat{e}[k] \mathbin{\mathrm{XOR}} \hat{e}[k-1]$ after coherent detection. A 180° lock inverts every $\hat{e}$, and the XOR of two inverted bits is unchanged (Figure~\ref{fig:ch15-4}). QPSK has a fourfold ambiguity (0, 90°, 180°, 270°), and its differential encoding works on the quadrant number instead of a single bit.
+
+The price is the one \cref{page:ch14} tabulated: each received symbol is used in two decisions, so one symbol error usually causes two bit errors. With coherent detection the bit error rate becomes $2p(1-p)$, where $p = Q\bigl(\sqrt{2E_b/N_0}\bigr)$, about 0.5~dB worse than plain BPSK at a BER of $10^{-3}$, 0.4~dB at $10^{-4}$ and 0.3~dB at $10^{-5}$. That is cheaper than the alternative, which is to send a known pattern to tell the receiver which way it locked.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_ambiguity.png}
+\caption{Left: after a squaring or Costas loop, a BPSK constellation locked at 0° and one locked at 180° look the same. Right: with the loop locked 180° out, plain NRZ-L decisions are almost all wrong (squares, 0.9976 at 6~dB), while differentially encoded data decode correctly with BER $2p(1-p)$ (circles, $4.8\times10^{-3}$ at 6~dB against $4.8\times10^{-3}$ predicted; 400 000 bits per point). Source: \emph{scripts/ch10-17-labs-appendices/ch15\_ambiguity.py}.}\label{fig:ch15-4}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{Forgetting the differential decoder.} A coherent receiver that recovers the carrier perfectly but skips the differential decoder produces a stream in which every bit after the first is the XOR of two data bits. It looks random, no sync word matches, and nothing in the demodulator looks wrong. If a link's documentation says ``differentially encoded'' or ``NRZ-M'', the decoder is not optional.
+\end{pitfallbox}
+
+\subsection{What the line code does to the spectrum}
+
+For random bits, NRZ with levels $\pm1$ and bit period $T$ has the power spectral density $S(f) = T\operatorname{sinc}^2(fT)$, where $\operatorname{sinc}(x) = \sin(\pi x)/(\pi x)$. Its main lobe runs from 0 to the bit rate $R_b = 1/T$ and most of its power is near DC. Manchester's is $S(f) = T\operatorname{sinc}^2(fT/2)\,\sin^2(\pi fT/2)$: zero at DC, with its main lobe out to $2R_b$ (Figure~\ref{fig:ch15-5}). NRZI of random bits has the same spectrum as NRZ, because NRZI of random bits is itself a random sequence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_nrz_manchester_psd.png}
+\caption{Spectra of NRZ and Manchester for 40 000 random bits (solid, Welch average) against the closed forms (dashed). Manchester buys a DC-free spectrum and a guaranteed transition per bit with twice the bandwidth. Source: \emph{scripts/ch10-17-labs-appendices/ch15\_nrz\_manchester\_psd.py}.}\label{fig:ch15-5}
+\end{figure}
+
+Manchester is not rare on space links. As ``bi-phase-L'' (split-phase) it is the waveform CCSDS recommends when a residual-carrier PCM/PM link puts the data directly on the carrier, because it guarantees transitions and has no power at the carrier frequency (CCSDS 401.0-B, recommendations 2.4.7 and 2.2.7). Where bandwidth is precious, as on suppressed-carrier BPSK and most cubesat links, NRZ is used instead, and transitions and a flat spectrum come another way: from scrambling.
+
+\section{Scramblers}\label{sec:ch15-15.3}\label{ch15:s15-3}
+
+A \phantomsection\label{ch15:t-scrambler}\term{scrambler} makes the transmitted bit stream look random whatever the data. It breaks up long runs and stops repetitive data, such as the idle pattern between frames, from concentrating power into spectral lines. It is not encryption: the algorithm and its starting state are public, and anyone can undo it. There are two families.
+
+\begin{itemize}
+\item A \phantomsection\label{ch15:t-self-synchronising-scrambler}\term{self-synchronising} (multiplicative) scrambler feeds its own output back through a shift register. The receiver needs no synchronisation: after a short start-up it descrambles correctly from any point in the stream. G3RUH is of this type.
+\item An \phantomsection\label{ch15:t-additive-scrambler}\term{additive} (synchronous) scrambler, also called a \phantomsection\label{ch15:t-randomiser}\term{randomiser} or \phantomsection\label{ch15:t-whitening}\term{whitening}, XORs the data with a fixed pseudo-random sequence that restarts at a known point, usually just after a sync word. The CCSDS randomiser and the PN9 whitening of common cubesat radio chips are of this type.
+\end{itemize}
+
+Both are built from a \phantomsection\label{ch15:t-linear-feedback-shift-register}\term{linear-feedback shift register} (LFSR): a row of one-bit memory cells that shifts once per bit, with a few cells (the \phantomsection\label{ch15:t-taps}\term{taps}) XORed together. The taps are written as a polynomial: $1 + x^{12} + x^{17}$ means ``taps 12 and 17 bits back''.
+
+\subsection{The G3RUH scrambler, $1 + x^{12} + x^{17}$}
+
+James Miller, G3RUH, designed the 9600-baud amateur packet modem around this polynomial. With $\oplus$ meaning XOR:
+
+\begin{align}
+\text{scramble:}\quad s[n] &= d[n] \oplus s[n-12] \oplus s[n-17],\label{eq:ch15-g3ruh-scramble}\\
+\text{descramble:}\quad \hat{d}[n] &= r[n] \oplus r[n-12] \oplus r[n-17],\label{eq:ch15-g3ruh-descramble}
+\end{align}
+where $d$ is the scrambler input (here the NRZI levels), $s$ the transmitted bit and $r$ the received bit. If $r = s$, then $\hat{d} = d$.
+
+The scrambler is a feedback circuit: its output goes into a 17-bit shift register and comes back. The descrambler is a feed-forward circuit: it looks only at the last 17 \emph{received} bits, so it synchronises by itself. Seventeen bits after it is switched on, or after any error, its register holds the true transmitted bits again and its output is correct (Figure~\ref{fig:ch15-6}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch15_d04}
+\caption{The G3RUH scrambler and descrambler. The scrambler (top) feeds its own output back from taps 12 and 17, so a fault inside it would persist; the descrambler (bottom) uses only received bits, so it forgets any error after 17 bits and needs no start-up synchronisation.}\label{fig:ch15-6}
+\end{figure}
+
+\begin{workedbox}{Worked example~15.1: Encode ``TRON'' by hand: bits → NRZI → G3RUH, then reverse}
+The T-MicroSat-2 callsign starts with the ASCII bytes ``TRON'' = 54 52 4F 4E. Follow them through the transmit chain and back. Conventions: bytes go least significant bit first (as in HDLC); NRZI starts from level 0; the scrambler starts with an all-zero register.
+
+\begin{steps}
+\item \textbf{Bytes to bits.} 0x54 = 0101 0100, so least significant bit first it is 0010 1010.
+\item \textbf{NRZI.} Toggle on a 0, hold on a 1. The first bit of ``T'' is 0, so the level goes from 0 to 1.
+\item \textbf{Scramble:} $s[n] = \mathit{level}[n] \oplus s[n-12] \oplus s[n-17]$. For the first 12 bits the register is still zero, so $s$ equals the NRZI level; from bit 12 on the feedback starts to change things.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.981\hsize}X>{\raggedright\arraybackslash\hsize=0.755\hsize}X>{\raggedright\arraybackslash\hsize=0.755\hsize}X>{\raggedright\arraybackslash\hsize=0.755\hsize}X>{\raggedright\arraybackslash\hsize=0.755\hsize}X@{}}
+\toprule \sfoth{stage} & \sfoth{T (0x54)} & \sfoth{R (0x52)} & \sfoth{O (0x4F)} & \sfoth{N (0x4E)} \\
+\midrule
+data, LSB first & \code{00101010} & \code{01001010} & \code{11110010} & \code{01110010} \\
+\sforowrule
+NRZI level & \code{10011001} & \code{00100110} & \code{00001001} & \code{00001001} \\
+\sforowrule
+after G3RUH scrambler & \code{10011001} & \code{0010\textbf{1111}} & \code{\textbf{11010111}} & \code{\textbf{01100011}} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\item \textbf{Check one bit by hand.} Bit 12 is the fifth bit of ``R'' (numbering from 0, ``T'' holds bits 0–7). Its NRZI level is 0; $s[0] = 1$; $s[-5] = 0$ (empty register). So $s[12] = 0 \oplus 1 \oplus 0 = 1$, as the table shows. Bold marks bits where the feedback is active.
+\item \textbf{Reverse.} The descrambler computes $r[n] \oplus r[n-12] \oplus r[n-17]$ with the same all-zero history and returns the NRZI row exactly; NRZI decoding against a starting level of 0 returns the data row.
+
+\begin{codeblock}
+d   = np.array([(b >> k) & 1 for b in b"TRON" for k in range(8)], np.uint8)
+lvl = nrzi_encode(d);  s = g3ruh_scramble(lvl)
+x   = np.r_[np.zeros(17, np.uint8), s]            # zero history
+back = x[17:] ^ x[5:-12] ^ x[:-17]                 # descramble
+print((back == lvl).all())                         # True
+\end{codeblock}
+\item \textbf{Invert every scrambled bit} and descramble with an all-ones history: the descrambler returns the \emph{inverted} NRZI levels (an XOR of three inverted bits is inverted), and NRZI decoding still returns the original data. G3RUH plus NRZI is blind to polarity as a whole.
+\end{steps}
+\end{workedbox}
+
+\subsection{Error multiplication}
+
+The descrambler's convenience has a price. A single wrong channel bit $r[n]$ enters three output bits: $\hat{d}[n]$, $\hat{d}[n+12]$ and $\hat{d}[n+17]$. NRZI decoding compares neighbours, so each of those becomes two. One channel error becomes \textbf{three errors after the descrambler and six after NRZI}, at offsets 0, 1, 12, 13, 17 and 18 (Figure~\ref{fig:ch15-7}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_error_multiplication.png}
+\caption{Error multiplication, computed by flipping channel bit 100 of a random scrambled stream and running the descrambler and the NRZI decoder. Source: \emph{scripts/ch10-17-labs-appendices/ch15\_error\_multiplication.py}.}\label{fig:ch15-7}
+\end{figure}
+
+Does this hurt an uncoded AX.25 frame? Less than it seems. The frame check of \cref{page:ch16} rejects a frame with one data error just as surely as one with six, so the frame survives only if every channel bit it depends on is right: the 659 bits on the air plus the 18 channel bits before them (17 of descrambler history and one more, because NRZI decoding compares the first bit with the level before it). That is $(1 - p)^{677}$ against $(1 - p)^{660}$ without a scrambler, a negligible difference (Figure~\ref{fig:ch15-8}). Multiplication matters when something tries to \emph{correct} errors: an error-correcting code after the descrambler sees bursts of six instead of single errors, and a ``flip the least reliable bits and recheck'' decoder (Chase decoding, \cref{page:ch16}) must flip \emph{channel} bits and rerun the whole chain, not data bits.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_frame_survival.png}
+\caption{Probability that an uncoded 82-byte frame (659 bits on the air) passes its check, against the channel bit error rate, with independent errors. Error multiplication changes which data bits are wrong, not whether the frame is lost. Source: \emph{scripts/ch10-17-labs-appendices/ch15\_frame\_survival.py}.}\label{fig:ch15-8}
+\end{figure}
+
+\subsection{What scrambling buys: the flag idle and the spectrum}
+
+Before the first frame and between frames, an HDLC transmitter sends the \phantomsection\label{ch15:t-flag}\term{flag} byte 0x7E over and over while the receiver's loops settle (Section~\ref{sec:ch15-15.4}). Unscrambled, that is a perfectly periodic 8-bit pattern, and its spectrum is a comb of lines at multiples of $R_b/8$. A DC-blocked FM receiver and a timing loop both behave badly on that. After the G3RUH scrambler the same idle has a smooth, data-like spectrum (Figure~\ref{fig:ch15-9}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_flag_idle_spectrum.png}
+\caption{2000 flags (0x7E) after NRZI, without and with the G3RUH scrambler, at 8 samples per bit. Unscrambled, the idle is a line spectrum at $kR_b/8$; scrambled, it looks like random data. Source: \emph{scripts/ch10-17-labs-appendices/ch15\_flag\_idle\_spectrum.py}.}\label{fig:ch15-9}
+\end{figure}
+
+Is scrambling also what limits run lengths? Not in AX.25. Bit stuffing (Section~\ref{sec:ch15-15.4}) already stops runs of more than five ones inside a frame, and NRZI turns runs of zeros into alternating levels, so the NRZI stream of the real T-MicroSat-2 frame never holds a level for more than 7 bits. After the scrambler its longest run is 10 bits and its transition density falls from 0.74 to 0.50 (Figure~\ref{fig:ch15-10}). That fall does not hurt the timing loop, which needs transitions that are frequent enough and never absent for long, not as many as possible. The 0.74 belongs to this frame (NRZI toggles on every zero, and this frame is rich in zeros), so the link cannot count on it; 0.50 is what random data give, whatever the frame holds. On links without NRZI and bit stuffing, such as NRZ-L CCSDS frames, the scrambler is what supplies the transitions. A scrambler gives \emph{statistical} whitening: runs become geometrically rare (a run of $k$ is about $2^{-k}$ likely), not impossible. Its job here is the spectrum.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_runs.png}
+\caption{The real 82-byte T-MicroSat-2 frame (Worked example~15.3), re-encoded. Left: a stretch of zero bytes in NRZI and after scrambling. Right: run-length histograms of the whole frame with its flags. Source: \emph{scripts/ch10-17-labs-appendices/ch15\_runs.py}.}\label{fig:ch15-10}
+\end{figure}
+
+\begin{keybox}{In short}
+A self-synchronising scrambler needs no synchronisation and recovers from any gap, but it multiplies each channel error by three. An additive randomiser does not multiply errors, but it must be started at exactly the right bit, which needs a sync word.
+\end{keybox}
+
+\subsection{Additive randomisers: CCSDS and PN9}
+
+An additive randomiser is a free-running LFSR whose output sequence is XORed with the data. Because the sequence does not depend on the data, a wrong received bit stays a single wrong bit. The receiver must start its copy of the sequence at the right bit, so additive whitening is always used with a sync word that marks where it restarts (\cref{page:ch16}).
+
+\begin{itemize}
+\item The \textbf{CCSDS pseudo-randomiser} (CCSDS 131.0-B) comes in two versions. Since Issue~5 (2023) the standard sequence is 131\,071 bits long, from $h(x) = x^{17} + x^{14} + 1$ seeded with \code{11000111000111000}; its first bytes are 1C 71 B9 1B A9 (the standard lists the first 40 bits). For compatibility with older systems the standard still allows the original 255-bit sequence, $h(x) = x^{8} + x^{7} + x^{5} + x^{3} + 1$ seeded with all ones, whose first bytes are FF 48 0E C0 9A 0D 70 BC. This chapter works with the 255-bit version, which is the one older missions and their decoders use. Either version restarts at every frame, just after the 32-bit attached sync marker (Figure~\ref{fig:ch15-11}).
+\item The \textbf{PN9 whitening} of the TI CC11xx and similar radio chips, common on cubesats, uses $x^{9} + x^{5} + 1$, seeded with 0x1FF. Its first bytes are FF E1 1D 9A ED 85 33 24.
+\end{itemize}
+
+Both prefixes were checked by running the generators in \code{common.py} (not yet published with the book's sources). Note what XOR with a known sequence does to a frame full of zero bytes: it transmits the randomiser sequence itself, so zeros, which would otherwise be a long constant run, go out as a pseudo-random pattern.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch15_d05}
+\caption{The legacy 255-bit CCSDS pseudo-randomiser as a shift register (the current 131\,071-bit version works the same way with a 17-bit register). The sequence does not depend on the data, so the receiver removes it with the same XOR, and a channel error stays a single error.}\label{fig:ch15-11}
+\end{figure}
+
+\section{HDLC flags and bit stuffing}\label{sec:ch15-15.4}\label{ch15:s15-4}
+
+After descrambling and NRZI decoding the receiver has a long string of data bits with no byte boundaries marked. \phantomsection\label{ch15:t-hdlc}\term{HDLC} (High-level Data Link Control), the framing layer under AX.25, marks the start and end of each frame with the flag 0x7E, the bit pattern \code{01111110}: a zero, six ones, a zero. Bytes are sent least significant bit first (Figure~\ref{fig:ch15-12}). \cref{page:ch16} dissects the fields.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch15_d06}
+\caption{An AX.25 frame between HDLC flags. The transmitter usually sends dozens of flags before the first frame (the ``TX delay'') so that the receiver's loops can settle.}\label{fig:ch15-12}
+\end{figure}
+
+Data bytes can contain six ones in a row too (0x7E itself, 0xFF, 0x3F …). To keep the flag unique, the transmitter applies \term{bit stuffing}: after any five consecutive 1s inside the frame it inserts a 0, whatever the next bit is. The receiver reverses it, \phantomsection\label{ch15:t-destuffing}\term{destuffing}: after five 1s, if the next bit is 0, delete it; if it is 1, this is a flag (or an abort), not data.
+
+\begin{workedbox}{Worked example~15.2: Stuff and destuff the bytes 7E FF 01}
+\begin{steps}
+\item \textbf{Least significant bit first.} 0x7E = 0111 1110 reads the same either way; 0xFF is eight ones; 0x01 is 1000 0000.
+
+\begin{codeblock}
+7E        FF        01
+01111110  11111111  10000000      (24 bits)
+\end{codeblock}
+\item \textbf{Count consecutive ones.} Bits 1–5 are five ones: insert a 0. The sixth 1 of 0x7E follows the inserted 0, then the closing 0 of 0x7E, then 0xFF starts; its first five ones trigger a second insertion. The last three ones of 0xFF and the first bit of 0x01 make only four ones before a zero, so there is no third insertion.
+
+\begin{codeblock}
+0 11111 0 1 0 11111 0 111 1 0000000
+→ 01111101011111011110000000      (26 bits)
+\end{codeblock}
+\item \textbf{Check:} the stuffed body never contains six ones in a row, so it cannot contain a flag (Figure~\ref{fig:ch15-13}).
+\item \textbf{Destuff:} delete every 0 that follows five 1s. You recover the 24 original bits, 7E FF 01. The code in \code{common.py} gives the same 26-bit string and destuffs it back to \code{7eff01} with 2 bits removed.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch15_d07}
+\caption{Worked example~15.2 drawn out. The highlighted zeros are inserted by the transmitter and deleted by the receiver.}\label{fig:ch15-13}
+\end{figure}
+
+\subsection{Flags in noise}
+
+Finding flags is a pattern search: slide an 8-bit window along the decoded bits and look for \code{01111110}. In random bits any one window matches with probability 1/256, so noise produces isolated ``flags'' all the time. A real transmission produces flags at \emph{exact} 8-bit spacing, often dozens in a row. A run of flags at exact spacing is strong evidence of a real HDLC transmission even when no frame passes its check, and it is the first thing to look for when a satellite's link layer is unknown. \cref{page:ch10}'s lesson about chance expectations applies: count how many flags noise alone would give in the same number of bits before calling a flag a detection.
+
+\begin{workedbox}{Worked example~15.3: A real T-MicroSat-2 frame: channel bits → descramble → NRZI → destuff → bytes}
+The burst is the 9600-baud beacon at t = 102.33 s of a T-MicroSat-2 pass recorded on an RTL-SDR in Cambridge, Ontario (401.025~MHz, channelised to 100~kS/s). \cref{page:ch14} turned it into soft values.
+
+\begin{steps}
+\item \textbf{Channel bits.} Mix down by the carrier from the two $x^2$ lines ($-572$~Hz), low-pass at 7~kHz, discriminator, one-symbol average, sample at 9600~Bd, and slice: 1651 hard channel bits. Only 1 of 24 trial timing offsets gives a valid frame at the end of this example (Lab~14, with 48 offsets, finds 3 and shows why); this example uses offset 8.68 samples.
+\item \textbf{Descramble, NRZI-decode, search for \code{01111110}:} 14 matches. Six sit at exact 8-bit spacing (bits 502 to 542): the end of the flag idle. Three more (1209, 1217, 1225) close the frame. The other five are isolated, close to the 1651/256 = 6.4 that chance alone predicts.
+\item \textbf{Look at the 24 bits either side of the frame start} (bit 550):
+
+\begin{codeblock}
+channel bits   101001010110101011111010 | 101010011011101100110100
+descrambled    111111101111111011111110 | 101100110110110011111011
+NRZI decoded   011111100111111001111110 | 000101010010010101111001
+               flag    flag    flag     | 0xA8 (LSB first), 0xA4 …
+\end{codeblock}
+
+The channel bits look random. The descrambled bits show a period-8 pattern: the NRZI image of the flag. After NRZI decoding the flags are plain, and the frame starts.
+\item \textbf{Destuff} from bit 550 to the next flag at bit 1209: 659 bits on the air, 3 stuffed zeros removed, 656 bits = 82 bytes. Pack each group of 8, least significant bit first: \code{00010101} → 0xA8, \code{00100101} → 0xA4. The frame is
+
+\begin{codeblock}
+a8a49e9c8ea6e0 a8a49e9c4064e1 03 f0 ca110133 0a050151 … 0000 b64d
+\end{codeblock}
+
+The last two bytes, \code{b6 4d}, are the frame check sequence, and the CRC-16 of the other 80 bytes matches it (\cref{page:ch16} computes it). The address bytes, each shifted right by one bit, spell TRONGS (destination) and ``TRON 2'' (source).
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_tms_burst_flags.png}
+\caption{Worked example~15.3 on real data. Top: the soft values around the frame start; nothing in the raw waveform marks where the flags end. Bottom: every 0x7E found after descrambling and NRZI decoding. The clusters at exact 8-bit spacing before and after the frame are the flag idle; isolated flags elsewhere are chance matches. Source: \emph{tmicrosat2\_\allowbreak{}chan100k.cf32}, \emph{scripts/chapters-recordings/ch15\_tms\_burst\_flags.py}.}\label{fig:ch15-14}
+\end{figure}
+
+\begin{trybox}{Try it · Lab~15}
+Take the channel bits you saved in Lab~14 and walk them to bytes yourself, then find the frame's addresses: \hyperref[lab15:step-2]{Lab~15, step 2: descramble} and \hyperref[lab15:step-4]{step 4: destuff and check the FCS}.
+\end{trybox}
+
+\section{Bit slips and lost samples}\label{sec:ch15-15.5}\label{ch15:s15-5}
+
+So far every error has been a \phantomsection\label{ch15:t-substitution-error}\term{substitution}: a bit received as its complement. A different kind of fault is an \phantomsection\label{ch15:t-insertion}\term{insertion} or \phantomsection\label{ch15:t-deletion}\term{deletion}, where the receiver gains or loses a bit. A timing loop that skips a symbol (a \phantomsection\label{ch15:t-bit-slip}\term{bit slip}, \cref{page:ch12}) causes one. So does a recording that drops samples: a USB transfer that loses a buffer removes a stretch of signal without leaving a gap in the file.
+
+The G3RUH chain recovers from a deletion at the bit level. The descrambler is self-synchronising, so 17 bits after the slip it is correct again, one bit later than before; NRZI needs one more bit. Figure~\ref{fig:ch15-15} deletes one channel bit from the middle of the re-encoded T-MicroSat-2 frame: within 18 bits of the deletion the decoded bits agree perfectly with the transmitted ones, shifted by one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch15_bit_slip.png}
+\caption{One channel bit deleted at index 300 of the re-encoded frame. Before the slip, the original alignment is perfect; after a transient of at most 18 bits (descrambler 17, NRZI 1), the shifted alignment is perfect. Where the original alignment happens to agree after the slip, the frame contains runs of zero bytes. Source: \emph{scripts/ch10-17-labs-appendices/ch15\_bit\_slip.py}.}\label{fig:ch15-15}
+\end{figure}
+
+The frame, however, is lost. It is now one bit short, so it no longer destuffs to a whole number of bytes, and even if it did, the check would fail. A code that corrects substitutions cannot repair a deletion either; insertion and deletion channels need their own decoders. An additive randomiser fares worse still: after a slip its sequence is misaligned with the data until the next sync word restarts it, so everything after the slip is garbage. The general lesson for recordings: a frame that is tens of bits short has lost content, not just timing, and no decoder can restore content that is not in the file. \hyperref[appD:canvas-time]{Appendix~D} describes a pass recording that lost about 8~\% of its real time this way, and how the loss was found by comparing the satellite's own timestamps with the recording's clock.
+
+\begin{pitfallbox}{Pitfall}
+\textbf{Check the recording before blaming the receiver.} Frames that are consistently shorter than the documented length, a spacecraft clock that runs fast against the file's sample count, or beacons that arrive at irregular intervals all point to missing samples. \cref{page:ch08} lists the checks; \cref{page:ch17} shows how to measure a receiver only on stretches that pass them.
+\end{pitfallbox}
+
+\begin{trybox}{Try it · Lab~15}
+Flip one channel bit, invert all of them, delete one, and skip the descrambler, and see what each does to the flags and the frame check: \hyperref[lab15:step-5]{Lab~15, step 5: break the chain on purpose}.
+\end{trybox}
+
+\section{Reading a satellite's documentation}\label{sec:ch15-15.6}\label{ch15:s15-6}
+
+Every block in this chapter is a choice the satellite's designers made, and a receiver must match each one. Operators describe them in different words. Some common phrases and what they mean:
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.812\hsize}X>{\raggedright\arraybackslash\hsize=1.229\hsize}X>{\raggedright\arraybackslash\hsize=0.958\hsize}X@{}}
+\toprule \sfoth{documentation says} & \sfoth{meaning} & \sfoth{receiver must} \\
+\midrule
+``9600~baud G3RUH'', ``FSK 9k6 AX.25'' & NRZI + G3RUH $1 + x^{12} + x^{17}$ scrambler, HDLC, AX.25 & descramble, NRZI-decode, destuff, check CRC-16 \\
+\sforowrule
+``1200~baud AFSK, AX.25'' & NRZI on Bell-202 audio tones, HDLC, no scrambler & tone demodulate, NRZI-decode, destuff \\
+\sforowrule
+``CCSDS randomiser'', ``pseudo-randomised'' & additive: legacy 255-bit $x^{8} + x^{7} + x^{5} + x^{3} + 1$ (FF 48 0E C0 …) or, since 131.0-B-5, 131\,071-bit $x^{17} + x^{14} + 1$ (1C 71 B9 1B …); restarted after the ASM & find the ASM, then XOR the sequence; if no frame checks, try the other one \\
+\sforowrule
+``NRZ-M'', ``differentially encoded'' & information in level changes & differential decoding after detection \\
+\sforowrule
+``PN9 whitening'', ``data whitening on'' & additive $x^{9} + x^{5} + 1$, seed 0x1FF, usually after a sync word & XOR the PN9 sequence from the frame start \\
+\sforowrule
+``bi-phase-L'', ``Manchester'' & a transition in every bit & decode each half-bit pair \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+When the documentation is silent or wrong, the flag test of Section~\ref{sec:ch15-15.4} (and the sync-word search of \cref{page:ch16}) can be tried for every combination of scrambler, line code and polarity, as long as the number of combinations tried is counted against chance.
+
+\section{Summary}
+
+\begin{itemize}
+\item A line code maps bits to levels. NRZ-L is compact but has DC, long runs and polarity ambiguity; NRZI (AX.25: 0 = change) and NRZ-M are immune to inversion; Manchester guarantees a transition per bit at twice the bandwidth.
+\item Differential encoding resolves the 180° ambiguity of a squaring or Costas loop at the cost of doubled errors: BER $2p(1-p)$ for coherent BPSK.
+\item Scramblers whiten the spectrum; they are not encryption. The G3RUH scrambler $s[n] = d[n] \oplus s[n-12] \oplus s[n-17]$ is self-synchronising (17 bits) but triples each channel error, and NRZI doubles them again: one channel error costs six data bits, which matters for error correction, not for an uncoded frame check.
+\item Additive randomisers (CCSDS legacy FF 48 0E C0 … or current 1C 71 B9 1B …, PN9 FF E1 1D 9A …) do not multiply errors but must be started at a sync word.
+\item HDLC marks frames with 0x7E and stuffs a 0 after five 1s so data never imitate a flag. Flags at exact 8-bit spacing are strong evidence; isolated flags occur by chance at 1 in 256 positions.
+\item A real T-MicroSat-2 burst goes from 1651 channel bits to an 82-byte frame with a valid check through descrambling, NRZI decoding and destuffing.
+\item A single deleted bit breaks the frame even though the descrambler resynchronises within 18 bits; missing samples in a recording mean missing content that no decoder can restore.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item NRZI-encode the bits \code{11111111} and \code{00000000} (AX.25 convention, starting level 0). Which gives a clock-recovery loop trouble? How does bit stuffing limit the damage inside an HDLC frame?
+\item Prove that the G3RUH descrambler inverts the scrambler: substitute $s[n] = d[n] \oplus s[n-12] \oplus s[n-17]$ into $\hat{d}[n] = s[n] \oplus s[n-12] \oplus s[n-17]$.
+\item Differentially encode the bits 1 0 1 1 0 (starting from $e = 0$), map $0 \to +1$ and $1 \to -1$, invert every symbol, and decode. Which bits come out wrong?
+\item Stuff the bytes 3F FC by hand (least significant bit first). How many bits are inserted, and where?
+\item Generate the first 8 bytes of the CCSDS randomiser and of PN9 and confirm the prefixes in Section~\ref{sec:ch15-15.3}. Then XOR a block of zero bytes with PN9 and show that the result is the PN9 sequence itself.
+\item A channel bit error rate of $10^{-3}$ hits a 659-bit frame. What fraction of frames pass the check? Now suppose a decoder can correct any single \emph{data} bit error. How does error multiplication change the fraction it rescues?
+\item Delete 7 bytes (56 bits) from the middle of a re-encoded frame and run the receive chain. Does the descrambler recover? Does the frame? What would you need to know to repair it?
+\item Conceptual: a student says ``the scrambler encrypts the telemetry, so we cannot read it without the satellite's key.'' Write two sentences correcting this.
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://www.amsat.org/amsat/articles/g3ruh/109.html}{J. Miller G3RUH, ``9600 Baud Packet Radio Modem Design''} — the original description of the $1 + x^{12} + x^{17}$ scrambler and why it is used with NRZI.
+\item \href{https://www.ax25.net/AX25.2.2-Jul\%2098-2.pdf}{AX.25 Link Access Protocol for Amateur Packet Radio, v2.2} — HDLC flags, bit stuffing and the frame format.
+\item \href{https://ccsds.org/Pubs/131x0b5.pdf}{CCSDS 131.0-B-5, TM Synchronization and Channel Coding} — both pseudo-randomiser sequences (131\,071-bit and legacy 255-bit) and where they restart. (Superseded in April 2026 by Issue~6, which keeps both sequences and makes the randomiser mandatory.)
+\item M. C. Davey \& D. J. C. MacKay, ``Reliable communication over channels with insertions, deletions, and substitutions,'' \emph{IEEE Trans. Inf. Theory} 47(2):687–698, 2001, \href{https://doi.org/10.1109/18.910582}{doi:10.1109/18.910582} — why bit slips need their own codes.
+\item B. Sklar \& F. Harris, \emph{Digital Communications: Fundamentals and Applications}, 3rd ed., Pearson, 2020 — line codes and their spectra in the baseband-formatting chapters.
+\item \href{https://gr-satellites.readthedocs.io/en/latest/supported\_satellites.html}{gr-satellites, supported satellites} — a catalogue of real downlinks with their framing, scrambling and line codes, useful for Section~\ref{sec:ch15-15.6}.
+\end{itemize}

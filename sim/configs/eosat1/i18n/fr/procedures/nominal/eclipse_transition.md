@@ -23,7 +23,7 @@ la sortie d'éclipse.
 | Paramètre | ID | Valeur attendue |
 |---|---|---|
 | eps.bat_soc | 0x0101 | > 60 % avant l'entrée en éclipse |
-| eps.bus_voltage | 0x0105 | > 32.1 V |
+| eps.bus_voltage | 0x0105 | > 28.8 V |
 | eps.eclipse_flag | 0x0108 | 0 (éclairé) avant l'entrée, 1 pendant l'éclipse |
 | eps.power_gen | 0x0107 | > 0 W au Soleil, ~0 W pendant l'éclipse |
 | eps.bat_current | 0x0109 | Négatif (décharge) pendant l'éclipse |
@@ -48,7 +48,7 @@ la sortie d'éclipse.
 ### Étape 1 : Vérifier l'état de charge de la batterie
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — demander les données de servitude EPS
 **Verify:** `eps.bat_soc` (0x0101) > 60 %
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1 V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.8 V
 **Verify:** `eps.bat_temp` (0x0102) entre 0 et 40 °C
 **Verify:** `eps.bat_current` (0x0109) — consigner la valeur de référence
 **GO/NO-GO:** Si SoC <= 60 %, se mettre en attente (HOLD). Envisager de différer les charges non essentielles ou d'attendre
@@ -77,15 +77,15 @@ les modes STANDBY et OFF l'arrêtent. Si `tcs.cooler_fpa` (0x040C) vaut déjà 0
 S'il vaut 1 et qu'aucune prise de vue n'est prévue avant la sortie d'éclipse (préparation lancée trop
 tôt), le couper pour réduire la puissance consommée pendant l'éclipse :
 **TC:** `FPA_COOLER(on=0)` (Service 8, Subtype 1, func_id 43) — refroidisseur du FPA sur OFF
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 (OFF) sous 5 s
 **Verify:** `eps.power_cons` (0x0106) diminue d'environ 15 W
-**Note:** Le refroidisseur du FPA est remis en marche par la préparation de prise de vue suivante (étape 2 de NOM-002).
+**Note:** Le refroidisseur du FPA est remis en marche par la préparation de prise de vue suivante (étape 1 de NOM-002).
 **GO/NO-GO:** Refroidisseur coupé et consommation réduite — continuer.
 
 ### Étape 4 : Vérifier la transition de l'AOCS en mode éclipse
-**TC:** `AOCS_SET_MODE(mode=8)` (Service 8, Subtype 1, func_id 0) — commander l'AOCS en mode de propagation d'éclipse
-**Verify:** `aocs.mode` (0x020F) = 8 (ECLIPSE) sous 15 s
+**Note:** Observer, ne pas commander : l'AOCS passe seul en ECLIPSE à l'entrée en éclipse (filtrage de 5 s, `aocs.yaml`), comme le vérifie l'étape 6 de COM-005.
+**Verify:** `aocs.mode` (0x020F) = 8 (ECLIPSE) sous 15 s après l'entrée en éclipse
 **Verify:** `aocs.att_error` (0x0217) < 1.0 deg
 **Note:** En mode de propagation d'éclipse, l'AOCS propage l'attitude sur les seuls gyroscopes, sans mise à jour
 par le senseur stellaire (celui-ci peut perdre la poursuite dans l'ombre de la Terre).
@@ -95,12 +95,12 @@ par le senseur stellaire (celui-ci peut perdre la poursuite dans l'ombre de la T
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — surveiller la télémesure EPS toutes les 30 s
 **Verify:** `eps.eclipse_flag` (0x0108) = 1 (éclipse confirmée)
 **Verify:** `eps.power_gen` (0x0107) tombe à ~0 W (générateurs solaires dans l'ombre)
-**Verify:** `eps.bus_voltage` (0x0105) reste > 30.9 V
+**Verify:** `eps.bus_voltage` (0x0105) reste > 28.4 V
 **Verify:** `eps.bat_soc` (0x0101) — surveiller la vitesse de décharge, consigner le SoC toutes les 5 min
 **Verify:** `eps.bat_current` (0x0109) est négatif (batterie en décharge)
-**Action:** Si la tension du bus descend sous 30.9 V, procéder au délestage selon
+**Action:** Si la tension du bus descend sous 28.4 V, procéder au délestage selon
 CTG-001 (délestage sur sous-tension).
-**GO/NO-GO:** Tension du bus stable au-dessus de 30.9 V — poursuivre la surveillance.
+**GO/NO-GO:** Tension du bus stable au-dessus de 28.4 V — poursuivre la surveillance.
 
 ### Étape 6 : Surveiller les conditions thermiques pendant l'éclipse
 **TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) — surveiller la télémesure TCS toutes les 60 s
@@ -109,7 +109,7 @@ CTG-001 (délestage sur sous-tension).
 **Verify:** `tcs.htr_battery` (0x040A) — le réchauffeur cycle comme prévu
 **Verify:** `tcs.htr_obc` (0x040B) — le réchauffeur cycle comme prévu
 **Action:** Si une température approche de sa limite basse, vérifier que le réchauffeur est ON. Si le réchauffeur
-ne répond pas, suivre EMG-006 (urgence emballement thermique) pour le diagnostic des
+ne répond pas, suivre CTG-004 (dépassement thermique) pour le diagnostic des
 réchauffeurs.
 **GO/NO-GO:** Toutes les températures dans les limites — poursuivre la surveillance.
 
@@ -119,19 +119,19 @@ réchauffeurs.
 **Verify:** `eps.power_gen` (0x0107) > 25 W dans les 60 s qui suivent la sortie d'éclipse
 **Verify:** `eps.sa_a_current` (0x0103) > 0.3 A
 **Verify:** `eps.sa_b_current` (0x0104) > 0.3 A
-**Verify:** `eps.bus_voltage` (0x0105) remontant au-dessus de 32.1 V
+**Verify:** `eps.bus_voltage` (0x0105) remontant au-dessus de 28.8 V
 **Verify:** `eps.bat_soc` (0x0101) — consigner le SoC après éclipse et confirmer la tendance à la charge
 **GO/NO-GO:** Production de puissance confirmée et batterie en charge — passer au rétablissement.
 
 ### Étape 8 : Rétablir la configuration nominale
-**TC:** `AOCS_SET_MODE(mode=4)` (Service 8, Subtype 1, func_id 0) — ramener l'AOCS en pointage nadir nominal
+**Note:** Observer le retour automatique d'ECLIPSE au mode d'avant l'éclipse à la sortie d'éclipse ; ne commander `AOCS_SET_MODE(mode=4)` (func_id 0) que s'il ne revient pas sous 30 s.
 **Verify:** `aocs.mode` (0x020F) = 4 (NOMINAL) sous 30 s
 **Verify:** `aocs.att_error` (0x0217) < 0.1 deg sous 300 s (phase C : la dérive d'éclipse sur gyroscopes seuls doit être réestimée et le correcteur PD reconverge dans son temps de stabilisation réel)
 **Note:** Uniquement si une prise de vue est prévue sur cette orbite — le refroidisseur est une charge de 15 W.
 **TC:** `FPA_COOLER(on=1)` (Service 8, Subtype 1, func_id 43) — réactiver le refroidisseur du FPA.
 Depuis la phase 4, cette voie alimente aussi la ligne EPS 4 (`eps.pl_fpa_cooler`, 0x0114) ;
 ce n'était pas le cas auparavant, d'où le fait que le FPA n'atteignait jamais sa consigne.
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.cooler_fpa` (0x040C) = 1 (ACTIVE) sous 5 s
 **Note:** Rétablir les consignes nominales des réchauffeurs si elles ont été modifiées à l'étape 2.
 **TC:** `HEATER_AUTO_MODE(circuit=0)` (Service 8, Subtype 1, func_id 45) — circuit batterie rendu au thermostat
@@ -143,14 +143,14 @@ ce n'était pas le cas auparavant, d'où le fait que le FPA n'atteignait jamais 
 
 ## Critères de vérification
 - [ ] SoC de la batterie resté au-dessus de 40 % pendant toute l'éclipse (consigner le SoC minimal)
-- [ ] Tension du bus restée au-dessus de 30.9 V pendant toute l'éclipse
+- [ ] Tension du bus restée au-dessus de 28.4 V pendant toute l'éclipse
 - [ ] Toutes les températures restées dans les limites opérationnelles
 - [ ] AOCS ayant maintenu l'attitude à 1.0 deg près pendant la propagation d'éclipse
 - [ ] Production de puissance reprise dans les 60 s qui suivent la sortie d'éclipse
 - [ ] Tous les sous-systèmes revenus en configuration nominale après l'éclipse
 
 ## Contingence
-- Si la tension du bus descend sous 30.9 V pendant l'éclipse : exécuter CTG-001
+- Si la tension du bus descend sous 28.4 V pendant l'éclipse : exécuter CTG-001
   (délestage sur sous-tension) — délester les charges par ordre de priorité.
 - Si le SoC de la batterie descend sous 30 % pendant l'éclipse : délester immédiatement les charges de la charge utile et du
   refroidisseur. Si le SoC descend sous 20 %, exécuter CTG-001.
@@ -163,3 +163,5 @@ ce n'était pas le cas auparavant, d'où le fait que le FPA n'atteignait jamais 
 - Si la production de puissance ne reprend pas après la sortie d'éclipse : vérifier l'orientation des générateurs solaires.
   Contrôler `eps.sa_a_current` et `eps.sa_b_current`. S'ils sont tous deux proches de zéro, soupçonner un problème de générateur ou
   d'attitude AOCS. Exécuter la reprise en mode de pointage solaire de l'AOCS.
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage)

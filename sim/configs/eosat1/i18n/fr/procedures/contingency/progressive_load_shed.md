@@ -106,7 +106,7 @@ préparer le niveau de délestage suivant.
 **Note:** GO — la ligne du refroidisseur est encore sur ON : la délester. NO-GO — déjà délestée à bord.
 **LABEL:** `STEP-3-SHED`
 **TC:** `FPA_COOLER(on=0)` (Service 8, Subtype 1, func_id 43) — Désactiver le refroidisseur du FPA
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 (OFF) en 5 s
 **Verify:** `eps.power_cons` (0x0106) diminue d'environ 15 W
 **Note:** La température du détecteur du FPA va commencer à monter. Consigner la température courante du FPA
@@ -196,7 +196,7 @@ de délestage + 10 % de marge.
 **Verify:** `aocs.mode` (0x020F) = 3 (COARSE_SUN) en 15 s
 **Verify:** Vitesses angulaires `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205),
 `aocs.rate_yaw` (0x0206) — en baisse vers zéro
-**Verify:** `eps.bus_voltage` (0x0105) reste > 29.6 V après la montée en vitesse des roues
+**Verify:** `eps.bus_voltage` (0x0105) reste > 28.4 V après la montée en vitesse des roues
 **Action:** Attendre 5 minutes et confirmer que le SoC poursuit sa hausse.
 **GO/NO-GO:** Roues AOCS rétablies et attitude en cours de reprise — continuer.
 
@@ -204,19 +204,19 @@ de délestage + 10 % de marge.
 **TC:** `EPS_POWER_ON(line_index=2)` (Service 8, Subtype 1, func_id 19) — d'abord la ligne `ttc_tx`, si `eps.pl_ttc_tx` (0x0112) = 0 (la FDIR de bord l'ouvre lors d'un délestage profond ; `TTC_PA_ON` est alors refusé par un S1.8 « power line 'ttc_tx' is OFF »)
 **TC:** `TTC_PA_ON` (Service 8, Subtype 1, func_id 66)
 **Verify:** `ttc.pa_on` (0x0516) = 1 en 5 s
-**Verify:** `eps.bus_voltage` (0x0105) reste > 30.2 V
+**Verify:** `eps.bus_voltage` (0x0105) reste > 28.4 V
 **Action:** Attendre 5 minutes et confirmer que le SoC poursuit sa hausse.
 **GO/NO-GO:** TX rétabli et télémesure reçue — continuer.
 
 **Étape 7c — Rétablir le refroidisseur du FPA — lorsque SoC > 45 % :**
 **TC:** `FPA_COOLER(on=1)` (Service 8, Subtype 1, func_id 43)
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.cooler_fpa` (0x040C) = 1 en 5 s
 **Note:** Depuis le 2026-11-03, le refroidisseur ne fonctionne que pour préparer une prise de vue : n'envoyer cette étape
 que si une préparation de prise de vue est prévue, et après l'étape 7d, dont la commande STANDBY l'arrêterait.
 La mise en froid du FPA, de l'état non refroidi à FPA READY, prend environ 6.5 minutes.
 Les prises de vue ne doivent pas reprendre avant que le FPA ait atteint sa température de fonctionnement.
-**Verify:** `eps.bus_voltage` (0x0105) reste > 30.9 V
+**Verify:** `eps.bus_voltage` (0x0105) reste > 28.4 V
 **Action:** Attendre 5 minutes et confirmer que le SoC poursuit sa hausse.
 **GO/NO-GO:** Refroidisseur du FPA rétabli — continuer.
 
@@ -224,7 +224,7 @@ Les prises de vue ne doivent pas reprendre avant que le FPA ait atteint sa temp�
 **TC:** `EPS_POWER_ON(line_index=3)` (Service 8, Subtype 1, func_id 19) — d'abord la ligne `payload`, si `eps.pl_payload` (0x0113) = 0 (sinon la commande de mode est refusée par un S1.8 « power line 'payload' is OFF »)
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26)
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) en 10 s
-**Verify:** `eps.bus_voltage` (0x0105) reste > 31.5 V
+**Verify:** `eps.bus_voltage` (0x0105) reste > 28.4 V
 **Verify:** `eps.bat_soc` (0x0101) reste > 55 %
 **GO/NO-GO:** Toutes les charges rétablies. Bilan de puissance positif — procédure terminée.
 
@@ -233,7 +233,7 @@ Les prises de vue ne doivent pas reprendre avant que le FPA ait atteint sa temp�
 **TC:** `HK_REQUEST(sid=2)` (Service 3, Subtype 27) — Télémesure de servitude AOCS
 **TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) — Télémesure de servitude TCS
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — Télémesure de servitude charge utile
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1 V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V
 **Verify:** `eps.bat_soc` (0x0101) > 55 % et en hausse
 **Verify:** `eps.power_gen` (0x0107) > `eps.power_cons` (0x0106) — marge positive
 **Verify:** `aocs.mode` (0x020F) = 4 (NOMINAL) s'il est rétabli, ou 3 (COARSE_SUN) s'il est encore en attente
@@ -244,7 +244,7 @@ Les prises de vue ne doivent pas reprendre avant que le FPA ait atteint sa temp�
 ## Critères de vérification
 - [ ] Toutes les décisions de délestage/rétablissement documentées, avec le SoC et la tension du bus à chaque étape
 - [ ] `eps.uv_flag` (0x010E) = 0 (retombé)
-- [ ] `eps.bus_voltage` (0x0105) > 32.1 V
+- [ ] `eps.bus_voltage` (0x0105) > 28.4 V
 - [ ] `eps.bat_soc` (0x0101) > 55 % et en hausse
 - [ ] Tous les sous-systèmes revenus dans leurs modes de fonctionnement nominaux
 - [ ] Bilan de puissance positif (production > consommation) avec une marge d'au moins 5 W
@@ -274,3 +274,5 @@ Les prises de vue ne doivent pas reprendre avant que le FPA ait atteint sa temp�
 
 ## Chemin de reprise — remise sous tension des charges délestées
 Une fois le bus stabilisé par cette procédure et la cause première comprise, **tout sous-système dont les lignes d'alimentation ont été mises hors tension lors du délestage doit être remis en service dans l'ordre maîtrisé défini par LEOP-007 (mise sous tension séquentielle)**. Ne **pas** se contenter de réactiver les lignes au coup par coup : LEOP-007 impose le bon enchaînement sous-système→ligne→mode, l'espacement des courants d'appel, le préconditionnement thermique des réchauffeurs OBC/batterie et les exemptions set_mode AOCS/charge utile au verrou d'alimentation à deux niveaux des TC. Référence croisée : `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

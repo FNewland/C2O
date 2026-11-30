@@ -21,7 +21,7 @@ Ce document passe en revue chaque commande et chaque vérification de télémesu
 | **payload** | Mode de l'imageur, température du FPA, puissance du refroidisseur, stockage, catalogue d'images |
 | **commanding** | Saisie des TC, historique des commandes, journal des acceptations/rejets |
 | **pus** | Interface des services PUS (requêtes HK S3, exécution de fonctions S8, temps S9, lecture/écriture de paramètres S20) |
-| **ondemand** | Lectures de paramètres S20.3 à la demande |
+| **ondemand** | Lectures de paramètres S20.1 à la demande |
 
 ---
 
@@ -33,7 +33,7 @@ Aucune commande satellite. Configurer la station sol.
 
 **Action:** Régler le paramètre de forçage de passage pour imposer `in_contact = True`
 
-**TC:** `SET_PARAM(param_id=0x05FF, value=1)` (Service 20, Subtype 1)
+**TC:** `SET_PARAM(param_id=0x05FF, value=1)` (Service 20, Subtype 3)
 
 **Écran MCS :** onglet **commanding** → envoyer le SET_PARAM S20 → vérifier l'acceptation dans l'historique des commandes. Le panneau des fenêtres de visibilité de l'onglet **overview** doit afficher « IN CONTACT » dès que le forçage prend effet.
 
@@ -47,7 +47,7 @@ Le satellite est en mode chargeur d'amorçage (`sw_image = 0`). Seuls l'OBC et l
 
 **TC:** `CONNECTION_TEST` (Service 17, Subtype 1)
 
-**Objet :** vérifie que la liaison montante est reçue. Le maintien automatique de l'émetteur (auto-TX hold-down) se déclenche : le moteur alimente `ttc_tx` pendant 15 minutes dès l'acceptation de toute TC valide.
+**Objet :** vérifie que la liaison montante est reçue. Le maintien automatique de l'émetteur (auto-TX hold-down) se déclenche : le moteur alimente `ttc_tx` pendant 300 s (5 min) dès l'acceptation de toute TC valide.
 
 **Écran MCS :**
 - onglet **commanding** → TM d'acceptation S1.1 reçue (ligne verte dans l'historique des commandes)
@@ -145,7 +145,7 @@ Le satellite est désormais en mode applicatif. Tous les SID sont disponibles. T
 
 | Paramètre | ID hexa | Valeur attendue au démarrage à froid | Contrôle |
 |-----------|--------|--------------------------|-------|
-| `bus_voltage` | 0x0105 | ~32.6 V (suit la batterie) | ∈ [30.9, 34.0] V |
+| `bus_voltage` | 0x0105 | ~32.6 V (suit la batterie) | ∈ [28.4, 34.6] V |
 | `bat_voltage` | 0x0100 | ~32.6 V | ∈ [24.0, 33.6] V |
 | `bat_soc` | 0x0101 | ~75 % | > 50 % |
 | `bat_temp` | 0x0102 | ~15 °C | ∈ [0, 35] °C |
@@ -248,7 +248,7 @@ Toutes les lignes sur OFF sont attendues — elles n'ont pas encore été mises 
 
 ### 6.1 Demander le temps courant {#61-request-current-time}
 
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2)
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129)
 
 **Écran MCS : onglet obdh** → le champ OBC Time (CUC) affiche l'horloge de bord courante. Avant SET_TIME, il affiche « 0 (not set) ». L'horloge SC TIME de la barre d'état supérieure affiche « NOT SET ».
 
@@ -260,9 +260,9 @@ Deux options dans le panneau **onglet obdh → TIME CORRELATION (S9)** :
 cliquer sur le bouton « Sync Time to Ground ». Il envoie `SET_TIME(cuc_seconds=<ground_utc>)`, où l'UTC sol tient compte de l'époque de simulation du MCS si elle est configurée.
 
 **Option B — régler une heure arbitraire :**
-saisir un horodatage ISO 8601 (p. ex. `2026-03-10T12:00:00Z`) dans le champ « Set Arbitrary Time ». L'équivalent CUC s'affiche sous le champ. Cliquer sur « Set SC Time » pour envoyer la S9.1.
+saisir un horodatage ISO 8601 (p. ex. `2026-03-10T12:00:00Z`) dans le champ « Set Arbitrary Time ». L'équivalent CUC s'affiche sous le champ. Cliquer sur « Set SC Time » pour envoyer la S9.128.
 
-**TC:** `SET_TIME(cuc_seconds=<UTC_epoch>)` (Service 9, Subtype 1)
+**TC:** `SET_TIME(cuc_seconds=<UTC_epoch>)` (Service 9, Subtype 128)
 
 **Écran MCS :**
 - onglet **commanding** → acceptation S1.1
@@ -351,7 +351,7 @@ Pour désactiver une roue donnée : `AOCS_DISABLE_WHEEL(wheel_idx=N)` (S8.1, fu
 | Paramètre | Attendu après l'étape 7.3 |
 |-----------|------------------------|
 | `power_cons` | ~40 W (OBC ~6 W + RX ~1,5 W + TX ~11 W + réchauffeurs ~9 W + roues ~12 W) |
-| `bus_voltage` | > 30.9 V |
+| `bus_voltage` | > 28.4 V |
 | `bat_soc` | toujours > 60 % |
 | `power_gen` - `power_cons` | marge positive si éclairé |
 
@@ -365,7 +365,7 @@ Pour désactiver une roue donnée : `AOCS_DISABLE_WHEEL(wheel_idx=N)` (S8.1, fu
 
 ### 8.1 Envoyer le TLE / vecteur d'état orbital {#81-upload-tle--orbit-state-vector}
 
-**Outil :** utiliser les outils d'orbite pour convertir un TLE ou un vecteur d'état au format de commande S20.1 :
+**Outil :** utiliser les outils d'orbite pour convertir un TLE ou un vecteur d'état au format de commande S20.3 :
 
 ```bash
 # TLE mode — propagate to a specific epoch
@@ -378,11 +378,11 @@ python3 tools/orbit_tools.py --sv 6878000 0 0 0 7612 0
 python3 tools/orbit_tools.py --serve  # opens on port 8093
 ```
 
-L'outil produit des chaînes de commande hexadécimales pour des commandes SET_PARAM S20.1 visant :
+L'outil produit des chaînes de commande hexadécimales pour des commandes SET_PARAM S20.3 visant :
 - 0x0231–0x0233 : position ECEF GPS X/Y/Z (mètres)
 - 0x0234–0x0236 : vitesse ECEF GPS X/Y/Z (m/s)
 
-**Séquence de TC** (6 × SET_PARAM S20.1 — copier les chaînes hexadécimales de la sortie d'orbit_tools) :
+**Séquence de TC** (6 × SET_PARAM S20.3 — copier les chaînes hexadécimales de la sortie d'orbit_tools) :
 
 **Écran MCS :**
 - onglet **pus** ou onglet **ondemand** → envoyer les commandes SET_PARAM S20

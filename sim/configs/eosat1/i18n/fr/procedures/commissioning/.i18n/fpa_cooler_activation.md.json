@@ -10,7 +10,7 @@
   {
    "id": "com-010-fpa-cooler-activation",
    "en_hash": "98835acbc5ae55ce",
-   "fr_hash": "d7d396242f303f6f"
+   "fr_hash": "a2f104bcf9ea3f9d"
   },
   {
    "id": "com-010-fpa-cooler-activation/purpose",
@@ -29,43 +29,43 @@
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-1-record-pre-activation-thermal-state",
-   "en_hash": "5f2abd5af5052c4a",
-   "fr_hash": "aabf3fb6bdd26ddc"
+   "en_hash": "790a2b9868a03cf2",
+   "fr_hash": "33c8f5b95c8a4569"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-2-enable-fpa-cooler",
-   "en_hash": "092b7c86f723fb05",
-   "fr_hash": "30b6847b53e9374c"
+   "en_hash": "b54ce1010fbe7c81",
+   "fr_hash": "876e896ae1b97415"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-3-verify-cooler-power-draw",
-   "en_hash": "37cb24431d7c80ec",
-   "fr_hash": "ce233bce04aca92d"
+   "en_hash": "43a5ecade2f257f3",
+   "fr_hash": "019d40ff489c9ce9"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-4-monitor-cooldown-first-5-minutes",
-   "en_hash": "f15f263865f51904",
-   "fr_hash": "66b29c8a2b5660a3"
+   "en_hash": "51af58a7c10c49ec",
+   "fr_hash": "c11ffa9c3efacfaf"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-5-monitor-settling-5-15-minutes",
-   "en_hash": "91e0b0ecbf055d06",
-   "fr_hash": "1cf18e5c6d487133"
+   "en_hash": "ec7061a71ae1bd19",
+   "fr_hash": "d69dbaa2bee35806"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-6-verify-operational-temperature-reached",
-   "en_hash": "961ede6287a3d78d",
-   "fr_hash": "4473190642c85672"
+   "en_hash": "558c7ac758970ffc",
+   "fr_hash": "e4ac55d33f955dba"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-7-verify-temperature-stability",
-   "en_hash": "fce231829b514cf0",
-   "fr_hash": "82a912139acc7b02"
+   "en_hash": "07c9c62830a502a7",
+   "fr_hash": "1849598ff5d7d071"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-8-monitor-through-eclipse-if-applicable",
-   "en_hash": "d1edd7324b11059c",
-   "fr_hash": "d3d10988aaa892f8"
+   "en_hash": "c8a71529a74fbe15",
+   "fr_hash": "020ace4e16f6183d"
   },
   {
    "id": "com-010-fpa-cooler-activation/procedure-steps/step-9-generate-cooler-activation-report",
@@ -74,8 +74,8 @@
   },
   {
    "id": "com-010-fpa-cooler-activation/off-nominal-handling",
-   "en_hash": "29e3798917af6afa",
-   "fr_hash": "6252bed2cbb9cf34"
+   "en_hash": "a10e4969afce5848",
+   "fr_hash": "a712a00d1e62d41b"
   },
   {
    "id": "com-010-fpa-cooler-activation/post-conditions",
@@ -85,8 +85,8 @@
   {
    "id": "com-010-fpa-cooler-activation/exit-state",
    "en_hash": "bf501326d2d85a1b",
-   "fr_hash": "9bfad2fa691179a0"
+   "fr_hash": "f2ecd8df993522a3"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "94106f9"
 }

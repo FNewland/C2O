@@ -65,7 +65,7 @@ de garde, il n'existe donc pas de cas « petite dérive, on laisse ».
 point : régler l'horloge depuis le sol.
 
 **LABEL:** `STEP-4-GROUND`
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) — réglage de l'heure depuis le sol, comme dans LEOP-006 et CTG-021
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — réglage de l'heure depuis le sol, comme dans LEOP-006 et CTG-021
 **GO/NO-GO:** Réglage sol envoyé — poursuivre au contrôle de l'heure -> GO `STEP-4-CHECK` | NO-GO `STEP-4-CHECK`
 
 **LABEL:** `STEP-4-GPS`
@@ -74,7 +74,7 @@ point : régler l'horloge depuis le sol.
 **LABEL:** `STEP-4-CHECK`
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — HK OBDH, pour `obdh.time_ref` (0x0A13)
 **Verify:** `obdh.time_ref != 0` (0x0A13, timeout 15 s) — l'horloge a de nouveau une référence (1 GROUND ou 2 GPS)
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) — rapport d'heure TM(9,2)
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) — rapport d'heure TM(9,2)
 **Verify:** |T_obc − T_ground| < 1 s — la tolérance de NOM-008
 **Verify:** État de la file des télécommandes stockées — confirmer qu'aucune commande n'a été perdue
 **Verify:** État des partitions de la mémoire de masse — confirmer que les données scientifiques et les archives HK sont intactes
@@ -84,7 +84,7 @@ point : régler l'horloge depuis le sol.
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **Action:** Examiner la tendance de `obdh.cpu_load` (0x0302) — le processeur était-il à 100 % avant la réinitialisation ?
 **Action:** Examiner les données EPS — une chute de la tension du bus a-t-elle pu provoquer une baisse de tension ?
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V (stable)
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4V (stable)
 **Action:** Consulter les données d'environnement radiatif si la télémesure de servitude de la charge utile en fournit
 **GO/NO-GO:** Cause première classée. Si elle semble transitoire (SEU, brève chute de tension) : la consigner. Si elle est systémique (charge processeur élevée répétée, erreur mémoire) : la faire remonter à l'équipe logiciel sol. Dans les deux cas, c'est le mode de l'OBC qui détermine la suite.
 **BRANCH:** `obdh.mode == 1` -> GO `STEP-6` | NO-GO `STEP-END` (timeout 10 s)
@@ -97,6 +97,8 @@ est déjà en NOMINAL : il n'y a rien à rétablir et la reprise est terminée.
 **Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL) en 10 s
 **Verify:** `obdh.cpu_load` (0x0302) reste < 70 % après la transition
 **Verify:** `aocs.mode` (0x020F) — confirmer que le changement de mode n'a pas perturbé le SCAO
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — redéclarer NOMINAL : le démarrage de l'application laisse la phase à 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 en moins de 10 s
 **GO/NO-GO:** OBC en NOMINAL, tous les sous-systèmes stables — reprise terminée
 **LABEL:** `STEP-END`
 
@@ -112,3 +114,5 @@ est déjà en NOMINAL : il n'y a rien à rétablir et la reprise est terminée.
 - [ ] `obdh.reboot_count` (0x030A) documenté ; aucune autre incrémentation inattendue
 - [ ] HK de tous les sous-systèmes vérifiée nominale
 - [ ] Cause première classée transitoire ou systémique, avec action de suivi attribuée
+
+**PROCÉDURE SUIVANTE :** NOM-009 (Bilan de santé de routine, puis la fiche interrompue)

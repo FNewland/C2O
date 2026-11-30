@@ -55,7 +55,7 @@ def test_the_cross_check_actually_fires(tmp_path, monkeypatch):
 
 def test_payload_procedures_use_real_commands_not_phantom_parameters():
     """WP-10: no S20 write against a payload parameter id that is not a
-    settable parameter, and no 'Subtype 3' labelled as a SET."""
+    settable parameter, and no S20 subtype labelled the wrong way round."""
     proc = REPO / "configs" / "eosat1" / "procedures" / "commissioning"
     offenders = []
     for name in ("payload_calibration.md", "first_light.md",
@@ -67,12 +67,13 @@ def test_payload_procedures_use_real_commands_not_phantom_parameters():
                         "SET_PARAM(0x0622", "GET_PARAM(0x0621"):
             if phantom in text:
                 offenders.append(f"{name}: {phantom}")
-        # S20 subtype 1 = SET, subtype 3 = GET. A GET_PARAM labelled
-        # "Subtype 1" (or a SET labelled "Subtype 3") is the inversion that
-        # shipped in every payload procedure.
+        # S20 (ECSS-E-ST-70-41C, since the 2026-11 renumbering): subtype 1 =
+        # GET (report), subtype 3 = SET. A GET_PARAM labelled "Subtype 3"
+        # (or a SET labelled "Subtype 1") is the inversion that once shipped
+        # in every payload procedure.
         for line in text.splitlines():
-            if "GET_PARAM" in line and "Subtype 1)" in line:
-                offenders.append(f"{name}: GET_PARAM labelled Subtype 1")
-            if "SET_PARAM" in line and "Subtype 3)" in line:
-                offenders.append(f"{name}: SET_PARAM labelled Subtype 3")
+            if "GET_PARAM" in line and "Subtype 3)" in line:
+                offenders.append(f"{name}: GET_PARAM labelled Subtype 3")
+            if "SET_PARAM" in line and "Subtype 1)" in line:
+                offenders.append(f"{name}: SET_PARAM labelled Subtype 1")
     assert not offenders, "\n  ".join(["payload procedures still phantom:"] + offenders)

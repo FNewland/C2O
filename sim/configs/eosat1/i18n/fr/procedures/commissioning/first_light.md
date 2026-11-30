@@ -2,7 +2,7 @@
 **Sous-système :** Charge utile / AOCS
 **Phase :** COMMISSIONING
 **Révision :** 2.0 --- 2026-08c : l'étape de transfert d'image met désormais en œuvre la VRAIE
-chaîne du service 13 (S13.1 création -> 0x062D monte -> 0x062E se vide -> S13.5
+chaîne du service 13 (S13.128 création -> 0x062D monte -> 0x062E se vide -> S13.132
 fin), qui fonctionne de bout en bout depuis les corrections du simulateur 2026-08c ---
 `PAYLOAD_INITIATE_TRANSFER` (func 94) reste la commande de mise en file à bord, mais
 le vidage d'un produit vers le sol passe par le S13. Codes de mode et bandes du FPA
@@ -41,12 +41,12 @@ vaut 0 (le mode 5 est sinon refusé par une TM(1,8))
 **Verify:** `aocs.total_pointing_err_3sig` (0x02AA) < 0.05 deg sous 300s
 (le verrou d'acquisition de la charge utile)
 **Verify:** `aocs.att_error` (0x0217) < 0.1 deg sous 180s
-**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.053, 0.073] deg/s sous 180s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
+**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.053, 0.073] deg/s sous 180s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
 **Verify:** `aocs.rate_yaw` (0x0206) < 0.01 deg/s sous 180s
 **GO/NO-GO:** FINE_POINT atteint — la précision de pointage satisfait l'exigence de prise de vue
 
 ### Étape 2 — Vérifier la température du FPA avant la prise de vue
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — température du FPA
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — température du FPA
 **Verify:** `payload.fpa_temp` (0x0601) dans la plage [-16.5C, -14.5C] sous 10s —
 la bande de consigne de -15C (`payload.fpa_ready` 0x0610 = 1 exprime la même chose)
 **GO/NO-GO:** FPA à la température opérationnelle
@@ -54,11 +54,11 @@ la bande de consigne de -15C (`payload.fpa_ready` 0x0610 = 1 exprime la même ch
 ### Étape 3 — Vérifier que la charge utile est prête pour la prise de vue
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27)
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) sous 10s
-**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 3) — `payload.store_used` (remplissage de la mémoire, %)
-**Verify:** `payload.store_used` (0x0604) < 97 % (au moins 500 MB libres sur les 20 GB de la mémoire pour l'image d'essai) sous 10s
-**TC:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 3) — `payload.image_count`
+**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 1) — `payload.store_used` (remplissage de la mémoire, %)
+**Verify:** `payload.store_used` (0x0604) < 97 % (au moins 600 MB libres sur les 20 GB de la mémoire pour l'image d'essai) sous 10s
+**TC:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 1) — `payload.image_count`
 **Verify:** Consigner `payload.image_count` (0x0605) comme référence avant acquisition sous 10s
-**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 3) — `payload.mem_used_mb` (mémoire charge utile utilisée au total, Mo)
+**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 1) — `payload.mem_used_mb` (mémoire charge utile utilisée au total, Mo)
 **Verify:** Consigner `payload.mem_used_mb` (0x060B) comme référence avant acquisition sous 10s
 **GO/NO-GO:** Charge utile prête à passer en IMAGING
 
@@ -72,15 +72,15 @@ la bande de consigne de -15C (`payload.fpa_ready` 0x0610 = 1 exprime la même ch
 **TC:** `PAYLOAD_CAPTURE(scene_id=1, lines=2048)` (Service 8, Subtype 1, func_id 28) — déclencher l'acquisition de première lumière  
 **Octets émis :** `1C 00 01 08 00` (identifiant de produit 1 attribué par le sol ; la géolocalisation est apposée à bord à partir des éphémérides à l'ouverture de l'obturateur)
 **Action:** La charge utile acquiert une image multispectrale plein format. Le temps d'intégration est automatique, fondé sur l'estimation de la luminance de la scène. Volume de données attendu : une image fait 4 Mo brute et est stockée sur 1.0-2.7 Mo après compression à bord.
-**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 3) — `payload.last_scene_id` = 1 sous 30 s
-**Verify:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 3) — `payload.image_count` incrémenté à 1 sous 10 s
+**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 1) — `payload.last_scene_id` = 1 sous 30 s
+**Verify:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 1) — `payload.image_count` incrémenté à 1 sous 10 s
 **GO/NO-GO:** Première image acquise avec succès
 
 ### Étape 6 — Vérifier l'écriture des données d'image en mémoire
-**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 3) — `payload.store_used` (remplissage de la mémoire, %)
+**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 1) — `payload.store_used` (remplissage de la mémoire, %)
 **Action:** Comparer au stockage avant acquisition. La différence doit correspondre au volume de données de l'image.
 **Verify:** `payload.store_used` (0x0604) en hausse (image stockée) sous 10s
-**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 3) — `payload.mem_used_mb` (mémoire charge utile utilisée au total, Mo)
+**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 1) — `payload.mem_used_mb` (mémoire charge utile utilisée au total, Mo)
 **Verify:** La variation de `payload.mem_used_mb` (0x060B) depuis la référence de l'étape 3 est de 1.0-4.0 Mo sous 10s --- une image stockée (1.0-2.7 Mo compressée, au plus la trame brute de 4 Mo). 0x060B est la mémoire utilisée TOTALE ; seule la différence mesure le nouveau produit
 **GO/NO-GO:** Données d'image stockées en mémoire de masse
 
@@ -99,16 +99,16 @@ verrou bord.
 **TC:** `TTC_SET_DOWNLINK_MODE(on=1)` (Service 8, Subtype 1, func_id 79)
 **TC:** `TTC_SET_DATA_RATE(rate=1)` (Service 8, Subtype 1, func_id 65) — HIGH
 **Verify:** `ttc.tm_data_rate` (0x0506) = 128000 bps sous 10 s
-**TC:** `S13_CREATE_TRANSFER(scene_id=1, size_mb=0)` (Service 13, Subtype 1) — ouvrir le transfert sur le produit de première lumière catalogué
-**Verify:** Rapport d'ouverture de transfert TM(13,2) reçu sous 10 s — consigner
+**TC:** `S13_CREATE_TRANSFER(scene_id=1, size_mb=0)` (Service 13, Subtype 128) — ouvrir le transfert sur le produit de première lumière catalogué
+**Verify:** Rapport d'ouverture de transfert TM(13,129) reçu sous 10 s — consigner
 l'identifiant de transfert, `total_blocks` et le CRC-32 (le sol contrôle le produit
 reconstitué par rapport à celui-ci)
 **Verify:** `payload.transfer_active` (0x062D) = 1 sous 15 s
 **Verify:** `payload.transfer_progress` (0x062E) en hausse sur les échantillons successifs
 du SID 5 — le transfert se vide au débit d'information ACTIF et se bloque
 si la liaison tombe
-**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 9) — état à mi-vidage
-**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 5) — fermer la session
+**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 133) — état à mi-vidage
+**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 132) — fermer la session
 **Verify:** `payload.transfer_active` (0x062D) = 0 sous 15 s
 **Note:** La fermeture d'une session ENTIÈREMENT vidée supprime le produit à bord et
 libère son espace de stockage ; une session partielle le laisse pour le passage suivant.
@@ -116,7 +116,7 @@ libère son espace de stockage ; une session partielle le laisse pour le passa
 **TC:** `TTC_SET_DOWNLINK_MODE(on=0)` (Service 8, Subtype 1, func_id 79) — libérer le verrou
 **Verify:** `ttc.tm_data_rate` (0x0506) = 16000 bps et `ttc.downlink_mode` (0x053C) = 0
 **Action:** Calculer au sol le CRC-32 du produit reconstitué et le comparer à la valeur
-de la TM(13,2) ; l'équipe charge utile évalue la géométrie, la présence des bandes, les pixels morts et le contenu.
+de la TM(13,129) ; l'équipe charge utile évalue la géométrie, la présence des bandes, les pixels morts et le contenu.
 **GO/NO-GO:** Produit vidé par le S13, somme de contrôle correcte, HIGH libéré
 
 ### Étape 9 — Évaluation de la première lumière

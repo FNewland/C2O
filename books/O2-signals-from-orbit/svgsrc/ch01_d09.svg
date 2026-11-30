@@ -1,0 +1,26 @@
+<svg viewBox="0 0 640 270" role="img" aria-label="A power chain in decibels: transmitter 30 dBm, minus 1 dB cable, plus 0 dBi antenna gives EIRP 29 dBm; minus 145.3 dB free-space path loss; plus 12 dBi receiving Yagi; minus 2 dB feedline; received power minus 106.3 dBm.">
+<defs><marker id="c01arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="15" fill="currentColor" text-anchor="middle">
+<rect x="10" y="30" width="106" height="46" rx="5" class="fig-sig" fill-opacity=".12"/><text x="63" y="49">transmitter</text><text x="63" y="67">+30 dBm</text>
+<rect x="186" y="30" width="76" height="46" rx="5" fill="none" stroke="currentColor"/><text x="224" y="49">cable</text><text x="224" y="67">−1 dB</text>
+<rect x="332" y="30" width="86" height="46" rx="5" fill="none" stroke="currentColor"/><text x="375" y="49">antenna</text><text x="375" y="67">+0 dBi</text>
+<rect x="488" y="30" width="116" height="46" rx="5" class="fig-noise" fill-opacity=".15"/><text x="546" y="49">free space</text><text x="546" y="67">−145.3 dB</text>
+<rect x="60" y="150" width="86" height="46" rx="5" fill="none" stroke="currentColor"/><text x="103" y="169">Yagi</text><text x="103" y="187">+12 dBi</text>
+<rect x="226" y="150" width="86" height="46" rx="5" fill="none" stroke="currentColor"/><text x="269" y="169">feedline</text><text x="269" y="187">−2 dB</text>
+<rect x="392" y="150" width="86" height="46" rx="5" class="fig-acc" fill-opacity=".15"/><text x="435" y="169">receiver</text><text x="435" y="187">input</text>
+</g>
+<g stroke="currentColor" fill="none" marker-end="url(#c01arr5)">
+<line x1="116" y1="53" x2="184" y2="53"/><line x1="262" y1="53" x2="330" y2="53"/><line x1="418" y1="53" x2="486" y2="53"/>
+<path d="M546 76 V128 H26 V173 H58"/>
+<line x1="146" y1="173" x2="224" y2="173"/><line x1="312" y1="173" x2="390" y2="173"/>
+</g>
+<g font-size="15" fill="currentColor" text-anchor="middle">
+<text x="297" y="96">29 dBm</text><text x="453" y="96">EIRP 29 dBm</text>
+<text x="150" y="120">−116.3 dBm</text>
+<text x="186" y="216">−104.3 dBm</text><text x="352" y="216">−106.3 dBm</text>
+</g>
+<text x="492" y="169" font-size="15" fill="currentColor">= 2.3 × 10⁻¹⁴ W</text>
+<text x="492" y="187" font-size="15" fill="currentColor">at the receiver</text>
+<text x="10" y="246" font-size="15" fill="currentColor">running total under each arrow = sum of everything before it</text>
+<text x="10" y="264" font-size="15" fill="currentColor">(powers in dBm; gains and losses in dB)</text>
+</svg>

@@ -21,3 +21,14 @@ sim/sim_captures/*.cf32
 
 # analysis runs written by tests run from the repository root
 /data/analysis/
+
+# The open space book series (books/): build intermediates and LaTeX build folders
+books/*/book.md
+books/*/book.fr.md
+books/*/book.math.md
+books/*/book.fr.math.md
+books/*/build/
+books/*/cover/_panels_*.pdf
+# Code repos nested here on disk but kept as their own GitHub repos
+/orrery/
+/satlink-rx/

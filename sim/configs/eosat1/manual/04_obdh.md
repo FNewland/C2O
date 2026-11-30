@@ -119,8 +119,8 @@ Only the following commands are accepted while `sw_image` = 0:
 |----------------------|--------------------------------------------------|
 | OBC_BOOT_APP (S8.1 func 55) | Boot the application image                 |
 | OBC_REBOOT, OBC_SWITCH_UNIT, OBC_SELECT_BUS, OBC_BOOT_INHIBIT, OBC_CLEAR_REBOOT_CNT, OBC_DIAGNOSTIC (S8.1 funcs 52–54, 56, 57, 61) | Bootloader maintenance |
-| SET_TIME (S9.1)      | Accepted, but fails at execution until the application runs — set time after OBC_BOOT_APP |
-| HK_REQUEST (SID 11), S17.1, S20.1/S20.3 | Beacon packet, connection test, parameter get/set |
+| SET_TIME (S9.128)      | Accepted, but fails at execution until the application runs — set time after OBC_BOOT_APP |
+| HK_REQUEST (SID 11), S17.1, S20.3/S20.1 | Beacon packet, connection test, parameter get/set |
 | EPS_POWER_ON / EPS_POWER_OFF (funcs 19/20), TTC_PA_ON / TTC_PA_OFF (66/67), TTC_DEPLOY_ANTENNA (69) | First-contact power lines, transmitter and antenna |
 | SYS_SET_MISSION_PHASE (func 120) | Mission-phase declaration (application phases refused until the OBC has booted) |
 
@@ -268,9 +268,9 @@ investigation of running tasks. Loads above 98% risk watchdog timeout.
 |-------------------|----------|--------------------|------------------------------------|
 | OBC_SET_MODE      | S8,S1    | mode (0/1/2)       | Set OBC operating mode             |
 | HK_REQUEST        | S3,S27   | sid=3              | Request OBDH housekeeping packet   |
-| SET_TIME          | S9,S1    | cuc_seconds        | Set on-board time (CUC format)     |
-| GET_PARAM         | S20,S3   | param_id           | Read individual OBDH parameter     |
-| SET_PARAM         | S20,S1   | param_id, value    | Modify OBDH configuration parameter|
+| SET_TIME          | S9,S128  | cuc_seconds        | Set on-board time (CUC format)     |
+| GET_PARAM         | S20,S1   | param_id           | Read individual OBDH parameter     |
+| SET_PARAM         | S20,S3   | param_id, value    | Modify OBDH configuration parameter|
 
 ### 8.1 Time Management {#81-time-management}
 

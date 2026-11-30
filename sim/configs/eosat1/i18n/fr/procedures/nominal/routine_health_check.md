@@ -30,11 +30,11 @@ et constitue le principal outil de détection précoce des anomalies et d'analys
 **Action:** Si un paquet manque, le redemander une fois après un délai de 15 s.
 
 ### Étape 2 --- Évaluation de la santé de l'EPS
-**Verify:** `eps.bat_soc` (0x0101) > 40 % --- plage NOMINAL 40-100 %
-**Verify:** `eps.bus_voltage` (0x0105) dans la plage 30.9 - 34.0 V
+**Verify:** `eps.bat_soc` (0x0101) > 50 % --- plage NOMINAL 50-100 % (niveau de délestage 28,4 V ≈ 45,8 %)
+**Verify:** `eps.bus_voltage` (0x0105) dans la plage 28.8 - 34.0 V
 **Verify:** `eps.power_gen` (0x0107) > 0 W (au Soleil ; 0 W acceptable en éclipse)
-**Verify:** `eps.power_cons` (0x0106) < 350 W (bilan nominal du bus)
-**Verify:** Marge de puissance : `eps.power_gen` - `eps.power_cons` > -50 W
+**Verify:** `eps.power_cons` (0x0106) < 50 W (bilan nominal du bus)
+**Verify:** Marge de puissance : `eps.power_gen` - `eps.power_cons` > 0 W
 **Tendance :** Comparer le SoC au passage précédent --- variation attendue < 10 % par orbite.
 **Signaler :** Si le SoC tend à baisser sur plusieurs passages, analyser l'équilibre de puissance.
 
@@ -42,7 +42,7 @@ et constitue le principal outil de détection précoce des anomalies et d'analys
 **Verify:** `aocs.mode` (0x020F) = 4 (NOMINAL)
 **Verify:** `aocs.att_error` (0x0217) < 1.0 deg
 **Verify:** `aocs.rate_roll` (0x0204) < 0.05 deg/s
-**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.043, 0.083] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
+**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.043, 0.083] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
 **Verify:** `aocs.rate_yaw` (0x0206) < 0.05 deg/s
 **Verify:** |`aocs.rw1_speed`| (0x0207) < 5000 tr/min
 **Verify:** |`aocs.rw2_speed`| (0x0208) < 5000 tr/min
@@ -74,7 +74,7 @@ et constitue le principal outil de détection précoce des anomalies et d'analys
 
 ### Étape 6 --- Évaluation de la santé du TTC
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED)
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 2.0 dB
 **Tendance :** Le RSSI doit suivre le profil de passage attendu (hausse jusqu'au TCA, baisse
   ensuite). Un RSSI durablement faible peut indiquer une dégradation de l'antenne.
@@ -118,3 +118,5 @@ et constitue le principal outil de détection précoce des anomalies et d'analys
 - [ ] Journal des anomalies mis à jour (entrées ajoutées en cas de signalement)
 - [ ] Directeur de vol informé de l'état de santé global du satellite
 - [ ] Actions correctives programmées en cas de signalement CAUTION
+
+**PROCÉDURE SUIVANTE :** NOM-002 (Séance de prise de vue)

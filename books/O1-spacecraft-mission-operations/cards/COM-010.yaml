@@ -1,0 +1,363 @@
+# COM-010 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/fpa_cooler_activation.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-010
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: FPA Cooler Activation
+  fr: Activation du refroidisseur du FPA
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: payload_ops
+support:
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: 45–60 min
+  fr: 45 à 60 min
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c: the cooler is now THIS card's to activate — LEOP-007 no longer starts it (owner finding: the FPA
+      cooler went on far too early, burning power through the whole of LEOP). Entry/exit states declared.
+    fr: >-
+      2026-08c : c'est désormais CETTE fiche qui active le refroidisseur — LEOP-007 ne le démarre plus (constat
+      du propriétaire : le refroidisseur du FPA était mis en marche bien trop tôt et consommait de l'énergie pendant
+      toute la LEOP). États d'entrée et de sortie déclarés.
+objective:
+  en: >-
+    Switch on the FPA cooler for the first time and confirm the focal plane reaches and holds its −15 °C set-point.
+  fr: >-
+    Mettre en marche le refroidisseur du FPA pour la première fois et confirmer que le plan focal atteint et tient
+    sa consigne de −15 °C.
+trigger: null
+entry_state:
+  en: COM-009 end state. Payload in STANDBY; cooler line, `tcs.cooler_fpa` and `payload.fpa_ready` all 0.
+  fr: >-
+    État final de COM-009. Charge utile en STANDBY ; ligne refroidisseur, `tcs.cooler_fpa` et `payload.fpa_ready`
+    tous à 0.
+preconditions:
+- en: COM-009 complete; `payload.mode` = 1; no imager fault
+  fr: COM-009 terminée ; `payload.mode` = 1 ; aucun défaut imageur
+- en: '`eps.bat_soc` > 70 % (cooler adds 15 W); `eps.power_gen` > 40 W'
+  fr: '`eps.bat_soc` > 70 % (le refroidisseur ajoute 15 W) ; `eps.power_gen` > 40 W'
+- en: '`aocs.mode` 4 (8 in eclipse)'
+  fr: '`aocs.mode` 4 (8 en éclipse)'
+- en: 15 min of contact or several passes; payload and thermal engineers on console
+  fr: 15 min de contact ou plusieurs passages ; ingénieurs charge utile et thermique en console
+telemetry:
+- parameter: payload.fpa_temp
+  label:
+    en: null
+    fr: null
+  expected:
+    en: −16.5 to −14.5 °C at set-point
+    fr: −16,5 à −14,5 °C à la consigne
+  watch_for: null
+  red_line: < -26 or > 17 °C
+  derived: false
+- parameter: tcs.temp_fpa
+  label:
+    en: null
+    fr: null
+  expected:
+    en: agrees with `payload.fpa_temp`
+    fr: cohérente avec `payload.fpa_temp`
+  watch_for: null
+  red_line: < -25.5 or > 17.5 °C
+  derived: false
+- parameter: payload.fpa_ready
+  label:
+    en: FPA ready
+    fr: FPA prêt
+  expected:
+    en: '1'
+    fr: '1'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.pl_fpa_cooler
+  label:
+    en: Power line FPA cooler
+    fr: Ligne d'alimentation refroidisseur FPA
+  expected:
+    en: '1'
+    fr: '1'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.cooler_margin_k
+  label:
+    en: Cooler margin
+    fr: Marge du refroidisseur
+  expected:
+    en: '> 0 K (≈ +5 K)'
+    fr: '> 0 K (≈ +5 K)'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 70 % (governs)'
+    fr: '> 70 % (critère)'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: >-
+      Bus < 28.4 V or SoC < 60 % with the cooler on: cooler off (`FPA_COOLER`, on=0); retry on a later sunlit pass;
+      see CTG-001.
+    fr: >-
+      ABANDON : bus < 28,4 V ou état de charge < 60 % refroidisseur en marche : refroidisseur arrêté (`FPA_COOLER`,
+      on=0) ; réessayer à un passage ensoleillé ultérieur ; voir CTG-001.
+  goto:
+  - CTG-001
+- kind: IF
+  text:
+    en: >-
+      FPA not cooling after 2 min: read `tcs.cooler_fpa` and `eps.pl_fpa_cooler`; if both 1 and still warm, go to
+      CTG-006.
+    fr: >-
+      SI : FPA sans refroidissement après 2 min : lire `tcs.cooler_fpa` et `eps.pl_fpa_cooler` ; si les deux valent
+      1 et le FPA reste chaud, passer à CTG-006.
+  goto:
+  - CTG-006
+- kind: IF
+  text:
+    en: >-
+      `payload.cooler_margin_k` ≤ 0, or −14.5 °C not reached in 20 min: set a warmer set-point (not below −3 °C
+      for imaging); log.
+    fr: >-
+      SI : `payload.cooler_margin_k` ≤ 0, ou −14,5 °C non atteint en 20 min : choisir une consigne plus chaude (pas
+      au-dessus de −3 °C pour l'imagerie) ; consigner.
+  goto: []
+- kind: IF
+  text:
+    en: 'FPA below −16.5 °C: control fault, not good performance; go to CTG-004.'
+    fr: 'SI : FPA sous −16,5 °C : défaut de régulation, pas une bonne performance ; passer à CTG-004.'
+  goto:
+  - CTG-004
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Record the thermal state (T = 0)
+    fr: Consigner l'état thermique (T = 0)
+  who: payload_ops
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: payload HK
+    args_fr: HK charge utile
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TCS HK
+    args_fr: HK TCS
+  expected:
+  - en: FPA uncooled (≈ −5 to +7 °C); both sensors agree
+    fr: FPA non refroidi (≈ −5 à +7 °C) ; les deux capteurs concordent
+- n: '2'
+  title:
+    en: Switch on the cooler
+    fr: Mettre en marche le refroidisseur
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: FPA_COOLER
+    args: on=1
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: tcs.cooler_fpa
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: eps.pl_fpa_cooler
+  expected:
+  - en: '`tcs.cooler_fpa` = 1 and `eps.pl_fpa_cooler` = 1 (≤ 10 s)'
+    fr: '`tcs.cooler_fpa` = 1 et `eps.pl_fpa_cooler` = 1 (≤ 10 s)'
+- n: '3'
+  title:
+    en: Check the cooler power draw
+    fr: Contrôler la consommation du refroidisseur
+  who: eps_tcs
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: eps.power_cons
+  expected:
+  - en: Load up 14–16 W ≤ 30 s; bus ≥ 28.4 V
+    fr: Charge en hausse de 14 à 16 W ≤ 30 s ; bus ≥ 28,4 V
+- n: '4'
+  title:
+    en: Monitor the cooldown (T+2, T+5 min)
+    fr: Suivre la mise en froid (T+2, T+5 min)
+  who: payload_ops
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.fpa_temp
+  expected:
+  - en: '< +4 °C at T+2; < −8 °C at T+5 (rate slows: normal)'
+    fr: < +4 °C à T+2 ; < −8 °C à T+5 (ralentissement normal)
+- n: '5'
+  title:
+    en: Monitor settling (T+10, T+15 min)
+    fr: Suivre la stabilisation (T+10, T+15 min)
+  who: payload_ops
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.fpa_temp
+  expected:
+  - en: −16.0 to −14.0 °C, then −16.0 to −15.0 °C
+    fr: −16,0 à −14,0 °C, puis −16,0 à −15,0 °C
+- n: '6'
+  title:
+    en: Confirm FPA ready
+    fr: Confirmer le FPA prêt
+  who: payload_ops
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.fpa_ready
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.fpa_setpoint
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.cooler_margin_k
+  expected:
+  - en: '`payload.fpa_ready` = 1 (≤ 60 s) of reaching the band'
+    fr: '`payload.fpa_ready` = 1 (≤ 60 s) après l''arrivée dans la plage'
+  - en: Set-point −15.0 °C; margin > 0 K
+    fr: Consigne −15,0 °C ; marge > 0 K
+- n: '7'
+  title:
+    en: Check stability (3 samples over 10 min)
+    fr: Contrôler la stabilité (3 mesures sur 10 min)
+  who: payload_ops
+  expected:
+  - en: Within −16.5 to −14.5 °C; < 1.0 °C peak-to-peak
+    fr: Dans −16,5 à −14,5 °C ; < 1,0 °C crête à crête
+- n: '8'
+  title:
+    en: Check through eclipse (if in the pass)
+    fr: Contrôler pendant l'éclipse (si dans le passage)
+  who: payload_ops
+  expected:
+  - en: FPA holds the band; SoC > 50 %
+    fr: Le FPA tient la plage ; état de charge > 50 %
+  go:
+    en: Cooler stable; ready for first light
+    fr: Refroidisseur stable ; prêt pour la première lumière
+end_state:
+- en: Cooler running and left on for COM-012; `payload.fpa_ready` = 1
+  fr: Refroidisseur en marche et laissé actif pour COM-012 ; `payload.fpa_ready` = 1
+- en: A later STANDBY command switches the cooler off again
+  fr: Une commande STANDBY ultérieure arrête de nouveau le refroidisseur
+next_card:
+  id: COM-012
+  title:
+    en: First Light
+    fr: Première lumière
+  note: null
+signoff:
+  lead: payload_ops
+  third: pass
+notes:
+- en: >-
+    **Timings revised (build 2026-08).** Every temperature and interval in this procedure is measured off the corrected
+    single-node FPA model. The previous revision described a 30-minute cooldown that passed through -20C on its
+    way to -15C: it was written against the pre-Phase-B model, in which the setpoint was applied as an *additive
+    environment offset* so the node ran away to ambient minus 35 K. The real loop settles in about 10 minutes and
+    never overshoots the setpoint.
+  fr: >-
+    **Durées révisées (build 2026-08).** Toutes les températures et tous les intervalles de cette procédure sont
+    mesurés sur le modèle de FPA à nœud unique corrigé. La révision précédente décrivait une mise en froid de 30
+    minutes passant par −20 °C avant d'atteindre −15 °C : elle avait été rédigée d'après le modèle antérieur à la
+    phase B, dans lequel la consigne était appliquée comme un *décalage additif de l'environnement*, si bien que
+    le nœud dérivait jusqu'à la température ambiante moins 35 K. La boucle réelle se stabilise en 10 minutes environ
+    et ne dépasse jamais la consigne.
+- en: >-
+    Post-conditions: FPA cooler activated and running / FPA temperature stable at the commanded setpoint (-15C,
+    band -16.5C to -14.5C) / `payload.fpa_ready` (0x0610) = 1 / Temperature stability < 1.0C peak-to-peak / Cooler
+    power draw 14-16 W within specification / `eps.pl_fpa_cooler` (0x0114) = 1 — the cooler's EPS line is energised
+    / `payload.cooler_margin_k` (0x064B) > 0 — the setpoint is within the cooler's authority at the present sink
+    / Bus voltage maintained under cooler load / Cooldown curve documented / Eclipse performance verified (if tested)
+    / FPA Cooler Activation Report distributed
+  fr: null
+- en: >-
+    C1 cut, background: Monitor the cooldown from the uncooled equilibrium to the commanded setpoint (default -15C).
+    Verify cooler power consumption, cooldown rate, and thermal stability. The FPA must reach and hold the setpoint
+    — `payload.fpa_ready` = 1 — before imaging operations can begin.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If FPA temperature not decreasing after 2 minutes: Verify cooler status via `GET_PARAM(tcs.cooler_fpa)`.
+    If `tcs.cooler_fpa` is 1 but `eps.pl_fpa_cooler` is 0, the cooler line is not energised and nothing is being
+    pumped — that is the Phase 4 defect and it should no longer be reachable. If both are 1 and `payload.cooler_pwr`
+    is zero, the machine has failed. If both are 1, the draw is 15 W and the temperature still will not fall, read
+    `payload.cooler_margin_k`: a value ≤ 0 means the setpoint is out of reach at the present sink, which is a configuration
+    problem, not a failure. Power off cooler, power off payload. Escalate to payload thermal engineer.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the cooldown rate is slower than 2C/min over the first two minutes: this indicates reduced
+    cooler efficiency or a higher thermal load than predicted. Allow additional time. If the FPA cannot reach -14.5C
+    within 20 minutes, log an anomaly. Imaging is still possible at a warmer setpoint down to -3.0 C with reduced
+    SNR — re-command the setpoint with `PAYLOAD_COOLER_SETPOINT` rather than waiting indefinitely. The commandable
+    envelope is -20 C to 0 C.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If bus voltage drops below 30.9 V with cooler running: Disable cooler via `FPA_COOLER(on=0)`
+    ( wire `2B 00`). Check battery SOC. Wait for higher charge state or better illumination. Retry during next sunlit
+    pass with full battery.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If FPA temperature oscillating > 1C peak-to-peak at setpoint: Cooler control loop may need
+    tuning. Check the setpoint via `GET_PARAM(payload.fpa_setpoint)`. If the oscillation persists, re-command the
+    setpoint with `PAYLOAD_COOLER_SETPOINT(setpoint=-15.00 °C)` ( wire `24 64 D7`) — there is no commandable cooler-gain
+    parameter.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If cooler introduces excessive vibration (detected via accelerometer jitter): Compare AOCS
+    attitude jitter with cooler ON vs OFF. If jitter exceeds pointing requirement, schedule cooler operation for
+    non-imaging periods. Consult AOCS engineer for filter tuning.
+  fr: null
+position_roles:
+  flight_director: Authorize cooler start
+  payload_ops: Monitor the FPA cooldown and fpa_ready
+  eps_tcs: Switch the cooler on (FPA_COOLER is an EPS/TCS command); watch its power
+source:
+  en: sim/configs/eosat1/procedures/commissioning/fpa_cooler_activation.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/fpa_cooler_activation.md
+  baseline: 4a59821
+  index_name: FPA Cooler Activation
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (9 steps, 21 TCs, 440 words on the do side)
+  stats:
+    steps: 9
+    tc: 21
+    branches: 0
+    tlm_rows: 6
+    do_words: 440
+    brief_words: 450
+  flags:
+  - 'quote-to-notes: Purpose'
+  - 'code-ref: `configs/eosat1/aocs/aocs_mode_codes.yaml`'
+  - 'tlm-derived: 6 of 6 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 2

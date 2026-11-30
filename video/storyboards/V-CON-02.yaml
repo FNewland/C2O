@@ -22,8 +22,8 @@ ties:
   cards: [LEOP-004]
 sources:
   - video/explainers/data/energy_orbit.json (sim/tools/power_budget.py, nominal profile, EOL)
-  - design/docs/oer/chapters/09_power_and_thermal.md (§ 9.1, § 9.3)
-  - design/docs/oer/chapters/07_orbit_and_environment.md (§ 7.1.2 eclipse and beta angle)
+  - books/D1-concurrent-spacecraft-design/chapters/09_power_and_thermal.md (§ 9.1, § 9.3)
+  - books/D1-concurrent-spacecraft-design/chapters/07_orbit_and_environment.md (§ 7.1.2 eclipse and beta angle)
 
 setup:
   - goto: {app: viz, path: "/video/explainers/energy.html?lang={lang}", settle: 1.0}

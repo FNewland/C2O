@@ -1,0 +1,261 @@
+# NOM-004 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/orbit_manoeuvre_planning.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-004
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Orbit Maintenance Manoeuvre Planning
+  fr: Planification d'une manœuvre de maintien d'orbite
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: aocs
+support:
+- propulsion
+go_authority: flight_director
+duration:
+  en: Planning shift + 1 upload pass
+  fr: Vacation de planification + 1 passage de chargement
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: >-
+    Design a collision-avoidance or drag make-up burn, verify propulsion health, and load the burn as a time-tagged
+    sequence.
+  fr: >-
+    Concevoir une manœuvre d'évitement ou de compensation de traînée, vérifier la santé de la propulsion et charger
+    la manœuvre en séquence datée.
+trigger: null
+entry_state:
+  en: Routine operations (phase 6); conjunction warning or SMA below reference.
+  fr: Exploitation courante (phase 6) ; alerte de rapprochement ou demi-grand axe sous la référence.
+preconditions:
+- en: Phase 6; no FDIR safing active
+  fr: Phase 6 ; aucune mise en sécurité FDIR active
+- en: '`prop.state` = 0 (SAFED); no latched inhibit'
+  fr: '`prop.state` = 0 (SAFED) ; aucun inhibit verrouillé'
+- en: '`prop.dv_remaining` > plan + 1.0 m/s reserve'
+  fr: '`prop.dv_remaining` > plan + 1,0 m/s de réserve'
+- en: '`eps.bat_soc` > 55 % (arm interlock 45 %)'
+  fr: '`eps.bat_soc` > 55 % (verrou d''armement 45 %)'
+telemetry:
+- parameter: prop.state
+  label:
+    en: Propulsion state
+    fr: État propulsion
+  expected:
+    en: 0 (SAFED)
+    fr: 0 (SAFED)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: prop.tank_pressure
+  label:
+    en: Tank/feed pressure
+    fr: Pression réservoir/alimentation
+  expected:
+    en: 6.0–24.0 bar
+    fr: 6,0–24,0 bar
+  watch_for: null
+  red_line: < 4 or > 26 bar
+  derived: false
+- parameter: prop.propellant_mass
+  label:
+    en: Propellant mass
+    fr: Masse d'ergol
+  expected:
+    en: matches book-kept load
+    fr: conforme au bilan tenu
+  watch_for: null
+  red_line: < 5 or > 401 g
+  derived: false
+- parameter: prop.dv_remaining
+  label:
+    en: Δv remaining
+    fr: Δv restant
+  expected:
+    en: '> plan + 1.0 m/s'
+    fr: '> plan + 1,0 m/s'
+  watch_for: null
+  red_line: < 1 or > 100 m/s
+  derived: false
+- parameter: prop.arm_inhibit_mask
+  label:
+    en: Arm inhibit mask
+    fr: Masque d'inhibition d'armement
+  expected:
+    en: cold catbed, no burn loaded only
+    fr: seulement lit froid, aucune poussée chargée
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: 'Propulsion health not nominal (latch valve fault, pressure out of band): defer; go to CTG-028.'
+    fr: >-
+      ABANDON : santé de la propulsion non nominale (défaut de vanne, pression hors plage) : reporter ; passer à
+      CTG-028.
+  goto:
+  - CTG-028
+- kind: HOLD
+  text:
+    en: >-
+      Conjunction lead time < 1 orbit: a burn is no longer effective; ask the screening authority for a new TCA
+      solution.
+    fr: >-
+      ATTENTE : délai avant rapprochement < 1 orbite : la manœuvre n'est plus efficace ; demander une nouvelle solution
+      TCA à l'autorité de surveillance.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Design the manoeuvre (FDYN)
+    fr: Concevoir la manœuvre (FDYN)
+  who: aocs
+  action:
+  - en: Record Δv, direction, burn epoch, duration and predicted AOS shift.
+    fr: Consigner Δv, sens, date de poussée, durée et décalage d'AOS prévu.
+  caution:
+  - en: Retrograde needs a 180° yaw in INERTIAL.
+    fr: La poussée rétrograde exige un lacet de 180° en INERTIAL.
+  expected:
+  - en: 'CAM: 500 m along-track at 3 orbits ≈ 9.8 mm/s (2 orbits ≈ 14.7 mm/s); 0.05 m/s gives ≈ 5× margin'
+    fr: >-
+      Évitement : 500 m le long de la trace à 3 orbites ≈ 9,8 mm/s (2 orbites ≈ 14,7 mm/s) ; 0,05 m/s donne ≈ 5×
+      de marge
+  - en: 'Drag make-up: Δa ≈ 1.80 km per m/s'
+    fr: 'Traînée : Δa ≈ 1,80 km par m/s'
+- n: '2'
+  title:
+    en: Check propulsion health
+    fr: Contrôler la santé de la propulsion
+  who: propulsion
+  tc:
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: propulsion HK
+    args_fr: HK propulsion
+  expected:
+  - en: '`prop.state` = 0; pressure in band; mass and Δv cover the plan'
+    fr: '`prop.state` = 0 ; pression dans la plage ; masse et Δv couvrent le plan'
+  if_not:
+    en: 'Latch valve fault or pressure out of band: CTG-028'
+    fr: 'Défaut de vanne ou pression hors plage : CTG-028'
+- row: hold
+  text:
+    en: >-
+      FD authorises the vector and execution pass; imaging, dumps and desaturation cleared; preheat and burn in
+      daylight.
+    fr: >-
+      Le DV autorise le vecteur et le passage d'exécution ; prises de vue, vidages et désaturations dégagés ; préchauffage
+      et poussée de jour.
+- n: '3'
+  title:
+    en: Load the time-tagged sequence
+    fr: Charger la séquence datée
+  who: propulsion
+  caution:
+  - en: PROP_ARM must follow PROP_SET_BURN within 300 s, after preheat.
+    fr: PROP_ARM doit suivre PROP_SET_BURN sous 300 s, après le préchauffage.
+  tc:
+  - pus: TC[11,4]
+    name: SCHEDULE_TC
+    args: HEATER_THRUSTER on=1 at T−25 min
+    args_fr: HEATER_THRUSTER on=1 à T−25 min
+  - pus: TC[11,4]
+    name: SCHEDULE_TC
+    args: PROP_SET_BURN at T−5 min
+    args_fr: PROP_SET_BURN à T−5 min
+  - pus: TC[11,4]
+    name: SCHEDULE_TC
+    args: PROP_ARM at T−2 min
+    args_fr: PROP_ARM à T−2 min
+  - pus: TC[11,4]
+    name: SCHEDULE_TC
+    args: PROP_EXECUTE at T
+    args_fr: PROP_EXECUTE à T
+  expected: []
+- n: '4'
+  title:
+    en: Verify the on-board schedule
+    fr: Vérifier le programme de bord
+  who: propulsion
+  tc:
+  - pus: TC[11,16]
+    name: LIST_SCHEDULE
+  expected:
+  - en: All commands listed at the planned times
+    fr: Toutes les commandes listées aux heures prévues
+  go:
+    en: Sequence loaded; hand over to NOM-013
+    fr: Séquence chargée ; passage à NOM-013
+end_state:
+- en: Burn authorised and loaded on board; propulsion SAFED
+  fr: Poussée autorisée et chargée à bord ; propulsion SAFED
+next_card:
+  id: NOM-013
+  title:
+    en: Orbit Maintenance Manoeuvre Execution
+    fr: Exécution d'une manœuvre de maintien d'orbite
+  note: null
+signoff:
+  lead: aocs
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: Flight Dynamics (FDS) produces the manoeuvre vector; the Propulsion Engineer verifies system
+    health; the Flight Director authorises execution. EOSAT-1's propulsion is a minimal 1U green-monopropellant
+    module sized for debris avoidance, limited orbit maintenance and the end-of-life disposal burn (66.9 m/s total).
+    Natural decay from this orbit takes about 14 years at solar minimum, so 34.3 m/s is reserved for the disposal
+    burn (NOM-014): keep `prop.dv_remaining` at or above 38 m/s after any routine burn. Every burn spends the collision-avoidance
+    and disposal reserves — the dV budget is a safety budget, not a fuel gauge.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Conjunction lead time < 1 orbit** → a CAM is no longer effective; coordinate screening
+    authority for a revised TCA solution instead of attempting a late burn.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **dv_remaining below plan + reserve** → FD decision: accept reserve erosion only for a
+    genuine conjunction threat, never for routine drag make-up.
+  fr: null
+position_roles:
+  flight_director: Authorize manoeuvre vector and execution pass
+  aocs: 'FDS: compute delta-V, burn epoch, predicted AOS shift'
+  propulsion: Verify propulsion health, load S11 sequence
+source:
+  en: sim/configs/eosat1/procedures/nominal/orbit_manoeuvre_planning.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/orbit_manoeuvre_planning.md
+  baseline: 4a59821
+  index_name: Orbit Maintenance Manoeuvre Planning
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (5 steps, 5 TCs, 163 words on the do side)
+  stats:
+    steps: 5
+    tc: 5
+    branches: 0
+    tlm_rows: 6
+    do_words: 163
+    brief_words: 279
+  flags:
+  - 'tc-multi: `SCHEDULE_TC(exec_time_cuc=T-300, tc_data=TC)` (Service 11, Subtype 4)'
+  - 'tc-multi: `SCHEDULE_TC(exec_time_cuc=T-120, tc_data=TC)` (Service 11, Subtype 4)'
+  - 'tc-multi: `SCHEDULE_TC(exec_time_cuc=T, tc_data=TC)` (Service 11, Subtype 4) ---'
+  - 'background-long: 106 words (spec ≤ 80)'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 6 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 1

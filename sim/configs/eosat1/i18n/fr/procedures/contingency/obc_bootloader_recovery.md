@@ -39,7 +39,7 @@ avant d'envisager un rechargement mémoire ou un basculement d'OBC.
 | obdh.boot_count_b | 0x0318 | Nombre total d'amorçages de l'OBC-B |
 | obdh.bus_a_status | 0x030F | 0 (OK) ou 1 (ERROR) |
 | obdh.bus_b_status | 0x0310 | 0 (OK) ou 1 (ERROR) |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 | ttc.link_status | 0x0501 | 2 (LOCKED) |
 
 ## Télécommandes requises
@@ -60,7 +60,7 @@ avant d'envisager un rechargement mémoire ou un basculement d'OBC.
 **Note:** En mode chargeur d'amorçage, seul le SID 11 (balise) peut répondre. Si le SID 4 ne
 revient pas, demander plutôt le SID 11.
 **Verify:** `obdh.sw_image` (0x0311) = 0 (chargeur d'amorçage, logiciel applicatif arrêté)
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.last_reboot_cause` (0x0316) — consigner la valeur :
 - 0 = aucune (inattendu — l'OBC ne devrait pas être en chargeur d'amorçage sans cause)
 - 1 = commandé (redémarrage à l'initiative de l'opérateur)
@@ -69,12 +69,12 @@ revient pas, demander plutôt le SID 11.
 - 4 = basculement (un basculement d'unité OBC a eu lieu)
 **Verify:** `obdh.reboot_count` (0x030A) — consigner et comparer à la dernière valeur connue
 **Verify:** `obdh.active_obc` (0x030C) — consigner l'unité OBC active
-**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 3) — `obdh.temp` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 1) — `obdh.temp` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.temp` (0x0301) — dans les limites (< 50 °C)
 **Verify:** `obdh.cpu_load` (0x0302) — consigner (devrait être faible en chargeur d'amorçage)
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — Demander la télémesure de servitude EPS
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V — confirmer que l'alimentation est stable
-**Note:** Si la tension du bus est limite (< 31.5 V), une baisse de tension a pu provoquer le plantage.
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V — confirmer que l'alimentation est stable
+**Note:** Si la tension du bus est limite (< 28.8 V), une baisse de tension a pu provoquer le plantage.
 Traiter l'EPS avant de tenter l'amorçage applicatif.
 **GO/NO-GO:** État du chargeur d'amorçage confirmé, diagnostics consignés — passer à l'évaluation.
 
@@ -98,7 +98,7 @@ Traiter l'EPS avant de tenter l'amorçage applicatif.
 
 **Action:** Consigner la justification de l'évaluation dans le journal des opérations.
 **GO/NO-GO:** Évaluation terminée — suivre le chemin approprié.
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
 **BRANCH:** `obdh.last_reboot_cause == 3` -> GO `STEP-4` | NO-GO `STEP-2B` (timeout 10 s)
 **LABEL:** `STEP-2B`
 **BRANCH:** `obdh.last_reboot_cause == 0` -> GO `STEP-4` | NO-GO `STEP-3` (timeout 10 s)
@@ -111,7 +111,7 @@ Cela prend environ 10 à 30 secondes.
 **Verify:** Attendre 30 s l'initialisation du logiciel applicatif.
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Demander la télémesure de servitude OBDH
 **Verify:** `obdh.sw_image` (0x0311) = 1 (logiciel applicatif en cours d'exécution)
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.sw_version` (0x030B) — version applicative correcte
 **Verify:** `obdh.mode` (0x0300) — l'OBC devrait entrer en mode SAFE ou NOMINAL
 **Verify:** `obdh.cpu_load` (0x0302) < 80 % — charge normale après amorçage
@@ -168,7 +168,7 @@ selon la cartographie mémoire réelle.
 **Verify:** Attendre 30 s l'initialisation du logiciel applicatif.
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Demander la télémesure de servitude OBDH
 **Verify:** `obdh.sw_image` (0x0311) = 1 (logiciel applicatif en cours d'exécution)
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.sw_version` (0x030B) — version applicative correcte
 **Action:** Si l'amorçage réussit : étapes suivantes : étape 3a (sortie du mode balise), puis étape 7 (vérification complète du système).
 **Action:** Si l'amorçage échoue de nouveau : l'étape 6 (rechargement mémoire ou basculement d'OBC) s'applique.
@@ -221,13 +221,15 @@ Si aucune des deux options n'aboutit, passer à EMG-003.
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — Charge utile
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Télémesure de servitude plateforme/OBDH
 **Verify:** Les cinq réponses HK sont reçues en 30 s.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V
 **Verify:** `aocs.mode` (0x020F) — consigner et rétablir si nécessaire
 **Verify:** `payload.mode` (0x0600) — consigner et rétablir si nécessaire
 **Verify:** `obdh.mode` (0x0300) — si SAFE, envisager le retour en NOMINAL :
 `OBC_SET_MODE(mode=0)` (func_id 50)
 **Note:** Vérifier le temps bord par rapport à la référence sol :
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) — si la dérive dépasse 5 s, synchroniser le temps bord avec cette commande
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — toujours régler à nouveau le temps bord après un redémarrage (l'horloge repart de J2000)
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — redéclarer NOMINAL : le démarrage de l'application laisse la phase à 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 en moins de 10 s
 **Action:** Consigner l'événement de reprise :
 - cause et nombre de redémarrages ;
 - nombre de tentatives d'amorçage nécessaires ;
@@ -265,8 +267,10 @@ Si aucune des deux options n'aboutit, passer à EMG-003.
 - Si l'OBC de secours ne parvient pas non plus à amorcer le logiciel applicatif : les deux images applicatives sont peut-être
   corrompues. Il faut alors un double rechargement mémoire — un par unité OBC. Se coordonner avec
   l'équipe logiciel sol et planifier une campagne de chargement sur plusieurs contacts.
-- Si le SCAO est revenu en DETUMBLE après le redémarrage de l'OBC : exécuter CTG-002 (reprise après anomalie
+- Si le SCAO est revenu en DETUMBLE après le redémarrage de l'OBC : exécuter CTG-002 (reprise après anomalie
   SCAO) pour rétablir le pointage une fois l'OBC confirmé stable.
 - Si le contrôle mémoire révèle une corruption dans la zone du chargeur d'amorçage : NE PAS tenter
   d'écrire dans la zone du chargeur d'amorçage. Basculer sur l'OBC redondant. Une corruption du chargeur d'amorçage
   ne peut pas être réparée depuis le sol en toute sécurité.
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

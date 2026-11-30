@@ -578,7 +578,7 @@ def test_sa_block_carries_the_header_fields():
     assert sa["tm_tier_name"] == "LOW" and sa["tm_tier_cmd_name"] == "HIGH"
     assert sa["tm_tier_demoted"] is True
     assert sa["store_fill_pct"] == pytest.approx(91.5)
-    assert sa["store_fill_source"] == "S15.14"
+    assert sa["store_fill_source"] == "S15.13"
     assert sa["ground_station_name"] == "Svalbard"
 
     assert srv._build_sa_block(data, age_s=9.0, stale=False)["link"] == "degraded"

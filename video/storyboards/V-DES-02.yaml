@@ -17,8 +17,8 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/01_concurrent_design.md (§ 1.1–1.5)
-  - design/docs/oer/chapters/08_architecture_interfaces_budgets.md (§ 8.4.2, Table 8.3)
+  - books/D1-concurrent-spacecraft-design/chapters/01_concurrent_design.md (§ 1.1–1.5)
+  - books/D1-concurrent-spacecraft-design/chapters/08_architecture_interfaces_budgets.md (§ 8.4.2, Table 8.3)
   - design/configs/margin_policy.yaml (system_margin_ladder)
 
 setup:

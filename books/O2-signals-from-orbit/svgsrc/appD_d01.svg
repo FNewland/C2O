@@ -1,0 +1,22 @@
+<svg style="min-width:420px" viewBox="0 0 480 186" role="img" aria-label="The case-study template: question, signal, steps, result, then what it establishes and does not, then which chapters it illustrates">
+      <defs><marker id="dDarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-size="11.5" fill="currentColor" text-anchor="middle">
+        <rect x="4" y="12" width="80" height="72" rx="6" fill="none" stroke="currentColor"/>
+        <text x="44" y="38" font-weight="700">question</text><text x="44" y="56" font-size="10.8">one</text><text x="44" y="70" font-size="10.8">sentence</text>
+        <rect x="96" y="12" width="80" height="72" rx="6" class="fig-sig" fill-opacity=".12" stroke-width="1"/>
+        <text x="136" y="38" font-weight="700">signal</text><text x="136" y="56" font-size="10.8">file, rate,</text><text x="136" y="70" font-size="10.8">truth</text>
+        <rect x="188" y="12" width="80" height="72" rx="6" class="fig-acc" fill-opacity=".12" stroke-width="1"/>
+        <text x="228" y="38" font-weight="700">steps</text><text x="228" y="56" font-size="10.8">exact</text><text x="228" y="70" font-size="10.8">commands</text>
+        <rect x="280" y="12" width="80" height="72" rx="6" fill="none" stroke="currentColor"/>
+        <text x="320" y="38" font-weight="700">result</text><text x="320" y="56" font-size="10.8">beside its</text><text x="320" y="70" font-size="10.8">control</text>
+        <rect x="372" y="12" width="104" height="72" rx="6" class="fig-noise" fill-opacity=".15" stroke-width="1"/>
+        <text x="424" y="32" font-weight="700">establishes /</text><text x="424" y="48" font-weight="700">does not</text><text x="424" y="70" font-size="10.8">both, always</text>
+        <line x1="84" y1="48" x2="95" y2="48" stroke="currentColor" marker-end="url(#dDarr)"/>
+        <line x1="176" y1="48" x2="187" y2="48" stroke="currentColor" marker-end="url(#dDarr)"/>
+        <line x1="268" y1="48" x2="279" y2="48" stroke="currentColor" marker-end="url(#dDarr)"/>
+        <line x1="360" y1="48" x2="371" y2="48" stroke="currentColor" marker-end="url(#dDarr)"/>
+        <text x="240" y="118">The last box is not optional.</text>
+        <text x="240" y="136">A result without its limits is half a result.</text>
+        <text x="240" y="164" font-size="10.8">Each case ends with the chapters it illustrates.</text>
+      </g>
+    </svg>

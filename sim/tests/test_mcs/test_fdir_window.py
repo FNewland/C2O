@@ -65,15 +65,16 @@ def _s19_defs(records):
     return out
 
 
-def _s12_trans(param_id, value, mon_id, check, sev, low, high):
-    return struct.pack('>HfHBBff', param_id, value, mon_id, check, sev, low, high)
+def _s12_trans(param_id, value, mon_id, check, sev, low, high, entered=True):
+    return struct.pack('>HfHBBffB', param_id, value, mon_id, check, sev, low, high,
+                       1 if entered else 0)
 
 
 # ── the model in isolation ──────────────────────────────────────────
 
 class TestFDIRModelReference:
     def test_config_reference_is_the_starting_table(self):
-        """Names are ground knowledge — TM(12,13) carries ids and limits only."""
+        """Names are ground knowledge — TM(12,9) carries ids and limits only."""
         srv = _make_server()
         rows = srv._fdir_model.monitor_rows()
         # 41 since d99c9e2 (2026-08-20) removed the five monitors on
@@ -279,9 +280,9 @@ class TestServerTelemetryPath:
         srv._archive = MagicMock()
         await srv._process_tm(pkt)
 
-    async def test_s12_13_populates_the_monitor_table(self):
+    async def test_s12_9_populates_the_monitor_table(self):
         srv = _make_server()
-        await self._drain(srv, _pkt(12, 13, _s12_defs([
+        await self._drain(srv, _pkt(12, 9, _s12_defs([
             (0x8000, 0x0101, 0, 1, 20.0, 100.0),
             (0x8001, 0x0101, 0, 1, 10.0, 100.0),
         ])))
@@ -289,16 +290,16 @@ class TestServerTelemetryPath:
         assert len(rows) == 2
         assert all(r["onboard"] for r in rows)
 
-    async def test_segmented_s12_13_is_reassembled_before_ingest(self):
+    async def test_segmented_s12_9_is_reassembled_before_ingest(self):
         """A 01/00/10 segment triple lands as ONE table, only on the last."""
         srv = _make_server()
-        await self._drain(srv, _pkt(12, 13, _s12_defs([
+        await self._drain(srv, _pkt(12, 9, _s12_defs([
             (0x8000, 0x0101, 0, 1, 20.0, 100.0)]), seq=1, flags=0b01))
-        await self._drain(srv, _pkt(12, 13, _s12_defs([
+        await self._drain(srv, _pkt(12, 9, _s12_defs([
             (0x8001, 0x0101, 0, 1, 10.0, 100.0)]), seq=2, flags=0b00))
         assert not any(r["onboard"] for r in srv._fdir_model.monitor_rows()), \
             "a partial report was ingested before its last segment"
-        await self._drain(srv, _pkt(12, 13, _s12_defs([
+        await self._drain(srv, _pkt(12, 9, _s12_defs([
             (0x8002, 0x0207, 0, 1, -1.0, 1.0)]), seq=3, flags=0b10))
         rows = srv._fdir_model.monitor_rows()
         assert [r["mon_id"] for r in rows] == [0x8000, 0x8001, 0x8002]
@@ -308,15 +309,15 @@ class TestServerTelemetryPath:
         """A last segment with no first must not replace the table."""
         srv = _make_server()
         before = len(srv._fdir_model.monitor_rows())
-        await self._drain(srv, _pkt(12, 13, _s12_defs([
+        await self._drain(srv, _pkt(12, 9, _s12_defs([
             (0x8002, 0x0207, 0, 1, -1.0, 1.0)]), flags=0b10))
         rows = srv._fdir_model.monitor_rows()
         assert len(rows) == before
         assert not any(r["onboard"] for r in rows)
 
-    async def test_s19_128_populates_the_rule_table(self):
+    async def test_s19_11_populates_the_rule_table(self):
         srv = _make_server()
-        await self._drain(srv, _pkt(19, 128, _s19_defs([
+        await self._drain(srv, _pkt(19, 11, _s19_defs([
             (1001, 0, 0x0102, 10, 1),
             (1002, 1, 0x0101, 20, 0),
         ])))
@@ -324,11 +325,11 @@ class TestServerTelemetryPath:
         assert set(rules) == {1001, 1002}
         assert rules[1002]["enabled"] is False
 
-    async def test_s12_9_marks_the_monitor_and_raises_an_alarm(self):
+    async def test_s12_12_marks_the_monitor_and_raises_an_alarm(self):
         srv = _make_server()
-        await self._drain(srv, _pkt(12, 13, _s12_defs([
+        await self._drain(srv, _pkt(12, 9, _s12_defs([
             (0x8000, 0x0101, 0, 1, 20.0, 100.0)])))
-        await self._drain(srv, _pkt(12, 9,
+        await self._drain(srv, _pkt(12, 12,
                                     _s12_trans(0x0101, 17.5, 0x8000, 0, 3, 20.0, 100.0)))
         row = srv._fdir_model.monitor_rows()[0]
         assert row["status"] == "OUT_OF_LIMITS"
@@ -338,20 +339,20 @@ class TestServerTelemetryPath:
     async def test_the_legacy_endpoint_stops_reporting_zero_rules(self):
         """update_s12_rules/update_s19_rules/set_fdir_level are now called."""
         srv = _make_server()
-        await self._drain(srv, _pkt(19, 128, _s19_defs([(1001, 0, 0x0102, 10, 1)])))
+        await self._drain(srv, _pkt(19, 11, _s19_defs([(1001, 0, 0x0102, 10, 1)])))
         data = srv._fdir_alarm_panel.get_display_data()
         assert data["s19_event_action"]["active_rules"] == 1
         assert data["s12_monitoring"]["active_rules"] > 0
 
     async def test_fdir_level_escalates_from_real_telemetry(self):
         srv = _make_server()
-        await self._drain(srv, _pkt(12, 13, _s12_defs([
+        await self._drain(srv, _pkt(12, 9, _s12_defs([
             (0x8000, 0x0101, 0, 1, 20.0, 100.0),
             (0x8001, 0x0207, 0, 1, -1.0, 1.0),
         ])))
         assert srv._fdir_alarm_panel.get_display_data()["fdir_level"] == "nominal"
         for mon, pid in ((0x8000, 0x0101), (0x8001, 0x0207)):
-            await self._drain(srv, _pkt(12, 9,
+            await self._drain(srv, _pkt(12, 12,
                                         _s12_trans(pid, 99.0, mon, 0, 3, -1.0, 1.0)))
         assert srv._fdir_alarm_panel.get_display_data()["fdir_level"] != "nominal"
 

@@ -135,6 +135,7 @@ class PipelineCoordinator:
         pc = self.config.pipeline
         return SpaceLinkConfig(
             eirp_dbw=lb.eirp_dbw,
+            sc_gain_dbi=lb.sc_gain_dbi,
             frequency_hz=ch.frequency_hz,
             gs_gt_dbk=lb.gt_for_station(lb.default_ground_station),
             atmospheric_loss_db=lb.atmospheric_loss_db,

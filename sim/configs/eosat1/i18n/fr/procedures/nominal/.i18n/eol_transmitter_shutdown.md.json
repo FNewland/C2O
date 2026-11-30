@@ -1,0 +1,77 @@
+{
+ "tool_version": "1.0.0",
+ "en_path": "configs/eosat1/procedures/nominal/eol_transmitter_shutdown.md",
+ "sections": [
+  {
+   "id": "_preamble",
+   "en_hash": "e3b0c44298fc1c14",
+   "fr_hash": "e3b0c44298fc1c14"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down",
+   "en_hash": "54a32ad9cf3046c7",
+   "fr_hash": "1e4b2602596a9dc0"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/purpose",
+   "en_hash": "6257897915685421",
+   "fr_hash": "118eac4f13f42eef"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/entry-state",
+   "en_hash": "e94b3ff9288b307f",
+   "fr_hash": "b0d24d3e8bd6c8de"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/prerequisites",
+   "en_hash": "7fcf9c7710ee5af3",
+   "fr_hash": "48fcc33879bbf10d"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/required-telemetry",
+   "en_hash": "9b52e525b2f16936",
+   "fr_hash": "8ab218052b372982"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/procedure-steps",
+   "en_hash": "e9deaee9b2eda039",
+   "fr_hash": "a4f67ad0422702cd"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/procedure-steps/step-1-final-record",
+   "en_hash": "ff6c843d12125d5a",
+   "fr_hash": "f954ed27dba69d2b"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/procedure-steps/step-2-s-band-power-amplifier-off",
+   "en_hash": "da705779625cf755",
+   "fr_hash": "e5d7393003aefb24"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/procedure-steps/step-3-s-band-transmitter-off",
+   "en_hash": "31256597680521e3",
+   "fr_hash": "7b49a7770d7768c7"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/procedure-steps/step-4-uhf-beacon-off-last-command",
+   "en_hash": "3bd602bfbaca6b0f",
+   "fr_hash": "68d34fe524050fec"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/procedure-steps/step-5-listening-passes",
+   "en_hash": "2086f3a1d651b397",
+   "fr_hash": "64335dc1c9f76453"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/abort-hold-and-branches",
+   "en_hash": "74dd943edb242055",
+   "fr_hash": "cee847a09b90e1a7"
+  },
+  {
+   "id": "eol-002-final-transmitter-shut-down/post-conditions",
+   "en_hash": "66356f107a0c98dc",
+   "fr_hash": "1aaf321a0d451f25"
+  }
+ ],
+ "en_commit": "94106f9"
+}

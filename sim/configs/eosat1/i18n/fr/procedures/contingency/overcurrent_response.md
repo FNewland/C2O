@@ -34,7 +34,7 @@ la ligne d'alimentation concernée et vérifie le fonctionnement nominal du sous
 | eps.pl_payload | 0x0113 | État de la ligne d'alimentation charge utile |
 | eps.pl_fpa_cooler | 0x0114 | État de la ligne d'alimentation refroidisseur du FPA |
 | eps.pl_aocs_wheels | 0x0117 | État de la ligne d'alimentation roues AOCS |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 | eps.bat_soc | 0x0101 | Consigner la valeur courante |
 
 ## Télécommandes requises
@@ -69,7 +69,7 @@ la ligne d'alimentation concernée et vérifie le fonctionnement nominal du sous
   analyser la cause.
 **Verify:** Contrôler les registres d'état des lignes d'alimentation (0x0110 à 0x0117) pour confirmer que la ligne
 est sur OFF après le déclenchement.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V — le bus est stable sans la charge déclenchée.
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V — le bus est stable sans la charge déclenchée.
 **Action:** Consigner tous les courants de ligne pour le rapport d'anomalie.
 **GO/NO-GO:** En cas de surintensité persistante détectée sur la ligne, NE PAS procéder à la réinitialisation.
 Faire remonter à l'équipe d'ingénierie. Si le courant est nominal (proche de 0), continuer.
@@ -91,7 +91,7 @@ matériel, HOLD et faire remonter l'anomalie.
 
 ### Étape 4 : Réinitialiser l'indicateur de surintensité
 **Note:** Réinitialiser l'indicateur de déclenchement sur surintensité de la ligne concernée :
-**TC:** `EPS_RESET_OC_FLAG(line_index=N)` (Service 8, Subtype 1, func_id 21) — où N est l'indice de la ligne déclenchée (0 à 7).
+**TC:** `EPS_RESET_OC_FLAG(line_index=N)` (Service 8, Subtype 1, func_id 21) — où N est l'indice de la ligne déclenchée (0 à 8).
 **Verify:** `eps.oc_trip_flags` (0x010D) — confirmer que le bit de la ligne concernée est retombé.
 **Verify:** Attendre 5 s et contrôler de nouveau `eps.oc_trip_flags` pour confirmer que l'indicateur reste retombé.
 **GO/NO-GO:** Indicateur OC retombé — procéder à la réactivation.
@@ -117,7 +117,7 @@ pas commutables et ne peuvent pas déclencher de cette façon.
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — Télémesure de servitude EPS
 **Verify:** Le sous-système aval fonctionne nominalement.
 **Verify:** `eps.power_cons` (0x0106) reflète la charge réintroduite.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V avec la charge rétablie.
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V avec la charge rétablie.
 **GO/NO-GO:** Sous-système nominal et bilan de puissance stable — procédure terminée.
 
 ## Critères de vérification
@@ -125,7 +125,7 @@ pas commutables et ne peuvent pas déclencher de cette façon.
 - [ ] État de la ligne d'alimentation concernée = ON
 - [ ] Courant de la ligne dans la plage nominale attendue
 - [ ] Sous-système aval en fonctionnement nominal
-- [ ] Tension du bus stable > 30.9 V
+- [ ] Tension du bus stable > 28.4 V
 - [ ] Aucun nouveau déclenchement dans les 5 minutes suivant la réactivation
 
 ## Cas de contingence
@@ -146,3 +146,5 @@ pas commutables et ne peuvent pas déclencher de cette façon.
 
 ## Chemin de reprise — remise sous tension des charges délestées
 Une fois le bus stabilisé par cette procédure et la cause première comprise, **tout sous-système dont les lignes d'alimentation ont été mises hors tension lors du délestage doit être remis en service dans l'ordre maîtrisé défini par LEOP-007 (mise sous tension séquentielle)**. Ne **pas** se contenter de réactiver les lignes au coup par coup : LEOP-007 impose le bon enchaînement sous-système→ligne→mode, l'espacement des courants d'appel, le préconditionnement thermique des réchauffeurs OBC/batterie et les exemptions set_mode AOCS/charge utile au verrou d'alimentation à deux niveaux des TC. Référence croisée : `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**PROCÉDURE SUIVANTE :** NOM-009 (Bilan de santé de routine, puis la fiche interrompue)

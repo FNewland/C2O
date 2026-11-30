@@ -1,0 +1,24 @@
+<svg viewBox="0 0 640 296" role="img" aria-label="Byte layouts of one complex sample in four formats. cu8: two unsigned bytes, I then Q, 2 bytes per sample. cs8: two signed bytes, 2 bytes. cs16: two signed 16-bit integers, 4 bytes. cf32: two 32-bit floats, 8 bytes. Below, an abbreviated SigMF metadata file gives datatype, sample rate, frequency and time.">
+    <g font-size="15" fill="currentColor">
+      <text x="10" y="37" font-weight="700">cu8</text>
+      <rect x="62" y="20" width="32" height="24" class="fig-acc" fill-opacity=".25" stroke="currentColor"/><rect x="94" y="20" width="32" height="24" class="fig-sig" fill-opacity=".2" stroke="currentColor"/>
+      <text x="140" y="37">2 B · unsigned 0…255, zero at 127.5 · RTL-SDR native</text>
+      <text x="10" y="75" font-weight="700">cs8</text>
+      <rect x="62" y="58" width="32" height="24" class="fig-acc" fill-opacity=".25" stroke="currentColor"/><rect x="94" y="58" width="32" height="24" class="fig-sig" fill-opacity=".2" stroke="currentColor"/>
+      <text x="140" y="75">2 B · signed −128…127 · HackRF native</text>
+      <text x="10" y="113" font-weight="700">cs16</text>
+      <rect x="62" y="96" width="64" height="24" class="fig-acc" fill-opacity=".25" stroke="currentColor"/><rect x="126" y="96" width="64" height="24" class="fig-sig" fill-opacity=".2" stroke="currentColor"/>
+      <text x="204" y="113">4 B · signed 16-bit ("ci16_le" in SigMF)</text>
+      <text x="10" y="151" font-weight="700">cf32</text>
+      <rect x="62" y="134" width="128" height="24" class="fig-acc" fill-opacity=".25" stroke="currentColor"/><rect x="190" y="134" width="128" height="24" class="fig-sig" fill-opacity=".2" stroke="currentColor"/>
+      <text x="332" y="151">8 B · float32 · numpy complex64</text>
+      <g text-anchor="middle" font-size="14.5"><text x="78" y="37">I</text><text x="110" y="37">Q</text><text x="78" y="75">I</text><text x="110" y="75">Q</text><text x="94" y="113">I</text><text x="158" y="113">Q</text><text x="126" y="151">I</text><text x="254" y="151">Q</text></g>
+      <rect x="10" y="172" width="620" height="118" rx="5" class="fig-soft" stroke="currentColor"/>
+<text x="22.0" y="192" font-size="14.5">rec.sigmf-meta:</text>
+<text x="22.0" y="210" font-size="14.5">{"global": {"core:datatype": "cf32_le",</text>
+<text x="96.6" y="228" font-size="14.5">"core:sample_rate": 100000},</text>
+<text x="27.1" y="246" font-size="14.5">"captures": [{"core:sample_start": 0,</text>
+<text x="120.3" y="264" font-size="14.5">"core:frequency": 401025000,</text>
+<text x="120.3" y="282" font-size="14.5">"core:datetime": ...}]}</text>
+</g>
+  </svg>

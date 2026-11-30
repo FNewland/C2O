@@ -9,8 +9,8 @@
   },
   {
    "id": "ctg-001-under-voltage-load-shed",
-   "en_hash": "184ddbf0dbd319ba",
-   "fr_hash": "23bc5eee56066f3f"
+   "en_hash": "97aa33889b7fdb46",
+   "fr_hash": "6c84cab94f2dd108"
   },
   {
    "id": "ctg-001-under-voltage-load-shed/objective",
@@ -49,8 +49,8 @@
   },
   {
    "id": "ctg-001-under-voltage-load-shed/procedure-steps/step-3-shed-load-priority-2-fpa-cooler-off",
-   "en_hash": "032eecfeeb7e0059",
-   "fr_hash": "4d0508f15278491f"
+   "en_hash": "ad8434dbb2163340",
+   "fr_hash": "40946952072143e4"
   },
   {
    "id": "ctg-001-under-voltage-load-shed/procedure-steps/step-4-shed-load-priority-3-tx-transmitter-off",
@@ -69,18 +69,18 @@
   },
   {
    "id": "ctg-001-under-voltage-load-shed/procedure-steps/step-6-monitor-recovery",
-   "en_hash": "b9f21bfe0dccdd4c",
-   "fr_hash": "26cf0773c46ee5e3"
+   "en_hash": "c55d46f5d3ac3e2d",
+   "fr_hash": "c3ec18de0f4ab5a5"
   },
   {
    "id": "ctg-001-under-voltage-load-shed/procedure-steps/step-7-restore-loads-in-reverse-priority-order",
-   "en_hash": "f65b37505ac541c2",
-   "fr_hash": "a95749b90633eb05"
+   "en_hash": "a719c390852329b2",
+   "fr_hash": "c9fa2f0de97347ad"
   },
   {
    "id": "ctg-001-under-voltage-load-shed/verification-criteria",
-   "en_hash": "0a94b9a0fd0c560f",
-   "fr_hash": "f75f72e438c2e989"
+   "en_hash": "501ad82a5275f39f",
+   "fr_hash": "c582f607d4e11db5"
   },
   {
    "id": "ctg-001-under-voltage-load-shed/contingency",
@@ -89,9 +89,9 @@
   },
   {
    "id": "ctg-001-under-voltage-load-shed/recovery-path-re-powering-shed-loads",
-   "en_hash": "ff3d6989d5306388",
-   "fr_hash": "7425a0351c1744bc"
+   "en_hash": "49ae38f2424fa69b",
+   "fr_hash": "6d0f84cc3442f5fd"
   }
  ],
- "en_commit": "cf4ba45"
+ "en_commit": "94106f9"
 }

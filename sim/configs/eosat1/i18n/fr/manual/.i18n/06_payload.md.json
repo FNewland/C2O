@@ -50,7 +50,7 @@
   {
    "id": "eosat-1-payload--multispectral-imager/3-payload-modes/31-mode-transitions",
    "en_hash": "fe3af7db1d7f97f9",
-   "fr_hash": "d97a8040b36156c9"
+   "fr_hash": "8d77e24a1226c495"
   },
   {
    "id": "eosat-1-payload--multispectral-imager/3-payload-modes/32-imaging-constraints",
@@ -79,8 +79,8 @@
   },
   {
    "id": "eosat-1-payload--multispectral-imager/7-commands",
-   "en_hash": "d189b441065d1687",
-   "fr_hash": "8971df4352de9b8f"
+   "en_hash": "7cbf095c944c34b1",
+   "fr_hash": "670ba77bdbac2d2b"
   },
   {
    "id": "eosat-1-payload--multispectral-imager/7-commands/71-typical-imaging-sequence",
@@ -98,5 +98,5 @@
    "fr_hash": "8836081cede7678b"
   }
  ],
- "en_commit": "b41c0a9"
+ "en_commit": "d985762"
 }

@@ -14,7 +14,7 @@ TC interface (handled by ServiceDispatcher._handle_s18):
   TC(18,2)  delete procedure        proc_id(2)
   TC(18,3)  activate (start)        proc_id(2) [+ param(1)]
   TC(18,4)  stop (abort)            proc_id(2)   (0 = stop all)
-  TC(18,6)  report status           →  TM(18,7)  count(1) +
+  TC(18,8)  report status           →  TM(18,9)  count(1) +
                                        [proc_id(2)+status(1)+step(1)+n_steps(1)]*
 
 Events (via engine._emit_event → S5 TM + S19 triggering):
@@ -36,7 +36,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-# OBCP execution status codes (TM(18,7) status field)
+# OBCP execution status codes (TM(18,9) status field)
 OBCP_STATUS_IDLE = 0      # loaded, not executing
 OBCP_STATUS_RUNNING = 1   # activated, stepping on sim time
 
@@ -147,7 +147,7 @@ class ObcpManager:
                    f"OBCP {proc_id} '{name}' aborted: {reason}")
 
     def get_status(self) -> list[dict]:
-        """Status of every loaded procedure (for TM(18,7) and the API)."""
+        """Status of every loaded procedure (for TM(18,9) and the API)."""
         with self._lock:
             out = []
             for pid in sorted(self._procedures):

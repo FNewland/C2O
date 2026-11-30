@@ -18,7 +18,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/11_communications.md (§ 11.1, 11.2, 11.8.1, 11.9)
+  - books/D1-concurrent-spacecraft-design/chapters/11_communications.md (§ 11.1, 11.2, 11.8.1, 11.9)
 
 setup:
   - goto: {app: viz, path: "/video/explainers/comms.html?lang={lang}", settle: 1.5}

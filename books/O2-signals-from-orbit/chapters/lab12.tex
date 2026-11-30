@@ -1,0 +1,198 @@
+\section{Lab~12: Recover the symbol clock}\label{page:lab12}
+\begin{lede}Find the symbol rate of a real satellite as a spectral line, run a Gardner timing loop on a simulated signal and then on a real burst, and watch a carrier loop lock upside down.\end{lede}
+
+\subsection{Goal}
+
+Chapter~12 showed where the symbol clock hides in a signal and how loops recover it. Here you do it yourself on the T-MicroSat-2 pass. You will see the 9600~Bd line appear from one burst and steady itself over a hundred, recover the clock of a real burst at a fractional 10.42~samples per symbol and find the AX.25 preamble in its bits, and see why a carrier loop's answer is only defined up to 180°.
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{The T-MicroSat-2 recording} \code{tmicrosat2\_chan100k.cf32} (\hyperref[appB:station-recordings]{Appendix B: station recordings}) and \textbf{\code{bursts.npy}} from \hyperref[lab10:step-5]{Lab 10, step 5}.
+\item \textbf{Python 3} with numpy and matplotlib (\hyperref[appB:python]{Appendix B: Python setup}).
+\item The whole lab as one file: \code{scripts/\allowbreak{}labs-recordings/\allowbreak{}lab12\_clock\_lab.py}, run from the folder that holds \code{bursts.npy} from Lab~10 (it reads the recording from \code{data/\allowbreak{}recordings}, or from the folder named in the environment variable \code{SATLINK\_REC\_DIR}). It takes a few seconds.
+\end{itemize}
+
+\begin{workedbox}{Steps: Rate, timing, and a phase you cannot know}
+\begin{steps}
+\item \phantomsection\label{lab12:step-1}\textbf{Find the symbol-rate line.} For each ordinary beacon burst, remove the carrier with the $x^2$ estimate (Lab~11), low-pass to ±7~kHz, take the FM discriminator output and square it. A GMSK signal's instantaneous frequency swings between the two tones once per symbol transition, so its square has a line at the symbol rate (Chapter~12, \S\ref{sec:ch12-12.1}). Look at one strong burst, then average the power spectra of all of them.
+
+\begin{codeblock}
+import numpy as np
+fs, rs = 100_000, 9600
+x = np.memmap('tmicrosat2_chan100k.cf32', dtype=np.complex64, mode='r')
+bursts = np.load('bursts.npy')                               # from Lab 10
+bursts = bursts[(bursts[:, 1] - bursts[:, 0]) < 0.2]  # the ordinary beacon bursts
+
+def carrier_x2(seg):
+    n = 1 << 18
+    X2 = np.abs(np.fft.fft(seg**2, n))**2
+    df = fs / n; h = int(round(rs/2/df))
+    k = np.arange(int(-40000/df), int(40000/df))
+    return k[np.sqrt(X2[(k-h) % n] * X2[(k+h) % n]).argmax()] * df / 2
+
+def discriminator(seg, bw=7000):
+    y = seg * np.exp(-2j*np.pi*carrier_x2(seg)*np.arange(len(seg))/fs)
+    Y = np.fft.fft(y); Y[np.abs(np.fft.fftfreq(len(y), 1/fs)) > bw] = 0
+    y = np.fft.ifft(Y)
+    return np.angle(y[1:] * np.conj(y[:-1])) * fs / (2*np.pi)   # Hz
+
+nfft = 1 << 20
+fr = np.fft.rfftfreq(nfft, 1/fs)
+def rate_spectrum(seg):
+    e = discriminator(seg)**2
+    P = np.abs(np.fft.rfft((e - e.mean()) * np.hanning(len(e)), nfft))**2
+    return P / np.median(P[(fr > 600) & (fr < 14000)])
+
+segs = [np.asarray(x[int(a*fs):int(b*fs)], complex) for a, b in bursts]
+one = segs[np.argmin(abs(bursts[:, 0] - 103.85))]
+P1 = rate_spectrum(one)
+Pall = np.mean([rate_spectrum(s) for s in segs], axis=0)
+m = (fr > 9000) & (fr < 10200)
+for name, P in [('one burst', P1), ('%d bursts' % len(segs), Pall)]:
+    print('%s: line at %.1f Hz, %.1f dB above the median'
+          % (name, fr[m][P[m].argmax()], 10*np.log10(P[m].max())))
+\end{codeblock}
+
+It prints:
+
+\begin{codeblock}
+one burst: line at 9597.7 Hz, 12.7 dB above the median
+105 bursts: line at 9599.9 Hz, 10.4 dB above the median
+\end{codeblock}
+
+One burst lasts about 0.12~s (with its padding), so its line is about 8~Hz wide and its peak lands a few hertz off. Averaging 105 bursts, weak ones included, gives a slightly lower line but a much smoother floor, and the peak at 9599.9~Hz agrees with worked example~12.1 (9600.0 ± 0.2~Hz). The rate is 9600~Bd. Note that the signal's 99\,\% bandwidth, about 10.3~kHz, would not have told you that.
+\item \phantomsection\label{lab12:step-2}\textbf{Build and test a Gardner loop on a simulated signal.} Make root-raised-cosine BPSK at 4~samples per symbol, start it 0.37~symbol away from where the loop expects it, add noise for $E_s/N_0 = 10$~dB, and matched-filter it. The loop uses a cubic interpolator, the Gardner detector and a second-order loop filter with $B_nT = 0.01$ (Chapter~12, worked example~12.2).
+
+\begin{codeblock}
+def rrc(beta, sps, span=8):
+    t = np.arange(-span*sps, span*sps + 1) / sps
+    with np.errstate(divide='ignore', invalid='ignore'):
+        h = ((np.sin(np.pi*t*(1-beta)) + 4*beta*t*np.cos(np.pi*t*(1+beta)))
+             / (np.pi*t*(1 - (4*beta*t)**2)))
+    h[t == 0] = 1 - beta + 4*beta/np.pi
+    edge = np.isclose(np.abs(t), 1/(4*beta))
+    h[edge] = beta/np.sqrt(2) * ((1 + 2/np.pi)*np.sin(np.pi/(4*beta))
+                                 + (1 - 2/np.pi)*np.cos(np.pi/(4*beta)))
+    return h / np.sqrt(np.sum(h**2))
+
+def cubic(y, n, mu):                                         # value at n + mu
+    ym1, y0, y1, y2 = y[n-1], y[n], y[n+1], y[n+2]
+    c1 = y1 - ym1/3 - y0/2 - y2/6; c2 = (ym1 + y1)/2 - y0
+    c3 = (y2 - ym1)/6 + (y0 - y1)/2
+    return ((c3*mu + c2)*mu + c1)*mu + y0
+
+def gardner(y, sps, bnt=0.01, zeta=0.7071):
+    th = bnt / (zeta + 1/(4*zeta))
+    k1 = 4*zeta*th / (1 + 2*zeta*th + th*th); k2 = 4*th*th / (1 + 2*zeta*th + th*th)
+    power = np.mean(y**2); pos, integ, prev, out = 2.0 + sps, 0.0, None, []
+    while pos < len(y) - 3:
+        cur = cubic(y, int(pos), pos % 1)
+        mid = cubic(y, int(pos - sps/2), (pos - sps/2) % 1)
+        e = 0.0 if prev is None else (prev - cur) * mid / power
+        integ += k2 * e
+        out.append(cur); prev = cur
+        pos += sps + k1*e + integ
+    return np.array(out)
+
+rng = np.random.default_rng(3)
+sps, a = 4, rng.choice([-1.0, 1.0], 3000)
+up = np.zeros(len(a)*sps); up[::sps] = a
+tx = np.convolve(up, rrc(0.35, sps), 'same')
+# start 0.37 symbol off
+tx = np.interp(np.arange(len(tx) - 8) + 0.37*sps, np.arange(len(tx)), tx)
+rx = np.convolve(tx + np.sqrt(1/(2*10**(10/10))) * rng.standard_normal(len(tx)),
+                 rrc(0.35, sps), 'same')
+v = gardner(rx, sps)
+print('simulation: |strobe| mean/sd after symbol 300 = %.1f'
+      % (np.mean(abs(v[300:])) / np.std(abs(v[300:]))))
+\end{codeblock}
+
+It prints \code{simulation: |strobe| mean/sd after symbol 300 = 4.3}. Plot \code{v}: the strobes start scattered and settle into two bands at about ±1 within a few hundred symbols. A ratio of mean to spread of 4.3 means the two clusters are well apart.
+\item \phantomsection\label{lab12:step-3}\textbf{Run the same loop on a real burst.} Feed it the discriminator output of the burst at 103.9~s, smoothed over six samples. The recording has $100\,000/9600 = 10.4167$ samples per symbol; the interpolator handles the fraction. Use a narrower loop, $B_nT = 0.005$, because the discriminator output is noisier than the simulation. Then descramble, NRZI-decode and look for HDLC flags. Try it with every bit inverted, too.
+
+\begin{codeblock}
+d = discriminator(one, bw=5000)
+d = np.convolve(d - np.median(d), np.ones(6)/6, 'same')  # post-detection smoothing
+v = gardner(d, fs/rs, bnt=0.005)
+b = (v > 0).astype(np.uint8)
+
+def descramble_nrzi(b):
+    s = b.copy(); s[17:] = b[17:] ^ b[5:-12] ^ b[:-17]; s[:17] = 0
+    return np.r_[1, (s[1:] == s[:-1]).astype(np.uint8)]
+
+w = np.lib.stride_tricks.sliding_window_view(descramble_nrzi(b), 8)
+flags = np.flatnonzero((w == [0, 1, 1, 1, 1, 1, 1, 0]).all(axis=1))
+print('%d symbols; flags at bits %s' % (len(v), flags[:10]))
+w = np.lib.stride_tricks.sliding_window_view(descramble_nrzi(1 - b), 8)
+print('with every bit inverted, flags at %s'
+      % np.flatnonzero((w == [0, 1, 1, 1, 1, 1, 1, 0]).all(axis=1))[:10])
+\end{codeblock}
+
+It prints:
+
+\begin{codeblock}
+1179 symbols; flags at bits [ 324  332  340  348  356  364 1031 1039 1047]
+with every bit inverted, flags at [ 324  332  340  348  356  364 1031 1039 1047]
+\end{codeblock}
+
+Six flags 8~bits apart: the preamble. Three more near the end: the closing flags. The loop knew only the nominal 9600~Bd, and it recovered the clock well enough to read them. Inverting every bit changes nothing, because NRZI carries the data in transitions, not levels (Chapter~15), so the link works whichever polarity the receiver happens to lock to.
+\item \phantomsection\label{lab12:step-4}\textbf{See the phase ambiguity.} A BPSK Costas loop cannot tell $\theta$ from $\theta + 180^\circ$. Give one simulated burst ($E_s/N_0 = 8$~dB, true phase 0.7~rad) to a decision-directed Costas loop 181 times, each time starting from a different phase guess, and record where it settles.
+
+\begin{codeblock}
+def costas(r, phi, bnt=0.02, zeta=0.7071):
+    th = bnt / (zeta + 1/(4*zeta))
+    k1 = 4*zeta*th / (1 + 2*zeta*th + th*th); k2 = 4*th*th / (1 + 2*zeta*th + th*th)
+    integ = 0.0
+    for rn in r:
+        y = rn * np.exp(-1j*phi)
+        e = np.sign(y.real) * y.imag  # decision-directed BPSK detector
+        integ += k2*e; phi += k1*e + integ
+    return phi
+
+a = rng.choice([-1.0, 1.0], 400); theta = 0.7          # true carrier phase, rad
+r = a*np.exp(1j*theta) + np.sqrt(1/10**(8/10)) * (
+    rng.standard_normal(400) + 1j*rng.standard_normal(400)) / np.sqrt(2)
+starts = np.linspace(-np.pi, np.pi, 181)
+final = np.array([np.angle(np.exp(1j*(costas(r, s0) - theta))) for s0 in starts])
+flipped = np.abs(final) > np.pi/2
+print('locked at 0 deg from %d starts, at 180 deg from %d'
+      % ((~flipped).sum(), flipped.sum()))
+\end{codeblock}
+
+It prints \code{locked at 0 deg from 90 starts, at 180 deg from 91}. The boundary is at ±90° from the truth: start closer to $\theta$ and the loop finds $\theta$, start closer to $\theta + 180^\circ$ and it finds that instead, with every bit inverted. Nothing in the received signal can say which is right. The data must carry the answer: differential coding, or a sync word searched in both polarities (Chapter~12, \S\ref{sec:ch12-12.8}; Chapters~15 and 16).
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab12_line.png}
+\caption{The symbol-rate line of T-MicroSat-2 in the squared discriminator output: one burst (top) and the power average of 105 bursts (bottom). Source: \emph{scripts/labs-recordings/lab12\_line.py}.}\label{fig:lab12-1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab12_ambiguity.png}
+\caption{Where a BPSK Costas loop settles, against where it started. Two stable answers, 180° apart, with the boundary at ±90°. Source: \emph{scripts/ch10-17-labs-appendices/lab12\_ambiguity.py}.}\label{fig:lab12-2}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{No line near 9.6~kHz.} Check that the carrier was removed: if the burst sits kilohertz away from 0~Hz, the ±7~kHz filter cuts half of it off and the discriminator output is mostly noise.
+\item \textbf{Something else wins the peak search.} On a single weak burst the noise floor of the squared discriminator can beat the line. Keep the search window narrow (9–10.2~kHz in the code), check the control of Chapter~12 (worked example~12.1), and average more bursts.
+\item \textbf{The real-burst strobes never form two clusters.} The loop is too wide for the noise (try $B_nT = 0.002$–0.005), or it hung near the unstable point of its S-curve (Chapter~12, \S\ref{sec:ch12-12.3}): start it at a different sample.
+\item \textbf{Flags appear only with bits inverted.} That cannot happen with NRZI, so look for a mistake in the descrambler taps: the G3RUH polynomial is $1 + x^{12} + x^{17}$.
+\item \textbf{The Costas loop never settles.} At low $E_s/N_0$ and wide $B_nT$ it slips repeatedly; this is the cycle slip of Figure~\ref{fig:ch12-15}, not a bug.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Replace the Gardner detector with Mueller–Müller (Chapter~12, \S\ref{sec:ch12-12.2}) on the simulated signal. What happens if you add a 0.001 cycle-per-symbol carrier rotation before the loop?
+\item Resample the real burst to exactly 4~samples per symbol with \code{scipy.signal.\allowbreak resample\_poly(d, 48, 125)} and run the loop at \code{sps = 4}. Do you find the same flags?
+\item Add a Doppler ramp of 131~Hz/s to the Costas experiment and sweep $B_nT$ from 0.001 to 0.02. Reproduce Figure~\ref{fig:ch12-13}.
+\item Differentially encode the simulated BPSK bits before modulation and decode after the Costas loop. Show that the bits are right whichever way the loop locked. \hyperref[page:lab15]{Lab 15} does the same for the real scrambler and line code.
+\end{itemize}

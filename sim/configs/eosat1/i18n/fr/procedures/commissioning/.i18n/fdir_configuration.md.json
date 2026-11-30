@@ -29,18 +29,18 @@
   },
   {
    "id": "com-008-fdir-configuration-protection-functions/procedure-steps/step-1-enable-and-inventory-the-s12-monitoring-service",
-   "en_hash": "d0af57f376fae512",
-   "fr_hash": "ac06a48210287d32"
+   "en_hash": "01a12507d793e11c",
+   "fr_hash": "d08258e5fb38df16"
   },
   {
    "id": "com-008-fdir-configuration-protection-functions/procedure-steps/step-2-inventory-the-s19-event-action-table",
-   "en_hash": "cb8deaebf6b64e00",
-   "fr_hash": "61b4e9d90a36be93"
+   "en_hash": "5586a49edf11d278",
+   "fr_hash": "cf1f4527b7601b48"
   },
   {
    "id": "com-008-fdir-configuration-protection-functions/procedure-steps/step-3-read-the-fdir-summary-telemetry",
-   "en_hash": "5834344749299011",
-   "fr_hash": "d64d6fe0cf610635"
+   "en_hash": "956ca042a51e8452",
+   "fr_hash": "c8ae374b39bec025"
   },
   {
    "id": "com-008-fdir-configuration-protection-functions/procedure-steps/step-4-functional-test-commanded-load-shed-latch",
@@ -49,13 +49,13 @@
   },
   {
    "id": "com-008-fdir-configuration-protection-functions/procedure-steps/step-5-confirm-no-residual-protection-state",
-   "en_hash": "02b0dfbe80ff408e",
-   "fr_hash": "bffffdfad887657e"
+   "en_hash": "9377aed580d32b1a",
+   "fr_hash": "cfd1a55cb1fcfc71"
   },
   {
    "id": "com-008-fdir-configuration-protection-functions/off-nominal-handling",
-   "en_hash": "21910b6c0e672408",
-   "fr_hash": "02a2d56414193cd4"
+   "en_hash": "a6407d933f81ccb7",
+   "fr_hash": "69141c41dab3f8c3"
   },
   {
    "id": "com-008-fdir-configuration-protection-functions/exit-state",
@@ -68,5 +68,5 @@
    "fr_hash": "2b565a6fff12c2f7"
   }
  ],
- "en_commit": "21af365"
+ "en_commit": "94106f9"
 }

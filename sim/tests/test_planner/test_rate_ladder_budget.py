@@ -140,7 +140,7 @@ class TestPerActivityRateSplit:
         # and the restoration either side of it (2026-08d PLAN-2).
         assert one_image_s <= dump["timing"]["dump_dwell_s"] <= one_image_s * 1.02
         # ...and the sequence really dwells for it, rather than firing
-        # TC(15,9) and dropping the gate on the next step.
+        # TC(15,128) and dropping the gate on the next step.
         dwell = sum(s["wait_s"] for s in dump["command_sequence"]
                     if float(s.get("wait_s", 0)) >= 100.0)
         assert dwell == pytest.approx(dump["timing"]["dump_dwell_s"], abs=1.0)

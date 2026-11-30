@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from oer_style import apply_style, COLORS, SERIES, save
 
 apply_style()
-fig, ax = plt.subplots(figsize=(8.4, 5.0))
+fig, ax = plt.subplots(figsize=(4.9, 4.6))
 
 # Capacity = rate × passes/day × pass duration (no protocol overhead)
 configs = [
@@ -23,16 +23,18 @@ volumes_GB = [R * n_pass * t_min * 60 / 8 / 1e9 for _, R in configs]
 y = np.arange(len(labels))
 ax.barh(y, volumes_GB, color=SERIES[:len(labels)], alpha=0.9, height=0.6, zorder=3)
 for i, v in enumerate(volumes_GB):
-    ax.text(v * 1.15, i, f"{v:.3g} GB/day", va="center", fontsize=9, clip_on=True)
+    ax.text(v * 1.15, i, f"{v:.3g} GB/day", va="center", fontsize=9, clip_on=True, zorder=5,
+            bbox=dict(boxstyle="square,pad=0.15", facecolor="white", edgecolor="none"))
 ax.set_yticks(y)
 ax.set_yticklabels(labels, fontsize=9)
 ax.set_xscale("log")
 ax.set_xlabel("Daily downlink capacity (GB/day, log)")
-ax.set_xlim(0.001, 1000)
-ax.set_ylim(-1.6, len(labels) - 0.4)
+ax.set_xlim(0.001, 1e4)
+ax.set_ylim(-2.5, len(labels) - 0.4)
 ax.grid(True, which="both", axis="x", alpha=0.3)
 ax.grid(False, axis="y")
-ax.set_title(f"Daily downlink capacity by band  ({n_pass} × {t_min}-min passes, single polar station)")
+ax.set_title(f"Daily downlink capacity by band\n({n_pass} × {t_min}-min passes, single polar station)",
+             fontsize=10.5)
 
 # Payload production estimates (GB/day) — vertical lines, labelled inside the axes
 sources = [
@@ -44,11 +46,15 @@ sources = [
 ]
 for k, (name, vol) in enumerate(sources):
     ax.axvline(vol, color=COLORS["accent_2"], lw=0.9, ls="--", zorder=2)
-    # alternate label rows for the close pairs
-    ytxt = -0.65 if k % 2 == 0 else -1.15
-    ax.text(vol * 1.1, ytxt, name, fontsize=7.5, color=COLORS["accent_2"],
-            ha="left", va="center", clip_on=True)
-ax.text(0.0011, -0.65, "payload\nproduction:", fontsize=7.5,
-        color=COLORS["accent_2"], ha="left", va="center", style="italic")
+    # one label row per source so that neighbouring labels never collide;
+    # the two right-most labels sit left of their lines
+    ytxt = [-0.6, -1.0, -1.4, -1.8, -2.2][k]
+    right = vol > 10
+    ax.text(vol / 1.1 if right else vol * 1.1, ytxt, name, fontsize=8.5, color=COLORS["accent_2"],
+            ha="right" if right else "left", va="center", clip_on=True, zorder=5,
+            bbox=dict(boxstyle="square,pad=0.1", facecolor="white", edgecolor="none"))
+ax.text(0.0011, -1.8, "payload\nproduction:", fontsize=8.5,
+        color=COLORS["accent_2"], ha="left", va="center", style="italic", zorder=5,
+        bbox=dict(boxstyle="square,pad=0.1", facecolor="white", edgecolor="none"))
 
 save(fig, Path(__file__).stem)

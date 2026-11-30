@@ -14,8 +14,8 @@
   },
   {
    "id": "leop-004-solar-array-verification/purpose",
-   "en_hash": "d5ae6daded239b59",
-   "fr_hash": "5255f50c1112b5fd"
+   "en_hash": "9475a848375b53a5",
+   "fr_hash": "ef05374510392267"
   },
   {
    "id": "leop-004-solar-array-verification/prerequisites",
@@ -34,18 +34,18 @@
   },
   {
    "id": "leop-004-solar-array-verification/procedure-steps/step-1-request-detailed-eps-telemetry",
-   "en_hash": "ec0a8d2d74a46ae2",
-   "fr_hash": "f8a944b7afcd5c59"
+   "en_hash": "97d02aec2b534643",
+   "fr_hash": "cb6b03f01d6c3016"
   },
   {
    "id": "leop-004-solar-array-verification/procedure-steps/step-2-check-y-wing-deployment-status-and-current",
-   "en_hash": "5a56dfe278be4283",
-   "fr_hash": "4f73cb980e14dd3a"
+   "en_hash": "70e65ef2da5ad1a8",
+   "fr_hash": "3ef56b77097295d8"
   },
   {
    "id": "leop-004-solar-array-verification/procedure-steps/step-3-check-y-wing-deployment-status-and-current",
-   "en_hash": "5510e037bf646fd8",
-   "fr_hash": "9c278fb4e8c64cae"
+   "en_hash": "84a56a4c2c8d3718",
+   "fr_hash": "8e1556909d64e781"
   },
   {
    "id": "leop-004-solar-array-verification/procedure-steps/step-4-measure-total-power-generation",
@@ -59,8 +59,8 @@
   },
   {
    "id": "leop-004-solar-array-verification/procedure-steps/step-6-verify-wing-symmetry",
-   "en_hash": "660e25ce3398be5d",
-   "fr_hash": "68da735f966d94ef"
+   "en_hash": "6e034f9a03bb70bb",
+   "fr_hash": "1d7175379f343c75"
   },
   {
    "id": "leop-004-solar-array-verification/procedure-steps/step-7-estimate-power-budget-margin",
@@ -74,14 +74,14 @@
   },
   {
    "id": "leop-004-solar-array-verification/exit-state",
-   "en_hash": "bbee5b7231ebbe4d",
-   "fr_hash": "ce6fe953a0159d5e"
+   "en_hash": "e69f0e7a0a13915c",
+   "fr_hash": "b2b7d95750ec5947"
   },
   {
    "id": "leop-004-solar-array-verification/post-conditions",
-   "en_hash": "4eb2e45694c925a3",
-   "fr_hash": "7c81318c38639b75"
+   "en_hash": "38a4574e9b33c2f1",
+   "fr_hash": "b8f437ea5d16d544"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

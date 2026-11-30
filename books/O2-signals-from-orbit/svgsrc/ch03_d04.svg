@@ -1,0 +1,32 @@
+<svg viewBox="0 0 640 182" role="img" aria-label="AX.25 frame layout: flag 1 byte, destination 7 bytes, source 7 bytes, control 1, PID 1, information up to 256 bytes, FCS 2 bytes, flag 1. Below it, the same frame wrapped in KISS: C0, 00, the frame bytes without flags or FCS, C0."><text x="8" y="18" font-size="15" fill="currentColor">on the air (HDLC, after bit stuffing is removed):</text>
+<rect x="8" y="28" width="48" height="62" class="fig-noise" fill-opacity=".3"/>
+<text x="32.0" y="55" font-size="15" fill="currentColor" text-anchor="middle">flag</text>
+<text x="32.0" y="73" font-size="15" fill="currentColor" text-anchor="middle">7E</text>
+<rect x="56" y="28" width="106" height="62" class="fig-acc" fill-opacity=".25"/>
+<text x="109.0" y="55" font-size="15" fill="currentColor" text-anchor="middle">destination</text>
+<text x="109.0" y="73" font-size="15" fill="currentColor" text-anchor="middle">7 bytes</text>
+<rect x="162" y="28" width="84" height="62" class="fig-acc" fill-opacity=".25"/>
+<text x="204.0" y="55" font-size="15" fill="currentColor" text-anchor="middle">source</text>
+<text x="204.0" y="73" font-size="15" fill="currentColor" text-anchor="middle">7 bytes</text>
+<rect x="246" y="28" width="46" height="62" class="fig-acc" fill-opacity=".45"/>
+<text x="269.0" y="55" font-size="15" fill="currentColor" text-anchor="middle">ctl</text>
+<text x="269.0" y="73" font-size="15" fill="currentColor" text-anchor="middle">1</text>
+<rect x="292" y="28" width="52" height="62" class="fig-acc" fill-opacity=".45"/>
+<text x="318.0" y="55" font-size="15" fill="currentColor" text-anchor="middle">PID</text>
+<text x="318.0" y="73" font-size="15" fill="currentColor" text-anchor="middle">1</text>
+<rect x="344" y="28" width="130" height="62" class="fig-sig" fill-opacity=".18"/>
+<text x="409.0" y="46" font-size="15" fill="currentColor" text-anchor="middle">information</text>
+<text x="409.0" y="64" font-size="15" fill="currentColor" text-anchor="middle">0–256 bytes</text>
+<text x="409.0" y="82" font-size="15" fill="currentColor" text-anchor="middle">(telemetry)</text>
+<rect x="474" y="28" width="80" height="62" class="fig-sig" fill-opacity=".4"/>
+<text x="514.0" y="55" font-size="15" fill="currentColor" text-anchor="middle">FCS</text>
+<text x="514.0" y="73" font-size="15" fill="currentColor" text-anchor="middle">2 (CRC)</text>
+<rect x="554" y="28" width="48" height="62" class="fig-noise" fill-opacity=".3"/>
+<text x="578.0" y="55" font-size="15" fill="currentColor" text-anchor="middle">flag</text>
+<text x="578.0" y="73" font-size="15" fill="currentColor" text-anchor="middle">7E</text>
+<text x="8" y="120" font-size="15" fill="currentColor">on the cable to a computer (KISS):</text>
+<rect x="8" y="130" width="44" height="44" class="fig-noise" fill-opacity=".3"/><text x="30" y="157" font-size="15" fill="currentColor" text-anchor="middle">C0</text>
+<rect x="52" y="130" width="44" height="44" fill="none" stroke="currentColor"/><text x="74" y="157" font-size="15" fill="currentColor" text-anchor="middle">00</text>
+<rect x="96" y="130" width="420" height="44" fill="none" stroke="currentColor" stroke-dasharray="3 2"/>
+<text x="306" y="149" font-size="15" fill="currentColor" text-anchor="middle">address · control · PID · information</text><text x="306" y="167" font-size="15" fill="currentColor" text-anchor="middle">(C0 and DB escaped)</text>
+<rect x="516" y="130" width="44" height="44" class="fig-noise" fill-opacity=".3"/><text x="538" y="157" font-size="15" fill="currentColor" text-anchor="middle">C0</text></svg>

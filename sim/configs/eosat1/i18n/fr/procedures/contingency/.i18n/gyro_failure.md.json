@@ -54,8 +54,8 @@
   },
   {
    "id": "ctg-029-gyro-failure-recovery/procedure-steps/step-6-verify-the-result-and-record-the-bias",
-   "en_hash": "601ebb69147b9f5e",
-   "fr_hash": "f665dc8075e9a392"
+   "en_hash": "ad4cba3f31e98ffa",
+   "fr_hash": "7b12d5e7189e5677"
   },
   {
    "id": "ctg-029-gyro-failure-recovery/procedure-steps/step-7-isolate-an-unrecoverable-channel-only-if-step-6-failed",
@@ -83,5 +83,5 @@
    "fr_hash": "58ae515b69ccd238"
   }
  ],
- "en_commit": "5f4fa5a"
+ "en_commit": "94106f9"
 }

@@ -1,0 +1,7 @@
+LEOP-001: starts p.156 (verso), steps p.157  [tight steps]
+LEOP-002: starts p.160 (verso), steps p.161
+LEOP-004: starts p.164 (verso), steps p.165  [console notes dropped]
+LEOP-007: starts p.168 (verso), steps p.169  [console notes dropped; tight steps]
+LEOP-005: starts p.172 (verso), steps p.173
+LEOP-006: starts p.176 (verso), steps p.177  [tight steps]
+LEOP-003: starts p.180 (verso), steps p.181

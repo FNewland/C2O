@@ -1,0 +1,355 @@
+\chapter{Modulation-classification datasets}\label{page:appE}
+\begin{lede}What a dataset for automatic modulation classification is, how to judge one before you train on it, what a published satellite dataset (RML24) does and does not support, and how to build and check your own in GNU Radio.\end{lede}
+
+\begin{keybox}{After this appendix you can}
+\begin{itemize}
+\item Describe the parts of a modulation-classification dataset and list the checks that decide whether it is fit to train on.
+\item Convert a dataset's SNR label to $E_s/N_0$, and explain why the conversion can depend on the symbol rate.
+\item Explain why a classifier can be right at an SNR where no receiver can decode, using RML24's numbers.
+\item Build a simulated GFSK dataset in GNU Radio that avoids the common faults, and run a blind checker on it.
+\end{itemize}
+\end{keybox}
+
+Chapter~13 built classifiers from features and introduced learned classifiers. Both are only as good as the data they are fitted to and tested on. This appendix is about that data. It uses one published satellite dataset and one student-built simulated dataset as worked cases, and ends with a lab-style walkthrough of a dataset checker.
+
+\section{What a dataset is, and how to judge one}\label{sec:appE-E.1}\label{appE:judge}
+
+\term{Automatic modulation classification} (AMC) names the modulation of a received signal from its samples alone. A dataset for it is a large set of \term{examples}, each a short stretch of complex baseband samples (a frame of a few hundred to a few thousand samples), with labels: the class (BPSK, GMSK, …), usually an SNR, and sometimes the symbol rate and the transmitted bits. The examples are split into a training set, a validation set used to choose settings, and a held-out test set that is scored once.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appE_d01}
+\caption{How one example is made and where it goes. The class label names the modulator setting; everything the channel and the framing add travels with it.}\label{fig:appE-1}
+\end{figure}
+
+The well-known public sets are DeepSig's RadioML 2016 releases, synthesised in GNU Radio; RadioML 2018.01A, believed to be partly recorded over the air, though DeepSig's current dataset page describes it only as synthetic with simulated channel effects (its paper also tested classifiers over the air); and the satellite TT\&C set RML24 (\S\ref{sec:appE-E.2}). A network that classifies them well has learned whatever separates the classes in \emph{that data}. Chapter~13's warning applies: it cannot tell a property of the modulation from a property of the dataset. So judge a dataset before trusting any accuracy measured on it. These checks can be run blind on a folder of files:
+
+\begingroup\centering\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.000\hsize}X>{\raggedright\arraybackslash\hsize=1.000\hsize}X@{}}
+\toprule \sfoth{check} & \sfoth{what goes wrong if it fails} \\
+\midrule
+\endhead
+\textbf{The SNR label is defined}, and the measured $E_s/N_0$ matches it after conversion & accuracy-against-SNR curves are on an unknown axis; comparisons with BER theory are off by 10~dB or more (\S\ref{sec:appE-E.3}) \\
+\sforowrule
+\textbf{Noise is independent} between examples and files & the network can memorise the noise; train and test share it \\
+\sforowrule
+\textbf{The payload does not repeat}, and is scrambled as real links scramble it & the network learns the payload; unbalanced bits bias blind carrier estimates \\
+\sforowrule
+\textbf{Absolute power does not reveal the label} (examples normalised) & the network reads SNR, and part of the class, from the level \\
+\sforowrule
+\textbf{The channel is realistic}: Doppler that changes as a pass does, and differs between files; fading; clock offsets & the model will not transfer to real passes \\
+\sforowrule
+\textbf{The class is what it says}: a receiver for that class demodulates sample frames with few errors & a label can name a waveform the file does not contain (\S\ref{sec:appE-E.2}, \S\ref{sec:appE-E.3}) \\
+\sforowrule
+\textbf{Truth bits}, if provided, align with the frame & decoding cannot be scored \\
+\sforowrule
+\textbf{Noise-only stretches} exist & no detector or false-alarm rate can be trained or measured \\
+\sforowrule
+\textbf{A simple baseline} (a random forest on ten statistics) has been run & a network's number has nothing to be compared with (\hyperref[appD:student-baseline]{Appendix~D, \S\ref*{sec:appD-D.8}}) \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\subsection{Which SNR is the label?}\label{appE:snr-labels}
+
+Three conventions are common. \textbf{$E_s/N_0$} is the energy of one symbol over the noise density: the SNR in a bandwidth equal to the symbol rate $R_{s}$, the quantity every BER curve uses. \textbf{Full-band SNR} is the signal power over the noise power across the whole sampled band $f_{s}$; it is what GNU Radio's noise-source amplitude sets when the signal has unit power. A dataset may also define the SNR only as the level at which the noise was applied, leaving you to measure what that means. The conversion between the first two is
+
+\begin{equation}\label{eq:appE-fullband}
+  \frac{E_s}{N_0}\;[\text{dB}] = \mathrm{SNR}_\text{full-band}\;[\text{dB}] + 10\log_{10}\frac{f_s}{R_s}.
+\end{equation}
+At $f_s = 100$~kS/s and $R_s = 9600$~baud the offset is $10\log_{10}10.42 = 10.18$~dB. A file labelled "SNR 0~dB" at these rates has $E_s/N_0 = 10.18$~dB, which most receivers decode easily.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appE_d02}
+\caption{The same file, two SNRs. They differ by the ratio of the two bandwidths, $10\log_{10}(f_s/R_s)$, which is fixed for one file but changes with the symbol rate across a dataset.}\label{fig:appE-2}
+\end{figure}
+
+\section{RML24: a satellite TT\&C dataset}\label{sec:appE-E.2}\label{appE:rml24}
+
+RML24 (Y. Zhang et al., "Cognitive Radio for Satellite TT\&C System: A General Dataset Using Software-defined Radio", \emph{Scientific Data} 13:860, 2026, DOI \href{https://doi.org/10.1038/s41597-026-07182-7}{10.1038/s41597-026-07182-7}; data on Zenodo, DOI \href{https://doi.org/10.5281/zenodo.17800058}{10.5281/zenodo.17800058}) is a dataset of telemetry, tracking and command (TT\&C) waveforms generated with a software-defined radio in the loop. Its facts, from the paper and the public release:
+
+\begin{itemize}
+\item \textbf{Classes.} The paper has 22; the public release has 21, because the authors withheld SOQPSK\_PM as possibly faulty. Linear classes (BPSK, QPSK, 8PSK, 16/32/64QAM, 16/32APSK, OQPSK), constant-envelope classes from aeronautical telemetry (GMSK, SOQPSK, FQPSK, ARTM multi-h CPM), analogue-style FM and PM, and composites with a subcarrier (BPSK\_PM, BPSK\_FM, QPSK\_PM, QPSK\_FM, FSK\_PM, FQPSK\_PM).
+\item \textbf{Frames.} 1~MHz sampling, 2048 samples per frame, 1000 frames per class, SNR and rate; symbol rates 100, 250 and 500~kBd for single classes and 20, 50 and 100~kBd for composites. Channel impairments include a Saleh amplifier model, Rician fading ($K = 4$), Doppler uniform in ±1~kHz and a carrier offset up to 500~Hz.
+\item \textbf{Labels.} SNR from −20 to +20~dB in 2~dB steps, defined as "the specific SNR level at which the additive white Gaussian noise (AWGN) was applied during the simulation". Transmitted bits are stored for each frame.
+\item \textbf{The paper's result.} The best of six networks, ResNet-18, reaches 68~\% averaged over SNR on 22 classes and 0.97 at +18~dB. On the 21 public classes its printed confusion matrix averages \textbf{66.2~\%}.
+\item \textbf{Later results.} Read the protocol before comparing. RAFF-AMACNet (\emph{Sensors}, 2025) reports 92.99~\% at 0~dB and 71.74~\% overall, but on an 11-class subset with a random split, so it cannot be set beside 21- or 22-class numbers. FCAN (2026) reports 72.78~\% on all 22 classes with a stratified split, the best full-set result found as of October 2026.
+\end{itemize}
+
+\subsection{What the label means, measured}\label{appE:rml24-snr}
+
+Measured on the data, the label relates to $E_s/N_0$ as
+
+\begin{equation}\label{eq:appE-rml24}
+  \frac{E_s}{N_0}\;[\text{dB}] = \text{label} + 10\log_{10}\frac{1\,\text{MHz}}{R_s} - 4.2\;\text{dB},
+\end{equation}
+where the $10\log_{10}(f_s/R_s)$ term is the full-band conversion of \cref{eq:appE-fullband} (\S\ref{sec:appE-E.1}), and the $-4.2$~dB is a constant of this dataset's generator, found by measurement, not stated in the paper.
+
+\needspace{8\baselineskip}
+\begin{workedbox}{Worked example E.1: One label, three $E_s/N_0$ values}
+\begin{steps}
+\item Label 0~dB at 100~kBd: $10\log_{10}10 = 10.0$~dB, so $E_s/N_0 = 0 + 10.0 - 4.2 = \mathbf{+5.8}$~\textbf{dB}.
+\item Label 0~dB at 250~kBd: $10\log_{10}4 = 6.0$~dB, so $E_s/N_0 = \mathbf{+1.8}$~\textbf{dB}.
+\item Label 0~dB at 500~kBd: $10\log_{10}2 = 3.0$~dB, so $E_s/N_0 = \mathbf{-1.2}$~\textbf{dB}.
+\item The three rates at one label differ by 7~dB in $E_s/N_0$. The paper pools accuracy over rates and reports no per-rate classification, so a point on its accuracy curve is an average over three quite different link conditions.
+\end{steps}
+\end{workedbox}
+
+\subsection{A classifier with no neural network}\label{appE:rml24-classify}
+
+A closed-form statistical classifier (Appendix~C) was fitted to RML24: 676 hand-computed features, a Fisher projection, a regularised Gaussian mixture over the class $\times$ rate $\times$ SNR cells, and a second stage for the QAM/APSK family. It was trained on rows 200–499 of every cell and tested on rows 0–199, which it never saw: 264 600 frames. At test time it is given no SNR and no rate label. It reaches \textbf{62.4~\%} averaged over SNR on the 21 public classes, against ResNet-18's 66.2~\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_cls_overall_vs_snr.png}
+\caption{Overall accuracy against labelled SNR: the networks of the RML24 paper (Zhang et al., 2026, Appendix~G; digitised from its figures) and the statistical classifier (21 classes, held-out rows; Wilson 95~\% half-width ≤ 0.009 per point). Data: RML24 paper (Zhang et al., 2026) and dataset (Zenodo), CC~BY~4.0. Source: \emph{scripts/appD-E-records/appE\_cls\_overall\_vs\_snr.py}, workstream WS2, \emph{cls\_overall\_vs\_snr.png}.}\label{fig:appE-3}
+\end{figure}
+
+\begin{itemize}
+\item It is behind by 3–8 points from −20 to +8~dB (1.7 points at +10~dB) and ahead from +12~dB up: 0.993 against 0.962 at +18~dB.
+\item Of the 3.9-point gap in average accuracy, 1.5 points come from the QAM/APSK family, whose 50~\% points lie 4–10~dB later than the network's. The rest is spread over the low-SNR end of most classes.
+\item At the 50~\% point it is within 1.5~dB of ResNet-18, or ahead, on 10 classes; at the 90~\% point it is ahead on 9.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_cls_per_class.png}
+\caption{Per class: the statistical classifier against ResNet-18 (Zhang et al., 2026, Fig.~14, digitised to ±0.02–0.05; Appendix~G). Data: RML24 paper (Zhang et al., 2026) and dataset (Zenodo), CC~BY~4.0. Source: \emph{scripts/appD-E-records/appE\_cls\_per\_class.py}, WS2, \emph{cls\_per\_class.png}.}\label{fig:appE-4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{fig/appE_cls_confusion_hi.png}
+\caption{Confusion at labels ≥ 10~dB (first stage). Every class outside the QAM/APSK family is at least 0.95 correct (0.99 or more except BPSK\_FM 0.97, BPSK\_PM 0.95 and QPSK\_FM 0.98); the largest confusions are 32QAM→32APSK (0.20) and 32APSK→32QAM (0.16). Data: RML24 dataset (Zhang et al., 2026, Zenodo), CC~BY~4.0. Source: \emph{scripts/appD-E-records/appE\_cls\_confusion\_hi.py}, WS2, \emph{cls\_confusion\_hi.png}.}\label{fig:appE-5}
+\end{figure}
+
+\begin{pitfallbox}{Not like for like}
+The two test sets are different held-out samples of the same cells: the paper split all frames at random, and the classifier here held out fixed rows. The classifier also uses the cell structure in training, which the networks do not. The paper's numbers are read from its figures, apart from its table and its printed confusion values. Differences under about 1~dB at a crossing are not significant.
+\end{pitfallbox}
+
+\subsection{Classifying is not decoding}\label{appE:rml24-decode}
+
+RML24 stores the transmitted bits, so it can also be decoded. A frame counts as decoded if its uncoded bit error rate is at most 5~\% (at the best symbol alignment, with at least 40 overlapping symbols). The decode threshold of an ideal coherent receiver follows from theory, and it can be compared with the label at which the classifier is right half the time.
+
+\begin{workedbox}{Worked example E.2: BPSK at 100~kBd: classify at −8.6~dB, decode from −4.5~dB}
+\begin{steps}
+\item BPSK bit error rate is $Q\bigl(\sqrt{2E_s/N_0}\bigr)$. Setting it to 0.05 needs $\sqrt{2E_s/N_0} = 1.645$, so $E_s/N_0 = 1.353$, or \textbf{+1.31~dB}.
+\item Invert the label relation at 100~kBd: label = 1.31 − 10.0 + 4.2 = \textbf{−4.5~dB}. Below that label even an ideal receiver averages more than 5~\% bit errors.
+\item ResNet-18 classifies BPSK correctly half the time at −8.6~dB, 4.1~dB lower. A classifier needs a few bits of evidence gathered over 2048 samples; a decoder needs every bit.
+\item The measured receiver decodes 50~\% of BPSK frames at −4.3~dB at 100~kBd, 0.2~dB from the ideal.
+\end{steps}
+\end{workedbox}
+
+The same comparison puts the paper's 50~\% classification label below the ideal decode label by 4.3~dB for 8PSK, 7.6~dB for GMSK, 5.9~dB for OQPSK, 8.1~dB for 16QAM, 9.9~dB for PM and 12.4~dB for FQPSK. QPSK is the one class where decoding is possible at the classification label. A correct label at an SNR where nothing can be decoded is of limited use to a ground station.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_dec_thresholds_vs_ideal.png}
+\caption{Decode 50~\% thresholds per class and rate (labelled SNR) against an ideal coherent uncoded receiver (diamonds). BPSK, QPSK and GMSK sit within 0.8~dB of ideal; OQPSK improved by up to 4.9~dB with a 5-symbol sequence detector but is still 2.4–4.6~dB short. Null control: 0 false decodes in 15 600 frames. Data: RML24 dataset (Zhang et al., 2026, Zenodo), CC~BY~4.0. Source: \emph{scripts/appD-E-records/appE\_dec\_thresholds\_vs\_ideal.py}, WS2, \emph{dec\_thresholds\_vs\_ideal.png}.}\label{fig:appE-6}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_dec_improved_oqpsk_fm.png}
+\caption{Two receiver fixes measured on held-out rows. FM: slicing at the midpoint of the two cluster means instead of the median moved the pooled 50~\%/90~\% points from 5.5/9.8 to 4.8/8.7~dB. OQPSK: a sequence detector on a waveform table measured on design rows moved them from 8.9~dB/never to 6.0/10.0~dB. Data: RML24 dataset (Zhang et al., 2026, Zenodo), CC~BY~4.0. Source: \emph{scripts/appD-E-records/appE\_dec\_improved\_oqpsk\_fm.py}, WS2, \emph{dec\_improved\_oqpsk\_fm.png}.}\label{fig:appE-7}
+\end{figure}
+
+\subsection{What decoding revealed about the dataset}\label{appE:rml24-findings}
+
+Decoding is a strong check on a dataset, because it tests whether the class label and the stored bits describe the waveform. On RML24 it found three properties that no classifier would notice:
+
+\begin{itemize}
+\item \textbf{No truth overlap for several composite classes.} In 16 of the 63 class $\times$ rate cells (PM at every rate; BPSK\_PM, BPSK\_FM and FSK\_PM at every rate; QPSK\_PM and QPSK\_FM at 20 and 50~kBd) the eye is clean at +20~dB, yet no stored truth row aligns at any lag, under straight, differential, reversed or bit-reversed mappings, or any short linear code. Either the stored bits are not the transmitted data, or they lie outside the frame. The data cannot decide which, and no decode threshold can be measured for those cells.
+\item \textbf{The subcarrier frequency varies per cell.} The paper gives the subcarrier as $1.5\times$ the signal bandwidth. Measured, it is 50, 125 or 250~kHz, fixed within a cell and changing between SNR labels; for BPSK\_PM at 20~kBd it is 250~kHz at +20 and +16~dB, 50~kHz at +12 and +4~dB, and 125~kHz at +8 and 0~dB. A receiver (or a feature) that assumes one value per class collapses on the other cells.
+\item \textbf{FQPSK is mostly a bare carrier.} At +20~dB, 81–87~\% of FQPSK frames carry more than 80~\% of their power within ±5~kHz of the carrier, and on the design rows only 11/7/5~\% of frames (100/250/500~kBd) are modulated at all. In FQPSK\_PM, 44–83~\% of frames carry an unmodulated subcarrier tone. A classifier can be right about "FQPSK" by recognising a carrier.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_dec_composites_blind_estimate.png}
+\caption{For the cells truth cannot score: a truth-free estimate of the decoded fraction, from each frame's own soft-output SNR. Calibrated on scorable cells it is optimistic by up to about 3~dB on PM/FM-type outputs, and its floor at the lowest labels is estimator bias on noise, not decoding. Data: RML24 dataset (Zhang et al., 2026, Zenodo), CC~BY~4.0. Source: \emph{scripts/appD-E-records/appE\_dec\_composites\_blind\_estimate.py}, WS2, \emph{dec\_composites\_blind\_estimate.png}.}\label{fig:appE-8}
+\end{figure}
+
+\begin{keybox}{In short}
+Demodulate a sample of every class before training on it. A class that does not demodulate, or whose bits do not match its labels, is a fault in the data, and a network will happily learn it.
+\end{keybox}
+
+\section{Building your own simulated dataset in GNU Radio}\label{sec:appE-E.3}\label{appE:build}
+
+GNU Radio makes it easy to generate labelled IQ: a file or random source, a modulator, a channel, a noise source and a file sink. It also makes it easy to generate a dataset that teaches the wrong thing. A generator for satellite downlinks should do the following.
+
+\begin{enumerate}
+\item \textbf{Random, scrambled payloads.} Draw fresh bits per file, and scramble them as a real G3RUH or CCSDS link does. A short file source with \code{repeat=True} repeats the payload; unscrambled structured bytes have unbalanced ones and zeros.
+\item \textbf{A new noise seed per file.} A fixed seed in the noise source gives every file the same noise sequence.
+\item \textbf{A Doppler curve per file.} Use the flyby shape of Chapter~4, with the closest-approach time and the transmitter offset drawn per file. Near closest approach a 437~MHz pass changes by 100–150~Hz/s.
+\item \textbf{Labels in $E_s/N_0$}, computed from the noise amplitude, the sample rate and the symbol rate, and written beside each file with every seed.
+\item \textbf{Resampler taps designed explicitly}, flat to well beyond the signal's 99~\% bandwidth, or modulate at an integer number of samples per symbol of the output rate.
+\item \textbf{Power normalised per example} after the noise is added, and keyed bursts with noise-only gaps if a detector is ever to be trained.
+\end{enumerate}
+
+\subsection{A student-built GNU Radio dataset, checked}\label{appE:student}
+
+A student-built GNU Radio dataset of 9600-baud GFSK at 100~kS/s with Doppler shows what happens when these points are missed. Its flowgraph read a payload file with \code{repeat=True}, used a noise source with a fixed seed, drove the Doppler with a sawtooth starting at 150~Hz and rising 0.2~Hz/s, had no scrambler, set $BT = 0.3$, and hard-coded the noise amplitude, writing $-20\log_{10}(\text{amplitude})$ into the file name as the SNR. The original flowgraph file was not available, so it was reconstructed from review notes, with a stand-in payload of the same format. A corrected flowgraph (h 0.5, BT 0.5, fresh payload and noise seed per file, a G3RUH scrambler and NRZI, a flyby Doppler drawn per file) was run beside it. Both were run headless at true $E_s/N_0$ from −2 to 20~dB, three 30~s files per point, and every file was measured blind.
+
+\begingroup\centering\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.727\hsize}X>{\raggedright\arraybackslash\hsize=1.406\hsize}X>{\raggedright\arraybackslash\hsize=0.867\hsize}X@{}}
+\toprule \sfoth{check} & \sfoth{student flowgraph} & \sfoth{corrected flowgraph} \\
+\midrule
+\endhead
+measured $E_s/N_0$ against label & passes only if the label is read as full-band SNR: it is \textbf{10.18~dB below $E_s/N_0$} & pass (within 0.04~dB) \\
+\sforowrule
+noise white across the band & pass (0.14~dB spread) & pass \\
+\sforowrule
+independent noise between files & \textbf{FAIL}: all 630 file pairs share one noise sequence; same-label files identical to $1.4\times10^{-4}$ of their RMS & pass (largest correlation 0.015) \\
+\sforowrule
+payload does not repeat & \textbf{FAIL}: autocorrelation 0.995 at 1.698~s & pass \\
+\sforowrule
+Doppler realistic for a pass & \textbf{FAIL}: at most 5.8~Hz/s (real passes: −115.6 and −131.3~Hz/s at closest approach) & pass (up to 126~Hz/s, always falling) \\
+\sforowrule
+Doppler differs between files & \textbf{FAIL}: identical in every file & pass \\
+\sforowrule
+modulation index h & warn: 0.462 from the squared signal, biased by the unscrambled payload & pass (0.4998) \\
+\sforowrule
+power does not reveal the label & warn: 12~dB span, correlation −0.97 & warn (same) \\
+\sforowrule
+noise-only stretches present & warn: signal on 100~\% of the time & warn (same) \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+Two of the student's earlier fixes worked: the noise was white and the levels were consistent. But a network trained on these files could learn the shared noise and the level instead of the modulation. A file labelled "40" measures $E_s/N_0 = 50.17$~dB, a nearly noiseless signal. And the unscrambled payload (46.3~\% ones in the stand-in) puts the mean instantaneous frequency $2400\times(2\times0.463 - 1) = -178$~Hz from the carrier, so a blind carrier estimate follows the data: 186~Hz rms track error and a tenfold bit-error penalty at 20~dB.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_ws5_spectra.png}
+\caption{Both generators produce correctly levelled, white noise, the two things the student had already fixed. Source: workstream WS5, \emph{ws5\_spectra.png} (the student's flowgraph is labelled lowsnr1).}\label{fig:appE-9}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_ws5_doppler.png}
+\caption{Doppler: what real passes do (CANVAS and T-MicroSat-2 flyby fits) against the student flowgraph's 150~Hz + 0.2~Hz/s ramp and the corrected flowgraph's flyby drawn per file. The blind tracker follows the corrected files to about 30~Hz rms. Source: WS5, \emph{ws5\_doppler.png}.}\label{fig:appE-10}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_ws5_blind_accuracy.png}
+\caption{What a blind checker recovers with no priors. On the corrected files: $E_s/N_0$ within 0.04~dB, symbol rate within 3 mHz, h within 0.01, carrier track about 30~Hz rms. On the student's files h reads 0.46 and the carrier track is off by about 190~Hz rms. Source: WS5, \emph{ws5\_blind\_accuracy.png}.}\label{fig:appE-11}
+\end{figure}
+
+\subsection{The resampler that changed the waveform}\label{appE:resampler}
+
+Both flowgraphs modulate at 38.4~kS/s and resample by 125/48 to 100~kS/s with GNU Radio's rational resampler and its default taps. Compared with an ideal resampler, the default taps leave an in-band error 26~dB below the signal. The spectrum changes by less than 1~dB, but a discriminator's eye does not: the ratio of an isolated bit's eye opening to a long run's is 0.61 at the modulator and 0.478 after the resampler, between textbook BT 0.35 (0.364) and BT 0.5 (0.572). That costs about 1.8~dB with a discriminator, and a receiver offered several pulse shapes picks BT 0.3 on a file set to BT 0.5. In a dataset whose classes are "GFSK BT 0.5" and "GMSK BT 0.3", the label no longer names the waveform exactly. This rests on one noise-free test, not a sweep.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_ws5_ber.png}
+\caption{Discriminator bit error rate on the flowgraphs' files. The corrected flowgraph needs about 13.3~dB for $10^{-3}$, about 6~dB more than the coherent bound (the known price of a hard-decision discriminator) and about 1.8~dB more than the same detector on a textbook BT 0.5 signal, traced to the resampler. Source: WS5, \emph{ws5\_ber.png}.}\label{fig:appE-12}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_ws5_frames.png}
+\caption{Frames with a valid CRC per $E_s/N_0$ point, beside noise-only arms with the same number of hypotheses (0 valid frames in every control). Source: \emph{scripts/appD-E-records/appE\_ws5\_frames.py}, WS5, \emph{ws5\_frames.png}.}\label{fig:appE-13}
+\end{figure}
+
+\section{Lab: run a dataset checker}\label{sec:appE-E.4}\label{appE:checker}
+
+\textbf{Goal.} Generate two small GFSK datasets, one built correctly and one with the faults of \S\ref{sec:appE-E.3}, run a blind checker on each, and read its verdict table.
+
+\textbf{You need:} Python 3.12 or newer with numpy, scipy and matplotlib; the dataset checker \code{tools/\allowbreak{}dataset\_check.py} from the satlink-rx repository (\hyperref[page:appB]{Appendix~B} for the download; it needs only numpy and can be copied anywhere); and the generator \code{make\_demo\_dataset.py} (not yet published with the book's sources). The generator imports the checker's own GFSK modulator and AX.25 framing helpers, so set its two import paths to where you put the repository. About 50~MB of disk.
+
+\begin{workedbox}{Walkthrough E.3: Generate, check, read the table}
+\begin{steps}
+\item \phantomsection\label{appE:step-1}\textbf{Generate.} Set A has its own noise seed, random scrambled AX.25 frames and a flyby Doppler per file, labelled in $E_s/N_0$ (8, 12, 16~dB). Set B has one noise seed, a 256-byte payload repeated without a scrambler, a 150~Hz + 0.2~Hz/s ramp in every file, and full-band SNR labels for the same $E_s/N_0$ values. Each file is 10~s at 100~kS/s.
+
+\begin{codeblock}
+python3 make_demo_dataset.py demo
+ls demo/good demo/bad
+#  gfsk_esn0_12.cf32  gfsk_esn0_16.cf32  gfsk_esn0_8.cf32
+#  gfsk_snr_-2.2.cf32  gfsk_snr_1.8.cf32  gfsk_snr_5.8.cf32
+\end{codeblock}
+\item \phantomsection\label{appE:step-2}\textbf{Check set B.} Tell the checker how to read the label from the file name and what kind of SNR it is. The declared rate and BT are used only to score the blind estimates, never to make them.
+
+\begin{codeblock}
+python3 tools/dataset_check.py demo/bad/*.cf32 --fs 100000 --mod GFSK \
+    --snr-from-name 'snr_(-?[0-9]+(?:\.[0-9]+)?)' --snr-kind snr_fullband \
+    --baud 9600 --bt 0.5 --json-out bad.json
+\end{codeblock}
+
+It takes about 10~s. Each file gets a block of measurements, then the dataset gets a verdict table:
+
+\begin{codeblock}
+  PASS  measured Es/N0 vs label            max |measured - label| = 0.03 dB over 3 files
+  FAIL  independent noise between files    max out-of-band noise correlation 1.000; 3/3 pairs share the noise sequence
+  FAIL  payload does not repeat            max bit autocorrelation 1.000 at lag 0.640 s (channel_bits)
+  PASS  symbol rate                        median blind rate 9600.0 Hz (declared 9600.0)
+  FAIL  Doppler realistic for an uncorrected LEO pass   max |rate| 6.3 Hz/s: effectively static
+  FAIL  Doppler differs between files      closest pair of tracks differs by 3 Hz rms (median 6)
+  WARN  absolute power does not reveal the label   file power spans 3.2 dB, corr(power, label) = -0.99
+  WARN  noise-only stretches present       signal ON 100-100 % of the time
+\end{codeblock}
+
+The label check passes because the full-band label was converted: −2.2~dB + 10.18~dB = 7.98~dB, measured 8.01~dB. The 0.640~s lag is 6144 bits, three repeats of the 2048-bit payload. No AX.25 frame decodes, because the payload is not AX.25.
+\item \phantomsection\label{appE:step-3}\textbf{Check set A} the same way, with \code{--snr-from-name 'esn0\_(-?[0-9]+(?:\textbackslash{}.[0-9]+)?)' --snr-kind esn0}. Every check passes except the two warnings that both sets share: file power still reveals the label (normalise each example before training), and there are no noise-only stretches. Blind $h$ is 0.5011, the median Doppler rate −94 to −111~Hz/s, and the files' tracks differ by 633~Hz rms or more. At 12 and 16~dB the checker decodes 51 and 81 AX.25 frames with a valid FCS; its noise-only surrogate, at the same hypothesis count, decodes none.
+\item \phantomsection\label{appE:step-4}\textbf{Plot the reports} from the two JSON files, as in Figure~\ref{fig:appE-14}.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appE_check_demo.png}
+\caption{The checker's reports on the two demo sets. Left: Doppler tracks per file. Centre: noise correlation between file pairs. Right: measured $E_s/N_0$ against the label converted to $E_s/N_0$; crosses mark the first run of this walkthrough, before the generator's bug was fixed. Source: \emph{scripts/appD-E-records/appE\_check\_demo.py}, redrawn from values read off the checker's reports (\emph{appE\_check\_demo\_digitised.json}, to about 7~Hz and 0.09~dB), because the checker's JSON output was not kept.}\label{fig:appE-14}
+\end{figure}
+
+\begin{pitfallbox}{What happened the first time}
+The first time this walkthrough was run, set B's label check failed by \textbf{20.38~dB}, and set A's would have too. The generator, not the dataset convention, was wrong: it set the noise variance to $R_s/(f_s\cdot E_s/N_0)$ instead of $f_s/(R_s\cdot E_s/N_0)$, an error of $(f_s/R_s)^2$, which is 20.35~dB. The fix was one line. This is exactly the error a dataset checker exists to catch, and it caught it on the book's own example.
+\end{pitfallbox}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{"could not convert string to float"}: the label regular expression captured too much (a greedy \code{[0-9.]+} also takes the dot before \code{cf32}). Use \code{(-?[0-9]+(?:\textbackslash{}.[0-9]+)?)}.
+\item \textbf{The label check fails by about 10~dB}: the labels are full-band SNR and \code{--snr-kind} says \code{esn0}, or the reverse.
+\item \textbf{"BT not determinable"}: the BT fit needs about 12~dB; below that the checker says so rather than guessing.
+\item \textbf{Rate, h and Doppler fail on a real recording}: the checker's demodulator is a simple discriminator for continuous binary CPM files; on a real bursty pass use a full receiver (Appendix~C).
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Add \code{--payload} with the bytes the generator transmitted (and \code{--line-coding g3ruh}) to measure the channel bit error rate, and compare it with Figure~\ref{fig:appE-12}.
+\item Modify the generator to resample with GNU Radio's default rational-resampler taps, then see which BT the checker's PSD fit chooses.
+\item Two files with correlated noise is a one-line test: correlate the first million samples of each after removing the mean. Values near 1 mean a shared seed.
+\end{itemize}
+
+\section{Summary}
+
+\begin{itemize}
+\item A dataset teaches whatever separates its classes. Check labels, noise independence, payload repetition, power, Doppler realism and whether each class demodulates before training on it.
+\item Say which SNR a label is: $E_s/N_0 = \text{full-band SNR} + 10\log_{10}(f_s/R_s)$; at 100~kS/s and 9600~baud that is 10.18~dB. In RML24, $E_s/N_0 = \text{label} + 10\log_{10}(1\,\text{MHz}/R_s) - 4.2$~dB.
+\item On RML24 a statistical classifier with no neural network reaches 62.4~\% against ResNet-18's 66.2~\%, behind by 3–8 points below +10~dB and ahead from +12~dB.
+\item Classification works well below the SNR at which any receiver can decode; decoding RML24 also exposed truth that does not overlap several composite classes, a subcarrier that varies per cell, and FQPSK frames that are mostly bare carrier.
+\item A student-built GNU Radio dataset failed four checks: shared noise, a repeating payload, static Doppler and Doppler identical across files. Default resampler taps also changed its waveform.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item A dataset at 1~MS/s labels a 50~kBd file "SNR −6~dB" (full band). What is its $E_s/N_0$? Would an ideal coherent BPSK receiver decode it at a bit error rate below 5~\%?
+\item Using the RML24 relation, find the label at which an ideal receiver reaches a BPSK bit error rate of 5~\% at 500~kBd, and compare it with the paper's pooled 50~\% classification label for BPSK (−8.6~dB). Why is pooling over rates misleading here?
+\item A payload has 46.3~\% ones and a deviation of ±2400~Hz. Compute the offset of the mean instantaneous frequency from the carrier. What does a G3RUH scrambler do to it, and why?
+\item Conceptual: a network classifies a dataset at 95~\% but a random forest on ten statistics gets 97~\%. List three things you would check in the data before changing the network.
+\item Run the walkthrough with set B's noise seed changed to a new seed per file. Which verdicts change, and which do not?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://www.nature.com/articles/s41597-026-07182-7}{Zhang et al., RML24, \emph{Scientific Data} 13:860 (2026)} — the dataset paper; data at \href{https://zenodo.org/records/17800058}{Zenodo record 17800058}.
+\item \href{https://pubs.gnuradio.org/index.php/grcon/article/view/11}{O'Shea and West, "Radio Machine Learning Dataset Generation with GNU Radio" (GRCon 2016)} — how RadioML 2016 was synthesised.
+\item \href{https://arxiv.org/abs/1712.04578}{O'Shea, Roy and Clancy, "Over-the-air deep learning based radio signal classification" (2018)} — RadioML 2018.01A.
+\item \href{https://www.deepsig.ai/datasets/}{DeepSig datasets} — the RadioML releases.
+\item \href{https://pysdr.org/content/cyclostationary.html}{PySDR: cyclostationary processing} — the features behind blind rate and modulation measurements.
+\end{itemize}

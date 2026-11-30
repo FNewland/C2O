@@ -276,11 +276,11 @@ class TMBuilder:
                           cuc: TimeSourceResult | None = None) -> list[bytes]:
         """Emit a report as one packet, or several if it will not fit.
 
-        A "report all" service — TM(12,13) monitoring definitions, TM(19,128)
-        event-action rules, TM(11,18) the on-board schedule — has an unbounded
+        A "report all" service — TM(12,9) monitoring definitions, TM(19,11)
+        event-action rules, TM(11,10) the on-board schedule — has an unbounded
         record count, and building it as a single packet silently produces
         something no real link would carry. With the 41 shipped monitors,
-        TM(12,13) came to **593 octets**, well over the 256-octet packet the
+        TM(12,9) came to **593 octets**, well over the 256-octet packet the
         mission is specified around (raised 2026-08-21).
 
         Segmentation uses the CCSDS grouping flags in the primary header, which
@@ -295,8 +295,8 @@ class TMBuilder:
         """
         # `prefix(n)` builds the report's own leading fields for a packet
         # carrying n records. It is a callable so each service keeps the field
-        # ORDER it already has on the wire — TM(11,18) puts the count first,
-        # TM(12,13) and TM(19,128) have nothing before it — and no existing
+        # ORDER it already has on the wire — TM(11,10) puts the count first,
+        # TM(12,9) and TM(19,11) have nothing before it — and no existing
         # ground parser has to change.
         budget = (MAX_TM_PACKET_OCTETS - PRIMARY_HEADER_LEN - TM_SEC_HDR_LEN
                   - CRC_LEN - len(prefix(0)))

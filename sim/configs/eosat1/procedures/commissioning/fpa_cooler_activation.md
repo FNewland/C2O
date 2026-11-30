@@ -45,7 +45,7 @@ imaging operations can begin.
 **TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27)
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27)
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — Payload housekeeping
-**Verify:** `payload.fpa_temp` (0x0601) in range [+8C, +14C] within 10s
+**Verify:** `payload.fpa_temp` (0x0601) in range [-5C, +7C] (uncooled) within 10s
 **Verify:** `tcs.temp_fpa` (0x0408) consistent with `payload.fpa_temp` within 10s
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) within 10s
 **Action:** Record baseline FPA temperature and timestamp. This marks cooldown T=0.
@@ -54,8 +54,8 @@ imaging operations can begin.
 ### Step 2 — Enable FPA Cooler
 **TC:** `FPA_COOLER(on=1)` (Service 8, Subtype 1, func_id 43) — FPA cooler enable, sent by EPS/TCS (func 43 is in that position's command set; payload ops watches the FPA)
 **Wire:** `2B 01`
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa`
-**TC:** `GET_PARAM(param_id=0x0114)` (Service 20, Subtype 3) — `eps.pl_fpa_cooler`
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa`
+**TC:** `GET_PARAM(param_id=0x0114)` (Service 20, Subtype 1) — `eps.pl_fpa_cooler`
 **Verify:** `tcs.cooler_fpa == 1` (0x040C, timeout 10 s) — the cooler is commanded on
 **Verify:** `eps.pl_fpa_cooler == 1` (0x0114, timeout 10 s) — and its EPS line is HOT
 **Note:** The EPS-line check is new and it is the point of this card. Func 43 was
@@ -77,17 +77,17 @@ transient modelled and no vibration signature.
 
 ### Step 3 — Verify Cooler Power Draw
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
-**TC:** `GET_PARAM(param_id=0x0106)` (Service 20, Subtype 3) — `eps.power_cons`, total load
+**TC:** `GET_PARAM(param_id=0x0106)` (Service 20, Subtype 1) — `eps.power_cons`, total load
 **Verify:** Total power increase is 14-16 W relative to the pre-cooler baseline
 within 30 s. (This read 0x0108, `eps.eclipse_flag` — a boolean, not a wattage.)
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9V (bus stable under additional load) within 10s
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4V (bus stable under additional load) within 10s
 **GO/NO-GO:** Cooler power draw within specification, bus stable
 
 ### Step 4 — Monitor Cooldown (First 5 Minutes)
 **Action:** Sample FPA temperature every minute during the initial ramp.
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — at T+2 min
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — at T+2 min
 **Verify:** `payload.fpa_temp` < +4C within 10s (initial rate is about 4C/min)
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — at T+5 min
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — at T+5 min
 **Verify:** `payload.fpa_temp` < -8C within 10s
 **Action:** Record cooldown curve data points. The ramp is exponential, not
 linear: the rate falls as the node approaches the setpoint, so a slower reading
@@ -96,9 +96,9 @@ at T+5 than at T+2 is expected and is not a fault.
 
 ### Step 5 — Monitor Settling (5-15 Minutes)
 **Action:** Continue monitoring at 5-minute intervals as the loop closes.
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — at T+10 min
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — at T+10 min
 **Verify:** `payload.fpa_temp` in range [-16.0C, -14.0C] within 10s
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — at T+15 min
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — at T+15 min
 **Verify:** `payload.fpa_temp` in range [-16.0C, -15.0C] within 10s
 **Note:** The detector never goes *below* the setpoint band. A reading colder
 than -16.5C is a control fault, not an over-performing cooler; the cooler
@@ -106,18 +106,18 @@ regulates to the setpoint, it does not run open-loop.
 **GO/NO-GO:** FPA at the commanded setpoint
 
 ### Step 6 — Verify Operational Temperature Reached
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3)
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1)
 **Verify:** `payload.fpa_temp` (0x0601) in range [-16.5C, -14.5C] within 10s
-**TC:** `GET_PARAM(param_id=0x0610)` (Service 20, Subtype 3) — `payload.fpa_ready`
+**TC:** `GET_PARAM(param_id=0x0610)` (Service 20, Subtype 1) — `payload.fpa_ready`
 **Verify:** `payload.fpa_ready` (0x0610) = 1 within 60s of reaching the band
 **Action:** The readiness flag, not a remembered temperature, is the gate for
 imaging: it means the loop has settled about the **active** setpoint (-1 K /
 +5 K) and the detector is at or below -3.0C. It carries a 60 s hysteresis, so
 expect it to set about a minute after the temperature arrives.
-**TC:** `GET_PARAM(param_id=0x0631)` (Service 20, Subtype 3) — cooler setpoint readback (0x0621 is the GREEN-band SNR, not the setpoint)
+**TC:** `GET_PARAM(param_id=0x0631)` (Service 20, Subtype 1) — cooler setpoint readback (0x0621 is the GREEN-band SNR, not the setpoint)
 **Verify:** `payload.fpa_setpoint == -15.0` (0x0631, timeout 10 s)
-**TC:** `GET_PARAM(param_id=0x064A)` (Service 20, Subtype 3) — `payload.cooler_floor_c`
-**TC:** `GET_PARAM(param_id=0x064B)` (Service 20, Subtype 3) — `payload.cooler_margin_k`
+**TC:** `GET_PARAM(param_id=0x064A)` (Service 20, Subtype 1) — `payload.cooler_floor_c`
+**TC:** `GET_PARAM(param_id=0x064B)` (Service 20, Subtype 1) — `payload.cooler_margin_k`
 **Verify:** `payload.cooler_margin_k > 0` (0x064B, timeout 10 s) — the commanded
 setpoint is reachable at the present sink temperature and load. Expect about
 +5 K at the nominal -15 C setpoint with a +12 C sink.
@@ -132,9 +132,9 @@ setpoint is out of reach.
 
 ### Step 7 — Verify Temperature Stability
 **Action:** Monitor FPA temperature for 10 minutes to confirm stable regulation at setpoint.
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — at T+35 min
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — at T+40 min
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — at T+45 min
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — at T+35 min
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — at T+40 min
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — at T+45 min
 **Verify:** `payload.fpa_temp` remains in range [-16.5C, -14.5C] across all samples
 **Verify:** Temperature variation < 1.0C peak-to-peak over 10 minutes
 **Action:** Record stability data. The regulated node holds 3 sigma = 0.5 K
@@ -144,9 +144,9 @@ and above 1.0C indicates a degraded loop.
 
 ### Step 8 — Monitor Through Eclipse (if applicable)
 **Action:** If pass spans an eclipse, verify cooler maintains FPA temperature.
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — during eclipse
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — during eclipse
 **Verify:** `payload.fpa_temp` remains in range [-16.5C, -14.5C] within 10s
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9V (bus holds with cooler load) within 10s
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4V (bus holds with cooler load) within 10s
 **GO/NO-GO:** Cooler maintains setpoint through eclipse with adequate power
 
 ### Step 9 — Generate Cooler Activation Report
@@ -165,7 +165,7 @@ and above 1.0C indicates a degraded loop.
   re-command the setpoint with `PAYLOAD_COOLER_SETPOINT` rather than waiting
   indefinitely. The commandable envelope is -20 C to 0 C
   (`subsystems/tcs.yaml` `setpoint_min_c` / `setpoint_max_c`).
-- If bus voltage drops below 30.9V with cooler running: Disable cooler via `FPA_COOLER(on=0)` (func_id 43, wire `2B 00`). Check battery SOC. Wait for higher charge state or better illumination. Retry during next sunlit pass with full battery.
+- If bus voltage drops below 28.4V with cooler running: Disable cooler via `FPA_COOLER(on=0)` (func_id 43, wire `2B 00`). Check battery SOC. Wait for higher charge state or better illumination. Retry during next sunlit pass with full battery.
 - If FPA temperature oscillating > 1C peak-to-peak at setpoint: Cooler control loop may need tuning. Check the setpoint via `GET_PARAM(param_id=0x0631)`. If the oscillation persists, re-command the setpoint with `PAYLOAD_COOLER_SETPOINT(setpoint=-15.00 degC)` (func_id 36, wire `24 64 D7`) — there is no commandable cooler-gain parameter.
 - If cooler introduces excessive vibration (detected via accelerometer jitter): Compare AOCS attitude jitter with cooler ON vs OFF. If jitter exceeds pointing requirement, schedule cooler operation for non-imaging periods. Consult AOCS engineer for filter tuning.
 

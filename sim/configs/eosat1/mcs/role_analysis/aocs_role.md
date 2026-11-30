@@ -1,7 +1,7 @@
-# Flight Dynamics (aocs) -- Role Analysis
+# Flight Dynamics, FDYN (aocs) -- Role Analysis
 
 **Position ID:** `aocs`
-**Display Name:** Flight Dynamics
+**Display Name:** Flight Dynamics (FDYN)
 **Subsystems:** aocs
 **Allowed PUS Services:** 1, 3, 5, 8, 11, 17, 20
 **Allowed func_ids:** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9

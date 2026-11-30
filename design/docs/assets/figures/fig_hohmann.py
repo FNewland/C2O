@@ -40,10 +40,14 @@ ax.plot(xt, yt, color=COLORS["accent_2"], lw=2.0, label="Hohmann transfer ellips
 
 ax.plot([r1], [0], "o", color=COLORS["accent_2"], ms=8, zorder=5)
 ax.annotate(f"ΔV₁ = {dV1*1000:.0f} m/s (perigee burn)",
-            (r1, 0), xytext=(r2 * 0.30, r2 * 0.32), ha="center",
+            (r1, 0), xytext=(r2 * 0.28, -r2 * 0.50), ha="center",
             fontsize=10, color=COLORS["accent_2"], fontweight="bold",
             arrowprops=dict(arrowstyle="->", color=COLORS["accent_2"], lw=1.2),
             annotation_clip=True)
+# direction of motion along the transfer ellipse (counter-clockwise, perigee → apogee)
+k = len(xt) // 2
+ax.annotate("", xy=(xt[k + 4], yt[k + 4]), xytext=(xt[k - 4], yt[k - 4]),
+            arrowprops=dict(arrowstyle="-|>", color=COLORS["accent_2"], lw=2.0, mutation_scale=16))
 ax.plot([-r2], [0], "o", color=COLORS["accent_2"], ms=8, zorder=5)
 ax.annotate(f"ΔV₂ = {dV2*1000:.0f} m/s (apogee burn)",
             (-r2, 0), xytext=(-r2 * 0.95, -r2 * 0.30),
@@ -53,7 +57,7 @@ ax.annotate(f"ΔV₂ = {dV2*1000:.0f} m/s (apogee burn)",
 
 ax.text(0.98, 0.02,
         f"Total ΔV = {dV_total*1000:.0f} m/s\nTransfer time = {t_transfer_h:.2f} h",
-        transform=ax.transAxes, ha="right", va="bottom", fontsize=10, color=COLORS["ink"],
+        transform=ax.transAxes, ha="right", va="bottom", fontsize=9.5, color=COLORS["ink"], zorder=1,
         bbox=dict(boxstyle="round,pad=0.4", fc=COLORS["band"], ec="none"))
 
 R_max = r2 * 1.12

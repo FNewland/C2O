@@ -1,0 +1,389 @@
+\chapter{Demodulation and bit decisions}\label{page:ch14}
+\begin{lede}The last step at the physical layer: from synchronised samples to bits. This chapter derives the optimal filter and the optimal decision, turns samples into soft bits, derives the error-rate curves that \cref{page:ch09} quoted, checks them by simulation with honest error bars, and measures how far a simple demodulator falls short of them.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Derive the matched filter and show that it maximises the output SNR; draw the decision regions for BPSK, QPSK, 8PSK and 16QAM.
+\item Choose between coherent, differential and non-coherent detection, and state what each costs in $E_b/N_0$.
+\item Distinguish hard from soft decisions, compute a log-likelihood ratio, and explain why decoders want soft bits.
+\item Derive the bit error rate of BPSK and QPSK, and use the formulas for DBPSK, BFSK, MSK/GMSK, M-PSK, M-QAM and non-coherent M-FSK.
+\item Check a theory curve against a Monte Carlo simulation with Clopper–Pearson confidence intervals, and check the theory curve itself.
+\item Explain the discriminator, Laurent and trellis demodulators for GMSK, and measure the implementation loss of a simple one.
+\end{itemize}
+\end{keybox}
+
+Chapters~\ref{page:ch10} to~\ref{page:ch13} found the signal, its carrier, its symbol clock and its modulation. This chapter takes the last step at the physical layer. It is also where every receiver is judged. \cref{page:ch09} showed curves of bit error rate (BER) against $E_b/N_0$ as given results; here we derive them for an ideal receiver in white Gaussian noise. A real demodulator sits on its curve or to its right, and the horizontal distance is its \term{implementation loss}.
+
+\section{The decision problem and the matched filter}\label{sec:ch14-14.1}\label{ch14:s14-1}
+
+After synchronisation the receiver holds, for each symbol, a stretch of waveform
+
+\begin{equation}
+r(t) = s_m(t) + n(t), \qquad 0 \le t < T,\label{eq:ch14-received}
+\end{equation}
+where $s_m(t)$ is one of $M$ possible transmitted waveforms (for BPSK, $+p(t)$ or $-p(t)$) and $n(t)$ is white Gaussian noise with two-sided power spectral density $N_0/2$.
+
+It must decide which m was sent. The solution has two steps. First, compress the waveform to one number per symbol (or one complex number) without losing anything useful. Second, decide from that number in the way that makes the fewest mistakes.
+
+Pass $r(t)$ through a filter with impulse response $h(t)$ and sample the output at $t = T$. The signal part of the sample is $\int h(T-\tau)\,s(\tau)\,d\tau$, and the noise part has variance $(N_0/2)\int h^2(t)\,dt$. Their ratio is bounded by the \phantomsection\label{ch14:t-cauchy-schwarz-inequality}\term{Cauchy–Schwarz inequality}, $\bigl(\int ab\bigr)^2 \le \int a^2 \cdot \int b^2$:
+\begin{equation}
+\mathrm{SNR}_\text{out} = \frac{\left[\int h(T-\tau)\,s(\tau)\,d\tau\right]^2}{(N_0/2)\int h^2(t)\,dt} \;\le\; \frac{\int s^2(\tau)\,d\tau}{N_0/2} = \frac{2E}{N_0},\label{eq:ch14-matched-filter}
+\end{equation}
+where $E$ is the energy of $s(t)$. Equality holds only when $h(T-\tau)$ is proportional to $s(\tau)$, that is $h(t) = s(T-t)$.
+
+The best filter is the transmitted pulse reversed in time: the \term{matched filter}. Its output SNR, $2E/N_0$, depends only on the pulse energy, not its shape. Filtering with $s(T-t)$ and sampling at $T$ computes $\int r(t)\,s(t)\,dt$, so the matched filter is the same as a \phantomsection\label{ch14:t-correlator}\term{correlator}: the operation \cref{page:ch10} used to detect a known waveform. For a rectangular pulse it is ``add up the samples of one symbol'', the \phantomsection\label{ch14:t-integrate-and-dump}\term{integrate-and-dump} filter.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch14_d01}
+\caption{The correlator and the matched filter compute the same number y. Of all linear filters followed by one sample, this one gives the largest output SNR, 2E/$N_0$. Everything after it works on y.}\label{fig:ch14-1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_matched_filter.png}
+\caption{Left: a rectangular pulse in heavy noise and the integrate-and-dump output, which peaks at $t = T$. Right: other filters lose SNR. A first-order RC low-pass sampled at $T$ is at best 0.89~dB worse (at $BT = 0.20$); an ideal low-pass sampled at the pulse centre is at best 0.84~dB worse (at $BT = 0.69$). Wider filters let in noise, narrower ones lose signal. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_matched\_filter.py}.}\label{fig:ch14-2}
+\end{figure}
+
+For the root-raised-cosine pulses of \cref{page:ch09} the matched filter is the receiver's own RRC filter. Its output at the right instant is the transmitted symbol plus complex Gaussian noise. With $E_s$ normalised to 1 the model is $y = a_k + n$, with noise variance $N_0/2$ per real dimension measured in units of $E_s$, that is $\sigma^2 = N_0/(2E_s)$. Every formula in this chapter assumes that model, which means it assumes perfect timing, carrier and phase.
+
+\section{Decision regions}\label{sec:ch14-14.2}\label{ch14:s14-2}
+
+Given $y$, which symbol was most likely sent? The Gaussian density is $p(y \mid s_m) \propto \exp(-|y - s_m|^2/N_0)$. For equally likely symbols, the most likely one is the one with the largest density, which is the one with the smallest $|y - s_m|$: the \phantomsection\label{ch14:t-minimum-distance-rule}\term{minimum-distance} rule. The set of $y$ closest to each point is its \phantomsection\label{ch14:t-decision-region}\term{decision region}. The boundaries are the perpendicular bisectors between neighbouring points: the imaginary axis for BPSK, both axes for QPSK, rays at odd multiples of 22.5° for 8PSK, and a grid for 16QAM (Figure~\ref{fig:ch14-3}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_decision_regions.png}
+\caption{Matched-filter samples at $E_s/N_0 = 12$~dB (600 symbols) and minimum-distance decision regions. At the same $E_s/N_0$ the denser constellations put their points closer together, so more samples cross a boundary. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_decision\_regions.py}.}\label{fig:ch14-3}
+\end{figure}
+
+Error probability follows from geometry. For BPSK the points are at $\pm\sqrt{E_b}$ on the real axis and the noise on that axis has variance $N_0/2$. An error happens when the noise pushes $y$ across zero, a distance $\sqrt{E_b}$:
+\begin{equation}
+P_b(\text{BPSK}) = P\bigl(n > \sqrt{E_b}\bigr) = Q\!\left(\frac{\sqrt{E_b}}{\sqrt{N_0/2}}\right) = Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right),\label{eq:ch14-bpsk-ber}
+\end{equation}
+where $Q(x) = \tfrac12\operatorname{erfc}(x/\sqrt2)$ is the probability that a standard Gaussian exceeds $x$. Gray-coded QPSK is two BPSK signals on I and Q, each carrying one bit with energy $E_b$, so its BER per bit is the same.
+
+In general, an error between two points a distance $d$ apart has probability $Q\bigl(d/\sqrt{2N_0}\bigr)$. At high SNR the nearest neighbours dominate, which gives the M-PSK and M-QAM approximations in Section~\ref{sec:ch14-14.5}.
+
+\section{Coherent, differential and non-coherent detection}\label{sec:ch14-14.3}\label{ch14:s14-3}
+
+The matched-filter output still carries the unknown carrier phase $\theta$: $y_k = a_k e^{j\theta} + n_k$. Receivers differ in what they do about $\theta$ (Figure~\ref{fig:ch14-4}).
+
+\begin{itemize}
+\item \textbf{Coherent detection} estimates $\theta$ (\cref{page:ch12}), rotates it away, and decides from $y_k e^{-j\hat\theta}$. This is the best possible, and the theory curves assume $\hat\theta = \theta$. It inherits the phase ambiguity of \cref{page:ch12}: a squaring or Costas loop can lock 180° away, which \cref{page:ch15} resolves.
+\item \textbf{Differential detection} uses the previous sample as the phase reference and decides from $y_k\,y_{k-1}^*$. No phase estimate is needed, but the reference is as noisy as the sample. It only works if the data were \phantomsection\label{ch14:t-differentially-encoded-bpsk}\term{differentially encoded}, that is, if the information is in the phase \emph{change} (\cref{page:ch15}).
+\item \textbf{Non-coherent detection} discards the phase and measures only energy: for example the energy in each of the $M$ tones of an FSK signal. It works for orthogonal signals and pays for ignoring $\theta$ with a larger $E_b/N_0$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch14_d02}
+\caption{Three ways to deal with the unknown carrier phase, and the bit error rate each achieves for binary signalling in white Gaussian noise.}\label{fig:ch14-4}
+\end{figure}
+
+Where do the exponentials come from? For non-coherent orthogonal BFSK, the correct tone's energy $|r_0|^2$ has a Rician distribution and the wrong tone's $|r_1|^2$ an exponential one. The probability that the wrong one is larger works out to exactly $\tfrac12\exp(-E_b/2N_0)$. DBPSK over two symbols is a pair of orthogonal signals of energy $2E_b$ detected non-coherently, so its BER is the same formula with $E_b$ doubled: $\tfrac12\exp(-E_b/N_0)$. Coherent orthogonal BFSK has its two points $\sqrt{2E_b}$ apart instead of $2\sqrt{E_b}$, which costs exactly 3~dB: $Q\bigl(\sqrt{E_b/N_0}\bigr)$.
+
+\section{Hard decisions, soft decisions and LLRs}\label{sec:ch14-14.4}\label{ch14:s14-4}
+
+A \phantomsection\label{ch14:t-hard-decision}\term{hard decision} keeps only the sign of $y$: one bit per bit. A \phantomsection\label{ch14:t-soft-decision}\term{soft decision} keeps the value too, because a sample near zero is much less trustworthy than one far from it. The natural measure of trust is the \phantomsection\label{ch14:t-log-likelihood-ratio}\term{log-likelihood ratio} (LLR) of each bit. For BPSK with $y = \pm1 + n$ and $\sigma^2 = N_0/(2E_s)$:
+\begin{equation}
+\mathrm{LLR}(y) = \ln\frac{p(y \mid +1)}{p(y \mid -1)} = \frac{2y}{\sigma^2} = 4\,\frac{E_s}{N_0}\,y.\label{eq:ch14-llr}
+\end{equation}
+The sign gives the hard decision; the magnitude says how sure. $\mathrm{LLR} = 0$ means ``no idea''. The probability that the hard decision is wrong is $1/\bigl(1 + e^{|\mathrm{LLR}|}\bigr)$: 0.5 at $|\mathrm{LLR}| = 0$, 0.12 at 2, 0.0009 at 7.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_llr.png}
+\caption{Left: the two conditional densities of the BPSK matched-filter sample at $E_s/N_0 = 3$~dB; the shaded tail is the bit error probability, $Q\bigl(\sqrt{2E_s/N_0}\bigr) = 0.023$. Right: the LLR is a straight line in $y$ whose slope, $4E_s/N_0$, grows with SNR, so a decoder needs an estimate of $E_s/N_0$ (\cref{page:ch11}) to scale its inputs. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_llr.py}.}\label{fig:ch14-5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch14_d03}
+\caption{Three levels of detail from the same matched-filter value y: one bit, a few quantised levels (3 bits is common for Viterbi decoders), or the full LLR.}\label{fig:ch14-6}
+\end{figure}
+
+How much does throwing away the magnitude cost? Information theory answers before any particular code is chosen. Figure~\ref{fig:ch14-7} compares the capacity of the binary-input Gaussian channel with soft outputs and the same channel reduced to hard decisions. For a rate-1/2 code, soft decisions allow error-free transmission down to $E_b/N_0 = 0.19$~dB; hard decisions need 1.77~dB. Practical decoders lose about 2~dB with hard inputs, so every decoder of \cref{page:ch16} wants soft bits, and a demodulator that outputs only bits wastes those 2~dB when a code follows.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_soft_hard_capacity.png}
+\caption{Capacity of binary antipodal signalling in white Gaussian noise with soft outputs and with hard decisions, computed by Gauss–Hermite quadrature. At rate 1/2 the limits are $E_b/N_0 = 0.19$ and 1.77~dB. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_soft\_hard\_capacity.py}.}\label{fig:ch14-7}
+\end{figure}
+
+\begin{workedbox}{Worked example~14.1: A soft bit, and the soft value of a product of two bits}
+\begin{steps}
+\item \textbf{One BPSK sample.} At $E_s/N_0 = 3$~dB (2.0 linear) the receiver sees $y = 0.3$. $\mathrm{LLR} = 4 \times 2.0 \times 0.3 = 2.39$. The hard decision is ``$+1$''; the probability that it is wrong is $1/(1 + e^{2.39}) = 0.084$. A sample at $y = 1.0$ would have LLR 7.98 and a wrong-decision probability of 0.0003.
+\item \textbf{A product of two bits.} GMSK, viewed through Laurent's decomposition, carries each data bit as the product of two neighbouring pseudo-symbols, $a_k = p_k\,p_{k-1}$ (Section~\ref{sec:ch14-14.7}). If $L(p_k) = +2.39$ and $L(p_{k-1}) = -6.0$, the exact LLR of the product is the ``box-plus'':
+\begin{align}
+L(a) &= 2\operatorname{artanh}\bigl(\tanh(L_1/2)\,\tanh(L_2/2)\bigr)\label{eq:ch14-boxplus}\\
+     &= 2\operatorname{artanh}\bigl(\tanh(1.195)\,\tanh(-3.0)\bigr) = -2.37.\notag
+\end{align}
+\item \textbf{Read it.} The product is ``$-1$'', and it is about as uncertain as the weaker input: $|L(a)| = 2.37$ against 2.39. A useful approximation is $\operatorname{sign}(L_1 L_2)\cdot\min(|L_1|, |L_2|)$. Two uncertain bits always make a less certain product, which is the cost of differential coding seen from the soft side.
+\end{steps}
+\end{workedbox}
+
+\section{The error-rate curves}\label{sec:ch14-14.5}\label{ch14:s14-5}
+
+Every curve below assumes ideal synchronisation, the matched filter and white Gaussian noise. $E_s = E_b\log_2 M$.
+
+\begingroup\centering\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.105\linewidth}>{\raggedleft\arraybackslash}p{0.105\linewidth}@{}}
+\toprule \sfoth{modulation and detector} & \sfoth{error probability} & \sfoth{$\boldsymbol{E_b/N_0}$ \textbf{at} $\boldsymbol{10^{-3}}$} & \sfoth{\textbf{at} $\boldsymbol{10^{-5}}$} \\
+\midrule
+\endhead
+BPSK, Gray QPSK, MSK (coherent) & $P_b = Q\bigl(\sqrt{2E_b/N_0}\bigr)$ & 6.79~dB & 9.59~dB \\
+\sforowrule
+GMSK BT 0.3, optimum sequence detector & $P_b \approx Q\bigl(\sqrt{d^2 E_b/N_0}\bigr)$, $d^2 = 1.787$ & 7.28~dB & 10.08~dB \\
+\sforowrule
+BPSK, differentially encoded, coherent & $P_b = 2p(1 - p)$, $p = Q\bigl(\sqrt{2E_b/N_0}\bigr)$ & 7.33~dB & 9.89~dB \\
+\sforowrule
+DBPSK, differential detection & $P_b = \tfrac12\exp(-E_b/N_0)$ & 7.93~dB & 10.34~dB \\
+\sforowrule
+orthogonal BFSK, coherent & $P_b = Q\bigl(\sqrt{E_b/N_0}\bigr)$ & 9.80~dB & 12.60~dB \\
+\sforowrule
+orthogonal BFSK, non-coherent & $P_b = \tfrac12\exp(-E_b/2N_0)$ & 10.94~dB & 13.35~dB \\
+\sforowrule
+M-PSK, coherent & $P_s \approx 2Q\bigl(\sqrt{2E_s/N_0}\,\sin(\pi/M)\bigr)$; $P_b \approx P_s/\log_2 M$ (Gray) & \multicolumn{2}{r@{}}{Figure~\ref{fig:ch14-9}} \\
+\sforowrule
+square M-QAM, coherent & $P_s = 1 - (1 - p)^2$, $p = 2\bigl(1 - 1/\sqrt{M}\bigr)\,Q\Bigl(\sqrt{3E_s/\bigl((M - 1)N_0\bigr)}\Bigr)$ & \multicolumn{2}{r@{}}{Figure~\ref{fig:ch14-9}} \\
+\sforowrule
+orthogonal M-FSK, non-coherent & $P_s = \sum_{n=1}^{M-1} (-1)^{n+1}\binom{M-1}{n}\frac{1}{n+1}\exp\bigl(-\frac{n}{n+1}\,E_s/N_0\bigr)$; $P_b = P_s\,M/\bigl(2(M - 1)\bigr)$ & \multicolumn{2}{r@{}}{Figure~\ref{fig:ch14-9}} \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+The thresholds in the table were computed from the formulas by root-finding. The $d^2$ values are normalised minimum squared Euclidean distances of the CPM signal, found by searching every error event of up to six symbols: MSK gives exactly 2 (the BPSK value, a check on the search), GMSK BT 0.3 gives 1.787 and GFSK BT 0.5 gives 1.941. So an optimal GMSK BT 0.3 receiver is $10\log_{10}(2/1.787) = 0.49$~dB behind BPSK at high SNR, the price of the Gaussian filter's compact spectrum.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_ber_binary.png}
+\caption{The binary curves from the table. Coherent BPSK is the reference. GMSK BT 0.3 with an optimum detector is 0.49~dB to its right at high SNR; DBPSK 0.75–1.1~dB; orthogonal FSK 3~dB coherently and about 4~dB non-coherently. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_ber\_binary.py}.}\label{fig:ch14-8}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_ber_mary.png}
+\caption{M-ary curves per information bit. Dense PSK and QAM need more $E_b/N_0$ as M grows; orthogonal FSK needs less, because its bandwidth grows instead (\cref{page:ch09}). The non-coherent M-FSK curves use the exact alternating sum. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_ber\_mary.py}.}\label{fig:ch14-9}
+\end{figure}
+
+\subsection{Check the theory curve too}
+
+The alternating sum for non-coherent M-FSK has an independent check: write the symbol error probability as an integral over the energy $x$ of the correct tone, which is Rician, times the probability that at least one of the $M - 1$ wrong tones, each exponential, exceeds it. Computed with $\ln I_0(a)$ evaluated exactly (\code{np.log(scipy.special.i0e(a)) + a}), the integral agrees with the sum to a relative difference of $4\times10^{-9}$ for 4-FSK from 0 to 16~dB. Replacing $\ln I_0(a)$ by its leading asymptotic term $a - \tfrac12\ln(2\pi a)$ for large $a$, a common shortcut, and forming the error as ``1 − (probability correct)'' produces a false floor near 2–$3\times10^{-3}$ (Figure~\ref{fig:ch14-10}): the shortcut is off by about $1/(8a)$, and 1 minus a number a few tenths of a per cent too small is a few $\times 10^{-3}$. A Monte Carlo run sides with the exact curve.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_ncfsk_check.png}
+\caption{Non-coherent 4-FSK computed three ways. The exact sum and the exact integral agree; the asymptotic shortcut floors at $2.9\times10^{-3}$ at 12~dB where the truth is $5.2\times10^{-4}$; Monte Carlo (at least 200 errors per point, 95~\% Clopper–Pearson intervals) sides with the exact curve: $5.3\times10^{-4}$ at 12~dB and $7.1\times10^{-5}$ at 13~dB against $6.8\times10^{-5}$. Source: \emph{scripts/chapters-recordings/ch14\_ncfsk\_check.py}.}\label{fig:ch14-10}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{The theory curve can be the thing that is wrong.} If measured points fall below an ``optimum'' curve, a demodulator has not beaten the optimum; the curve is wrong, or the SNR axis is. Check every theory curve against a second, independent formula before trusting a measurement against it. \hyperref[appD:false-floor]{Appendix~D} tells how this exact floor appeared in a project figure and was caught only when a chapter was being written.
+\end{pitfallbox}
+
+\section{Simulation with honest error bars}\label{sec:ch14-14.6}\label{ch14:s14-6}
+
+Theory curves are useful only if a receiver can be put next to them, and a measured BER is a count. If a receiver makes $k$ errors in $n$ bits, the estimate is $\hat p = k/n$, and its relative standard error is about $1/\sqrt{k}$. So the number of \emph{errors}, not bits, sets the precision. About 100 errors give $\pm20$~\% (95~\%), which means about $100/p$ bits: $10^{8}$ bits at $p = 10^{-6}$. For an interval use the \phantomsection\label{ch14:t-clopper-pearson-interval}\term{Clopper–Pearson} interval, which is exact for a binomial count and never too narrow:
+
+\begin{align}
+p_\text{lower} &= \mathrm{Beta}^{-1}(\alpha/2;\; k,\; n - k + 1),\label{eq:ch14-cp-lower}\\
+p_\text{upper} &= \mathrm{Beta}^{-1}(1 - \alpha/2;\; k + 1,\; n - k),\label{eq:ch14-cp-upper}
+\end{align}
+where $\mathrm{Beta}^{-1}$ is the inverse cumulative beta distribution (\code{scipy.stats.\allowbreak beta.ppf}); $\alpha = 0.05$ gives a 95~\% interval. With $k = 0$ the lower limit is 0 and the upper about $3.7/n$.
+
+\begin{workedbox}{Worked example~14.2: Reproduce the BPSK curve by Monte Carlo, with confidence intervals}
+\begin{steps}
+\item \textbf{Model the matched-filter output directly.} With perfect synchronisation the matched filter turns BPSK into $y = \pm1 + n$ with $\sigma^2 = 1/(2E_b/N_0)$. The decision rule can be tested without simulating waveforms.
+\item \textbf{Simulate in blocks until there are enough errors}: stop at 200 errors or 4 million bits.
+
+\begin{codeblock}
+def mc_bpsk(eb_db, max_bits=4_000_000, target=200, block=200_000, seed=0):
+    r = np.random.default_rng(seed)
+    sigma = np.sqrt(1 / (2 * 10**(eb_db/10)))
+    n = k = 0
+    while n < max_bits and k < target:
+        b = r.integers(0, 2, block)
+        y = (1 - 2*b) + sigma * r.standard_normal(block)
+        k += int(np.sum((y < 0) != (b == 1)));  n += block
+    return k, n
+
+from scipy.stats import beta
+lo = beta.ppf(0.025, k, n - k + 1) if k else 0.0
+hi = beta.ppf(0.975, k + 1, n - k)
+\end{codeblock}
+\item \textbf{Read the table} (seed = $E_b/N_0$ in dB):
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash\hsize=0.56\hsize}X>{\raggedleft\arraybackslash\hsize=1.24\hsize}X>{\raggedleft\arraybackslash\hsize=0.86\hsize}X>{\raggedleft\arraybackslash\hsize=1.48\hsize}X>{\raggedleft\arraybackslash\hsize=0.86\hsize}X@{}}
+\toprule \sfoth{$E_b/N_0$} & \sfoth{errors / bits} & \sfoth{BER} & \sfoth{95~\% interval} & \sfoth{theory} \\
+\midrule
+0~dB & 15 791 / 200 000 & $7.90\times10^{-2}$ & $[7.78, 8.01]\times10^{-2}$ & $7.87\times10^{-2}$ \\
+\sforowrule
+2~dB & 7 553 / 200 000 & $3.78\times10^{-2}$ & $[3.69, 3.86]\times10^{-2}$ & $3.75\times10^{-2}$ \\
+\sforowrule
+4~dB & 2 487 / 200 000 & $1.24\times10^{-2}$ & $[1.20, 1.29]\times10^{-2}$ & $1.25\times10^{-2}$ \\
+\sforowrule
+6~dB & 506 / 200 000 & $2.53\times10^{-3}$ & $[2.31, 2.76]\times10^{-3}$ & $2.39\times10^{-3}$ \\
+\sforowrule
+7~dB & 269 / 400 000 & $6.73\times10^{-4}$ & $[5.95, 7.58]\times10^{-4}$ & \textbf{$7.73\times10^{-4}$} \\
+\sforowrule
+8~dB & 229 / 1 200 000 & $1.91\times10^{-4}$ & $[1.67, 2.17]\times10^{-4}$ & $1.91\times10^{-4}$ \\
+\sforowrule
+9~dB & 137 / 4 000 000 & $3.43\times10^{-5}$ & $[2.88, 4.05]\times10^{-5}$ & $3.36\times10^{-5}$ \\
+\sforowrule
+10~dB & 14 / 4 000 000 & $3.50\times10^{-6}$ & $[1.91, 5.87]\times10^{-6}$ & $3.87\times10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\item \textbf{Interpret honestly.} Ten of the eleven intervals (0 to 10~dB in 1~dB steps) contain the theory. At 7~dB the interval just misses. That is not a bug: a 95~\% interval should miss about 1 time in 20, so among 11 intervals at least one miss is expected $1 - 0.95^{11} = 43$~\% of the time. Rerun with another seed and the miss moves. The 10~dB point shows the other lesson: 14 errors give an interval a factor of 3 wide, and making it as tight as the others needs about 50 million bits.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_mc_bpsk.png}
+\caption{Worked example~14.2. Left: Monte Carlo BER of BPSK with 95~\% Clopper–Pearson intervals. Right: measured/theory; the intervals widen as errors become rare, and the 7~dB interval misses 1, as about one interval in twenty should. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_mc\_bpsk.py}.}\label{fig:ch14-11}
+\end{figure}
+
+The same check works for the other detectors (Figure~\ref{fig:ch14-12}): Gray QPSK per bit, DBPSK with differential detection and a random constant phase, non-coherent BFSK, and 16QAM symbol errors. Of 48 intervals, 47 contain their theory curve; the one miss is non-coherent BFSK at a single SNR, about the 1 in 20 expected.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_mc_detectors.png}
+\caption{Monte Carlo (points, 95~\% intervals, at least 200 errors or 3 million trials) against the formulas (lines) for four detectors. Source: \emph{ch14\_figs.py} (script not yet published).}\label{fig:ch14-12}
+\end{figure}
+
+\begin{workedbox}{Worked example~14.3: From $C/N_0$ to BER and frame success, for four detectors}
+\begin{steps}
+\item \textbf{The link.} A cubesat downlink arrives with $C/N_0 = 50$~dB-Hz (\cref{page:ch06}) at $R_b = 9600$~bit/s. $E_b/N_0 = 50 - 10\log_{10}(9600) = 50 - 39.82 = 10.18$~dB $= 10.42$ linear.
+\item \textbf{Bit error rates.} Coherent BPSK: $Q\bigl(\sqrt{2 \times 10.42}\bigr) = Q(4.57) = 2.5\times10^{-6}$. DBPSK: $\tfrac12 e^{-10.42} = 1.5\times10^{-5}$. Coherent BFSK: $Q\bigl(\sqrt{10.42}\bigr) = Q(3.23) = 6.2\times10^{-4}$. Non-coherent BFSK: $\tfrac12 e^{-5.21} = 2.7\times10^{-3}$.
+\item \textbf{An uncoded frame.} An AX.25 frame of 659 bits on the air survives only if every bit is right (ignoring, for now, the error multiplication of \cref{page:ch15}): $(1 - p)^{659} = 0.998$ (BPSK), 0.990 (DBPSK), 0.66 (coherent BFSK), 0.16 (non-coherent BFSK).
+\item \textbf{Read it.} The same link delivers almost every frame with a coherent PSK receiver and one in six with a non-coherent FSK receiver. A 4~dB difference in the BER curve is the difference between a working and a useless link when the margin is thin.
+\end{steps}
+\end{workedbox}
+
+\section{Demodulating GMSK}\label{sec:ch14-14.7}\label{ch14:s14-7}
+
+GMSK and the G3RUH 9600-baud FSK used by many cubesats are continuous-phase modulations (\cref{page:ch09}): the data steer the frequency, and the phase is the running integral. There are three ways to demodulate them (Figure~\ref{fig:ch14-13}).
+
+\begin{itemize}
+\item \textbf{Discriminator.} Measure the instantaneous frequency and slice it, usually after averaging over one symbol, which is the same as measuring the phase change over the symbol. Simple, needs no carrier phase, tolerant of frequency error, and the route the original 9600-baud modems took. It is a non-coherent detector and it sees the Gaussian filter's intersymbol interference as distortion.
+\item \textbf{Laurent (coherent, linear).} Laurent showed that a binary CPM signal with $h = 1/2$ is almost exactly a linear modulation of pseudo-symbols $p_k = \pm1$, rotated by 90° each symbol, with one main pulse $C_0$. So: matched-filter with $C_0$, sample once per bit, rotate sample $k$ by $j^{-(k+1)}$, and decide like BPSK. The data bit is the product of neighbouring pseudo-symbols, $a_k = p_k\,p_{k-1}$, so its soft value is the box-plus of Worked example~14.1.
+\item \textbf{Trellis (maximum-likelihood sequence).} The phase state and the last few bits define a finite-state machine. A Viterbi search over it finds the most likely bit sequence and reaches the $d^2$ bound of Section~\ref{sec:ch14-14.5}. It costs more computation and needs carrier phase.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch14_d04}
+\caption{Three demodulators for GMSK. The discriminator is the simplest and the most robust to frequency error; the Laurent receiver turns GMSK into a near-linear problem; the trellis search is optimal and the most expensive.}\label{fig:ch14-13}
+\end{figure}
+
+\section{Implementation loss}\label{sec:ch14-14.8}\label{ch14:s14-8}
+
+The gap between a real demodulator and the theory for its waveform is its implementation loss. To see how large it can be, run two GMSK demodulators on the same noisy signals with perfect timing: the Laurent $C_0$ receiver, and a discriminator with a brick-wall pre-filter of $\pm0.6R_s$ followed by integrate-and-dump (Figure~\ref{fig:ch14-14}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_gmsk_demods.png}
+\caption{Two demodulators on the same signals, 40 000 bits per point, genie timing. The Laurent receiver's pseudo-symbols lie on the optimum-detector curve $Q\bigl(\sqrt{d^2E_b/N_0}\bigr)$, and its data bits on the differentially decoded version of it, as they must. The discriminator needs 11.6~dB for $10^{-3}$ at BT 0.5, 4.0~dB more than the Laurent receiver (7.6~dB); at BT 0.3 it needs 16.6~dB, 8.9~dB more. Source: \emph{ch14\_figs.py} (script not yet published).}\label{fig:ch14-14}
+\end{figure}
+
+\begin{workedbox}{Worked example~14.4: Reading an implementation loss off Figure~\ref{fig:ch14-14}}
+\begin{steps}
+\item \textbf{Pick the reference.} For GFSK BT 0.5 the optimum sequence detector reaches $10^{-3}$ at $E_b/N_0 = 6.92$~dB ($d^2 = 1.941$). The Laurent receiver's data bits reach it at 7.61~dB: 0.69~dB behind, almost all of it the doubling of errors by the built-in differential coding ($2p(1 - p)$).
+\item \textbf{Measure the simple receiver.} The discriminator reaches $10^{-3}$ at 11.6~dB, interpolated between 11~dB ($2.2\times10^{-3}$) and 12~dB ($6.5\times10^{-4}$).
+\item \textbf{Subtract.} Against the Laurent receiver the discriminator loses $11.6 - 7.6 = 4.0$~dB; against the optimum detector, 4.7~dB. For BT 0.3, where the ISI is worse, the loss is 8.9~dB (9.3~dB against the optimum detector).
+\item \textbf{Why so much?} Three things add up. The discriminator throws away the carrier phase, so it works in the non-coherent regime where FM ``clicks'' appear as the SNR falls. It sees the Gaussian filter's spreading as distortion: with BT 0.3 an isolated bit changes the phase by only about 27° over its own symbol instead of 90°, so the eye is mostly closed before any noise is added. And it makes hard decisions, discarding the reliability of Section~\ref{sec:ch14-14.4}.
+\item \textbf{Keep it in proportion.} This is a crude discriminator. Better pre-filters, post-detection filtering, decisions over several symbols, or a trellis on the discriminator output recover several dB. Even so, a ``simple'' demodulator can cost more than a strong error-correcting code gains. \cref{page:ch17} shows how to measure such a loss on a real receiver, and \hyperref[appD:overturned]{Appendix~D} reports one measured on this project's receiver.
+\end{steps}
+\end{workedbox}
+
+\begin{keybox}{In short}
+An implementation loss is meaningful only against the right reference: the theory for \emph{this} waveform, with \emph{this} much side information (timing, phase, frequency). Say which reference you used.
+\end{keybox}
+
+\section{Soft values from a real burst}\label{sec:ch14-14.9}\label{ch14:s14-9}
+
+Theory meets a real signal on the T-MicroSat-2 beacon: a 9600-baud G3RUH-style FSK burst with $h = 1/2$, recorded on an RTL-SDR in Cambridge, Ontario, at 401.025~MHz. Measured before and after the burst, the signal-to-noise ratio in a $\pm7.2$~kHz filter is about 9.4~dB, so $E_s/N_0 \approx 11$~dB (Lab~13, step 5). Mix the carrier down (the two $x^2$ lines of \cref{page:ch11} put it at $-572$~Hz), low-pass at 7~kHz, take the discriminator, average it over one symbol, and sample once per symbol. Figure~\ref{fig:ch14-15} shows the eye and the 1651 soft values.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_tms_soft.png}
+\caption{The real burst at $t = 102.33$~s. Left: eye diagram of the one-symbol-averaged discriminator, resampled on a grid locked to the chosen sampling instants. Right: soft values at those instants. The peak deviation of an $h = 1/2$, 9600-baud signal is $hR_s/2 = 2.4$~kHz; single bits between opposite neighbours fall short of it because of the pulse shaping, so the groups are wide and skewed inwards, and the tails are long. A discriminator's soft values are informative but not Gaussian, so turning them into LLRs needs a measured scale, not the formula of Section~\ref{sec:ch14-14.4}. Source: \emph{tmicrosat2\_\allowbreak{}chan100k.cf32}, \emph{scripts/chapters-recordings/ch14\_tms\_soft.py}.}\label{fig:ch14-15}
+\end{figure}
+
+\begin{trybox}{Try it · Lab~14}
+Do this yourself: estimate the carrier from the two $x^2$ lines, build the discriminator, and draw the eye: \hyperref[lab14:step-3]{Lab~14, step 3: discriminator and eye diagram}. Then scan the timing offset and count how many channel bits come out wrong at each: \hyperref[lab14:step-5]{Lab~14, step 5: does a frame come out?}
+\end{trybox}
+
+The hard decisions from these soft values are channel bits, still scrambled and line-coded. \cref{page:ch15} turns them into bytes, and shows that the frame in this burst is intact: its checksum passes only for a narrow range of sampling instants, which is the practical meaning of a few decibels of implementation loss.
+
+\begin{trybox}{Try it · Lab~14}
+Run two open receivers, gr-satellites and satlink-rx, on the same 0.8 s of recording and compare what they recover with your own demodulator: \hyperref[lab14:step-6]{Lab~14, step 6: compare with gr-satellites and satlink-rx}.
+\end{trybox}
+
+\section{Combining repeated transmissions}\label{sec:ch14-14.10}\label{ch14:s14-10}
+
+Many beacons repeat. Some send exactly the same frame every half minute for the whole pass; others change only a counter or a few telemetry bytes. When the bits are the same, the soft values of several bursts can be added before any decision is made. This is \phantomsection\label{ch14:t-diversity-combining}\term{combining}, and it is the same idea as integration in detection (Chapter~\ref{page:ch10}), applied to bits instead of to energy.
+
+Suppose $K$ bursts carry the same bits, each received with the same SNR. If their soft values are lined up symbol by symbol and added with the right sign, the wanted part adds coherently ($K$ times the amplitude, $K^2$ times the power) while the noise adds in power ($K$ times). The SNR of the sum is $K$ times the SNR of one burst: a gain of $10\log_{10}K$~dB, 9.0~dB for eight bursts. When the bursts are weaker or stronger than each other, weight each by its own amplitude-to-noise ratio: \phantomsection\label{ch14:t-maximal-ratio-combining}\term{maximal-ratio combining} (MRC), the optimum for independent Gaussian noise.
+
+That ideal needs each burst's phase aligned with the others. If only the envelopes are added (\term{non-coherent combining}), the noise in each envelope adds a bias that does not cancel, and the gain is smaller: for binary FSK, about 6.7~dB instead of 9.0~dB at eight bursts (Figure~\ref{fig:ch14-combining}, left). Combining also needs the bursts aligned in time to a fraction of a symbol, and it needs the content to be really identical: a single changed byte is a place where combining makes things worse.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch14_combining.png}
+\caption{Top: SNR gain from combining $K$ identical bursts, coherently (MRC) and non-coherently (square-law combining of binary FSK, gain at BER $10^{-3}$), with a note on the measured gain on a real low-index AFSK beacon, whose bursts were unequal. Bottom: why a gain is not yet a frame. The probability that an 80-byte (640-bit) frame comes out exact against the residual bit error rate, with no correction and with up to four errors repaired; dotted lines mark the measured error rates after one burst, eight bursts and eight bursts plus a vote across demodulators. Source: \emph{scripts/ch10-17-labs-appendices/ch14\_combining.py}, \emph{tools/\allowbreak{}figs\_rev3/\allowbreak{}rev3\_figs.py}.}\label{fig:ch14-combining}
+\end{figure}
+
+The lower panel of the figure is the hard lesson. A frame check needs \emph{every} bit right. If 2.5~\% of the bits are wrong, as in the real example below, the chance that all 640 bits of an 80-byte frame are right is $(0.975)^{640} \approx 10^{-7}$. Repairing up to four bits helps only once the error rate is below about 1~\%. ``97~\% of the bits agree with the true frame'' sounds close; to a CRC it is as dead as noise.
+
+\begin{workedbox}{Worked example~14.5: Eight bursts of a weak AFSK beacon}
+\begin{steps}
+\item \textbf{The signal.} CubeBug-2 sends an 80-byte AX.25 beacon every 32.7~s as low-index AFSK on FM: most of the power stays in the carrier, and the data sidebands sit 8–11~dB below the total. On a 28° pass the eight usable bursts had 2–7.5~dB of $E_b/N_0$ in the sidebands, and a single burst never passed its check.
+\item \textbf{Same bits?} Line up the bursts on their flags and correlate the demodulated audio of one against another. The correlation was 0.38–0.60 across the whole frame, with a fixed sign per burst: the payload, and even the modulator's phase, repeat exactly. Empty 32.7~s slots, used as controls, gave 0.08.
+\item \textbf{Combine.} Coherent MRC of the eight bursts gained 7.4~dB over the best single burst. The bursts were not equally strong (their in-band SNRs spanned about 5~dB), so the ideal gain over the \emph{best} burst is $10\log_{10}\bigl(\sum_k \mathrm{SNR}_k/\max_k \mathrm{SNR}_k\bigr) = 7.4$~dB: the combination reached the ideal. The $10\log_{10}8 = 9.0$~dB figure applies only against a burst of average strength. A better front end (\S\ref{sec:ch14-14.3}: demodulate against the strong carrier, linearly, instead of through an FM discriminator) gained 1.8~dB more.
+\item \textbf{Count the bits.} Bit agreement with the best-fitting frame rose from 0.70 (one burst) through 0.85 (four) to 0.91 (eight), and to 0.97 with a vote across demodulator variants. The text became readable: ``Manolito ad astra! 73 to\,…''.
+\item \textbf{Check.} No candidate passed the frame check: about 16 bits were still wrong. A later copy of the true frame, from another station's decode, matched 626 of the 642 bit positions compared, and all 16 of its checksum bits.
+\item \textbf{Verdict.} The combining worked as theory says, and the reading is correct, but it is not a verified frame: about 3~dB more were needed. Reporting it that way is the point.
+\end{steps}
+\end{workedbox}
+
+Combining across \emph{stations} works the same way when several ground stations hear the same pass: each station's soft values for a frame are aligned and added. It recovers frames that no single station decodes. The details, and its limits, are in \hyperref[appD:oct2026-combine]{Appendix~D, \S\ref{sec:appD-D.10}} and \hyperref[appC:combine]{Appendix~C}.
+
+\section{Summary}
+
+\begin{itemize}
+\item The matched filter $h(t) = s(T-t)$, equivalently the correlator, maximises output SNR at $2E/N_0$. A first-order RC low-pass is at best 0.89~dB worse.
+\item For equally likely symbols in white Gaussian noise the best decision is the nearest constellation point; the decision regions are bounded by perpendicular bisectors.
+\item Coherent detection achieves the theory; differential detection uses the previous symbol as reference and loses 0.75–1.1~dB uncoded; non-coherent detection uses only energy and suits orthogonal FSK.
+\item Soft decisions carry each bit's reliability. For BPSK, $\mathrm{LLR} = 4(E_s/N_0)\,y$. Hard decisions cost 1.6~dB of capacity at rate 1/2 and about 2~dB in practice.
+\item The curves: $Q\bigl(\sqrt{2E_b/N_0}\bigr)$ for BPSK, QPSK and MSK; $\tfrac12 e^{-E_b/N_0}$ for DBPSK; $Q\bigl(\sqrt{E_b/N_0}\bigr)$ and $\tfrac12 e^{-E_b/2N_0}$ for coherent and non-coherent BFSK; $Q\bigl(\sqrt{d^2E_b/N_0}\bigr)$ for CPM ($d^2 = 1.787$ for GMSK BT 0.3); and the M-ary formulas of Section~\ref{sec:ch14-14.5}. Check theory curves against an independent formula.
+\item A BER needs about 100 errors for $\pm20$~\%; report Clopper–Pearson intervals and expect about one 95~\% interval in twenty to miss.
+\item A simple discriminator demodulator for GMSK can lose 4~dB (BT 0.5) to 9~dB (BT 0.3) against a coherent Laurent receiver: implementation loss can be larger than coding gain.
+\item Identical bursts can be combined before deciding: coherently (MRC) for $10\log_{10}K$~dB, non-coherently for less. A frame still needs every bit right: at 2.5~\% residual bit errors an 80-byte frame is exact about once in ten million tries.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Prove the matched-filter result for a rectangular pulse of amplitude $A$ and length $T$: compute the output SNR of the integrate-and-dump filter and show that it equals $2E/N_0$.
+\item Derive $P_b = Q\bigl(\sqrt{E_b/N_0}\bigr)$ for coherent orthogonal BFSK from the distance between its two signal points. Why is it exactly 3~dB worse than BPSK?
+\item At what $E_b/N_0$ does DBPSK reach BER $10^{-2}$? Coherent BPSK? Compare the gap with the gap at $10^{-5}$. Why does differential detection hurt more at low SNR, where codes operate?
+\item A Viterbi decoder is fed LLRs computed with an $E_s/N_0$ estimate that is 3~dB too high. How are the LLRs scaled? Explain why a min-sum Viterbi decoder is unaffected but a sum-product LDPC decoder is not.
+\item How many bits must you simulate to measure a BER of $10^{-6}$ with a 95~\% interval no wider than $\pm20$~\%? How long does that take at $10^{7}$ simulated bits per second?
+\item Using the alternating sum, compute the 4-FSK symbol error rate at $E_s/N_0 = 12$~dB. Then reproduce the false floor of Figure~\ref{fig:ch14-10} by replacing $\ln I_0(a)$ with $a - \tfrac12\ln(2\pi a)$ for $a > 30$ in the integral form.
+\item Repeat Worked example~14.3 for $C/N_0 = 46$~dB-Hz. Which detectors still deliver at least half the frames?
+\item Conceptual: a colleague reports that her new GMSK demodulator ``beats theory by 1~dB'' at BER $10^{-4}$. List three things you would check before believing it.
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item J. G. Proakis \& M. Salehi, \emph{Digital Communications}, 5th ed., McGraw-Hill, 2008 — the matched filter, optimum detection and the error rate of every classic modulation, including the non-coherent M-FSK sum.
+\item M. Rice, \emph{Digital Communications: A Discrete-Time Approach}, Pearson, 2009 — matched filtering and decisions on samples, with the discrete-time view used in this chapter.
+\item B. Sklar \& F. Harris, \emph{Digital Communications: Fundamentals and Applications}, 3rd ed., Pearson, 2020 — detection, hard and soft decisions, and the BER curves in a gentler style.
+\item P. A. Laurent, ``Exact and approximate construction of digital phase modulations by superposition of amplitude modulated pulses,'' \emph{IEEE Trans. Commun.} 34(2):150–160, 1986, \href{https://doi.org/10.1109/TCOM.1986.1096504}{doi:10.1109/TCOM.1986.1096504} — the decomposition behind the Laurent receiver.
+\item K. Murota \& K. Hirade, ``GMSK modulation for digital mobile radio telephony,'' \emph{IEEE Trans. Commun.} 29(7):1044–1050, 1981, doi:\nolinkurl{10.1109/TCOM.1981.1095089} — where GMSK and BT come from.
+\item \href{https://pysdr.org/content/digital\_modulation.html}{PySDR, ``Digital Modulation''} and \href{https://pysdr.org/content/pulse\_shaping.html}{``Pulse Shaping''} — free Python simulations to compare with Worked example~14.2.
+\end{itemize}

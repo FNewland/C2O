@@ -101,6 +101,8 @@ dépasse 5 secondes, le SCAO déclenche automatiquement une transition de prote
 - NOMINAL : < 5.0 degrés
 - FINE_POINT : < 1.0 degré
 **Verify:** Vitesses angulaires dans l'enveloppe nominale
+**Note:** Si `aocs.att_error` augmente, réinitialiser l'estimateur à chaud (attitude conservée, covariance regonflée) :
+**TC:** `AOCS_EST_RESET(mode=1)` (Service 8, Subtype 1, func_id 91) — uniquement si l'erreur d'attitude augmente
 **Action:** Surveiller le SCAO pendant 2-3 orbites pour confirmer la stabilité du fonctionnement après la synchronisation
 **GO/NO-GO:** SCAO en fonctionnement nominal — reprise après synchronisation temporelle terminée. Fin de la procédure.
 **BRANCH:** `aocs.mode != 1` -> GO `STEP-END` | NO-GO `STEP-5` (timeout 10 s)
@@ -114,7 +116,7 @@ toute sa capacité de contrôle d'attitude. Suivre la séquence de modes SCAO de
 **Phase 9 — mode DETUMBLE :**
 **TC:** `AOCS_SET_MODE(mode=2)` (Service 8, Subtype 1, func_id 0) — DETUMBLE
 **Justification :** DETUMBLE utilise les magnétocoupleurs et le senseur solaire pour stabiliser les vitesses angulaires du satellite.
-Référence : COM-005 (Transitions de modes SCAO), entrée en DETUMBLE.
+Référence : COM-005 (Transitions de modes SCAO), entrée en DETUMBLE.
 **Verify:** `aocs.mode` (0x020F) = 2 (DETUMBLE) en moins de 10 secondes
 **Verify:** Les vitesses angulaires commencent à diminuer : `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205), `aocs.rate_yaw` (0x0206) tendent vers zéro
 **Surveiller :** Durée : ~3-5 orbites en DETUMBLE (les vitesses angulaires doivent décroître sous 1 °/s)
@@ -128,7 +130,7 @@ Référence : COM-005 (Transitions de modes SCAO), entrée en DETUMBLE.
 **TC:** `AOCS_SET_MODE(mode=4)` (Service 8, Subtype 1, func_id 0) — NOMINAL — attendre 30 secondes, vérifier `aocs.mode` = 4
 **TC:** `AOCS_SET_MODE(mode=5)` (Service 8, Subtype 1, func_id 0) — FINE_POINT — attendre 30 secondes, vérifier `aocs.mode` = 5
 **Justification :** Chaque transition laisse au gain de la boucle d'attitude le temps de se rétablir au nouveau niveau.
-Référence : COM-005 (Transitions de modes SCAO) et COM-013 (Clôture de la recette du SCAO et déclaration NOMINAL).
+Référence : COM-005 (Transitions de modes SCAO) et COM-013 (Clôture de la recette du SCAO et déclaration NOMINAL).
 **Verify:** Après chaque transition, confirmer que `aocs.mode` est égal à la valeur commandée
 **Verify:** `aocs.att_error` (0x0217) diminue à chaque phase :
 - objectif COARSE_SUN : < 10 degrés
@@ -181,3 +183,5 @@ Référence : COM-005 (Transitions de modes SCAO) et COM-013 (Clôture de la rec
 - COM-005 : Transitions de modes SCAO ; COM-013 : Clôture de la recette du SCAO et déclaration NOMINAL
 - Dictionnaire de données du récepteur GPS et des sous-systèmes OBDH et SCAO
 - EMG-005 : Perte d'attitude (en cas d'échec de la remise en service du SCAO)
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

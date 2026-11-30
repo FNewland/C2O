@@ -8,7 +8,7 @@ There is exactly one set of on-board stores, so there must be exactly one
 number per store. ``obdh.hktm_buf_fill`` / ``event_buf_fill`` /
 ``alarm_buf_fill`` (0x0312 / 0x0313 / 0x0314) are the fills of S15 stores 1, 2
 and 4 carried in routine HK; ``OnboardTMStorage.get_status()`` is what
-TM(15,14) — and therefore the console's S15 Storage page — reports.
+TM(15,13) — and therefore the console's S15 Storage page — reports.
 
 Before the fix 0x0312 was a free-running stub: a random percentage accumulated
 against a fictitious 1000-slot capacity, drained only while the TTC carrier was
@@ -63,7 +63,7 @@ def _assert_agreement(eng, where: str) -> None:
         assert 0.0 <= reported <= 100.0, (
             f"{where}: 0x{param_id:04X} = {reported} is not a percentage"
         )
-        # And the value TM(15,14) carries is the same number again.
+        # And the value TM(15,13) carries is the same number again.
         assert reported == pytest.approx(float(st["fill_pct"]), abs=TOL)
 
 
@@ -102,9 +102,9 @@ def test_obdh_buffer_fill_tracks_s15_stores_over_time():
         "that is the free-running stub behaviour, not an 18 000-slot store"
     )
 
-    # A dump (TC(15,9)) must be reported to the operator, not raise, and the
+    # A dump (TC(15,128)) must be reported to the operator, not raise, and the
     # OBDH parameter must follow the store down when the store is cleared.
-    res = d.dispatch(15, 9, bytes([1]), None)
+    res = d.dispatch(15, 128, bytes([1]), None)
     assert res.error is None, res.error
     run(60)
     d.dispatch(15, 11, bytes([1]), None)
@@ -124,7 +124,7 @@ def test_fill_is_exactly_count_over_capacity():
     """Exact agreement, pinned against the real OnboardTMStorage.
 
     No engine, no timing: the OBDH parameters must be byte-for-byte the same
-    arithmetic ``get_status()`` publishes in TM(15,14).
+    arithmetic ``get_status()`` publishes in TM(15,13).
     """
     from smo_simulator.tm_storage import OnboardTMStorage
 
@@ -152,7 +152,7 @@ def test_fill_is_exactly_count_over_capacity():
         st = status[store_id]
         assert params[PARAM_FOR_KEY[key]] == (
             st["count"] / st["capacity"] * 100.0), (
-            f"store {store_id}: OBDH parameter and TM(15,14) must be the same "
+            f"store {store_id}: OBDH parameter and TM(15,13) must be the same "
             "arithmetic on the same store"
         )
         assert round(params[PARAM_FOR_KEY[key]], 1) == st["fill_pct"]

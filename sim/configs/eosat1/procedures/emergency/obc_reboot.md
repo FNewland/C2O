@@ -107,9 +107,9 @@ every application telecommand later in this card is rejected with error 0x0004.
 **Verify:** `obdh.mode` (0x0300) = 1 (SAFE) within 10 s --- OBC boots into SAFE mode after reboot
 **Verify:** `obdh.sw_image` (0x0311) = 1 (application) --- running from application image, not bootloader
 **Verify:** `obdh.reboot_count` (0x030A) = previous_count + 1 --- exactly one reboot occurred
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
 **Verify:** `obdh.last_reboot_cause` (0x0316) = 1 (commanded) --- reboot was from our command
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (on-demand: no HK SID carries it)
 **Verify:** `obdh.sw_version` (0x030B) = expected version --- correct software loaded
 **Verify:** `obdh.cpu_load` (0x0302) < 50 % --- CPU no longer overloaded
 **Verify:** `obdh.mem_errors` (0x031E) = 0 --- memory errors cleared by reboot
@@ -133,7 +133,7 @@ unit. Escalate to OBDH engineer for investigation.
 **TC:** `HK_ENABLE(sid=6)` (Service 3, Subtype 5) --- enable TTC periodic reporting
 **Verify:** Periodic HK packets from all enabled SIDs arriving within 30 s
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- request EPS housekeeping
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1 V --- power bus nominal
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V --- power bus nominal
 **Verify:** `eps.bat_soc` (0x0101) > 25 % --- sufficient charge
 **TC:** `HK_REQUEST(sid=2)` (Service 3, Subtype 27) --- request AOCS housekeeping
 **Verify:** `aocs.mode` (0x020F) --- record current AOCS mode (may have defaulted to COARSE_SUN or DETUMBLE)
@@ -163,6 +163,9 @@ unit. Escalate to OBDH engineer for investigation.
 investigation and potential patch upload (NOM-006).
 **Action:** If the anomaly was caused by a single-event upset (SEU), log the SEU count
 and monitor for recurrence.
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — re-set the clock: the reboot restarted it at J2000 (or follow NOM-008)
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — re-declare NOMINAL: the application boot leaves the phase at 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 within 10 s
 **GO/NO-GO:** OBC in NOMINAL mode. Reboot recovery complete.
 
 ## Recovery Actions
@@ -194,7 +197,7 @@ and monitor for recurrence.
 4. Wait 90 s and verify `obdh.sw_image` (0x0311) = 1 (application).
 5. If successful: the primary image bank is likely corrupted. Schedule a software re-upload
    to the failed bank via NOM-006 when conditions permit.
-6. If both banks fail: the OBC will remain in bootloader. Basic commanding is available
+6. If the application image will not boot (the OBC has one application image; there are no image banks): the OBC will remain in bootloader. Basic commanding is available
    but housekeeping and autonomy are limited. Escalate for anomaly resolution.
 
 ## Off-Nominal Handling
@@ -232,3 +235,5 @@ and monitor for recurrence.
 ---
 *AIG --- Artificial Intelligence Generated Content*
 *Reference: https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
+
+**NEXT:** CTG-002 (AOCS Anomaly Recovery, if the AOCS is not in its mode; else NOM-009)

@@ -31,7 +31,7 @@ applicatif et vérifie le retour de tous les sous-systèmes en fonctionnement no
 | obdh.sw_version | 0x030B | Version applicative correcte après l'amorçage |
 | obdh.cpu_load | 0x0302 | < 80 % après stabilisation |
 | obdh.temp | 0x0301 | Dans les limites |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 | aocs.mode | 0x020F | Vérifier après le basculement |
 | payload.mode | 0x0600 | Vérifier après le basculement |
 | ttc.link_status | 0x0501 | 2 (LOCKED) |
@@ -50,7 +50,7 @@ applicatif et vérifie le retour de tous les sous-systèmes en fonctionnement no
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Demander la télémesure de servitude OBDH
 **Verify:** `obdh.mode` (0x0300) — consigner le mode courant
 **Verify:** `obdh.reboot_count` (0x030A) — consigner la valeur (élevée en cas de redémarrages par chien de garde)
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.last_reboot_cause` (0x0316) — consigner la cause :
 - 0 = aucune, 1 = commandé, 2 = chien de garde, 3 = mémoire, 4 = basculement
 **Verify:** `obdh.cpu_load` (0x0302) — consigner la valeur (peut être anormalement élevée)
@@ -79,9 +79,9 @@ Si `obdh.reboot_count` > 4, la FDIR a peut-être déjà déclenché le mode surv
 **Note:** En l'absence de réponse sous 15 s, renouveler la demande. L'OBC-B est peut-être encore en début d'amorçage.
 **Verify:** `obdh.active_obc` (0x030C) = 1 (l'OBC-B est désormais actif)
 **Verify:** `obdh.sw_image` (0x0311) = 0 (chargeur d'amorçage — logiciel applicatif pas encore lancé)
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.last_reboot_cause` (0x0316) = 4 (basculement)
-**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 3) — `obdh.temp` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 1) — `obdh.temp` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.temp` (0x0301) — température de l'OBC-B dans les limites
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) — liaison TTC maintenue
 **GO/NO-GO:** OBC-B en chargeur d'amorçage — procéder à l'amorçage applicatif.
@@ -93,7 +93,7 @@ Si `obdh.reboot_count` > 4, la FDIR a peut-être déjà déclenché le mode surv
 **Verify:** Attendre 30 s l'initialisation du logiciel applicatif.
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Demander la télémesure de servitude OBDH
 **Verify:** `obdh.sw_image` (0x0311) = 1 (logiciel applicatif en cours d'exécution)
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.sw_version` (0x030B) — version correcte du logiciel applicatif
 **Verify:** `obdh.mode` (0x0300) — l'OBC devrait entrer en mode SAFE ou NOMINAL
 **Verify:** `obdh.cpu_load` (0x0302) < 80 % (aucune charge anormale sur la nouvelle unité)
@@ -108,7 +108,7 @@ Si `obdh.reboot_count` > 4, la FDIR a peut-être déjà déclenché le mode surv
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — Charge utile
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Télémesure de servitude plateforme/OBDH
 **Verify:** Toutes les réponses HK sont reçues en 15 s.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V
 **Verify:** `eps.bat_soc` (0x0101) — consigner la valeur
 **Verify:** `aocs.mode` (0x020F) — consigner le mode. Le SCAO est peut-être revenu en COARSE_SUN
 pendant le basculement. Si c'est le cas, rétablir le mode nominal après avoir confirmé la stabilité.
@@ -118,6 +118,9 @@ le basculement. La remettre en STANDBY après avoir confirmé la stabilité de l
 **Note:** Si `obdh.mode` (0x0300) = 1 (SAFE), revenir en NOMINAL une fois tous les sous-systèmes confirmés :
 **TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50) — OBC en NOMINAL
 **Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL) en 10 s
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — régler à nouveau l'horloge : le redémarrage l'a fait repartir de J2000 (ou appliquer NOM-008)
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — redéclarer NOMINAL : le démarrage de l'application laisse la phase à 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 en moins de 10 s
 **GO/NO-GO:** Tous les sous-systèmes nominaux sur l'OBC-B — basculement terminé.
 
 ### Étape 6 : Documentation après basculement
@@ -155,8 +158,10 @@ redondance d'OBC. Toute défaillance de l'OBC-B est critique pour la mission.
   `OBC_BOOT_INHIBIT(inhibit=1)` pour rester en chargeur d'amorçage. Poursuivre l'analyse depuis le chargeur d'amorçage. Il peut être nécessaire de charger
   une image applicative neuve via `MEM_LOAD`.
 - Si les sous-systèmes ne reprennent pas l'émission de HK après l'amorçage de l'OBC-B : le bus CAN est peut-être touché aussi.
-  Suivre CTG-017 (basculement sur panne de bus) pour vérifier le bus et en changer.
+  Suivre CTG-017 (basculement sur panne de bus ; CTG-022 lui est désormais renvoyée) pour vérifier le bus et en changer.
 - S'il est impossible de basculer sur l'OBC-B (commande refusée ou `obc_b_status` = 0) :
   l'OBC-B n'est peut-être pas en STANDBY ou présente une panne matérielle. Tenter de rétablir l'OBC-A
   avec `OBC_REBOOT` (func_id 52). Si l'OBC-A ne peut pas non plus être rétabli, il s'agit d'une
   urgence critique pour la mission — faire remonter l'anomalie immédiatement.
+
+**PROCÉDURE SUIVANTE :** NOM-008 (Synchronisation de l'horloge (le démarrage la réinitialise))

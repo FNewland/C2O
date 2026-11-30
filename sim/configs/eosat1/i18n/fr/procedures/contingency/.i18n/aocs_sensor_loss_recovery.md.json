@@ -19,8 +19,8 @@
   },
   {
    "id": "ctg-025-aocs-sensor-loss-recovery/prerequisites",
-   "en_hash": "d718e9abe0edb1b1",
-   "fr_hash": "ec11bd06412f7a12"
+   "en_hash": "8138197648df1137",
+   "fr_hash": "9e426b50d677b9b2"
   },
   {
    "id": "ctg-025-aocs-sensor-loss-recovery/required-telemetry",
@@ -74,9 +74,9 @@
   },
   {
    "id": "ctg-025-aocs-sensor-loss-recovery/off-nominal-handling",
-   "en_hash": "ecf70e32cd36f6d7",
-   "fr_hash": "348f588ef107c0f6"
+   "en_hash": "438a19b09a4bfc43",
+   "fr_hash": "fa0c058b049c2760"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

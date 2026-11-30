@@ -1652,8 +1652,9 @@ worksheets:
   - id: q4
     kind: check
     text:
-      en: '4. TT&C: Establish the link: TTC_SWITCH_PRIMARY (S8.1)'
-      fr: '4. TT&C : Établir la liaison : TTC_SWITCH_PRIMARY (S8.1)'
+      en: '4. TT&C: Establish the link; no transponder switch at a routine pass (keep the selected unit)'
+      fr: '4. TT&C : Établir la liaison ; pas de changement de transpondeur à un passage de routine (garder
+        l''unité sélectionnée)'
     hint:
       en: 'ttc.link_status (0x0501) = 2 (LOCKED) within 15 s; TT&C page (ground): ttc.rssi (0x0502) >
         −126 dBm, ttc.link_margin (0x0503) > 3.0 dB. No link in 15 s: TTC_SWITCH_REDUNDANT and verify
@@ -2895,9 +2896,9 @@ worksheets:
   - id: q2
     kind: check
     text:
-      en: '2. Read the clock, its reference and the slant range: REQUEST_TIME (S9.2), HK_REQUEST(sid=6),
+      en: '2. Read the clock, its reference and the slant range: REQUEST_TIME (S9.129), HK_REQUEST(sid=6),
         HK_REQUEST(sid=4)'
-      fr: '2. Lire l''horloge, sa référence et la distance oblique : REQUEST_TIME (S9.2), HK_REQUEST(sid=6),
+      fr: '2. Lire l''horloge, sa référence et la distance oblique : REQUEST_TIME (S9.129), HK_REQUEST(sid=6),
         HK_REQUEST(sid=4)'
     hint:
       en: TM(9,2) < 10 s. T_obc = obdh.obc_time (0x0309) + obdh.obc_time_fine (0x0A12) / 65536, CUC seconds
@@ -2973,10 +2974,10 @@ worksheets:
   - id: q4
     kind: check
     text:
-      en: '4. Send the time update: SET_TIME(cuc_seconds=T_corrected) (S9.1), with T_corrected = T_ground
+      en: '4. Send the time update: SET_TIME(cuc_seconds=T_corrected) (S9.128), with T_corrected = T_ground
         at send + OWLT + about 50 ms, on the J2000 epoch — a Unix time is about 9.5e8 s too large, and
         the argument goes inside the backticks: a bare SET_TIME sends cuc_seconds = 0'
-      fr: '4. Envoyer la mise à l''heure : SET_TIME(cuc_seconds=T_corrected) (S9.1), avec T_corrected
+      fr: '4. Envoyer la mise à l''heure : SET_TIME(cuc_seconds=T_corrected) (S9.128), avec T_corrected
         = T_sol à l''envoi + OWLT + environ 50 ms, sur l''époque J2000 — un temps Unix est trop grand
         d''environ 9.5e8 s, et l''argument se place à l''intérieur des backticks : un SET_TIME nu envoie
         cuc_seconds = 0'
@@ -2996,8 +2997,8 @@ worksheets:
   - id: q5
     kind: check
     text:
-      en: '5. Verify the time accuracy: REQUEST_TIME (S9.2), HK_REQUEST(sid=4)'
-      fr: '5. Vérifier l''exactitude du temps : REQUEST_TIME (S9.2), HK_REQUEST(sid=4)'
+      en: '5. Verify the time accuracy: REQUEST_TIME (S9.129), HK_REQUEST(sid=4)'
+      fr: '5. Vérifier l''exactitude du temps : REQUEST_TIME (S9.129), HK_REQUEST(sid=4)'
     hint:
       en: obdh.time_ref = 1 (GROUND) < 15 s; obdh.mode = 0 < 10 s; residual = T_obc_new − (T_ground −
         OWLT) within ±1.0 s (LEOP threshold; NOM-008 tightens it)
@@ -3486,9 +3487,9 @@ worksheets:
   - id: q6
     kind: check
     text:
-      en: '6. EPS: Confirm the exit power state: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0260) (S20.3)'
+      en: '6. EPS: Confirm the exit power state: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0260) (S20.1)'
       fr: '6. EPS : Confirmer l''état d''alimentation de sortie : HK_REQUEST(sid=1), GET_PARAM(param_id=0x0260)
-        (S20.3)'
+        (S20.1)'
     hint:
       en: eps.pl_payload (0x0113), eps.pl_fpa_cooler (0x0114), eps.pl_prop (0x014A) = 0; aocs.wheels_enabled
         (0x0260) = 0; margin positive — eps.power_gen (0x0107) above eps.power_cons (0x0106), or SoC stable
@@ -3660,9 +3661,9 @@ worksheets:
     kind: check
     text:
       en: '4. Verify the sun hold: HK_REQUEST(sid=2) every 60 s for 5 min, GET_PARAM(param_id=0x0215)
-        (S20.3)'
+        (S20.1)'
       fr: '4. Vérifier le maintien au Soleil : HK_REQUEST(sid=2) toutes les 60 s pendant 5 min, GET_PARAM(param_id=0x0215)
-        (S20.3)'
+        (S20.1)'
     hint:
       en: aocs.att_error (0x0217) < 15° within 600 s; aocs.css_sun_confidence (0x0215) > 0.5; aocs.rate_roll,
         aocs.rate_pitch, aocs.rate_yaw < 0.5°/s
@@ -3805,9 +3806,9 @@ worksheets:
     kind: check
     text:
       en: '2. Read the position fix: GET_PARAM(param_id=0x0210), GET_PARAM(param_id=0x0211), GET_PARAM(param_id=0x0212)
-        (S20.3)'
+        (S20.1)'
       fr: '2. Lire le point de position : GET_PARAM(param_id=0x0210), GET_PARAM(param_id=0x0211), GET_PARAM(param_id=0x0212)
-        (S20.3)'
+        (S20.1)'
     hint:
       en: aocs.gps_lat (0x0210) in [−90, +90]°; aocs.gps_lon (0x0211) in [−180, +180]°; aocs.gps_alt (0x0212)
         in the 495–540 km check band
@@ -4743,8 +4744,8 @@ worksheets:
   - id: q2
     kind: check
     text:
-      en: 2. Battery V & SoC — GET_PARAM(param_id=0x0100), GET_PARAM(param_id=0x0101) (S20.3)
-      fr: 2. Tension et SoC de la batterie — GET_PARAM(param_id=0x0100), GET_PARAM(param_id=0x0101) (S20.3)
+      en: 2. Battery V & SoC — GET_PARAM(param_id=0x0100), GET_PARAM(param_id=0x0101) (S20.1)
+      fr: 2. Tension et SoC de la batterie — GET_PARAM(param_id=0x0100), GET_PARAM(param_id=0x0101) (S20.1)
     hint:
       en: 'eps.bat_voltage (0x0100) ∈ [24.0, 33.6] V (GomSpace BPX 8S-1P, 100 Wh: 24.0 V empty, 28.8 V
         nominal, 33.6 V full); eps.bat_soc (0x0101) > 70 %'
@@ -5069,9 +5070,9 @@ worksheets:
     kind: check
     text:
       en: 6. Read the heater thermostat thresholds — GET_PARAM(param_id=0x0330), GET_PARAM(param_id=0x0331)
-        (S20.3)
+        (S20.1)
       fr: 6. Lire les seuils des thermostats des réchauffeurs — GET_PARAM(param_id=0x0330), GET_PARAM(param_id=0x0331)
-        (S20.3)
+        (S20.1)
     hint:
       en: battery ON at +5 °C (OFF at +10 °C), OBC ON at −10 °C (OFF at −5 °C); the card reads them, it
         does not change them
@@ -5610,10 +5611,10 @@ worksheets:
   - id: q9
     kind: check
     text:
-      en: '6. Command throughput: six rapid GET_PARAM(param_id=0x0105) … GET_PARAM(param_id=0x010A) (S20.3),
+      en: '6. Command throughput: six rapid GET_PARAM(param_id=0x0105) … GET_PARAM(param_id=0x010A) (S20.1),
         then GET_PARAM(param_id=0x0306)'
       fr: '6. Débit de commandes : six GET_PARAM(param_id=0x0105) … GET_PARAM(param_id=0x010A) rapprochées
-        (S20.3), puis GET_PARAM(param_id=0x0306)'
+        (S20.1), puis GET_PARAM(param_id=0x0306)'
     hint:
       en: all six responses within 30 s; obdh.tc_rej_count (0x0306) unchanged across the burst
       fr: les six réponses en 30 s ; obdh.tc_rej_count (0x0306) inchangé sur la rafale
@@ -5763,8 +5764,8 @@ worksheets:
   - id: q2
     kind: check
     text:
-      en: '2. CPU utilisation: GET_PARAM(param_id=0x0302) (S20.3)'
-      fr: '2. Charge du processeur : GET_PARAM(param_id=0x0302) (S20.3)'
+      en: '2. CPU utilisation: GET_PARAM(param_id=0x0302) (S20.1)'
+      fr: '2. Charge du processeur : GET_PARAM(param_id=0x0302) (S20.1)'
     hint:
       en: obdh.cpu_load (0x0302) ∈ [10, 50] % (idle is about 15–25 %)
       fr: obdh.cpu_load (0x0302) ∈ [10, 50] % (au repos, environ 15–25 %)
@@ -5956,12 +5957,12 @@ worksheets:
   - id: q1
     kind: check
     text:
-      en: '1. Enable and inventory S12 monitoring: MON_ENABLE (S12.1), MON_REPORT_DEFS (S12.12)'
-      fr: '1. Activer et inventorier la surveillance S12 : MON_ENABLE (S12.1), MON_REPORT_DEFS (S12.12)'
+      en: '1. Enable and inventory S12 monitoring: MON_ENABLE (S12.15), MON_REPORT_DEFS (S12.8)'
+      fr: '1. Activer et inventorier la surveillance S12 : MON_ENABLE (S12.15), MON_REPORT_DEFS (S12.8)'
     hint:
-      en: TM(12,13) definition report within 10 s; every shipped definition of monitoring/s12_defs present,
+      en: TM(12,9) definition report within 10 s; every shipped definition of monitoring/s12_defs present,
         none unexpected
-      fr: rapport de définitions TM(12,13) en 10 s ; toutes les définitions livrées de monitoring/s12_defs
+      fr: rapport de définitions TM(12,9) en 10 s ; toutes les définitions livrées de monitoring/s12_defs
         présentes, aucune inattendue
     step: '1'
     where:
@@ -5983,13 +5984,13 @@ worksheets:
   - id: q2
     kind: check
     text:
-      en: '2. Inventory the S19 event-action table: EA_REPORT_DEFS (S19.8)'
-      fr: '2. Inventorier la table événements-actions S19 : EA_REPORT_DEFS (S19.8)'
+      en: '2. Inventory the S19 event-action table: EA_REPORT_DEFS (S19.10)'
+      fr: '2. Inventorier la table événements-actions S19 : EA_REPORT_DEFS (S19.10)'
     hint:
-      en: TM(19,128) report within 10 s; shipped rules present and ENABLED — the momentum chain (S12 monitor
+      en: TM(19,11) report within 10 s; shipped rules present and ENABLED — the momentum chain (S12 monitor
         on aocs.h_env_frac (0x02BA) → ea 2001 → S8 func 1, the desaturation) and the TCS over-temperature
         safing chain (ea 3003)
-      fr: rapport TM(19,128) en 10 s ; règles livrées présentes et ACTIVÉES — la chaîne du moment cinétique
+      fr: rapport TM(19,11) en 10 s ; règles livrées présentes et ACTIVÉES — la chaîne du moment cinétique
         (surveillance S12 de aocs.h_env_frac (0x02BA) → ea 2001 → S8 func 1, la désaturation) et la chaîne
         de mise en sécurité sur surchauffe TCS (ea 3003)
     step: '2'
@@ -6006,8 +6007,8 @@ worksheets:
   - id: q3
     kind: check
     text:
-      en: '3. FDIR summary telemetry: GET_PARAM(param_id=0x0700), GET_PARAM(param_id=0x0701) (S20.3)'
-      fr: '3. Télémesure de synthèse FDIR : GET_PARAM(param_id=0x0700), GET_PARAM(param_id=0x0701) (S20.3)'
+      en: '3. FDIR summary telemetry: GET_PARAM(param_id=0x0700), GET_PARAM(param_id=0x0701) (S20.1)'
+      fr: '3. Télémesure de synthèse FDIR : GET_PARAM(param_id=0x0700), GET_PARAM(param_id=0x0701) (S20.1)'
     hint:
       en: 'fdir.level (0x0700) = 0; fdir.active_alarms (0x0701) = 0. Anything non-zero is a latched alarm:
         resolve it before step 4'
@@ -6191,8 +6192,8 @@ worksheets:
   - id: q4
     kind: check
     text:
-      en: '4. Payload power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.3)'
-      fr: '4. Consommation de la charge utile : HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.3)'
+      en: '4. Payload power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.1)'
+      fr: '4. Consommation de la charge utile : HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.1)'
     hint:
       en: eps.bus_voltage > 30.9 V; eps.power_cons (0x0106) up 2–3 W on the baseline (STANDBY about 2.4
         W; the 15 W cooler is not on until COM-010)
@@ -6408,8 +6409,8 @@ worksheets:
   - id: q3
     kind: check
     text:
-      en: '3. Cooler power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.3)'
-      fr: '3. Consommation du refroidisseur : HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.3)'
+      en: '3. Cooler power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.1)'
+      fr: '3. Consommation du refroidisseur : HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.1)'
     hint:
       en: eps.power_cons (0x0106) up 14–16 W on the pre-cooler baseline within 30 s; eps.bus_voltage (0x0105)
         > 30.9 V
@@ -6645,10 +6646,10 @@ worksheets:
     kind: check
     text:
       en: '1. Pre-calibration state, cooler ON first: FPA_COOLER(on=1) (S8.1 func 43), HK_REQUEST(sid=3),
-        HK_REQUEST(sid=5) (S3.27), GET_PARAM(param_id=0x060B), GET_PARAM(param_id=0x060A) (S20.3)'
+        HK_REQUEST(sid=5) (S3.27), GET_PARAM(param_id=0x060B), GET_PARAM(param_id=0x060A) (S20.1)'
       fr: '1. État avant étalonnage, refroidisseur EN MARCHE d''abord : FPA_COOLER(on=1) (S8.1 func 43),
         HK_REQUEST(sid=3), HK_REQUEST(sid=5) (S3.27), GET_PARAM(param_id=0x060B), GET_PARAM(param_id=0x060A)
-        (S20.3)'
+        (S20.1)'
     hint:
       en: tcs.cooler_fpa (0x040C) = 1 within 10 s; payload.mode (0x0600) = 1 (STANDBY); payload.fpa_ready
         (0x0610) = 1 within 600 s (cool-down about 6.5 min); payload.fpa_temp (0x0601) ∈ [−16.5, −14.5]
@@ -7018,8 +7019,8 @@ worksheets:
   - id: q2
     kind: check
     text:
-      en: '2. FPA temperature: GET_PARAM(param_id=0x0601) (S20.3)'
-      fr: '2. Température du FPA : GET_PARAM(param_id=0x0601) (S20.3)'
+      en: '2. FPA temperature: GET_PARAM(param_id=0x0601) (S20.1)'
+      fr: '2. Température du FPA : GET_PARAM(param_id=0x0601) (S20.1)'
     hint:
       en: payload.fpa_temp (0x0601) ∈ [−16.5, −14.5] °C — payload.fpa_ready (0x0610) = 1 says the same
       fr: payload.fpa_temp (0x0601) ∈ [−16.5, −14.5] °C — payload.fpa_ready (0x0610) = 1 dit la même chose
@@ -7173,10 +7174,10 @@ worksheets:
         S13_CREATE_TRANSFER(scene_id=1, size_mb=0), S13_REPORT_STATUS(transfer_id=T), S13_END_TRANSFER(transfer_id=T),
         TTC_SET_DATA_RATE(rate=0), TTC_SET_DOWNLINK_MODE(on=0)'
     hint:
-      en: ttc.tm_data_rate (0x0506) = 128000 bps; TM(13,2) open report — transfer id, block count and
+      en: ttc.tm_data_rate (0x0506) = 128000 bps; TM(13,129) open report — transfer id, block count and
         CRC-32 recorded; payload.transfer_active (0x062D) = 1, payload.transfer_progress (0x062E) rising,
         then 0x062D = 0; back at 16000 bps with ttc.downlink_mode (0x053C) = 0; CRC-32 OK on the ground
-      fr: ttc.tm_data_rate (0x0506) = 128000 bit/s ; rapport d'ouverture TM(13,2) — identifiant du transfert,
+      fr: ttc.tm_data_rate (0x0506) = 128000 bit/s ; rapport d'ouverture TM(13,129) — identifiant du transfert,
         nombre de blocs et CRC-32 consignés ; payload.transfer_active (0x062D) = 1, payload.transfer_progress
         (0x062E) en hausse, puis 0x062D = 0 ; retour à 16000 bit/s avec ttc.downlink_mode (0x053C) = 0
         ; CRC-32 correct au sol
@@ -8805,9 +8806,9 @@ worksheets:
     kind: check
     text:
       en: '1. Quantify the loss: HK_REQUEST(sid=1) (S3.27), GET_PARAM(param_id=0x014C), GET_PARAM(param_id=0x014D),
-        GET_PARAM(param_id=0x014E) (S20.3)'
+        GET_PARAM(param_id=0x014E) (S20.1)'
       fr: '1. Quantifier la perte : HK_REQUEST(sid=1) (S3.27), GET_PARAM(param_id=0x014C), GET_PARAM(param_id=0x014D),
-        GET_PARAM(param_id=0x014E) (S20.3)'
+        GET_PARAM(param_id=0x014E) (S20.1)'
     hint:
       en: record eps.sa_a_current (0x0103), eps.sa_b_current (0x0104), eps.power_gen (0x0107); eps.sa_a_yield_pct
         (0x014C) and eps.sa_b_yield_pct (0x014D) are valid while the string's bit is set in eps.sa_string_lit
@@ -9134,9 +9135,9 @@ worksheets:
     kind: check
     text:
       en: '4. Time and data integrity: HK_REQUEST(sid=2) for aocs.gps_fix, SET_TIME(cuc_seconds=T_corrected)
-        (S9.1), OBC_GPS_TIME_SYNC (S8.1 func 80), HK_REQUEST(sid=4), REQUEST_TIME (S9.2)'
+        (S9.128), OBC_GPS_TIME_SYNC (S8.1 func 80), HK_REQUEST(sid=4), REQUEST_TIME (S9.129)'
       fr: '4. Temps et intégrité des données : HK_REQUEST(sid=2) pour aocs.gps_fix, SET_TIME(cuc_seconds=T_corrected)
-        (S9.1), OBC_GPS_TIME_SYNC (S8.1 func 80), HK_REQUEST(sid=4), REQUEST_TIME (S9.2)'
+        (S9.128), OBC_GPS_TIME_SYNC (S8.1 func 80), HK_REQUEST(sid=4), REQUEST_TIME (S9.129)'
     hint:
       en: obdh.time_ref (0x0A13) ≠ 0 (1 GROUND or 2 GPS) within 15 s; T_obc within ±1 s of ground time;
         stored command queue and mass-memory partitions intact

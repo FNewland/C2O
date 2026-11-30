@@ -74,7 +74,7 @@ non plus de télémesure.
 **Note:** Lire l'avis d'échec de chaque télécommande rejetée dans le journal des commandes du MCS,
 ou le texte de l'événement 0x030B. Utiliser le code et l'étape :
 - **0x0006 à l'acceptation** avec `obdh.sw_image` (0x0311) = 0 : l'OBC est sur le
-  chargeur d'amorçage, qui n'accepte que son sous-ensemble (S17.1, S9.1, HK balise S3,
+  chargeur d'amorçage, qui n'accepte que son sous-ensemble (S17.1, S9.128, HK balise S3,
   S20.1/3 et les fonctions de maintenance S8.1). Amorcer l'application :
   LEOP-001 étape 5 au premier contact, CTG-021 (Rétablissement du chargeur d'amorçage de l'OBC) après un
   redémarrage. Dans la fenêtre CRC de 10 s qui suit OBC_BOOT_APP, l'OBC est encore sur le
@@ -138,4 +138,4 @@ masquent l'état réel.
 - État de bord non modifié par cette fiche (elle n'envoie que des requêtes HK et un
   test de liaison)
 
-**PROCÉDURE SUIVANTE :** reprendre l'activité ou le plan de passage interrompu.
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2 ; NOM-009 si aucune fiche n'était en cours)

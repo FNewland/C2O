@@ -34,7 +34,7 @@ LOW before LOS.
 ### Step 1 --- Confirm Link Quality
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- request TT&C housekeeping
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 5 s
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm within 5 s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm within 5 s
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB within 5 s
 **GO/NO-GO:** If link margin <= 3.0 dB, HOLD. If margin does not improve within
 30 s, attempt `TTC_SWITCH_REDUNDANT`. If still insufficient, defer downlink.
@@ -67,7 +67,7 @@ HIGH dumps above it
 **Verify:** `ttc.tm_data_rate` (0x0506) = 128000 bps and `ttc.tm_tier` (0x0539) =
 `ttc.tm_tier_cmd` (0x053A) = 2 within 10 s
 **Note:** Flown order (2026-08c): HK(6) link check -> catalogue -> DOWNLINK
-mode + HIGH (with the ground arm-through above) -> S13.1 open (blocks + CRC)
+mode + HIGH (with the ground arm-through above) -> S13.128 open (blocks + CRC)
 -> segments -> status -> end -> back to LOW. That is this card's Steps 1-6.
 **Note:** Do NOT command a payload mode here. There is no PLAYBACK mode and
 `PAYLOAD_SET_MODE(mode=3)` is CALIBRATION since Phase 4 — sending it would start
@@ -77,9 +77,9 @@ the whole session; S13 reads from the store, not from an instrument mode.
 
 ### Step 3a --- Open the S13 Transfer
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- TT&C housekeeping
-**TC:** `S13_CREATE_TRANSFER(scene_id=N, size_mb=0)` (Service 13, Subtype 1) --- open a
+**TC:** `S13_CREATE_TRANSFER(scene_id=N, size_mb=0)` (Service 13, Subtype 128) --- open a
 large-data transfer against the scene chosen from the catalogue in Step 2
-**Note:** The TM(13,2) reply carries the transfer id followed by
+**Note:** The TM(13,129) reply carries the transfer id followed by
 `total_blocks(u32) + crc32(u32)`. Record BOTH: the block count sizes the session
 and the CRC-32 is what the ground checks the reassembled product against.
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- payload housekeeping
@@ -87,15 +87,15 @@ and the CRC-32 is what the ground checks the reassembled product against.
 **GO/NO-GO:** Transfer open, block count and CRC-32 recorded
 
 ### Step 4 --- Walk the Segments and Monitor Progress
-**TC:** `S13_DOWNLOAD_SEGMENT(transfer_id=T, segment_num=K)` (Service 13, Subtype 3) --- request
+**TC:** `S13_DOWNLOAD_SEGMENT(transfer_id=T, segment_num=K)` (Service 13, Subtype 130) --- request
 the next block; repeat for K = 0 .. total_blocks-1
-**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 9) --- transfer status, every 60 s
+**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 133) --- transfer status, every 60 s
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- poll every 60 s
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- poll every 60 s
 **Verify:** `payload.transfer_progress` (0x062E) increasing over successive polls
 **Verify:** `ttc.link_status == 2` (0x0501, timeout 60 s) --- LOCKED maintained
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 2.0 dB throughout the session
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm throughout the session
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm throughout the session
 **Note:** Since Phase 4 the on-board transfer engine drains at the ACTIVE
 information rate `ttc.tm_data_rate` (0x0506) and STALLS when `ttc.link_status`
 (0x0501) leaves LOCKED, resuming when it returns. A frozen
@@ -111,7 +111,7 @@ go to Step 6; the transfer can be resumed at the next AOS from the same
 ### Step 5a --- Verify the Product Checksum
 **LABEL:** `STEP-5`
 **Action:** CRC-32 the reassembled product on the ground and compare with the
-value TM(13,2) reported in Step 3a.
+value TM(13,129) reported in Step 3a.
 **Note:** This is a real check, not a formality. A product damaged on board
 after capture serves DAMAGED bytes against the CLEAN checksum the instrument
 computed at capture, so a corrupted image genuinely fails verification instead
@@ -127,7 +127,7 @@ link conditions before continuing.
 
 ### Step 6 --- Terminate Downlink Session and Release the HIGH Tier
 **LABEL:** `STEP-6`
-**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 5) --- close the session
+**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 132) --- close the session
 **Note:** Closing a FULLY-dumped session DELETES the product and returns its
 storage; a partial session leaves the product on board for the next pass.
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- TT&C housekeeping
@@ -182,3 +182,5 @@ and any frame-sync interruptions in the pass log.
 - [ ] Ground station confirms data archived without corruption
 - [ ] TTC link maintained throughout (or gracefully recovered)
 - [ ] Pass log updated with downlink session summary
+
+**NEXT:** NOM-001 (Pass Startup)

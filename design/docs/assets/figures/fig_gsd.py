@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from oer_style import apply_style, COLORS, SERIES, save
 
 apply_style()
-fig, ax = plt.subplots(figsize=(8.4, 5.0))
+fig, ax = plt.subplots(figsize=(5.3, 4.2))
 
 lam = 550e-9
 h_km = [400, 500, 700, 1000]
@@ -23,7 +23,7 @@ ax.plot(D * 100, gsd_pixel, lw=1.8, color=COLORS["ink"], ls="--",
         label="pixel-limited @ 500 km (p = 6 µm, f/D = 5)")
 
 ax.axhline(5.0, color=COLORS["grey"], lw=0.9, ls=":")
-ax.text(48, 5.4, "GSD = 5 m", fontsize=8.5, color=COLORS["grey"], ha="right", clip_on=True)
+ax.text(48, 4.6, "GSD = 5 m", fontsize=8.5, color=COLORS["grey"], ha="right", va="top", clip_on=True)
 ax.axhline(1.0, color=COLORS["grey"], lw=0.9, ls=":")
 ax.text(6, 0.9, "GSD = 1 m", fontsize=8.5, color=COLORS["grey"], ha="left",
         va="top", clip_on=True)
@@ -31,7 +31,7 @@ ax.text(6, 0.9, "GSD = 1 m", fontsize=8.5, color=COLORS["grey"], ha="left",
 ax.set_xlabel("Aperture diameter (cm)")
 ax.set_ylabel("GSD (m)")
 ax.set_yscale("log")
-ax.set_title("GSD vs aperture — diffraction and pixel limits  (visible band, λ = 550 nm)")
+ax.set_title("GSD vs aperture — diffraction and pixel limits\n(visible band, λ = 550 nm)", fontsize=10.5)
 ax.set_xlim(5, 50)
 ax.set_ylim(0.2, 30)
 ax.grid(True, which="both", alpha=0.3)

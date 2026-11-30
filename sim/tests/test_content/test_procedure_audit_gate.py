@@ -27,8 +27,8 @@ Every category is pinned at zero. The categories are:
   that lives in another (or, for a ground-derived value, in none).
 * `EVENT_NAME_MISMATCH` — `PROP_BURN_START (0x0804)` when 0x0804 is
   `PROP_BURN_COMPLETE`. Referentially valid, operationally wrong.
-* `SUBTYPE_INVERTED` — `GET_PARAM … Subtype 1` when this suite's S20 uses
-  subtype 1 for SET and subtype 3 for GET.
+* `SUBTYPE_INVERTED` — `GET_PARAM … Subtype 3` when this suite's S20 uses
+  subtype 3 for SET and subtype 1 for GET (ECSS-E-ST-70-41C).
 * `ON_DEMAND_NOT_FETCHED` — a Verify / BRANCH / GO-NO-GO reads an `on_demand`
   parameter that no HK SID carries, in a step that sends no `GET_PARAM` for
   it, so the console cell the operator is told to read is empty (2026-11-02
@@ -110,7 +110,7 @@ def test_the_allowlist_has_no_stale_entries():
      "TC_UNKNOWN", "NOT_A_REAL_COMMAND"),
     ("**Verify:** event PROP_BURN_START (0x0804) within 10s\n",
      "EVENT_NAME_MISMATCH", "PROP_BURN_START"),
-    ("**TC:** `GET_PARAM(0x0101)` (Service 20, Subtype 1)\n",
+    ("**TC:** `GET_PARAM(0x0101)` (Service 20, Subtype 3)\n",
      "SUBTYPE_INVERTED", "GET_PARAM"),
     ("**Verify:** `thing` (0xEEEE) reported\n",
      "PARAM_UNKNOWN", "0xEEEE"),

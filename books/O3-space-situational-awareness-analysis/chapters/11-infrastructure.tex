@@ -1,0 +1,678 @@
+% Chapter 11 - Critical space infrastructure (writer W3)
+\providecommand{\HHI}{\mathrm{HHI}}
+\providecommand{\Nreq}{N_{\mathrm{req}}}
+\providecommand{\Nh}{N_{\mathrm{h}}}
+
+\chapter{Critical space infrastructure}\label{ch:11}
+
+Some satellites matter more than others because many people depend on what they do
+together. A navigation constellation times the world's financial transactions and power
+grids; two or three weather satellites in sun-synchronous orbit feed every numerical forecast;
+a data-relay system keeps a crewed station in contact with the ground. These systems fail
+in ways a count of objects cannot show: a ground control centre goes down, a broadcast health
+flag is set before anyone announces it, an ageing fleet runs out of replacements because one
+launcher is grounded. This chapter treats the second tier of the book's framing: critical
+space infrastructure. It asks how many satellites a service needs, how many it has, how long
+they will last, what else they depend on, and how concentrated the means of replacing them
+are, all from public data.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Explain what makes a space system critical and state the required number of
+        satellites for a service from its published performance standard.
+  \item Compute availability ratios and redundancy margins from broadcast and authority
+        health data, and explain why the two sources can disagree.
+  \item Derive the right-censored Weibull likelihood and explain why planned retirements
+        must be censored rather than counted as failures.
+  \item Compute expected retirements of an ageing fleet and a replenishment forecast with
+        an interval.
+  \item Compute single-point-of-failure capacity losses on a dependency graph and the
+        Herfindahl--Hirschman index of launch and ground-segment concentration, and critique
+        what each leaves out.
+\end{itemize}
+\end{outcomes}
+
+\section{What makes a space system critical}\label{sec:11-critical}
+
+Criticality is a property of dependence, not of a satellite. A system is critical when the
+loss of its service would harm many users or essential functions and there is no quick
+substitute. Three questions sort systems: how many sectors depend on the service and how
+strongly; how much spare capacity it has; and how fast it can recover. In the INFORM language
+of \cref{ch:01} these are exposure, vulnerability and lack of coping capacity.
+
+Orrery's registry (\texttt{orrery/\allowbreak{}data/\allowbreak{}critical\_systems.\allowbreak{}json}) lists 15 systems: the six
+global and regional navigation systems (GPS, Galileo, GLONASS, BeiDou, QZSS, NavIC), the
+satellite-based augmentation systems (SBAS), geostationary and polar weather satellites,
+disaster-response Earth observation, geostationary and LEO broadband communications, data
+relay, crewed stations, and space-weather monitors. For each it records how membership is
+recognised (catalogue groups, name patterns, mission records, catalogue numbers), the
+number of satellites the service requires and the basis for it, the design life, the ground
+nodes and upstream systems it depends on with weights, the launch-vehicle families that
+replenish it with their shares, and the user sectors it serves. Values that come from a
+published standard carry \texttt{verified: true}; values chosen by Orrery for systems
+without a published requirement are labelled planning values.
+
+\section{How many are needed, and how many are working}\label{sec:11-availability}
+
+\subsection{Required numbers}
+
+A navigation service needs at least four satellites in view with good geometry everywhere,
+all the time. Constellations are designed around a number of orbital slots that achieves this
+with margin. The GPS Standard Positioning Service Performance Standard commits to a baseline
+24-slot constellation, with a probability of at least 0.95 that at least 24 operational
+satellites occupy it \citep{gps2020sps}. Galileo's full operational capability is defined by
+24 operational satellites \citep{galileo2023sdd}. NavIC needs at least four of its seven
+satellites for positioning. For SBAS, Earth observation, relay and monitoring there is no
+single published number; Orrery uses a planning value (for SBAS, two geostationary payloads
+for each of four long-running systems) and says so in every assessment that uses it.
+
+For the polar weather system the requirement is not a count but a geometry: an operational
+sounder in each of the early-morning, mid-morning and afternoon sun-synchronous planes. Orrery
+computes each member's local time of the ascending node from its right ascension of the
+ascending node and the Sun's right ascension and counts covered planes; for the geostationary
+ring it counts covered longitude slots.
+
+For a sun-synchronous orbit the local time of the ascending node (LTAN) is fixed by the angle
+between the orbit plane and the Sun:
+\begin{equation}
+  \mathrm{LTAN} = 12\,\mathrm{h} + \frac{\Omega - \alpha_\odot}{\ang{15}\,\mathrm{h}^{-1}}
+  \pmod{24\,\mathrm{h}},
+  \label{eq:11-ltan}
+\end{equation}
+with $\Omega$ the right ascension of the ascending node from the element set and $\alpha_\odot$
+the Sun's right ascension at the same instant (Orrery uses a low-precision almanac formula,
+good to about \ang{0.01}). A morning orbit descends across the equator in mid-morning and so
+has an LTAN in the evening: an LTAN near 21:30 is the classic mid-morning plane. A member counts
+for a plane if its LTAN is within a tolerance of the plane's nominal time; the registry's
+requirement, marked unverified, is an operational sounder in each plane within 1.5 h of its
+nominal equator crossing time, after the WMO's description of the core polar system. Planes drift as the orbit's precession departs from exact sun
+synchronism, so an ageing satellite can leave its plane long before it fails: coverage is a
+health indicator in its own right. On the live snapshot all three planes were covered (margin
+zero), with 64 per cent of the healthy members beyond their registry design life.
+
+\begin{workedexample}{covering a geostationary ring}
+A geostationary weather service needs imagers at, say, five longitude slots so that every
+point between \ang{60}S and \ang{60}N is seen at an elevation useful for imaging. A satellite's
+sub-satellite longitude follows from its element set as the difference between its right
+ascension and the Greenwich sidereal angle. If the slots are at \ang{-135}, \ang{-75}, \ang{0},
+\ang{76} and \ang{140} with a tolerance of \ang{10}, a healthy satellite at \ang{-137.2} covers
+the first slot, one at \ang{9.5} the third, and one at \ang{14} covers nothing, although it is
+healthy and stationary: it is a spare or a satellite in transit, and it adds to coping capacity
+but not to coverage. $\Nh$ is the number of covered slots, never the number of healthy
+satellites.
+\end{workedexample}
+
+\subsection{Availability and margin}
+
+With $\Nh$ the number of healthy members and $\Nreq$ the required number,
+\begin{equation}
+  A = \frac{\Nh}{\Nreq}, \qquad
+  \text{margin} = 100\,\frac{\Nh-\Nreq}{\Nreq}\ \text{per cent}.
+  \label{eq:11-availability}
+\end{equation}
+$A=1$ means exactly enough; $A>1$ means in-orbit redundancy; $A<1$ means a degraded
+service. For the ring and plane systems $\Nh$ is the number of covered slots or planes.
+
+\subsection{Who says a satellite is healthy?}
+
+Two public sources speak about GNSS health, and they do not always agree.
+\begin{itemize}
+  \item The \emph{broadcast}: each navigation message carries health bits for its satellite.
+        The IGS merges broadcast messages from its global network into daily RINEX navigation
+        files. The health word differs per system (GPS has six bits of SV health, Galileo
+        signal health and data-validity flags per signal, GLONASS a single bit, QZSS bits that
+        a naive ``non-zero means unhealthy'' test misreads), so each must be decoded by its own
+        rule.
+  \item The \emph{authority}: the operator's published status (for GPS the US Coast Guard
+        Navigation Center's advisories and NANU notices, for Galileo the European GNSS Service
+        Centre's constellation table).
+\end{itemize}
+Orrery counts a satellite as healthy only if its newest broadcast record, less than three days
+old, is healthy and, where the authority publishes a status less than seven days old, the
+authority calls it usable. A \emph{discrepancy} is a satellite where both sources are fresh
+and disagree, often a change in progress: a satellite set unhealthy in its broadcast before a
+notice is issued, or the reverse.
+
+\begin{workedexample}{availability on 13 November 2026}
+From the live snapshot: GPS, 32 healthy against 24 required, $A=1.33$, margin $+33$ per cent;
+Galileo, 28 healthy of 32 members (two unusable, two unhealthy), $A=1.17$; GLONASS, 24 healthy,
+$A=1.00$, margin zero; BeiDou, 36 healthy against an unverified requirement of 30, $A=1.2$;
+NavIC, 3 healthy of the 7 required for its full service, $A=0.43$. Orrery floors a system's
+status by its requirement: Strained below the requirement, Severe below 80 per cent of it,
+Critical below the minimum for service. NavIC was therefore Critical whatever its other
+indicators said, and GLONASS Strained on its zero margin and its concentration
+(\cref{sec:11-concentration}).
+\end{workedexample}
+
+\begin{holebox}[: a healthy flag is not a working service]
+\textbf{What is missing.} Health bits describe satellites, not the ground segment that
+uploads their navigation data, and not users' reception. The Galileo service outage of
+July 2019 and the GPS timing anomaly of January 2016 both degraded service with satellites
+that were broadcast as healthy or failed together through a common ground cause; local
+jamming and spoofing degrade service with a full, healthy constellation. \textbf{Which way it
+biases.} Availability is overstated whenever the fault is common-mode or on the ground.
+\textbf{How big.} A ground fault can take $A$ from above 1 to effectively 0 for every user
+while the indicator stays at 1.2. \textbf{What would fix it.} Monitor-station measurements
+of the service itself (the IGS publishes signal-in-space range errors and clock products
+that reveal anomalies), and an explicit model of the ground segment (\cref{sec:11-graph}).
+\end{holebox}
+
+\subsection{Notices and notice pressure}
+
+Operators announce planned outages (manoeuvres, clock changes, maintenance) and unscheduled
+ones (anomalies, unusable satellites) in notices: GPS NANUs, Galileo notice advisories,
+NOAA's satellite operations messages for weather satellites. Orrery classifies each notice as
+planned, unscheduled or other and counts the unscheduled ones in a rolling 30-day window, the
+\emph{notice pressure}. It is a leading indicator: a burst of unscheduled outages often
+precedes a status change. On the live snapshot the tier as a whole had 12 unscheduled outage
+notices in 30 days, five of them for the polar weather system; for the navigation systems the
+count was zero, not because nothing happened but because no public notice feed for them had
+been ingested yet. A zero from a missing feed and a zero from a quiet month look the same on a
+chart, so Orrery writes the reason in the indicator's note (``no notices stored for this
+system''). An analyst should read that note before reading the number.
+
+\section{How long satellites last}\label{sec:11-survival}
+
+\subsection{The Weibull survival model}
+
+Let $T$ be the age at which a satellite fails. Its survival function, the probability of
+working beyond age $t$, is modelled as Weibull,
+\begin{equation}
+  S(t) = \exp\!\left[-\left(\frac{t}{\lambda}\right)^{k}\right],
+  \qquad h(t) = \frac{k}{\lambda}\left(\frac{t}{\lambda}\right)^{k-1},
+  \label{eq:11-weibull}
+\end{equation}
+with scale $\lambda$ (years) and shape $k$, and hazard rate $h(t)$, the instantaneous failure
+rate given survival to $t$ \citep{weibull1951statistical}. $k<1$ describes infant mortality,
+$k=1$ a constant rate, $k>1$ wear-out. \citet{castet2009satellite} fitted Weibull models to the on-orbit failure record of a large
+population of satellites and showed how strongly the fitted shape depends on what is pooled;
+individual designs near or past their design life behave differently, which is why Orrery fits per system where it can.
+
+\subsection{Censoring}
+
+Most satellites in a fleet have not failed. Some are still working at their current age;
+some were retired on purpose; some were moved to a graveyard or de-orbited. None of these is a
+failure, and none is a lifetime: each says only that the satellite survived \emph{at least}
+to its last age. In survival analysis these observations are right-censored
+\citep{kaplan1958nonparametric,lawless2003statistical}.
+
+\begin{derivation}{the right-censored Weibull likelihood}
+Observe $n$ satellites with ages $t_i$ (to failure, retirement or now) and indicators
+$\delta_i=1$ if a failure was observed at $t_i$ and $\delta_i=0$ if the observation is
+censored. A failure contributes the density $f(t_i)=h(t_i)S(t_i)$; a censored observation
+contributes the probability of surviving that long, $S(t_i)$. The likelihood is
+\[
+  L(k,\lambda) = \prod_i f(t_i)^{\delta_i}\,S(t_i)^{1-\delta_i}
+               = \prod_i h(t_i)^{\delta_i}\,S(t_i),
+\]
+and with \cref{eq:11-weibull}, writing $z_i=t_i/\lambda$,
+\begin{equation}
+  \ln L = \sum_i \delta_i\big[\ln k - \ln\lambda + (k-1)\ln z_i\big] - \sum_i z_i^{k}.
+  \label{eq:11-loglik}
+\end{equation}
+Only failures enter the first sum; every satellite, censored or not, enters the second. The
+maximum-likelihood $(\hat k,\hat\lambda)$ maximises \cref{eq:11-loglik}. There must be at least
+one failure; with very few, the likelihood is flat and $\lambda$ is not identified.
+\end{derivation}
+
+Counting a planned retirement as a failure puts a failure at an age when the satellite was
+in fact still working. The fitted lives shorten and the shape steepens. Dropping the censored
+observations altogether is worse: it keeps only the satellites that failed, which are the
+short-lived ones.
+
+\begin{workedexample}{the cost of miscounting retirements}
+A synthetic fleet of 80 satellites is launched uniformly between 1996 and 2025, with true
+lifetimes Weibull with $k=2.0$, $\lambda=\SI{18}{years}$, and a planned retirement at a random
+age between 12 and 16 years for any satellite still working then. By 2026, 30 have failed, 30
+have been retired and 20 are still working. Fitting \cref{eq:11-loglik} three ways with
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}core.\allowbreak{}forecast.\allowbreak{}weibull\_survival\_fit}:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Treatment & $\hat k$ & $\hat\lambda$ (years) & median life (years) \\
+\midrule
+Retirements censored (Orrery) & 2.27 & 16.6 & 14.1 \\
+Retirements counted as failures & 4.09 & 12.5 & 11.4 \\
+Failures only, no censoring & 3.54 & 9.2 & 8.3 \\
+True & 2.00 & 18.0 & 15.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The median life is $\lambda(\ln2)^{1/k}$. Miscounting retirements cuts it by a quarter;
+ignoring censoring cuts it almost in half. \Cref{fig:11-weibull} shows the curves.
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch11_weibull_censoring}
+  \caption{Survival curves fitted to a synthetic fleet (seed 11): right-censored maximum
+  likelihood recovers the true curve; counting planned retirements as failures, or keeping
+  only the failures, shortens fitted lives. Synthetic data.}
+  \label{fig:11-weibull}
+\end{figure}
+
+\subsection{A non-parametric check}
+
+A Weibull is a choice. The Kaplan--Meier estimator makes none
+\citep{kaplan1958nonparametric}. Order the distinct failure ages $t_{(1)}<t_{(2)}<\ldots$; let
+$d_j$ be the number of failures at $t_{(j)}$ and $n_j$ the number still at risk just before it
+(working and not yet censored). Then
+\begin{equation}
+  \hat S(t) = \prod_{j:\,t_{(j)}\le t}\left(1-\frac{d_j}{n_j}\right),
+  \label{eq:11-km}
+\end{equation}
+a step function that drops only at failures; censored satellites leave the risk set without
+a drop. Greenwood's formula gives its variance,
+$\widehat{\Var}[\hat S(t)] = \hat S(t)^2\sum_{t_{(j)}\le t} d_j/\big(n_j(n_j-d_j)\big)$
+\citep{lawless2003statistical}. Plotting $\ln[-\ln\hat S(t)]$ against $\ln t$ is a quick test
+of the Weibull form: a Weibull gives a straight line of slope $k$. With a dozen failures the
+plot is noisy, but it shows at once whether early failures (a steep start, $k<1$) or wear-out
+(a late fall, $k>1$) dominate, and whether a single Weibull is plausible at all.
+
+\begin{orrerybox}[: survival fits with censoring]
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}infrastructure.\allowbreak{}analysis} builds lifetimes from catalogue launch dates and
+end dates; only a member judged \texttt{failed} counts as a failure:
+\begin{lstlisting}
+def lifetimes(members, now):
+    ages, failed = [], []
+    for m in members:
+        if m.launch_date is None or m.status == "spare":
+            continue
+        ended = m.status in ("retired", "failed") or not m.in_orbit
+        end = m.end_date if (ended and m.end_date is not None and m.end_date <= now) else now
+        a = (end - m.launch_date).total_seconds() / (365.25 * 86400)
+        if a <= 0:
+            continue
+        ages.append(a)
+        failed.append(is_failure(m))     # retirements are censored, not failures
+    return np.array(ages), np.array(failed, dtype=bool)
+\end{lstlisting}
+\orrery{survival\_params} fits per system when there are at least three failures among at
+least five members, else pooled over the category (all GNSS, all weather), else uses a
+labelled registry default $k=2.5$, $\lambda=1.4\times$ design life. A fit with $k$ outside
+0.3--10 or $\lambda$ above four design lives is rejected as unidentified.
+\end{orrerybox}
+
+\section{Replenishment and the margin forecast}\label{sec:11-forecast}
+
+\subsection{Expected retirements of an ageing fleet}
+
+A satellite of current age $a_i$ that is working now fails within the next $\tau$ years with
+probability
+\begin{equation}
+  P_i(\tau) = 1 - \frac{S(a_i+\tau)}{S(a_i)},
+  \label{eq:11-conditional}
+\end{equation}
+the conditional failure probability. For a Weibull with $k>1$ this grows with $a_i$: old
+satellites are more likely to go. The number of the current fleet lost by $\tau$ is a sum of
+independent Bernoulli variables, a Poisson--binomial count with
+\begin{equation}
+  \E[R(\tau)] = \sum_i P_i(\tau),\qquad
+  \Var[R(\tau)] = \sum_i P_i(\tau)\big(1-P_i(\tau)\big),
+  \label{eq:11-retirements}
+\end{equation}
+and Orrery reports a 5--95 per cent band from the normal approximation,
+$\E[R]\pm1.645\sqrt{\Var[R]}$. Announced launches that name the system in the public schedule
+add $n_{\mathrm{launch}}\times0.95$ satellites at their expected date, where
+$n_{\mathrm{launch}}$ is the registry's satellites per launch and 0.95 a flat launch success
+rate. The margin forecast is then $\Nh-\E[R(\tau)]+\text{additions}$, expressed against
+$\Nreq$, in two scenarios: no new launches, and announced launches succeed.
+
+\begin{workedexample}{how many GPS satellites in two years?}
+The live snapshot holds 40 catalogue-matched GPS satellites in orbit and not retired, aged
+from 0.6 to 29.3 years (\cref{fig:11-gps}). Under the registry default ($k=2.5$,
+$\lambda=1.4\times12=\SI{16.8}{years}$), \cref{eq:11-retirements} gives 9.8 expected
+retirements in two years (5--95 per cent: 5.6 to 14.0) and the fleet crosses the required 24
+after about three and a half years with no launches. Raise $\lambda$ to 30 years and the
+two-year expectation falls to 2.7; with $k=1.2$, $\lambda=40$ years it is 1.9. The answer is
+driven almost entirely by the assumed life of satellites that are already older than the
+default's scale: under the default a 29-year-old satellite has $S(29.3)=0.02$ and a conditional
+two-year failure probability of 0.51, whereas real GPS satellites routinely serve for more
+than 20 years.
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch11_gps_retirements}
+  \caption{Expected GPS satellites still working over five years with no new launches,
+  starting from the 40 catalogue-matched satellites in orbit (ages from the live snapshot of
+  13 Nov 2026), under the registry default Weibull and two longer-lived alternatives, with
+  5--95 per cent bands. From \orrery{orrery.\allowbreak{}risk.\allowbreak{}core.\allowbreak{}forecast.\allowbreak{}expected\_retirements}.}
+  \label{fig:11-gps}
+\end{figure}
+
+\begin{holebox}[: no failures, no ages]
+\textbf{What is missing.} Two things the survival model needs. First, failures: in the live
+snapshot not one system had three recorded failures, so all 15 used the registry default
+Weibull, a guess scaled from design life. Public catalogues record retirements and decays,
+but rarely say ``failed''. Second, ages: the GNSS members judged healthy on broadcast data are
+keyed by their PRN (pseudo-random noise code), not by catalogue number, and for GPS, Galileo,
+GLONASS and BeiDou the snapshot had no launch date for any of them. The margin forecast then
+takes their age as zero. \textbf{Which way it biases.} The missing ages make the fleet look
+new, so expected retirements are far too low: Orrery reported 0.2 expected GPS retirements
+in two years against 9.8 for the catalogue-matched fleet under the same default. The default
+Weibull itself is pessimistic for long-lived designs. The two errors partly cancel, by luck.
+\textbf{How big.} A factor of up to fifty in the expected retirements, which swamps everything
+else in the margin forecast. \textbf{What would fix it.} A PRN-to-catalogue-number table
+(the GPS and Galileo operators publish one; the IGS maintains a satellite metadata file) so
+that each healthy member carries its launch date; McDowell's satellite status records and
+the operators' notices to label failures; and a pooled fit across GNSS with design-life
+families as covariates.
+\end{holebox}
+
+\section{Dependencies and single points of failure}\label{sec:11-graph}
+
+\subsection{A dependency graph}
+
+Satellites are one segment of four: space, ground, link and user. The ground segment is
+where common-mode failures live. Infrastructure researchers distinguish physical,
+cyber, geographic and logical interdependencies \citep{rinaldi2001identifying}; Orrery
+models the physical ones as a directed graph. Nodes are ground nodes (control centres,
+ground stations, links), systems, launch-vehicle families and user sectors. Edges run from
+supplier to consumer, each with a kind (control, ground, timing, upstream, comms, link) and a
+weight $w\in(0,1]$: the share of the needed capacity that supplier can carry alone.
+
+\begin{figure}[t]
+  \centering
+  \begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[node distance=9mm and 11mm, every node/.style={font=\small},
+      box/.style={draw, rounded corners, minimum width=24mm, minimum height=7mm, align=center},
+      sys/.style={box, fill=orreryblue!10}, gnd/.style={box, fill=orrerygrey!10},
+      sec/.style={box, fill=holered!8}, >={Stealth[length=2mm]}]
+    \node[gnd] (mcs) {GPS master\\control station};
+    \node[gnd, below=of mcs] (amcs) {GPS alternate\\master control};
+    \node[sys, right=of mcs, yshift=-8.5mm] (gps) {GPS};
+    \node[gnd, above=of gps] (sbm) {SBAS master stations\\and GEO uplinks};
+    \node[sys, right=of gps] (sbas) {SBAS};
+    \node[sec, right=of sbas, yshift=8mm] (av) {Aviation};
+    \node[sec, right=of sbas, yshift=-8mm] (fin) {Finance and timing};
+    \draw[->] (mcs) -- node[above, sloped, font=\scriptsize] {control 1.0} (gps);
+    \draw[->] (amcs) -- node[below, sloped, font=\scriptsize] {control 1.0} (gps);
+    \draw[->] (gps) -- node[below, font=\scriptsize] {upstream 1.0} (sbas);
+    \draw[->] (sbm) -- node[above, sloped, font=\scriptsize] {control 1.0} (sbas);
+    \draw[->] (sbas) -- node[above, sloped, font=\scriptsize] {0.2} (av);
+    \draw[->] (gps.south east) to[bend right=25] node[below, font=\scriptsize] {0.7} (fin.south west);
+  \end{tikzpicture}
+\end{adjustbox}
+  \caption{A fragment of Orrery's dependency graph. GPS has two control centres of weight 1,
+  each a full backup; SBAS needs both its own master stations and GPS (different kinds, so
+  both are required). Weights on edges to sectors are consumer weights.}
+  \label{fig:11-graph}
+\end{figure}
+
+\subsection{The capacity model}
+
+Every kind of dependency is needed; within a kind, suppliers back each other up. For a node
+$n$ with suppliers grouped by kind $g$,
+\begin{equation}
+  C_n = \min_{g}\;\min\!\Big(1,\ \sum_{s\in g} w_{sn}\,C_s\Big),
+  \label{eq:11-capacity}
+\end{equation}
+with $C_s$ the capacity of supplier $s$, $C=1$ for nodes without dependencies and $C=0$ for a
+removed node. Evaluated in topological order, failures cascade: lose GPS and SBAS loses its
+upstream. A sector $q$ served by systems $s$ with consumer weights $v_{sq}$ loses
+\begin{equation}
+  L_q = \frac{\sum_s v_{sq}\,(1-C_s)}{\sum_s v_{sq}}
+  \label{eq:11-sectorloss}
+\end{equation}
+of its space-based service. Launch families feed a separate replenishment capacity, the
+capped sum of the surviving families' weights: losing a launcher does not stop today's
+service, it stops renewal.
+
+A \emph{stress test} removes one node at a time and records every system's capacity loss.
+A node is a single point of failure (SPOF) for a system if its removal leaves that system
+with zero capacity. Two topological measures complement it: articulation points, whose
+removal disconnects the undirected graph \citep{hopcroft1973algorithm}, and betweenness, the
+share of shortest paths through a node \citep{brandes2001faster}.
+
+\begin{workedexample}{SBAS in \cref{fig:11-graph}}
+Remove the GPS master control station: GPS keeps capacity
+$\min(1, 1.0\times0 + 1.0\times1) = 1$, because the alternate is a full backup, and nothing is
+lost. Remove GPS itself: SBAS has $\min\big(\min(1,1\times1),\ \min(1,1\times0)\big)=0$, so
+GPS is a single point of failure for SBAS. The finance-and-timing sector, if GPS were its only
+space supplier with weight 0.7, would lose $L=0.7\times1/0.7=100$ per cent of its space-based
+service; in the full registry Galileo, GLONASS and BeiDou also serve it and the loss is
+smaller. Had the alternate master control been given weight 0.5 (a warm backup that can
+carry half the load), removing the primary would leave GPS at capacity 0.5.
+\end{workedexample}
+
+\begin{orrerybox}[: capacity and stress tests]
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}infrastructure.\allowbreak{}graph} (file \texttt{orrery/\allowbreak{}risk/\allowbreak{}infrastructure/\allowbreak{}graph.\allowbreak{}py}):
+\begin{lstlisting}
+def capacities(nodes, edges, removed=()):
+    rem = set(removed)
+    by_target = {}
+    for e in edges:
+        if e["kind"] in ("serves", "launch"):
+            continue
+        by_target.setdefault(e["target"], {}).setdefault(e["kind"], []).append(e)
+    cap = {}
+    for n in _topo(nodes, edges):
+        if n in rem:
+            cap[n] = 0.0
+            continue
+        groups = by_target.get(n)
+        if not groups:
+            cap[n] = 1.0
+            continue
+        cap[n] = min(min(1.0, sum(e["weight"] * cap.get(e["source"], 1.0) for e in es)) for es in groups.values())
+    ...
+\end{lstlisting}
+(excerpt; replenishment and sector losses follow). On the live snapshot the largest
+single-node losses were 100 per cent: the BeiDou master control station for BeiDou, the
+Galileo Precise Timing Facility for Galileo, the GLONASS control centre for GLONASS, the ISRO
+Navigation Centre for NavIC, the QZSS master control stations for QZSS, GPS and the SBAS master
+stations for SBAS, and the distributed teleports of geostationary operators for GEO
+communications. GPS itself showed no single-node loss, because its alternate master control
+station is modelled as a full backup. For polar weather the worst was 40 per cent, from the
+Svalbard ground station or the subsea fibre that connects it.
+\end{orrerybox}
+
+\subsection{Reading the topology}
+
+Stress tests answer ``what if this node fails''; topology answers ``where is the network
+thin''. On the live snapshot the undirected registry graph had 14 articulation points: every
+system that is the only bridge between its own ground nodes and its user sectors (each GNSS,
+SBAS, polar weather, Earth observation, LEO broadband, relay, crewed stations and the
+space-weather monitors), plus one ground node, the Svalbard ground station, whose removal
+separates the polar systems from their only shared high-latitude downlink and its fibre. The
+highest betweenness belonged to the geostationary weather system, Galileo, GPS and LEO
+broadband, the systems that connect the most sectors to the most ground nodes. Betweenness is
+small everywhere (below 0.01) because the graph is shallow: most paths are two or three edges
+long. Topology is a cross-check, not a verdict: an articulation point with a full backup on the
+other side of it (a second, unlisted ground network) is not a weakness, and a node that is not
+an articulation point can still remove all capacity through \cref{eq:11-capacity}, as the GNSS
+control centres do.
+
+\begin{holebox}[: a graph built from public descriptions]
+\textbf{What is missing.} The weights are Orrery's qualitative judgement from public
+descriptions, not measured capacities. Backups that are not public are absent; hot
+backups are modelled as full backups whatever their real readiness. Cyber and software
+common-mode failures (one software fault in both control centres) are not modelled, nor
+are shared power, staff or network providers. Orrery's method card for the dependency graph
+still describes a reachability model, while the code uses the capacity model of
+\cref{eq:11-capacity}. \textbf{Which way it biases.} Both ways: hidden backups make real
+systems more robust than the graph; hidden common causes make them less. A full-backup
+weight removes a SPOF that an analyst with inside knowledge might keep. \textbf{How big.}
+Binary in effect: a node is or is not a SPOF depending on one weight. \textbf{What would
+fix it.} Read the indicator as a structural statement (``this system has one control
+centre in public descriptions''), never as a likelihood; vary the weights in the
+sensitivity analysis of \cref{ch:13}; and align the method card with the code.
+\end{holebox}
+
+\section{Exposure to space weather and debris}\label{sec:11-exposure}
+
+Infrastructure is exposed to the environment of \cref{ch:05,ch:09} through mechanisms that
+depend on the system. Orrery's registry lists each system's sensitivities and turns the
+current and forecast $\Kp$ into a 0--10 stress per sensitivity by a goalpost:
+\begin{equation}
+  S_m = 10\times\mathrm{clip}\!\left(\frac{\Kp - K_{p,m}^{\mathrm{lo}}}{K_{p,m}^{\mathrm{hi}}-K_{p,m}^{\mathrm{lo}}},\,0,\,1\right),
+  \label{eq:11-swstress}
+\end{equation}
+with $(\Kp^{\mathrm{lo}},\Kp^{\mathrm{hi}})$ = (4, 8) for ionospheric effects on GNSS users
+(scintillation and range errors grow in strong storms), (3, 7) for surface charging of
+geostationary satellites, (3, 7) for drag on LEO systems, scaled by a weight that falls with
+altitude (1 below \SI{400}{km}, 0.8 to \SI{600}{km}, 0.5 to \SI{1000}{km}, 0.2 above), and
+(5, 9) for radiation. The system's stress is the maximum over its sensitivities, evaluated at
+the larger of the last 24 hours' maximum $\Kp$ and the 72-hour forecast maximum. This is a
+deliberately simple screen. It says a strong storm is a hazard to this kind of system; it does
+not model a particular satellite's shielding or a receiver's tracking loops.
+
+Debris exposure is the catalogued flux through the system's shells (\cref{ch:05}), in impacts
+per \si{km^2} per year on a target. On the live snapshot it ranged from \num{8e-4} for GPS in
+MEO to 15 for polar weather satellites at \SIrange{800}{850}{km} and 67 for the LEO broadband
+shells. The polar weather system's exposure is the one to watch: a handful of large, old
+satellites in the most debris-dense band of LEO, with no rapid replacement.
+
+\begin{orrerybox}[: space-weather stress]
+\orrery{orrery.risk.infrastructure.indicators}:
+\begin{lstlisting}
+def kp_score(kp, sensitivity):
+    if kp is None:
+        return None
+    lo, hi = {"ionosphere": (4.0, 8.0), "charging": (3.0, 7.0), "drag": (3.0, 7.0), "radiation": (5.0, 9.0)}[sensitivity]
+    return float(np.clip((kp - lo) / (hi - lo), 0.0, 1.0) * 10.0)
+
+def drag_weight(alt_km):
+    if alt_km is None:
+        return 1.0
+    return 1.0 if alt_km < 400 else 0.8 if alt_km < 600 else 0.5 if alt_km < 1000 else 0.2
+\end{lstlisting}
+On 13 November 2026, with $\Kp$ at most 1, every system scored 0.
+\end{orrerybox}
+
+\section{Concentration}\label{sec:11-concentration}
+
+\subsection{The Herfindahl--Hirschman index}
+
+A system that can be replenished by only one launcher, or controlled from only one country's
+ground stations, is exposed to a single decision, accident or embargo. The
+Herfindahl--Hirschman index measures concentration of shares $s_j$ (summing to one) among
+$J$ actors \citep{herfindahl1950concentration,hirschman1945national}:
+\begin{equation}
+  \HHI = \sum_{j=1}^{J} (100\,s_j)^2,\qquad 100\le\ldots\le\HHI\le10\,000,
+  \qquad N_{\mathrm{eq}} = \frac{10\,000}{\HHI}.
+  \label{eq:11-hhi}
+\end{equation}
+One actor gives 10,000; $J$ equal actors give $10\,000/J$. The equivalent number
+$N_{\mathrm{eq}}$ reads as ``as concentrated as $N_{\mathrm{eq}}$ equal actors''. The 2023 US
+merger guidelines treat markets above 1,800 as highly concentrated
+\citep{doj2023merger}; Orrery draws that line for reference only.
+
+\begin{workedexample}{launch concentration}
+The registry gives GPS two launch families with shares 0.5 and 0.5: $\HHI=2500+2500=5000$,
+$N_{\mathrm{eq}}=2$. GLONASS has shares 0.9 and 0.1: $\HHI=8100+100=8200$,
+$N_{\mathrm{eq}}=1.22$. BeiDou, QZSS and NavIC each rely on one family: $\HHI=10\,000$. LEO
+broadband's 8,134 reflects one dominant launcher. Weather in geostationary orbit, at 2,000, is
+the least concentrated (\cref{fig:11-hhi}).
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch11_hhi}
+  \caption{Launch-vehicle and ground-segment concentration of the 15 registry systems, with
+  the 1,800 reference line. Shares are curated in the registry, not computed from launch
+  history. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:11-hhi}
+\end{figure}
+
+\Cref{fig:11-hhi} shows that national navigation systems are the most concentrated on both
+axes, by design: they are sovereign systems with sovereign launchers and ground segments.
+Concentration is not in itself bad. A single, well-run, well-protected control centre may be
+safer than three poorly run ones. The index measures how many independent decisions or
+accidents a system's continuity rests on, not how likely any of them is.
+
+\begin{holebox}[: curated shares and a short launch horizon]
+\textbf{What is missing.} Launch shares are curated in the registry from recent and planned
+launches, not computed from a full launch history, and the replenishment forecast sees only
+the launches in the public schedule (Launch Library 2 reaches about 45 days ahead with names
+specific enough to match a system). \textbf{Which way it biases.} The ``announced launches''
+scenario understates replenishment beyond a few months, so the two-year margin is pessimistic
+for systems with a steady, planned cadence. Shares drift as vehicles retire and arrive.
+\textbf{How big.} For GPS and Galileo, one or two launches a year are missing from any two-year
+forecast made from the schedule: two to eight satellites. \textbf{What would fix it.} Compute
+shares from the launch log over a rolling window, and add operator procurement plans
+(published by most agencies) as a third scenario, labelled as plans, not schedule.
+\end{holebox}
+
+\section{Putting the tier together}\label{sec:11-tier}
+
+Orrery scores each system on the INFORM pattern of \cref{ch:13}: exposure (space-weather
+stress, the debris flux in its shells), vulnerability (unhealthy share, age beyond design life,
+single-point-of-failure impact) and lack of coping capacity (margin now and in two years,
+launch and ground concentration), with the requirement floor of \cref{sec:11-availability} and
+a min-override that keeps one severe dimension visible. On the live snapshot the tier was
+Severe: six of 14 assessed systems were Strained or worse, with NavIC and SBAS Critical
+(below their requirements) and GLONASS Strained. The tier summary also reported 153 members
+judged on service data and 12,898 on orbit and catalogue data only, most of them broadband
+satellites. That last pair of numbers is worth reading first in any assessment: it says how
+much of the verdict rests on what operators publish and how much on what Orrery infers from
+orbits.
+
+\section{Summary}\label{sec:11-summary}
+
+\begin{itemize}
+  \item Criticality is dependence: many users, little spare capacity, slow recovery.
+  \item Availability $A=\Nh/\Nreq$ needs a required number from a published standard (GPS 24,
+        Galileo 24) or a labelled planning value; a satellite is healthy only if the broadcast
+        and, where it exists, the authority agree.
+  \item Satellite lifetimes are right-censored. Planned retirements are censored, not
+        failures; miscounting them shortens fitted lives by a quarter or more.
+  \item Expected retirements use conditional survival $1-S(a+\tau)/S(a)$ and a
+        Poisson--binomial band; the answer depends heavily on the assumed life of
+        satellites already past design life.
+  \item The capacity model takes the minimum over dependency kinds of the capped sum of
+        supplier weights; node-removal stress tests find single points of failure, which are
+        structural statements, not likelihoods.
+  \item HHI and its equivalent number measure launch and ground concentration; sovereign
+        navigation systems are the most concentrated.
+\end{itemize}
+
+\begin{exercises}
+  \item Galileo has 28 healthy satellites against 24 required and two satellites flagged
+        unusable by the authority but healthy in the broadcast. Compute $A$ and the margin
+        under Orrery's rule and under a rule that trusts the broadcast alone.
+  \item Show that for a Weibull with $k>1$ the conditional failure probability
+        \cref{eq:11-conditional} over a fixed $\tau$ increases with age $a$, and that for
+        $k=1$ it does not depend on $a$.
+  \item Derive the score equations $\partial\ln L/\partial k=0$ and
+        $\partial\ln L/\partial\lambda=0$ from \cref{eq:11-loglik}, and show that for fixed
+        $k$, $\hat\lambda^k=\sum_i t_i^k/\sum_i\delta_i$.
+  \item ($\star$) Using the result of the previous exercise, explain why $\lambda$ is not
+        identified when $\sum_i\delta_i$ is small, and why Orrery rejects fits with
+        $\hat\lambda$ above four design lives.
+  \item Coding. Reproduce the worked example of \cref{sec:11-survival}. Use the fitting
+        function \orrery{weibull\_survival\_fit} of the module
+        \orrery{orrery.\allowbreak{}risk.\allowbreak{}core.\allowbreak{}forecast}, then
+        repeat the experiment 200 times with different seeds. Report the bias and spread of $\hat\lambda$ under each treatment.
+  \item A fleet of 10 satellites has ages $1,2,\ldots,10$ years and a Weibull life with
+        $k=2$, $\lambda=12$ years. Compute $\E[R(2)]$ and the 5--95 per cent band by hand and
+        check with \orrery{forecast.\allowbreak{}expected\_retirements}.
+  \item In \cref{fig:11-graph}, give the SBAS master stations two suppliers of weight 0.6
+        each instead of one of weight 1. What is SBAS's capacity after losing one? After
+        losing GPS? Which node is now a SPOF?
+  \item Compute the HHI and equivalent number for launch shares $(0.6, 0.25, 0.15)$. What
+        is the smallest share a new entrant must win to bring the HHI below 1,800, if the
+        others shrink in proportion?
+  \item Coding. List the registry systems whose required number is an Orrery planning
+        value (the flag \texttt{planning\_value} is true in the registry). For each, argue whether a published standard could
+        replace it.
+  \item ($\star$) Critique the indicator ``healthy members beyond design life''. Why is a
+        high value both a warning and evidence of good engineering, and what additional data
+        would separate the two?
+  \item ($\star$) The live snapshot judged 12,898 members on orbit data only. Propose a test,
+        using manoeuvre detection (\cref{ch:04}) and decay behaviour (\cref{ch:09}), that
+        would classify a broadband satellite as failed, and estimate its false-positive rate
+        on satellites that are being deliberately lowered.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{lawless2003statistical} is the standard text on lifetime data and censoring;
+\citet{kaplan1958nonparametric} is the non-parametric counterpart to the Weibull fit.
+\citet{castet2009satellite} and the book by \citet{saleh2011spacecraft} apply survival
+analysis to satellites and subsystems. \citet{rinaldi2001identifying} is the classic framing
+of infrastructure interdependency. For GNSS requirements read the GPS performance standard
+\citep{gps2020sps} and the Galileo service definition \citep{galileo2023sdd}. The graph
+algorithms are in \citet{hopcroft1973algorithm} and \citet{brandes2001faster}; the merger
+guidelines \citep{doj2023merger} explain the HHI thresholds and their limits.
+\end{furtherreading}

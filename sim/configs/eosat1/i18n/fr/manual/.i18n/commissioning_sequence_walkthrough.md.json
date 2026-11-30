@@ -14,8 +14,8 @@
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/mcs-tab-reference",
-   "en_hash": "0a1189883893dc4e",
-   "fr_hash": "a050c14b58bb3e3d"
+   "en_hash": "4d0a2fb8beba8b08",
+   "fr_hash": "0056b8b136b7ddc0"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-0--pre-contact-configuration-ground-only",
@@ -24,8 +24,8 @@
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-0--pre-contact-configuration-ground-only/01-configure-ground-station--override-pass",
-   "en_hash": "9a87524f5dee4652",
-   "fr_hash": "77fa997a8eafac2c"
+   "en_hash": "f7823adfc66818bf",
+   "fr_hash": "2a35fcbd59f18588"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-1--first-signal-bootloader-telemetry-reception",
@@ -34,8 +34,8 @@
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-1--first-signal-bootloader-telemetry-reception/11-ping-the-spacecraft-connection-test",
-   "en_hash": "a11dbacc7baf22ac",
-   "fr_hash": "9cd21fd652afc6d7"
+   "en_hash": "bd802ab06f01072c",
+   "fr_hash": "4da08a2994233d56"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-1--first-signal-bootloader-telemetry-reception/12-verify-beacon-telemetry-sid-11",
@@ -74,8 +74,8 @@
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-4--initial-platform-health-check/42-verify-eps-power-status",
-   "en_hash": "be3f0426158faebd",
-   "fr_hash": "1ec6fd61178fbd6c"
+   "en_hash": "0de2894b9fd243c3",
+   "fr_hash": "0e842a1dc370b201"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-4--initial-platform-health-check/43-verify-power-line-switch-states",
@@ -119,13 +119,13 @@
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-6--set-on-board-time/61-request-current-time",
-   "en_hash": "3f6112c1516d5977",
-   "fr_hash": "43d85caa413266e5"
+   "en_hash": "6bd782d9edc290c4",
+   "fr_hash": "ffecd86cbaabcb24"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-6--set-on-board-time/62-upload-corrected-time",
-   "en_hash": "fc6b2fc1e7be3522",
-   "fr_hash": "f753e3214757119d"
+   "en_hash": "980b52cdf6f9fd63",
+   "fr_hash": "90a82a4d88f4995e"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-7--sequential-power-on-heaters-first-then-aocs",
@@ -159,8 +159,8 @@
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-7--sequential-power-on-heaters-first-then-aocs/75-verify-power-budget-after-aocs-power-on",
-   "en_hash": "84b97ac5908b2a60",
-   "fr_hash": "230a28e79d97790a"
+   "en_hash": "686bb722e206fe48",
+   "fr_hash": "5e263f179b1f24fe"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-8--upload-tle-for-orbit-determination",
@@ -169,8 +169,8 @@
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-8--upload-tle-for-orbit-determination/81-upload-tle--orbit-state-vector",
-   "en_hash": "82baa06900a1b4d6",
-   "fr_hash": "c1cbcdf90c5ab93b"
+   "en_hash": "a811f5db993f29d8",
+   "fr_hash": "5b5e29ac60bb3c04"
   },
   {
    "id": "eosat-1-full-commissioning-sequence-spacecraft-off--payload-operations/phase-9--aocs-mode-progression-rate-damping--sun-pointing--nadir",
@@ -363,5 +363,5 @@
    "fr_hash": "2a99c955a0ad5e99"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

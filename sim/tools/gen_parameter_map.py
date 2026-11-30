@@ -93,7 +93,7 @@ def build() -> str:
     A("| **HK SID** | Housekeeping structures that carry this parameter in "
       "routine telemetry. Blank means it is never downlinked routinely. |")
     A("| **S20** | `on_demand: true` — readable with `GET_PARAM` "
-      "(S20.3 in this suite; see `docs/PUS_SERVICE_REFERENCE.md`). |")
+      "(S20.1 in this suite; see `docs/PUS_SERVICE_REFERENCE.md`). |")
     A("| **Ground limits** | Yellow/red bands from `mcs/limits.yaml`, checked "
       "by the MCS on every sample. |")
     A("| **S12** | On-board monitors from `monitoring/s12_definitions.yaml`. "

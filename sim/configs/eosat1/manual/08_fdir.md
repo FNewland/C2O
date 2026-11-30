@@ -51,8 +51,8 @@ sequence autonomously:
 | 3    | Power off payload                               | PLD       |
 | 4    | Shed non-essential loads                        | EPS       |
 | 5    | Activate essential heaters (battery, OBC)       | TCS       |
-| 6    | Reduce TM rate to 0.1 Hz                        | OBDH      |
-| 7    | Set TTC to receive-priority mode                | TTC       |
+| 6    | Hold the S-band TM at the LOW rung, 16 kbit/s (`ttc.yaml` safe_tier); HIGH is refused | TTC |
+| 7    | Keep the receiver powered (the TT&C receive line is never shed) | TTC |
 | 8    | Generate safe mode event packet                 | OBDH      |
 
 Safe mode is designed to be power-positive under all illumination conditions, ensuring
@@ -68,7 +68,7 @@ the spacecraft can sustain itself indefinitely until ground intervention.
 | EPS-02  | bus_voltage < 27.7 V           | 0x0105 < 27.7  | Safe mode entry             |
 | EPS-03  | bat_temp > 45 C                | 0x0102 > 45    | Inhibit battery charge      |
 | EPS-04  | bat_temp < 0 C                 | 0x0102 < 0     | Battery heater thermostat (see TCS-01) |
-| EPS-05  | String yield < 70 % while lit, 30 s | 0x014C / 0x014D (valid while 0x014E bit set) | Report only: TM(12,9) + S5 event 0x914C / 0x914D. The ground decides (CTG-009) |
+| EPS-05  | String yield < 70 % while lit, 30 s | 0x014C / 0x014D (valid while 0x014E bit set) | Report only: TM(12,12) + S5 event 0x914C / 0x914D. The ground decides (CTG-009) |
 | EPS-06  | bus_voltage > 34.0 V           | 0x0105 > 34.0  | Shunt excess power          |
 | EPS-07  | Battery SoC critical (< 10 %)  | S5 event 0x0102 BATTERY_SOC_CRITICAL | Payload line OFF: S19 ea 1001 dispatches `EPS_POWER_OFF` (S8 func 20, line 3) |
 
@@ -150,7 +150,7 @@ such a monitor fired on *either* crossing. As a result, ea 3003 (OBC overtemp
 overtemp → transmitter OFF) switched the transmitter off when the battery was
 cold. The overtemperature rules 3001, 3002, 3003, 4002 and 6002 are now armed
 on the high limit only (`limit: high` in `s19_rules.yaml`, section 7.1). The
-low crossing is still reported to the ground as TM(12,9) and as an S5 event
+low crossing is still reported to the ground as TM(12,12) and as an S5 event
 (0x9406 for the OBC).
 
 **OBC under-temperature (TCS-03).** The on-board response to a cold OBC is the
@@ -285,7 +285,7 @@ Each monitoring definition specifies:
 Both the repetition count (`repetition`, default 1) and the validity
 condition follow PUS-C. While the validity condition is false, the definition
 is *unchecked*: it is neither violated nor nominal. The solar-array yield
-monitors (EPS-05) use both fields. Neither field is carried in the TM(12,13)
+monitors (EPS-05) use both fields. Neither field is carried in the TM(12,9)
 record. The transition report states which limit was crossed, low or high.
 
 When a monitoring check fails, the OBC generates a PUS S5 event packet with the
@@ -299,20 +299,20 @@ corresponding Event ID. This event is:
 
 | Command           | Mnemonic          | Subtype | Description                                                |
 |-------------------|-------------------|---------|------------------------------------------------------------|
-| Enable service    | `MON_ENABLE`      | S12.1   | Enable on-board limit checking globally                     |
-| Disable service   | `MON_DISABLE`     | S12.2   | Disable on-board limit checking globally                    |
-| Enable one        | `MON_ENABLE_DEF`  | S12.3   | Enable ONE definition, addressed by `mon_id`                |
-| Disable one       | `MON_DISABLE_DEF` | S12.4   | Disable ONE definition, addressed by `mon_id`               |
-| Add definition    | `MON_ADD_DEF`     | S12.6   | `mon_id`, `param_id`, `check_type`, low and high limits     |
-| Delete definition | `MON_DEL_DEF`     | S12.7   | Delete ONE definition, addressed by `mon_id`                |
-| Report defs       | `MON_REPORT_DEFS` | S12.12  | Report the whole on-board definition table → **TM(12,13)**  |
+| Enable service    | `MON_ENABLE`      | S12.15   | Enable on-board limit checking globally                     |
+| Disable service   | `MON_DISABLE`     | S12.16   | Disable on-board limit checking globally                    |
+| Enable one        | `MON_ENABLE_DEF`  | S12.1   | Enable ONE definition, addressed by `mon_id`                |
+| Disable one       | `MON_DISABLE_DEF` | S12.2   | Disable ONE definition, addressed by `mon_id`               |
+| Add definition    | `MON_ADD_DEF`     | S12.5   | `mon_id`, `param_id`, `check_type`, low and high limits     |
+| Delete definition | `MON_DEL_DEF`     | S12.6   | Delete ONE definition, addressed by `mon_id`                |
+| Report defs       | `MON_REPORT_DEFS` | S12.8  | Report the whole on-board definition table → **TM(12,9)**  |
 
 There is no S12.15/S12.16: 12.1 and 12.2 are the whole-service switches and
 12.3/12.4 are the per-definition ones. `mon_id` addresses the *definition*, not
 the parameter — a parameter may carry several monitors (a WARNING tier and an
 ALARM tier), which is why the id is separate.
 
-**TC(12,12) → TM(12,13)** is how the ground reads back what the spacecraft
+**TC(12,8) → TM(12,9)** is how the ground reads back what the spacecraft
 actually holds, rather than what the ground database believes it uploaded. It
 is what the MCS FDIR panel's "Refresh from Spacecraft" button sends. The report
 is `count(u16)` followed by `count` fixed 14-octet records:
@@ -322,12 +322,12 @@ is `count(u16)` followed by `count` fixed 14-octet records:
 | `mon_id`     | uint16  | Definition id |
 | `param_id`   | uint16  | Monitored parameter |
 | `check_type` | uint8   | 0 = absolute (value in band), 1 = delta (change since the last check) |
-| `enabled`    | uint8   | Per-definition enable state (S12.3 / S12.4) |
+| `enabled`    | uint8   | Per-definition enable state (S12.1 / S12.2) |
 | `low_limit`  | float32 | Low limit |
 | `high_limit` | float32 | High limit |
 
-Limit *transitions* are reported separately, as TM(12,9) (limit entered) and
-TM(12,10) (returned to nominal).
+Limit *transitions* are reported separately, as TM(12,12) (limit entered) and
+TM(12,12) (returned to nominal).
 
 ## 7. PUS Service 19 — Event-Action Triggering {#7-pus-service-19--event-action-triggering}
 
@@ -356,33 +356,39 @@ from the ground with TC(19,1) always uses `any`.
 |------------------------|---------|------------------------------------------|
 | Enable event-action    | S19.1   | Enable a specific event-action link      |
 | Disable event-action   | S19.2   | Disable a specific event-action link     |
-| Report event-actions   | S19.8   | Report all active event-action definitions |
+| Report event-actions   | S19.10   | Report all active event-action definitions |
 
 ### 7.3 Typical FDIR Chain Example {#73-typical-fdir-chain-example}
 
 ```
-S12 monitor: bat_soc < 25%
-  --> S5 event: EPS_LOW_SOC_WARNING
-    --> S19 action: OBC_SET_MODE(SAFE)
-      --> Safe mode sequence executes
-        --> S5 event: SAFE_MODE_ENTERED
+Battery SoC falls below 10 %
+  --> S12 "EPS Battery SoC Critical" (ALARM) reported in TM(12,12)
+  --> S5 event: BATTERY_SOC_CRITICAL (0x0102)
+    --> S19 ea 1001: EPS_POWER_OFF(line 3, payload)
+    --> S19 ea 1002: EPS_FPA_COOLER(off)
+    --> S19 ea 1003: EPS_PAYLOAD_MODE(0)
+      --> SoC stage 3 (survival) is already in force (§8)
 ```
 
 ## 8. Progressive Load Shed Thresholds {#8-progressive-load-shed-thresholds}
 
-The EPS FDIR implements a tiered load shedding strategy based on battery state of charge.
-Each threshold triggers progressively more aggressive power reduction:
+Two ladders shed load. The **SoC stages** (on-board table
+`eps.load_shed.soc_stage_thresholds_pct`, actions in `fdir/fault_propagation.yaml`):
 
-| SoC Threshold | FDIR Level | Actions                                               |
-|---------------|------------|-------------------------------------------------------|
-| < 50%         | Level 1    | Inhibit payload imaging; reduce HK rate to 0.5 Hz     |
-| < 35%         | Level 2    | Command AOCS to COARSE_SUN; shed non-essential loads   |
-| < 25%         | Level 3    | Safe mode entry; only essential loads remain           |
-| < 15%         | Level 4    | Emergency mode; OBC + TTC only; all other loads off    |
+| SoC Threshold | Stage | Actions                                               |
+|---------------|-------|-------------------------------------------------------|
+| < 30 %        | 1 Power conservation | Payload to STANDBY; FPA cooler line off; heater duty halved |
+| < 20 %        | 2 Payload offline | Payload line off; AOCS to the COARSE_SUN safe hold; heater duty 0 |
+| < 10 %        | 3 Survival | Also the propulsion line off and TX power minimal; battery heater only |
 
-Each level includes all actions from previous levels. Recovery from load shedding is a
-ground-commanded activity — the FDIR does not automatically restore loads when SoC
-recovers.
+The **bus-voltage shed** (`eps.bus_protection` and `eps.load_shed.levels_v`) opens
+the lines one by one as the bus falls: payload 28.4 V, FPA cooler 27.8 V,
+transmitter 27.2 V, wheels 26.5 V, propulsion 26.1 V; EPS safe mode at 27.7 V.
+Lines opened by the bus-voltage shed are restored automatically, one per tick,
+once the bus is back above 28.9 V (28.4 + 0.5 V hysteresis). Loads cut by an SoC
+stage are restored by the ground (CTG-001, CTG-023). The ground ladder on the
+cards: < 28.4 V CTG-001; < 27.7 V CTG-005; EMG-002 only at SoC < 10 % or bus
+< 26.1 V.
 
 ## 9. Contingency Response Matrix {#9-contingency-response-matrix}
 
@@ -419,12 +425,11 @@ FDIR rules requires explicit ground authorisation and should be time-limited.
 | Safe mode voltage threshold  | 27.7 V  | Yes        |
 | Attitude error red limit     | 2 deg   | Yes        |
 | Body rate red limit          | 2 deg/s | Yes        |
-| Watchdog timeout             | 10 s    | No         |
+| Watchdog timeout             | 30 ticks (`obdh.yaml` watchdog_period_ticks) | No |
 | Command-loss timeout (TTC-01) | 24 h   | Yes        |
-| Load shed level 1 threshold  | 50%     | Yes        |
-| Load shed level 2 threshold  | 35%     | Yes        |
-| Load shed level 3 threshold  | 25%     | Yes        |
-| Load shed level 4 threshold  | 15%     | Yes        |
+| SoC load-shed stage 1 threshold | 30 %  | Yes        |
+| SoC load-shed stage 2 threshold | 20 %  | Yes        |
+| SoC load-shed stage 3 threshold | 10 %  | Yes        |
 
 ### 10.1 Phase Gating of FDIR Rules {#101-phase-gating-of-fdir-rules}
 
@@ -509,10 +514,10 @@ acknowledged, in either order. What returns an alarm to normal depends on its so
 
 - **Ground limit** (`mcs/limits.yaml`): the parameter is back inside its band (with
   hysteresis), or a new band on the same parameter replaces it (yellow to red, red to yellow).
-- **S12 monitor**: TM(12,10) back-to-limits for the same monitor, or the monitor is disabled
-  or deleted (TM(12,13)). At the start of each pass, after a TM reconnect, and after a
+- **S12 monitor**: TM(12,12) back-to-limits for the same monitor, or the monitor is disabled
+  or deleted (TM(12,9)). At the start of each pass, after a TM reconnect, and after a
   discontinuity in mission time (an on-board state reload or restart), the MCS also compares
-  fresh real-time values with the monitor's band, because the TM(12,10) may never arrive in
+  fresh real-time values with the monitor's band, because the TM(12,12) may never arrive in
   real time (one sent out of coverage is in the on-board store).
 - **S5 event**: an event has no condition to return to normal. It stays on the list until it
   is acknowledged, and acknowledging it removes it. The S5 events 0x9xxx and 0xAxxx mirror

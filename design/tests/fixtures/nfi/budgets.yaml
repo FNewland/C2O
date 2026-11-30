@@ -16,13 +16,13 @@ margin_policy:
       launch: 10
     link_db_min_at_CDR: 3
   course_textbook_ladder:
-    source: ECSS-E-HB-10-02A §5.2 via the course textbook Table 8.3 (SpaceCDF margin_policy.yaml)
+    source: Concurrent Spacecraft Design Table 8.4 (SpaceCDF margin_policy.yaml)
     MDR: 20
     PRR: 20
-    SRR: 15
-    PDR: 15
-    CDR: 10
-    phase_D: 5
+    SRR: 10
+    PDR: 10
+    CDR: 5
+    phase_D: 0
   note: The two references differ at SRR/PDR (15 % vs 20 %). NFI holds 20 %, which satisfies both; teach the difference.
   maturity_margins_pct:
     off_the_shelf: 5

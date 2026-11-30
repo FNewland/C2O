@@ -31,7 +31,7 @@ loads correctly, and verifies all subsystems return to nominal operation.
 | obdh.sw_version | 0x030B | Correct application version after boot |
 | obdh.cpu_load | 0x0302 | < 80% after stabilization |
 | obdh.temp | 0x0301 | Within limits |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 | aocs.mode | 0x020F | Verify post-switchover |
 | payload.mode | 0x0600 | Verify post-switchover |
 | ttc.link_status | 0x0501 | 2 (LOCKED) |
@@ -50,7 +50,7 @@ loads correctly, and verifies all subsystems return to nominal operation.
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Request OBDH housekeeping
 **Verify:** `obdh.mode` (0x0300) — record current mode
 **Verify:** `obdh.reboot_count` (0x030A) — record value (elevated if watchdog reboots)
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
 **Verify:** `obdh.last_reboot_cause` (0x0316) — record cause:
 - 0 = none, 1 = commanded, 2 = watchdog, 3 = memory, 4 = switchover
 **Verify:** `obdh.cpu_load` (0x0302) — record value (may be anomalously high)
@@ -79,9 +79,9 @@ If `obdh.reboot_count` > 4, FDIR may have already triggered safe mode.
 **Note:** If no response within 15 s, retry the request. OBC-B may still be in early boot.
 **Verify:** `obdh.active_obc` (0x030C) = 1 (OBC-B is now active)
 **Verify:** `obdh.sw_image` (0x0311) = 0 (bootloader — not yet running application)
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
 **Verify:** `obdh.last_reboot_cause` (0x0316) = 4 (switchover)
-**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 3) — `obdh.temp` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0301)` (Service 20, Subtype 1) — `obdh.temp` (on-demand: no HK SID carries it)
 **Verify:** `obdh.temp` (0x0301) — OBC-B temperature within limits
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) — TTC link maintained
 **GO/NO-GO:** OBC-B in bootloader — proceed to boot application.
@@ -93,7 +93,7 @@ If `obdh.reboot_count` > 4, FDIR may have already triggered safe mode.
 **Verify:** Wait 30 s for application to initialize.
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Request OBDH housekeeping
 **Verify:** `obdh.sw_image` (0x0311) = 1 (application running)
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (on-demand: no HK SID carries it)
 **Verify:** `obdh.sw_version` (0x030B) — correct application software version
 **Verify:** `obdh.mode` (0x0300) — OBC should enter SAFE or NOMINAL mode
 **Verify:** `obdh.cpu_load` (0x0302) < 80% (no anomalous load on new unit)
@@ -108,7 +108,7 @@ If `obdh.reboot_count` > 4, FDIR may have already triggered safe mode.
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — Payload
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Platform/OBDH housekeeping
 **Verify:** All HK responses received within 15 s.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V
 **Verify:** `eps.bat_soc` (0x0101) — record value
 **Verify:** `aocs.mode` (0x020F) — record mode. AOCS may have reverted to COARSE_SUN
 during the switchover. If so, restore to nominal mode after confirming stability.
@@ -118,6 +118,9 @@ switchover. Restore to STANDBY after confirming OBC stability.
 **Note:** If `obdh.mode` (0x0300) = 1 (SAFE), restore to NOMINAL once all subsystems are confirmed:
 **TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50) — OBC to NOMINAL
 **Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL) within 10 s
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — re-set the clock: the reboot restarted it at J2000 (or follow NOM-008)
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — re-declare NOMINAL: the application boot leaves the phase at 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 within 10 s
 **GO/NO-GO:** All subsystems nominal on OBC-B — switchover complete.
 
 ### Step 6: Post-Switchover Documentation
@@ -155,8 +158,10 @@ OBC redundancy. Any failure of OBC-B is mission-critical.
   `OBC_BOOT_INHIBIT(inhibit=1)` to stay in bootloader. Investigate from bootloader. May need to upload
   fresh application image via `MEM_LOAD`.
 - If subsystems do not resume HK after OBC-B boots: CAN bus may also be affected.
-  Follow CTG-017 (CAN Bus Failure Switchover) to check and switch bus.
+  Follow CTG-017 (Bus Failure Switchover; CTG-022 is retired to it) to check and switch bus.
 - If it is not possible to switch to OBC-B (command rejected or `obc_b_status` = 0):
   OBC-B may not be in STANDBY or may have a hardware fault. Attempt to recover OBC-A
   using `OBC_REBOOT` (func_id 52). If OBC-A also cannot recover, this is a
   mission-critical emergency — escalate immediately.
+
+**NEXT:** NOM-008 (Clock Synchronisation (the boot resets the clock))

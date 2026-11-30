@@ -33,7 +33,7 @@ mission suit l'horloge de votre poste au lieu du temps sol, c'est une anomalie �
 | Horloge | Détenteur | Définition | Comportement |
 |---|---|---|---|
 | **GROUND TIME** | référence de temps du segment sol | UTC absolu. Ancré sur l'époque de la mission définie dans `orbit.yaml` `t0_epoch`. | Asservi à une référence externe (GPS/NTP). La source de vérité unique sur *le moment où les choses se produisent* au sol. |
-| **ONBOARD TIME** | OBDH du satellite | l'horloge de l'OBC, en secondes CUC depuis l'époque de la mission. Démarre à **CUC 0 = 2000-01-01T12:00:00 UTC (J2000)** à la première mise en route et après chaque réinitialisation du chargeur d'amorçage. | Fonctionne librement avec la dérive de l'oscillateur ; peut être recalée par commande sol (S9,1) ou asservie au GPS (S8, fonction 80). |
+| **ONBOARD TIME** | OBDH du satellite | l'horloge de l'OBC, en secondes CUC depuis l'époque de la mission. Démarre à **CUC 0 = 2000-01-01T12:00:00 UTC (J2000)** à la première mise en route et après chaque réinitialisation du chargeur d'amorçage. | Fonctionne librement avec la dérive de l'oscillateur ; peut être recalée par commande sol (S9,128) ou asservie au GPS (S8, fonction 80). |
 | **MET** | dérivé, au sol | `ground_time - t0_epoch`, en secondes. | Calculé **une seule fois** et diffusé ; le MCS et le planificateur lisent cette valeur au lieu de la recalculer chacun à partir de sa propre idée de l'époque. |
 
 Règles qui en découlent :
@@ -96,7 +96,7 @@ référence de temps. Lisez-la avant de lire l'horloge.
 | Valeur | Nom | Signification | Dérive ? |
 |---|---|---|---|
 | 0 | `NONE` | jamais réglée depuis la dernière réinitialisation du chargeur d'amorçage. Fonctionne librement depuis CUC 0 — l'OBC se croit le 1er janvier 2000. | oui |
-| 1 | `GROUND` | réglée en dernier par commande sol (S9,1 `SET_TIME`). | oui |
+| 1 | `GROUND` | réglée en dernier par commande sol (S9,128 `SET_TIME`). | oui |
 | 2 | `GPS` | asservie au GPS avec un point GPS valide. Maintenue sur le temps vrai à chaque pas. | **non** |
 | 3 | `HOLDOVER` | était asservie au GPS, le point GPS a été perdu. Fonctionne librement à partir de sa dernière valeur. | oui |
 
@@ -162,7 +162,7 @@ horloge saine d'environ 12 ppm. Les mêmes 3 secondes dix minutes après une s
 
 Un réglage sol et une synchronisation GPS ne sont **pas** la même opération :
 
-| | `SET_TIME` sol (S9,1) | `OBC_GPS_TIME_SYNC` (S8, fonction 80) |
+| | `SET_TIME` sol (S9,128) | `OBC_GPS_TIME_SYNC` (S8, fonction 80) |
 |---|---|---|
 | source de vérité | votre horloge sol, corrigée du temps de propagation et du délai de traitement | le récepteur GPS propre au satellite |
 | `time_ref` obtenu | `GROUND` | `GPS` (puis `HOLDOVER` si le point GPS est perdu) |
@@ -181,7 +181,7 @@ le journal des événements.
 
 | Événement | ID | Levé par |
 |---|---|---|
-| `OBC_TIME_SET` | `0x030C` | réglage sol S9,1. Texte de la forme `OBC clock set by ground (S9,1): jump +12.345s, time_ref=GROUND` |
+| `OBC_TIME_SET` | `0x030C` | réglage sol S9,128. Texte de la forme `OBC clock set by ground (S9,128): jump +12.345s, time_ref=GROUND` |
 | `OBC_TIME_SYNC` | `0x030D` | synchronisation GPS — commandée, ou automatique à la réacquisition après un maintien |
 | `OBC_TIME_REF_LOST` | `0x030E` | point GPS perdu pendant l'asservissement ; `time_ref` -> HOLDOVER, la dérive reprend |
 
@@ -280,7 +280,7 @@ interne de temps écoulé du module FDIR.
 * **Mise en garde sur le redémarrage.** La source de temps sol est déterminée au démarrage du MCS ou du
   planificateur. La changer impose de redémarrer le service concerné.
 * La configuration sol ne modifie jamais le temps du satellite : le temps bord n'est modifié que
-  par télécommande (S9,1) ou par l'asservissement GPS.
+  par télécommande (S9,128) ou par l'asservissement GPS.
 * Rien d'autre que l'OBDH du satellite n'écrit le temps bord, et seule la
   référence de temps sol détient le temps sol.
 
@@ -303,7 +303,7 @@ interne de temps écoulé du module FDIR.
 
 ## Annexe A — Source de temps du système de formation {#appendix-a--training-system-time-source}
 
-**Manual-Scope:** system — cette annexe ne s'applique que lorsque le segment sol
+**Manual-Scope :** system — cette annexe ne s'applique que lorsque le segment sol
 est connecté au simulateur de formation au lieu d'un satellite. Elle n'a pas
 d'équivalent en opérations de vol, où le temps sol provient de la propre référence
 de la station.

@@ -178,13 +178,13 @@ En haut de chaque onglet, et à lire avant toute autre chose :
 
 Un paramètre passe au jaune ou au rouge selon **deux** sources **indépendantes** :
 
-* **Les limites sol** (`configs/eosat1/mcs/limits.yaml`, 51 plages) — contrôlées par
+* **Les limites sol** (`configs/eosat1/mcs/limits.yaml`, 49 plages) — contrôlées par
   le MCS à chaque échantillon. C'est le jugement propre de la salle de contrôle, et il
   couvre des paramètres que le satellite ne surveille pas du tout.
-* **Les moniteurs bord S12** (46 définitions) — le jugement du satellite.
+* **Les moniteurs bord S12** (41 définitions) — le jugement du satellite.
   Ils peuvent déclencher des actions autonomes S19 ; les limites sol ne le peuvent pas.
 
-Ce sont délibérément des ensembles différents. 29 paramètres à limites n'ont pas d'équivalent
+Ce sont délibérément des ensembles différents. 30 paramètres à limites n'ont pas d'équivalent
 S12 — courant du bus, courants par ligne, température du gyromètre, PDOP GPS — si bien
 qu'avant le câblage des limites sol, ils ne donnaient aucun repère visuel, ni d'un côté ni de l'autre.
 `docs/PARAMETER_MAP.md` indique quel paramètre relève de quel mécanisme.
@@ -308,7 +308,7 @@ Check:
   - aocs.mode = 4 (NOMINAL)
   - aocs.att_error < 0.5° (attitude good)
   - aocs.total_momentum < 50 Nms (wheels not saturated)
-  - Power: eps.bus_voltage > 30.9V (sufficient power)
+  - Power: eps.bat_soc > 60 % (bus voltage cross-check ≈ 29.8 V)
 Status: OK, proceed
 ```
 
@@ -418,15 +418,15 @@ MCS: Check contact schedule
   Link margin: 8 dB (adequate)
   Downlink capacity: ~3 Mbps
 
-MCS Command: S13 subtype 1 (initiate transfer)
+MCS Command: S13 subtype 128 (initiate transfer)
   transfer_id=1, data_type=image_0042, block_size=4096
 
-MCS Monitoring: S13 subtype 3 (request blocks)
+MCS Monitoring: S13 subtype 130 (request blocks)
   [Automatically downloads 512 blocks × 4KB = 2 MB in ~10 seconds]
   MCS plots download progress bar
   CRC verified per block
 
-MCS Command: S13 subtype 5 (end transfer)
+MCS Command: S13 subtype 132 (end transfer)
   transfer_id=1
   Response: S1.7 (transfer complete)
 ```
@@ -917,7 +917,7 @@ MCS Actions:
 | T+0m | Lancer la prise de vue | S8 func 28, scène/lignes | S5.0600 IMAGING_START |
 | T+30m | Contrôle à mi-passage | S3 SID=5 (HK_Payload) | Stockage en hausse, FPA nominal |
 | T+60m | Arrêter la prise de vue | (automatique selon la durée) | S5.0601 IMAGING_STOP, S1.7 |
-| T+70m | Télécharger l'image | S13 initialisation + blocs | S13 sous-type 3, 512 blocs |
+| T+70m | Télécharger l'image | S13 initialisation + blocs | S13 sous-type 130, 512 blocs |
 | T+80m | Vérifier le téléchargement | S3 SID=5 (HK_Payload) | Stockage diminué de 2 Mo |
 
 **Impact attendu sur la puissance :**
@@ -1034,7 +1034,7 @@ At T+6h:
     Response: S1 reports, diagnostic results in TM
 
   MCS Command 3: Update AOCS control gains
-    S20 subtype 1 (set parameter)
+    S20 subtype 3 (set parameter)
     param_id: attitude_control_gain
     value: 1.2 (increase by 20%)
     Response: S1 reports
@@ -1427,7 +1427,7 @@ S8 func 0:      Set AOCS mode
 S8 func 1:      Desaturate wheels (15-25 sec)
 S8 func 12:     Attitude acquisition (60+ sec, mode-dependent)
 S8 func 47:     Decontamination sequence (5-10 min)
-S13 subtype 3:  Large data transfer (block time: 4KB block, ~10 ms)
+S13 subtype 130:  Large data transfer (block time: 4KB block, ~10 ms)
 ```
 
 ### Commandes les plus critiques (limitantes pour la sécurité)
@@ -1436,7 +1436,7 @@ S13 subtype 3:  Large data transfer (block time: 4KB block, ~10 ms)
 S8 func 0:      Mode transition (power, thermal, attitude checks)
 S8 func 25:     Emergency load shedding (cascades to payload, AOCS)
 S8 func 43:     FPA cooler control (thermal runaway if misused)
-S13 subtype 1:  Transfer initiation (blocks other downlink activities)
+S13 subtype 128:  Transfer initiation (blocks other downlink activities)
 ```
 
 ---
@@ -1445,7 +1445,7 @@ S13 subtype 1:  Transfer initiation (blocks other downlink activities)
 
 ### Vue d'ensemble
 
-La séquence de phase de lancement et de début d'orbite (LEOP) et de recette en orbite d'EOSAT-1 mène le satellite de la séparation jusqu'aux opérations nominales en 24 heures environ, sur 16 passages au-dessus des stations sol. Le satellite évolue sur une orbite héliosynchrone d'environ 513 km (altitude moyenne) inclinée à 97,39°, de LTAN ~10:00 (période d'environ 94,5 min, 15,24 révolutions/jour). Le réseau compte cinq stations sol (Iqaluit, Troll, Svalbard, Inuvik, O'Higgins ; manuel 05 §5) ; la chronologie indicative ci-dessous n'en utilise que deux : Troll (Antarctique, −72,012° S) et Iqaluit (Canada, 63,747° N).
+La séquence de phase de lancement et de début d'orbite (LEOP) et de recette en orbite d'EOSAT-1 mène le satellite de la séparation jusqu'aux opérations nominales en 24 heures environ, sur 16 passages au-dessus des stations sol. Le satellite évolue sur une orbite héliosynchrone d'environ 513 km (altitude moyenne) inclinée à 97,39°, de LTAN ~10:00 (période d'environ 94,5 min, 15,24 révolutions/jour). Le réseau compte cinq stations sol (Iqaluit, Troll, Svalbard, Inuvik, O'Higgins ; manuel 05 §5) ; la chronologie indicative ci-dessous n'en utilise que deux : Troll (Antarctique, −72,012° S) et Iqaluit (Canada, 63,747° N).
 
 ### Phases du satellite
 
@@ -1682,9 +1682,9 @@ La chronologie suivante suppose un lancement depuis Chennai/Sriharikota sur une 
 |------|---------|---------|--------------|
 | 63a | S8.1 TTC_SET_DOWNLINK_MODE (on=1) | 79 | ttc.downlink_mode = 1 — la condition de mode pour HIGH |
 | 64 | S8.1 TTC_SET_DATA_RATE (rate=1, HIGH) | 65 | ttc.tm_data_rate = 128000 bit/s, ttc.tm_tier = ttc.tm_tier_cmd = 2. Les 10 deg sont une règle sol (le MCS avertit en dessous de 10 deg) ; à bord, HIGH exige l'antenne déployée, le mode DOWNLINK et le mode balise désactivé |
-| 65 | S13.1 lancer un transfert d'essai | — | Session de transfert ouverte |
-| 66 | S13.3 demander les blocs de données | — | Blocs reçus, CRC correct |
-| 67 | S13.5 terminer le transfert | — | Transfert terminé |
+| 65 | S13.128 lancer un transfert d'essai | — | Session de transfert ouverte |
+| 66 | S13.130 demander les blocs de données | — | Blocs reçus, CRC correct |
+| 67 | S13.132 terminer le transfert | — | Transfert terminé |
 
 **GO/NO-GO :** liaison descendante au débit maximal, aucune erreur de bloc.
 **Contingence :** si le TEB est élevé — réduire le débit (func_id=65, rate=0), vérifier la marge de liaison. Si le transfert échoue — recommencer avec une taille de bloc plus petite.

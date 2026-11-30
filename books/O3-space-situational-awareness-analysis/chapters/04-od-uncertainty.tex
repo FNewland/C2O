@@ -1,0 +1,383 @@
+\chapter{Orbit determination and uncertainty}\label{ch:04}
+
+Every orbit in a public catalogue is an estimate, and every result built on it inherits its error. A collision probability is meaningless without the uncertainty of the two orbits; a manoeuvre is only detectable if it is larger than the noise between successive element sets; a re-entry window is a statement about how fast uncertainty grows under drag. Yet public element sets come with no covariance. The analyst must therefore understand how orbits are estimated and how their errors behave, and must build and calibrate an error model from public evidence. This chapter derives batch least-squares orbit determination and its covariance, explains how uncertainty grows along track and why process noise is needed, measures the error of GP orbits against operator-derived SupGP orbits on real data with Orrery's calibration pipeline, shows how a few minutes of angles from a small telescope can shrink an orbit's along-track uncertainty by two orders of magnitude, detects manoeuvres from element histories with robust statistics, and ends with covariance realism: the property on which everything downstream depends.
+
+\begin{outcomes}
+After working through this chapter you should be able to:
+\begin{enumerate}[nosep]
+  \item \textbf{Derive} the weighted and maximum a posteriori (MAP) batch least-squares estimates and their covariance, and explain the role of the prior.
+  \item \textbf{Derive} the secular growth of along-track error from errors in semi-major axis and in drag, and use it to explain the form of an empirical error model.
+  \item \textbf{Compute} 1-sigma radial, along-track and cross-track errors of a GP orbit from Orrery's error model, and \textbf{critique} a refit of the model against SupGP.
+  \item \textbf{Explain} what an angles-only measurement constrains and what it does not, and interpret the result of a short-arc orbit update.
+  \item \textbf{Compute} robust z-scores from an element-set history and estimate the $\Delta v$ of a detected manoeuvre.
+  \item \textbf{Interpret} a covariance-realism test and explain how an unrealistic covariance biases a collision probability.
+\end{enumerate}
+\end{outcomes}
+
+\section{The orbit determination problem}\label{sec:04-od}
+
+An orbit determination (OD) problem has three parts: a state $\vect{x}$ to estimate (position and velocity at an epoch, possibly with parameters such as a ballistic coefficient), a dynamical model that propagates the state, $\vect x(t) = \vect\varphi(t; \vect x_0)$, and measurements $\vect y_k$ at times $t_k$ related to the state by a measurement model
+\begin{equation}
+  \vect y_k = \vect h_k\bigl(\vect x(t_k)\bigr) + \vect\epsilon_k, \qquad \vect\epsilon_k \sim \mathcal N(\vect 0, \mat R_k),
+  \label{eq:04-meas}
+\end{equation}
+where $\vect h_k$ maps a state to what the sensor sees (range, angles, range rate) and $\mat R_k$ is the measurement noise covariance. Radars measure range, angles and often range rate; telescopes measure two angles; GNSS receivers on board measure position. The public catalogue is the output of this process run continuously by the Space Surveillance Network with its own sensors and models; its measurements are not public.
+
+\subsection{Batch least squares}
+
+Linearise about a reference state $\vect x^*$: $\vect x_0 = \vect x^* + \delta\vect x$. Then
+\begin{equation}
+  \vect y_k - \vect h_k(\vect\varphi(t_k;\vect x^*)) \approx \mat H_k\, \delta \vect x + \vect\epsilon_k, \qquad
+  \mat H_k = \frac{\partial \vect h_k}{\partial \vect x(t_k)}\,\mat\Phi(t_k, t_0),
+  \label{eq:04-linear}
+\end{equation}
+where $\mat\Phi(t_k,t_0) = \partial\vect x(t_k)/\partial \vect x_0$ is the state transition matrix. Stacking all measurements into $\vect z = \mat H\,\delta\vect x + \vect\epsilon$ with block-diagonal noise covariance $\mat R$ gives a linear regression.
+
+\begin{derivation}{weighted and MAP least squares}
+The weighted least-squares estimate minimises $J(\delta\vect x) = (\vect z - \mat H\delta\vect x)^\top \mat R^{-1} (\vect z - \mat H\delta\vect x)$. Setting $\partial J/\partial\delta\vect x = 0$ gives the normal equations
+\[
+  (\mat H^\top \mat R^{-1}\mat H)\,\widehat{\delta\vect x} = \mat H^\top \mat R^{-1}\vect z.
+\]
+If the errors are Gaussian, $\widehat{\delta\vect x}$ is also the maximum-likelihood estimate, and since $\widehat{\delta\vect x} = (\mat H^\top \mat R^{-1}\mat H)^{-1}\mat H^\top\mat R^{-1}\vect z$ is linear in $\vect z$, its covariance is
+\[
+  \mat P = (\mat H^\top \mat R^{-1}\mat H)^{-1}\mat H^\top\mat R^{-1}\,\mat R\,\mat R^{-1}\mat H(\mat H^\top \mat R^{-1}\mat H)^{-1} = (\mat H^\top \mat R^{-1}\mat H)^{-1}.
+\]
+With a Gaussian prior $\delta\vect x \sim \mathcal N(\bar{\vect x}, \mat P_0)$, the posterior is proportional to $\exp(-\tfrac12 J - \tfrac12 (\delta\vect x - \bar{\vect x})^\top \mat P_0^{-1}(\delta\vect x - \bar{\vect x}))$; maximising it gives \cref{eq:04-map}. The prior acts exactly like additional measurements of the state with covariance $\mat P_0$.
+\end{derivation}
+
+\begin{equation}
+  \widehat{\delta\vect x} = \bigl(\mat H^\top \mat R^{-1} \mat H + \mat P_0^{-1}\bigr)^{-1}\bigl(\mat H^\top \mat R^{-1}\vect z + \mat P_0^{-1}\bar{\vect x}\bigr), \qquad
+  \mat P = \bigl(\mat H^\top \mat R^{-1}\mat H + \mat P_0^{-1}\bigr)^{-1}.
+  \label{eq:04-map}
+\end{equation}
+Because the problem is nonlinear, the solution is iterated (Gauss--Newton or Levenberg--Marquardt), relinearising about each new estimate until the correction is small \citep{tapley2004statistical}. After convergence, the residuals $\vect r_k = \vect y_k - \vect h_k(\hat{\vect x}(t_k))$ are the main diagnostic: their normalised root mean square should be near 1 if the noise model is right, and outliers are rejected and the fit repeated.
+
+Two properties of \cref{eq:04-map} recur. First, the covariance depends only on the geometry ($\mat H$) and the noise ($\mat R$, $\mat P_0$), not on the measurements themselves: a well-fitting and a badly fitting solution can have the same formal covariance. Second, directions in state space that the measurements do not constrain keep their prior uncertainty: the information matrix $\mat H^\top\mat R^{-1}\mat H$ is singular or nearly so along them, and only $\mat P_0^{-1}$ makes the problem well posed.
+
+\begin{workedexample}{why the middle of the arc is the best epoch}
+Reduce the problem to one dimension: estimate an along-track position $s_0$ at $t=0$ and an along-track rate $\dot s$ from four position measurements at $t = -1.5, -0.5, 0.5, 1.5$ hours, each with $\sigma = \SI{1}{km}$. The model is $s(t) = s_0 + \dot s\, t$, so $\mat H$ has rows $(1, t_k)$ and
+\begin{gather*}
+  \mat H^\top \mat H = \begin{pmatrix} 4 & \sum t_k \\ \sum t_k & \sum t_k^2 \end{pmatrix} = \begin{pmatrix} 4 & 0 \\ 0 & 5 \end{pmatrix}, \\
+  \mat P = \sigma^2 (\mat H^\top\mat H)^{-1} = \begin{pmatrix} 0.25 & 0 \\ 0 & 0.20 \end{pmatrix}.
+\end{gather*}
+So $\sigma_{s_0} = \SI{0.5}{km}$ and $\sigma_{\dot s} = \SI{0.45}{km/h}$, uncorrelated because the epoch is at the centre of the arc. The predicted position at time $t$ has variance $0.25 + 0.20\,t^2$: \SI{0.5}{km} at the centre, \SI{0.7}{km} at the end of the arc, \SI{10.7}{km} a day later. Choosing the epoch at the end of the arc would introduce a correlation and hide nothing; but it would make the epoch uncertainty larger. GP element sets are fitted over spans of days and published with an epoch near the end of the span, which is one reason their error grows from the moment they are published.
+\end{workedexample}
+
+\section{How uncertainty grows}\label{sec:04-growth}
+
+\subsection{Covariance propagation}
+
+A covariance at epoch is propagated to time $t$ through the state transition matrix,
+\begin{equation}
+  \mat P(t) = \mat\Phi(t,t_0)\,\mat P(t_0)\,\mat\Phi(t,t_0)^\top + \mat Q(t,t_0),
+  \label{eq:04-propagate}
+\end{equation}
+where $\mat Q$ is the \emph{process noise}: the covariance added by forces the model does not represent, such as errors in atmospheric density, unmodelled manoeuvres or attitude-dependent drag \citep{gelb1974applied}. Without $\mat Q$, a covariance propagated over days shrinks along some directions and stays far too optimistic; with too much $\mat Q$, it becomes uninformative. Choosing $\mat Q$ is part of building a realistic covariance (\cref{sec:04-realism}).
+
+\subsection{Why along-track error dominates}
+
+In near-circular orbits the errors in radial, along-track and cross-track directions behave very differently. The reason is Kepler's third law.
+
+\begin{derivation}{secular along-track drift}
+For a near-circular orbit the argument of latitude advances at the mean motion $n = \sqrt{\GM/a^3}$. An error $\delta a$ in semi-major axis gives an error in mean motion
+\[
+  \delta n = \frac{\dd n}{\dd a}\,\delta a = -\frac{3}{2}\frac{n}{a}\,\delta a,
+\]
+so the along-track position error, $s = a\,\delta u$, grows linearly:
+\[
+  s(t) = a\, \delta n\, t = -\tfrac32\, n\, \delta a\; t .
+\]
+If instead the decay rate is in error by $\delta\dot a$ (for example because the density is wrong), then $\delta a(t) = \delta\dot a\, t$ and integrating $\dot s = -\tfrac32 n\,\delta a(t)$ gives
+\[
+  s(t) = -\tfrac34\, n\, \delta\dot a\; t^2 .
+\]
+Radial and cross-track errors, by contrast, oscillate at the orbital period about bounded means (the linearised relative motion of Clohessy and Wiltshire); only their envelope grows, slowly.
+\end{derivation}
+
+The derivation explains the form of empirical error models:
+\begin{equation}
+\begin{aligned}
+  \sigma_R(\Delta t) &= \sqrt{R_0^2 + (R_1 \Delta t)^2}, \qquad
+  \sigma_N(\Delta t) = \sqrt{N_0^2 + (N_1 \Delta t)^2},\\
+  \sigma_T(\Delta t) &= \sqrt{T_0^2 + (T_1 \Delta t)^2 + (T_2 \Delta t^2)^2},
+\end{aligned}
+  \label{eq:04-errmodel}
+\end{equation}
+where $\Delta t$ is the propagation span in days from the element set's epoch, the subscript-0 terms are the errors at epoch, the subscript-1 terms the linear growth (from errors in mean motion and in the orbit plane) and $T_2$ the quadratic along-track growth from mismodelled drag. The components add in quadrature because they are treated as independent.
+
+\begin{workedexample}{how fast does along-track error grow at 550 km?}
+At \SI{550}{km}, $n = \SI{1.0948e-3}{rad/s} = \SI{94.6}{rad/day}$. A semi-major-axis error of \SI{10}{m} gives a drift of $\tfrac32 \times 94.6 \times 0.010 = \SI{1.4}{km}$ per day. At moderate solar activity a satellite with $B = \SI{0.022}{m^2/kg}$ decays by about \SI{32}{m/day} (\cref{ch:02}); a 30\,\% density error is $\delta\dot a \approx \SI{10}{m/day}$, giving $s = \tfrac34 \times 94.6 \times 0.010\, t^2 = 0.71\,t^2$ km with $t$ in days: \SI{0.7}{km} after one day, \SI{6.4}{km} after three. During a geomagnetic storm the density error can exceed 100\,\% for a day or two, and the quadratic term then dominates within hours. Lower perigees decay faster and suffer proportionally more.
+\end{workedexample}
+
+\section{The error of GP orbits}\label{sec:04-gp-error}
+
+\subsection{Literature values and an empirical model}
+
+GP element sets carry no covariance, so their error has to be estimated by comparing them with something better. Comparisons with precise orbits (from satellite laser ranging, GNSS-equipped satellites or operator ephemerides) find errors at epoch of a few hundred metres to a kilometre in LEO, dominated by the along-track component, growing by roughly 1--3 km per day, faster at low perigee \citep{vallado2008sgp4od,flohrer2009improving,levit2011improved}. Flohrer et al.\ found the catalogue's mean along-track uncertainty near \SI{0.5}{km} in LEO and GEO, with some objects much worse, and errors up to about \SI{23}{km} for some GEO objects against precise orbits.
+
+Orrery encodes \cref{eq:04-errmodel} as a table of coefficients for each orbital regime (LEO, MEO, GEO, HEO) and each class of source: GP, SupGP (GP fitted to operator data) and Cartesian (an operator state propagated by Orrery's own two-body-plus-$J_2$ integrator). The starting values are round numbers from the literature cited above. In LEO, the along-track growth terms are multiplied by 2 for perigees below \SI{500}{km} and by 3 below \SI{400}{km}, a crude representation of drag mismodelling. The same model serves the state engine, the web display of uncertainty, the gates used to correlate optical tracks and the covariances assumed in conjunction screening.
+
+\begin{orrerybox}[: the error model]
+The model lives in \orrery{orrery/state/errors.py}. The literature table and the vectorised evaluation:
+\begin{lstlisting}
+ERROR_TABLE = {   # (regime, source class): r0, t0, n0 [km], r1, t1, n1 [km/day], t2 [km/day^2]
+    ("LEO", "gp"):    ErrorCoeffs(0.2, 1.0, 0.3, 0.3, 3.0, 0.3, 0.5),
+    ("GEO", "gp"):    ErrorCoeffs(0.5, 2.5, 1.0, 0.2, 1.5, 0.3, 0.0),
+    ("LEO", "supgp"): ErrorCoeffs(0.05, 0.2, 0.06, 0.15, 1.5, 0.15, 0.25),
+    ...}
+DRAG_BOOST = [(400.0, 3.0), (500.0, 2.0)]   # LEO perigee below km: factor on t1, t2
+
+def sigma_rtn(regime_idx, class_idx, dt_days, perigee_km=None, ...):
+    ...
+    sr = np.sqrt(r0 ** 2 + (r1 * dt) ** 2)
+    st = np.sqrt(t0 ** 2 + (t1 * dt) ** 2 + (t2 * dt * dt) ** 2)
+    sn = np.sqrt(n0 ** 2 + (n1 * dt) ** 2)
+    return np.stack([sr, st, sn], -1)
+\end{lstlisting}
+When a refit is stored in the database (below), \orrery{coeff\_array()} uses the fitted rows instead of the literature ones, and the environment variable \texttt{ORRERY\_ERROR\_FIT=literature} forces the literature table. Regime is classified from mean motion and eccentricity as in \cref{ch:02}.
+\end{orrerybox}
+
+\subsection{Calibrating the model against SupGP}
+
+CelesTrak's SupGP element sets are fitted to operator ephemerides, which come from on-board GNSS and the operator's own orbit determination, and they are typically several times more accurate than the corresponding GP sets \citep{celestrak2026supgp}. Comparing the two for the same objects gives a large sample of GP errors at no cost. Orrery's \orrery{orrery calibrate-errors} command (\orrery{orrery/analytics/error\_calibration.py}) does this in six steps.
+
+\begin{enumerate}[nosep]
+  \item \textbf{Pair.} Find objects with both GP and SupGP element sets. For each GP set (up to the newest 20 per object), sample the GP trajectory at spans of 0 to 7 days after its epoch.
+  \item \textbf{Reference.} At each sample time, propagate the SupGP set whose epoch is nearest (within one day) and compute the GP residual in the SupGP set's RTN frame.
+  \item \textbf{Remove the drag boost.} Divide LEO along-track residuals by the boost factor for the object's perigee, so that the fitted row is the base row.
+  \item \textbf{Robust spread per bin.} Bin the residuals by span and estimate a robust 1-sigma in each bin (\cref{eq:04-robust-sigma}).
+  \item \textbf{Subtract the reference error.} Subtract the SupGP variance at its own propagation span (from the SupGP row of the table, floored at 10\,\% of the bin variance), because SupGP is not truth.
+  \item \textbf{Fit.} Fit the coefficients of \cref{eq:04-errmodel} to the binned sigmas by least squares on $\log\sigma$, with a soft-$L_1$ robust loss and weights proportional to the square root of the bin count, and store the result with its sample counts and misfit.
+\end{enumerate}
+
+The robust spread in step 4 uses the median of the squared residuals. If $x \sim \mathcal N(0,\sigma^2)$ then $x^2/\sigma^2$ follows a $\chi^2$ distribution with one degree of freedom, whose median is $0.4549$; hence
+\begin{equation}
+  \hat\sigma = \sqrt{\frac{\operatorname{median}(x_k^2)}{0.4549}},
+  \label{eq:04-robust-sigma}
+\end{equation}
+which is unaffected by the occasional manoeuvre or mis-tagged pair that would inflate a sample standard deviation. Fitting in log space gives every span equal influence whatever the size of its error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch04_error_growth}
+\caption{Growth of GP position error with propagation span in LEO, measured against CelesTrak SupGP for the same objects: binned robust 1-sigma residuals (points; drag boost divided out and SupGP reference variance subtracted), Orrery's literature model (dashed) and the refit by \orrery{orrery calibrate-errors} (solid). Shaded: spans with no data, where the curves are extrapolations. 252,192 samples from 11,967 objects. Orrery live snapshot, 13 Nov 2026.}
+\label{fig:04-error}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{GP error-model coefficients for LEO and MEO: Orrery's literature values and the refit against SupGP on the live snapshot of 13 Nov 2026 (\orrery{orrery calibrate-errors --dry-run}). Units km, km/day and km/day$^2$. GEO and HEO had no SupGP pairs and keep the literature values.}
+\label{tab:04-fit}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Regime & Row & $R_0$ & $T_0$ & $N_0$ & $R_1$ & $T_1$ & $N_1$ & $T_2$ & \makecell[r]{Samples\\(objects)} \\
+\midrule
+LEO & literature & 0.20 & 1.00 & 0.30 & 0.30 & 3.00 & 0.30 & 0.50 & \\
+    & refit      & 0.22 & 1.88 & 0.16 & 0.22 & 2.34 & 0.13 & 7.94 & \makecell[r]{252,192\\(11,967)} \\
+MEO & literature & 0.50 & 2.00 & 1.00 & 0.20 & 1.00 & 0.20 & 0.00 & \\
+    & refit      & 0.13 & 1.57 & 0.41 & 0.08 & 0.00 & 0.00 & 0.00 & \makecell[r]{533\\(32)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{fig:04-error} and \cref{tab:04-fit} show the result on the live snapshot. The run paired 49,946 GP element sets with 24,057 SupGP sets and produced 252,725 residual samples from 11,999 objects in 31 seconds. The LEO fit has three features worth reading closely.
+
+\begin{itemize}[nosep]
+  \item \textbf{Radial and cross-track errors are smaller than the literature values}: about \SI{0.2}{km} at epoch, growing slowly. The objects in the sample are well-tracked active satellites.
+  \item \textbf{Along-track error at epoch is larger}: \SI{1.9}{km} against \SI{1.0}{km}.
+  \item \textbf{Along-track growth is far faster}: the binned spread (with the drag boost divided out) reaches \SI{8.8}{km} after one day and \SI{32}{km} after two, and the fitted quadratic term is \SI{7.9}{km/day^2} against the literature's \SI{0.5}{}. Because 92\,\% of the LEO samples have perigees below \SI{500}{km} and carry a boost of 2, the raw along-track spread after one day is about \SI{17}{km}.
+\end{itemize}
+
+\begin{workedexample}{the 1-sigma error of a one-day-old Starlink GP orbit}
+For an object at \SI{480}{km} perigee (boost 2), one day after the GP epoch, the literature row gives
+\[
+  \sigma_T = \sqrt{1.0^2 + (2\times3.0\times1)^2 + (2\times0.5\times1)^2} = \SI{6.2}{km},
+\]
+and the refit gives
+\[
+  \sigma_T = \sqrt{1.88^2 + (2\times2.34\times1)^2 + (2\times7.94\times1)^2} = \SI{16.7}{km}.
+\]
+A 1-sigma along-track error of \SI{17}{km} after one day is much larger than the literature suggests for LEO objects in general. The next hole explains why it should not be applied to them.
+\end{workedexample}
+
+\begin{holebox}[: a calibration dominated by one constellation]
+\textbf{What is missing.} The SupGP sample is almost entirely Starlink, with smaller contributions from OneWeb, Planet, Kuiper and Iridium in LEO and 32 GPS satellites in MEO. It contains essentially no debris, rocket bodies or uncontrolled payloads, and no GEO or HEO objects. Starlink satellites fly at low altitude, manoeuvre frequently with electric propulsion, and their operator ephemerides are \emph{predictive}: they include planned manoeuvres that a GP set fitted to past tracking cannot know about.
+
+\textbf{Direction and size.} The refit along-track growth is driven by manoeuvres and by low-perigee drag in a population that is unusual in both. For a passive object at \SI{800}{km} it almost certainly overstates the error by an order of magnitude after a day or two. For Starlink itself it may be about right for prediction, which is what matters for screening. The SupGP reference variance subtracted in step 5 is itself a literature value. And the data cover spans only up to about two days in LEO, so the quadratic term is fitted on a short lever arm: the curves beyond two days in \cref{fig:04-error} are extrapolations.
+
+\textbf{Fix.} Fit separate rows by population (constellation, controlled payload, uncontrolled object), or condition on evidence of manoeuvres; use other references for passive objects (laser-ranging satellites, GNSS-equipped science missions, consistency between successive GP sets); extend the span by keeping SupGP history; and never apply a row outside the population and span it was fitted on. Orrery stores the fit's sample and object counts with the coefficients so that its basis is visible.
+\end{holebox}
+
+\section{Angles-only orbit improvement}\label{sec:04-angles}
+
+A small telescope measures two angles per detection: right ascension and declination of the satellite against the star field. Orrery's ground optical chain turns frames from free robotic telescopes into such measurements: it plate-solves each frame against a star catalogue such as Gaia DR3 \citep{gaia2023dr3}, separates moving objects from stars, links detections into tracklets, correlates tracklets with catalogued objects using the error model as a gate, and converts each detection to a geometric direction from the observer in the GCRS frame, with an uncertainty from the plate residuals, centroiding and timing.
+
+\subsection{What angles constrain}
+
+For an observer at $\vect r_{\text{obs}}$ and a satellite at $\vect r$, the measurement is the unit vector
+\begin{equation}
+  \hat{\vect u} = \frac{\vect r(t - \tau) - \vect r_{\text{obs}}(t)}{\lVert \vect r(t-\tau) - \vect r_{\text{obs}}(t)\rVert}, \qquad \tau = \frac{\lVert \vect r(t-\tau) - \vect r_{\text{obs}}(t)\rVert}{c},
+  \label{eq:04-angles}
+\end{equation}
+where $\tau$ is the light time. An angular error $\delta\theta$ maps to a position error of $\rho\,\delta\theta$ perpendicular to the line of sight, where $\rho$ is the range: \SI{0.5}{arcsec} ($2.4\times10^{-6}$ rad) is \SI{2.4}{m} at \SI{1000}{km} and \SI{87}{m} at \SI{36000}{km}. Angles say nothing directly about range. Over a short arc, the plane-of-sky position and its rate are measured precisely; the range and range rate are weakly constrained, through the curvature of the track, and the longer the arc the better. A single tracklet of a few minutes is therefore a powerful but one-sided measurement. In MAP form (\cref{eq:04-map}), the prior from the catalogue carries the poorly observed directions.
+
+\begin{orrerybox}[: a MAP angles-only update]
+\orrery{orrery/state/od.py} estimates a correction to the catalogue state at the middle of the observing arc. The parameters are RTN position and velocity corrections scaled by the prior's 1-sigma, so the prior term is simply $\vect p \sim \mathcal N(\vect 0, \mat I)$; the dynamics are two-body plus $J_2$, adequate for arcs of hours; residuals are tangent-plane angles in arcseconds divided by each measurement's sigma:
+\begin{lstlisting}
+ps = errors.sigma_for(regime, prior.source, dt_days, prior.kind,
+                      prior.covariance_rtn, perigee)        # prior RTN sigma, km
+s_pos = np.array([max(x, 1e-3) for x in ps])
+s_vel = np.maximum(s_pos * nmot * 2.0, 1e-6)
+scale = np.concatenate([s_pos, s_vel])
+
+def state_of(p):                       # p: corrections in prior sigmas
+    d = p * scale
+    return x_prior + np.concatenate([B.T @ d[:3], B.T @ d[3:]])
+
+def fun(p, use):
+    res = meas_res(state_of(p), use) / sig[use, None]
+    return np.concatenate([res.ravel(), p])          # prior term: p ~ N(0, 1)
+\end{lstlisting}
+The fit is iterated with outlier rejection (at 4 sigma), and the covariance is the inverse of $\mat J^\top\mat J$ at the solution, rescaled to kilometres. The update is \emph{accepted} only if the normalised post-fit residual RMS is below 2.5, the position uncertainty shrinks, the correction is within 8 prior sigmas (a larger one suggests a mis-correlation or a manoeuvre) and the arc is short enough for the $J_2$-only dynamics. Accepted updates are stored as Cartesian states with an RTN covariance, which the best-state ranking prefers while they are recent.
+
+\textbf{Result on demo data.} The demo dataset includes simulated frames from a free telescope. For one LEO object, 12 detections over a \SI{5.5}{min} arc moved the residual RMS from \SI{16.1}{arcsec} (prior) to \SI{0.53}{arcsec}, with a normalised RMS of 0.62. The along-track 1-sigma fell from \SI{2.67}{km} to \SI{0.041}{km} and the cross-track from \SI{1.02}{km} to \SI{0.068}{km}, but the radial 1-sigma barely moved, from \SI{0.515}{km} to \SI{0.513}{km}. The estimated correction was \SI{3.0}{km} along track, the kind of offset a day-old GP orbit carries.
+\end{orrerybox}
+
+The radial component is the lesson. Over five minutes, the line of sight from a ground station to a LEO satellite at moderate elevation is roughly radial-plus-along-track, and the curvature of the track is too small to separate range from the other components; the measurement constrains along-track and cross-track directions precisely and leaves the radial direction to the prior. Longer arcs, a second station or a second pass fix it. A covariance that showed the radial error shrinking with the others would be the warning sign of a mis-specified model.
+
+\subsection{Light curves}
+
+The same frames give brightness. Apparent magnitudes are normalised to a standard range of \SI{1000}{km} and phase angle of $90^\circ$,
+\begin{equation}
+  m_{\text{std}} = m - 5\log_{10}\frac{\rho}{\SI{1000}{km}} - 2.5\log_{10}\frac{F(90^\circ)}{F(\varphi)},
+  \label{eq:04-stdmag}
+\end{equation}
+where $F$ is the Lambert-sphere phase function, an assumption that is wrong for flat or specular surfaces. A Lomb--Scargle periodogram of the standardised series \citep{vanderplas2018understanding} finds periodic variation; Orrery's \orrery{orrery/analytics/lightcurve.py} tests for the half-period alias that symmetric bodies produce, reports the \emph{synodic} period that an observer measures, and classifies the variability (stable, periodic, aperiodic). A change of class, such as a stable satellite that starts to tumble, is evidence about mission health (\cref{ch:12}).
+
+\section{Manoeuvre detection from element histories}\label{sec:04-manoeuvre}
+
+Many indicators in this book need to know which satellites can manoeuvre: avoidance assumptions (\cref{ch:07}), the CRASH clock, disposal compliance. Public data rarely say so directly, but manoeuvres leave traces in the element history: jumps in semi-major axis, inclination or along-track position that ordinary drag and noise cannot explain \citep{patera2008space,lemmens2014two}.
+
+\subsection{Robust z-scores}
+
+For one object and one source (never mixed: different fitting procedures produce offsets that look like manoeuvres), take consecutive element sets $k-1, k$ and compute three differences:
+\begin{itemize}[nosep]
+  \item $\Delta a_k$, the change in mean semi-major axis, minus the object's robust drift rate times the gap, so that ordinary decay is not a manoeuvre;
+  \item $\Delta i_k$, the change in inclination;
+  \item $s_k$, the along-track residual: set $k-1$ propagated by SGP4 to the epoch of set $k$ and compared with set $k$ in its RTN frame, divided by the square root of the gap in days because residuals grow with the gap.
+\end{itemize}
+Each series is standardised with the median absolute deviation (MAD) of the object's own history,
+\begin{equation}
+  z_k = \frac{x_k - \operatorname{median}(x)}{\max\bigl(1.4826\,\operatorname{MAD}(x),\ x_{\text{floor}}\bigr)}, \qquad \operatorname{MAD}(x) = \operatorname{median}\lvert x - \operatorname{median}(x)\rvert,
+  \label{eq:04-z}
+\end{equation}
+where $1.4826 = 1/\Phi^{-1}(0.75)$ makes $1.4826\,\operatorname{MAD}$ a consistent estimator of the standard deviation for Gaussian data, and the physical floor $x_{\text{floor}}$ (\SI{30}{m} in $a$, $0.002^\circ$ in $i$, \SI{0.5}{km} along track) stops a very quiet history from flagging noise. The median and MAD are robust: a single large manoeuvre does not inflate the scale it is judged against, as it would a mean and standard deviation \citep{leys2013detecting}. A step is a candidate if $\lvert z\rvert > 6$ on $\Delta a$ or $\Delta i$, or $\lvert z\rvert > 8$ on the along-track residual alone.
+
+The size of the manoeuvre follows from the Gauss equations for a near-circular orbit. A tangential impulse changes the semi-major axis and a normal impulse the inclination:
+\begin{equation}
+  \Delta v_T \approx \frac{v}{2a}\,\lvert\Delta a\rvert, \qquad \Delta v_N \approx 2v\sin\frac{\lvert\Delta i\rvert}{2}, \qquad \Delta v = \sqrt{\Delta v_T^2 + \Delta v_N^2},
+  \label{eq:04-dv}
+\end{equation}
+where $v = \sqrt{\GM/a}$. These are lower bounds: a manoeuvre that changes the orbit's phase or eccentricity without changing $a$ or $i$ is invisible to the first two tests and caught, if at all, by the along-track residual.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch04_manoeuvre}
+\caption{Manoeuvre detection with robust z-scores, run through Orrery's detector on a synthetic element history: a \SI{550}{km}, $53^\circ$ payload with GP-like noise decays at \SI{50}{m/day} and makes one \SI{1.5}{km} orbit raise on day 22. (a) Mean semi-major-axis altitude of each element set. (b) Robust z-score of the drag-corrected change in semi-major axis, threshold $\pm6$. (c) Robust z-score of the along-track residual, threshold $\pm8$. Synthetic data (not a real object).}
+\label{fig:04-manoeuvre}
+\end{figure}
+
+\begin{orrerybox}[: the manoeuvre detector]
+\orrery{orrery/analytics/manoeuvre.py} implements the method. The core of \orrery{detect\_manoeuvres}:
+\begin{lstlisting}
+rate = np.median(da / np.maximum(dt_d, 1e-3))          # robust drag drift (km/day)
+da_res = da - rate * dt_d
+sa = _robust_sigma(da_res, FLOOR_DA_KM)
+si = _robust_sigma(di, FLOOR_DI_DEG)
+at_n = at / np.sqrt(np.maximum(dt_d, 0.1))              # residuals grow with the gap
+sat = _robust_sigma(at_n, FLOOR_AT_KM)
+za, zi, zat = da_res / sa, (di - np.median(di)) / si, at_n / sat
+...
+jump_a = abs(za[k]) > Z_JUMP and abs(da_res[k]) > FLOOR_DA_KM * 3
+jump_i = abs(zi[k]) > Z_JUMP and abs(di[k]) > FLOOR_DI_DEG * 3
+jump_at = np.isfinite(zat[k]) and abs(zat[k]) > Z_AT
+\end{lstlisting}
+Detections on objects that cannot manoeuvre (debris, rocket bodies) are labelled \emph{anomaly}; a payload repeating similar burns that return the semi-major axis to its long-term band is labelled \emph{station\_keeping}; anything else is a \emph{manoeuvre}. Each detection is stored with its z-scores, $\Delta v$ estimate and the identifiers of the two element sets.
+
+\textbf{Result.} On the synthetic history of \cref{fig:04-manoeuvre}, the detector finds the burn with $z_a = 51$, estimates $\Delta a = \SI{1.54}{km}$ and $\Delta v = \SI{0.84}{m/s}$ (\cref{eq:04-dv} with the true \SI{1.5}{km} gives \SI{0.82}{m/s}), and raises no false alarms. On the demo database, it found 24 manoeuvres and one anomaly. On the live snapshot of 13 November 2026 it found \emph{none}: the snapshot held one to three element sets per object (the store had been filled for a day), and the detector needs at least five consecutive sets to estimate a robust scale.
+\end{orrerybox}
+
+\begin{holebox}[: what manoeuvre detection misses and invents]
+\textbf{Misses.} Continuous low-thrust manoeuvring, as electric-propulsion constellations use, changes $a$ by small amounts every orbit; spread across a GP fit span, it looks like a slightly odd drag rate, not a jump. Manoeuvres smaller than the floors (about \SI{0.05}{m/s} in LEO from the \SI{30}{m} floor in $a$), manoeuvres between sparse element sets that change phase but not $a$ or $i$, and histories shorter than five sets all go undetected. The live snapshot shows the last point at scale: with no history, nothing is detected.
+
+\textbf{Inventions.} Along-track residuals jump when the catalogue refits an object with a different span or after a tracking gap. In the demo data, the detector flagged several ``manoeuvres'' with $\Delta v = 0$ on objects whose along-track residual alone crossed the threshold: artefacts of how their element sets were generated. Real catalogues show the same effect after sensor outages and during geomagnetic storms, when drag mismodelling makes every LEO object look as if it manoeuvred.
+
+\textbf{Direction and size.} Misses understate how many satellites can manoeuvre, and so overstate the residual collision risk and understate the CRASH-clock population; inventions do the opposite. Neither rate is known in general; it must be estimated against operators' published manoeuvre records where they exist.
+
+\textbf{Fix.} Download histories (Space-Track \texttt{gp\_history}) before relying on detections; require along-track-only detections to be corroborated; suppress detections on storm days; let evidence of manoeuvrability expire (Orrery uses 90 days) rather than counting a satellite manoeuvrable forever.
+\end{holebox}
+
+\section{Covariance realism and why it matters}\label{sec:04-realism}
+
+A covariance is \emph{realistic} if the state uncertainty it describes matches the actual distribution of errors: in the common Gaussian form, if the true error has the mean and covariance the estimate claims \citep{poore2016covariance}. It can be tested whenever a better reference exists. If $\vect e$ is the error of a 3-dimensional position against the reference and $\mat P$ the claimed covariance, the squared Mahalanobis distance
+\begin{equation}
+  d^2 = \vect e^\top \mat P^{-1} \vect e
+  \label{eq:04-mahalanobis}
+\end{equation}
+follows a $\chi^2$ distribution with 3 degrees of freedom if the covariance is realistic: mean 3, and 95\,\% of values below 7.81. A sample mean of $d^2$ well above 3 means the covariance is too small (optimistic); well below, too large. The ratio gives a scale factor, and the shape of the empirical distribution of $d^2$ against $\chi^2_3$ shows whether the problem is one of scale or of shape (heavy tails, non-Gaussian errors after long propagation).
+
+Every result downstream depends on covariance realism:
+\begin{itemize}[nosep]
+  \item \textbf{Collision probability} integrates the joint position uncertainty of two objects over a hard-body disc (\cref{ch:06}). Its value depends strongly on the covariance size.
+  \item \textbf{Correlation} of new observations with catalogued objects uses the covariance as a gate; too small a gate loses objects, too large a gate mis-correlates.
+  \item \textbf{Manoeuvre detection} compares jumps with the expected noise.
+  \item \textbf{Re-entry windows} are widths of a predicted distribution (\cref{ch:10}).
+\end{itemize}
+
+\begin{workedexample}{covariance dilution}
+Consider a conjunction with miss distance $d = \SI{1}{km}$ in the encounter plane, combined hard-body radius $\HBR = \SI{10}{m}$, and an isotropic combined position uncertainty $\sigma$ in that plane. For $\HBR \ll \sigma$, the collision probability is approximately
+\[
+  \Pc \approx \frac{\HBR^2}{2\sigma^2}\exp\!\left(-\frac{d^2}{2\sigma^2}\right).
+\]
+Setting $\dd\Pc/\dd\sigma = 0$ gives a maximum at $\sigma = d/\sqrt2 = \SI{0.71}{km}$, where $\Pc = \HBR^2/(e\,d^2) = 3.7\times10^{-5}$. With $\sigma = \SI{0.2}{km}$ (a covariance that is too small), $\Pc = 4.7\times10^{-9}$; with $\sigma = \SI{10}{km}$ (a day-old GP orbit), $\Pc = 5.0\times10^{-7}$. Both under-sized and over-sized covariances give small probabilities, for opposite reasons: the first because the miss looks certain, the second because the probability is \emph{diluted} over a large area. A small $\Pc$ computed from a large covariance is not evidence of safety \citep{alfriend1999probability}. \Cref{ch:06,ch:07} return to this.
+\end{workedexample}
+
+\begin{holebox}[: public orbits have no covariance]
+\textbf{What is missing.} Public GP element sets carry no covariance; Orrery's is modelled from regime, source, span and perigee, and calibrated (\cref{sec:04-gp-error}) on a narrow population. Its realism for any one object is unknown.
+
+\textbf{Direction.} For well-tracked active satellites the model is probably conservative (too large), which dilutes collision probabilities; for poorly tracked debris, analyst objects and objects after a manoeuvre or a storm it is probably optimistic. In both cases a $\Pc$ computed from public data is a screening quantity, not an operational one.
+
+\textbf{Fix.} Test realism wherever a reference exists (SupGP, operator ephemerides with covariance, optical updates, successive GP sets) with \cref{eq:04-mahalanobis}; report $\Pc$ together with the covariance size and a dilution flag, as Orrery's conjunction records do (\cref{ch:06}); and present conjunction statistics as stress indicators rather than risk.
+\end{holebox}
+
+\section{Summary}\label{sec:04-summary}
+
+\begin{itemize}[nosep]
+  \item Batch least squares solves the linearised normal equations; the MAP form adds a prior that acts as extra measurements. The covariance $(\mat H^\top\mat R^{-1}\mat H + \mat P_0^{-1})^{-1}$ depends on geometry and noise, not on how well the fit went.
+  \item Along-track error grows linearly from a semi-major-axis error, $s = \tfrac32 n\,\delta a\,t$, and quadratically from a drag error, $s = \tfrac34 n\,\delta\dot a\,t^2$; radial and cross-track errors stay bounded. This motivates the empirical model \cref{eq:04-errmodel}.
+  \item Calibrating the model against SupGP on real data gives along-track errors of about \SI{2}{km} at epoch and \SI{9}{km} after one day (before the drag boost) for well-tracked LEO satellites, but the sample is dominated by one manoeuvring constellation and short spans.
+  \item A few minutes of angles shrink along-track and cross-track uncertainty by orders of magnitude and leave radial uncertainty to the prior.
+  \item Robust z-scores on element differences detect impulsive manoeuvres and estimate $\Delta v$; they miss low-thrust and sparse cases, invent manoeuvres from refits, and need histories.
+  \item A covariance is realistic if $d^2 = \vect e^\top\mat P^{-1}\vect e$ follows $\chi^2_3$. Collision probabilities, correlation gates and re-entry windows all depend on realism; a small $\Pc$ from a large covariance is not evidence of safety.
+\end{itemize}
+
+\begin{exercises}
+\item Repeat the worked example of \cref{sec:04-od} with the four measurements at $t = 0, 1, 2, 3$ hours and the epoch at $t=0$. Compute $\mat P$, the correlation coefficient between $s_0$ and $\dot s$, and the predicted 1-sigma at $t = 24$ h. Show that the prediction does not depend on where the epoch is placed.
+\item Derive \cref{eq:04-map} from Bayes' theorem with a Gaussian prior and Gaussian measurement noise. Show that with $\mat P_0^{-1} \to \mat 0$ it reduces to weighted least squares.
+\item A GEO satellite's semi-major axis is uncertain by \SI{100}{m}. How fast does its along-track error grow, in km per day? Compare with the literature GEO row of Orrery's error table.
+\item Using \cref{eq:04-errmodel} with the LEO literature row and the drag boost, compute $\sigma_R$, $\sigma_T$ and $\sigma_N$ for a GP orbit (a) 6 hours old at perigee \SI{550}{km}, (b) 3 days old at perigee \SI{380}{km}. Repeat with the refit row of \cref{tab:04-fit}. For which case is the difference larger, and why should you trust neither for (b)?
+\item Show that for $x \sim \mathcal N(0,\sigma^2)$ the median of $x^2$ is $0.4549\,\sigma^2$, and that $1.4826\,\operatorname{MAD}$ estimates $\sigma$. Simulate 1,000 residuals with 2\,\% contamination by values ten times larger, and compare the sample standard deviation, the MAD estimator and \cref{eq:04-robust-sigma}.
+\item A Starlink satellite at \SI{550}{km} raises its orbit by \SI{0.3}{km}. Estimate $\Delta v$. Would Orrery's detector flag it if the object's robust scale in $a$ is at the floor? What about a $0.01^\circ$ plane change?
+\item \textbf{Orrery.} Build a live database over at least a week, or download \texttt{gp\_history} for a few objects (list them in the environment variable \texttt{SPACETRACK\_HISTORY\_IDS}). Then run the calibration without storing it (\texttt{orrery calibrate-errors} with the option \texttt{--dry-run}). Compare your coefficients with \cref{tab:04-fit} and explain the differences. Then split the sample by constellation (modify \orrery{fit\_table} to group on name) and report the along-track rows separately.
+\item \textbf{Orrery.} Use the \texttt{orrery} subcommands \texttt{optical-simulate} and \texttt{optical-process} to simulate and process frames of a demo GEO object. Report the prior and posterior RTN sigmas from the stored \texttt{od\_update} index. Which component shrinks least, and why does the answer differ from the LEO case in the text?
+\item \textbf{Orrery.} Adapt the figure script \texttt{ch04\_manoeuvre.py} to generate a synthetic element history in which the satellite raises its orbit by \SI{15}{m} every orbit for two days (a crude low-thrust model) instead of once. Does \orrery{detect\_manoeuvres} detect it? What is the smallest per-orbit raise it detects?
+\item Using the approximate $\Pc$ formula of the covariance-dilution example, plot $\Pc$ against $\sigma$ for $d = 0.2$, 1 and \SI{5}{km}. For each, find the range of $\sigma$ over which $\Pc > 10^{-4}$. What does this imply for a screening rule that flags only $\Pc > 10^{-4}$?
+\item ($\star$) You have 1,000 pairs of (GP position, SupGP position) at a one-day span for passive objects, and Orrery's modelled covariance for each. Design a covariance-realism test, including how you account for the SupGP's own error, how you present the result, and what you would change in the error model if the mean $d^2$ were 11.
+\item ($\star$) Critique the claim ``Orrery's refit shows that GP orbits are three times worse than the literature says''. What population, span and reference does the claim depend on, and what would you need to show to make a general statement?
+\end{exercises}
+
+\begin{furtherreading}
+\citet{tapley2004statistical} is the standard graduate text on statistical orbit determination, covering batch and sequential estimators, process noise and consider parameters; \citet{gelb1974applied} remains the clearest introduction to estimation for engineers. \citet{vallado2008sgp4od} explain how GP-like element sets are produced from observations. For the accuracy of GP data, read \citet{flohrer2009improving} and \citet{levit2011improved}, who also show how to improve predictions by fitting to a history of element sets. \citet{poore2016covariance} is the working group report that defines covariance realism and surveys tests. Manoeuvre detection from element histories is developed by \citet{patera2008space} and \citet{lemmens2014two}. \citet{alfriend1999probability} analyse how covariance errors affect collision probability. \citet{vanderplas2018understanding} is an excellent guide to the Lomb--Scargle periodogram and its pitfalls.
+\end{furtherreading}

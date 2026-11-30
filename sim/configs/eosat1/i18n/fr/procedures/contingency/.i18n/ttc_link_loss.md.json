@@ -34,8 +34,8 @@
   },
   {
    "id": "ctg-003-ttc-link-loss-recovery/procedure-steps/step-2-attempt-re-acquisition-on-primary-transponder",
-   "en_hash": "abc28325b827e55b",
-   "fr_hash": "ec0c3c0bd7e5b1da"
+   "en_hash": "a94a1b33c9e8e92d",
+   "fr_hash": "3d3a6bee425fe795"
   },
   {
    "id": "ctg-003-ttc-link-loss-recovery/procedure-steps/step-3-switch-to-redundant-transponder",
@@ -49,8 +49,8 @@
   },
   {
    "id": "ctg-003-ttc-link-loss-recovery/procedure-steps/step-5-verify-link-quality-and-subsystem-health",
-   "en_hash": "bb60ec934ce78d38",
-   "fr_hash": "a89c2850301ffbc0"
+   "en_hash": "1d7dd0793715c9c9",
+   "fr_hash": "3619f15c6ab2e69b"
   },
   {
    "id": "ctg-003-ttc-link-loss-recovery/procedure-steps/step-6-escalation-no-link-recovery",
@@ -64,9 +64,9 @@
   },
   {
    "id": "ctg-003-ttc-link-loss-recovery/post-conditions",
-   "en_hash": "c73b7771d5486add",
-   "fr_hash": "d1aaa876820b5a1b"
+   "en_hash": "3c54c4636328231c",
+   "fr_hash": "6236315e96bdcfca"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "2373ae0"
 }

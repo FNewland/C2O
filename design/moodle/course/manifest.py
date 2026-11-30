@@ -159,7 +159,8 @@ def doc_list_item(name_en, name_fr, intro_en, intro_fr, docs, idnumber) -> dict:
         for lang, path, label in (("en", pe, le), ("fr", pf, lf)):
             path = Path(path)
             assert path.exists(), path
-            files.append({"name": path.name, "path": str(path)})
+            if all(f["name"] != path.name for f in files):   # one file may serve both languages (Book 2 fallback)
+                files.append({"name": path.name, "path": str(path)})
             b = path.stat().st_size
             size = (f"{b / 1e6:.1f} " + ("MB" if lang == "en" else "Mo")) if b >= 1e6 else \
                    (f"{b / 1e3:.0f} " + ("KB" if lang == "en" else "ko"))
@@ -188,22 +189,53 @@ def summary(theme_en, theme_fr, lines, reading) -> Summary:
 
 
 def _summary_html(theme_en, theme_fr, lines, reading):
-    """Section summary: theme, agenda lines [(en, fr)], OER reading (en, fr)."""
+    """Section summary: theme, agenda lines [(en, fr)], readings: one (en, fr) pair or a list of
+    pairs (one line each, e.g. Book 1 and Book 2)."""
+    readings = [reading] if isinstance(reading, tuple) else list(reading)
+
     def block(lang):
         t = theme_en if lang == "en" else fr(theme_fr)
         items = "".join(f"<li>{esc(a if lang == 'en' else fr(b))}</li>" for a, b in lines)
-        r = reading[0] if lang == "en" else fr(reading[1])
         lab = "Reading" if lang == "en" else "Lecture"
-        return (f"<p><strong>{esc(t)}</strong></p><ul>{items}</ul>"
-                f"<p><em>{lab}</em>{' : ' if lang == 'fr' else ': '}{esc(r)}</p>").replace(" : ", " : ")
+        sep = "\u00a0: " if lang == "fr" else ": "
+        reads = "".join(f"<p><em>{lab}</em>{sep}{esc(r[0] if lang == 'en' else fr(r[1]))}</p>" for r in readings)
+        return f"<p><strong>{esc(t)}</strong></p><ul>{items}</ul>{reads}"
     return mlh(block("en"), block("fr"))
 
 
-OER = ("Concurrent Spacecraft Design (open textbook), ", "Concurrent Spacecraft Design (manuel libre), ")
+# The two open textbooks (CC BY 4.0) of the series, EN and FR editions:
+#   Book 1 Concurrent Spacecraft Design (final)      design/docs/pdf/Concurrent_Spacecraft_Design_OER{,_FR}.pdf
+#   Book 2 Spacecraft Mission Operations (Jan 2027)  design/docs/pdf/Spacecraft_Mission_Operations{,_FR}.pdf
+# Book 1 Ch 19 is now the design-phase rehearsal; the operations cards and phases are in Book 2.
+# (The old "course textbook with the operations part", SpaceCDF_Textbook.pdf, is withdrawn: author decision D2.)
+OER = ("Book 1, Concurrent Spacecraft Design: ", "Livre 1, Conception concourante d'engins spatiaux : ")
+OPS = ("Book 2, Spacecraft Mission Operations: ", "Livre 2, Exploitation des missions spatiales : ")
 
 
 def oer(ch_en: str, ch_fr: str) -> tuple[str, str]:
     return OER[0] + ch_en, OER[1] + ch_fr
+
+
+def ops(ch_en: str, ch_fr: str) -> tuple[str, str]:
+    return OPS[0] + ch_en, OPS[1] + ch_fr
+
+
+BOOK2_EN = PDF / "Spacecraft_Mission_Operations.pdf"
+BOOK2_FR = PDF / "Spacecraft_Mission_Operations_FR.pdf"     # French edition, due January 2027 (build_ops.py --lang fr)
+
+
+def book2_docs() -> list[tuple]:
+    """Book 2 in both language slots. Until the French edition is built, the FR slot carries the
+    English PDF with a clear label, and the build warns instead of failing (author decision D1,
+    29 Nov 2026: the target is both real PDFs)."""
+    if BOOK2_FR.exists():
+        return [("Spacecraft Mission Operations (English)", "Exploitation des missions spatiales (français)",
+                 BOOK2_EN, BOOK2_FR)]
+    print(f"WARNING: {BOOK2_FR} not found: the French slot of Book 2 falls back to the English PDF. "
+          "Build it with books/O1-spacecraft-mission-operations/build_ops.py --lang fr before uploading.", file=sys.stderr)
+    return [("Spacecraft Mission Operations (English)",
+             "Spacecraft Mission Operations (version anglaise ; édition française en préparation)",
+             BOOK2_EN, BOOK2_EN)]
 
 
 W3 = PDF / "en", PDF / "fr"
@@ -315,7 +347,9 @@ SECTIONS = [
               "Architecture du segment sol ; prise en main du MCS ; procédures d'exploitation"),
              ("Pass planning and scheduling; telecommand and telemetry definition; the Week 3 scenarios",
               "Planification et ordonnancement des passages ; définition des télécommandes et de la télémesure ; les scénarios de la semaine 3")],
-            oer("chapters 17 and 18", "chapitres 17 et 18")),
+            [oer("chapters 17 and 18", "chapitres 17 et 18"),
+             ops("chapters 1–3, 6 and 8; Appendix C (flying the cards on the simulator)",
+                 "chapitres 1 à 3, 6 et 8 ; annexe C (exécuter les fiches sur le simulateur)")]),
         "items": ["DECK:L10", "V-CON-05", "V-CON-06", "V-PLN-01", "V-OPS-01", "W3DOCS:tools"],
     },
     {
@@ -327,7 +361,9 @@ SECTIONS = [
             [("Positions and responsibilities; shift structure and handover; communication protocols",
               "Postes et responsabilités ; organisation des quarts et passation ; protocoles de communication"),
              ("Anomaly response; flight dynamics; dry runs", "Réponse aux anomalies ; dynamique du vol ; répétitions")],
-            oer("chapters 18 and 19", "chapitres 18 et 19")),
+            [ops("chapters 4 and 5; chapter 13 (§13.3–13.4, training and simulation campaigns); chapter 17 §17.1–17.3 (the anomaly method and fault management)",
+                 "chapitres 4 et 5 ; chapitre 13 (§13.3 à 13.4, formation et campagnes de simulation) ; chapitre 17, §17.1 à 17.3 (la méthode face aux anomalies et la gestion des pannes)"),
+             oer("chapter 18 (operations and FDIR from the design side)", "chapitre 18 (exploitation et FDIR, côté conception)")]),
         "items": ["DECK:L11", "V-OPS-03", "V-CON-04", "V-OPS-02", "W3DOCS:training"],
     },
     {
@@ -338,7 +374,8 @@ SECTIONS = [
             "Une équipe mène la LEOP et la mise en service pendant que l'autre observe et critique ; des anomalies sont injectées en temps réel.",
             [("Full-day simulated LEOP and commissioning shift", "Quart simulé de LEOP et de mise en service sur toute la journée"),
              ("Structured observer critique; debrief and lessons learned", "Critique structurée des observateurs ; débriefing et leçons apprises")],
-            oer("chapter 19", "chapitre 19")),
+            [ops("chapters 12, 14 and 15 (cards LEOP-001 to 007 and COM-001 to 013); Appendix A (card catalogue)",
+                 "chapitres 12, 14 et 15 (fiches LEOP-001 à 007 et COM-001 à 013) ; annexe A (catalogue des fiches)")]),
         "items": ["DECK:L12", "V-OPS-04", "V-OPS-05", "V-OPS-06", "V-OPS-07", "V-OPS-08", "V-OPS-09",
                   "V-OPS-12", "V-OPS-13", "W3DOCS:sim"],
     },
@@ -350,7 +387,8 @@ SECTIONS = [
             "Les équipes échangent les rôles : passages de routine, vérifications d'opérateur, et contingences traitées du symptôme à la fiche.",
             [("Full-day simulated nominal and contingency operations", "Exploitation nominale et de contingence simulée sur toute la journée"),
              ("Debrief", "Débriefing")],
-            oer("chapter 19", "chapitre 19")),
+            [ops("chapters 16 and 18; chapter 17 §17.4–17.9; §10.5 (ground or spacecraft?, for CTG-019)",
+                 "chapitres 16 et 18 ; chapitre 17, §17.4 à 17.9 ; §10.5 (le sol ou le satellite ?, pour CTG-019)")]),
         "items": ["DECK:L13", "V-OPS-10", "V-OPS-11"],
     },
     {
@@ -363,7 +401,9 @@ SECTIONS = [
               "Matin : débriefing, présentations des observateurs, synthèse des leçons apprises"),
              ("Afternoon: course synthesis, pathways, final mission review",
               "Après-midi : synthèse du cours, parcours, revue de mission finale")],
-            oer("Part IV, the engineering position reference", "partie IV, la référence des postes d'ingénierie")),
+            [oer("Part IV, the engineering position reference", "partie IV, la référence des postes d'ingénierie"),
+             ops("§1.6 (from EOSat-3U to EOSAT-1); §11.6–11.7 (anomaly reports and lessons learned); §13.4.5 (from findings to changes)",
+                 "§1.6 (d'EOSat-3U à EOSAT-1) ; §11.6 à 11.7 (rapports d'anomalie et leçons apprises) ; §13.4.5 (des constats aux modifications)")]),
         "items": ["DECK:L14"],
     },
 ]
@@ -495,19 +535,19 @@ def expand_all(token: str) -> list[dict]:
 
 
 WELCOME_EN = """<p><strong>ORBIT NORTH</strong> is a three-week course in space mission design and operations: two weeks designing a CubeSat mission concurrently, then a week flying one, EOSAT-1, in a simulated mission control room.</p>
-<p>This site holds the course material: lecture slides, short videos with practice questions, handouts and an open textbook, organised day by day. Switch between English and French with the language menu at the top of the page; everything here exists in both languages.</p>
+<p>This site holds the course material: lecture slides, short videos with practice questions, handouts and two open textbooks (design, and mission operations), organised day by day. Switch between English and French with the language menu at the top of the page; everything here exists in both languages.</p>
 <p><strong>Nothing on this site is graded, and there is nowhere to submit work.</strong> Graded deliverables go through the university's own systems. The team workspace at the end of the course is for preparing material your team chooses to share publicly.</p>"""
 
 WELCOME_FR = """<p><strong>ORBIT NORTH</strong> est un cours de trois semaines en conception et exploitation de missions spatiales : deux semaines à concevoir une mission CubeSat en mode concurrent, puis une semaine à en piloter une, EOSAT-1, dans une salle de contrôle de mission simulée.</p>
-<p>Ce site rassemble le matériel du cours : diapositives, courtes vidéos avec questions d'entraînement, documents et un manuel libre, organisés jour par jour. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
+<p>Ce site rassemble le matériel du cours : diapositives, courtes vidéos avec questions d'entraînement, documents et deux manuels libres (conception, et exploitation des missions), organisés jour par jour. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
 <p><strong>Rien sur ce site n'est noté, et aucun travail n'y est remis.</strong> Les livrables notés passent par les systèmes de l'université. L'espace d'équipe, à la fin du cours, sert à préparer ce que votre équipe choisit de partager publiquement.</p>"""
 
 WELCOME_TERM_EN = """<p><strong>ORBIT NORTH</strong> is a 12-week course in space mission design and operations: a week and a half of introduction, then designing a CubeSat mission concurrently until the preliminary design review in week 7, two weeks of operations training, two weeks flying one, EOSAT-1, in a simulated mission control room, and a final week reviewing the whole mission.</p>
-<p>This site holds the course material: lecture slides, short videos with practice questions, handouts and an open textbook, organised week by week. Switch between English and French with the language menu at the top of the page; everything here exists in both languages.</p>
+<p>This site holds the course material: lecture slides, short videos with practice questions, handouts and two open textbooks (design, and mission operations), organised week by week. Switch between English and French with the language menu at the top of the page; everything here exists in both languages.</p>
 <p><strong>Nothing on this site is graded, and there is nowhere to submit work.</strong> Graded deliverables go through the university's own systems. The team workspace at the end of the course is for preparing material your team chooses to share publicly.</p>"""
 
 WELCOME_TERM_FR = """<p><strong>ORBIT NORTH</strong> est un cours de 12 semaines en conception et exploitation de missions spatiales : une semaine et demie d'introduction, puis la conception concourante d'une mission CubeSat jusqu'à la revue de conception préliminaire en semaine 7, deux semaines de formation à l'exploitation, deux semaines à en piloter une, EOSAT-1, dans une salle de contrôle de mission simulée, et une dernière semaine de revue de toute la mission.</p>
-<p>Ce site rassemble le matériel du cours : diapositives, courtes vidéos avec questions d'entraînement, documents et un manuel libre, organisés semaine par semaine. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
+<p>Ce site rassemble le matériel du cours : diapositives, courtes vidéos avec questions d'entraînement, documents et deux manuels libres (conception, et exploitation des missions), organisés semaine par semaine. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
 <p><strong>Rien sur ce site n'est noté, et aucun travail n'y est remis.</strong> Les livrables notés passent par les systèmes de l'université. L'espace d'équipe, à la fin du cours, sert à préparer ce que votre équipe choisit de partager publiquement.</p>"""
 
 VIDEO_HELP_EN = """<p>Each video comes in English and in French: open either one. The video pauses at a few questions: answer them to check your understanding, then carry on. At the end, press <strong>Submit</strong>: that marks the video as done and unlocks the next video or handout. Your answers are kept on this site only for that and for anonymous course statistics; they are never graded.</p>
@@ -603,12 +643,13 @@ def assessment_items() -> list[dict]:
     T = {"en": {"week": "Week", "who": "Who", "weight": "Weight", "purpose": "Why", "produce": "What you produce",
                 "steps": "How to do it", "help": "Videos and handouts that help", "rubric": "How it is marked",
                 "rubric_small": "Marked by the instructors on its own answer key (no program rubric).",
-                "ai": "AI use", "plo": "Program outcomes this assessment gives evidence for"},
+                "ai": "AI use", "plo": "Program outcomes this assessment gives evidence for", "reading": "Reading"},
          "fr": {"week": "Semaine", "who": "Qui", "weight": "Pondération", "purpose": "Pourquoi",
                 "produce": "Ce que vous produisez", "steps": "Comment faire", "help": "Vidéos et documents utiles",
                 "rubric": "Comment c'est évalué",
                 "rubric_small": "Corrigé par l'équipe pédagogique selon son propre corrigé (sans grille du programme).",
-                "ai": "Utilisation de l'IA", "plo": "Résultats du programme dont cette évaluation fournit la preuve"}}
+                "ai": "Utilisation de l'IA", "plo": "Résultats du programme dont cette évaluation fournit la preuve",
+                "reading": "Lecture"}}
     items = []
     # 1. AI use, 2. the rubric map, then one page per assessment
     items.append({"type": "page", "name": ml("Using generative AI: how to declare it", "Utiliser l'IA générative : comment le déclarer"),
@@ -654,6 +695,8 @@ def assessment_items() -> list[dict]:
                               lambda i, l: HANDOUT_LABEL[i][0 if l == "en" else 1])
             if help_:
                 body += f"<h4>{t['help']}</h4>" + help_
+            if sa.get("reading"):
+                body += f"<h4>{t['reading']}</h4>" + p(esc(f_(sa["reading"][lang])))
             body += f"<h4>{t['rubric']}</h4>"
             if a.get("large"):
                 plo = sorted({rub["clos"][c]["plo"] for c in a["rubrics"]})
@@ -789,27 +832,35 @@ def build() -> dict:
         "items": project_items(),
     })
     sections.append({
-        "name": ml("Textbook, workbook and references", "Manuel, cahier et références"),
+        "name": ml("Textbooks, workbook and references", "Manuels, cahier et références"),
         "summary": "",
         "items": [
-            doc_list_item("Open textbook · Concurrent Spacecraft Design", "Manuel libre · Concurrent Spacecraft Design",
-                          "The course textbook, licensed CC BY 4.0. Each " + ("week" if LAYOUT == "term" else "day")
+            doc_list_item("Book 1 · Concurrent Spacecraft Design", "Livre 1 · Conception concourante d'engins spatiaux",
+                          "Open textbook (CC BY 4.0) for the design part of the course: the method, the subsystems, "
+                          "integration and reviews. Each " + ("week" if LAYOUT == "term" else "day")
                           + " lists the chapters to read.",
-                          "Le manuel du cours, sous licence CC BY 4.0. Chaque "
-                          + ("semaine" if LAYOUT == "term" else "journée") + " indique les chapitres à lire.",
-                          [("Concurrent Spacecraft Design (English)", "Concurrent Spacecraft Design (français)",
+                          "Manuel libre (CC BY 4.0) pour la partie conception du cours : la méthode, les sous-systèmes, "
+                          "l'intégration et les revues. Chaque " + ("semaine" if LAYOUT == "term" else "journée")
+                          + " indique les chapitres à lire.",
+                          [("Concurrent Spacecraft Design (English)", "Conception concourante d'engins spatiaux (français)",
                             PDF / "Concurrent_Spacecraft_Design_OER.pdf", PDF / "Concurrent_Spacecraft_Design_OER_FR.pdf")],
                           "OER"),
+            doc_list_item("Book 2 · Spacecraft Mission Operations", "Livre 2 · Exploitation des missions spatiales",
+                          "Open textbook (CC BY 4.0) for the operations part of the course: the operations centre, "
+                          "voice loops, the mission control system, planning, and every EOSAT-1 card you fly "
+                          "(LEOP, commissioning, nominal, contingency, emergency). Each operations "
+                          + ("week" if LAYOUT == "term" else "day") + " lists the chapters to read.",
+                          "Manuel libre (CC BY 4.0) pour la partie exploitation du cours : le centre d'opérations, "
+                          "les boucles vocales, le système de contrôle de mission, la planification, et toutes les "
+                          "fiches d'EOSAT-1 que vous exécutez (LEOP, mise en service, nominal, contingence, urgence). "
+                          "Chaque " + ("semaine" if LAYOUT == "term" else "journée")
+                          + " d'exploitation indique les chapitres à lire.",
+                          book2_docs(), "OPS-BOOK"),
             doc_list_item("Course workbook", "Cahier d'exercices du cours",
                           "Worked exercises and worksheets for the design and operations parts of the course. Use them to practise; they are not submitted here.",
                           "Exercices et feuilles de travail pour les parties conception et exploitation du cours. Utilisez-les pour vous exercer ; ils ne sont pas remis ici.",
                           [("SpaceCDF course workbook", "Cahier d'exercices SpaceCDF",
                             PDF / "en/SpaceCDF_Workbook.pdf", PDF / "fr/SpaceCDF_Workbook_FR.pdf")], "WORKBOOK"),
-            doc_list_item("Course textbook with the operations part", "Manuel du cours avec la partie exploitation",
-                          "The SpaceCDF course textbook, including Part 2 on CubeSat operations, the procedure catalogue and the telemetry reference.",
-                          "Le manuel du cours SpaceCDF, y compris la partie 2 sur l'exploitation des CubeSats, le catalogue des procédures et la référence de télémesure.",
-                          [("SpaceCDF course textbook", "Manuel du cours SpaceCDF",
-                            PDF / "en/SpaceCDF_Textbook.pdf", PDF / "fr/SpaceCDF_Textbook_FR.pdf")], "TEXTBOOK"),
         ],
     })
     apply_unlock_chain(sections)

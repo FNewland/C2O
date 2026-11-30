@@ -1,9 +1,9 @@
 ---
-title: "Semaine 3 — journée de formation 1 : élaboration du concept d'opérations"
-subtitle: "ORBIT NORTH · lundi 17 août 2026 · Cyber Range de l'Université d'Ottawa"
+title: "Journée de formation 1 : élaboration du concept d'opérations"
+subtitle: "ORBIT NORTH · formation à l'exploitation 1 (atelier de la semaine 8) · Cyber Range de l'Université d'Ottawa"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Été 2026"
-version: "v1 — 2026-05-05"
+term: "Hiver 2027"
+version: "v2 — 2026-11-29"
 language: fr
 brand: uottawa-horizon
 publisher: "Faculté de génie · École de conception et d'innovation pédagogique en génie (ECIPG)"
@@ -53,13 +53,15 @@ La télémesure suit une échelle à trois échelons : BEACON 1 kbit/s, LOW
 16 kbit/s pour les opérations de routine, HIGH 128 kbit/s pour les vidages
 d'images au-dessus de 10° d'élévation.
 
-Le briefing complet se trouve dans le manuel du cours, partie 2, §5.7. Les
+Le briefing complet se trouve dans le manuel libre *Exploitation des missions
+spatiales* (livre 2), chapitre 2 (§2.1, EOSAT-1 en bref). Les
 valeurs de référence figurent dans `configs/eosat1/mission.yaml` et
 `orbit.yaml`.
 
 ### 1.1 Les quatre éléments du segment sol
 
-Le manuel du cours, partie 2, §8.2, passe en revue les quatre éléments tels
+Le livre 2, §2.11 (le segment sol) et §10.1 (la station vue par l'opérateur),
+passe en revue les quatre éléments tels
 qu'ils apparaissent dans la salle : les **stations sol** (cinq sites polaires en
 bande S avec un masque de 5° — Iqaluit 63,7° N, Inuvik 68,3° N, Svalbard
 78,2° N, Troll 72,0° S et O'Higgins 63,3° S ; `ttc.active_gs`, 0x0523, indique
@@ -71,9 +73,8 @@ figurent dans `orbit.yaml`.
 
 ### 1.2 Géométrie des passages — le cas polaire en bande S
 
-Le manuel du cours, partie 2, §8.2.1, avec la figure 8.1 (une orbite avec les
-cônes de visibilité des cinq stations, segments éclairés et en éclipse ombrés),
-sert de texte à la séance. Le message à faire passer : les stations sont à
+Le livre 2, §2.10 (orbite, éclipses et passages) et §9.3 (prévision des
+passages et des éclipses), sert de texte à la séance. Le message à faire passer : les stations sont à
 haute latitude, là où convergent les traces au sol d'une orbite héliosynchrone
 polaire, de sorte que la plupart des orbites amènent le satellite au-dessus de
 l'une d'elles. Sur 48 h, cela donne 103 passages, un écart médian de 33 minutes
@@ -83,8 +84,8 @@ maximum au zénith avec le masque de 5° est de 9,3 minutes à 513 km.
 ### 1.3 Structure d'une procédure
 
 Parcourir `procedures/leop/first_acquisition.md` à l'aide de l'*Aide-mémoire
-des procédures*, « Lire un fichier de procédure », et du manuel du cours, partie 2,
-§7.4. Mettre en évidence l'en-tête et son état d'entrée, la liste de contrôle
+des procédures*, « Lire un fichier de procédure », et du livre 2, §7.2 (l'anatomie d'une
+procédure) et annexe C, §C.6. Mettre en évidence l'en-tête et son état d'entrée, la liste de contrôle
 Prerequisites, les étapes construites à partir des étiquettes **TC**,
 **Action**, **Verify** et **Note**, la rubrique Off-Nominal Handling, ainsi
 que Exit state et Post-Conditions, qui forment le critère de sortie. La
@@ -96,7 +97,8 @@ procédures ; ils ne les rédigent pas.
 
 Utiliser la liste des sept services de la *Référence MCS et MPS pour les
 étudiants*, §3 (S1, S3, S5, S8, S9, S11 et S17, une ligne chacun).
-L'introduction complète se trouve dans le manuel du cours, partie 2, §7.6, et
+L'introduction complète se trouve dans le livre 2, §3.4 (le PUS pour les
+opérateurs), et
 la source est `mcs/pus_services.yaml`. Les étudiants commandent par le MCS ; la
 connaissance du PUS ne sert que de contexte.
 
@@ -106,8 +108,10 @@ connaissance du PUS ne sert que de contexte.
 
 > **À lire avant le jour 1.** Temps de lecture estimé : 25 minutes.
 
-La lecture attendue est le manuel du cours, partie 2, §5.7 (*Ce que nous
-exploitons — EOSAT-1 en 600 mots*), complété par les §§ 5.2 à 5.5 pour le
+La lecture attendue est le livre 2, §2.1 (*EOSAT-1 en bref*) et
+§2.9 à 2.12 (modes, orbite et passages, segment sol, échelle de débits),
+complétés par les §1.2 (le cycle de vie de l'exploitation), §4.3 (les postes)
+et §8.7 (le cycle quotidien) pour le
 concept d'opérations : l'arc de la mission, ce qu'un opérateur doit savoir
 faire, les postes de la salle de contrôle, et l'organisation des passages et
 des quarts. Sur l'orbite : une orbite héliosynchrone conserve l'heure solaire
@@ -148,8 +152,8 @@ propre au planificateur ; le simulateur utilise le 8080 et le MCS le 9090).
 > océaniques, placer une activité de prise de vue par cible dans une fenêtre
 > exploitable, lancer la vérification des conflits (temps de basculement,
 > puissance, thermique), résoudre et exporter le plan, puis l'ouvrir dans la
-> page Procedures du MCS. Le manuel du cours, partie 2, §8.5, en donne une
-> version en dix étapes qui peut servir de base.
+> page Procedures du MCS. Le livre 2, §8.4 (le plan de passage, avec l'exemple
+> traité du §8.4.3), en donne le contexte.
 
 ---
 

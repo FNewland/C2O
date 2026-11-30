@@ -1,0 +1,345 @@
+# EOL-001 — new card written by drafting agent D5 (Nov 2026) for Book 2 Chapter 19. No simulator procedure exists yet:
+# the steps use only telecommands in sim/configs/eosat1/commands/tc_catalog.yaml and parameters in telemetry/parameters.yaml
+# Schema: cards/SCHEMA.md. generated: false — the converter must not overwrite it.
+# Edited by agent E1 (2026-11-28): entry state follows the NOM-014 split (ruling 13)
+schema: ops-card/1
+id: EOL-001
+family: EOL
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Passivation of On-Board Autonomy and Stored Energy
+  fr: Passivation de l'autonomie de bord et de l'énergie stockée
+phase:
+  en: End of life
+  fr: Fin de vie
+lead: fdir_systems
+support:
+- eps_tcs
+- aocs
+- ttc
+go_authority: flight_director
+duration:
+  en: 1–2 passes
+  fr: 1 à 2 passages
+revision:
+  id: '0.1'
+  date: '2026-11-29'
+  note:
+    en: >-
+      New card (Book 2 draft, agent D5). Adds what NOM-014 lacks: on-board automation and the radio event-actions are disabled
+      before the loads are passivated, so that nothing on board can undo the passivation.
+    fr: >-
+      Nouvelle fiche (brouillon du livre 2, agent D5). Ajoute ce qui manque à NOM-014 : l'automatisation de bord et les
+      actions sur événement liées à la radio sont désactivées avant la passivation des charges, afin que rien à bord ne
+      puisse défaire la passivation.
+objective:
+  en: >-
+    Leave nothing on board that can switch a load back on, then remove the stored energy in the wheels and open the battery
+    charge path.
+  fr: >-
+    Ne rien laisser à bord qui puisse rallumer une charge, puis supprimer l'énergie stockée dans les roues et ouvrir la
+    voie de charge de la batterie.
+trigger: null
+entry_state:
+  en: >-
+    NOM-014 end state (propellant depleted, propulsion inhibited, line off), or propulsion unusable and the non-compliance
+    recorded.
+  fr: >-
+    État final de NOM-014 (propergol épuisé, propulsion inhibée, ligne coupée), ou propulsion inutilisable et non-conformité
+    consignée.
+preconditions:
+- en: End-of-life review passed; end of mission declared; advance notices sent (Chapter 19 §19.4)
+  fr: Revue de fin de vie passée ; fin de mission déclarée ; préavis envoyés (chapitre 19, § 19.4)
+- en: All products, packet stores and the event log on the ground
+  fr: Tous les produits, les mémoires de paquets et le journal d'événements au sol
+- en: '`prop.state` = 0; propulsion inhibit latched; `eps.pl_prop` = 0'
+  fr: '`prop.state` = 0 ; inhibition de la propulsion verrouillée ; `eps.pl_prop` = 0'
+- en: '`eps.bat_soc` ≥ 70 %'
+  fr: '`eps.bat_soc` ≥ 70 %'
+- en: Next three passes booked, one with a UHF beacon receiver
+  fr: Trois passages suivants réservés, dont un avec un récepteur de balise UHF
+telemetry:
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: ≥ 70 % at start; falling after Step 5
+    fr: ≥ 70 % au départ ; en baisse après l'étape 5
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.4 V until Step 5
+    fr: ≥ 28,4 V jusqu'à l'étape 5
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: eps.actual_charge_current_a
+  label:
+    en: Actual battery charge current
+    fr: Courant de charge réel de la batterie
+  expected:
+    en: 0 A after Step 5, in sunlight
+    fr: 0 A après l'étape 5, au soleil
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.total_momentum
+  label:
+    en: Total system angular momentum
+    fr: Moment cinétique total
+  expected:
+    en: < 0.01 after Step 4
+    fr: < 0,01 après l'étape 4
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.pl_aocs_wheels
+  label:
+    en: Power line AOCS wheels
+    fr: Ligne d'alimentation roues SCAO
+  expected:
+    en: 0 after Step 4
+    fr: 0 après l'étape 4
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: '`eps.bus_voltage` < 28.4 V before Step 5: stop; CTG-001, then resume.'
+    fr: '`eps.bus_voltage` < 28,4 V avant l''étape 5 : arrêter ; CTG-001, puis reprendre.'
+  goto:
+  - CTG-001
+- kind: HOLD
+  text:
+    en: '< 4 min of pass left at a step (1–4): resume there next pass.'
+    fr: '< 4 min de passage restant à une étape (1 à 4) : reprendre là au passage suivant.'
+  goto: []
+- kind: IF
+  text:
+    en: >-
+      Link lost: send nothing blind; next pass read the state, resume at the first unverified step (CTG-019 if silent).
+    fr: >-
+      Liaison perdue : rien en aveugle ; au passage suivant lire l'état, reprendre à la première étape non vérifiée (CTG-019
+      si silence).
+  goto:
+  - CTG-019
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Stop on-board automation
+    fr: Arrêter l'automatisation de bord
+  who: fdir_systems
+  tc:
+  - pus: TC[11,2]
+    name: DISABLE_SCHEDULE
+    args: null
+    text: null
+  - pus: TC[11,3]
+    name: DELETE_ALL_SCHEDULED
+    args: null
+    text: null
+  - pus: TC[11,16]
+    name: LIST_SCHEDULE
+    args: null
+    text: null
+  - pus: TC[18,4]
+    name: OBCP_STOP
+    args: proc_id=0
+    text: null
+    criticality: caution
+  - pus: TC[18,8]
+    name: OBCP_STATUS_REPORT
+    args: null
+    text: null
+  expected:
+  - en: Schedule disabled, empty; no OBCP running
+    fr: Programme désactivé, vide ; aucune OBCP en cours
+- n: '2'
+  title:
+    en: Disable autonomy that could undo passivation
+    fr: Désactiver l'autonomie qui défairait la passivation
+  who: fdir_systems
+  tc:
+  - pus: TC[19,5]
+    name: EA_DISABLE
+    args: uplink-dropout rule
+    args_fr: règle de décrochage montant
+    text: null
+  - pus: TC[19,5]
+    name: EA_DISABLE
+    args: command-loss rule
+    args_fr: règle de perte de commande
+    text: null
+  - pus: TC[12,16]
+    name: MON_DISABLE
+    args: null
+    text:
+      en: and the rules it arms
+      fr: et les règles qu'elle arme
+    criticality: caution
+  - pus: TC[19,10]
+    name: EA_REPORT_DEFS
+    args: null
+    text: null
+  expected:
+  - en: Event-action report — both rules disabled
+    fr: Rapport événement-action — les deux règles désactivées
+  caution:
+  - en: The spacecraft no longer protects itself.
+    fr: Le satellite ne se protège plus.
+  go:
+    en: FD GO to passivate
+    fr: GO du DV pour passiver
+- n: '3'
+  title:
+    en: Payload and cooler off
+    fr: Charge utile et refroidisseur coupés
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_OFF
+    args: line_index=3
+    text: null
+  - pus: TC[8,1]
+    name: EPS_POWER_OFF
+    args: line_index=4
+    text: null
+  expected:
+  - en: '`eps.pl_payload` = 0 and `eps.pl_fpa_cooler` = 0 within 10 s'
+    fr: '`eps.pl_payload` = 0 et `eps.pl_fpa_cooler` = 0 sous 10 s'
+- n: '4'
+  title:
+    en: Stop the wheels, then attitude control
+    fr: Arrêter les roues, puis le contrôle d'attitude
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MOM_MGMT
+    args: enable=0
+    text: null
+  - pus: TC[8,1]
+    name: AOCS_RW_RAMP_DOWN
+    args: all wheels, target_rpm=0
+    args_fr: toutes les roues, target_rpm=0
+    text: null
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=0
+    text: null
+  - pus: TC[8,1]
+    name: EPS_POWER_OFF
+    args: line_index=7
+    text: null
+  expected:
+  - en: '`aocs.total_momentum` < 0.01 within 120 s, then `aocs.mode` = 0 and `eps.pl_aocs_wheels` = 0'
+    fr: '`aocs.total_momentum` < 0,01 sous 120 s, puis `aocs.mode` = 0 et `eps.pl_aocs_wheels` = 0'
+  caution:
+  - en: Uncontrolled from here.
+    fr: Non contrôlé à partir d'ici.
+- n: '5'
+  title:
+    en: Open the battery charge path
+    fr: Ouvrir la voie de charge de la batterie
+  who: eps_tcs
+  tc:
+  - pus: TC[2,1]
+    name: S2_EPS_CHARGE_REGULATOR
+    args: charge regulator, state=0
+    args_fr: régulateur de charge, state=0
+    text: null
+    criticality: critical
+  expected:
+  - en: '`eps.actual_charge_current_a` = 0 within 60 s (sunlit); `eps.bat_soc` falling'
+    fr: '`eps.actual_charge_current_a` = 0 sous 60 s (au soleil) ; `eps.bat_soc` en baisse'
+  go:
+    en: EOL-002 this pass or the next
+    fr: EOL-002 ce passage ou le suivant
+end_state:
+- en: Automation, on-board monitoring and the radio event-actions off
+  fr: Automatisation, surveillance de bord et actions sur événement radio arrêtées
+- en: Payload, cooler and wheels off and unpowered; attitude control off
+  fr: Charge utile, refroidisseur et roues arrêtés et hors tension ; contrôle d'attitude coupé
+- en: Charge path open, battery discharging; transmitters still on
+  fr: Voie de charge ouverte, batterie en décharge ; émetteurs encore en marche
+next_card:
+  id: EOL-002
+  title:
+    en: Final Transmitter Shut-Down
+    fr: Arrêt définitif des émetteurs
+  note:
+    en: This pass or the next
+    fr: Ce passage ou le suivant
+signoff:
+  lead: fdir_systems
+  third: pass
+notes:
+- en: >-
+    Overlap with NOM-014: NOM-014 Steps 10 (payload off, wheels spun down) and 11 (charge regulator off) are repeated here
+    as Steps 3-5, and NOM-014 Step 12 is EOL-002. Recommended: NOM-014 ends at Step 9 with NEXT EOL-001 (author question
+    in review/D5.md).
+  fr: null
+- en: >-
+    Heaters are left on their thermostats: they help discharge the battery and need no command. The OBC and the receiver
+    lines are non-switchable and stay on until the battery is exhausted.
+  fr: null
+- en: >-
+    Remaining load after Step 5, from subsystems/eps.yaml and tcs.yaml: OBC 6 W, receiver 1.5 W, S-band transmitter 5 W
+    while keyed, battery heater 8 W and OBC heater 4 W when their thermostats call. From 70 % to the 27.2 V transmitter
+    shed level (about 33 % on the linear open-circuit curve) that is 2-5 hours, hence the Step 5 GO line (EOL-002 this pass
+    or the next).
+  fr: null
+- en: >-
+    Step 2 disables the two event-actions whose action is on the radio (S19 rules 4001 and 4003 in monitoring/s19_rules.yaml);
+    MON_DISABLE also disarms every rule triggered by a monitor. Event-triggered rules that remain (SoC critical, safe-mode
+    entry, catalyst-bed and leak aborts) only switch things off or disarm.
+  fr: null
+- en: >-
+    AOCS_RW_RAMP_DOWN wheel_idx=255 means all wheels (as in NOM-014 Step 10). EPS line indices: 3 payload, 4 FPA cooler,
+    7 AOCS wheels (with magnetorquers and sensors). The charge regulator is S2 device 0x010F (271), not printed.
+  fr: null
+- en: >-
+    The payload is switched off by its power line only (NOM-014 Step 10 also sends PAYLOAD_SET_MODE mode=0 first); at end
+    of life, after the final data campaign, the gentler mode change adds nothing and costs a step row.
+  fr: null
+- en: >-
+    E1 (2026-11-28): ruling 13 accepted the split. NOM-014 now ends at its step 7 (propulsion safed) with next card EOL-001,
+    so the overlap described above no longer exists.
+  fr: null
+position_roles:
+  flight_director: GO for Step 2 onwards; decides on any HOLD
+  fdir_systems: Stops the schedule and OBCPs; disables monitoring and the radio event-actions
+  eps_tcs: Payload and cooler lines off; opens the battery charge path
+  aocs: Momentum management off; wheels spun down; attitude control and its line off
+  ttc: Keeps the link at LOW; watches time to LOS
+source:
+  en: none (new card, Book 2 Chapter 19); commands from sim/configs/eosat1/commands/tc_catalog.yaml
+  fr: aucune (nouvelle fiche, livre 2, chapitre 19)
+  baseline: 9392b2c
+  index_name: null
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: 5 steps, 14 TCs; written for the book by D5
+  stats:
+    steps: 5
+    tc: 14
+    branches: 0
+    tlm_rows: 5
+  flags:
+  - >-
+    no-sim-procedure: card exists only in the book; a matching simulator procedure should be added (author question)
+  incoming_refs: 0

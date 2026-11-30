@@ -205,8 +205,8 @@ mode NOMINAL conduisent la FDIR à commander une transition vers COARSE_SUN.
 | AOCS_SET_MODE     | S8,S1    | mode (0–9)             | Régler le mode de fonctionnement de l'AOCS |
 | AOCS_DESATURATE   | S8,S1    | —                      | Lancer la manœuvre de désaturation des roues |
 | HK_REQUEST        | S3,S27   | sid=2                  | Demander le paquet de servitude AOCS |
-| GET_PARAM         | S20,S3   | param_id (0x0200–021B) | Lire un paramètre AOCS individuel    |
-| SET_PARAM         | S20,S1   | param_id, value        | Modifier un paramètre de configuration AOCS |
+| GET_PARAM         | S20,S1   | param_id (0x0200–021B) | Lire un paramètre AOCS individuel    |
+| SET_PARAM         | S20,S3   | param_id, value        | Modifier un paramètre de configuration AOCS |
 
 ### 6.1 Procédure de désaturation {#61-desaturation-procedure}
 

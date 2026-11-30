@@ -1,0 +1,55 @@
+# FIG-A — matplotlib figures, antenna_pattern … mode_state_machine (EN + FR)
+
+Reviewer: FIG-A, 2026-11-27. Scope: 25 generators in `design/docs/assets/figures/`. I inspected both PNGs of each figure and read its generator, its caption and the paragraph around it. I recomputed the key numbers independently. A scripted check of every rendered text box covered overlaps, spill outside boxes and effective point size. All 50 runs regenerate cleanly with `python3 make_all.py …` (50/50). The final check finds no text overlaps.
+
+**Print scale note.** `build_oer.py` sets A4 pages with 20 mm side margins and `img {max-width:100%}`. In practice every figure prints at **170 mm** text width, not the 125 mm in the brief. I checked sizes against 170 mm. At 170 mm the smallest remaining text is ≈ 6.6–6.9 pt effective (beta_eclipse annotations, fdir_hierarchy FR, cds_envelope FR). At 125 mm most figures would fall to 5–6 pt.
+
+## Findings
+
+| Figure | Problem | Evidence | Action |
+|---|---|---|---|
+| **(all, style)** | Montserrat has no Σ β σ θ ω ✓ ⊕. They printed as tofu boxes, e.g. the Σ junction in aocs_loop. | Rendering test. Matplotlib only falls back glyph by glyph when `font.family` is a list. | Reported to the lead, who changed `oer_style.py` → `["Montserrat","DejaVu Sans"]`. FIXED (lead). |
+| antenna_pattern | The "half-power beamwidth (shaded)" label sat on the sidelobes. The sidelobe label ran past the axes in FR. The figure was 10 in wide, giving 6.5 pt type. | Visual check and QA script. | FIXED: labels moved with leader lines, 8.5 pt, figsize 9×4. |
+| antenna_pattern (caption 11.2) | "The dish needs AOCS pointing". But the 3 m dish is a ground-station antenna (generator comment, link budget). | `fig_antenna_pattern.py` | FIXED the caption EN+FR: pointed by its tracking mount on the ground, or by the AOCS for a spacecraft HGA. |
+| aocs_loop | "+" collided with the q_ref label. "torque demand" sat on the Actuators box. "error"/"erreur" ran into the Controller box. "measurements" touched both boxes. "true attitude" overlapped the Dynamics box. FR subtitles were shrunk to 6.0–6.3 pt. | QA script | FIXED: re-spaced blocks, moved signs and labels, widened boxes, removed FR shrinks. FR "radiation solaire" → "pression solaire" (SRP). Wrapped the FR footnote. |
+| battery_dod | The LCO "heritage" curve contradicted the Ch 9 table in the paragraph the figure illustrates. The curve gave 2 000 cycles at 80 % against ~500 in the table, and 30 000 at 10 % against ~100 000. The legend sat on the curves, and the 1-year label clashed with LCO in FR. | Least-squares fit to the table gives A ≈ 342, k ≈ 2.6 | FIXED: LCO = 350·(DoD)^−2.6, x from 10 %, legend upper right, label moved. NCA design point unchanged (27 k cycles at 30 %, as captioned). |
+| beta_eclipse | Physics OK: β* = 70.2°/66.1°, f_max = 39 %/37 %, SSO band −24…−17°, ISS ±75°. Problems: the β* label sat on the ISS peak, the SSO label on the ISS curve, and the "fully sunlit" note on the β* lines. Two duplicate legends collided with the x-labels. The EN SSO label used ASCII hyphens. | Recomputed | FIXED: labels in free rows (y-range ±100), one shared legend, U+2212 minus (FR key updated). |
+| bom_tree | Roll-ups recomputed and correct (2266 g, 19.4 W, 159.3 k€). The footnote touched the last row. | Python roll-up | FIXED (nudge). |
+| canadian_sector | The 4th bullet sat on the box edge in 4 boxes. **RSSSA was attributed to ISED; it is administered by Global Affairs Canada** (Ch 2 regulator table). "Maxar Canada" is out of date: MDA was sold by Maxar in 2020. | Ch 2 l.168 | FIXED: taller boxes. Federal items are now "ISED (spectrum licensing)", "Global Affairs Canada (GAC)" and "GAC: RSSSA, export permits". Primes are now "MDA Space · Telesat" and "Magellan Aerospace". FR to match. |
+| cds_envelope | **The CG box was drawn and labelled ±2 cm in Z. CDS Rev 14 Table 2 gives a 3U ±2 cm in X/Y and ±7 cm in Z.** Contact pads were drawn outside the 340.5 mm length. The deployment-switch note ("≥ 1 per accessible rail face") is not the CDS wording; CDS 2.3.2 requires at least one switch. Leader lines crossed. | [CDS Rev 14.1](https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf) §2.2.11, Table 2, §2.3.2 | FIXED: 40×140 mm CG box and new label, pads inside the rail length, switch note corrected, leaders re-routed. Caption 12.1 fixed EN+FR. Other occurrences are listed below. |
+| conops_timeline | The figure disagreed with the Ch 4 phase table directly below it. LEOP was "0–7 days" against 1–3 days, commissioning "1–6 wk" against 2–4 wk, and Extended ops was missing although the caption names it. FR text was clipped at the bottom, and EN activity text was crammed together. The figure was 11.5 in wide. | Ch 4 §4.8.2 table | FIXED: redrawn with 5 phases and the table's durations/activities, staggered rows, 8.8 in. FR rewritten. |
+| cost_funnel | The method labels touched the bar above. | Visual check | FIXED: 10-unit bar spacing, left-aligned labels. |
+| cost_scurve | **The "point estimate (CBE) 456.8 kEUR → P47" annotation was completely hidden** behind the element box. The box also hid the S-curve between P50 and P70, and dashed guides crossed the P-labels. Numbers recomputed: P50 459, P70 479, P80 491, P(CBE) 0.47. | QA script | FIXED: CBE label moved below P50, curve drawn above the box, white backing on labels, 7.5 pt box. |
+| data_pipeline | FR stage names were shrunk to 6.0–6.6 pt; EN names nearly touched the box edges. | QA script | FIXED: wider boxes, FR ≥ 6.8 pt. |
+| data_volume | Values correct (0.0023/0.24/0.96/12/48 GB/day). Payload lines ran through the value labels and the line labels, and "Hyperspectral" was clipped in FR. **The text said S-band "comfortably carries a single-band imager at 1–4 Mbit/s", but at 1 Mbit/s 0.24 GB < 0.5 GB.** The caption said the range ends at SAR (30 GB), but hyperspectral (60 GB) is plotted. | Recomputed | FIXED figure (white-backed labels, 3 label rows, x to 10⁴, FR title wrapped). FIXED the sentence (now "at 4 Mbit/s but not at 1 Mbit/s") and the caption ("…to a hyperspectral imager (60 GB)"), EN+FR. |
+| fdir_hierarchy | Leader lines ran through the rotated "ground override" text. | Visual check | FIXED (white backing). |
+| fspl | Values OK (150 MHz/1000 km = 136.0 dB). The "GEO direct" label was clipped at the right edge, and the low-elevation label touched the VHF/UHF lines. | Recomputed | FIXED: label inside the axes, renamed "GEO (zenith)" (FR key updated), white backing. |
+| ground_segment | The FDS box spilled its bullets onto the data bus, and "GROUND SEGMENT" collided with the FDS box. "products" touched the boundary. | Brief and QA script | FIXED: re-laid out the three top boxes (FDS 23 % wide, single-line bullets, title "Flight dynamics system (FDS)" to match the caption), raised the boundary and label, figsize 7.6×5. FR rewritten. |
+| ground_track | i = 97.79° for a 600 km SSO (recomputed 97.79°). Westward shift 24.2°, max latitude 82°, retrograde start direction all correct. | Recomputed | NO CHANGE. |
+| gsd | Formulae and the Sentinel-2 caption check (3.9 m) correct; layout clean. | Recomputed | NO CHANGE. |
+| hohmann | ΔV₁ 2397, ΔV₂ 1456, total 3854 m/s, 5.29 h, all correct. The ΔV₁ label sat on the transfer arc, there was no direction of motion, and the FR ΔV₁ label crossed the GEO circle. | Recomputed | FIXED: labels staggered inside the GEO circle, motion arrowhead on the ellipse (counter-clockwise, perigee → apogee). |
+| j2_nodal | 98.19° at 700 km and ±8.48°/day at 300 km correct. The combining "Ω̇" rendered with a detached dot, and the FR title overflowed. | Recomputed | FIXED: mathtext `$\dot{\Omega}$` (FR keys updated), shorter FR title. |
+| kepler_proof | All four points within 0.2 % of 2π√(a³/μ). The ISS label sat on the x-axis, the Sentinel-2 label sat on the curve, and the FR title made the figure 9 in wide. | Recomputed | FIXED: label offsets, shorter title EN+FR. |
+| licensing_timeline | Phase-gate and milestone labels were crossed by the dotted gate lines. | Visual check | FIXED (white backing). |
+| lifecycle | **Gate positions were wrong.** MCR sat mid-Pre-A; SIR, ORR and FRR sat in D/E instead of C/D and D. ECSS MDR, PRR and AR were one phase off, and ELR was in F. The box said "Pre-Phase A" with no ECSS Phase 0 equivalent shown. | NPR 7120.5 / ECSS-M-ST-10C; Ch 1 Tables 1.2–1.3 | FIXED: separate NASA and ECSS positions (see the generator comment), label "Pre-Phase A / 0", 8 pt gate labels, trimmed canvas. |
+| link_budget | All values match §11.8.1: FSPL 164.07 dB, slant range 1695 km, C/N₀ 83.4, margin 10.4 dB. The figure was 9.4 in wide (≈ 6 pt), negative values used ASCII "-", and the margin box overlapped the dashed line. | Recomputed | FIXED: 6.6 in wide with wrapped row labels, U+2212, margin box moved left, EIRP label backed. FR re-wrapped. |
+| mass_budget | Shares and compound margins correct (44/27/16/5 %). The canvas was half empty, the titles were misaligned, and FR tick labels were shrunk to 4.5 pt effective. | Recomputed | FIXED: pie legend below the pie, equal panels, 8×4.8 in, FR shrinks removed. |
+| mode_state_machine | "complete" collided with "Sun not in view". The green "ground command only" label sat on the orange fault rail crossing. FR subtitles were shrunk to 6.4–7.2 pt. | QA script | FIXED: labels re-placed, boxes widened, FR shrinks relaxed. |
+
+All French strings were updated in `i18n_fr_strings.py` as single-entry edits. These two chapter files were edited inside figure captions or figure-value sentences only, EN+FR:
+- `11_communications.md`: Fig 11.2 caption, the Fig 11.6 lead-in sentence, Fig 11.6 caption.
+- `12_structures_propulsion_obdh.md`: Fig 12.1 caption.
+
+## For the lead or the author
+
+1. **The 3U CG limit is stated as "within 2 cm of the geometric centre" elsewhere in the book.** CDS Rev 14 gives ±2 cm in X/Y and ±7 cm in Z for a 3U. I did not edit these occurrences:
+   - ch12 l.85 (table)
+   - ch12 l.610 (verification table, "≤ 2 cm")
+   - ch13 l.320
+   - ch03 l.282
+   - and the FR copies.
+2. **ch09 cycle-life table.** The "Annual eclipses" column runs 450 / 1 800 / 5 475 / 10 950 / 38 325. It looks like cycles × something, not eclipses; it should be 5 475 on every row. That is text-agent territory.
+3. **Ch 1 Table 1.3 puts CDR at C → D**, but NPR 7120.5 puts CDR inside C and SIR at C → D. Table 1.2 lists DR as the exit review of F; NPR puts DR at the end of E, with the DRR in F. The figure now follows NPR and ECSS-M-ST-10C. Please align the tables or tell me to follow the book's convention.
+4. **cost_scurve.** The generator treats "± x %" as the *bounds* for uniform and triangular elements, while the §16.4.1 table heads that column "Uncertainty (1σ)". Decide which is meant; P-values shift slightly if 1σ is intended.
+5. **canadian_sector** still lists uOttawa among 12 universities. This is not branding, but please confirm under the neutral-brand rule.
+6. Print width is 170 mm in the current CSS (not 125 mm). If a 125 mm layout is planned, wide figures (beta_eclipse 7.9 in, mass_budget 8.2 in, fdir FR 8.1 in) will need larger fonts.

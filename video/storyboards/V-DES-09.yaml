@@ -18,7 +18,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/10_aocs.md (§ 10.1–10.3, 10.5)
+  - books/D1-concurrent-spacecraft-design/chapters/10_aocs.md (§ 10.1–10.3, 10.5)
   - sim/configs/eosat1/subsystems/aocs.yaml
 
 setup:

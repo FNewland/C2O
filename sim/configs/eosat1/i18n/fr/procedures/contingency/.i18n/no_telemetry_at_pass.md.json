@@ -24,8 +24,8 @@
   },
   {
    "id": "ctg-019-no-telemetry-at-pass-start/required-telemetry",
-   "en_hash": "704c61064174cb50",
-   "fr_hash": "26795602c8a4a59e"
+   "en_hash": "a495f7e0b56e7d87",
+   "fr_hash": "a89b01d57e73eb0e"
   },
   {
    "id": "ctg-019-no-telemetry-at-pass-start/required-commands",
@@ -45,7 +45,7 @@
   {
    "id": "ctg-019-no-telemetry-at-pass-start/procedure-steps/step-2-blind-hk-request-it-also-keys-the-transmitter",
    "en_hash": "a788f46a410783ea",
-   "fr_hash": "e3e4d12fdd348e8e"
+   "fr_hash": "edddfd9cb3824110"
   },
   {
    "id": "ctg-019-no-telemetry-at-pass-start/procedure-steps/step-3-command-transponder-switch-blind",
@@ -64,24 +64,24 @@
   },
   {
    "id": "ctg-019-no-telemetry-at-pass-start/procedure-steps/step-6-verify-link-quality-and-subsystem-health",
-   "en_hash": "61d5f4371aa79342",
-   "fr_hash": "8bade2eeccf0ea0c"
+   "en_hash": "eb75949163b12c9d",
+   "fr_hash": "f6b29686d27a8a58"
   },
   {
    "id": "ctg-019-no-telemetry-at-pass-start/procedure-steps/step-7-escalation-no-link-recovery",
-   "en_hash": "785a3d0e9d91f899",
-   "fr_hash": "f2b6363661757d65"
+   "en_hash": "ff1b62758b20e12f",
+   "fr_hash": "e19388d8f0cfd1fa"
   },
   {
    "id": "ctg-019-no-telemetry-at-pass-start/verification-criteria",
-   "en_hash": "baa81d8f929cc78b",
-   "fr_hash": "15e1e58b431fe1c0"
+   "en_hash": "40a73b50b22c28cd",
+   "fr_hash": "82843d2949fecfce"
   },
   {
    "id": "ctg-019-no-telemetry-at-pass-start/contingency",
-   "en_hash": "f47af3432c4d14b4",
-   "fr_hash": "df142d7db536d00d"
+   "en_hash": "9f66df78c6fb3c17",
+   "fr_hash": "090f650485476013"
   }
  ],
- "en_commit": "aeabd1e"
+ "en_commit": "c14c476"
 }

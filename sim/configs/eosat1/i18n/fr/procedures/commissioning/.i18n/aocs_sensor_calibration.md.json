@@ -64,8 +64,8 @@
   },
   {
    "id": "com-003-aocs-sensor-calibration/procedure-steps/step-8-verify-the-calibration-result",
-   "en_hash": "0d1ba25307b90a35",
-   "fr_hash": "5645e9eeb1045620"
+   "en_hash": "2f79459f1bc1bd4e",
+   "fr_hash": "31aa06d4f3157df2"
   },
   {
    "id": "com-003-aocs-sensor-calibration/procedure-steps/step-9-confirm-the-compensation-took-effect",
@@ -93,5 +93,5 @@
    "fr_hash": "4eb65d38b44ba9f3"
   }
  ],
- "en_commit": "5f4fa5a"
+ "en_commit": "94106f9"
 }

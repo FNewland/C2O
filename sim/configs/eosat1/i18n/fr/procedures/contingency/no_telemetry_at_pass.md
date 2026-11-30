@@ -25,7 +25,7 @@ d'alimentation EPS, la commande du PA, les contrôles du déploiement d'antenne 
 | Paramètre | ID | Valeur attendue |
 |---|---|---|
 | ttc.link_status | 0x0501 | 2 (LOCKED) — actuellement 0 (NO_LINK) ou 1 (ACQUIRING) (condition de déclenchement) |
-| ttc.rssi | 0x0502 | > -126 dBm lorsque la liaison est active |
+| ttc.rssi | 0x0502 | > -133 dBm lorsque la liaison est active |
 | ttc.link_margin | 0x0503 | > 3.0 dB lorsque la liaison est active |
 | ttc.pa_on | 0x0516 | 1 (PA en marche) |
 | ttc.pa_temp | 0x050F | < 55 °C |
@@ -36,7 +36,7 @@ d'alimentation EPS, la commande du PA, les contrôles du déploiement d'antenne 
 | ttc.eb_n0 | 0x0519 | > 10 dB lorsque la liaison est active |
 | ttc.ber | 0x050C | < -5 lorsque la liaison est active |
 | eps.pl_ttc_tx | 0x0112 | 1 (ligne d'alimentation TX sous tension) |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 
 ## Télécommandes requises
 | Télécommande | Service | Sous-type | Func ID | Description |
@@ -74,7 +74,7 @@ télémesure avant elle est normale ; l'absence de télémesure APRÈS elle es
 **Action:** Si la télémesure revient : l'émetteur n'était simplement pas activé, ou sa ligne avait
 disjoncté et la commande l'a remise sous tension. Lire la raison dans la HK reçue : `eps.pl_ttc_tx`
 (0x0112), `ttc.pa_on` (0x0516) et les événements EPS (une disjonction sur surintensité de `ttc_tx`).
-Continuer à commander (HK toutes les 60 s) : le maintien dure 300 s après la dernière TC acceptée.
+Continuer à commander (HK toutes les 60 s) : le maintien dure 300 s après la dernière TC acceptée.
 **Note:** La balise UHF (HK SID 11, toutes les 30 s) est une radio distincte qui émet dès que la
 chaîne bande S se tait. Ses trames montrent que l'OBC est vivant, mais ce n'est pas la télémesure bande S
 qu'attend cette étape. La balise transporte `ttc.pa_on` (0x0516) : 0 signifie que l'amplificateur de
@@ -150,7 +150,7 @@ améliorer considérablement le niveau du signal (gain supplémentaire de 15-25�
 **LABEL:** `STEP-6`
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) — Demander les données de servitude TTC
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED)
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm (niveau de signal nominal)
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm (niveau de signal nominal)
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 3.0 dB
 **Verify:** `ttc.pa_on` (0x0516) = 1
 **Verify:** `ttc.pa_temp` (0x050F) < 55 °C
@@ -159,7 +159,7 @@ améliorer considérablement le niveau du signal (gain supplémentaire de 15-25�
 **Verify:** `ttc.bit_sync` (0x0511) = 1
 **Verify:** page radio (sol) : `ttc.eb_n0` (0x0519) > 10 dB
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — Demander les données de servitude EPS
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V — confirmer l'absence d'anomalie EPS
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V — confirmer l'absence d'anomalie EPS
 **Verify:** `eps.pl_ttc_tx` (0x0112) = 1 — ligne d'alimentation TX confirmée sur ON
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Demander les données de servitude OBDH
 **Verify:** `obdh.mode` (0x0300) — confirmer que l'OBC n'est pas passé en mode survie ou EMERGENCY
@@ -174,7 +174,7 @@ améliorer considérablement le niveau du signal (gain supplémentaire de 15-25�
 **LABEL:** `STEP-7`
 **Action:** Consigner toutes les commandes envoyées en aveugle, avec leur horodatage.
 **Action:** Informer le directeur de vol et le directeur de mission de la persistance de l'absence de TM.
-**Action:** Confirmer que la temporisation du mode survie autonome du satellite est active (déclenchement après 24 h sans contact).
+**Action:** Noter l'heure de la dernière télécommande acceptée : 24 h plus tard, la règle de bord de perte de commande (S19 ea 4003, FDIR TTC-01) bascule sur l'autre transpondeur, et recommence toutes les 24 h. Il n'existe pas de temporisation de mode survie sur absence de contact.
 **Action:** Programmer le prochain passage disponible sur une station sol pour une tentative de réacquisition.
 **TC:** `TTC_SET_TX_POWER(level=2)` (Service 8, Subtype 1, func_id 68) — mode haute puissance pour la prochaine tentative, afin d'améliorer le bilan de liaison.
 **GO/NO-GO:** Sans liaison après deux tentatives sur des passages consécutifs, passer à EMG-004
@@ -183,7 +183,7 @@ améliorer considérablement le niveau du signal (gain supplémentaire de 15-25�
 ## Critères de vérification
 **LABEL:** `STEP-END`
 - [ ] `ttc.link_status` (0x0501) = 2 (liaison LOCKED établie)
-- [ ] `ttc.rssi` (0x0502) > -126 dBm
+- [ ] `ttc.rssi` (0x0502) > -133 dBm
 - [ ] `ttc.link_margin` (0x0503) > 3.0 dB
 - [ ] `ttc.pa_on` (0x0516) = 1
 - [ ] `ttc.antenna_deployed` (0x0520) = 1
@@ -192,7 +192,7 @@ améliorer considérablement le niveau du signal (gain supplémentaire de 15-25�
 - [ ] En l'absence de rétablissement : escalade EMG-004 engagée
 
 ## Contingence
-- Si la liaison se rétablit mais que le RSSI est < -126 dBm ou la marge < 1.5 dB : descendre en LOW
+- Si la liaison se rétablit mais que le RSSI est < -133 dBm ou la marge < 1.5 dB : descendre en LOW
   (16 kbit/s) au moyen de `TTC_SET_DATA_RATE(rate=0)` (func_id 65) pour gagner 9,03 dB d'Eb/N0
   plus 1,5 dB de gain de codage. LOW est le débit des opérations courantes : la seule perte
   est la possibilité de vidage. Rechercher une dégradation de l'antenne ou du PA.
@@ -208,3 +208,5 @@ améliorer considérablement le niveau du signal (gain supplémentaire de 15-25�
 - Si le signal est intermittent (alternance présence/absence) : suspecter un problème d'attitude plaçant
   l'antenne dans un creux du diagramme de rayonnement. Demander la télémesure SCAO : contrôler `aocs.att_error` (0x0217)
   et `aocs.mode` (0x020F).
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage, puis le plan de passage)

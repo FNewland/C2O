@@ -1,0 +1,629 @@
+% Chapter 10 - Re-entry, ground and atmospheric risk (writer W3)
+\providecommand{\Feff}{F_{\mathrm{eff}}}
+\providecommand{\PI}{P_I}
+
+\chapter{Re-entry, ground and atmospheric risk}\label{ch:10}
+
+Everything launched into low Earth orbit comes back. More than three intact objects
+re-enter every day, and the rate is rising with the large constellations, which retire
+satellites by design every few years. Most of what comes back burns up; some does not, and
+falls where people live and fly. What burns up does not vanish either: it becomes metal
+vapour, alumina particles and soot in the upper atmosphere, where human activity now rivals
+the natural input from meteors for some elements. This chapter treats re-entry as an
+analyst sees it: a prediction problem with wide windows, a casualty-risk calculation with
+a few uncertain factors multiplied together, and an atmospheric-loading inventory whose
+largest term is what the catalogue does not record.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Explain why re-entry predictions carry windows of roughly $\pm20$ per cent of the
+        time remaining, and compute an ensemble window from a drag model.
+  \item Derive the latitude distribution of a circular orbit and use it to compute the
+        casualty expectation $\Ec = \Ac P_I$ of an uncontrolled re-entry.
+  \item Critique casualty-area estimates by demise class, including the dispute over
+        designed-for-demise satellites, and separate controlled from uncontrolled
+        re-entries.
+  \item Interpret aviation-exposure and risk-transfer indicators without mistaking them
+        for probabilities of harm.
+  \item Compute catalogued ablated mass, alumina and launch black carbon from public data,
+        and state the uncertainty in each factor of the chain.
+\end{itemize}
+\end{outcomes}
+
+\section{Predicting when}\label{sec:10-when}
+
+\subsection{The last weeks of an orbit}
+
+\Cref{ch:09} gave the decay rate $\dot a = -B\rho\sqrt{\GM a}$ and the lifetime estimate
+$t_L\approx H/|\dot a|$. Near the end, $H$ is small (about \SI{20}{km} at
+\SI{150}{km}), the density large, and the orbit collapses in hours. The last revolutions are
+where prediction is hardest: the satellite crosses the whole range of latitudes every
+\SI{90}{minutes}, at \SI{7.8}{km.s^{-1}}. An error of one minute in the re-entry time is an
+error of about \SI{470}{km} along the ground track; an error of one revolution moves the
+impact point by a quarter of the Earth's circumference in longitude.
+
+The uncertainty in the time of re-entry has three sources: the density along the remaining
+path (the solar and geomagnetic forecast, \cref{ch:09}), the ballistic coefficient (attitude,
+tumbling, a changing cross-section as appendages break off) and the orbit itself (element
+sets are hours old and their errors grow, \cref{ch:04}). All three scale roughly with the time
+remaining, because they enter as rates. The operational rule of thumb follows: a window of
+about $\pm20$ per cent of the time remaining.
+
+\subsection{Ensembles}
+
+Orrery predicts re-entries for every object with a perigee below \SI{250}{km} or with a
+recent Tracking and Impact Prediction (TIP) message from Space-Track. It integrates the
+orbit-averaged decay equations of \cref{ch:09} under constant conditions per member, for
+$n=200$ members that sample the three uncertain inputs log-normally:
+\begin{align}
+  B_j &= \hat B \exp(\sigma_B z_{B,j}), \label{eq:10-ensB}\\
+  F_j &= \mathrm{clip}\!\big(\Feff \exp(\sigma_F z_{F,j}),\,65,\,350\big),
+     \quad \sigma_F = \min\!\left(0.15 + 0.05\,\frac{t_{\mathrm{nom}}}{\SI{1}{day}},\;0.35\right),
+     \label{eq:10-ensF}\\
+  A_j &= \mathrm{clip}\!\big(\Ap \exp(0.5\,z_{A,j}),\,2,\,300\big), \label{eq:10-ensA}
+\end{align}
+where the $z$ are independent standard normal draws, $\hat B$ the best estimate of the
+ballistic parameter, $\sigma_B$ its log-standard deviation (0.25 for a decay fit, 0.3 for
+DISCOS mass and area, 0.5 for a rescaled $\Bstar$), $\Feff$ the effective solar flux of
+\cref{eq:09-feff}, and $t_{\mathrm{nom}}$ the nominal time to re-entry from a first pass. The
+spread in flux grows with the horizon because a flux forecast loses skill with lead time.
+The window is then
+\begin{equation}
+  t_{\mathrm{nom}} = t_{50},\qquad
+  \text{half-width} = \tfrac12\,(t_{90}-t_{10}),
+  \label{eq:10-window}
+\end{equation}
+the median and half the 10--90 per cent range of the members' re-entry times.
+
+\begin{orrerybox}[: re-entry ensemble]
+\orrery{orrery.\allowbreak{}analytics.\allowbreak{}reentry.\allowbreak{}predict} (file \texttt{orrery/\allowbreak{}analytics/\allowbreak{}reentry.\allowbreak{}py}):
+\begin{lstlisting}
+f_eff = ind["f107_81"] + 0.4 * (ind["f107"] - ind["f107_81"])
+last = max(sts, key=lambda s: s.epoch)
+be = ballistic_coefficient(obj, sts, f_eff, ind["ap"])
+rng = np.random.default_rng(seed)
+a0 = mean_sma_km(last.omm.mean_motion)
+e0 = last.omm.eccentricity
+t_nom = float(integrate_decay(a0, e0, be.B, f_eff, ind["ap"], last.omm.inclination)[()])
+if not np.isfinite(t_nom):
+    return None
+sig_f = min(0.15 + 0.05 * t_nom / 86400.0, 0.35)
+B = be.B * np.exp(rng.normal(0, be.sigma_ln, n))
+F = np.clip(f_eff * np.exp(rng.normal(0, sig_f, n)), 65, 350)
+AP = np.clip(ind["ap"] * np.exp(rng.normal(0, 0.5, n)), 2, 300)
+tt = integrate_decay(np.full(n, a0), np.full(n, e0), B, F, AP, last.omm.inclination)
+\end{lstlisting}
+The prediction stores the quantiles, the ground track over the window as GeoJSON, the
+population exposure, and a comparison with the latest TIP (do the windows overlap?). A
+prediction whose every member re-entered before ``now'' is withheld rather than published
+as ``now $\pm0$'': the object has probably already decayed.
+\end{orrerybox}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch10_windows}
+  \caption{Window half-width against time remaining for Orrery's ensemble predictions and
+  Space-Track TIP messages. TIP windows sit close to $\pm20$ per cent of the time remaining;
+  Orrery's are three to five times wider. Orrery live snapshot, 13 Nov 2026 (issue,
+  nominal and window only).}
+  \label{fig:10-windows}
+\end{figure}
+
+\Cref{fig:10-windows} compares the two on the live snapshot. The 92 TIP messages have a
+median half-width of 21 per cent of the time remaining. Orrery's 150 predictions have a
+median of 84 per cent. Where both exist, 16 of 17 Orrery windows overlap the TIP window,
+so the predictions agree, but Orrery is far less sure. The reason is the ballistic
+coefficient: 120 of the 150 predictions used a rescaled $\Bstar$ with $\sigma_{\ln}=0.5$ and
+the rest the unrescaled $\Bstar$, and none had the element-set history needed for a decay
+fit with $\sigma_{\ln}=0.25$. TIP predictions draw on radar tracking and many more
+observations near the end.
+
+\begin{holebox}[: re-entry windows from public element sets]
+\textbf{What is missing.} Dense tracking in the last days, the operator's knowledge of
+attitude, and a decay fit (Orrery stores only a few days of element history for most
+objects). \textbf{Which way it biases.} Windows too wide, rarely wrong: the ensemble is
+honest about its ignorance, but a window of $\pm80$ per cent says little about where the
+object will fall. \textbf{How big.} A factor of three to five in window width against TIP
+in the live snapshot. \textbf{What would fix it.} Storing every GP element set for objects
+below \SI{300}{km} (they are few) would make the decay fit available, roughly halving
+$\sigma_B$; recalibrating $\sigma_B$ against past TIP outcomes would tie the band to
+measured skill. TIP messages themselves should be shown first when they exist.
+\end{holebox}
+
+\subsection{Scoring re-entry predictions}
+
+A prediction with a 10--90 per cent window should contain the actual re-entry eight times in
+ten. That is testable once the decay is known. For a set of past predictions $k$, compute the
+probability integral transform
+\begin{equation}
+  u_k = \hat F_k(t_k^{\mathrm{actual}}),
+  \label{eq:10-pit}
+\end{equation}
+the fraction of ensemble members of prediction $k$ that re-entered before the actual time.
+If the ensembles are calibrated the $u_k$ are uniform on $[0,1]$: 80 per cent fall between 0.1
+and 0.9. A histogram piled at the ends means windows too narrow (overconfident); piled in the
+middle, too wide; skewed, a biased density or ballistic coefficient. Because every prediction
+of one object is correlated with the others, score one prediction per object per lead-time
+class (for example the last one issued 1--3 days, 3--10 days and 10--30 days before decay),
+not all of them. A second, simpler score is the error of the nominal time relative to the time
+remaining at issue, $(t^{\mathrm{nom}}-t^{\mathrm{actual}})/(t^{\mathrm{actual}}-t^{\mathrm{issue}})$,
+whose spread should be about 0.2 for a predictor as good as TIP.
+
+Orrery stores each prediction with its quantiles and the catalogue later records the decay
+date, so this calibration can be run on its own history; it has not yet been run on enough
+decays to report. Until it is, the ensemble's $\sigma$ values are judgement, and the comparison
+with TIP in \cref{fig:10-windows} is the best available check.
+
+\section{Predicting where}\label{sec:10-where}
+
+\subsection{The latitude distribution of an orbit}
+
+Until the last few hours the longitude of re-entry is unknown, but the latitude is bounded
+by the inclination and its distribution is known.
+
+\begin{derivation}{time spent per latitude on a circular orbit}
+On a circular orbit of inclination $i$ the latitude $\phi$ and the argument of latitude
+$u$ (the angle from the ascending node) satisfy $\sin\phi = \sin i\,\sin u$. On a circular
+orbit $u$ increases uniformly in time, so it is uniform on $[0,2\pi)$ at a random instant.
+For $|\phi|\le i$ (with $i\le\ang{90}$; use $\ang{180}-i$ for retrograde orbits), the
+fraction of time spent below latitude $\phi$ is
+\begin{equation}
+  P(\text{lat}<\phi) = \frac12 + \frac1\pi\arcsin\!\left(\frac{\sin\phi}{\sin i}\right),
+  \label{eq:10-latcdf}
+\end{equation}
+and differentiating gives the density
+\begin{equation}
+  p_I(\phi) = \frac{\cos\phi}{\pi\sqrt{\sin^2 i - \sin^2\phi}} .
+  \label{eq:10-latpdf}
+\end{equation}
+The density is integrable but infinite at $\phi=\pm i$: a satellite spends most of its time
+near its turning latitudes. This is the same expression as the latitude crowding of
+\cref{ch:05}, read per unit latitude rather than per unit area.
+\end{derivation}
+
+In practice Orrery differences \cref{eq:10-latcdf} over bands of \ang{0.5}, which avoids the
+singularity, and calls the result $w_I(\phi_b)$, the probability that the re-entry point
+lies in band $b$. It sums to one and peaks at $\pm i$ (\cref{fig:10-latitude}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{ch10_latitude}
+  \caption{Left: probability of the re-entry point per degree of latitude for three
+  inclinations (\cref{eq:10-latpdf}, in \ang{0.5} bands). Right: population per unit area of
+  each latitude band, land and sea together, from Orrery's shipped population vector, a
+  coarse placeholder (not GPW) until the population script is run. From
+  \orrery{orrery.\allowbreak{}risk.\allowbreak{}ground.\allowbreak{}casualty}.}
+  \label{fig:10-latitude}
+\end{figure}
+
+\subsection{Population under the track}
+
+Let $D(\phi_b)$ be the population of band $b$ divided by its whole area (land and ocean),
+$D(\phi_b) = N_b / \big(2\pi R^2(\sin\phi_{b+1}-\sin\phi_b)\big)$, with $N_b$ the people
+living in the band and $R$ the Earth's mean radius. With uniform longitude, the expected
+population density under the re-entry point is
+\begin{equation}
+  P_I = \sum_b w_I(\phi_b)\,D(\phi_b)
+  \quad[\text{people per }\si{\metre\squared}].
+  \label{eq:10-PI}
+\end{equation}
+Because the world's population is concentrated between \ang{20}N and \ang{40}N and the orbit
+spends most time near its turning latitudes, $P_I$ is largest for inclinations near
+\ang{30} and smallest for polar orbits, which spend much of their time over sparsely
+populated high latitudes and oceans. With the shipped population vector, $P_I$ is
+23~people per \si{km^2} for $i=\ang{28.5}$, 18 for $i=\ang{51.6}$ and 12 for both
+equatorial and sun-synchronous orbits, against a world average of 16 per \si{km^2} of the
+whole surface.
+
+\subsection{From window to footprint}
+
+Inside the window the object follows its ground track, so the re-entry point lies on the
+segment of the track flown between $t_{10}$ and $t_{90}$. The length of that segment decides
+whether a prediction says anything about place:
+\begin{equation}
+  \ell \approx v_g\,(t_{90}-t_{10}),
+  \qquad v_g \approx \SI{7.4}{km.s^{-1}}\ \text{over the ground near re-entry},
+  \label{eq:10-track}
+\end{equation}
+and the number of revolutions it spans is $(t_{90}-t_{10})/T$, with $T\approx\SI{88}{min}$ at
+the end. A window of $\pm\SI{30}{min}$ is about \SI{27000}{km} of track, three-quarters of a
+revolution: the latitude band is crossed almost twice and the longitude is still open.
+Only within the last hour or two, when the window shrinks below a quarter of an orbit, does
+the prediction pick out a region, and even then the debris footprint itself stretches
+hundreds of kilometres along the track, because fragments with different ballistic
+coefficients fall at different rates after break-up.
+
+For that reason Orrery's casualty calculations use the latitude distribution with uniform
+longitude for anything beyond the last day, and store the ground track over the window as a
+GeoJSON envelope for display: a map of where the object could come down, not a forecast of
+where it will. When the window is shorter than half an orbit, the prediction also records the
+track point at the nominal time.
+
+\begin{workedexample}{a large core stage}
+A \SI{21}{t} core stage re-entering uncontrolled from an orbit of $i=\ang{41.5}$ has, by the
+rocket-body proxy, $\Ac=0.10\times21000^{2/3}\approx\SI{76}{m^2}$ (range
+\SIrange{46}{122}{m^2}) and, with the shipped population vector, $P_I=\SI{22.1}{km^{-2}}$, so
+$\Ec\approx\num{1.7e-3}$, one in 600 and seventeen times the limit. A week before re-entry the
+window is about $\pm1.4$ days: some 46 revolutions, every latitude between \ang{41.5}S and
+\ang{41.5}N crossed dozens of times. Nothing about place can be said beyond the latitude band
+until the last revolutions. The uncontrolled re-entries of Long March~5B core stages in
+2020--2022 were cases of this kind.
+\end{workedexample}
+
+\section{How much harm: casualty expectation}\label{sec:10-ec}
+
+\subsection{Casualty area}
+
+A re-entering object breaks up at about \SIrange{75}{80}{km}. Most of its mass melts and
+ablates; dense or high-melting-point parts survive: titanium and composite pressure vessels,
+stainless-steel tanks, reaction-wheel and gyroscope rotors, optics, engine parts. The NASA
+standard \citep{nasastd871914c} defines the debris casualty area of the surviving fragments
+$j$, each with cross-section $A_j$, as
+\begin{equation}
+  \Ac = \sum_j \left(\sqrt{A_h} + \sqrt{A_j}\right)^2,\qquad A_h = \SI{0.36}{\metre\squared},
+  \label{eq:10-Ac}
+\end{equation}
+where $A_h$ is the projected area of a standing person: a fragment hits someone if their
+footprints overlap. Fragments with impact kinetic energy below \SI{15}{J} are excluded as
+not hazardous. Tools such as NASA's DAS and ESA's DRAMA compute $\Ac$ from a model of the
+spacecraft's materials and its break-up \citep{lips2005comparison}.
+
+\subsection{Casualty expectation}
+
+The casualty expectation of one re-entry is the expected number of people struck,
+\begin{equation}
+  \Ec = \Ac\,P_I .
+  \label{eq:10-Ec}
+\end{equation}
+For several re-entries the expectations add, and if casualties are rare and independent the
+probability of at least one casualty is
+\begin{equation}
+  \Pr(\geq 1) = 1 - \exp\!\Big(-\sum_k E_{c,k}\Big) \approx \sum_k E_{c,k} .
+  \label{eq:10-p1}
+\end{equation}
+The US Government Orbital Debris Mitigation Standard Practices, the NASA standard, ESA and
+France set the limit for an uncontrolled re-entry at $\Ec\le10^{-4}$, one in ten thousand
+\citep{usg2019odmsp,nasastd871914c}. Above it, a controlled re-entry over an ocean is
+expected.
+
+\begin{workedexample}{a rocket body at three inclinations}
+Orrery's screening casualty area for a rocket body is $\Ac = k\,m^{2/3}$ with
+$k=\SI{0.10}{m^2.kg^{-2/3}}$, which gives \SI{10}{m^2} for a \SI{1}{t} stage and
+\SI{25}{m^2} for \SI{4}{t}. For a \SI{4}{t} stage, using $P_I$ from the shipped population
+vector:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Inclination & $P_I$ (people per \si{km^2}) & $\Ec$ & one in \\
+\midrule
+\ang{28.5} & 23.1 & \num{5.8e-4} & 1,700 \\
+\ang{51.6} & 17.6 & \num{4.4e-4} & 2,300 \\
+\ang{97.6} & 11.8 & \num{3.0e-4} & 3,400 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every case exceeds $10^{-4}$, and so does a \SI{1}{t} stage at any inclination
+(\cref{fig:10-ec}). The largest single item in the live snapshot's 30-day queue was a
+\SI{12.9}{t} Block DM-SL upper stage at \ang{0.5}: $\Ac=0.10\times12900^{2/3}\approx
+\SI{55}{m^2}$, $P_I=\SI{11.9}{km^{-2}}$, $\Ec=\num{6.5e-4}$, one in 1,529.
+\citet{byers2022unnecessary} estimate that 80 per cent of the rocket bodies that re-entered
+from 2010 to 2020 had a casualty expectation above one in ten thousand, and found a mean
+casualty area of \SI{23}{m^2} in their own analysis.
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch10_ec_inclination}
+  \caption{Casualty expectation of an uncontrolled rocket-body re-entry against inclination
+  for three masses, with the band from Orrery's $k$ range (0.06--0.16). Population: Orrery's
+  coarse placeholder vector. The dip near \ang{20} and the hump between \ang{25} and
+  \ang{45} follow the population's latitude structure; the curves inherit its errors.}
+  \label{fig:10-ec}
+\end{figure}
+
+\subsection{Demise classes and the designed-for-demise dispute}
+
+A single $k$ for all objects is too crude. Orrery assigns each object one of three demise
+classes from its bus record, name patterns or object type, each with a casualty-area model
+and a range:
+\begin{itemize}
+  \item rocket bodies: $\Ac=k\,m^{2/3}$, $k=0.10$ (range 0.06--0.16), anchored on the figures
+        of \citet{byers2022unnecessary};
+  \item conventional payloads, debris and unknown objects: $k=0.08$ (range 0.03--0.15);
+  \item designed-for-demise satellites: $\Ac=\SI{0.5}{m^2}$ nominal, range
+        \SIrange{0}{2}{m^2}, whatever the mass.
+\end{itemize}
+The exponent $2/3$ is a scaling argument, not physics: if surviving parts scale with the
+object's linear size squared, and mass with its size cubed, the surviving area scales as
+$m^{2/3}$.
+
+The third class rests on an operator's claim, and for the largest constellation the claim
+is disputed. In October 2023 the US Federal Aviation Administration published a report to
+Congress on the risk from re-entering constellation satellites which, if their debris
+survives, projected about 28,000 hazardous fragments a year and an expected 0.6 casualties a
+year by 2035. SpaceX replied that its satellites are designed to demise completely and
+called the analysis deeply flawed, objecting that it relied on an old study of Iridium
+satellites not designed for demise \citep{jones2023starlink}. Orrery takes neither side. It
+shows the \SIrange{0}{2}{m^2} range and both positions next to every affected object; an
+analyst should do the same until re-entry observations (ground recoveries, airborne
+imaging) settle it.
+
+\begin{orrerybox}[: latitude weights and casualty areas]
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}ground.\allowbreak{}casualty} (file \texttt{orrery/\allowbreak{}risk/\allowbreak{}ground/\allowbreak{}casualty.\allowbreak{}py}):
+\begin{lstlisting}
+def latitude_weights(inc_deg, edges_deg):
+    """Time fraction per latitude band for a circular orbit of inclination inc (sums to 1)."""
+    i = math.radians(min(max(inc_deg, 0.05), 179.95))
+    i = min(i, math.pi - i)
+    s = np.clip(np.sin(np.radians(edges_deg)) / max(math.sin(i), 1e-6), -1, 1)
+    cdf = 0.5 + np.arcsin(s) / np.pi
+    return np.diff(cdf)
+
+def casualty_area_range(mass_kg, demise_class):
+    cl = demise_data()["classes"].get(demise_class) or demise_data()["classes"].get("conventional_payload")
+    if cl.get("model") == "absolute":
+        lo, hi = cl["a_c_range_m2"]
+        return float(cl["a_c_nominal_m2"]), float(lo), float(hi)
+    if mass_kg is None or not np.isfinite(mass_kg) or mass_kg <= 0:
+        return None, None, None
+    m23 = float(mass_kg) ** (2.0 / 3.0)
+    klo, khi = cl["k_range"]
+    return float(cl["k_nominal"]) * m23, float(klo) * m23, float(khi) * m23
+\end{lstlisting}
+(excerpt; the missing-class fallback is omitted). The class definitions, their bases and the
+dispute text live in \texttt{orrery/\allowbreak{}data/\allowbreak{}demise\_classes.\allowbreak{}json}. On the live snapshot the
+ground tier read: 40 re-entries expected in the next 30 days, four above one in ten
+thousand, summed $\Ec=\num{1.7e-3}$; 21 tonnes re-entered without a known controlled
+deorbit in the previous 30 days; $\Ec=0.035$ summed over the last 365 days of uncontrolled
+and unknown-control re-entries, with 15 controlled re-entries listed apart (they would have
+added 0.0055 had they been uncontrolled).
+\end{orrerybox}
+
+\subsection{Controlled and uncontrolled}
+
+A controlled re-entry, targeted with a deorbit burn at an empty ocean area, contributes
+essentially nothing to ground risk and should not be counted with the uncontrolled ones.
+The catalogue does not say which re-entries were controlled, so Orrery infers it: controlled
+when an operator statement says so (cargo and crew vehicles such as Dragon, Progress,
+Cygnus or Tianzhou always target their re-entry) or when an upper stage with a known
+disposal burn re-entered within two days of launch; uncontrolled for debris fragments;
+``unknown'' otherwise, and unknown is counted with the uncontrolled, conservatively.
+ESA's 2026 report notes that controlled rocket-body re-entries continued to outnumber uncontrolled
+ones in 2025, having risen from about 10 to over 65 per cent of rocket-body
+re-entries in a decade \citep{esa2026ser}.
+
+\begin{holebox}[: a population that is not yet real]
+\textbf{What is missing.} The population vectors shipped with Orrery are a coarse
+placeholder: rounded national totals spread uniformly over a rough latitude span per
+country, not the Gridded Population of the World \citep{ciesin2018gpw4} or GHSL grids
+the build script expects. Fragment survivability is not modelled (the $m^{2/3}$ proxy stands
+in for DAS or DRAMA), and longitude is uniform. \textbf{Which way it biases.} The latitude
+structure is smoothed, so $P_I$ is biased towards the global mean: too low for inclinations
+near \ang{25}--\ang{35} and probably too high for polar orbits; country shares in the
+risk-transfer view are approximate. \textbf{How big.} Of order tens of per cent in $P_I$,
+within the factor of 2.5 that the $k$ range already spans; for a single object the class
+($\SI{0.5}{m^2}$ versus \SI{25}{m^2}) matters far more. \textbf{What would fix it.} Run
+\texttt{scripts/\allowbreak{}build\_population.\allowbreak{}py} on GPWv4.11 or GHS-POP; replace the $m^{2/3}$ proxy by
+published DAS or DRAMA casualty areas where operators file them; use the final-orbit ground
+track in the last day.
+\end{holebox}
+
+\section{Who bears the risk}\label{sec:10-who}
+
+\subsection{Risk transfer between countries}
+
+With uniform longitude, the risk borne by country $c$ from a set of re-entries $k$ is
+\begin{equation}
+  E_c^{(c)} = \sum_k A_{c,k} \sum_b w_{I_k}(\phi_b)\,\frac{N_{c,b}}{\mathcal{A}_b},
+  \label{eq:10-transfer}
+\end{equation}
+with $N_{c,b}$ the population of country $c$ in band $b$ and $\mathcal{A}_b$ the band's
+area. The risk caused by a country is the sum of $\Ec$ over the objects it owns. Comparing
+the two is the risk-transfer view: who causes re-entry risk and who bears it.
+\citet{byers2022unnecessary} point out that the latitudes of Jakarta, Dhaka, Mexico City,
+Bogot\'a and Lagos are at least three times as likely as those of Washington, New York,
+Beijing and Moscow to have a rocket body re-enter overhead, so that cumulative risk falls
+more heavily on states of the Global South, most of which launch nothing. In the live
+snapshot, 42 per cent of the expected casualty risk of the last year and the next 30 days
+fell on countries that owned none of the re-entering objects, with the caveat that the
+country shares come from the placeholder population vector.
+
+\subsection{Aviation}
+
+A falling fragment can strike an aircraft, and airspace may be closed under a re-entry
+window. \citet{wright2025airspace} estimate a 0.8 per cent annual chance that an uncontrolled
+rocket-body re-entry affects the highest-density airspace around major airports, and a
+26 per cent annual chance for larger busy regions such as the north-eastern United States,
+northern Europe or the major Asia-Pacific cities. Orrery's aviation index is deliberately
+cruder: the mass-weighted share of the coming uncontrolled re-entries' latitude probability
+that falls between \ang{20}N and \ang{60}N, a band that holds North America, the North
+Atlantic tracks, Europe and East Asia. It was 0.14 on the live snapshot. It is a relative
+index for tracking change, not a probability of hitting an aircraft.
+
+\begin{holebox}[: aviation exposure from a latitude mask]
+\textbf{What is missing.} Air traffic density by location and altitude, flight levels
+(fragments cross the cruise levels in a minute or two), and the size of the hazard area
+around each fragment. \textbf{Which way it biases.} A latitude band spreads exposure over
+oceans and deserts as evenly as over Frankfurt; the index overstates exposure for
+low-traffic longitudes and says nothing about absolute risk. \textbf{How big.} Unknown in
+absolute terms; as a relative index it moves with the inclination mix of the queue.
+\textbf{What would fix it.} A published gridded air-traffic density (as used by
+\citeauthor{wright2025airspace}) in place of the mask, and a fragment-count model to turn
+exposure into a strike probability.
+\end{holebox}
+
+\section{What burns up: atmospheric loading}\label{sec:10-atmosphere}
+
+\subsection{Ablated mass}
+
+Of the mass that re-enters, most is ablated: vaporised and oxidised between about 60 and
+\SI{90}{km}. \citet{schulz2026spacewaste} estimate the anthropogenic mass influx at
+\SI{1.6}{kt} in 2024, more than double the 2015--2020 level, and more than \SI{2.3}{kt}
+expected for 2025, and assume ablated fractions of 80 per cent for satellites and debris,
+65 per cent for upper stages and 30 per cent for core stages. Orrery uses the same fractions
+on catalogued re-entries:
+\begin{equation}
+  \begin{gathered}
+  M_{\mathrm{abl}} = \sum_k f_{\mathrm{class}(k)}\,m_k ,\\
+  f = 0.80\ (\text{payload, debris}),\ 0.65\ (\text{upper stage}),\ 0.30\ (\text{core stage}),
+  \end{gathered}
+  \label{eq:10-ablated}
+\end{equation}
+with $m_k$ the catalogued dry mass of each object that re-entered in the window and a
+range of $\pm0.15$ on each fraction.
+
+\subsection{Alumina and black carbon}
+
+Spacecraft are largely aluminium. Ablated aluminium oxidises to alumina (Al$_2$O$_3$)
+nanoparticles that can persist in the stratosphere and catalyse chlorine activation, which
+depletes ozone. \citet{ferreira2024ozone} estimate that a typical \SI{250}{kg} satellite
+produces about \SI{30}{kg} of aluminium oxide on demise, that 2022's re-entries produced
+about 17 tonnes, and that mega-constellation scenarios exceed 360 tonnes a year.
+\citet{murphy2023metals} found metals from spacecraft re-entry in about 10 per cent of
+stratospheric sulfuric acid particles larger than \SI{120}{nm}. Orrery's estimate is a
+chain of factors,
+\begin{equation}
+  M_{\mathrm{Al_2O_3}} = \sum_k m_k\,f_{\mathrm{class}}\,w_{\mathrm{Al}}\,f_{\mathrm{ox}}\times1.89,
+  \label{eq:10-alumina}
+\end{equation}
+with $w_{\mathrm{Al}}$ the aluminium mass fraction (0.30 for payloads, after
+\citeauthor{ferreira2024ozone}; 0.50 assumed for stages), $1.89$ the mass ratio of
+Al$_2$O$_3$ to its two aluminium atoms, and $f_{\mathrm{ox}}=0.265$ the oxidised share that
+reproduces \citeauthor{ferreira2024ozone}'s example of \SI{30}{kg} from \SI{250}{kg}.
+
+Launches add soot. Black carbon emitted by rocket engines directly into the stratosphere
+has a far stronger warming effect per kilogram than soot from the surface:
+\citet{ryan2022rocket} found rocket soot almost 500 times more efficient at holding heat in
+the atmosphere than all other sources of soot combined. Orrery sums propellant mass by family
+for each launch in the Launch Library log, times an emission factor (kerosene
+\SI{20}{g.kg^{-1}}, range 10--40; methane 1; hypergolic 2; solid 3; hydrogen 0).
+\citet{barker2024emissions} provide a full three-dimensional inventory of launch and
+re-entry emissions for 2020--2022 against which such factors should be calibrated.
+
+\begin{workedexample}{the live snapshot's atmospheric load}
+For the 365 days to 13 November 2026, Orrery's atmosphere tier read: 1,404 catalogued
+re-entries, of which 425 had no mass (mostly debris); \SI{641}{t} catalogued re-entered
+mass; \SI{473}{t} ablated by \cref{eq:10-ablated}; \SI{85}{t} of alumina by
+\cref{eq:10-alumina}; 32 per cent of the re-entered mass from constellations;
+\SI{1721}{t} of black carbon from the 231 launches whose vehicle it recognised (388 of 619
+were not counted). Scaling the catalogued mass by Orrery's catalogue share of 0.27 (range
+0.20--0.40) gives an estimated total re-entering mass of about \SI{2.4}{kt}, consistent with
+\citet{schulz2026spacewaste}'s expectation of more than \SI{2.3}{kt} for 2025.
+\end{workedexample}
+
+\begin{orrerybox}[: the atmospheric load chain]
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}atmosphere.\allowbreak{}load} (file \texttt{orrery/\allowbreak{}risk/\allowbreak{}atmosphere/\allowbreak{}load.\allowbreak{}py}):
+\begin{lstlisting}
+ABLATION = {"payload": 0.80, "debris": 0.80, "upper_stage": 0.65, "core_stage": 0.30}
+ABLATION_SPREAD = 0.15
+W_AL = {"payload": 0.30, "debris": 0.30, "upper_stage": 0.50, "core_stage": 0.50}
+AL2O3_FACTOR = 101.96 / 53.96          # 1.8895
+F_OX = 0.12 / (0.80 * 0.30 * AL2O3_FACTOR)   # 0.2646: Ferreira's 0.12 kg Al2O3 per kg of payload
+CATALOGUE_SHARE, CATALOGUE_SHARE_LO, CATALOGUE_SHARE_HI = 0.27, 0.20, 0.40
+
+def ablated(mass, cls, delta=0.0):
+    return mass * float(np.clip(ABLATION[cls] + delta, 0.0, 1.0))
+
+def alumina(mass, cls):
+    return mass * ABLATION[cls] * W_AL[cls] * F_OX * AL2O3_FACTOR
+\end{lstlisting}
+A rocket body of \SI{15}{t} or more, or one named as a core, counts as a core stage.
+\end{orrerybox}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch10_alumina_factors}
+  \caption{The ranges Orrery attaches to each factor of its atmospheric-loading chain,
+  relative to the central value. The catalogue share and the alumina chain dominate. From
+  the constants in \orrery{orrery.\allowbreak{}risk.\allowbreak{}atmosphere.\allowbreak{}load}.}
+  \label{fig:10-factors}
+\end{figure}
+
+\Cref{fig:10-factors} lays out the uncertainty. The products multiply, so their logarithms
+add: a range of $\times0.7$ to $\times1.35$ from the catalogue share and $\times0.5$ to $\times2$
+from the alumina chain give roughly $\times0.35$ to $\times2.7$ on the estimated total alumina
+before any question of what alumina does in the stratosphere.
+
+\begin{holebox}[: the catalogue sees a quarter of the mass]
+\textbf{What is missing.} Upper stages deorbited within one orbit and suborbital core
+stages never enter the satellite catalogue; debris has no catalogued mass; launch-vehicle
+identification fails for most launches in the log. \textbf{Which way it biases.}
+Catalogued totals are a floor, by a factor of about four for re-entered mass; black carbon
+is undercounted by the unrecognised vehicles (388 of 619 launches in the live snapshot).
+\textbf{How big.} Orrery's catalogued 2024 re-entered mass from GCAT alone was about
+\SI{0.43}{kt} against \citeauthor{schulz2026spacewaste}'s \SI{1.6}{kt}: the 0.27 share. That
+share changes with launch practice (more same-orbit stage disposals lower it).
+\textbf{What would fix it.} Ingest McDowell's auxiliary and failed-orbit catalogues and the
+launch log's stage records; complete the vehicle table; calibrate propellant and emission
+factors against \citet{barker2024emissions}. Until then compare years, not absolute levels,
+with the literature.
+\end{holebox}
+
+\section{Summary}\label{sec:10-summary}
+
+\begin{itemize}
+  \item Re-entry time uncertainty scales with the time remaining; TIP windows sit near
+        $\pm20$ per cent, Orrery's ensembles from public element sets are three to five times
+        wider because the ballistic coefficient is poorly known without a decay fit.
+  \item The latitude of re-entry follows $p_I(\phi)=\cos\phi/(\pi\sqrt{\sin^2 i-\sin^2\phi})$;
+        with uniform longitude the expected population density under the point is
+        $P_I=\sum_b w_I D$.
+  \item Casualty expectation is $\Ec=\Ac P_I$, with $\Ac=\sum_j(\sqrt{0.36}+\sqrt{A_j})^2$ from
+        the surviving fragments; the limit is $10^{-4}$. A \SI{1}{t} rocket body exceeds it at
+        any inclination on the screening proxy.
+  \item Demise class dominates the casualty area; designed-for-demise is a disputed claim for
+        the largest constellation, and an honest analysis shows the range and both positions.
+  \item Controlled re-entries belong in a separate list; unknown control is counted as
+        uncontrolled.
+  \item Atmospheric loading is a chain of uncertain factors. The catalogue sees about a
+        quarter of the re-entering mass; alumina estimates are uncertain by a factor of two
+        or more before any chemistry.
+\end{itemize}
+
+\begin{exercises}
+  \item Derive \cref{eq:10-latpdf} from $\sin\phi=\sin i\sin u$ and show that it integrates
+        to one over $[-i,i]$.
+  \item An object at $i=\ang{51.6}$ has a predicted re-entry in 10 days with a $\pm20$ per
+        cent window. How many revolutions does the window span, and what fraction of the
+        latitude band $|\phi|\le i$ is crossed in that time? What does this imply for
+        evacuation or warning?
+  \item Using \cref{eq:10-Ac}, compute $\Ac$ for a stage leaving three surviving fragments of
+        \SIlist{1.2;0.4;0.1}{m^2}. Compare with the screening proxy $0.10\,m^{2/3}$ for a
+        \SI{2}{t} stage.
+  \item With \orrery{casualty.\allowbreak{}density\_weighted}, find the inclination that maximises $P_I$
+        for the shipped population vector, then argue from \cref{fig:10-latitude} which
+        inclination should maximise it with a real population grid.
+  \item A constellation retires 1,500 satellites a year of \SI{800}{kg} each. Compute the
+        summed $\Ec$ per year for $\Ac=0$, \SI{0.5}{m^2} and \SI{2}{m^2} per satellite at
+        $P_I=\SI{18}{km^{-2}}$, and the corresponding probability of at least one casualty in
+        a decade. Which number would you put in a briefing, and how?
+  \item ($\star$) Show that if $n$ independent re-entries each have $E_{c,k}\ll1$, the number
+        of casualties is approximately Poisson with mean $\sum_k E_{c,k}$. When does the
+        approximation fail for a single large re-entry?
+  \item Coding. With the demo database, run \texttt{orrery analyze} and list the ground tier's
+        30-day queue. Recompute each object's $\Ec$ by hand from mass, inclination and demise
+        class, and find the one whose class assignment changes $\Ec$ most.
+  \item Compare the ensemble window of \orrery{reentry.predict} for one demo object with
+        $\sigma_B=0.25$ and $\sigma_B=0.5$. How does the half-width scale with $\sigma_B$?
+  \item Critique: ``Satellite re-entries now emit more alumina than meteors deliver
+        naturally.'' What would you need to know to check this, and which factors of
+        \cref{eq:10-alumina} would you have to measure rather than assume?
+  \item ($\star$) Propagate the ranges of \cref{fig:10-factors} through \cref{eq:10-alumina}
+        by Monte Carlo (log-uniform within each range) and report the 5--95 per cent interval
+        of the estimated total alumina for the live-snapshot year.
+  \item Critique the risk-transfer indicator. Why does uniform longitude spread each band's
+        risk in proportion to population, and how would the answer change for a re-entry
+        known to occur over the Pacific?
+\end{exercises}
+
+\begin{furtherreading}
+\citet{klinkrad2006space} covers re-entry prediction and on-ground risk from the
+operator's side, and \citet{lips2005comparison} compares the survivability tools. The NASA
+standard \citep{nasastd871914c} and the US practices \citep{usg2019odmsp} define the casualty
+rules. \citet{byers2022unnecessary} and \citet{boley2021megaconstellations} argue the policy
+case on uncontrolled re-entries and constellation risks; \citet{wright2025airspace} extend
+it to airspace. For the atmosphere, read \citet{schulz2026spacewaste} on mass influx,
+\citet{murphy2023metals} on what is already measured in the stratosphere,
+\citet{ferreira2024ozone} on alumina and ozone, and \citet{ryan2022rocket} and
+\citet{barker2024emissions} on launch emissions.
+\end{furtherreading}

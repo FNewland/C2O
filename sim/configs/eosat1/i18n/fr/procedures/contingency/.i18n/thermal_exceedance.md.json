@@ -39,13 +39,13 @@
   },
   {
    "id": "ctg-004-thermal-exceedance/procedure-steps/step-2a-cold-case-enable-heater-for-affected-zone",
-   "en_hash": "cc312f568ac2f7d3",
-   "fr_hash": "46153dedbf56003f"
+   "en_hash": "04198c8168615580",
+   "fr_hash": "034c86ff4bd5c176"
   },
   {
    "id": "ctg-004-thermal-exceedance/procedure-steps/step-2b-hot-case-reduce-thermal-load-in-affected-zone",
-   "en_hash": "902c0a2d8f62ab53",
-   "fr_hash": "210fde0c2d56d4bc"
+   "en_hash": "95cea46ec43678d5",
+   "fr_hash": "d32c7ca537582998"
   },
   {
    "id": "ctg-004-thermal-exceedance/procedure-steps/step-3-monitor-temperature-trend",
@@ -74,9 +74,9 @@
   },
   {
    "id": "ctg-004-thermal-exceedance/recovery-path-re-powering-shed-loads",
-   "en_hash": "ff3d6989d5306388",
-   "fr_hash": "7425a0351c1744bc"
+   "en_hash": "49ae38f2424fa69b",
+   "fr_hash": "6d0f84cc3442f5fd"
   }
  ],
- "en_commit": "21af365"
+ "en_commit": "94106f9"
 }

@@ -1,0 +1,4 @@
+LEOP-002: starts p.20 (verso), steps p.21
+CTG-002: starts p.22 (verso), steps p.23–24  ** steps overflow the facing page by 1 page(s) **
+CTG-012: quick card on p.25; content 2.98 in of 3.62 in
+CTG-013: quick card on p.25; content 3.11 in of 3.81 in

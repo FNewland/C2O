@@ -9,12 +9,13 @@ de réchauffeur ou de mode qui lui est destinée ; le réchauffeur batterie pa
 
 ## Objet
 Procédure d'urgence d'EOSAT-1 lorsque l'état de charge de la batterie tombe sous 10 % ou que la tension du bus
-descend sous 29.6 V. Cette procédure définit le délestage immédiat permettant d'atteindre la configuration minimale
+descend sous 26.1 V (le niveau de mise en sécurité de l'AOCS de l'échelle de protection du bus ; la cascade suit à 25.9 V).
+Elle n'est PAS engagée au niveau de délestage : sous 28.4 V, appliquer CTG-001 ; sous 27.7 V, CTG-005. Cette procédure définit le délestage immédiat permettant d'atteindre la configuration minimale
 de survie (~20 W), assure le pointage solaire des générateurs pour une production de puissance maximale et
 fournit un plan de rétablissement par étapes. Aucune charge ne peut être réactivée tant que le SoC n'a pas dépassé 30 %.
 
 ## Prérequis
-- [ ] `eps.bat_soc` (0x0101) < 10 % OU `eps.bus_voltage` (0x0105) < 29.6 V confirmé
+- [ ] `eps.bat_soc` (0x0101) < 10 % OU `eps.bus_voltage` (0x0105) < 26.1 V confirmé
 - [ ] Liaison de communication active --- `ttc.link_status` (0x0501) = 2 (LOCKED) (sinon, la procédure est exécutée en aveugle)
 - [ ] Flux de télémesure EPS actif ou dernières valeurs connues datant de < 60 s
 - [ ] Ingénieur systèmes de puissance à la console
@@ -36,7 +37,7 @@ Ce sont les charges que facture le simulateur (`subsystems/eps.yaml` : OBC 6 W,
 1.5 W, TX 5 W ; réchauffeur batterie 8 W ; AOCS 4 W en COARSE_SUN). La limite GO de < 50 W
 utilisée à l'étape 1 est le contrôle du délestage, pas le bilan de survie.
 
-Capacité des générateurs solaires en pointage solaire : ~64 W (début de vie, ailes déployées, SSO à ~513 km). Fraction d'éclipse : ~36–38 %.
+Capacité des générateurs solaires en pointage solaire : ~64 W (début de vie, ailes déployées, SSO à ~513 km). Fraction d'éclipse : 35,1–37,2 %.
 Puissance produite moyenne sur l'orbite en pointage solaire : ~35 W. Marge par rapport à la survie : ~15 W en moyenne sur l'orbite — la préserver en ne rétablissant rien avant le seuil de l'étape 8.
 
 ## Déroulement
@@ -106,17 +107,17 @@ ci-dessus inclut l'AOCS précisément pour cette raison.
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- HK EPS toutes les 60 s.
 **Surveiller :** `eps.bat_soc` (0x0101) --- doit être en tendance à la hausse.
 **Surveiller :** `eps.bus_voltage` (0x0105) --- doit être stable ou en hausse.
-**Surveiller :** `eps.bat_voltage` (0x0100) --- vérifier que la batterie accepte la charge (tension > 30.9 V).
+**Surveiller :** `eps.bat_voltage` (0x0100) --- vérifier que la batterie accepte la charge (tension > 28.4V).
 **Surveiller :** `eps.power_gen` (0x0107) par rapport à `eps.power_cons` (0x0106) --- confirmer le bilan de puissance positif.
 **Attendu :** Avec ~20 W de charge de survie (~25 W en passage) et ~64 W de production de crête (~35 W en moyenne sur l'orbite), la marge moyenne sur l'orbite est d'environ 15 W. Suivre la tendance mesurée du SoC : c'est elle, et non cette estimation, qui décide du rétablissement.
 **GO/NO-GO:** Bilan de puissance positif confirmé (production > consommation).
 
 ### Étape 6 --- Surveillance de l'éclipse (CRITIQUE)
 **Contrôle avant éclipse :** Consigner la valeur de `eps.bat_soc` (0x0101) à l'entrée en éclipse.
-**Seuil critique :** Si SoC < 8 % à l'entrée en éclipse, le satellite peut entrer en coupure sur sous-tension.
+**Seuil critique :** Si SoC < 10 % à l'entrée en éclipse, le satellite peut entrer en coupure sur sous-tension.
 **Surveiller :** `eps.bus_voltage` (0x0105) pendant toute l'éclipse --- doit rester > 28.4 V.
 **Surveiller :** `tcs.temp_battery` (0x0407) --- vérifier que le thermostat du réchauffeur batterie s'enclenche si nécessaire.
-**Durée :** L'éclipse dure ~34–36 minutes sur la SSO à ~513 km.
+**Durée :** L'éclipse dure 33,2–35,2 minutes sur la SSO à ~513 km.
 **Décharge attendue :** ~20 W x 35 min = ~12 Wh consommés. Capacité de la batterie 100 Wh, soit ~12 % de SoC consommés.
 **GO/NO-GO:** Tension du bus maintenue > 28.4 V pendant toute l'éclipse. Si la tension descend sous 28.4 V,
 la protection contre les sous-tensions déconnecte automatiquement les bus non essentiels.
@@ -160,7 +161,7 @@ la protection contre les sous-tensions déconnecte automatiquement les bus non e
 
 ## Postconditions
 - [ ] `eps.bat_soc` (0x0101) > 30 % et en tendance à la hausse
-- [ ] `eps.bus_voltage` (0x0105) > 30.9 V stable
+- [ ] `eps.bus_voltage` (0x0105) > 28.8V stable
 - [ ] `eps.power_gen` (0x0107) > `eps.power_cons` (0x0106) confirmé sur 3 orbites ou plus
 - [ ] Température de la batterie dans la plage nominale : `tcs.temp_battery` (0x0407) entre -5 °C et +35 °C
 - [ ] Cause racine de l'urgence puissance identifiée ou analyse en cours
@@ -169,3 +170,5 @@ la protection contre les sous-tensions déconnecte automatiquement les bus non e
 
 ## Voie de rétablissement — remise sous tension des charges délestées
 Une fois que cette procédure a stabilisé le bus et que la cause racine est comprise, **tous les sous-systèmes dont les lignes d'alimentation ont été coupées lors du délestage doivent être remis sous tension dans l'ordre maîtrisé défini par LEOP-007 (mise sous tension séquentielle)**. Ne **pas** se contenter de réactiver les lignes au coup par coup : LEOP-007 impose le bon séquencement sous-système→ligne→mode, l'espacement des courants d'appel, le préconditionnement thermique par les réchauffeurs de l'OBC et de la batterie, et les exemptions set_mode AOCS/charge utile de la condition d'alimentation à deux étages des TC. Renvoi : `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**PROCÉDURE SUIVANTE :** EMG-001 (Mode survie d'urgence, reprise échelonnée à partir de R2)

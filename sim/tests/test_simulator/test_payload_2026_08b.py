@@ -17,7 +17,7 @@ assigned to the payload owner:
       rejected by a float epsilon; the planner asked for AOCS mode 1.
 
   (C) PL-c — "where do the image packets go?" Nowhere: no bytes existed, S13
-      fabricated blocks, S13.5 freed nothing, the science store held acks, and
+      fabricated blocks, S13.132 freed nothing, the science store held acks, and
       IMAGING accreted ~9.7 MB/s of un-catalogued phantom data with zero
       capture commands.
 

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 400 200" role="img" aria-label="Two search strategies. Blind: the frequency search covers plus and minus 20 kilohertz for every burst. With a prior: an SGP4 prediction gives the expected carrier, and the search covers only a narrow window around it, which grows if the TLE is old.">
+      <g font-size="10" fill="currentColor">
+        <text x="4" y="22" font-weight="700">blind</text>
+        <rect x="70" y="8" width="326" height="20" rx="4" class="fig-noise" fill-opacity=".18" stroke="currentColor" stroke-width=".6"/>
+        <text x="233" y="22" text-anchor="middle" font-size="9.5">search ±20 kHz: about 3600 bins of 11 Hz</text>
+        <text x="4" y="78" font-weight="700">prior</text>
+        <line x1="70" y1="74" x2="396" y2="74" stroke="currentColor" stroke-width=".6"/>
+        <rect x="224" y="63" width="18" height="22" rx="3" class="fig-acc" fill-opacity=".3" stroke="currentColor" stroke-width=".6"/>
+        <line x1="233" y1="56" x2="233" y2="92" class="fig-sig" stroke-width="1.8"/>
+        <text x="233" y="106" text-anchor="middle" font-size="9.5">predicted carrier ± a few × its error: about 20 bins</text>
+        <text x="4" y="146" font-weight="700">stale</text>
+        <text x="4" y="159" font-weight="700">prior</text>
+        <line x1="70" y1="148" x2="396" y2="148" stroke="currentColor" stroke-width=".6"/>
+        <rect x="139" y="137" width="188" height="22" rx="3" class="fig-acc" fill-opacity=".15" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 3"/>
+        <line x1="233" y1="130" x2="233" y2="166" class="fig-sig" stroke-width="1.8"/>
+        <text x="233" y="180" text-anchor="middle" font-size="9.5">an old TLE is mainly a timing error:</text>
+        <text x="233" y="193" text-anchor="middle" font-size="9.5">near closest approach that means kilohertz</text>
+      </g>
+    </svg>

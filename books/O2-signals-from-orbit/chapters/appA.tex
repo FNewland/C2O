@@ -1,0 +1,134 @@
+\chapter{Labs: try it with real signals}\label{page:appA}
+\begin{lede}Seventeen hands-on walkthroughs, one per chapter. Each one takes the idea you have just read about and tests it on a real recording of a real satellite, with code you can type and results you can check.\end{lede}
+
+\section{How the labs are meant to be used}\label{sec:appA-A.1}\label{appA:how}
+
+Read the chapter first, then do its lab. The chapters explain why something works. The labs show what it looks like on a real signal, where the noise is not white, the carrier is not where the database says, and the recording sometimes loses samples. Each chapter has one to four \term{Try it} boxes that link to the lab step you can do at that point. You can follow those links as you read, or save the whole lab for the end of the chapter.
+
+Every lab has the same six parts:
+
+\begin{itemize}
+\item \textbf{Goal}: what you will be able to show at the end.
+\item \textbf{You need}: the signals and tools, with links to \hyperref[page:appB]{Appendix~B} for downloads and installs.
+\item \textbf{Steps}, numbered, with the exact commands or code and what to look at. Each step has its own link (for example \hyperref[lab10:step-3]{Lab~10, step~3}), which is where the chapters point.
+\item \textbf{What you should see}: at least one figure computed from the real data when the lab was written.
+\item \textbf{If it doesn't work}: the failure modes people actually hit.
+\item \textbf{Going further}: open-ended extensions, some of which need your own station.
+\end{itemize}
+
+Most labs are self-contained. Four of them pass a file on to the next one, so do these in order: Lab~10 writes the burst list \code{bursts.npy} that Labs~11 and 12 read; Lab~14 writes the channel bits \code{tms\_hard.npy} that Lab~15 reads; and Lab~17 reuses the decoder output of Lab~16, step 6.
+
+\section{Ground rules}\label{sec:appA-A.2}\label{appA:rules}
+
+The labs teach a habit as much as a technique. A receiver will always produce \emph{something}: a peak in a spectrum, a line at some symbol rate, a frame whose check happens to pass. The question is always whether that something came from the satellite or from chance. Three rules keep you honest.
+
+\begin{enumerate}
+\item \textbf{Write down what you expect before you run anything.} Use the chapter: how wide should the burst be, where should the Doppler curve cross zero, what $E_s/N_0$ should the link budget give? A prediction written down first can be wrong in an informative way. A prediction made after seeing the answer cannot.
+\item \textbf{Run a control.} A \term{control} is the same measurement on data where you know the answer is "nothing": a stretch of the same recording with no signal in it, a frequency where the satellite never transmits, or a file of pure noise with the same power. If the control produces results as often as the real data, the real results mean nothing. Lab~10 sets a detection threshold on checked noise; Labs~3, 16 and 17 run every decoder against noise-only stretches as well as against the bursts.
+\item \textbf{Count what chance predicts.} If you try 5000 candidate frames against a 16-bit check, about $5000/65\,536\approx 0.08$ of them will pass by luck. Compare what you found with that number, not with zero. \hyperref[page:ch10]{Chapter~10} and \hyperref[page:ch17]{Chapter~17} explain how; \hyperref[appD:overturned]{Appendix~D} tells the stories of claims in this project that did not survive the comparison.
+\end{enumerate}
+
+\begin{keybox}{In short}
+Report each result next to its control and its chance expectation. Without them, a number cannot be checked.
+\end{keybox}
+
+\section{Where each lab sits in the receiver chain}\label{sec:appA-A.3}\label{appA:map}
+
+The labs follow the chapters, and the chapters follow the signal outward from the transmitter to the decoded frame. Figure~\ref{fig:appA-1} places each lab on that path. The first row is everything that happens before the samples exist; the second row is the receiver itself.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appA_d01}
+\caption{The seventeen labs placed on the path from transmitter to decoded frame. Lab~3 comes early in the book because it follows one real frame through every layer; Lab~17 comes last because it measures the chain as a whole.}\label{fig:appA-1}
+\end{figure}
+
+\section{The labs at a glance}\label{sec:appA-A.4}\label{appA:index}
+
+The table lists every lab with the chapter it supports, the signals it uses, the tools, a rough time for a first attempt, and whether it needs radio hardware. Times assume the downloads and installs of \hyperref[page:appB]{Appendix~B} are done. Only two labs need hardware at all, and in both cases only for an optional step. Recordings are described in \hyperref[appB:station-recordings]{Appendix~B.1}; "Python" means numpy, scipy and matplotlib (\hyperref[appB:python]{Appendix~B.3}).
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.25\hsize}X l >{\raggedright\arraybackslash\hsize=1.15\hsize}X >{\raggedright\arraybackslash\hsize=0.95\hsize}X l >{\raggedright\arraybackslash\hsize=0.65\hsize}X@{}}
+\toprule \sfoth{Lab} & \sfoth{Ch.} & \sfoth{Signals} & \sfoth{Tools} & \sfoth{Time} & \sfoth{Hardware} \\
+\midrule
+\endhead
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textbf{Part I · Waves, signals and the link}} \\[1pt]
+\sforowrule
+\hyperref[page:lab01]{1. See a satellite band} & \hyperref[page:ch01]{1} & T-MicroSat-2 pass (401~MHz); a SatNOGS observation & Python; browser or curl; inspectrum (optional) & 45~min & no \\
+\sforowrule
+\hyperref[page:lab02]{2. Recognise modulations on a waterfall} & \hyperref[page:ch02]{2} & all three station passes and their waterfalls; SatNOGS audio of AO-73 and CANVAS & Python; ffmpeg & 1~h & no \\
+\sforowrule
+\hyperref[page:lab03]{3. Follow one frame down the stack} & \hyperref[page:ch03]{3} & T-MicroSat-2 pass & satlink-rx field decoder; Python; gr-satellites (optional) & 1~h & no \\
+\sforowrule
+\hyperref[page:lab04]{4. Predict a pass and its Doppler} & \hyperref[page:ch04]{4} & a TLE from SatNOGS or CelesTrak; T-MicroSat-2 waterfall & Python; Skyfield; Gpredict (optional) & 45~min & no \\
+\sforowrule
+\hyperref[page:lab05]{5. Measure a noise floor} & \hyperref[page:ch05]{5} & T-MicroSat-2 pass; SatNOGS audio & Python; soundfile & 45~min & no (one extension uses your SDR) \\
+\sforowrule
+\hyperref[page:lab06]{6. Build a link budget and check it against a pass} & \hyperref[page:ch06]{6} & T-MicroSat-2 and CANVAS passes & Python; Skyfield & 1~h & no \\
+\sforowrule
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textbf{Part II · The ground station}} \\[1pt]
+\sforowrule
+\hyperref[page:lab07]{7. Audit a station's noise and gain} & \hyperref[page:ch07]{7} & your station's datasheets; synthetic noise & Python (\code{lab07\_friis.py}) & 45~min & optional, step 6: SDR, LNA, noise source or the Sun \\
+\sforowrule
+\hyperref[page:lab08]{8. Open and explore an IQ recording} & \hyperref[page:ch08]{8} & CANVAS pass (437~MHz) & Python; sigmf; inspectrum (optional) & 45~min & no \\
+\sforowrule
+\hyperref[page:lab09]{9. Pick a modulation that closes the link} & \hyperref[page:ch09]{9} & simulated BPSK, QPSK, FSK, GMSK & Python & 45~min & no \\
+\sforowrule
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textbf{Part III · The receiver, stage by stage}} \\[1pt]
+\sforowrule
+\hyperref[page:lab10]{10. Detect bursts in a real pass} & \hyperref[page:ch10]{10} & T-MicroSat-2 pass & Python & 1~h & no \\
+\sforowrule
+\hyperref[page:lab11]{11. Measure the Doppler curve of a pass} & \hyperref[page:ch11]{11} & T-MicroSat-2 pass; bursts from Lab~10; a TLE & Python; Skyfield & 45~min & no \\
+\sforowrule
+\hyperref[page:lab12]{12. Recover the symbol clock} & \hyperref[page:ch12]{12} & T-MicroSat-2 pass; bursts from Lab~10; simulated GMSK & Python & 1~h & no \\
+\sforowrule
+\hyperref[page:lab13]{13. Classify signals from their features} & \hyperref[page:ch13]{13} & simulated BPSK, QPSK, GMSK, 2-FSK; one T-MicroSat-2 burst & Python & 45~min & no \\
+\sforowrule
+\hyperref[page:lab14]{14. Turn a burst into bits} & \hyperref[page:ch14]{14} & one T-MicroSat-2 burst & Python; gr-satellites and satlink-rx for step 6 & 1~h & no \\
+\sforowrule
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textbf{Part IV · From bits to data}} \\[1pt]
+\sforowrule
+\hyperref[page:lab15]{15. Descramble a real burst} & \hyperref[page:ch15]{15} & channel bits from Lab~14 & Python & 30~min & no \\
+\sforowrule
+\hyperref[page:lab16]{16. Find, check and decode a frame} & \hyperref[page:ch16]{16} & T-MicroSat-2 pass; the CCSDS test signal shipped with satlink-rx & satlink-g3ruh, satlink-ccsds; gr-satellites; Python & 45~min & no \\
+\sforowrule
+\hyperref[page:lab17]{17. Measure a receiver on real recordings} & \hyperref[page:ch17]{17} & CCSDS test signal; T-MicroSat-2 pass with added noise & satlink-awgn, satlink-ccsds, satlink-g3ruh; gr-satellites; Python & 1~h & no (2~GB free disk) \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+The times for Labs~16 and 17 are the ones stated on those pages. The others are estimates for a reader who types the code rather than pasting the complete scripts; the scripts themselves each run in under a minute.
+
+\section{The signals the labs use}\label{sec:appA-A.5}\label{appA:signals}
+
+Almost every lab uses one of three passes recorded on an RTL-SDR in Cambridge, Ontario, in August 2026:
+
+\begin{itemize}
+\item \textbf{T-MicroSat-2 at 401.025~MHz}: 9600-baud GMSK bursts carrying G3RUH-scrambled AX.25 frames, 301~s. It decodes, which makes it the backbone of Parts III and IV.
+\item \textbf{CANVAS at 437.25~MHz}: the same kind of signal, 226~s. The recording lost about 8.4~\% of its samples, and no frame passes its check. Lab~8 uses it to explore an IQ file; \hyperref[appD:canvas-time]{Appendix~D} tells the story of the missing time.
+\item \textbf{FUNcube-1 (AO-73) at 145.935~MHz}: a continuous 1200-baud BPSK signal with AO-40 forward error correction, 292~s. No receiver tried here decoded it, and the reason is still open.
+\end{itemize}
+
+Where a lab needs a decodable signal that this station did not record, it uses public data: SatNOGS observations of the same satellites from other stations, and the gr-satellites recording corpus. All of it is listed, with download instructions, in \hyperref[page:appB]{Appendix~B}.
+
+\begin{trybox}{Start here}
+If you only have an evening, do \hyperref[page:lab01]{Lab~1} and then \hyperref[page:lab10]{Lab~10}. Between them you will open a raw recording, see a satellite in it, and defend a list of detections against chance.
+\end{trybox}
+
+\input{chapters/lab01}
+\input{chapters/lab02}
+\input{chapters/lab03}
+\input{chapters/lab04}
+\input{chapters/lab05}
+\input{chapters/lab06}
+\input{chapters/lab07}
+\input{chapters/lab08}
+\input{chapters/lab09}
+\input{chapters/lab10}
+\input{chapters/lab11}
+\input{chapters/lab12}
+\input{chapters/lab13}
+\input{chapters/lab14}
+\input{chapters/lab15}
+\input{chapters/lab16}
+\input{chapters/lab17}

@@ -119,7 +119,7 @@ mécanisme de retenue à fil thermofusible. Le déploiement est commandé par la
 | Paramètre            | Valeur                     |
 |----------------------|----------------------------|
 | Technologie          | Lithium-ion (Li-ion)       |
-| Tension nominale     | 28,8 V (fiche technique BPX = milieu de la courbe OCV du modèle) ; plage 24,0–33,6 V |
+| Tension nominale     | 28,8 V (fiche technique BPX = milieu de la courbe OCV du modèle) ; plage 24,0–33,6 V |
 | Capacité             | 100 Wh (3,5 Ah, 8S1P)     |
 | Pièce de référence   | GomSpace NanoPower BPX, 8S-1P : 100 Wh, 3,5 Ah, 28,8 V nominal, 24,0–33,6 V, ~500 g, éléments 18650 |
 | Rendement coulombien | 0,94 (acceptation de charge) |
@@ -165,7 +165,7 @@ bit correspondant de `eps.oc_trip_flags` (0x010D) et coupe la ligne jusqu'à sa 
 **Toutes les lignes commutables sont à OFF par défaut à la mise sous tension.** Aucune ligne ne démarre
 d'elle-même sous tension — c'est LEOP-007 (Mise sous tension séquentielle) qui les alimente, dans l'ordre des dépendances.
 La seule exception en pratique est `ttc_tx`, que le maintien automatique de l'émetteur (auto-TX) de la plateforme met
-sous tension de façon autonome pendant 15 minutes à chaque télécommande acceptée (voir §2.4).
+sous tension de façon autonome pendant 300 s (5 min, paramètre de bord `ttc.auto_tx_hold_s`) à chaque télécommande acceptée (voir §2.4).
 
 À noter qu'il n'existe **pas** de lignes distinctes « capteurs AOCS » et « actionneurs AOCS », ni de
 lignes dédiées à l'OBC redondant ou au transpondeur redondant : l'ensemble de l'AOCS est sur `aocs_wheels`
@@ -202,7 +202,7 @@ indépendant de la ligne commutable principale de l'émetteur et de l'amplificat
 conception garantit que le satellite reste commandable même lorsque l'émetteur est éteint
 (p. ex. pendant la minuterie de séparation de 30 minutes). Le canal de commande dédié n'alimente que
 la chaîne de réception ; l'émetteur et l'amplificateur de puissance sont sur une ligne commutable distincte,
-avec une minuterie d'extinction automatique de 15 minutes après le dernier décodage de commande, afin d'économiser l'énergie.
+avec un maintien de 300 s (5 min) avant extinction automatique après la dernière télécommande acceptée, afin d'économiser l'énergie.
 
 ### 2.5 Circuit de minuterie de séparation {#25-separation-timer-circuit}
 
@@ -288,7 +288,7 @@ erreur de dimensionnement.
 **La prise de vue continue vide la batterie.** La configuration de prise de vue
 (charge utile en IMAGING 5,5 W, refroidisseur du FPA 15 W, SCAO en FINE 15 W au lieu de 9 W) ajoute
 environ 23,8 W à la charge nominale de 22,7 W. Maintenue pendant une orbite entière au bêta le plus défavorable,
-elle demande 46,6 W pour 45,1 W produits : −1,4 W en moyenne sur l'orbite, soit environ
+elle demande 46,6 W pour 45,1 W produits : −1,4 W en moyenne sur l'orbite, soit environ
 2,3 Wh (2,3 % de la batterie de 100 Wh) perdus à chaque orbite ; le satellite déleste donc ses charges en
 un jour environ. Le rapport cyclique de prise de vue soutenable est la part d'une orbite qui permet encore de
 boucler le bilan :
@@ -360,8 +360,8 @@ pleine est normale.
 | HEATER_CONTROL    | S8,S1    | Commander le circuit du réchauffeur de batterie |
 | OBC_SET_MODE      | S8,S1    | Passer en SAFE (déclenche le délestage) |
 | HK_REQUEST        | S3,S27   | Demander les données de servitude de l'EPS (SID=1) |
-| GET_PARAM         | S20,S3   | Lire un paramètre EPS individuel      |
-| SET_PARAM         | S20,S1   | Modifier un paramètre de configuration de l'EPS |
+| GET_PARAM         | S20,S1   | Lire un paramètre EPS individuel      |
+| SET_PARAM         | S20,S3   | Modifier un paramètre de configuration de l'EPS |
 | EPS_DEPLOY_WING   | S8,S1    | Déployer une aile solaire (func_id 81) |
 | EPS_WING_STATUS   | S8,S1    | Interroger l'état de déploiement des ailes (func_id 82) |
 
@@ -393,7 +393,7 @@ si `bat_temp` descend sous 5 °C.
 | Dégradation d'un panneau solaire | Courant du panneau réduit par rapport au modèle | Avertissement à l'opérateur ; ajuster le bilan de puissance |
 | Perte de plusieurs panneaux | power_gen total < power_cons | Délestage progressif, mode survie |
 | Surchauffe de la batterie | bat_temp > 45 C               | Inhiber la charge, alerter       |
-| Sous-tension du bus      | bus_voltage < 28.4 V           | Délestage (charge utile d'abord) ; < 27,7 V mode survie EPS |
+| Sous-tension du bus      | bus_voltage < 28.4 V           | Délestage (charge utile d'abord) ; < 27,7 V mode survie EPS |
 | Disjonction d'une sortie PDM | Surveillance individuelle du courant | Une nouvelle tentative automatique, puis isolation |
 | Défaillance de PDM-A     | Disjonctions de plusieurs sorties | Le sol commande le basculement sur PDM-B |
 
@@ -418,14 +418,16 @@ du panneau qui impose de réévaluer le bilan de puissance.
 
 ### 8.2 Seuils de délestage progressif {#82-progressive-load-shed-thresholds}
 
-Lorsque l'état de charge de la batterie diminue, la FDIR de l'EPS applique un délestage progressif :
+Lorsque l'état de charge de la batterie diminue, la FDIR de bord déleste en trois étapes
+(table de bord `eps.load_shed.soc_stage_thresholds_pct`) :
 
 | Seuil de SoC  | Action                                              |
 |---------------|-----------------------------------------------------|
-| < 50 %         | Opérations de la charge utile inhibées              |
-| < 35 %         | Délestage des charges non essentielles (AOCS en COARSE_SUN) |
-| < 25 %         | Passage en mode survie                              |
-| < 15 %         | Mode urgence (OBC + TTC uniquement)                 |
+| < 30 %         | Étape 1 : charge utile en STANDBY, refroidisseur du FPA coupé, rapport cyclique des réchauffeurs divisé par deux |
+| < 20 %         | Étape 2 : ligne de la charge utile coupée, AOCS en COARSE_SUN |
+| < 10 %         | Étape 3 (survie) : propulsion coupée, puissance d'émission minimale |
+
+Un délestage distinct sur la tension du bus ouvre les lignes à partir de 28,4 V (voir `08_fdir.md` §8).
 
 Voir `08_fdir.md` pour la matrice complète des réactions FDIR.
 

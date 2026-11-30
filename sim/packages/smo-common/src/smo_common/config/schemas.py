@@ -1427,6 +1427,11 @@ class ProcedureIndexEntry(StrictModel):
     advisory: bool = False
     #: Why the card commands nothing. Required when `advisory` is true.
     advisory_reason: str = ""
+    #: A retired or merged card kept only as a pointer so its identifier still
+    #: resolves: the id of the card that replaces it (Book 2 baseline,
+    #: 2026-11-28: CTG-022 -> CTG-017, CTG-026 -> CTG-007). Such a pointer is
+    #: advisory by construction and is not counted against the advisory cap.
+    retired_to: str = ""
 
 
 class ProcedureIndex(StrictModel):

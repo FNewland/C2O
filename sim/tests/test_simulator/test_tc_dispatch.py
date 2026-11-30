@@ -105,47 +105,47 @@ class TestServiceDispatcher:
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
-        responses = d.dispatch(9, 2, b'', None)
+        responses = d.dispatch(9, 129, b'', None)
         assert len(responses) == 1
         engine.tm_builder.build_time_report.assert_called_once()
 
     def test_s20_set_param(self):
-        """S20.1 should set a parameter value."""
+        """S20.3 should set a parameter value."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         param_id = 0x0100
         value = 42.0
         data = struct.pack('>Hf', param_id, value)
         d = ServiceDispatcher(engine)
-        d.dispatch(20, 1, data, None)
+        d.dispatch(20, 3, data, None)
         assert engine.params[param_id] == pytest.approx(value, abs=0.01)
 
     def test_s20_get_param(self):
-        """S20.3 should request a parameter value."""
+        """S20.1 should request a parameter value."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         engine.params[0x0100] = 28.5
         data = struct.pack('>H', 0x0100)
         d = ServiceDispatcher(engine)
-        responses = d.dispatch(20, 3, data, None)
+        responses = d.dispatch(20, 1, data, None)
         assert len(responses) == 1
 
     def test_s3_enable_hk(self):
-        """S3.3 should enable periodic HK."""
+        """TC(3,5) should enable periodic HK."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         data = struct.pack('>H', 1)
         d = ServiceDispatcher(engine)
-        d.dispatch(3, 3, data, None)
+        d.dispatch(3, 5, data, None)
         engine.set_hk_enabled.assert_called_with(1, True)
 
     def test_s3_disable_hk(self):
-        """S3.4 should disable periodic HK."""
+        """TC(3,6) should disable periodic HK."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         data = struct.pack('>H', 2)
         d = ServiceDispatcher(engine)
-        d.dispatch(3, 4, data, None)
+        d.dispatch(3, 6, data, None)
         engine.set_hk_enabled.assert_called_with(2, False)
 
     def test_s8_aocs_command(self):
@@ -189,12 +189,12 @@ class TestServiceDispatcher:
         assert len(responses) == 1
 
     def test_s15_store_status(self):
-        """S15.13 should request store status."""
+        """S15.12 should request store status."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         engine._tm_storage.get_status.return_value = [
             {'id': 1, 'count': 10, 'capacity': 5000, 'enabled': True}
         ]
         d = ServiceDispatcher(engine)
-        responses = d.dispatch(15, 13, b'', None)
+        responses = d.dispatch(15, 12, b'', None)
         assert len(responses) == 1

@@ -217,5 +217,5 @@ def test_ttc_page_shows_the_station_figures_and_says_where_they_come_from():
     note = js[js.index("function stationLinkNote"):]
     note = note[:note.index("\n}\n")]
     assert "not spacecraft TM" in note and "no signal" in note
-    # A station measurement is never offered as a TC(20,3) on-demand fetch.
+    # A station measurement is never offered as a TC(20,1) on-demand fetch.
     assert 'p.origin !== "station"' in js

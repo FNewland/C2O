@@ -5,12 +5,23 @@ Each deck is one YAML file in src/ holding both languages. A slide is a
 so the same files can be published as editable decks. PDFs are printed
 with Playwright, one page per slide.
 
-    python render.py            # every deck
-    python render.py L03 L07    # some decks
+    python render.py                       # every deck, 12-week term layout (default)
+    python render.py L03 L07               # some decks
+    python render.py --layout intensive    # the three-week summer intensive
+    python render.py --out /tmp/decks      # write somewhere else than decks/out
+
+Layouts. A deck's `slot` is the intensive's label ("Week 3 · Day 1") and `slot_term`
+the 12-week term's ("Week 8 · Operations training 1", from
+design/docs/orbit_north/syllabus_12week_*.md). Any text can instead be
+{term: ..., intensive: ...}, and a slide with `layout: term` (or `intensive`) is
+shown in that layout only. The default layout is $C2O_COURSE_LAYOUT, else "term",
+the same switch as course/manifest.py: render with the layout the course uses.
 """
 from __future__ import annotations
 
+import argparse
 import html
+import os
 import re
 import sys
 from pathlib import Path
@@ -22,6 +33,8 @@ from tools.i18n.typo import fix as fr_fix  # noqa: E402
 
 ROOT = Path(__file__).parent
 SRC, OUT = ROOT / "src", ROOT / "out"
+LAYOUTS = ("term", "intensive")
+LAYOUT = os.environ.get("C2O_COURSE_LAYOUT", "term")
 FONTS = ROOT / "node_modules/@fontsource"
 
 # Palette: arctic night and snow, aurora orange accent, glacier blue.
@@ -168,8 +181,23 @@ aside{{display:none}} h1,h2,h3,p,li{{text-wrap:pretty}}
 </style></head><body>{body}</body></html>"""
 
 
-def build(deck_id: str) -> list[Path]:
-    deck = yaml.safe_load((SRC / f"{deck_id}.yaml").read_text())
+def resolve(v, layout: str):
+    """Pick the layout's variant everywhere: {term: x, intensive: y} -> x or y; drop slides
+    (or list entries) marked `layout:` for the other layout."""
+    if isinstance(v, dict):
+        if v and set(v) <= set(LAYOUTS):
+            return resolve(v.get(layout), layout)
+        return {k: resolve(x, layout) for k, x in v.items() if k != "layout"}
+    if isinstance(v, list):
+        return [resolve(x, layout) for x in v
+                if not (isinstance(x, dict) and x.get("layout") not in (None, layout))]
+    return v
+
+
+def build(deck_id: str, layout: str = LAYOUT) -> list[Path]:
+    deck = resolve(yaml.safe_load((SRC / f"{deck_id}.yaml").read_text()), layout)
+    if layout == "term" and deck.get("slot_term"):
+        deck["slot"] = deck["slot_term"]
     slides = [{"kind": "cover"}] + deck["slides"]
     outs = []
     for lang in ("en", "fr"):
@@ -212,7 +240,16 @@ def to_pdf(pages: list[Path]) -> None:
 
 
 if __name__ == "__main__":
-    ids = sys.argv[1:] or sorted(p.stem for p in SRC.glob("*.yaml"))
-    pages = [pg for d in ids for pg in build(d)]
+    ap = argparse.ArgumentParser(description="Render the lecture decks to HTML and PDF (EN and FR).")
+    ap.add_argument("decks", nargs="*", help="deck ids (default: all)")
+    ap.add_argument("--layout", choices=LAYOUTS, default=LAYOUT,
+                    help="slot labels and wording for the 12-week term or the three-week intensive "
+                         "(default: $C2O_COURSE_LAYOUT, else term)")
+    ap.add_argument("--out", type=Path, help="output folder (default: decks/out)")
+    a = ap.parse_args()
+    if a.out:
+        OUT = a.out.resolve()
+    ids = a.decks or sorted(p.stem for p in SRC.glob("*.yaml"))
+    pages = [pg for d in ids for pg in build(d, a.layout)]
     to_pdf(pages)
-    print("rendered", ", ".join(ids))
+    print(f"rendered ({a.layout}) ->", OUT, ":", ", ".join(ids))

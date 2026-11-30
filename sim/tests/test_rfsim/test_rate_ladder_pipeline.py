@@ -83,6 +83,7 @@ class TestConfigAcceptsTheLadder:
         ttc = yaml.safe_load(TTC_YAML.read_text())
         lb = rf.link_budget
         assert lb.eirp_dbw == ttc["eirp_dbw"]
+        assert lb.sc_gain_dbi == ttc["sc_gain_dbi"]
         assert lb.gs_gt_dbk == ttc["gs_g_t_db"]
         assert lb.atmospheric_loss_db == ttc["atmospheric_loss_db"]
         assert lb.implementation_loss_db == ttc["implementation_loss_db"]

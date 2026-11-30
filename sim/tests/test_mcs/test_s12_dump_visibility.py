@@ -44,20 +44,20 @@ def _s12_transition(param_id: int, value: float, *, entered: bool, mon_id: int,
                     check_type: int = 0, severity: int = 3,
                     low: float = 20.0, high: float = 100.0,
                     cuc: int = 800_000_000) -> bytes:
-    """One TM(12,9)/(12,10), packed exactly as `service_dispatch` packs it."""
-    data = struct.pack(">HfHBBff", param_id, value, mon_id, check_type,
-                       severity, low, high)
-    return build_tm_packet(apid=1, service=12, subtype=9 if entered else 10,
+    """One TM(12,12), packed exactly as `service_dispatch` packs it."""
+    data = struct.pack(">HfHBBffB", param_id, value, mon_id, check_type,
+                       severity, low, high, 1 if entered else 0)
+    return build_tm_packet(apid=1, service=12, subtype=12,
                         data=data, cuc_time=cuc)
 
 
 def _s12_definitions(rows: list[tuple], cuc: int = 800_000_000) -> bytes:
-    """One TM(12,13) definition table."""
+    """One TM(12,9) definition table."""
     body = struct.pack(">H", len(rows))
     for mon_id, param_id, check_type, enabled, low, high in rows:
         body += struct.pack(">HHBBff", mon_id, param_id, check_type,
                             1 if enabled else 0, low, high)
-    return build_tm_packet(apid=1, service=12, subtype=13, data=body, cuc_time=cuc)
+    return build_tm_packet(apid=1, service=12, subtype=9, data=body, cuc_time=cuc)
 
 
 def _write_dump(dump_dir: Path, name: str, packets: list[bytes]) -> Path:
@@ -240,7 +240,7 @@ class TestRealTimeMonitoringPath:
     def test_the_historical_six_byte_form_still_parses(self):
         """Older builds emit only param_id + value; do not fake the rest."""
         from smo_mcs.tm_processor import TMProcessor
-        short = build_tm_packet(apid=1, service=12, subtype=9,
+        short = build_tm_packet(apid=1, service=12, subtype=12,
                              data=struct.pack(">Hf", 0x0101, 18.4),
                              cuc_time=800_000_000)
         out = TMProcessor().process_packet(short)

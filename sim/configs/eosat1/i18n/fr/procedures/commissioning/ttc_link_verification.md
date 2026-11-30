@@ -24,7 +24,7 @@ C'est dans cette fiche que les références du bilan de liaison de la mission so
 qu'elle vérifie doivent donc être celles que le modèle de vol produit réellement. Elles ont été
 remesurées avec `python tools/link_budget_ladder.py`, qui pilote la même fonction
 `TTCBasicModel.link_margin_for` que celle du simulateur, sur la base du fichier livré
-`subsystems/ttc.yaml` (PIRE 10 dBW + 3 dBi, atmosphère 0,5 / polarisation 0,3 / implémentation 2,0 dB, G/T
+`subsystems/ttc.yaml` (3,0 dBW au port d'antenne + 3 dBi de l'antenne patch = PIRE 6 dBW, corrigé le 2026-11-28, atmosphère 0,5 / polarisation 0,3 / implémentation 2,0 dB, G/T
 dégradé de −1,5 dB sous 10° et de −0,5 dB sous 30°, exigence non codée de 9,6 dB diminuée
 du gain de codage du palier).
 
@@ -32,13 +32,13 @@ du gain de codage du palier).
 
 | Station | G/T | SAFE à 5° | LOW à 5° | HIGH à 5° | SAFE à 30° | LOW à 30° | HIGH à 30° | SAFE à 90° | LOW à 90° | HIGH à 90° |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Svalbard | 21,5 | 59,3 | 47,2 | 36,7 | 70,6 | 58,5 | 48,0 | 75,8 | 63,8 | 53,3 |
-| Inuvik | 22,0 | 59,8 | 47,7 | 37,2 | 71,1 | 59,0 | 48,5 | 76,3 | 64,3 | 53,8 |
-| Iqaluit | 20,0 | 57,8 | 45,7 | 35,2 | 69,1 | 57,0 | 46,5 | 74,3 | 62,3 | 51,8 |
-| O'Higgins | 20,0 | 57,8 | 45,7 | 35,2 | 69,1 | 57,0 | 46,5 | 74,3 | 62,3 | 51,8 |
-| Troll | 18,5 | 56,3 | 44,2 | 33,7 | 67,6 | 55,5 | 45,0 | 72,8 | 60,8 | 50,3 |
+| Svalbard | 21,5 | 52,3 | 40,2 | 29,7 | 63,6 | 51,5 | 41,0 | 68,8 | 56,8 | 46,3 |
+| Inuvik | 22,0 | 52,8 | 40,7 | 30,2 | 64,1 | 52,0 | 41,5 | 69,3 | 57,3 | 46,8 |
+| Iqaluit | 20,0 | 50,8 | 38,7 | 28,2 | 62,1 | 50,0 | 39,5 | 67,3 | 55,3 | 44,8 |
+| O'Higgins | 20,0 | 50,8 | 38,7 | 28,2 | 62,1 | 50,0 | 39,5 | 67,3 | 55,3 | 44,8 |
+| Troll | 18,5 | 49,3 | 37,2 | 26,7 | 60,6 | 48,5 | 38,0 | 65,8 | 53,8 | 43,3 |
 
-**Cas le plus défavorable de toute la matrice : HIGH à Troll, 5° = 33,7 dB.** Chaque échelon boucle
+**Cas le plus défavorable de toute la matrice : HIGH à Troll, 5° = 26,7 dB.** Chaque échelon boucle
 avec des dizaines de dB à chaque station et dans chaque géométrie — cette liaison n'est pas limitée en puissance.
 Deux conséquences pour cette fiche :
 
@@ -46,7 +46,7 @@ Deux conséquences pour cette fiche :
   qui s'en approche signifie qu'un problème affecte le modèle, l'attitude ou la station
   sol — et non que la géométrie est marginale.
 * Le **verrou de 10° sur le palier HIGH est un verrou de politique, pas un verrou de marge.** HIGH boucle
-  avec 33,7 dB à 5°. Il est refusé sous 10° parce que le vidage en masse est une activité planifiée
+  avec 26,7 dB à 5°. Il est refusé sous 10° parce que le vidage en masse est une activité planifiée
   et méritée, et parce que la poursuite, la vitesse de variation du Doppler et les trajets multiples à faible élévation font
   d'un vidage QPSK à 64 kBd un pari risqué — et non parce que la liaison ne boucle pas.
 
@@ -56,7 +56,7 @@ Les échelons sont séparés exactement de ce qu'indique le bilan : de SAFE à 
 révèle une erreur de modélisation, et non un problème de liaison.
 
 ## Prérequis
-- [ ] COM-001 à COM-003 terminées
+- [ ] COM-001 à COM-005 terminées (cette fiche suit COM-005)
 - [ ] OBC en mode NOMINAL
 - [ ] Attitude du satellite stable en COARSE_SUN (`aocs.mode` 0x020F = 3) ou
       NOMINAL (4). Les codes de mode sont définis dans
@@ -105,7 +105,7 @@ désactivé ci-dessus) avec `ttc.beacon_tx_on` (0x0526, l'émetteur UHF).
 ### Étape 1 — Performances de référence du transpondeur principal
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27)
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) sous 10s
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm sous 10s
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm sous 10s
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 6.0 dB sous 10s
 **Action:** Consigner les valeurs à l'angle d'élévation actuel. Noter la station sol et la configuration d'antenne.
 **GO/NO-GO:** Liaison du transpondeur principal nominale
@@ -114,7 +114,7 @@ désactivé ci-dessus) avec `ttc.beacon_tx_on` (0x0526, l'émetteur UHF).
 **Action:** Pendant le passage station sol, relever les valeurs du récepteur sol sur la page TT&C à faible (10°), moyenne (30°) et forte (60° et plus) élévation afin de caractériser les performances de la liaison.
 **Note:** Le RSSI et la marge de liaison sont mesurés par le récepteur de la station sol, pas par le satellite ; aucune demande de HK n'est donc nécessaire : ils figurent sur la page TT&C pendant tout le passage, étiquetés « sol ».
 **Note:** À ~10° d'élévation :
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm (faible élévation) sous 10s
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm (faible élévation) sous 10s
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 3.0 dB (minimum à faible élévation) sous 10s
 **Note:** À ~30° d'élévation :
 **Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -118 dBm (élévation moyenne) sous 10s
@@ -128,14 +128,14 @@ chaque palier. C'est cette mesure qui établit les références de la mission fi
 ci-dessus.
 **TC:** `TTC_SET_DATA_RATE(rate=0)` (Service 8, Subtype 1, func_id 65) — LOW, 16 kbit/s
 **Verify:** `ttc.tm_data_rate` (0x0506) = 16000 bps et `ttc.tm_tier` (0x0539) = 1
-**Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) — consigner ; 55-59 dB attendus à 30 deg
+**Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) — consigner ; 48-52 dB attendus à 30 deg
 **TC:** `TTC_SET_DOWNLINK_MODE(on=1)` (Service 8, Subtype 1, func_id 79)
 **Verify:** `ttc.downlink_mode` (0x053C) = 1
 **TC:** `TTC_SET_DATA_RATE(rate=1)` (Service 8, Subtype 1, func_id 65) — HIGH, 128 kbit/s
 **Verify:** `ttc.tm_data_rate` (0x0506) = 128000 bps et `ttc.tm_tier` (0x0539) = 2
 **Verify:** `ttc.tm_symbol_rate` (0x053B) = 64000 Bd (le passage en QPSK est visible sur
 l'analyseur de spectre de la station sol : même débit d'information, moitié de la bande occupée)
-**Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) — consigner ; 45-48 dB attendus à 30 deg
+**Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) — consigner ; 38-41 dB attendus à 30 deg
 **Action:** Calculer la marche : marge(LOW) - marge(HIGH). Elle doit valoir 10,5 +/- 0,5 dB.
 **TC:** `TTC_SET_DATA_RATE(rate=0)` (Service 8, Subtype 1, func_id 65) — redescendre en LOW
 **TC:** `TTC_SET_DOWNLINK_MODE(on=0)` (Service 8, Subtype 1, func_id 79) — libérer le mode DOWNLINK
@@ -176,7 +176,7 @@ de bilan de liaison.
 la programmation de TC datées ; la sélection de transpondeur est la fonction S8 func 64.
 **Action:** Attendre le verrouillage du transpondeur redondant. La station sol peut nécessiter une brève réacquisition.
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) sous 60s
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm sous 60s
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm sous 60s
 **GO/NO-GO:** Transpondeur redondant opérationnel et verrouillé
 
 ### Étape 4 — Contrôle des performances du transpondeur redondant
@@ -190,22 +190,22 @@ la programmation de TC datées ; la sélection de transpondeur est la fonction
 **TC:** `TTC_SWITCH_PRIMARY` (Service 8, Subtype 1, func_id 63)
 **Note:** Annoté `Service 11, Subtype 1` jusqu'en 2026-08b — voir l'étape 3.
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) sous 60s
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm sous 10s
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm sous 10s
 **GO/NO-GO:** Transpondeur principal rétabli et verrouillé
 
 ### Étape 6 — Essai de débit de commandes
-**TC:** `GET_PARAM(param_id=0x0105)` (Service 20, Subtype 3) — envoyer une salve de commandes successives pour vérifier la cadence de traitement des TC et le temps de réponse en TM.
-**TC:** `GET_PARAM(param_id=0x0105)` à `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 3) — 6 demandes rapides
+**TC:** `GET_PARAM(param_id=0x0105)` (Service 20, Subtype 1) — envoyer une salve de commandes successives pour vérifier la cadence de traitement des TC et le temps de réponse en TM.
+**TC:** `GET_PARAM(param_id=0x0105)` à `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 1) — 6 demandes rapides
 **Verify:** Les 6 réponses reçues sous 30s
-**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 3) — `obdh.tc_rej_count`
+**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 1) — `obdh.tc_rej_count`
 **Verify:** `obdh.tc_rej_count` (0x0306) inchangé pendant la salve. (Cette ligne lisait
 0x0311, c'est-à-dire `obdh.sw_image` — l'image en cours d'exécution, et non un compteur de rejets.)
 **GO/NO-GO:** Débit de commandes nominal
 
 ### Étape 7 — Vérification multistation (passages ultérieurs)
 **Action:** Programmer des contrôles de liaison identiques (étapes 1-2) lors des passages au-dessus des autres stations sol. Consigner le RSSI et la marge de liaison de chacune.
-- Iqaluit (63,7° N) : station polaire nord principale — 2 à 4 passages/jour attendus
-- Troll (72,0° S) : couverture polaire sud — 2 à 4 passages/jour attendus
+- Iqaluit (63,7° N) : station polaire nord principale — environ 9 passages/jour attendus
+- Troll (72,0° S) : couverture polaire sud — environ 11 passages/jour attendus
 **Verify:** Marge de liaison > 3 dB à 10 deg d'élévation depuis chaque station
 **GO/NO-GO:** Toutes les stations sol vérifiées (peut s'étendre sur plusieurs orbites)
 

@@ -1,0 +1,388 @@
+# COM-003 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/aocs_sensor_calibration.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-003
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: AOCS Sensor Calibration
+  fr: Étalonnage des capteurs SCAO
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: aocs
+support: []
+go_authority: flight_director
+duration:
+  en: 1 pass (≥ 20 min)
+  fr: 1 passage (≥ 20 min)
+revision:
+  id: '3.0'
+  date: '2026-10-30'
+  note:
+    en: >-
+      runs AFTER COM-004, in wheel-controlled NOMINAL (author ruling Q16, 2026-10-30). The calibration precondition
+      is the estimator configuration itself (selected ST tracking ≥ 5 stars AND `aocs.est_source` bit 0) plus all
+      gyro units powered and |rate - reference| ≤ 0.10 deg/s. The 0.10 deg/s gate is kept; the wheels are what make
+      it reachable.
+    fr: >-
+      s'exécute APRÈS COM-004, en NOMINAL contrôlé par les roues (décision de l'auteur Q16, 2026-10-30). La condition
+      préalable à l'étalonnage est la configuration de l'estimateur elle-même (ST sélectionné suivant ≥ 5 étoiles
+      ET `aocs.est_source` bit 0) ainsi que tous les gyromètres alimentés et |vitesse - référence| ≤ 0.10 deg/s.
+      Le verrou de 0.10 deg/s est conservé ; ce sont les roues qui le rendent atteignable.
+objective:
+  en: >-
+    Bring the three gyros and a star tracker into the determination loop and run the on-board gyro bias calibration.
+  fr: >-
+    Intégrer les trois gyromètres et un viseur d'étoiles dans la boucle de détermination, puis lancer l'étalonnage
+    de biais des gyromètres à bord.
+trigger: null
+entry_state:
+  en: >-
+    COM-004 end state. Four wheels enabled; NOMINAL on the wheels (8 in eclipse); trackers and gyros off.
+  fr: >-
+    État final de COM-004. Quatre roues activées ; NOMINAL sur roues (8 en éclipse) ; viseurs et gyromètres éteints.
+preconditions:
+- en: 'COM-004 complete: `aocs.wheels_enabled` = 4, NOMINAL held'
+  fr: 'COM-004 terminée : `aocs.wheels_enabled` = 4, NOMINAL maintenu'
+- en: '`eps.bat_soc` > 60 %; OBC in the application image'
+  fr: '`eps.bat_soc` > 60 % ; OBC sur l''image applicative'
+- en: ≥ 20 min of pass left; no terminator in the next 10 min
+  fr: ≥ 20 min de passage ; pas de terminateur dans les 10 min
+telemetry:
+- parameter: aocs.gyro_units_mask
+  label:
+    en: Gyro units on
+    fr: Gyromètres allumés
+  expected:
+    en: 7 (X, Y, Z on)
+    fr: 7 (X, Y, Z allumés)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.st1_status
+  label:
+    en: Star tracker 1 status
+    fr: État du viseur d'étoiles 1
+  expected:
+    en: 2 (tracking), ≥ 5 stars
+    fr: 2 (poursuite), ≥ 5 étoiles
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.est_source
+  label:
+    en: Estimator sources
+    fr: Sources de l'estimateur
+  expected:
+    en: bit 0 set (tracker aiding)
+    fr: bit 0 à 1 (aide du viseur)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.gyro_cal_state
+  label:
+    en: Gyro calibration state
+    fr: État de l'étalonnage
+  expected:
+    en: 1 running → 2 complete
+    fr: 1 en cours → 2 terminé
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.gyro_bias_resid
+  label:
+    en: Residual gyro bias
+    fr: Biais résiduel
+  expected:
+    en: < 0.005 °/s after
+    fr: < 0,005 °/s après
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: 'Calibration refused or aborted: read `aocs.gyro_cal_reject`, fix the cause, repeat step 6.'
+    fr: >-
+      SI : étalonnage refusé ou interrompu : lire `aocs.gyro_cal_reject`, corriger la cause, reprendre l'étape 6.
+  goto: []
+- kind: HOLD
+  text:
+    en: >-
+      Estimated bias > 0.5 °/s on any axis: do not accept; re-run with a 900 s arc; persistent means CTG-029.
+    fr: >-
+      ATTENTE : biais estimé > 0,5 °/s sur un axe : ne pas accepter ; refaire avec un arc de 900 s ; s'il persiste,
+      CTG-029.
+  goto:
+  - CTG-029
+- kind: IF
+  text:
+    en: >-
+      Tracker not tracking after 120 s (status 3 = blinded): wait for the attitude to move, or select ST2; else
+      CTG-008.
+    fr: >-
+      SI : viseur sans poursuite après 120 s (état 3 = ébloui) : attendre l'évolution de l'attitude, ou choisir
+      ST2 ; sinon CTG-008.
+  goto:
+  - CTG-008
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Enable AOCS determination HK
+    fr: Activer les HK de détermination AOCS
+  who: aocs
+  tc:
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: AOCS determination HK
+    args_fr: HK détermination AOCS
+  expected:
+  - en: Report arrives every 4 s
+    fr: Rapport reçu toutes les 4 s
+- n: '2'
+  title:
+    en: Power the three gyros
+    fr: Alimenter les trois gyromètres
+  who: aocs
+  tc:
+  - pus: TC[2,1]
+    name: S2_AOCS_GYROSCOPE_0
+    args: state=1
+  - pus: TC[2,1]
+    name: S2_AOCS_GYROSCOPE_1
+    args: state=1
+  - pus: TC[2,1]
+    name: S2_AOCS_GYROSCOPE_2
+    args: state=1
+  expected:
+  - en: '`aocs.gyro_units_mask` = 7 (≤ 20 s)'
+    fr: '`aocs.gyro_units_mask` = 7 (≤ 20 s)'
+- n: '3'
+  title:
+    en: Power both trackers; select ST1
+    fr: Alimenter les deux viseurs ; choisir ST1
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: ST1_POWER
+    args: on=1
+  - pus: TC[8,1]
+    name: ST2_POWER
+    args: on=1
+  - pus: TC[8,1]
+    name: ST_SELECT
+    args: unit=1 (ST1)
+  expected:
+  - en: '`aocs.st1_status` = 2, ≥ 5 stars ≤ 120 s'
+    fr: '`aocs.st1_status` = 2, ≥ 5 étoiles ≤ 120 s'
+  - en: '`aocs.st2_status` = 2 (≤ 120 s)'
+    fr: '`aocs.st2_status` = 2 (≤ 120 s)'
+- n: '4'
+  title:
+    en: Wait for tracker aiding (no mode command)
+    fr: Attendre l'aide du viseur (aucune commande de mode)
+  who: aocs
+  expected:
+  - en: '`aocs.est_source` bit 0 set ≤ 600 s'
+    fr: '`aocs.est_source` bit 0 à 1 ≤ 600 s'
+  - en: '`aocs.knowledge_err_3sig` < 300″'
+    fr: '`aocs.knowledge_err_3sig` < 300″'
+- n: '5'
+  title:
+    en: Record the pre-calibration bias
+    fr: Consigner le biais avant étalonnage
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  expected:
+  - en: Record `aocs.gyro_bias_x`, `_y`, `_z` and `aocs.gyro_bias_resid`
+    fr: Consigner `aocs.gyro_bias_x`, `_y`, `_z` et `aocs.gyro_bias_resid`
+- n: '6'
+  title:
+    en: Start the gyro calibration
+    fr: Lancer l'étalonnage des gyromètres
+  who: aocs
+  caution:
+  - en: No slew, desaturation or mode change during the arc.
+    fr: Aucun basculement, désaturation ni changement de mode pendant l'arc.
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_GYRO_CALIBRATION
+    args: action=0, duration_s=300
+  expected:
+  - en: '`aocs.gyro_cal_state` = 1 (≤ 20 s)'
+    fr: '`aocs.gyro_cal_state` = 1 (≤ 20 s)'
+  if_not:
+    en: 'Refused: see abort box'
+    fr: 'Refusée : voir l''encadré d''abandon'
+- n: '7'
+  title:
+    en: Monitor the arc (every 30 s)
+    fr: Suivre l'arc (toutes les 30 s)
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS determination HK
+    args_fr: HK détermination AOCS
+  expected:
+  - en: '`aocs.gyro_cal_progress` = 100 (≤ 330 s); TM[1,7] at arc end'
+    fr: '`aocs.gyro_cal_progress` = 100 (≤ 330 s) ; TM[1,7] en fin d''arc'
+- n: '8'
+  title:
+    en: Verify the result
+    fr: Vérifier le résultat
+  who: aocs
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.gyro_cal_bias_x (and _y, _z)
+    args_fr: aocs.gyro_cal_bias_x (et _y, _z)
+  expected:
+  - en: '`aocs.gyro_cal_state` = 2; `aocs.gyro_cal_result` = 1'
+    fr: '`aocs.gyro_cal_state` = 2 ; `aocs.gyro_cal_result` = 1'
+  - en: Each axis bias within ± 0.5 °/s; record
+    fr: Biais de chaque axe dans ± 0,5 °/s ; consigner
+- n: '9'
+  title:
+    en: Confirm the compensation
+    fr: Confirmer la compensation
+  who: aocs
+  expected:
+  - en: '`aocs.gyro_bias_resid` < 0.005 °/s ≤ 60 s'
+    fr: '`aocs.gyro_bias_resid` < 0,005 °/s ≤ 60 s'
+  - en: Record `aocs.gyro_cal_comp_mag`
+    fr: Consigner `aocs.gyro_cal_comp_mag`
+- n: '10'
+  title:
+    en: Check determination (every 60 s, 5 min)
+    fr: Contrôler la détermination (toutes les 60 s, 5 min)
+  who: aocs
+  expected:
+  - en: '`aocs.knowledge_err_3sig` < 120″; `aocs.control_err` < 1°'
+    fr: '`aocs.knowledge_err_3sig` < 120″ ; `aocs.control_err` < 1°'
+  go:
+    en: Determination stable
+    fr: Détermination stable
+end_state:
+- en: Three gyros and both trackers on; ST1 selected and aiding the estimator
+  fr: Trois gyromètres et deux viseurs allumés ; ST1 choisi et aidant l'estimateur
+- en: Gyro calibration complete, compensation applied; NOMINAL on the wheels
+  fr: Étalonnage terminé, compensation appliquée ; NOMINAL sur roues
+next_card:
+  id: COM-005
+  title:
+    en: AOCS Mode Transitions
+    fr: Transitions de modes SCAO
+  note: null
+signoff:
+  lead: aocs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: All three gyro units powered — `aocs.gyro_units_mask` (0x02D1) == 7 / Star tracker tracking
+    >= 5 stars (`aocs.st1_status` 0x0240 == 2) and in the determination loop — `aocs.est_source` (0x02C1) bit0 and
+    bit3 both set / Gyro bias calibration COMPLETE and SUCCESS — `aocs.gyro_cal_state` (0x02C9) == 2, `aocs.gyro_cal_result`
+    (0x02CF) == 1 / Per-axis estimated bias recorded from 0x02CB-0x02CD / Compensation applied (`aocs.gyro_cal_comp_mag`
+    0x02CE) and residual bias below 0.005 deg/s (`aocs.gyro_bias_resid` 0x02D2) / Attitude knowledge error below
+    120 arcsec 3σ (`aocs.knowledge_err_3sig` 0x02A7) / Sensor Calibration Report generated with the recorded bias
+    values and the pre/post residual
+  fr: null
+- en: >-
+    C1 cut, background: It commanded the calibration with `SET_PARAM(aocs.rw1_current, value=1)`, read status from
+    `aocs.rw2_current` and bias from ``, started a magnetometer calibration at `aocs.wheels_enabled`, powered the
+    star tracker with `aocs.gyro_bias_x` and enabled it in the loop with `aocs.gps_pdop`. **None of those parameters
+    exist**, `SET_PARAM` cannot write a command anyway, and there is no on-board magnetometer calibration at all.
+    An operator following the old card sent seven telecommands that did nothing and then recorded made-up numbers.
+    The real command is `AOCS_GYRO_CALIBRATION`, and until revision 2.0 it was itself a stub that zeroed an internal
+    number and reported success without estimating anything. Revision 3.0 (2026-08c) replaced the mode gate with
+    the estimator precondition and flew the card before COM-004, in the wheels-off COARSE_SUN hold. At the 2026-08-20
+    epoch the magnetorquer-only control in that hold hunts at 0.1-0.4 deg/s continuously and never met the 0.10 deg/s
+    gate, so the author ruling of 2026-10-30 (Q16) moved the card after COM-004, where the wheels hold NOMINAL quietly
+    enough, and kept the gate. **On IMU power.** EOSAT-1 carries three single-axis gyros and **no redundant IMU
+    and no IMU power line**. The units are powered individually as service 2 devices `S2_AOCS_GYROSCOPE_0/1/2` (device
+    ids `aocs.rate_yaw`, `aocs.rw1_speed`, `aocs.rw2_speed` = 518, 519, 520), one per body axis. There is no "IMU
+    ON" telecommand to look for; these three device commands are it.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Command refused, `aocs.gyro_cal_reject` = 0x0A02.** A gyro unit is off. Read `aocs.gyro_units_mask`
+    to see which, then power it with the matching `S2_AOCS_GYROSCOPE_n` command and retry the calibration.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Refused with 0x0A03.** The star tracker is not in the determination loop. Either the
+    tracker is not tracking (`aocs.st1_status` ≠ 2 — repeat the tracker power-on) or it has not joined the estimator
+    yet: wait for `aocs.est_source` bit 0 (Step 4) and retry.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Refused with 0x0A04.** Body rate is above 0.10 deg/s relative to the reference. Wait
+    for the slew or the desaturation to finish (`aocs.slew_state` = 0, `aocs.mode` ≠ 7) and retry.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Refused with 0x0A05.** A calibration is already running. Either wait for it (`aocs.gyro_cal_progress`)
+    or abort it with `action=1`.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`AOCS_GYRO_CAL_ABORT` raised mid-arc.** The averaging was discarded and NOTHING was applied
+    — the previous compensation, if any, is still in force and `aocs.gyro_cal_result` reads 2. Fix the cause named
+    by `aocs.gyro_cal_reject` and re-run from Step 6. Aborting is the correct behaviour; a calibration that had
+    lost its attitude reference would otherwise load a bias table built from noise.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Estimated bias > 0.5 deg/s on any axis.** Do not accept it. Re-run with a longer arc
+    (`duration_s=900`) after confirming the vehicle is genuinely quiescent. If it persists, the unit is out of specification
+    — raise a spacecraft anomaly report and consider flying with that axis's unit off, accepting the degraded knowledge
+    on that axis (`aocs.gyro_units_mask` records the configuration).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Star tracker fails to acquire within 120 s.** Check for the sun or the moon in the field
+    of view (`aocs.st1_status` = 3 is BLIND, not failed) and wait for the attitude to evolve. Try the redundant
+    unit with `ST_SELECT(unit=2)`.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Magnetometer calibration.** Revision 1.0 of this card ran a magnetometer hard-iron/soft-iron
+    calibration against IGRF at parameters. **There is no such function on board and there are no such parameters.**
+    The magnetometer is used as-is on the coarse two-vector path; nothing in this card calibrates it. Do not attempt
+    to command it.
+  fr: null
+position_roles:
+  flight_director: Authorize calibration sequence
+  aocs: Execute sensor calibration, validate output
+source:
+  en: sim/configs/eosat1/procedures/commissioning/aocs_sensor_calibration.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/aocs_sensor_calibration.md
+  baseline: 4a59821
+  index_name: AOCS Sensor Calibration
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (10 steps, 19 TCs, 262 words on the do side)
+  stats:
+    steps: 10
+    tc: 19
+    branches: 0
+    tlm_rows: 6
+    do_words: 262
+    brief_words: 814
+  flags:
+  - 'hex-left: 0x02D0'
+  - 'hex-left: 0x0A02'
+  - 'quote-to-notes: Step 4 — Wait for the Tracker to Aid the'
+  - 'hex-left: 0x0A03'
+  - 'hex-left: 0x0A04'
+  - 'hex-left: 0x0A05'
+  - 'hex-left: 0x0A01'
+  - 'hex-left: 0x0A08'
+  - 'background-long: 250 words (spec ≤ 80)'
+  - 'tlm-derived: 6 of 20 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 4

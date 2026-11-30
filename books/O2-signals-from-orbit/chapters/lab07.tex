@@ -1,0 +1,193 @@
+\section{Lab 7: Audit a station's noise and gain}\label{page:lab07}
+\begin{lede}Turn a station's parts list into a system noise temperature and a G/T with the Friis cascade, find out where the LNA should go, and plan the two measurements that would replace the datasheet numbers with real ones.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have a small calculator that takes a cable, an LNA and an SDR and returns the receiver noise temperature, the system temperature and G/T for any antenna temperature. You will have used it to reproduce Worked examples 7.3 and 7.4, to audit a station of your own, and to see why the position of the LNA matters more than which LNA you buy. You will also know how to measure $T_\mathrm{rx}$ with a noise source (Y-factor) and G/T with the Sun, and why the Sun is a weak source for an omni.
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{Python 3} with numpy and matplotlib (\hyperref[appB:python]{Appendix B: Python setup}).
+\item \textbf{The calculator}, \code{lab07\_friis.py} (no other files needed; not yet published with the book's sources; its two core functions are printed below).
+\item \textbf{Your station's datasheets}: cable type and length, connector count, LNA noise figure and gain, and an SDR noise figure (measured if you have one, otherwise an assumption you write down).
+\item \textbf{For step 6 only}: an SDR, an LNA, and either a calibrated noise source or a directional antenna that can be pointed at the Sun. \textbf{Step 6 was not run with live hardware for this book}; its arithmetic is checked on synthetic noise.
+\end{itemize}
+
+\begin{workedbox}{Steps: From a parts list to G/T, and how to check it}
+\begin{steps}
+\item \phantomsection\label{lab07:step-1}\textbf{Read the calculator.} Its core is ten lines. A stage is a (name, gain in dB, noise temperature in K) triple, listed antenna side first. A passive loss of $L$\,dB becomes a stage with gain $-L$ and temperature $\left(10^{L/10} - 1\right)\times290$\,K. Friis's formula divides each stage's temperature by all the gain in front of it:
+
+\begin{codeblock}
+def friis(stages):
+    T, G, parts = 0.0, 1.0, []
+    for name, g_db, t in stages:
+        parts.append((name, t / G))
+        T += t / G
+        G *= 10 ** (g_db / 10)
+    return T, parts
+
+def passive(name, loss_db, T_phys=290.0):
+    L = 10 ** (loss_db / 10)
+    return (name, -loss_db, (L - 1) * T_phys)
+\end{codeblock}
+
+The cable loss comes from the LMR-240-UF datasheet formula, $A = 0.290501\sqrt{F} + 0.000396\,F$ dB per 100\,ft ($F$ in MHz). Change \code{cable\_db} if you use a different cable.
+\item \phantomsection\label{lab07:step-2}\textbf{Audit the example station.} The defaults are the station of \cref{page:ch07}: 35\,m of LMR-240-UF at 437.25\,MHz, a LaNA LNA (0.9\,dB, 20\,dB, the datasheet's 1\,GHz values) and an RTL-SDR whose noise figure is \emph{assumed} to be 7\,dB.
+
+\begin{codeblock}
+python3 lab07_friis.py
+\end{codeblock}
+
+\begin{codeblock}
+cable: 7.17 dB at 437.25 MHz over 35 m -> adds 1223 K
+LNA: NF 0.90 dB = 67 K, gain 20 dB;  SDR: NF 7.0 dB = 1163 K
+
+placement              T_rx (K)  NF (dB)   contributions (K)
+no LNA                     7293    14.17   cable 1223, SDR 6070
+LNA at the SDR             1632     8.21   cable 1223, LNA 348, SDR 61
+LNA at the antenna          140     1.71   LNA 67, cable 12, SDR 61
+\end{codeblock}
+
+Look at the contributions column. With the LNA at the SDR, 1\,223 of the 1\,632\,K come from the cable, and the LNA cannot touch them. With the LNA at the antenna, the cable's 1\,223\,K is divided by the LNA's gain of 100 and shrinks to 12\,K. These are the numbers of Worked example~7.3 and Figure~\ref{fig:ch07-11}.
+\item \phantomsection\label{lab07:step-3}\textbf{Add the sky and read G/T.} The same run prints the system temperature $T_\mathrm{sys} = T_A + T_\mathrm{rx}$ and G/T for four antenna temperatures, with the antenna's gain towards the satellite set by \code{--gain-dbi} (5.5\,dBic by default):
+
+\begin{codeblock}
+T_ant (K)  placement               T_sys (K) G/T (dB/K)
+100        LNA at the SDR               1732      -26.9
+100        LNA at the antenna            240      -18.3
+           -> moving the LNA                        8.6 dB better
+300        LNA at the SDR               1932      -27.4
+300        LNA at the antenna            440      -20.9
+           -> moving the LNA                        6.4 dB better
+1000       LNA at the SDR               2632      -28.7
+1000       LNA at the antenna           1140      -25.1
+           -> moving the LNA                        3.6 dB better
+3000       LNA at the SDR               4632      -31.2
+3000       LNA at the antenna           3140      -29.5
+           -> moving the LNA                        1.7 dB better
+\end{codeblock}
+
+The improvement from moving the LNA shrinks as the antenna gets noisier: 6.4\,dB at a quiet site, 1.7\,dB in a city. Now audit a VHF station on the same cable:
+
+\begin{codeblock}
+python3 lab07_friis.py --freq 145.935
+\end{codeblock}
+
+\begin{codeblock}
+cable: 4.10 dB at 145.94 MHz over 35 m -> adds 455 K
+LNA: NF 0.90 dB = 67 K, gain 20 dB;  SDR: NF 7.0 dB = 1163 K
+
+placement              T_rx (K)  NF (dB)   contributions (K)
+no LNA                     3443    11.10   cable 455, SDR 2988
+LNA at the SDR              656     5.14   cable 455, LNA 171, SDR 30
+LNA at the antenna          101     1.30   LNA 67, cable 5, SDR 30
+...
+T_ant (K)  placement               T_sys (K) G/T (dB/K)
+100        LNA at the SDR                756      -23.3
+100        LNA at the antenna            201      -17.5
+           -> moving the LNA                        5.7 dB better
+300        LNA at the SDR                956      -24.3
+300        LNA at the antenna            401      -20.5
+           -> moving the LNA                        3.8 dB better
+1000       LNA at the SDR               1656      -26.7
+1000       LNA at the antenna           1101      -24.9
+           -> moving the LNA                        1.8 dB better
+3000       LNA at the SDR               3656      -30.1
+3000       LNA at the antenna           3101      -29.4
+           -> moving the LNA                        0.7 dB better
+\end{codeblock}
+
+At 145.9\,MHz the cable loses only 4.1\,dB, and the sky and suburbs are far louder (galactic noise alone is about 480\,K, \cref{page:ch07} \S\ref{sec:ch07-7.6}). Read the $T_A = 1\,000$ and 3\,000\,K rows: moving the LNA is worth only 0.7–1.8\,dB. (The G/T column uses 5.5\,dBic; pass the gain of your VHF antenna with \code{--gain-dbi}.) Then run your own station: \code{--length}, \code{--connectors}, \code{--lna-nf}, \code{--lna-gain}, \code{--sdr-nf}.
+\item \phantomsection\label{lab07:step-4}\textbf{Sweep the cable length.} The script also writes \code{fig/lab07\_cable\_sweep.png}: $T_\mathrm{sys}$ (with $T_A = 300$\,K) against cable length for the three placements. Look at where the curves part company. Below a few metres it hardly matters where the LNA sits; at 35\,m it is a factor of 4.4.
+\item \phantomsection\label{lab07:step-5}\textbf{Put it back into the link budget.} Import the calculator and repeat Worked example~7.4 for the eggbeater stations, at three elevations:
+
+\begin{codeblock}
+import numpy as np
+from lab07_friis import friis, passive, cable_db, T_from_nf
+
+cable = passive("cable", cable_db(437.25, 35))
+lna, sdr = ("LNA", 20.0, T_from_nf(0.9)), ("SDR", 0.0, T_from_nf(7.0))
+T_today = friis([cable, lna, sdr])[0]
+T_moved = friis([lna, cable, sdr])[0]
+
+RE, h, f = 6371e3, 600e3, 437.25e6
+for el, G in [(90, 5.5), (30, 3.0), (10, 0.0)]:          # eggbeater gain toward the satellite (assumed)
+    e = np.radians(el)
+    d = np.sqrt((RE + h)**2 - (RE*np.cos(e))**2) - RE*np.sin(e)
+    Lfs = 20*np.log10(4*np.pi*d*f/299792458)
+    C_iso = 0 + 0 - 1 - 3 - 0.5 - Lfs                    # 1 W, 0 dBi, losses 1 + 3 + 0.5 dB
+    for name, Tr in [("today", T_today), ("LNA moved", T_moved)]:
+        Ts = 300 + Tr
+        cn0 = C_iso + G - 10*np.log10(Ts) + 228.6
+        print(f"el {el:2d}  {name:9s}  G/T {G - 10*np.log10(Ts):6.1f} dB/K   C/N0 {cn0:5.1f} dB-Hz   Eb/N0@9600 {cn0 - 10*np.log10(9600):5.1f} dB")
+\end{codeblock}
+
+\begin{codeblock}
+el 90  today      G/T  -27.4 dB/K   C/N0  55.9 dB-Hz   Eb/N0@9600  16.1 dB
+el 90  LNA moved  G/T  -20.9 dB/K   C/N0  62.3 dB-Hz   Eb/N0@9600  22.5 dB
+el 30  today      G/T  -29.9 dB/K   C/N0  48.3 dB-Hz   Eb/N0@9600   8.5 dB
+el 30  LNA moved  G/T  -23.4 dB/K   C/N0  54.8 dB-Hz   Eb/N0@9600  15.0 dB
+el 10  today      G/T  -32.9 dB/K   C/N0  40.3 dB-Hz   Eb/N0@9600   0.4 dB
+el 10  LNA moved  G/T  -26.4 dB/K   C/N0  46.7 dB-Hz   Eb/N0@9600   6.9 dB
+\end{codeblock}
+
+Compare with the table in Worked example~7.4. The link needs $C/N_0 \geq 49.9$\,dB-Hz for 9600\,bit/s GMSK at BER $10^{-5}$ (\cref{page:ch09}): the station today makes it overhead but not at 30°; with the LNA moved it makes it at 30° but not at 10°.
+\item \phantomsection\label{lab07:step-6}\textbf{Plan the measurements (not run here).} Every number above rests on datasheets and one assumption. Two measurements replace them.
+
+\emph{Y-factor, for $T_\mathrm{rx}$.} Connect a calibrated noise source with excess noise ratio ENR (dB) to the LNA input in place of the antenna. Record about a second of IQ with the source off ($T_\mathrm{cold} \approx 290$\,K) and on ($T_\mathrm{hot} = 290\left(10^{\mathrm{ENR}/10} + 1\right)$\,K), with AGC off and identical gains. The power ratio is $Y = P_\mathrm{on}/P_\mathrm{off}$, and
+
+\begin{equation}
+T_\mathrm{rx} = \frac{T_\mathrm{hot} - Y\,T_\mathrm{cold}}{Y - 1}
+\label{eq:lab07-yfactor}
+\end{equation}
+
+\begin{codeblock}
+x_off = np.fromfile("off.cs8", dtype=np.int8).astype(np.float32).view(np.complex64)
+x_on  = np.fromfile("on.cs8",  dtype=np.int8).astype(np.float32).view(np.complex64)
+Y = np.mean(np.abs(x_on)**2) / np.mean(np.abs(x_off)**2)
+\end{codeblock}
+
+Measure power in a narrow band away from the DC spike rather than over the whole capture, and check that neither recording clips (\cref{page:ch08} \S\ref{sec:ch08-8.5}). The script checks the formula on synthetic noise: with a 15\,dB ENR source it recovers 141\,K for a true 140\,K.
+
+\emph{Sun noise, for G/T.} Point a directional antenna at the Sun, then at cold sky well away from it and from the galactic plane, and measure $Y$ the same way. Look up the day's solar flux $S$ at your frequency from a solar radio observatory (1 solar flux unit, sfu, is $10^{-22}$\,W\,m$^{-2}$\,Hz$^{-1}$). A single-polarisation antenna collects half of it, so the rise in antenna temperature is $\Delta T = S A_e/(2k)$, and $G/T = 8\pi k(Y - 1)/(S\lambda^2)$, with a correction when the antenna beam is not much wider than the Sun. The script's expected rises for an \textbf{assumed} $S = 50$\,sfu at 437\,MHz:
+
+\begin{codeblock}
+Y-factor check on synthetic noise: true T_rx 140 K, Y = 13.48 dB, estimate 141 K
+Sun, S = 50 sfu (assumed), this antenna   Ae 0.133 m^2: +24 K -> Y = 0.05 dB (LNA at the SDR)
+Sun, S = 50 sfu (assumed), this antenna   Ae 0.133 m^2: +24 K -> Y = 0.23 dB (LNA at the antenna)
+Sun, S = 50 sfu (assumed), a 12 dBic Yagi Ae 0.593 m^2: +107 K -> Y = 0.23 dB (LNA at the SDR)
+Sun, S = 50 sfu (assumed), a 12 dBic Yagi Ae 0.593 m^2: +107 K -> Y = 0.95 dB (LNA at the antenna)
+\end{codeblock}
+
+The lesson is in the numbers: for the eggbeater the Sun adds about 24\,K, a 0.05\,dB rise with the LNA at the SDR, which no simple power meter will see reliably. Sun-noise measurements need a gain antenna; an omni station should use the Y-factor method, or compare its received $C/N_0$ on a known satellite with the budget (\cref{page:ch11}).
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab07_cable_sweep.png}
+\caption{System temperature against cable length for three LNA placements, LMR-240-UF at 437.25\,MHz, $T_A = 300$\,K. With the LNA at the antenna the cable hardly matters; behind it, every metre adds noise. Source: \emph{scripts/ch10-17-labs-appendices/lab07\_cable\_sweep.py}, after the calculator \emph{lab07\_friis.py} (not yet published).}\label{fig:lab07-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{Numbers far too small or too large.} Check that you passed noise figures in dB and gains in dB, and that the calculator converted them. A noise figure of 7\,dB is 1\,163\,K, not 7\,K.
+\item \textbf{The LNA "made things worse".} You probably listed the stages in the wrong order. The antenna side comes first.
+\item \textbf{G/T looks wonderful.} Did you leave out the antenna temperature? $T_\mathrm{sys} = T_A + T_\mathrm{rx}$, and at VHF $T_A$ dominates.
+\item \textbf{Datasheet values at the wrong frequency.} The LaNA's 0.9\,dB is quoted at 1\,GHz. Use the value at your frequency if you have it, and say which you used.
+\item \textbf{Y-factor gives a negative temperature.} The SDR was clipping or its AGC was on, or the "off" state was not at 290\,K (a noise source warms up). Repeat with lower gain and AGC off.
+\item \textbf{Bias-tee and LNA at the mast.} Never enable a bias-tee into an antenna that is a DC short (many loops and folded dipoles are), and check the LNA's current against the SDR's bias-tee rating (\cref{page:ch07} \S\ref{sec:ch07-7.7}).
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Add a band-pass filter with 1.5\,dB insertion loss as a stage, first before and then after the LNA. How much does each position cost in $T_\mathrm{rx}$? When would you still put it first?
+\item Add connectors (0.1–0.3\,dB per pair) and a lightning arrestor to your station's list. Which component now dominates?
+\item Estimate your own SDR's noise figure with the Y-factor method (no LNA, noise source straight into the SDR), and replace the 7\,dB assumption.
+\item Compare your computed $C/N_0$ with one measured from a real pass (\cref{page:ch11}). Investigate any gap of several decibels; rounding cannot explain it.
+\end{itemize}

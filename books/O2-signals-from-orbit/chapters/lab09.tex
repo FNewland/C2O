@@ -1,0 +1,179 @@
+\section{Lab~9: Pick a modulation that closes the link}\label{page:lab09}
+\begin{lede}Simulate the bit error rate of BPSK, QPSK, non-coherent FSK and GMSK in white Gaussian noise, check the simulations against the textbook curves, and use them to choose a modulation and data rate for the stations of Chapter~7.\end{lede}
+
+\subsection{Goal}
+
+Chapter~9 used BER curves as given results. In this lab you produce them yourself, with simulators short enough to read in full, and you find out something the formulas do not tell you: how much a simple receiver gives away. Then you turn the curves into a design decision, the highest data rate each modulation supports with margin at a given $C/N_0$.
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{Python 3} with numpy, scipy and matplotlib (\hyperref[appB:python]{Appendix B: Python setup}).
+\item \textbf{The script} \code{lab09\_ber.py} (self-contained; about 50~s on two cores) and the short \code{lab09\_choose.py} (not yet published with the book's sources).
+\item The $C/N_0$ values of Worked example~7.4 (or your own station's, from \hyperref[lab07:step-5]{Lab 7, step 5}).
+\item No recordings: everything here is simulated, so the answers can be checked against theory.
+\end{itemize}
+
+\begin{workedbox}{Steps: From simulated bits to a design decision}
+\begin{steps}
+\item \phantomsection\label{lab09:step-1}\textbf{Set the noise level correctly.} This is where most BER simulations go wrong. The script uses complex baseband. A constant-envelope signal has amplitude 1 and \code{sps} samples per bit, so the energy per bit is $E_b = \mathrm{sps}$. Complex white noise with variance $\sigma^2$ per sample has $N_0 = \sigma^2$ (for unit sample spacing). So for a target $E_b/N_0$ the noise variance is
+
+\begin{equation}\label{eq:lab09-noise}
+\sigma^2 = \frac{\mathrm{sps}}{E_b/N_0} \qquad (E_b/N_0 \text{ linear}),
+\end{equation}
+split equally between real and imaginary parts: $\sigma^2/2$ each. For BPSK at one sample per bit with $E_b = 1$, $\sigma^2 = 1/(E_b/N_0)$.
+
+\begin{codeblock}
+def awgn(n, sigma2, rng):
+    return ((rng.standard_normal(n) + 1j * rng.standard_normal(n))
+            * np.sqrt(sigma2 / 2))
+\end{codeblock}
+\item \phantomsection\label{lab09:step-2}\textbf{BPSK and QPSK.} With an ideal matched filter, each bit becomes one real number ±1 plus Gaussian noise, and the decision is its sign:
+
+\begin{codeblock}
+def sim_bpsk(ebn0_db, nbits, rng):
+    b = rng.integers(0, 2, nbits)
+    s = 1 - 2.0 * b                                    # Eb = 1
+    # matched filter output, one sample per bit
+    r = s + awgn(nbits, 1 / 10 ** (ebn0_db / 10), rng)
+    return int(np.sum((r.real < 0) != b)), nbits
+\end{codeblock}
+
+QPSK is the same on two axes, with $E_s = 1$ and $E_b = \tfrac12$. Count errors until there are at least 150 (or 3 million bits), so that the BER estimate has a relative uncertainty of about $1/\sqrt{150} \approx 8\,\%$. The script finds BER $10^{-3}$ at 6.82~dB for BPSK, against 6.79~dB from $Q\bigl(\sqrt{2E_b/N_0}\bigr)$. Agreement to a few hundredths of a decibel is the check that your noise scaling is right.
+\item \phantomsection\label{lab09:step-3}\textbf{Non-coherent 2-FSK.} Generate continuous-phase FSK with $h = 1$ (tones at $\pm R_b/2$) and detect it by comparing the energy in two tone correlators. No carrier phase is used anywhere:
+
+\begin{codeblock}
+def cpm_mod(bits_pm1, h, bt, sps, span=4):
+    """Continuous-phase FSK. bt=None gives rectangular (MSK/CPFSK)."""
+    up = np.zeros(bits_pm1.size * sps)
+    up[::sps] = bits_pm1
+    if bt is None:
+        g = np.ones(sps) / sps
+    else:
+        g = gmsk_freq_pulse(bt, sps, span)
+    f = np.convolve(up, g)[: up.size]
+    phase = np.pi * h * np.cumsum(f)
+    return np.exp(1j * phase)
+\end{codeblock}
+
+\begin{codeblock}
+def sim_ncfsk(ebn0_db, nbits, rng, sps=8, fofs=0.0):
+    """Binary CPFSK, h = 1 (orthogonal), square-law (non-coherent) tone detector."""
+    b = rng.integers(0, 2, nbits)
+    s = cpm_mod(1 - 2.0 * b, 1.0, None, sps)
+    n = np.arange(s.size)
+    s = s * np.exp(2j * np.pi * fofs * n / sps)
+    r = s + awgn(s.size, sps / 10 ** (ebn0_db / 10), rng)
+    k = np.arange(sps)
+    # the "+1" tone (+Rb/2), conjugated
+    t0 = np.exp(-1j * np.pi * k / sps)
+    t1 = np.exp(+1j * np.pi * k / sps)                  # the "-1" tone (-Rb/2)
+    R = r.reshape(-1, sps)
+    e0, e1 = np.abs(R @ t0) ** 2, np.abs(R @ t1) ** 2
+    dec = (e1 > e0).astype(int)  # bit 1 sends -1 -> -Rb/2 tone
+    return int(np.sum(dec != b)), nbits
+\end{codeblock}
+
+Expect 10.9~dB for BER $10^{-3}$ from $\tfrac12 e^{-E_b/2N_0}$: about 4~dB worse than BPSK. The \code{fofs} argument adds a frequency offset as a fraction of the bit rate; you will use it in Going further.
+\item \phantomsection\label{lab09:step-4}\textbf{Two receivers for one GMSK signal.} First, the simple receiver that mirrors an FM discriminator and slicer: a Gaussian receive filter, then the sign of the phase change across one bit:
+
+\begin{codeblock}
+def sim_gmsk_dd(ebn0_db, nbits, rng, bt=0.3, sps=8, rx_bt=0.6, fofs=0.0):
+    """GMSK (h = 1/2) with a Gaussian receive filter and one-bit differential
+    detection:
+    the sign of Im{r(kT) r*((k-1)T)}, the discrete form of an FM discriminator
+    + slicer."""
+    b = rng.integers(0, 2, nbits)
+    s = cpm_mod(1 - 2.0 * b, 0.5, bt, sps)
+    n = np.arange(s.size)
+    s = s * np.exp(2j * np.pi * fofs * n / sps)
+    r = s + awgn(s.size, sps / 10 ** (ebn0_db / 10), rng)
+    y = np.convolve(r, gauss_lpf(rx_bt, sps), "same")
+    # the phase pulse is centred, so bit k's phase change completes
+    # about 'delay' samples late
+    g = np.ones(sps) / sps if bt is None else gmsk_freq_pulse(bt, sps)
+    # half-way point of the phase step
+    delay = int(np.argmax(np.cumsum(g) >= 0.5))
+    idx = np.arange(1, nbits - 3) * sps + delay
+    d = y[idx + sps // 2] * np.conj(y[idx - sps // 2])
+    dec = (d.imag < 0).astype(int)  # bit 1 -> -1 -> phase decreases
+    bb = b[1:nbits - 3]
+    return int(np.sum(dec != bb)), bb.size
+\end{codeblock}
+
+Second, a coherent receiver with perfect carrier phase and timing, which matched-filters with the main Laurent pulse of GMSK and decides each symbol on its own axis (\code{sim\_gmsk\_coh} in the script; Chapter~14 explains the idea). It should follow the bound $Q\bigl(\sqrt{1.787\,E_b/N_0}\bigr)$ of Figure~\ref{fig:ch09-1}. Run both on BT 0.3 GMSK, and the simple one also on BT 0.5 GFSK.
+\item \phantomsection\label{lab09:step-5}\textbf{Run everything and read the table.}
+
+\begin{codeblock}
+python3 lab09_ber.py
+\end{codeblock}
+
+\begin{codeblock}
+BPSK (coherent)                             Eb/N0 for BER 1e-3:  6.82 dB   1e-4:  8.38 dB   5e-5:  8.80 dB
+QPSK (coherent, Gray)                       Eb/N0 for BER 1e-3:  6.75 dB   1e-4:  8.35 dB   5e-5:  8.75 dB
+GMSK BT 0.3 (coherent, ideal sync)          Eb/N0 for BER 1e-3:  7.14 dB   1e-4:  8.93 dB   5e-5:  9.32 dB
+2-FSK h 1 (non-coherent)                    Eb/N0 for BER 1e-3: 10.85 dB   1e-4: 12.28 dB   5e-5: 12.61 dB
+GFSK BT 0.5 h 0.5 (1-bit differential)      Eb/N0 for BER 1e-3: 12.78 dB   1e-4: 14.78 dB   5e-5: 15.22 dB
+GMSK BT 0.3 (1-bit differential)            Eb/N0 for BER 1e-3: 18.12 dB   1e-4:  nan dB   5e-5:  nan dB
+\end{codeblock}
+
+BPSK, QPSK and non-coherent FSK land within 0.1~dB of their formulas, and coherent GMSK BT 0.3 sits about half a decibel right of BPSK, as the 1.787 distance predicts. The simple differential receiver is the surprise. On GFSK BT 0.5 it needs about 6~dB more than coherent detection. On GMSK BT 0.3 it never reaches $10^{-4}$ below 20~dB: the Gaussian filter spreads each bit so far into its neighbours that an isolated bit turns the phase by only about 27° instead of 90°, and noise easily crosses that small opening. This is one detector with one filter choice; better non-coherent GMSK receivers exist, but the lesson stands that the receiver can cost more than the modulation choice.
+\item \phantomsection\label{lab09:step-6}\textbf{Compare with the link and choose.} Use the $\mathrm{BER} = 5\times10^{-5}$ requirement (90\,\% of 2\,128-bit AX.25 frames), a 2~dB implementation allowance and a 3~dB margin, and the $C/N_0$ values of Chapter~7:
+
+\begin{codeblock}
+import json
+import numpy as np
+
+res = json.load(open("lab09_results.json"))
+# dB-Hz, Chapter 7
+cn0 = {"station A, 30°": 48.3, "station B, 30°": 54.8, "station B, 10°": 46.7}
+allowance, margin = 2.0, 3.0                                                   # dB
+for name, r in res.items():
+    need = r["need_5e5"]
+    if np.isnan(need):
+        print(f"{name:42s} does not reach BER 5e-5 in the simulated range")
+        continue
+    rates = "  ".join(f"{k}: {10 ** ((c - need - allowance - margin) / 10):7.0f}"
+                      for k, c in cn0.items())
+    print(f"{name:42s} needs {need:5.2f} dB -> max bit/s  {rates}")
+\end{codeblock}
+
+\begin{codeblock}
+BPSK (coherent)                            needs  8.80 dB -> max bit/s  station A, 30°:    2820  station B, 30°:   12597  station B, 10°:    1951
+QPSK (coherent, Gray)                      needs  8.75 dB -> max bit/s  station A, 30°:    2851  station B, 30°:   12735  station B, 10°:    1972
+GMSK BT 0.3 (coherent, ideal sync)         needs  9.32 dB -> max bit/s  station A, 30°:    2499  station B, 30°:   11162  station B, 10°:    1729
+2-FSK h 1 (non-coherent)                   needs 12.61 dB -> max bit/s  station A, 30°:    1171  station B, 30°:    5231  station B, 10°:     810
+GFSK BT 0.5 h 0.5 (1-bit differential)     needs 15.22 dB -> max bit/s  station A, 30°:     642  station B, 30°:    2868  station B, 10°:     444
+GMSK BT 0.3 (1-bit differential)           does not reach BER 5e-5 in the simulated range
+\end{codeblock}
+
+Read across a row and down a column. The example station as it stands (A) supports only about 2.5–2.8~kbit/s with coherent BPSK or GMSK at 30° elevation, and less than 1~kbit/s with the simple receivers. Moving the LNA (B) raises every rate by the same factor of about 4.5 (6.4~dB): 9600~bit/s GMSK then closes at 30° with a coherent receiver, but not with the simple one. Write a one-paragraph recommendation: modulation, data rate, receiver, and the elevation above which you expect frames, with the assumptions that would change your answer.
+\end{steps}
+\end{workedbox}
+
+\needspace{0.5\textheight}\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab09_ber.png}
+\caption{Simulated BER in white Gaussian noise (points) against textbook curves (dotted). The dashed line is BER $5\times 10^{-5}$, at which about 90\,\% of 2\,128-bit frames survive. Source: \emph{scripts/ch10-17-labs-appendices/lab09\_ber.py}.}\label{fig:lab09-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{Every curve is 3~dB off.} The usual cause is noise scaling: using variance $\sigma^2$ on each of I and Q instead of $\sigma^2/2$, or forgetting that $E_b = \mathrm{sps}$ for an oversampled signal. Fix BPSK first, against the formula, before trusting anything else.
+\item \textbf{QPSK is 3~dB worse than BPSK.} You set $E_s = 1$ but computed the noise from $E_s/N_0$ instead of $E_b/N_0$. For QPSK, $E_b = E_s/2$.
+\item \textbf{BER${}\approx{}$0.5 everywhere.} A timing or labelling mistake: the decision is aligned with the wrong bit, or the bit-to-symbol mapping is inverted. Run with no noise; the BER must be exactly zero.
+\item \textbf{Points scatter at low BER.} Too few errors counted. With 10 errors the estimate is uncertain by ±30\,\%; aim for 100 or more.
+\item \textbf{The coherent GMSK curve is far off.} The Laurent filter's alignment is found once without noise; if you change \code{sps} or BT, clear the cache.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Pass \code{fofs=0.05} (5\,\% of the bit rate, 480~Hz at 9600~bit/s) to the FSK and differential GMSK simulators and repeat step 5. Which one tolerates the offset? Compare with Figure~\ref{fig:ch09-9}.
+\item Sweep the differential receiver's filter (\code{rx\_bt} from 0.4 to 1.2) at $E_b/N_0 = 14$~dB. Where is the best setting, and why does a wider filter not help?
+\item Add a frame-error rate: group the bits into 2\,128-bit frames and count frames with any error. Check it against $1 - (1 - \mathrm{BER})^{2128}$.
+\item Add 4-FSK ($h = 1$, four tones) with non-coherent detection. Where does it land on Figure~\ref{fig:ch09-2}?
+\end{itemize}

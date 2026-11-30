@@ -91,8 +91,8 @@ trap the old card fell into.
 **GO/NO-GO:** OBC heater circuit operational, line ON under thermostat control
 
 ### Step 6 — Verify Autonomous Heater Thermostat Settings
-**TC:** `GET_PARAM(param_id=0x0330)` (Service 20, Subtype 3) — `tcs.setpoint_bat`, the battery heater ON threshold
-**TC:** `GET_PARAM(param_id=0x0331)` (Service 20, Subtype 3) — `tcs.setpoint_obc`, the OBC heater ON threshold
+**TC:** `GET_PARAM(param_id=0x0330)` (Service 20, Subtype 1) — `tcs.setpoint_bat`, the battery heater ON threshold
+**TC:** `GET_PARAM(param_id=0x0331)` (Service 20, Subtype 1) — `tcs.setpoint_obc`, the OBC heater ON threshold
 **Verify:** `tcs.setpoint_bat` (0x0330) = +5C within 10s (the circuit switches OFF again at +10C: a fixed 5 K hysteresis, not telemetered)
 **Verify:** `tcs.setpoint_obc` (0x0331) = -10C within 10s (OFF at -5C)
 **Note:** Revision 2.2 (2026-11-06): this step used to read 0x0410 and 0x0411, which are `tcs.htr_duty_thruster` and `tcs.htr_total_power`, not thresholds.
@@ -101,9 +101,9 @@ trap the old card fell into.
 
 ### Step 7 — FPA Cooler Interface Check (Pre-activation)
 **Action:** Verify FPA cooler power interface and thermistor readback before payload commissioning.
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa`, the effective cooler state
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa`, the effective cooler state
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 (cooler OFF) within 10s
-**TC:** `GET_PARAM(param_id=0x0114)` (Service 20, Subtype 3) — `eps.pl_fpa_cooler`, the EPS supply to the cooler
+**TC:** `GET_PARAM(param_id=0x0114)` (Service 20, Subtype 1) — `eps.pl_fpa_cooler`, the EPS supply to the cooler
 **Verify:** `eps.pl_fpa_cooler` (0x0114) = 0 (line unpowered) within 10s
 **Verify:** `tcs.temp_fpa` (0x0408) consistent with the uncooled range (about -5C to +7C, Step 1) within 10s
 **Action:** Record baseline FPA temperature for comparison during cooler activation (COM-010).

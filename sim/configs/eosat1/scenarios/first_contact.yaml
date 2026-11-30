@@ -31,7 +31,7 @@ expected_responses:
     state: "obdh.sw_image == 1"
     within_s: 900
   - category: command
-    description: "Set onboard time via S9.1"
+    description: "Set onboard time via S9.128"
     tc: "SET_TIME"
     within_s: 1200
     after: "boot_app"

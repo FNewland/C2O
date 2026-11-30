@@ -24,8 +24,8 @@
   },
   {
    "id": "nom-012-shift-handover/required-telemetry",
-   "en_hash": "561b2c556fb0b24a",
-   "fr_hash": "0c855e0c503c6ae5"
+   "en_hash": "40dc539454f7a8d4",
+   "fr_hash": "1011250a51f0542c"
   },
   {
    "id": "nom-012-shift-handover/required-commands",
@@ -54,8 +54,8 @@
   },
   {
    "id": "nom-012-shift-handover/procedure-steps/step-4-verify-stored-commands-and-schedule",
-   "en_hash": "712eeb38d62bf60f",
-   "fr_hash": "ffa9c7e1f2e9c444"
+   "en_hash": "6f40074dab21f410",
+   "fr_hash": "08d30956e2b047fb"
   },
   {
    "id": "nom-012-shift-handover/procedure-steps/step-5-formal-handover-declaration",
@@ -69,9 +69,9 @@
   },
   {
    "id": "nom-012-shift-handover/contingency",
-   "en_hash": "cdcaa4181ae9b7a5",
-   "fr_hash": "29c977d0032ceba0"
+   "en_hash": "21c3d4ef0a6540b0",
+   "fr_hash": "e423ffe8e8b30988"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

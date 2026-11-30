@@ -3794,9 +3794,9 @@ function renderS11Panel() {
   setHTML("diag-s11", `
     <div class="ds-card"><h2>${t("On-board schedule (S11)")}</h2><div class="bd">
       <div class="row" style="margin-bottom:8px">
-        <button class="ds-btn" data-s11="refresh">REFRESH LIST (11,17)</button>
-        <button class="ds-btn" data-s11="enable">ENABLE (11,13)</button>
-        <button class="ds-btn" data-s11="disable">DISABLE (11,9)</button>
+        <button class="ds-btn" data-s11="refresh">REFRESH LIST (11,16)</button>
+        <button class="ds-btn" data-s11="enable">ENABLE (11,1)</button>
+        <button class="ds-btn" data-s11="disable">DISABLE (11,2)</button>
         <button class="ds-btn danger" data-s11="clear">${t("CLEAR ALL")}</button>
       </div>
       <div class="row">
@@ -3825,7 +3825,7 @@ function renderS11Panel() {
       <table class="plain" id="s11-table"></table>
     </div></div>`);
   renderS11Table();
-  loadS11Schedule();      // last TM(11,18) report from /api/schedule
+  loadS11Schedule();      // last TM(11,10) report from /api/schedule
   s11UpdatePreview();
 }
 export function s11CucSeconds(mode, value) {
@@ -3869,7 +3869,7 @@ async function loadS11Schedule() {
   renderS11Table();
 }
 function s11EntryUtc(e) {
-  // TM(11,18) rows carry exec_time_cuc (mission-epoch seconds)
+  // TM(11,10) rows carry exec_time_cuc (mission-epoch seconds)
   if (e.time_utc) return String(e.time_utc);
   const cuc = e.exec_time_cuc ?? e.cuc;
   if (cuc === undefined || cuc === null) return "";
@@ -3894,14 +3894,14 @@ function renderS11Table() {
     <td><button class="ds-btn" data-s11-del="${e.id}">✕</button></td></tr>`;
   }).join("");
   setHTML("s11-table", `<thead><tr><th>ID</th><th>${t("Exec (UTC)")}</th><th>CUC</th><th>TC</th><th>${t("Data")}</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="6">${sch ? t("schedule empty") : t("no schedule report — REFRESH (11,17)")}</td></tr>`}</tbody>` +
+    <tbody>${rows || `<tr><td colspan="6">${sch ? t("schedule empty") : t("no schedule report — REFRESH (11,16)")}</td></tr>`}</tbody>` +
     (sch ? `<caption style="caption-side:bottom;text-align:left;font-size:12px;color:var(--tx3)">
       ${t("schedule {{state}} · {{count}} entries", { state: sch.enabled ? tText("ENABLED") : tText("DISABLED"),
         count: sch.count ?? ((sch.entries || []).length) })}` +
       `${sch.next_id != null ? " · " + t("next id {{id}}", { id: sch.next_id }) : ""}</caption>` : ""));
 }
 async function s11Command(action) {
-  const map = { refresh: [11, 17, ""], enable: [11, 13, ""], disable: [11, 9, ""], clear: [11, 3, ""] };
+  const map = { refresh: [11, 16, ""], enable: [11, 1, ""], disable: [11, 2, ""], clear: [11, 3, ""] };
   const [svc, sub, data] = map[action];
   await sendPus({ service: svc, subtype: sub, data_hex: data,
     name: `S11_${action.toUpperCase()}`, position: S.position });
@@ -4029,7 +4029,7 @@ function renderS15Panel() {
   const status = S.state.storage_status || [];
   setHTML("diag-s15", `
     <div class="row" style="margin-bottom:8px">
-      <button class="ds-btn" data-s15st="refresh">REFRESH STATUS (15,13)</button></div>
+      <button class="ds-btn" data-s15st="refresh">REFRESH STATUS (15,12)</button></div>
     <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
     ${stores.map(([id, nm]) => {
       const st2 = status.find((s3) => Number(s3.id) === id) || {};
@@ -4038,20 +4038,20 @@ function renderS15Panel() {
           `${st2.circular ? " · " + tText("circular") : ""}${st2.wrap_count ? " · " + tText("{{n}} wraps", { n: st2.wrap_count }) : ""}`
         : "";
       return `<div class="ds-card"><h2>${id} · ${esc(st2.name || nm)}</h2><div class="bd">
-        <div class="mono" style="font-size:14px">${st2.fill_pct !== undefined ? t("{{v}} % full", { v: num(st2.fill_pct, 1) }) : t("no report — REFRESH STATUS (15,13)")}
+        <div class="mono" style="font-size:14px">${st2.fill_pct !== undefined ? t("{{v}} % full", { v: num(st2.fill_pct, 1) }) : t("no report — REFRESH STATUS (15,12)")}
           ${st2.overflow ? renderChip({ kind: "alarm", label: tText("OVERFLOW") }) : ""}</div>
         ${detail ? `<div style="font-size:12px;color:var(--tx3)">${esc(detail)}</div>` : ""}
         <div class="row" style="margin-top:6px">
           <button class="ds-btn" data-s15st="enable" data-store="${id}">EN (15,1)</button>
           <button class="ds-btn" data-s15st="disable" data-store="${id}">DIS (15,2)</button>
-          <button class="ds-btn" data-s15st="dump" data-store="${id}">DUMP (15,9)</button>
+          <button class="ds-btn" data-s15st="dump" data-store="${id}">DUMP (15,128)</button>
           <button class="ds-btn danger" data-s15st="clear" data-store="${id}">${t("CLEAR")}</button>
         </div></div></div>`;
     }).join("")}
     </div>`);
 }
 async function s15StoreCommand(action, storeId) {
-  const map = { enable: 1, disable: 2, dump: 9, clear: 11, refresh: 13 };
+  const map = { enable: 1, disable: 2, dump: 128, clear: 11, refresh: 12 };
   const subtype = map[action];
   const data = storeId ? (Number(storeId) & 0xFF).toString(16).toUpperCase().padStart(2, "0") : "";
   await sendPus({ service: 15, subtype, data_hex: data,
@@ -4080,7 +4080,7 @@ function renderS9Panel() {
         <tr><td>${t("Since last sync")}</td><td class="mono">${tc.never_synced ? t("NEVER SYNCED") : fmtAge(tc.time_since_sync_s)}</td></tr>
       </tbody></table>
       <div class="row" style="margin-top:8px">
-        <button class="ds-btn" id="s9-report">REQUEST TIME REPORT (9,2)</button>
+        <button class="ds-btn" id="s9-report">REQUEST TIME REPORT (9,129)</button>
         <button class="ds-btn" id="s9-sync">${t("SYNC TIME TO GROUND")}</button>
         <div class="fld"><label for="s9-set">${t("Set SC time (UTC)")}</label>
           <input id="s9-set" class="in mono" placeholder="YYYY-MM-DDTHH:MM:SS"></div>
@@ -4113,7 +4113,7 @@ async function s9SetTime(iso) {
   const v = cuc >>> 0;
   const data = [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]
     .map((b) => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
-  await sendPus({ service: 9, subtype: 1, data_hex: data,
+  await sendPus({ service: 9, subtype: 128, data_hex: data,
     name: "S9_SET_TIME", position: S.position });
   panelResult("s9-preview",
     tText("SET SC TIME sent — CUC {{cuc}} ({{hex}})", { cuc: v, hex: `0x${v.toString(16).toUpperCase().padStart(8, "0")}` }), false);
@@ -4137,10 +4137,10 @@ function renderParamsPanel() {
       <td class="num">${valueCell(p.hex, null, p.units || "")}</td>
       <td>${p.origin !== "station" && (p.on_demand || !p.in_hk)
         ? `<button class="ds-btn sm" data-od-get="${esc(p.hex)}"
-            aria-label="${esc(tText("Fetch {{name}} on demand, TC(20,3)", { name: p.name }))}">${t("Get")} (20,3)</button>` : ""}</td></tr>`;
+            aria-label="${esc(tText("Fetch {{name}} on demand, TC(20,1)", { name: p.name }))}">${t("Get")} (20,1)</button>` : ""}</td></tr>`;
   }).join("");
   setHTML("diag-params", `
-    <div class="ds-card"><h2>${t("Parameter catalog · TC(20,3) on-demand fetch")}</h2><div class="bd">
+    <div class="ds-card"><h2>${t("Parameter catalog · TC(20,1) on-demand fetch")}</h2><div class="bd">
       <div class="row" style="margin-bottom:6px">
         <input id="params-filter" class="in" placeholder="${t("filter…")}" aria-label="${t("Filter parameters")}" value="${esc(paramsFilter)}">
         <label style="font-size:12px"><input type="checkbox" id="params-od" ${paramsOnDemandOnly ? "checked" : ""}> ${t("on-demand only")}</label>
@@ -4156,7 +4156,7 @@ async function onDemandGet(hexId) {
   const pid = parseInt(hexId, 16) >>> 0;
   const data = [(pid >>> 8) & 255, pid & 255]
     .map((b) => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
-  await sendPus({ service: 20, subtype: 3, data_hex: data,
+  await sendPus({ service: 20, subtype: 1, data_hex: data,
     name: `OD_GET_${hexId}`, position: S.position });
   setTimeout(async () => {
     try { handleState(await getJSON("/api/state")); renderDiag(); } catch (e) { /* offline */ }
@@ -4211,7 +4211,7 @@ export function renderS12Block(mount) {
     ${edit ? `<td><button class="ds-btn" data-s12row="enable" data-mid="${m.mon_id ?? m.id}">EN</button>
         <button class="ds-btn" data-s12row="disable" data-mid="${m.mon_id ?? m.id}">DIS</button>
         <button class="ds-btn" data-s12row="delete" data-mid="${m.mon_id ?? m.id}">✕</button></td>` : ""}</tr>`).join("");
-  // Until TM(12,13) arrives the table is the GROUND configuration with live
+  // Until TM(12,9) arrives the table is the GROUND configuration with live
   // values beside it, not the on-board monitor state: say so.
   const reported = !!(((S.fdir || {}).state || {}).s12_reported);
   return `
@@ -4219,9 +4219,9 @@ export function renderS12Block(mount) {
       : ` <span class="r">${t("configured on the ground; not yet reported by the spacecraft")}</span>`}</h2>
       <div class="bd">
       <div class="row" style="margin-bottom:6px">
-        ${edit ? `<button class="ds-btn" data-s12="refresh">${t("REFRESH (12,12)")}</button>
-        <button class="ds-btn" data-s12="enable">${t("ENABLE MON (12,1)")}</button>
-        <button class="ds-btn" data-s12="disable">${t("DISABLE MON (12,2)")}</button>` : ""}
+        ${edit ? `<button class="ds-btn" data-s12="refresh">${t("REFRESH (12,8)")}</button>
+        <button class="ds-btn" data-s12="enable">${t("ENABLE MON (12,15)")}</button>
+        <button class="ds-btn" data-s12="disable">${t("DISABLE MON (12,16)")}</button>` : ""}
         <input class="in" data-s12filter placeholder="${t("filter…")}" value="${esc(s12Filter)}">
         <label style="font-size:12px"><input type="checkbox" data-s12ool ${s12OolOnly ? "checked" : ""}> ${t("out-of-limits only")}</label>
       </div>
@@ -4231,13 +4231,13 @@ export function renderS12Block(mount) {
         <select class="in" id="s12-add-type-${mount}" aria-label="${t("Check type")}"><option value="0">${t("absolute")}</option><option value="1">${t("delta")}</option></select>
         <input class="in mono" id="s12-add-low-${mount}" placeholder="${t("low")}" style="width:80px">
         <input class="in mono" id="s12-add-high-${mount}" placeholder="${t("high")}" style="width:80px">
-        <button class="ds-btn" data-s12add="${mount}">${t("ADD (12,6)")}</button>
+        <button class="ds-btn" data-s12add="${mount}">${t("ADD (12,5)")}</button>
       </div>` : ""}
       <table class="plain"><thead><tr><th>${t("Mon")}</th><th>${t("Param")}</th><th>${t("Name")}</th><th>${t("Check")}</th>
         <th>${t("Low")}</th><th>${t("High")}</th><th>${t("Value")}</th><th>${t("Severity")}</th>
         <th title="${esc(tText("consecutive 1 Hz checks out of limits before the monitor reports"))}">${t("Persistence")}</th>
         <th>${t("Procedure")}</th><th>En</th><th>${t("State")}</th>${edit ? "<th></th>" : ""}</tr></thead>
-        <tbody>${rows || `<tr><td colspan="13">${t("no monitor table — REFRESH (12,12)")}</td></tr>`}</tbody></table>
+        <tbody>${rows || `<tr><td colspan="13">${t("no monitor table — REFRESH (12,8)")}</td></tr>`}</tbody></table>
       </div></div>`;
 }
 export function renderS19Block(mount) {
@@ -4266,7 +4266,7 @@ export function renderS19Block(mount) {
     <div class="ds-card"><h2>${t("Event-action rules (S19)")}</h2>
       <div class="bd">
       ${edit ? `<div class="row" style="margin-bottom:6px">
-        <button class="ds-btn" data-s19="refresh">${t("REFRESH (19,8)")}</button>
+        <button class="ds-btn" data-s19="refresh">${t("REFRESH (19,10)")}</button>
         <input class="in mono" id="s19-add-eid-${mount}" placeholder="${t("EA id")}" style="width:70px">
         <select class="in" id="s19-add-kind-${mount}" aria-label="${t("Trigger kind")}">
           <option value="0">${t("0 — S5 event id")}</option><option value="1">${t("1 — S12 parameter id")}</option></select>
@@ -4276,7 +4276,7 @@ export function renderS19Block(mount) {
       </div>` : ""}
       <table class="plain"><thead><tr><th>EA</th><th>${t("Name")}</th><th>${t("Kind")}</th><th>${t("Trigger")}</th>
         <th>${t("Action")}</th><th>En</th><th>${t("Fires")}</th>${edit ? "<th></th>" : ""}</tr></thead>
-        <tbody>${rows || `<tr><td colspan="8">${t("no rule table — REFRESH (19,8)")}</td></tr>`}</tbody></table>
+        <tbody>${rows || `<tr><td colspan="8">${t("no rule table — REFRESH (19,10)")}</td></tr>`}</tbody></table>
       </div></div>`;
 }
 
@@ -4288,10 +4288,10 @@ function buildFdirPage() {
     <div class="ds-card"><h2 data-i18n>FDIR state</h2><div class="bd row" id="fdir-strip" style="gap:18px"></div></div>
     <div class="row" style="margin:10px 0">
       <button class="ds-btn" id="fdir-refresh-all" data-i18n>REFRESH ALL</button>
-      <button class="ds-btn" data-s12="refresh" data-i18n>REPORT MONITORS (12,12)</button>
-      <button class="ds-btn" data-s19="refresh" data-i18n>REPORT RULES (19,8)</button>
-      <button class="ds-btn" data-s12="enable" data-i18n>ENABLE MONITORING (12,1)</button>
-      <button class="ds-btn" data-s12="disable" data-i18n>DISABLE MONITORING (12,2)</button>
+      <button class="ds-btn" data-s12="refresh" data-i18n>REPORT MONITORS (12,8)</button>
+      <button class="ds-btn" data-s19="refresh" data-i18n>REPORT RULES (19,10)</button>
+      <button class="ds-btn" data-s12="enable" data-i18n>ENABLE MONITORING (12,15)</button>
+      <button class="ds-btn" data-s12="disable" data-i18n>DISABLE MONITORING (12,16)</button>
       <button class="ds-btn" id="fdir-ack-all" data-i18n>ACK ALL ALARMS</button>
     </div>
     <div id="fdir-autonomy-host"></div>
@@ -5521,7 +5521,7 @@ export function alarmSourceHtml(a) {
     const nm = a.monitor_name ? ` ${esc(a.monitor_name)}` : "";
     return `<span class="src">` +
       (mid !== undefined && mid !== null
-        ? `<a href="#" data-mon-trace="${esc(String(a.monitor_name || mid))}" title="${esc(tText("Open the S12 monitor table on the FDIR page; disable it there with DIS (12,4)."))}">${esc(label)}</a>`
+        ? `<a href="#" data-mon-trace="${esc(String(a.monitor_name || mid))}" title="${esc(tText("Open the S12 monitor table on the FDIR page; disable it there with DIS (12,2)."))}">${esc(label)}</a>`
         : esc(label)) +
       `${nm}${a.limit ? ` · <span class="mono">${esc(String(a.limit))}</span>` : ""}</span>`;
   }
@@ -5876,8 +5876,8 @@ function buildPages() {
 const _TPL_KEYS_REVIEW = [
   "Alarms for this subsystem", "HK enable and disable: PUS services page, S3.", "Open S3",
   "Command history: the drawer below.", "show other positions' commands (read-only)",
-  "REPORT MONITORS (12,12)", "REPORT RULES (19,8)", "ENABLE MONITORING (12,1)",
-  "DISABLE MONITORING (12,2)",
+  "REPORT MONITORS (12,8)", "REPORT RULES (19,10)", "ENABLE MONITORING (12,15)",
+  "DISABLE MONITORING (12,16)",
 ];
 // Fixed reasons the server gives for an INVALID projection (derived_params.py);
 // renderDerivedRow translates them through the catalog (review §2.7).
@@ -6015,7 +6015,7 @@ function initDelegatedEvents() {
     if (d.s12) return void s12Command(d.s12);
     if (d.s12row) return void s12RowCommand(d.s12row, d.mid);
     if (d.s12add) return void s12Add(d.s12add);
-    if (d.s19) return void sendPus({ service: 19, subtype: 8, data_hex: "",
+    if (d.s19) return void sendPus({ service: 19, subtype: 10, data_hex: "",
       name: "S19_REPORT", position: S.position });
     if (d.s19row) return void s19RowCommand(d.s19row, d.eid);
     if (d.s19add) return void s19Add(d.s19add);
@@ -6205,14 +6205,14 @@ function initDelegatedEvents() {
   });
   on("s6-verify", () => s6Command(9));
   on("s6-readback", () => s6Command(5));
-  on("s9-report", () => sendPus({ service: 9, subtype: 2, data_hex: "",
+  on("s9-report", () => sendPus({ service: 9, subtype: 129, data_hex: "",
     name: "S9_REPORT", position: S.position }));
   on("s9-sync", () => s9SetTime(""));
   on("s9-set-now", () => { $("s9-set").value = fmtUTC(simNow(), { date: true }).replace(" ", "T"); s9UpdatePreview(); });
   on("s9-set-send", () => s9SetTime($("s9-set").value));
   on("fdir-refresh-all", () => {
-    sendPus({ service: 12, subtype: 12, data_hex: "", name: "S12_REPORT", position: S.position });
-    sendPus({ service: 19, subtype: 8, data_hex: "", name: "S19_REPORT", position: S.position });
+    sendPus({ service: 12, subtype: 8, data_hex: "", name: "S12_REPORT", position: S.position });
+    sendPus({ service: 19, subtype: 10, data_hex: "", name: "S19_REPORT", position: S.position });
     loadFdir();
   });
   on("fdir-ack-all", ackAllAlarms);
@@ -6236,16 +6236,16 @@ async function s3All(action) {
   for (const s2 of structures) await s3Command(action, s2.sid);
 }
 async function s12Command(action) {
-  const map = { refresh: [12, 12], enable: [12, 1], disable: [12, 2] };
+  const map = { refresh: [12, 8], enable: [12, 15], disable: [12, 16] };
   const [svc, sub] = map[action];
   await sendPus({ service: svc, subtype: sub, data_hex: "",
     name: `S12_${action.toUpperCase()}`, position: S.position });
   if (action === "refresh") setTimeout(loadFdir, 800);
 }
 async function s12RowCommand(action, monId) {
-  // Simulator S12: 3 enable / 4 disable / 7 delete ONE definition, mon_id as
-  // u16 (config monitors are 0x8000+). A 1-byte id was silently ignored.
-  const map = { enable: 3, disable: 4, delete: 7 };
+  // S12 (ECSS-E-ST-70-41C): 1 enable / 2 disable / 6 delete ONE definition,
+  // mon_id as u16 (config monitors are 0x8000+). A 1-byte id was silently ignored.
+  const map = { enable: 1, disable: 2, delete: 6 };
   const data = (Number(monId) & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
   await sendPus({ service: 12, subtype: map[action], data_hex: data,
     name: `S12_${action.toUpperCase()}_${monId}`, position: S.position });
@@ -6261,9 +6261,9 @@ async function s12Add(mount) {
     const b = new ArrayBuffer(4); new DataView(b).setFloat32(0, v, false);
     return Array.from(new Uint8Array(b));
   };
-  // TC(12,6) 13-byte form: mon_id u16, param_id u16, check_type u8, low f32, high f32.
+  // TC(12,5) 13-byte form: mon_id u16, param_id u16, check_type u8, low f32, high f32.
   const bytes = [(mid >> 8) & 255, mid & 255, (pid >> 8) & 255, pid & 255, type, ...f32(lo), ...f32(hi)];
-  await sendPus({ service: 12, subtype: 6,
+  await sendPus({ service: 12, subtype: 5,
     data_hex: bytes.map((b) => b.toString(16).toUpperCase().padStart(2, "0")).join(" "),
     name: `S12_ADD_${mid}`, position: S.position });
   setTimeout(loadFdir, 800);

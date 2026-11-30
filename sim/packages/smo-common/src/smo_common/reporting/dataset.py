@@ -145,7 +145,7 @@ class TelemetryDataset:
                 body = rec.get("body") or decode_event(rec["data"])
                 self.events.append({
                     "t": t, "subtype": sub, **body})
-            elif svc == 12 and sub in (9, 10):
+            elif svc == 12 and sub == 12:
                 tr = decode_s12_transition(rec["data"], sub)
                 if tr:
                     self.s12_transitions.append(
@@ -153,7 +153,7 @@ class TelemetryDataset:
             elif svc == 1:
                 self.verifications.append({
                     "t": t, **decode_verification(rec["data"], sub)})
-            elif svc == 15 and sub == 14:
+            elif svc == 15 and sub == 13:
                 self.store_status.append({
                     "t": t, "stores": decode_s15_store_status(rec["data"])})
 

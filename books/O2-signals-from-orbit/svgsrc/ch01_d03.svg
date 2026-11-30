@@ -1,0 +1,18 @@
+<svg viewBox="0 0 640 214" role="img" aria-label="A point source radiates into expanding spheres. A patch at distance d and the patch covered by the same cone at distance 2d, which has four times the area, so the power per square metre is a quarter.">
+<circle cx="50" cy="104" r="6" class="fig-sig"/>
+<text x="8" y="136" font-size="15" fill="currentColor">source,</text>
+<text x="8" y="154" font-size="15" fill="currentColor">P watts</text>
+<path d="M174.4 20.1 A150 150 0 0 1 174.4 187.9" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>
+<path d="M339.8 26.4 A300 300 0 0 1 339.8 181.6" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>
+<g class="fig-sig" fill="none" stroke-width="1" opacity=".55">
+<line x1="56" y1="102.9" x2="410" y2="36.8"/><line x1="56" y1="105.1" x2="410" y2="171.2"/>
+</g>
+<rect x="194" y="76" width="12" height="56" class="fig-acc" fill-opacity=".35"/>
+<rect x="344" y="48" width="12" height="112" class="fig-acc" fill-opacity=".15" stroke-dasharray="3 2"/>
+<text x="200" y="204" font-size="15" fill="currentColor" text-anchor="middle">distance d</text>
+<text x="350" y="204" font-size="15" fill="currentColor" text-anchor="middle">distance 2d</text>
+<text x="424" y="74" font-size="15" fill="currentColor">the same cone of power</text>
+<text x="424" y="92" font-size="15" fill="currentColor">covers 4× the area at 2d,</text>
+<text x="424" y="110" font-size="15" fill="currentColor">so S falls to ¼ (−6 dB)</text>
+<text x="424" y="142" font-size="15" fill="currentColor">S = P / (4πd²)</text>
+</svg>

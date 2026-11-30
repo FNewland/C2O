@@ -201,7 +201,7 @@ shipped configuration. The tool and the flight model cannot drift apart.
 
 **Assumptions** (all from `configs/eosat1/subsystems/ttc.yaml`): 513 km orbit (TLE-true
 mean altitude, 2026-08 epoch/altitude ruling), 2200 MHz
-downlink, EIRP 10 dBW **at the NOMINAL 2 W PA setting** + 3 dBi spacecraft patch = 13 dBW
+downlink, 3.0 dBW at the antenna port (2 W RF) **at the NOMINAL PA setting** + 3 dBi spacecraft patch = 6 dBW EIRP
 (see §4.2 — the EIRP is no longer a constant), atmospheric 0.5 dB at zenith
 scaled by cosec(ε) below 30°, polarisation 0.3 dB, implementation 2.0 dB, G/T de-rated
 −1.5 dB below 10° and −0.5 dB below 30°, required Eb/N₀ 9.6 dB uncoded less the tier's
@@ -220,36 +220,36 @@ coding gain.
 
 | Station | G/T (dB/K) | SAFE | LOW | HIGH |
 |---------|-----------:|-------:|----:|-----:|
-| Inuvik | 22.0 | 59.0 | 47.0 | 36.5 |
-| Svalbard | 21.5 | 58.5 | 46.5 | 36.0 |
-| Iqaluit | 20.0 | 57.0 | 45.0 | 34.5 |
-| O'Higgins | 20.0 | 57.0 | 45.0 | 34.5 |
-| Troll | 18.5 | 55.5 | 43.5 | **33.0** |
+| Inuvik | 22.0 | 52.0 | 40.0 | 29.5 |
+| Svalbard | 21.5 | 51.5 | 39.5 | 29.0 |
+| Iqaluit | 20.0 | 50.0 | 38.0 | 27.5 |
+| O'Higgins | 20.0 | 50.0 | 38.0 | 27.5 |
+| Troll | 18.5 | 48.5 | 36.5 | **26.0** |
 
 **Link margin (dB) at 10° elevation — where the HIGH tier's gate opens:**
 
 | Station | SAFE | LOW | HIGH |
 |---------|-------:|----:|-----:|
-| Inuvik | 63.2 | 51.2 | 40.6 |
-| Svalbard | 62.7 | 50.7 | 40.1 |
-| Iqaluit | 61.2 | 49.2 | 38.6 |
-| O'Higgins | 61.2 | 49.2 | 38.6 |
-| Troll | 59.7 | 47.7 | 37.1 |
+| Inuvik | 56.2 | 44.2 | 33.6 |
+| Svalbard | 55.7 | 43.7 | 33.1 |
+| Iqaluit | 54.2 | 42.2 | 31.6 |
+| O'Higgins | 54.2 | 42.2 | 31.6 |
+| Troll | 52.7 | 40.7 | 30.1 |
 
 **Link margin (dB) at zenith:**
 
 | Station | SAFE | LOW | HIGH |
 |---------|-------:|----:|-----:|
-| Inuvik | 75.2 | 63.2 | 52.6 |
-| Svalbard | 74.7 | 62.7 | 52.1 |
-| Iqaluit | 73.2 | 61.2 | 50.6 |
-| O'Higgins | 73.2 | 61.2 | 50.6 |
-| Troll | 71.7 | 59.7 | 49.1 |
+| Inuvik | 68.2 | 56.2 | 45.6 |
+| Svalbard | 67.7 | 55.7 | 45.1 |
+| Iqaluit | 66.2 | 54.2 | 43.6 |
+| O'Higgins | 66.2 | 54.2 | 43.6 |
+| Troll | 64.7 | 52.7 | 42.1 |
 
 ### 4.1 Reading the table
 
 **Every rung closes everywhere, with tens of decibels to spare.** The worst case in the
-whole matrix is HIGH at Troll at 5°, and it still has 33.0 dB. At 513 km to a
+whole matrix is HIGH at Troll at 5°, and it still has 26.0 dB. At 513 km to a
 professional polar dish, a 2 W S-band link is not power-limited. Anyone who has been
 taught that a data rate is chosen by finding where the margin runs out should stop and
 look at this table, because it is the more common real-world situation and it teaches a
@@ -264,8 +264,8 @@ Modelling a fake cliff at 10° would have been easier to explain and less honest
 
 | Step | Rate ratio | Rate term | Coding change | Predicted | Measured (Iqaluit @5°) |
 |------|-----------:|----------:|---------------|----------:|----------------------:|
-| SAFE → LOW | 16× | −12.04 dB | none | −12.04 dB | 57.0 − 45.0 = **−12.0 dB** |
-| LOW → HIGH | 8× | −9.03 dB | conv+RS 7.5 → RS 6.0 dB | −10.53 dB | 45.0 − 34.5 = **−10.5 dB** |
+| SAFE → LOW | 16× | −12.04 dB | none | −12.04 dB | 50.0 − 38.0 = **−12.0 dB** |
+| LOW → HIGH | 8× | −9.03 dB | conv+RS 7.5 → RS 6.0 dB | −10.53 dB | 38.0 − 27.5 = **−10.5 dB** |
 
 If a measured set does not show those two steps, the fault is in the model, not in the
 link. That check is what COM-006 Step 2a exists to perform.
@@ -286,9 +286,9 @@ EIRP(P) = eirp_dbw + 10·log₁₀(P / pa_ref_power_w)      pa_ref_power_w = 2.0
 
 | `TTC_SET_TX_POWER` level | RF out | ΔEIRP | LOW rung at Iqaluit, 5° |
 |---|---:|---:|---:|
-| 0 `LOW` | 1.0 W | −3.01 dB | 42.0 dB |
-| 1 `NOMINAL` | 2.0 W | 0.00 dB | **45.0 dB** |
-| 2 `HIGH` | 5.0 W | +3.98 dB | 49.0 dB |
+| 0 `LOW` | 1.0 W | −3.01 dB | 35.0 dB |
+| 1 `NOMINAL` | 2.0 W | 0.00 dB | **38.0 dB** |
+| 2 `HIGH` | 5.0 W | +3.98 dB | 42.0 dB |
 
 Subtract 3.01 dB from any figure in §4 to read it at the LOW PA setting, or add
 3.98 dB to read it at HIGH.
@@ -301,13 +301,14 @@ entire purpose is to trade rate and power for link stability, was therefore a no
 the link. `ttc.eirp_dbw` (0x052C) now reports the live figure so the effect is visible
 from the ground.
 
-Two absolute-level caveats are recorded in `ttc.yaml` rather than silently carried:
-10 dBW at 2 W RF implies 7 dB of gain that a 6U does not have (the honest figure is
-6 dBW total EIRP, i.e. every margin here is ~7 dB optimistic), and a 5 W RF "HIGH" step
-out of an 11 W DC line is 45 % PAE, which no S-band SSPA reaches. Both are two-file
-changes that touch `rfsim.yaml` and the generated command reference, and both are
-raised in `docs/plan_2026-08b/DISPLAY_REQUESTS_TTC.md`. Neither changes any conclusion
-below: the worst cell in the matrix would still close by 26 dB.
+**EIRP corrected (2026-11-28).** `eirp_dbw` used to read 10 dBW at 2 W RF, which
+implied 7 dB of feed-and-antenna gain that a 6U does not have; every margin was 7 dB
+optimistic. It now reads 3.0 dBW, the 2 W delivered to the antenna port, and the 3 dBi
+patch is added on top in every budget (`ttc.yaml`, `rfsim.yaml`, the MCS prediction
+and this table): EIRP = 6 dBW. The tables above are the corrected ones. One
+absolute-level caveat remains, recorded in `ttc.yaml`: a 5 W RF "HIGH" step out of an
+11 W DC line is 45 % PAE, which no S-band SSPA reaches. It does not change any
+conclusion below.
 
 ### 4.3 The ceiling is regulation, not physics
 
@@ -528,7 +529,7 @@ indefinitely and the tier-demotion display could never clear.
    MCS, not an on-board gate)
 2. S8.1 func 79  TTC_SET_DOWNLINK_MODE, on = 1        ← clears gate 5
 3. S8.1 func 65  TTC_SET_DATA_RATE, rate = 0x01       → HIGH, 128 kbps
-4. …dump (S15.9 / S13)…
+4. …dump (S15.128 / S13)…
 5. S8.1 func 65  TTC_SET_DATA_RATE, rate = 0x00       → back to LOW
 6. S8.1 func 79  TTC_SET_DOWNLINK_MODE, on = 0
 ```
@@ -666,10 +667,10 @@ CubeSat beacons actually sit.
 
 | Elevation | Slant range | UHF FSPL @437.5 MHz | Eb/N₀ | **Beacon margin** | S-band LOW margin | S-band SAFE rung |
 |---|---:|---:|---:|---:|---:|---:|
-| 5° | 2 111.7 km | 151.76 dB | 31.2 dB | **29.1 dB** | 45.0 dB | 57.0 dB |
-| 10° | 1 726.8 km | 150.02 dB | 34.5 dB | **32.4 dB** | 49.2 dB | 61.2 dB |
-| 30° | 931.3 km | 144.65 dB | 40.7 dB | **38.6 dB** | 56.0 dB | 68.0 dB |
-| 90° | 513.0 km | 139.47 dB | 45.9 dB | **43.9 dB** | 61.2 dB | 73.2 dB |
+| 5° | 2 111.7 km | 151.76 dB | 31.2 dB | **29.1 dB** | 38.0 dB | 50.0 dB |
+| 10° | 1 726.8 km | 150.02 dB | 34.5 dB | **32.4 dB** | 42.2 dB | 54.2 dB |
+| 30° | 931.3 km | 144.65 dB | 40.7 dB | **38.6 dB** | 49.0 dB | 61.0 dB |
+| 90° | 513.0 km | 139.47 dB | 45.9 dB | **43.9 dB** | 54.2 dB | 66.2 dB |
 
 Worked, at the worst geometry (5°):
 
@@ -686,18 +687,18 @@ MARGIN                                                       29.09 dB
 ```
 
 Now put that next to the S-band `SAFE` rung at the same geometry and the same
-information rate — 57.0 dB — and account for the 27.9 dB difference. It is **not** one
+information rate — 50.0 dB — and account for the 20.9 dB difference. It is **not** one
 effect:
 
 | Term | UHF vs S-band | Why |
 |---|---:|---|
 | Free-space path loss | **+14.03 dB to UHF** | 20·log₁₀(2200/437.5); five times the wavelength |
-| Transmitter power | −10.0 dB to UHF | 1 W into the dipole (0 dBW) vs 10 dBW S-band EIRP at the NOMINAL PA setting |
+| Transmitter power | −3.0 dB to UHF | 1 W into the dipole (0 dBW) vs 2 W (3.0 dBW) into the S-band patch at the NOMINAL PA setting |
 | Atmosphere | +1.72 dB to UHF | 1.15 dB vs 2.87 dB at 5° (0.2 dB vs 0.5 dB at zenith); UHF is far below the water line |
 | Spacecraft antenna | −3.0 dB to UHF | 0 dBi omni dipole vs a 3 dBi patch |
 | Polarisation | −2.7 dB to UHF | a linear dipole on a possibly-tumbling spacecraft against a circular ground antenna is a 3 dB nominal mismatch, not 0.3 dB |
 | Ground-station G/T | **−28.0 dB to UHF** | a 9 m professional dish is 28 dB better than a university Yagi |
-| **Net** | **−27.95 dB** | |
+| **Net** | **−20.95 dB** | |
 
 Two lessons a student should take from that table. First, **the frequency choice is not
 the dominant term** — UHF wins 14 dB of path loss and then hands back twice that in

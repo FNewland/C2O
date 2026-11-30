@@ -20,7 +20,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/02_canadian_ecosystem.md
+  - books/D1-concurrent-spacecraft-design/chapters/02_canadian_ecosystem.md
   - https://www.canada.ca/en/space-agency/news/2026/05/state-of-the-canadian-space-sector-report-2025-strength-and-growth-of-canadas-space-economy.html
   - https://international.gc.ca/world-monde/issues_development-enjeux_developpement/peace_security-paix_securite/RSSSA-guide-LSTS.aspx?lang=eng
   - https://openparliament.ca/bills/45-1/C-28/

@@ -3,7 +3,7 @@ title: "ORBIT NORTH"
 subtitle: "Space Mission Design and Operations — 12-week format — 3 credits"
 course-codes: "GNG 3100 · SYS 5186"
 term: "Winter 2027 (draft)"
-version: "Draft 1 — 2026-11-08"
+version: "Draft 2 — 2026-11-29"
 language: en
 publisher: "Faculty of Engineering · School of Engineering Design and Teaching Innovation (SEDTI)"
 ---
@@ -37,7 +37,7 @@ Week 6.
 
 **Mode.** In person. The CDF and simulation components require physical
 attendance; recordings of the short lectures, the course videos and the
-open textbook are available online.
+two open textbooks are available online.
 
 ## Instructor Information
 
@@ -115,8 +115,9 @@ those decisions, the structured debrief and a cohort-internal final mission
 review.
 
 There are no required textbooks to purchase. All readings, tools, and
-software access — including SpaceCDF and the open textbook *Concurrent
-Spacecraft Design* — are provided through Brightspace and the uOttawa
+software access — including SpaceCDF and the two open textbooks of the
+course, *Concurrent Spacecraft Design* and *Spacecraft Mission
+Operations* — are provided through Brightspace and the uOttawa
 Cyberrange environment.
 
 ## Indigenous Affirmation
@@ -234,7 +235,7 @@ doing something for the first time.
 ## Teaching Strategies and Approaches
 
 - Short, concentrated lectures (usually ≤ 45 minutes) anchored to open
-  NASA / ECSS material and the open textbook, used to set up the week's
+  NASA / ECSS material and the two open textbooks, used to set up the week's
   studio. Short course videos with practice questions accompany each
   topic.
 - A six-week Concurrent Design Facility thread (Weeks 2–7) in which each student takes
@@ -261,8 +262,27 @@ inside the SpaceCDF requirements module.
 
 ## Required Materials
 
-All required readings will be provided. Core open references students
-should bookmark:
+All required readings will be provided. The two course textbooks are
+open (CC BY 4.0) and free, in English and in French; each week in
+Brightspace and on the course site lists the chapters to read:
+
+- **Book 1 — *Concurrent Spacecraft Design: An Open Textbook on Mission
+  Design and Concurrent Engineering*** (French edition: *Conception
+  concourante d'engins spatiaux*). The design part of the course,
+  Weeks 1–7: the method, regulation and standards, requirements,
+  budgets and margins, the subsystems, verification, risk, cost and
+  reviews.
+- **Book 2 — *Spacecraft Mission Operations: An Open Textbook on Flying
+  a Small Satellite*** (French edition: *Exploitation des missions
+  spatiales*). The operations part, Weeks 8–12: the operations centre
+  and its positions, voice loops, the mission control system, planning,
+  ground stations, and every EOSAT-1 card flown in the simulations
+  (LEOP, commissioning, nominal, contingency and emergency). Week 8:
+  Chapters 1–3, 6 and 8; Week 9: Chapters 4, 5, 13 and 17 (§17.1–17.3);
+  Week 10: Chapters 12, 14 and 15; Week 11: Chapters 16, 17 (§17.4–17.9)
+  and 18; Week 12: §1.6 and §11.6–11.7.
+
+Core open references students should bookmark:
 
 - NASA *CubeSat 101 — Basic Concepts and Processes for First-Time
   CubeSat Developers*

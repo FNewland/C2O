@@ -1,0 +1,291 @@
+# NOM-008 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/clock_sync.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+# Edited by agent E1 (2026-11-28): clock residual check <= 1 s with the reason (ruling 15)
+schema: ops-card/1
+id: NOM-008
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Clock Synchronisation
+  fr: Synchronisation de l'horloge
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: fdir_systems
+support: []
+go_authority: flight_director
+duration:
+  en: 1 pass
+  fr: 1 passage
+revision:
+  id: '1.1'
+  date: '2026-11-28'
+  note:
+    en: Residual check ≤ 1 s for a whole-second time set (ruling 15).
+    fr: Contrôle du résidu ≤ 1 s pour une mise à l'heure en secondes entières (décision 15).
+objective:
+  en: Measure the on-board clock offset and correct it by ground command when it is out of tolerance.
+  fr: Mesurer l'écart de l'horloge de bord et le corriger par commande sol s'il est hors tolérance.
+trigger: null
+entry_state:
+  en: Routine operations; OBC in the application image. Expected drift ≈ 12 ppm (≈ 1 s/day).
+  fr: Exploitation courante ; OBC sur l'image applicative. Dérive attendue ≈ 12 ppm (≈ 1 s/jour).
+preconditions:
+- en: NOM-001 GO; `ttc.link_status` = 2; `obdh.sw_image` = 1
+  fr: GO de NOM-001 ; `ttc.link_status` = 2 ; `obdh.sw_image` = 1
+- en: Ground time reference available
+  fr: Référence de temps sol disponible
+- en: No time-tagged command due in the window
+  fr: Aucune commande datée due dans la fenêtre
+- en: '`payload.mode` ≠ 2'
+  fr: '`payload.mode` ≠ 2'
+telemetry:
+- parameter: obdh.time_ref
+  label:
+    en: Onboard time reference
+    fr: Référence de temps bord
+  expected:
+    en: 1 (ground) after a set
+    fr: 1 (sol) après réglage
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.time_since_sync_s
+  label:
+    en: Onboard seconds since the last successful…
+    fr: Secondes bord écoulées depuis la dernière…
+  expected:
+    en: restarts near 0
+    fr: repart de ≈ 0
+  watch_for: null
+  red_line: '> 86400 s'
+  derived: false
+- parameter: obdh.obc_time
+  label:
+    en: On-board time
+    fr: Heure de bord
+  expected:
+    en: Δt < 1.0 s, else correct
+    fr: Δt < 1,0 s, sinon corriger
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.mode
+  label:
+    en: OBC mode
+    fr: Mode OBC
+  expected:
+    en: 0 throughout
+    fr: 0 en permanence
+  watch_for: null
+  red_line: null
+  derived: false
+background:
+  en: >-
+    `SET_TIME` carries whole CUC seconds and takes effect at the next on-board second, so a ground set leaves up to 1 s
+    of residual. Better than 1 s needs the GPS discipline of LEOP-006.
+  fr: >-
+    `SET_TIME` porte des secondes CUC entières et s'applique à la seconde de bord suivante : un réglage sol laisse jusqu'à
+    1 s de résidu. Mieux que 1 s exige la discipline GPS de LEOP-006.
+abort:
+- kind: HOLD
+  text:
+    en: >-
+      |Δt| ≥ 10 s on a ground-set clock: report to FD; possible oscillator fault (check OBC temperature −20 to +60 °C).
+    fr: >-
+      ATTENTE : |Δt| ≥ 10 s sur une horloge réglée par le sol : informer le DV ; défaut d'oscillateur possible (vérifier
+      la température OBC −20 à +60 °C).
+  goto: []
+- kind: IF
+  text:
+    en: '`obdh.time_ref` = 2 and Δt ≠ 0: suspect stale data or a ground error; do not send `SET_TIME`.'
+    fr: >-
+      SI : `obdh.time_ref` = 2 et Δt ≠ 0 : suspecter des données périmées ou une erreur sol ; ne pas envoyer `SET_TIME`.
+  goto: []
+- kind: IF
+  text:
+    en: >-
+      `obdh.time_ref` = 0 (year 2000): the OBC rebooted; correct here; GPS issues and AOCS SAFE_BOOT go to CTG-027.
+    fr: >-
+      SI : `obdh.time_ref` = 0 (an 2000) : l'OBC a redémarré ; corriger ici ; problèmes GPS et SAFE_BOOT de l'AOCS : CTG-027.
+  goto:
+  - CTG-027
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Read the clock and its reference
+    fr: Lire l'horloge et sa référence
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  - pus: TC[9,129]
+    name: REQUEST_TIME
+  expected:
+  - en: '`obdh.mode` = 0; record T_obc, `obdh.time_ref`, `obdh.time_since_sync_s`'
+    fr: '`obdh.mode` = 0 ; consigner T_obc, `obdh.time_ref`, `obdh.time_since_sync_s`'
+  - en: Record T_ground and OWLT; TM[9,2] agrees with HK
+    fr: Consigner T_ground et OWLT ; TM[9,2] concorde avec les HK
+- n: '2'
+  title:
+    en: Assess the offset
+    fr: Évaluer l'écart
+  who: fdir_systems
+  action:
+  - en: Δt = T_obc − (T_ground − OWLT); positive = clock fast.
+    fr: Δt = T_obc − (T_ground − OWLT) ; positif = horloge en avance.
+  expected:
+  - en: '< 1.0 s: no correction (go to step 6); 1–10 s: correct'
+    fr: '< 1,0 s : pas de correction (aller à l''étape 6) ; 1–10 s : corriger'
+- row: branch
+  if:
+    en: FD authorises a correction
+    fr: Le DV autorise une correction
+  then:
+    step: '3'
+  else:
+    step: '6'
+- n: '3'
+  title:
+    en: Prepare the correction
+    fr: Préparer la correction
+  who: fdir_systems
+  action:
+  - en: T = ground time at send + OWLT + delay, CUC seconds since J2000.
+    fr: T = heure sol à l'envoi + OWLT + délai, secondes CUC depuis J2000.
+  caution:
+  - en: A Unix-epoch value is ~9.5 × 10⁸ s too large.
+    fr: Une valeur à l'époque Unix est trop grande d'environ 9,5 × 10⁸ s.
+  expected: []
+- n: '4'
+  title:
+    en: Send the time set
+    fr: Envoyer la mise à l'heure
+  who: fdir_systems
+  tc:
+  - pus: TC[9,128]
+    name: SET_TIME
+    args: cuc_seconds=T
+    criticality: critical
+  expected:
+  - en: TM[1,1], no rejection ≤ 5 s; record the jump event (≥ 1 s)
+    fr: TM[1,1], aucun rejet ≤ 5 s ; consigner l'événement de saut (≥ 1 s)
+- n: '5'
+  title:
+    en: Verify the correction
+    fr: Vérifier la correction
+  who: fdir_systems
+  tc:
+  - pus: TC[9,129]
+    name: REQUEST_TIME
+  expected:
+  - en: '`obdh.time_ref` = 1 (≤ 15 s); |residual| ≤ 1 s'
+    fr: '`obdh.time_ref` = 1 (≤ 15 s) ; |résidu| ≤ 1 s'
+  - en: Re-check the on-board schedule against the new clock
+    fr: Revérifier le programme de bord par rapport à la nouvelle horloge
+- n: '6'
+  title:
+    en: Check the clock rate
+    fr: Contrôler la dérive de l'horloge
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: ≈ 12 ppm; trend > 50 ppm; ≈ 500 ppm = oscillator failure
+    fr: ≈ 12 ppm ; suivre > 50 ppm ; ≈ 500 ppm = panne d'oscillateur
+- n: '7'
+  title:
+    en: Log the result
+    fr: Consigner le résultat
+  who: fdir_systems
+  expected:
+  - en: Δt, reference before/after, jump, residual, ppm logged
+    fr: Δt, référence avant/après, saut, résidu, ppm consignés
+end_state:
+- en: Clock within 1 s of UTC (or already in tolerance); `obdh.time_ref` = 1 after a set
+  fr: Horloge à 1 s d'UTC près (ou déjà dans la tolérance) ; `obdh.time_ref` = 1 après réglage
+- en: On-board schedule re-checked; OBC NOMINAL
+  fr: Programme de bord revérifié ; OBC NOMINAL
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: fdir_systems
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: The OBC runs a free-running TCXO with a nominal drift of about **12 ppm — roughly 1 second per day**
+    — so a clock left alone drifts steadily and predictably. Time accuracy matters for image geolocation, for correlating
+    events across subsystems, and above all for **service 11 time-tagged commands**, which fire on the *onboard* clock:
+    a clock that is 40 s fast runs the uploaded plan 40 s early in mission time. This card corrects a **GROUND-referenced**
+    clock. If `obdh.time_ref` reads 2 (GPS), the clock is GPS-disciplined and holds true time with no drift — there is nothing
+    to correct, and an apparent offset in that state is a fault, not drift (see Off-Nominal Handling). GPS synchronisation
+    itself and its AOCS side effects are covered by CTG-027.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`obdh.time_ref` = 0 (NONE), clock reading year 2000:** the OBC rebooted and the bootloader reset
+    the clock to J2000. This is not drift. Confirm with `obdh.uptime` near zero and `obdh.reboot_count` incremented, then
+    run the correction — the delta will be years, and that is expected. Booting the application image does not restore the
+    clock; a reboot always means a re-sync.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`obdh.time_ref` = 2 (GPS) but delta_t is non-zero:** a disciplined clock does not drift. Suspect
+    stale telemetry (check the platform HK age), a bad ground reference, or an epoch error in your arithmetic. Do NOT send
+    `SET_TIME`: it drops the reference to GROUND and starts the drift again.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **|delta_t| ≥ 10.0 s with `time_ref` = 1 (GROUND) and a recent sync:** report to the Flight Director.
+    Possible oscillator degradation; check `obdh.temp` is inside -20 C to +60 C.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`SET_TIME` rejected:** check `obdh.sw_image` — the command is not in the bootloader allowlist.
+    Otherwise verify TTC link integrity and re-send once.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **|delta_residual| > 1.0 s after the correction:** the correction may not have been applied. Re-request
+    platform HK, check that `obdh.time_since_sync_s` restarted, and re-evaluate before sending a second `SET_TIME`.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Drift above 50 ppm:** schedule more frequent time syncs, flag the oscillator for trending, and
+    record the measured ppm so a trend exists.
+  fr: null
+position_roles:
+  flight_director: Verify time delta threshold
+  fdir_systems: Execute time update command
+source:
+  en: sim/configs/eosat1/procedures/nominal/clock_sync.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/clock_sync.md
+  baseline: 4a59821
+  index_name: Clock Synchronisation
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (7 steps, 7 TCs, 255 words on the do side)
+  stats:
+    steps: 7
+    tc: 7
+    branches: 1
+    tlm_rows: 0
+    do_words: 255
+    brief_words: 564
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'ui-ref: tab'
+  - 'ui-ref: onglet'
+  - 'background-long: 131 words (spec ≤ 80)'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  incoming_refs: 1

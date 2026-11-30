@@ -144,12 +144,12 @@ class TestRepresentativeSample:
         ("HK_DISABLE", 2),
         # S3.31: sid uint16 + interval float32
         ("HK_SET_INTERVAL", 6),
-        # S9.1: cuc uint32
+        # S9.128: cuc uint32
         ("SET_TIME", 4),
         # S15: store_id uint8
         ("ENABLE_STORE", 1),
         ("DELETE_STORE", 1),
-        # S15.13 takes no arguments
+        # S15.12 takes no arguments
         ("STORE_STATUS", 0),
         # S17.1 connection test
         ("CONNECTION_TEST", 0),
@@ -177,7 +177,7 @@ class TestRepresentativeSample:
             assert expected_data_bytes(c)["expected_data_bytes"] == 1, c["name"]
 
     def test_non_s8_commands_get_no_func_id_byte(self, by_name):
-        # STORE_STATUS has fields: [] and is S15.13 -> zero, not one.
+        # STORE_STATUS has fields: [] and is S15.12 -> zero, not one.
         assert expected_data_bytes(by_name["STORE_STATUS"])["expected_data_bytes"] == 0
 
 

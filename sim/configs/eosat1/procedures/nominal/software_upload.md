@@ -38,14 +38,14 @@ selection: the previous image is not retained on board, and reverting means re-u
 **Verify:** `obdh.heap_usage` (0x031D) < 60 % (sufficient heap for upload task)
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- request EPS housekeeping
 **Verify:** `eps.bat_soc` (0x0101) > 60 %
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1 V
+**Verify:** `eps.bus_voltage` (0x0105) > 29.8 V
 **GO/NO-GO:** Flight Director confirms GO for upload. If any parameter marginal, HOLD.
 
 ### Step 2 --- Halt Non-Critical Onboard Tasks
-**TC:** `DISABLE_SCHEDULE` (Service 11, Subtype 9) --- suspend on-board scheduling
+**TC:** `DISABLE_SCHEDULE` (Service 11, Subtype 2) --- suspend on-board scheduling
 **Note:** Was `FUNC_PERFORM func_id=10`. S8 func 10 is `AOCS_SLEW_TO` — an
 attitude slew. There is no generic FUNC_PERFORM command; suspending the
-time-tagged schedule is S11 subtype 9.
+time-tagged schedule is S11 subtype 2.
 **Verify:** Command acceptance within 5 s
 **TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1) --- payload OFF (if not already)
 **Verify:** `payload.mode` (0x0600) = 0 (OFF) within 10 s
@@ -116,7 +116,7 @@ direct patch-apply command. Consult OBDH engineer for patch-specific activation.
 **TC:** `HK_ENABLE(sid=4)` (Service 3, Subtype 5) --- the application boot re-applies `default_enabled_sids: [1, 11]`; re-enable every other SID the pass uses (2, 3, 5, 6, 7, 12 as in LEOP-001 / LEOP-007 / COM-009)
 **TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50) --- make NOMINAL explicit: the reboot sets SAFE (`obdh.mode` = 1) in the bootloader and a good application boot normally restores 0; Step 8 checks it
 **Note:** The reboot also resets the OBC clock to J2000 (re-sync with NOM-008) and the spacecraft phase reads 4 after the boot, not 6: the Flight Director re-declares it with `SYS_SET_MISSION_PHASE(phase=6)` (func 120) before handing back to routine operations.
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (on-demand: no HK SID carries it)
 **Verify:** `obdh.last_reboot_cause` (0x0316) = 1 (commanded)
 **Verify:** `obdh.active_obc` (0x030C) unchanged (same OBC unit as before)
 **Critical:** If OBC does not respond within 120 s, or boots into bootloader (sw_image=0),
@@ -129,7 +129,7 @@ the new image may have failed boot validation. Execute Recovery Action 2.
 **Verify:** `obdh.cpu_load` (0x0302) < 50 %
 **Verify:** `obdh.mem_errors` (0x031E) = the Step 1 baseline (no new errors during the upload)
 **Verify:** `obdh.bus_a_status` (0x030F) = 0 (OK) --- CAN bus communication restored
-**TC:** `ENABLE_SCHEDULE` (Service 11, Subtype 13) --- resume on-board scheduling
+**TC:** `ENABLE_SCHEDULE` (Service 11, Subtype 1) --- resume on-board scheduling
 **Note:** Was `FUNC_PERFORM func_id=11`, which is `AOCS_CHECK_MOMENTUM`.
 **Verify:** Command acceptance within 5 s
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- verify EPS subsystem communication
@@ -202,3 +202,5 @@ checksum, any anomalies observed.
 ---
 *AIG --- Artificial Intelligence Generated Content*
 *Reference: https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
+
+**NEXT:** NOM-008 (Clock Synchronisation)

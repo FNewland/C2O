@@ -11,7 +11,7 @@
 #   docs/pdf/fr/SpaceCDF_Workbook_FR.pdf          learner_workbook_expanded + orbit_north_week3_workbook
 #   docs/pdf/fr/SpaceCDF_Instructor_Book_FR.pdf   instructor_book
 #   docs/pdf/fr/ORBIT_NORTH_W3_*_FR.pdf           docs/orbit_north/week3/fr/*.md
-#   docs/pdf/Concurrent_Spacecraft_Design_OER_FR.pdf   docs/oer/fr/chapters (build_oer.py --lang fr)
+#   docs/pdf/Concurrent_Spacecraft_Design_OER_FR.pdf   ../books/D1-concurrent-spacecraft-design/fr/chapters (build_oer.py --lang fr)
 #
 # The English books are needed only for anchor mapping (French headings get
 # the English heading ids, so the index and #links resolve).

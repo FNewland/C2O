@@ -1,9 +1,9 @@
 ---
 title: "Aide-mémoire des procédures"
-subtitle: "ORBIT NORTH · guide de poche de l'opérateur, semaine 3"
+subtitle: "ORBIT NORTH · guide de poche de l'opérateur pour les simulations"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Été 2026"
-version: "v1 — 2026-05-05"
+term: "Hiver 2027"
+version: "v2 — 2026-11-29"
 language: fr
 brand: uottawa-horizon
 publisher: "Faculté de génie · École de conception et d'innovation pédagogique en génie (ECIPG)"
@@ -13,9 +13,12 @@ expected-reading: "Parcourez-le avant chaque journée de simulation. Lisez en en
 
 # Aide-mémoire des procédures
 
-Les vingt-sept procédures que vous utiliserez le plus probablement pendant la semaine 3, au
-format d'une carte chacune. Les fichiers de procédure complets font foi —
-ces cartes sont des repères, pas des substituts.
+Les vingt-sept procédures que vous utiliserez le plus probablement pendant les simulations, au
+format d'une carte chacune. Les fiches complètes sont imprimées dans le manuel libre
+*Exploitation des missions spatiales* (livre 2), chapitres 14 à 19, avec le catalogue en annexe A ; les fichiers de
+procédure font foi. Ces cartes sont des repères, pas des substituts. Les postes
+responsables sont donnés par nom de console ; les fiches impriment les indicatifs
+courts (DV, SYS, EPS/TCS, DYN, TT&C, CU, PROP ; livre 2, tableau 4.2a).
 
 Format des cartes : **ID · Titre · Postes responsables · Déclencheur · 3 étapes principales ·
 Critère de sortie · Fichier**.
@@ -39,7 +42,7 @@ Chaque fiche suit ce modèle ; LEOP-001 est présentée en entier.
 > *Sortie :* logiciel applicatif en cours d'exécution, HK complète émise.
 > *Fichier :* `procedures/leop/first_acquisition.md`
 
-Les autres cartes LEOP, une ligne chacune. Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du manuel du cours, partie 2, §14.1 ;
+Les autres cartes LEOP, une ligne chacune. Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du livre 2, chapitre 14 (§14.3) ;
 le fichier fait foi. LEOP-003 et LEOP-005 s'adressent aux étudiants avancés
 qui les atteignent pendant la simulation.
 
@@ -52,16 +55,16 @@ qui les atteignent pendant la simulation.
 | LEOP-003 · Restitution d'orbite initiale | Directeur de vol · Dynamique du vol · TT&C | Après LEOP-006 ; COARSE_SUN ; point GPS et SID 12. Dernière fiche de la LEOP : TLE affiné vers les outils sol, puis déclaration de la phase 5 | `procedures/leop/initial_orbit_determination.md` |
 
 Ordre d'exécution à partir de l'état initial de démarrage à froid : LEOP-001 → LEOP-002 →
-LEOP-004 → LEOP-007 → LEOP-005 → LEOP-006 → LEOP-003 (manuel du cours, partie 2,
-§14.1).
+LEOP-004 → LEOP-007 → LEOP-005 → LEOP-006 → LEOP-003 (livre 2,
+tableau 14.1).
 
 ---
 
 ## Procédures de recette en orbite
 
-Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du manuel du cours, partie 2, §14.2. COM-003 (Étalonnage des capteurs SCAO),
+Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du livre 2, chapitre 15. COM-003 (Étalonnage des capteurs SCAO),
 COM-004 (Vérification des actionneurs SCAO) et COM-013 ne figurent pas dans cette liste ;
-voir le §14.2.
+voir le tableau 15.1 du livre 2 pour l'ordre complet. La première lumière (COM-012) passe avant l'étalonnage de la charge utile (COM-011).
 
 | ID · titre | Postes responsables | Déclencheur | Fichier |
 |---|---|---|---|
@@ -73,14 +76,14 @@ voir le §14.2.
 | COM-008 · Configuration et essai de la FDIR | Directeur de vol · FDIR / systèmes | Après le GO de COM-007 ; la FDIR passe du jeu LEOP au jeu nominal | `procedures/commissioning/fdir_configuration.md` |
 | COM-009 · Mise sous tension de la charge utile | Directeur de vol · Opérations charge utile · Puissance et thermique | Jeu FDIR nominal armé ; SoC > 75 % ; production > 40 W | `procedures/commissioning/payload_power_on.md` |
 | COM-010 · Activation du refroidisseur du FPA | Directeur de vol · Opérations charge utile · Puissance et thermique | Juste après le GO de COM-009 ; charge utile en STANDBY | `procedures/commissioning/fpa_cooler_activation.md` |
-| COM-011 · Étalonnage de la charge utile | Directeur de vol · Opérations charge utile | FPA dans la plage −16.5…−14.5 °C ; `payload.fpa_ready` = 1 | `procedures/commissioning/payload_calibration.md` |
-| COM-012 · Première lumière | Directeur de vol · Opérations charge utile · Dynamique du vol | Après le GO de COM-011 | `procedures/commissioning/first_light.md` |
+| COM-012 · Première lumière | Directeur de vol · Opérations charge utile · Dynamique du vol · TT&C | Après le GO de COM-010 ; `payload.fpa_ready` = 1 | `procedures/commissioning/first_light.md` |
+| COM-011 · Étalonnage de la charge utile | Directeur de vol · Opérations charge utile · Dynamique du vol | Après le GO de COM-012 (première image transmise ; charge utile en STANDBY) | `procedures/commissioning/payload_calibration.md` |
 
 ---
 
 ## Procédures nominales
 
-Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du manuel du cours, partie 2, §14.3.
+Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du livre 2, chapitre 16 (§16.4).
 
 | ID · titre | Postes responsables | Déclencheur | Fichier |
 |---|---|---|---|
@@ -92,16 +95,16 @@ Le déclencheur est la condition d'entrée de la fiche. Les étapes principales 
 
 ---
 
-## Procédures de contingence (les plus probables pendant la semaine 3)
+## Procédures de contingence (les plus probables pendant les simulations)
 
-Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du manuel du cours, partie 2, §14.4.
+Le déclencheur est la condition d'entrée de la fiche. Les étapes principales et le critère de sortie figurent sur la fiche complète du livre 2, chapitre 18 ; le chapitre 17 en donne la méthode.
 
 | ID · titre | Postes responsables | Déclencheur | Fichier |
 |---|---|---|---|
 | CTG-001 · Délestage sur sous-tension | Directeur de vol · Puissance et thermique | `eps.uv_flag` (0x010E) = 1, déclenchement de la règle ea 1001, ou bus sous 28.4 V | `procedures/contingency/undervoltage_loadshed.md` |
 | CTG-002 · Reprise après anomalie SCAO | Directeur de vol · Dynamique du vol | `aocs.att_error` (0x0217) > 5°, une roue au-dessus de 60 °C, ou un senseur stellaire BLIND | `procedures/contingency/aocs_anomaly.md` |
 | CTG-003 · Rétablissement après perte de liaison TTC | Directeur de vol · TT&C | `ttc.link_status` (0x0501) = 0 pendant > 30 s après l'AOS, ou liaison perdue en cours de passage | `procedures/contingency/ttc_link_loss.md` |
-| CTG-007 · Anomalie de roue de réaction | Directeur de vol · Dynamique du vol | Gigue de vitesse > ±500 tr/min sur 10 s, vitesse > 6500 tr/min, ou roulement au-dessus de 60 °C | `procedures/contingency/reaction_wheel_anomaly.md` |
+| CTG-007 · Anomalie de roue de réaction | Directeur de vol · Dynamique du vol | Gigue de vitesse > ±500 tr/min sur 10 s, vitesse au-delà de ±5500 tr/min, roulement au-dessus de 60 °C, ou vitesse de roue figée (le cas de la roue bloquée, ancienne CTG-026) | `procedures/contingency/reaction_wheel_anomaly.md` |
 | CTG-012 · Traitement d'une surintensité | Directeur de vol · Puissance et thermique | Un bit de disjonction levé dans `eps.oc_trip_flags` (0x010D) | `procedures/contingency/overcurrent_response.md` |
 | CTG-019 · Absence de télémesure en début de passage | Directeur de vol · TT&C | Ni balise ni HK à l'AOS prévue, ou balise sans HK complète après l'amorçage | `procedures/contingency/no_telemetry_at_pass.md` |
 
@@ -109,7 +112,7 @@ Le déclencheur est la condition d'entrée de la fiche. Les étapes principales 
 
 ## Procédures d'urgence (à lire une fois, en principe jamais déclenchées)
 
-Simple mention — vous devez savoir qu'elles existent :
+Simple mention — vous devez savoir qu'elles existent (livre 2, chapitre 19, §19.2) :
 
 - EMG-001 Mode survie d'urgence (`procedures/emergency/emergency_safe_mode.md`)
 - EMG-002 Perte totale d'alimentation (`total_power_failure.md`)
@@ -126,8 +129,9 @@ ne déclenchez pas le mode survie sans autorisation du FD.
 
 ## Comment lire un fichier de procédure
 
-Chaque fichier de procédure a la même forme ; le manuel du cours, partie 2,
-§7.4, en donne le modèle. Ouvrir `procedures/leop/first_acquisition.md`
+Chaque fichier de procédure a la même forme ; le livre 2, §7.2 (l'anatomie
+d'une procédure) et annexe C (exécuter les fiches sur le simulateur),
+l'explique. Ouvrir `procedures/leop/first_acquisition.md`
 en parallèle :
 
 1. **En-tête** — `# LEOP-001: First Acquisition of Signal & OBC Boot`,
@@ -190,7 +194,9 @@ les trames PUS.
 
 ## Références
 
-- Index des procédures du simulateur :
+- *Exploitation des missions spatiales* (livre 2, CC BY 4.0) : chapitres 14 à 19
+  et annexe A (catalogue des fiches)
+- Index des procédures du simulateur :
   `~/SpaceMissionSimulation/configs/eosat1/procedures/procedure_index.yaml`
 - ECSS-E-ST-70-32C — *Test and operations procedures*
 - CCSDS *Mission Operations Services Concept* (CCSDS 520.0-G) —

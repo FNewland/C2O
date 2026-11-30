@@ -442,7 +442,7 @@ class TestTCGatingDuringTTCFailure:
         assert params[0x0525] == 0
 
     def test_s20_get_rejected_when_antenna_stowed(self):
-        """S20.3 GET response should be dropped when antenna is stowed (no downlink)."""
+        """S20.1 GET response should be dropped when antenna is stowed (no downlink)."""
         from smo_simulator.engine import SimulationEngine
         import struct
 
@@ -467,11 +467,11 @@ class TestTCGatingDuringTTCFailure:
         type(engine).downlink_active = SimulationEngine.downlink_active
         engine._enqueue_tm = SimulationEngine._enqueue_tm.__get__(engine)
 
-        # Dispatch S20.3 GET
+        # Dispatch S20.1 GET
         from smo_simulator.service_dispatch import ServiceDispatcher
         dispatcher = ServiceDispatcher(engine)
         data = struct.pack('>H', 0x0100)
-        responses = dispatcher.dispatch(20, 3, data, None)
+        responses = dispatcher.dispatch(20, 1, data, None)
 
         # Enqueue response
         for resp_pkt in responses:
@@ -482,14 +482,14 @@ class TestTCGatingDuringTTCFailure:
 
 
 # ---- REGRESSION TEST: On-Demand TM Leak ----
-# Regression identified 2026-04-06: S20.3 GET responses were being enqueued
+# Regression identified 2026-04-06: S20.1 GET responses were being enqueued
 # even when out of orbital contact. Root cause: downlink_active only checked
 # param 0x0501 (TTC link status) but NOT _in_contact (orbital contact).
 # Fix: downlink_active now requires BOTH conditions.
 
 class TestOnDemandTMLeak:
     def test_s20_get_blocked_out_of_contact(self):
-        """REGRESSION TEST: S20.3 GET response must be blocked when out of contact.
+        """REGRESSION TEST: S20.1 GET response must be blocked when out of contact.
 
         Even if TTC link status (0x0501) is OK, downlink should NOT occur
         unless spacecraft is also in orbital contact with ground station.
@@ -515,7 +515,7 @@ class TestOnDemandTMLeak:
         mock_pkt = b'\x08\x09' + struct.pack('>H', 0x0100) + struct.pack('>f', 28.5) + b'\x00' * 10
         engine.tm_builder = MagicMock()
         engine.tm_builder.build_param_value_report = MagicMock(return_value=mock_pkt)
-        # R4 G3: S20.3 consults engine.param_visibility; a spec mock returns
+        # R4 G3: S20.1 consults engine.param_visibility; a spec mock returns
         # a Mock there and every read is refused before the gate is reached.
         wire_mock_engine(engine)
 
@@ -524,14 +524,14 @@ class TestOnDemandTMLeak:
 
         engine._enqueue_tm = SimulationEngine._enqueue_tm.__get__(engine)
 
-        # Dispatch S20.3 GET for parameter 0x0100
+        # Dispatch S20.1 GET for parameter 0x0100
         from smo_simulator.service_dispatch import ServiceDispatcher
         dispatcher = ServiceDispatcher(engine)
         data = struct.pack('>H', 0x0100)
-        responses = dispatcher.dispatch(20, 3, data, None)
+        responses = dispatcher.dispatch(20, 1, data, None)
         # Without a response there is nothing for the link gate to block and
         # the assertion below would pass vacuously (R4 G3).
-        assert responses, "S20.3 produced no TM: nothing reached the downlink gate"
+        assert responses, "S20.1 produced no TM: nothing reached the downlink gate"
 
         # Enqueue response — _enqueue_tm should check downlink_active
         for resp_pkt in responses:
@@ -539,10 +539,10 @@ class TestOnDemandTMLeak:
 
         # ASSERTION: Response should NOT reach tm_queue because not in contact
         assert engine.tm_queue.empty(), \
-            "REGRESSION: S20.3 GET response leaked out of contact! downlink_active broken."
+            "REGRESSION: S20.1 GET response leaked out of contact! downlink_active broken."
 
     def test_s20_get_blocked_link_failed(self):
-        """S20.3 GET response must be blocked when TTC link is down."""
+        """S20.1 GET response must be blocked when TTC link is down."""
         from smo_simulator.engine import SimulationEngine
         import struct
 
@@ -561,7 +561,7 @@ class TestOnDemandTMLeak:
         mock_pkt = b'\x08\x09' + struct.pack('>H', 0x0100) + struct.pack('>f', 28.5) + b'\x00' * 10
         engine.tm_builder = MagicMock()
         engine.tm_builder.build_param_value_report = MagicMock(return_value=mock_pkt)
-        # R4 G3: S20.3 consults engine.param_visibility; a spec mock returns
+        # R4 G3: S20.1 consults engine.param_visibility; a spec mock returns
         # a Mock there and every read is refused before the gate is reached.
         wire_mock_engine(engine)
 
@@ -571,20 +571,20 @@ class TestOnDemandTMLeak:
         from smo_simulator.service_dispatch import ServiceDispatcher
         dispatcher = ServiceDispatcher(engine)
         data = struct.pack('>H', 0x0100)
-        responses = dispatcher.dispatch(20, 3, data, None)
+        responses = dispatcher.dispatch(20, 1, data, None)
         # Without a response there is nothing for the link gate to block and
         # the assertion below would pass vacuously (R4 G3).
-        assert responses, "S20.3 produced no TM: nothing reached the downlink gate"
+        assert responses, "S20.1 produced no TM: nothing reached the downlink gate"
 
         for resp_pkt in responses:
             engine._enqueue_tm(resp_pkt)
 
         # Response should NOT reach tm_queue because link is down
         assert engine.tm_queue.empty(), \
-            "S20.3 GET response should be blocked when TTC link is down"
+            "S20.1 GET response should be blocked when TTC link is down"
 
     def test_s20_get_allowed_contact_and_link_ok(self):
-        """S20.3 GET response must be allowed when the transmitter is up.
+        """S20.1 GET response must be allowed when the transmitter is up.
 
         2026-08b (finding T-a): the permissive condition is now
         ``ttc.tx_active`` (0x0525), not ``ttc.link_status`` (0x0501). The old
@@ -612,7 +612,7 @@ class TestOnDemandTMLeak:
         mock_pkt = b'\x08\x09' + struct.pack('>H', 0x0100) + struct.pack('>f', 28.5) + b'\x00' * 10
         engine.tm_builder = MagicMock()
         engine.tm_builder.build_param_value_report = MagicMock(return_value=mock_pkt)
-        # R4 G3: S20.3 consults engine.param_visibility; a spec mock returns
+        # R4 G3: S20.1 consults engine.param_visibility; a spec mock returns
         # a Mock there and every read is refused before the gate is reached.
         wire_mock_engine(engine)
 
@@ -622,17 +622,17 @@ class TestOnDemandTMLeak:
         from smo_simulator.service_dispatch import ServiceDispatcher
         dispatcher = ServiceDispatcher(engine)
         data = struct.pack('>H', 0x0100)
-        responses = dispatcher.dispatch(20, 3, data, None)
+        responses = dispatcher.dispatch(20, 1, data, None)
 
         for resp_pkt in responses:
             engine._enqueue_tm(resp_pkt)
 
         # Response SHOULD reach tm_queue
         assert not engine.tm_queue.empty(), \
-            "S20.3 GET response should be allowed when in contact and link OK"
+            "S20.1 GET response should be allowed when in contact and link OK"
 
     def test_s20_get_allowed_override(self):
-        """S20.3 GET response must be allowed with override, even out of contact.
+        """S20.1 GET response must be allowed with override, even out of contact.
 
         The instructor pass override substitutes for the CONTACT leg of the
         downlink gate — that is what it means. It does not substitute for the
@@ -658,7 +658,7 @@ class TestOnDemandTMLeak:
         mock_pkt = b'\x08\x09' + struct.pack('>H', 0x0100) + struct.pack('>f', 28.5) + b'\x00' * 10
         engine.tm_builder = MagicMock()
         engine.tm_builder.build_param_value_report = MagicMock(return_value=mock_pkt)
-        # R4 G3: S20.3 consults engine.param_visibility; a spec mock returns
+        # R4 G3: S20.1 consults engine.param_visibility; a spec mock returns
         # a Mock there and every read is refused before the gate is reached.
         wire_mock_engine(engine)
 
@@ -668,11 +668,11 @@ class TestOnDemandTMLeak:
         from smo_simulator.service_dispatch import ServiceDispatcher
         dispatcher = ServiceDispatcher(engine)
         data = struct.pack('>H', 0x0100)
-        responses = dispatcher.dispatch(20, 3, data, None)
+        responses = dispatcher.dispatch(20, 1, data, None)
 
         for resp_pkt in responses:
             engine._enqueue_tm(resp_pkt)
 
         # Response SHOULD reach tm_queue due to override
         assert not engine.tm_queue.empty(), \
-            "S20.3 GET response should be allowed when override is active"
+            "S20.1 GET response should be allowed when override is active"

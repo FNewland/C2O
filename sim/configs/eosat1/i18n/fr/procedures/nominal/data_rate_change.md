@@ -84,7 +84,7 @@ LOW est le débit des opérations de routine et il est toujours acceptable. Le m
 **Action:** Pour un passage **vers le haut, à HIGH (128 kbit/s)**, les quatre conditions doivent être remplies :
 - `ttc.antenna_deployed` (0x0520) = 1
 - `ttc.contact_elevation` (0x050A) >= 10.0 deg **et** restant au-dessus de 10 deg pendant la
-  durée prévue du vidage (une image de 4 Mio représente 328 s de contact en HIGH)
+  durée prévue du vidage (une image de 4 Mio représente 262 s de contact en HIGH)
 - `ttc.link_margin` (0x0503) > 3.0 dB et `ttc.eb_n0` (0x0519) > 10.0 dB
 - Modem de la station sol reconfiguré pour 64 kBd QPSK RS(255,223)
 **Note:** Le saut de palier de LOW à HIGH coûte 9,03 dB au bilan de liaison
@@ -175,3 +175,5 @@ les opérations de routine.
   modulation, puis vérifier la santé du transpondeur — suivre CTG-014.
 - Si le contact touche à sa fin (< 1 min restante) : NE PAS tenter de changement de débit. Attendre
   le contact suivant.
+
+**PROCÉDURE SUIVANTE :** NOM-003 (Transmission des données au sol)

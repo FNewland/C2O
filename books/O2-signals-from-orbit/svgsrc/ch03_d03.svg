@@ -1,0 +1,38 @@
+<svg viewBox="0 0 640 318" role="img" aria-label="Three stacks side by side. OSI layers 1 to 3 and above; the CCSDS stack with physical, synchronisation and channel coding, TM/TC/AOS data link, and Space Packet; and the amateur stack with physical FSK or AFSK, G3RUH scrambler and NRZI, HDLC flags and bit stuffing, AX.25 frames, and KISS between radio and computer."><text x="64.0" y="20" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">OSI</text>
+<text x="261.0" y="20" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">CCSDS (agencies)</text>
+<text x="517.0" y="20" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">amateur (AX.25)</text>
+<rect x="8" y="32" width="112" height="52" rx="4" fill="none" stroke="currentColor"/>
+<text x="64.0" y="54.0" font-size="15" fill="currentColor" text-anchor="middle">3+ network</text>
+<text x="64.0" y="72.0" font-size="15" fill="currentColor" text-anchor="middle">and up</text>
+<rect x="8" y="88" width="112" height="126" rx="4" class="fig-acc" fill-opacity=".18"/>
+<text x="64.0" y="156.0" font-size="15" fill="currentColor" text-anchor="middle">2 data link</text>
+<rect x="8" y="218" width="112" height="70" rx="4" class="fig-sig" fill-opacity=".15"/>
+<text x="64.0" y="258.0" font-size="15" fill="currentColor" text-anchor="middle">1 physical</text>
+<rect x="136" y="32" width="250" height="52" rx="4" fill="none" stroke="currentColor"/>
+<text x="261.0" y="54.0" font-size="15" fill="currentColor" text-anchor="middle">Space Packet (133.0-B)</text>
+<text x="261.0" y="72.0" font-size="15" fill="currentColor" text-anchor="middle">APID, sequence count; IP, BP</text>
+<rect x="136" y="88" width="250" height="52" rx="4" class="fig-acc" fill-opacity=".18"/>
+<text x="261.0" y="110.0" font-size="15" fill="currentColor" text-anchor="middle">TM / TC / AOS frames</text>
+<text x="261.0" y="128.0" font-size="15" fill="currentColor" text-anchor="middle">(132.0-B, 232.0-B, 732.0-B)</text>
+<rect x="136" y="144" width="250" height="70" rx="4" class="fig-acc" fill-opacity=".32"/>
+<text x="261.0" y="166.0" font-size="15" fill="currentColor" text-anchor="middle">sync and channel coding</text>
+<text x="261.0" y="184.0" font-size="15" fill="currentColor" text-anchor="middle">ASM, randomiser, FEC</text>
+<text x="261.0" y="202.0" font-size="15" fill="currentColor" text-anchor="middle">(131.0-B)</text>
+<rect x="136" y="218" width="250" height="70" rx="4" class="fig-sig" fill-opacity=".15"/>
+<text x="261.0" y="240.0" font-size="15" fill="currentColor" text-anchor="middle">RF and modulation</text>
+<text x="261.0" y="258.0" font-size="15" fill="currentColor" text-anchor="middle">PCM/PM, BPSK, OQPSK, GMSK</text>
+<text x="261.0" y="276.0" font-size="15" fill="currentColor" text-anchor="middle">(401.0-B)</text>
+<rect x="402" y="32" width="230" height="52" rx="4" fill="none" stroke="currentColor"/>
+<text x="517.0" y="54.0" font-size="15" fill="currentColor" text-anchor="middle">mission telemetry</text>
+<text x="517.0" y="72.0" font-size="15" fill="currentColor" text-anchor="middle">in the information field</text>
+<rect x="402" y="88" width="230" height="52" rx="4" class="fig-acc" fill-opacity=".18"/>
+<text x="517.0" y="110.0" font-size="15" fill="currentColor" text-anchor="middle">AX.25 frame</text>
+<text x="517.0" y="128.0" font-size="15" fill="currentColor" text-anchor="middle">address, control, PID, FCS</text>
+<rect x="402" y="144" width="230" height="70" rx="4" class="fig-acc" fill-opacity=".32"/>
+<text x="517.0" y="175.0" font-size="15" fill="currentColor" text-anchor="middle">HDLC flags, bit stuffing,</text>
+<text x="517.0" y="193.0" font-size="15" fill="currentColor" text-anchor="middle">NRZI, G3RUH scrambler</text>
+<rect x="402" y="218" width="230" height="70" rx="4" class="fig-sig" fill-opacity=".15"/>
+<text x="517.0" y="249.0" font-size="15" fill="currentColor" text-anchor="middle">AFSK 1200 on FM,</text>
+<text x="517.0" y="267.0" font-size="15" fill="currentColor" text-anchor="middle">or 9600 Bd FSK/GMSK</text>
+<g stroke="currentColor" stroke-dasharray="3 3" stroke-width=".7"><line x1="120" y1="86.0" x2="136" y2="86.0"/><line x1="386" y1="86.0" x2="402" y2="86.0"/><line x1="120" y1="216.0" x2="136" y2="216.0"/><line x1="386" y1="216.0" x2="402" y2="216.0"/></g>
+<text x="632" y="311" font-size="15" fill="currentColor" text-anchor="end">KISS: how frames cross the radio–computer cable</text></svg>

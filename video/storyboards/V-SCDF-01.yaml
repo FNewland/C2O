@@ -15,7 +15,7 @@ ties:
   worksheets: [LW-1.4/A, LW-1.4/B, LW-1.4/C, LW-1.4/E]
   decisions: [D-1.4-PROBLEM, D-1.4-SPACE]
 sources:
-  - design/docs/oer/chapters (§4.1 mission need, §4.2 stakeholders and objectives)
+  - books/D1-concurrent-spacecraft-design/chapters (§4.1 mission need, §4.2 stakeholders and objectives)
   - design/configs/worksheets/learner_workbook.yaml (LW-1.4)
 
 setup:

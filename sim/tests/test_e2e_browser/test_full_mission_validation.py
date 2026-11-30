@@ -298,7 +298,7 @@ class TestFullMissionValidation:
         from datetime import datetime, timezone
         cuc_epoch = datetime(2000, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
         cuc_s = int((datetime.now(timezone.utc) - cuc_epoch).total_seconds())
-        _mcs_send_command(mcs, 9, 1, struct.pack('>I', cuc_s).hex(), "SET_TIME", log)
+        _mcs_send_command(mcs, 9, 128, struct.pack('>I', cuc_s).hex(), "SET_TIME", log)
 
         _mcs_send_command(mcs, 3, 27, "00 01", "HK_REQ_EPS", log)
 
@@ -405,7 +405,7 @@ class TestFullMissionValidation:
         mcs = w["mcs"]
         _pass_start(stack, w, 6, "ADVANCED OPERATIONS", log)
 
-        _mcs_send_command(mcs, 15, 9, "00", "S15_DUMP", log)
+        _mcs_send_command(mcs, 15, 128, "00", "S15_DUMP", log)
         time.sleep(8.0)
 
         # Check Delayed TM viewer for the dump
@@ -413,7 +413,7 @@ class TestFullMissionValidation:
         _delayed_tm_load_latest(w["delayed_tm"])
         _screenshot(w["delayed_tm"], "pass06_delayed_tm")
 
-        _mcs_send_command(mcs, 11, 17, "", "LIST_SCHEDULED", log)
+        _mcs_send_command(mcs, 11, 16, "", "LIST_SCHEDULED", log)
         _mcs_send_command(mcs, 15, 11, "00", "S15_CLEAR", log)
 
         # Check Radio

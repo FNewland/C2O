@@ -59,8 +59,8 @@
   },
   {
    "id": "eosat-1-on-board-data-handling-obdh/3-obc-modes/32-bootloader-state-machine/restricted-command-set-in-the-bootloader",
-   "en_hash": "f866d2ac384a16d7",
-   "fr_hash": "76e9dc8d55440199"
+   "en_hash": "c87c4dc92642c0cd",
+   "fr_hash": "645f00ba8630f377"
   },
   {
    "id": "eosat-1-on-board-data-handling-obdh/3-obc-modes/32-bootloader-state-machine/beacon-packet-sid-11",
@@ -119,8 +119,8 @@
   },
   {
    "id": "eosat-1-on-board-data-handling-obdh/8-commands",
-   "en_hash": "40b1d0cd41064bc7",
-   "fr_hash": "3a4f9101605519a5"
+   "en_hash": "4a280366bc5a0499",
+   "fr_hash": "a065fa4cc9794f38"
   },
   {
    "id": "eosat-1-on-board-data-handling-obdh/8-commands/81-time-management",
@@ -133,5 +133,5 @@
    "fr_hash": "4fd59bad5395d8ee"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

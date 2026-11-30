@@ -9,20 +9,20 @@ All wire formats are BIG-ENDIAN and mirror
 ``smo_simulator.service_dispatch`` exactly:
 
 ===============  ==========================================================
-TM(12,9)/(12,10) param_id(u16) value(f32) mon_id(u16) check_type(u8)
-                 severity(u8) low(f32) high(f32)                  [18 B]
+TM(12,12)        param_id(u16) value(f32) mon_id(u16) check_type(u8)
+                 severity(u8) low(f32) high(f32) entered(u8)      [19 B]
                  The 6-byte prefix (param_id + value) is the historical form
                  and is still accepted — older builds emit only that.
-TM(12,13)        count(u16) then per record:
+TM(12,9)         count(u16) then per record:
                  mon_id(u16) param_id(u16) check_type(u8) enabled(u8)
                  low(f32) high(f32)                               [14 B]
-TM(19,128)       count(u16) then per record:
+TM(19,11)        count(u16) then per record:
                  ea_id(u16) trigger_kind(u8) trigger_id(u16)
                  action_func_id(u8) enabled(u8)                    [7 B]
-TM(11,18)        count(u16) enabled(u8) next_id(u16) then per record:
+TM(11,10)        count(u16) enabled(u8) next_id(u16) then per record:
                  id(u16) exec_time(u32 CUC) apid(u16) service(u8)
                  subtype(u8) data_len(u8) n(u8) data[n]    [VARIABLE 12+n]
-TM(15,14)        n_stores(u8) then per record:
+TM(15,13)        n_stores(u8) then per record:
                  id(u8) count(u16) capacity(u16) enabled(u8)
                  fill_pct_x10(u16) flags(u8) wrap(u16) name_len(u8)
                  name[name_len]                           [VARIABLE 12+len]
@@ -86,7 +86,12 @@ def s12_event_to_param_id(event_id: int) -> Optional[int]:
 
 
 def parse_s12_transition(data: bytes, subtype: int) -> Optional[dict]:
-    """Decode TM(12,9) / TM(12,10).
+    """Decode TM(12,12), the check transition report.
+
+    The 19th octet (``entered``: 1 = into violation, 0 = back to nominal)
+    carries the direction; before the 2026-11 PUS-C renumbering the
+    direction was the subtype (9 = entered, 10 = cleared), which a short
+    historical packet without that octet still reports through ``subtype``.
 
     Returns ``None`` when the payload is too short to carry even the historical
     6-byte prefix. Fields beyond that prefix are omitted rather than faked when
@@ -95,11 +100,12 @@ def parse_s12_transition(data: bytes, subtype: int) -> Optional[dict]:
     if len(data) < 6:
         return None
     param_id, value = struct.unpack(">Hf", data[:6])
+    entered = (data[18] != 0) if len(data) >= 19 else subtype == 9
     out: dict[str, Any] = {
         "param_id": param_id,
         "value": value,
-        "transition": "out_of_limits" if subtype == 9 else "back_to_nominal",
-        "entered": subtype == 9,
+        "transition": "out_of_limits" if entered else "back_to_nominal",
+        "entered": entered,
     }
     if len(data) >= 18:
         mon_id, check_type, severity = struct.unpack(">HBB", data[6:10])
@@ -114,7 +120,7 @@ def parse_s12_transition(data: bytes, subtype: int) -> Optional[dict]:
     return out
 
 
-# TM(12,13) is decoded in `smo_common.reporting.decode`, because the dump
+# TM(12,9) is decoded in `smo_common.reporting.decode`, because the dump
 # store, the standalone delayed-TM viewer and the report generator all need it
 # and `smo_common` must not import the ground-segment package (layering). This
 # name is kept so every existing MCS call site and test keeps working, and so
@@ -123,7 +129,7 @@ parse_s12_definitions = decode_s12_definitions
 
 
 def parse_s19_definitions(data: bytes) -> list[dict]:
-    """Decode TM(19,128) — the full event-action rule table."""
+    """Decode TM(19,11) — the full event-action rule table."""
     if len(data) < 2:
         return []
     count = struct.unpack(">H", data[:2])[0]
@@ -147,7 +153,7 @@ def parse_s19_definitions(data: bytes) -> list[dict]:
 
 
 def parse_s11_schedule(data: bytes) -> Optional[dict]:
-    """Decode TM(11,18) — the detailed on-board schedule report.
+    """Decode TM(11,10) — the detailed on-board schedule report.
 
     Records are variable length (12 + n data bytes) so the walk is driven by
     each record's own ``n`` field. Entries come back sorted by execution time,
@@ -188,7 +194,7 @@ def parse_s11_schedule(data: bytes) -> Optional[dict]:
 
 
 def parse_s15_store_status(data: bytes) -> list[dict]:
-    """Decode TM(15,14) — on-board TM store status.
+    """Decode TM(15,13) — on-board TM store status.
 
     Variable stride (12 + name_len); the previous fixed-stride reader threw
     away name, fill %, overflow, circular and wrap count (defect #73).

@@ -29,33 +29,33 @@
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-1-verify-pre-calibration-state",
-   "en_hash": "164d0aac7ec262fd",
-   "fr_hash": "fa6dc77b094844b6"
+   "en_hash": "d8ff234040c38c7d",
+   "fr_hash": "47d3ec26b2ff8d3e"
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-2-close-the-shutter-for-dark-frame-acquisition",
-   "en_hash": "56ab7745c0f374ff",
-   "fr_hash": "a6e1476b4fa5b54f"
+   "en_hash": "ecea0416bf8abc6a",
+   "fr_hash": "a7de3f2b219cfe9c"
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-3-capture-the-dark-frame-set",
-   "en_hash": "abfc9ec622dce4cd",
-   "fr_hash": "75a41a0303504659"
+   "en_hash": "bd8f4b8365e2e235",
+   "fr_hash": "c18f16f0c1e86f0d"
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-3a-capture-the-flat-field-set",
-   "en_hash": "12109e0b8bd208e0",
-   "fr_hash": "13a559c488fd4f1f"
+   "en_hash": "0e263d32a4650337",
+   "fr_hash": "95c109ff18ea32d4"
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-4-verify-dark-frame-data-quality",
-   "en_hash": "1e373cdb41d13b51",
-   "fr_hash": "cbd623f7b689fbdf"
+   "en_hash": "168dc77c4b6036cb",
+   "fr_hash": "e9912516c93758ce"
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-5-open-the-shutter-and-return-to-standby",
-   "en_hash": "4a2d71be29a6645b",
-   "fr_hash": "8afa1de375b7fc56"
+   "en_hash": "a0790e2fad50d148",
+   "fr_hash": "cca4e4b003e7e299"
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-6-prepare-for-calibration-site-overpass",
@@ -64,8 +64,8 @@
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-7-capture-calibration-site-image",
-   "en_hash": "d847b84caa5257f1",
-   "fr_hash": "c13c27fc5bcaebe5"
+   "en_hash": "cb8f40cfd2e69409",
+   "fr_hash": "24de8ca6ca0742eb"
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-8-capture-second-calibration-image-different-integration-time",
@@ -79,8 +79,8 @@
   },
   {
    "id": "com-011-payload-calibration/procedure-steps/step-10-verify-data-stored-and-schedule-downlink",
-   "en_hash": "4774e1d3a5f185a8",
-   "fr_hash": "fa6e88e4597ee9a7"
+   "en_hash": "c45a1fbc2324bed5",
+   "fr_hash": "4ca34dc934672699"
   },
   {
    "id": "com-011-payload-calibration/off-nominal-handling",
@@ -98,5 +98,5 @@
    "fr_hash": "56b944a54839f18d"
   }
  ],
- "en_commit": "b41c0a9"
+ "en_commit": "94106f9"
 }

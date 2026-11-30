@@ -13,8 +13,8 @@ Déployer les panneaux solaires +Y et -Y et vérifier que les générateurs sola
 et SA-B) sont opérationnels après la séparation du lanceur. Confirmer le déploiement des panneaux
 par la télémesure, mesurer les courants de chaque chaîne et valider la production électrique totale
 par rapport aux prédictions pour l'angle solaire et la position orbitale actuels. Le satellite dispose de
-0,30 m² de surface de panneaux montés sur la structure (configuration repliée), portée à 0,78 m² après le déploiement des panneaux
-(0,24 m² par panneau sur les faces +Y et -Y).
+0,198 m² de surface de panneaux montés sur la structure (configuration repliée), portée à 0,438 m² après le déploiement des panneaux
+(0,120 m² par panneau sur les faces +Y et -Y).
 
 ## Prérequis
 - [ ] LEOP-001 (Première acquisition) terminée avec succès
@@ -40,14 +40,14 @@ par rapport aux prédictions pour l'angle solaire et la position orbitale actuel
 
 ### Étape 1 — Demander la télémesure EPS détaillée
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
-**Verify:** `eps.bus_voltage` (0x0105) dans la plage [29.6V, 34.6V] sous 10s --- bus = min(33.4 V, tension batterie) : la plage suit donc la batterie, et non un rail régulé
+**Verify:** `eps.bus_voltage` (0x0105) dans la plage [28.4V, 34.6V] sous 10s --- bus = min(33.4 V, tension batterie) : la plage suit donc la batterie, et non un rail régulé
 **Verify:** `eps.bat_soc` (0x0101) rapporté sous 10s
 **GO/NO-GO:** Télémesure EPS reçue normalement
 
 ### Étape 2 — Contrôler l'état de déploiement et le courant du panneau +Y
-**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 3) — masque de bits de déploiement `eps.wing_status`
+**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 1) — masque de bits de déploiement `eps.wing_status`
 **Verify:** `eps.wing_status` (0x0144) bit 0 positionné (0x01, panneau +Y DÉPLOYÉ) sous 10s
-**TC:** `GET_PARAM(param_id=0x0146)` (Service 20, Subtype 3) — `eps.sa_wing_py_current`
+**TC:** `GET_PARAM(param_id=0x0146)` (Service 20, Subtype 1) — `eps.sa_wing_py_current`
 **Verify:** `eps.sa_wing_py_current` (0x0146) > 0.1A au Soleil sous 10s
 **Note:** 0x0144 est l'unique source de vérité du déploiement (bit0=+Y déployé, bit1=-Y déployé,
 bit4/bit5 = déploiement en cours). 0x0110-0x0113 sont les indicateurs d'état des LIGNES d'alimentation du PDM
@@ -56,9 +56,9 @@ déploiement des panneaux.
 **GO/NO-GO:** Panneau +Y confirmé déployé et produisant du courant
 
 ### Étape 3 — Contrôler l'état de déploiement et le courant du panneau -Y
-**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 3) — masque de bits de déploiement `eps.wing_status`
+**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 1) — masque de bits de déploiement `eps.wing_status`
 **Verify:** `eps.wing_status` (0x0144) bit 1 positionné (0x02, panneau -Y DÉPLOYÉ) sous 10s
-**TC:** `GET_PARAM(param_id=0x0147)` (Service 20, Subtype 3) — `eps.sa_wing_my_current`
+**TC:** `GET_PARAM(param_id=0x0147)` (Service 20, Subtype 1) — `eps.sa_wing_my_current`
 **Verify:** `eps.sa_wing_my_current` (0x0147) > 0.1A au Soleil sous 10s
 **GO/NO-GO:** Panneau -Y confirmé déployé et produisant du courant
 
@@ -77,8 +77,8 @@ déploiement des panneaux.
 
 ### Étape 6 — Vérifier la symétrie des panneaux
 **Action:** Comparer les courants des panneaux +Y et -Y. Les deux panneaux doivent produire un courant similaire à angles solaires équivalents, à 15 % près l'un de l'autre.
-**TC:** `GET_PARAM(param_id=0x0146)` (Service 20, Subtype 3) — `eps.sa_wing_py_current`
-**TC:** `GET_PARAM(param_id=0x0147)` (Service 20, Subtype 3) — `eps.sa_wing_my_current`
+**TC:** `GET_PARAM(param_id=0x0146)` (Service 20, Subtype 1) — `eps.sa_wing_py_current`
+**TC:** `GET_PARAM(param_id=0x0147)` (Service 20, Subtype 1) — `eps.sa_wing_my_current`
 **Verify:** |0x0146 - 0x0147| / max(0x0146, 0x0147) < 0.15 sous 10s
 **Note:** Les courants des générateurs montés sur la structure sont `eps.sa_a_current` (0x0103) et `eps.sa_b_current`
 (0x0104) ; les courants par panneau ci-dessus excluent les faces de la structure.
@@ -98,7 +98,7 @@ déploiement des panneaux.
 
 ## État de sortie
 - Les deux panneaux DÉPLOYÉS (`eps.wing_status` 0x0144 = 0x03) et produisant de l'énergie ; la totalité
-  des 0,78 m² de surface de générateur disponible
+  des 0,438 m² de surface de générateur disponible
 - Aucun autre état modifié : lignes AOCS/charge utile/réchauffeurs/propulsion toujours sur OFF
 
 ## Postconditions
@@ -106,7 +106,7 @@ déploiement des panneaux.
 - [ ] Déploiement du panneau -Y confirmé par `eps.wing_status` (0x0144) bit 1 et `eps.sa_wing_my_current` (0x0147)
 - [ ] Production électrique totale mesurée et consignée (augmentation attendue avec les panneaux)
 - [ ] Symétrie des panneaux vérifiée à 15 % près
-- [ ] Évaluation du bilan de puissance terminée (0,78 m² de surface déployée)
+- [ ] Évaluation du bilan de puissance terminée (0,438 m² de surface déployée)
 - [ ] Rapport de vérification du générateur solaire et du déploiement des panneaux diffusé
 
 **PROCÉDURE SUIVANTE :** LEOP-007 (Mise sous tension séquentielle) --- l'ensemble AOCS y est alimenté,

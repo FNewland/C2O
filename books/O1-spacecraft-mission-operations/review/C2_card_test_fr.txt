@@ -1,0 +1,36 @@
+CTG-001: starts p.8 (verso), steps p.9–10  ** steps overflow the facing page by 1 page(s) **
+CTG-002: starts p.12 (verso), steps p.13
+CTG-003: starts p.14 (verso), steps p.15
+CTG-004: quick card on p.16; content 3.09 in of 3.62 in
+CTG-005: starts p.18 (verso), steps p.19–20  ** steps overflow the facing page by 1 page(s) **
+CTG-006: quick card on p.21; content 2.59 in of 3.62 in
+CTG-007: starts p.22 (verso), steps p.23–24  ** steps overflow the facing page by 1 page(s) **
+CTG-008: starts p.26 (verso), steps p.29  ** brief side runs onto p.27 **
+CTG-009: starts p.30 (verso), steps p.33  ** brief side runs onto p.31 **
+CTG-010: starts p.34 (verso), steps p.37  ** brief side runs onto p.35 **
+CTG-011: starts p.38 (verso), steps p.41–42  ** brief side runs onto p.39; steps overflow the facing page by 1 page(s) **
+CTG-012: quick card on p.43; content 3.17 in of 3.62 in
+CTG-013: quick card on p.43; content 3.01 in of 3.81 in
+CTG-014: quick card on p.44; content 2.44 in of 3.62 in
+CTG-015: quick card on p.44; content 2.59 in of 3.81 in
+CTG-016: quick card on p.45; content 2.44 in of 3.62 in
+CTG-017: quick card on p.45; content 2.44 in of 3.81 in
+CTG-018: quick card on p.46; content 1.93 in of 3.62 in
+CTG-019: starts p.48 (verso), steps p.49
+CTG-020: quick card on p.50; content 2.91 in of 3.62 in
+CTG-021: starts p.52 (verso), steps p.55  ** brief side runs onto p.53 **
+CTG-022: quick card on p.56; content 2.44 in of 3.62 in
+CTG-023: quick card on p.56; content 2.93 in of 3.81 in
+CTG-024: quick card on p.57; content 2.86 in of 3.62 in
+CTG-025: quick card on p.57; content 2.75 in of 3.81 in
+CTG-026: quick card on p.58; content 2.51 in of 3.62 in
+CTG-027: starts p.60 (verso), steps p.61
+CTG-028: quick card on p.62; content 2.86 in of 3.62 in
+CTG-029: quick card on p.62; content 2.59 in of 3.81 in
+CTG-030: quick card on p.63; content 2.44 in of 3.62 in
+EMG-001: starts p.64 (verso), steps p.67  ** brief side runs onto p.65 **
+EMG-002: starts p.68 (verso), steps p.69–70  ** steps overflow the facing page by 1 page(s) **
+EMG-003: starts p.72 (verso), steps p.75  ** brief side runs onto p.73 **
+EMG-004: starts p.76 (verso), steps p.77
+EMG-005: starts p.78 (verso), steps p.79
+EMG-006: starts p.80 (verso), steps p.81

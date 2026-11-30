@@ -160,7 +160,9 @@ def test_nom001_checklist_follows_the_card_with_the_printed_sheet_beside(provide
     assert cl["sheet_id"] == "WB-5.4-N001" and not cl["runnable"]
     assert [s["n"] for s in cl["steps"]] == ["1", "2", "3", "4", "5", "6", "7"]   # the CARD's steps
     s4 = cl["steps"][3]
-    assert s4["title"] == "Establish TTC Link" and s4["tcs"] == ["TTC_SWITCH_PRIMARY"]
+    # Book 2 baseline (2026-11-28): no transponder switch at a routine pass,
+    # so the link step only checks the lock.
+    assert s4["title"] == "Establish TTC Link" and s4["tcs"] == []
     assert any(c.get("param") == "ttc.link_status" and c["op"] == "==" for c in s4["checks"])
     assert [r["n"] for r in s4["ref"]] == ["4"]          # printed row 4 is the link step
     assert cl["steps"][6]["gonogo"]                     # the FD poll is a GO/NO-GO gate

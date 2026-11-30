@@ -101,6 +101,8 @@ exceeds 5 seconds, the AOCS will automatically trigger a protective transition t
 - NOMINAL: < 5.0 degrees
 - FINE_POINT: < 1.0 degree
 **Verify:** Attitude rates within nominal envelope
+**Note:** If `aocs.att_error` is growing, reinitialise the estimator warm (keep attitude, re-inflate covariance):
+**TC:** `AOCS_EST_RESET(mode=1)` (Service 8, Subtype 1, func_id 91) — only if the attitude error is growing
 **Action:** Monitor AOCS for 2-3 orbits to confirm stable operation post-sync
 **GO/NO-GO:** AOCS operating nominally — time sync recovery complete. Exit procedure.
 **BRANCH:** `aocs.mode != 1` -> GO `STEP-END` | NO-GO `STEP-5` (timeout 10 s)
@@ -181,3 +183,5 @@ Reference: COM-005 (AOCS Mode Transitions) and COM-013 (ADCS Commissioning Closu
 - COM-005: AOCS Mode Transitions; COM-013: ADCS Commissioning Closure & NOMINAL Declaration
 - Data dictionary for GPS receiver, OBDH, and AOCS subsystems
 - EMG-005: Loss of Attitude (if AOCS re-commissioning fails)
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

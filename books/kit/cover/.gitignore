@@ -1,0 +1,7 @@
+# Regenerable cover options (python3 make_cover.py); only the chosen cover_en/cover_fr are kept
+cover_*_*.png
+# The operations-room photographs are not published with the repository (photo options need them locally)
+src/room_*.jpg
+_gt.png
+!cover_en_bleed.png
+!cover_fr_bleed.png

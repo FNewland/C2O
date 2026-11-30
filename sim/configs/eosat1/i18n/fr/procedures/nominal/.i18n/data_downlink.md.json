@@ -29,8 +29,8 @@
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-1-confirm-link-quality",
-   "en_hash": "f68f1054751fe690",
-   "fr_hash": "e83dcba60cd74dcf"
+   "en_hash": "e7efdae084f3af07",
+   "fr_hash": "8d50a293ecf51b98"
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-2-record-baseline-storage-state",
@@ -39,23 +39,23 @@
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-3-raise-the-link-to-high",
-   "en_hash": "5f81bf91b74634e1",
-   "fr_hash": "9212c6a1d461e3eb"
+   "en_hash": "6c6e52365a1cb071",
+   "fr_hash": "82740f5db838b6e2"
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-3a-open-the-s13-transfer",
-   "en_hash": "fd7e2a8ffaf06d33",
-   "fr_hash": "5a4477b446e96863"
+   "en_hash": "2191b778407b577a",
+   "fr_hash": "2a6fa75563bc5824"
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-4-walk-the-segments-and-monitor-progress",
-   "en_hash": "86d9475234d2bcf6",
-   "fr_hash": "cb8beb85607cc0eb"
+   "en_hash": "685c13cef8850b1e",
+   "fr_hash": "a014e4d8312840c0"
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-5a-verify-the-product-checksum",
-   "en_hash": "d52e5a122b6c91bf",
-   "fr_hash": "d1579008812d4b79"
+   "en_hash": "1e7a0c5ce1f0d013",
+   "fr_hash": "48fdf58f7b892187"
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-5-verify-ground-reception",
@@ -64,8 +64,8 @@
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-6-terminate-downlink-session-and-release-the-high-tier",
-   "en_hash": "c2608b607672e285",
-   "fr_hash": "425e4919969efe8d"
+   "en_hash": "50bbb68e4c7c5b17",
+   "fr_hash": "5cd18ee2e3a01846"
   },
   {
    "id": "nom-003-data-downlink/procedure-steps/step-7-post-downlink-assessment",
@@ -79,9 +79,9 @@
   },
   {
    "id": "nom-003-data-downlink/post-conditions",
-   "en_hash": "0efde37ed375b15f",
-   "fr_hash": "25f2150e274fb71b"
+   "en_hash": "4b99a9ccd02aab1b",
+   "fr_hash": "49d555627c3d411c"
   }
  ],
- "en_commit": "5f4fa5a"
+ "en_commit": "2373ae0"
 }

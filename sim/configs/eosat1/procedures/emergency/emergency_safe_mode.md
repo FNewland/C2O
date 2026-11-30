@@ -27,7 +27,7 @@ timeline back to nominal operations.
 - `aocs.att_error` (0x0217) > 30 deg --- attitude anomaly
 - Any body rate > 2 deg/s --- tumbling
 - `obdh.reboot_count` (0x030A) incremented by >= 2 in 1 hour --- OBC instability
-- `tcs.temp_battery` (0x0407) outside range -10 degC to +45 degC --- thermal violation
+- `tcs.temp_battery` (0x0407) outside range 0 degC to +45 degC --- thermal violation
 - `ttc.link_status` (0x0501) != 2 (not LOCKED) for > 1 pass --- communication degraded
 - `obdh.mode` (0x0300) = EMERGENCY (2) --- autonomous transition detected
 
@@ -113,7 +113,7 @@ recovering, force the heater: `HEATER_BATTERY(on=1)` (func_id 40); return it to
 
 ### Step 5 --- Establish Stable Communication
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED).
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -128 dBm.
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm.
 **Verify:** `ttc.mode` (0x0500) = NOMINAL or SAFE.
 **Action:** If link marginal, schedule subsequent passes at high-elevation (> 20 deg) ground stations only.
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- TT&C subsystem housekeeping.
@@ -174,7 +174,7 @@ nothing to restore and this orbit verifies thermal state only.
 **TC:** `EPS_POWER_ON(line_index=8)` (Service 8, Subtype 1, func_id 19) --- the `prop` line first; HEATER_THRUSTER is refused while it is dark
 **Verify:** `eps.pl_prop` (0x014A) = 1 within 5s
 **TC:** `HEATER_THRUSTER(on=1)` (Service 8, Subtype 1, func_id 42) --- restore thruster heater.
-**Verify:** `eps.power_cons` (0x0106) within nominal budget (< 90W).
+**Verify:** `eps.power_cons` (0x0106) within nominal budget (< 30 W; NOMINAL orbit-average ≈ 22.9 W).
 **Verify:** All temperatures within nominal ranges.
 **GO/NO-GO:** Full thermal control restored, power margin adequate; no new anomaly -> GO `STEP-R4` | NO-GO `STEP-7` (max 2)
 
@@ -192,7 +192,7 @@ nothing to restore and this orbit verifies thermal state only.
 **Verify:** `eps.pl_payload` (0x0113) = 1 within 5s
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) --- payload STANDBY.
 **Verify:** `payload.mode` (0x0600) = STANDBY (1) within 10s.
-**Verify:** `eps.power_cons` (0x0106) within full operational budget (< 110W).
+**Verify:** `eps.power_cons` (0x0106) within full operational budget (< 50 W; worst case ≈ 46.1 W).
 **Verify:** Spacecraft remains power-positive across full orbit including eclipse.
 **GO/NO-GO:** Full nominal operations restored; no new anomaly. Close emergency and resume mission timeline. -> GO `STEP-END` | NO-GO `STEP-7` (max 2)
 **LABEL:** `STEP-END`
@@ -218,7 +218,7 @@ nothing to restore and this orbit verifies thermal state only.
 - [ ] `obdh.mode` (0x0300) = NOMINAL (0)
 - [ ] `aocs.mode` (0x020F) = NOMINAL (4) with `aocs.att_error` (0x0217) < 1.0 deg
 - [ ] `eps.bat_soc` (0x0101) > 60% and stable
-- [ ] `eps.bus_voltage` (0x0105) > 32.1V
+- [ ] `eps.bus_voltage` (0x0105) > 28.8V
 - [ ] All heaters operational, temperatures within nominal ranges
 - [ ] `payload.mode` (0x0600) = STANDBY (1) or higher
 - [ ] `ttc.link_status` (0x0501) = 2 (LOCKED) on scheduled passes
@@ -228,3 +228,5 @@ nothing to restore and this orbit verifies thermal state only.
 
 ## Recovery Path — Re-Powering Shed Loads
 After this procedure has stabilised the bus and the root cause is understood, **any subsystems whose power lines were de-energised during load shed must be brought back up in the controlled order defined by LEOP-007 (Sequential Power-On)**. Do **not** simply re-enable lines ad-hoc: LEOP-007 enforces the correct subsystem→line→mode sequencing, the inrush spacing, the thermal pre-conditioning of the OBC/battery heaters, and the AOCS/payload set_mode exemptions to the two-stage TC power gate. Cross-reference: `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**NEXT:** NOM-009 (Routine Health Check, then the mission timeline)

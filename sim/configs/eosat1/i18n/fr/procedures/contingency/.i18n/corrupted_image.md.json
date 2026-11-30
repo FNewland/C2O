@@ -49,8 +49,8 @@
   },
   {
    "id": "ctg-015-corrupted-image-recovery/procedure-steps/step-3-fpa-warm-abort-imaging-and-cool-down",
-   "en_hash": "58e1391f1f223138",
-   "fr_hash": "1c819af54bce8e79"
+   "en_hash": "e936db0792908283",
+   "fr_hash": "f8ac7d65024bd168"
   },
   {
    "id": "ctg-015-corrupted-image-recovery/procedure-steps/step-4-check-memory-segments",
@@ -74,9 +74,9 @@
   },
   {
    "id": "ctg-015-corrupted-image-recovery/contingency",
-   "en_hash": "1726738512cebe8b",
-   "fr_hash": "56793b7d7757ebde"
+   "en_hash": "a1eb8f34be67d865",
+   "fr_hash": "6739309bfef1dd18"
   }
  ],
- "en_commit": "d6b51dd"
+ "en_commit": "94106f9"
 }

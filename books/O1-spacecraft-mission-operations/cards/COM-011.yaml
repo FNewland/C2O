@@ -1,0 +1,343 @@
+# COM-011 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/payload_calibration.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-011
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Payload Calibration
+  fr: Étalonnage de la charge utile
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: payload_ops
+support:
+- aocs
+go_authority: flight_director
+duration:
+  en: 2 orbits + dump pass within 6 h
+  fr: 2 orbites + passage de vidage sous 6 h
+revision:
+  id: '1.2'
+  date: '2026-11-03'
+  note:
+    en: >-
+      2026-11-03: the FPA cooler is off in STANDBY; Step 1 switches it on, Steps 3 and 5 no longer command STANDBY.
+      1.1 — 2026-08c: entry/exit states declared; runs AFTER COM-012 (first light) per the definitive commissioning
+      order.
+    fr: >-
+      2026-11-03 : le refroidisseur du FPA est arrêté en STANDBY ; l'étape 1 le met en marche, les étapes 3 et 5
+      ne commandent plus STANDBY. 1.1 — 2026-08c : états d'entrée et de sortie déclarés ; s'exécute APRÈS COM-012
+      (première lumière) selon l'ordre définitif de la mise en service.
+objective:
+  en: >-
+    Calibrate the imager radiometrically with dark frames, flat fields and a calibration-site linearity set.
+  fr: >-
+    Étalonner radiométriquement l'imageur avec des images d'obscurité, des champs plats et une série de linéarité
+    sur un site d'étalonnage.
+trigger: null
+entry_state:
+  en: COM-012 end state. Payload STANDBY, cooler off; NOMINAL; downlink LOW.
+  fr: >-
+    État final de COM-012. Charge utile en STANDBY, refroidisseur arrêté ; NOMINAL ; liaison descendante LOW.
+preconditions:
+- en: COM-012 complete; payload in STANDBY
+  fr: COM-012 terminée ; charge utile en STANDBY
+- en: FINE_POINT (mode 5) available; `eps.bat_soc` > 70 %
+  fr: FINE_POINT (mode 5) disponible ; `eps.bat_soc` > 70 %
+- en: Calibration-site overpass this or next orbit
+  fr: Survol d'un site d'étalonnage à cette orbite ou la suivante
+- en: Dump pass within 6 h; calibration engineer on console
+  fr: Passage de vidage sous 6 h ; ingénieur d'étalonnage en console
+telemetry:
+- parameter: payload.fpa_ready
+  label:
+    en: FPA ready
+    fr: FPA prêt
+  expected:
+    en: 1 before any calibration
+    fr: 1 avant tout étalonnage
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.fpa_temp
+  label:
+    en: null
+    fr: null
+  expected:
+    en: −16.5 to −14.5 °C
+    fr: −16,5 à −14,5 °C
+  watch_for: null
+  red_line: < -26 or > 17 °C
+  derived: false
+- parameter: payload.cal_abort_reason
+  label:
+    en: Calibration abort reason
+    fr: Cause d'interruption de l'étalonnage
+  expected:
+    en: 0 after each run
+    fr: 0 après chaque séquence
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.cal_valid_mask
+  label:
+    en: Calibrated bands
+    fr: Bandes étalonnées
+  expected:
+    en: 15 (all four bands)
+    fr: 15 (les quatre bandes)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 5 for the site, then 4
+    fr: 5 pour le site, puis 4
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: >-
+      Calibration stops with a non-zero abort reason: 4 = FPA left its band (wait, check cooler margin); 2/3 = shutter
+      or lamp moved; fix, repeat that step.
+    fr: >-
+      SI : l'étalonnage s'arrête avec une cause non nulle : 4 = FPA hors plage (attendre, vérifier la marge du refroidisseur)
+      ; 2/3 = obturateur ou lampe déplacés ; corriger, reprendre l'étape.
+  goto: []
+- kind: IF
+  text:
+    en: >-
+      Shutter will not close: re-send the absolute position command (not the cycle command); persistent means skip
+      dark frames and go to CTG-006.
+    fr: >-
+      SI : l'obturateur ne se ferme pas : renvoyer la commande de position absolue (pas la commande de cycle) ;
+      si cela persiste, sauter les images d'obscurité et passer à CTG-006.
+  goto:
+  - CTG-006
+- kind: IF
+  text:
+    en: 'Site cloudy: capture anyway; schedule a repeat over another clear site.'
+    fr: 'SI : site nuageux : acquérir quand même ; programmer une reprise sur un autre site dégagé.'
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Start the cooler; check storage
+    fr: Démarrer le refroidisseur ; vérifier la mémoire
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: FPA_COOLER
+    args: on=1
+  expected:
+  - en: '`payload.fpa_ready` = 1 (≤ 600 s); > 1000 MB free'
+    fr: '`payload.fpa_ready` = 1 (≤ 600 s) ; > 1000 Mo libres'
+- n: '2'
+  title:
+    en: Close the shutter; dark-frame set
+    fr: Fermer l'obturateur ; série d'obscurité
+  who: payload_ops
+  caution:
+  - en: Do not command STANDBY; it stops the cooler.
+    fr: Ne pas commander STANDBY ; cela arrête le refroidisseur.
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_SHUTTER
+    args: position=0
+  - pus: TC[8,1]
+    name: PAYLOAD_START_CALIBRATION
+    args: mode=0
+  expected:
+  - en: '`payload.mode` = 3; ends ≤ 120 s; abort reason 0'
+    fr: '`payload.mode` = 3 ; fin ≤ 120 s ; cause d''interruption 0'
+  - en: 'Ground: dark mean < 100 DN, σ < 10 DN'
+    fr: 'Sol : obscurité moyenne < 100 DN, σ < 10 DN'
+- n: '3'
+  title:
+    en: Flat-field set
+    fr: Série de champs plats
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_SHUTTER
+    args: position=1
+  - pus: TC[8,1]
+    name: PAYLOAD_CAL_LAMP
+    args: on=1
+  - pus: TC[8,1]
+    name: PAYLOAD_START_CALIBRATION
+    args: mode=1
+  - pus: TC[8,1]
+    name: PAYLOAD_CAL_LAMP
+    args: on=0
+  expected:
+  - en: Ends ≤ 120 s; reason 0; `payload.cal_valid_mask` = 15
+    fr: Fin ≤ 120 s ; cause 0 ; `payload.cal_valid_mask` = 15
+- n: '4'
+  title:
+    en: FINE_POINT for the site
+    fr: FINE_POINT pour le site
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=5
+  expected:
+  - en: '`aocs.mode` = 5 (≤ 30 s); error < 0.1°'
+    fr: '`aocs.mode` = 5 (≤ 30 s) ; erreur < 0,1°'
+  if_not:
+    en: 'Refused: `AOCS_FINE_READY_CHECK`; fix the leg'
+    fr: 'Refusée : `AOCS_FINE_READY_CHECK` ; corriger la condition'
+- n: '5'
+  title:
+    en: Site image at nominal integration (2 ms)
+    fr: Image du site à l'intégration nominale (2 ms)
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=2
+  - pus: TC[8,1]
+    name: PAYLOAD_CAPTURE
+    args: scene_id=0, lines=2048
+  expected:
+  - en: Scene id increments ≤ 30 s; log time, position, sun angle
+    fr: L'identifiant de scène augmente ≤ 30 s ; consigner heure, position, angle solaire
+- n: '6'
+  title:
+    en: Linearity images at 1 ms and 4 ms
+    fr: Images de linéarité à 1 ms et 4 ms
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_INTEGRATION_TIME
+    args: 1.00, then 4.00 ms
+    args_fr: 1,00, puis 4,00 ms
+  - pus: TC[8,1]
+    name: PAYLOAD_CAPTURE
+    args: scene_id=0, lines=2048
+  expected:
+  - en: Two captures (ground checks ½× and 2× signal)
+    fr: Deux prises de vue (le sol vérifie ½× et 2× le signal)
+- n: '7'
+  title:
+    en: Restore STANDBY, 2 ms and NOMINAL
+    fr: Rétablir STANDBY, 2 ms et NOMINAL
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=1
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_INTEGRATION_TIME
+    args: 2.00 ms
+    args_fr: 2,00 ms
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=4
+  expected:
+  - en: '`payload.mode` = 1; `tcs.cooler_fpa` = 0; `aocs.mode` = 4 (≤ 30 s)'
+    fr: '`payload.mode` = 1 ; `tcs.cooler_fpa` = 0 ; `aocs.mode` = 4 (≤ 30 s)'
+  go:
+    en: Calibration data stored; dump scheduled
+    fr: Données d'étalonnage stockées ; vidage programmé
+end_state:
+- en: Payload STANDBY, cooler off, shutter open, lamp off, 2 ms; NOMINAL; products await the dump
+  fr: >-
+    Charge utile en STANDBY, refroidisseur arrêté, obturateur ouvert, lampe éteinte, 2 ms ; NOMINAL ; produits en
+    attente de vidage
+next_card:
+  id: COM-013
+  title:
+    en: ADCS Commissioning Closure & NOMINAL Declaration
+    fr: Clôture de la mise en service du SCAO et déclaration NOMINAL
+  note: null
+signoff:
+  lead: payload_ops
+  third: pass
+notes:
+- en: >-
+    Post-conditions: Dark frame set captured at the operational FPA setpoint (-15 C) with `payload.cal_abort_reason`
+    (0x0645) = 0 / Flat field set captured; `payload.cal_valid_mask` (0x0646) = 0x0F / Dark current mean < 100 DN,
+    std dev < 10 DN / Calibration site image captured with metadata (position, geometry, timestamp) / Multi-integration-time
+    image set captured for linearity assessment / All calibration data stored on mass memory / Data downlink scheduled
+    / Payload returned to STANDBY, cooler off / AOCS returned to NOMINAL (mode 4) / Radiometric Calibration Report
+    to be generated after data analysis
+  fr: null
+- en: >-
+    C1 cut, background: Capture dark frames with the shutter closed to characterize FPA dark current and fixed-pattern
+    noise at the operational temperature. Acquire images over a known radiometric calibration site for absolute
+    calibration verification. Validate detector linearity and inter-band registration.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If dark frame mean > 200 DN: FPA temperature may have drifted warm. Check `payload.fpa_temp`.
+    If it is warmer than -14.5 C, wait for the cooler to re-stabilise and check `payload.cooler_margin_k`. If at
+    setpoint, elevated dark current may indicate FPA degradation — log anomaly, proceed with calibration.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the shutter does not close: re-send `PAYLOAD_SET_SHUTTER(position=0)`. Do NOT use `PAYLOAD_CYCLE_SHUTTER`
+    to reach a known position — it counts blade transitions, so an odd count ends on the OPPOSITE position from
+    where it started. If persistent, shutter mechanism may be stuck. Skip dark frame calibration. Acquire dark frames
+    during eclipse nightside pass as alternative (natural darkness instead of mechanical shutter).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If calibration site obscured by cloud: Proceed with capture anyway for detector exercise.
+    Schedule repeat calibration over an alternative clear site (e.g., Sahara, Antarctica, ocean). Multiple calibration
+    opportunities exist per week.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If linearity images show non-linear response (> 5% deviation from expected): Log anomaly.
+    May indicate detector saturation, ADC issue, or compression artifact. Capture additional images at finer integration
+    time steps for detailed characterization.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If image frame count does not increment: Data storage write failure. Check mass memory
+    via `GET_PARAM(payload.mem_used_mb)` — `payload.mem_used_mb` — and `payload.product_count`, which counts CATALOGUED
+    products rather than raw fill. If storage interface fault, attempt payload power cycle. If persistent, investigate
+    OBDH mass memory controller.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If FPA temperature drifts during calibration: Cooler may be struggling under imaging load
+    (detector dissipation). Monitor the trend. A calibration that loses the regulation band aborts itself with `cal_abort_reason`
+    = 4 and discards the half-made coefficients, which is correct behaviour. Check `payload.cooler_margin_k`: the
+    imaging load adds 2 W and costs about 1.1 K of achievable lift, so a campaign that holds while idle can lose
+    regulation the moment the detector is read out. Investigate cooler capacity.
+  fr: null
+position_roles:
+  flight_director: Authorize calibration
+  payload_ops: Execute calibration sequence, verify image quality
+  aocs: Fine-ready check and FINE_POINT / NOMINAL for the calibration site (Steps 6, 9)
+source:
+  en: sim/configs/eosat1/procedures/commissioning/payload_calibration.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/payload_calibration.md
+  baseline: 4a59821
+  index_name: Payload Calibration
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (11 steps, 36 TCs, 481 words on the do side)
+  stats:
+    steps: 11
+    tc: 36
+    branches: 0
+    tlm_rows: 6
+    do_words: 481
+    brief_words: 477
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'hex-left: 0x0F'
+  - 'tlm-derived: 6 of 8 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 1

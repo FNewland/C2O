@@ -314,19 +314,19 @@ class ServiceDispatcher:
         }
 
     # ─── S2 Device Access ───────────────────────────────────────────
-    # PUS Service 2 — low-level device access (on/off, register load/dump)
-    # Subtypes:
-    #   1 = Distribute on/off
-    #   2 = Distribute register load
-    #   3 = Distribute register dump
-    #   5 = Distribute on/off with verification
-    #   6 = Report on/off status
+    # PUS Service 2 — low-level device access, ECSS-E-ST-70-41C numbering:
+    #   TC[2,1] distribute on/off device commands   device_id(2) + state(1)
+    #   TC[2,8] acquire data from physical devices  device_id(2)
+    #           → TM[2,9] physical device data report  device_id(2) + state(1)
+    # (Before the 2026-11 PUS-C renumbering the status request was TC[2,6]
+    # with a TM[2,6] reply, and an uncatalogued TC[2,5] "on/off with
+    # verify" existed; in the standard 2,5/2,6 are register-dump messages.)
 
     def _handle_s2(self, subtype: int, data: bytes, primary_header=None) -> list[bytes]:
-        """S2 Device Access — device-level on/off control and register access."""
+        """S2 Device Access — device-level on/off control and status."""
         responses = []
         if subtype == 1 and len(data) >= 3:
-            # S2.1: Distribute on/off — device_id(2) + state(1)
+            # TC[2,1]: Distribute on/off — device_id(2) + state(1)
             device_id = struct.unpack('>H', data[:2])[0]
             state = bool(data[2])
             success = self._set_device_state(device_id, state)
@@ -338,31 +338,15 @@ class ServiceDispatcher:
                 # it were bytes — `len(primary_header)` — raising mid-dispatch.)
             else:
                 logger.warning("S2.1 DEVICE ON/OFF failed: device_id=0x%04X not found", device_id)
-        elif subtype == 5 and len(data) >= 3:
-            # S2.5: Distribute on/off with verification
-            device_id = struct.unpack('>H', data[:2])[0]
-            state = bool(data[2])
-            success = self._set_device_state(device_id, state)
-            if success:
-                logger.info("S2.5 DEVICE ON/OFF WITH VERIFY: device_id=0x%04X, state=%d", device_id, state)
-                # Verify the state was set
-                actual_state = self._get_device_state(device_id)
-                resp_data = struct.pack('>HB', device_id, int(actual_state))
-                responses.append(self._engine.tm_builder._pack_tm(
-                    service=2, subtype=6, data=resp_data
-                ))
-                # S1 verification emitted centrally by _dispatch_tc (see S2.1).
-            else:
-                logger.warning("S2.5 DEVICE ON/OFF WITH VERIFY failed: device_id=0x%04X", device_id)
-        elif subtype == 6 and len(data) >= 2:
-            # S2.6: Report on/off status — device_id(2)
+        elif subtype == 8 and len(data) >= 2:
+            # TC[2,8]: Acquire device status — device_id(2) → TM[2,9]
             device_id = struct.unpack('>H', data[:2])[0]
             state = self._get_device_state(device_id)
             resp_data = struct.pack('>HB', device_id, int(state))
             responses.append(self._engine.tm_builder._pack_tm(
-                service=2, subtype=6, data=resp_data
+                service=2, subtype=9, data=resp_data
             ))
-            logger.info("S2.6 DEVICE STATUS REPORT: device_id=0x%04X, state=%d", device_id, int(state))
+            logger.info("S2.8 DEVICE STATUS REPORT: device_id=0x%04X, state=%d", device_id, int(state))
         return responses
 
     def _set_device_state(self, device_id: int, on_off: bool) -> bool:
@@ -461,8 +445,10 @@ class ServiceDispatcher:
             self._engine.set_hk_enabled(sid, True)
             logger.info("S3 CREATE HK SID %d, interval=%.1fs, %d params",
                        sid, interval_s, len(param_ids))
-        elif subtype == 2 and len(data) >= 2:
-            # Delete HK definition
+        elif subtype == 3 and len(data) >= 2:
+            # TC[3,3] delete a housekeeping parameter report definition
+            # (was the uncatalogued subtype 2 before the 2026-11 PUS-C
+            # renumbering; TC[3,2] is "create a diagnostic report").
             sid = struct.unpack('>H', data[:2])[0]
             self._s3_custom_sids.pop(sid, None)
             self._engine.set_hk_enabled(sid, False)
@@ -478,12 +464,14 @@ class ServiceDispatcher:
                 sid, self._engine.params, hk_structure=hk_struct, **kw)
             if pkt:
                 return [pkt]
-        elif subtype in (3, 5) and len(data) >= 2:
-            # Enable periodic HK (5 = ECSS, 3 = legacy)
+        elif subtype == 5 and len(data) >= 2:
+            # TC[3,5] enable periodic HK. (The legacy aliases 3 and 4 for
+            # enable/disable were removed in the 2026-11 PUS-C renumbering:
+            # in ECSS-E-ST-70-41C TC[3,3]/[3,4] delete report definitions.)
             sid = struct.unpack('>H', data[:2])[0]
             self._engine.set_hk_enabled(sid, True)
-        elif subtype in (4, 6) and len(data) >= 2:
-            # Disable periodic HK (6 = ECSS, 4 = legacy)
+        elif subtype == 6 and len(data) >= 2:
+            # TC[3,6] disable periodic HK
             sid = struct.unpack('>H', data[:2])[0]
             if self._is_bootloader_beacon_sid(sid):
                 # SID 11 on APID 2 is the *only* telemetry the bootloader
@@ -504,11 +492,6 @@ class ServiceDispatcher:
             sid = struct.unpack('>H', data[:2])[0]
             interval_s = struct.unpack('>f', data[2:6])[0]
             self._engine.set_hk_interval(sid, max(1.0, interval_s))
-        elif subtype == 5 and len(data) >= 6:
-            # Legacy: subtype 5 with 6 bytes = modify interval
-            sid = struct.unpack('>H', data[:2])[0]
-            interval_s = struct.unpack('>f', data[2:6])[0]
-            self._engine.set_hk_interval(sid, max(1.0, interval_s))
         return []
 
     # ─── S5 Event Reporting ──────────────────────────────────────────
@@ -523,12 +506,14 @@ class ServiceDispatcher:
             # Disable event type
             event_type = data[0]
             self._s5_enabled_types.discard(event_type)
-        elif subtype == 7:
-            # Enable ALL event types
+        elif subtype == 128:
+            # Enable ALL event types — mission-specific TC[5,128] (was the
+            # uncatalogued subtype 7 before the 2026-11 PUS-C renumbering;
+            # in ECSS-E-ST-70-41C TC[5,7] reports the disabled-event list).
             for etype in range(1, 5):
                 self._s5_enabled_types.add(etype)
-        elif subtype == 8:
-            # Disable ALL event types
+        elif subtype == 129:
+            # Disable ALL event types — mission-specific TC[5,129]
             self._s5_enabled_types.clear()
         return []
 
@@ -2188,8 +2173,16 @@ class ServiceDispatcher:
         })
 
     def _handle_s9(self, subtype: int, data: bytes) -> list[bytes]:
-        """S9 Time Management."""
-        if subtype == 1 and len(data) >= 4:
+        """S9 Time Management.
+
+        ECSS-E-ST-70-41C defines TC[9,1] (set the time-report rate) and the
+        TM[9,2] CUC time report, but no request to SET the on-board time and
+        no one-shot report request. EOSAT-1 uses mission-specific subtypes:
+          TC[9,128] SET_TIME      CUC coarse(4) [+ fine(2)]
+          TC[9,129] REQUEST_TIME  → TM[9,2]
+        (Before the 2026-11 PUS-C renumbering these were TC[9,1] / TC[9,2].)
+        """
+        if subtype == 128 and len(data) >= 4:
             # SET_TIME. The body is CUC seconds since J2000 — coarse u32, plus
             # an OPTIONAL fine u16 (1/65536 s) for the full 6-octet CUC. The
             # 4-octet coarse-only form is still accepted; a client that sends a
@@ -2205,10 +2198,10 @@ class ServiceDispatcher:
                                           "cuc_seconds": cuc_seconds})
                 if result.get("success"):
                     self._emit_clock_jump_event(
-                        0x030C, "OBC clock set by ground (S9,1)",
+                        0x030C, "OBC clock set by ground (S9,128)",
                         float(result.get("time_jump_s", 0.0)), obdh)
-        elif subtype == 2:
-            # Request time report. No argument: TMBuilder reads the on-board
+        elif subtype == 129:
+            # Request time report (TC[9,129] → TM[9,2]). No argument: TMBuilder reads the on-board
             # clock through the engine's time source, which is the one seam
             # for on-board time (TIME_ARCHITECTURE.md Part C.3).
             pkt = self._engine.tm_builder.build_time_report()
@@ -2218,7 +2211,19 @@ class ServiceDispatcher:
     # ─── S11 Time-tagged Scheduling ──────────────────────────────────
 
     def _handle_s11(self, subtype: int, data: bytes) -> list[bytes]:
-        """S11 Time-tagged Command Scheduling."""
+        """S11 Time-based scheduling, ECSS-E-ST-70-41C numbering.
+
+          TC[11,1]  enable schedule execution
+          TC[11,2]  disable schedule execution
+          TC[11,3]  reset: execution DISABLED and every activity deleted
+          TC[11,4]  insert activity   exec_time_cuc(4) + embedded TC
+                    → TM[11,128] insert acknowledgement  cmd_id(2)
+                      (mission-specific: the handle TC[11,5] takes)
+          TC[11,5]  delete one activity   cmd_id(2)
+          TC[11,16] detail-report all activities → TM[11,10]
+        Before the 2026-11 renumbering EOSAT-1 used 13/9/11/4/7/17 and
+        replied TM[11,5] / TM[11,18].
+        """
         scheduler = getattr(self._engine, '_tc_scheduler', None)
         if scheduler is None:
             return []
@@ -2228,19 +2233,24 @@ class ServiceDispatcher:
             cmd_id = scheduler.insert(exec_time, tc_pkt)
             resp_data = struct.pack('>H', cmd_id)
             return [self._engine.tm_builder._pack_tm(
-                service=11, subtype=5, data=resp_data
+                service=11, subtype=128, data=resp_data
             )]
-        elif subtype == 7 and len(data) >= 2:
+        elif subtype == 5 and len(data) >= 2:
             cmd_id = struct.unpack('>H', data[:2])[0]
             scheduler.delete(cmd_id)
-        elif subtype == 9:
+        elif subtype == 2:
             scheduler.disable_schedule()
-        elif subtype == 11:
-            scheduler.delete_all()
-        elif subtype == 13:
+        elif subtype == 3:
+            reset = getattr(scheduler, 'reset', None)
+            if callable(reset):
+                reset()
+            else:
+                scheduler.disable_schedule()
+                scheduler.delete_all()
+        elif subtype == 1:
             scheduler.enable_schedule()
-        elif subtype == 17:
-            # Detailed on-board schedule report → TM(11,18).
+        elif subtype == 16:
+            # Detailed on-board schedule report → TM(11,10).
             #
             # Header:  count(u16) + schedule_enabled(u8) + next_id(u16)
             # Record:  id(u16) + exec_time_cuc(u32) + apid(u16) + service(u8)
@@ -2271,7 +2281,7 @@ class ServiceDispatcher:
             enabled = 1 if status.get('enabled', True) else 0
             next_id = int(status.get('next_id', 0)) & 0xFFFF
             return self._engine.tm_builder.pack_tm_segmented(
-                11, 18,
+                11, 10,
                 prefix=lambda n: struct.pack('>HBH', n, enabled, next_id),
                 records=records)
         return []
@@ -2285,42 +2295,44 @@ class ServiceDispatcher:
     def _handle_s12(self, subtype: int, data: bytes) -> list[bytes]:
         """S12 On-Board Monitoring — parameter limit checking.
 
-        Subtypes:
-          1  enable monitoring (global)
-          2  disable monitoring (global)
-          3  enable ONE definition   — mon_id(2)
-          4  disable ONE definition  — mon_id(2)
-          6  add definition          — see wire formats below
-          7  delete definition       — mon_id(2)
-          12 report all definitions  → TM(12,13)
+        ECSS-E-ST-70-41C numbering (2026-11 renumbering; the old EOSAT-1
+        subtypes are in brackets):
+          15 enable the PMON function (global)           [was 1]
+          16 disable the PMON function (global)          [was 2]
+          1  enable ONE definition   — mon_id(2)         [was 3]
+          2  disable ONE definition  — mon_id(2)         [was 4]
+          5  add definition          — see wire formats  [was 6]
+          6  delete definition       — mon_id(2)         [was 7]
+          8  report all definitions  → TM(12,9)          [was 12 → TM(12,13)]
+        Check transitions are reported in TM(12,12) [was TM(12,9)/(12,10)].
 
-        TC(12,6) accepts two wire formats, distinguished by length:
+        TC(12,5) accepts two wire formats, distinguished by length:
           * 13 bytes (preferred): mon_id(u16) + param_id(u16) + check_type(u8)
             + low_limit(f32) + high_limit(f32)
           * 11 bytes (legacy MCS form): param_id(u16) + check_type(u8)
             + low_limit(f32) + high_limit(f32); mon_id is taken to be param_id
         """
-        if subtype == 1:
-            # Enable monitoring
+        if subtype == 15:
+            # Enable the parameter monitoring function
             self._s12_enabled = True
-        elif subtype == 2:
-            # Disable monitoring
+        elif subtype == 16:
+            # Disable the parameter monitoring function
             self._s12_enabled = False
-        elif subtype in (3, 4) and len(data) >= 2:
-            # Per-definition enable (3) / disable (4)
+        elif subtype in (1, 2) and len(data) >= 2:
+            # Per-definition enable (1) / disable (2)
             mon_id = struct.unpack('>H', data[:2])[0]
             defn = self._s12_definitions.get(mon_id)
             if defn is None:
                 return self.generate_s1_exec_fail(
                     self._request_id, 0x0007,
                     f"S12 monitoring definition 0x{mon_id:04X} is not defined")
-            defn['enabled'] = (subtype == 3)
-            if subtype == 4:
+            defn['enabled'] = (subtype == 1)
+            if subtype == 2:
                 # A disabled monitor must not carry a stale delta baseline.
                 defn['last_value'] = None
             logger.info("S12 definition 0x%04X %s", mon_id,
-                        "ENABLED" if subtype == 3 else "DISABLED")
-        elif subtype == 6 and len(data) >= 11:
+                        "ENABLED" if subtype == 1 else "DISABLED")
+        elif subtype == 5 and len(data) >= 11:
             # Add monitoring definition
             if len(data) >= 13:
                 mon_id, param_id = struct.unpack('>HH', data[:4])
@@ -2342,14 +2354,14 @@ class ServiceDispatcher:
                 'last_value': None,
                 'severity': 'WARNING',
                 'name': f"ground_mon_0x{mon_id:04X}",
-                'description': 'Added from ground via TC(12,6)',
+                'description': 'Added from ground via TC(12,5)',
             }
-        elif subtype == 7 and len(data) >= 2:
+        elif subtype == 6 and len(data) >= 2:
             # Delete monitoring definition
             mon_id = struct.unpack('>H', data[:2])[0]
             self._s12_definitions.pop(mon_id, None)
-        elif subtype == 12:
-            # Report all monitoring definitions → TM(12,13).
+        elif subtype == 8:
+            # Report all monitoring definitions → TM(12,9).
             # Record: mon_id(u16) + param_id(u16) + check_type(u8)
             #         + enabled(u8) + low(f32) + high(f32)   [14 bytes]
             records = [
@@ -2364,27 +2376,27 @@ class ServiceDispatcher:
             # twice the 256-octet mission limit. Segmented on the CCSDS
             # grouping flags (raised 2026-08-21).
             return self._engine.tm_builder.pack_tm_segmented(
-                12, 13, prefix=lambda n: struct.pack('>H', n), records=records)
+                12, 9, prefix=lambda n: struct.pack('>H', n), records=records)
         return []
 
     def build_s12_transition_report(self, violation: dict, entered: bool) -> bytes:
-        """Build TM(12,9) (limit entered) / TM(12,10) (returned to nominal).
+        """Build TM(12,12), the check transition report.
 
-        Wire format (big-endian), a strict superset of what the MCS already
-        parses (``param_id`` + ``value``):
+        Wire format (big-endian):
 
             param_id(u16) value(f32) mon_id(u16) check_type(u8)
-            severity(u8) low_limit(f32) high_limit(f32)          [18 bytes]
+            severity(u8) low_limit(f32) high_limit(f32) entered(u8)   [19 bytes]
 
-        12,9 / 12,10 are the subtypes the ground already decodes
-        (``tm_processor._process_monitoring``); emitting them turns that dead
-        branch live and stops S12 alarms being filed under "unknown" because
-        they arrived only as synthetic 0x9xxx S5 events (defect #69).
+        ``entered`` is 1 for a transition INTO violation and 0 for the return
+        to nominal. Before the 2026-11 PUS-C renumbering the two directions
+        were separate subtypes, TM(12,9) and TM(12,10), with the same first
+        18 octets; ECSS-E-ST-70-41C has one check-transition report, and
+        TM(12,9) is now the definition report.
         """
         return self._engine.tm_builder._pack_tm(
-            service=12, subtype=9 if entered else 10,
+            service=12, subtype=12,
             data=struct.pack(
-                '>HfHBBff',
+                '>HfHBBffB',
                 int(violation['param_id']) & 0xFFFF,
                 float(violation.get('value') or 0.0),
                 int(violation.get('mon_id', violation['param_id'])) & 0xFFFF,
@@ -2392,6 +2404,7 @@ class ServiceDispatcher:
                 int(violation.get('severity', 2)) & 0xFF,
                 float(violation.get('low_limit', 0.0)),
                 float(violation.get('high_limit', 0.0)),
+                1 if entered else 0,
             ),
         )
 
@@ -2598,15 +2611,26 @@ class ServiceDispatcher:
         return DEFAULT_IMAGE_SIZE_MB
 
     def _handle_s13(self, subtype: int, data: bytes) -> list[bytes]:
-        """S13 Large Data Transfer — create/manage/complete transfer sessions."""
-        if subtype == 1 and len(data) >= 4:
-            # S13.1: Create download transfer
+        """S13 Large Data Transfer — EOSAT-1's ground-driven image download.
+
+        ECSS-E-ST-70-41C's S13 splits one oversized packet into parts
+        (TM[13,1..3] down, TC[13,9..11] up); it has no ground-driven block
+        request. EOSAT-1's scheme therefore uses mission-specific subtypes
+        (2026-11 renumbering; old subtypes in brackets):
+          TC[13,128] open session  scene_id(2)+size(2) → TM[13,129]  [1 → 2]
+          TC[13,130] request block transfer_id(2)+seg(2) → TM[13,131] [3 → 4]
+          TC[13,132] close session transfer_id(2)                     [5]
+          TC[13,133] report status transfer_id(2) → TM[13,134]       [9 → 10]
+        TM[13,131] with only a transfer id is the refusal (NAK).
+        """
+        if subtype == 128 and len(data) >= 4:
+            # S13.128: Create download transfer
             # Format: scene_id(2) + initial_size_mb(2) OR variant: scene_id(2) + reserved(2)
             scene_id = struct.unpack('>H', data[:2])[0]
             size_mb = struct.unpack('>H', data[2:4])[0] if len(data) >= 4 else 0
 
             # ── 2026-08b PL-c: the transfer is of a REAL PRODUCT ──
-            # S13.1 never touched `image_catalog`. Measured on the shipped
+            # S13.128 never touched `image_catalog`. Measured on the shipped
             # build: a transfer for scene 9999 against an EMPTY catalogue
             # returned transfer_id 1, 4 MB, ACTIVE — the ground could open, run
             # and complete a download of an image that had never been taken.
@@ -2624,7 +2648,7 @@ class ServiceDispatcher:
                                 "in the payload image catalogue "
                                 "(PAYLOAD_GET_IMAGE_CATALOG, func 32)")})
                 return [self._engine.tm_builder._pack_tm(
-                    service=13, subtype=4, data=struct.pack('>H', 0)
+                    service=13, subtype=131, data=struct.pack('>H', 0)
                 )]
             else:
                 # No real payload model in the loop (unit harness): keep the
@@ -2666,7 +2690,7 @@ class ServiceDispatcher:
 
             # ── 2026-08c item 10: the S13 session IS the payload transfer ──
             # NOM-003 verifies `payload.transfer_active` (0x062D) after
-            # S13.1 and watches `payload.transfer_progress` (0x062E) drain at
+            # S13.128 and watches `payload.transfer_progress` (0x062E) drain at
             # the active TM rate — but the session bookkeeping lived only in
             # this dispatcher and never told the payload model, so both
             # parameters sat at 0 for the whole pass and the card's verifies
@@ -2680,7 +2704,7 @@ class ServiceDispatcher:
                     started = self._cmd(pl2, {"command": "initiate_transfer",
                                               "scene_id": scene_id})
                     if not (started or {}).get("success", False):
-                        logger.info("S13.1: payload transfer engine not "
+                        logger.info("S13.128: payload transfer engine not "
                                     "started (%s) — session bookkeeping "
                                     "continues regardless",
                                     (started or {}).get("message"))
@@ -2694,11 +2718,11 @@ class ServiceDispatcher:
             if img is not None:
                 resp_data += struct.pack('>II', total_blocks, checksum)
             return [self._engine.tm_builder._pack_tm(
-                service=13, subtype=2, data=resp_data
+                service=13, subtype=129, data=resp_data
             )]
 
-        elif subtype == 3 and len(data) >= 4:
-            # S13.3: Download segment request
+        elif subtype == 130 and len(data) >= 4:
+            # S13.130: Download segment request
             # Format: transfer_id(2) + segment_number(2)
             transfer_id = struct.unpack('>H', data[:2])[0]
             segment_num = struct.unpack('>H', data[2:4])[0]
@@ -2709,7 +2733,7 @@ class ServiceDispatcher:
             if transfer_id not in self._s13_transfers:
                 # Transfer not found
                 return [self._engine.tm_builder._pack_tm(
-                    service=13, subtype=4, data=struct.pack('>H', transfer_id)
+                    service=13, subtype=131, data=struct.pack('>H', transfer_id)
                 )]
 
             xfer = self._s13_transfers[transfer_id]
@@ -2725,7 +2749,7 @@ class ServiceDispatcher:
             # come from the product itself (payload_basic.image_block: a keyed
             # BLAKE2b stream over the entry's data_seed, damaged for a corrupt
             # product), so a ground CRC of the received image agrees with the
-            # `checksum` S13.1 reported — or does not, and the operator can see
+            # `checksum` S13.128 reported — or does not, and the operator can see
             # which blocks failed.
             block_data = None
             pl = self._payload_model()
@@ -2740,11 +2764,11 @@ class ServiceDispatcher:
             xfer['blocks_sent'] = segment_num + 1
 
             return [self._engine.tm_builder._pack_tm(
-                service=13, subtype=4, data=resp_data
+                service=13, subtype=131, data=resp_data
             )]
 
-        elif subtype == 5 and len(data) >= 2:
-            # S13.5: End transfer
+        elif subtype == 132 and len(data) >= 2:
+            # S13.132: End transfer
             # Format: transfer_id(2)
             transfer_id = struct.unpack('>H', data[:2])[0]
 
@@ -2773,7 +2797,7 @@ class ServiceDispatcher:
                     self._cmd(pl, {"command": "release_image",
                                    "scene_id": xfer['scene_id']})
                 # 2026-08c item 10: closing the session also stops the payload
-                # transfer engine S13.1 started, so 0x062D returns to 0 as
+                # transfer engine S13.128 started, so 0x062D returns to 0 as
                 # NOM-003 Step 6 verifies. A partial session leaves the
                 # product on board (release above is gated on completeness);
                 # only the ACTIVE flag is cleared.
@@ -2785,8 +2809,8 @@ class ServiceDispatcher:
 
             return []
 
-        elif subtype == 9 and len(data) >= 2:
-            # S13.9: Report transfer status
+        elif subtype == 133 and len(data) >= 2:
+            # S13.133: Report transfer status
             # Format: transfer_id(2)
             transfer_id = struct.unpack('>H', data[:2])[0]
 
@@ -2809,7 +2833,7 @@ class ServiceDispatcher:
                 transfer_id, xfer['blocks_sent'], xfer['total_blocks'], status_code)
 
             return [self._engine.tm_builder._pack_tm(
-                service=13, subtype=10, data=resp_data
+                service=13, subtype=134, data=resp_data
             )]
 
         return []
@@ -2817,7 +2841,15 @@ class ServiceDispatcher:
     # ─── S15 Onboard TM Storage ──────────────────────────────────────
 
     def _handle_s15(self, subtype: int, data: bytes) -> list[bytes]:
-        """S15 Onboard TM Storage."""
+        """S15 Onboard TM Storage, ECSS-E-ST-70-41C numbering.
+
+          TC[15,1] / TC[15,2]  enable / disable storage in a store  store_id(1)
+          TC[15,11] delete the store's content (EOSAT-1: all of it) store_id(1)
+          TC[15,12] summary-report the stores → TM[15,13]   [was 13 → 14]
+          TC[15,128] dump a whole store, then clear it       [was 9]
+                     (mission-specific: the standard's TC[15,9] retrieves
+                     by time range, which EOSAT-1 does not implement)
+        """
         storage = getattr(self._engine, '_tm_storage', None)
         if storage is None:
             return []
@@ -2827,7 +2859,7 @@ class ServiceDispatcher:
         elif subtype == 2 and len(data) >= 1:
             store_id = data[0]
             storage.disable_store(store_id)
-        elif subtype == 9 and len(data) >= 1:
+        elif subtype == 128 and len(data) >= 1:
             store_id = data[0]
             # Queue a paced dump: packets are released over many ticks at the
             # TTC TM data rate by the engine's _tick_dump_emission. If the
@@ -2838,7 +2870,7 @@ class ServiceDispatcher:
                 # S1.5 carries a one-octet STEP number, not a packet count.
                 # Passing the queued count raised `ubyte format requires
                 # 0 <= number <= 255` for any real dump — the HK store holds
-                # thousands of packets — so every S15,9 of a non-trivial store
+                # thousands of packets — so every S15,128 of a non-trivial store
                 # came back to the operator as a dispatch error even though the
                 # dump had already been queued and ran to completion.
                 return self.generate_s1_progress(self._request_id,
@@ -2847,8 +2879,8 @@ class ServiceDispatcher:
         elif subtype == 11 and len(data) >= 1:
             store_id = data[0]
             storage.delete_store(store_id)
-        elif subtype == 13:
-            # Store status report → TM(15,14).
+        elif subtype == 12:
+            # Store status report → TM(15,13).
             #
             # Header:  n_stores(u8)
             # Record:  id(u8) + count(u16) + capacity(u16) + enabled(u8)
@@ -2875,7 +2907,7 @@ class ServiceDispatcher:
                     len(name),
                 ) + name
             return [self._engine.tm_builder._pack_tm(
-                service=15, subtype=14, data=resp_data
+                service=15, subtype=13, data=resp_data
             )]
         return []
 
@@ -2889,12 +2921,13 @@ class ServiceDispatcher:
         return []
 
     # ─── S18 On-Board Control Procedures (OBCP) ──────────────────────
-    # Subtypes (PUS-C ST[18]-flavoured, simplified):
+    # Subtypes (ECSS-E-ST-70-41C ST[18] numbering, simplified wire formats):
     #   1 = direct-load procedure (proc_id + name + serialized steps)
-    #   2 = delete procedure
+    #   2 = unload (delete) procedure
     #   3 = activate (start) procedure, optional 1-byte argument
     #   4 = stop (abort) procedure (proc_id 0 = stop all)
-    #   6 = report procedure status → TM(18,7)
+    #   8 = report execution status of each OBCP → TM(18,9)
+    #       (was TC(18,6) → TM(18,7) before the 2026-11 renumbering)
     # The step interpreter lives in ObcpManager (engine._obcp_manager) and is
     # ticked by the engine main loop; see smo_simulator/obcp.py.
 
@@ -2940,8 +2973,8 @@ class ServiceDispatcher:
                     {"message": f"OBCP {proc_id} not running",
                      "error_code": 0x0007})
             logger.info("S18.4 OBCP STOP: id=%d", proc_id)
-        elif subtype == 6:
-            # Report procedure status → TM(18,7):
+        elif subtype == 8:
+            # Report procedure status → TM(18,9):
             #   count(1) + [proc_id(2) + status(1) + current_step(1) + n_steps(1)]*
             status = manager.get_status()
             resp_data = struct.pack('>B', len(status))
@@ -2950,7 +2983,7 @@ class ServiceDispatcher:
                     '>HBBB', s['proc_id'], s['status'],
                     s['current_step'], s['n_steps'])
             return [self._engine.tm_builder._pack_tm(
-                service=18, subtype=7, data=resp_data
+                service=18, subtype=9, data=resp_data
             )]
         return []
 
@@ -3019,8 +3052,10 @@ class ServiceDispatcher:
             # Disable event-action
             ea_id = struct.unpack('>H', data[:2])[0]
             self._s19_enabled_ids.discard(ea_id)
-        elif subtype == 8:
-            # Report all event-action definitions → TM(19,128).
+        elif subtype == 10:
+            # Report all event-action definitions → TM(19,11)
+            # (TC(19,8) → TM(19,128) before the 2026-11 renumbering; in
+            # ECSS-E-ST-70-41C TC(19,8) enables the event-action function).
             # Record: ea_id(u16) + trigger_kind(u8) + trigger_id(u16)
             #         + action_func_id(u8) + enabled(u8)          [7 bytes]
             # The old record packed trigger_id as a *uint8*, so every shipped
@@ -3039,7 +3074,7 @@ class ServiceDispatcher:
             # 32 shipped rules fit with three octets to spare; the 33rd would
             # have overflowed the packet silently.
             return self._engine.tm_builder.pack_tm_segmented(
-                19, 128, prefix=lambda n: struct.pack('>H', n), records=records)
+                19, 11, prefix=lambda n: struct.pack('>H', n), records=records)
         return []
 
     # S8 funcs that boot/reboot/reconfigure the OBC. While the OBC is in
@@ -3102,7 +3137,7 @@ class ServiceDispatcher:
                    side (``trigger_limit`` 'high' or 'low') ignores the other
                    side — an OVERtemp rule must not safe the OBC on a cold
                    soak (ea 3003, 2026-11-03). The ground still receives the
-                   TM(12,9) and the S5 event for the other side.
+                   TM(12,12) and the S5 event for the other side.
         """
         with self._lock:
             for ea_id, defn in self._s19_definitions.items():
@@ -3130,15 +3165,21 @@ class ServiceDispatcher:
 
     # ─── S20 Parameter Management ────────────────────────────────────
 
-    # Parameters that map to engine-internal flags. S20.1 writes must
+    # Parameters that map to engine-internal flags. S20.3 writes must
     # update the flag so the engine doesn't overwrite the value next tick.
     _PARAM_ENGINE_FLAGS = {
         0x05FF: '_override_passes',   # pass override (bool)
     }
 
     def _handle_s20(self, subtype: int, data: bytes) -> list[bytes]:
-        """S20 Parameter Management."""
-        if subtype == 1 and len(data) >= 6:
+        """S20 Parameter Management, ECSS-E-ST-70-41C numbering.
+
+          TC[20,1] report parameter values  param_id(2) → TM[20,2]
+          TC[20,3] set parameter values     param_id(2) + value(f32)
+        Before the 2026-11 renumbering EOSAT-1 had these reversed
+        (1 = set, 3 = get), a declared deviation that is now gone.
+        """
+        if subtype == 3 and len(data) >= 6:
             param_id = struct.unpack('>H', data[:2])[0]
             value = struct.unpack('>f', data[2:6])[0]
             self._engine.params[param_id] = value
@@ -3146,13 +3187,13 @@ class ServiceDispatcher:
             flag_attr = self._PARAM_ENGINE_FLAGS.get(param_id)
             if flag_attr is not None:
                 setattr(self._engine, flag_attr, bool(value))
-        elif subtype == 3 and len(data) >= 2:
+        elif subtype == 1 and len(data) >= 2:
             param_id = struct.unpack('>H', data[:2])[0]
             # A parameter classified `instructor` or `ground_derived` is not
             # the spacecraft's to report: the first is simulation ground truth,
             # the second is what the GROUND measures about the downlink. The HK
             # structures no longer carry them; refusing the on-demand read
-            # closes the other door, so truth cannot be fetched with TC(20,3)
+            # closes the other door, so truth cannot be fetched with TC(20,1)
             # and mistaken for telemetry.
             if not self._param_is_downlinkable(param_id):
                 self._err_code = 0x0C05
@@ -3183,7 +3224,7 @@ class ServiceDispatcher:
     # Discriminators:
     #   • S3.27 (on-demand HK): the SID owner
     #   • S8.1 (function management): the func_id range owner
-    #   • S20.1 / S20.3 (parameter set/get): not gated (params are stored
+    #   • S20.3 / S20.1 (parameter set/get): not gated (params are stored
     #     in the OBC, which is always on; downstream subsystems update
     #     them when running)
     _SID_OWNER = {

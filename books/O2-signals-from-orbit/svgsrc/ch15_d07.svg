@@ -1,0 +1,60 @@
+<svg viewBox="0 0 460 150" role="img" aria-label="Bit stuffing of the bytes 7E FF 01. Top: the 24 data bits least significant bit first. Bottom: the 26 bits on the air, with a 0 inserted after each run of five ones, at positions 6 and 14.">
+<text x="2" y="44" font-size="11" fill="currentColor">data</text><text x="2" y="104" font-size="11" fill="currentColor">on air</text>
+<rect x="56.0" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="63.0" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="71.4" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="78.4" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="86.8" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="93.8" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="102.2" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="109.2" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="117.6" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="124.6" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="133.0" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="140.0" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="148.4" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="155.4" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="163.8" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="170.8" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="179.2" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="186.2" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="194.6" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="201.6" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="210.0" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="217.0" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="225.4" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="232.4" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="240.8" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="247.8" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="256.2" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="263.2" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="271.6" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="278.6" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="287.0" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="294.0" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="302.4" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="309.4" y="43" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="317.8" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="324.8" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="333.2" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="340.2" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="348.6" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="355.6" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="364.0" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="371.0" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="379.4" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="386.4" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="394.8" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="401.8" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="410.2" y="26" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="417.2" y="43" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<path d="M56.0 20 L56.0 17 L177.8 17 L177.8 20" fill="none" stroke="currentColor" stroke-width=".7"/><text x="116.9" y="12" text-anchor="middle" font-size="11" fill="currentColor">0x7E</text>
+<path d="M179.2 20 L179.2 17 L301.0 17 L301.0 20" fill="none" stroke="currentColor" stroke-width=".7"/><text x="240.1" y="12" text-anchor="middle" font-size="11" fill="currentColor">0xFF</text>
+<path d="M302.4 20 L302.4 17 L424.2 17 L424.2 20" fill="none" stroke="currentColor" stroke-width=".7"/><text x="363.3" y="12" text-anchor="middle" font-size="11" fill="currentColor">0x01</text>
+<rect x="56.0" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="63.0" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="71.4" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="78.4" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="86.8" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="93.8" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="102.2" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="109.2" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="117.6" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="124.6" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="133.0" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="140.0" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="148.4" y="86" width="14.0" height="24" rx="2.5" class="fig-acc" fill-opacity=".35" stroke="currentColor" stroke-opacity=".3"/><text x="155.4" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="163.8" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="170.8" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="179.2" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="186.2" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="194.6" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="201.6" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="210.0" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="217.0" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="225.4" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="232.4" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="240.8" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="247.8" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="256.2" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="263.2" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="271.6" y="86" width="14.0" height="24" rx="2.5" class="fig-acc" fill-opacity=".35" stroke="currentColor" stroke-opacity=".3"/><text x="278.6" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="287.0" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="294.0" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="302.4" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="309.4" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="317.8" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="324.8" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="333.2" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="340.2" y="103" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<rect x="348.6" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="355.6" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="364.0" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="371.0" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="379.4" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="386.4" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="394.8" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="401.8" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="410.2" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="417.2" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="425.6" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="432.6" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<rect x="441.0" y="86" width="14.0" height="24" rx="2.5" class="fig-soft" stroke="currentColor" stroke-opacity=".3"/><text x="448.0" y="103" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<text x="155.4" y="80" text-anchor="middle" font-size="10.5" fill="currentColor">6</text>
+<text x="278.6" y="80" text-anchor="middle" font-size="10.5" fill="currentColor">14</text>
+<text x="2" y="130" font-size="11" fill="currentColor">highlighted: the 0 inserted after five 1s (positions 6 and 14,</text>
+<text x="2" y="145" font-size="11" fill="currentColor">counting from 0); the receiver deletes it</text>
+</svg>

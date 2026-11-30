@@ -1,0 +1,271 @@
+# NOM-009 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/routine_health_check.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-009
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Routine Health Check
+  fr: Bilan de santé de routine
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: flight_director
+support: []
+go_authority: flight_director
+duration:
+  en: 10 min in any pass
+  fr: 10 min dans un passage
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: Collect all six housekeeping reports and judge each subsystem against limits and trend.
+  fr: >-
+    Recueillir les six rapports de servitude et juger chaque sous-système par rapport aux limites et à la tendance.
+trigger: null
+entry_state:
+  en: Routine operations; link up. Observation only; no commanding unless a red limit needs a response.
+  fr: >-
+    Exploitation courante ; liaison établie. Observation seulement ; aucune commande sauf réponse à une limite rouge.
+preconditions:
+- en: '`ttc.link_status` = 2'
+  fr: '`ttc.link_status` = 2'
+- en: MCS limit sets current
+  fr: Jeux de limites MCS à jour
+- en: Last pass baseline and trend display available
+  fr: Référence du passage précédent et affichage de tendance disponibles
+telemetry:
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 50 % (governs)'
+    fr: '> 50 % (critère)'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.8 V (cross-check)
+    fr: ≥ 28,8 V (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: aocs.att_error
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 1°
+    fr: < 1°
+  watch_for: null
+  red_line: < -2 or > 2 °
+  derived: false
+- parameter: aocs.rw1_speed
+  label:
+    en: Reaction wheel 1 speed
+    fr: Vitesse roue de réaction 1
+  expected:
+    en: '|rpm| < 4500 (all wheels)'
+    fr: '|tr/min| < 4500 (toutes roues)'
+  watch_for: null
+  red_line: < -5500 or > 5500 rpm
+  derived: false
+- parameter: tcs.temp_battery
+  label:
+    en: null
+    fr: null
+  expected:
+    en: +5 to +35 °C
+    fr: +5 à +35 °C
+  watch_for: null
+  red_line: < 0 or > 45 °C
+  derived: false
+- parameter: payload.store_used
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 90 %
+    fr: < 90 %
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: 'Any parameter at a red limit: tell FD at once; run the matching CTG card without finishing this one.'
+    fr: >-
+      ABANDON : un paramètre en limite rouge : informer immédiatement le DV ; appliquer la fiche CTG correspondante
+      sans terminer celle-ci.
+  goto: []
+- kind: IF
+  text:
+    en: >-
+      Several subsystems in yellow together: suspect power, thermal or OBC; correlate before acting (CTG-001, CTG-004,
+      CTG-010).
+    fr: >-
+      SI : plusieurs sous-systèmes en jaune à la fois : suspecter puissance, thermique ou OBC ; corréler avant d'agir
+      (CTG-001, CTG-004, CTG-010).
+  goto:
+  - CTG-001
+  - CTG-004
+  - CTG-010
+- kind: IF
+  text:
+    en: 'A report missing after two requests: flag a communication anomaly; check the link.'
+    fr: >-
+      SI : un rapport absent après deux demandes : signaler une anomalie de communication ; vérifier la liaison.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Request all housekeeping
+    fr: Demander toutes les données de servitude
+  who: flight_director
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS, AOCS, TCS, platform, payload, TT&C HK (one each)
+    args_fr: HK EPS, AOCS, TCS, plateforme, charge utile, TT&C (une chacune)
+  expected:
+  - en: Six reports ≤ 30 s (re-request once after 15 s)
+    fr: Six rapports ≤ 30 s (redemander une fois après 15 s)
+- n: '2'
+  title:
+    en: EPS
+    fr: EPS
+  who: eps_tcs
+  expected:
+  - en: SoC > 50 %; bus ≥ 28.8 V; `eps.power_gen` > 0 W in sunlight
+    fr: État de charge > 50 % ; bus ≥ 28,8 V ; `eps.power_gen` > 0 W au soleil
+  - en: SoC change from last pass < 10 % per orbit
+    fr: Variation d'état de charge < 10 % par orbite
+- n: '3'
+  title:
+    en: AOCS
+    fr: AOCS
+  who: aocs
+  expected:
+  - en: '`aocs.mode` = 4; error < 1°; roll, yaw < 0.05 °/s; pitch 0.043–0.083 °/s'
+    fr: '`aocs.mode` = 4 ; erreur < 1° ; roulis, lacet < 0,05 °/s ; tangage 0,043–0,083 °/s'
+  - en: Wheels |rpm| < 4500, else NOM-007
+    fr: Roues |tr/min| < 4500, sinon NOM-007
+- n: '4'
+  title:
+    en: TCS
+    fr: TCS
+  who: eps_tcs
+  expected:
+  - en: OBC −10 to +50 °C; battery +5 to +35 °C
+    fr: OBC −10 à +50 °C ; batterie +5 à +35 °C
+  - en: Cooler on only when imaging is prepared (FPA ≈ −15 °C)
+    fr: Refroidisseur en marche seulement en préparation d'imagerie (FPA ≈ −15 °C)
+- n: '5'
+  title:
+    en: OBDH
+    fr: OBDH
+  who: fdir_systems
+  expected:
+  - en: '`obdh.mode` = 0; CPU < 80 %; uptime rising (no reset)'
+    fr: '`obdh.mode` = 0 ; CPU < 80 % ; temps de fonctionnement en hausse (pas de remise à zéro)'
+- n: '6'
+  title:
+    en: TT&C
+    fr: TT&C
+  who: ttc
+  expected:
+  - en: '`ttc.link_status` = 2; margin > 2 dB; RSSI follows the pass profile'
+    fr: '`ttc.link_status` = 2 ; marge > 2 dB ; RSSI conforme au profil du passage'
+- n: '7'
+  title:
+    en: Payload
+    fr: Charge utile
+  who: payload_ops
+  expected:
+  - en: Mode as planned; store < 90 % (else dump next pass); image count as planned
+    fr: Mode conforme au plan ; mémoire < 90 % (sinon vidage au prochain passage) ; compteur conforme
+- n: '8'
+  title:
+    en: Summarise and log
+    fr: Synthétiser et consigner
+  who: flight_director
+  action:
+  - en: Each subsystem NOMINAL, CAUTION or WARNING; values and flags to the health log.
+    fr: Chaque sous-système NOMINAL, ATTENTION ou ALERTE ; valeurs et indicateurs au journal de santé.
+  expected: []
+  go:
+    en: FD briefed; corrective actions scheduled
+    fr: DV informé ; actions correctives programmées
+end_state:
+- en: All reports archived and checked; trends compared; anomaly log updated
+  fr: Tous les rapports archivés et contrôlés ; tendances comparées ; journal des anomalies à jour
+next_card:
+  id: NOM-002
+  title:
+    en: Imaging Session
+    fr: Séance de prise de vue
+  note: null
+signoff:
+  lead: flight_director
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: This procedure is a passive monitoring activity — no commanding is performed unless an anomaly
+    is detected. It is executed at least once per ground contact and serves as the primary tool for early anomaly
+    detection and trend analysis.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If any HK packet not received after two requests: Flag subsystem communication anomaly.
+    Verify OBDH packet routing and TTC link integrity.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If any parameter in WARNING (red) limit: Immediately notify Flight Director. Execute relevant
+    contingency procedure without waiting for full assessment.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If multiple subsystems show CAUTION simultaneously: May indicate a systemic issue (power,
+    thermal, or OBC). Correlate parameters before taking action.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: No commanding is performed in this procedure unless a WARNING-level anomaly is detected
+    requiring immediate response.
+  fr: null
+position_roles:
+  flight_director: Review all subsystem parameters
+source:
+  en: sim/configs/eosat1/procedures/nominal/routine_health_check.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/routine_health_check.md
+  baseline: 4a59821
+  index_name: Routine Health Check
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (8 steps, 6 TCs, 454 words on the do side)
+  stats:
+    steps: 8
+    tc: 6
+    branches: 0
+    tlm_rows: 6
+    do_words: 454
+    brief_words: 170
+  flags:
+  - 'ui-ref: page (ground)'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 28 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 0

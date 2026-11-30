@@ -29,13 +29,13 @@
   },
   {
    "id": "com-004-aocs-actuator-checkout/procedure-steps/step-1-enable-the-four-reaction-wheels",
-   "en_hash": "805c03bb08b04712",
-   "fr_hash": "2bf157ad2363fda2"
+   "en_hash": "9625fa1913fd5a4e",
+   "fr_hash": "bafb69e0a77c5c42"
   },
   {
    "id": "com-004-aocs-actuator-checkout/procedure-steps/step-1b-command-wheel-controlled-nominal",
    "en_hash": "044e19cb5869300f",
-   "fr_hash": "0a3acc204fa6cf8f"
+   "fr_hash": "c88e4f228f2f071d"
   },
   {
    "id": "com-004-aocs-actuator-checkout/procedure-steps/step-2-record-baseline-wheel-speeds",
@@ -64,8 +64,8 @@
   },
   {
    "id": "com-004-aocs-actuator-checkout/procedure-steps/step-7-check-wheel-temperatures",
-   "en_hash": "3d56f2fcc64ee763",
-   "fr_hash": "f0e827cca87afedd"
+   "en_hash": "c02a39278f8ab4f3",
+   "fr_hash": "f3105904e0d47f97"
   },
   {
    "id": "com-004-aocs-actuator-checkout/procedure-steps/step-8-momentum-desaturation-test",
@@ -93,5 +93,5 @@
    "fr_hash": "d8d817b8c2456954"
   }
  ],
- "en_commit": "afcf903"
+ "en_commit": "94106f9"
 }

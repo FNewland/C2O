@@ -10,7 +10,7 @@ d'abord l'état de la ligne et ne déleste depuis le sol que ce que la FDIR de b
 le rétablissement réalimente chaque ligne avant la commande de mode de son unité.
 Révision 1.2 --- 2026-11-07 (décision : le délestage doit ralentir visiblement la baisse). Le délesteur
 de bord est échelonné aux niveaux mêmes de cette fiche, et les limites de rétablissement concordent
-maintenant avec la courbe de la batterie (29,0 V correspond à environ 52 % de charge ; l'ancien
+maintenant avec la courbe de la batterie (28,8 V correspond à 50 % de charge, règle des fiches : le SoC décide et le bus sert de recoupement ; l'ancien
 32,1 V correspondait à environ 85 %, jamais à « 40 % »).
 
 ## Objectif
@@ -119,7 +119,7 @@ de la branche correspond à ce que la prose appelait « attendre 30 s et cont
 
 **LABEL:** `STEP-3-SHED`
 **TC:** `FPA_COOLER(on=0)` (Service 8, Subtype 1, func_id 43) — Désactiver le refroidisseur du FPA
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) — Télémesure de servitude TCS
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 (OFF) en 5 s
 **Verify:** `eps.power_cons` (0x0106) diminue d'environ 15 W
@@ -190,39 +190,39 @@ où le délestage de la seule charge utile suffisait à rétablir le bus.
 **Verify:** `eps.power_gen` (0x0107) > 0 W au Soleil
 **Verify:** `eps.bat_current` (0x0109) — positif (charge) au Soleil
 **Action:** Poursuivre la surveillance jusqu'à ce que :
-- `eps.bus_voltage` > 29.0 V ;
+- `eps.bus_voltage` > 28.8 V ;
 - `eps.bat_soc` > 50 %.
 **Note:** Le rétablissement peut prendre plusieurs orbites selon la profondeur de décharge et
-la puissance disponible du générateur solaire. Les deux limites concordent : 29,0 V correspond à environ
-52 % de charge sur cette batterie (24,0 V vide, 33,6 V pleine). Le rétablissement automatique de bord
+la puissance disponible du générateur solaire. Les deux limites concordent : 28,8 V correspond à
+50 % de charge sur cette batterie (24,0 V vide, 33,6 V pleine). Le rétablissement automatique de bord
 réalimente les lignes délestées à 28,9 V (niveau de délestage + 0,5 V) : certaines lignes peuvent donc
 être déjà rétablies quand vous arrivez ici.
-**GO/NO-GO:** Tension du bus > 29.0 V et SoC > 50 % — passer au rétablissement des charges.
+**GO/NO-GO:** Tension du bus > 28.8 V et SoC > 50 % — passer au rétablissement des charges.
 
 ### Étape 7 : Rétablir les charges dans l'ordre de priorité inverse
 **Note:** Réactiver les charges une par une, en attendant 5 min entre chacune pour vérifier la stabilité.
 Ne rétablir que ce qui a été délesté (à bord ou par cette fiche), et toujours réalimenter la LIGNE avant la
 commande de mode de l'unité : ligne ouverte, toute commande de mode est refusée S1.8.
-**TC:** `EPS_POWER_ON(line_index=7)` (Service 8, Subtype 1, func_id 19) — 1. Ligne des roues AOCS, si `eps.pl_aocs_wheels` (0x0117) = 0
+**TC:** `EPS_POWER_ON(line_index=7)` (Service 8, Subtype 1, func_id 19) — 1. Ligne des roues AOCS dès que le SoC dépasse 25 %, si `eps.pl_aocs_wheels` (0x0117) = 0
 **Verify:** `eps.pl_aocs_wheels` (0x0117) = 1 en 5 s
 **TC:** `AOCS_SET_MODE(mode=2)` (Service 8, Subtype 1, func_id 0) — DETUMBLE, seulement si `aocs.mode` (0x020F) = 0 : le SCAO est retombé sur OFF quand sa ligne s'est ouverte et ne redémarre pas seul ; il passe de lui-même en COARSE_SUN une fois les vitesses faibles
 **GO/NO-GO:** Bus stable pendant 5 min avec les roues AOCS rétablies — rétablir la charge suivante
 **TC:** `EPS_POWER_ON(line_index=2)` (Service 8, Subtype 1, func_id 19) — d'abord la ligne `ttc_tx`, si `eps.pl_ttc_tx` (0x0112) = 0 : ligne ouverte, `TTC_PA_ON` est refusé par un S1.8 « power line 'ttc_tx' is OFF » (la FDIR de bord l'ouvre lors d'un délestage profond)
-**TC:** `TTC_PA_ON` (Service 8, Subtype 1, func_id 66) — 2. Émetteur TX : vérifier `ttc.pa_on` (0x0516) = 1
+**TC:** `TTC_PA_ON` (Service 8, Subtype 1, func_id 66) — 2. Émetteur TX dès que le SoC dépasse 35 % : vérifier `ttc.pa_on` (0x0516) = 1
 **GO/NO-GO:** Bus stable pendant 5 min avec l'émetteur rétabli — rétablir la charge suivante
-**TC:** `EPS_POWER_ON(line_index=4)` (Service 8, Subtype 1, func_id 19) — d'abord la ligne `fpa_cooler`, si `eps.pl_fpa_cooler` (0x0114) = 0
-**Note:** 3. Refroidisseur du FPA : le laisser ARRÊTÉ. Depuis le 2026-11-03, il ne fonctionne que pour préparer une prise de vue
-(étape 2 de NOM-002), et la commande STANDBY de la charge utile ci-dessous (4.) l'arrêterait de nouveau.
+**TC:** `EPS_POWER_ON(line_index=4)` (Service 8, Subtype 1, func_id 19) — 3. la ligne `fpa_cooler` dès que le SoC dépasse 45 %, si `eps.pl_fpa_cooler` (0x0114) = 0
+**Note:** Le refroidisseur du FPA lui-même reste ARRÊTÉ. Depuis le 2026-11-03, il ne fonctionne que pour préparer une prise de vue
+(étape 1 de NOM-002), et la commande STANDBY de la charge utile ci-dessous (4.) l'arrêterait de nouveau.
 **GO/NO-GO:** Bus stable pendant 5 min avec la ligne du refroidisseur du FPA rétablie — rétablir la charge suivante
 **TC:** `EPS_POWER_ON(line_index=3)` (Service 8, Subtype 1, func_id 19) — d'abord la ligne `payload`, si `eps.pl_payload` (0x0113) = 0 : sinon la commande de mode est refusée par un S1.8 « power line 'payload' is OFF »
-**TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) — 4. Charge utile en STANDBY : vérifier `payload.mode` = 1
+**TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) — 4. Charge utile en STANDBY dès que le SoC dépasse 60 % : vérifier `payload.mode` = 1
 **Verify:** Après chaque ajout de charge, confirmer que `eps.bus_voltage` (0x0105) reste > 28.4 V
 (le niveau de délestage) et que `eps.bat_soc` (0x0101) reste > 46 %.
 **GO/NO-GO:** Toutes les charges rétablies et bilan de puissance positif — procédure terminée.
 
 ## Critères de vérification
 - [ ] `eps.uv_flag` (0x010E) = 0 (retombé)
-- [ ] `eps.bus_voltage` (0x0105) > 29.0 V
+- [ ] `eps.bus_voltage` (0x0105) > 28.8 V
 - [ ] `eps.bat_soc` (0x0101) > 50 %
 - [ ] Tous les sous-systèmes revenus dans leurs modes de fonctionnement nominaux
 - [ ] Bilan de puissance positif (production > consommation) avec marge
@@ -247,3 +247,5 @@ commande de mode de l'unité : ligne ouverte, toute commande de mode est refus�
 
 ## Chemin de reprise — remise sous tension des charges délestées
 Une fois le bus stabilisé par cette procédure et la cause première comprise, **tout sous-système dont les lignes d'alimentation ont été mises hors tension lors du délestage doit être remis en service dans l'ordre maîtrisé défini par LEOP-007 (mise sous tension séquentielle)**. Ne **pas** se contenter de réactiver les lignes au coup par coup : LEOP-007 impose le bon enchaînement sous-système→ligne→mode, l'espacement des courants d'appel, le préconditionnement thermique des réchauffeurs OBC/batterie et les exemptions set_mode AOCS/charge utile au verrou d'alimentation à deux niveaux des TC. Référence croisée : `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

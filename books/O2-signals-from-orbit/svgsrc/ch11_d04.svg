@@ -1,0 +1,20 @@
+<svg viewBox="0 0 400 150" role="img" aria-label="Frequency against time: a sloping line for the chirped carrier, multiplied by the conjugate chirp with the opposite slope, gives a flat line at the burst-centre frequency.">
+      <g stroke="currentColor" stroke-width=".8">
+        <line x1="16" y1="104" x2="116" y2="104"/><line x1="16" y1="104" x2="16" y2="14"/>
+        <line x1="150" y1="104" x2="250" y2="104"/><line x1="150" y1="104" x2="150" y2="14"/>
+        <line x1="284" y1="104" x2="384" y2="104"/><line x1="284" y1="104" x2="284" y2="14"/>
+      </g>
+      <line x1="22" y1="24" x2="110" y2="90" class="fig-sig" stroke-width="2.2"/>
+      <line x1="156" y1="90" x2="244" y2="24" class="fig-acc" stroke-width="2.2"/>
+      <line x1="290" y1="57" x2="378" y2="57" class="fig-sig" stroke-width="2.2"/>
+      <text x="66" y="122" font-size="9.5" text-anchor="middle" fill="currentColor">received:</text>
+      <text x="66" y="136" font-size="9.5" text-anchor="middle" fill="currentColor">f₀ + k·t</text>
+      <text x="200" y="122" font-size="9.5" text-anchor="middle" fill="currentColor">reference:</text>
+      <text x="200" y="136" font-size="9.5" text-anchor="middle" fill="currentColor">−k·(t − T/2)</text>
+      <text x="334" y="122" font-size="9.5" text-anchor="middle" fill="currentColor">product: constant</text>
+      <text x="334" y="136" font-size="9.5" text-anchor="middle" fill="currentColor">f₀ + k·T/2 (burst centre)</text>
+      <text x="133" y="63" font-size="15" text-anchor="middle" fill="currentColor">×</text>
+      <text x="267" y="63" font-size="15" text-anchor="middle" fill="currentColor">=</text>
+      <text x="11" y="20" font-size="9.5" text-anchor="end" fill="currentColor">f</text>
+      <text x="119" y="108" font-size="9.5" fill="currentColor">t</text>
+    </svg>

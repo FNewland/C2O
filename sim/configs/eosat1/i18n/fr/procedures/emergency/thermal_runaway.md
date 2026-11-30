@@ -187,3 +187,5 @@ température, ou accepter un refroidissement prolongé de cette zone).
   la zone peut survivre à l'éclipse sans chauffage actif. Sinon, envisager une brève
   réactivation de la ligne d'alimentation pendant l'éclipse uniquement, sous surveillance continue.
   Cela exige l'approbation du directeur de vol et l'attention continue d'un opérateur.
+
+**PROCÉDURE SUIVANTE :** CTG-004 (Dépassement thermique, pour ramener la zone dans ses limites)

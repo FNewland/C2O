@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 316" role="img" aria-label="A ground station antenna and its noise sources: the galaxy and cosmic background in the sky, the Sun, emission from the atmosphere, the warm ground at 290 K seen through sidelobes, man-made noise from a nearby town, interference from transmitters, and the receiver's own noise after the antenna.">
+      <path d="M0 256 H640" stroke="currentColor"/>
+      <rect x="0" y="256" width="640" height="60" class="fig-noise" fill-opacity=".12"/>
+      <path d="M0 128 Q320 48 640 128" fill="none" stroke="currentColor" stroke-dasharray="3 4" stroke-opacity=".6"/>
+      <text x="10" y="150" font-size="15" fill="currentColor">atmosphere:</text>
+      <text x="10" y="168" font-size="15" fill="currentColor">absorbs, so it emits</text>
+      <g fill="currentColor"><circle cx="60" cy="30" r="1.6"/><circle cx="100" cy="52" r="1.2"/><circle cx="140" cy="24" r="1.8"/><circle cx="190" cy="60" r="1.2"/><circle cx="230" cy="34" r="1.5"/><circle cx="80" cy="78" r="1.1"/><circle cx="160" cy="84" r="1.3"/></g>
+      <text x="262" y="26" font-size="15.5" fill="currentColor">galaxy, 2.7 K background</text>
+      <circle cx="560" cy="42" r="18" class="fig-sig" fill-opacity=".35"/>
+      <text x="560" y="82" font-size="15.5" fill="currentColor" text-anchor="middle">Sun</text>
+      <rect x="306" y="150" width="8" height="106" fill="currentColor"/>
+      <path d="M282 120 Q310 176 338 120" fill="none" class="fig-acc" stroke-width="2.4"/>
+      <line x1="310" y1="148" x2="310" y2="130" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="310" cy="127" r="3" fill="currentColor"/>
+      <path d="M310 126 L274 46 M310 126 L346 46" stroke="currentColor" fill="none" stroke-dasharray="2 3" stroke-opacity=".6"/>
+      <path d="M310 152 L218 248 M310 152 L410 248" class="fig-noise" fill="none" stroke-width="1.4" stroke-dasharray="5 3"/>
+      <text x="420" y="224" font-size="15" fill="currentColor">sidelobes see</text>
+      <text x="420" y="242" font-size="15" fill="currentColor">the 290 K ground</text>
+      <g class="fig-noise"><rect x="24" y="228" width="26" height="28" fill-opacity=".5"/><rect x="54" y="220" width="20" height="36" fill-opacity=".5"/><rect x="78" y="234" width="30" height="22" fill-opacity=".5"/></g>
+      <path d="M114 234 q8 -8 16 0 q8 8 16 0 q8 -8 16 0" fill="none" class="fig-noise" stroke-width="1.4"/>
+      <text x="10" y="212" font-size="15" fill="currentColor">town: man-made noise</text>
+      <line x1="608" y1="256" x2="608" y2="208" stroke="currentColor"/><path d="M598 208 L608 198 L618 208" fill="none" stroke="currentColor"/>
+      <text x="632" y="170" font-size="15" fill="currentColor" text-anchor="end">transmitter:</text>
+      <text x="632" y="188" font-size="15" fill="currentColor" text-anchor="end">interference</text>
+      <rect x="236" y="274" width="148" height="32" rx="4" class="fig-acc" fill-opacity=".2" stroke="currentColor"/>
+      <text x="310" y="295" font-size="15.5" fill="currentColor" text-anchor="middle">receiver: T_rx</text>
+      <line x1="310" y1="256" x2="310" y2="274" stroke="currentColor"/>
+      <text x="400" y="295" font-size="15.5" fill="currentColor">T_sys = T_ant + T_rx</text>
+    </svg>

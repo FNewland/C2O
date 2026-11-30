@@ -34,8 +34,8 @@
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/3-safe-mode-definition",
-   "en_hash": "77eaa78a04971d3e",
-   "fr_hash": "4f067841c45789ef"
+   "en_hash": "eeacfcfdbb363218",
+   "fr_hash": "c6e31807f1384b72"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/4-fdir-rules-and-triggers",
@@ -44,8 +44,8 @@
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/4-fdir-rules-and-triggers/41-eps-rules",
-   "en_hash": "7985960ab1135665",
-   "fr_hash": "feb4fc85b92eb6db"
+   "en_hash": "c21c556af6c06165",
+   "fr_hash": "4c7300efa4c905dc"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/4-fdir-rules-and-triggers/42-aocs-rules",
@@ -59,8 +59,8 @@
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/4-fdir-rules-and-triggers/44-tcs-rules",
-   "en_hash": "e3fc88c74823749e",
-   "fr_hash": "5d1962c80db2e6dc"
+   "en_hash": "fa530cf13a1cc633",
+   "fr_hash": "e046a884898c5546"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/4-fdir-rules-and-triggers/45-ttc-rules",
@@ -99,13 +99,13 @@
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/6-pus-service-12--onboard-monitoring/61-monitoring-enforcement",
-   "en_hash": "afa6ff1cc54ff1bc",
-   "fr_hash": "a2adbf5464eb90de"
+   "en_hash": "7a9af71670655124",
+   "fr_hash": "b53ad8e1d316e57f"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/6-pus-service-12--onboard-monitoring/62-monitoring-commands",
-   "en_hash": "e48b53bce58d60d9",
-   "fr_hash": "46b3e1f7582b9181"
+   "en_hash": "ccf8e333797626eb",
+   "fr_hash": "d514191fa328f961"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/7-pus-service-19--event-action-triggering",
@@ -119,18 +119,18 @@
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/7-pus-service-19--event-action-triggering/72-event-action-commands",
-   "en_hash": "8adb109d7bd4c578",
-   "fr_hash": "0b888b41e3d74fc6"
+   "en_hash": "09d4d53458f454f8",
+   "fr_hash": "fe3caa977f75a561"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/7-pus-service-19--event-action-triggering/73-typical-fdir-chain-example",
-   "en_hash": "e66606433da9b7e6",
-   "fr_hash": "7886643a94d6780b"
+   "en_hash": "be93a1f8b13653e9",
+   "fr_hash": "bd7013a8cfa6348d"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/8-progressive-load-shed-thresholds",
-   "en_hash": "ca72f02876dfb0b7",
-   "fr_hash": "db597f647888d636"
+   "en_hash": "53dba85b9ef0d920",
+   "fr_hash": "98864c34c6a9761d"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/9-contingency-response-matrix",
@@ -139,8 +139,8 @@
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/10-fdir-configuration",
-   "en_hash": "dd1f4dea19230922",
-   "fr_hash": "267d38d4ebc08105"
+   "en_hash": "45cd4fce3cd64f51",
+   "fr_hash": "a743bae5b7944057"
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/10-fdir-configuration/101-phase-gating-of-fdir-rules",
@@ -159,9 +159,9 @@
   },
   {
    "id": "eosat-1-fault-detection-isolation-and-recovery-fdir/12-mcs-alarm-lifecycle",
-   "en_hash": "80ae759861a43942",
-   "fr_hash": "0b330f55346e2ce4"
+   "en_hash": "efee0814334078bb",
+   "fr_hash": "41138adcfdf730d0"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

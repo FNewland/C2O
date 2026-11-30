@@ -1,0 +1,89 @@
+\chapter*{Preface}\addcontentsline{toc}{chapter}{Preface}\phantomsection\label{ch:00}
+\markboth{Preface}{Preface}
+
+This book is about a question that is easy to ask and hard to answer honestly: \emph{how healthy is the space around the Earth, and how much risk do the systems and objects in it face and cause?} It is written for engineers who will be asked that question by managers, regulators, insurers, journalists or students, and who want to answer it with numbers they can defend.
+
+The book does not teach tracking, and it does not need a radar. Every method in it works from public data: the catalogue that the United States publishes through Space-Track.org and CelesTrak, independent catalogues such as Jonathan McDowell's GCAT, the European Space Agency's DISCOS database, operator ephemerides, amateur radio and telescope networks, space-weather indices, navigation-system status messages and population grids. Public data are a constraint, because they hide most of what an operator or a military surveillance network sees. They are also an opportunity, because anyone can reproduce, criticise and improve an analysis built on them. Most of what follows is about doing that well: deriving each method, applying it to real data, and stating plainly what the data and the model cannot say.
+
+\section*{Who the book is for}
+
+The reader I have in mind is a first-year graduate student in an MEng or MASc programme in space systems, space operations or systems engineering, or a practising engineer moving into space situational awareness, space sustainability or space policy work. I assume that you:
+\begin{itemize}[nosep]
+  \item know undergraduate orbital mechanics: the two-body problem, the classical orbital elements and Kepler's equation;
+  \item are comfortable with linear algebra, probability and introductory statistics (least squares, the normal distribution, confidence intervals);
+  \item can read Python and run a command line.
+\end{itemize}
+\Cref{ch:02} is a brisk refresher on orbits with the perturbations that analysts need; if your orbital mechanics is rusty, start there. Nothing in the book needs a licence for restricted data, and nothing needs more computing than a laptop.
+
+\section*{How the book is organised}
+
+The book has four parts and two appendices.
+
+\textbf{Part I, Foundations} (\cref{ch:01,ch:02,ch:03,ch:04}), sets out the problem and the tools. \Cref{ch:01} defines space situational awareness analysis, the three tiers of health and risk used throughout (the environment, critical infrastructure and assets), and what ``risk'' means. \Cref{ch:02} covers orbits as an analyst meets them: mean elements, perturbations, regimes, the general perturbations (GP) element sets and the frames and time scales they live in. \Cref{ch:03} is a field guide to the public data sources and their holes. \Cref{ch:04} covers orbit determination, the error of public orbits and how uncertainty propagates into every later result.
+
+\textbf{Part II, The orbital environment} (\cref{ch:05,ch:06,ch:07,ch:07b,ch:08,ch:09,ch:10}), builds the physics of the environment: population and flux, collision probability and rates, collision avoidance, separation as a service, fragmentation and long-term evolution, drag and space weather, and re-entry risk on the ground and in the atmosphere.
+
+\textbf{Part III, Infrastructure and assets} (\cref{ch:11,ch:12}), applies these methods to the systems society depends on, such as navigation and weather satellites, and to sets of assets grouped by country, sector, operator or constellation.
+
+\textbf{Part IV, Indicators, change and the future} (\cref{ch:13,ch:14,ch:15,ch:16}), turns results into composite indicators, trend and incident analysis, forecasts and scenarios, and ends with a catalogue of what public data cannot see and how to communicate that honestly.
+
+\Cref{ch:A} lists the notation and \cref{ch:B} is a reference for the Orrery software.
+
+\section*{How to use the book with Orrery}
+
+Orrery is an open-source space domain awareness system built on public data, written to accompany this book. It ingests the sources in \cref{ch:03}, keeps the age, source and uncertainty of every value, and computes the analyses of \cref{ch:04,ch:05,ch:06,ch:07,ch:08,ch:09,ch:10,ch:11,ch:12,ch:13,ch:14,ch:15}. Each chapter has at least one box headed \emph{In Orrery} that names the modules that implement the method (in \orrery{typewriter} type), shows a short excerpt of the real code with its file name, and gives the result on real or demonstration data. Boxes headed \emph{Hole in the data or model} state what is missing or wrong, which way it biases the result, how large the effect might be and what would fix it. Read those boxes as carefully as the derivations: they are where analyses usually fail.
+
+You can work with Orrery at three levels.
+\begin{enumerate}[nosep]
+  \item \textbf{Demo data, offline.} \texttt{scripts/demo.sh} (or \texttt{orrery init-db}, \texttt{orrery demo-data}, \texttt{orrery analyze}) builds a synthetic dataset of a few thousand objects in a few minutes. Every source name ends in \texttt{\_demo} and every object is called \texttt{DEMO~\ldots}, so nothing can be mistaken for a real object. Most exercises run on it.
+  \item \textbf{Live public data.} \texttt{scripts/live.sh} pulls every enabled source politely, analyses the data and serves the web views. A free Space-Track account is strongly recommended. The first run takes ten to fifteen minutes.
+  \item \textbf{The snapshot.} Results labelled ``Orrery live snapshot, 13 Nov 2026'' come from one live run made while this draft was written. They show what real data look like; your numbers on a later date will differ, and that difference is itself worth explaining.
+\end{enumerate}
+Figures in this book are generated by Python scripts in \texttt{book/figures/scripts/}, one per figure. Scripts that use the snapshot cache the aggregate numbers they plot, so they run without it. No figure reproduces raw Space-Track element sets: the Space-Track user agreement restricts redistribution, and this book follows the rule that Orrery follows, which is to publish aggregates and derived results only.
+
+\section*{Course plans}
+
+\paragraph{A 12-week graduate course (three hours a week).} One chapter a week, with Part I compressed:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Week & Content \\
+\midrule
+1 & \Cref{ch:01} and \cref{ch:02} (orbits refresher as reading; lecture on GP elements, SGP4 and frames) \\
+2 & \Cref{ch:03}: data sources, licences, provenance; lab: build the demo database \\
+3 & \Cref{ch:04}: orbit determination and error models; lab: \orrery{calibrate-errors} on live data \\
+4 & \Cref{ch:05}: population, density and flux \\
+5 & \Cref{ch:06}: collision probability and rates \\
+6 & \Cref{ch:07,ch:07b,ch:08}: avoidance, separation as a service, fragmentation and evolution (project proposals due) \\
+7 & \Cref{ch:09}: drag, space weather and decay \\
+8 & \Cref{ch:10}: re-entry and ground risk \\
+9 & \Cref{ch:11}: critical infrastructure \\
+10 & \Cref{ch:12}: assets, attribution and concentration \\
+11 & \Cref{ch:13,ch:14}: indicators, change and incidents \\
+12 & \Cref{ch:15,ch:16}: forecasting, holes and practice; project presentations \\
+\bottomrule
+\end{tabularx}
+\end{center}
+A term project that works well: each student or pair takes one subject (a constellation, a country's assets, a navigation system or one altitude shell), builds its assessment in Orrery from live data, critiques every number in it against the holes listed in the book, and presents the result to a non-specialist audience.
+
+\paragraph{A short course (three to five days).} Day 1: \cref{ch:01,ch:03} and the demo build. Day 2: \cref{ch:04,ch:05,ch:06}. Day 3: \cref{ch:09,ch:10}. Day 4: \cref{ch:11,ch:12,ch:13}. Day 5: \cref{ch:16} and a group exercise in which teams brief a mock decision maker. Skip the derivation boxes and keep the holes.
+
+\section*{Conventions}
+
+\begin{itemize}[nosep]
+  \item Spelling is British and Canadian (analyse, manoeuvre, programme for a space programme, metre). Times are UTC unless stated; dates are written day month year.
+  \item Units are SI with kilometres for orbits. Vectors are bold italic ($\vect{r}$), matrices bold upright ($\mat{P}$). Every symbol is defined where it first appears and listed in \cref{ch:A}.
+  \item Equations, figures and sections are labelled by chapter (Equation~2.4, Figure~3.1).
+  \item Exercises marked ($\star$) are harder. Coding exercises name the Orrery module or command to start from.
+  \item ``Catalogue'' without qualification means the public United States catalogue as distributed by Space-Track.org and CelesTrak. It contains objects larger than roughly \SI{10}{cm} in low Earth orbit and roughly \SI{1}{m} in geostationary orbit, not the whole environment. Every count in this book refers to a stated population.
+  \item ``Demo data'' are synthetic. ``Live snapshot'' data are real public data on 13 November 2026.
+\end{itemize}
+
+\section*{Acknowledgements}
+
+[Placeholder: acknowledgements to colleagues, students in the courses where this material was tested, the maintainers of the public data sources on which the book depends (in particular T.\,S.\ Kelso of CelesTrak and Jonathan McDowell of GCAT), the 18th and 19th Space Defense Squadrons, ESA's Space Debris Office, NOAA's Space Weather Prediction Center, GFZ Potsdam, the SatNOGS community and the reviewers of this draft.]
+
+\bigskip
+\noindent Franz Newland\\
+Ottawa, November 2026

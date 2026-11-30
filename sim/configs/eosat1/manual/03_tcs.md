@@ -194,8 +194,8 @@ detector outside its operating envelope and the console should say so.
 |-------------------|----------|-------------------------|------------------------------------|
 | HEATER_CONTROL    | S8,S1    | circuit, on             | Enable/disable heater circuit      |
 | HK_REQUEST        | S3,S27   | sid=4                   | Request TCS housekeeping packet    |
-| GET_PARAM         | S20,S3   | param_id (0x0400–040C)  | Read individual TCS parameter      |
-| SET_PARAM         | S20,S1   | param_id, value         | Modify TCS configuration parameter |
+| GET_PARAM         | S20,S1   | param_id (0x0400–040C)  | Read individual TCS parameter      |
+| SET_PARAM         | S20,S3   | param_id, value         | Modify TCS configuration parameter |
 
 ## 8. Panel Temperature Coupling to Solar Illumination {#8-panel-temperature-coupling-to-solar-illumination}
 

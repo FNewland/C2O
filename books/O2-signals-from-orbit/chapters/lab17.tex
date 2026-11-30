@@ -1,0 +1,161 @@
+\section{Lab~17: Measure a receiver on real recordings}\label{page:lab17}
+\begin{lede}Measure two receivers' thresholds with confidence intervals, run a noise-only control and price chance, then repeat the measurement on a real satellite pass with added noise and a shared answer key.\end{lede}
+
+\begin{keybox}{Goal}
+\begin{itemize}
+\item Fit the 50~\% point of satlink-rx and of gr-satellites on identical noisy copies of a CCSDS test signal, each with a bootstrap 95~\% interval.
+\item Run a noise-only control and compute what chance alone should produce.
+\item Measure $E_s/N_0$ on a real pass, add noise in steps, decode every step with both receivers, and compare them against one answer key.
+\end{itemize}
+
+Goes with \hyperref[page:ch17]{\cref{page:ch17}}. About an hour, most of it waiting for decodes; every command below was run for this page.
+\end{keybox}
+
+\subsection{You need}
+
+\begin{itemize}
+\item Everything from \hyperref[page:lab16]{Lab~16}: satlink-rx (\hyperref[page:appC]{Appendix~C}), gr-satellites 5.9, the T-MicroSat-2 recording and \code{tron2.yml}, and the satlink-rx JSON \code{tms\_L3.json} from Lab~16, step 6 (it lists the burst times).
+\item The CCSDS test signal \code{examples/\allowbreak{}data/\allowbreak{}pus\_\allowbreak{}master.cf32} shipped with satlink-rx.
+\item The book's scripts \code{lab17\_ccsds.py}, \code{lab17\_sweep.py} and \code{lab17\_fit.py} (numpy, scipy, matplotlib; not yet published with the book's sources).
+\item About 2 GB of free disk for temporary noisy copies of the pass (each is deleted after use).
+\end{itemize}
+
+\subsection{Steps}
+
+\begin{workedbox}{Step 1: Make noisy copies of a clean test signal}\phantomsection\label{lab17:step-1}
+The CCSDS test signal is noiseless, so its signal energy is known exactly and noise can be added at a stated $E_s/N_0$. \code{satlink-awgn} does that, using the definition of \cref{page:ch17}: $E_s = \mathrm{mean}(|x|^2) \times {}$samples per symbol, and $N_0 = \sigma^2$, the complex noise variance per sample.
+
+\begin{codeblock}
+satlink-awgn examples/data/pus_master.cf32 rung.cf32 \
+    --truth-in examples/data/pus_master.truth.json --truth-out rung.truth.json \
+    --esn0 -1.5 --seed 4242
+\end{codeblock}
+
+\begin{codeblock}
+rung.cf32  Es/N0=-1.50 dB  Es=7.9405  sigma^2=11.2162  Eb/N0=2.09 dB
+\end{codeblock}
+
+$E_b/N_0$ is 3.59~dB higher because the code rate is 0.437 (\S\ref{sec:ch17-17.3}). Each seed gives a different noise record; the truth file records the seed and $\sigma^2$, so anyone can rebuild the same file.
+\end{workedbox}
+
+\begin{workedbox}{Step 2: Fit a threshold with a confidence interval, for both receivers}\phantomsection\label{lab17:step-2}
+\code{lab17\_ccsds.py} makes rungs 0.5~dB apart with two seeds each, decodes every rung with \code{satlink-ccsds} and with gr-satellites' own CCSDS chain (the wrapper of Lab~16, step 6, with both polarities), scores each against the truth file, and deletes the rung. Each receiver gets a grid around its own threshold, found first with a coarse 1~dB bracket.
+
+\begin{codeblock}
+PYTHONPATH=/path/to/satlink-rx python3 lab17_ccsds.py examples/data/pus_master.cf32
+\end{codeblock}
+
+\begin{codeblock}
+satlink-ccsds  Es/N0 -2.0  seed 1:  5/40 correct, 0 false
+satlink-ccsds  Es/N0 -1.5  seed 1: 29/40 correct, 0 false
+...
+gr-satellites  Es/N0 -0.5  seed 1: 19/40 correct, 0 false
+gr-satellites  Es/N0 +0.0  seed 1: 29/40 correct, 0 false
+...
+\end{codeblock}
+
+\code{lab17\_fit.py} fits both this experiment and the real-pass sweep of step 5, so run it once step 5 is done (\code{python3 lab17\_\allowbreak{}fit.py lab17\_\allowbreak{}ccsds.json sweep.json}). Its CCSDS lines are:
+
+\begin{codeblock}
+CCSDS satlink-ccsds : 50 % at -1.67 dB Es/N0, 95 % CI [-1.74, -1.60], width s 0.20; false frames 0
+CCSDS gr-satellites : 50 % at -0.27 dB Es/N0, 95 % CI [-0.40, -0.16], width s 0.48; false frames 0
+  gap 1.39 dB
+\end{codeblock}
+
+The fit is the maximum-likelihood logistic of \S\ref{sec:ch17-17.2}, and the interval comes from 1000 bootstrap refits. The two intervals do not overlap, so the 1.4~dB gap is resolved on this signal. satlink's −1.67~dB agrees with the −1.669~dB its own documentation records for this file. Notice also the width s: gr-satellites' curve is more than twice as shallow (0.48 against 0.20~dB), so at the same number of trials its 50~\% point is less precise. The script takes about 3 minutes.
+\end{workedbox}
+
+\begin{workedbox}{Step 3: The noise-only control}\phantomsection\label{lab17:step-3}
+The last part of \code{lab17\_ccsds.py} writes a file of pure complex noise with the length and the $\sigma^2$ of the $-1.5$~dB rung, and decodes it:
+
+\begin{codeblock}
+noise-only control: frames out 0  RS-failed candidates 0
+\end{codeblock}
+
+Nothing came out, and nothing even got as far as a Reed–Solomon attempt. What should chance produce? A random 255-byte word lands within 16 byte errors of some RS(255,223) codeword with probability $\sum_{i\le16}\binom{255}{i}\,255^{i}/256^{32} = 2.6\times10^{-14}$. Even a million sync candidates would give an expectation of $3\times10^{-8}$. Compare a 16-bit CRC: $1.5\times10^{-5}$ per candidate, nine orders of magnitude weaker. Coded links can therefore afford a far wider search than the uncoded AX.25 beacons below.
+\end{workedbox}
+
+\begin{workedbox}{Step 4: Measure $E_s/N_0$ on a real pass}\phantomsection\label{lab17:step-4}
+A real recording already contains noise, so \code{satlink-awgn} cannot be used on it: its $E_s$ would include the noise. Measure instead. For every burst listed in \code{tms\_L3.json}, \code{lab17\_sweep.py} takes
+
+\begin{itemize}
+\item the mean power during the burst (trimming 20~ms at each end);
+\item the mean power and the power spectral density in a quiet stretch just after it, ending before the next burst;
+\item $N_0$ as the median of that spectral density over the flat middle of the band, $|f| < 30$~kHz (the band edges roll off, Figure~\ref{fig:ch17-14});
+\item $E_s/N_0 = (\text{burst power} - \text{quiet power}) / (N_0 \cdot 9600)$.
+\end{itemize}
+
+\begin{codeblock}
+97 bursts measured: Es/N0 median 7.4 dB (quartiles 5.9, 8.9); N0 = 4.851e-08 per Hz
+\end{codeblock}
+
+The bursts span several decibels as the range and the antenna pattern change through the pass. The median burst sits at 7.4~dB, only 0.6~dB above where an ideal hard-decision BPSK receiver would lose half of this pass's 82-byte frames (about 690 bits on the air: 6.8~dB, from the frame-survival formula of \S\ref{sec:ch17-17.1}; Figure~\ref{fig:ch17-2} shows the 128- and 2128-bit cases). This pass is marginal, which is why it is a good test.
+\end{workedbox}
+
+\begin{workedbox}{Step 5: Two receivers, one noisy pass}\phantomsection\label{lab17:step-5}
+For each rung the script adds white complex noise of −3, 0, +3 or +6~dB relative to the measured $N_0$ (two seeds each), which lowers every burst's $E_s/N_0$ by 1.8, 3.0, 4.8 or 7.0~dB. satlink-g3ruh decodes the noisy raw file. gr-satellites decodes \emph{the same noisy file} after the Doppler de-rotation of Lab~16, step 1, which it needs and satlink does not.
+
+\begin{codeblock}
+PYTHONPATH=/path/to/satlink-rx python3 lab17_sweep.py tmicrosat2_chan100k.cf32 tms_L3.json
+\end{codeblock}
+
+\begin{codeblock}
+rung_clean.cf32          Es/N0   7.4 dB  satlink  39  gr-sat  13  E[false] 0.20  (18 s, 5 s)
+rung_-3dB_s1.cf32        Es/N0   5.6 dB  satlink  15  gr-sat   6  E[false] 0.20  (14 s, 6 s)
+rung_-3dB_s2.cf32        Es/N0   5.6 dB  satlink  12  gr-sat   5  E[false] 0.20  (22 s, 9 s)
+rung_+0dB_s1.cf32        Es/N0   4.3 dB  satlink   6  gr-sat   3  E[false] 0.19  (16 s, 6 s)
+rung_+0dB_s2.cf32        Es/N0   4.3 dB  satlink   9  gr-sat   1  E[false] 0.19  (16 s, 6 s)
+rung_+3dB_s1.cf32        Es/N0   2.6 dB  satlink   3  gr-sat   0  E[false] 0.16  (17 s, 6 s)
+rung_+3dB_s2.cf32        Es/N0   2.6 dB  satlink   1  gr-sat   0  E[false] 0.17  (13 s, 5 s)
+rung_+6dB_s1.cf32        Es/N0   0.4 dB  satlink   0  gr-sat   1  E[false] 0.12  (10 s, 4 s)
+rung_+6dB_s2.cf32        Es/N0   0.4 dB  satlink   0  gr-sat   0  E[false] 0.12  (10 s, 4 s)
+\end{codeblock}
+
+Now build the answer key and fit, with \code{lab17\_fit.py}:
+
+\begin{codeblock}
+real pass, clean: receiver A 39, B 13, both 12, A only 27, B only 1; answer key over all rungs 45 legal frames
+  satlink-g3ruh: per rung 7.4 dB 39/45, 5.6 dB 15/45, 5.6 dB 12/45, 4.3 dB 6/45, 4.3 dB 9/45, 2.6 dB 3/45, 2.6 dB 1/45, ...
+    50 % of the key at 6.07 dB median-burst Es/N0, 95 % CI [5.79, 6.42]
+  gr-satellites: per rung 7.4 dB 13/45, 5.6 dB 5/45, 5.6 dB 4/45, 4.3 dB 1/45, 4.3 dB 0/45, ...
+    never reaches 50 % of the key (max 13/45); against its own clean count 13: 1.00, 0.38, 0.31, 0.08, 0.00, ...
+\end{codeblock}
+
+Read the answer key carefully. It is every frame with a legal AX.25 address that either receiver found at any rung: 45 frames, not the 40 of the clean file. Noise can push a marginal burst either way, so a few real frames appear only on noisy rungs; their legal headers and counter bytes show they are real. Against that key satlink reaches 50~\% at a median-burst $E_s/N_0$ of 6.1~dB [5.8, 6.4], and gr-satellites never reaches 50~\%. Measured against its \emph{own} clean count, gr-satellites keeps 38~\% and 31~\% of its frames at 5.6~dB, and satlink, against its own 39, keeps exactly the same fractions (15/39 and 12/39). So ``how far apart are they?'' has two honest answers: on the same answer key, satlink recovers three times as many frames at every rung; on their own clean counts, their curves fall off at nearly the same $E_s/N_0$. Report both, and say which is which.
+\end{workedbox}
+
+\begin{workedbox}{Step 6: Chance and structure in the sweep}\phantomsection\label{lab17:step-6}
+\begin{codeblock}
+  outputs failing the AX.25 address check: {'satlink': 0, 'grsat': 6} | satlink E[false] per rung: [0.2, 0.2, 0.2, 0.19, 0.19, 0.16, 0.17, 0.12, 0.12]
+\end{codeblock}
+
+satlink reports its chance expectation for every rung (0.12–0.20 false FCS passes) and outputs only frames with a legal address. gr-satellites does not report how many candidates it checked, so its chance expectation cannot be computed. Its output can still be checked: across the noisy rungs it emitted 6 ``frames'' of 8 to 20 bytes that fail the address check, such as \code{78de62096058fc46}. These are CRC-16 passes on noise, exactly what \S\ref{sec:ch16-16.2} predicts for a decoder that checks many candidates and has no structural test. Its single ``frame'' at the +6~dB rung is one of them. Without the structure check it would have been counted as a decode at 0.4~dB.
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab17_thresholds.png}
+\caption{Left: the CCSDS test signal, 2 noise seeds per rung; shaded bands are the bootstrap 95~\% intervals of the 50~\% points. Right: the real T-MicroSat-2 pass with added noise, scored against the 45 legal frames either receiver found at any rung. The real-pass fit has no point between 5.6 and 7.4~dB, so its curve there is the logistic model, not data. Source: \emph{lab17\_ccsds.py}, \emph{lab17\_sweep.py}, \emph{lab17\_fit.py} (scripts not yet published).}\label{fig:lab17-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{satlink-awgn complains about the truth file.} It needs the master's \code{.truth.json} for its \code{sps} field; it is meant for noiseless masters only (step 4 explains why).
+\item \textbf{gr-satellites decodes nothing on the CCSDS rungs.} Make sure both polarities are fed (the wrapper's default); with \code{--single-pol} it decodes 0 of 40 even without noise (Lab~16, step 6).
+\item \textbf{gr-satellites decodes nothing on the pass.} It must get the Doppler-corrected copy of each noisy rung. Correct \emph{after} adding noise, so that both receivers see the same noise record.
+\item \textbf{satlink-g3ruh returns 0 frames with a large E[false].} You gave it the Doppler-corrected file. Give it the raw (noisy) recording.
+\item \textbf{Your fit's interval is huge or the fit fails.} The grid does not straddle 50~\%. Bracket with 1~dB steps first, then place 5–7 points across the transition.
+\item \textbf{Runs are slow.} Each satlink decode of the full pass takes 10–25 s on a quiet machine; the whole sweep about 4 minutes. Decode a 60 s stretch instead while you develop.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Add rungs at −1.5 and −0.5~dB of added noise so the real-pass curve has data between 5.6 and 7.4~dB, and add seeds until the interval is below ±0.3~dB.
+\item Score per burst instead of per pass: for each burst, record its own measured $E_s/N_0$ and whether its frame came out. Fit the per-burst curve and compare it with Figure~\ref{fig:ch17-2}.
+\item Run the gr-satellites arm at its default settings as well as the tuned ones of step 5, and report both, as \S\ref{sec:ch17-17.6} asks.
+\item Repeat step 5 on a SatNOGS observation of a 9600-baud AX.25 satellite (\hyperref[page:appB]{Appendix~B}), adding noise to the audio, gr-satellites' native input, and find a control for it: a time-reversed copy of the same audio is a good one.
+\end{itemize}

@@ -1,0 +1,32 @@
+<svg viewBox="0 0 460 206" role="img" aria-label="K equals 7 rate one half convolutional encoder: a six-stage shift register with taps 171 octal feeding the first XOR output and taps 133 octal feeding the second">
+<defs><marker id="c16e0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text x="2" y="100" font-size="11" fill="currentColor">u[n]</text>
+<line x1="28" y1="96" x2="388" y2="96" stroke="currentColor"/>
+<g font-size="11" text-anchor="middle" fill="currentColor">
+<rect x="64" y="80" width="32" height="32" class="fig-soft" stroke="currentColor"/><text x="80" y="100">D</text>
+<rect x="120" y="80" width="32" height="32" class="fig-soft" stroke="currentColor"/><text x="136" y="100">D</text>
+<rect x="176" y="80" width="32" height="32" class="fig-soft" stroke="currentColor"/><text x="192" y="100">D</text>
+<rect x="232" y="80" width="32" height="32" class="fig-soft" stroke="currentColor"/><text x="248" y="100">D</text>
+<rect x="288" y="80" width="32" height="32" class="fig-soft" stroke="currentColor"/><text x="304" y="100">D</text>
+<rect x="344" y="80" width="32" height="32" class="fig-soft" stroke="currentColor"/><text x="360" y="100">D</text>
+</g><g font-size="10.5" fill="currentColor" fill-opacity=".8">
+<text x="55" y="76">n</text>
+<text x="111" y="76">n−1</text>
+<text x="167" y="76">n−2</text>
+<text x="223" y="76">n−3</text>
+<text x="279" y="76">n−4</text>
+<text x="335" y="76">n−5</text>
+<text x="391" y="76">n−6</text>
+</g>
+<g class="fig-sig" fill="none" stroke-width="1.5"><path fill="none" d="M52 96 V34 M108 96 V34 M164 96 V34 M220 96 V34 M388 96 V34 M52 34 H401"/></g>
+<g class="fig-acc" fill="none" stroke-width="1.5"><path fill="none" d="M52 96 V152 M164 96 V152 M220 96 V152 M332 96 V152 M388 96 V152 M52 152 H401"/></g>
+<g class="fig-sig"><circle cx="52" cy="34" r="2.6"/><circle cx="52" cy="96" r="2.4"/><circle cx="108" cy="34" r="2.6"/><circle cx="108" cy="96" r="2.4"/><circle cx="164" cy="34" r="2.6"/><circle cx="164" cy="96" r="2.4"/><circle cx="220" cy="34" r="2.6"/><circle cx="220" cy="96" r="2.4"/><circle cx="388" cy="34" r="2.6"/><circle cx="388" cy="96" r="2.4"/></g>
+<g class="fig-acc"><circle cx="52" cy="152" r="2.6"/><circle cx="52" cy="96" r="2.4"/><circle cx="164" cy="152" r="2.6"/><circle cx="164" cy="96" r="2.4"/><circle cx="220" cy="152" r="2.6"/><circle cx="220" cy="96" r="2.4"/><circle cx="332" cy="152" r="2.6"/><circle cx="332" cy="96" r="2.4"/><circle cx="388" cy="152" r="2.6"/><circle cx="388" cy="96" r="2.4"/></g>
+<circle cx="412" cy="34" r="10" fill="none" stroke="currentColor"/><line x1="402" y1="34" x2="422" y2="34" stroke="currentColor"/><line x1="412" y1="24" x2="412" y2="44" stroke="currentColor"/>
+<line x1="422" y1="34" x2="440" y2="34" stroke="currentColor" marker-end="url(#c16e0)"/><text x="443" y="38" font-size="11" fill="currentColor">c1</text>
+<circle cx="412" cy="152" r="10" fill="none" stroke="currentColor"/><line x1="402" y1="152" x2="422" y2="152" stroke="currentColor"/><line x1="412" y1="142" x2="412" y2="162" stroke="currentColor"/>
+<line x1="422" y1="152" x2="440" y2="152" stroke="currentColor" marker-end="url(#c16e0)"/><text x="443" y="156" font-size="11" fill="currentColor">c2</text>
+<text x="2" y="16" font-size="11" fill="currentColor">G1 = 171 (octal): taps on u[n], u[n−1], u[n−2], u[n−3], u[n−6]</text>
+<text x="2" y="176" font-size="11" fill="currentColor">G2 = 133 (octal): taps on u[n], u[n−2], u[n−3], u[n−5], u[n−6]</text>
+<text x="2" y="196" font-size="10.5" fill="currentColor" fill-opacity=".8">per input bit: c1 c2 (rate 1/2); 64 register states; free distance 10</text>
+</svg>

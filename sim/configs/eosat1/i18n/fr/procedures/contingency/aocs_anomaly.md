@@ -27,7 +27,7 @@ marges de sécurité du matériel.
 
 ### Étape 2 — Évaluer l'état des roues de réaction
 **TC:** `HK_REQUEST(sid=2)` (Service 3, Subtype 27)
-**Verify:** `aocs.rw1_speed` (0x0207), `aocs.rw2_speed` (0x0208), `aocs.rw3_speed` (0x0209), `aocs.rw4_speed` (0x020A) — toutes comprises dans +/-6000 tr/min
+**Verify:** `aocs.rw1_speed` (0x0207), `aocs.rw2_speed` (0x0208), `aocs.rw3_speed` (0x0209), `aocs.rw4_speed` (0x020A) — toutes comprises dans +/-5500 tr/min
 **Verify:** `aocs.rw1_temp` (0x0218), `aocs.rw2_temp` (0x0219), `aocs.rw3_temp` (0x021A), `aocs.rw4_temp` (0x021B) — toutes < 60 °C
 **GO/NO-GO:** Si la température d'une roue est >= 60 °C ou si sa vitesse oscille de plus de +/-500 tr/min/s, signaler cette roue ; l'étape 3 s'applique alors. Si toutes les roues sont nominales, l'étape 5 est la suivante (ni désactivation ni désaturation). -> GO `STEP-3` | NO-GO `STEP-5`
 
@@ -40,7 +40,7 @@ marges de sécurité du matériel.
 
 ### Étape 4 — Commander une manœuvre de désaturation
 **TC:** `AOCS_DESATURATE` (Service 8, Subtype 1, func_id 1)
-**Verify:** `aocs.rw1_speed` à `aocs.rw4_speed` (0x0207-0x020A) — les roues actives tendent vers 0 tr/min en moins de 120 s
+**Verify:** `aocs.rw1_speed` à `aocs.rw4_speed` (0x0207-0x020A) — les roues actives tendent vers la vitesse de biais ; la décharge par magnétocoupleurs peut durer jusqu'à 3600 s (48 min au pire mesuré)
 **Verify:** `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205), `aocs.rate_yaw` (0x0206) — toutes < 0.5 °/s pendant la manœuvre
 **GO/NO-GO:** Moment cinétique ramené à < 20 % de la capacité sur toutes les roues actives — continuer
 
@@ -63,13 +63,13 @@ marges de sécurité du matériel.
 **TC:** `AOCS_SET_MODE(mode=2)` (Service 8, Subtype 1, func_id 0)
 **Verify:** `aocs.mode` (0x020F) = 2 (DETUMBLE) en moins de 5 s
 **Verify:** `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205), `aocs.rate_yaw` (0x0206) — toutes tendent vers 0 en moins de 300 s
-**GO/NO-GO:** Si les vitesses angulaires ne descendent pas sous 2.0 °/s en moins de 300 s, passer à EMG-001
+**GO/NO-GO:** Si les vitesses angulaires ne descendent pas sous 2.0 °/s en moins de 300 s, passer à EMG-005 (perte d'attitude)
 
 ## Conduite à tenir hors nominal
 - Si l'erreur d'attitude dépasse 15° à n'importe quelle étape : commander immédiatement `AOCS_SET_MODE(mode=2)` (DETUMBLE)
 - Si deux roues de réaction ou plus sont signalées : exécuter directement l'étape 7 et informer la dynamique du vol
 - Si la tension du bus EPS descend sous 27.7 V pendant la reprise : appliquer CTG-005 (Reprise après mode survie EPS)
-- Si le senseur stellaire reste ébloui après DETUMBLE : appliquer CTG-007 pour évaluer les roues et prévoir une intervention du sol
+- Si le senseur stellaire reste ébloui après DETUMBLE : appliquer CTG-008 (panne du senseur stellaire) et prévoir une intervention du sol
 
 ## Postconditions
 **LABEL:** `STEP-END`
@@ -77,3 +77,5 @@ marges de sécurité du matériel.
 - [ ] `aocs.att_error` (0x0217) < 1.0° (NOMINAL) ou vitesses angulaires < 0.5 °/s (DETUMBLE)
 - [ ] Températures de toutes les roues de réaction actives < 55 °C
 - [ ] Rapport d'anomalie déposé avec l'état des roues, analyse des causes racines en attente
+
+**PROCÉDURE SUIVANTE :** CTG-007 (Anomalie de roue de réaction, si une roue a été désactivée ; sinon la fiche interrompue)

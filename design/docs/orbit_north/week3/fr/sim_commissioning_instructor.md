@@ -78,8 +78,8 @@ TTC.
 (se poursuit pendant l'éclipse et jusqu'au passage 4 — évacuation de la chaleur pendant
 l'éclipse, mise en froid côté jour).
 
-**Passage 4.** COM-011 Étalonnage de la charge utile · **COM-012 Première lumière** —
-acquérir une image d'une cible de courant océanique répertoriée dans
+**Passage 4.** **COM-012 Première lumière**, puis COM-011 Étalonnage de la charge utile
+(la première lumière passe en premier : livre 2, tableau 15.1) — acquérir une image d'une cible de courant océanique répertoriée dans
 `planning/imaging_targets.yaml`.
 
 État visé en fin de quart : phase 5+ (prêt pour NOMINAL), charge utile
@@ -180,8 +180,9 @@ Même structure et mêmes durées que le dossier LEOP, §7 : retour à chaud
 les pairs (20 min), synthèse des enseignements (15 min) et briefing pour
 vendredi (5 min). Les fiches d'observation utilisées aujourd'hui sont
 *Équipe* et *Occupation de l'espace* ; mercredi a utilisé *Communications* et
-*Technique*. Les questions de débriefing de chaque procédure se trouvent dans
-le manuel du cours, partie 2, §11.8.
+*Technique*. Les questions de débriefing de chaque procédure se trouvent dans le
+guide de l'enseignant, chapitre 18 (cartes d'aide) ; le chapitre 15 du livre 2
+est le texte de référence sur la mise en service.
 
 ---
 
@@ -200,5 +201,5 @@ Les références sont celles du dossier LEOP, §9, plus :
 - `configs/eosat1/procedures/commissioning/*.md`
 - `configs/eosat1/mcs/role_analysis/payload_ops_role.md` (la journée
   sollicite fortement les opérations charge utile)
-- Manuel du cours, partie 2, chapitre 11 (opérations de recette en orbite), et
-  guide de l'enseignant, chapitre 18 (cartes d'aide)
+- *Exploitation des missions spatiales* (livre 2), chapitre 15 (mise en service ;
+  tableau 15.1, ordre d'exécution), et guide de l'enseignant, chapitre 18 (cartes d'aide)

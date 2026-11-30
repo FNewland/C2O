@@ -34,7 +34,7 @@ def beta_star(h):
     return np.arcsin(RE / (RE + h))
 
 
-fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.4))
+fig, axes = plt.subplots(2, 1, figsize=(5.3, 6.5))
 
 ax = axes[0]
 for c in cases:
@@ -54,27 +54,26 @@ for c in cases:
     bs = np.rad2deg(beta_star(c["alt"]))
     if not c["sso"]:
         ax.axhspan(-env, env, color=c["color"], alpha=0.08, lw=0)
-        ax.text(5, -env - 1.5, f"ISS envelope ±(i + 23.4°) = ±{env:.0f}°",
-                fontsize=8, color=c["color"], va="top", clip_on=True)
+        ax.text(360, 96, f"ISS envelope ±(i + 23.4°) = ±{env:.0f}°",
+                fontsize=8.5, color=c["color"], ha="right", va="bottom", clip_on=True)
         ax.axhline(bs, color=c["color"], lw=0.8, ls=":")
         ax.axhline(-bs, color=c["color"], lw=0.8, ls=":")
-        ax.text(360, bs + 1.5, f"β* = {bs:.0f}° at 400 km — fully sunlit beyond",
-                fontsize=7.5, color=c["color"], ha="right", va="bottom", clip_on=True)
+        ax.text(5, 78, f"β* = {bs:.0f}° at 400 km — fully sunlit beyond",
+                fontsize=8.5, color=c["color"], ha="left", va="bottom", clip_on=True)
     else:
         ax.fill_between(days, beta.min(), beta.max(), color=c["color"], alpha=0.12, lw=0)
-        ax.text(183, beta.min() - 9,
-                f"SSO band {beta.min():.0f}° … {beta.max():.0f}° (set by LTAN)",
-                fontsize=8, color=c["color"], ha="center", va="top", clip_on=True)
+        ax.text(183, -80,
+                f"SSO band {beta.min():.0f}° … {beta.max():.0f}° (set by LTAN)".replace("-", "−"),
+                fontsize=8.5, color=c["color"], ha="center", va="top", clip_on=True)
 
 ax.axhline(0, color=COLORS["grey_light"], lw=0.8)
 ax.set_xlabel("Day of year")
 ax.set_ylabel("β-angle (deg)")
 ax.set_title("β-angle through the year")
 ax.set_xlim(0, 365)
-ax.set_ylim(-90, 90)
+ax.set_ylim(-100, 112)
 ax.set_yticks(range(-90, 91, 30))
-ax.legend(loc="lower center", fontsize=8.5, ncol=1,
-          bbox_to_anchor=(0.5, -0.36))
+
 
 # Right: eclipse fraction vs β  (Ch 7 β-form equation)
 ax = axes[1]
@@ -91,20 +90,22 @@ for c in cases:
     ax.axvline(-np.rad2deg(bs), color=c["color"], lw=0.8, ls=":")
     if h == 400:
         ax.text(0, f.max() * 100 + 1.0, f"max {f.max()*100:.0f} % at β = 0 ({h} km)",
-                fontsize=8, color=c["color"], ha="center", va="bottom", clip_on=True)
+                fontsize=8.5, color=c["color"], ha="center", va="bottom", clip_on=True)
     else:
         ax.text(0, f.max() * 100 - 2.0, f"max {f.max()*100:.0f} % ({h} km)",
-                fontsize=8, color=c["color"], ha="center", va="top", clip_on=True)
+                fontsize=8.5, color=c["color"], ha="center", va="top", clip_on=True)
 
-ax.text(-88, 48.5, "fully sunlit for |β| ≥ β*:\nβ* = 70° (400 km), 66° (600 km)",
-        fontsize=8, color=COLORS["grey"], ha="left", va="top", clip_on=True)
+ax.text(0, 4, "fully sunlit for |β| ≥ β*:\nβ* = 70° (400 km), 66° (600 km)",
+        fontsize=8.5, color=COLORS["grey"], ha="center", va="bottom", clip_on=True)
 
 ax.set_xlabel("β-angle (deg)")
 ax.set_ylabel("Eclipse fraction of orbit (%)")
 ax.set_title("Eclipse fraction vs β-angle")
 ax.set_xlim(-90, 90)
 ax.set_ylim(0, 50)
-ax.legend(loc="lower center", fontsize=8.5, bbox_to_anchor=(0.5, -0.36))
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="lower center", ncol=1, fontsize=8.5,
+           bbox_to_anchor=(0.5, 0.0))
 
-fig.subplots_adjust(wspace=0.3, bottom=0.3)
+fig.subplots_adjust(hspace=0.5, bottom=0.165)
 save(fig, Path(__file__).stem)

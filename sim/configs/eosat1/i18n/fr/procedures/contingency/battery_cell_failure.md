@@ -28,7 +28,7 @@ peut traverser une éclipse en sécurité avec la batterie dégradée.
 | eps.bat_soc | 0x0101 | Consigner la valeur courante et la tendance |
 | eps.bat_temp | 0x0102 | Entre 0 et 40 °C (critique — surchauffe = danger) |
 | eps.bat_current | 0x0109 | Consigner le courant de charge/décharge |
-| eps.bat_capacity_wh | 0x010A | Réduite par rapport à la valeur nominale de 120 Wh |
+| eps.bat_capacity_wh | 0x010A | Réduite par rapport à la valeur nominale de 100 Wh |
 | eps.bus_voltage | 0x0105 | Surveiller — peut chuter sous charge |
 | eps.power_cons | 0x0106 | Consommation totale courante |
 | eps.power_gen | 0x0107 | Puissance générée courante |
@@ -53,8 +53,8 @@ peut traverser une éclipse en sécurité avec la batterie dégradée.
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — Demander les données de servitude EPS
 **Verify:** `eps.bat_voltage` (0x0100) — consigner la valeur courante
 **Verify:** `eps.bat_soc` (0x0101) — consigner la valeur courante
-**TC:** `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 3) — `eps.bat_capacity_wh` (à la demande : aucun SID HK ne le transporte)
-**Verify:** `eps.bat_capacity_wh` (0x010A) — consigner la valeur (nominale = 120 Wh)
+**TC:** `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 1) — `eps.bat_capacity_wh` (à la demande : aucun SID HK ne le transporte)
+**Verify:** `eps.bat_capacity_wh` (0x010A) — consigner la valeur (nominale = 100 Wh)
 **Verify:** `eps.bat_current` (0x0109) — consigner le courant (positif = charge, négatif = décharge)
 **Action:** Calculer la tension attendue pour le SoC courant :
 - un SoC de 100 % correspond à ~33.6 V, un SoC de 0 % à ~24.0 V (d'après le modèle de batterie) ;
@@ -87,11 +87,11 @@ problème thermique avant de poursuivre.
 
 ### Étape 3 : Évaluer la capacité restante de la batterie
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — Demander les données de servitude EPS
-**TC:** `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 3) — `eps.bat_capacity_wh` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 1) — `eps.bat_capacity_wh` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `eps.bat_capacity_wh` (0x010A) — consigner la capacité rapportée
 **Action:** Si la capacité est rapportée, utiliser cette valeur. Sinon,
 estimer la capacité restante :
-- capacité nominale : 120 Wh ;
+- capacité nominale : 100 Wh ;
 - si un élément est défaillant en circuit ouvert : la capacité peut tomber à ~0 (chaîne série interrompue),
   sauf si le système de gestion de la batterie peut court-circuiter l'élément ;
 - si un élément est défaillant en court-circuit : capacité réduite d'environ 15-20 % (un élément d'une
@@ -117,7 +117,7 @@ dernière valeur ; sauter donc toute charge dont la ligne indique déjà 0.
 **TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 26) — Charge utile sur OFF
    **Verify:** `payload.mode` (0x0600) = 0 en moins de 10 s
 2. Refroidisseur du FPA sur OFF (gain de ~15 W) — seulement si `eps.pl_fpa_cooler` (0x0114) = 1 : `FPA_COOLER(on=0)` (func_id 43)
-   **TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+   **TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
    **Verify:** `tcs.cooler_fpa` (0x040C) = 0 en moins de 5 s
 3. Émetteur sur OFF (gain de ~20 W) — uniquement si l'éclipse est imminente, que le bilan de charge reste négatif et que `eps.pl_ttc_tx` (0x0112) = 1 (ligne ouverte, `TTC_PA_OFF` est refusé) :
    `TTC_PA_OFF` (func_id 67)
@@ -134,11 +134,11 @@ tout en restant protégée contre des températures dangereusement basses.
 **LABEL:** `STEP-5`
 **Note:** Si une éclipse approche ou est en cours, surveiller la batterie toutes les 60 s :
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
-**Verify:** `eps.bat_voltage` (0x0100) — ne descend PAS sous 27.1 V
+**Verify:** `eps.bat_voltage` (0x0100) — ne descend PAS sous 24.6 V
 **Verify:** `eps.bat_soc` (0x0101) — ne descend PAS sous 20 %
 **Verify:** `eps.bat_temp` (0x0102) — reste entre 0 et 40 °C
-**Verify:** `eps.bus_voltage` (0x0105) — reste > 30.2 V
-**Action:** Si `eps.bus_voltage` descend sous 30.2 V pendant l'éclipse : effectuer un
+**Verify:** `eps.bus_voltage` (0x0105) — reste > 28.4 V
+**Action:** Si `eps.bus_voltage` descend sous 28.4 V pendant l'éclipse : effectuer un
 délestage supplémentaire selon CTG-001 (Délestage sur sous-tension).
 **Action:** Après la sortie d'éclipse, vérifier :
 - `eps.power_gen` (0x0107) > 25 W (reprise de la charge) ;
@@ -149,8 +149,8 @@ délestage supplémentaire selon CTG-001 (Délestage sur sous-tension).
 ### Étape 6 : Vérification de la capacité à long terme
 **Action:** Au cours des 2-3 orbites suivantes, surveiller le comportement en charge/décharge de la batterie :
 **Verify:** `eps.bat_soc` (0x0101) — le SoC remonte-t-il entièrement à > 90 % pendant la phase éclairée ?
-**Verify:** `eps.bat_voltage` (0x0100) — la tension atteint-elle > 32.7 V en pleine charge ?
-**TC:** `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 3) — `eps.bat_capacity_wh` (à la demande : aucun SID HK ne le transporte)
+**Verify:** `eps.bat_voltage` (0x0100) — la tension atteint-elle > 33.0 V en pleine charge ?
+**TC:** `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 1) — `eps.bat_capacity_wh` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `eps.bat_capacity_wh` (0x010A) — la capacité rapportée a-t-elle changé ?
 **Action:** Évaluer l'impact à long terme :
 - si la capacité est réduite mais suffisante pour les opérations nominales avec marge : poursuivre
@@ -188,3 +188,5 @@ délestage supplémentaire selon CTG-001 (Délestage sur sous-tension).
 - En cas de défaillance d'un deuxième élément : la capacité de la batterie peut être réduite de façon critique. Évaluer
   immédiatement si le satellite peut survivre à l'éclipse. Sinon, demander la programmation de contacts
   d'urgence pour un soutien continu depuis le sol.
+
+**PROCÉDURE SUIVANTE :** CTG-023 (Délestage progressif, si le SoC ne tient pas au-dessus de 20 %)

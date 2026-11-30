@@ -1,0 +1,19 @@
+<svg viewBox="0 0 640 180" role="img" aria-label="Left: a message spectrum at baseband from 0 to 3 kilohertz. An arrow labelled modulate moves it up to sit around a carrier frequency. Right: three such signals side by side on different carriers, sharing the band.">
+      <defs><marker id="c02arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <line x1="20" y1="150" x2="632" y2="150" stroke="currentColor"/>
+      <text x="632" y="172" font-size="15" fill="currentColor" text-anchor="end">frequency</text>
+      <path d="M 30 150 L 30 100 Q 60 90, 90 150 Z" class="fig-sig" fill-opacity=".3"/>
+      <text x="58" y="84" font-size="15" fill="currentColor" text-anchor="middle">message</text>
+      <text x="58" y="172" font-size="15" fill="currentColor" text-anchor="middle">0–3 kHz</text>
+      <path d="M 105 112 Q 180 50, 255 100" fill="none" stroke="currentColor" marker-end="url(#c02arr)"/>
+      <text x="180" y="38" font-size="15" fill="currentColor" text-anchor="middle">modulate onto</text><text x="180" y="55" font-size="15" fill="currentColor" text-anchor="middle">a carrier</text>
+      <path d="M 250 150 L 270 102 L 290 102 L 310 150 Z" class="fig-sig" fill-opacity=".3"/>
+      <line x1="280" y1="150" x2="280" y2="92" class="fig-sig" stroke-width="2"/>
+      <text x="280" y="172" font-size="15" fill="currentColor" text-anchor="middle">f₁</text>
+      <path d="M 370 150 L 390 110 L 410 110 L 430 150 Z" class="fig-acc" fill-opacity=".3"/>
+      <text x="400" y="172" font-size="15" fill="currentColor" text-anchor="middle">f₂</text>
+      <path d="M 480 150 L 495 96 L 545 96 L 560 150 Z" class="fig-noise" fill-opacity=".3"/>
+      <text x="520" y="172" font-size="15" fill="currentColor" text-anchor="middle">f₃</text>
+      <text x="430" y="62" font-size="15" fill="currentColor" text-anchor="middle">many users share the band,</text>
+      <text x="430" y="80" font-size="15" fill="currentColor" text-anchor="middle">each on its own carrier</text>
+    </svg>

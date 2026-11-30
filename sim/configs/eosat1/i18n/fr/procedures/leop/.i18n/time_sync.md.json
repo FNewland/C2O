@@ -9,8 +9,8 @@
   },
   {
    "id": "leop-006-time-synchronisation",
-   "en_hash": "0972fade85ab6a52",
-   "fr_hash": "daffa0994e16ab01"
+   "en_hash": "d64e1bfa1e8903bb",
+   "fr_hash": "0c08c1b150ee5a25"
   },
   {
    "id": "leop-006-time-synchronisation/purpose",
@@ -34,8 +34,8 @@
   },
   {
    "id": "leop-006-time-synchronisation/procedure-steps/step-2-read-the-clock-its-reference-and-the-slant-range",
-   "en_hash": "34a9626d55f9288a",
-   "fr_hash": "21df953164bd3ce9"
+   "en_hash": "779deb6e2a8b63cf",
+   "fr_hash": "05cb49d2150cd915"
   },
   {
    "id": "leop-006-time-synchronisation/procedure-steps/step-3-calculate-the-time-delta",
@@ -44,18 +44,18 @@
   },
   {
    "id": "leop-006-time-synchronisation/procedure-steps/step-4-send-the-time-update-command",
-   "en_hash": "a78448b1b4496f69",
-   "fr_hash": "fb2e7460d4766962"
+   "en_hash": "89f47e062c818e2a",
+   "fr_hash": "440ad371e4e2f2c0"
   },
   {
    "id": "leop-006-time-synchronisation/procedure-steps/step-5-verify-time-accuracy",
-   "en_hash": "e495f18f3d76b9d3",
-   "fr_hash": "c0addf83e8e680a1"
+   "en_hash": "4c9cd2273fdd5687",
+   "fr_hash": "3823aa7a28c316d9"
   },
   {
    "id": "leop-006-time-synchronisation/procedure-steps/step-6-validate-the-clock-rate",
-   "en_hash": "db15def470d00ee0",
-   "fr_hash": "7fa1436fa5fe3791"
+   "en_hash": "1b2afd8f986f8620",
+   "fr_hash": "73b5050489294260"
   },
   {
    "id": "leop-006-time-synchronisation/procedure-steps/step-6a-path-b-gps-time-discipline-once-the-receiver-has-a-fix",
@@ -69,8 +69,8 @@
   },
   {
    "id": "leop-006-time-synchronisation/off-nominal-handling",
-   "en_hash": "1986f3f8c0522077",
-   "fr_hash": "a6a4cbb01c227450"
+   "en_hash": "e64ed62d7ac410f1",
+   "fr_hash": "ed3bb3a70587a586"
   },
   {
    "id": "leop-006-time-synchronisation/exit-state",
@@ -83,5 +83,5 @@
    "fr_hash": "6938943f8fdc31cb"
   }
  ],
- "en_commit": "d55eff7"
+ "en_commit": "94106f9"
 }

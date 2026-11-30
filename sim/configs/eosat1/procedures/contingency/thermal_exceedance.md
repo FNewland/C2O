@@ -45,7 +45,7 @@ for hot cases), and monitors the temperature trend until the zone returns within
 **TC:** `EPS_POWER_ON(line_index=5)` (Service 8, Subtype 1, func_id 19) — the `htr_bat` line first (no-op if already ON)
 **Verify:** `eps.pl_htr_bat` (0x0115) = 1 within 5s
 **TC:** `HEATER_BATTERY(on=1)` (Service 8, Subtype 1, func_id 40)
-**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 3) — `tcs.htr_battery`: SID 3 is periodic only every 60 s, so fetch the value this check reads
+**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 1) — `tcs.htr_battery`: SID 3 is periodic only every 60 s, so fetch the value this check reads
 **Verify:** `tcs.htr_battery` (0x040A) = 1 (ON) within 5s
 **LABEL:** `STEP-2A-OBC`
 **BRANCH:** `tcs.temp_obc < -10` -> GO `STEP-2A-OBCON` | NO-GO `STEP-2B` (timeout 10 s)
@@ -54,9 +54,9 @@ for hot cases), and monitors the temperature trend until the zone returns within
 **TC:** `EPS_POWER_ON(line_index=6)` (Service 8, Subtype 1, func_id 19) — the `htr_obc` line first (no-op if already ON)
 **Verify:** `eps.pl_htr_obc` (0x0116) = 1 within 5s
 **TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41)
-**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 3) — `tcs.htr_obc`: SID 3 is periodic only every 60 s, so fetch the value this check reads
+**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 1) — `tcs.htr_obc`: SID 3 is periodic only every 60 s, so fetch the value this check reads
 **Verify:** `tcs.htr_obc` (0x040B) = 1 (ON) within 5s
-**Verify:** `eps.power_cons` (0x0106) increases by expected heater draw (3-7W per circuit)
+**Verify:** `eps.power_cons` (0x0106) increases by expected heater draw (8 / 4 / 12 W: battery / OBC / thruster catbed)
 **GO/NO-GO:** Heater confirmed active and power budget can sustain — proceed to monitoring
 
 ### Step 2B — Hot Case: Reduce Thermal Load in Affected Zone
@@ -73,7 +73,7 @@ for hot cases), and monitors the temperature trend until the zone returns within
 **Note:** OBC hot: switch the OBC heater off, then put the OBC in SAFE. There is
 no task-shedding parameter on board; OBC SAFE is the commanded reduction.
 **TC:** `HEATER_OBC(on=0)` (Service 8, Subtype 1, func_id 41) — OBC heater OFF
-**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 3) — `tcs.htr_obc`: SID 3 is periodic only every 60 s, so fetch the value this check reads
+**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 1) — `tcs.htr_obc`: SID 3 is periodic only every 60 s, so fetch the value this check reads
 **Verify:** `tcs.htr_obc` (0x040B) = 0 (OFF) within 5s
 **TC:** `OBC_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 50) — OBC SAFE
 **Verify:** `obdh.mode == 1` (0x0300, timeout 10 s) — SAFE
@@ -84,7 +84,7 @@ no task-shedding parameter on board; OBC SAFE is the commanded reduction.
 **BRANCH:** `tcs.htr_battery == 1` -> GO `STEP-2B-BATOFF` | NO-GO `STEP-3` (timeout 10 s)
 **LABEL:** `STEP-2B-BATOFF`
 **TC:** `HEATER_BATTERY(on=0)` (Service 8, Subtype 1, func_id 40)
-**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 3) — `tcs.htr_battery`: SID 3 is periodic only every 60 s, so fetch the value this check reads
+**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 1) — `tcs.htr_battery`: SID 3 is periodic only every 60 s, so fetch the value this check reads
 **Verify:** `tcs.htr_battery` (0x040A) = 0 (OFF) within 5s
 **GO/NO-GO:** Load reduction actions confirmed — proceed to monitoring
 
@@ -157,3 +157,5 @@ commands OBC EMERGENCY.
 
 ## Recovery Path — Re-Powering Shed Loads
 After this procedure has stabilised the bus and the root cause is understood, **any subsystems whose power lines were de-energised during load shed must be brought back up in the controlled order defined by LEOP-007 (Sequential Power-On)**. Do **not** simply re-enable lines ad-hoc: LEOP-007 enforces the correct subsystem→line→mode sequencing, the inrush spacing, the thermal pre-conditioning of the OBC/battery heaters, and the AOCS/payload set_mode exemptions to the two-stage TC power gate. Cross-reference: `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

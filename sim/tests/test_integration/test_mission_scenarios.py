@@ -78,12 +78,12 @@ class TestMonitoringScenario:
     def test_enable_add_check_disable(self, dispatcher, scenario_engine):
         """Full monitoring lifecycle."""
         # Enable monitoring
-        dispatcher.dispatch(12, 1, b'')
+        dispatcher.dispatch(12, 15, b'')
         assert dispatcher._s12_enabled is True
 
         # Add monitoring definition for param 0x0100 (battery SoC)
         data = struct.pack('>HBff', 0x0100, 0, 20.0, 100.0)
-        dispatcher.dispatch(12, 6, data)
+        dispatcher.dispatch(12, 5, data)
         assert 0x0100 in dispatcher._s12_definitions
 
         # Set parameter value and check
@@ -98,30 +98,30 @@ class TestMonitoringScenario:
         assert violations[0]['param_id'] == 0x0100
 
         # Disable monitoring
-        dispatcher.dispatch(12, 2, b'')
+        dispatcher.dispatch(12, 16, b'')
         violations = dispatcher.check_monitoring()
         assert len(violations) == 0  # disabled, no violations reported
 
     def test_report_monitoring_definitions(self, dispatcher):
-        """Add definitions then report them with S12.12."""
+        """Add definitions then report them with S12.8."""
         # Add two definitions
         data1 = struct.pack('>HBff', 0x0100, 0, 10.0, 90.0)
         data2 = struct.pack('>HBff', 0x0200, 1, -5.0, 5.0)
-        dispatcher.dispatch(12, 6, data1)
-        dispatcher.dispatch(12, 6, data2)
+        dispatcher.dispatch(12, 5, data1)
+        dispatcher.dispatch(12, 5, data2)
 
         # Report all
-        resp = dispatcher.dispatch(12, 12, b'')
+        resp = dispatcher.dispatch(12, 8, b'')
         assert len(resp) > 0
 
     def test_delete_monitoring_definition(self, dispatcher, scenario_engine):
         """Add and delete a monitoring definition."""
         data = struct.pack('>HBff', 0x0100, 0, 20.0, 80.0)
-        dispatcher.dispatch(12, 6, data)
+        dispatcher.dispatch(12, 5, data)
         assert 0x0100 in dispatcher._s12_definitions
 
         del_data = struct.pack('>H', 0x0100)
-        dispatcher.dispatch(12, 7, del_data)
+        dispatcher.dispatch(12, 6, del_data)
         assert 0x0100 not in dispatcher._s12_definitions
 
 
@@ -157,12 +157,12 @@ class TestEventActionScenario:
         scenario_engine.subsystems["ttc"].handle_command.assert_not_called()
 
     def test_report_all_definitions(self, dispatcher):
-        """S19.8 report all event-action definitions."""
+        """S19.10 report all event-action definitions."""
         # Add two rules
         dispatcher.dispatch(19, 1, struct.pack('>HBB', 10, 1, 0))
         dispatcher.dispatch(19, 1, struct.pack('>HBB', 20, 2, 1))
 
-        resp = dispatcher.dispatch(19, 8, b'')
+        resp = dispatcher.dispatch(19, 10, b'')
         assert len(resp) > 0
 
 
@@ -172,19 +172,19 @@ class TestEventReportingScenario:
     def test_disable_all_then_enable_all(self, dispatcher):
         """S5.8 disables all, S5.7 enables all."""
         # Disable all
-        dispatcher.dispatch(5, 8, b'')
+        dispatcher.dispatch(5, 129, b'')
         assert len(dispatcher._s5_enabled_types) == 0
         assert not dispatcher.is_event_enabled(1)
 
         # Enable all
-        dispatcher.dispatch(5, 7, b'')
+        dispatcher.dispatch(5, 128, b'')
         for etype in range(1, 5):
             assert dispatcher.is_event_enabled(etype)
 
     def test_selective_enable_disable(self, dispatcher):
         """Enable/disable individual event types."""
         # Disable all first
-        dispatcher.dispatch(5, 8, b'')
+        dispatcher.dispatch(5, 129, b'')
 
         # Enable type 2
         dispatcher.dispatch(5, 5, bytes([2]))
@@ -215,8 +215,8 @@ class TestHKManagementScenario:
         dispatcher.dispatch(3, 5, struct.pack('>H', 10))
         scenario_engine.set_hk_enabled.assert_called_with(10, True)
 
-        # Delete
-        dispatcher.dispatch(3, 2, struct.pack('>H', 10))
+        # Delete — TC(3,3) (ECSS-E-ST-70-41C; was subtype 2 before 2026-11)
+        dispatcher.dispatch(3, 3, struct.pack('>H', 10))
         assert 10 not in dispatcher._s3_custom_sids
 
     def test_modify_hk_interval(self, dispatcher, scenario_engine):
@@ -267,15 +267,15 @@ class TestSchedulingScenario:
         scenario_engine._tc_scheduler.insert.assert_called_once()
 
         # List
-        resp = dispatcher.dispatch(11, 17, b'')
+        resp = dispatcher.dispatch(11, 16, b'')
         assert len(resp) > 0
 
     def test_schedule_enable_disable(self, dispatcher, scenario_engine):
         """Enable and disable scheduler."""
-        dispatcher.dispatch(11, 9, b'')  # disable
+        dispatcher.dispatch(11, 2, b'')  # disable
         scenario_engine._tc_scheduler.disable_schedule.assert_called_once()
 
-        dispatcher.dispatch(11, 13, b'')  # enable
+        dispatcher.dispatch(11, 1, b'')  # enable
         scenario_engine._tc_scheduler.enable_schedule.assert_called_once()
 
 
@@ -283,15 +283,15 @@ class TestParameterManagementScenario:
     """Test S20 parameter set/get flow."""
 
     def test_set_then_read_parameter(self, dispatcher, scenario_engine):
-        """Set a parameter with S20.1 then read it with S20.3."""
+        """Set a parameter with S20.3 then read it with S20.1."""
         # Set param 0x0100 to 42.5
         data = struct.pack('>Hf', 0x0100, 42.5)
-        dispatcher.dispatch(20, 1, data)
+        dispatcher.dispatch(20, 3, data)
         assert scenario_engine.params[0x0100] == pytest.approx(42.5, abs=0.1)
 
         # Read param 0x0100
         read_data = struct.pack('>H', 0x0100)
-        resp = dispatcher.dispatch(20, 3, read_data)
+        resp = dispatcher.dispatch(20, 1, read_data)
         assert len(resp) > 0
         scenario_engine.tm_builder.build_param_value_report.assert_called()
 
@@ -314,7 +314,7 @@ class TestStorageScenario:
         scenario_engine._tm_storage.enable_store.assert_called_with(1)
 
         # Dump store 1
-        resp = dispatcher.dispatch(15, 9, bytes([1]))
+        resp = dispatcher.dispatch(15, 128, bytes([1]))
         assert len(resp) > 0
         scenario_engine.queue_dump.assert_called_with(1)
 
@@ -323,7 +323,7 @@ class TestStorageScenario:
         scenario_engine._tm_storage.delete_store.assert_called_with(1)
 
         # Report status
-        resp = dispatcher.dispatch(15, 13, b'')
+        resp = dispatcher.dispatch(15, 12, b'')
         assert len(resp) > 0
 
 
@@ -345,7 +345,7 @@ class TestMultiSubsystemCoordination:
 
         # Store dump (now goes through engine.queue_dump for paced release)
         scenario_engine.queue_dump.return_value = 1
-        dispatcher.dispatch(15, 9, bytes([3]))  # Science store
+        dispatcher.dispatch(15, 128, bytes([3]))  # Science store
         scenario_engine.queue_dump.assert_called_with(3)
 
     def test_thermal_heater_control(self, dispatcher, scenario_engine):

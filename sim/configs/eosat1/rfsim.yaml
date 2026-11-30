@@ -115,7 +115,8 @@ channel:
 # for conv(7,1/2)+RS.
 link_budget:
   enabled: true
-  eirp_dbw: 10.0
+  eirp_dbw: 3.0                    # at the antenna port: 2 W RF = 3.0 dBW (ttc.yaml)
+  sc_gain_dbi: 3.0                 # spacecraft patch gain; EIRP = 6.0 dBW
   gs_gt_dbk: 20.0                  # fallback when no station is in contact
   atmospheric_loss_db: 0.5
   implementation_loss_db: 2.0

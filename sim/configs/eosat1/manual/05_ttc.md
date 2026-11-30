@@ -52,8 +52,8 @@ design feature ensures the spacecraft is always commandable:
 | Transmitter (TX)   | Switchable `ttc_tx` (line 2) | No        |
 | Power Amplifier    | Switchable `ttc_tx` (line 2) | No        |
 
-After the last valid command decode, a 15-minute auto-off timer begins for the TX and PA
-switchable line. If no further commands are received within 15 minutes, the transmitter
+After the last accepted telecommand, a 300 s (5 min, on-board parameter `ttc.auto_tx_hold_s`) auto-off hold begins for the TX and PA
+switchable line. If no further commands are accepted within 300 s, the transmitter
 and power amplifier are automatically powered off to conserve energy. The receiver remains
 powered indefinitely via the unswitchable PDM line.
 
@@ -192,14 +192,14 @@ spacecraft was built to.
 
 | Parameter            | SAFE (1 kbps)   | LOW (16 kbps) | HIGH (128 kbps) |
 |----------------------|-----------------|---------------|-----------------|
-| EIRP (10 dBW + 3 dBi)| 13 dBW          | 13 dBW        | 13 dBW          |
+| EIRP (3 dBW + 3 dBi)| 6 dBW          | 6 dBW        | 6 dBW          |
 | Free Space Loss @5 deg | -165.8 dB (2111.7 km) | -165.8 dB | -165.8 dB |
 | Ground Station G/T (Iqaluit) | 20 dB/K | 20 dB/K      | 20 dB/K         |
 | Coding               | conv(7,1/2)+RS, 7.5 dB | conv(7,1/2)+RS, 7.5 dB | RS(255,223), 6.0 dB |
 | Required Eb/N0 (9.6 dB uncoded, less coding gain) | 2.1 dB | 2.1 dB | 3.6 dB |
-| **Link margin @ 5 deg, Iqaluit** | **57.0 dB** | **45.0 dB** | **34.5 dB** |
-| **Link margin @ 5 deg, Troll (worst station)** | **55.5 dB** | **43.5 dB** | **33.0 dB** |
-| **Link margin @ zenith, Iqaluit** | 73.2 dB | 61.2 dB | 50.6 dB |
+| **Link margin @ 5 deg, Iqaluit** | **50.0 dB** | **38.0 dB** | **27.5 dB** |
+| **Link margin @ 5 deg, Troll (worst station)** | **48.5 dB** | **36.5 dB** | **26.0 dB** |
+| **Link margin @ zenith, Iqaluit** | 66.2 dB | 54.2 dB | 43.6 dB |
 
 Two things follow, and both are on the syllabus:
 
@@ -279,8 +279,8 @@ Link margin varies between stations through G/T; the slant-range geometry is the
 
 | Parameter             | Iqaluit | Troll   | Svalbard | Inuvik  | O'Higgins |
 |-----------------------|---------|---------|----------|---------|-----------|
-| Margin @ 5 deg, HIGH tier  | 34.5 dB | 33.0 dB | 36.0 dB | 36.5 dB | 34.5 dB |
-| Margin @ 10 deg, HIGH tier | 38.6 dB | 37.1 dB | 40.1 dB | 40.6 dB | 38.6 dB |
+| Margin @ 5 deg, HIGH tier  | 27.5 dB | 26.0 dB | 29.0 dB | 29.5 dB | 27.5 dB |
+| Margin @ 10 deg, HIGH tier | 31.6 dB | 30.1 dB | 33.1 dB | 33.6 dB | 31.6 dB |
 | Free space loss (513 km, 10 deg elev) | -164.0 dB | -164.0 dB | -164.0 dB | -164.0 dB | -164.0 dB |
 
 Troll is the worst station. EOSAT-1 typically has about 51 ground contacts per day across the
@@ -296,8 +296,8 @@ downlink, and a median gap of about 33 minutes between contacts (`tools/pass_gap
 | TTC_SWITCH_REDUNDANT  | S8,S1    | —          | Activate redundant transponder       |
 | TTC_SWITCH_OTHER      | S8,S1    | —          | Activate the unit not selected (blind; the FDIR TTC-01 action) |
 | HK_REQUEST            | S3,S27   | sid=5      | Request TTC housekeeping packet      |
-| GET_PARAM             | S20,S3   | param_id   | Read individual TTC parameter        |
-| SET_PARAM             | S20,S1   | param_id, value | Modify TTC configuration parameter |
+| GET_PARAM             | S20,S1   | param_id   | Read individual TTC parameter        |
+| SET_PARAM             | S20,S3   | param_id, value | Modify TTC configuration parameter |
 
 ### 6.1 Transponder Switchover Procedure {#61-transponder-switchover-procedure}
 
@@ -346,7 +346,7 @@ Schedule switchover commands with sufficient contact time remaining.
 | Selected transponder failure (primary or redundant) | No valid telecommand for > 24 h (`cmd_loss_switch_timeout_s`) | Switch to the other unit, then again every 24 h until a TC is accepted (FDIR TTC-01, see `08_fdir.md` §4.5) |
 | RSSI degradation            | rssi < -105 dBm (`cmd_loss_rssi_threshold_dbm`) | Switch to low-rate, investigate |
 | Antenna deployment failure  | No RSSI after burn wire     | Try redundant burn wire circuit |
-| TX auto-off (15 min timer)  | No downlink, RX still active| Expected behaviour; send command to re-enable TX |
+| TX auto-off (300 s hold)  | No downlink, RX still active| Expected behaviour; send command to re-enable TX |
 | No TM from any station      | Two or more stations in turn report no signal | Investigate attitude; check transponder health |
 
 ---

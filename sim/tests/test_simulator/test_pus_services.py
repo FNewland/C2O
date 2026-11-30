@@ -146,7 +146,7 @@ class TestS12Monitoring:
     """Test S12 On-Board Monitoring — parameter limit checking."""
 
     def test_enable_disable_monitoring(self):
-        """S12.1 enables monitoring, S12.2 disables it."""
+        """S12.15 enables monitoring, S12.16 disables it."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
@@ -154,16 +154,16 @@ class TestS12Monitoring:
         # Monitoring is enabled by default
         assert d._s12_enabled is True
 
-        # Disable via S12.2
-        d.dispatch(12, 2, b'', None)
+        # Disable via S12.16
+        d.dispatch(12, 16, b'', None)
         assert d._s12_enabled is False
 
-        # Re-enable via S12.1
-        d.dispatch(12, 1, b'', None)
+        # Re-enable via S12.15
+        d.dispatch(12, 15, b'', None)
         assert d._s12_enabled is True
 
     def test_add_monitoring_definition(self):
-        """S12.6 adds a monitoring definition with param_id, check_type, limits."""
+        """S12.5 adds a monitoring definition with param_id, check_type, limits."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
@@ -173,7 +173,7 @@ class TestS12Monitoring:
         low = 20.0
         high = 80.0
         data = struct.pack('>HBff', param_id, check_type, low, high)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
 
         assert param_id in d._s12_definitions
         defn = d._s12_definitions[param_id]
@@ -184,7 +184,7 @@ class TestS12Monitoring:
         assert defn['enabled'] is True
 
     def test_delete_monitoring_definition(self):
-        """Add a definition, then S12.7 deletes it."""
+        """Add a definition, then S12.6 deletes it."""
         from smo_simulator.service_dispatch import ServiceDispatcher
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
@@ -192,12 +192,12 @@ class TestS12Monitoring:
         # Add first
         param_id = 0x0101
         data_add = struct.pack('>HBff', param_id, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data_add, None)
+        d.dispatch(12, 5, data_add, None)
         assert param_id in d._s12_definitions
 
-        # Delete via S12.7
+        # Delete via S12.6
         data_del = struct.pack('>H', param_id)
-        d.dispatch(12, 7, data_del, None)
+        d.dispatch(12, 6, data_del, None)
         assert param_id not in d._s12_definitions
 
     def test_check_monitoring_detects_violation(self):
@@ -209,7 +209,7 @@ class TestS12Monitoring:
         # Add definition: param 0x0101, limits [20, 80]
         param_id = 0x0101
         data = struct.pack('>HBff', param_id, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
 
         # Set param value above high limit
         engine.params[param_id] = 90.0
@@ -228,7 +228,7 @@ class TestS12Monitoring:
 
         param_id = 0x0101
         data = struct.pack('>HBff', param_id, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
 
         # Set param value within limits
         engine.params[param_id] = 50.0
@@ -243,12 +243,12 @@ class TestS12Monitoring:
         d = ServiceDispatcher(engine)
 
         # Disable monitoring
-        d.dispatch(12, 2, b'', None)
+        d.dispatch(12, 16, b'', None)
 
         # Add definition and set param out of limits
         param_id = 0x0101
         data = struct.pack('>HBff', param_id, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         engine.params[param_id] = 90.0
 
         violations = d.check_monitoring()

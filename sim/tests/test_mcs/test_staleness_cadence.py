@@ -294,7 +294,7 @@ class TestCadenceDerivedFreshness:
         assert out["60"] == "stale"        # > 30 x 1.5
 
     def test_on_demand_parameters_do_not_go_stale_eight_seconds_after_a_fetch(self, tmp_path):
-        """0x0B1B belongs to no HK structure: it is fetched with TC(20,3).
+        """0x0B1B belongs to no HK structure: it is fetched with TC(20,1).
 
         The old flat 8 s default made every on-demand value STALE moments
         after it arrived, forever.

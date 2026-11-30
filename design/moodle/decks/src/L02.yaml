@@ -1,4 +1,5 @@
 slot: {en: "Week 1 · Day 1 · Afternoon", fr: "Semaine 1 · Jour 1 · après-midi"}
+slot_term: {en: "Week 1 · Studio", fr: "Semaine 1 · atelier"}
 title: {en: "Rules you design inside, and the concurrent design method", fr: "Les règles qui encadrent la conception, et la méthode de conception concurrente"}
 subtitle: {en: "A first look at Canadian space regulation; how a concurrent design facility turns a team into one design", fr: "Premier regard sur la réglementation spatiale canadienne ; comment une installation de conception concurrente fait d'une équipe une seule conception"}
 slides:
@@ -29,7 +30,8 @@ slides:
   - {en: "FCC rule for US-licensed spacecraft (2024 onward): within 5 years", fr: "Règle de la FCC pour les engins sous licence américaine (depuis 2024) : en 5 ans"}
   - {en: "Above roughly 550 km you will need a way to deorbit actively", fr: "Au-delà d'environ 550 km, il faut un moyen de désorbitation active"}
   - {en: "Passivation at end of life: empty tanks, discharge batteries, switch off transmitters", fr: "Passivation en fin de vie : vider les réservoirs, décharger les batteries, couper les émetteurs"}
-  - {en: "Week 2, Day 1 covers all of this in depth", fr: "Le jour 1 de la semaine 2 approfondit tout cela"}
+  - term: {en: "Week 3 (L05) covers all of this in depth", fr: "La semaine 3 (L05) approfondit tout cela"}
+    intensive: {en: "Week 2, Day 1 covers all of this in depth", fr: "Le jour 1 de la semaine 2 approfondit tout cela"}
 - kind: split
   k: {en: "Concurrent design", fr: "Conception concurrente"}
   h: {en: "One room, one model, every discipline at once", fr: "Une salle, un modèle, toutes les disciplines en même temps"}
@@ -60,9 +62,12 @@ slides:
   k: {en: "In this course", fr: "Dans ce cours"}
   h: {en: "Two gates you will pass", fr: "Deux revues que vous franchirez"}
   items:
-  - {en: "**MCR** (Friday, informal): is the need justified, and is space the right answer?", fr: "**MCR** (vendredi, informelle) : le besoin est-il justifié, et l'espace est-il la bonne réponse ?"}
-  - {en: "**PDR-style review** (end of Week 2): does the preliminary design meet the requirements with positive margins?", fr: "**Revue de type PDR** (fin de la semaine 2) : la conception préliminaire satisfait-elle les exigences avec des marges positives ?"}
-  - {en: "Week 2 compresses the requirements reviews (SRR) into the first CDF day", fr: "La semaine 2 condense les revues d'exigences (SRR) dans la première journée de CDF"}
+  - term: {en: "**MCR** (end of week 2, informal): is the need justified, and is space the right answer?", fr: "**MCR** (fin de la semaine 2, informelle) : le besoin est-il justifié, et l'espace est-il la bonne réponse ?"}
+    intensive: {en: "**MCR** (Friday, informal): is the need justified, and is space the right answer?", fr: "**MCR** (vendredi, informelle) : le besoin est-il justifié, et l'espace est-il la bonne réponse ?"}
+  - term: {en: "**PDR-style review** (end of week 7): does the preliminary design meet the requirements with positive margins?", fr: "**Revue de type PDR** (fin de la semaine 7) : la conception préliminaire satisfait-elle les exigences avec des marges positives ?"}
+    intensive: {en: "**PDR-style review** (end of Week 2): does the preliminary design meet the requirements with positive margins?", fr: "**Revue de type PDR** (fin de la semaine 2) : la conception préliminaire satisfait-elle les exigences avec des marges positives ?"}
+  - term: {en: "The requirements reviews (SRR) are compressed into the first CDF week (week 4)", fr: "Les revues d'exigences (SRR) sont condensées dans la première semaine de CDF (semaine 4)"}
+    intensive: {en: "Week 2 compresses the requirements reviews (SRR) into the first CDF day", fr: "La semaine 2 condense les revues d'exigences (SRR) dans la première journée de CDF"}
 - kind: table
   k: {en: "Positions", fr: "Postes"}
   h: {en: "Each position owns parameters", fr: "Chaque poste possède des paramètres"}

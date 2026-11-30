@@ -34,7 +34,7 @@ LOW avant le LOS.
 ### Étape 1 --- Confirmer la qualité de la liaison
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- demander les données de servitude TT&C
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) sous 5 s
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm sous 5 s
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm sous 5 s
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 3.0 dB sous 5 s
 **GO/NO-GO:** Si la marge de liaison <= 3.0 dB, se mettre en attente (HOLD). Si la marge ne s'améliore pas sous
 30 s, tenter `TTC_SWITCH_REDUNDANT`. Si elle reste insuffisante, reporter le vidage.
@@ -67,7 +67,7 @@ les vidages HIGH au-dessus
 **Verify:** `ttc.tm_data_rate` (0x0506) = 128000 bit/s et `ttc.tm_tier` (0x0539) =
 `ttc.tm_tier_cmd` (0x053A) = 2 sous 10 s
 **Note:** Ordre pratiqué en vol (2026-08c) : contrôle de liaison HK(6) -> catalogue -> mode DOWNLINK
-+ HIGH (avec la confirmation sol ci-dessus) -> ouverture S13.1 (blocs + CRC)
++ HIGH (avec la confirmation sol ci-dessus) -> ouverture S13.128 (blocs + CRC)
 -> segments -> état -> fin -> retour à LOW. Ce sont les étapes 1-6 de cette fiche.
 **Note:** NE PAS commander de mode de charge utile ici. Il n'existe pas de mode PLAYBACK, et
 `PAYLOAD_SET_MODE(mode=3)` correspond à CALIBRATION depuis la phase 4 — l'envoyer lancerait
@@ -77,9 +77,9 @@ toute la session ; le S13 lit dans la mémoire, et non selon un mode de l'inst
 
 ### Étape 3a --- Ouvrir le transfert S13
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- données de servitude TT&C
-**TC:** `S13_CREATE_TRANSFER(scene_id=N, size_mb=0)` (Service 13, Subtype 1) --- ouvrir un
+**TC:** `S13_CREATE_TRANSFER(scene_id=N, size_mb=0)` (Service 13, Subtype 128) --- ouvrir un
 transfert de grands volumes de données pour la scène choisie dans le catalogue à l'étape 2
-**Note:** La réponse TM(13,2) porte l'identifiant du transfert suivi de
+**Note:** La réponse TM(13,129) porte l'identifiant du transfert suivi de
 `total_blocks(u32) + crc32(u32)`. Consigner LES DEUX : le nombre de blocs dimensionne la session
 et le CRC-32 est la valeur à laquelle le sol compare le produit réassemblé.
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- données de servitude de la charge utile
@@ -87,15 +87,15 @@ et le CRC-32 est la valeur à laquelle le sol compare le produit réassemblé.
 **GO/NO-GO:** Transfert ouvert, nombre de blocs et CRC-32 consignés
 
 ### Étape 4 --- Descendre les segments et suivre l'avancement
-**TC:** `S13_DOWNLOAD_SEGMENT(transfer_id=T, segment_num=K)` (Service 13, Subtype 3) --- demander
+**TC:** `S13_DOWNLOAD_SEGMENT(transfer_id=T, segment_num=K)` (Service 13, Subtype 130) --- demander
 le bloc suivant ; répéter pour K = 0 .. total_blocks-1
-**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 9) --- état du transfert, toutes les 60 s
+**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 133) --- état du transfert, toutes les 60 s
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- interroger toutes les 60 s
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- interroger toutes les 60 s
 **Verify:** `payload.transfer_progress` (0x062E) croissant d'une interrogation à l'autre
 **Verify:** `ttc.link_status == 2` (0x0501, timeout 60 s) --- LOCKED maintenu
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 2.0 dB pendant toute la session
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm pendant toute la session
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm pendant toute la session
 **Note:** Depuis la phase 4, le moteur de transfert de bord s'écoule au débit
 d'information ACTIF `ttc.tm_data_rate` (0x0506) et se BLOQUE lorsque `ttc.link_status`
 (0x0501) quitte LOCKED, puis reprend à son retour. Un
@@ -111,7 +111,7 @@ la clôture de session de l'étape 6 s'applique alors, et le transfert pourra r
 ### Étape 5a --- Vérifier la somme de contrôle du produit
 **LABEL:** `STEP-5`
 **Action:** Calculer au sol le CRC-32 du produit réassemblé et le comparer à la
-valeur indiquée par la TM(13,2) à l'étape 3a.
+valeur indiquée par la TM(13,129) à l'étape 3a.
 **Note:** C'est un vrai contrôle, pas une formalité. Un produit endommagé à bord après l'acquisition
 fournit des octets ENDOMMAGÉS face à la somme de contrôle SAINE calculée par l'instrument
 à l'acquisition ; une image corrompue échoue donc réellement à la vérification au lieu
@@ -127,7 +127,7 @@ les conditions de liaison avant de continuer.
 
 ### Étape 6 --- Clore la session de vidage et libérer le palier HIGH
 **LABEL:** `STEP-6`
-**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 5) --- clore la session
+**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 132) --- clore la session
 **Note:** Clore une session ENTIÈREMENT vidée SUPPRIME le produit et libère sa
 place en mémoire ; une session partielle laisse le produit à bord pour le passage suivant.
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- données de servitude TT&C
@@ -182,3 +182,5 @@ et toute interruption de synchronisation trame.
 - [ ] La station sol confirme l'archivage des données sans corruption
 - [ ] Liaison TTC maintenue tout du long (ou rétablie proprement)
 - [ ] Journal de passage mis à jour avec la synthèse de la session de vidage
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage)

@@ -1,0 +1,346 @@
+# COM-012 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/first_light.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-012
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: First Light
+  fr: Première lumière
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: payload_ops
+support:
+- aocs
+- ttc
+go_authority: flight_director
+duration:
+  en: 1 overpass + 1 dump pass
+  fr: 1 survol + 1 passage de vidage
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c: the image-transfer step now flies the REAL Service-13 chain (TC[13,128] create → `payload.transfer_active`
+      raises → `payload.transfer_progress` drains → TC[13,132] end), which works over the wire since the 2026-08c
+      simulator fixes — `PAYLOAD_INITIATE_TRANSFER` remains the on-board spool command but the ground-facing downlink
+      of a product is service 13. Mode codes and FPA bands corrected. Entry/exit states declared. Runs BEFORE COM-011
+      (calibration needs a verified imaging chain — and "first light" means the FIRST image).
+    fr: >-
+      2026-08c : l'étape de transfert d'image met désormais en œuvre la VRAIE chaîne du service 13 (TC[13,128] création
+      → `payload.transfer_active` monte → `payload.transfer_progress` se vide → TC[13,132] fin), qui fonctionne de
+      bout en bout depuis les corrections du simulateur 2026-08c — `PAYLOAD_INITIATE_TRANSFER` reste la commande
+      de mise en file à bord, mais le vidage d'un produit vers le sol passe par le service 13. Codes de mode et
+      bandes du FPA corrigés. États d'entrée et de sortie déclarés. S'exécute AVANT COM-011 (l'étalonnage exige
+      une chaîne image vérifiée — et « première lumière » désigne la PREMIÈRE image).
+objective:
+  en: >-
+    Capture the first image over a known site, confirm it is stored, and downlink it over the bulk-data chain.
+  fr: >-
+    Acquérir la première image sur un site connu, confirmer son stockage et la vider par la chaîne de données de
+    masse.
+trigger: null
+entry_state:
+  en: COM-010 end state. Payload STANDBY; cooler running, `payload.fpa_ready` = 1; NOMINAL; downlink LOW.
+  fr: >-
+    État final de COM-010. Charge utile en STANDBY ; refroidisseur en marche, `payload.fpa_ready` = 1 ; NOMINAL
+    ; liaison descendante LOW.
+preconditions:
+- en: COM-009 and COM-010 complete; `payload.fpa_ready` = 1
+  fr: COM-009 et COM-010 terminées ; `payload.fpa_ready` = 1
+- en: '`aocs.mode` = 4; `aocs.att_error` < 0.5°'
+  fr: '`aocs.mode` = 4 ; `aocs.att_error` < 0,5°'
+- en: '`eps.bat_soc` > 70 %'
+  fr: '`eps.bat_soc` > 70 %'
+- en: Calibration-site overpass predicted
+  fr: Survol d'un site d'étalonnage prévu
+telemetry:
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 4 → 5 (FINE_POINT) → 4
+    fr: 4 → 5 (FINE_POINT) → 4
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.total_pointing_err_3sig
+  label:
+    en: Total pointing error (3σ)
+    fr: Erreur totale de pointage (3σ)
+  expected:
+    en: < 0.05° (capture gate)
+    fr: < 0,05° (condition de prise de vue)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.fpa_temp
+  label:
+    en: null
+    fr: null
+  expected:
+    en: −16.5 to −14.5 °C
+    fr: −16,5 à −14,5 °C
+  watch_for: null
+  red_line: < -26 or > 17 °C
+  derived: false
+- parameter: payload.image_count
+  label:
+    en: Images stored
+    fr: Images stockées
+  expected:
+    en: '+1'
+    fr: '+1'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.tm_data_rate
+  label:
+    en: Active TM information rate
+    fr: Débit d'information TM actif
+  expected:
+    en: 128000 for the dump, 16000 at end
+    fr: 128000 pour le vidage, 16000 à la fin
+  watch_for: null
+  red_line: < 900 or > 130000 bps
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: >-
+      FINE_POINT not reached before the overpass: read the readiness mask, fix the named leg, take the next overpass.
+    fr: >-
+      SI : FINE_POINT non atteint avant le survol : lire le masque de préparation, corriger la condition indiquée,
+      prendre le survol suivant.
+  goto: []
+- kind: IF
+  text:
+    en: >-
+      Capture refused (TM[1,8] names the gate) or image count unchanged: check `payload.mode` = 2, `payload.fpa_ready`
+      = 1, FINE_POINT; retry once; else CTG-006.
+    fr: >-
+      SI : prise de vue refusée (TM[1,8] indique la condition) ou compteur inchangé : vérifier `payload.mode` =
+      2, `payload.fpa_ready` = 1, FINE_POINT ; réessayer une fois ; sinon CTG-006.
+  goto:
+  - CTG-006
+- kind: IF
+  text:
+    en: >-
+      Link lost during the dump: the session stalls and the product stays on board; resume next pass; see CTG-003.
+    fr: >-
+      SI : liaison perdue pendant le vidage : la session s'arrête et le produit reste à bord ; reprendre au passage
+      suivant ; voir CTG-003.
+  goto:
+  - CTG-003
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Go to FINE_POINT
+    fr: Passer en FINE_POINT
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_FINE_READY_CHECK
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=5 (FINE_POINT)
+  expected:
+  - en: '`aocs.mode` = 5; 3σ error < 0.05° ≤ 300 s; pitch 0.053–0.073 °/s'
+    fr: '`aocs.mode` = 5 ; erreur 3σ < 0,05° ≤ 300 s ; tangage 0,053–0,073 °/s'
+- n: '2'
+  title:
+    en: Check payload ready; record baselines
+    fr: Vérifier la charge utile prête ; consigner les références
+  who: payload_ops
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.mem_used_mb
+  expected:
+  - en: '`payload.mode` = 1; FPA in band; store < 97 %; record counts'
+    fr: '`payload.mode` = 1 ; FPA dans la plage ; mémoire < 97 % ; consigner les compteurs'
+- n: '3'
+  title:
+    en: IMAGING; capture the first image
+    fr: IMAGING ; acquérir la première image
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=2 (IMAGING)
+  - pus: TC[8,1]
+    name: PAYLOAD_CAPTURE
+    args: scene_id=1, lines=2048
+    criticality: critical
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.last_scene_id
+  expected:
+  - en: '`payload.mode` = 2, then `payload.last_scene_id` = 1 (≤ 30 s)'
+    fr: '`payload.mode` = 2, puis `payload.last_scene_id` = 1 (≤ 30 s)'
+  - en: Image count +1; memory up 1.0–4.0 MB
+    fr: Compteur d'images +1 ; mémoire +1,0 à 4,0 Mo
+- n: '4'
+  title:
+    en: Return to STANDBY
+    fr: Revenir en STANDBY
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=1 (STANDBY)
+  expected:
+  - en: '`payload.mode` = 1 (≤ 15 s); `tcs.cooler_fpa` = 0 (cooler released)'
+    fr: '`payload.mode` = 1 (≤ 15 s) ; `tcs.cooler_fpa` = 0 (refroidisseur relâché)'
+- n: '5'
+  title:
+    en: Raise the link to HIGH
+    fr: Passer la liaison en HIGH
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=1
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=1 (HIGH)
+  expected:
+  - en: '`ttc.tm_data_rate` = 128000 (≤ 10 s) (above 10°)'
+    fr: '`ttc.tm_data_rate` = 128000 (≤ 10 s) (au-dessus de 10°)'
+- n: '6'
+  title:
+    en: Downlink the product
+    fr: Vider le produit
+  who: payload_ops
+  tc:
+  - pus: TC[13,128]
+    name: S13_CREATE_TRANSFER
+    args: scene_id=1
+  - pus: TC[13,132]
+    name: S13_END_TRANSFER
+    args: transfer_id=T
+  expected:
+  - en: TM[13,129] ≤ 10 s; CRC-32 matches on the ground
+    fr: TM[13,129] ≤ 10 s ; CRC-32 conforme au sol
+- n: '7'
+  title:
+    en: Release HIGH
+    fr: Libérer HIGH
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=0 (LOW)
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=0
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: ttc.downlink_mode
+  expected:
+  - en: '`ttc.tm_data_rate` = 16000; `ttc.downlink_mode` = 0'
+    fr: '`ttc.tm_data_rate` = 16000 ; `ttc.downlink_mode` = 0'
+- n: '8'
+  title:
+    en: Release FINE_POINT; assess the image
+    fr: Quitter FINE_POINT ; évaluer l'image
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=4 (NOMINAL)
+  expected:
+  - en: '`aocs.mode` = 4; image geometry, bands, no artefacts'
+    fr: '`aocs.mode` = 4 ; géométrie, bandes, sans artefact'
+  go:
+    en: First light achieved
+    fr: Première lumière obtenue
+end_state:
+- en: Payload STANDBY, cooler off; NOMINAL; LOW with DOWNLINK mode off
+  fr: Charge utile en STANDBY, refroidisseur arrêté ; NOMINAL ; LOW avec mode DOWNLINK désactivé
+- en: First-light product dumped (deleted on board if the session completed)
+  fr: Produit de première lumière vidé (effacé à bord si la session est complète)
+next_card:
+  id: COM-011
+  title:
+    en: Payload Calibration
+    fr: Étalonnage de la charge utile
+  note: null
+signoff:
+  lead: payload_ops
+  third: pass
+notes:
+- en: >-
+    Post-conditions: First image captured and stored on mass memory / Product downlinked over S13 with CRC-32 verified
+    / Scene geometry, spectral content, and image quality preliminary PASS / Payload returned to STANDBY (cooler
+    off) / Image metadata and quality metrics recorded / First Light Report distributed to mission team
+  fr: null
+- en: >-
+    C1 cut, background: Transition the payload from STANDBY to IMAGING mode, acquire a test scene over a known ground
+    target, verify image data storage on the mass memory, and downlink a preview for initial quality assessment.
+    This milestone confirms end-to-end imaging capability.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If FINE_POINT not achieved before target overpass: the capture gate REQUIRES FINE_POINT
+    with total error < 0.05° — it will refuse in NOMINAL. Re-run the fine-ready check, fix the named mask bit, and
+    take the next overpass.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If payload does not transition to IMAGING (mode 2): Retry once. If persistent, check `GET_PARAM(payload.imager_temp)`
+    imager electronics temperature (`payload.imager_temp`) and `GET_PARAM(payload.fpa_temp)` FPA temperature. Payload
+    may refuse IMAGING if FPA not at setpoint. Return to STANDBY and troubleshoot.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `payload.last_scene_id` does not advance: check the capture gates — `payload.mode` =
+    2, `payload.fpa_ready` = 1, `aocs.mode` = 5 FINE_POINT with total error < 0.05°. A refused capture returns TM(1,8)
+    naming the failed gate. If detector integration failed, retry capture. If persistent, check FPA electronics
+    via `HK_REQUEST(payload HK)`. Power cycle payload if needed.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the stored image is empty or very small (`payload.mem_used_mb` change < 0.5 MB): Data
+    write failure. Check mass memory interface. Retry capture. If storage full, delete test data and retry.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If preview shows fully dark image: Check if spacecraft was over nightside. Verify AOCS
+    pointing was nadir. If dayside and dark, investigate FPA detector bias or shutter mechanism.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the downlinked product is saturated (the quick-look shows clipped, flat-white areas
+    over bright scenes): the integration time is too long for the scene. Command `PAYLOAD_SET_INTEGRATION_TIME(blue_ms=1.00,
+    green_ms=1.00, red_ms=1.00, nir_ms=1.00)` ( wire `22 00 64 00 64 00 64 00 64`) or reduce the gain with `PAYLOAD_SET_GAIN(gain=0.500)`
+    ( wire `23 01 F4`) and retry on the next opportunity.
+  fr: null
+position_roles:
+  flight_director: Authorize first imaging
+  payload_ops: Capture first image, downlink it over S13, assess quality
+  aocs: Ensure pointing accuracy for imaging
+  ttc: Select DOWNLINK mode and the HIGH rung for the first-light transfer (Step 8)
+source:
+  en: sim/configs/eosat1/procedures/commissioning/first_light.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/first_light.md
+  baseline: 4a59821
+  index_name: First Light
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (9 steps, 22 TCs, 567 words on the do side)
+  stats:
+    steps: 9
+    tc: 22
+    branches: 0
+    tlm_rows: 6
+    do_words: 567
+    brief_words: 403
+  flags:
+  - 'tlm-derived: 6 of 18 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 3

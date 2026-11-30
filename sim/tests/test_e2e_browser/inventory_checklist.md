@@ -163,7 +163,7 @@ Modern MCS file refs: `index.html` = `packages/smo-mcs/src/smo_mcs/static/modern
 
 | Capability | Modern location | Status |
 |---|---|---|
-| Full param-catalog table + filter + on-demand-only + per-row GET TC(20,3) | DIAG → PARAMS panel (`GET (20,3)` buttons); filter promoted to header parameter search | intentionally-relocated-to-DIAG-PARAMS per plan §2.1 |
+| Full param-catalog table + filter + on-demand-only + per-row GET TC(20,1) | DIAG → PARAMS panel (`GET (20,1)` buttons); filter promoted to header parameter search | intentionally-relocated-to-DIAG-PARAMS per plan §2.1 |
 
 ### Tab 14 — TRENDS → TRND
 
@@ -214,7 +214,7 @@ Modern MCS file refs: `index.html` = `packages/smo-mcs/src/smo_mcs/static/modern
 |---|---|---|---|
 | 1 | Arbitrary PUS send ×3 | CMD builder + PROC manual override + builder command step | present (all three) |
 | 2 | S12 enable/disable ×2 | one renderer, DIAG + FDIR mounts | present |
-| 3 | S12.12/S19.8 requests ×2 | DIAG tabs + FDIR REFRESH ALL | present |
+| 3 | S12.8/S19.10 requests ×2 | DIAG tabs + FDIR REFRESH ALL | present |
 | 4 | S15 dump ×2 | DIAG S15 cards + CMD stored-TM panel (+ per-L2 request) | present |
 | 5 | HK SID ops ×2 | DIAG S3 manager + CMD HK panel | present |
 | 6 | Alarm ack ×3 | drawer per-row + ACK ALL, FDIR ACK ALL | present |

@@ -262,7 +262,7 @@ class TestImageChain:
         self._ready(engine)
         d = engine._dispatcher
         d._err_reason = None
-        d._handle_s13(1, struct.pack('>HH', 9999, 0))
+        d._handle_s13(128, struct.pack('>HH', 9999, 0))
         assert d._s13_transfers == {}
         assert d._err_reason is not None
         assert "not in the payload image catalogue" in d._err_reason
@@ -271,7 +271,7 @@ class TestImageChain:
         pl = self._ready(engine)
         _s8(engine, 28, struct.pack('>HH', 701, 2048))
         d = engine._dispatcher
-        d._handle_s13(1, struct.pack('>HH', 701, 0))
+        d._handle_s13(128, struct.pack('>HH', 701, 0))
         tid = max(d._s13_transfers)
         xfer = d._s13_transfers[tid]
         img = pl.find_image(701)
@@ -282,18 +282,18 @@ class TestImageChain:
         for i in range(xfer["total_blocks"]):
             crc = zlib.crc32(pl.image_block(701, i), crc)
         assert crc == xfer["checksum"], (
-            "the served bytes do not checksum to what S13.1 reported")
+            "the served bytes do not checksum to what S13.128 reported")
 
     def test_a_completed_transfer_frees_the_product(self, engine):
         pl = self._ready(engine)
         _s8(engine, 28, struct.pack('>HH', 801, 2048))
         used_with = pl._state.mem_used_mb
         d = engine._dispatcher
-        d._handle_s13(1, struct.pack('>HH', 801, 0))
+        d._handle_s13(128, struct.pack('>HH', 801, 0))
         tid = max(d._s13_transfers)
         for i in range(d._s13_transfers[tid]["total_blocks"]):
-            d._handle_s13(3, struct.pack('>HH', tid, i))
-        d._handle_s13(5, struct.pack('>H', tid))
+            d._handle_s13(130, struct.pack('>HH', tid, i))
+        d._handle_s13(132, struct.pack('>H', tid))
         assert pl.find_image(801) is None
         assert pl._state.mem_used_mb < used_with
 
@@ -302,11 +302,11 @@ class TestImageChain:
         pl = self._ready(engine)
         _s8(engine, 28, struct.pack('>HH', 802, 2048))
         d = engine._dispatcher
-        d._handle_s13(1, struct.pack('>HH', 802, 0))
+        d._handle_s13(128, struct.pack('>HH', 802, 0))
         tid = max(d._s13_transfers)
         for i in range(5):
-            d._handle_s13(3, struct.pack('>HH', tid, i))
-        d._handle_s13(5, struct.pack('>H', tid))
+            d._handle_s13(130, struct.pack('>HH', tid, i))
+        d._handle_s13(132, struct.pack('>H', tid))
         assert pl.find_image(802) is not None
 
     def test_func_32_answers_with_a_catalogue_report(self, engine):

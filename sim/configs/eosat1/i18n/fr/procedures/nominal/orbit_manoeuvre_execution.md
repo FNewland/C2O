@@ -32,8 +32,8 @@ du réservoir (0,85 m/s ~ 32 s en début de vie).
 **TC:** `EPS_POWER_ON(line_index=8)` (Service 8, Subtype 1) func_id = 19 --- alimenter la ligne de propulsion
 **Verify:** `eps.pl_prop` (0x014A) = 1
 **TC:** `HEATER_THRUSTER(on=1)` (Service 8, Subtype 1) func_id = 42 --- préchauffage du lit catalytique, 12 W
-**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 3) — `tcs.temp_thruster` (à la demande : aucun SID HK ne le transporte)
-**TC:** `GET_PARAM(param_id=0x041B)` (Service 20, Subtype 3) — `tcs.htr_thruster` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 1) — `tcs.temp_thruster` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x041B)` (Service 20, Subtype 1) — `tcs.htr_thruster` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `tcs.htr_thruster` (0x041B) = 1 ; `tcs.temp_thruster` (0x0409)
 en hausse (~10 °C/min au début)
 **Note:** Le préchauffage jusqu'au verrouillage d'armement de 180 °C prend ~18-20 min (4 Wh). Une
@@ -53,7 +53,7 @@ fait fuir sin(theta) dans une composante latérale (normale à l'orbite).
 **Verify:** `prop.burn_dv_cmd` (0x0B0E) = dV prévu ; `prop.burn_time_cmd`
 (0x0B10) à 10 % près de la prévision du FDS — un désaccord signifie que le modèle sol
 et le satellite divergent sur l'état du réservoir : ARRÊTER et résoudre.
-**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 3) — `tcs.temp_thruster` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 1) — `tcs.temp_thruster` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `tcs.temp_thruster` (0x0409) >= 180 ; `prop.arm_inhibit_mask`
 (0x0B15) = 0
 **TC:** `PROP_ARM(arm_code=0xA5C3)` (Service 8, Subtype 1) func_id = 108 --- armer (dans les 300 s qui suivent SET_BURN)
@@ -87,7 +87,7 @@ seul PROP_INHIBIT_CLR (func 117) l'efface, après analyse.
 **Verify:** événement PROP_BURN_COMPLETE (0x0804) ; `prop.burn_dv_achieved`
 (0x0B0F) par rapport à `prop.burn_dv_cmd` (0x0B0E) — à 2 % près en nominal
 **Verify:** la détermination d'orbite sol après la poussée : `prop.sma_km`
-(0x0B1A, produit de détermination d'orbite sol) déplacé du da prévu (1.79 km par m/s
+(0x0B1A, produit de détermination d'orbite sol) déplacé du da prévu (1.80 km par m/s
 prograde). Une fois le nouveau jeu d'éléments publié par la dynamique du vol, le
 planificateur et les prévisions de contact du MCS suivent la nouvelle orbite
 **Évaluer :** Au passage suivant, comparer l'AOS observée à la prévision
@@ -100,7 +100,7 @@ ouvrir une fiche (dégradation possible du lit catalytique — voir CTG-028).
 **TC:** `HEATER_THRUSTER(on=0)` (Service 8, Subtype 1) func_id = 42 --- réchauffeur du lit catalytique coupé
 **TC:** `EPS_POWER_OFF(line_index=8)` (Service 8, Subtype 1) func_id = 20 --- couper l'alimentation de la ligne de propulsion
 **Verify:** `prop.state` (0x0B00) = 0 ; `eps.pl_prop` (0x014A) = 0
-**Verify:** `aocs.total_momentum` (0x025B) < 0.02 N m s. Le couple dû au désalignement de la poussée
+**Verify:** `aocs.total_momentum` (0x025B) < 0.018 N m s. Le couple dû au désalignement de la poussée
 charge les roues pendant une poussée — si le moment cinétique s'est approché de l'enveloppe,
 exécuter NOM-007 (gestion du moment cinétique).
 **Consigner :** dV obtenu, ergol consommé (écart de 0x0B02), nombre de poussées
@@ -112,3 +112,5 @@ exécuter NOM-007 (gestion du moment cinétique).
 - **La poussée est sous-performante** -> achever la restitution d'orbite après poussée, puis replanifier une poussée de correction
   (NOM-004). Ne pas prolonger la poussée de façon improvisée.
 - **AOCS hors axe pendant la poussée** -> l'interruption automatique se déclenche ; exécuter CTG-002.
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage)

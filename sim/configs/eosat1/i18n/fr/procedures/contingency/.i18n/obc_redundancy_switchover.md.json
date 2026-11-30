@@ -24,8 +24,8 @@
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/required-telemetry",
-   "en_hash": "6ae1cc7e63b89bef",
-   "fr_hash": "928c9ca325823827"
+   "en_hash": "9310c58a77f64664",
+   "fr_hash": "a2536d813ab0e55f"
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/required-commands",
@@ -39,8 +39,8 @@
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/procedure-steps/step-1-verify-obc-a-anomaly",
-   "en_hash": "92e92eff841e1396",
-   "fr_hash": "070faf645cdf09e2"
+   "en_hash": "ba1f413e637012c8",
+   "fr_hash": "c88c9b94c5d13521"
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/procedure-steps/step-2-command-obc-switchover",
@@ -49,18 +49,18 @@
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/procedure-steps/step-3-verify-boot-to-bootloader",
-   "en_hash": "9205a8de569724dc",
-   "fr_hash": "041cb9a819554de6"
+   "en_hash": "7f3ef9c572a02f76",
+   "fr_hash": "5cd0a298ebdfef51"
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/procedure-steps/step-4-verify-software-image-and-boot-application",
-   "en_hash": "aac712af7370ebdd",
-   "fr_hash": "f1fee3bd3c869564"
+   "en_hash": "b3b2267c0c414424",
+   "fr_hash": "68d1d239d12b0458"
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/procedure-steps/step-5-verify-all-subsystems-nominal",
-   "en_hash": "413b4e01485199bd",
-   "fr_hash": "bb7cd49cdf94f02f"
+   "en_hash": "ef6165e1992a9646",
+   "fr_hash": "52f4adf6e180d097"
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/procedure-steps/step-6-post-switchover-documentation",
@@ -74,9 +74,9 @@
   },
   {
    "id": "ctg-011-obc-redundancy-switchover/contingency",
-   "en_hash": "6c8596c645db954f",
-   "fr_hash": "eb0a8e14818cb9e4"
+   "en_hash": "7874a6c35b28b3bc",
+   "fr_hash": "8446228681ac909c"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

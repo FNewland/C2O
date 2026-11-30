@@ -1,0 +1,418 @@
+% Chapter 07b - Separation as a service (lead author; added 15 Nov 2026)
+\chapter{Separation as a service}\label{ch:07b}
+
+\Cref{ch:07} ended with the CRASH clock read as a measure of \emph{dependence}: on the
+November 2026 snapshot, collisions would follow within days if avoidance stopped. That
+raises a question \cref{ch:07} could not answer with a single residual $\epsilon$: \emph{how
+dependably} is avoidance delivered? Air traffic control has asked the same question about
+aircraft for seventy years, and its answer is a useful template. An encounter is only
+avoided if someone knows about it in time, can reach the vehicle, and the vehicle can
+respond before the closest approach. This chapter turns that sentence into a time budget,
+uses it to sort encounters by who can act, and asks what happens to the collision rate
+when the separation service degrades: in a ground outage, a geomagnetic storm, or a
+failure of one operator.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Map the elements of air traffic management (surveillance, communication,
+        control, separation minima) onto conjunction assessment, and say where the
+        analogy fails.
+  \item Derive the time budget of one encounter and the burn lead time for impulsive
+        and low-thrust along-track manoeuvres from Clohessy--Wiltshire drift.
+  \item Estimate ground-contact gaps from pass geometry for one station and for a
+        polar network.
+  \item Compute the probability that an encounter is avoided in time for an operations
+        profile, and explain how Orrery scales the avoidance residual with it.
+  \item Split the no-avoidance collision rate into cooperative, non-cooperative and
+        uncontrolled pairs, and compute the expected collisions of a degraded-operations
+        scenario.
+  \item Explain why public data cannot reveal an operator's real workload, and what that
+        means for any outside assessment of the separation service.
+\end{itemize}
+\end{outcomes}
+
+\section{The air traffic control template}\label{sec:07b-atc}
+
+Air traffic management keeps aircraft apart with four things
+\citep{icao2016pansatm}. \emph{Surveillance} tells the controller where traffic is:
+secondary radar refreshes every few seconds with errors of order \SI{100}{m}.
+\emph{Communication} reaches the pilot within seconds. \emph{Control} is an aircraft that
+can change heading or level within a minute. And one authority applies \emph{separation
+minima} that are scaled to surveillance quality: a few nautical miles under radar, far
+more under procedural control without it.
+
+Each element has a counterpart in orbit, and each is weaker.
+\begin{description}
+  \item[Surveillance (knowledge).] An operator knows its own satellite to metres from
+        onboard GNSS, but usually knows the other object only from a public or
+        18th~SDS orbit with errors of hundreds of metres to kilometres at the decision point
+        (\cref{ch:04}). Objects too small to catalogue are not seen at all: they are traffic
+        without a transponder, like birds.
+  \item[Communication (contact).] A satellite can be commanded only during a ground pass,
+        unless it has crosslinks, a relay, or onboard autonomy. The wait can be minutes or
+        half a day.
+  \item[Control (response).] A burn changes the orbit at once, but the \emph{separation}
+        it buys grows only with time (\cref{sec:07b-lead}). Half the encounters involve an
+        object that cannot move at all.
+  \item[Authority (rules).] There is no controller. Each operator decides for its own
+        satellites, coordination between two operators who can both move is informal, and
+        thresholds differ by a factor of a thousand (\cref{ch:07}).
+\end{description}
+The analogy also fails in one respect that favours orbit: encounters are predicted days
+ahead, which no controller ever sees. Whether that warning is usable is the subject of the
+next section.
+
+\section{The time budget of one encounter}\label{sec:07b-budget}
+
+Count time backwards from the closest approach. An encounter can be avoided only if
+\begin{equation}
+  m = T_\mathrm{warn} - T_\mathrm{decide} - T_\mathrm{wait} - T_\mathrm{lead} > 0 ,
+  \label{eq:07b-margin}
+\end{equation}
+where $T_\mathrm{warn}$ is the lead time at which the encounter becomes actionable,
+$T_\mathrm{decide}$ the operator's decision time, $T_\mathrm{wait}$ the wait until the
+satellite can next be commanded and $T_\mathrm{lead}$ the time a burn needs to open the
+required miss distance. The margin $m$ is what is left.
+
+\paragraph{Warning.} Screening finds encounters up to a week ahead, but the probability is
+not stable until the covariance has shrunk, so operators typically decide one to three
+days out \citep{nasa2023ca,braun2016operational}. Orrery takes $T_\mathrm{warn}$
+triangular on 24--72~h (mode 48~h). In a geomagnetic storm, drag errors make predictions
+older than a day unreliable (\cref{ch:09}); the actionable lead shrinks to 6--24~h.
+
+\paragraph{Required separation.} As in air traffic control, the minimum separation scales
+with knowledge. With $\sigma_\mathrm{own}$ and $\sigma_\mathrm{other}$ the 1-$\sigma$
+position errors at the decision point,
+\begin{equation}
+  d = k\,\sigma_c, \qquad \sigma_c = \sqrt{\sigma_\mathrm{own}^2+\sigma_\mathrm{other}^2},
+  \qquad k\in[2,5],
+  \label{eq:07b-d}
+\end{equation}
+bounded to 0.2--\SI{10}{km}. With $\sigma_\mathrm{other}=\SI{1}{km}$ (public catalogue quality
+in LEO a day or two out) and an operator who knows its own orbit, $d\approx\SI{3}{km}$.
+
+\subsection{Burn lead time}\label{sec:07b-lead}
+
+\begin{derivation}{separation from an along-track burn}
+For small relative motion about a circular orbit of mean motion $n$, the
+Clohessy--Wiltshire equations \citep{clohessy1960terminal,vallado2013fundamentals} give
+the along-track offset $y$ of a satellite that applied a tangential $\Delta v$ at $t=0$:
+\begin{equation}
+  y(t) = \frac{2\Delta v}{n}\bigl(2\sin nt\bigr) - 3\,\Delta v\,t\, .
+  \label{eq:07b-cw}
+\end{equation}
+The periodic term is bounded by $4\Delta v/n$; the secular term grows without bound because
+the burn changed the semi-major axis by $\delta a = 2\Delta v/n$ and therefore the mean
+motion by $\delta n = -\tfrac32 n\,\delta a/a$. After a few orbits the secular term
+dominates, so the offset reaches $d$ after
+\begin{equation}
+  T_\mathrm{lead} \approx \frac{d}{3\,\Delta v}\qquad\text{(impulsive)}.
+  \label{eq:07b-imp}
+\end{equation}
+A continuous tangential acceleration $a_t$ builds $\Delta v(\tau)=a_t\tau$, and the drift
+rate is the integral of $3\Delta v$:
+\begin{equation}
+  y(t) = 3\int_0^t a_t\tau\,\mathrm d\tau = \tfrac32 a_t t^2
+  \quad\Rightarrow\quad
+  T_\mathrm{lead} \approx \sqrt{\frac{2d}{3a_t}}\qquad\text{(low thrust)}.
+  \label{eq:07b-lt}
+\end{equation}
+Add up to half an orbit of phasing, since a burn is placed at a chosen point of the orbit.
+\end{derivation}
+
+Typical numbers make the point. A \SI{0.05}{m/s} chemical burn opens \SI{3}{km} in
+$3000/(3\times0.05)=\SI{20000}{s}$, about 5.6~h. A Hall thruster giving
+$a_t=\SI{3e-5}{m/s^2}$ opens it in $\sqrt{6000/(9\times10^{-5})}=\SI{8200}{s}$, about 2.3~h. A
+cubesat's differential drag or micro-thruster at $a_t=\SI{2e-6}{m/s^2}$ needs about 9~h.
+Avoidance is not instantaneous, and the slower the propulsion, the earlier the decision
+must be taken.
+
+\subsection{Ground contact}\label{sec:07b-contact}
+
+For a station with minimum elevation $\varepsilon$ and a satellite at altitude $h$, the
+Earth central angle of the visibility circle is
+\begin{equation}
+  \lambda = \arccos\!\left(\frac{R_\oplus\cos\varepsilon}{R_\oplus+h}\right)-\varepsilon ,
+  \label{eq:07b-lambda}
+\end{equation}
+and an overhead pass lasts at most $T_\mathrm{pass}=(2\lambda/2\pi)\,P$ for orbital period
+$P$.
+
+\begin{workedexample}{passes over one station and over a polar network}
+At $h=\SI{550}{km}$ and $\varepsilon=\ang{10}$:
+$R_\oplus\cos\varepsilon/(R_\oplus+h)=6281.7/6928.1=0.9067$, so
+$\lambda=\ang{24.9}-\ang{10}=\ang{14.9}$, and with $P=\SI{95.6}{min}$ the longest pass is
+$2\times14.9/360\times95.6=\SI{7.9}{min}$. A station at \ang{45}N sees a sun-synchronous
+satellite on four to six of its fifteen daily orbits, bunched into a morning and an evening
+window: the longest gap is 10--12~h. A station at \ang{78}N sits inside the visibility
+circle of almost every orbit of a near-polar satellite, so the gap is about one orbit,
+1.5~h. Crosslinks, a relay satellite, or a GEO satellite permanently in view make the gap
+effectively zero.
+\end{workedexample}
+
+The wait in \cref{eq:07b-margin} is uniform on $[0,\text{gap}]$: the encounter becomes
+actionable at an arbitrary moment of the contact cycle.
+
+\subsection{Operations profiles}\label{sec:07b-profiles}
+
+Operators' ground segments, decision procedures and autonomy settings are not public. Orrery
+therefore assigns every manoeuvrable satellite to one of six operations profiles, by rules
+on name, operator, sector and regime, and gives each profile triangular ranges for the
+terms of \cref{eq:07b-margin} (\cref{tab:07b-profiles}). Every range is judgement, with its
+basis recorded in \texttt{orrery/data/separation.json}.
+
+\begin{table}[t]
+\centering\small
+\caption{Operations profiles: modes of the triangular ranges (low--high in brackets).
+Storm: warning 6--24~h, $\sigma_\mathrm{other}\times$1.5--6, decision time $\times$1.2--2.5.}
+\label{tab:07b-profiles}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}rr>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Profile & \makecell[r]{Contact\\gap (h)} & \makecell[r]{Decision\\(h)} & Propulsion \\
+\midrule
+Autonomous constellation & 0.1 (0--0.5) & 0.25 (0.05--1) & low thrust, $a_t$ \SI{3e-5}{m/s^2} \\
+Constellation with gateways & 0.5 (0--2) & 4 (1--8) & low thrust, \SI{2e-5}{m/s^2} \\
+GEO operator & 0 (0--0.1) & 6 (2--12) & chemical, \SI{0.2}{m/s} \\
+Navigation, crewed, government & 0.5 (0--1.5) & 6 (2--12) & chemical, \SI{0.2}{m/s} \\
+Commercial LEO (polar network) & 1.6 (0.5--3) & 8 (2--16) & chemical, \SI{0.05}{m/s} \\
+University (one station) & 11 (6--14) & 24 (8--48) & low thrust, \SI{2e-6}{m/s^2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The probability that an encounter which should be avoided is avoided in time is
+\begin{equation}
+  A = \Pr(m>0)\times\Pr(\text{execution}),
+  \label{eq:07b-A}
+\end{equation}
+estimated by Monte Carlo over the ranges, with execution reliability 0.98--1 (mode 0.995).
+
+\begin{orrerybox}[: the time budget]
+\orrery{orrery.risk.environment.avoidability.time\_budget} draws each term and returns $A$,
+the margin percentiles and the median terms
+(\texttt{orrery/risk/environment/avoidability.py}):
+\begin{lstlisting}
+d_km = np.clip(_tri(rng, cfg["required_sigmas"], n) * np.hypot(s_own, s_other),
+               lo_km, hi_km)
+if p["propulsion"] == "chemical":
+    t_lead = d_m / (3.0 * _tri(rng, p["dv_m_s"], n)) / 3600.0
+else:
+    t_lead = np.sqrt(2.0 * d_m / (3.0 * _tri(rng, p["accel_m_s2"], n))) / 3600.0
+t_lead = t_lead + _tri(rng, cfg["phasing_h"], n)
+margin = t_warn - t_dec - t_wait - t_lead
+avoid = float(np.mean((margin > 0) * execution))
+\end{lstlisting}
+The same numbers are on the Forecast page, tab \emph{Degraded operations}, and on the
+method card \texttt{env.avoidability}.
+\end{orrerybox}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch07b_budget}
+  \caption{Median time budget per operations profile: the warning window (dashed) and what
+  the operator spends of it. Right column: probability of avoiding in time, $A$. Left:
+  nominal; right: a geomagnetic storm (LEO profiles only). Orrery live snapshot, 13 Nov
+  2026.}
+  \label{fig:07b-budget}
+\end{figure}
+
+\Cref{fig:07b-budget} shows the result. Under nominal operations every staffed profile has
+more than a day to spare and avoids 99~\% of encounters in time; the limit is execution, not
+time. The one-station university profile has a median margin of 5.8~h but a 34~\% chance of
+being late, so $A=0.65$. A storm changes the picture: the actionable warning falls to about
+14~h, decisions slow, the required distance grows, and a commercial LEO mission on a polar
+network avoids only 4~\% of encounters in time. The autonomous constellation is almost
+unaffected, at 99~\%, because it decides in minutes and never waits for contact.
+
+\begin{workedexample}{two satellites, one encounter}
+A Starlink-class satellite and a university cubesat with a micro-thruster each face an
+encounter that becomes actionable 40~h out, with $d=\SI{3}{km}$. The constellation decides
+in 15~min, waits 5~min and needs $\sqrt{6000/(9\times10^{-5})}=2.3$~h plus 0.4~h phasing:
+margin 37~h. The university team decides in 24~h, waits on average 5.5~h for its next pass,
+and needs $\sqrt{6000/(6\times10^{-6})}=\SI{31600}{s}=8.8$~h plus phasing: margin 1.3~h. A
+weekend, a missed pass or a slower thruster puts it out of time.
+\end{workedexample}
+
+\section{From time budgets to the collision rate}\label{sec:07b-rate}
+
+\Cref{ch:07} described each operator by its avoidance residual $\epsilon$, the share of
+collision risk it leaves: measured from public conjunctions where possible, otherwise a
+judged fallback for a typical Starlink-class or typical other operator. Those residuals
+already include how a typical operator performs, so multiplying them by $A$ would count
+operations twice. Orrery instead scales by the profile's avoidance \emph{relative to the
+typical operator} the residual describes:
+\begin{equation}
+  \epsilon' = 1-(1-\epsilon)\,\min\!\left(1,\frac{A}{A_\mathrm{ref}}\right),
+  \label{eq:07b-eps}
+\end{equation}
+with $A_\mathrm{ref}$ the nominal $A$ of the autonomous-constellation profile for
+Starlink and of the commercial LEO profile for everyone else. Under nominal operations a
+typical operator keeps its $\epsilon$; the university profile's residual rises from 0.2 to
+$1-0.8\times0.66=0.47$. On the snapshot the effective residual is unchanged at 0.031 and
+the collision rate after avoidance stays at 1.6 per year, because the profiles that differ
+from typical carry under 0.1~\% of the encounter rate. The layer matters for what follows:
+degraded operations.
+
+\subsection{Who can act?}\label{sec:07b-pairs}
+
+Split the no-avoidance rate of \cref{ch:06} by the number of parties able to manoeuvre:
+\emph{cooperative} pairs (both satellites can move), \emph{non-cooperative} pairs (one can)
+and \emph{uncontrolled} pairs (neither). With the pair term $T(\cdot,\cdot)$ of the flux
+model and S the manoeuvrable species,
+\begin{equation}
+  C_\mathrm{coop}=\tfrac12T(S,S),\quad
+  C_\mathrm{unc}=\tfrac12T(\bar S,\bar S),\quad
+  C_\mathrm{non}=C-C_\mathrm{coop}-C_\mathrm{unc}.
+  \label{eq:07b-pairs}
+\end{equation}
+
+\begin{workedexample}{the snapshot by who can act}
+Of 41.1 collisions per year before avoidance, 38.0 (92~\%) are cooperative, almost all
+between Starlink satellites at 450--\SI{500}{km}; 2.8 (7~\%) are non-cooperative; 0.33
+(0.8~\%) are uncontrolled. The rate after avoidance, 1.6 per year, is
+$0.33 + \epsilon(38.0+2.8)$ with $\epsilon\approx0.031$. Nearly every collision Orrery
+expects is one the separation service failed to prevent; the uncontrolled pairs, which no
+one can separate, are a fifth of the total, and they are the part that grows with every
+fragmentation (\cref{ch:08}).
+\end{workedexample}
+
+\begin{holebox}[: constellation shells are not random traffic]
+\textbf{What is missing.} The flux model treats a shell as objects moving at random. Real
+constellation shells are phased by design, like airways and flight levels: satellites of
+one shell do not cross each other's paths at random.
+\textbf{Which way it biases.} The cooperative rate is an upper bound on geometric
+encounters; same-operator encounters are separated by design as well as by manoeuvres.
+\textbf{How big.} Possibly most of the 38 per year; it depends on phasing and
+station-keeping tolerance, which are not public.
+\textbf{What would fix it.} A flux model that keeps the slot structure of each shell, or
+operator data on intra-constellation close approaches.
+\end{holebox}
+
+\section{Degraded operations}\label{sec:07b-degraded}
+
+\paragraph{Outage.} If control of the affected satellites is lost for $\tau$ hours, every
+encounter whose burn had not yet been commanded goes unavoided. Encounters closer than the
+median burn lead time $L$ were already commanded, so the expected number of collisions is
+\begin{equation}
+  E(\tau) = \lambda_S\,(1-\epsilon)\,\frac{\max(0,\tau-L)}{\SI{8766}{h}},
+  \label{eq:07b-outage}
+\end{equation}
+summed over satellites with their share $w_i$ of the encounter rate $\lambda_S$ of pairs
+involving manoeuvrable satellites. Without the $(1-\epsilon)$ and $L$ terms this is
+$\tau/\Tcrash$, the expected count behind \cref{eq:07-outage}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{ch07b_outage}
+  \caption{Expected collisions during a loss of control, by length of outage: all
+  operators, the largest operator alone, and $\tau/\Tcrash$ for comparison. Orrery live
+  snapshot, 13 Nov 2026.}
+  \label{fig:07b-outage}
+\end{figure}
+
+\Cref{fig:07b-outage} shows the snapshot. A one-hour outage costs nothing: every
+encounter that close has already been dealt with. A day costs 0.09 expected collisions,
+three days 0.31, a week 0.74. The largest operator alone, SpaceX, carries 94~\% of the
+encounter rate, and its curve is barely below the all-operators line: the separation service
+of the whole environment is, to first order, the separation service of one company.
+
+\paragraph{Storm.} A three-day storm applies the storm budgets to the drag-sensitive LEO
+profiles. On the snapshot it adds 0.0014 expected collisions, because the profile that
+carries the rate keeps its margin. The result depends entirely on that profile's autonomy
+working with degraded predictions.
+
+\begin{holebox}[: in a storm, predictions are wrong, not only uncertain]
+\textbf{What is missing.} The storm budget widens $\sigma_\mathrm{other}$ and shortens the
+warning, but assumes the operator still acts on a correct prediction. In a strong storm the
+drag error is systematic: every object in a shell is mispredicted the same way, conjunctions
+appear and disappear between updates, and an autonomous system can act on stale or wrong
+data.
+\textbf{Which way it biases.} Towards optimism for the autonomous profile.
+\textbf{How big.} Unknown; the February 2022 loss of 38 newly launched Starlink satellites
+in a minor storm shows how quickly drag predictions fail at low altitude.
+\textbf{What would fix it.} Operator statistics on manoeuvres and missed or late decisions
+during storms (May 2024 is the obvious case), which are not public.
+\end{holebox}
+
+\section{What the outside observer cannot see}\label{sec:07b-blind}
+
+An air traffic regulator knows each sector's traffic and each controller's workload. An
+analyst with public data does not. Orrery counts the conjunctions in its own screening
+whose public-orbit $\Pc$ reaches each operator's threshold: on the snapshot, at most about
+ten a day for the autonomous constellation, and far fewer in most 30-day windows, against
+more than a thousand manoeuvres a day in the operator's own reports (over \num{200000} in
+six months, \citealp{spacex2026status}). The difference is \cref{sec:07-measure}
+again: with public covariances most real encounters sit in the dilution region and never
+reach a threshold. The workload of the separation service, its margins in practice and its
+failures are visible only to the operators.
+
+\begin{holebox}[: the separation service is unobserved]
+\textbf{What is missing.} Every quantity in \cref{eq:07b-margin} except the geometry:
+warning practice, decision times, ground segments, autonomy settings, coordination between
+operators, and the record of late or missed avoidance.
+\textbf{Which way it biases.} Unknown in sign. The profiles may be optimistic for small
+operators (weekends, staff turnover) and pessimistic for large ones (automation beyond what
+is published).
+\textbf{How big.} For the collision rate under nominal operations, little: the layer is
+calibrated to typical operators. For the degraded scenarios, everything: they are as good
+as the profiles.
+\textbf{What would fix it.} Operator reporting of conjunction workload, manoeuvre counts and
+late decisions, as SpaceX does in part, and as regulators require of airlines and air
+navigation service providers.
+\end{holebox}
+
+\section{Summary}\label{sec:07b-summary}
+
+Air traffic control separates aircraft with surveillance, communication, control and
+separation minima scaled to knowledge. In orbit the same elements combine into a time
+budget: an encounter is avoided only if the warning outlasts the decision, the wait for
+contact and the time a burn needs to open a separation that grows as $3\Delta v\,t$ or
+$\tfrac32a_tt^2$. Staffed operators and autonomous constellations have a day or more to
+spare; a one-station university mission has hours, and a storm removes the margin of
+everyone without autonomy. Scaling each operator's residual by its avoidance relative to
+the typical operator leaves the nominal collision rate unchanged and makes the dependence
+explicit: 92~\% of the no-avoidance rate is between satellites that can both move, almost
+all of one operator, and a day without that operator's separation service would cost about
+0.09 expected collisions. The service itself, its workload and its failures cannot be seen
+from public data.
+
+\begin{exercises}
+  \item Derive \cref{eq:07b-cw} from the Clohessy--Wiltshire equations for a tangential
+        impulse. After how many orbits does the secular term exceed the periodic term?
+  \item For $d=\SI{2}{km}$, compute $T_\mathrm{lead}$ for an impulsive \SI{0.02}{m/s} burn
+        and for continuous thrust of \SI{1e-5}{m/s^2}. Which needs the earlier decision?
+  \item Using \cref{eq:07b-lambda}, compute the longest pass at \SI{400}{km} and
+        \SI{800}{km} for $\varepsilon=\ang{5}$ and \ang{15}. How does the minimum elevation
+        change the contact gap of a one-station mission?
+  \item A storm multiplies $\sigma_\mathrm{other}$ by four. With $k=3$ and
+        $\sigma_\mathrm{own}=\SI{30}{m}$, how much later can a low-thrust satellite decide
+        before and during the storm, if its warning time falls from 48~h to 12~h?
+  \item Show that \cref{eq:07b-eps} leaves the collision rate unchanged when every
+        manoeuvrable satellite has the reference profile. What happens if
+        $A>A_\mathrm{ref}$, and why does Orrery cap the ratio at one?
+  \item With the snapshot numbers, how many hours of all-operator outage give a 10~\%
+        chance of at least one collision? Compare with $\Tcrash$.
+  \item (Coding.) Call \orrery{avoidability.time\_budget} for every profile with
+        \texttt{gap\_scale=3} (a degraded ground segment). Which profiles fall below
+        $A=0.9$?
+  \item (Coding.) Change the university profile to a polar station network
+        (gap 0.5--3~h) in a copy of \texttt{separation.json}. How much does $A$ improve, and
+        what does that say about where a small mission should spend its money?
+  \item (Critique.) A regulator proposes requiring every new LEO satellite to show that it
+        can avoid an encounter actionable 24~h ahead. Using \cref{eq:07b-margin}, write the
+        requirement in terms a mission designer could verify.
+  \item (Critique.) The Starlink curve in \cref{fig:07b-outage} is nearly the whole
+        environment's. Argue whether one operator's separation service should be treated
+        as critical infrastructure (\cref{ch:11}), and what availability you would ask of it.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{icao2016pansatm} sets out air traffic management procedures and separation minima.
+\citet{clohessy1960terminal} derive relative motion about a circular orbit;
+\citet{vallado2013fundamentals} gives a modern treatment. \citet{nasa2023ca} and
+\citet{braun2016operational} describe conjunction assessment practice, including decision
+lead times. SpaceX's reports to the FCC \citep{spacex2026status} are the only regular public
+record of an operator's avoidance workload. \citet{thiele2025orbital} introduce the CRASH
+clock, of which \cref{eq:07b-outage} is a refinement.
+\end{furtherreading}

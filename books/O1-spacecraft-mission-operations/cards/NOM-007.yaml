@@ -1,0 +1,290 @@
+# NOM-007 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/momentum_management.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+# Edited by agent E1 (2026-11-28): CTG-026 reference replaced (ruling 11)
+schema: ops-card/1
+id: NOM-007
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Momentum Management
+  fr: Gestion du moment cinétique
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: aocs
+support: []
+go_authority: flight_director
+duration:
+  en: 30–60 min (dump ≈ 25–48 min)
+  fr: 30 à 60 min (décharge ≈ 25 à 48 min)
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: >-
+    Unload stored body momentum with a magnetorquer desaturation and confirm the automatic return to the commanded mode.
+  fr: >-
+    Décharger le moment cinétique stocké par désaturation aux magnétocoupleurs et confirmer le retour automatique au mode
+    commandé.
+trigger: null
+entry_state:
+  en: >-
+    Routine operations; AOCS NOMINAL; no imaging. Body momentum, not wheel speed, is what a dump removes.
+  fr: >-
+    Exploitation courante ; AOCS NOMINAL ; pas de prise de vue. La décharge retire le moment du corps, pas la vitesse des
+    roues.
+preconditions:
+- en: '`aocs.mode` = 4 (refused in FINE_POINT)'
+  fr: '`aocs.mode` = 4 (refusée en FINE_POINT)'
+- en: '`aocs.desat_inhibit` = 0; `payload.mode` ≠ 2'
+  fr: '`aocs.desat_inhibit` = 0 ; `payload.mode` ≠ 2'
+- en: '`eps.bat_soc` > 40 %'
+  fr: '`eps.bat_soc` > 40 %'
+- en: No known magnetorquer anomaly
+  fr: Aucune anomalie connue des magnétocoupleurs
+telemetry:
+- parameter: aocs.h_body_nms
+  label:
+    en: Body momentum
+    fr: Moment du corps
+  expected:
+    en: falling to 5 × 10⁻⁴ N·m·s
+    fr: en baisse jusqu'à 5 × 10⁻⁴ N·m·s
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.rw1_speed
+  label:
+    en: Reaction wheel 1 speed
+    fr: Vitesse roue de réaction 1
+  expected:
+    en: '|rpm| < 3000 after (all wheels)'
+    fr: '|tr/min| < 3000 après (toutes roues)'
+  watch_for: null
+  red_line: < -5500 or > 5500 rpm
+  derived: false
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 4 → 7 (DESAT) → commanded mode
+    fr: 4 → 7 (DESAT) → mode commandé
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.att_error
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 5° during; < 1° after
+    fr: < 5° pendant ; < 1° après
+  watch_for: null
+  red_line: < -2 or > 2 °
+  derived: false
+- parameter: aocs.mode_demoted
+  label:
+    en: Below commanded mode
+    fr: En dessous du mode commandé
+  expected:
+    en: 0 at end
+    fr: 0 à la fin
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 40 %; abort < 35 %'
+    fr: '> 40 % ; abandon < 35 %'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: '`aocs.att_error` > 5° during the dump: command COARSE_SUN (mode 3), never mode 0; go to CTG-002.'
+    fr: >-
+      ABANDON : `aocs.att_error` > 5° pendant la décharge : commander COARSE_SUN (mode 3), jamais le mode 0 ; passer à CTG-002.
+  goto:
+  - CTG-002
+- kind: ABORT
+  text:
+    en: '`eps.bat_soc` < 35 %: stop the dump; return to NOMINAL.'
+    fr: 'ABANDON : `eps.bat_soc` < 35 % : arrêter la décharge ; revenir en NOMINAL.'
+  goto: []
+- kind: IF
+  text:
+    en: >-
+      `aocs.h_body_nms` flat after 900 s: suspect the magnetorquers; see CTG-002. One wheel still saturated: CTG-007.
+    fr: >-
+      SI : `aocs.h_body_nms` stable après 900 s : suspecter les magnétocoupleurs ; voir CTG-002. Une roue encore saturée
+      : CTG-007.
+  goto:
+  - CTG-002
+  - CTG-007
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Assess the momentum state
+    fr: Évaluer l'état du moment cinétique
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.h_body_nms
+  expected:
+  - en: Record four wheel speeds and `aocs.h_body_nms`
+    fr: Consigner les quatre vitesses et `aocs.h_body_nms`
+  go:
+    en: Body momentum above threshold, any wheel > 4500 rpm, or scheduled
+    fr: Moment au-dessus du seuil, une roue > 4500 tr/min, ou maintenance programmée
+- n: '2'
+  title:
+    en: Record the pointing baseline
+    fr: Consigner la référence de pointage
+  who: aocs
+  expected:
+  - en: '`aocs.att_error` < 1°; roll, yaw < 0.05 °/s; pitch 0.043–0.083 °/s'
+    fr: '`aocs.att_error` < 1° ; roulis, lacet < 0,05 °/s ; tangage 0,043–0,083 °/s'
+- n: '3'
+  title:
+    en: Command the desaturation
+    fr: Commander la désaturation
+  who: aocs
+  caution:
+  - en: Error may rise to 2–3° during the dump.
+    fr: L'erreur peut monter à 2–3° pendant la décharge.
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_DESATURATE
+  expected:
+  - en: '`aocs.mode` = 7 (≤ 10 s)'
+    fr: '`aocs.mode` = 7 (≤ 10 s)'
+  if_not:
+    en: 'Refused: in FINE_POINT, command mode 4 first; inhibited, clear it'
+    fr: 'Refusée : en FINE_POINT, commander d''abord le mode 4 ; inhibée, lever l''inhibition'
+- n: '4'
+  title:
+    en: Monitor the dump (AOCS HK every 30 s)
+    fr: Suivre la décharge (HK AOCS toutes les 30 s)
+  who: aocs
+  caution:
+  - en: Do not intervene before 60 min unless a check fails.
+    fr: Ne pas intervenir avant 60 min sauf échec d'un contrôle.
+  expected:
+  - en: '`aocs.h_body_nms` falling (not steadily; normal)'
+    fr: '`aocs.h_body_nms` en baisse (irrégulière ; normal)'
+  - en: Error < 5°; rates < 0.5 °/s
+    fr: Erreur < 5° ; vitesses < 0,5 °/s
+- n: '5'
+  title:
+    en: Confirm the automatic return (command nothing)
+    fr: Confirmer le retour automatique (ne rien commander)
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  expected:
+  - en: '`aocs.mode_demoted` = 0 (≤ 300 s); mode-restored event'
+    fr: '`aocs.mode_demoted` = 0 (≤ 300 s) ; événement de restauration du mode'
+  if_not:
+    en: Read where it went and why; only then command the mode
+    fr: Lire où il est allé et pourquoi ; seulement ensuite commander le mode
+- n: '6'
+  title:
+    en: Verify and log
+    fr: Vérifier et consigner
+  who: aocs
+  expected:
+  - en: All wheels |rpm| < 3000; `aocs.att_error` < 1° ≤ 120 s
+    fr: Toutes roues |tr/min| < 3000 ; `aocs.att_error` < 1° ≤ 120 s
+  - en: Pre and post speeds in the pass log
+    fr: Vitesses avant et après au journal de passage
+end_state:
+- en: Back in the commanded mode by itself; body momentum below the deadband
+  fr: Retour de lui-même au mode commandé ; moment du corps sous la zone morte
+- en: Wheels < 3000 rpm; error < 1°; ready for imaging
+  fr: Roues < 3000 tr/min ; erreur < 1° ; prêt pour la prise de vue
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: aocs
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: This procedure is executed when any reaction wheel speed approaches the operational limit, preventing
+    wheel saturation and subsequent loss of fine attitude control. Desaturation is routinely performed once per orbit or
+    as indicated by trending data.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `aocs.mode` does not transition to 7 (DESAT) within 10 s: check the refusal reason on the TM[1,8]
+    failure notice. `DESAT_REFUSED_FINE` means the spacecraft is in FINE_POINT — command NOMINAL (mode 4) first. `DESAT_INHIBITED`
+    means `aocs.desat_inhibit` is set, either automatically because the payload is IMAGING or by a latched `AOCS_SET_DESAT_INHIBIT`;
+    clear the cause, not the symptom.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `aocs.h_body_nms` is not decreasing after 900 s: possible magnetorquer fault. Note that a flat
+    h_body for a few minutes is normal — the dump can only act on the component perpendicular to the local field, so progress
+    is not monotonic over short windows. If the dump reaches `desaturation.timeout_s` the spacecraft raises AOCS_DESAT_INEFFECTIVE
+    and sets `aocs.desat_ineffective` by itself; that flag, not a stopwatch, is the trigger to investigate.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `aocs.att_error` > 5.0° during desat: abort the dump and recover pointing with `AOCS_SET_MODE(mode=3)`
+    (COARSE_SUN, the sun-safe hold). Mode 0 is OFF — commanding it would switch attitude control off on a spacecraft that
+    has just lost pointing.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If a single wheel remains saturated post-desat: May indicate a bearing anomaly. Flag for trending
+    and consider reduced-wheel operations.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If EPS SoC drops below 35 % during desat: Abort and return to NOMINAL. Magnetorquer power consumption
+    may be excessive in current orbit geometry.
+  fr: null
+position_roles:
+  aocs: Execute momentum desaturation
+source:
+  en: sim/configs/eosat1/procedures/nominal/momentum_management.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/momentum_management.md
+  baseline: 4a59821
+  index_name: Momentum Management
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (6 steps, 7 TCs, 258 words on the do side)
+  stats:
+    steps: 6
+    tc: 7
+    branches: 0
+    tlm_rows: 6
+    do_words: 258
+    brief_words: 390
+  flags:
+  - 'code-ref: `configs/eosat1/aocs/aocs_mode_codes.yaml`'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 6 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 0

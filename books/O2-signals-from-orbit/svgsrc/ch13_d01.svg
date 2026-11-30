@@ -1,0 +1,28 @@
+<svg viewBox="0 0 400 176" role="img" aria-label="Receiver chain: detection, carrier and Doppler estimation, symbol rate, timing and phase, then modulation identification, then demodulation. A feedback arrow from identification goes back to synchronisation, labelled refine for this class.">
+      <defs><marker id="c13a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect x="4" y="64" width="64" height="40" rx="5" fill="none" stroke="currentColor"/>
+      <text x="36" y="81" text-anchor="middle" font-size="10" fill="currentColor">detection</text>
+      <text x="36" y="96" text-anchor="middle" font-size="9.5" fill="currentColor">Ch 10</text>
+      <rect x="84" y="64" width="64" height="40" rx="5" fill="none" stroke="currentColor"/>
+      <text x="116" y="81" text-anchor="middle" font-size="10" fill="currentColor">carrier</text>
+      <text x="116" y="96" text-anchor="middle" font-size="9.5" fill="currentColor">Ch 11</text>
+      <rect x="164" y="64" width="72" height="40" rx="5" fill="none" stroke="currentColor"/>
+      <text x="200" y="81" text-anchor="middle" font-size="10" fill="currentColor">rate, timing</text>
+      <text x="200" y="96" text-anchor="middle" font-size="9.5" fill="currentColor">Ch 12</text>
+      <rect x="252" y="64" width="64" height="40" rx="5" class="fig-acc" fill-opacity=".15"/>
+      <text x="284" y="81" text-anchor="middle" font-size="10" fill="currentColor">identify</text>
+      <text x="284" y="96" text-anchor="middle" font-size="9.5" fill="currentColor">Ch 13</text>
+      <rect x="326" y="64" width="70" height="40" rx="5" fill="none" stroke="currentColor"/>
+      <text x="361" y="81" text-anchor="middle" font-size="10" fill="currentColor">demodulate</text>
+      <text x="361" y="96" text-anchor="middle" font-size="9.5" fill="currentColor">Ch 14</text>
+      <line x1="68" y1="84" x2="82" y2="84" stroke="currentColor" marker-end="url(#c13a1)"/>
+      <line x1="148" y1="84" x2="162" y2="84" stroke="currentColor" marker-end="url(#c13a1)"/>
+      <line x1="236" y1="84" x2="250" y2="84" stroke="currentColor" marker-end="url(#c13a1)"/>
+      <line x1="316" y1="84" x2="324" y2="84" stroke="currentColor" marker-end="url(#c13a1)"/>
+      <path d="M284 104 C284 140 200 140 200 106" fill="none" class="fig-acc" stroke-width="1.4" marker-end="url(#c13a1)"/>
+      <text x="242" y="152" text-anchor="middle" font-size="9.5" fill="currentColor">label → refine synchronisation</text>
+      <text x="242" y="165" text-anchor="middle" font-size="9.5" fill="currentColor">for this class</text>
+      <path d="M200 64 C200 30 284 30 284 62" fill="none" stroke="currentColor" stroke-dasharray="4 3" marker-end="url(#c13a1)"/>
+      <text x="242" y="12" text-anchor="middle" font-size="9.5" fill="currentColor">coarse carrier and rate make</text>
+      <text x="242" y="25" text-anchor="middle" font-size="9.5" fill="currentColor">the features meaningful</text>
+    </svg>

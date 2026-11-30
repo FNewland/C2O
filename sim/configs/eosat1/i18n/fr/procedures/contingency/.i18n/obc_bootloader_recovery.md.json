@@ -24,8 +24,8 @@
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/required-telemetry",
-   "en_hash": "8700d10257abca49",
-   "fr_hash": "7ea9c57f5a1e6484"
+   "en_hash": "5a5bffc1eebb46e1",
+   "fr_hash": "ee8736482ff4443e"
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/required-commands",
@@ -39,18 +39,18 @@
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/procedure-steps/step-1-confirm-bootloader-state-and-record-diagnostics",
-   "en_hash": "4e37ddbfbf855596",
-   "fr_hash": "d999c760d06e6aa3"
+   "en_hash": "4cadba012903e00a",
+   "fr_hash": "7db2ae0067927876"
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/procedure-steps/step-2-assess-reboot-cause-and-determine-recovery-path",
-   "en_hash": "2af4781d59fc397e",
-   "fr_hash": "07da9e3a0f915da6"
+   "en_hash": "66205e17c147e1fa",
+   "fr_hash": "dae1eb9dca52ab23"
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/procedure-steps/step-3-attempt-application-boot",
-   "en_hash": "c8c1a49c3d1ebf68",
-   "fr_hash": "9f699af864143f29"
+   "en_hash": "6032b1e32e0b746e",
+   "fr_hash": "22f387768a11b4e4"
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/procedure-steps/step-3a-clear-beacon-mode-and-restore-the-low-rung",
@@ -64,8 +64,8 @@
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/procedure-steps/step-5-retry-application-boot-after-memory-verification",
-   "en_hash": "4589c653490a4cd1",
-   "fr_hash": "e885a41147e14c47"
+   "en_hash": "8a381e62fdaaf785",
+   "fr_hash": "c90704741f4e2aa3"
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/procedure-steps/step-6-escalate-memory-reload-or-obc-switchover",
@@ -74,8 +74,8 @@
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/procedure-steps/step-7-verify-all-subsystems-nominal",
-   "en_hash": "1a31f37f4fb2afe5",
-   "fr_hash": "173283b13f752f28"
+   "en_hash": "eae14d2c8310d105",
+   "fr_hash": "805a306f88000efa"
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/verification-criteria",
@@ -84,9 +84,9 @@
   },
   {
    "id": "ctg-021-obc-bootloader-recovery/contingency",
-   "en_hash": "9e09774a3b8e3080",
-   "fr_hash": "c1ecf00778e8d91c"
+   "en_hash": "f6aae2f9742a9c80",
+   "fr_hash": "1cbd8995d2ef72f3"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "94106f9"
 }

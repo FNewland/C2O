@@ -1,0 +1,13 @@
+<svg viewBox="0 0 460 116" role="img" aria-label="An AX.25 frame between HDLC flags: flag 0x7E, address 14 or more bytes, control 1 byte, PID 1 byte, information field, FCS 2 bytes, flag 0x7E. Between the flags no run of six ones may appear.">
+<g font-size="11" fill="currentColor" text-anchor="middle">
+<rect x="14.0" y="24" width="52" height="40" class="fig-acc" fill-opacity=".25"/><text x="40.0" y="41">flag</text><text x="40.0" y="56">0x7E</text>
+<rect x="66.0" y="24" width="80" height="40" class="fig-sig" fill-opacity=".12"/><text x="106.0" y="41">address</text><text x="106.0" y="56">≥ 14 bytes</text>
+<rect x="146.0" y="24" width="48" height="40" class="fig-sig" fill-opacity=".12"/><text x="170.0" y="41">control</text><text x="170.0" y="56">1</text>
+<rect x="194.0" y="24" width="36" height="40" class="fig-sig" fill-opacity=".12"/><text x="212.0" y="41">PID</text><text x="212.0" y="56">1</text>
+<rect x="230.0" y="24" width="112" height="40" class="fig-sig" fill-opacity=".12"/><text x="286.0" y="41">information</text><text x="286.0" y="56">N bytes</text>
+<rect x="342.0" y="24" width="52" height="40" class="fig-sig" fill-opacity=".22"/><text x="368.0" y="41">FCS</text><text x="368.0" y="56">2 bytes</text>
+<rect x="394.0" y="24" width="52" height="40" class="fig-acc" fill-opacity=".25"/><text x="420.0" y="41">flag</text><text x="420.0" y="56">0x7E</text>
+<line x1="66.0" y1="78" x2="394.0" y2="78" stroke="currentColor"/><line x1="66.0" y1="72" x2="66.0" y2="84" stroke="currentColor"/><line x1="394.0" y1="72" x2="394.0" y2="84" stroke="currentColor"/>
+<text x="230" y="98">bit-stuffed: never six 1s in a row,</text><text x="230" y="111">so a flag cannot appear inside</text>
+<text x="14.0" y="15" text-anchor="start">many flags</text><text x="446.0" y="15" text-anchor="end">may repeat</text>
+</g></svg>

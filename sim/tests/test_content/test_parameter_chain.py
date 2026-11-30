@@ -2,7 +2,7 @@
 
 Every parameter in `telemetry/parameters.yaml` has to be *reachable* by the
 ground: it appears in at least one HK SID, or it is `on_demand: true` and the
-S20.3 handler can return it, or it is explicitly allowlisted here with a
+S20.1 handler can return it, or it is explicitly allowlisted here with a
 reason.  Every SID member has to be *produced* by a booted engine.  And every
 parameter named in `mcs/limits.yaml` or `monitoring/s12_definitions.yaml` has
 to be reachable, otherwise the limit or the monitor can never fire.
@@ -162,7 +162,7 @@ def test_every_sid_member_is_produced_by_a_booted_engine(ticked_engine):
 
 
 def test_on_demand_parameters_are_produced(ticked_engine):
-    """An on-demand parameter that nothing writes returns 0.0 from S20.3.
+    """An on-demand parameter that nothing writes returns 0.0 from S20.1.
 
     That is worse than an error, because 0.0 is *plausible*: `sat.mode`
     decoded as 0 means SAFE, and it read SAFE throughout every nominal pass
@@ -180,7 +180,7 @@ def test_on_demand_parameters_are_produced(ticked_engine):
             missing.append(f"0x{pid:04X} {p.get('name')}")
     assert not missing, (
         f"{len(missing)} on-demand parameters are never written by a booted "
-        f"engine, so S20.3 returns a plausible 0.0 for them. Either write "
+        f"engine, so S20.1 returns a plausible 0.0 for them. Either write "
         f"them or mark them `stub: true`: {sorted(missing)}")
 
 

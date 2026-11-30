@@ -69,9 +69,9 @@
   },
   {
    "id": "ctg-017-bus-failure-switchover/contingency",
-   "en_hash": "db6f9c07cd248f66",
-   "fr_hash": "2b524bb21a96d1a4"
+   "en_hash": "10ac671267b9b77b",
+   "fr_hash": "ebe49bb37090f57e"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

@@ -1,20 +1,22 @@
 ---
 title: "Student MCS & MPS Reference"
-subtitle: "ORBIT NORTH · Week 3 operations tools quick reference"
+subtitle: "ORBIT NORTH · operations tools quick reference"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Summer 2026"
-version: "v1 — 2026-05-05"
+term: "Winter 2027"
+version: "v2 — 2026-11-29"
 language: en
 brand: uottawa-horizon
 publisher: "Faculty of Engineering · School of Engineering Design and Teaching Innovation (SEDTI)"
 audience: "students"
-expected-reading: "Sections 1 – 4 before Training Day 2; sections 5 – 7 before Wednesday LEOP day"
+expected-reading: "Sections 1 – 4 before Training Day 2; sections 5 – 7 before the first simulation (LEOP and commissioning)"
 ---
 
 # Student MCS & MPS Reference
 
 This document is the operator's reference for the two tools you will
-use during Week 3 of ORBIT NORTH:
+use in the operations weeks of ORBIT NORTH (the open textbook
+*Spacecraft Mission Operations*, Book 2, explains the why behind them;
+its Appendix C covers the same console):
 
 - **MCS** — the Mission Control System (telemetry, commanding,
   procedure panel, FDIR panel)
@@ -29,8 +31,8 @@ You **do** need to be fluent in the MCS and MPS UIs.
 ## 1. The console at a glance
 
 The default console is the *modern* MCS (`smo-mcs --ui modern`;
-`--ui classic` serves the older layout that textbook Part 2, §7.1,
-describes). It has four regions:
+`--ui classic` serves the older layout; Book 2 Appendix C, §C.4,
+describes the modern one). It has four regions:
 
 - **Top bar** — the mission tag (EO1 · EOSAT-1); three clocks (UTC,
   MET and spacecraft time), with a TRAINING chip because the ground
@@ -73,7 +75,7 @@ The overview tab is always present so every position has shared
 situational awareness; the position-specific tabs are where you do
 your work.
 
-The printable cheat sheet is textbook Part 2, §7.2 (Table 7.2). Seeing
+Book 2 Appendix C, §C.3–C.4, describes the positions and tabs. Seeing
 a tab is not the same as commanding from it: `allowed_services` and
 `allowed_func_ids` in `positions.yaml` decide which command buttons
 are live, so Flight Dynamics sees the PROP tab but cannot command a
@@ -101,9 +103,9 @@ stale at 15 s. Stale means *I don't know the value*, not *the value
 is bad*.
 
 The TRD (Trends) page plots archived values of a parameter against
-time. Full detail: textbook Part 2, §7.1 (telemetry mosaic and
-status indicators) and §15.1 (compact telemetry reference by
-subsystem).
+time. Full detail: Book 2 Chapter 6 (§6.4 displays, §6.6 limits,
+validity and staleness) and Appendix B (telemetry and FDIR reference,
+online).
 
 ---
 
@@ -114,8 +116,8 @@ card from the PRC (Procedures) page; each **TC** step carries its
 command and arguments, and the panel fills the command fields.
 **Direct**: build the command on the CMD page — choose the service
 or the S8 function, fill the typed argument fields (Tab between
-them, Enter to send). Textbook Part 2, §7.8, says when each path is
-appropriate.
+them, Enter to send). Book 2 §6.8 (commanding) and Appendix C, §C.7
+(flying a card from start to finish), explain the two paths.
 
 The seven services you will see most (`mcs/pus_services.yaml`):
 **S1** verification — acceptance (1.1), start (1.3), completion
@@ -141,7 +143,8 @@ during a contact.
 
 ## 4. The procedure panel
 
-Textbook Part 2, §7.4, covers the panel in full. In short:
+Book 2 §7.4 (the procedure runner) and Appendix C, §C.6–C.7, cover
+the panel in full. In short:
 
 - **Load** a card from the PRC page by ID or title; it becomes the
   shift's active procedure.
@@ -161,10 +164,12 @@ Textbook Part 2, §7.4, covers the panel in full. In short:
 
 ## 5. The FDIR panel
 
-Textbook Part 2, §7.5, covers the panel in full. The rules come from
-`monitoring/s12_definitions.yaml` (46 S12 monitors: what is watched,
-threshold and persistence) and `monitoring/s19_rules.yaml` (32 S19
-event-action rules: what the spacecraft does on its own). The panel
+Book 2 §17.3 (fault management from the operator's view) and
+Appendix C, §C.8, cover the panel; Appendix B lists every rule. The
+rules come from `monitoring/s12_definitions.yaml` (41 S12 monitors:
+what is watched, threshold and persistence) and
+`monitoring/s19_rules.yaml` (30 S19 event-action rules, 29 of them
+enabled: what the spacecraft does on its own). The panel
 lists active triggers with their severity colour, trigger time and
 subsystem; level 3 and 4 raise the red banner.
 
@@ -189,8 +194,9 @@ outcome; it goes in the shift log.
 ## 6. The Mission Planning System (MPS)
 
 The MPS is its own webapp at `http://localhost:9091/` (wide layout
-at `/wide`); textbook Part 2, §7.3, describes its five panels, and
-§8.5 is the Day 1 exercise.
+at `/wide`); Book 2 Chapter 8 (planning; §8.4 the pass plan) explains
+what its panels are for, and the Training Day 1 handout has the
+exercise.
 
 - **Imaging-target picker** — the ocean-current targets of
   `planning/imaging_targets.yaml` (`OCM-001` Gulf Stream, `OCM-002`
@@ -217,8 +223,8 @@ at `/wide`); textbook Part 2, §7.3, describes its five panels, and
 
 ## 7. Voice loop & MCS chat
 
-Textbook Part 2, chapter 9, is the reference; Training Day 2 §1 is
-the drill.
+Book 2 Chapter 5 (voice loops) and Appendix C, §C.5, are the
+reference; Training Day 2 §1 is the drill.
 
 - **Voice loop.** One softphone headset per position on a single
   conference channel. Address the station first, then yourself, then
@@ -253,8 +259,8 @@ while you are typing in a field.
 | `Tab` in the open alarm drawer | Cycle through its controls |
 
 There is no global quick-command picker and no function-key focus
-shortcut beyond `F6`. Textbook Part 2, §7.9, adds that the
-installation's own quick-reference card wins where it differs.
+shortcut beyond `F6`. Book 2 Appendix C, §C.10, lists the shortcuts;
+where your installation differs, its own quick-reference card wins.
 
 ---
 
@@ -271,10 +277,13 @@ installation's own quick-reference card wins where it differs.
 
 External references:
 
+- *Spacecraft Mission Operations: An Open Textbook on Flying a Small
+  Satellite* (Book 2, CC BY 4.0): Chapters 5–8, 17 and Appendices B–C
+
 - ECSS-E-ST-70-11C — Space segment operability —
   https://ecss.nl/standards/active-standards/ecss-e-st-70-11c-space-segment-operability/
 - ECSS-E-ST-70-32C — Test and operations procedures —
   https://ecss.nl/standards/active-standards/ecss-e-st-70-32c-test-and-operations-procedures/
-- CCSDS Packet Utilization Standard (PUS) —
-  https://public.ccsds.org/Pubs/660x0g3.pdf
+- ECSS-E-ST-70-41C — Telemetry and telecommand packet utilization
+  (the Packet Utilization Standard, PUS), freely available from ECSS
 - NASA *Mission Operations Handbook* — https://nodis3.gsfc.nasa.gov/

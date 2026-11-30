@@ -191,17 +191,18 @@ tm_rate_hi_bps: 128000
 # POWER_SIZING.md §2.3 sized the `ttc_tx` line's HIGH tier against. The two
 # sheets now describe the same radio at the same operating point.
 #
-# KNOWN OPEN ITEM, deliberately not changed here: 10.0 dBW at 2 W RF implies
-# 7 dB of feed-and-antenna gain ahead of the 3.0 dBi patch, which no 6U has.
-# The honest absolute figure is ~3.0 dBW conducted (2 W) + 3.0 dBi = 6.0 dBW
-# EIRP, i.e. every margin in docs/LINK_BUDGET_AND_RATES.md §4 is 7 dB
-# optimistic. It is NOT corrected in this batch because rfsim.yaml's
-# link_budget.eirp_dbw must move with it (tests/test_rfsim/
-# test_rate_ladder_pipeline.py asserts the two files are equal) and rfsim.yaml
-# belongs to another owner. Raised in docs/plan_2026-08b/
-# DISPLAY_REQUESTS_TTC.md as a two-file change. Every rung closes with 26+ dB
-# to spare either way, so the teaching content is unaffected.
-eirp_dbw: 10.0
+# CORRECTED 2026-11-28 (author ruling 3, Book 2 baseline). `eirp_dbw` is
+# the RF power delivered to the antenna port, and every budget (this model,
+# smo_mcs.link_prediction, tools/link_budget_ladder.py, and rfsim.yaml, which
+# now carries the same sc_gain_dbi) adds the patch gain on top:
+#
+#     EIRP = eirp_dbw + sc_gain_dbi
+#          = 10*log10(2.0 W) - 0 dB feed loss + 3.0 dBi = 3.0 + 3.0 = 6.0 dBW
+#
+# It used to read 10.0, which implied 7 dB of feed-and-antenna gain ahead of
+# the 3.0 dBi patch that no 6U has, so every margin was 7 dB optimistic. No
+# separate feed/cable loss is configured (it is inside implementation_loss_db).
+eirp_dbw: 3.0         # = 10*log10(pa_ref_power_w) dBW at the antenna port
 pa_ref_power_w: 2.0   # RF watts at which eirp_dbw above is quoted (= NOMINAL)
 gs_g_t_db: 20.0       # Iqaluit 9 m S-band dish (planning/ground_stations.yaml)
 sc_gain_dbi: 3.0
@@ -239,7 +240,7 @@ sband_antennas:
 # retuning them is a one-line change here and the link follows.
 pa_low_power_w: 1.0       # level 0 = LOW
 pa_nominal_power_w: 2.0   # level 1 = NOMINAL (== pa_ref_power_w, 33 dBm)
-pa_max_power_w: 5.0       # level 2 = HIGH; see the open item above
+pa_max_power_w: 5.0       # level 2 = HIGH; see the SECOND OPEN ITEM above
 
 # Telecommand uplink rate. Sentinel-1's TC rate, and the value already in
 # rfsim.yaml pipeline.tc_symbol_rate. This MUST be set explicitly: it used to

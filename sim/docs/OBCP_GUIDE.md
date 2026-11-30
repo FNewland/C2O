@@ -70,9 +70,9 @@ ground-side (used by the tests); `parse_load_blob` decodes it on board.
 | **18,2** | `OBCP_DELETE` | `proc_id(2)` | Delete a procedure (aborts it if running). |
 | **18,3** | `OBCP_START` | `proc_id(2)` `[+ param(1)]` | Activate. First step fires once its own `delay_s` has elapsed (`delay_s: 0` → next tick). |
 | **18,4** | `OBCP_STOP` | `proc_id(2)` | Abort a running procedure. **`proc_id = 0` stops all.** |
-| **18,6** | `OBCP_STATUS_REPORT` | — | Request status → **TM(18,7)**. |
+| **18,6** | `OBCP_STATUS_REPORT` | — | Request status → **TM(18,9)**. |
 
-**TM(18,7)** layout:
+**TM(18,9)** layout:
 
 ```
 count       uint8
@@ -157,7 +157,7 @@ Power-line indices for S8 funcs 19/20 (`power_line_on` / `power_line_off`):
 
 Typical flow in the MCS command UI:
 
-1. **`OBCP_STATUS_REPORT`** (no fields) — the TM(18,7) reply lists every loaded
+1. **`OBCP_STATUS_REPORT`** (no fields) — the TM(18,9) reply lists every loaded
    procedure with its run state, confirming the boot procedures 1–3 are there.
 2. **`OBCP_START`** with `proc_id = 1`, `param = 0` — starts pass preparation.
    Expect S1.1/S1.3/S1.7 for the S18 TC itself, then an `OBCP_STARTED` event,

@@ -17,7 +17,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/16_cost_and_reviews.md (§ 16.1, 16.4, 16.5, 16.6)
+  - books/D1-concurrent-spacecraft-design/chapters/16_cost_and_reviews.md (§ 16.1, 16.4, 16.5, 16.6)
 
 setup:
   - goto: {app: viz, path: "/video/explainers/reviews.html?lang={lang}", settle: 1.5}

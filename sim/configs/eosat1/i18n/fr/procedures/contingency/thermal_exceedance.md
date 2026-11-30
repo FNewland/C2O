@@ -45,7 +45,7 @@ dans les cas chauds) et surveille la tendance de température jusqu'au retour de
 **TC:** `EPS_POWER_ON(line_index=5)` (Service 8, Subtype 1, func_id 19) — d'abord la ligne `htr_bat` (sans effet si déjà sur ON)
 **Verify:** `eps.pl_htr_bat` (0x0115) = 1 sous 5s
 **TC:** `HEATER_BATTERY(on=1)` (Service 8, Subtype 1, func_id 40)
-**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 3) — `tcs.htr_battery` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 1) — `tcs.htr_battery` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.htr_battery` (0x040A) = 1 (ON) en 5 s
 **LABEL:** `STEP-2A-OBC`
 **BRANCH:** `tcs.temp_obc < -10` -> GO `STEP-2A-OBCON` | NO-GO `STEP-2B` (timeout 10 s)
@@ -54,9 +54,9 @@ dans les cas chauds) et surveille la tendance de température jusqu'au retour de
 **TC:** `EPS_POWER_ON(line_index=6)` (Service 8, Subtype 1, func_id 19) — d'abord la ligne `htr_obc` (sans effet si déjà sur ON)
 **Verify:** `eps.pl_htr_obc` (0x0116) = 1 sous 5s
 **TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41)
-**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 3) — `tcs.htr_obc` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 1) — `tcs.htr_obc` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.htr_obc` (0x040B) = 1 (ON) en 5 s
-**Verify:** `eps.power_cons` (0x0106) augmente de la consommation attendue du réchauffeur (3 à 7 W par circuit)
+**Verify:** `eps.power_cons` (0x0106) augmente de la consommation attendue du réchauffeur (8 / 4 / 12 W : batterie / OBC / lit catalytique du propulseur)
 **GO/NO-GO:** Réchauffeur confirmé actif et bilan de puissance tenable — passer à la surveillance
 
 ### Étape 2B — Cas chaud : réduire la charge thermique de la zone concernée
@@ -74,7 +74,7 @@ dans les cas chauds) et surveille la tendance de température jusqu'au retour de
 n'existe à bord aucun paramètre de délestage des tâches ; le mode SAFE de l'OBC est la
 réduction commandée.
 **TC:** `HEATER_OBC(on=0)` (Service 8, Subtype 1, func_id 41) — réchauffeur de l'OBC sur OFF
-**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 3) — `tcs.htr_obc` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 1) — `tcs.htr_obc` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.htr_obc` (0x040B) = 0 (OFF) en 5 s
 **TC:** `OBC_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 50) — OBC en SAFE
 **Verify:** `obdh.mode == 1` (0x0300, timeout 10 s) — SAFE
@@ -85,7 +85,7 @@ réduction commandée.
 **BRANCH:** `tcs.htr_battery == 1` -> GO `STEP-2B-BATOFF` | NO-GO `STEP-3` (timeout 10 s)
 **LABEL:** `STEP-2B-BATOFF`
 **TC:** `HEATER_BATTERY(on=0)` (Service 8, Subtype 1, func_id 40)
-**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 3) — `tcs.htr_battery` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040A)` (Service 20, Subtype 1) — `tcs.htr_battery` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.htr_battery` (0x040A) = 0 (OFF) en 5 s
 **GO/NO-GO:** Actions de réduction de charge confirmées — passer à la surveillance
 
@@ -158,3 +158,5 @@ son étape 1 commande le mode EMERGENCY de l'OBC.
 
 ## Chemin de reprise — remise sous tension des charges délestées
 Une fois le bus stabilisé par cette procédure et la cause première comprise, **tout sous-système dont les lignes d'alimentation ont été mises hors tension lors du délestage doit être remis en service dans l'ordre maîtrisé défini par LEOP-007 (mise sous tension séquentielle)**. Ne **pas** se contenter de réactiver les lignes au coup par coup : LEOP-007 impose le bon enchaînement sous-système→ligne→mode, l'espacement des courants d'appel, le préconditionnement thermique des réchauffeurs OBC/batterie et les exemptions set_mode AOCS/charge utile au verrou d'alimentation à deux niveaux des TC. Référence croisée : `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

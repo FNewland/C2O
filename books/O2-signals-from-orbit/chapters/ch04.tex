@@ -1,0 +1,441 @@
+\chapter{Orbits, geometry and Doppler}\label{page:ch04}
+\begin{lede}Where the satellite is, how far away, how long you can hear it, and why its carrier slides by tens of kilohertz in ten minutes along a curve you can predict before the pass begins.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Compute the orbital speed, period, slant range, propagation delay and free-space path loss for a LEO pass at a given elevation.
+\item Read a two-line element set and use it with the SGP4 propagator (through Skyfield or Gpredict) to predict pass times, azimuth, elevation and maximum elevation for a site.
+\item Derive the Doppler shift and Doppler rate from the range rate, plot them over a pass, and predict their sign and their maximum values at 145 and 437~MHz.
+\item Fit a straight-line flyby model to a measured Doppler track and read off closest approach, speed, closest range and oscillator offset.
+\item Compare LEO, MEO, GEO and HEO in terms of path loss, delay, visibility and Doppler.
+\end{itemize}
+\end{keybox}
+
+Chapters~1--3 described a radio wave, the ways information rides on it, and how the bits are organised. None of that said where the transmitter is. For a satellite the answer changes every second, and it shapes everything the receiver sees. The distance sets how much power arrives (\cref{page:ch06}). The direction sets where the antenna must point (\cref{page:ch07}). And the speed along the line of sight shifts the carrier frequency, by up to ±10~kHz at 437~MHz for a low satellite.
+
+This chapter treats that motion as a signal-processing fact. You will predict a pass from published orbital elements, derive the Doppler curve from geometry, and then fit that curve to a real recording: a 9600-baud GMSK beacon at 401.025~MHz, recorded on an RTL-SDR in Cambridge, Ontario, on 4 August 2026. \cref{page:ch11} later measures the same curve with a receiver's estimators. Here we predict it.
+
+\section{A circular orbit in two equations}\label{sec:ch04-4.1}
+
+A satellite stays up because it is falling around the Earth. Gravity pulls it toward the centre. If it moves sideways fast enough, the ground curves away beneath it as fast as it falls. For a circular orbit of radius $a = R_\mathrm{E} + h$, the pull of gravity, $GMm/a^2$, must exactly supply the force needed to keep a mass $m$ on a circle, $mv^2/a$. Setting them equal gives the orbital speed. The period is the circumference divided by that speed:
+
+\begin{gather}
+  v = \sqrt{\frac{\mu}{a}} \label{eq:ch04-speed}\\
+  T = \frac{2\pi a}{v} = 2\pi\sqrt{\frac{a^3}{\mu}} \label{eq:ch04-period}
+\end{gather}
+where $\mu = GM_\text{Earth} = 3.986 \times 10^{14}$~m³/s² is Earth's \phantomsection\label{ch04:t-gravitational-parameter}\term{gravitational parameter}; $a$ is the orbit radius (m); $R_\mathrm{E} = 6371$~km is Earth's mean radius; $h$ is the altitude. The second form of $T$ is Kepler's third law: the square of the period grows as the cube of the orbit size.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch04_d01}
+\caption{A circular orbit. Gravity, pointing to Earth's centre, provides exactly the force needed to keep the satellite on its circle. That fixes the speed for each radius: lower orbits must go faster.}\label{fig:ch04-1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_speed_period.png}
+\caption{Speed and period of a circular orbit against altitude. Low Earth orbit (LEO, shaded) means fast and short: about 7.6~km/s and 90–100 minutes. A geostationary orbit at 35\,786~km has a period of one sidereal day. Source: computed, \emph{scripts/ch01-09/ch04\_speed\_period.py}.}\label{fig:ch04-2}
+\end{figure}
+
+\begin{workedbox}{Worked example~4.1: From a mean motion to an orbit}
+\begin{steps}
+\item Published orbital elements give the \phantomsection\label{ch04:t-mean-motion}\term{mean motion} $n$ in revolutions per day instead of the altitude. The 401.025~MHz satellite of this chapter, T-MicroSat-2, has $n = 15.18257310$ rev/day (its TLE of 4 October 2026, \S\ref{sec:ch04-4.4}).
+\item Period: $T = 86\,400 / 15.18257 = 5690.7$~s $= 94.85$~min.
+\item Invert Kepler's law: $a = (\mu T^2 / 4\pi^2)^{1/3} = (3.986 \times 10^{14} \times 5690.7^2 / 39.48)^{1/3} = 6889.2$~km. Mean altitude $h = 6889.2 - 6371 = 518$~km.
+\item Speed: $v = \sqrt{3.986 \times 10^{14} / 6.8892 \times 10^{6}} = 7606$~m/s.
+\item For comparison, a 600~km orbit gives $v = 7562$~m/s and $T = 96.5$~min (Figure~\ref{fig:ch04-2}).
+\end{steps}
+\end{workedbox}
+
+\section{LEO, MEO, GEO and HEO}\label{sec:ch04-4.2}
+
+Orbits are grouped by altitude. \phantomsection\label{ch04:t-low-earth-orbit}\term{Low Earth orbit} (LEO) runs from about 200 to 2000~km; most small satellites, including all three in this book's recordings, live between 400 and 600~km. \phantomsection\label{ch04:t-medium-earth-orbit}\term{Medium Earth orbit} (MEO) lies between LEO and GEO; navigation constellations such as GPS sit at about 20\,200~km. A \phantomsection\label{ch04:t-geostationary-orbit}\term{geostationary orbit} (GEO) is circular, equatorial and at 35\,786~km, so its period equals one rotation of the Earth and the satellite appears fixed in the sky. A \phantomsection\label{ch04:t-highly-elliptical-orbit}\term{highly elliptical orbit} (HEO), such as the 12-hour Molniya orbit, swings from a low perigee to an apogee near 40\,000~km and spends most of its time slowly crossing the high part of the sky over one hemisphere.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch04_d02}
+\caption{The four orbit classes. At this scale a 600~km LEO orbit is a thin ring just outside the Earth; GEO is more than six Earth radii out.}\label{fig:ch04-3}
+\end{figure}
+
+\begingroup\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.8\hsize}X>{\raggedleft\arraybackslash\hsize=1.0\hsize}X>{\raggedleft\arraybackslash\hsize=0.8\hsize}X>{\raggedleft\arraybackslash\hsize=0.85\hsize}X>{\raggedleft\arraybackslash\hsize=0.85\hsize}X>{\raggedleft\arraybackslash\hsize=1.0\hsize}X>{\raggedright\arraybackslash\hsize=1.45\hsize}X>{\raggedright\arraybackslash\hsize=1.25\hsize}X@{}}
+\toprule \sfoth{orbit} & \sfoth{altitude} & \sfoth{period} & \sfoth{speed} & \sfoth{one-way delay (zenith)} & \sfoth{path loss at 437~MHz (zenith)} & \sfoth{visibility from one station} & \sfoth{Doppler at 437~MHz} \\
+\midrule
+LEO & 600~km & 96.5~min & 7.56~km/s & 2.0~ms & 140.8~dB & passes of ≤ 13~min, a few a day & ±10~kHz, up to \textasciitilde{}130~Hz/s \\
+\sforowrule
+MEO & 20\,200~km & 12.0~h & 3.87~km/s & 67~ms & 171.4~dB & hours at a time & a few kHz, slow \\
+\sforowrule
+GEO & 35\,786~km & 23.93~h & 3.07~km/s & 119~ms & 176.3~dB & always (fixed in the sky) & near zero \\
+\sforowrule
+HEO (Molniya) & ≈ 500 to 40\,000~km & ≈ 12~h & varies & up to ≈ 130~ms & varies by > 30~dB & ≈ 8~h near apogee & small near apogee \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The LEO and GEO rows are computed from the equations above (with \emph{ch04\_figs.py}, not yet published; the MEO path loss is $20\log_{10}(4\pi d/\lambda)$ at $d = 20\,200$~km). The HEO row is indicative. LEO is cheap to reach and loud at the ground, which is why small satellites use it. The price is the subject of the rest of this chapter: short passes, a moving antenna target and a large, fast Doppler shift.
+
+\section{The ground track}\label{sec:ch04-4.3}
+
+The \phantomsection\label{ch04:t-ground-track}\term{ground track} is the path of the point directly below the satellite. An orbit's plane stays roughly fixed in space while the Earth turns underneath it, so each orbit's track lands further west. In 94.85 minutes the Earth turns $360° \times 94.85 / 1436 = 23.8°$, and that is the spacing of the tracks in Figure~\ref{fig:ch04-4} (the simulation measures 23.7°).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_groundtrack.png}
+\caption{Three orbits of a satellite in a 97.47° orbit at 518~km, starting 5 October 2026 00:00 UTC. The station hears the satellite only while the track passes inside the gold circle: none of these three orbits does, so the station would wait for the next ones. Source: SGP4 with a CelesTrak TLE, \emph{scripts/ch01-09/ch04\_groundtrack.py}.}\label{fig:ch04-4}
+\end{figure}
+
+The \phantomsection\label{ch04:t-inclination}\term{inclination} (the tilt of the orbit plane to the equator) sets how far north and south the track reaches. An inclination slightly above 90°, such as 97.47°, makes a \phantomsection\label{ch04:t-sun-synchronous-orbit}\term{sun-synchronous orbit}: Earth's equatorial bulge slowly turns the orbit plane by about 1° a day, the same rate at which the Earth moves round the Sun, so the satellite crosses each latitude at the same local time every day. Many small satellites ride to such orbits as secondary payloads, and the three satellites in this book's recordings fly at 97.5°, 97.8° and 60° (from their TLEs).
+
+The gold circle is the station's \phantomsection\label{ch04:t-footprint}\term{footprint}: the region of ground track from which the satellite is above the horizon. Its angular radius, seen from Earth's centre, is $\lambda = \arccos\bigl(R_\mathrm{E}\cos\varepsilon_\text{min} / (R_\mathrm{E} + h)\bigr) - \varepsilon_\text{min}$, where $\varepsilon_\text{min}$ is the lowest elevation the station can use (its \phantomsection\label{ch04:t-elevation-mask}\term{elevation mask}). At 518~km, $\lambda = 22.4°$ (2487~km on the ground) for a 0° mask and 14.4° (1601~km) for a 10° mask.
+
+\section{Two-line elements and SGP4}\label{sec:ch04-4.4}
+
+Satellite orbits are published as \phantomsection\label{ch04:t-two-line-element-set}\term{two-line element sets} (TLEs). The US Space Force produces them from radar and optical tracking and publishes them on Space-Track; CelesTrak mirrors them. A TLE is a compact description of the orbit at one instant, its \phantomsection\label{ch04:t-epoch}\term{epoch}, with a term for atmospheric drag. Figure~\ref{fig:ch04-5} shows a real one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch04_d03}
+\caption{Anatomy of a real TLE: T-MicroSat-2 (NORAD catalogue number 68433), fetched from CelesTrak on 5 October 2026. Inclination, RAAN (right ascension of the ascending node) and argument of perigee orient the orbit in space; eccentricity (0.0007, nearly circular) and mean motion set its shape and size; mean anomaly says where the satellite is on it at the epoch.}\label{fig:ch04-5}
+\end{figure}
+
+A TLE is not a position. It is the input to one specific propagator, \phantomsection\label{ch04:t-sgp4}\term{SGP4} (Simplified General Perturbations 4), which models Earth's oblateness and atmospheric drag in the same simplified way that was used to fit the TLE. Use TLEs with SGP4 and nothing else. The \code{sgp4} Python package implements it, and Skyfield, Gpredict and the SatNOGS network all call it.
+
+\subsection{How accurate is a TLE?}
+
+SGP4 is fitted to observations around the epoch, so it is best there and drifts afterwards. Drag is the main culprit in LEO: it depends on the upper atmosphere's density, which follows solar activity and is not predictable in detail. Most of the error is \phantomsection\label{ch04:t-along-track-error}\term{along-track}: the satellite is on the predicted path but early or late. You can measure this yourself by comparing older TLEs with a fresh one (Figure~\ref{fig:ch04-6}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_tle_age.png}
+\caption{How fast a TLE goes stale. Each point propagates an older T-MicroSat-2 TLE (taken from SatNOGS observation records) to the epoch of the TLE fetched on 5 October (epoch 4 October, Figure~\ref{fig:ch04-5}) and compares positions over ±30 minutes. Below 1~km at 3–4 days; 10–50~km after one to two weeks; 140–330~km after a month; about 3000~km (6–7 minutes of timing) after 77 days. The reference is itself a TLE, so the smallest differences show the limit of the comparison, not the TLE's true error. Source: \emph{ch04\_figs.py} (script not yet published).}\label{fig:ch04-6}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+Use a TLE from near the date you are predicting. Propagating the TLE fetched on 5 October back two months to the 4 August pass of this chapter's recording puts closest approach at 08:22:27 UTC with a maximum elevation of 64.6°. A TLE from 3 August, taken from a SatNOGS observation record, gives 08:24:04 and 67.7°. The old TLE is 97 seconds wrong. That is harmless for scheduling a recording, but disastrous for anything that relies on the predicted Doppler at a given second. CelesTrak serves only current TLEs; for a past pass, take the TLE from an observation record of that date (Lab~4 shows how).
+\end{pitfallbox}
+
+\begin{trybox}{Try it · Lab~4}
+Fetch the TLE that SatNOGS used on 4 August 2026 and list every pass of the day over the station: \hyperref[lab04:step-2]{Lab~4, step~2: get a TLE from the right epoch}.
+\end{trybox}
+
+\section{Pass geometry: elevation, azimuth and slant range}\label{sec:ch04-4.5}
+
+A ground station describes a satellite's direction with two angles. \phantomsection\label{ch04:t-azimuth}\term{Azimuth} is the compass bearing, measured clockwise from north. \phantomsection\label{ch04:t-elevation}\term{Elevation} $\varepsilon$ is the angle above the local horizon: 0° at the horizon, 90° straight up (the \phantomsection\label{ch04:t-zenith}\term{zenith}). The distance from the station to the satellite is the \phantomsection\label{ch04:t-slant-range}\term{slant range} $d$. A propagator gives the satellite's position; subtracting the station's position and projecting onto the station's east, north and up directions gives all three.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch04_d04}
+\caption{Slant range from the triangle formed by Earth's centre O, the station G and the satellite S (not to scale). The angle at the station between ``down'' and the line of sight is $90° + \varepsilon$, so the law of cosines ($\cos(90° + \varepsilon) = -\sin\varepsilon$) gives a quadratic in $d$.}\label{fig:ch04-7}
+\end{figure}
+
+\begin{equation}
+  d(\varepsilon) = \sqrt{(R_\mathrm{E} + h)^2 - (R_\mathrm{E}\cos\varepsilon)^2} - R_\mathrm{E}\sin\varepsilon
+  \label{eq:ch04-slant-range}
+\end{equation}
+for a spherical Earth. Check the limits: at $\varepsilon = 90°$, $d = (R_\mathrm{E} + h) - R_\mathrm{E} = h$. At $\varepsilon = 0°$, $d = \sqrt{(R_\mathrm{E} + h)^2 - R_\mathrm{E}^2}$, the tangent distance to the horizon: 2829~km for $h = 600$~km.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_slant_range.png}
+\caption{The horizon is far away. For a 600~km orbit the slant range at 0° elevation is 4.7 times the altitude, and the free-space path loss is 13.5~dB higher than overhead. Most of that penalty comes in the last 30°. Source: computed, \emph{scripts/ch01-09/ch04\_slant\_range.py}.}\label{fig:ch04-8}
+\end{figure}
+
+The path loss on the right of Figure~\ref{fig:ch04-8} is the \term{free-space path loss} introduced in \S\ref{sec:ch01-1.2}: $\text{FSPL} = 20\log_{10}(4\pi d/\lambda)$ (\cref{eq:ch01-fspl-db}). \cref{page:ch06} derives it properly and builds a link budget on it. For now, note the shape: distance, not elevation as such, is what costs power, and distance grows fastest near the horizon.
+
+\begin{workedbox}{Worked example~4.2: Slant range, path loss and delay at 10° elevation}
+\begin{steps}
+\item Orbit $h = 600$~km, so $R_\mathrm{E} + h = 6971$~km. Elevation $\varepsilon = 10°$: $\cos\varepsilon = 0.98481$, $\sin\varepsilon = 0.17365$.
+\item $d = \sqrt{6971^2 - (6371 \times 0.98481)^2} - 6371 \times 0.17365$\\
+$\phantom{d} = \sqrt{48\,594\,841 - 39\,365\,893} - 1106.3 = 3037.9 - 1106.3 = 1932$~km.
+\item Path loss at 437.25~MHz ($\lambda = c/f = 0.6856$~m): $20\log_{10}(4\pi \times 1.932 \times 10^{6} / 0.6856) = 20\log_{10}(3.541 \times 10^{7}) = 151.0$~dB. Overhead ($d = 600$~km) it is 140.8~dB, so the 10° point costs 10.2~dB.
+\item One-way delay: $\tau = d/c = 1.932 \times 10^{6} / 2.998 \times 10^{8} = 6.4$~ms, against 2.0~ms overhead.
+\end{steps}
+\end{workedbox}
+
+\section{Visibility and pass duration}\label{sec:ch04-4.6}
+
+A \phantomsection\label{ch04:t-pass}\term{pass} is one interval in which the satellite is above the station's horizon (or above its elevation mask). Its \phantomsection\label{ch04:t-maximum-elevation}\term{maximum elevation} describes it best: a high pass comes close and stays up long; a low pass grazes the horizon briefly and far away. In time, a pass lasts as long as the satellite takes to cross the station's footprint. For an overhead pass the satellite sweeps a central angle of $2\lambda$ at the orbital angular rate $\sqrt{\mu/a^3}$, ignoring Earth's rotation:
+
+\begin{gather}
+  t_\text{pass} \approx \frac{2\lambda}{\sqrt{\mu / a^3}} \label{eq:ch04-pass-duration}\\
+  \lambda = \arccos\!\left(\frac{R_\mathrm{E}\cos\varepsilon_\text{min}}{R_\mathrm{E} + h}\right) - \varepsilon_\text{min} \label{eq:ch04-footprint}
+\end{gather}
+with $\lambda$ in radians. At 600~km: 12.8~min above 0°, 8.5~min above 10°. At 400~km: 10.2 and 6.2~min.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_visibility.png}
+\caption{How long you can listen. Left: an overhead pass lasts longer for higher orbits and much less above a 10° mask. Right: at 600~km, any pass above about 40° lasts nearly as long as an overhead one; low passes are short and, above a 10° mask, much shorter. Spherical, non-rotating Earth. Source: computed, \emph{scripts/ch01-09/ch04\_visibility.py}.}\label{fig:ch04-9}
+\end{figure}
+
+Figure~\ref{fig:ch04-10} shows a real prediction: the best pass of T-MicroSat-2 over Cambridge, Ontario, on 5 October 2026. Of six passes that day, the maximum elevations were 15°, 39°, 2°, 9°, 77° and 5°. That spread is typical. On most days a LEO satellite gives one or two good passes per station, a couple of mediocre ones and a few that barely clear the horizon. Choosing which passes to take, and scheduling stations around them, is the subject of \emph{Mission Operations}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_sgp4_pass.png}
+\caption{An SGP4 prediction from the TLE of Figure~\ref{fig:ch04-5}: T-MicroSat-2 over Cambridge, Ontario, 5 October 2026, closest approach 19:43:03 UTC. Maximum elevation 76.9°, 11.6 minutes above the horizon, closest range 525~km, Doppler +9.51 to −9.49~kHz at 401.025~MHz. The sky plot puts zenith at the centre and the horizon at the rim. Source: Skyfield, \emph{scripts/ch01-09/ch04\_sgp4\_pass.py}.}\label{fig:ch04-10}
+\end{figure}
+
+\begin{trybox}{Try it · Lab~4}
+Use Skyfield's \code{find\_events} to list rise, culmination and set times for a day of passes, then pick one to record: \hyperref[lab04:step-3]{Lab~4, step~3: predict the passes over your station}.
+\end{trybox}
+
+\section{The Doppler shift and the Doppler rate}\label{sec:ch04-4.7}
+
+When the distance between a transmitter and a receiver changes, the received frequency changes too. Each successive wave crest has a little more (or less) distance to travel than the one before. Call the \phantomsection\label{ch04:t-range-rate}\term{range rate} $\dot r = \mathrm{d}d/\mathrm{d}t$: positive when the satellite recedes, negative when it approaches. For speeds far below the speed of light $c$, the received frequency is
+
+\begin{gather}
+  f_\text{received} = f\left(1 - \frac{\dot r}{c}\right) \label{eq:ch04-received}\\
+  \text{Doppler shift:}\quad f_D = -f\,\frac{\dot r}{c} \label{eq:ch04-doppler}
+\end{gather}
+where $f$ is the transmitted frequency. At 437.25~MHz, every 1~km/s of range rate gives 1.459~kHz of shift. An approaching satellite ($\dot r < 0$) is received higher than its nominal frequency.
+
+Only the part of the velocity along the line of sight counts. Far from the station the satellite flies almost toward (or away from) you, so most of its speed is along the line of sight. Near closest approach its velocity is across the line of sight, and the range rate swings rapidly through zero. That gives the characteristic S-shaped Doppler curve (Figure~\ref{fig:ch04-11}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch04_d05}
+\caption{Why the Doppler curve is an S. The orange arrow is the component of the velocity along the line of sight. It is large and nearly constant far from the station and swings through zero quickly at closest approach.}\label{fig:ch04-11}
+\end{figure}
+
+\subsection{How large? The maximum shift}
+
+For an overhead pass, take the plane containing the orbit and the station. The velocity is perpendicular to the satellite's radius OS, so its component along the line of sight SG is $v\sin\eta$, where $\eta$ is the angle at the satellite between OS and SG (the \phantomsection\label{ch04:t-nadir-angle}\term{nadir angle}). The law of sines in the triangle of Figure~\ref{fig:ch04-7} gives $\sin\eta = R_\mathrm{E}\cos\varepsilon / (R_\mathrm{E} + h)$. So, for an overhead pass,
+
+\begin{gather}
+  |\dot r| = v\,\frac{R_\mathrm{E}\cos\varepsilon}{R_\mathrm{E} + h} \label{eq:ch04-range-rate-max}\\
+  |f_D| = \frac{f}{c}\,v\,\frac{R_\mathrm{E}\cos\varepsilon}{R_\mathrm{E} + h} \label{eq:ch04-doppler-max}
+\end{gather}
+The largest value is at the horizon ($\varepsilon = 0$): $7562 \times 6371 / 6971 = 6911$~m/s at 600~km. A pass that is not overhead has a smaller swing, because part of the velocity stays across the line of sight.
+
+\subsection{How fast? The Doppler rate}
+
+The \phantomsection\label{ch04:t-doppler-rate}\term{Doppler rate} $\dot f = \mathrm{d}f_D/\mathrm{d}t$ is the slope of the S. It peaks at closest approach, where the line of sight turns fastest. Differentiate $|\dot r|$ above: $\mathrm{d}|\dot r|/\mathrm{d}t = \bigl(vR_\mathrm{E}/(R_\mathrm{E} + h)\bigr)\sin\varepsilon\,\mathrm{d}\varepsilon/\mathrm{d}t$. At the zenith $\sin\varepsilon = 1$, and the line of sight turns at $\mathrm{d}\varepsilon/\mathrm{d}t = v/h$ (a speed $v$ at distance $h$). Hence
+
+\begin{equation}
+  |\dot f|_\text{max} = \frac{f}{c}\,\frac{v^2 R_\mathrm{E}}{h\,(R_\mathrm{E} + h)} \qquad \text{(overhead pass)}
+  \label{eq:ch04-doppler-rate}
+\end{equation}
+At 600~km and 437.25~MHz this is 127.0~Hz/s, or 0.291~Hz/s per MHz of carrier. The factor $R_\mathrm{E}/(R_\mathrm{E} + h)$ is the curvature of the orbit: the satellite's path bends away from the station at the zenith, which slows the turn of the line of sight.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_pass_doppler.png}
+\caption{Elevation, Doppler and Doppler rate for four passes of a 600~km circular orbit at 437.25~MHz. Passes above about 30° sweep nearly ±10~kHz (the 10° pass ±7.5~kHz), but only high passes have a steep middle: −127~Hz/s overhead against −38~Hz/s for a 10° pass. Spherical, non-rotating Earth; station offset sideways from the ground track. Source: computed, \emph{scripts/ch01-09/ch04\_pass\_doppler.py}.}\label{fig:ch04-12}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.978\hsize}X>{\raggedleft\arraybackslash\hsize=0.978\hsize}X>{\raggedleft\arraybackslash\hsize=1.087\hsize}X>{\raggedleft\arraybackslash\hsize=1.196\hsize}X>{\raggedleft\arraybackslash\hsize=0.761\hsize}X@{}}
+\toprule \sfoth{maximum elevation} & \sfoth{time above horizon} & \sfoth{Doppler swing} & \sfoth{peak rate} & \sfoth{closest range} \\
+\midrule
+90° & 12.8~min & ±10.08~kHz & −127.0~Hz/s & 600~km \\
+\sforowrule
+60° & 12.8~min & ±10.01~kHz & −111.4~Hz/s & 683~km \\
+\sforowrule
+30° & 12.2~min & ±9.52~kHz & −70.3~Hz/s & 1075~km \\
+\sforowrule
+10° & 9.8~min & ±7.46~kHz & −38.0~Hz/s & 1932~km \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Doppler scales with the carrier frequency. The same 600~km overhead pass gives these maxima in three bands:
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.95\hsize}X>{\raggedleft\arraybackslash\hsize=0.8\hsize}X>{\raggedleft\arraybackslash\hsize=0.8\hsize}X>{\raggedright\arraybackslash\hsize=1.45\hsize}X@{}}
+\toprule \sfoth{carrier} & \sfoth{maximum shift} & \sfoth{maximum rate (zenith)} & \sfoth{typical use} \\
+\midrule
+145.935~MHz (VHF) & ±3.36~kHz & 42.4~Hz/s & amateur 2~m, 1200-baud BPSK beacons \\
+\sforowrule
+437.25~MHz (UHF) & ±10.08~kHz & 127.0~Hz/s & amateur 70~cm, 9600-baud GMSK beacons \\
+\sforowrule
+2200~MHz (S band) & ±50.7~kHz & 639~Hz/s & science and commercial downlinks \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{workedbox}{Worked example~4.3: Doppler budget for a 145.935~MHz BPSK beacon}
+\begin{steps}
+\item A satellite at 600~km transmits 1200-baud BPSK at 145.935~MHz. Orbital speed $v = 7562$~m/s.
+\item Maximum range rate for an overhead pass: $vR_\mathrm{E}/(R_\mathrm{E} + h) = 7562 \times 6371 / 6971 = 6911$~m/s. Maximum shift: $145.935 \times 10^{6} \times 6911 / 2.998 \times 10^{8} = 3364$~Hz.
+\item Peak rate, from \cref{eq:ch04-doppler-rate}:
+\begin{align*}
+  \frac{f}{c}\,\frac{v^2 R_\mathrm{E}}{h(R_\mathrm{E} + h)}
+  &= \frac{0.4868\ \text{m}^{-1} \times 5.718 \times 10^{7}\ \text{m}^2/\text{s}^2 \times 6.371 \times 10^{6}\ \text{m}}{6.00 \times 10^{5}\ \text{m} \times 6.971 \times 10^{6}\ \text{m}}\\
+  &= 42.4\ \text{Hz/s}.
+\end{align*}
+\item Compare with the signal. A 1200-baud BPSK signal is about 1.2–1.8~kHz wide, so the shift moves it by more than twice its own width: the receiver must search or track. And over one 1200-baud symbol (0.83~ms), the rate moves the carrier by only 0.035~Hz: inside a symbol, the carrier is steady.
+\end{steps}
+\end{workedbox}
+
+\begin{keybox}{In short}
+Doppler shift sets how far the receiver must search; Doppler rate sets how fast it must track. The shift is largest at the horizon, where the signal is weakest; the rate is largest at closest approach, where the signal is strongest. A satellite is not ``closest when the Doppler is largest''. It is closest when the Doppler is zero and changing fastest.
+\end{keybox}
+
+\section{The flyby model: fitting a real pass}\label{sec:ch04-4.8}
+
+A receiver often has to follow the Doppler curve without a TLE, from the signal alone. The obvious approach, fitting a polynomial, is a poor one. An S-curve has two flat ends and a steep middle, and no low-order polynomial can follow that. A better model is the exact Doppler curve of a straight-line, constant-speed flyby (Figure~\ref{fig:ch04-13}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch04_d06}
+\caption{The straight-line flyby model. Differentiate $r(t)$ and substitute into $f_D = -f\dot r/c$ to get the curve. Its four parameters are physical: $f_\text{off}$ (the carrier at closest approach, where the Doppler is zero), $A$, $B$ and $t_0$ (the time of closest approach).}\label{fig:ch04-13}
+\end{figure}
+
+Each parameter means something. $t_0$ is where the curve crosses its midpoint. $f_\text{off}$ is the received carrier at $t_0$, where the Doppler is exactly zero, so it measures the oscillator errors (\S\ref{sec:ch04-4.9}). $A = f_c v/c$ gives the speed $v$, and $B = v/d$ then gives the closest range $d$. A real orbit is curved, not straight, so the fitted $v$ and $d$ are effective values. Because the horizon cuts off the flat ends of the S, the fitted speed tends to read slightly low.
+
+\begin{workedbox}{Worked example~4.4: Fit the flyby model to a recorded 401.025~MHz pass}
+\begin{steps}
+\item \textbf{Measure the track.} The recording is 301~s of complex samples at 100~kS/s, with 0~Hz at the nominal 401.025~MHz. Compute 1024-point Hann-windowed FFTs (10.24~ms rows) and find the 98 groups of rows where the power in ±20~kHz rises more than 1~dB above its median: the beacon's bursts. For each burst, average its spectrum, subtract the noise-only spectrum (\cref{page:ch05} shows how), and take the power-weighted centroid within ±5~kHz of the peak, iterated three times. Use a centroid, not a peak: a GMSK spectrum has two humps 4.8~kHz apart, and a peak pick jumps between them.
+\item \textbf{Fit robustly.} Minimise the residuals with a soft-L1 loss (which down-weights outliers), from a small grid of starting values; then reject points beyond 3.5 robust standard deviations and refit.
+
+\begin{codeblock}
+from scipy.optimize import least_squares
+def scurve(p, t):
+    foff, A, B, t0 = p
+    u = B * (t - t0)
+    return foff - A * u / np.sqrt(1 + u * u)
+r = least_squares(lambda p: scurve(p, T) - FC, [-5000, 9e3, 0.013, 150],
+                  loss="soft_l1", f_scale=200)
+\end{codeblock}
+\item \textbf{Read the parameters.} $f_\text{off} = -5983$~Hz, $A = 9729$~Hz, $B = 0.01359$~s⁻¹, $t_0 = 153.19$~s. Then $v = Ac/f_c = 9729 \times 299\,792\,458 / 401.025 \times 10^{6} = 7273$~m/s; $d = v/B = 535$~km; the slope at $t_0$ is $-AB = -132.2$~Hz/s.
+\item \textbf{Compare models.} Residual rms: flyby 134~Hz, quadratic 1139~Hz, cubic 188~Hz (Figure~\ref{fig:ch04-14}). The four-parameter physical model beats a four-parameter cubic and leaves an eighth of the quadratic's error.
+\item \textbf{Check against an independent prediction.} SGP4 with the 3 August TLE predicts, for this pass, a closest approach at 08:24:04 UTC, a closest range of 558~km and a Doppler rate at closest approach of −130.4~Hz/s. The fit's −132.2~Hz/s agrees within 1.4\,\%. The fitted 7273~m/s reads 4\,\% below the 7606~m/s orbital speed, as expected for a model whose flat ends are cut off by the horizon.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_flyby_fit.png}
+\caption{The flyby model fitted to the 401.025~MHz recording: residual 134~Hz rms against 1139~Hz for a quadratic through the same 98 burst centroids. Source: tmicrosat2\_chan100k.cf32, \emph{ch04\_figs.py} (script not yet published).}\label{fig:ch04-14}
+\end{figure}
+
+The project's own characterisation of the same recording, with a more careful track (per-block centroids in a window that follows a first fit, and bootstrap uncertainties), gives 92.5~Hz rms for the flyby model against 1084~Hz for a quadratic and 158~Hz for a cubic, with $v = 7296 \pm 38$~m/s, $d = 542 \pm 9$~km, $t_0 = 152.51 \pm 0.30$~s and a slope of $-131.31 \pm 0.82$~Hz/s (\code{RESULTS.md} and \code{CHARACTERISE.md} in the satlink-rx repository; \hyperref[page:appC]{Appendix~C}). This chapter's simpler fit agrees with it within about 1\,\% on every physical parameter. The residuals differ because the measurements differ, not the model: with the burst-by-burst carrier estimates of \cref{page:ch11} the same flyby model leaves only about 6~Hz rms (6.2~Hz in \S\ref{sec:ch11-11.6}, 6.1~Hz in \hyperref[page:lab11]{Lab~11}), so most of the 134~Hz here is scatter in the centroids. Always say which track a residual was measured on.
+
+\begin{keybox}{In short}
+Use the model physics gives you. The flyby curve needs no more parameters than a cubic, fits better, and every parameter means something: the oscillator offset, the speed, the closest range and the time of closest approach.
+\end{keybox}
+
+\begin{pitfallbox}{Pitfall}
+A polynomial fitted to part of a pass and evaluated outside that part extrapolates wildly, because the ends of an S are flat and a polynomial's are not. Fit the Doppler shape on as much of the pass as you have, since it is a property of the whole pass, and only then evaluate it where you need it. \hyperref[appD:funcube-doppler]{Appendix~D} tells the story of a receiver that fell back to a quadratic on a short window and what changing to the flyby track bought.
+\end{pitfallbox}
+
+\begin{trybox}{Try it · Lab~4}
+Overlay the SGP4 Doppler curve on the recorded waterfall and fit just two numbers, a time shift and a frequency offset: \hyperref[lab04:step-6]{Lab~4, step~6: line the prediction up with the recording}.
+\end{trybox}
+
+\section{What a Doppler curve tells you without decoding}\label{sec:ch04-4.9}
+
+Dividing the Doppler rate by the carrier frequency removes the band. The result, in Hz/s per MHz, depends only on geometry. A fixed or terrestrial transmitter gives exactly zero; a satellite in a higher orbit gives much less than a LEO one (Figure~\ref{fig:ch04-15}). That makes the measured rate a control: it proves an emitter is in low Earth orbit without decoding a bit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_rate_vs_altitude.png}
+\caption{Measured Doppler rates of three recorded passes against the zenith-pass maximum for each altitude. Blue: circular orbit, with the curvature factor. Grey: the straight-line approximation $fv^2/(ch)$, which overstates the zenith value by 5–19\,\% across 300–1200~km. Real passes below the zenith lie under the curve for their altitude; Earth's rotation and orbital eccentricity move the values by a few per cent more. Measured values from the project's characterisation (CHARACTERISE.md). Source: \emph{scripts/ch01-09/ch04\_rate\_vs\_altitude.py}.}\label{fig:ch04-15}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.741\hsize}X>{\raggedleft\arraybackslash\hsize=0.778\hsize}X>{\raggedleft\arraybackslash\hsize=0.741\hsize}X>{\raggedleft\arraybackslash\hsize=0.741\hsize}X@{}}
+\toprule
+ & \sfoth{401~MHz GMSK (T-MicroSat-2)} & \sfoth{437~MHz GMSK (CANVAS)} & \sfoth{146~MHz BPSK (FUNcube-1)} \\
+\midrule
+Doppler rate at closest approach, fitted & −131.31 ± 0.82~Hz/s & −115.55 ± 0.66~Hz/s & −51.85 ± 0.39~Hz/s \\
+\sforowrule
+per MHz of carrier & −0.3274 & −0.2643 & −0.3553 \\
+\sforowrule
+flyby residual (rms, per-block track) & 92.5~Hz & 35.4~Hz & 81.3~Hz \\
+\sforowrule
+implied speed / closest range & 7296~m/s / 542~km & 7030~m/s / 624~km & 7217~m/s / 489~km \\
+\sforowrule
+oscillator offset at $t_0$ & −5914~Hz = −14.75~ppm & −3437~Hz = −7.86~ppm & −1228~Hz = −8.42~ppm \\
+\sforowrule
+SGP4 rate at closest approach, TLE within \textasciitilde{}1 day & −130.4~Hz/s & −106.7~Hz/s & −47.5~Hz/s \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Fitted rows: the project's characterisation (\emph{RESULTS.md}, \emph{CHARACTERISE.md}). Last row: this chapter's SGP4 predictions (\emph{tle\_aug.py}, not yet published) with TLEs taken from SatNOGS observation records, with epochs of 3 August (T-MicroSat-2, epoch 26215.86), 2 August (FUNcube-1, epoch 26214.65) and 1 August (CANVAS, epoch 26213.63).
+
+\subsection{The oscillator offset}
+
+Because the Doppler is zero at $t_0$, $f_\text{off}$ is the carrier error seen by the station. It is the sum of two oscillator errors: the transmitter's, and the receiver's own reference error, which is common to every pass recorded with that receiver. Quoting it in \phantomsection\label{ch04:t-parts-per-million}\term{parts per million} (ppm) of the carrier makes it a property of the crystal rather than of the band: 1~ppm at 437~MHz is 437~Hz. The three passes give −14.75, −7.86 and −8.42~ppm, all inside the ±20~ppm typical of an uncompensated small-satellite oscillator. The receiver here, an RTL-SDR with a temperature-compensated crystal (TCXO), is specified to about 2~ppm. Two passes of different satellites cannot by themselves separate the station's share from the transmitters'; a known reference carrier can (\cref{page:ch08}).
+
+\subsection{A Doppler curve is also a clock}
+
+The last row of the table is a check, and two of the three passes fail it. For the 401~MHz pass the SGP4 rate and the fitted rate agree within 0.7\,\%. For the 437~MHz pass the fitted rate is 8.3\,\% steeper than SGP4 predicts, and for the 146~MHz pass 9.2\,\% steeper. A wrong TLE would be unlikely to do that: its error is mostly a shift in time, which moves the curve but barely changes its slope. A recording that loses samples without warning does exactly that. It squeezes real time into less file time, so every rate measured against file time reads too steep by the same factor. The 437~MHz recording is independently known to have lost 8.45\,\% of real time (measured from the spacecraft's own clock; \cref{page:ch08} and \hyperref[appD:canvas-time]{Appendix~D}). Dividing its fitted rate by 1.0923 gives −105.8~Hz/s, within 1\,\% of the SGP4 value. Turned round, the Doppler curve measures the lost time: fitting the SGP4 curve to the 21 burst centroids with a time shift, a frequency offset and a time-scale factor gives a scale of 1.090 ± 0.007 (81~Hz rms), that is 8.3\,\% of real time missing, against 8.45 ± 0.28\,\% from the spacecraft clock (\emph{canvas\_timescale.py}, not yet published). For the 146~MHz recording, the integrity check was inconclusive. The Doppler-rate ratio, 1.092, is a second, independent hint that it lost time too; without a spacecraft clock it cannot be measured.
+
+\begin{keybox}{In short}
+A prediction you trust is a control for your measurement. When fitted and predicted Doppler rates disagree by more than the TLE's error can explain, suspect the recording's time base before you suspect orbital mechanics.
+\end{keybox}
+
+\section{Why the Doppler rate matters to a receiver}\label{sec:ch04-4.10}
+
+A demodulator that removes a constant frequency offset still sees the carrier drift during a burst. If the frequency changes at $\dot f$~Hz/s and the receiver corrects the frequency at the start of a burst, the frequency error grows as $\dot f t$ and the phase error after $T$ seconds is its integral:
+
+\begin{equation}
+  \Delta\varphi(T) = \int_0^T 2\pi \dot f\, t \,\mathrm{d}t = \pi \dot f T^2 \quad \text{radians}
+  \label{eq:ch04-phase-drift}
+\end{equation}
+measured from the start of the burst. If the offset is corrected at mid-burst instead, the worst error at either end is $\pi\dot f T^2/4$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch04_burst_phase.png}
+\caption{Phase accumulated over a burst if the Doppler rate is ignored. At 131~Hz/s an 87~ms burst gathers 3.1~rad; a 270~ms burst at the same rate would gather 30~rad; a 4.33~s forward-error-correction block at 52~Hz/s, about 3000~rad. Source: computed, \emph{scripts/ch01-09/ch04\_burst\_phase.py}.}\label{fig:ch04-16}
+\end{figure}
+
+A phase error of $\pi/4$ already costs a BPSK receiver 3~dB, because the useful part of each symbol shrinks by $\cos(\pi/4)$. So for coherent demodulation the receiver must track the rate, not just the offset. Frequency-modulated signals such as the GMSK of this chapter's recording are more tolerant, because their information is in the frequency itself (\cref{page:ch09}). \cref{page:ch11} builds the estimators that measure the carrier and its rate within a burst; \cref{page:ch12} builds the loops that track them.
+
+\begin{pitfallbox}{Pitfall}
+Short test signals hide Doppler-rate problems. A simulated receiver tested only with short frames can pass every test and then fail on long frames near closest approach, because the phase error grows with $T^2$. Test with the longest burst you expect, at the steepest Doppler rate you expect. \hyperref[appD:long-frames]{Appendix~D} describes a case where this happened.
+\end{pitfallbox}
+
+\section{Propagation delay and timing Doppler}\label{sec:ch04-4.11}
+
+The signal also arrives late, by $\tau = d/c$: 2.0~ms overhead and 9.4~ms at the horizon for a 600~km orbit, 119~ms or more for GEO. For a receive-only station the delay itself rarely matters. Its rate of change does. Because the delay changes at $\dot r/c$, everything in the signal is time-compressed or stretched by the factor $(1 - \dot r/c)$, the symbol clock included. At $\dot r = \pm 6.9$~km/s that factor is $\pm 23$~ppm, so a 9600-baud signal arrives at $9600 \pm 0.22$~baud. That is small, but a timing loop must allow for it (\cref{page:ch12}). The ionosphere adds a little extra delay that depends on its electron content and falls as $1/f^2$: for 10 TEC units at 437~MHz it is about 70~ns, or 21~m of apparent range (\cref{page:ch05}).
+
+\section{How would you measure it?}\label{sec:ch04-4.12}
+
+Everything in this chapter can be checked against a real pass. Predict the pass from a TLE of the right epoch. Record it. Measure the carrier of each burst. Then compare the measured track with the prediction: the time of closest approach, the rate at closest approach, and the offset. Do this before trusting either. A single number that disagrees, such as a Doppler rate 8\,\% too steep, can expose a fault that no decoder would have reported.
+
+\begin{trybox}{Try it · Lab~4}
+Compute the predicted Doppler curve for a recorded pass and read off its maximum shift and rate: \hyperref[lab04:step-4]{Lab~4, step~4: predict the Doppler curve}.
+\end{trybox}
+
+\section{Summary}
+
+\begin{itemize}
+\item A circular orbit has $v = \sqrt{\mu/a}$ and $T = 2\pi\sqrt{a^3/\mu}$. At 600~km: 7.56~km/s and 96.5 minutes. A TLE mean motion of 15.18 rev/day means a 518~km orbit.
+\item LEO is close (2~ms, 141~dB of path loss at 437~MHz overhead) but brief and fast; GEO is fixed in the sky but 119~ms and 176~dB away.
+\item TLEs plus SGP4 predict passes. Use a TLE near its epoch: errors grow from under 1~km at a few days to thousands of km after two or three months, mostly as an along-track timing error.
+\item Slant range $d = \sqrt{(R_\mathrm{E}+h)^2 - R_\mathrm{E}^2\cos^2\varepsilon} - R_\mathrm{E}\sin\varepsilon$. At 600~km it runs from 600~km overhead to 2829~km at the horizon, costing 13.5~dB of path loss.
+\item $f_D = -f\dot r/c$. The S-curve swings by up to ±3.4~kHz at 146~MHz and ±10.1~kHz at 437~MHz for a 600~km orbit. Its steepest slope, $(f/c)\,v^2R_\mathrm{E}/\bigl(h(R_\mathrm{E}+h)\bigr)$, is 127~Hz/s overhead at 437~MHz and falls fast for lower passes.
+\item The four-parameter flyby model fits a real pass far better than a polynomial (134~Hz against 1139~Hz rms with this chapter's burst-averaged centroids; 92.5 against 1084~Hz with the project's per-block track; about 6~Hz with the burst-by-burst carrier estimates of \cref{page:ch11}) and returns speed, closest range, closest approach and oscillator offset.
+\item A fitted Doppler rate that is steeper than SGP4 predicts by a constant factor points to a recording that has lost time.
+\item Ignored, a Doppler rate $\dot f$ costs $\pi\dot f T^2$ of phase over a burst of length $T$.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Compute $v$ and $T$ for a 400~km circular orbit. What is the maximum Doppler shift at 145.935~MHz for an overhead pass, and the maximum Doppler rate?
+\item Derive the slant range formula of \S\ref{sec:ch04-4.5} yourself from the law of cosines, then compute $d$ and the free-space path loss at 437.25~MHz for $\varepsilon = 0°$, 30° and 90° in a 500~km orbit.
+\item Using the zenith-rate formula, find the Doppler rate at 401.025~MHz for an overhead pass of a 518~km orbit. Compare it with the measured −131.3~Hz/s. Does the ratio suggest a high or a low pass? Check against the SGP4 maximum elevation of 67.7°.
+\item The 437~MHz pass has a fitted $AB = 115.55$~Hz/s and $v = 7030$~m/s. Recover $A$, $B$ and the closest range. Then correct the rate for the 8.45\,\% of lost time and compare with the SGP4 value of −106.7~Hz/s.
+\item A HackRF with a 20~ppm crystal records a satellite at 437.25~MHz. How large can the station's own contribution to $f_\text{off}$ be? How could you separate it from the transmitter's error?
+\item Explain, in two sentences each, why (a) the Doppler shift is largest near the horizon, and (b) the Doppler rate is largest at closest approach. Which of the two determines how wide a frequency search must be?
+\item A TLE is 30 days old. Using Figure~\ref{fig:ch04-6}, roughly how many seconds early or late could a predicted closest approach be? Is that acceptable for (a) starting a recording, (b) steering a 10° beamwidth dish, (c) pre-correcting the Doppler of a 1200-baud BPSK signal?
+\item Modify Worked example~4.4 to fit only bursts with $t < 170$~s. How well does each model (flyby, quadratic, cubic) predict the bursts after 200~s?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://celestrak.org/columns/v04n03/}{CelesTrak, ``Frequently asked questions: two-line element set format''}: every field of Figure~\ref{fig:ch04-5}.
+\item \href{https://celestrak.org/NORAD/elements/}{CelesTrak element sets} and \href{https://www.space-track.org/}{Space-Track}: where TLEs come from.
+\item \href{https://rhodesmill.org/skyfield/}{Skyfield}: the Python library used in Lab~4 for SGP4, pass events and range rates.
+\item \href{https://oz9aec.dk/gpredict/}{Gpredict}: pass prediction with rotator and live Doppler control for a station.
+\item \href{https://network.satnogs.org/}{SatNOGS Network}: observations with the TLE used for each, a practical archive of past TLEs.
+\item G. Maral, M. Bousquet and Z. Sun, \emph{Satellite Communications Systems}, 6th ed., Wiley, 2020: orbits, pass geometry and Doppler in depth.
+\item T. Pratt and J. E. Allnutt, \emph{Satellite Communications}, 3rd ed., Wiley, 2019: a gentler treatment of the same.
+\end{itemize}

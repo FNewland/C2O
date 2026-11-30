@@ -34,16 +34,16 @@ anything; events 0x0106-0x0108 fire per stage).
 ## Procedure Steps
 
 ### Step 1 --- Enable and Inventory the S12 Monitoring Service
-**TC:** `MON_ENABLE` (Service 12, Subtype 1) --- enable on-board parameter monitoring
-**TC:** `MON_REPORT_DEFS` (Service 12, Subtype 12) --- request the definition table
-**Verify:** TM(12,13) definition report received within 10s
+**TC:** `MON_ENABLE` (Service 12, Subtype 15) --- enable on-board parameter monitoring
+**TC:** `MON_REPORT_DEFS` (Service 12, Subtype 8) --- request the definition table
+**Verify:** TM(12,9) definition report received within 10s
 **Action:** Compare the reported monitor set against the operations database
 (`monitoring/s12_defs`): every shipped definition present, none unexpected.
 **GO/NO-GO:** Monitoring service enabled with the expected definition table
 
 ### Step 2 --- Inventory the S19 Event-Action Table
-**TC:** `EA_REPORT_DEFS` (Service 19, Subtype 8) --- request the event-action table
-**Verify:** TM(19,128) report received within 10s
+**TC:** `EA_REPORT_DEFS` (Service 19, Subtype 10) --- request the event-action table
+**Verify:** TM(19,11) report received within 10s
 **Action:** Confirm the shipped rules are present and ENABLED --- in particular
 the momentum-management chain (S12 monitor on `aocs.h_env_frac` 0x02BA firing
 ea_id 2001, whose action is S8 func 1, the desaturation function) and the TCS
@@ -53,8 +53,8 @@ Report.
 **GO/NO-GO:** Event-action table matches the operations database
 
 ### Step 3 --- Read the FDIR Summary Telemetry
-**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 3) --- `fdir.level`
-**TC:** `GET_PARAM(param_id=0x0701)` (Service 20, Subtype 3) --- `fdir.active_alarms`
+**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 1) --- `fdir.level`
+**TC:** `GET_PARAM(param_id=0x0701)` (Service 20, Subtype 1) --- `fdir.active_alarms`
 **Verify:** `fdir.level` (0x0700) = 0 within 10s --- no latched contingency
 **Verify:** `fdir.active_alarms` (0x0701) = 0 within 10s
 **Action:** Any non-zero reading here is an unexplained latched alarm ---
@@ -83,7 +83,7 @@ latch and re-powers NOTHING; restoration is always an explicit operator act
 **GO/NO-GO:** Latch set, evented, cleared; no line re-powered by stage 0
 
 ### Step 5 --- Confirm No Residual Protection State
-**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 3) --- `fdir.level`
+**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 1) --- `fdir.level`
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27)
 **Verify:** `fdir.level` (0x0700) = 0 within 10s
@@ -93,7 +93,7 @@ OBC-mode excursion and must not end with a SAFE OBC (the rev-1.0 defect)
 **GO/NO-GO:** Protection stack armed, spacecraft state exactly as at entry
 
 ## Off-Nominal Handling
-- If TM(12,13) or TM(19,128) is empty or missing definitions: reload the monitoring/event-action configuration from the operations database (`MON_ADD_DEF` / `EA_ADD` per the database record) and re-request the report.
+- If TM(12,9) or TM(19,11) is empty or missing definitions: reload the monitoring/event-action configuration from the operations database (`MON_ADD_DEF` / `EA_ADD` per the database record) and re-request the report.
 - If `eps.load_shed_stage` does not latch at Step 4: the 2026-08c shed handler fix has regressed --- raise a simulator/FSW defect; do not proceed to payload commissioning with an unproven shed ladder.
 - If stage 0 re-powers any line: same --- that is the specific defect the 2026-08c fix removed. Record and escalate.
 - If `fdir.level` != 0 at Step 3 or 5: read the FDIR journal, identify the latched rule, clear the underlying cause. Never mask it by disabling the rule to pass the card.

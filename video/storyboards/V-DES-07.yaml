@@ -18,7 +18,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/09_power_and_thermal.md (§ 9.2, 9.3)
+  - books/D1-concurrent-spacecraft-design/chapters/09_power_and_thermal.md (§ 9.2, 9.3)
 
 setup:
   - goto: {app: viz, path: "/video/explainers/power.html?lang={lang}", settle: 1.5}

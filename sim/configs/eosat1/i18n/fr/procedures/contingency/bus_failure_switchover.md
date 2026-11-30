@@ -136,3 +136,5 @@ Toute panne du bus restant est critique pour la mission.
 - Si le basculement de bus provoque des redémarrages continus de l'OBC : l'OBC détecte peut-être des erreurs sur
   les deux bus. Commander `OBC_BOOT_INHIBIT(inhibit=1)` (func_id 56) pour rester dans le chargeur d'amorçage
   et empêcher le redémarrage automatique. Poursuivre l'analyse depuis le chargeur d'amorçage.
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

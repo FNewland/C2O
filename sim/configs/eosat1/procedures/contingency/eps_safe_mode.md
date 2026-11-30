@@ -77,7 +77,7 @@ re-powers it once the battery has recovered.
 ### Step 5 — Monitor Battery Recovery During Sunlit Phase
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — repeat every 60s
 **Verify:** `eps.bat_soc` (0x0101) trending upward (minimum +1% per 10 minutes in sunlight)
-**Verify:** `eps.bus_voltage` (0x0105) recovering above 30.9V
+**Verify:** `eps.bus_voltage` (0x0105) recovering above 28.4V
 **Verify:** `eps.bat_temp` (0x0102) remains within 0 to 40 deg-C during charge
 **GO/NO-GO:** SoC increasing and battery temp nominal — continue monitoring until SoC > 40%
 
@@ -86,7 +86,7 @@ re-powers it once the battery has recovered.
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26)
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) within 10s
 **Verify:** `eps.bat_soc` (0x0101) remains > 35% after load addition (allow 60s stabilisation)
-**Verify:** `eps.power_cons` (0x0106) increase is consistent with payload standby draw (~8W)
+**Verify:** `eps.power_cons` (0x0106) increase is consistent with payload standby draw (~2.4 W)
 **GO/NO-GO:** SoC stable above 35% with payload in standby — proceed
 
 ### Step 7 — Restore Nominal AOCS Mode
@@ -105,24 +105,28 @@ restart by itself: DETUMBLE first. NO-GO — it is already running: go to NOMINA
 **GO/NO-GO:** Attitude nominal and SoC stable — proceed to restore OBC mode
 
 ### Step 8 — Restore OBC to Nominal Mode
-**TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50)
+**TC:** `EPS_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 83) — EPS back to NOMINAL (added from the Book 2 card)
+**Verify:** `eps.eps_mode` (0x0137) = 0 within 10s
+**TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50) — only if `obdh.mode` ≠ 0
 **Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL) within 10s
 **Verify:** `eps.bat_soc` (0x0101) > 40%
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.8V
 **GO/NO-GO:** All subsystems nominal and energy budget positive — recovery complete
 
 ## Off-Nominal Handling
 - If SoC drops below 10% at any step: Command `OBC_SET_MODE(mode=2)` for EMERGENCY, execute EMG-002
-- If battery temperature exceeds 45 deg-C during charge: Command `HEATER_BATTERY(on=0)` and reduce charge rate via `SET_PARAM(param_id=eps.charge_limit, value=0.5)`
+- If battery temperature exceeds 45 deg-C during charge: Command `HEATER_BATTERY(on=0)` (func_id 40) and reduce charge rate via `EPS_SET_CHARGE_RATE(rate_a=0.5)` (func_id 23)
 - If solar array output remains < 0.2A for full sunlit pass: Execute CTG-009 (Solar Array Degradation)
-- If bus voltage drops below 28.4V: Execute EMG-002 immediately
+- If bus voltage drops below 26.1V (the AOCS-safe level; this card is already entered below 28.4 V and 27.7 V): Execute EMG-002 immediately
 
 ## Post-Conditions
 - [ ] `eps.bat_soc` (0x0101) > 40%
-- [ ] `eps.bus_voltage` (0x0105) > 32.1V
+- [ ] `eps.bus_voltage` (0x0105) > 28.8V
 - [ ] `obdh.mode` (0x0300) = 0 (NOMINAL)
 - [ ] `payload.mode` (0x0600) >= 1 (STANDBY or higher)
 - [ ] Power budget is positive with margin > 5W confirmed by Flight Dynamics
 
 ## Recovery Path — Re-Powering Shed Loads
 After this procedure has stabilised the bus and the root cause is understood, **any subsystems whose power lines were de-energised during load shed must be brought back up in the controlled order defined by LEOP-007 (Sequential Power-On)**. Do **not** simply re-enable lines ad-hoc: LEOP-007 enforces the correct subsystem→line→mode sequencing, the inrush spacing, the thermal pre-conditioning of the OBC/battery heaters, and the AOCS/payload set_mode exemptions to the two-stage TC power gate. Cross-reference: `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

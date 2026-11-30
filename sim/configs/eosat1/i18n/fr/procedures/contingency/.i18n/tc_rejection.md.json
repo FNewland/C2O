@@ -39,8 +39,8 @@
   },
   {
    "id": "ctg-030-telecommand-rejection-and-verification-failure/procedure-steps/step-3-classify-the-rejection",
-   "en_hash": "16fc0afe7a513c8b",
-   "fr_hash": "0227c0ed839140b4"
+   "en_hash": "f3ecce8228a948b7",
+   "fr_hash": "52cc83a1b006c9a2"
   },
   {
    "id": "ctg-030-telecommand-rejection-and-verification-failure/procedure-steps/step-4-test-clean-commanding",
@@ -64,9 +64,9 @@
   },
   {
    "id": "ctg-030-telecommand-rejection-and-verification-failure/exit-state",
-   "en_hash": "b13d4312fe0de04d",
-   "fr_hash": "6d5e64c3cb0518ac"
+   "en_hash": "2018b54d52eed428",
+   "fr_hash": "f0d8fce0639ffa1a"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

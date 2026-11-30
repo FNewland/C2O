@@ -689,7 +689,7 @@ Raw TC bytes
   ├─ decommutate_packet() → PrimaryHeader + SecondaryHeader + data
   │
   ├─ _check_tc_acceptance(service, subtype, data)
-  │   ├─ Phase gating (bootloader restricts to S17, S9.1, S8 func 42-47)
+  │   ├─ Phase gating (bootloader restricts to S17, S9.128, S8 func 42-47)
   │   ├─ Power state check (is target subsystem powered?)
   │   └─ Returns (accepted: bool, error_code: int)
   │
@@ -731,7 +731,7 @@ Engine tick loop (1 Hz)
   │       └─ trigger_event_action() → may execute S8 auto-response
   │
   ├─ _tick_s12_monitoring() → ServiceDispatcher.check_monitoring()
-  │   └─ Out-of-limit? → S12.9 Transition Report TM
+  │   └─ Out-of-limit? → S12.12 Transition Report TM
   │
   └─ _enqueue_tm(pkt)
       ├─ if downlink_active: tm_queue.put(pkt)
@@ -751,7 +751,7 @@ TCP :8002 ──read_framed_packet()──▶ MCSServer._tm_receive_loop()
   │   │   ├─ Decommutate parameters → _params[id], _history[id]
   │   │   └─ Limit check → alarms if out-of-range
   │   ├─ S5: Extract event → alarm_journal (if severity ≥ 3)
-  │   ├─ S12.9: Monitoring violation → alarm_journal
+  │   ├─ S12.12: Monitoring violation → alarm_journal
   │   └─ S15: Playback data → _tm_dump_data
   │
   ├─ TMArchive.store_parameters(params) — every 10 seconds
@@ -783,7 +783,7 @@ TCP :8002 ──read_framed_packet()──▶ MCSServer._tm_receive_loop()
          ▼
 ┌─────────────────────┐
 │ 3: BOOTLOADER_OPS    │ ── Beacon only, SID 10/11, restricted TCs
-└────────┬────────────┘    (S17, S9.1, S8 func 42-47 only)
+└────────┬────────────┘    (S17, S9.128, S8 func 42-47 only)
          │ [boot_app complete OR instructor]
          ▼
 ┌─────────────────────┐

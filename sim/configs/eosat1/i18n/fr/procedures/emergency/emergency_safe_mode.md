@@ -27,7 +27,7 @@ jusqu'au retour aux opérations nominales.
 - `aocs.att_error` (0x0217) > 30 deg --- anomalie d'attitude
 - Toute vitesse angulaire > 2 deg/s --- culbutage
 - `obdh.reboot_count` (0x030A) incrémenté de >= 2 en 1 heure --- instabilité de l'OBC
-- `tcs.temp_battery` (0x0407) hors de la plage -10 °C à +45 °C --- violation thermique
+- `tcs.temp_battery` (0x0407) hors de la plage 0 °C à +45 °C --- violation thermique
 - `ttc.link_status` (0x0501) != 2 (pas LOCKED) pendant > 1 passage --- communication dégradée
 - `obdh.mode` (0x0300) = EMERGENCY (2) --- transition autonome détectée
 
@@ -113,7 +113,7 @@ réchauffeur : `HEATER_BATTERY(on=1)` (func_id 40) ; le rendre à `HEATER_AUT
 
 ### Étape 5 --- Établir une communication stable
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED).
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -128 dBm.
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm.
 **Verify:** `ttc.mode` (0x0500) = NOMINAL ou SAFE.
 **Action:** Si la liaison est limite, ne programmer les passages suivants qu'avec des stations sol à forte élévation (> 20 deg).
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- données de servitude du sous-système TT&C.
@@ -174,7 +174,7 @@ orbite ne fait que vérifier l'état thermique.
 **TC:** `EPS_POWER_ON(line_index=8)` (Service 8, Subtype 1, func_id 19) --- d'abord la ligne `prop` ; HEATER_THRUSTER est refusé tant qu'elle est hors tension
 **Verify:** `eps.pl_prop` (0x014A) = 1 sous 5 s
 **TC:** `HEATER_THRUSTER(on=1)` (Service 8, Subtype 1, func_id 42) --- rétablir le réchauffeur du propulseur.
-**Verify:** `eps.power_cons` (0x0106) dans le bilan nominal (< 90 W).
+**Verify:** `eps.power_cons` (0x0106) dans le bilan nominal (< 30 W ; moyenne orbitale NOMINAL ≈ 22,9 W).
 **Verify:** toutes les températures dans les plages nominales.
 **GO/NO-GO:** Contrôle thermique complet rétabli, marge de puissance suffisante ; aucune nouvelle anomalie -> GO `STEP-R4` | NO-GO `STEP-7` (max 2)
 
@@ -192,7 +192,7 @@ orbite ne fait que vérifier l'état thermique.
 **Verify:** `eps.pl_payload` (0x0113) = 1 sous 5 s
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) --- charge utile en STANDBY.
 **Verify:** `payload.mode` (0x0600) = STANDBY (1) sous 10 s.
-**Verify:** `eps.power_cons` (0x0106) dans le bilan opérationnel complet (< 110 W).
+**Verify:** `eps.power_cons` (0x0106) dans le bilan opérationnel complet (< 50 W ; pire cas ≈ 46,1 W).
 **Verify:** le bilan de puissance du satellite reste positif sur une orbite complète, éclipse comprise.
 **GO/NO-GO:** Opérations nominales complètes rétablies ; aucune nouvelle anomalie. Clore l'urgence et reprendre le calendrier de la mission. -> GO `STEP-END` | NO-GO `STEP-7` (max 2)
 **LABEL:** `STEP-END`
@@ -218,7 +218,7 @@ orbite ne fait que vérifier l'état thermique.
 - [ ] `obdh.mode` (0x0300) = NOMINAL (0)
 - [ ] `aocs.mode` (0x020F) = NOMINAL (4) avec `aocs.att_error` (0x0217) < 1.0 deg
 - [ ] `eps.bat_soc` (0x0101) > 60 % et stable
-- [ ] `eps.bus_voltage` (0x0105) > 32.1 V
+- [ ] `eps.bus_voltage` (0x0105) > 28.8V
 - [ ] Tous les réchauffeurs opérationnels, températures dans les plages nominales
 - [ ] `payload.mode` (0x0600) = STANDBY (1) ou supérieur
 - [ ] `ttc.link_status` (0x0501) = 2 (LOCKED) lors des passages programmés
@@ -228,3 +228,5 @@ orbite ne fait que vérifier l'état thermique.
 
 ## Voie de rétablissement — remise sous tension des charges délestées
 Une fois que cette procédure a stabilisé le bus et que la cause racine est comprise, **tous les sous-systèmes dont les lignes d'alimentation ont été coupées lors du délestage doivent être remis sous tension dans l'ordre maîtrisé défini par LEOP-007 (mise sous tension séquentielle)**. Ne **pas** se contenter de réactiver les lignes au coup par coup : LEOP-007 impose le bon séquencement sous-système→ligne→mode, l'espacement des courants d'appel, le préconditionnement thermique par les réchauffeurs de l'OBC et de la batterie, et les exemptions set_mode AOCS/charge utile de la condition d'alimentation à deux étages des TC. Renvoi : `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**PROCÉDURE SUIVANTE :** NOM-009 (Bilan de santé de routine, puis le plan de mission)

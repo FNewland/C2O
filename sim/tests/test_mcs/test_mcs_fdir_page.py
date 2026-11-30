@@ -55,8 +55,8 @@ def run_js(snippet: str, tmp_path: Path):
 CATALOG_JS = """
 tcCatalog = [
   {name:'CONNECTION_TEST', service:17, subtype:1, fields:[], expected_data_bytes:0, allowed:true},
-  {name:'MON_REPORT_DEFS', service:12, subtype:12, fields:[], expected_data_bytes:0, allowed:true},
-  {name:'MON_ADD_DEF', service:12, subtype:6, expected_data_bytes:13, allowed:true,
+  {name:'MON_REPORT_DEFS', service:12, subtype:8, fields:[], expected_data_bytes:0, allowed:true},
+  {name:'MON_ADD_DEF', service:12, subtype:5, expected_data_bytes:13, allowed:true,
    fields:[{name:'mon_id',type:'uint16'},{name:'param_id',type:'uint16'},
            {name:'check_type',type:'uint8'},{name:'low_limit',type:'float32'},
            {name:'high_limit',type:'float32'}]},
@@ -97,7 +97,7 @@ class TestCommandBuilderComponent:
                                  {{prefix:'s11cb', onSend: () => {{}}}});
             function pack(prefix) {{
               document.getElementById(prefix + '-service').value = '12';
-              document.getElementById(prefix + '-subtype').value = '6';
+              document.getElementById(prefix + '-subtype').value = '5';
               document.getElementById(prefix + '-command').value = 'MON_ADD_DEF';
               updateStructuredFields(prefix, 'MON_ADD_DEF');
               document.getElementById(sfId(prefix, 'mon_id')).value = '8000';
@@ -182,7 +182,7 @@ class TestCommandBuilderComponent:
             return {{ s18: validSubtypesFor(18), s12: validSubtypesFor(12) }};
         """, tmp_path)
         assert out["s18"] == [3]
-        assert out["s12"] == [6, 12]
+        assert out["s12"] == [5, 8]
 
 
 # ── on-board schedule table ─────────────────────────────────────────
@@ -210,7 +210,7 @@ class TestScheduleRendering:
             return { body: document.getElementById('s11-tbody').innerHTML,
                      badge: document.getElementById('s11-enabled-badge').textContent };
         """, tmp_path)
-        assert "TC(11,17)" in out["body"]
+        assert "TC(11,16)" in out["body"]
         assert out["badge"] == "UNKNOWN"
 
     def test_one_row_per_entry_with_mnemonics(self, tmp_path):
@@ -357,7 +357,7 @@ class TestFdirWindowRendering:
     def test_monitor_table_offers_only_real_commands(self, tmp_path):
         out = run_js(f"""{FDIR_JS}
             return document.getElementById('fdir-mon-tbody').innerHTML;""", tmp_path)
-        # TC(12,3)/TC(12,4)/TC(12,7) all exist in tc_catalog.yaml.
+        # TC(12,1)/TC(12,2)/TC(12,6) all exist in tc_catalog.yaml.
         assert "s12EnableDef(" in out and "s12DisableDef(" in out
         assert "s12DeleteDef(" in out
 
@@ -465,7 +465,7 @@ class TestFdirCommandPacking:
             s12Add();
             return sent[0];
         """, tmp_path)
-        assert out["s"] == 12 and out["st"] == 6
+        assert out["s"] == 12 and out["st"] == 5
         assert out["d"] == "80 00 01 01 00 41 A0 00 00 42 C8 00 00"
         assert len(out["d"].split()) == 13
 
@@ -494,7 +494,7 @@ class TestFdirCommandPacking:
             s19EnableRule(1001); s19DisableRule(1001);
             return sent;
         """, tmp_path)
-        assert [(e["s"], e["st"]) for e in out] == [(12, 3), (12, 4), (19, 4), (19, 5)]
+        assert [(e["s"], e["st"]) for e in out] == [(12, 1), (12, 2), (19, 4), (19, 5)]
         assert out[0]["d"] == "80 00"
         assert out[2]["d"] == "03 E9"
 
@@ -505,9 +505,9 @@ class TestFdirCommandPacking:
             fdirReportMonitors(); fdirReportRules();
             return sent;
         """, tmp_path)
-        assert out[0]["s"] == 12 and out[0]["st"] == 12
+        assert out[0]["s"] == 12 and out[0]["st"] == 8
         assert out[0]["n"] == "MON_REPORT_DEFS"
-        assert out[1]["s"] == 19 and out[1]["st"] == 8
+        assert out[1]["s"] == 19 and out[1]["st"] == 10
         assert out[1]["n"] == "EA_REPORT_DEFS"
 
 

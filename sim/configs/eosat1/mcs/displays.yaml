@@ -256,7 +256,7 @@ positions:
             duration_s: 1800
 
   flight_dynamics:
-    label: "Flight Dynamics"
+    label: "Flight Dynamics (FDYN)"
     pages:
       - name: "Attitude"
         widgets:

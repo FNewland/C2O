@@ -1,0 +1,77 @@
+{
+ "tool_version": "1.0.0",
+ "en_path": "configs/eosat1/procedures/nominal/eol_passivation.md",
+ "sections": [
+  {
+   "id": "_preamble",
+   "en_hash": "e3b0c44298fc1c14",
+   "fr_hash": "e3b0c44298fc1c14"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy",
+   "en_hash": "aeaf51c228a87fe3",
+   "fr_hash": "2ebf9a06c744505b"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/purpose",
+   "en_hash": "ac579b1191e2fcd3",
+   "fr_hash": "fd52e8965cd8c834"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/entry-state",
+   "en_hash": "7745a205fd96f3f5",
+   "fr_hash": "9107e3464f8313e9"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/prerequisites",
+   "en_hash": "f06fd543e7e3dfcd",
+   "fr_hash": "69263e6b1e76c90d"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/required-telemetry",
+   "en_hash": "8a4aefd47fe5fc9b",
+   "fr_hash": "66048f2369aea734"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/procedure-steps",
+   "en_hash": "e9deaee9b2eda039",
+   "fr_hash": "a4f67ad0422702cd"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/procedure-steps/step-1-stop-on-board-automation",
+   "en_hash": "656cd05e1a584adf",
+   "fr_hash": "e841c947f98a8ac8"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/procedure-steps/step-2-disable-autonomy-that-could-undo-passivation",
+   "en_hash": "1ac08ea3ff068f21",
+   "fr_hash": "4fd521f379199424"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/procedure-steps/step-3-payload-and-cooler-off",
+   "en_hash": "89d2fdfb88f8a0aa",
+   "fr_hash": "26ae7469adf49da9"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/procedure-steps/step-4-stop-the-wheels-then-attitude-control",
+   "en_hash": "4d637413ab7dc6b4",
+   "fr_hash": "3d4c4bcfb9092ee5"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/procedure-steps/step-5-open-the-battery-charge-path",
+   "en_hash": "3dc404c0e5e3dd27",
+   "fr_hash": "b59c6a358ca33808"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/abort-hold-and-branches",
+   "en_hash": "1312f38b349513ef",
+   "fr_hash": "3103a19892ac67c0"
+  },
+  {
+   "id": "eol-001-passivation-of-on-board-autonomy-and-stored-energy/post-conditions",
+   "en_hash": "da055165efc250fa",
+   "fr_hash": "230516499133d974"
+  }
+ ],
+ "en_commit": "94106f9"
+}

@@ -94,8 +94,8 @@
   },
   {
    "id": "commissioning-contingency-procedures/phase-4--health-check/failure-battery-voltage-below-minimum-threshold",
-   "en_hash": "a67c3d6b47544c72",
-   "fr_hash": "ad5f505e2d537994"
+   "en_hash": "b5874ad295deae3e",
+   "fr_hash": "4d562090359dfe07"
   },
   {
    "id": "commissioning-contingency-procedures/phase-4--health-check/failure-battery-cell-failure-or-imbalance-detected",
@@ -104,8 +104,8 @@
   },
   {
    "id": "commissioning-contingency-procedures/phase-4--health-check/failure-bus-voltage-out-of-range",
-   "en_hash": "d3d4755f0616d8ba",
-   "fr_hash": "d9ef31a2095f022a"
+   "en_hash": "3bd2a8dfdbe33b8a",
+   "fr_hash": "06402e1171b9bcc3"
   },
   {
    "id": "commissioning-contingency-procedures/phase-4--health-check/failure-temperature-out-of-range-subsystem",
@@ -134,8 +134,8 @@
   },
   {
    "id": "commissioning-contingency-procedures/phase-6--set-time/failure-time-set-command-rejected",
-   "en_hash": "8c59691570220dd4",
-   "fr_hash": "9ed29c8a746c201e"
+   "en_hash": "b79c5074b06cf348",
+   "fr_hash": "da4f0e2ef21bbfef"
   },
   {
    "id": "commissioning-contingency-procedures/phase-6--set-time/failure-time-sync-with-gps-causes-aocs-disruption",
@@ -169,13 +169,13 @@
   },
   {
    "id": "commissioning-contingency-procedures/phase-7--power-on-subsystems/failure-aocs-wont-enter-detumble-mode",
-   "en_hash": "67cadc753f540a8e",
-   "fr_hash": "720671723e50da53"
+   "en_hash": "f6e44350734d7da2",
+   "fr_hash": "67d670bd8e5d8e47"
   },
   {
    "id": "commissioning-contingency-procedures/phase-7--power-on-subsystems/failure-reaction-wheel-stuck-or-unresponsive",
-   "en_hash": "5fdf141ea0e84fd1",
-   "fr_hash": "6ac022fad86ac4ec"
+   "en_hash": "a769fd63c3cbe06f",
+   "fr_hash": "ba1c4490bcc22e98"
   },
   {
    "id": "commissioning-contingency-procedures/phase-8--tle-upload-and-orbit-propagation",
@@ -274,8 +274,8 @@
   },
   {
    "id": "commissioning-contingency-procedures/phase-13--redundancy-checkout/failure-bus-switchover-fails",
-   "en_hash": "94532bde6c8e5a00",
-   "fr_hash": "7d8527d6f31e1a67"
+   "en_hash": "4d4b9125af6d6783",
+   "fr_hash": "9e75f36ca83872e2"
   },
   {
    "id": "commissioning-contingency-procedures/phase-13--redundancy-checkout/failure-redundant-transponder-communication-fails",
@@ -363,5 +363,5 @@
    "fr_hash": "8e3f4056189a3e94"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

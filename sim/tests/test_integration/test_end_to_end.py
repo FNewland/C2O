@@ -92,15 +92,15 @@ class TestS3HKRequestFlow:
 # ===================================================================
 
 class TestS9TimeReportFlow:
-    """Dispatch S9.2 and verify a time report TM packet is returned."""
+    """Dispatch S9.129 and verify a time report TM packet is returned."""
 
     def test_s9_time_report(self):
         engine = make_mock_engine()
         dispatcher = ServiceDispatcher(engine)
 
-        responses = dispatcher.dispatch(9, 2, b'', None)
+        responses = dispatcher.dispatch(9, 129, b'', None)
 
-        assert len(responses) == 1, "S9.2 should return exactly one time-report packet"
+        assert len(responses) == 1, "S9.129 should return exactly one time-report packet"
         # The report takes no argument: the TM builder reads on-board time
         # through its time source, which is the engine's single seam
         # (engine._get_cuc_time — TIME_ARCHITECTURE Part C.3).
@@ -169,7 +169,7 @@ class TestS6MemoryCheckFlow:
 # ===================================================================
 
 class TestS20ParamSetReadFlow:
-    """Dispatch S20.1 to set a parameter, then S20.3 to read it back."""
+    """Dispatch S20.3 to set a parameter, then S20.1 to read it back."""
 
     def test_s20_param_set_read(self):
         engine = make_mock_engine()
@@ -178,16 +178,16 @@ class TestS20ParamSetReadFlow:
         param_id = 0x0100
         value = 28.75
 
-        # Step 1 — set parameter via S20.1
+        # Step 1 — set parameter via S20.3
         set_data = struct.pack('>Hf', param_id, value)
-        set_responses = dispatcher.dispatch(20, 1, set_data, None)
-        assert set_responses == [], "S20.1 SET should return no TM packets"
+        set_responses = dispatcher.dispatch(20, 3, set_data, None)
+        assert set_responses == [], "S20.3 SET should return no TM packets"
         assert engine.params[param_id] == pytest.approx(value, abs=0.01)
 
-        # Step 2 — read parameter via S20.3
+        # Step 2 — read parameter via S20.1
         read_data = struct.pack('>H', param_id)
-        read_responses = dispatcher.dispatch(20, 3, read_data, None)
-        assert len(read_responses) == 1, "S20.3 GET should return one TM packet"
+        read_responses = dispatcher.dispatch(20, 1, read_data, None)
+        assert len(read_responses) == 1, "S20.1 GET should return one TM packet"
         engine.tm_builder.build_param_value_report.assert_called_once_with(
             param_id, pytest.approx(value, abs=0.01)
         )
@@ -231,14 +231,14 @@ class TestS5EnableAllFlow:
         dispatcher = ServiceDispatcher(engine)
 
         # Step 1 — disable all event types via S5.8
-        dispatcher.dispatch(5, 8, b'', None)
+        dispatcher.dispatch(5, 129, b'', None)
         assert len(dispatcher._s5_enabled_types) == 0, \
             "All event types should be disabled after S5.8"
         assert not dispatcher.is_event_enabled(1)
         assert not dispatcher.is_event_enabled(100)
 
         # Step 2 — enable all event types via S5.7
-        dispatcher.dispatch(5, 7, b'', None)
+        dispatcher.dispatch(5, 128, b'', None)
         # S5.7 adds types 1-4 back (per implementation)
         for etype in range(1, 5):
             assert dispatcher.is_event_enabled(etype), \
@@ -260,9 +260,9 @@ class TestS12MonitoringLifecycle:
         low_limit = 10.0
         high_limit = 90.0
 
-        # Step 1 — add monitoring definition via S12.6
+        # Step 1 — add monitoring definition via S12.5
         add_data = struct.pack('>HBff', param_id, 0, low_limit, high_limit)
-        dispatcher.dispatch(12, 6, add_data, None)
+        dispatcher.dispatch(12, 5, add_data, None)
         assert param_id in dispatcher._s12_definitions
 
         # Step 2 — set param within limits: no violations
@@ -277,9 +277,9 @@ class TestS12MonitoringLifecycle:
         assert violations[0]['param_id'] == param_id
         assert violations[0]['type'] == 'out_of_limits'
 
-        # Step 4 — delete the definition via S12.7
+        # Step 4 — delete the definition via S12.6
         del_data = struct.pack('>H', param_id)
-        dispatcher.dispatch(12, 7, del_data, None)
+        dispatcher.dispatch(12, 6, del_data, None)
         assert param_id not in dispatcher._s12_definitions
 
         # After deletion no violations should be reported
@@ -335,7 +335,7 @@ class TestS19EventActionLifecycle:
 # ===================================================================
 
 class TestS19ReportDefinitions:
-    """Add rules, dispatch S19.8, verify report TM packet."""
+    """Add rules, dispatch S19.10, verify report TM packet."""
 
     def test_s19_report_definitions(self):
         engine = make_mock_engine()
@@ -346,13 +346,13 @@ class TestS19ReportDefinitions:
             data = struct.pack('>HBB', ea_id, evt, act)
             dispatcher.dispatch(19, 1, data, None)
 
-        # Request report via S19.8
-        responses = dispatcher.dispatch(19, 8, b'', None)
+        # Request report via S19.10
+        responses = dispatcher.dispatch(19, 10, b'', None)
 
-        assert len(responses) == 1, "S19.8 should return one report packet"
+        assert len(responses) == 1, "S19.10 should return one report packet"
         call_kwargs = engine.tm_builder._pack_tm.call_args
         assert call_kwargs[1]['service'] == 19
-        assert call_kwargs[1]['subtype'] == 128
+        assert call_kwargs[1]['subtype'] == 11
 
         # Verify report data structure: count(2) + entries
         resp_data = call_kwargs[1]['data']
@@ -365,7 +365,7 @@ class TestS19ReportDefinitions:
 # ===================================================================
 
 class TestS12ReportDefinitions:
-    """Add monitoring defs, dispatch S12.12, verify report TM packet."""
+    """Add monitoring defs, dispatch S12.8, verify report TM packet."""
 
     def test_s12_report_definitions(self):
         engine = make_mock_engine()
@@ -374,15 +374,15 @@ class TestS12ReportDefinitions:
         # Add two monitoring definitions
         for param_id, low, high in [(0x0101, 10.0, 90.0), (0x0102, 0.0, 50.0)]:
             data = struct.pack('>HBff', param_id, 0, low, high)
-            dispatcher.dispatch(12, 6, data, None)
+            dispatcher.dispatch(12, 5, data, None)
 
-        # Request report via S12.12
-        responses = dispatcher.dispatch(12, 12, b'', None)
+        # Request report via S12.8
+        responses = dispatcher.dispatch(12, 8, b'', None)
 
-        assert len(responses) == 1, "S12.12 should return one report packet"
+        assert len(responses) == 1, "S12.8 should return one report packet"
         call_kwargs = engine.tm_builder._pack_tm.call_args
         assert call_kwargs[1]['service'] == 12
-        assert call_kwargs[1]['subtype'] == 13
+        assert call_kwargs[1]['subtype'] == 9
 
         # Verify report data structure: count(2) + entries
         resp_data = call_kwargs[1]['data']
@@ -395,7 +395,7 @@ class TestS12ReportDefinitions:
 # ===================================================================
 
 class TestS15StoreStatus:
-    """Dispatch S15.13 and verify a status response is returned."""
+    """Dispatch S15.12 and verify a status response is returned."""
 
     def test_s15_store_status(self):
         engine = make_mock_engine()
@@ -405,12 +405,12 @@ class TestS15StoreStatus:
         ]
         dispatcher = ServiceDispatcher(engine)
 
-        responses = dispatcher.dispatch(15, 13, b'', None)
+        responses = dispatcher.dispatch(15, 12, b'', None)
 
-        assert len(responses) == 1, "S15.13 should return one status packet"
+        assert len(responses) == 1, "S15.12 should return one status packet"
         call_kwargs = engine.tm_builder._pack_tm.call_args
         assert call_kwargs[1]['service'] == 15
-        assert call_kwargs[1]['subtype'] == 14
+        assert call_kwargs[1]['subtype'] == 13
 
         # Verify the packed status data
         resp_data = call_kwargs[1]['data']
@@ -423,7 +423,7 @@ class TestS15StoreStatus:
 # ===================================================================
 
 class TestS11ScheduleList:
-    """Insert a time-tagged command, then dispatch S11.17 to list."""
+    """Insert a time-tagged command, then dispatch S11.16 to list."""
 
     def test_s11_schedule_list(self):
         engine = make_mock_engine()
@@ -445,15 +445,15 @@ class TestS11ScheduleList:
         assert len(insert_responses) == 1, "S11.4 should return an ack packet"
         engine._tc_scheduler.insert.assert_called_once_with(exec_time, inner_tc)
 
-        # Step 2 — list scheduled commands via S11.17
-        list_responses = dispatcher.dispatch(11, 17, b'', None)
+        # Step 2 — list scheduled commands via S11.16
+        list_responses = dispatcher.dispatch(11, 16, b'', None)
 
-        assert len(list_responses) == 1, "S11.17 should return one list packet"
+        assert len(list_responses) == 1, "S11.16 should return one list packet"
         call_kwargs = engine.tm_builder._pack_tm.call_args
         assert call_kwargs[1]['service'] == 11
-        assert call_kwargs[1]['subtype'] == 18
+        assert call_kwargs[1]['subtype'] == 10
 
-        # TM(11,18) detailed schedule report (defect #72):
+        # TM(11,10) detailed schedule report (defect #72):
         #   header count(u16) + enabled(u8) + next_id(u16)
         #   record id(u16) + exec_time(u32) + apid(u16) + svc(u8) + st(u8)
         #          + data_len(u8) + n_bytes(u8) + data[n_bytes]

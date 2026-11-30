@@ -3,7 +3,7 @@ title: "ORBIT NORTH"
 subtitle: "Conception et exploitation de missions spatiales — format de 12 semaines — 3 crédits"
 course-codes: "GNG 3100 · SYS 5186"
 term: "Hiver 2027 (ébauche)"
-version: "Ébauche 1 — 2026-11-08"
+version: "Ébauche 2 — 2026-11-29"
 language: fr
 publisher: "Faculté de génie · École d'innovation en conception et en enseignement du génie (SEDTI)"
 ---
@@ -39,8 +39,8 @@ simulé ne peut pas être fractionné. Une **semaine de lecture** suit la
 semaine 6.
 
 **Mode.** En présentiel. Les volets CDF et simulation exigent une présence
-physique ; les enregistrements des courts exposés, les vidéos du cours et le
-manuel libre sont accessibles en ligne.
+physique ; les enregistrements des courts exposés, les vidéos du cours et les
+deux manuels libres sont accessibles en ligne.
 
 ## Renseignements sur l'enseignant
 
@@ -128,8 +128,8 @@ montré de ces décisions, le débriefing structuré et une revue finale de
 mission au sein de la cohorte.
 
 Aucun manuel n'est à acheter. Toutes les lectures, tous les outils et tous
-les accès logiciels — y compris SpaceCDF et le manuel libre *Concurrent
-Spacecraft Design* — sont fournis dans Brightspace et l'environnement du
+les accès logiciels — y compris SpaceCDF et les deux manuels libres du cours, *Conception
+concourante d'engins spatiaux* et *Exploitation des missions spatiales* — sont fournis dans Brightspace et l'environnement du
 Cyberrange de l'uOttawa.
 
 ## Affirmation autochtone
@@ -261,8 +261,8 @@ première fois.
 ## Stratégies et approches d'enseignement
 
 - Cours magistraux courts et concentrés (en général ≤ 45 minutes), ancrés
-  dans la documentation ouverte de la NASA et des ECSS et dans le manuel
-  libre, servant à préparer l'atelier de la semaine. De courtes vidéos avec
+  dans la documentation ouverte de la NASA et des ECSS et dans les deux manuels
+libres, servant à préparer l'atelier de la semaine. De courtes vidéos avec
   questions d'entraînement accompagnent chaque thème.
 - Un fil de six semaines (semaines 2 à 7) en Centre de conception concourante, où chaque
   étudiante et étudiant assume un rôle disciplinaire et l'équipe converge
@@ -292,8 +292,26 @@ des exigences de SpaceCDF.
 
 ## Documentation requise
 
-Toutes les lectures requises seront fournies. Références ouvertes de
-référence à mettre en signet :
+Toutes les lectures requises seront fournies. Les deux manuels du cours sont
+libres (CC BY 4.0) et gratuits, en français et en anglais ; chaque semaine, dans
+Brightspace et sur le site du cours, indique les chapitres à lire :
+
+- **Livre 1 — *Conception concourante d'engins spatiaux : un manuel ouvert sur la
+  conception de missions et l'ingénierie concourante*** (édition anglaise :
+  *Concurrent Spacecraft Design*). La partie conception du cours, semaines 1 à 7 :
+  la méthode, la réglementation et les normes, les exigences, les bilans et les
+  marges, les sous-systèmes, la vérification, les risques, les coûts et les revues.
+- **Livre 2 — *Exploitation des missions spatiales*** (édition anglaise :
+  *Spacecraft Mission Operations : An Open Textbook on Flying a Small Satellite*).
+  La partie exploitation, semaines 8 à 12 : le centre d'opérations et ses postes,
+  les boucles vocales, le système de contrôle de mission, la planification, les
+  stations sol, et toutes les fiches d'EOSAT-1 exécutées pendant les simulations
+  (LEOP, mise en service, nominal, contingence et urgence). Semaine 8 :
+  chapitres 1 à 3, 6 et 8 ; semaine 9 : chapitres 4, 5, 13 et 17 (§17.1 à 17.3) ;
+  semaine 10 : chapitres 12, 14 et 15 ; semaine 11 : chapitres 16, 17 (§17.4 à 17.9)
+  et 18 ; semaine 12 : §1.6 et §11.6 à 11.7.
+
+Références ouvertes de référence à mettre en signet :
 
 - NASA *CubeSat 101 — Basic Concepts and Processes for First-Time
   CubeSat Developers*

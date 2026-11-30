@@ -39,7 +39,7 @@
 # not asked for yet, and the correct advice is TC(3,5) rather than chasing a
 # link fault.
 #
-# Parameters that belong to no HK structure (on-demand / S20.3 fetch only) are
+# Parameters that belong to no HK structure (on-demand / S20.1 fetch only) are
 # aperiodic: there is no cadence to derive from, so they use the two absolute
 # thresholds at the bottom.
 staleness:
@@ -60,7 +60,7 @@ staleness:
   floor_fresh_s: 10.0
   floor_stale_s: 20.0
 
-  # Aperiodic parameters: on-demand values fetched with TC(20,3), and anything
+  # Aperiodic parameters: on-demand values fetched with TC(20,1), and anything
   # that belongs to no HK structure. These do not go stale on a cadence, so
   # they get one long absolute pair. A fetched diagnostic value stays useful
   # for minutes; it should NOT wear a STALE badge 8 s after it arrived, which

@@ -1119,7 +1119,7 @@ function s12Panel() {
         (t.entered ? lbThis({ anomaly: `${t.param_name || t.param_hex || ""} ${T("Out of limits")}`.trim(), ...(t.param_hex ? { param: t.param_hex } : {}) }) : "<td></td>") + `</tr>`).join("") +
       `</tbody></table></div>`;
   }
-  if (defs.length) h += `<details class="ds-disclosure"><summary>${esc(T("Monitoring definitions (TM 12,13)"))}<span class="r">${defs.length}</span></summary><div class="bd">` +
+  if (defs.length) h += `<details class="ds-disclosure"><summary>${esc(T("Monitoring definitions (TM 12,9)"))}<span class="r">${defs.length}</span></summary><div class="bd">` +
     `<table class="ds-table"><thead><tr><th class="n">${esc(T("Monitor"))}</th><th>${esc(T("Parameter"))}</th><th>${esc(T("Check"))}</th><th>${esc(T("State"))}</th><th class="n">${esc(T("Low"))}</th><th class="n">${esc(T("High"))}</th></tr></thead><tbody>` +
     defs.map((d) => `<tr><td class="n">${d.mon_id}</td><td><span class="ds-id">${esc(d.param_hex || "")}</span> ${esc(d.param_name || "")}</td><td>${esc(d.check_type_name || "")}</td>` +
       `<td>${d.enabled ? esc(T("enabled")) : `<span class="ds-chip is-disabled">${esc(T("disabled"))}</span>`}</td><td class="n">${fmtNum(d.low_limit)}</td><td class="n">${fmtNum(d.high_limit)}</td></tr>`).join("") +
@@ -1129,7 +1129,7 @@ function s12Panel() {
 const SVC = { "1.1": () => T("TC acceptance"), "1.2": () => T("TC acceptance failure"), "1.7": () => T("TC completion"),
   "1.8": () => T("TC completion failure"), "3.25": () => T("HK report"), "5.1": () => T("Event (info)"),
   "5.2": () => T("Event (low)"), "5.3": () => T("Event (medium)"), "5.4": () => T("Event (high)"),
-  "12.9": () => T("Check transition"), "12.10": () => T("Check transition"), "12.13": () => T("Monitoring definitions") };
+  "12.12": () => T("Check transition"), "12.9": () => T("Monitoring definitions") };
 function pkPanel() {
   const pc = decoded.packet_counts;
   if (!pc.length) return `<p class="tf-empty">${esc(T("No packets decoded."))}</p>`;

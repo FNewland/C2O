@@ -36,7 +36,7 @@ routinely performed once per orbit or as indicated by trending data.
   - `aocs.rw2_speed` (0x0208) --- record value RPM2
   - `aocs.rw3_speed` (0x0209) --- record value RPM3
   - `aocs.rw4_speed` (0x020A) --- record value RPM4
-**TC:** `GET_PARAM(param_id=0x029B)` (Service 20, Subtype 3) --- `aocs.h_body_nms`
+**TC:** `GET_PARAM(param_id=0x029B)` (Service 20, Subtype 1) --- `aocs.h_body_nms`
 **Verify:** Record `aocs.h_body_nms` (0x029B) --- stored BODY momentum |A.h_wheel|
 **Note:** **Body momentum, not wheel speed, is what a magnetic dump removes.** A
 four-wheel pyramid can sit at 5000 rpm on every wheel with ZERO body momentum (the
@@ -154,3 +154,5 @@ spacecraft went and why; only then command the mode by hand.
 - [ ] Attitude error < 1.0 deg and rates < 0.05 deg/s
 - [ ] Pre/post desaturation wheel speeds logged
 - [ ] Spacecraft ready for imaging or other nominal activities
+
+**NEXT:** NOM-001 (Pass Startup)

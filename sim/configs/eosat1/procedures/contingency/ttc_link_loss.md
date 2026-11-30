@@ -36,7 +36,7 @@ and link restoration before escalating to emergency autonomous operations.
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) — blind command, no telemetry expected
 **Action:** Wait 30s for transponder to process and attempt downlink re-acquisition
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 30s
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm if link restores
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm if link restores
 **GO/NO-GO:** If link restores, proceed to Step 5 for health check. If no response, proceed to Step 3.
 **BRANCH:** `ttc.link_status == 2` -> GO `STEP-5` | NO-GO `STEP-3` (timeout 30 s)
 
@@ -67,13 +67,13 @@ selected and dead, the timer switches back to the primary. It is still worth sen
 **LABEL:** `STEP-5`
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27)
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED)
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm (nominal signal strength)
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm (nominal signal strength)
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB
 **Verify:** `ttc.mode` (0x0500) — record which transponder is active
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Platform/OBDH housekeeping
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) — TT&C housekeeping
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9V — confirm no EPS anomaly caused the link loss
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4V — confirm no EPS anomaly caused the link loss
 **Verify:** `obdh.mode` (0x0300) — confirm OBC did not enter safe/emergency mode
 **GO/NO-GO:** Link margin > 3 dB and all subsystems nominal — recovery complete -> GO `STEP-END` | NO-GO `STEP-6`
 
@@ -98,3 +98,5 @@ selected and dead, the timer switches back to the primary. It is still worth sen
 - [ ] Active transponder identified and logged
 - [ ] Root cause documented (ground issue, transponder failure, attitude, or EPS)
 - [ ] If unrecovered: EMG-004 escalation initiated with next pass plan
+
+**NEXT:** NOM-001 (Pass Startup, then the pass plan)

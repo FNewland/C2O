@@ -1,6 +1,6 @@
 """Reassemble segmented "report all" TM for tests (R4 G4).
 
-TM(12,13) and TM(19,128) are segmented on the CCSDS grouping flags once the
+TM(12,9) and TM(19,11) are segmented on the CCSDS grouping flags once the
 record count outgrows a 256-octet packet (2026-08-21; see
 ``TMBuilder.pack_tm_segmented``). Each segment's data field is
 ``count(u16)`` + that segment's records. :func:`report_body` stitches the

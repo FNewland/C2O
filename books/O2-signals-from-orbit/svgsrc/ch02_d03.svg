@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 196" role="img" aria-label="Eight bits 10 11 01 00 are grouped in pairs; each pair selects one of four symbols, so four symbols carry eight bits. The bit period is half the symbol period.">
+<rect x="20" y="18" width="92" height="28" rx="4" fill="none" stroke="currentColor" stroke-width=".8"/>
+<text x="43" y="38" font-size="15" fill="currentColor" text-anchor="middle">1</text>
+<text x="89" y="38" font-size="15" fill="currentColor" text-anchor="middle">0</text>
+<line x1="66" y1="48" x2="66" y2="74" stroke="currentColor"/>
+<rect x="20" y="76" width="92" height="30" rx="4" class="fig-sig" fill-opacity=".15"/>
+<text x="66" y="96" font-size="15" fill="currentColor" text-anchor="middle">symbol 3</text>
+<rect x="140" y="18" width="92" height="28" rx="4" fill="none" stroke="currentColor" stroke-width=".8"/>
+<text x="163" y="38" font-size="15" fill="currentColor" text-anchor="middle">1</text>
+<text x="209" y="38" font-size="15" fill="currentColor" text-anchor="middle">1</text>
+<line x1="186" y1="48" x2="186" y2="74" stroke="currentColor"/>
+<rect x="140" y="76" width="92" height="30" rx="4" class="fig-sig" fill-opacity=".15"/>
+<text x="186" y="96" font-size="15" fill="currentColor" text-anchor="middle">symbol 4</text>
+<rect x="260" y="18" width="92" height="28" rx="4" fill="none" stroke="currentColor" stroke-width=".8"/>
+<text x="283" y="38" font-size="15" fill="currentColor" text-anchor="middle">0</text>
+<text x="329" y="38" font-size="15" fill="currentColor" text-anchor="middle">1</text>
+<line x1="306" y1="48" x2="306" y2="74" stroke="currentColor"/>
+<rect x="260" y="76" width="92" height="30" rx="4" class="fig-sig" fill-opacity=".15"/>
+<text x="306" y="96" font-size="15" fill="currentColor" text-anchor="middle">symbol 2</text>
+<rect x="380" y="18" width="92" height="28" rx="4" fill="none" stroke="currentColor" stroke-width=".8"/>
+<text x="403" y="38" font-size="15" fill="currentColor" text-anchor="middle">0</text>
+<text x="449" y="38" font-size="15" fill="currentColor" text-anchor="middle">0</text>
+<line x1="426" y1="48" x2="426" y2="74" stroke="currentColor"/>
+<rect x="380" y="76" width="92" height="30" rx="4" class="fig-sig" fill-opacity=".15"/>
+<text x="426" y="96" font-size="15" fill="currentColor" text-anchor="middle">symbol 1</text>
+<text x="500" y="38" font-size="15" fill="currentColor">8 bits</text>
+<text x="500" y="88" font-size="15" fill="currentColor">4 symbols</text><text x="500" y="106" font-size="15" fill="currentColor">(M = 4)</text>
+<line x1="20" y1="128" x2="66" y2="128" stroke="currentColor"/><line x1="20" y1="123" x2="20" y2="133" stroke="currentColor"/><line x1="66" y1="123" x2="66" y2="133" stroke="currentColor"/>
+<text x="35" y="150" font-size="15" fill="currentColor">T<tspan dy="4" font-size="14.4">b</tspan><tspan dy="-4">​</tspan></text>
+<line x1="140" y1="128" x2="232" y2="128" stroke="currentColor"/><line x1="140" y1="123" x2="140" y2="133" stroke="currentColor"/><line x1="232" y1="123" x2="232" y2="133" stroke="currentColor"/>
+<text x="150" y="150" font-size="15" fill="currentColor">T<tspan dy="4" font-size="14.4">s</tspan><tspan dy="-4">​</tspan> = 2T<tspan dy="4" font-size="14.4">b</tspan><tspan dy="-4">​</tspan></text>
+<text x="20" y="184" font-size="15" fill="currentColor">R<tspan dy="4" font-size="14.4">b</tspan><tspan dy="-4">​</tspan> = 2R<tspan dy="4" font-size="14.4">s</tspan><tspan dy="-4">​</tspan>: twice the bits at the same symbol rate</text>
+</svg>

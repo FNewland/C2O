@@ -14,7 +14,7 @@ le directeur de vol autorise l'exécution.
 
 La propulsion d'EOSAT-1 est un module minimal 1U à monergol vert, dimensionné pour
 l'évitement de débris, un maintien d'orbite limité et la poussée de retrait de service en fin de vie
-(66,9 m/s au total). Depuis cette orbite, la décroissance naturelle prend environ 14 ans au minimum
+(70,7 m/s idéal à l'Isp de début de vie, 63,0 m/s à l'Isp de fin de vie). Depuis cette orbite, la décroissance naturelle prend environ 14 ans au minimum
 solaire : 34,3 m/s sont donc réservés à la poussée de retrait de service (NOM-014). Après toute poussée de
 routine, maintenir `prop.dv_remaining` (0x0B0C) à 38 m/s ou plus. Chaque poussée entame les réserves
 d'évitement de collision et de retrait de service — le bilan de dV est un bilan de sécurité, pas une jauge de carburant.
@@ -36,9 +36,9 @@ d'évitement de collision et de retrait de service — le bilan de dV est un bil
 ### Étape 1 --- Conception de la manœuvre par le FDS
 **Évaluer :** Pour une alerte de conjonction : distance d'évitement le long de la trace requise au
 TCA, délai d'anticipation et dV qui en résulte (un écart de 500 m le long de la trace avec >= 3 orbites
-d'anticipation demande ~15 mm/s ; 0,05 m/s apporte une marge de 3x). Pour la compensation de la traînée : décroissance du demi-grand axe (SMA)
+d'anticipation demande ~9,8 mm/s, 14,7 mm/s à 2 orbites ; 0,05 m/s apporte une marge d'environ 5x). Pour la compensation de la traînée : décroissance du demi-grand axe (SMA)
 depuis la dernière poussée (tendance de `prop.sma_km` 0x0B1A) et dV nécessaire pour rétablir le
-SMA de référence (da = 2a*dv/v : 1,79 km pour 1,0 m/s).
+SMA de référence (da = 2a*dv/v : 1,80 km pour 1,0 m/s).
 **Note:** Les poussées rétrogrades (annulation d'une manœuvre d'évitement, correction d'un excès de relèvement) exigent un
 lacet de 180 degrés vers une attente INERTIAL — à coordonner avec l'ingénieur AOCS.
 **Consigner :** dv (m/s), direction (prograde/rétrograde), date de la poussée (CUC),
@@ -69,7 +69,7 @@ conflits). Confirmer la puissance : préchauffage + poussée en période éclai
 **Note:** PROP_ARM doit intervenir dans les 300 s qui suivent PROP_SET_BURN (la fenêtre d'armement)
 et après la fin du préchauffage du lit catalytique — programmer HEATER_THRUSTER ON à
 T-25 min dans la même séquence S11, ou exécuter NOM-013 manuellement pendant le passage.
-**TC:** `LIST_SCHEDULE` (Service 11, Subtype 17) --- demander la synthèse du plan bord
+**TC:** `LIST_SCHEDULE` (Service 11, Subtype 16) --- demander la synthèse du plan bord
 **Verify:** la synthèse liste les trois commandes aux dates CUC prévues.
 
 ### Étape 5 --- Passage de relais à l'exécution
@@ -84,3 +84,5 @@ après poussée relèvent de NOM-013 (exécution d'une manœuvre de maintien d'o
 - **dv_remaining inférieur au plan + réserve** -> décision du FD : n'accepter d'entamer la réserve
   que face à une menace de conjonction réelle, jamais pour une compensation de traînée
   de routine.
+
+**PROCÉDURE SUIVANTE :** NOM-013 (Exécution d'une manœuvre de maintien d'orbite)

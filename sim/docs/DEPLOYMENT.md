@@ -172,7 +172,7 @@ section.
 
 ### 4.1 What it is
 
-When an operator commands **S15.9 "start dump"**, the spacecraft plays the
+When an operator commands **S15.128 "start dump"**, the spacecraft plays the
 selected on-board store back down the link. Two things happen:
 
 1. The packets are paced down the RF link at the current TM rate and, if the
@@ -385,7 +385,7 @@ mutating routes do not exist on those hosts, they are not merely disabled.
 
 1. Wait for AOS (or force the link from the instructor console).
 2. From the MCS, command an S15 dump for the store you want (the "Request S15
-   TM Dump" buttons on each subsystem tab, or a raw S15.9).
+   TM Dump" buttons on each subsystem tab, or a raw S15.128).
 3. The paced packets arrive live; the complete archive file appears in the store
    immediately, and in `/dumps` on the next refresh (the page polls every 30 s).
 4. Students click **download** for the raw `.bin`, or **summary** for the decode.

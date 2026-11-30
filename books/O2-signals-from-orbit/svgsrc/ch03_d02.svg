@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 369" role="img" aria-label="The seven OSI layers from application at the top to physical at the bottom, each with a short description and an example from a satellite downlink. The lower two layers are highlighted as the subject of this book."><g font-size="15" fill="currentColor" font-weight="700"><text x="18" y="20">layer</text><text x="146" y="20">job</text><text x="362" y="20">on a satellite downlink</text></g>
+<rect x="8" y="30" width="624" height="34" rx="3" fill="none" stroke="currentColor" stroke-width=".7"/>
+<text x="18" y="52" font-size="15" fill="currentColor">7 application</text>
+<text x="146" y="52" font-size="15" fill="currentColor">what the data mean</text>
+<text x="362" y="52" font-size="15" fill="currentColor">housekeeping telemetry, images</text>
+<rect x="8" y="67" width="624" height="34" rx="3" fill="none" stroke="currentColor" stroke-width=".7"/>
+<text x="18" y="89" font-size="15" fill="currentColor">6 presentation</text>
+<text x="146" y="89" font-size="15" fill="currentColor">encoding of values</text>
+<text x="362" y="89" font-size="15" fill="currentColor">scaling, units, byte order</text>
+<rect x="8" y="104" width="624" height="34" rx="3" fill="none" stroke="currentColor" stroke-width=".7"/>
+<text x="18" y="126" font-size="15" fill="currentColor">5 session</text>
+<text x="146" y="126" font-size="15" fill="currentColor">dialogues</text>
+<text x="362" y="126" font-size="15" fill="currentColor">(rarely used in space)</text>
+<rect x="8" y="141" width="624" height="34" rx="3" fill="none" stroke="currentColor" stroke-width=".7"/>
+<text x="18" y="163" font-size="15" fill="currentColor">4 transport</text>
+<text x="146" y="163" font-size="15" fill="currentColor">end-to-end delivery</text>
+<text x="362" y="163" font-size="15" fill="currentColor">file transfer (CFDP); TCP/UDP if IP</text>
+<rect x="8" y="178" width="624" height="52" rx="3" fill="none" stroke="currentColor" stroke-width=".7"/>
+<text x="18" y="200" font-size="15" fill="currentColor">3 network</text>
+<text x="146" y="200" font-size="15" fill="currentColor">routing, addressing</text>
+<text x="146" y="218" font-size="15" fill="currentColor">of packets</text>
+<text x="362" y="200" font-size="15" fill="currentColor">Space Packet APID; IP, BP</text>
+<rect x="8" y="233" width="624" height="52" rx="3" class="fig-acc" fill-opacity=".22"/>
+<text x="18" y="255" font-size="15" fill="currentColor">2 data link</text>
+<text x="146" y="255" font-size="15" fill="currentColor">frames: delimit,</text>
+<text x="146" y="273" font-size="15" fill="currentColor">address, check</text>
+<text x="362" y="255" font-size="15" fill="currentColor">CCSDS TM/TC/AOS frames; AX.25</text>
+<rect x="8" y="288" width="624" height="34" rx="3" class="fig-sig" fill-opacity=".15"/>
+<text x="18" y="310" font-size="15" fill="currentColor">1 physical</text>
+<text x="146" y="310" font-size="15" fill="currentColor">bits to waveform and back</text>
+<text x="362" y="310" font-size="15" fill="currentColor">GMSK, BPSK; antennas; the link</text>
+<text x="320" y="343" font-size="15" fill="currentColor" text-anchor="middle">this book lives mostly in layers 1 and 2 (shaded)</text>
+<text x="320" y="361" font-size="15" fill="currentColor" text-anchor="middle">and the boundary between them</text></svg>

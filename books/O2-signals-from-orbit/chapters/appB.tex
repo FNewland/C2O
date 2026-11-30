@@ -1,0 +1,321 @@
+\chapter{Signal library and tool setup}\label{page:appB}
+\begin{lede}Where to get every signal the book uses, what is inside each file, and how to install the software the labs run, with the commands that worked when the labs were written.\end{lede}
+
+This appendix is a reference. Come here from a lab's "You need" list, fetch what it asks for, check it, and go back. Section~\ref{sec:appB-B.1} covers the three passes recorded for this book, \S\ref{sec:appB-B.2} the public recordings anyone can download, \S\ref{sec:appB-B.3} the software, and \S\ref{sec:appB-B.4} a minimal station if you want to record your own.
+
+\section{Recordings}\label{sec:appB-B.1}\label{appB:recordings}
+
+\subsection{The three station recordings}\label{appB:station-recordings}
+
+Three satellite passes were recorded for this book on an RTL-SDR-class receiver in Cambridge, Ontario (43.36° N, 80.31° W, 265~m), in early August 2026. Each was recorded at 1~MS/s and then \phantomsection\label{appB:t-channelised-recording}\term{channelised}: shifted in frequency, low-pass filtered and decimated, so that only a narrow band around the satellite remains (\hyperref[page:ch08]{Chapter~8} explains each step). The channelised files are what every lab and every measurement in the book uses.
+
+\begin{pitfallbox}{Availability}
+The files are published as the \code{data-v1} release of the satlink-rx repository, which is currently private. Until the recordings are archived publicly, they are \textbf{available from the author on request}. Everything in the book that uses them can also be practised on the public recordings of \S\ref{sec:appB-B.2}; the labs say which.
+\end{pitfallbox}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.05\hsize}X r r >{\raggedright\arraybackslash\hsize=0.55\hsize}X >{\raggedright\arraybackslash\hsize=1.4\hsize}X@{}}
+\toprule \sfoth{file} & \sfoth{bytes} & \sfoth{sample rate} & \sfoth{0~Hz in the file is} & \sfoth{SHA-256} \\
+\midrule
+\code{tmicrosat2\_chan100k.cf32} & 240 910 336 & 100~kS/s & 401.025~MHz & \code{935bf45b83f68c0d\allowbreak{}84412586e86a14eb\allowbreak{}27aa97e2dca60c0c\allowbreak{}2da3bfb2abeb3d93} \\
+\sforowrule
+\code{canvas\_chan100k.cf32} & 181 193 936 & 100~kS/s & 437.250~MHz & \code{2432a82f4e8887a6\allowbreak{}8014bef2055d92e1\allowbreak{}84aac565c3c56a2d\allowbreak{}321476d351dd7a39} \\
+\sforowrule
+\code{funcube\_chan20k.cf32} & 46 745 520 & 20~kS/s & 145.935~MHz & \code{d3065d3d4dc323cd\allowbreak{}de1952ef9edb503a\allowbreak{}810a96ddacb2fc3c\allowbreak{}51db882c6528ad37} \\
+\sforowrule
+\code{waterfalls/\allowbreak{}tmicrosat\_wf.npz} & 3 137 850 & — & (precomputed waterfall) & \code{801b23dcd198cf7d\allowbreak{}56ae59375fda09e7\allowbreak{}289b824a4b8d7ecb\allowbreak{}8b7e48f9c9b94058} \\
+\sforowrule
+\code{waterfalls/\allowbreak{}canvas\_wf.npz} & 3 076 668 & — & (precomputed waterfall) & \code{69424e7691ad7cd9\allowbreak{}4cc49ff555ba3cba\allowbreak{}4ce689370c80933b\allowbreak{}7666b5de45f139b3} \\
+\sforowrule
+\code{waterfalls/\allowbreak{}funcube\_wf.npz} & 10 834 294 & — & (precomputed waterfall) & \code{6a89d64f77eec2ca\allowbreak{}d3358664beda2580\allowbreak{}6b405d4469fffcca\allowbreak{}9473e015c1c27049} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Source: the manifest in the repository's \code{data/\allowbreak{}README.md}; the checksums were re-computed on the files used for this book and match. About 470~MB in all.
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.693\hsize}X>{\raggedright\arraybackslash\hsize=1.140\hsize}X>{\raggedright\arraybackslash\hsize=1.341\hsize}X>{\raggedright\arraybackslash\hsize=0.827\hsize}X@{}}
+\toprule
+ & \sfoth{T-MicroSat-2} & \sfoth{CANVAS} & \sfoth{FUNcube-1 (AO-73)} \\
+\midrule
+NORAD number & 68433 & 68635 & 39444 \\
+\sforowrule
+nominal downlink & 401.025~MHz & 437.250~MHz & 145.935~MHz \\
+\sforowrule
+recorded & 4 Aug 2026, 08:24 UTC & 2 Aug 2026, 10:16 UTC & 3 Aug 2026, 09:40 UTC \\
+\sforowrule
+duration & 301.14~s & 226.49~s & 292.16~s \\
+\sforowrule
+signal & 9600-baud GMSK bursts, G3RUH scrambler, NRZI, AX.25 & 9600-baud GMSK bursts, AX.25 & continuous 1200-baud DBPSK, AO-40 FEC \\
+\sforowrule
+what happens when you decode it & frames pass their check & no frame passes its check; the recording lost about 8.4~\% of its samples & no frames; cause not known \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{File format and the frequency convention}\label{appB:format}
+
+A \code{.cf32} file has no header. It is a long run of 32-bit little-endian floats, I then Q, eight bytes per complex sample, so its length in samples is its size in bytes divided by 8. The sample rate is not in the file: you have to know it (the table above), and passing the wrong one is the commonest way to see nothing. numpy can map the file into memory without reading it:
+
+\begin{codeblock}
+import numpy as np
+fs = 100_000                                   # from the table, not from the file
+x = np.memmap('tmicrosat2_chan100k.cf32', dtype=np.complex64, mode='r')
+print(len(x), 'samples =', len(x) / fs, 's')   # 30113792 samples = 301.13792 s
+\end{codeblock}
+
+The receiver was tuned 60~kHz \emph{above} the nominal downlink, to keep the satellite away from the SDR's DC spike (\hyperref[page:ch08]{Chapter~8}). Channelising shifted the spectrum up by 60~kHz before filtering. The result, for all three files, is that \textbf{0~Hz in the channelised file is the nominal downlink frequency}, and the signal wanders either side of it by the Doppler shift and the transmitter's own offset (Figure~\ref{fig:appB-1}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appB_d01}
+\caption{The frequency convention of the station recordings. The raw capture (top, not distributed) puts the satellite 60~kHz below the SDR centre; the channelised file (bottom) puts the nominal downlink at 0~Hz. FUNcube-1 was decimated by 50 instead of 10, to 20~kS/s.}\label{fig:appB-1}
+\end{figure}
+
+Check every download before you use it. On Linux or macOS (\code{shasum -a 256} on macOS):
+
+\begin{codeblock}
+sha256sum tmicrosat2_chan100k.cf32 canvas_chan100k.cf32 funcube_chan20k.cf32
+# compare with the table above; one wrong character means a damaged file
+\end{codeblock}
+
+The labs expect the three \code{.cf32} files in one folder, with the \code{.npz} waterfalls in a \code{waterfalls/\allowbreak{}} subfolder. Scripts that take a path from the environment read \code{SATLINK\_DATA}:
+
+\begin{codeblock}
+export SATLINK_DATA=$HOME/signals-from-orbit/recordings
+\end{codeblock}
+
+Each \code{.npz} holds a ready-made waterfall of the whole pass (\code{Zdb}, rows × FFT bins in dB, with axes \code{f} in Hz and \code{t\_wf} in s), plus the frequency and level of the strongest bin in each short frame (\code{fpk}, \code{zdb}, \code{t}). They exist so that pictures redraw in seconds; nothing in a measurement reads them.
+
+\begin{pitfallbox}{Pitfall}
+The recorder also wrote small JSON "sidecar" files with a peak SNR, a symbol rate and an occupied bandwidth. Do not trust them: they report a 24.3~dB SNR where the real median $E_s/N_0$ is 5.7~dB, and a 64 000-baud symbol rate in a signal 1.4~kHz wide. Measure from the samples. The sidecars are not part of the release.
+\end{pitfallbox}
+
+\subsection{The CCSDS test signal}\label{appB:test-signal}
+
+Labs~16 and 17 also use \code{examples/\allowbreak{}data/\allowbreak{}pus\_master.cf32} (11~MB), which ships inside the satlink-rx repository (\hyperref[appB:satlink-rx]{B.3}). It is a \emph{synthetic}, noiseless recording, not a pass: 40 CCSDS telemetry transfer frames carrying ECSS/PUS packets, 9600-baud BPSK with root-raised-cosine pulses (roll-off 0.35) at 76.8~kS/s, Reed–Solomon (255,223) plus a rate-1/2 convolutional code. Its \code{.truth.json} lists every frame, so a receiver's output can be scored exactly, and \code{satlink-awgn} adds noise at a stated $E_s/N_0$ (\hyperref[appC:commands]{Appendix~C}).
+
+\section{Public recordings}\label{sec:appB-B.2}\label{appB:public}
+
+Everything in this section can be downloaded by anyone, with no account. Each URL below was fetched when the book was written.
+
+\subsection{The gr-satellites recording corpus}\label{appB:gr-recordings}
+
+Daniel Estévez keeps a collection of short recordings of real satellites alongside his gr-satellites decoder: \href{https://github.com/daniestevez/satellite-recordings}{\nolinkurl{github.com/daniestevez/satellite-recordings}} (public domain, about 146~MB). Each file is a 48~kHz, 16-bit, mono WAV of a few seconds. For BPSK satellites it is SSB audio with the carrier near 1.5~kHz or higher; for FSK satellites it is the output of an FM discriminator. Single files can be fetched directly:
+
+\begin{codeblock}
+REC=https://raw.githubusercontent.com/daniestevez/satellite-recordings/master
+curl -LO $REC/by701.wav            # 1.2 MB, 12.7 s: BY70-1, 9600-baud BPSK, CCSDS coding
+curl -LO $REC/ao73.wav             # FUNcube-1 / AO-73, 1200-baud DBPSK, AO-40 FEC
+\end{codeblock}
+
+Good first files, with what two decoders recovered from them when this book was prepared:
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash\hsize=0.6\hsize}X>{\raggedright\arraybackslash\hsize=1.2\hsize}X>{\raggedright\arraybackslash\hsize=1.2\hsize}X@{}}
+\toprule \sfoth{file} & \sfoth{satellite} & \sfoth{signal and framing} & \sfoth{frames recovered} \\
+\midrule
+\code{by701.wav} & BY70-1 & 9600-baud BPSK, CCSDS convolutional + Reed–Solomon & gr-satellites 18–20 (varies from run to run); satlink-real 27 \\
+\sforowrule
+\code{trisat.wav} & TRISAT & 9766-baud FSK, CCSDS concatenated & both 5 \\
+\sforowrule
+\code{ao73.wav} & AO-73 / FUNcube-1 & 1200-baud DBPSK, AO-40 FEC & gr-satellites 1 \\
+\sforowrule
+\code{lucky\_7.wav} & Lucky-7 & 4800-baud FSK, PN9 scrambler, CRC-16 & gr-satellites 9 \\
+\sforowrule
+\code{smog\_p.wav} & SMOG-P & 1250-baud FSK, AO-40 FEC (short) & gr-satellites 2 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The BY70-1 counts were re-run for this appendix (three gr-satellites runs gave 20, 19 and 18 distinct frames); the others are from the project's open-data walkthroughs. None of these runs had a noise-only control, so treat them as worked examples, not as measurements.
+
+\subsection{SatNOGS observations}\label{appB:satnogs}
+
+\href{https://network.satnogs.org/}{SatNOGS}, run by the Libre Space Foundation, is a network of volunteer ground stations (\hyperref[page:ch07]{Chapter~7}, \S\ref{sec:ch07-7.9}). Every observation a station makes is public: a waterfall image, the demodulated audio as an Ogg file (48~kHz mono), and any frames the station's own decoder logged. Those logged frames are an independent answer key for anything you decode from the audio.
+
+The Network API needs no account. List the good observations of one satellite by its NORAD number:
+
+\begin{codeblock}
+curl -s "https://network.satnogs.org/api/observations/?format=json&norad_cat_id=68635&status=good" \
+  | python3 -c "import json,sys; [print(o['id'], o['start'], o['station_name'],
+       o['transmitter_mode'], len(o['demoddata'])) for o in json.load(sys.stdin)]"
+\end{codeblock}
+
+One observation's JSON has the fields you need: \code{payload} (the URL of the \code{.ogg} audio), \code{waterfall} (a PNG), \code{demoddata} (a list of decoded frame files), and the TLE the station used (\code{tle0}, \code{tle1}, \code{tle2}), which Lab~4 uses to predict the Doppler curve:
+
+\begin{codeblock}
+curl -s "https://network.satnogs.org/api/observations/15117141/?format=json"
+\end{codeblock}
+
+\begin{pitfallbox}{Pitfall}
+On the observations endpoint the filter is \code{norad\_cat\_id=}. The similar-looking \code{satellite\_\_norad\_cat\_id=} is ignored there without an error and returns other satellites' observations. (On the SatNOGS DB transmitters endpoint below, \code{satellite\_\_norad\_cat\_id=} is the one that works.)
+\end{pitfallbox}
+
+The two observations the labs use:
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash\hsize=1.0\hsize}X>{\raggedright\arraybackslash\hsize=0.9\hsize}X>{\raggedright\arraybackslash\hsize=1.1\hsize}X@{}}
+\toprule \sfoth{observation} & \sfoth{satellite} & \sfoth{station, date} & \sfoth{what it has} \\
+\midrule
+15108081 & CANVAS (68635), 9600-baud GMSK, AX.25 & PE0SAT-21, 2 Oct 2026, max elevation 90° & 347.5~s of audio (6.1~MB); 123 logged frame files, 69 distinct frames \\
+\sforowrule
+15117141 & AO-73 / FUNcube-1 (39444), 1200-baud DBPSK & JH4XSY-pi, 4 Oct 2026, max elevation 79° & 311.7~s of audio; 32 logged frames. The BPSK signal sits near 12~kHz in this audio, not near 1.5~kHz \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Convert the audio with ffmpeg before use, to a WAV for gr-satellites or to raw float32 for numpy:
+
+\begin{codeblock}
+ffmpeg -i satnogs_15108081_2026-10-02T16-02-59.ogg -ac 1 -ar 48000 canvas.wav
+ffmpeg -i satnogs_15108081_2026-10-02T16-02-59.ogg -f f32le -ac 1 -ar 48000 canvas.f32
+\end{codeblock}
+
+Transmitter details (mode, baud rate, frequency) come from the SatNOGS DB:
+
+\begin{codeblock}
+curl -s "https://db.satnogs.org/api/transmitters/?format=json&satellite__norad_cat_id=68635"
+\end{codeblock}
+
+SatNOGS audio has already been through the station's own demodulator front end, and its noise is not the white noise of an IQ recording (Lab~5, step 7 shows why). Use it for decoding and for comparing receivers, not for noise measurements.
+
+\subsection{Orbital elements}\label{appB:tles}
+
+For pass prediction (Labs~4, 6 and 11) you need a two-line element set. \href{https://celestrak.org/NORAD/elements/}{CelesTrak} serves the latest one by NORAD number, and every SatNOGS observation carries the one its station used:
+
+\begin{codeblock}
+curl "https://celestrak.org/NORAD/elements/gp.php?CATNR=39444&FORMAT=tle"     # FUNcube-1
+\end{codeblock}
+
+\subsection{SigMF recordings on Zenodo}\label{appB:zenodo}
+
+\href{https://doi.org/10.5281/zenodo.6907821}{Zenodo record 6907821} (D. Estévez, CC BY 4.0) holds IQ recordings of the cubesats launched on Vega-C in July 2022, made with a USRP B205mini and a hand-aimed 7-element 435~MHz Yagi. They use \href{https://www.sigmf.org/}{SigMF}: a \code{.sigmf-data} file of samples beside a \code{.sigmf-meta} JSON file that records the sample format, rate, centre frequency and hardware. A small one to start with is \code{GREENCUBE\_2022-07-24T19\_29\_02.sigmf-data} (13.6~MB, complex 16-bit integers at 40~kS/s, centred on 435.310~MHz):
+
+\begin{codeblock}
+Z=https://zenodo.org/api/records/6907821/files
+curl -L -o g.sigmf-data "$Z/GREENCUBE_2022-07-24T19_29_02.sigmf-data/content"
+curl -L -o g.sigmf-meta "$Z/GREENCUBE_2022-07-24T19_29_02.sigmf-meta/content"
+\end{codeblock}
+
+The GreenCube signal in these files is very weak, and gr-satellites decodes no frames from this one. Use it to practise looking and measuring (waterfall, noise floor, $C/N_0$), not decoding. Lab~8, step 6 writes a SigMF metadata file for one of this book's recordings.
+
+\subsection{Machine-learning datasets}\label{appB:datasets}
+
+Labelled collections of simulated signals for modulation classification, including the RML24 dataset of 21 satellite telemetry classes (two archives of about 20~GB each on Zenodo), are described in \hyperref[appE:rml24]{Appendix~E}.
+
+\section{Tool setup}\label{sec:appB-B.3}\label{appB:tools}
+
+Every lab runs on Linux or macOS with Python. The other tools are optional, and each lab says which steps need them. Commands marked "run here" were run on the machine used to prepare the labs (Linux; Python 3.13, and 3.11 inside the separate GNU Radio environment); the others are the standard installs and were not tested for this book.
+
+\subsection{Python}\label{appB:python}
+
+Use Python 3.12 or newer (the tested versions in the table below need it) in a virtual environment of its own, so that the book's packages cannot disturb anything else on your computer (run here, Python 3.13):
+
+\begin{codeblock}
+python3 -m venv ~/venv-orbit
+. ~/venv-orbit/bin/activate
+pip install numpy scipy matplotlib skyfield sigmf soundfile
+python3 -c "import numpy, scipy, matplotlib, skyfield, sigmf, soundfile; print('ok')"
+\end{codeblock}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.635\hsize}X>{\raggedright\arraybackslash\hsize=2.413\hsize}X>{\raggedright\arraybackslash\hsize=0.508\hsize}X>{\raggedright\arraybackslash\hsize=0.444\hsize}X@{}}
+\toprule \sfoth{package} & \sfoth{used for} & \sfoth{labs} & \sfoth{version tested} \\
+\midrule
+numpy & arrays, FFTs, memory-mapped recordings & all & 2.5.3 \\
+\sforowrule
+scipy & filters, special functions, curve fits & most & 1.18.1 \\
+\sforowrule
+matplotlib & every plot & all & 3.11.2 \\
+\sforowrule
+skyfield & SGP4 orbit propagation from a TLE & 4, 6, 11 & 1.55 \\
+\sforowrule
+sigmf & reading and writing SigMF metadata & 8 & 1.13.0 \\
+\sforowrule
+soundfile & reading SatNOGS Ogg audio & 5 & 0.14.0 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+You will also want \code{ffmpeg} (from your package manager) to convert SatNOGS audio, and \code{curl} for the API calls.
+
+\begin{pitfallbox}{Pitfall}
+If \code{from scipy import signal} fails with \code{ValueError: All ufuncs must have type numpy.ufunc}, numpy and scipy have drifted out of step; it happens most often in an old Anaconda install. A fresh virtual environment, as above, fixes it.
+\end{pitfallbox}
+
+\subsection{GNU Radio and gr-satellites}\label{appB:gr-satellites}
+
+\href{https://gr-satellites.readthedocs.io/en/latest/}{gr-satellites} is Daniel Estévez's open-source decoder collection for GNU Radio. It knows the modulation and framing of several hundred satellites and is the independent second receiver in Labs~2, 3, 14, 16 and 17. The simplest install is from conda-forge into an environment of its own, with \href{https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html}{micromamba} or conda. This is the command that built the environment used for the labs (run here):
+
+\begin{codeblock}
+micromamba create -p ~/envs/gr -c conda-forge python=3.11 gnuradio gnuradio-satellites
+~/envs/gr/bin/gr_satellites --version                  # gr_satellites v5.9.0
+~/envs/gr/bin/gr_satellites --list_satellites | grep -c '^\* '     # 409
+\end{codeblock}
+
+With conda the same command is \code{conda create -p \textasciitilde{}/\allowbreak{}envs/\allowbreak{}gr -c conda-forge python=3.11 gnuradio gnuradio-satellites}. Keep this environment separate from the Python one above: GNU Radio pins its own versions of numpy and Python. It installed GNU Radio 3.10.12.0 and gr-satellites 5.9.0 here. Check it on a public recording (run here):
+
+\begin{codeblock}
+~/envs/gr/bin/gr_satellites BY70-1 --wavfile by701.wav --samp_rate 48e3 --hexdump
+\end{codeblock}
+
+It decodes WAV audio (\code{--wavfile}), raw IQ (\code{--rawfile … --iq}) and SigMF (\code{--sigmf}). For a satellite that is not in its list, such as T-MicroSat-2 or CANVAS, you describe the transmitter in a small SatYAML file; Lab~16 shows one.
+
+\subsection{satlink-rx}\label{appB:satlink-rx}
+
+satlink-rx is the research receiver written alongside this book. \hyperref[page:appC]{Appendix~C} explains what it does and how to read its reports. The repository is currently \textbf{private; a copy is available from the author on request}. With a checkout, install it into the Python environment above (run here):
+
+\begin{codeblock}
+cd satlink-rx
+pip install '.[full]'          # numpy + scipy + matplotlib; plain 'pip install .' needs numpy only
+satlink-rx --help
+satlink-selftest               # every field tool's own self-test: "4/4 self-tests passed"
+\end{codeblock}
+
+The field tools also run straight from a checkout with nothing installed, as plain scripts (\code{python3 satlink/\allowbreak{}field/\allowbreak{}decode\_g3ruh.py …}); Lab~3 uses them that way. The repository's \code{tools/\allowbreak{}fetch\_data.py} downloads the station recordings of \S\ref{sec:appB-B.1} into \code{data/\allowbreak{}recordings/} and checks their SHA-256, but only with a GitHub token that can read the private repository.
+
+\subsection{Looking at signals: inspectrum, SDR++ and Gqrx}\label{appB:viewers}
+
+\begin{itemize}
+\item \href{https://github.com/miek/inspectrum}{inspectrum} opens a raw IQ file as a zoomable waterfall, with cursors for measuring burst length, bandwidth and symbol period. It reads \code{.cf32}, \code{.cu8}, \code{.cs16} and SigMF. Give it the sample rate when it asks; the station files have none in them. Install it from your package manager (on Debian and Ubuntu, \code{sudo apt install inspectrum}). Not run here: Labs~1, 8 and 10 mark it optional.
+\item \href{https://www.sdrpp.org/}{SDR++} and \href{https://gqrx.dk/}{Gqrx} are receiver programs for a live SDR: a waterfall, a tuner and demodulators. Use them for a first look at a band and to record. Not run here.
+\end{itemize}
+
+\subsection{Gpredict}\label{appB:gpredict}
+
+\href{https://oz9aec.dk/gpredict/}{Gpredict} is a desktop pass predictor. It downloads TLEs, shows the satellite on a map and a sky plot, and can steer a rotator and retune a radio for Doppler during a pass. Lab~4 does the same predictions in Python with Skyfield, so that you can see every step; Gpredict reads the same TLEs and should show the same passes. Install it from your package manager (\code{sudo apt install gpredict} on Debian and Ubuntu). Not run here.
+
+\subsection{Dire Wolf}\label{appB:direwolf}
+
+Dire Wolf is a software modem and AX.25 decoder for amateur packet radio. It decodes 1200-baud AFSK and 9600-baud G3RUH signals from audio, which makes it a useful third opinion on a SatNOGS audio file of an AX.25 satellite. It is packaged as \code{direwolf} in most Linux distributions. Not run here, and no lab depends on it.
+
+\subsection{The SatNOGS client}\label{appB:satnogs-client}
+
+If you build a station, the \href{https://docs.satnogs.org/projects/satnogs-client/en/stable/}{SatNOGS client} turns it into a node of the SatNOGS network: it receives scheduled observations, records them with the right Doppler correction, runs the demodulators and uploads audio, waterfalls and frames. The \href{https://wiki.satnogs.org/Main\_Page}{SatNOGS wiki} covers installation, usually on a Raspberry Pi with an RTL-SDR. Not run here.
+
+\section{A starter station}\label{sec:appB-B.4}\label{appB:hardware}
+
+You do not need any hardware for this book: every lab runs on recordings. If you want to record your own passes, \hyperref[page:ch07]{Chapter~7} works through the choices and their effect on the link budget, and \hyperref[page:ch08]{Chapter~8} covers the SDR and the recording. In brief:
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash\hsize=1.0\hsize}X>{\raggedright\arraybackslash\hsize=1.0\hsize}X@{}}
+\toprule \sfoth{part} & \sfoth{a sensible first choice} & \sfoth{why, and where the book explains it} \\
+\midrule
+antenna & a circularly polarised omni for one band: turnstile, eggbeater or quadrifilar helix & no tracking needed; check that its rated band covers the satellite (\S\ref{sec:ch07-7.3}, \S\ref{sec:ch07-7.4}) \\
+\sforowrule
+LNA & a low-noise amplifier at the antenna, powered through the coax by a bias-tee & an LNA after a long cable cannot recover the noise the cable added (\S\ref{sec:ch07-7.7}, Lab~7) \\
+\sforowrule
+filter & a band-pass filter, if there are strong broadcast or paging transmitters nearby & keeps strong signals from overloading the SDR (\S\ref{sec:ch07-7.8}) \\
+\sforowrule
+cable & the shortest, lowest-loss coax you can afford, with few connectors & every dB lost before the LNA adds directly to the noise (\S\ref{sec:ch07-7.7}) \\
+\sforowrule
+SDR & an RTL-SDR with a TCXO reference & cheap and adequate for 145–437~MHz; calibrate its frequency offset on a known carrier (Chapter~8) \\
+\sforowrule
+computer & anything that can write the sample stream to disk without gaps & a recorder that falls behind loses time without warning; the CANVAS recording lost 8.4~\% (Chapter~8, \hyperref[appD:canvas-time]{Appendix~D}) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Record the raw samples with their metadata (centre frequency, sample rate, start time, hardware), check afterwards that no time is missing, and look at the waterfall before you decode anything. Then compare what you decode with a SatNOGS observation of the same satellite.

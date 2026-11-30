@@ -1,0 +1,24 @@
+<svg viewBox="0 0 640 206" role="img" aria-label="Regions around an antenna: reactive near field close in, a radiating near-field zone, and the far field beyond 2D squared over lambda where the wave is a plane wave.">
+      <rect x="14" y="74" width="16" height="50" rx="2" class="fig-acc" fill-opacity=".25"/>
+      <text x="6" y="178" font-size="15" fill="currentColor">antenna</text>
+      <text x="6" y="196" font-size="15" fill="currentColor">(size D)</text>
+      <rect x="34" y="44" width="106" height="110" class="fig-soft" stroke="none"/>
+      <text x="87" y="96" font-size="15" fill="currentColor" text-anchor="middle">reactive</text>
+      <text x="87" y="114" font-size="15" fill="currentColor" text-anchor="middle">near field</text>
+      <rect x="140" y="44" width="180" height="110" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+      <text x="230" y="78" font-size="15" fill="currentColor" text-anchor="middle">radiating near</text>
+      <text x="230" y="96" font-size="15" fill="currentColor" text-anchor="middle">field: pattern</text>
+      <text x="230" y="114" font-size="15" fill="currentColor" text-anchor="middle">still changing</text>
+      <text x="230" y="132" font-size="15" fill="currentColor" text-anchor="middle">with distance</text>
+      <rect x="320" y="44" width="304" height="110" fill="none" stroke="currentColor"/>
+      <text x="334" y="72" font-size="15" fill="currentColor">far field: plane wave,</text>
+      <text x="334" y="90" font-size="15" fill="currentColor">fixed pattern; strength falls</text>
+      <text x="334" y="108" font-size="15" fill="currentColor">as 1/d, power as 1/d²</text>
+      <g class="fig-sig" fill="none" stroke-width="1.6">
+        <line x1="560" y1="118" x2="560" y2="144"/><line x1="575" y1="118" x2="575" y2="144"/><line x1="590" y1="118" x2="590" y2="144"/><line x1="605" y1="118" x2="605" y2="144"/>
+      </g>
+      <text x="140" y="28" font-size="15" fill="currentColor" text-anchor="middle">≈ λ/2π</text>
+      <text x="320" y="28" font-size="15" fill="currentColor" text-anchor="middle">≈ 2D²/λ</text>
+      <line x1="140" y1="33" x2="140" y2="44" stroke="currentColor"/><line x1="320" y1="33" x2="320" y2="44" stroke="currentColor"/>
+      <text x="624" y="178" font-size="15" fill="currentColor" text-anchor="end">every satellite you receive is out here</text>
+    </svg>

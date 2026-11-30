@@ -29,8 +29,8 @@
   },
   {
    "id": "ctg-028-propulsion-anomaly/procedure-steps/step-1-read-full-propulsion-telemetry",
-   "en_hash": "de4e8e24981b27f5",
-   "fr_hash": "8b027c40361188e1"
+   "en_hash": "d6900d648457ea28",
+   "fr_hash": "d689f501e7680f31"
   },
   {
    "id": "ctg-028-propulsion-anomaly/procedure-steps/step-2-isolate",
@@ -54,9 +54,9 @@
   },
   {
    "id": "ctg-028-propulsion-anomaly/exit-criteria",
-   "en_hash": "c3cfd51667bfe39d",
-   "fr_hash": "cbc5ad1a93e1c0d7"
+   "en_hash": "9c1ad6a880071ad4",
+   "fr_hash": "312a1bc199a17439"
   }
  ],
- "en_commit": "8067e5b"
+ "en_commit": "94106f9"
 }

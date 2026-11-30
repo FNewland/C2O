@@ -1,20 +1,22 @@
 ---
 title: "Référence MCS et MPS pour les étudiants"
-subtitle: "ORBIT NORTH · aide-mémoire des outils d'exploitation, semaine 3"
+subtitle: "ORBIT NORTH · aide-mémoire des outils d'exploitation"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Été 2026"
-version: "v1 — 2026-05-05"
+term: "Hiver 2027"
+version: "v2 — 2026-11-29"
 language: fr
 brand: uottawa-horizon
 publisher: "Faculté de génie · École de conception et d'innovation pédagogique en génie (ECIPG)"
 audience: "étudiantes et étudiants"
-expected-reading: "Sections 1 – 4 avant la journée de formation 2 ; sections 5 – 7 avant la journée LEOP du mercredi"
+expected-reading: "Sections 1 – 4 avant la journée de formation 2 ; sections 5 – 7 avant la première simulation (LEOP et mise en service)"
 ---
 
 # Référence MCS et MPS pour les étudiants
 
 Ce document est la référence de l'opérateur pour les deux outils que vous
-utiliserez pendant la semaine 3 d'ORBIT NORTH :
+utiliserez pendant les semaines d'exploitation d'ORBIT NORTH (le manuel libre
+*Exploitation des missions spatiales*, livre 2, en explique le pourquoi ;
+son annexe C décrit la même console) :
 
 - **MCS** — le système de contrôle de mission (télémesure, commande,
   panneau de procédures, panneau FDIR) ;
@@ -29,8 +31,8 @@ Vous **devez** en revanche maîtriser les interfaces du MCS et du MPS.
 ## 1. La console en un coup d'œil
 
 La console par défaut est le MCS *moderne* (`smo-mcs --ui modern` ;
-`--ui classic` sert l'ancienne disposition que décrit le manuel du cours,
-partie 2, §7.1). Elle comporte quatre zones :
+`--ui classic` sert l'ancienne disposition ; le livre 2, annexe C, §C.4,
+décrit la moderne). Elle comporte quatre zones :
 
 - **Barre supérieure** — l'étiquette de mission (EO1 · EOSAT-1) ; trois
   horloges (UTC, MET et heure bord), avec une pastille TRAINING car l'horloge
@@ -73,8 +75,7 @@ L'onglet overview est toujours présent afin que chaque poste partage la même
 conscience de la situation ; les onglets propres au poste sont ceux où vous faites
 votre travail.
 
-L'aide-mémoire imprimable est le tableau 7.2 du manuel du cours, partie 2,
-§7.2. Voir un onglet n'est pas pouvoir commander depuis cet onglet :
+Le livre 2, annexe C, §C.3 à C.4, décrit les postes et les onglets. Voir un onglet n'est pas pouvoir commander depuis cet onglet :
 `allowed_services` et `allowed_func_ids` dans `positions.yaml` déterminent
 les boutons de commande actifs ; ainsi, la dynamique du vol voit l'onglet
 PROP mais ne peut pas commander de poussée.
@@ -101,9 +102,9 @@ SID 3 (TCS, 60 s) n'est donc pas obsolète au bout de 15 s. Obsolète signifie
 *je ne connais pas la valeur*, et non *la valeur est mauvaise*.
 
 La page TRD (Trends) trace les valeurs archivées d'un paramètre en fonction
-du temps. Détails complets : manuel du cours, partie 2, §7.1 (mosaïque de
-télémesure et indicateurs d'état) et §15.1 (référence condensée de la
-télémesure par sous-système).
+du temps. Détails complets : livre 2, chapitre 6 (§6.4 affichages, §6.6 limites,
+validité et péremption) et annexe B (référence de télémesure et de FDIR,
+en ligne).
 
 ---
 
@@ -114,8 +115,8 @@ fiche depuis la page PRC (Procedures) ; chaque étape **TC** porte sa commande
 et ses arguments, et le panneau remplit les champs de la commande.
 **Directe** : construire la commande sur la page CMD — choisir le service ou
 la fonction S8, remplir les champs d'arguments typés (Tab pour passer de l'un
-à l'autre, Entrée pour envoyer). Le manuel du cours, partie 2, §7.8, indique
-quand chaque voie convient.
+à l'autre, Entrée pour envoyer). Le livre 2, §6.8 (commande), et l'annexe C,
+§C.7 (exécuter une fiche du début à la fin), expliquent les deux voies.
 
 Les sept services que vous verrez le plus (`mcs/pus_services.yaml`) :
 **S1** vérification — acceptation (1.1), début (1.3), fin d'exécution (1.7)
@@ -141,7 +142,8 @@ liaison — les commandes ne montent que pendant un contact.
 
 ## 4. Le panneau de procédures
 
-Le manuel du cours, partie 2, §7.4, décrit le panneau en détail. En bref :
+Le livre 2, §7.4 (l'exécuteur de procédures), et l'annexe C, §C.6 à C.7,
+décrivent le panneau en détail. En bref :
 
 - **Charger** une fiche depuis la page PRC par son identifiant ou son titre ;
   elle devient la procédure active du quart.
@@ -161,10 +163,11 @@ Le manuel du cours, partie 2, §7.4, décrit le panneau en détail. En bref :
 
 ## 5. Le panneau FDIR
 
-Le manuel du cours, partie 2, §7.5, décrit le panneau en détail. Les règles
-proviennent de `monitoring/s12_definitions.yaml` (46 surveillances S12 : ce
+Le livre 2, §17.3 (la gestion des pannes vue par l'opérateur), et l'annexe C,
+§C.8, décrivent le panneau ; l'annexe B liste chaque règle. Les règles
+proviennent de `monitoring/s12_definitions.yaml` (41 surveillances S12 : ce
 qui est surveillé, seuil et persistance) et de `monitoring/s19_rules.yaml`
-(32 règles événement-action S19 : ce que le satellite fait de lui-même). Le
+(30 règles événement-action S19, dont 29 activées : ce que le satellite fait de lui-même). Le
 panneau liste les déclenchements actifs avec leur couleur de gravité, leur
 heure de déclenchement et leur sous-système ; les niveaux 3 et 4 affichent
 le bandeau rouge.
@@ -189,8 +192,9 @@ versée au journal de quart.
 ## 6. Le système de planification de mission (MPS)
 
 Le MPS est une application web distincte à `http://localhost:9091/`
-(disposition large à `/wide`) ; le manuel du cours, partie 2, §7.3, décrit
-ses cinq panneaux, et le §8.5 est l'exercice du jour 1.
+(disposition large à `/wide`) ; le livre 2, chapitre 8 (planification ; §8.4 le
+plan de passage), explique à quoi servent ses panneaux, et le document de la
+journée de formation 1 en donne l'exercice.
 
 - **Sélecteur de cibles** — les cibles de courants océaniques de
   `planning/imaging_targets.yaml` (`OCM-001` Gulf Stream, `OCM-002`
@@ -218,8 +222,8 @@ ses cinq panneaux, et le §8.5 est l'exercice du jour 1.
 
 ## 7. Boucle vocale et messagerie du MCS
 
-Le manuel du cours, partie 2, chapitre 9, fait référence ; le §1 de la
-journée de formation 2 en est l'entraînement.
+Le livre 2, chapitre 5 (boucles vocales), et l'annexe C, §C.5, font référence ;
+le §1 de la journée de formation 2 en est l'entraînement.
 
 - **Boucle vocale.** Un casque de téléphonie logicielle par poste sur un même
   canal de conférence. Nommer d'abord la station appelée, puis soi-même, puis
@@ -254,9 +258,9 @@ sans effet pendant la saisie dans un champ.
 | `Tab` dans le tiroir des alarmes ouvert | Parcourir ses commandes |
 
 Il n'existe ni sélecteur global de commande rapide ni raccourci de focus par
-touche de fonction en dehors de `F6`. Le manuel du cours, partie 2, §7.9,
-précise que la carte de référence de l'installation prévaut là où elle
-diffère.
+touche de fonction en dehors de `F6`. Le livre 2, annexe C, §C.10, liste les
+raccourcis ; là où votre installation diffère, sa propre carte de référence
+prévaut.
 
 ---
 
@@ -271,12 +275,15 @@ diffère.
 | Index des procédures | `configs/eosat1/procedures/procedure_index.yaml` |
 | Règles FDIR | `configs/eosat1/monitoring/s19_rules.yaml` |
 
-Références externes :
+Références externes :
+
+- *Exploitation des missions spatiales* (livre 2, CC BY 4.0) : chapitres 5 à 8, 17
+  et annexes B et C
 
 - ECSS-E-ST-70-11C — *Space segment operability* —
   https://ecss.nl/standards/active-standards/ecss-e-st-70-11c-space-segment-operability/
 - ECSS-E-ST-70-32C — *Test and operations procedures* —
   https://ecss.nl/standards/active-standards/ecss-e-st-70-32c-test-and-operations-procedures/
-- CCSDS *Packet Utilization Standard* (PUS) —
-  https://public.ccsds.org/Pubs/660x0g3.pdf
+- ECSS-E-ST-70-41C — *Telemetry and telecommand packet utilization*
+  (le Packet Utilization Standard, PUS), disponible gratuitement auprès de l'ECSS
 - NASA *Mission Operations Handbook* — https://nodis3.gsfc.nasa.gov/

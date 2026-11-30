@@ -23,7 +23,7 @@ la connaissance de la situation opérationnelle est entièrement transmise à l'
 |---|---|---|
 | obdh.mode | 0x0300 | 0 (NOMINAL) ou mode actuel |
 | eps.bat_soc | 0x0101 | Valeur actuelle (à consigner) |
-| eps.bus_voltage | 0x0105 | > 32.1 V en nominal |
+| eps.bus_voltage | 0x0105 | > 28.8 V en nominal |
 | eps.power_gen | 0x0107 | Valeur actuelle |
 | eps.power_cons | 0x0106 | Valeur actuelle |
 | eps.eclipse_flag | 0x0108 | État soleil/éclipse actuel |
@@ -104,7 +104,7 @@ séance de mesure de distance), informer l'opérateur TT&C entrant des actions r
 **GO/NO-GO:** Planning des contacts passé en revue et compris — continuer.
 
 ### Étape 4 : Vérifier les commandes enregistrées et le plan bord
-**TC:** `LIST_SCHEDULE` (Service 11, Subtype 17) — demander la synthèse du plan bord
+**TC:** `LIST_SCHEDULE` (Service 11, Subtype 16) — demander la synthèse du plan bord
 **Verify:** Passer en revue toutes les télécommandes datées du plan :
 - confirmer que toutes les commandes programmées sont toujours valides et voulues ;
 - vérifier les heures d'exécution par rapport à la prévision d'orbite mise à jour ;
@@ -147,3 +147,5 @@ l'opérateur de poste concerné pour les mettre à jour.
 - Si la télémesure est indisponible (pas de liaison) : la passation se fait sur la base du dernier
   état de télémesure connu. Le FD entrant est informé de la lacune et du prochain contact prévu. Toutes
   les dernières valeurs connues sont clairement identifiées comme périmées.
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage)

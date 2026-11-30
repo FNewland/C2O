@@ -1,0 +1,300 @@
+# COM-001 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/eps_checkout.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-001
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: EPS Power System Checkout
+  fr: Vérification de l'EPS
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: eps_tcs
+support: []
+go_authority: flight_director
+duration:
+  en: 2 orbits
+  fr: 2 orbites
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c: entry/exit states; the load-transient test no longer borrows the payload (its line is OFF until
+      COM-009 — the old Step 7 commanded a payload mode on a dark line and the mode silently reverted); OBC_SET_MODE
+      encodings corrected (0=NOMINAL, 1=SAFE).
+    fr: >-
+      2026-08c : états d'entrée et de sortie ; l'essai de transitoire de charge n'emprunte plus la charge utile
+      (sa ligne reste sur OFF jusqu'à COM-009 — l'ancienne étape 7 commandait un mode charge utile sur une ligne
+      non alimentée et le mode revenait silencieusement en arrière) ; codages d'OBC_SET_MODE corrigés (0=NOMINAL,
+      1=SAFE).
+objective:
+  en: Check the power system over a full orbit and record its baseline performance.
+  fr: Vérifier le système électrique sur une orbite complète et consigner ses performances de référence.
+trigger: null
+entry_state:
+  en: >-
+    LEOP-003 end state. Phase 5; COARSE_SUN hold; wheels disabled; payload, cooler and propulsion lines off; downlink
+    on LOW.
+  fr: >-
+    État final de LEOP-003. Phase 5 ; maintien COARSE_SUN ; roues désactivées ; lignes charge utile, refroidisseur
+    et propulsion coupées ; liaison descendante sur LOW.
+preconditions:
+- en: '`eps.spacecraft_phase` = 5; `aocs.mode` = 3'
+  fr: '`eps.spacecraft_phase` = 5 ; `aocs.mode` = 3'
+- en: Two full orbits of telemetry archived since LEOP
+  fr: Deux orbites complètes de télémesure archivées depuis la LEOP
+- en: Two-way link, margin > 3 dB
+  fr: Liaison bidirectionnelle, marge > 3 dB
+- en: '`eps.bat_soc` > 70 %'
+  fr: '`eps.bat_soc` > 70 %'
+- en: No open EPS anomaly
+  fr: Aucune anomalie EPS ouverte
+telemetry:
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.8 V in eclipse (cross-check)
+    fr: ≥ 28,8 V en éclipse (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: eps.bat_voltage
+  label:
+    en: Battery voltage
+    fr: Tension batterie
+  expected:
+    en: 24.0–33.6 V
+    fr: 24,0–33,6 V
+  watch_for: null
+  red_line: < 24.6 or > 34.3 V
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 70 % start; > 50 % at eclipse exit (governs)'
+    fr: '> 70 % au départ ; > 50 % en sortie d''éclipse (critère)'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.power_gen
+  label:
+    en: Power generation
+    fr: Puissance produite
+  expected:
+    en: 40–90 W sunlit, sun-pointed
+    fr: 40–90 W au soleil, pointé
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.pl_htr_bat
+  label:
+    en: Power line Battery heater
+    fr: Ligne d'alimentation réchauffeur batterie
+  expected:
+    en: back to entry value
+    fr: revenue à la valeur d'entrée
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: '`eps.bus_voltage` < 28.4 V (shed level): go to CTG-001.'
+    fr: 'ABANDON : `eps.bus_voltage` < 28,4 V (seuil de délestage) : passer à CTG-001.'
+  goto:
+  - CTG-001
+- kind: HOLD
+  text:
+    en: '`eps.bat_soc` < 50 %: cut non-essential loads; check sun-pointing.'
+    fr: 'ATTENTE : `eps.bat_soc` < 50 % : couper les charges non essentielles ; vérifier le pointage solaire.'
+  goto: []
+- kind: IF
+  text:
+    en: '< 35 W in sunlight, sun-pointed: read the two wing currents; log; see CTG-009.'
+    fr: 'SI : < 35 W au soleil, pointé : lire les courants des deux panneaux ; consigner ; voir CTG-009.'
+  goto:
+  - CTG-009
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Record bus voltage
+    fr: Consigner la tension du bus
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.bus_voltage` 28.4–34.0 V (full battery ≈ 33.4 V)'
+    fr: '`eps.bus_voltage` 28,4–34,0 V (batterie pleine ≈ 33,4 V)'
+- n: '2'
+  title:
+    en: Record battery voltage and SoC
+    fr: Consigner tension et état de charge batterie
+  who: eps_tcs
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: eps.bat_voltage
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: eps.bat_soc
+  expected:
+  - en: '`eps.bat_voltage` 24.0–33.6 V; `eps.bat_soc` > 70 %'
+    fr: '`eps.bat_voltage` 24,0–33,6 V ; `eps.bat_soc` > 70 %'
+- n: '3'
+  title:
+    en: Sunlit array performance
+    fr: Performances du générateur au soleil
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.power_gen` 40–90 W (sunlit, stable pointing)'
+    fr: '`eps.power_gen` 40–90 W (au soleil, pointage stable)'
+- n: '4'
+  title:
+    en: Monitor the eclipse discharge
+    fr: Suivre la décharge en éclipse
+  who: eps_tcs
+  action:
+  - en: EPS HK at entry and mid-eclipse (eclipse 33–35 min).
+    fr: HK EPS à l'entrée et à mi-éclipse (éclipse de 33 à 35 min).
+  expected:
+  - en: '`eps.power_gen` ≈ 0 W ≤ 30 s of entry'
+    fr: '`eps.power_gen` ≈ 0 W ≤ 30 s après l''entrée'
+  - en: SoC falling < 1.5 %/min; bus ≥ 28.8 V
+    fr: État de charge en baisse < 1,5 %/min ; bus ≥ 28,8 V
+- n: '5'
+  title:
+    en: Check charge recovery
+    fr: Contrôler la reprise de charge
+  who: eps_tcs
+  action:
+  - en: EPS HK at eclipse exit + 5 min.
+    fr: HK EPS à la sortie d'éclipse + 5 min.
+  expected:
+  - en: '`eps.power_gen` > 35 W; SoC rising'
+    fr: '`eps.power_gen` > 35 W ; état de charge en hausse'
+- n: '6'
+  title:
+    en: Verify the orbit power budget
+    fr: Vérifier le bilan de puissance sur l'orbite
+  who: eps_tcs
+  action:
+  - en: Compare orbit-average generation and consumption.
+    fr: Comparer production et consommation moyennes sur l'orbite.
+  expected:
+  - en: Generation > consumption
+    fr: Production > consommation
+  - en: SoC at eclipse exit > 50 %
+    fr: État de charge en sortie d'éclipse > 50 %
+- n: '7'
+  title:
+    en: Load-transient test (battery heater line)
+    fr: Essai de transitoire de charge (ligne réchauffeur batterie)
+  who: eps_tcs
+  action:
+  - en: Record `eps.pl_htr_bat` first.
+    fr: Consigner d'abord `eps.pl_htr_bat`.
+  caution:
+  - en: Switch off only if the line was off at entry.
+    fr: Ne couper que si la ligne était coupée à l'entrée.
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=5 (htr_bat)
+  - pus: TC[8,1]
+    name: EPS_POWER_OFF
+    args: line_index=5 (htr_bat)
+  expected:
+  - en: Bus stays ≥ 28.4 V; settles ≤ 10 s
+    fr: Bus maintenu ≥ 28,4 V ; stabilisé ≤ 10 s
+  - en: '`eps.pl_htr_bat` = entry value'
+    fr: '`eps.pl_htr_bat` = valeur d''entrée'
+  go:
+    en: EPS checkout complete
+    fr: Vérification de l'EPS terminée
+end_state:
+- en: Unchanged from the entry state; EPS baseline recorded
+  fr: Inchangé par rapport à l'état d'entrée ; référence EPS consignée
+next_card:
+  id: COM-002
+  title:
+    en: TCS Verification
+    fr: Vérification du TCS
+  note: null
+signoff:
+  lead: eps_tcs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: Bus voltage confirmed following the battery (at or below the 33.4V cap) / Battery voltage and
+    SOC nominal (> 70% after full charge) / Solar array generating 40-90W in sunlight (wings deployed, sun-pointed)
+    / Eclipse discharge rate within prediction / Charge recovery nominal after eclipse exit / Positive orbit-average
+    energy balance confirmed / Bus regulation stable under transient loads / EPS Checkout Report generated with
+    baseline values
+  fr: null
+- en: >-
+    C1 cut, background: Verify bus voltage regulation, battery health and charge/discharge characteristics, solar
+    array performance at various sun angles, and overall power budget. Establish baseline performance values for
+    mission operations.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If power generation < 35 W in sunlight with good sun-pointing: Check the per-wing currents
+    via `GET_PARAM(eps.sa_wing_py_current)` (+Y wing) and `GET_PARAM(eps.sa_wing_my_current)` (−Y wing). If one
+    wing underperforming, log anomaly. Assess single-wing power budget viability.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If battery SOC < 50% at end of eclipse: Reduce operational load. Defer commissioning activities
+    requiring high power. Re-assess power budget.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If charge recovery rate below prediction: Check solar array degradation. Verify battery
+    charge controller via `GET_PARAM(eps.bat_current)`. If charge controller fault suspected, investigate redundant
+    path.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If bus voltage oscillation detected: Check regulation mode via `GET_PARAM(eps.bat_capacity_wh)`.
+    Log anomaly for EPS engineer review. If unstable, command `OBC_SET_MODE(mode=1)` (SAFE) with FD approval; restore
+    with mode=0 (NOMINAL) after investigation.
+  fr: null
+position_roles:
+  flight_director: Authorize power line switching
+  eps_tcs: Execute EPS tests, verify power distribution
+source:
+  en: sim/configs/eosat1/procedures/commissioning/eps_checkout.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/eps_checkout.md
+  baseline: 4a59821
+  index_name: EPS Checkout
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (7 steps, 10 TCs, 418 words on the do side)
+  stats:
+    steps: 7
+    tc: 10
+    branches: 0
+    tlm_rows: 5
+    do_words: 418
+    brief_words: 282
+  flags:
+  - 'tlm-derived: 5 of 5 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 9

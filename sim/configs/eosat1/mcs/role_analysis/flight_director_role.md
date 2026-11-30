@@ -93,7 +93,7 @@ The Flight Director has `allowed_commands: "all"`, granting access to every comm
 - `CONNECTION_TEST` (S17.1) -- Link verification during pass startup
 - `HK_REQUEST` (S3.27) -- One-shot health check across all SIDs (1-6, 10)
 - `OBC_SET_MODE` (S8, func_id 40) -- Direct spacecraft mode control
-- `SET_TIME` (S9.1) -- Time synchronisation authority
+- `SET_TIME` (S9.128) -- Time synchronisation authority
 - All critical commands (OBC_REBOOT, OBC_SWITCH_UNIT) require FD authorization
 
 ### Telemetry
@@ -148,7 +148,7 @@ The Flight Director holds GO/NO-GO authority for every major operational decisio
 
 ### Activity GO/NO-GO
 - **Mode transitions:** Every AOCS mode change, OBC mode change, or payload mode change requires FD authorization.
-- **Critical commands:** OBC_REBOOT (func_id 42, criticality: critical), OBC_SWITCH_UNIT (func_id 43, criticality: critical), DELETE_ALL_SCHEDULED (S11.11, criticality: caution), DELETE_STORE (S15.11, criticality: caution).
+- **Critical commands:** OBC_REBOOT (func_id 42, criticality: critical), OBC_SWITCH_UNIT (func_id 43, criticality: critical), DELETE_ALL_SCHEDULED (S11.3, criticality: caution), DELETE_STORE (S15.11, criticality: caution).
 - **Software upload:** GO/NO-GO at each stage (memory load, verify, boot).
 
 ### Emergency Authority

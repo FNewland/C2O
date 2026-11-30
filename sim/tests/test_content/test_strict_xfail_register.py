@@ -32,13 +32,9 @@ CURRENT_RELEASE = "2026-08"
 #: `resolve_by` is a release string compared lexically — the format is
 #: `YYYY-MM`, so lexical order is chronological order.
 REGISTER: dict[tuple[str, str], tuple[str, str, str]] = {
-    ("tests/test_content/test_s19_rules_content.py",
-     "test_no_rule_is_misrouted"): (
-        "2026-06", "2026-10",
-        "13 shipped S19 rules dispatch an S8 func contradicting their "
-        "description. Blanket-remapping S19 is explicitly forbidden (the "
-        "2026-06 session established that lesson); each rule needs a "
-        "per-rule ruling from Flight Ops. DECISIONS.md 'Also open'."),
+    # test_no_rule_is_misrouted left the register 2026-11-28: the last
+    # misrouted rules (1002, 1003, 5001, 5002, 6003) were fixed per rule
+    # under the Book 2 baseline ruling; the test is now a plain pass.
     ("tests/test_content/test_s19_rules_content.py",
      "test_no_rule_trigger_contradicts_its_description"): (
         "2026-07", "2026-10",

@@ -147,7 +147,7 @@ def test_drift_survives_reboot_but_the_clock_does_not():
     assert m._state.clock_drift_ppm == drift
 
 
-# ── 3. Ground set (S9,1) ─────────────────────────────────────────────
+# ── 3. Ground set (S9,128) ─────────────────────────────────────────────
 
 def test_set_time_sets_ref_ground_and_reports_signed_jump():
     m = make_model()
@@ -539,7 +539,7 @@ def test_same_seed_gives_an_identical_clock_history():
 
 # ── 10. Dispatcher paths, against a real engine ──────────────────────
 #
-# These exercise the S9,1 / S9,2 / S8 func 80 handlers and the time-jump
+# These exercise the S9,128 / S9,129 / S8 func 80 handlers and the time-jump
 # guard in service_dispatch.py, which is where the Unix/J2000 epoch bug lived.
 
 import struct
@@ -566,21 +566,21 @@ def _events(eng) -> list[dict]:
     return out
 
 
-def test_s9_1_set_time_over_the_wire(engine):
+def test_s9_128_set_time_over_the_wire(engine):
     obdh = engine.subsystems["obdh"]
-    tc = build_tc_packet(apid=1, service=9, subtype=1,
+    tc = build_tc_packet(apid=1, service=9, subtype=128,
                          data=struct.pack(">I", 900_000_000), seq_count=1)
     engine._dispatch_tc(tc)
     assert obdh.get_obc_time_s() == pytest.approx(900_000_000.0)
     assert obdh._state.time_ref == TIME_REF_GROUND
     ev = [e for e in _events(engine) if e["event_id"] == 0x030C]
-    assert len(ev) == 1, "S9,1 must raise the clock-set event"
+    assert len(ev) == 1, "S9,128 must raise the clock-set event"
     assert "jump +900000000" in ev[0]["description"]
 
 
-def test_s9_1_accepts_the_six_octet_coarse_plus_fine_body(engine):
+def test_s9_128_accepts_the_six_octet_coarse_plus_fine_body(engine):
     obdh = engine.subsystems["obdh"]
-    tc = build_tc_packet(apid=1, service=9, subtype=1,
+    tc = build_tc_packet(apid=1, service=9, subtype=128,
                          data=struct.pack(">IH", 1000, 32768), seq_count=2)
     engine._dispatch_tc(tc)
     assert obdh.get_obc_time_s() == pytest.approx(1000.5)
@@ -589,7 +589,7 @@ def test_s9_1_accepts_the_six_octet_coarse_plus_fine_body(engine):
 def test_s9_2_time_report_carries_the_onboard_clock(engine):
     obdh = engine.subsystems["obdh"]
     obdh.handle_command({"command": "set_time", "cuc_seconds": 1234.5})
-    pkts = engine._dispatcher._handle_s9(2, b"")
+    pkts = engine._dispatcher._handle_s9(129, b"")
     assert len(pkts) == 1
     from smo_common.protocol.ecss_packet import decommutate_packet
     dec = decommutate_packet(pkts[0])

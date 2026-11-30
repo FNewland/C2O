@@ -1,0 +1,324 @@
+# NOM-014 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/eol_disposal.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+# Edited by agent E1 (2026-11-28): split at the propulsion safing, next card EOL-001 (ruling 13)
+schema: ops-card/1
+id: NOM-014
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: End-of-Life Disposal Burns
+  fr: Poussées de retrait en fin de vie
+phase:
+  en: End of life
+  fr: Fin de vie
+lead: propulsion
+support:
+- aocs
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: About 1 day (six burns on consecutive orbits)
+  fr: Environ 1 jour (six poussées sur orbites consécutives)
+revision:
+  id: '1.1'
+  date: '2026-11-28'
+  note:
+    en: >-
+      Split at the propulsion safing (ruling 13): payload, wheels, battery and RF silence now in EOL-001 and EOL-002.
+    fr: >-
+      Scindée à la mise en sécurité de la propulsion (décision 13) : charge utile, roues, batterie et silence radio dans
+      EOL-001 et EOL-002.
+objective:
+  en: >-
+    Lower the perigee to about 390 km so EOSAT-1 re-enters within 5 years at solar minimum, then deplete the propellant
+    and make the propulsion safe.
+  fr: >-
+    Abaisser le périgée à environ 390 km pour une rentrée sous 5 ans au minimum solaire, puis épuiser l'ergol et mettre
+    la propulsion en sécurité.
+trigger: null
+entry_state:
+  en: Phase 6 kept throughout. Plan 6 × 5.72 m/s retrograde = 34.3 m/s.
+  fr: Phase 6 maintenue. Plan 6 × 5,72 m/s rétrogrades = 34,3 m/s.
+preconditions:
+- en: End of mission declared; last data downlinked
+  fr: Fin de mission déclarée ; dernières données vidées
+- en: '`eps.bat_soc` > 55 %'
+  fr: '`eps.bat_soc` > 55 %'
+- en: '`prop.dv_remaining` ≥ 38 m/s (34.3 + 10 %)'
+  fr: '`prop.dv_remaining` ≥ 38 m/s (34,3 + 10 %)'
+- en: FDYN plan for six daylight burns
+  fr: Plan FDYN de six poussées de jour
+telemetry:
+- parameter: prop.dv_remaining
+  label:
+    en: Δv remaining
+    fr: Δv restant
+  expected:
+    en: ≥ 38 m/s at start
+    fr: ≥ 38 m/s au départ
+  watch_for: null
+  red_line: < 1 or > 100 m/s
+  derived: false
+- parameter: prop.burn_dv_achieved
+  label:
+    en: Δv achieved per burn
+    fr: Δv obtenu par poussée
+  expected:
+    en: 5.72 m/s ± 2 % each
+    fr: 5,72 m/s ± 2 % chacune
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.gps_alt
+  label:
+    en: GPS altitude
+    fr: Altitude GPS
+  expected:
+    en: minimum 380–400 km after
+    fr: minimum 380–400 km après
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: prop.propellant_mass
+  label:
+    en: Propellant remaining
+    fr: Ergol restant
+  expected:
+    en: < 5 g at depletion
+    fr: < 5 g à l'épuisement
+  watch_for: null
+  red_line: < 5 or > 401 g
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: 'A burn aborts: NOM-013 abort rules, then CTG-028; FDYN re-plans the rest from the new orbit.'
+    fr: >-
+      ABANDON : une poussée s'interrompt : règles d'abandon de NOM-013, puis CTG-028 ; FDYN replanifie la suite depuis la
+      nouvelle orbite.
+  goto:
+  - NOM-013
+  - CTG-028
+- kind: IF
+  text:
+    en: >-
+      Δv below plan: lower the perigee as far as possible (≈ 3.6 km per m/s); report the residual lifetime.
+    fr: >-
+      SI : Δv inférieur au plan : abaisser le périgée autant que possible (≈ 3,6 km par m/s) ; rapporter la durée de vie
+      résiduelle.
+  goto: []
+- kind: IF
+  text:
+    en: 'Propulsion unusable: safe it (step 7), then EOL-001; report non-compliance.'
+    fr: >-
+      SI : propulsion inutilisable : la mettre en sécurité (étape 7), puis EOL-001 ; signaler la non-conformité.
+  goto:
+  - EOL-001
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Check propulsion; raise the burn watchdog
+    fr: Contrôler la propulsion ; relever le chien de garde
+  who: propulsion
+  tc:
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: propulsion HK
+    args_fr: HK propulsion
+  - pus: TC[8,1]
+    name: PROP_SET_LIMITS
+    args: t_burn_max_s=600
+  expected:
+  - en: '`prop.state` = 0; pressure in band; Δv ≥ 38 m/s'
+    fr: '`prop.state` = 0 ; pression dans la plage ; Δv ≥ 38 m/s'
+- n: '2'
+  title:
+    en: Power, preheat, open valves (T−25 min)
+    fr: Alimenter, préchauffer, ouvrir les vannes (T−25 min)
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=8 (prop)
+  - pus: TC[8,1]
+    name: HEATER_THRUSTER
+    args: on=1
+  - pus: TC[8,1]
+    name: PROP_ISO_OPEN
+    args: branch=2 (both)
+    args_fr: branch=2 (les deux)
+  expected:
+  - en: '`eps.pl_prop` = 1; latch valves open; catbed ≥ 180 °C ≤ 25 min'
+    fr: '`eps.pl_prop` = 1 ; vannes ouvertes ; lit ≥ 180 °C ≤ 25 min'
+- n: '3'
+  title:
+    en: Retrograde inertial hold
+    fr: Maintien inertiel rétrograde
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_TARGET_QUAT
+    args: retrograde quaternion
+    args_fr: quaternion rétrograde
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=9 (INERTIAL)
+  expected:
+  - en: '`aocs.mode` = 9 (≤ 120 s); error < 0.5° ≤ 600 s'
+    fr: '`aocs.mode` = 9 (≤ 120 s) ; erreur < 0,5° ≤ 600 s'
+- n: '4'
+  title:
+    en: Disposal burn (× 6)
+    fr: Poussée de retrait (× 6)
+  who: propulsion
+  tc:
+  - pus: TC[8,1]
+    name: PROP_SET_BURN
+    args: dv_m_s=5.72, retrograde, Δv cut-off
+    args_fr: dv_m_s=5,72, rétrograde, coupure Δv
+    criticality: critical
+  - pus: TC[8,1]
+    name: PROP_ARM
+    args: arm_code=<arm key>
+    args_fr: arm_code=<clé d'armement>
+    criticality: critical
+  - pus: TC[8,1]
+    name: PROP_EXECUTE
+    criticality: critical
+  - pus: TC[8,1]
+    name: PROP_DISARM
+  expected:
+  - en: Time within 10 % of FDYN; done ≤ 600 s; Δv ± 2 %
+    fr: Durée à 10 % près ; fin ≤ 600 s ; Δv ± 2 %
+  if_not:
+    en: Repeat 3–4 for all six (NOMINAL between)
+    fr: Reprendre 3–4 pour les six (NOMINAL entre)
+- n: '5'
+  title:
+    en: Confirm the disposal orbit (one orbit of GPS)
+    fr: Confirmer l'orbite de retrait (une orbite de GPS)
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: GPS navigation HK
+    args_fr: HK navigation GPS
+  expected:
+  - en: Min `aocs.gps_alt` 380–400 km; life < 5 yr (solar min)
+    fr: '`aocs.gps_alt` min 380–400 km ; durée < 5 ans (min. solaire)'
+- n: '6'
+  title:
+    en: Deplete the propellant (retrograde hold, daylight)
+    fr: Épuiser l'ergol (maintien rétrograde, de jour)
+  who: propulsion
+  tc:
+  - pus: TC[8,1]
+    name: PROP_SET_BURN
+    args: dv_m_s=remaining, retrograde, open loop
+    args_fr: dv_m_s=restant, rétrograde, boucle ouverte
+    criticality: critical
+  - pus: TC[8,1]
+    name: PROP_ARM
+    args: arm_code=<arm key>
+    args_fr: arm_code=<clé d'armement>
+    criticality: critical
+  - pus: TC[8,1]
+    name: PROP_EXECUTE
+    criticality: critical
+  expected:
+  - en: '`prop.propellant_mass` < 5 g ≤ 900 s (split if > 600 s)'
+    fr: '`prop.propellant_mass` < 5 g ≤ 900 s (fractionner si > 600 s)'
+- n: '7'
+  title:
+    en: Safe and inhibit propulsion
+    fr: Mettre en sécurité et inhiber la propulsion
+  who: propulsion
+  tc:
+  - pus: TC[8,1]
+    name: PROP_DISARM
+  - pus: TC[8,1]
+    name: HEATER_THRUSTER
+    args: on=0
+  - pus: TC[8,1]
+    name: PROP_INHIBIT_SET
+    args: on=1
+  - pus: TC[8,1]
+    name: EPS_POWER_OFF
+    args: line_index=8 (prop)
+  expected:
+  - en: '`prop.state` = 0; inhibit latched; `eps.pl_prop` = 0; log tank pressure'
+    fr: '`prop.state` = 0 ; inhibit verrouillé ; `eps.pl_prop` = 0 ; consigner la pression'
+end_state:
+- en: Perigee ≈ 390 km; lifetime < 5 years at solar minimum
+  fr: Périgée ≈ 390 km ; durée de vie < 5 ans au minimum solaire
+- en: Propellant < 5 g; propulsion disarmed, inhibited, line off; burn data logged for EOL-003
+  fr: >-
+    Ergol < 5 g ; propulsion désarmée, inhibée, ligne coupée ; données de poussée consignées pour EOL-003
+next_card:
+  id: EOL-001
+  title:
+    en: Passivation of On-Board Autonomy and Stored Energy
+    fr: Passivation de l'autonomie de bord et de l'énergie stockée
+  note: null
+signoff:
+  lead: propulsion
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: The earlier "1.7-4.8 years, no deorbit capability" was derived at the retired 450 km altitude. Derivation
+    and budget:. Each retrograde burn lowers the orbit on the opposite side, so the burn point stays the apogee and every
+    burn lowers the same perigee. Six burns keep each one inside the arm interlocks (daylight, attitude error < 2°) and
+    inside the 600 s burn watchdog set in Step 3.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`prop.dv_remaining` below the plan.** Lower the perigee as far as the propellant allows and report
+    the achieved residual lifetime. Every 1 m/s of retrograde dV lowers the perigee by about 3.6 km.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Propulsion unusable at end of life.** The spacecraft decays naturally in about 5 years at mean
+    solar activity, 14 at solar minimum. Passivate (Steps 9-12) and report the non-compliance.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Mission phase.** There is no DISPOSAL phase in `SYS_SET_MISSION_PHASE` (phases 3-6 only). The
+    spacecraft stays in phase 6 throughout; the propulsion interlock needs it.
+  fr: null
+- en: >-
+    E1 (2026-11-28): ruling 13. The card ends at the propulsion safing (simulator procedure step 9; card step 7) with next
+    card EOL-001. The former card steps 8 (payload off, wheels spun down), 9 (charge regulator off) and 10 (RF silence)
+    are flown in EOL-001 and EOL-002. The card is printed in Chapter 19 beside EOL-001…003. No new card ID was needed: NOM-014
+    is itself the disposal-burn card.
+  fr: null
+position_roles:
+  flight_director: Authorise the disposal plan and each burn
+  propulsion: Burn watchdog, preheat, six retrograde burns, depletion, safing
+  aocs: Retrograde inertial hold for each burn; disposal orbit from GPS
+  eps_tcs: Propulsion line and thruster heater
+source:
+  en: sim/configs/eosat1/procedures/nominal/eol_disposal.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/eol_disposal.md
+  baseline: 4a59821
+  index_name: End-of-Life Disposal (Perigee Lowering and Passivation)
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (12 steps, 27 TCs, 351 words on the do side)
+  stats:
+    steps: 12
+    tc: 27
+    branches: 0
+    tlm_rows: 6
+    do_words: 351
+    brief_words: 347
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'hex-left: 0xA5C3'
+  - 'code-ref: `subsystems/prop.yaml`'
+  - 'tlm-derived: 6 of 18 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 0

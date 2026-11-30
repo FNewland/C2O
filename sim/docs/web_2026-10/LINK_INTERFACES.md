@@ -64,7 +64,7 @@ Six hard constraints found in the code (details in §1–§4):
     (`smo-common/.../telemetry/tm_builder.py:213-234`).
   - Measured HK packet sizes from `configs/eosat1/telemetry/hk_structures.yaml`: SID1 105 B, SID2 152 B (largest HK),
     SID3 49, SID4 88, SID5 75, SID6 65, SID7 101, SID8 45, SID9 59, SID11 29 (beacon), SID12 59.
-  - **S13.4 image segment = 6 + 9 + 4 + 1024 + 2 = 1045 B** (`service_dispatch.py:2665-2672`), the largest routine TM
+  - **S13.131 image segment = 6 + 9 + 4 + 1024 + 2 = 1045 B** (`service_dispatch.py:2665-2672`), the largest routine TM
     packet.
   - "Report all" packets are segmented to about 256 B with CCSDS grouping flags (`tm_builder.py:236-260`). The MCS
     reassembles them and discards a continuation that has no first segment (`server.py:1639-1670`), so **dropping one
@@ -195,12 +195,12 @@ So the GSG should RST TC clients when the link drops (`sock.setsockopt(SO_LINGER
 |---|---|---|
 | ×1, LOW, real-time HK only | ~220 B/s | ~2.3 |
 | ×1, HIGH, S15 HK-store dump (about 100 B per packet) | 16 kB/s | ~150 |
-| ×1, HIGH, S13 image (1045 B segments, **one per S13.3 TC**, `service_dispatch.py:2630-2672`) | ≤ 16 kB/s | ≤ 15 (TC-paced) |
+| ×1, HIGH, S13 image (1045 B segments, **one per S13.130 TC**, `service_dispatch.py:2630-2672`) | ≤ 16 kB/s | ≤ 15 (TC-paced) |
 | ×10, HIGH dump | 160 kB/s | ~1 500 |
 | ×60, HIGH dump | ~960 kB/s | ~9 000 (per 1 s tick; bounded by `tm_queue` 2000 per tick and 5000 dump pending, so the sim drops the excess itself) |
 
 - **Image product:** the payload "transfer engine" only drains a counter (0x062E) and emits no TM bytes
-  (`service_dispatch.py:2597-2616`). Image bytes cross the link only as S13.4 responses.
+  (`service_dispatch.py:2597-2616`). Image bytes cross the link only as S13.131 responses.
 - **STATE push:** `/api/state` JSON measured at **10.8 kB** (447 entries in `params`), 1 Hz, so about 11 kB/s
   uncompressed. Use WS `compress` (permessage-deflate). The instructor snapshot is **23.6 kB**, polled every 2 s by each
   instructor tab (`instructor.js` header). Design the link for **≥ 1 MB/s bursts**, with typical traffic under
@@ -382,7 +382,7 @@ The proxy must pass through `ETag`, `If-None-Match` and 304 responses.
 ## 4. Delayed-TM dumps (S15)
 
 ### 4.1 Writer (simulator)
-- `SimulationEngine.queue_dump(store_id)` (`engine.py:3418-3482`) is called from the S15.9 handler **on the tick
+- `SimulationEngine.queue_dump(store_id)` (`engine.py:3418-3482`) is called from the S15.128 handler **on the tick
   thread**.
   - It copies the store packets into `_dump_pending` (cap 5000) for paced emission.
   - It **synchronously writes the complete raw dump** to `self._dump_dir / f"dump_sid{store_id:02d}_{YYYYMMDDThhmmssZ}.bin"`
@@ -611,7 +611,7 @@ implements the same sorted-path sha256 pattern.
     - With 200 ms injected one-way delay at ×60, `|MCS sim_now − engine._sim_time| < 1 tick × speed` (about 60 s).
     - Link DOWN gives MCS `503 No TC connection` within 3 s and GSG `/api/state` 503 after 5 s, and the rfsim TM socket
       stays open.
-    - S15.9 dump: same name and sha256 in both dump dirs, and `GET /api/dumps` on the MCS lists it.
+    - S15.128 dump: same name and sha256 in both dump dirs, and `GET /api/dumps` on the MCS lists it.
   - Use `pytest-timeout` (installed).
 
 ---

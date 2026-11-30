@@ -78,8 +78,8 @@ Verification.
 (this runs through the eclipse and into pass 4 — heat sink during
 eclipse, cool-down on the day side).
 
-**Pass 4.** COM-011 Payload Calibration · **COM-012 First Light** —
-acquire one image of an ocean-current target listed in
+**Pass 4.** **COM-012 First Light**, then COM-011 Payload Calibration
+(first light flies first: Book 2 Table 15.1) — acquire one image of an ocean-current target listed in
 `planning/imaging_targets.yaml`.
 
 End-of-shift target state: phase 5+ (NOMINAL ready), payload
@@ -180,8 +180,8 @@ anomaly walk-through (20 min), peer-review worksheet readout
 (20 min), lessons-learned synthesis (15 min) and the brief for
 Friday (5 min). The observer worksheets used today are *Team* and
 *Space usage*; Wednesday used *Communications* and *Technical*.
-The debrief prompts for each procedure are in textbook Part 2,
-§11.8.
+The debrief prompts for each procedure are in the instructor book,
+chapter 18 (cue cards); Book 2 Chapter 15 is the commissioning text.
 
 ---
 
@@ -200,5 +200,5 @@ References are those of the LEOP pack, §9, plus:
 - `configs/eosat1/procedures/commissioning/*.md`
 - `configs/eosat1/mcs/role_analysis/payload_ops_role.md` (today is
   heavy on payload operations)
-- Textbook Part 2, chapter 11 (commissioning operations), and the
-  instructor book, chapter 18 (cue cards)
+- *Spacecraft Mission Operations* (Book 2), chapter 15 (commissioning;
+  Table 15.1 running order), and the instructor book, chapter 18 (cue cards)

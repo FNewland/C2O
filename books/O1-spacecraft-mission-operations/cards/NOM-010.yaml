@@ -1,0 +1,294 @@
+# NOM-010 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/eclipse_transition.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-010
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Eclipse Transition
+  fr: Transition d'éclipse
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: eps_tcs
+support:
+- aocs
+- ttc
+go_authority: flight_director
+duration:
+  en: Entry −10 min to exit +5 min (eclipse 33–35 min)
+  fr: Entrée −10 min à sortie +5 min (éclipse de 33 à 35 min)
+revision: {}
+objective:
+  en: >-
+    Prepare for an eclipse, watch power, thermal and attitude through it, and confirm recovery after exit.
+  fr: >-
+    Préparer une éclipse, surveiller puissance, thermique et attitude pendant celle-ci, et confirmer le rétablissement
+    après la sortie.
+trigger: null
+entry_state:
+  en: >-
+    Routine operations; eclipse times from the orbit prediction. The AOCS hands NOMINAL to ECLIPSE and back by itself.
+  fr: >-
+    Exploitation courante ; heures d'éclipse issues de la prévision d'orbite. L'AOCS passe de lui-même de NOMINAL
+    à ECLIPSE et retour.
+preconditions:
+- en: '`obdh.mode` = 0; `ttc.link_status` = 2'
+  fr: '`obdh.mode` = 0 ; `ttc.link_status` = 2'
+- en: Eclipse entry and exit times available
+  fr: Heures d'entrée et de sortie d'éclipse disponibles
+- en: No open contingency; imaging finished
+  fr: Aucune contingence ouverte ; prise de vue terminée
+telemetry:
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 60 % at entry (governs); > 40 % at exit'
+    fr: '> 60 % à l''entrée (critère) ; > 40 % à la sortie'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.4 V throughout (cross-check)
+    fr: ≥ 28,4 V en permanence (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: eps.eclipse_flag
+  label:
+    en: Eclipse flag
+    fr: Indicateur d'éclipse
+  expected:
+    en: 0 → 1 → 0
+    fr: 0 → 1 → 0
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: tcs.temp_battery
+  label:
+    en: null
+    fr: null
+  expected:
+    en: '> +2 °C'
+    fr: '> +2 °C'
+  watch_for: null
+  red_line: < 0 or > 45 °C
+  derived: false
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 4 → 8 → 4 (automatic)
+    fr: 4 → 8 → 4 (automatique)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.power_gen
+  label:
+    en: Power generation
+    fr: Puissance produite
+  expected:
+    en: '> 25 W ≤ 60 s after exit'
+    fr: '> 25 W ≤ 60 s après la sortie'
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: '`eps.bus_voltage` < 28.4 V in eclipse: go to CTG-001.'
+    fr: 'ABANDON : `eps.bus_voltage` < 28,4 V en éclipse : passer à CTG-001.'
+  goto:
+  - CTG-001
+- kind: IF
+  text:
+    en: '`eps.bat_soc` < 50 % in eclipse: shed payload and cooler now.'
+    fr: 'SI : `eps.bat_soc` < 50 % en éclipse : délester tout de suite charge utile et refroidisseur.'
+  goto: []
+- kind: IF
+  text:
+    en: 'Zone cooling to its limit, heater not responding: CTG-004.'
+    fr: 'SI : zone refroidissant vers sa limite, réchauffeur muet : CTG-004.'
+  goto:
+  - CTG-004
+- kind: IF
+  text:
+    en: 'No ECLIPSE handover or error > 5°: CTG-002. No power after exit: CTG-009.'
+    fr: 'SI : pas de passage en ECLIPSE ou erreur > 5° : CTG-002. Pas de puissance après la sortie : CTG-009.'
+  goto:
+  - CTG-002
+  - CTG-009
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Check battery before entry
+    fr: Contrôler la batterie avant l'entrée
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.bat_soc` > 60 %; `eps.bat_temp` 0 to +40 °C'
+    fr: '`eps.bat_soc` > 60 % ; `eps.bat_temp` 0 à +40 °C'
+  if_not:
+    en: '≤ 60 %: hold, cut loads; < 50 %: do not proceed'
+    fr: '≤ 60 % : attente, réduire les charges ; < 50 % : ne pas poursuivre'
+- n: '2'
+  title:
+    en: Confirm heaters ready
+    fr: Confirmer les réchauffeurs prêts
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TCS HK
+    args_fr: HK TCS
+  expected:
+  - en: '`eps.pl_htr_bat`, `eps.pl_htr_obc` = 1 (circuits in auto)'
+    fr: '`eps.pl_htr_bat`, `eps.pl_htr_obc` = 1 (circuits en automatique)'
+  - en: Battery > +5 °C; OBC > 0 °C
+    fr: Batterie > +5 °C ; OBC > 0 °C
+  if_not:
+    en: 'Line off: `EPS_POWER_ON` (5 or 6)'
+    fr: 'Ligne coupée : `EPS_POWER_ON` (5 ou 6)'
+- n: '3'
+  title:
+    en: Cooler off if no imaging before exit
+    fr: Refroidisseur arrêté si pas de prise de vue avant la sortie
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: FPA_COOLER
+    args: on=0
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: tcs.cooler_fpa
+  expected:
+  - en: '`tcs.cooler_fpa` = 0 (≤ 5 s); load down ≈ 15 W'
+    fr: '`tcs.cooler_fpa` = 0 (≤ 5 s) ; charge en baisse ≈ 15 W'
+- n: '4'
+  title:
+    en: Observe the ECLIPSE handover (command nothing)
+    fr: Observer le passage en ECLIPSE (ne rien commander)
+  who: aocs
+  expected:
+  - en: '`aocs.mode` = 8 at entry; `aocs.commanded_mode` = 4'
+    fr: '`aocs.mode` = 8 à l''entrée ; `aocs.commanded_mode` = 4'
+  - en: '`aocs.att_error` < 1°'
+    fr: '`aocs.att_error` < 1°'
+- n: '5'
+  title:
+    en: Monitor power in eclipse (EPS HK every 30 s)
+    fr: Suivre la puissance en éclipse (HK EPS toutes les 30 s)
+  who: eps_tcs
+  expected:
+  - en: Flag 1; generation ≈ 0 W; battery current negative
+    fr: Indicateur à 1 ; production ≈ 0 W ; courant batterie négatif
+  - en: Bus ≥ 28.4 V; SoC logged every 5 min
+    fr: Bus ≥ 28,4 V ; état de charge consigné toutes les 5 min
+- n: '6'
+  title:
+    en: Monitor thermal in eclipse (TCS HK every 60 s)
+    fr: Suivre la thermique en éclipse (HK TCS toutes les 60 s)
+  who: eps_tcs
+  expected:
+  - en: Battery > +2 °C; OBC > −10 °C; heaters cycling
+    fr: Batterie > +2 °C ; OBC > −10 °C ; réchauffeurs en cycle
+- n: '7'
+  title:
+    en: Confirm generation after exit
+    fr: Confirmer la production après la sortie
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: Flag 0; `eps.power_gen` > 25 W ≤ 60 s; array currents > 0.3 A
+    fr: Indicateur à 0 ; `eps.power_gen` > 25 W ≤ 60 s ; courants des générateurs > 0,3 A
+  - en: SoC rising; minimum SoC logged
+    fr: État de charge en hausse ; minimum consigné
+- n: '8'
+  title:
+    en: Confirm the return to NOMINAL
+    fr: Confirmer le retour en NOMINAL
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  expected:
+  - en: '`aocs.mode` = 4; error < 0.1° ≤ 300 s'
+    fr: '`aocs.mode` = 4 ; erreur < 0,1° ≤ 300 s'
+  go:
+    en: Nominal configuration restored
+    fr: Configuration nominale rétablie
+end_state:
+- en: SoC stayed > 40 %, bus ≥ 28.4 V; temperatures in limits; minimum SoC logged
+  fr: État de charge resté > 40 %, bus ≥ 28,4 V ; températures dans les limites ; minimum consigné
+- en: AOCS back in NOMINAL; cooler off unless imaging planned (NOM-002)
+  fr: AOCS revenu en NOMINAL ; refroidisseur arrêté sauf prise de vue prévue (NOM-002)
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: eps_tcs
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: This procedure also covers verification of power generation resumption after eclipse exit.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If heater fails to activate and temperature drops toward lower limit: Command manual heater
+    ON. If no response, consider shedding heater power line and accepting temperature exceedance until eclipse exit.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If power generation does not resume after eclipse exit: Verify solar array orientation.
+    Check `eps.sa_a_current` and `eps.sa_b_current`. If both near zero, suspect array or AOCS attitude issue. Execute
+    AOCS sun-pointing mode recovery.
+  fr: null
+position_roles:
+  eps_tcs: Monitor power balance during eclipse
+  aocs: Monitor attitude during eclipse transition
+  ttc: Hold the link through the eclipse transition (card Cross-Position)
+source:
+  en: sim/configs/eosat1/procedures/nominal/eclipse_transition.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/eclipse_transition.md
+  baseline: 4a59821
+  index_name: Eclipse Transition
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (8 steps, 21 TCs, 309 words on the do side)
+  stats:
+    steps: 8
+    tc: 21
+    branches: 0
+    tlm_rows: 11
+    do_words: 309
+    brief_words: 227
+  flags:
+  - 'no-revision: no Revision field'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  incoming_refs: 0

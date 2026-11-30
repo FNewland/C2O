@@ -19,7 +19,7 @@ ties:
 sources:
   - design/frontend/src/workbench/VVPanel.tsx (ReviewGates)
   - design/configs/gate_exit_criteria.yaml
-  - design/docs/oer/chapters/16_cost_and_reviews.md (§ 16.3)
+  - books/D1-concurrent-spacecraft-design/chapters/16_cost_and_reviews.md (§ 16.3)
 
 setup:
   - python: {call: "video/c2ovideo/helpers.py:seed_spacecdf_eosat", app: spacecdf, save: study}

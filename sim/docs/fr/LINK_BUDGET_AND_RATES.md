@@ -199,7 +199,7 @@ configuration livrée. L'outil et le modèle de vol ne peuvent pas diverger.
 
 **Hypothèses** (toutes tirées de `configs/eosat1/subsystems/ttc.yaml`) : orbite à 513 km (altitude moyenne
 conforme au TLE, décision d'époque et d'altitude 2026-08), liaison descendante à 2200 MHz,
-PIRE de 10 dBW **au réglage NOMINAL du PA de 2 W** + antenne patch bord de 3 dBi = 13 dBW
+3,0 dBW au port d'antenne (2 W RF) **au réglage NOMINAL du PA** + antenne patch bord de 3 dBi = PIRE de 6 dBW
 (voir le §4.2 — la PIRE n'est plus une constante), affaiblissement atmosphérique de 0,5 dB au zénith
 pondéré par cosec(ε) en dessous de 30°, polarisation 0,3 dB, implémentation 2,0 dB, G/T dégradé de
 −1,5 dB en dessous de 10° et de −0,5 dB en dessous de 30°, Eb/N₀ requis de 9,6 dB sans codage diminué du
@@ -218,36 +218,36 @@ gain de codage du palier.
 
 | Station | G/T (dB/K) | SAFE | LOW | HIGH |
 |---------|-----------:|-------:|----:|-----:|
-| Inuvik | 22,0 | 59,0 | 47,0 | 36,5 |
-| Svalbard | 21,5 | 58,5 | 46,5 | 36,0 |
-| Iqaluit | 20,0 | 57,0 | 45,0 | 34,5 |
-| O'Higgins | 20,0 | 57,0 | 45,0 | 34,5 |
-| Troll | 18,5 | 55,5 | 43,5 | **33,0** |
+| Inuvik | 22,0 | 52,0 | 40,0 | 29,5 |
+| Svalbard | 21,5 | 51,5 | 39,5 | 29,0 |
+| Iqaluit | 20,0 | 50,0 | 38,0 | 27,5 |
+| O'Higgins | 20,0 | 50,0 | 38,0 | 27,5 |
+| Troll | 18,5 | 48,5 | 36,5 | **26,0** |
 
 **Marge de liaison (dB) à 10° d'élévation — là où s'ouvre le verrou du palier HIGH :**
 
 | Station | SAFE | LOW | HIGH |
 |---------|-------:|----:|-----:|
-| Inuvik | 63,2 | 51,2 | 40,6 |
-| Svalbard | 62,7 | 50,7 | 40,1 |
-| Iqaluit | 61,2 | 49,2 | 38,6 |
-| O'Higgins | 61,2 | 49,2 | 38,6 |
-| Troll | 59,7 | 47,7 | 37,1 |
+| Inuvik | 56,2 | 44,2 | 33,6 |
+| Svalbard | 55,7 | 43,7 | 33,1 |
+| Iqaluit | 54,2 | 42,2 | 31,6 |
+| O'Higgins | 54,2 | 42,2 | 31,6 |
+| Troll | 52,7 | 40,7 | 30,1 |
 
 **Marge de liaison (dB) au zénith :**
 
 | Station | SAFE | LOW | HIGH |
 |---------|-------:|----:|-----:|
-| Inuvik | 75,2 | 63,2 | 52,6 |
-| Svalbard | 74,7 | 62,7 | 52,1 |
-| Iqaluit | 73,2 | 61,2 | 50,6 |
-| O'Higgins | 73,2 | 61,2 | 50,6 |
-| Troll | 71,7 | 59,7 | 49,1 |
+| Inuvik | 68,2 | 56,2 | 45,6 |
+| Svalbard | 67,7 | 55,7 | 45,1 |
+| Iqaluit | 66,2 | 54,2 | 43,6 |
+| O'Higgins | 66,2 | 54,2 | 43,6 |
+| Troll | 64,7 | 52,7 | 42,1 |
 
 ### 4.1 Lecture du tableau
 
 **Chaque échelon boucle partout, avec des dizaines de décibels d'avance.** Le pire cas de
-toute la matrice est HIGH à Troll à 5°, et il dispose encore de 33,0 dB. À 513 km d'une
+toute la matrice est HIGH à Troll à 5°, et il dispose encore de 26,0 dB. À 513 km d'une
 parabole polaire professionnelle, une liaison en bande S de 2 W n'est pas limitée en puissance. Quiconque a
 appris qu'un débit se choisit en cherchant le point où la marge s'épuise devrait s'arrêter et
 examiner ce tableau, car c'est la situation réelle la plus courante, et elle enseigne une
@@ -262,8 +262,8 @@ Modéliser une fausse falaise à 10° aurait été plus facile à expliquer, et 
 
 | Palier | Rapport de débits | Terme de débit | Changement de codage | Prédit | Mesuré (Iqaluit à 5°) |
 |------|-----------:|----------:|---------------|----------:|----------------------:|
-| SAFE → LOW | 16× | −12,04 dB | aucun | −12,04 dB | 57,0 − 45,0 = **−12,0 dB** |
-| LOW → HIGH | 8× | −9,03 dB | conv+RS 7,5 → RS 6,0 dB | −10,53 dB | 45,0 − 34,5 = **−10,5 dB** |
+| SAFE → LOW | 16× | −12,04 dB | aucun | −12,04 dB | 50,0 − 38,0 = **−12,0 dB** |
+| LOW → HIGH | 8× | −9,03 dB | conv+RS 7,5 → RS 6,0 dB | −10,53 dB | 38,0 − 27,5 = **−10,5 dB** |
 
 Si un jeu de mesures ne montre pas ces deux paliers, le défaut est dans le modèle, et non dans la
 liaison. C'est précisément cette vérification que l'étape 2a de COM-006 a pour objet d'effectuer.
@@ -284,9 +284,9 @@ EIRP(P) = eirp_dbw + 10·log₁₀(P / pa_ref_power_w)      pa_ref_power_w = 2.0
 
 | Niveau `TTC_SET_TX_POWER` | Sortie RF | ΔPIRE | Échelon LOW à Iqaluit, 5° |
 |---|---:|---:|---:|
-| 0 `LOW` | 1,0 W | −3,01 dB | 42,0 dB |
-| 1 `NOMINAL` | 2,0 W | 0,00 dB | **45,0 dB** |
-| 2 `HIGH` | 5,0 W | +3,98 dB | 49,0 dB |
+| 0 `LOW` | 1,0 W | −3,01 dB | 35,0 dB |
+| 1 `NOMINAL` | 2,0 W | 0,00 dB | **38,0 dB** |
+| 2 `HIGH` | 5,0 W | +3,98 dB | 42,0 dB |
 
 Retranchez 3,01 dB de toute valeur du §4 pour la lire au réglage LOW du PA, ou ajoutez
 3,98 dB pour la lire au réglage HIGH.
@@ -299,13 +299,14 @@ la seule raison d'être est d'échanger débit et puissance contre la stabilité
 la liaison. `ttc.eirp_dbw` (0x052C) rend désormais compte de la valeur réelle, si bien que l'effet est visible
 depuis le sol.
 
-Deux réserves sur les niveaux absolus sont consignées dans `ttc.yaml` plutôt que reportées en silence :
-10 dBW à 2 W RF suppose 7 dB de gain dont un 6U ne dispose pas (la valeur honnête est une
-PIRE totale de 6 dBW, c.-à-d. que chaque marge donnée ici est optimiste d'env. 7 dB), et un palier « HIGH » de 5 W RF
-tiré d'une ligne continue de 11 W correspond à un rendement en puissance ajoutée (PAE) de 45 %, qu'aucun SSPA en bande S n'atteint. Les deux
-corrections touchent deux fichiers, `rfsim.yaml` et la référence de commandes générée, et toutes deux sont
-signalées dans `docs/plan_2026-08b/DISPLAY_REQUESTS_TTC.md`. Aucune ne modifie les conclusions
-ci-dessous : la pire case de la matrice boucherait encore avec 26 dB.
+**PIRE corrigée (2026-11-28).** `eirp_dbw` valait 10 dBW à 2 W RF, ce qui supposait 7 dB de
+gain d'alimentation et d'antenne dont un 6U ne dispose pas ; chaque marge était optimiste de 7 dB.
+Il vaut désormais 3,0 dBW, les 2 W délivrés au port d'antenne, et le gain de 3 dBi de l'antenne
+patch s'y ajoute dans chaque bilan (`ttc.yaml`, `rfsim.yaml`, la prédiction du MCS et ce tableau) :
+PIRE = 6 dBW. Les tableaux ci-dessus sont les tableaux corrigés. Une réserve sur les niveaux absolus
+demeure, consignée dans `ttc.yaml` : un palier « HIGH » de 5 W RF tiré d'une ligne continue de 11 W
+correspond à un rendement en puissance ajoutée (PAE) de 45 %, qu'aucun SSPA en bande S n'atteint.
+Elle ne modifie aucune conclusion ci-dessous.
 
 ### 4.3 Le plafond est réglementaire, pas physique
 
@@ -526,7 +527,7 @@ indéfiniment, et l'affichage de rétrogradation de palier ne pouvait jamais s'e
    MCS, not an on-board gate)
 2. S8.1 func 79  TTC_SET_DOWNLINK_MODE, on = 1        ← clears gate 5
 3. S8.1 func 65  TTC_SET_DATA_RATE, rate = 0x01       → HIGH, 128 kbps
-4. …dump (S15.9 / S13)…
+4. …dump (S15.128 / S13)…
 5. S8.1 func 65  TTC_SET_DATA_RATE, rate = 0x00       → back to LOW
 6. S8.1 func 79  TTC_SET_DOWNLINK_MODE, on = 0
 ```
@@ -664,10 +665,10 @@ Orbite à 513 km, distance oblique tirée du même tableau de géométrie qu'au
 
 | Élévation | Distance oblique | Affaiblissement en espace libre UHF à 437,5 MHz | Eb/N₀ | **Marge de la balise** | Marge LOW bande S | Échelon SAFE bande S |
 |---|---:|---:|---:|---:|---:|---:|
-| 5° | 2111,7 km | 151,76 dB | 31,2 dB | **29,1 dB** | 45,0 dB | 57,0 dB |
-| 10° | 1726,8 km | 150,02 dB | 34,5 dB | **32,4 dB** | 49,2 dB | 61,2 dB |
-| 30° | 931,3 km | 144,65 dB | 40,7 dB | **38,6 dB** | 56,0 dB | 68,0 dB |
-| 90° | 513,0 km | 139,47 dB | 45,9 dB | **43,9 dB** | 61,2 dB | 73,2 dB |
+| 5° | 2111,7 km | 151,76 dB | 31,2 dB | **29,1 dB** | 38,0 dB | 50,0 dB |
+| 10° | 1726,8 km | 150,02 dB | 34,5 dB | **32,4 dB** | 42,2 dB | 54,2 dB |
+| 30° | 931,3 km | 144,65 dB | 40,7 dB | **38,6 dB** | 49,0 dB | 61,0 dB |
+| 90° | 513,0 km | 139,47 dB | 45,9 dB | **43,9 dB** | 54,2 dB | 66,2 dB |
 
 Calcul détaillé, pour la géométrie la plus défavorable (5°) :
 
@@ -684,18 +685,18 @@ MARGIN (marge)                                               29.09 dB
 ```
 
 Placez maintenant ce résultat à côté de l'échelon `SAFE` en bande S, à la même géométrie et au même
-débit utile — 57,0 dB — et expliquez l'écart de 27,9 dB. Il ne s'agit **pas** d'un seul
+débit utile — 50,0 dB — et expliquez l'écart de 20,9 dB. Il ne s'agit **pas** d'un seul
 effet :
 
 | Terme | UHF face à la bande S | Pourquoi |
 |---|---:|---|
 | Affaiblissement en espace libre | **+14,03 dB en faveur de l'UHF** | 20·log₁₀(2200/437,5) ; une longueur d'onde cinq fois plus grande |
-| Puissance d'émission | −10,0 dB pour l'UHF | 1 W dans le dipôle (0 dBW) contre une PIRE en bande S de 10 dBW au réglage NOMINAL de l'amplificateur |
+| Puissance d'émission | −3,0 dB pour l'UHF | 1 W dans le dipôle (0 dBW) contre 2 W (3,0 dBW) dans l'antenne patch en bande S au réglage NOMINAL de l'amplificateur |
 | Atmosphère | +1,72 dB en faveur de l'UHF | 1,15 dB contre 2,87 dB à 5° (0,2 dB contre 0,5 dB au zénith) ; l'UHF se situe bien en dessous des raies de la vapeur d'eau |
 | Antenne bord | −3,0 dB pour l'UHF | dipôle omnidirectionnel de 0 dBi contre une antenne patch de 3 dBi |
 | Polarisation | −2,7 dB pour l'UHF | un dipôle linéaire sur un satellite susceptible de culbuter, face à une antenne sol à polarisation circulaire, représente une désadaptation nominale de 3 dB, et non de 0,3 dB |
 | G/T de la station sol | **−28,0 dB pour l'UHF** | une parabole professionnelle de 9 m est meilleure de 28 dB qu'une Yagi universitaire |
-| **Bilan net** | **−27,95 dB** | |
+| **Bilan net** | **−20,95 dB** | |
 
 Deux leçons qu'un étudiant devrait tirer de ce tableau. Premièrement, **le choix de la fréquence n'est pas
 le terme dominant** — l'UHF gagne 14 dB d'affaiblissement de propagation, puis en rend le double en

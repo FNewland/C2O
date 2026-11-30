@@ -8,10 +8,13 @@ from matplotlib.patches import FancyBboxPatch, Patch
 from oer_style import apply_style, COLORS, save
 
 apply_style()
-fig = plt.figure(figsize=(7.15, 5.1))
+# Indented WBS tree on an inch grid at about the print width (5.3 in -> 4.42 in), so the
+# 8.5-9 pt text prints at >= 7 pt. Each Level-1 element carries a bar for its cost share.
+W_FIG, H_FIG = 5.3, 5.45
+fig = plt.figure(figsize=(W_FIG, H_FIG))
 ax = fig.add_axes([0, 0, 1, 1])
-ax.set_xlim(0, 100)
-ax.set_ylim(0, 100)
+ax.set_xlim(0, W_FIG)
+ax.set_ylim(0, H_FIG)
 ax.set_axis_off()
 ax.grid(False)
 
@@ -23,76 +26,82 @@ groups = {
     "ground": ("Ground and operations (9–10)", COLORS["accent_3"]),
 }
 level1 = [
-    ("1.0", "Programme\nManagement", 5, "mgmt"),
-    ("2.0", "Systems\nEngineering", 5, "mgmt"),
-    ("3.0", "Mission\nAssurance", 3, "mgmt"),
+    ("1.0", "Programme Management", 5, "mgmt"),
+    ("2.0", "Systems Engineering", 5, "mgmt"),
+    ("3.0", "Mission Assurance", 3, "mgmt"),
     ("4.0", "Payload", 20, "space"),
-    ("5.0", "Spacecraft\nBus Hardware", 27, "space"),
-    ("6.0", "Integration\nand Test", 12, "space"),
-    ("7.0", "Software\n(flight + ground)", 8, "sw"),
-    ("8.0", "Launch\nServices", 10, "launch"),
-    ("9.0", "Ground\nSegment", 5, "ground"),
+    ("5.0", "Spacecraft Bus Hardware", 27, "space"),
+    ("6.0", "Integration and Test", 12, "space"),
+    ("7.0", "Software (flight + ground)", 8, "sw"),
+    ("8.0", "Launch Services", 10, "launch"),
+    ("9.0", "Ground Segment", 5, "ground"),
     ("10.0", "Operations", 5, "ground"),
 ]
 level2 = [
-    ("5.1", "Structure and\nmechanisms"), ("5.2", "EPS (array,\nbattery, board)"),
-    ("5.3", "AOCS (sensors\n+ actuators)"), ("5.4", "TT&C (radio\n+ antenna)"),
-    ("5.5", "OBC and data\nhandling"), ("5.6", "Thermal\ncontrol"),
-    ("5.7", "Propulsion\n(if applicable)"), ("5.8", "Harness and\ncabling"),
+    ("5.1", "Structure and mechanisms"), ("5.2", "EPS (array, battery, board)"),
+    ("5.3", "AOCS (sensors + actuators)"), ("5.4", "TT&C (radio + antenna)"),
+    ("5.5", "OBC and data handling"), ("5.6", "Thermal control"),
+    ("5.7", "Propulsion (if applicable)"), ("5.8", "Harness and cabling"),
 ]
 
 
-def box(x, y, w, h, color, title, body, pct=None, fill=True):
-    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02,rounding_size=0.8",
-                                facecolor=color if fill else "#ffffff", edgecolor=color, lw=1.3, zorder=3))
-    tc = "#ffffff" if fill else COLORS["ink"]
-    ax.text(x, y + h / 2 - 1.6, title, ha="center", va="top", fontsize=8.5, fontweight="bold",
-            color=tc, zorder=4)
-    ax.text(x, y + (0.5 if pct is not None else 0), body, ha="center", va="center", fontsize=8,
-            color=tc, zorder=4, linespacing=1.1)
-    if pct is not None:
-        ax.text(x, y - h / 2 + 1.5, f"{pct} %", ha="center", va="bottom", fontsize=8.5,
-                fontweight="bold", color=tc, zorder=4)
 
+INK = COLORS["ink"]
+RB = dict(boxstyle="round,pad=0.0,rounding_size=0.04")
 
 # root
-box(50, 91, 24, 9, COLORS["ink"], "Mission Total", "", None)
-ax.text(50, 91 - 1.2, "100 %", ha="center", va="center", fontsize=8.5, color="#ffffff", zorder=4)
+top = H_FIG - 0.02
+ax.add_patch(FancyBboxPatch((0.02, top - 0.3), 2.0, 0.3, **RB, facecolor=INK, edgecolor=INK, zorder=3))
+ax.text(0.12, top - 0.15, "Mission Total", ha="left", va="center", fontsize=9.5, fontweight="bold",
+        color="#ffffff", zorder=4)
+ax.text(1.92, top - 0.15, "100 %", ha="right", va="center", fontsize=9, color="#ffffff", zorder=4)
 
-# level 1 row — staggered on two rows so that the names fit at 8 pt
-n1 = len(level1)
-W1, H1 = 16.5, 14
-xs1 = [9.5 + i * 9.0 for i in range(n1)]
-y_up, y_dn = 69, 51
-ybus = 80
-ax.plot([50, 50], [91 - 4.5, ybus], color=COLORS["ink"], lw=1.0, zorder=2)
-ax.plot([xs1[0], xs1[-1]], [ybus, ybus], color=COLORS["ink"], lw=1.0, zorder=2)
-for i, (x, (num, name, pct, g)) in enumerate(zip(xs1, level1)):
-    y1 = y_up if i % 2 == 0 else y_dn
-    ax.plot([x, x], [ybus, y1 + H1 / 2], color=COLORS["ink"], lw=1.0, zorder=2)
-    box(x, y1, W1, H1, groups[g][1], num, name, pct)
+X_TRUNK, X_BOX, BOX_W, BOX_H = 0.2, 0.36, 2.5, 0.23
+X_BAR, IN_PER_PCT = X_BOX + BOX_W + 0.1, 0.062
+P1, P2 = 0.285, 0.198                      # Level-1 and Level-2 row pitch
+y = top - 0.3 - 0.06 - P1 / 2
+ys = []
+for num, name, pct, g in level1:
+    col = groups[g][1]
+    ys.append(y)
+    ax.plot([X_TRUNK, X_BOX], [y, y], color=INK, lw=1.0, zorder=2)
+    ax.add_patch(FancyBboxPatch((X_BOX, y - BOX_H / 2), BOX_W, BOX_H, **RB, facecolor=col,
+                                edgecolor=col, zorder=3))
+    ax.text(X_BOX + 0.07, y, num, ha="left", va="center", fontsize=8.5, fontweight="bold",
+            color="#ffffff", zorder=4)
+    ax.text(X_BOX + 0.42, y, name, ha="left", va="center", fontsize=8.5, fontweight="bold",
+            color="#ffffff", zorder=4)
+    ax.add_patch(FancyBboxPatch((X_BAR, y - BOX_H / 2 + 0.04), pct * IN_PER_PCT, BOX_H - 0.08,
+                                boxstyle="square,pad=0", facecolor=col, edgecolor="none",
+                                alpha=0.45, zorder=3))
+    ax.text(X_BAR + pct * IN_PER_PCT + 0.06, y, f"{pct} %", ha="left", va="center", fontsize=8.5,
+            fontweight="bold", color=INK, zorder=4)
+    y -= P1
+    if num == "5.0":                       # Level 2 of 5.0, indented under it
+        y5 = ys[-1]
+        x2 = X_BOX + 0.2
+        y = y5 - BOX_H / 2 - 0.02
+        y2s = []
+        for n2, name2 in level2:
+            y -= P2 / 2 if not y2s else P2
+            y2s.append(y)
+            ax.plot([x2, x2 + 0.14], [y, y], color=COLORS["accent"], lw=0.9, zorder=2)
+            ax.text(x2 + 0.2, y, f"{n2}   {name2}", ha="left", va="center", fontsize=8.5,
+                    color=INK, zorder=4)
+        ax.plot([x2, x2], [y5 - BOX_H / 2, y2s[-1]], color=COLORS["accent"], lw=0.9, zorder=2)
+        y -= P2 / 2 + 0.04 + P1 / 2
+ax.plot([X_TRUNK, X_TRUNK], [top - 0.3, ys[-1]], color=INK, lw=1.0, zorder=2)
+ax.text(X_BAR, top - 0.15, "share of total cost", ha="left", va="center", fontsize=8.5,
+        style="italic", color=COLORS["grey"])
 
-# level 2 row (children of 5.0)
-n2 = len(level2)
-W2, H2 = 11.0, 12
-xs2 = [2 + W2 / 2 + i * (96 / n2) for i in range(n2)]
-y2 = 25
-x5 = xs1[4]
-ybus2 = y2 + H2 / 2 + 5
-ax.plot([x5, x5], [y_up - H1 / 2, ybus2], color=COLORS["accent"], lw=1.0, zorder=2)
-ax.plot([xs2[0], xs2[-1]], [ybus2, ybus2], color=COLORS["accent"], lw=1.0, zorder=2)
-for x, (num, name) in zip(xs2, level2):
-    ax.plot([x, x], [ybus2, y2 + H2 / 2], color=COLORS["accent"], lw=1.0, zorder=2)
-    box(x, y2, W2, H2, COLORS["accent"], num, name, None, fill=False)
-ax.text(x5 + 1.2, (y_dn - H1 / 2 + ybus2) / 2 - 0.5, "Level 2 of 5.0", fontsize=8, color=COLORS["accent"],
-        va="center", ha="left", style="italic")
-
-# legend
+# legend and note
 handles = [Patch(color=c, label=l) for l, c in groups.values()]
-ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=5, fontsize=8,
-          handlelength=1.2, columnspacing=1.2, frameon=False)
-ax.text(50, 11, "Percentages are a typical starting allocation for a university or small-company CubeSat;\n"
-        "4.0, 6.0 and 7.0 also have Level-2 elements (not shown).",
-        ha="center", va="center", fontsize=8, style="italic", color=COLORS["grey"])
+yl = ys[-1] - P1 / 2 - 0.05
+ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, yl / H_FIG), ncol=2, fontsize=8.5,
+          handlelength=1.2, columnspacing=1.0, frameon=False, borderaxespad=0, borderpad=0,
+          labelspacing=0.35)
+ax.text(0.02, yl - 0.62, "Percentages are a typical starting allocation for a university or\n"
+        "small-company CubeSat; 4.0, 6.0 and 7.0 also have Level-2 elements (not shown).",
+        ha="left", va="top", fontsize=8.5, style="italic", color=COLORS["grey"])
 
-save(fig, Path(__file__).stem)
+save(fig, Path(__file__).stem, pad=0.05)

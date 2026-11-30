@@ -49,7 +49,9 @@ requires_node = pytest.mark.skipif(NODE is None, reason="node required")
 # Re-pinned 2026-08d (TZ-1): see tests/test_common/
 # test_classic_untouched.py for why the classic page changed.
 # Re-pinned 2026-10-30 (ruling Q33, heading anchors) — see test_classic_untouched.py.
-CLASSIC_SHA = "aaffd294001d6d355dcf6825898e83195e039e040222f321cb39ca0b2166dc1b"
+# Re-pinned 2026-11-28 (PUS-C renumbering, FDYN label); see
+# docs/CHANGES_2026-11_BOOK2_BASELINE.md.
+CLASSIC_SHA = "999066e1709b18b6ddff9c0b3e516b276cd12288998dcdf505ccef8f2343e59e"
 
 
 def run_js(snippet: str, tmp_path: Path):
@@ -67,7 +69,7 @@ const state = {
   met_s: 3600, speed: 1.0, in_contact: true, unacked_alarms: 2,
   last_frame_age_s: 1.2,
   sa: { link: "live", last_frame_age_s: 1.2, tm_tier: 2, tm_tier_name: "LOW",
-        tm_tier_demoted: false, store_fill_pct: 41.5, store_fill_source: "S15.14",
+        tm_tier_demoted: false, store_fill_pct: 41.5, store_fill_source: "S15.13",
         unacked_alarms: 2, speed: 1.0 },
   params: { "0x0101": 61.4, "0x0105": 27.9, "0x0510": 1, "0x0511": 1,
             "0x0512": 1, "0x0134": 0, "0x0700": 0 },
@@ -506,7 +508,7 @@ class TestCommandBuilderEncoding:
 class TestPusPanelsRenderFromFixtures:
     """Defect 2026-08 #1: every PUS panel renders real content from the
     server-shaped payloads (/api/fdir `rules`/`state`, /api/hk-structures
-    `param_count`, TM(11,18) `exec_time_cuc`, TM(15,14) store rows)."""
+    `param_count`, TM(11,10) `exec_time_cuc`, TM(15,13) store rows)."""
 
     def test_rail_entry_is_named_pus(self, tmp_path):
         out = run_js("""

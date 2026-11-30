@@ -113,13 +113,13 @@ to match available generation » sur la boucle opérations.
 **Étape 5a — Ramener la charge utile en STANDBY :**
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) — passer d'IMAGING à STANDBY
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) en 10 s
-**Verify:** `eps.power_cons` (0x0106) diminue de >= 12 W
+**Verify:** `eps.power_cons` (0x0106) diminue de >= 3 W
 **GO/NO-GO:** Marge toujours insuffisante après le passage en STANDBY -> GO `STEP-5B` | NO-GO `STEP-5D`
 
 **Étape 5b — Si la marge reste insuffisante, désactiver le refroidisseur du FPA :**
 **LABEL:** `STEP-5B`
 **TC:** `FPA_COOLER(on=0)` (Service 8, Subtype 1, func_id 43)
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 en 5 s
 **Verify:** `eps.power_cons` (0x0106) diminue d'environ 15 W
 **GO/NO-GO:** Marge toujours insuffisante avec le refroidisseur du FPA arrêté -> GO `STEP-5C` | NO-GO `STEP-5D`
@@ -177,7 +177,7 @@ terminée.
 - [ ] Plan d'opérations adapté à l'enveloppe de puissance disponible
 - [ ] Suivi de tendance quotidien lancé
 - [ ] `eps.bat_soc` (0x0101) > 25 % et stable ou en hausse
-- [ ] `eps.bus_voltage` (0x0105) > 30.9 V
+- [ ] `eps.bus_voltage` (0x0105) > 28.4 V
 
 ## Conduite à tenir hors nominal
 - Si tous les panneaux du côté exposé au Soleil sont perdus : passer immédiatement en COARSE_SUN.
@@ -193,3 +193,5 @@ terminée.
 - Si la télémesure par panneau est incohérente (p. ex. une face éclairée indique 0 A alors que
   le total du générateur est nominal) : suspecter une défaillance du capteur de télémesure plutôt qu'une défaillance
   du panneau. Recouper avec les courants totaux des générateurs (0x0103, 0x0104).
+
+**PROCÉDURE SUIVANTE :** NOM-009 (Bilan de santé de routine, puis la fiche interrompue)

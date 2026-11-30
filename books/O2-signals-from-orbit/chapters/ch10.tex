@@ -1,0 +1,357 @@
+\chapter{Signal detection}\label{page:ch10}
+\begin{lede}Before a receiver can measure or decode anything, it must decide whether a signal is there at all. This chapter shows how to make that decision with a known false-alarm rate, how to set the threshold on real noise, and why every detection claim needs a control.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Formulate detection as a hypothesis test, and choose a threshold for a target false-alarm probability.
+\item Implement an energy detector and a correlation (known-sequence) detector on IQ data.
+\item Explain processing gain from integration time, and predict the minimum detectable $C/N_0$.
+\item Interpret ROC curves for detectors with different integration lengths.
+\item Set a threshold from a checked noise-only stretch of a real recording, and compare detections with the number chance predicts.
+\end{itemize}
+\end{keybox}
+
+A satellite pass is mostly silence. The T-MicroSat-2 recording used throughout Part~III is a 9600-baud GMSK beacon at 401.025~MHz, recorded on an RTL-SDR in Cambridge, Ontario. In its 301~s it transmits about a hundred bursts of roughly 89~ms, plus one longer transmission near closest approach. The satellite is on the air for about 6.5\,\% of the pass. The rest of the file is noise. So the first job of a receiver is not to demodulate. It is to answer one yes-or-no question many thousands of times: \emph{is there a signal in this piece of the recording?}
+
+That question is called \phantomsection\label{ch10:t-detection}\term{detection}. On a waterfall a strong burst is obvious, so detection looks easy. Near the noise it is not easy. This chapter builds the tools: hypothesis tests, the energy detector and its statistics, false-alarm and detection probabilities, ROC curves, the Neyman–Pearson rule, integration time against bandwidth, noise floors and CFAR, and correlation with a known sequence. Chapter~9 showed BER curves as given results. Here the \phantomsection\label{ch10:t-matched-filter}\term{matched filter} appears for the first time, as a detector of a known waveform; Chapter~14 reuses the same maths to make bit decisions. The chapter ends with the habit that matters most: running the same detector on noise-only data and comparing the result with what chance predicts.
+
+\section{Two hypotheses}\label{sec:ch10-10.1}\label{ch10:s10-1}
+
+Take a block of $N$ complex samples $x[n]$ from the recording. There are two possible explanations for it:
+
+\begin{align}
+H_0 \ (\text{noise only}):&\quad x[n] = w[n] \label{eq:ch10-h0}\\
+H_1 \ (\text{signal present}):&\quad x[n] = s[n] + w[n], \qquad n = 0,\dots,N-1 \label{eq:ch10-h1}
+\end{align}
+where $w[n]$ is complex white Gaussian noise with variance $\sigma^2$ per complex sample ($\sigma^2/2$ in I and in Q, as in Chapter~5), and $s[n]$ is the signal, whose details we may or may not know.
+
+A \phantomsection\label{ch10:t-detector}\term{detector} computes one number from the block, the \phantomsection\label{ch10:t-test-statistic}\term{test statistic} $T$, and compares it with a \phantomsection\label{ch10:t-threshold}\term{threshold} $\gamma$. If $T > \gamma$ it says ``$H_1$''; otherwise it says ``$H_0$''. Two kinds of mistake are possible. A \phantomsection\label{ch10:t-false-alarm}\term{false alarm} is saying $H_1$ when only noise was present. A \phantomsection\label{ch10:t-miss}\term{miss} is saying $H_0$ when a signal was there. Their probabilities define the detector:
+
+\begin{align}
+P_{\mathrm{fa}} &= P(T > \gamma \mid H_0) && \text{probability of false alarm} \label{eq:ch10-pfa}\\
+P_d &= P(T > \gamma \mid H_1) && \text{probability of detection} \label{eq:ch10-pd}
+\end{align}
+where $1 - P_d$ is the miss probability.
+
+Every threshold is a trade. Lower $\gamma$ and you catch weaker bursts, but noise crosses it more often. Raise $\gamma$ and the false alarms vanish, and so do the weak bursts. Nothing in the statistic tells you where to put $\gamma$. You choose a false-alarm rate you can afford, and then you find out what detection probability it buys.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch10_d01}
+\caption{The detection question and the simplest answer to it. An energy detector filters the recording to the band where the signal could be, squares each sample, sums $N$ of them and compares the sum with a threshold. It needs no knowledge of the modulation.}\label{fig:ch10-1}
+\end{figure}
+
+\section{The energy detector and its chi-square statistics}\label{sec:ch10-10.2}\label{ch10:s10-2}
+
+If we know nothing about $s[n]$ except roughly where it sits in frequency and time, the natural statistic is the energy in that cell. Normalise by the noise variance so that the statistic does not depend on the receiver's gain:
+
+\begin{equation}\label{eq:ch10-energy}
+T = \frac{1}{\sigma^2} \sum_{n=0}^{N-1} \lvert x[n]\rvert^2
+\end{equation}
+(a sum over $N$ complex samples).
+
+This is the \phantomsection\label{ch10:t-energy-detector}\term{energy detector}, also called a \phantomsection\label{ch10:t-radiometer}\term{radiometer}. Its statistics are known exactly. Each complex noise sample contributes two independent real Gaussians (I and Q), each of variance $\sigma^2/2$. So $2\lvert w[n]\rvert^2/\sigma^2$ is the sum of two squared unit Gaussians: a \phantomsection\label{ch10:t-chi-square-distribution}\term{chi-square} variable with 2 degrees of freedom. Summing $N$ of them gives
+
+\begin{align}
+\text{under } H_0:&\quad 2T \sim \chi^2(2N), \qquad \text{mean } 2N,\ \text{variance } 4N \label{eq:ch10-chi2-h0}\\
+\text{under } H_1:&\quad 2T \sim \chi'^2(2N, \lambda), \qquad \lambda = \frac{2\sum\lvert s[n]\rvert^2}{\sigma^2} = 2N\cdot\mathrm{SNR} \label{eq:ch10-chi2-h1}
+\end{align}
+where $\chi'^2$ is the noncentral chi-square distribution with noncentrality $\lambda$, and SNR is the per-sample signal-to-noise ratio $\lvert s\rvert^2/\sigma^2$ inside the filter bandwidth.
+
+Two lines of Python give the threshold and the detection probability:
+
+\begin{codeblock}
+from scipy import stats
+N, snr, pfa = 64, 10**(-3/10), 0.01
+g2 = stats.chi2.isf(pfa, 2*N)              # threshold on 2T: 168.13
+pd = stats.ncx2.sf(g2, 2*N, 2*N*snr)       # 0.857
+\end{codeblock}
+
+Figure~\ref{fig:ch10-2} checks those numbers against 20\,000 simulated blocks. The simulated false-alarm rate is 0.0095 (target 0.01) and the simulated detection probability is 0.855 (theory 0.857). The theory is right as long as the noise really is white, Gaussian and of known variance. Section~\ref{sec:ch10-10.7} shows what to do when it is not.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_hist.png}
+\caption{The two distributions of the energy statistic for $N = 64$ complex samples and a per-sample SNR of −3~dB. The dark tail to the right of the threshold is $P_{\mathrm{fa}} = 0.01$; the orange area to its right is $P_d = 0.86$. Histograms: 20\,000 simulated blocks; curves: chi-square theory. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_hist.py}.}\label{fig:ch10-2}
+\end{figure}
+
+\begin{keybox}{In short}
+A detector is described by two numbers, not one. ``It detects at −8~dB'' means nothing until you say at what false-alarm rate, per what unit (per block, per second, per pass), and how that rate was measured.
+\end{keybox}
+
+\section{ROC curves}\label{sec:ch10-10.3}\label{ch10:s10-3}
+
+Sweep the threshold from very high to very low and plot $P_d$ against $P_{\mathrm{fa}}$. The result is the \phantomsection\label{ch10:t-receiver-operating-characteristic}\term{receiver operating characteristic} (ROC) curve. Each curve belongs to one signal strength and one integration length. A useless detector lies on the diagonal $P_d = P_{\mathrm{fa}}$: it is no better than a biased coin. A good one hugs the top-left corner.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_roc.png}
+\caption{ROC curves of an energy detector. Left: $N = 64$ and four SNRs; each 2~dB moves the curve a long way. Right: one weak signal (−9~dB per sample) and four integration lengths. At $P_{\mathrm{fa}} = 10^{-3}$, $P_d$ rises from 0.006 ($N = 16$) to 0.02, 0.13 and 0.77 ($N = 1024$). Dots: 8000-trial simulation with thresholds taken as quantiles of simulated noise. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_roc.py}.}\label{fig:ch10-3}
+\end{figure}
+
+Read the right panel carefully, because it is the whole argument for integration. A signal 9~dB below the noise in every sample is almost undetectable in 16~samples and reliably detectable in 1024. Nothing about the signal changed; the detector simply collected more of it.
+
+Note the log scale on the $P_{\mathrm{fa}}$ axis. A ground station runs its detector on tens of thousands of cells per pass. A $P_{\mathrm{fa}}$ of 0.01 per cell sounds small, yet it gives hundreds of false alarms per pass, each of which the demodulator must try and reject. Operating points of $10^{-3}$ to $10^{-6}$ per cell are normal.
+
+\section{Neyman–Pearson: the best detector for what you know}\label{sec:ch10-10.4}\label{ch10:s10-4}
+
+Which statistic is best? The \phantomsection\label{ch10:t-neyman-pearson-lemma}\term{Neyman–Pearson lemma} answers this: for a fixed false-alarm probability, the test with the highest $P_d$ compares the \phantomsection\label{ch10:t-likelihood-ratio}\term{likelihood ratio} with a threshold,
+
+\begin{equation}\label{eq:ch10-lrt}
+\Lambda(x) = \frac{p(x \mid H_1)}{p(x \mid H_0)} > \gamma \quad\Longrightarrow\quad \text{say } H_1 .
+\end{equation}
+
+The form of $\Lambda$ depends on what you know about $s[n]$ (Figure~\ref{fig:ch10-4}). If you know the waveform exactly and when it starts, $\Lambda$ reduces to a correlation with that waveform. That correlator is the \term{matched filter}: a filter whose impulse response is the time-reversed, conjugated signal, sampled at the instant the signal ends. If the carrier phase is unknown, take the magnitude of the correlation (a noncoherent matched filter). If you know only the band and the time window, and model the signal as noise-like, $\Lambda$ reduces to the energy detector. If you know neither the start time nor the frequency, you must search, and every extra cell you search adds false alarms that the threshold must absorb.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch10_d02}
+\caption{What you know sets the best possible detector. Each rung down throws away information the detector could have used.}\label{fig:ch10-4}
+\end{figure}
+
+Figure~\ref{fig:ch10-5} puts numbers on the ladder for an 835-symbol burst (87~ms at 9600~Bd), all at $P_{\mathrm{fa}} = 10^{-3}$. A matched filter that knows the whole burst detects it at $E_s/N_0 = -18.5$~dB per symbol. An energy detector that knows only the cell needs −7.9~dB, 10.5~dB more. A correlator that knows only a 32-symbol preamble needs −4.3~dB if it knows where the preamble starts, and −1.9~dB if it must search 1000 possible starts. The short preamble loses to the energy detector here because the energy detector integrates all 835~symbols; the preamble correlator wins only when the burst is short or other signals share the band.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_know.png}
+\caption{Detection probability of an 835-symbol BPSK burst with random carrier phase, at $P_{\mathrm{fa}} = 10^{-3}$. Lines: chi-square theory (2 degrees of freedom for the correlators, 1670 for the energy detector). Dots: 2000-trial simulations. Searching 1000 positions raises the correlator's threshold from 13.8 to 27.6 (on the chi-square scale of $2\lvert C\rvert^2/\sigma^2$) and costs 2.4~dB. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_know.py}.}\label{fig:ch10-5}
+\end{figure}
+
+The matched filter's 10.5~dB advantage is real but conditional. It needs the receiver to know every symbol, which is true only of known sequences (preambles, sync words, pilot tones) or of a waveform the receiver has already decoded. Chapter~14 uses the same correlation, symbol by symbol, to decide which waveform was sent.
+
+\section{Integration time, bandwidth and the minimum detectable $C/N_0$}\label{sec:ch10-10.5}\label{ch10:s10-5}
+
+A link budget (Chapter~6) gives $C/N_0$, not a per-sample SNR. The two are linked by the detector's bandwidth: the noise power in a band $B$ is $N_0B$, so $\mathrm{SNR} = (C/N_0)/B$. An energy detector that integrates for $T$ seconds in a band $B$ collects $N = BT$ independent complex samples. The product $BT$ is called the \phantomsection\label{ch10:t-time-bandwidth-product}\term{time–bandwidth product}. For large $N$ the chi-square statistic is nearly Gaussian, and a short calculation gives the minimum detectable carrier-to-noise density:
+
+\begin{equation}\label{eq:ch10-cn0min}
+\left(\frac{C}{N_0}\right)_{\!\min} \approx \bigl[Q^{-1}(P_{\mathrm{fa}}) - Q^{-1}(P_d)\bigr]\sqrt{\frac{B}{T}} \qquad [\text{Hz; take } 10\log_{10} \text{ for dB-Hz}]
+\end{equation}
+where $Q^{-1}$ is the inverse Gaussian tail: $Q^{-1}(10^{-3}) = 3.09$ and $Q^{-1}(0.9) = -1.28$. The formula assumes the signal is weak in each sample ($\mathrm{SNR} \ll 1$), which is the case that matters.
+
+The gain from integrating $N$ samples is called \term{processing gain}. For a coherent sum it is $N$ ($10\log_{10}N$~dB). For an energy detector it is only $\sqrt{N}$, because squaring the noise first throws away its sign: doubling $T$ buys 1.5~dB, not 3~dB.
+
+\begin{workedbox}{Worked example~10.1: $P_d$ against $C/N_0$ for one beacon burst, theory and simulation}
+\begin{steps}
+\item \textbf{Set up the cell.} The median T-MicroSat-2 burst measured in Lab~10 lasts $T = 89$~ms. Its 99\,\% bandwidth is about 10.3~kHz, so take $B = 12$~kHz. Then $N = BT = 1068$ independent complex samples.
+\item \textbf{Convert $C/N_0$ to per-sample SNR.} At $C/N_0 = 32$~dB-Hz, $\mathrm{SNR} = 10^{3.2}/12\,000 = 0.132$, or $-8.8$~dB. The burst is below the noise in every sample. Only the sum over 1068~samples can find it.
+\item \textbf{Pick the false-alarm rate and threshold.} Choose $P_{\mathrm{fa}} = 10^{-3}$ per cell. Then $2T$ must exceed \code{stats.chi2.isf(1e-3, 2136)}${}= 2343.7$. Under $H_0$, $2T$ has mean 2136 and standard deviation $\sqrt{4\cdot1068} = 65.4$, so the threshold sits 3.18 standard deviations above the mean. (A Gaussian would need 3.09; the chi-square has a slightly longer right tail.)
+\item \textbf{Compute $P_d$.} With $\lambda = 2N\cdot\mathrm{SNR}$, the noncentral chi-square gives $P_d = 0.59$ at 31~dB-Hz, 0.84 at 32, 0.98 at 33 and 0.999 at 34. $P_d = 0.9$ is reached at \textbf{32.3~dB-Hz}.
+\item \textbf{Check with the quick formula.}
+
+\begin{equation*}
+\frac{C}{N_0} \approx (3.09 + 1.28)\sqrt{\frac{12\,000}{0.089}} = 4.37 \times 367 = 1605 \;\longrightarrow\; 32.1~\text{dB-Hz}
+\end{equation*}
+
+That is within 0.25~dB of the exact answer, and it shows the scaling at a glance: the required $C/N_0$ grows as $\sqrt{B}$ and falls as $\sqrt{T}$.
+\item \textbf{Simulate.} Generate 1500 blocks per point of a constant-envelope, GMSK-like phase walk plus complex Gaussian noise, and count threshold crossings. The simulation gives 0.85 at 32~dB-Hz and 0.978 at 33~dB-Hz, matching theory within the Monte-Carlo error (about ±0.01 at 1500 trials). Figure~\ref{fig:ch10-6} shows the whole curve.
+\item \textbf{Read the answer in the receiver's units.} 32.3~dB-Hz at 9600~Bd is $E_s/N_0 = 32.3 - 39.8 = -7.5$~dB. Chapter~11 measures this pass's bursts at a median $C/N_0$ of 47.9~dB-Hz, about 15.6~dB above the detection threshold. An ideal radiometer that knew each burst's cell would find all of them.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_pd_vs_cn0.png}
+\caption{Worked example~10.1: detection probability of one 89~ms burst in a 12~kHz band at $P_{\mathrm{fa}} = 10^{-3}$ per cell. The Gaussian approximation (dashed) is close because $N = 1068$ is large. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_pd\_vs\_cn0.py}.}\label{fig:ch10-6}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{``If I can see it on the waterfall, I can decode it.''} Detection and decoding sit at very different signal levels. Worked example~10.1 detects a burst at $E_s/N_0 = -7.5$~dB. Decoding 9600-baud GMSK with a CRC-checked frame needs roughly +10~dB (Chapter~9 gave the BER curves; Chapter~17 measures real thresholds). A burst can be plainly visible and still 15~dB short of a frame.
+\end{pitfallbox}
+
+Figure~\ref{fig:ch10-7} plots the trade between integration time and bandwidth. Integrate ten times longer and you need about 5~dB less $C/N_0$ (the computed slope is −5.6~dB per decade; it approaches −5~dB as $N$ grows). Make the band four times wider than it needs to be and you pay about 3~dB, because you collect more noise and no more signal. The best cell matches the signal: as wide as its spectrum and as long as the burst.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_tw_tradeoff.png}
+\caption{$C/N_0$ needed for $P_d = 0.9$ at $P_{\mathrm{fa}} = 10^{-3}$ against integration time, for three detector bandwidths. At 89~ms: 29.5, 32.3 and 35.2~dB-Hz for 3, 12 and 48~kHz. A 3~kHz band is only better if the signal fits in it; a 9600-baud GMSK burst does not. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_tw\_tradeoff.py}.}\label{fig:ch10-7}
+\end{figure}
+
+A blind receiver does not know the burst's length, start or frequency. It has to tile the time–frequency plane with cells and test each one (Figure~\ref{fig:ch10-8}). Small cells miss energy, large cells add noise, and every cell is another chance of a false alarm. Practical detectors therefore try several cell sizes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch10_d03}
+\caption{Tiling the time–frequency plane. Orange: one burst; blue: the cell tested. Only the matched cell reaches the time–bandwidth product the burst offers. A blind receiver must try several cell sizes and positions, and pays for each extra test in false alarms.}\label{fig:ch10-8}
+\end{figure}
+
+\section{Long integration and the Doppler rate}\label{sec:ch10-10.6}\label{ch10:s10-6}
+
+For a steady signal such as a CW beacon or a residual carrier, the best detector is a long FFT. A tone that stays in one bin gains 3~dB of coherent gain every time the FFT length doubles; deep-space receivers find carriers far below the noise in this way. In LEO the carrier does not stay put. Chapter~4 showed that the Doppler rate peaks at closest approach, at −131~Hz/s for this pass. Over an FFT of length $T$ the carrier sweeps $kT$ hertz, while one bin is $1/T$ wide. Once $kT$ exceeds $1/T$, that is once $T > 1/\sqrt{k}$, the energy spreads over several bins and the peak stops growing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_doppler_smear.png}
+\caption{Coherent FFT gain for a tone with a constant Doppler rate $k$. The dots mark $T = 1/\sqrt{k}$: 0.45~s at 5~Hz/s, 0.18~s at 30~Hz/s and 87~ms at 131~Hz/s. At 131~Hz/s a 1~s FFT gives 16~dB, against 36~dB for a steady carrier. Noise-free; gain is peak-bin power relative to the noise power per bin. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_doppler\_smear.py}.}\label{fig:ch10-9}
+\end{figure}
+
+Two cures exist. If the rate is known, from an orbit prediction or from a few measured bursts, the receiver can \phantomsection\label{ch10:t-dechirping}\term{dechirp} the signal first (Chapter~11). If it is not, the receiver can split the record into blocks shorter than $1/\sqrt{k}$, take an FFT of each, and add the block powers. That second method is \phantomsection\label{ch10:t-non-coherent-integration}\term{noncoherent integration}: it gains only about 1.5~dB per doubling instead of 3~dB, but it tolerates drift.
+
+\begin{pitfallbox}{Pitfall}
+\textbf{``A longer FFT always finds a weaker signal.''} True only while the carrier holds still. Near closest approach a LEO carrier at 400~MHz drifts by over 100~Hz/s, and an FFT longer than about 0.1~s smears it. Always check $kT^2$ against 1 before choosing an FFT length.
+\end{pitfallbox}
+
+\section{Real noise: noise floors and CFAR}\label{sec:ch10-10.7}\label{ch10:s10-7}
+
+The chi-square threshold assumed that $\sigma^2$ is known and the noise is white. In a real recording neither holds exactly. The receiver gain drifts, the channelising filter rolls off at the band edges, and local interference comes and goes. So the noise level must be estimated from the data, close in time and frequency to the cell being tested.
+
+The usual tool is a \phantomsection\label{ch10:t-rolling-noise-floor}\term{rolling noise floor}: for each frequency bin of a spectrogram, take the median power over the previous and following few seconds. The median ignores short bursts because they occupy only a few per cent of the time. Divide each cell by its floor and the result is a dimensionless excess that can be summed and turned into a z-score.
+
+A second tool is \phantomsection\label{ch10:t-constant-false-alarm-rate}\term{constant false-alarm rate} (CFAR) detection. Instead of a fixed threshold, the detector estimates the noise from \phantomsection\label{ch10:t-reference-cells}\term{reference cells} around the \phantomsection\label{ch10:t-cell-under-test}\term{cell under test}, leaving a few \phantomsection\label{ch10:t-guard-cells}\term{guard cells} so that the signal itself does not inflate the estimate (Figure~\ref{fig:ch10-10}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch10_d04}
+\caption{Cell-averaging CFAR along one axis (time or frequency). The noise level is estimated from $M$ reference cells; guard cells keep the signal's own spill-over out of the estimate. The factor $\alpha$ sets the false-alarm rate whatever the absolute noise level is.}\label{fig:ch10-10}
+\end{figure}
+
+For square-law cells in white Gaussian noise each cell is exponentially distributed, and cell-averaging CFAR has a closed form:
+
+\begin{equation}\label{eq:ch10-cfar}
+P_{\mathrm{fa}} = \left(1 + \frac{\alpha}{M}\right)^{-M} \quad\Longrightarrow\quad \alpha = M\left(P_{\mathrm{fa}}^{-1/M} - 1\right).
+\end{equation}
+With $M = 32$ and $P_{\mathrm{fa}} = 10^{-3}$, $\alpha = 7.71$ (8.87~dB). If the noise level were known exactly the threshold would be $\ln 1000 = 6.91$ (8.39~dB). The 0.48~dB difference is the CFAR loss: the price of estimating the floor from only 32 cells.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_floor_spectrogram.png}
+\caption{T-MicroSat-2, 34.3–38.3~s. Top: each 20.48~ms${}\times{}$48.8~Hz cell divided by the median of its own bin over ±5~s. The beacon's bursts stand out. Bottom: the floor of a quiet stretch, relative to its median; it falls by about 15~dB at ±48~kHz. A single global noise level would be wrong by that much near the edges. Source: \emph{scripts/chapters-recordings/ch10\_floor\_spectrogram.py} on \emph{tmicrosat2\_chan100k.cf32}.}\label{fig:ch10-11}
+\end{figure}
+
+\begin{trybox}{Try it · Lab~10}
+Build the spectrogram and rolling floor of the T-MicroSat-2 pass yourself, and look at the floor's shape before you trust any threshold: \hyperref[lab10:step-2]{Lab 10, step 2: a rolling noise floor}.
+\end{trybox}
+
+\needspace{8\baselineskip}
+\begin{workedbox}{Worked example~10.2: Setting a threshold on a noise-only stretch of a real recording}
+\begin{steps}
+\item \textbf{Build the statistic.} Cut the T-MicroSat-2 recording (100~kS/s, 301~s) into frames of 2048~samples (20.48~ms) and take the FFT of each. Divide every cell by its rolling median floor and multiply by $\ln 2$, so that a noise-only cell has mean 1 (the median of an exponential variable is $\ln 2$ times its mean). For each frame, slide a 12~kHz window (246~bins of 48.8~Hz) across ±35~kHz, sum the cells in it, and keep the largest sum. Convert it to $z = (\text{sum} - 246)/\sqrt{246}$.
+
+\begin{codeblock}
+Z = P / floor * np.log(2)                 # mean 1 under H0
+cs = np.cumsum(Z[:, band], axis=1)
+S = cs[:, 246:] - cs[:, :-246]            # every 12 kHz window
+z = (S.max(axis=1) - 246) / np.sqrt(246)
+\end{codeblock}
+\item \textbf{Find a stretch that is really noise.} On the waterfall the first beacon cluster starts at about 35~s, so 2–32~s looks quiet. It is not. The statistic reaches $z = 15.8$ at 28.66~s: a 0.23~s burst (Figure~\ref{fig:ch10-12}, right). The noise-only stretch is therefore 2–28~s, 1269~frames.
+\item \textbf{Look at $H_0$ before assuming it.} On those frames $z$ has mean 1.97 and standard deviation 0.74, not 0 and 1. The shift is the cost of the search: the maximum over about 1200 window positions is always larger than one typical window. 9.1\,\% of frames exceed $z = 3$; a single Gaussian cell would do so 0.13\,\% of the time. The raw samples themselves look Gaussian: $\mathrm{E}\lvert x\rvert^4/(\mathrm{E}\lvert x\rvert^2)^2 = 2.00$, the complex-Gaussian value.
+\item \textbf{Set the threshold from the data.} Aim for about 0.1 false alarms per second. At 48.8~frames per second that is $P_{\mathrm{fa}} = 2\times 10^{-3}$ per frame. The 0.998 quantile of the measured $z$ is \textbf{4.46}. The naive Gaussian threshold for the same $P_{\mathrm{fa}}$ would be 2.88, and on this stretch it is exceeded by 11.6\,\% of frames instead of 0.2\,\%. With only 1269 noise frames the quantile rests on two or three exceedances, so treat it as a first estimate.
+\item \textbf{Run it on the whole pass.} The 14\,704~frames give 129 separate events (runs of consecutive frames above threshold). Their peak values fall into two groups with nothing in between: 107 events peak at $z \ge 13.5$, and 22 peak at $z \le 5.6$.
+\item \textbf{Compare with chance.} About 19.5~s of the pass is burst, so about 13\,750~frames are noise. At $P_{\mathrm{fa}} = 2\times 10^{-3}$ we expect about 27 noise frames above threshold, which can form at most 27 events. The 22 weak events are what chance predicts. The 107 strong ones are not noise: Lab~10 demodulates them and finds HDLC flags in most of them (Section~\ref{sec:ch10-10.8}).
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_real_threshold.png}
+\caption{Worked example~10.2. Left: the measured null distribution of the 12~kHz band statistic on 2–28~s (grey) against the naive single-cell Gaussian (black). The measured threshold for 0.1 false alarms per second is $z = 4.46$. Right: the statistic over 24–44~s; orange frames are above threshold. The burst at 28.7~s is visible. Source: \emph{scripts/chapters-recordings/ch10\_real\_threshold.py}.}\label{fig:ch10-12}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{A ``noise-only'' stretch must be checked, not assumed.} Had the threshold been set on 2–32~s, the burst at 28.7~s would have sat in the ``noise'', and the same 0.998 quantile would have come out at $z = 13.4$ instead of 4.46. The weakest real burst of this pass peaks at 13.5, so it survives by a hair; on a slightly weaker pass the contaminated threshold would have thrown real bursts away. Always plot the null distribution, look for outliers, and ask whether they repeat with the satellite's known periods.
+\end{pitfallbox}
+
+\begin{trybox}{Try it · Lab~10}
+Repeat worked example~10.2, then deliberately set the threshold on 2–32~s and see how far it moves and how close the weakest burst comes to being lost: \hyperref[lab10:step-4]{Lab 10, step 4: a threshold from checked noise}.
+\end{trybox}
+
+\section{Correlation: detecting a known sequence}\label{sec:ch10-10.8}\label{ch10:s10-8}
+
+A matched filter needs the whole waveform. Often a receiver knows only part of it: a preamble, a \phantomsection\label{ch10:t-sync-word}\term{sync word}, or an idle pattern that the transmitter sends while it has nothing else to say. Correlating against that part is still powerful, because noise has to imitate a specific pattern, not just be loud.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch10_d05}
+\caption{A correlation detector for a known sequence of $K$ symbols. Its gain over one symbol is $K$, which is why a 32-bit sync word can be found when each symbol is below the noise. The magnitude makes it insensitive to the carrier phase.}\label{fig:ch10-13}
+\end{figure}
+
+Figure~\ref{fig:ch10-14} shows the effect in simulation. The 32-bit CCSDS sync word 0x1ACFFC1D (Chapter~16), sent in BPSK at $E_s/N_0 = -3$~dB, starts at symbol 1200 of a stretch of noise, as it would at the start of a burst. A 32-symbol energy window cannot see it: its value there, 1.34, is lower than the window's largest value elsewhere, 1.53. A correlator with the known word gives a single peak of 17.4 at exactly symbol 1200, above the threshold of 14.5 that holds $P_{\mathrm{fa}}$ to $10^{-3}$ over all 1969 lags. The expected peak is $1 + 32\,E_s/N_0 = 17.0$ in noise units: the correlator turns 32~symbols at −3~dB into one test at +12~dB. (Had random data surrounded the word, the off-peak statistic would average $1 + E_s/N_0$ instead of 1, and the threshold would have to rise by the same factor.)
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch10_correlator.png}
+\caption{Energy detector against correlator for a 32-bit sync word sent in BPSK at $E_s/N_0 = -3$~dB with random carrier phase, surrounded by noise. Shaded: where the sync word is. The threshold allows one false alarm in a thousand searches of all 1969 lags. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_correlator.py}.}\label{fig:ch10-14}
+\end{figure}
+
+Real AX.25 links give a known pattern for free. Before each frame the transmitter sends a run of \phantomsection\label{ch10:t-hdlc-flag}\term{HDLC flags}, the byte 0x7E (01111110), and it closes the frame with more. After demodulation, descrambling and NRZI decoding (Chapters~14 and 15), a run of flags at exact 8-bit spacing is a strong signature, because random bits almost never produce it. On the T-MicroSat-2 pass, Lab~10 demodulates each of the 106 strong detections shorter than 1~s and searches for flag runs. 77 of them contain a run of at least 3 flags, and 48 a run of 6, the preamble length this beacon uses. The same chain run on 106 noise-only segments of the same lengths never finds two flags in a row.
+
+\begin{trybox}{Try it · Lab~10}
+Demodulate every detected burst, count flag runs, and run the identical chain on noise-only segments: \hyperref[lab10:step-6]{Lab 10, step 6: a correlation detector with a control arm}.
+\end{trybox}
+
+\section{False alarms, controls and chance}\label{sec:ch10-10.9}\label{ch10:s10-9}
+
+A detection claim needs two further things. The first is a \phantomsection\label{ch10:t-control-arm}\term{control arm}: the identical chain, run on noise-only data from the same recording, at the same number of hypotheses (Figure~\ref{fig:ch10-15}). The second is the \phantomsection\label{ch10:t-chance-expectation}\term{chance expectation}: how many hits pure noise would give, computed from the statistic itself.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch10_d06}
+\caption{A control arm on the T-MicroSat-2 pass. The same chain and statistic run on the detected bursts and on quiet stretches of the same recording. A detection claim is the difference between the arms, judged against the chance expectation. Numbers: \emph{scripts/labs-recordings/lab10\_detect.py}.}\label{fig:ch10-15}
+\end{figure}
+
+The chance arithmetic is simple. A run of 3 flags at 8-bit spacing fixes 24~bits, so for random bits its probability at one position is $2^{-24} \approx 6\times 10^{-8}$. The control arm holds about 124\,000~bit positions, so the expected count is 0.007. A run of 2 flags fixes only 16~bits, and about 1.9 would be expected; the control happens to show none (a Poisson count with mean 1.9 is zero 15\,\% of the time). The control agrees with chance, and the signal arm does not.
+
+The same arithmetic applies to frame checks. A 16-bit CRC passes by chance once in 65\,536 tries. A receiver that checks thousands of candidate frames per pass should expect some chance passes, and must quote its frame count beside that expectation and beside its control (Chapters~16 and 17).
+
+One more warning concerns the noise used to judge a detector. A change that helps on white Gaussian noise can hurt on the coloured, drifting noise of a real station. A detector that uses one global noise scale is efficient on white noise, but on a floor like Figure~\ref{fig:ch10-11} it cannot tell the floor's shape from its fluctuation, and its threshold ends up in the wrong place. So a detector change must be measured on noise that looks like the station's noise, with thresholds set on that noise, before a white-noise gain is believed. (\hyperref[appD:overturned]{Appendix D} tells the story of a detector change measured at +4.08~dB on white noise that came out −1.73~dB on the real channel.)
+
+\begin{keybox}{In short}
+A threshold that is ``safe'' because it never fires on noise is usually far too high. The right threshold gives a false-alarm rate the rest of the receiver can afford to reject, measured on noise-only data from the same station and put through the whole chain.
+\end{keybox}
+
+\section{The simplest telemetry: a Morse beacon}\label{sec:ch10-10.10}\label{ch10:s10-10}
+
+Many small satellites still send part of their telemetry the oldest way there is: a carrier switched on and off in Morse code. This is \phantomsection\label{ch10:t-on-off-keying}\term{on-off keying} (OOK), and decoding it is a detection problem from start to finish. There is no symbol clock to recover and no phase to track, only one question asked again and again: is the tone on now, or off? A Morse beacon typically carries the callsign and a few telemetry numbers, and repeats every half minute or so.
+
+Everything in this chapter applies. The keying is slow: at 15 words per minute a dot lasts about 80~ms, so the information sits in a band of roughly $1/T_\text{dot} \approx 12$~Hz around the tone. A receiver that listens through a 500~Hz audio filter collects about 40 times more noise than it needs. Narrowing the filter to the keying rate is the matched-filter idea of \S\ref{sec:ch10-10.4} in its simplest form: a 10~Hz channel gains about $10\log_{10}(500/10) \approx 17$~dB over the 500~Hz band. The tone's frequency drifts with Doppler (Chapter~\ref{page:ch04}), so the narrow channel has to follow it, using the predicted Doppler curve or a slow tracker on the tone itself.
+
+The envelope of that narrow channel then crosses a threshold whenever the tone is on (Figure~\ref{fig:ch10-cw}). Set the threshold halfway between the ``on'' and ``off'' levels, measured from the data rather than fixed. Then measure the length of each run: a run of about one dot length is a dot, about three is a dash, a gap of three dot lengths ends a letter and a gap of seven ends a word.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{fig/ch10_cw_beacon.png}
+\caption{Reading a Morse beacon. Top: the keyed tone at −1.4~dB in a 500~Hz band. Middle: the envelope of a 10~Hz channel centred on the tone, with the keying that was sent and a threshold halfway between the on and off levels. Bottom left: when the bursts are too weak to read one by one, folding the detection statistic at trial repeat periods finds the beacon's 35.1~s cadence. Bottom right: the decoded text, and the same decoder 300~Hz off the tone as a control. One noise draw is shown; at this SNR, 88 of 100 draws read the callsign exactly. Source: \emph{scripts/ch10-17-labs-appendices/ch10\_cw\_beacon.py}, \emph{tools/\allowbreak{}figs\_rev3/\allowbreak{}rev3\_figs.py}.}\label{fig:ch10-cw}
+\end{figure}
+
+When single bursts are too weak to read, the beacon's repetition still helps. A satellite that sends its callsign every 35.1~s puts energy into the same phase of every 35.1~s cycle. Fold the detection statistic at that period, add the cycles, and the beacon's slot rises out of the noise while every other period averages flat. This is \phantomsection\label{ch10:t-cadence-folding}\term{cadence folding}. It tells you the beacon is there and when it transmits, even if no single letter can be read.
+
+The control habit of \S\ref{sec:ch10-10.9} still applies. Run the same decoder a few hundred hertz away from the tone, or in the gaps between bursts. It will happily print letters from noise, mostly E, T and I, the shortest codes. A callsign that appears only on the tone, and only in the beacon's time slots, is a detection; a scatter of E's and T's is not. Morse has no checksum, so this comparison is the only check you have.
+
+\begin{trybox}{Try it · real beacons}
+Two real Morse beacons, KOSEN-1 (callsign and two lines of hexadecimal telemetry) and RS-44, read from an amateur station and from public SatNOGS recordings, including recordings the network had marked as containing no signal: \hyperref[appD:oct2026-cw]{Appendix~D, \S\ref{sec:appD-D.10}}.
+\end{trybox}
+
+\section{Summary}
+
+\begin{itemize}
+\item Detection is a test between $H_0$ (noise only) and $H_1$ (signal present). A detector is described by its false-alarm probability and its detection probability together.
+\item The energy detector needs only a band and a time window. Its statistic is chi-square with $2N$ degrees of freedom under $H_0$ and noncentral chi-square under $H_1$; theory and simulation agree to the Monte-Carlo error.
+\item ROC curves show the whole trade. Longer integration lifts the curve: at −9~dB per sample, $P_d$ at $P_{\mathrm{fa}} = 10^{-3}$ goes from 0.006 (16~samples) to 0.77 (1024).
+\item Neyman–Pearson says the best test is a likelihood ratio. It becomes a matched filter when the waveform is known and an energy detector when only the cell is known. Each rung of knowledge is worth decibels: 10.5~dB between the two for an 835-symbol burst.
+\item Minimum detectable $C/N_0 \approx [Q^{-1}(P_{\mathrm{fa}}) - Q^{-1}(P_d)]\sqrt{B/T}$. An 89~ms burst in 12~kHz is detected ($P_d = 0.9$, $P_{\mathrm{fa}} = 10^{-3}$) at 32.3~dB-Hz, $E_s/N_0 = -7.5$~dB: far below what decoding needs.
+\item Coherent integration stops paying once $T > 1/\sqrt{k}$; at a LEO Doppler rate of 131~Hz/s that is about 87~ms.
+\item On real data, estimate the noise locally (rolling medians, CFAR) and set thresholds as quantiles of a checked noise-only stretch. On T-MicroSat-2 that gives $z = 4.46$, not the naive 2.88.
+\item Correlation with a known sequence (sync word, preamble, flag idle) gains the sequence length. Every detection claim needs a control arm and a chance expectation: 77/106 bursts against 0/106 controls, with 0.007 expected by chance.
+\item A Morse beacon is on-off keying: detect it in a channel as narrow as the keying rate (about 10~Hz), threshold the envelope, and time the runs. Fold at the beacon's cadence when single bursts are too weak, and run the decoder off the tone as a control, because Morse has no checksum.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item For $N = 64$ and $P_{\mathrm{fa}} = 10^{-4}$, find the per-sample SNR at which $P_d = 0.5$, using \code{scipy.stats.chi2} and \code{ncx2}. Compare with the Gaussian approximation.
+\item A beacon sends 0.27~s bursts of 9600-baud GMSK. Use the quick formula with $B = 12$~kHz to estimate the $C/N_0$ an ideal radiometer needs for $P_d = 0.9$ at $P_{\mathrm{fa}} = 10^{-3}$. If the bursts arrive at 51~dB-Hz, what is the detection margin?
+\item A detector tests 54 cells per record and you want one false alarm per 100 records. What $P_{\mathrm{fa}}$ per cell do you need? Using the Gaussian tail, how much higher (in standard deviations) must the threshold be than for a single cell at $P_{\mathrm{fa}} = 0.01$?
+\item Derive $\alpha$ for cell-averaging CFAR with $M = 16$ and $P_{\mathrm{fa}} = 10^{-4}$, and compute the CFAR loss against a known noise floor.
+\item A 1200-baud BPSK beacon at 145.9~MHz has a peak Doppler rate of about 42~Hz/s (Chapter~4). What is the longest useful coherent FFT? Repeat for a 2.2~GHz S-band downlink on the same orbit.
+\item A receiver checks 10\,000 CRC-16 candidates on a pass and reports 2~frames. Its control arm on the same amount of noise reports 0. Is the result convincing? What extra evidence would you want?
+\item Explain, with numbers from worked example~10.1 and Chapter~9, why a burst can be obvious on a waterfall and still be impossible to decode.
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item S. M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory}, Prentice Hall, 1998 (\href{https://www.dsprelated.com/books/140.php}{book page}) — Neyman–Pearson, energy detectors, matched filters and the chi-square results used here.
+\item M. Lichtman, \emph{PySDR}, \href{https://pysdr.org/content/detection.html}{detection chapter} and \href{https://pysdr.org/content/noise.html}{noise chapter} — runnable correlation detection and practical noise.
+\item W. A. Gardner \& C. M. Spooner, ``Signal interception: performance advantages of cyclic-feature detectors,'' \emph{IEEE Trans. Commun.} 40(1):149–159, 1992, doi:\nolinkurl{10.1109/26.126716} — detectors that use the symbol rate, a bridge to Chapter~12.
+\item J. Hamkins \& M. K. Simon (eds.), \emph{Autonomous Software-Defined Radio Receivers for Deep Space Applications}, JPL DESCANSO Vol. 9 (\href{https://descanso.jpl.nasa.gov/monograph/series9\_chapter.html}{chapters online}) — a receiver for unknown signals, stage by stage, starting from detection and coarse frequency.
+\item CCSDS 131.0-B, \emph{TM Synchronization and Channel Coding} (\href{https://ccsds.org/Pubs/131x0b5.pdf}{PDF}) — the attached sync marker 0x1ACFFC1D used in Figure~\ref{fig:ch10-14}.
+\end{itemize}

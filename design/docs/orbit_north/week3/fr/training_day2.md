@@ -1,9 +1,9 @@
 ---
-title: "Semaine 3 — journée de formation 2 : formation aux opérations de mission"
-subtitle: "ORBIT NORTH · mardi 18 août 2026 · Cyber Range de l'Université d'Ottawa"
+title: "Journée de formation 2 : formation aux opérations de mission"
+subtitle: "ORBIT NORTH · formation à l'exploitation 2 (atelier de la semaine 9) · Cyber Range de l'Université d'Ottawa"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Été 2026"
-version: "v1 — 2026-05-05"
+term: "Hiver 2027"
+version: "v2 — 2026-11-29"
 language: fr
 brand: uottawa-horizon
 publisher: "Faculté de génie · École de conception et d'innovation pédagogique en génie (ECIPG)"
@@ -32,37 +32,40 @@ répétitions à blanc utilisent le point de reprise **Nominal après recette en
 
 ## 1. Discipline de boucle vocale
 
-Le manuel du cours, partie 2, §§ 9.1 et 9.2, sert de texte à la séance et de
-carte de référence : le schéma d'appel (« FD, AOCS — go for star-tracker
-enable » : la station appelée, puis l'appelant, puis le message), l'échange
-GO/NO-GO, la règle du micro ouvert (alternat ; seul le FD passe en micro
-ouvert, et il l'annonce), la discipline de la boucle, et la règle selon
-laquelle le FD autorise tandis que le poste responsable commande. Faire les
-trois exercices du §9.2 : schéma d'appel, GO/NO-GO avec suspension, et annonce
-d'anomalie.
+Le manuel libre *Exploitation des missions spatiales* (livre 2), §5.2 à 5.3
+(boucles, indicatifs, schéma d'appel, types d'appel) et §5.5 (scrutins GO/NO-GO
+et suspensions), sert de texte à la séance et de carte de référence : le schéma
+d'appel (« Flight, AOCS — request GO for star-tracker enable » : la station
+appelée, puis l'appelant, puis le message), l'échange GO/NO-GO, l'alternat (le
+micro ouvert est réservé à qui a besoin de ses deux mains, et il est annoncé à
+l'ouverture et à la fermeture), la discipline de la boucle (§5.4), et la règle
+selon laquelle le DV autorise tandis que le poste responsable commande. Utiliser
+sur la boucle les indicatifs du livre 2 : « Flight » pour la direction de vol,
+« AOCS » pour la console d'attitude, « Power », « Systems », « T-T-and-C »,
+« Payload », « Prop » (tableau 5.2). Faire trois exercices : schéma d'appel,
+GO/NO-GO avec suspension, et annonce d'anomalie (§5.6).
 
-Les annonces restent en anglais pour tous les équipages. L'édition française
-du manuel donne la signification de chaque annonce en français dans le même
-tableau (§9.2, *Vocabulaire des annonces*), qui sert de glossaire anglais-français.
+Les annonces restent en anglais pour tous les équipages. Le tableau 5.3 du
+livre 2 porte le même numéro dans l'édition française et sert de glossaire
+anglais-français.
 
 ### 1.1 Annonces standard
 
-Le tableau des annonces se trouve dans le manuel du cours, partie 2, §9.2,
-*Vocabulaire des annonces* : 15 annonces avec leur signification et la réponse
-attendue, de « Comm check 1-2-3 » à « Loop discipline », dont « Standby plus
-30 », « AOS in N » et « Pass closed ». L'imprimer comme carte de la boucle
-vocale.
+Le tableau des appels est le tableau 5.3 du livre 2 (§5.3.3, *Types d'appel*) :
+quatorze types d'appel avec un exemple et la réponse attendue, de « Report » à
+« Loop discipline », dont « Standby thirty », « AOS in two », « Mark » et
+« Hold, hold, hold ». L'imprimer comme carte de la boucle vocale.
 
 ### 1.2 Protocole GO/NO-GO
 
-Avant toute commande qui modifie l'état du satellite, le FD interroge les
-postes concernés (« AOCS, EPS, FDIR — go for ST1_POWER ? »). Chacun répond dans
-l'ordre du tour de table : *Go*, *No-go, [reason]* ou *Hold, [reason]*. Le FD
-décide et l'annonce sur la boucle : « Go for ST1_POWER » ou « Hold on
-ST1_POWER, [reason] ». Le poste responsable ne commande que sur ce GO explicite.
-Préparer la commande (première clé) avant le GO est permis ; l'émettre avant
-le GO est une violation. Source : manuel du cours, partie 2, §9.2, *Protocole
-GO / NO-GO*.
+Avant toute commande qui modifie l'état du satellite, le DV interroge les
+postes concernés (« AOCS, Power, Systems, Flight — GO/NO-GO for ST1_POWER »).
+Chacun répond dans l'ordre du tour de table : *Go*, *No-go, [reason]* ou
+*Hold, [reason]*. Le DV décide et l'annonce sur la boucle : « Go for ST1_POWER »
+ou « Hold on ST1_POWER, [reason] ». Le poste responsable ne commande que sur ce
+GO explicite. Préparer la commande (première clé) avant le GO est permis ;
+l'émettre avant le GO est une violation. Source : livre 2, §5.5 (le tableau 5.5
+donne un exemple de scrutin) et §4.4 (la matrice GO/NO-GO).
 
 ---
 
@@ -70,28 +73,27 @@ GO / NO-GO*.
 
 ### 2.1 NOM-001 Ouverture de passage
 
-Le manuel du cours, partie 2, §9.3, déroule NOM-001 étape par étape face au
-MCS : les calculs préalables, la liste de contrôle, les post-conditions, les
-écarts courants, et les fiches que le MCS peut exécuter seul. L'utiliser comme
-texte de la séance, avec `procedures/nominal/startup.md` ouvert sur la page PRC
-pour que les étudiants voient chaque étape devenir une ligne du panneau.
+Le livre 2, §16.4.1 (ouverture de passage, NOM-001), avec le tableau 5.4 (la
+condition de GO de chaque poste pour le passage) et le §16.3 (les calculs de
+l'opérateur avant un passage), sert de texte à la séance. L'utiliser avec
+`procedures/nominal/startup.md` ouvert sur la page PRC pour que les étudiants
+voient chaque étape devenir une ligne du panneau (livre 2, annexe C, §C.7).
 
 ### 2.2 CTG-003 Rétablissement après perte de liaison TTC
 
-Le manuel du cours, partie 2, §9.4, en est le déroulé : la figure de
-l'échelle d'escalade (vérifier que la station sol poursuit, commander en aveugle
-le transpondeur principal, basculer sur le redondant, réessayer le principal,
-vérifier, escalader vers EMG-004), la liste de contrôle à lire et exécuter, la
-raison de cette structure, et ce que les opérateurs oublient souvent. La boucle
-à souligner est détecter (`ttc.link_status`, 0x0501, quitte 2) → évaluer (sol ou
-espace ?) → rétablir (l'échelon le moins intrusif d'abord).
+Le livre 2, §18.5, imprime la fiche CTG-003, et le §10.5 (le sol ou le
+satellite ?) en donne la méthode : vérifier que la station sol poursuit,
+commander en aveugle le transpondeur principal, basculer sur le redondant,
+réessayer le principal, vérifier, escalader vers EMG-004. La boucle à souligner
+est détecter (`ttc.link_status`, 0x0501, quitte 2) → évaluer (sol ou espace ?)
+→ rétablir (l'échelon le moins intrusif d'abord).
 
 ---
 
 ## 3. Entraînement à la passation de consignes (NOM-012)
 
-Le manuel du cours, partie 2, §9.5, donne le modèle de NOM-012 et
-l'exercice. Chaque équipe effectue deux passations : le FD sortant informe le
+Le livre 2, §5.8 (passation de consignes ; le tableau 5.8 donne le briefing de
+passation du DV) et §16.4.12 (NOM-012), donne le modèle ; voici l'exercice. Chaque équipe effectue deux passations : le FD sortant informe le
 FD entrant de l'état du satellite, des anomalies ouvertes, des travaux en cours
 et du plan du prochain passage ; le FD entrant le relit mot pour mot ; puis
 l'autorité est transmise sur la boucle. L'enseignant chronomètre chacune.
@@ -111,8 +113,8 @@ Objectif : moins de 6 minutes.
 > l'élévation maximale (9,3 min au zénith à 513 km avec le masque de 5°,
 > 7,5 min en moyenne) ; où commence l'éclipse, combien de temps elle dure
 > (33,2 à 35,2 min sur l'année), et ses conséquences sur la puissance
-> et la thermique. Le manuel du cours, partie 2, §9.6 et §§ 13.2 et 13.3,
-> contient déjà les calculs.
+> et la thermique. Le livre 2, §9.3 (prévision des passages et des éclipses)
+> et §16.3.2 (horaire des passages), contient déjà les calculs.
 
 ---
 

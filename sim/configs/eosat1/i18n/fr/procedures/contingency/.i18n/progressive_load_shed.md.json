@@ -49,8 +49,8 @@
   },
   {
    "id": "ctg-023-progressive-load-shed/procedure-steps/step-3-soc-35-shed-load-priority-2-fpa-cooler-off",
-   "en_hash": "0fec06d445299889",
-   "fr_hash": "f8945d61ab3ed340"
+   "en_hash": "da23960ae02fdc94",
+   "fr_hash": "0392a6c33e8e2d7a"
   },
   {
    "id": "ctg-023-progressive-load-shed/procedure-steps/step-4-soc-25-shed-load-priority-3-ttc-transmitter-off",
@@ -69,18 +69,18 @@
   },
   {
    "id": "ctg-023-progressive-load-shed/procedure-steps/step-7-restore-loads-in-reverse-priority-order",
-   "en_hash": "e3f94f4716b21bfa",
-   "fr_hash": "86318e789c39f83c"
+   "en_hash": "2caf9a2d11dc7608",
+   "fr_hash": "6f8e6bd280fef4ef"
   },
   {
    "id": "ctg-023-progressive-load-shed/procedure-steps/step-8-post-recovery-verification",
-   "en_hash": "710b4fa9b4639904",
-   "fr_hash": "57c5f01c2cfabe63"
+   "en_hash": "fde1e33e242c9793",
+   "fr_hash": "b9d28ae8920936f8"
   },
   {
    "id": "ctg-023-progressive-load-shed/verification-criteria",
-   "en_hash": "0159dd7aae89bfb9",
-   "fr_hash": "ba852b55a1b3e0b6"
+   "en_hash": "f73bac8507e6cc0e",
+   "fr_hash": "874ee6e6ba7d13eb"
   },
   {
    "id": "ctg-023-progressive-load-shed/off-nominal-handling",
@@ -89,9 +89,9 @@
   },
   {
    "id": "ctg-023-progressive-load-shed/recovery-path-re-powering-shed-loads",
-   "en_hash": "ff3d6989d5306388",
-   "fr_hash": "2a26fa93111780b1"
+   "en_hash": "49ae38f2424fa69b",
+   "fr_hash": "37b342357777046c"
   }
  ],
- "en_commit": "08e21e1"
+ "en_commit": "94106f9"
 }

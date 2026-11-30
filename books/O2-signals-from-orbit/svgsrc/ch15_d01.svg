@@ -1,0 +1,20 @@
+<svg viewBox="0 0 460 176" role="img" aria-label="The 9600-baud chain. Transmit, left to right: AX.25 bytes, HDLC flags and bit stuffing, NRZI, G3RUH scrambler, modulator. Receive, right to left: demodulator, G3RUH descrambler, NRZI decode, flag search and destuffing, AX.25 bytes and FCS check.">
+<defs><marker id="c15a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="11" fill="currentColor" text-anchor="middle">
+<text x="2" y="14" text-anchor="start" font-size="12" font-weight="700">transmit</text>
+<text x="2" y="96" text-anchor="start" font-size="12" font-weight="700">receive</text>
+<rect x="2.0" y="22" width="82" height="42" rx="5" class="fig-sig" fill-opacity=".12"/><text x="43.0" y="40">AX.25 bytes</text><text x="43.0" y="55">+ FCS</text>
+<rect x="95.5" y="22" width="82" height="42" rx="5" class="fig-sig" fill-opacity=".12"/><text x="136.5" y="40">HDLC flags,</text><text x="136.5" y="55">bit stuffing</text>
+<rect x="189.0" y="22" width="82" height="42" rx="5" class="fig-sig" fill-opacity=".12"/><text x="230.0" y="40">NRZI</text><text x="230.0" y="55">0 = change</text>
+<rect x="282.5" y="22" width="82" height="42" rx="5" class="fig-sig" fill-opacity=".12"/><text x="323.5" y="40">G3RUH</text><text x="323.5" y="55">scrambler</text>
+<rect x="376.0" y="22" width="82" height="42" rx="5" class="fig-sig" fill-opacity=".12"/><text x="417.0" y="40">FSK / GMSK</text><text x="417.0" y="55">modulator</text>
+<rect x="2.0" y="104" width="82" height="42" rx="5" class="fig-acc" fill-opacity=".12"/><text x="43.0" y="122">bytes, FCS</text><text x="43.0" y="137">check</text>
+<rect x="95.5" y="104" width="82" height="42" rx="5" class="fig-acc" fill-opacity=".12"/><text x="136.5" y="122">find flags,</text><text x="136.5" y="137">destuff</text>
+<rect x="189.0" y="104" width="82" height="42" rx="5" class="fig-acc" fill-opacity=".12"/><text x="230.0" y="122">NRZI</text><text x="230.0" y="137">decode</text>
+<rect x="282.5" y="104" width="82" height="42" rx="5" class="fig-acc" fill-opacity=".12"/><text x="323.5" y="122">G3RUH</text><text x="323.5" y="137">descrambler</text>
+<rect x="376.0" y="104" width="82" height="42" rx="5" class="fig-acc" fill-opacity=".12"/><text x="417.0" y="122">demodulator</text><text x="417.0" y="137">(Ch 14)</text>
+<text x="230" y="170">this chapter: the middle three blocks of each row</text>
+</g>
+<g stroke="currentColor"><line x1="84.0" y1="43" x2="94.5" y2="43" marker-end="url(#c15a1)"/><line x1="177.5" y1="43" x2="188.0" y2="43" marker-end="url(#c15a1)"/><line x1="271.0" y1="43" x2="281.5" y2="43" marker-end="url(#c15a1)"/><line x1="364.5" y1="43" x2="375.0" y2="43" marker-end="url(#c15a1)"/><line x1="95.5" y1="125" x2="85.0" y2="125" marker-end="url(#c15a1)"/><line x1="189.0" y1="125" x2="178.5" y2="125" marker-end="url(#c15a1)"/><line x1="282.5" y1="125" x2="272.0" y2="125" marker-end="url(#c15a1)"/><line x1="376.0" y1="125" x2="365.5" y2="125" marker-end="url(#c15a1)"/></g>
+<path d="M95.5 152 L95.5 156 L364.5 156 L364.5 152" fill="none" stroke="currentColor" stroke-width=".8"/>
+</svg>

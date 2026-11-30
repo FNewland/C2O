@@ -1,0 +1,7 @@
+book.md
+book.fr.md
+review/*_scratch/
+review/*_png/
+review/T1_png/
+review/*.pdf
+__pycache__/

@@ -49,18 +49,18 @@
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/4-the-margin-table",
-   "en_hash": "7c1806b5930f182a",
-   "fr_hash": "eb92710180ac801c"
+   "en_hash": "e7cac4c4f70f4152",
+   "fr_hash": "ba744affa4331111"
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/4-the-margin-table/4-1-reading-the-table",
-   "en_hash": "dbdcc25790277bda",
-   "fr_hash": "37cdf6b7d13c6fd5"
+   "en_hash": "60e6b67155da40b5",
+   "fr_hash": "4e02198098b994b7"
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/4-the-margin-table/4-2-the-margin-table-is-drawn-at-one-pa-setting",
-   "en_hash": "cc6426206cf588fa",
-   "fr_hash": "a0704f84e1fc2c88"
+   "en_hash": "2f99b491175f6622",
+   "fr_hash": "198d24a7aec30bc7"
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/4-the-margin-table/4-3-the-ceiling-is-regulation-not-physics",
@@ -104,8 +104,8 @@
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/6-operating-the-ladder/6-3-how-to-change-rate-and-why-a-change-can-be-refused",
-   "en_hash": "ba406c95bf6dd820",
-   "fr_hash": "37ecfeff74149f6b"
+   "en_hash": "aa0ccd984890797e",
+   "fr_hash": "341fa915c53f9db0"
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/7-changing-the-numbers",
@@ -134,8 +134,8 @@
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/9-the-other-transmitter-the-uhf-bootloader-beacon/9-3-the-budget-and-the-contrast-that-is-the-whole-lesson",
-   "en_hash": "449746ddcc2a787f",
-   "fr_hash": "babfe5d62a127af9"
+   "en_hash": "d19ace8398851fb3",
+   "fr_hash": "e9a8fa2b9dfd3530"
   },
   {
    "id": "eosat-1-link-budget-and-the-tm-data-rate-ladder/9-the-other-transmitter-the-uhf-bootloader-beacon/9-4-what-it-gates-and-what-it-does-not",
@@ -148,5 +148,5 @@
    "fr_hash": "a23d6353ec7413ab"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "94106f9"
 }

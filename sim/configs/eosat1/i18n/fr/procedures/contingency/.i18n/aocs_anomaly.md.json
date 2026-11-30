@@ -34,8 +34,8 @@
   },
   {
    "id": "ctg-002-aocs-anomaly-recovery/procedure-steps/step-2-evaluate-reaction-wheel-health",
-   "en_hash": "6cde916ae3a7f2f8",
-   "fr_hash": "5a49be81d52ef3e5"
+   "en_hash": "1be09bca5ee85e0b",
+   "fr_hash": "8b89fa71bf333ded"
   },
   {
    "id": "ctg-002-aocs-anomaly-recovery/procedure-steps/step-3-disable-failed-reaction-wheel",
@@ -44,8 +44,8 @@
   },
   {
    "id": "ctg-002-aocs-anomaly-recovery/procedure-steps/step-4-command-desaturation-manoeuvre",
-   "en_hash": "edf9badd2571d8da",
-   "fr_hash": "8addd780c1449cb7"
+   "en_hash": "bb15acdd792e14c6",
+   "fr_hash": "0cf815edf13c1a57"
   },
   {
    "id": "ctg-002-aocs-anomaly-recovery/procedure-steps/step-5-verify-body-rates-are-stable",
@@ -59,19 +59,19 @@
   },
   {
    "id": "ctg-002-aocs-anomaly-recovery/procedure-steps/step-7-escalation-command-detumble-if-multi-wheel-failure",
-   "en_hash": "bd5da6fa1499bed0",
-   "fr_hash": "4531408a5213a6fd"
+   "en_hash": "4169a2a7746199e1",
+   "fr_hash": "7a58ef71975971e8"
   },
   {
    "id": "ctg-002-aocs-anomaly-recovery/off-nominal-handling",
-   "en_hash": "612bc896ae7123cd",
-   "fr_hash": "494681e710029d48"
+   "en_hash": "a7aa772e9b5ef0b5",
+   "fr_hash": "313dcee4e3e32d7b"
   },
   {
    "id": "ctg-002-aocs-anomaly-recovery/post-conditions",
-   "en_hash": "7e9768c8751b3d07",
-   "fr_hash": "67da2601bb217949"
+   "en_hash": "113bec112faec5e4",
+   "fr_hash": "2847ebf3e10818f8"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

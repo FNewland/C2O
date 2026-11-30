@@ -9,8 +9,8 @@
   },
   {
    "id": "com-012-first-light",
-   "en_hash": "a6d3182196c06f2c",
-   "fr_hash": "fec1274e09d2125b"
+   "en_hash": "b7cad07ed34a3a7e",
+   "fr_hash": "0ced10f113a77817"
   },
   {
    "id": "com-012-first-light/purpose",
@@ -30,17 +30,17 @@
   {
    "id": "com-012-first-light/procedure-steps/step-1-transition-aocs-to-finepoint",
    "en_hash": "49864ceb21a5ce96",
-   "fr_hash": "9584d60aa803e742"
+   "fr_hash": "339b2a7984d59c60"
   },
   {
    "id": "com-012-first-light/procedure-steps/step-2-verify-fpa-temperature-before-imaging",
-   "en_hash": "9e9274c765bd99de",
-   "fr_hash": "d373b4feee479770"
+   "en_hash": "3d242415c2411f82",
+   "fr_hash": "9fe3ff64c03d66fe"
   },
   {
    "id": "com-012-first-light/procedure-steps/step-3-verify-payload-ready-for-imaging",
-   "en_hash": "7cff86b4a718be58",
-   "fr_hash": "f688fe48177e24e2"
+   "en_hash": "7b2ac4c72105d047",
+   "fr_hash": "167b74ebc93b391f"
   },
   {
    "id": "com-012-first-light/procedure-steps/step-4-command-payload-to-imaging-mode",
@@ -49,13 +49,13 @@
   },
   {
    "id": "com-012-first-light/procedure-steps/step-5-trigger-first-image-capture",
-   "en_hash": "fdbee0f888147836",
-   "fr_hash": "e82b9b3ae7b81a0f"
+   "en_hash": "69a4166135949bf6",
+   "fr_hash": "99cbf38c21e0c4cd"
   },
   {
    "id": "com-012-first-light/procedure-steps/step-6-verify-image-data-written-to-storage",
-   "en_hash": "8a058f758788f403",
-   "fr_hash": "c5c68502abd4d5e5"
+   "en_hash": "169c686fb331108d",
+   "fr_hash": "77e43ba251659500"
   },
   {
    "id": "com-012-first-light/procedure-steps/step-7-return-payload-to-standby",
@@ -64,8 +64,8 @@
   },
   {
    "id": "com-012-first-light/procedure-steps/step-8-downlink-the-product-over-service-13",
-   "en_hash": "955b1e7f43e161e6",
-   "fr_hash": "7ea00bc9c9ce82cd"
+   "en_hash": "3d857486ed911f9d",
+   "fr_hash": "74af3700d72b19ae"
   },
   {
    "id": "com-012-first-light/procedure-steps/step-9-first-light-assessment",
@@ -88,5 +88,5 @@
    "fr_hash": "816df0208f1359ab"
   }
  ],
- "en_commit": "b41c0a9"
+ "en_commit": "94106f9"
 }

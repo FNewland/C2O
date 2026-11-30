@@ -1,0 +1,260 @@
+% sfo.sty — "Signals from Orbit", Edition 2 rev 4, in the house style of the open space book series
+% (Concurrent Spacecraft Design, Mission Operations, Space Situational Awareness Analysis, Signals from Orbit).
+% Series reference build: C2O design/docs/oer/build_oer.py (WeasyPrint). This file reproduces its page, type,
+% heading, table, caption, title-page and credits-page rules in LaTeX. Compile with XeLaTeX or LuaLaTeX.
+% Deliberate difference from the series: body leading 15 pt rather than 1.72 (author's decision, 27-28 Nov 2026,
+% to keep the book within the KDP page limit).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sfo}[2026/11/28 Signals from Orbit, open space book series style]
+
+\RequirePackage{iftex}
+\ifxetex\else\ifluatex\else
+  \PackageError{sfo}{Please compile with XeLaTeX or LuaLaTeX (latexmk does this via latexmkrc)}{}
+\fi\fi
+
+% ---------------------------------------------------------------- page (series: 6.14 x 9.21 in; margins 0.95 / 0.86 / 1.0 in)
+% \def\sfobleedopt{} before \usepackage{sfo} adds 0.125 in bleed on every side for print.
+\newif\ifsfobleed
+\@ifundefined{sfobleedopt}{}{\sfobleedtrue}
+\def\sfo@geom{inner=0.86in,outer=0.86in,top=0.95in,bottom=1.0in,headheight=12pt,headsep=13pt,footskip=27pt}
+\ifsfobleed
+  \expandafter\RequirePackage\expandafter[\sfo@geom,paperwidth=6.39in,paperheight=9.46in,layoutwidth=6.14in,
+    layoutheight=9.21in,layouthoffset=0.125in,layoutvoffset=0.125in]{geometry}
+\else
+  \expandafter\RequirePackage\expandafter[\sfo@geom,paperwidth=6.14in,paperheight=9.21in]{geometry}
+\fi
+
+% ---------------------------------------------------------------- fonts (bundled SIL OFL files in ./fonts, as the series kit)
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage[sc]{mathpazo}
+\RequirePackage{fontspec}
+\setmainfont{CrimsonText}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, FontFace={sb}{n}{*-SemiBold}, FontFace={sb}{it}{*-SemiBoldItalic},
+  Ligatures=TeX]
+\setsansfont{Montserrat}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, FontFace={sb}{n}{*-SemiBold}, FontFace={sb}{it}{*-SemiBoldItalic}, FontFace={m}{n}{*-Regular},
+  FontFace={eb}{n}{*-ExtraBold}]
+\newfontfamily\sfomedium{Montserrat-Medium}[Path=fonts/, Extension=.ttf]
+\newfontfamily\sfosemibold{Montserrat-SemiBold}[Path=fonts/, Extension=.ttf]
+\newfontfamily\sfocrimsonsb{CrimsonText-SemiBold}[Path=fonts/, Extension=.ttf]
+\IfFontExistsTF{DejaVuSansMono.ttf}{%
+  \setmonofont{DejaVuSansMono}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Oblique,
+    BoldItalicFont=*-BoldOblique, Scale=0.80]}{%
+  \setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular, ItalicFont=*-italic]}
+\IfFontExistsTF{DejaVuSerif.ttf}{%
+  \newfontfamily\sfofallback{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf, ItalicFont=DejaVuSerif-Italic.ttf, BoldItalicFont=DejaVuSerif-BoldItalic.ttf, Scale=MatchLowercase]}{\let\sfofallback\relax}
+\RequirePackage{newunicodechar}
+\def\sfofb#1{\newunicodechar{#1}{{\sfofallback#1}}}
+\newunicodechar{°}{\ifmmode^\circ\else{\sfofallback°}\fi}
+\sfofb{₀}\sfofb{₁}\sfofb{₂}\sfofb{₃}\sfofb{ₖ}\sfofb{ₘ}\sfofb{⁰}\sfofb{⁴}\sfofb{⁵}\sfofb{⁶}\sfofb{⁷}\sfofb{⁸}\sfofb{⁹}\sfofb{⁻}\sfofb{ḟ}\sfofb{ᵀ}\sfofb{≪}
+\sfofb{Ω}\sfofb{≈}
+
+% Type sizes. Series body 10.6 pt; leading 15 pt here (series 1.72), see the header note.
+\renewcommand{\normalsize}{\fontsize{10.6pt}{15pt}\selectfont
+  \abovedisplayskip 8pt plus 2pt minus 3pt\belowdisplayskip 8pt plus 2pt minus 3pt
+  \abovedisplayshortskip 4pt plus 2pt\belowdisplayshortskip 6pt plus 2pt minus 2pt}
+\renewcommand{\small}{\fontsize{9.4pt}{13pt}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{8.6pt}{11.5pt}\selectfont}
+\renewcommand{\scriptsize}{\fontsize{7.6pt}{9.5pt}\selectfont}
+\renewcommand{\large}{\fontsize{11.6pt}{15pt}\selectfont}
+\renewcommand{\Large}{\fontsize{14.5pt}{19pt}\selectfont}
+\renewcommand{\LARGE}{\fontsize{15.9pt}{21pt}\selectfont}
+\renewcommand{\huge}{\fontsize{20pt}{25pt}\selectfont}
+\renewcommand{\Huge}{\fontsize{25pt}{28pt}\selectfont}
+\normalsize
+
+\RequirePackage[english]{babel}
+\ifluatex\RequirePackage{microtype}\fi
+\RequirePackage{xcolor}
+% series colours (build_oer.py :root and oer_style.py)
+\definecolor{sfopaper}{HTML}{FFFCE9}
+\@ifundefined{sfowhite}{}{\definecolor{sfopaper}{HTML}{FFFFFF}}   % print interior on white stock (build.py)
+\definecolor{sfoink}{HTML}{1A1A1A}
+\definecolor{sfogrey}{HTML}{434343}
+\definecolor{sfosub}{HTML}{555555}
+\definecolor{sforule}{HTML}{B9B29A}
+\definecolor{sfotablerule}{HTML}{CFC8AD}
+\definecolor{sfotint}{HTML}{F4EED2}
+\definecolor{sfoacc}{HTML}{1F4E79}          % series accent (deep blue)
+\definecolor{sfosig}{HTML}{C55A11}          % series accent 2 (burnt orange)
+\definecolor{sfomuted}{HTML}{6E6E6E}
+\colorlet{sfohead}{sfoink}\colorlet{sfotitle}{sfoink}\colorlet{sfoh3}{sfogrey}\colorlet{sfonote}{sfogrey}
+\colorlet{sfocode}{sfotint}
+\pagecolor{sfopaper}
+\color{sfoink}
+
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,array,longtable,xltabular}
+\RequirePackage{enumitem}
+\RequirePackage{fvextra}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[newparttoc]{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+\RequirePackage{xurl}
+\RequirePackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\urlstyle{same}   % series: no monospace except real code
+\RequirePackage{bookmark}
+\RequirePackage[nameinlink,capitalise,noabbrev]{cleveref}
+\RequirePackage{needspace}
+\RequirePackage{ragged2e}
+
+% paragraphs: left-aligned, no indent, 8.5 pt between paragraphs, no hyphenation (series)
+\setlength{\parskip}{8.5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\AtBeginDocument{\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\parindent}{0pt}\setlength{\parskip}{8.5pt plus 2pt minus 1pt}}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt, topsep=3pt, parsep=0pt, leftmargin=20pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}              % series numbers to 1.1.1
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\floatpagefraction}{0.7}
+\setlength{\floatsep}{14pt plus 4pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 4pt minus 4pt}
+\setlength{\intextsep}{14pt plus 4pt minus 2pt}
+
+% ---------------------------------------------------------------- captions: "Figure 1.4 — text"; label Montserrat SemiBold 8 pt,
+% text Crimson 9.2 pt grey (series p.figcap)
+\RequirePackage{caption}
+\DeclareCaptionLabelSeparator{sfodash}{\ —\ }
+\DeclareCaptionFont{sfolab}{\sfosemibold\fontsize{8pt}{13.8pt}\selectfont\color{sfoink}}
+\DeclareCaptionFont{sfotext}{\rmfamily\fontsize{9.2pt}{13.8pt}\selectfont\color{sfogrey}}
+\captionsetup{labelfont=sfolab,textfont=sfotext,labelsep=sfodash,format=plain,skip=5pt,justification=raggedright,singlelinecheck=false}
+\captionsetup[table]{position=top}
+
+% ---------------------------------------------------------------- tables: rules only, a light rule under every row;
+% header cells Montserrat SemiBold 7.4 pt; body 8.7 pt (series table/th/td)
+\setlength{\heavyrulewidth}{0.5pt}\setlength{\lightrulewidth}{0.35pt}\setlength{\cmidrulewidth}{0.35pt}
+\setlength{\aboverulesep}{2.6pt}\setlength{\belowrulesep}{2.6pt}
+\AtBeginDocument{\arrayrulecolor{sfotablerule}}
+\RequirePackage{colortbl}
+\newcommand{\sfoth}[1]{{\sfosemibold\fontsize{7.4pt}{9.5pt}\selectfont\color{sfoink}#1}}
+\newcommand{\sforowrule}{\specialrule{0.35pt}{2.6pt}{2.6pt}}
+\AtBeginEnvironment{tabularx}{\fontsize{8.7pt}{11.3pt}\selectfont\renewcommand{\arraystretch}{1.0}}
+\AtBeginEnvironment{xltabular}{\fontsize{8.7pt}{11.3pt}\selectfont\renewcommand{\arraystretch}{1.0}}
+\AtBeginEnvironment{tabular}{\fontsize{8.7pt}{11.3pt}\selectfont}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}\setlength{\LTpre}{8pt}\setlength{\LTpost}{13pt}
+
+% ---------------------------------------------------------------- headings (series h1-h4)
+% chapter: Montserrat SemiBold 14.5 pt, "Chapter 1 — Title"; part: Montserrat Bold 20 pt caps, centred, 2.6 in down
+\titleformat{\chapter}[block]{\sfosemibold\fontsize{14.5pt}{18.9pt}\selectfont\color{sfoink}\raggedright}
+  {\chaptertitlename~\thechapter\ —}{0.35em}{}
+\titleformat{name=\chapter,numberless}[block]{\sfosemibold\fontsize{14.5pt}{18.9pt}\selectfont\color{sfoink}\raggedright}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titleformat{\section}{\needspace{6\baselineskip}\sffamily\fontsize{11.6pt}{15.7pt}\selectfont\color{sfoink}\raggedright}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 2pt}{6pt plus 2pt}
+\titleformat{\subsection}{\needspace{5\baselineskip}\rmfamily\itshape\fontsize{11.6pt}{15pt}\selectfont\color{sfogrey}\raggedright}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{15pt plus 3pt minus 2pt}{4pt plus 2pt}
+\titleformat{\subsubsection}{\needspace{4\baselineskip}\sfocrimsonsb\fontsize{10.6pt}{14pt}\selectfont\color{sfoink}\raggedright}{}{0em}{}
+\titlespacing*{\subsubsection}{0pt}{11pt plus 2pt}{2pt}
+\titleformat{\part}[display]{\thispagestyle{empty}\sffamily\bfseries\centering\color{sfoink}\fontsize{20pt}{25pt}\selectfont}
+  {}{0pt}{\vspace*{1.6in}\MakeUppercase{\partname~\thepart\ — }\MakeUppercase}
+\titleformat{name=\part,numberless}[display]{\thispagestyle{empty}\sffamily\bfseries\centering\color{sfoink}\fontsize{20pt}{25pt}\selectfont}
+  {}{0pt}{\vspace*{1.6in}\MakeUppercase}
+
+% ---------------------------------------------------------------- running heads (series: book title on the verso, chapter on
+% the recto, Crimson 8.6 pt; folio "- n -" 8.6 pt; no head on part pages and the first page)
+\newcommand{\sfobooktitle}{Signals from Orbit}
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\c@secnumdepth>\m@ne\ifnum\c@chapter>0\chaptertitlename~\thechapter\ — \fi\fi#1}{}}
+\fancypagestyle{sfo}{%
+  \fancyhf{}%
+  \fancyhead[CE]{\rmfamily\fontsize{8.6pt}{10pt}\selectfont\sfobooktitle}%
+  \fancyhead[CO]{\rmfamily\fontsize{8.6pt}{10pt}\selectfont\nouppercase{\leftmark}}%
+  \fancyfoot[C]{\rmfamily\fontsize{8.6pt}{10pt}\selectfont -\,\thepage\,-}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[CE]{\rmfamily\fontsize{8.6pt}{10pt}\selectfont\sfobooktitle}%
+  \fancyhead[CO]{\rmfamily\fontsize{8.6pt}{10pt}\selectfont\nouppercase{\leftmark}}%
+  \fancyfoot[C]{\rmfamily\fontsize{8.6pt}{10pt}\selectfont -\,\thepage\,-}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{sfofront}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{sfotoc}{\fancyhf{}\fancyfoot[C]{\rmfamily\fontsize{8.6pt}{10pt}\selectfont -\,\thepage\,-}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{sfo}
+
+% ---------------------------------------------------------------- title page, credits page and "In this series" (series front matter)
+\newcommand{\subtitle}[1]{\gdef\sfo@subtitle{#1}}
+\newcommand{\sfoedition}[1]{\gdef\sfo@edition{#1}}
+\newcommand{\sfotitlepage}{%
+  \begin{titlepage}\centering\color{sfoink}
+  \vspace*{1.45in}
+  {\sffamily\bfseries\fontsize{25pt}{28pt}\selectfont SIGNALS\\FROM ORBIT\par}\vspace{12pt}
+  {\sffamily\color{sfosub}\fontsize{12.5pt}{16.9pt}\selectfont\sfo@subtitle\par}\vspace{30pt}
+  {\rmfamily\fontsize{10.6pt}{15pt}\selectfont by\par}\vspace{10pt}
+  {\rmfamily\fontsize{11.5pt}{15pt}\selectfont\@author\par}\vspace{40pt}
+  {\rmfamily\fontsize{9.5pt}{13pt}\selectfont\color{sfogrey}\sfo@edition\par}
+  \end{titlepage}}
+\newenvironment{sfocredits}{\clearpage\thispagestyle{sfofront}\vspace*{0.2in}\begingroup\rmfamily
+  \fontsize{9.2pt}{14.7pt}\selectfont\setlength{\parskip}{9pt}\RaggedRight\color{sfogrey}}{\par\endgroup\clearpage}
+\newcommand{\sfolicence}[1]{{\upshape\sfocrimsonsb\color{sfoink}#1}\par}
+\newcommand{\sfonote}[1]{{\itshape #1}\par}
+\newcommand{\sfoaia}[2]{\par\vspace{2pt}\noindent\begin{minipage}[c]{0.55in}\includegraphics[width=0.55in]{#1}\end{minipage}\hspace{10pt}%
+  \begin{minipage}[c]{\dimexpr\linewidth-0.55in-10pt\relax}\itshape\fontsize{8.4pt}{12.6pt}\selectfont #2\end{minipage}\par\vspace{4pt}}
+\newcommand{\sfoisbn}[2]{{\fontsize{8.8pt}{12.8pt}\selectfont{\itshape #1}\\\upshape\color{sfoink}#2}\par}
+\newenvironment{sfoseries}{\clearpage\thispagestyle{sfofront}\vspace*{0.2in}\begingroup\color{sfoink}%
+  {\sfosemibold\fontsize{13pt}{17pt}\selectfont In this series\par}\vspace{12pt}\rmfamily\fontsize{10pt}{14.5pt}\selectfont
+  \setlength{\parskip}{10pt}\RaggedRight}{\par\endgroup\clearpage}
+\newcommand{\sfobook}[3]{{\sfosemibold\fontsize{9.4pt}{13pt}\selectfont #1}\par\vspace{-7pt}{\itshape\color{sfogrey}#2}\par\vspace{-7pt}#3\par}
+% "In this series" from books/series.yaml (books/kit/series.py): \seriesvol{number}{badge hex}{title}{note}{about}
+\newenvironment{seriespage}{\clearpage\thispagestyle{sfofront}\vspace*{0.2in}\begingroup\color{sfoink}%
+  {\sfosemibold\fontsize{13pt}{17pt}\selectfont In this series\par}\vspace{12pt}\rmfamily\fontsize{10pt}{14.5pt}\selectfont
+  \setlength{\parskip}{0pt}\RaggedRight}{\par\endgroup\clearpage}
+\newcommand{\seriesvol}[5]{\par\vspace{10pt}\noindent
+  \begin{minipage}[t]{26pt}\vspace{0pt}\colorbox[HTML]{#2}{\makebox[20pt][c]{\rule{0pt}{14pt}\sfosemibold
+  \fontsize{9.5pt}{11pt}\selectfont\color{white}#1}}\end{minipage}\hspace{8pt}%
+  \begin{minipage}[t]{\dimexpr\linewidth-34pt\relax}\vspace{0pt}{\sfosemibold\fontsize{9.4pt}{13pt}\selectfont #3}%
+  \if\relax\detokenize{#4}\relax\else{\fontsize{9.4pt}{13pt}\selectfont\color{sfogrey}\ \textperiodcentered\ #4}\fi
+  \par\vspace{1pt}{\fontsize{9.6pt}{13.5pt}\selectfont #5\par}\end{minipage}\par}
+% legacy (rev 4 first pass)
+\newenvironment{colophon}{\begin{sfocredits}}{\end{sfocredits}}
+
+% ---------------------------------------------------------------- table of contents (series .toc)
+\renewcommand{\contentsname}{Table of contents}
+\addto\captionsenglish{\renewcommand{\contentsname}{Table of contents}}
+\titlecontents{part}[0pt]{\addvspace{12pt}\sfosemibold\fontsize{8.4pt}{12.6pt}\selectfont\color{sfogrey}}
+  {\MakeUppercase{\partname~\thecontentslabel\ — }}{}{\hfill\contentspage}[\addvspace{2pt}]
+\titlecontents{chapter}[0pt]{\addvspace{4pt}\rmfamily\bfseries\fontsize{9.6pt}{14.4pt}\selectfont}
+  {\chaptertitlename~\thecontentslabel\ — }{}{\hfill\contentspage}
+\titlecontents{section}[15pt]{\rmfamily\fontsize{9.6pt}{14.4pt}\selectfont}
+  {\thecontentslabel\ }{}{\hfill\contentspage}
+\let\sfo@appendix\appendix
+\renewcommand{\appendix}{\sfo@appendix\addtocontents{toc}{\protect\renewcommand{\protect\chaptertitlename}{\appendixname}\protect\setcounter{tocdepth}{0}}}
+
+% ---------------------------------------------------------------- inline semantics
+\newcommand{\term}[1]{\textbf{#1}}
+\DeclareRobustCommand{\code}[1]{{\ttfamily\color{sfoink}\let\sfo@us\_\def\_{\sfo@us\allowbreak}#1}}
+\newenvironment{lede}{\par\noindent\begingroup\itshape\color{sfogrey}}{\par\endgroup\medskip}
+
+\DefineVerbatimEnvironment{eqblock}{Verbatim}{breaklines,breakanywhere,formatcom={\hyphenpenalty=50 \exhyphenpenalty=50 \relax},fontsize=\small,frame=leftline,framerule=1.2pt,rulecolor=\color{sforule},xleftmargin=6pt}
+\newcommand{\eqwhere}[1]{{\small\color{sfogrey}#1\par}}
+
+% code listings: DejaVu Sans Mono 7.9 pt (series pre), left rule in the series rule colour. Not a box, so long
+% listings break across pages even inside worked-example boxes.
+\DefineVerbatimEnvironment{codeblock}{Verbatim}{breaklines,breakanywhere,fontsize=\fontsize{7.9pt}{11pt},
+  frame=leftline,framerule=2.2pt,rulecolor=\color{sforule},framesep=7pt,xleftmargin=2pt,
+  formatcom={\hyphenpenalty=50 \exhyphenpenalty=50 \relax}}
+\BeforeBeginEnvironment{codeblock}{\par\vspace{2pt}}
+\AfterEndEnvironment{codeblock}{\par\vspace{4pt}}
+
+% ---------------------------------------------------------------- callout boxes, in the series' blockquote manner:
+% a 1.2 pt left rule, Montserrat SemiBold label, body on the page (worked examples on the series tint)
+\tcbset{sfobase/.style={enhanced,breakable,frame hidden,boxrule=0pt,arc=0pt,colback=sfopaper,
+  left=12pt,right=4pt,top=3pt,bottom=3pt,before skip=10pt,after skip=12pt,
+  fontupper=\fontsize{10pt}{14.5pt}\selectfont\setlength{\parskip}{5pt},halign upper=flush left}}
+\newcommand{\sfoboxtitle}[2]{\ifx\relax#2\relax\else{\sfosemibold\fontsize{8.4pt}{12pt}\selectfont\color{#1}#2}\par\smallskip\fi}
+\newtcolorbox{keybox}[1]{sfobase,borderline west={1.2pt}{0pt}{sfoacc},before upper={\sfoboxtitle{sfoacc}{#1}}}
+\newtcolorbox{pitfallbox}[1]{sfobase,borderline west={1.2pt}{0pt}{sfosig},before upper={\sfoboxtitle{sfosig}{#1}}}
+\newtcolorbox{trybox}[1]{sfobase,borderline west={1.2pt}{0pt}{sforule,dashed},before upper={\sfoboxtitle{sfogrey}{#1}}}
+\newtcolorbox{workedbox}[1]{enhanced,breakable,frame hidden,boxrule=0pt,arc=0pt,colback=sfotint,
+  left=10pt,right=10pt,top=7pt,bottom=6pt,before skip=10pt,after skip=12pt,halign upper=flush left,
+  fontupper=\fontsize{10pt}{14.5pt}\selectfont\setlength{\parskip}{5pt},
+  before upper={{\sfosemibold\fontsize{9pt}{13pt}\selectfont\color{sfoink}#1}\par\medskip}}
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label=\sfosemibold\color{sfoacc}\arabic*,leftmargin=2em,itemsep=3pt}
+
+% blank pages left by \cleardoublepage carry no running head or folio (series rule for blank pages)
+\renewcommand\cleardoublepage{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\thispagestyle{empty}\newpage\fi\fi}
+
+\endinput

@@ -1,11 +1,11 @@
 """Defects #76-#78 — decoders for the PUS report telemetry the MCS displays.
 
 Every report below used to fall through ``MCSServer._process_tm`` untouched and
-land in the raw packet log as an opaque ``S12.13 … (NB)`` line, so no display
+land in the raw packet log as an opaque ``S12.9 … (NB)`` line, so no display
 could show it. These tests build the wire bytes exactly as
 ``smo_simulator.service_dispatch`` packs them and assert the parsers invert
-them, with particular attention to the two VARIABLE-stride reports — TM(11,18)
-and TM(15,14) — where the previous "divide the payload by the record count"
+them, with particular attention to the two VARIABLE-stride reports — TM(11,10)
+and TM(15,13) — where the previous "divide the payload by the record count"
 stride guess silently desynchronises as soon as two records differ in length.
 """
 import struct
@@ -15,7 +15,7 @@ import pytest
 from smo_mcs import pus_reports as P
 
 
-# ── TM(12,9) / TM(12,10) — check transition reports ─────────────────
+# ── TM(12,12) — check transition reports ─────────────────
 
 def _s12_transition_bytes(param_id, value, mon_id, check_type, severity,
                           low, high):
@@ -62,7 +62,7 @@ class TestS12Transition:
         assert P.parse_s12_transition(b"\x01\x02", 9) is None
 
 
-# ── TM(12,13) — monitoring definition table ─────────────────────────
+# ── TM(12,9) — monitoring definition table ─────────────────────────
 
 def _s12_defs_bytes(records):
     out = struct.pack('>H', len(records))
@@ -108,7 +108,7 @@ class TestS12Definitions:
         assert len(out) == 2       # the complete records, not a garbage third
 
 
-# ── TM(19,128) — event-action rule table ────────────────────────────
+# ── TM(19,11) — event-action rule table ────────────────────────────
 
 def _s19_defs_bytes(records):
     out = struct.pack('>H', len(records))
@@ -149,7 +149,7 @@ class TestS19Definitions:
         assert len(P.parse_s19_definitions(_s19_defs_bytes(self.RECORDS)[:-3])) == 1
 
 
-# ── TM(11,18) — detailed on-board schedule report (VARIABLE stride) ──
+# ── TM(11,10) — detailed on-board schedule report (VARIABLE stride) ──
 
 def _s11_schedule_bytes(entries, enabled=True, next_id=99, count=None):
     header = struct.pack('>HBH', len(entries) if count is None else count,
@@ -225,7 +225,7 @@ class TestS11Schedule:
         assert rep["count"] == 9 and len(rep["entries"]) == 2
 
 
-# ── TM(15,14) — store status report (VARIABLE stride) ────────────────
+# ── TM(15,13) — store status report (VARIABLE stride) ────────────────
 
 def _s15_status_bytes(records):
     out = struct.pack('>B', len(records))

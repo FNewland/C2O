@@ -49,13 +49,13 @@
   },
   {
    "id": "ctg-005-eps-safe-mode/procedure-steps/step-5-monitor-battery-recovery-during-sunlit-phase",
-   "en_hash": "a3fa206e285e2582",
-   "fr_hash": "407de4b83e5b2dc3"
+   "en_hash": "71c51b6caeb5def1",
+   "fr_hash": "c9217cf9df1e4f83"
   },
   {
    "id": "ctg-005-eps-safe-mode/procedure-steps/step-6-re-enable-loads-payload-to-standby",
-   "en_hash": "cf7e8fc3e5883aba",
-   "fr_hash": "6aba7c2079e63754"
+   "en_hash": "2a8078d89c03a5e3",
+   "fr_hash": "f6a5069209e586a4"
   },
   {
    "id": "ctg-005-eps-safe-mode/procedure-steps/step-7-restore-nominal-aocs-mode",
@@ -64,24 +64,24 @@
   },
   {
    "id": "ctg-005-eps-safe-mode/procedure-steps/step-8-restore-obc-to-nominal-mode",
-   "en_hash": "5235cae940937614",
-   "fr_hash": "96a3133239f2f55a"
+   "en_hash": "79c654c81281d7ba",
+   "fr_hash": "8989ed8b725dbc58"
   },
   {
    "id": "ctg-005-eps-safe-mode/off-nominal-handling",
-   "en_hash": "2d22bebabcabe120",
-   "fr_hash": "0d399e3dc64597b9"
+   "en_hash": "4fea3163d877fffd",
+   "fr_hash": "72a195603b67765c"
   },
   {
    "id": "ctg-005-eps-safe-mode/post-conditions",
-   "en_hash": "e8aac10bd4cbae41",
-   "fr_hash": "80ed867d95e764bf"
+   "en_hash": "7466cd505cde7686",
+   "fr_hash": "f777e3869943cbd0"
   },
   {
    "id": "ctg-005-eps-safe-mode/recovery-path-re-powering-shed-loads",
-   "en_hash": "ff3d6989d5306388",
-   "fr_hash": "9154a20412ea27ef"
+   "en_hash": "49ae38f2424fa69b",
+   "fr_hash": "d7b229dd0149a944"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

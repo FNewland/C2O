@@ -1,0 +1,194 @@
+\section{Lab~15: Descramble a real burst}\label{page:lab15}
+\begin{lede}Take the 1650 channel bits from Lab~14 and undo the satellite's transmit chain by hand: G3RUH descrambler, NRZI decoder, flag search, destuffing and the frame check. Then break the chain on purpose to see what each block protects against.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have read the callsigns out of a real T-MicroSat-2 frame from bits you demodulated yourself, using about 60 lines of numpy and no receiver library. You will also have measured error multiplication, polarity immunity and the effect of a single lost bit on real data (\cref{page:ch15}).
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{Python 3} with numpy and matplotlib (\hyperref[appB:python]{Appendix~B}).
+\item \textbf{The file \code{tms\_hard.npy}} written by \hyperref[lab14:step-5]{Lab~14, step 5}: 1650 hard channel bits from the burst at $t = 102.33$~s, sampled at an offset that gives a clean frame. Run this lab in the same folder.
+\item The script \code{lab15\_\allowbreak{}descramble.py} (under 1 s;(not yet published with the book's sources).
+\end{itemize}
+
+\begin{workedbox}{Steps: From channel bits to callsigns}
+\begin{steps}
+\item \phantomsection\label{lab15:step-1}\textbf{Load the channel bits} and look at them. About half are ones, and nothing in them looks like structure.
+
+\begin{codeblock}
+"""Lab 15: descramble a real burst.
+
+Run in the directory where Lab 14 wrote tms_hard.npy:
+    python3 lab15_descramble.py
+"""
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+FLAG = np.array([0, 1, 1, 1, 1, 1, 1, 0], np.uint8)
+\end{codeblock}
+
+\begin{codeblock}
+ch = np.load("tms_hard.npy").astype(np.uint8)
+print(f"step 1: {ch.size} channel bits; ones {ch.mean():.3f}; first 48: {''.join(map(str, ch[:48]))}")
+\end{codeblock}
+
+Output:
+
+\begin{codeblock}
+step 1: 1650 channel bits; ones 0.503;
+first 48: 010101011101100011110011011011010111001000111001
+\end{codeblock}
+\item \phantomsection\label{lab15:step-2}\textbf{Descramble.} The G3RUH descrambler is feed-forward: $\hat{d}[n] = r[n] \oplus r[n-12] \oplus r[n-17]$. With numpy that is one line on shifted copies of the array; the 17 zeros in front stand in for the unknown history, so the first 17 outputs are garbage.
+
+\begin{codeblock}
+def descramble(r, hist=None):
+    h = np.zeros(17, np.uint8) if hist is None else hist
+    x = np.r_[h, r]
+    return x[17:] ^ x[5:-12] ^ x[:-17]
+
+
+de = descramble(ch)
+\end{codeblock}
+\item \phantomsection\label{lab15:step-3}\textbf{NRZI-decode and find the flags.} A 1 where the level did not change, a 0 where it did. Then slide an 8-bit window and look for \code{01111110}.
+
+\begin{codeblock}
+def nrzi_decode(v, prev=0):
+    return (1 ^ (v ^ np.r_[prev, v[:-1]])).astype(np.uint8)
+
+
+def flags(v):
+    w = np.lib.stride_tricks.sliding_window_view(v, 8)
+    return np.flatnonzero((w == FLAG).all(1))
+
+
+nr = nrzi_decode(de)
+fl = flags(nr)
+print(f"step 3: {fl.size} flags at {fl.tolist()}; chance expects {nr.size / 256:.1f} anywhere")
+run = [fl[0]]
+for v in fl[1:]:
+    run = run + [v] if v - run[-1] == 8 else [v]
+    if len(run) >= 4:
+        break
+print("        first run of >= 4 flags at exact 8-bit spacing:", [int(v) for v in run])
+\end{codeblock}
+
+Output:
+
+\begin{codeblock}
+step 3: 14 flags at [183, 278, 361, 502, 510, 518, 526, 534, 542, 1209, 1217, 1225, 1486, 1586]; chance expects 6.4 anywhere
+        first run of >= 4 flags at exact 8-bit spacing: [502, 510, 518, 526]
+\end{codeblock}
+
+Five flags are isolated (183, 278, 361, 1486, 1586): about what 1650 random bits produce by chance ($1650/256 = 6.4$). The run 502–542 at exact 8-bit spacing is not chance: it is the end of the transmitter's flag idle. The frame starts at bit 550.
+\item \phantomsection\label{lab15:step-4}\textbf{Destuff, pack bytes, check the FCS.} Between two flags, delete every 0 that follows five 1s; pack 8 bits at a time, least significant bit first; compute CRC-16/X.25 over all but the last two bytes and compare with them.
+
+\begin{codeblock}
+def destuff(v):
+    out, ones, k = [], 0, 0
+    for b in v:
+        if ones == 5:
+            if b:
+                return None, k
+            ones, k = 0, k + 1
+            continue
+        out.append(int(b)); ones = ones + 1 if b else 0
+    return np.array(out, np.uint8), k
+
+
+def to_bytes(v):                      # LSB first
+    return bytes(int(sum(int(v[8 * i + j]) << j for j in range(8))) for i in range(len(v) // 8))
+
+
+def crc_x25(data):
+    c = 0xFFFF
+    for byte in data:
+        c ^= byte
+        for _ in range(8):
+            c = (c >> 1) ^ 0x8408 if c & 1 else c >> 1
+    return c ^ 0xFFFF
+
+
+def frames(nrz):
+    f = flags(nrz); res = []
+    for a, b in zip(f[:-1] + 8, f[1:]):
+        body, k = destuff(nrz[a:b])
+        if body is None or body.size < 80 or body.size % 8:
+            continue
+        by = to_bytes(body)
+        res.append((a, b, k, by, crc_x25(by[:-2]) == (by[-2] | by[-1] << 8)))
+    return res
+
+
+fr = [q for q in frames(nr) if q[4]]
+a, b, k, by, ok = fr[0]
+print(f"step 4: frame bits {a}..{b} ({b - a} on air), {k} stuffed zeros removed -> {len(by)} bytes, FCS ok: {ok}")
+print("        ", by.hex())
+dest = "".join(chr(c >> 1) for c in by[0:6]); src = "".join(chr(c >> 1) for c in by[7:13])
+print(f"        AX.25 addresses: to '{dest}' from '{src}', control 0x{by[14]:02x}, PID 0x{by[15]:02x}")
+\end{codeblock}
+
+Output:
+
+\begin{codeblock}
+step 4: frame bits 550..1209 (659 on air), 3 stuffed zeros removed -> 82 bytes, FCS ok: True
+         a8a49e9c8ea6e0a8a49e9c4064e103f0ca1101330a050151000121dbf93d2222000000...0000b64d
+        AX.25 addresses: to 'TRONGS' from 'TRON 2', control 0x03, PID 0xf0
+\end{codeblock}
+
+AX.25 stores each callsign character shifted left by one bit, so \code{0xA8 >> 1} = 0x54 = ``T''. Control 0x03 with PID 0xF0 marks an unnumbered information frame with no layer-3 protocol: a beacon. \cref{page:ch16} takes the frame apart field by field.
+\item \phantomsection\label{lab15:step-5}\textbf{Break the chain on purpose.} Four experiments, each one line:
+
+\begin{codeblock}
+inv = frames(nrzi_decode(descramble(ch ^ 1, np.ones(17, np.uint8)), prev=1))
+print("step 5a: all channel bits inverted -> FCS-valid frames:", sum(q[4] for q in inv))
+e1 = ch.copy(); e1[a + 100] ^= 1
+d1 = nrzi_decode(descramble(e1))
+print("step 5b: one channel bit flipped at", a + 100, "-> data bits wrong at offsets",
+      (np.flatnonzero(d1 != nr) - (a + 100)).tolist(), "; FCS-valid frames:", sum(q[4] for q in frames(d1)))
+e2 = np.delete(ch, a + 300)
+print("step 5c: one channel bit deleted -> FCS-valid frames:", sum(q[4] for q in frames(nrzi_decode(descramble(e2)))))
+plain = frames(nrzi_decode(ch))
+print("step 5d: NRZI only, no descrambler -> flags:", flags(nrzi_decode(ch)).size, " FCS-valid frames:", sum(q[4] for q in plain))
+\end{codeblock}
+
+Output:
+
+\begin{codeblock}
+step 5a: all channel bits inverted -> FCS-valid frames: 1
+step 5b: one channel bit flipped at 650 -> data bits wrong at offsets [0, 1, 12, 13, 17, 18] ; FCS-valid frames: 0
+step 5c: one channel bit deleted -> FCS-valid frames: 0
+step 5d: NRZI only, no descrambler -> flags: 8  FCS-valid frames: 0
+\end{codeblock}
+
+(a) G3RUH plus NRZI does not care about polarity: the inverted stream decodes to the same frame. (b) One channel error becomes six data errors at exactly the offsets of Figure~\ref{fig:ch15-7}, and the frame is lost. (c) One deleted bit: the descrambler resynchronises within 18 bits, but the frame is one bit short and fails. (d) Without the descrambler there are 8 ``flags'', no more than chance, and no frame: the scrambler is not optional, and searching with the wrong chain gives only noise.
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab15_rows.png}
+\caption{The 88 bits around the frame start at three stages: channel bits (top), after the G3RUH descrambler (middle), after NRZI decoding (bottom; flags boxed). Dark cells are ones. The structure appears only after both blocks are undone. Source: \emph{scripts/labs-recordings/lab15\_rows.py}.}\label{fig:lab15-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{No flags at exact spacing.} Check the taps: the descrambler uses bits 12 and 17 \emph{back}, i.e. \code{x[5:-12]} and \code{x[:-17]} on the padded array. Swapping them for 5 and 0 forward gives nothing useful.
+\item \textbf{Flags found, but destuffing returns None.} Make sure you start destuffing 8 bits after the flag's first bit (after the whole flag) and stop at the next flag's first bit.
+\item \textbf{Bytes look like garbage although the FCS passes.} Pack least significant bit first; most-significant-first gives bit-reversed bytes (0x15 instead of 0xA8).
+\item \textbf{The FCS fails on a frame that looks right.} CRC-16/X.25 starts at 0xFFFF, is computed LSB first (polynomial 0x8408 in reflected form) and is inverted at the end; the FCS is stored low byte first.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Write the transmit side (stuffing, NRZI, scrambler), re-encode the 82 bytes, and check that you regenerate the channel bits exactly from bit 550 onwards. What does this tell you about the 17 bits of scrambler state at the frame start?
+\item Delete 7 bytes (56 bits) from the middle of the re-encoded frame and decode. Where do the bits realign? Could any decoder repair the frame without knowing the missing content?
+\item Implement the CCSDS randomiser and PN9 from \cref{page:ch15} and check their first eight bytes. Then try the flag search of step 3 with PN9 instead of G3RUH: how many flags do you get, and is that more than chance?
+\end{itemize}

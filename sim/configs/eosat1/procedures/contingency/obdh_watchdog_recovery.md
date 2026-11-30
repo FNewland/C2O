@@ -65,7 +65,7 @@ it" case after a watchdog reset.
 fix: set the clock from the ground.
 
 **LABEL:** `STEP-4-GROUND`
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) — ground time set, as LEOP-006 and CTG-021 do
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — ground time set, as LEOP-006 and CTG-021 do
 **GO/NO-GO:** Ground time set sent — go to the time check -> GO `STEP-4-CHECK` | NO-GO `STEP-4-CHECK`
 
 **LABEL:** `STEP-4-GPS`
@@ -74,7 +74,7 @@ fix: set the clock from the ground.
 **LABEL:** `STEP-4-CHECK`
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — OBDH HK, for `obdh.time_ref` (0x0A13)
 **Verify:** `obdh.time_ref != 0` (0x0A13, timeout 15 s) — the clock has a reference again (1 GROUND or 2 GPS)
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) — TM(9,2) time report
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) — TM(9,2) time report
 **Verify:** |T_obc − T_ground| < 1 s — the NOM-008 tolerance
 **Verify:** Stored telecommand queue status — confirm no commands were lost
 **Verify:** Mass memory partition status — confirm science data and HK archives are intact
@@ -84,7 +84,7 @@ fix: set the clock from the ground.
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **Action:** Review `obdh.cpu_load` (0x0302) trend — was CPU at 100% before reset?
 **Action:** Review EPS data — was there a bus voltage dip that could cause brownout?
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9V (stable)
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4V (stable)
 **Action:** Check radiation environment data if available from payload housekeeping
 **GO/NO-GO:** Root cause classified. If it appears transient (SEU, brief voltage dip): log it. If systemic (repeated high CPU, memory error): raise it to the ground software team. Either way, the OBC mode decides what follows.
 **BRANCH:** `obdh.mode == 1` -> GO `STEP-6` | NO-GO `STEP-END` (timeout 10 s)
@@ -97,6 +97,8 @@ already NOMINAL: there is nothing to restore and the recovery is complete.
 **Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL) within 10s
 **Verify:** `obdh.cpu_load` (0x0302) remains < 70% after transition
 **Verify:** `aocs.mode` (0x020F) — confirm AOCS has not been disrupted by mode change
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — re-declare NOMINAL: the application boot leaves the phase at 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 within 10 s
 **GO/NO-GO:** OBC in NOMINAL, all subsystems stable — recovery complete
 **LABEL:** `STEP-END`
 
@@ -112,3 +114,5 @@ already NOMINAL: there is nothing to restore and the recovery is complete.
 - [ ] `obdh.reboot_count` (0x030A) documented; no further unexpected increments
 - [ ] All subsystem HK verified nominal
 - [ ] Root cause classified as transient or systemic with follow-up action assigned
+
+**NEXT:** NOM-009 (Routine Health Check, then the interrupted card)

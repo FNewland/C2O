@@ -22,7 +22,7 @@ must be evaluated after each recovery action.
 - [ ] AOCS telemetry (SID 2) is being received at >= 1 Hz
 - [ ] TT&C link active — `ttc.link_status` (0x0501) = 2 (LOCKED)
 - [ ] Flight Director notified of attitude sensor anomaly
-- [ ] Spacecraft bus power is nominal — `eps.bus_voltage` (0x0105) > 30.9 V
+- [ ] Spacecraft bus power is nominal — `eps.bus_voltage` (0x0105) > 28.4 V
 - [ ] Procedure CTG-002 (AOCS Anomaly Recovery) has been reviewed for escalation paths
 - [ ] Procedure CTG-008 (Star Tracker Failure) has been reviewed for ST-specific steps
 
@@ -308,3 +308,5 @@ mission planning of the reduced capability.
 - If power budget does not support redundant sensor power-on: Check
   `eps.bat_soc` (0x0101). If < 40%, do not power both star trackers simultaneously.
   Operate on a single ST until battery is sufficient.
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

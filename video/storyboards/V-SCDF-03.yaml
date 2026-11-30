@@ -19,7 +19,7 @@ ties:
   decisions: [D-3.3-LINK]
 sources:
   - design/frontend/src/components/LinkBudgetTool.tsx
-  - design/docs/oer/chapters/11_communications.md (§ 11.2, 11.4.1, 11.8.1)
+  - books/D1-concurrent-spacecraft-design/chapters/11_communications.md (§ 11.2, 11.4.1, 11.8.1)
   - design/tests/test_api/diagram_seed.py (the EOSAT-1-like study)
 
 setup:

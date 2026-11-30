@@ -237,7 +237,8 @@ class ChannelConfig:
 class LinkBudgetConfig:
     """CCSDS 401.0-B link budget inputs (mirrors ``LinkBudget.__init__``)."""
     enabled: bool = True
-    eirp_dbw: float = 10.0
+    eirp_dbw: float = 3.0
+    sc_gain_dbi: float = 3.0
     gs_gt_dbk: float = 20.0
     atmospheric_loss_db: float = 0.5
     implementation_loss_db: float = 2.0

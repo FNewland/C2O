@@ -14,8 +14,8 @@
   },
   {
    "id": "emg-005-loss-of-attitude/purpose",
-   "en_hash": "0264a17f13d5e51d",
-   "fr_hash": "b87c819071e709e8"
+   "en_hash": "b428927b36de736c",
+   "fr_hash": "37eb59d6a4c1b68e"
   },
   {
    "id": "emg-005-loss-of-attitude/prerequisites",
@@ -29,8 +29,8 @@
   },
   {
    "id": "emg-005-loss-of-attitude/procedure-steps/step-1-immediate-load-shedding",
-   "en_hash": "959ad06c6ca3898a",
-   "fr_hash": "4474fd45d58fb45d"
+   "en_hash": "4a0ff16ce0ede288",
+   "fr_hash": "6ddf28a8c540f38e"
   },
   {
    "id": "emg-005-loss-of-attitude/procedure-steps/step-2-command-detumble-mode",
@@ -39,8 +39,8 @@
   },
   {
    "id": "emg-005-loss-of-attitude/procedure-steps/step-3-assess-reaction-wheel-status",
-   "en_hash": "d63c5a239438d504",
-   "fr_hash": "ae85c20018ec1261"
+   "en_hash": "1186670d1933d8c3",
+   "fr_hash": "aea8ff3078cf67fe"
   },
   {
    "id": "emg-005-loss-of-attitude/procedure-steps/step-4-monitor-rate-reduction-orbit-1",
@@ -69,8 +69,8 @@
   },
   {
    "id": "emg-005-loss-of-attitude/timing-constraints",
-   "en_hash": "3342e57acccdea87",
-   "fr_hash": "85ee7d31ee1f92cd"
+   "en_hash": "a14fef970e41db38",
+   "fr_hash": "657128d677ad84d6"
   },
   {
    "id": "emg-005-loss-of-attitude/off-nominal-handling",
@@ -79,9 +79,9 @@
   },
   {
    "id": "emg-005-loss-of-attitude/post-conditions",
-   "en_hash": "9b2976b82872025c",
-   "fr_hash": "85468175d8f7b15e"
+   "en_hash": "de24eb789f6e51d7",
+   "fr_hash": "9ae8bcd08bf1d808"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

@@ -1,7 +1,7 @@
-"""End-to-end data pipeline, instrument → user, as a horizontal flow (Ch 4 §4.8.5).
+"""End-to-end data pipeline, instrument → user, as a vertical flow (Ch 4 §4.8.5).
 
 Seven stages grouped by segment (space / ground / user), with the key sizing
-parameter of each stage from the §4.8.5 table written beneath it, and the
+parameter of each stage from the §4.8.5 table written beside it, and the
 daily-balance condition (downlink capacity ≥ data generated) noted.
 """
 from pathlib import Path
@@ -23,44 +23,58 @@ stages = [
 ]
 groups = [("Space segment", 0, 2), ("Ground segment", 3, 5), ("User segment", 6, 6)]
 
-fig, ax = plt.subplots(figsize=(7.5, 3.4))
+# Vertical flow (data units = inches) sized for the 4.42 in print column: stage
+# boxes on the left, sizing parameter beside each, segment brackets on the right.
+FS = 8.5
+W = 5.3
+BH, GIN, GOUT, FOOT = 0.42, 0.24, 0.4, 0.5
 n = len(stages)
-bw, gap = 1.5, 0.6
-pitch = bw + gap
-ax.set_xlim(-0.15, n * pitch - gap + 0.15)
-ax.set_ylim(-2.2, 2.75)
+seg_of = [next(g for g, (_, a, b) in enumerate(groups) if a <= i <= b) for i in range(n)]
+ys = []                                 # box bottoms, top to bottom
+y = FOOT
+for i in range(n - 1, -1, -1):
+    ys.insert(0, y)
+    if i > 0:
+        y += BH + (GOUT if seg_of[i] != seg_of[i - 1] else GIN)
+H = y + BH + 0.04
+fig = plt.figure(figsize=(W, H))
+ax = fig.add_axes([0, 0, 1, 1])
+ax.set_xlim(0, W)
+ax.set_ylim(0, H)
 ax.axis("off")
 
-y0, bh = 0.0, 1.1
+XB, BW, XP = 0.05, 1.5, 1.75
+cxb = XB + BW / 2
 for i, (name, param, col) in enumerate(stages):
-    x = i * pitch
-    ax.add_patch(FancyBboxPatch((x, y0), bw, bh, boxstyle="round,pad=0.05",
+    y0 = ys[i]
+    ax.add_patch(FancyBboxPatch((XB, y0), BW, BH, boxstyle="round,pad=0.02",
                                 facecolor=col, edgecolor=col, linewidth=1))
-    ax.text(x + bw / 2, y0 + bh / 2, name, ha="center", va="center", fontsize=7.5,
-            fontweight="bold", color="white", linespacing=1.1)
-    ax.text(x + bw / 2, y0 - 0.2, param, ha="center", va="top", fontsize=7.5,
-            color=COLORS["ink"], linespacing=1.2)
+    ax.text(cxb, y0 + BH / 2, name, ha="center", va="center", fontsize=FS,
+            fontweight="bold", color="white", linespacing=1.05)
+    ax.text(XP, y0 + BH / 2, param, ha="left", va="center", fontsize=FS,
+            color=COLORS["ink"], linespacing=1.1)
     if i < n - 1:
-        ax.add_patch(FancyArrowPatch((x + bw + 0.03, y0 + bh / 2), (x + pitch - 0.03, y0 + bh / 2),
-                                     arrowstyle="-|>", mutation_scale=11,
+        ax.add_patch(FancyArrowPatch((cxb, y0 - 0.03), (cxb, ys[i + 1] + BH + 0.03),
+                                     arrowstyle="-|>", mutation_scale=10,
                                      color=COLORS["grey"], linewidth=1.3))
 
-# segment brackets above the boxes
+# segment brackets on the right
+XS = 3.62
 for name, a, b in groups:
-    xa, xb = a * pitch - 0.1, b * pitch + bw + 0.1
-    ax.plot([xa, xa, xb, xb], [1.75, 1.95, 1.95, 1.75], color=COLORS["grey"], lw=1)
-    ax.text((xa + xb) / 2, 2.05, name, ha="center", va="bottom", fontsize=8.5,
+    ya, yb = ys[b] - 0.02, ys[a] + BH + 0.02
+    ax.plot([XS - 0.08, XS, XS, XS - 0.08], [ya, ya, yb, yb], color=COLORS["grey"], lw=1)
+    ax.text(XS + 0.1, (ya + yb) / 2, name, ha="left", va="center", fontsize=9,
             fontweight="bold", color=COLORS["grey"])
 
 # link type labels on the arrows that cross a segment boundary
-ax.text(2 * pitch + bw + gap / 2, y0 + bh + 0.08, "RF link\n(S/X-band)", ha="center",
-        va="bottom", fontsize=7, color=COLORS["grey"], style="italic")
-ax.text(5 * pitch + bw + gap / 2, y0 + bh + 0.08, "terrestrial\nnetwork", ha="center",
-        va="bottom", fontsize=7, color=COLORS["grey"], style="italic")
+for i, lab in ((2, "RF link\n(S/X-band)"), (5, "terrestrial\nnetwork")):
+    ax.text(cxb + 0.1, (ys[i] + ys[i + 1] + BH) / 2, lab, ha="left", va="center",
+            fontsize=FS, color=COLORS["grey"], style="italic", linespacing=1.05)
 
-ax.text((n * pitch - gap) / 2, -1.6,
+ax.text(XB, 0.04,
         "Sustainability condition: daily downlink capacity ≥ daily data generated,\n"
         "otherwise on-board storage fills.",
-        ha="center", va="top", fontsize=8, style="italic", color=COLORS["accent_2"])
+        ha="left", va="bottom", fontsize=FS, style="italic", color=COLORS["accent_2"],
+        linespacing=1.15)
 
-save(fig, Path(__file__).stem)
+save(fig, Path(__file__).stem, pad=0.05)

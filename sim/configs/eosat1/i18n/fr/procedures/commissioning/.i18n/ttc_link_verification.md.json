@@ -19,13 +19,13 @@
   },
   {
    "id": "com-006-ttc-link-verification/link-margin-baselines-re-measured-2026-07-29",
-   "en_hash": "11b7143fc3ab559b",
-   "fr_hash": "e9d1fbc11941a884"
+   "en_hash": "a3768b973e8cf7eb",
+   "fr_hash": "a9b8b10166eecb6e"
   },
   {
    "id": "com-006-ttc-link-verification/prerequisites",
-   "en_hash": "36676eaeb5b7816f",
-   "fr_hash": "1ffccd1cc008d0b3"
+   "en_hash": "484a2368d2eb8cc1",
+   "fr_hash": "32f7dcd4cc99854c"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps",
@@ -39,18 +39,18 @@
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-1-baseline-primary-transponder-performance",
-   "en_hash": "775da0b686f18d6a",
-   "fr_hash": "40bdab42cc5c46d1"
+   "en_hash": "511dd1a963036302",
+   "fr_hash": "62e883912b238272"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-2-measure-rssi-vs-elevation-profile",
-   "en_hash": "00545f8a41b14fc8",
-   "fr_hash": "659d70f3dbe5fe24"
+   "en_hash": "a6bb23e03a2a7b16",
+   "fr_hash": "3bbc353ae869ea5e"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-2a-baseline-each-rung-of-the-tm-rate-ladder",
-   "en_hash": "6678e034990c3a52",
-   "fr_hash": "fe415d974243c999"
+   "en_hash": "544245a15d186366",
+   "fr_hash": "48d6e28e31f69b06"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-2b-exercise-the-ground-arm-through-policy-on-high-no-on-board-gate",
@@ -59,8 +59,8 @@
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-3-switch-to-redundant-transponder",
-   "en_hash": "123cd941b5175d24",
-   "fr_hash": "682644aa995bf30d"
+   "en_hash": "667917b724253db5",
+   "fr_hash": "bb4b6056ac12c452"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-4-redundant-transponder-performance-check",
@@ -69,18 +69,18 @@
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-5-restore-primary-transponder",
-   "en_hash": "d2beb1103b0b0a73",
-   "fr_hash": "f51736610c99ac4f"
+   "en_hash": "1925d80c278427cc",
+   "fr_hash": "9f1541af35874961"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-6-command-throughput-test",
-   "en_hash": "a1448fa304b92dae",
-   "fr_hash": "ba6ab40ed7e7e90e"
+   "en_hash": "7cfb4197b0345058",
+   "fr_hash": "eb349660dff62690"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-7-multi-station-verification-deferred-passes",
-   "en_hash": "b00753dfb37c2677",
-   "fr_hash": "60c941efd0f524a3"
+   "en_hash": "8bfd75fe2767bf74",
+   "fr_hash": "cafdd5260e2982c0"
   },
   {
    "id": "com-006-ttc-link-verification/procedure-steps/step-8-compile-link-budget-report",
@@ -108,5 +108,5 @@
    "fr_hash": "bad3dde81e56a8d0"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "2373ae0"
 }

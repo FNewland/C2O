@@ -1,0 +1,326 @@
+\chapter{Estimating the carrier and Doppler}\label{page:ch11}
+\begin{lede}Once a burst is found, the receiver must know its carrier frequency to a small fraction of the symbol rate. This chapter shows how to estimate it, how good any estimate can be, how to measure the Doppler curve that Chapter~4 predicted, and how to estimate the signal-to-noise ratio without fooling yourself.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Estimate a carrier frequency from an FFT peak, and improve it with interpolation and longer integration.
+\item Explain the Cramér–Rao bound qualitatively (accuracy against SNR and duration) and recognise the threshold effect.
+\item Recover a carrier from a modulated signal with a power law, and say when that fails.
+\item Track Doppler with an orbit-prediction prior and blind, measure a pass's Doppler curve burst by burst, and compare the two.
+\item Estimate SNR and $C/N_0$ from a recording, and state the estimator's bias at low SNR.
+\end{itemize}
+\end{keybox}
+
+In a channelised recording, 0~Hz is the nominal downlink frequency. The satellite is never exactly there. Its oscillator is off by a few parts per million, the Doppler shift slides the carrier by up to ±10~kHz during a UHF pass, and the receiver's own oscillator adds its own error. A demodulator that is off by even a few per cent of the symbol rate rotates its constellation and loses bits. So the second stage of a receiver, after detection, is \phantomsection\label{ch11:t-carrier-estimation}\term{carrier estimation}: find the frequency (and later, in Chapter~12, the phase) of the carrier the modulation rides on.
+
+The chapter starts with the simplest estimator, the peak of an FFT, and asks how to make it accurate. It introduces the Cramér–Rao bound, the yardstick for every estimator in Part~III. It shows how raising a signal to a power removes the modulation, and why that fails for one common waveform. Then it measures the Doppler curve of a real pass, the curve Chapter~4 predicted, and compares it with an orbit prediction. It ends with signal-to-noise estimation, where small-sample bias is the trap.
+
+\section{Where the carrier offset comes from}\label{sec:ch11-11.1}\label{ch11:s11-1}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch11_d01}
+\caption{Three things move the carrier. Their sum, $f_{\mathrm{off}}(t)$, shifts the signal's spectrum away from 0~Hz in the channelised file. Only the Doppler part changes quickly; it follows the S-curve of Chapter~4 (\S\ref{sec:ch04-4.7}).}\label{fig:ch11-1}
+\end{figure}
+
+For the T-MicroSat-2 pass, Section~\ref{sec:ch11-11.6} measures a fixed offset of −6086~Hz (−15.2~ppm of 401.025~MHz; satellite and receiver together, since a single recording cannot separate them) and a Doppler swing of about ±9.9~kHz, with a rate of −131~Hz/s at closest approach. So the carrier moves by about 20~kHz over the pass and by about 12~Hz within one 89~ms burst near closest approach.
+
+\section{The FFT peak: resolution and accuracy}\label{sec:ch11-11.2}\label{ch11:s11-2}
+
+A pure tone $x[n] = A\,e^{j(2\pi f_0 n/f_s + \varphi)}$ has an FFT whose magnitude peaks at the bin nearest $f_0$. The bin spacing $f_s/N$ is the FFT's \phantomsection\label{ch11:t-resolution}\term{resolution}: how far apart two tones must be to be told apart. It is not the \phantomsection\label{ch11:t-accuracy}\term{accuracy} with which one tone's frequency can be measured. A single tone can be located to a small fraction of a bin, because the shape of the peak tells you where between the bins the true frequency lies. Chapter~8 introduced the bin; this section reads between the bins.
+
+Two common refinements are:
+
+\begin{itemize}
+\item \textbf{Zero padding}: append zeros before the FFT. This adds no information, but it samples the underlying sinc-shaped spectrum more finely, so the peak can be picked more precisely. Follow it with a parabola through the three highest points.
+\item \textbf{Three-bin interpolation}: use the complex values at the peak bin $k$ and its neighbours. Jacobsen's estimator, for a rectangular window, is
+\end{itemize}
+
+\begin{equation}\label{eq:ch11-jacobsen}
+\delta = \operatorname{Re}\left\{ \frac{X[k-1] - X[k+1]}{2X[k] - X[k-1] - X[k+1]} \right\}, \qquad \hat f = (k + \delta)\,\frac{f_s}{N}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_fft_peak.png}
+\caption{A 123.4~Hz tone, 64~samples at 1~kHz. The largest bin is at 125.0~Hz, an error of a tenth of a bin. Jacobsen's three-bin estimator returns 123.40~Hz. A parabola through the log-magnitudes of the same three bins returns 124.65~Hz: not every interpolator is unbiased for every window. Noise-free. Source: \emph{scripts/ch10-17-labs-appendices/ch11\_fft\_peak.py}.}\label{fig:ch11-2}
+\end{figure}
+
+\section{The Cramér–Rao bound and the threshold effect}\label{sec:ch11-11.3}\label{ch11:s11-3}
+
+How accurate can any frequency estimator be? The \phantomsection\label{ch11:t-cramer-rao-bound}\term{Cramér–Rao bound} (CRB) is a lower limit on the variance of any unbiased estimator. It depends on how sharply the likelihood of the data changes with the parameter. For a single complex tone in white Gaussian noise (Rife and Boorstyn, 1974) it is
+
+\begin{equation}\label{eq:ch11-crb}
+\operatorname{var}(\hat f) \ge \frac{6 f_s^2}{(2\pi)^2\cdot\mathrm{SNR}\cdot N(N^2 - 1)} \qquad [\text{Hz}^2]
+\end{equation}
+for $N$ samples at rate $f_s$, with $\mathrm{SNR} = A^2/\sigma^2$ per complex sample. The bound falls as $1/N^3$: doubling the observation time gives 8 times less variance, because the phase difference you measure grows linearly with time while the noise on it does not.
+
+For a modulated burst the data symbols are random, and the exact CRB is hard to compute. The \phantomsection\label{ch11:t-modified-cramer-rao-bound}\term{modified Cramér–Rao bound} (MCRB; D'Andrea, Mengali and Reggiannini, 1994) is a looser but simple bound that treats the data as known:
+
+\begin{equation}\label{eq:ch11-mcrb}
+\mathrm{MCRB}(f) = \frac{3}{2\pi^2\, T_0^2\, N^3\, E_s/N_0} \qquad [\text{Hz}^2]
+\end{equation}
+for $N$ symbols of duration $T_0$. For a constant-modulus signal sampled once per symbol this equals, for large $N$, the tone CRB~\eqref{eq:ch11-crb} with $f_s = 1/T_0$ and $\mathrm{SNR} = E_s/N_0$.
+
+Figure~\ref{fig:ch11-3} compares three estimators with the CRB on a 256-sample tone. Above a certain SNR, the zero-padded estimator sits on the bound (within 4\,\% in RMS at 0~dB per sample) and Jacobsen's sits about 1.6 times above it. The coarse FFT peak stops improving at $1/\sqrt{12}$ of a bin, the error of rounding to the nearest bin. Below about −10~dB per sample all three collapse together. This is the \phantomsection\label{ch11:t-threshold-effect}\term{threshold effect}: when noise makes some other bin the largest, the error is no longer small and Gaussian but a jump to a random place in the band. Those wild errors are called \phantomsection\label{ch11:t-outliers}\term{outliers}, and they, not the CRB, set the useful lower limit of an estimator.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_crb_threshold.png}
+\caption{RMS error of three FFT-peak estimators against the CRB, $N = 256$, 1500 trials per point. The threshold sits near a per-sample SNR of −10~dB, a total SNR $N\cdot\mathrm{SNR}$ of about 14~dB. Above it: coarse peak 0.29~bin (the $1/\sqrt{12}$ floor); Jacobsen about $1.6\times$ CRB; zero-padded $\times 8$ plus parabola on the CRB. Source: \emph{scripts/ch10-17-labs-appendices/ch11\_crb\_threshold.py}.}\label{fig:ch11-3}
+\end{figure}
+
+\begin{keybox}{In short}
+Resolution ($f_s/N$) is not accuracy. Above threshold a good estimator reaches the CRB, which can be a hundred times finer than a bin. Below threshold no estimator is useful. A receiver's carrier stage is usually limited by where its threshold sits, not by how close it gets to the bound.
+\end{keybox}
+
+\section{Power laws: stripping the modulation}\label{sec:ch11-11.4}\label{ch11:s11-4}
+
+A modulated signal has no line at its carrier. BPSK with random data is +1 or −1 with equal probability, so its average is zero and its spectrum is a smooth hump. The trick is to make every symbol look the same. Squaring a BPSK symbol gives $(\pm1)^2 = +1$. Raising a QPSK symbol $e^{j(\pi/4 + k\pi/2)}$ to the fourth power gives $e^{j\pi} = -1$ for every $k$. After the nonlinearity the modulation is gone, and a carrier line appears at $M$ times the original frequency offset (Figure~\ref{fig:ch11-4}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch11_d02}
+\caption{Why an $M$-th power recovers the carrier. For $M$-PSK, raising each symbol to the $M$-th power maps all points to one point, so the modulation disappears and a pure tone at $M\Delta f$ remains.}\label{fig:ch11-4}
+\end{figure}
+
+The estimate is then $\hat f = (\text{peak frequency of } x^M)/M$. It has two costs. First, the search range shrinks: $x^M$ is sampled at the same rate, so offsets beyond $\pm f_s/(2M)$ alias. Second, the nonlinearity multiplies noise by signal and noise by noise. For a BPSK squarer the effective SNR falls by the \phantomsection\label{ch11:t-squaring-loss}\term{squaring loss},
+
+\begin{equation}\label{eq:ch11-squaring-loss}
+S_L = \frac{1}{1 + \dfrac{1}{2E_s/N_0}} \qquad (\text{BPSK},\ M = 2).
+\end{equation}
+At $E_s/N_0 = 0$~dB, $S_L = 0.67$, a loss of 1.8~dB; at +10~dB the loss is only 0.2~dB. For $M = 4$ the loss is larger and grows faster as $E_s/N_0$ falls, so fourth-power estimators go into threshold at a higher SNR.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_power_law.png}
+\caption{Spectra of $x$, $x^2$ and $x^4$ for BPSK, QPSK and OQPSK at 9600~Bd, RRC 0.35, 8~samples per symbol, carrier offset 1~kHz, light noise. BPSK: a line at $2f_c$ in $x^2$, 56.9~dB above the median. QPSK: no line in $x^2$, a line at $4f_c$ in $x^4$ (45.8~dB). OQPSK, continuously oversampled: also a line in $x^4$ (44.8~dB). The weaker side lines at $\pm R_s$ from the main line carry the symbol timing (Chapter~12). Source: \emph{scripts/ch10-17-labs-appendices/ch11\_power\_law.py}.}\label{fig:ch11-5}
+\end{figure}
+
+\subsection{Why the fourth power fails on OQPSK at the wrong instant}
+
+Figure~\ref{fig:ch11-5} suggests the fourth power works on OQPSK too. But receivers usually apply the nonlinearity to one sample per symbol, taken at the instant the demodulator will use. In OQPSK the Q arm is delayed by half a symbol (Chapter~9). At the instant that is best for I, the Q arm is in the middle of a transition, so the sample is not a clean QPSK point and its fourth power does not collapse to −1. Figure~\ref{fig:ch11-6} measures how much of $\mathrm{E}[y^4]$ is a clean line, against the sampling phase.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_oqpsk_phase.png}
+\caption{$\lvert\mathrm{E}[y^4]\rvert/\mathrm{E}[\lvert y\rvert^4]$ for symbol-spaced samples $y$, against the sampling phase (8 phases per symbol), noise-free. QPSK is cleanest (0.93) at its optimum instant. OQPSK is worst exactly at the I-arm optimum (0.60) and the Q-arm optimum (0.59), and best two samples away (0.72–0.73). Source: \emph{scripts/ch10-17-labs-appendices/ch11\_oqpsk\_phase.py}.}\label{fig:ch11-6}
+\end{figure}
+
+So for OQPSK a receiver must either apply the power law to the continuously oversampled signal, or take its samples between the two arms' optimum instants, or use a different estimator. This is one reason the order of synchronisation stages is not fixed (Chapter~12 returns to it).
+
+\section{A real burst: two lines instead of one}\label{sec:ch11-11.5}\label{ch11:s11-5}
+
+T-MicroSat-2 does not use PSK. It sends 9600-baud GMSK: frequency modulation with modulation index $h = 0.5$ (Chapter~9). Over one symbol the phase moves by $\pm\pi/2$, so the signal spends most of its time at two instantaneous frequencies, $f_c \pm R_s/4 = f_c \pm 2400$~Hz. Squaring doubles both: $x^2$ carries two lines at $2f_c \pm R_s/2$, that is $2f_c \pm 4800$~Hz, 9600~Hz apart. The carrier is the midpoint divided by two.
+
+\begin{workedbox}{Worked example~11.1: The carrier of one T-MicroSat-2 burst}
+\begin{steps}
+\item \textbf{Cut the burst.} Lab~10 found a burst starting at $t = 103.868$~s, lasting 88.8~ms: 8884~samples at 100~kS/s.
+
+\begin{codeblock}
+x = np.memmap("tmicrosat2_chan100k.cf32", np.complex64, mode="r")
+seg = x[10386818:10386818 + 8884].astype(complex)
+\end{codeblock}
+\item \textbf{Look at $x$.} Its spectrum (Figure~\ref{fig:ch11-7}, top) is a hump about 10~kHz wide, a little left of zero. There is no line to pick.
+\item \textbf{Square it.} The spectrum of $x^2$ (Figure~\ref{fig:ch11-7}, bottom; FFT of $2^{18}$ points, 0.38~Hz bins) has two narrow lines, at −6169.1~Hz and +3430.6~Hz. They are 9599.7~Hz apart, which is $R_s$ to within one bin, as it should be for $h = 0.5$.
+\item \textbf{Search for the pair, not one line.} Score every candidate $2f_c$ by the geometric mean of the $x^2$ power at $2f_c - 4800$ and at $2f_c + 4800$~Hz, and refine the best with a parabola. The geometric mean demands that both lines be present, which stops one strong spur from winning. The result is $2f_c = -1369.3$~Hz, so $\boldsymbol{f_c = -684.7}$~\textbf{Hz}.
+
+\begin{codeblock}
+X2 = np.abs(np.fft.fft(seg**2, 1 << 18))**2
+score = np.sqrt(X2[k - h] * X2[k + h])      # h = bins in 4800 Hz, k = candidate 2fc
+\end{codeblock}
+\item \textbf{Compare with the pass.} The flyby curve fitted to all the bursts of this pass (Section~\ref{sec:ch11-11.6}) predicts −688.8~Hz at the burst's centre. The difference, 4.2~Hz, is within the fit's own 6.2~Hz rms residual.
+\item \textbf{Note the chirp.} At $t = 103.9$~s the Doppler rate is −76.6~Hz/s. Over 88.8~ms the carrier moves 6.8~Hz, and its square 13.6~Hz, slightly more than the 11.3~Hz resolution of an 88.8~ms record. The estimate is the frequency at the burst's centre, and the line is a little smeared. Section~\ref{sec:ch11-11.8} shows how to remove the chirp first.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_tms_x2.png}
+\caption{Worked example~11.1. Top: $\lvert X(f)\rvert^2$ of one 88.8~ms T-MicroSat-2 burst (smoothed), with the estimated carrier dashed. Bottom: $\lvert\mathrm{FFT}(x^2)\rvert^2$; the two lines at $2f_c \pm R_s/2$ give $f_c = -684.7$~Hz. Source: \emph{scripts/chapters-recordings/ch11\_tms\_x2.py} on \emph{tmicrosat2\_chan100k.cf32}.}\label{fig:ch11-7}
+\end{figure}
+
+\begin{trybox}{Try it · Lab~11}
+Run the same estimator on every burst of the pass, and plot the results against time: \hyperref[lab11:step-2]{Lab 11, step 2: one carrier per burst}.
+\end{trybox}
+
+\begin{workedbox}{Worked example~11.2: How close is that estimator to the bound?}
+\begin{steps}
+\item \textbf{Build a matching simulation.} Generate GMSK (BT 0.3, $h = 0.5$) bursts of 853~symbols (88.8~ms at 9600~Bd), 10~samples per symbol, with a random carrier offset in ±1~kHz and a random phase. Add complex Gaussian noise of variance $\mathrm{sps}/(E_s/N_0)$ per sample, so that one symbol has energy $E_s$ relative to $N_0$. Filter to ±12~kHz as a receiver would.
+\item \textbf{Run the same estimator.} Square, score the line pair, refine. Repeat 250 times per $E_s/N_0$ and record the error. Call an error larger than 50~Hz an outlier.
+\item \textbf{Compute the bound.} For $N = 853$ and $T_0 = 1/9600$~s,
+\[
+\mathrm{MCRB}(f) = \frac{3}{2\pi^2 T_0^2 N^3\, E_s/N_0}.
+\]
+At $E_s/N_0 = 12$~dB, $\sqrt{\mathrm{MCRB}} = 0.038$~Hz.
+\item \textbf{Compare.} At 12~dB the estimator's RMS error (inliers) is 0.075~Hz, 2.0 times the bound. At 0~dB it is 0.41~Hz against 0.15~Hz (2.7 times). Outliers: 15\,\% at −2~dB, none from 0~dB up (Figure~\ref{fig:ch11-8}). The ratio is roughly constant at 1.8–2.5 from +2~dB up: part of the signal's power is not in the two $x^2$ lines, and the estimator does not use it. The extra gap at low $E_s/N_0$ is the squaring loss.
+\item \textbf{Draw the conclusion for the real burst.} Section~\ref{sec:ch11-11.9} measures this burst at $E_s/N_0 = 12.2$~dB, where the estimator's own error is under 0.1~Hz. The 4.2~Hz disagreement with the flyby fit therefore comes from the model, not from the estimator: a straight-line flyby is only an approximation to a curved orbit.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_rmse_crb.png}
+\caption{Worked example~11.2: the $x^2$ line-pair estimator on 250 simulated 853-symbol GMSK bursts per point, against the MCRB. Source: \emph{scripts/chapters-recordings/ch11\_rmse\_crb.py}.}\label{fig:ch11-8}
+\end{figure}
+
+\section{Measuring the Doppler curve of a pass}\label{sec:ch11-11.6}\label{ch11:s11-6}
+
+Chapter~4 derived the Doppler curve of a pass (\S\ref{sec:ch04-4.7}) and fitted the straight-line flyby model to this very recording using spectral centroids from the waterfall (\S\ref{sec:ch04-4.8}):
+
+\begin{align}
+f(t) &= f_{\mathrm{off}} - \frac{A\,u}{\sqrt{1 + u^2}}, \qquad u = B\,(t - t_0) \label{eq:ch11-flyby}\\
+\left.\frac{df}{dt}\right|_{t_0} &= -AB \label{eq:ch11-flyby-rate}
+\end{align}
+where $A = f_c v/c$ and $B = v/d$, with $v$ the speed and $d$ the distance at closest approach $t_0$ (Chapter~4, Figure~\ref{fig:ch04-13}).
+
+Now we can measure the curve properly. Run worked example~11.1 on each of the 107 bursts between 50~ms and 1~s long that the detector of Chapter~10 found (this set includes a few weak detections), and fit the flyby model to the 107 carrier estimates with a robust loss. Six estimates sit hundreds of hertz or more off the curve; all six belong to weak detections, where the $x^2$ lines are below threshold (Section~\ref{sec:ch11-11.3}). Rejecting them and refitting the other 101 gives:
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.437\hsize}X>{\raggedleft\arraybackslash\hsize=0.845\hsize}X>{\raggedleft\arraybackslash\hsize=0.718\hsize}X@{}}
+\toprule \sfoth{quantity} & \sfoth{burst-by-burst $\boldsymbol{x^2}$ fit} & \sfoth{waterfall centroids (\S\ref{sec:ch04-4.8})} \\
+\midrule
+residual, rms & 6.2~Hz & 134~Hz \\
+\sforowrule
+offset at closest approach, $f_{\mathrm{off}}$ & −6086~Hz (−15.2~ppm) & −5983~Hz \\
+\sforowrule
+$A$ (half the swing) & 9854~Hz & 9729~Hz \\
+\sforowrule
+closest approach, $t_0$ & 153.24~s & 153.19~s \\
+\sforowrule
+Doppler rate at $t_0$, $-AB$ & −130.8~Hz/s & −132.2~Hz/s \\
+\sforowrule
+implied speed $v$, range $d$ & 7.37~km/s, 555~km & 7.27~km/s, 535~km \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The model is the same; the measurement is twenty times better. A spectral centroid of a 10~kHz-wide GMSK hump is easily pulled by noise and by the shape of the spectrum. The $x^2$ line pair is a narrow, model-based feature, and it lands within a fraction of a hertz of the truth in simulation. The fitted Doppler rate at closest approach, −130.8~Hz/s, agrees within 0.3\,\% with the −130.4~Hz/s that SGP4 predicted for this pass from a TLE of the day before (\S\ref{sec:ch04-4.8}). The formal standard error of the rate is 0.1~Hz/s, but the residuals are not white: they drift by 10–20~Hz across each cluster of bursts (Figure~\ref{fig:ch11-9}, middle), because a straight line at constant speed is not an orbit. Treat the formal error as a lower limit.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_doppler_pass.png}
+\caption{T-MicroSat-2, 401.025~MHz: the Doppler curve that Chapter~4 predicted, measured burst by burst. Top: waterfall with one $x^2$ carrier estimate per burst and the flyby fit. Middle: residuals (crosses: the six rejected weak detections, clipped). Bottom: the fitted Doppler rate. The wider block near 150~s is a longer, wider transmission that this chapter leaves out. Source: \emph{ch11\_carrier.py} (script not yet published).}\label{fig:ch11-9}
+\end{figure}
+
+\begin{trybox}{Try it · Lab~11}
+Fit the flyby model to your own burst-by-burst estimates and read off the speed, range and Doppler rate: \hyperref[lab11:step-3]{Lab 11, step 3: fit the flyby curve}.
+\end{trybox}
+
+\section{Tracking with an orbit prior, or blind}\label{sec:ch11-11.7}\label{ch11:s11-7}
+
+A receiver can get its carrier in two ways. A \phantomsection\label{ch11:t-blind-receiver}\term{blind} receiver searches the whole band for each burst, as worked example~11.1 did over ±20~kHz. A receiver with an \phantomsection\label{ch11:t-orbit-prior}\term{orbit prior} predicts the Doppler from a TLE and SGP4 (Chapter~4, \S\ref{sec:ch04-4.4}) and searches only near the prediction. Many ground stations go further and \phantomsection\label{ch11:t-doppler-pre-compensation}\term{pre-compensate}: they retune the radio along the predicted curve, so that the recorded carrier stays near 0~Hz.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch11_d03}
+\caption{What an orbit prior buys: a smaller search, and so fewer cells, fewer false alarms and less computation. Its value depends on how fresh the orbit elements are.}\label{fig:ch11-10}
+\end{figure}
+
+How much is the smaller search worth? For one 89~ms burst, an FFT has 11~Hz bins. A blind search over ±20~kHz tests about 3600~bins; a prior good to ±100~Hz tests about 18. To hold the false-alarm rate per search at $10^{-3}$, an exponential (square-law) cell needs a threshold of $\ln(3600/10^{-3}) = 15.1$ for the blind search and $\ln(18/10^{-3}) = 9.8$ with the prior: 1.9~dB lower. The prior also removes the outliers of Section~\ref{sec:ch11-11.3} that land far from the true carrier, because those bins are never searched.
+
+Figure~\ref{fig:ch11-11} tests two priors against the measured curve. The TLE that Chapter~4 used, from the day before the pass, predicts the curve to 18~Hz rms once two numbers are fitted: the file's start time (08:21:30.8 UTC, which the channelised file does not record) and the fixed frequency offset. A TLE two months newer, propagated back to the pass, predicts the same shape, but its closest approach comes 76~s late. With the start time fixed by the fresh TLE, the stale prediction is wrong by 5.1~kHz rms and by 8.5~kHz at worst: useless as a ±100~Hz prior.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_sgp4_prior.png}
+\caption{Two orbit priors for the same pass. The fresh TLE (epoch 3 August, 20:43 UTC) fits to 18~Hz rms. The stale one (epoch 4 October) has the right shape, with a 76~s along-track error. Source: \emph{scripts/chapters-recordings/ch11\_sgp4\_prior.py}, SGP4 via Skyfield.}\label{fig:ch11-11}
+\end{figure}
+
+A practical tracker therefore combines both. It starts from the orbit prior, widens the search by the age of the TLE, and refines the prediction with each burst it measures, exactly as Section~\ref{sec:ch11-11.6} did after the fact. Once a few bursts on each side of closest approach are in, the fitted curve predicts the next burst to within a few hertz, better than any TLE.
+
+\begin{trybox}{Try it · Lab~11}
+Compare your measured curve with the SGP4 prediction of Lab~4, and recover the recording's start time from the fit: \hyperref[lab11:step-4]{Lab 11, step 4: measurement against prediction}.
+\end{trybox}
+
+\section{Doppler rate and dechirping}\label{sec:ch11-11.8}\label{ch11:s11-8}
+
+Within a burst near closest approach the carrier is a \term{chirp}: its frequency changes linearly with time, $f(t) = f_0 + kt$, where $k$ is the Doppler rate. An FFT assumes a constant frequency. If $kT$ is larger than the resolution $1/T$, the line smears across several bins and its peak drops (Chapter~10, \S\ref{sec:ch10-10.6}). The cure is to \term{dechirp}: multiply by $e^{-j\pi k (t - T/2)^2}$, which cancels the quadratic phase and leaves a constant tone at the burst-centre frequency.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch11_d04}
+\caption{Dechirping in the frequency–time plane. Multiplying by a reference chirp of the opposite slope turns a sweeping carrier into a constant tone, which an FFT can then measure at full resolution.}\label{fig:ch11-12}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_dechirp.png}
+\caption{A 2~s tone sweeping at −130.8~Hz/s, this pass's measured rate at closest approach. Raw, its energy is spread over $\lvert k\rvert T = 262$~Hz. Dechirped with the right $k$ it is one line, 22.7~dB higher. Source: \emph{scripts/ch10-17-labs-appendices/ch11\_dechirp.py}.}\label{fig:ch11-13}
+\end{figure}
+
+The rate $k$ is unknown to a blind receiver, so it either searches a few candidate rates or estimates the rate from the drift of the frequency estimate across the record. With an orbit prior, or a flyby fit to earlier bursts, $k$ comes for free: it is the slope of the fitted curve. For the 89~ms bursts of this pass the smear is at most about 12~Hz, comparable to the resolution, so dechirping matters little. Over a long coherent integration, such as folding many beacons together or tracking the 8.9~s transmission near closest approach, it is needed.
+
+\section{Estimating SNR and $C/N_0$}\label{sec:ch11-11.9}\label{ch11:s11-9}
+
+Every later stage wants to know the signal-to-noise ratio: the demodulator to scale its soft bits (Chapter~14), the station engineer to check the link budget (Chapter~6). There are two families of estimator.
+
+\begin{itemize}
+\item \textbf{On/off} estimators measure the power in the signal's band during the burst (signal plus noise) and in the same band when the signal is absent (noise only). Then $C = P_{\mathrm{on}} - P_{\mathrm{off}}$ and $N_0 = P_{\mathrm{off}}/B$, so
+\begin{equation}\label{eq:ch11-onoff}
+\frac{C}{N_0} = \frac{(P_{\mathrm{on}} - P_{\mathrm{off}})\,B}{P_{\mathrm{off}}} .
+\end{equation} They need a clean noise-only stretch nearby, which a bursty beacon provides.
+\item \textbf{In-burst} estimators use only the burst samples. The \phantomsection\label{ch11:t-m2m4-estimator}\term{M2M4 estimator} uses the second and fourth moments, $M_2 = \mathrm{E}\lvert y\rvert^2$ and $M_4 = \mathrm{E}\lvert y\rvert^4$. For a constant-envelope signal of power $S$ in complex Gaussian noise of power $N$, $M_2 = S + N$ and $M_4 = S^2 + 4SN + 2N^2$, so
+\begin{equation}\label{eq:ch11-m2m4}
+S = \sqrt{2M_2^2 - M_4}, \qquad N = M_2 - S .
+\end{equation}
+\end{itemize}
+
+\begin{workedbox}{Worked example~11.3: $C/N_0$ of a real burst, by on and off}
+\begin{steps}
+\item \textbf{Mix and filter.} Take the burst of worked example~11.1, multiply by $e^{-j2\pi(-684.7)n/f_s}$ to bring its carrier to 0~Hz, and low-pass to ±6~kHz with an FFT mask. The mask is a brick wall, so its noise bandwidth is exactly $B = 12$~kHz.
+\item \textbf{Measure on and off.} Do the same to 0.2~s of noise before the burst and 0.2~s after it. The mean powers are $P_{\mathrm{on}} = 8.53\times10^{-3}$ and $P_{\mathrm{off}} = 6.03\times10^{-4}$ (file units), a ratio of 11.5~dB.
+\item \textbf{Convert.} $C/N_0 = (P_{\mathrm{on}} - P_{\mathrm{off}})B/P_{\mathrm{off}} = 13.15 \times 12\,000 = 1.58\times10^{5}$~Hz, or \textbf{52.0~dB-Hz}. At 9600~Bd, $E_s/N_0 = 52.0 - 39.8 = 12.2$~dB.
+\item \textbf{Cross-check blind.} M2M4 on the same burst samples (decimated to about one sample per symbol) gives an in-band SNR of 10.3~dB against the on/off 11.2~dB. GMSK through a 12~kHz filter is not quite constant-envelope, which biases M2M4 low here.
+\item \textbf{Do the whole pass.} Repeating step 1–3 for all 107 bursts gives a median $C/N_0$ of 47.9~dB-Hz, with 10\,\% of bursts below 40.1~dB-Hz and a maximum of 52.8~dB-Hz. Chapter~6 compares such numbers with a link budget.
+\end{steps}
+\end{workedbox}
+
+Both estimators read high near the noise floor (Figure~\ref{fig:ch11-14}). M2M4 is the worst: when the signal is weak, $2M_2^2 - M_4$ is a small difference of two noisy numbers, it often comes out negative, and the estimate is clipped at zero or wanders. With 835~symbols it reads about −7.5~dB whatever the truth is below −9~dB. The on/off estimator is unbiased in the mean, but only if you keep the negative estimates; once they are clipped to a small positive number it too over-reads, by 0.6~dB at −15~dB. A third bias is the one a receiver creates for itself: if it measures the SNR of the loudest of many candidate windows, it measures the search, not the signal. Picking the loudest of 50 windows reads −11~dB when the truth is −15~dB.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch11_snr_bias.png}
+\caption{SNR estimators over-read near the noise floor: mean of 300 estimates per point, 835~symbols of constant-envelope signal each, noise reference four times as long. Source: \emph{scripts/ch10-17-labs-appendices/ch11\_snr\_bias.py}.}\label{fig:ch11-14}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{An SNR measured on the bursts you detected is biased upward.} Weak bursts that the detector missed are not in the sample, and noise that happened to add to a burst made it more likely to be detected. Quote the estimator, the number of samples it used and the noise reference, and treat any reading within a few decibels of the detection threshold as an upper bound.
+\end{pitfallbox}
+
+\section{Summary}
+
+\begin{itemize}
+\item The carrier offset is the sum of oscillator offsets and Doppler. On the T-MicroSat-2 pass: −6086~Hz fixed, about ±9.9~kHz of Doppler, −130.8~Hz/s at closest approach.
+\item FFT resolution $f_s/N$ is not accuracy. Interpolation (Jacobsen, or zero-padding plus a parabola) reaches the Cramér–Rao bound above threshold. Below threshold, outliers dominate and the bound is irrelevant.
+\item CRB for a tone: $6f_s^2/[(2\pi)^2\,\mathrm{SNR}\,N(N^2-1)]$; MCRB for $N$ symbols: $3/(2\pi^2 T_0^2 N^3 E_s/N_0)$. Accuracy improves as $N^3$.
+\item An $M$-th power strips $M$-PSK modulation and leaves a line at $M\Delta f$, at the cost of a squaring loss and a smaller search range. For OQPSK sampled at the I-arm's optimum it fails.
+\item For $h = 0.5$ GMSK, $x^2$ has two lines at $2f_c \pm R_s/2$. On a real burst they give $f_c = -684.7$~Hz; in simulation the estimator runs 1.8–2.7 times above the MCRB.
+\item Burst-by-burst estimates measure the Doppler curve of Chapter~4 to 6.2~Hz rms, twenty times better than waterfall centroids; the fitted rate agrees with SGP4 within 0.3\,\%.
+\item An orbit prior shrinks the search (here 1.9~dB lower threshold); a TLE from the day before predicts the curve to 18~Hz rms, one two months newer, propagated back, is 76~s late.
+\item Dechirping removes a known Doppler rate before a long FFT. SNR estimators over-read near the noise floor; M2M4 is the worst offender.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Compute the tone CRB, in hertz, for $N = 1052$ samples at $f_s = 9600$~Hz and $\mathrm{SNR} = 0$~dB. How long would the record have to be for the bound to reach 0.01~Hz?
+\item A BPSK burst is squared before the FFT. If the receiver samples at 76.8~kS/s, what is the largest carrier offset that can be measured without aliasing? And for QPSK with a fourth power?
+\item Change the zero-padding factor in your carrier estimator (the book's \code{ch11\_carrier.py} is not yet published) from 8 to 2 and to 32. How does the RMS error above threshold change, and why does the threshold not move?
+\item Explain in your own words why $x^2$ of an $h = 0.5$ CPM signal has two lines $R_s$ apart. Where would the lines be for $h = 1$?
+\item A pass at 437.25~MHz has a Doppler rate of −115~Hz/s at closest approach. Compute the frequency change across one 0.27~s burst. Is dechirping needed for an FFT over the whole burst?
+\item The fresh-TLE prediction in Figure~\ref{fig:ch11-11} has residuals of about ±20~Hz. Suggest two reasons why they are larger than the flyby fit's 6.2~Hz, even though SGP4 models a curved orbit.
+\item Using $M_2 = S + N$ and $M_4 = S^2 + 4SN + 2N^2$, show that the M2M4 formula is exact in expectation for a constant-envelope signal. Why does it still over-read at low SNR?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item D. C. Rife \& R. R. Boorstyn, ``Single tone parameter estimation from discrete-time observations,'' \emph{IEEE Trans. Inf. Theory} 20(5):591–598, 1974, doi:\nolinkurl{10.1109/TIT.1974.1055282} — the tone CRB and the threshold effect.
+\item A. N. D'Andrea, U. Mengali \& R. Reggiannini, ``The modified Cramér–Rao bound and its application to synchronization problems,'' \emph{IEEE Trans. Commun.} 42(2/3/4):1391–1399, 1994, doi:\nolinkurl{10.1109/TCOMM.1994.580247} — the MCRB.
+\item S. M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory}, Prentice Hall, 1993 — the CRB and sinusoid frequency estimation worked in full.
+\item B. G. Quinn, ``Estimating frequency by interpolation using Fourier coefficients,'' \emph{IEEE Trans. SP} 42(5):1264–1268, 1994, doi:\nolinkurl{10.1109/78.295186} — practical FFT interpolation.
+\item U. Mengali \& A. N. D'Andrea, \emph{Synchronization Techniques for Digital Receivers}, Springer, 1997, doi:\nolinkurl{10.1007/978-1-4899-1807-9} — the standard text for this chapter and the next.
+\item J. Hamkins \& M. K. Simon (eds.), \emph{Autonomous Software-Defined Radio Receivers for Deep Space Applications}, JPL DESCANSO Vol. 9 (\href{https://descanso.jpl.nasa.gov/monograph/series9\_chapter.html}{chapters online}) — frequency correction and SNR estimation for unknown signals.
+\item \href{https://rhodesmill.org/skyfield/}{Skyfield} — the SGP4 and topocentric range-rate code used for Figure~\ref{fig:ch11-11}.
+\end{itemize}

@@ -65,8 +65,8 @@ un-energised payload line.
 ### Step 4 — Verify Payload Power Draw
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **Action:** Compare bus voltage and power consumption with pre-power-on baseline.
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9V within 10s (bus maintained under new load)
-**TC:** `GET_PARAM(param_id=0x0106)` (Service 20, Subtype 3) — `eps.power_cons`, total load
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4V within 10s (bus maintained under new load)
+**TC:** `GET_PARAM(param_id=0x0106)` (Service 20, Subtype 1) — `eps.power_cons`, total load
 **Verify:** Total load increase relative to baseline is **2-3 W** within 10 s.
 (This read 0x0108, which is `eps.eclipse_flag` — a 0/1 boolean, not a wattage.
 The expected increase is the payload STANDBY draw from `eps.yaml`, ~2.4 W; the
@@ -76,8 +76,8 @@ not switched on until COM-010.)
 
 ### Step 5 — Verify Payload Electronics Health
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — payload housekeeping
-**TC:** `GET_PARAM(param_id=0x0611)` (Service 20, Subtype 3) — `payload.imager_status`
-**TC:** `GET_PARAM(param_id=0x0603)` (Service 20, Subtype 3) — `payload.imager_temp`
+**TC:** `GET_PARAM(param_id=0x0611)` (Service 20, Subtype 1) — `payload.imager_status`
+**TC:** `GET_PARAM(param_id=0x0603)` (Service 20, Subtype 1) — `payload.imager_temp`
 **Verify:** `payload.imager_status` (0x0611) — imager status word, no fault bits set
 **Verify:** `payload.imager_temp` (0x0603) within its operating band
 **Note:** This step used to read 0x0602 as "firmware version" and 0x0603 as
@@ -88,15 +88,15 @@ indicator the payload actually publishes.
 **GO/NO-GO:** Payload electronics healthy — imager status and temperature nominal
 
 ### Step 6 — Check FPA Temperature (Pre-Cooler)
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — `payload.fpa_temp`
-**Verify:** `payload.fpa_temp` (0x0601) in range [+5C, +30C] within 10s
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — `payload.fpa_temp`
+**Verify:** `payload.fpa_temp` (0x0601) in range [-5C, +7C] (uncooled equilibrium) within 10s
 **Action:** Record FPA ambient temperature before cooler activation (COM-010).
 **GO/NO-GO:** FPA temperature at expected ambient level
 
 ### Step 7 — Verify Payload Data Interface
-**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 3) — `payload.store_used` (%)
-**TC:** `GET_PARAM(param_id=0x0648)` (Service 20, Subtype 3) — `payload.product_count`
-**TC:** `GET_PARAM(param_id=0x0647)` (Service 20, Subtype 3) — `payload.product_mb`
+**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 1) — `payload.store_used` (%)
+**TC:** `GET_PARAM(param_id=0x0648)` (Service 20, Subtype 1) — `payload.product_count`
+**TC:** `GET_PARAM(param_id=0x0647)` (Service 20, Subtype 1) — `payload.product_mb`
 **Verify:** `payload.store_used` (0x0604) around 20 % — the store ships with
 pre-existing non-product fill, so 20 % is the empty baseline, not a fault
 **Verify:** `payload.product_count` (0x0648) = 0 and `payload.product_mb` (0x0647)
@@ -128,7 +128,7 @@ imagery from the store's baseline fill.
   (0x0610 is `payload.fpa_ready`, not a power-bus flag.) If `eps.pl_payload` (0x0113) is 0, the payload line is not energised — that is
   Step 3's `EPS_POWER_ON(line_index=3)`, and a mode command without it reverts on
   the next tick. If power ON but payload unresponsive, power off via `PAYLOAD_SET_MODE(mode=0)` and escalate.
-- If bus voltage drops below 30.9V on payload power-on: Immediately power off payload via `PAYLOAD_SET_MODE(mode=0)`. Check battery SOC. If SOC < 60%, wait for higher charge state. If bus regulation issue, investigate EPS before retry.
+- If bus voltage drops below 28.4V on payload power-on: Immediately power off payload via `PAYLOAD_SET_MODE(mode=0)`. Check battery SOC. If SOC < 60%, wait for higher charge state. If bus regulation issue, investigate EPS before retry.
 - If the imager status word shows a fault: record it via `GET_PARAM(param_id=0x0611)`. Power off payload via `PAYLOAD_SET_MODE(mode=0)`. Do not proceed to cooler activation. Escalate to payload engineer with the imager status word.
 - If payload power draw > 5 W in STANDBY (against a ~2.4 W budget): Unexpected current draw may indicate electronics fault. Monitor for 5 minutes. If trending upward, power off payload. If stable at higher-than-expected level, consult payload manufacturer specifications.
 - If the FPA temperature reading is anomalous: cross-check against the TCS node

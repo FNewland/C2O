@@ -1,0 +1,659 @@
+\chapter{Case studies on real recordings}\label{page:appD}
+\begin{lede}Ten investigations on real and simulated satellite signals, each walked through from question to verdict, so that you can run the same kind of study on your own passes and say exactly what it proves and what it does not.\end{lede}
+
+The chapters teach the physics and the methods in general terms. This appendix holds the project's own stories: the passes that decoded, the ones that did not, and the claims that changed when they were measured again. Chapters point here with a one-line note; each section below has an anchor so that the pointer lands on the right paragraph.
+
+Three of the recordings come from one amateur station in Cambridge, Ontario: an RTL-SDR behind a low-noise amplifier at the dongle end of 35~m of coaxial cable, fed by an eggbeater antenna rated for 400–470~MHz. The rest are public: the gr-satellites recording corpus, 114 SatNOGS observations, and the logs of a set of HackRF passes. The receivers named here, satlink-rx (\hyperref[page:appC]{Appendix~C}) and gr-satellites, are tools; the subject is always the signal and the evidence. All numbers were measured on 4 October 2026 unless a sentence gives another date or says the number is cited from an earlier record; \S\ref{sec:appD-D.10} and the postscripts to \S\ref{sec:appD-D.2}, \S\ref{sec:appD-D.3} and \S\ref{sec:appD-D.5} were added on 21 October 2026, after the station's receiver was repaired.
+
+\begin{keybox}{How to use this appendix}
+\begin{itemize}
+\item Read one case study as a template for your own write-ups: question, signal, steps, result, then what it establishes and what it does not.
+\item For each case, find the chapters it illustrates in the last line of the case.
+\item Try the exercise in \hyperref[appD:hackrf]{\S\ref{sec:appD-D.9}} after reading at least \S\ref{sec:appD-D.1} and \S\ref{sec:appD-D.7}.
+\end{itemize}
+\end{keybox}
+
+\phantomsection\label{appD:template}\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appD_d01}
+\caption{The structure of every case study in this appendix.}\label{fig:appD-1}
+\end{figure}
+
+\phantomsection\label{appD:controls}Two rules run through every count below. First, a passing 16-bit check is necessary and not sufficient: a check of 16 bits passes a random block about once in 65 536 tries, so a receiver that tries many hypotheses on noise produces occasional "valid" frames from nothing (Chapter~16). Every frame count is therefore reported beside a \phantomsection\label{appD:t-noise-only-control}\term{noise-only control}, the identical chain run on signal-free stretches with the same number of hypotheses, and beside its \term{chance expectation}, the number of trials divided by 65 536. Second, a claim that was overturned is reported as overturned, with both numbers (\S\ref{sec:appD-D.7}).
+
+\section{T-MicroSat-2: a pass that decodes}\label{sec:appD-D.1}\label{appD:tms}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+question & How many real frames does this pass hold, how does one receiver compare with the reference decoder gr-satellites, and what is prior knowledge of the signal worth? \\
+signal & A 9600-baud GMSK beacon at 401.025~MHz, recorded on 4 August 2026 for 301~s and channelised to 100~kS/s (\code{tmicrosat2\_chan100k.cf32}; 0~Hz is the nominal downlink). G3RUH scrambler, NRZI, HDLC, AX.25. About 100 bursts of 87~ms, in groups of 20 beacons 0.5~s apart once a minute. \\
+truth & None from the satellite. A frame counts as real if its FCS passes and its address field is legal. Every beacon also carries \code{TRON 2-0>TRONGS-0} and a distinct counter byte, so a chance FCS pass cannot pose as a beacon. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{Measuring the modulation index blind}\label{appD:tms-h}
+
+Chapter~2 quotes $h = 0.50$ for this pass. Here is how it is measured without decoding anything. For binary continuous-phase FSK, squaring the complex signal doubles every frequency. The two tones at $f_c \pm \Delta f$ become lines at $2f_c \pm 2\Delta f$, so the squared signal $x^2$ carries a pair of spectral lines separated by $4\Delta f$, where $\Delta f$ is the peak deviation. Doppler moves the pair from burst to burst, but not its separation. So the method is: square each burst, take a long zero-padded FFT, find the strongest pair of lines 8–11~kHz apart, interpolate both peaks, and record the separation. The symbol rate $R_{s}$ comes separately, from the cyclostationary line of the signal (Chapter~12, worked example 12.1): $9600.0 \pm 0.2$~Hz on this pass, measured over the whole pass with fine frequency resolution. Then $h = 2\Delta f/R_s$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_tms_h.png}
+\caption{T-MicroSat-2 squared, burst by burst. Left: 88 bursts aligned on their own line pairs; the lines sit 9599.9~Hz apart (median; interquartile range 9599.1–9600.4~Hz), so $\Delta f = 2400.0$~Hz. Right: $h = 2\Delta f/R_s$ per burst with $R_s = 9600.83$~Hz, the earlier coarse-bin estimate (3.05~Hz FFT bins) that the script uses; with 9600.0~Hz the median is still 0.500. Bursts are found by 10~ms block power more than 1.1~dB above the median. Source: \emph{appD\_tms\_h.py}, run on the recording for this book (script not yet published).}\label{fig:appD-2}
+\end{figure}
+
+The same method on the CANVAS pass (\S\ref{sec:appD-D.2}) gives $\Delta f = 2399.6$~Hz and $h = 0.4999$, and on FUNcube-1, a BPSK signal, it gives no line pair at all but a line at 0~Hz instead. That control is what makes the test believable: it tells the two families apart.
+
+\begin{workedbox}{Walkthrough D.1: Decode with two receivers, then compare by frame identity}
+\begin{steps}
+\item \textbf{Tuned receiver} (symbol rate, pulse shape and pass Doppler given), with its control arm:
+
+\begin{codeblock}
+python3 -m satlink.field.decode_g3ruh tmicrosat2_chan100k.cf32 --fs 100000 --control \
+    --carrier poly --baud 9600 --bt 2.0 --chase 8 --json-out tms_L3.json
+\end{codeblock}
+
+39 legal frames. The control arm, 103 noise-only segments at the same hypothesis count, returns 0. The chance of any false FCS pass is about 0.26 per run, and of a false \emph{legal} frame about $10^{-8}$. The blind run (five symbol rates $\times$ four pulse shapes) returns 35. The scheduled receiver \code{satlink-rx2 --profile g3ruh}, which is told only the frequency and the framing family, returns 41, with a chance expectation of 0.05 and 0 frames from 98 control segments. These are the counts of 4 October (version 3.0); the Result below gives the later ones.
+\item \textbf{gr-satellites 5.9.0} has no Doppler input, so it gets a Doppler-corrected copy: a straight-line flyby model fitted to the carrier of every burst (6.0~Hz rms residual over 101 bursts) and removed. At default settings it returns 0 frames on the raw file and 1 on the corrected one; at the physically correct deviation of 2400~Hz, 5. Its best of 25 configurations (\code{--deviation 1000 --clk\_bw 0.1 --use\_agc --disable\_dc\_block}) returns 13; the union of all 25 runs, 18.
+\item \textbf{Control for gr-satellites:} every stretch at least 1~s from a burst, concatenated (232~s) and run 7 times: 2 chance FCS passes, 0 legal frames.
+\item \textbf{Compare frames one by one.} Two frames are the same transmission when the shorter hex string (at least 8 bytes) is contained in the longer one. This absorbs the FCS bytes one tool strips and the other keeps.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_tms_overlap.png}
+\caption{Frame overlap by payload on T-MicroSat-2. Against gr-satellites' best single run, the tuned set holds 12 of its 13 frames and adds 27. Every run of both receivers together gives 48 distinct real frames; the last row adds an older 594-configuration sweep with gr-satellites 5.5.0, which supplied the 3 frames no satlink-rx run had found. Source: \emph{scripts/appD-E-records/appD\_tms\_overlap.py}, workstream WS1, \emph{fig\_ws1\_tms\_overlap.png}.}\label{fig:appD-3}
+\end{figure}
+
+\subsection{What prior knowledge is worth}\label{appD:tms-ladder}
+
+A \phantomsection\label{appD:t-prior-knowledge-ladder}\term{prior-knowledge ladder} runs one cached detector and one unchanged receiver several times, each rung adding exactly one fact: L0 knows nothing, L1 adds the pass Doppler, L2 the symbol rate, L3 the pulse shape. In September 2026 (an older receiver without the Chase bit-flipping stage) the rungs returned 26, 24, 24 and 24 legal frames. The number of FCS candidates fell from 211 298 to 13 962, so the chance expectation of a false FCS pass fell from 3.2 to 0.21, and the run time from 249~s to 17~s. The Doppler prior was worth −0.12~dB of sensitivity (95~\% interval −2.19 to +1.69~dB); the rate and the shape were worth exactly 0.00~dB, because L1, L2 and L3 returned identical frame sets.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_tms_ladder.png}
+\caption{The prior-knowledge ladder on T-MicroSat-2. Prior knowledge buys few frames here; it buys a 15-fold drop in candidates, hence in the chance of a false frame, and in run time. Records: \emph{RESULTS.md} (September, no Chase) and WS1 (4 Oct, Chase 8). Source: \emph{scripts/appD-E-records/appD\_tms\_ladder.py}.}\label{fig:appD-4}
+\end{figure}
+
+\subsection{Result}
+
+\phantomsection\label{appD:tms-count}The canonical answer key for this pass holds \textbf{70 real frames}: every frame ever decoded from it, deduplicated by payload, each checked for a legal \code{TRON 2-0>TRONGS-0} header, a valid FCS, a beacon counter equal to its burst's slot, and the satellite's packet-type schedule. One documented configuration (the field decoder with a seven-offset carrier sweep, two low-pass widths and Chase-8) recovers 68 of the 70, including all 48 frames of the earlier union, while its matched control arm returns 0 legal frames from 239,499 trials. For comparison, gr-satellites 5.9.0's best single run returns 13. The two frames it misses need a narrower 5~kHz filter or a different carrier seed. Of the 31 beacon slots nobody had then decoded, 15 have samples missing inside the burst, 7 are too weak, and 9 carry more bit errors than Chase-8 can repair. Earlier counts (38, 42, 48, 50) were each a different subset of these 70. The count has moved on since. A coherent trellis demodulator (version 3.2) returned 76 in one run, and version 3.3, adding known-header pilots and a Chase stage that flips bit pairs, returns 78: all 70 plus 8 slots never decoded before, with 0 FCS-valid and 0 legal frames from its control arm. The 23 slots still undecoded are lost samples, weak slots near LOS that are 2–5 dB short of what an 82-byte frame needs, and four slots whose cause is not established. A frame-clock check on the beacon schedule (33 beacons) finds that this recording also lost real time, but only $0.866 \pm 0.008$~\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_tms_timeline.png}
+\caption{Every beacon slot in the pass: decoded by the one documented configuration (68; 0xd1 is not plotted, because its burst has no quiet gap to measure the noise against), decoded only by other configurations (2), or never decoded (31: samples lost inside the burst, too weak, or more bit errors than Chase-8 repairs). Source: \emph{scripts/appD-E-records/appD\_tms\_timeline.py}, the canonical T-MicroSat-2 analysis, \emph{docs/\allowbreak{}v3/\allowbreak{}TMS\_CANONICAL.md}.}\label{fig:appD-5}
+\end{figure}
+
+\begin{keybox}{What it establishes}
+On this pass the extra frames are real: legal addresses, distinct counters, clean controls. Prior knowledge is mainly a compute prior and a false-alarm prior, not a sensitivity prior.
+\end{keybox}
+
+\begin{pitfallbox}{What it does not establish}
+That one receiver is better in general: this is one pass. On 4 October the receivers were not ordered frame by frame: gr-satellites had produced 3 frames (counter bytes \code{b5}, \code{e8}, \code{eb}) that no satlink-rx run had found, and two satlink-rx runs on the same file shared only 29 of 45 frames. The wider carrier search of the 68-frame configuration then found all three, so that gap was a search that was too narrow, not a difference between the receivers. gr-satellites replays its best run in 4–6~s; the tuned satlink-rx run takes 10~s and the blind one 450~s. In September, with an older receiver, the same comparison read 24 against 13 and was described as "complementary rather than better". Re-measurement changed the picture, and may again: the canonical answer key above was that re-check, and the one-run count has moved twice since.
+\end{pitfallbox}
+
+\textbf{Illustrates:} Chapter~2 (h from a real pass), Chapter~12 (symbol rate), Chapter~16 (chance passes of a 16-bit check), Chapter~17 (controls, fair comparisons).
+
+\section{CANVAS: a header without a frame, and a recording that lost time}\label{sec:appD-D.2}\label{appD:canvas}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+question & Why does a pass with plainly visible, strong bursts give no frame at all? \\
+signal & A 9600-baud GFSK beacon ($h = 0.5$) at 437.25~MHz, recorded on 2 August 2026 for 226~s, channelised to 100~kS/s (\code{canvas\_chan100k.cf32}). G3RUH, AX.25. One beacon every 10~s by the spacecraft clock. \\
+truth & Indirect. SatNOGS stations decode CANVAS routinely: one observation holds 123 frames, all \code{CANVAS-0>LASP-0} UI beacons of 264 bytes plus 2 FCS bytes, 2128 bits. Each beacon carries the spacecraft's own time in seconds (bytes 22–25). \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_canvas_waterfall.png}
+\caption{The CANVAS pass. The bursts are plain to see and follow the Doppler curve: visibility is not the problem. Their median $E_s/N_0$ is 11.5~dB, 2.2~dB stronger in $C/N_0$ than the T-MicroSat-2 bursts that decode. Source: \emph{data/\allowbreak{}recordings/\allowbreak{}waterfalls/\allowbreak{}canvas\_wf.npz}; \emph{scripts/appD-E-records/appD\_canvas\_waterfall.py}.}\label{fig:appD-6}
+\end{figure}
+
+\begin{workedbox}{Walkthrough D.2: From "no frames" to "the recording is missing time"}\phantomsection\label{appD:canvas-time}
+\begin{steps}
+\item \textbf{Decode every way.} Five satlink-rx modes (tuned and blind, with and without slip repair, rx2) give 0 frames. gr-satellites in 24 runs gives only structureless 4–20-byte FCS passes, 0.17 per run, the same rate as its control.
+\item \textbf{Search for structure, priced by a control.} Searching for the known header instead of a valid FCS recovers \code{CANVAS-0>LASP-0}, control \code{0x03} and PID \code{0xF0} within 1 bit of 128 in all 18 transmissions, and in none of 54 control segments, whose best match is 35 bits away. Flag idles of up to 67 consecutive \code{0x7E} bytes appear at exact octet spacing. So the bits are mostly right; the failure is later in the frame.
+\item \textbf{Measure the frames.} Destuffed lengths are 2000–2043 bits against 2128: every frame is \textbf{85–124 bits short}. Lined up field by field against a SatNOGS frame, one burst is 7 bytes short before byte 130. Whole bytes are missing, not single bits.
+\item \textbf{Use the spacecraft's own clock.} On the six bursts whose header decodes, the spacecraft clock advances 1.0923~s per recording second. Beacons sent 10~s apart arrive 9.13–9.26~s apart in the file. SatNOGS frames timed against UTC show that the spacecraft clock itself runs at 0.997~s per second, so the satellite keeps time; the recording does not.
+
+\begin{codeblock}
+python3 -m satlink.cli.integrity canvas_chan100k.cf32 --fs 1e5 --decode canvas
+#  frame clock: 0.91552 recording s per spacecraft s  ->  loses 8.45 +- 0.28 %
+#  (8.72 % if the 0.997 spacecraft clock rate is corrected)
+\end{codeblock}
+\item \textbf{Rule out the easy explanation.} A wrong sample-rate label would scale the measured symbol rate too, to about 10 480~Bd. The blind symbol rate is 9600.8~Bd. So samples were lost, not mislabelled.
+\item \textbf{Ask where.} Between consecutive beacons the loss is 8.6, 8.3, 8.7, 7.7 and 7.4~\%: spread through the pass, not lumped. The original wideband file holds exactly 27 648 × 8192 samples at 1~MS/s, so the loss of whole USB buffers is plausible, though nothing in the file shows it directly.
+\item \textbf{Check that signals were on the air.} Three SatNOGS stations observed the same pass. One logged four CANVAS frames at 10:16:23–10:17:53 UTC, inside the span of this recording (the span is inferred from the file's timestamp and its zero-Doppler time). Decodable transmissions existed while the recording ran.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appD_d02}
+\caption{A CANVAS beacon, schematic. The positions of the gaps are illustrative; their total per frame and the 7-byte shortfall before byte 130 in one burst are measured. No error-correcting step can restore bits that were never recorded.}\label{fig:appD-7}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_canvas_frameclock.png}
+\caption{Two clocks. Left: recording time against the spacecraft's own timestamps for six beacons; the slope 0.9155 means 8.45~\% of real time is missing. Right: the loss in each interval between beacons. Source: \code{satlink.cli.integrity --decode canvas}, 4 Oct 2026; \emph{scripts/appD-E-records/appD\_canvas\_frameclock.py}.}\label{fig:appD-8}
+\end{figure}
+
+\subsection{A free witness, and why it is weaker than it looks}\label{appD:canvas-spur}
+
+The recording holds a stationary spur at −43 336.6~Hz. A steady tone's phase advances smoothly; a lost chunk of $d$ seconds makes it jump by $2\pi f d$. Tracked in 2~ms blocks, the spur's phase jumps about 11 times per second, and the intervals between jumps cluster at 62–70~ms (36~\% of them), with harmonics at 128–136~ms (another 14~\%). A synthetic tone through the same code gives no jumps.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_canvas_spur.png}
+\caption{The spur at −43.34~kHz as a clock. Left: one second of its phase, with flagged jumps. Right: 2418 jumps in 220~s. Source: \emph{scripts/appD-E-records/appD\_canvas\_spur.py}, after the project's \emph{spur\_phase\_jumps.py}.}\label{fig:appD-9}
+\end{figure}
+
+\begin{pitfallbox}{Caution}
+A spur generated inside the receiver is weaker evidence than a beacon schedule. It shares the receiver's clock, so it reports discontinuities in the stored samples, but its phase is ambiguous modulo one cycle, so it cannot give the length of a drop, and a drop near a whole number of cycles is invisible. On this recording, one burst has spur jumps at +156, +222 and +250~ms and yet stays byte-aligned from header to end marker. So the spur shows that the file has discontinuities; it is not a validated detector of each individual drop. The beacon clock (step 4) is the measurement; the spur is a supporting witness.
+\end{pitfallbox}
+
+\subsection{Result}
+
+The CANVAS recording lost $8.45 \pm 0.28$~\% of real time ($\pm 0.07$~\% statistical, $\pm 0.27$~\% from the spacecraft clock rate), in pieces spread through the pass. Frames missing 85–124 bits have lost content, not just timing, so a deframer that tolerates bit slips cannot rescue them.
+
+\begin{keybox}{What it establishes}
+The failure is in the station's capture chain, upstream of every receiver. Frame lengths, spacecraft timestamps and the spur's phase agree, and SatNOGS shows that decodable frames were transmitted during the recording.
+\end{keybox}
+
+\phantomsection\label{appD:canvas-loss}\begin{pitfallbox}{What it does not establish, and what it withdrew}
+Where in the chain the samples are lost (USB, disk or channeliser); that needs a wall-clock and FM-pilot test on the station itself. The finding also withdrew two earlier sentences. "Not SNR-limited; the failure is above the physical layer" was replaced. And a "6.9~dB implementation loss" had been inferred from the raw bit error rate ($7.8\times10^{-3}$, where the measured $E_s/N_0$ of 11.48~dB implies $5.5\times10^{-8}$) of frames that were missing data. A loss measured on damaged input is not a property of the receiver, so that number must be re-measured on gap-free stretches before it means anything.
+\end{pitfallbox}
+
+\subsection{Postscript, October 2026}\label{appD:canvas-oct}
+
+A clean CANVAS pass, recorded on 18 October with no sample loss after the station was repaired (\S\ref{sec:appD-D.10}), decoded \textbf{40 frames} with the fully blind receiver and 0 from its control. The August null was the recording, as the integrity check said; the "implementation loss" it once seemed to show was never the receiver's.
+
+\textbf{Illustrates:} Chapter~4 (the Doppler rate read 9~\% too steep; dividing by 1.0923 restores it), Chapter~8 (recording integrity), Chapter~15 (bit slips against lost content), Chapter~17 (station measurements), \hyperref[page:lab08]{Lab~8} and \hyperref[page:lab14]{Lab~14}.
+
+\section{FUNcube-1: an open negative}\label{sec:appD-D.3}\label{appD:funcube}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+question & Why does a continuous 1200-baud BPSK beacon give no frame, when its code should work near $E_s/N_0$ ≈ +2~dB? \\
+signal & FUNcube-1 (AO-73) at 145.935~MHz, recorded on 3 August 2026 for 292~s, channelised to 20~kS/s (\code{funcube\_chan20k.cf32}). DBPSK at 1200~Bd with AO-40 FEC: two RS(160,128) codes, a rate-1/2 convolutional code, an 80 × 65 interleaver and a 65-bit sync vector; one 5200-symbol block takes 4.33~s. Deep fades recur every 55.6~s, which looks like the spacecraft's spin. \\
+truth & None for this pass. A public AO-73 recording in the gr-satellites corpus decodes and serves as a reference. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+This pass has been explained three times, and each explanation was wrong or incomplete. That history is the lesson, so it is told in order.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appD_d03}
+\caption{FUNcube-1: three explanations in sequence, the causes excluded one at a time, and what remains open.}\label{fig:appD-10}
+\end{figure}
+
+\subsection{The units bug: a number correct for one quantity, quoted as another}\label{appD:funcube-units}
+
+In August an SNR estimator reported this pass at a true $E_s/N_0$ well below what AO-40 FEC needs. Two stacked defects lay behind that reading. The first was dilution: the estimator averaged over the whole capture, while the signal was strong in only 9~\% of the one-second blocks. The second was the bigger one. The estimator worked on differential products $s_k s_{k-1}^{*}$, as a DBPSK receiver does. That product contains signal $\times$ signal, signal $\times$ noise twice, and noise $\times$ noise. Its real part carries $A^4$ of signal against $2A^2\sigma^2 + \sigma^4$ of noise, so with $g = E_s/N_0$ the estimator reads
+
+\begin{equation}\label{eq:appD-diff-snr}
+  m = \frac{g^2}{2g+1}
+  \qquad\text{and, inverting,}\qquad
+  g = m + \sqrt{m^2 + m},
+\end{equation}
+where $m$ is the SNR of the differential products and $g$ the true $E_s/N_0$ (both linear). At $g = 0$~dB, $m = -4.8$~dB; at $g = 8$~dB, $m = 4.65$~dB.
+
+The tool printed $m$ and compared it with "AO-40 FEC needs 4–6~dB", a requirement quoted in true $E_s/N_0$. Every pass had been understated by 3–5~dB. What caught it was an independent route to the same quantity: a link budget from the recorder's own peak reading. An 11.3~dB peak SNR in a 122~Hz FFT bin gives $C/N_0 = 11.3 + 10\log_{10}122 = 32.2$~dB-Hz, so at 1200~baud $E_s/N_0 = 32.2 - 30.8 = +1.4$~dB, while the estimator, after the dilution fix, said −6.1~dB. Inverted correctly it said −1.0~dB.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_units.png}
+\caption{Left: an SNR estimator on differential products reads 3.2–6.6~dB below the true $E_s/N_0$ between −4 and +12~dB (closed form and a 200 000-symbol simulation agree to within 0.06~dB). Right: the same FUNcube pass averaged two ways over a 5.2~s codeword window, from the project's correction record. Source: \emph{scripts/appD-E-records/appD\_units.py}.}\label{fig:appD-11}
+\end{figure}
+
+The second averaging error came in September. A script averaged $E_s/N_0$ in decibels over each codeword window and substituted −99~dB for the 154 of 584 half-second blocks whose unbiased signal-power estimate came out negative, which is normal on a weak signal. A neighbouring script did the same average correctly, in linear units. The published sentence said the pass was about 3.5~dB short of the decoder floor. Recomputed linearly, it clears the floor for a contiguous 15.5~s (18 600 symbols, 3.6 AO-40 codewords), with a peak window at +5.51~dB. The floor itself had been assumed at +3~dB; measured on synthetic AO-73 blocks it is +1.75~dB for 50~\% frame recovery, +2.42~dB for 90~\% and +2.92~dB for 99~\%. The explanation was withdrawn.
+
+\begin{keybox}{Standing lesson}
+Both defects had the same shape: a number that was correct for what it computed, presented as the answer to a different question. Neither would have been caught by testing the estimator against itself. Each was caught when an independent route to the same physical quantity disagreed. When a figure disagrees with an independent estimate, suspect the figure before the pass.
+\end{keybox}
+
+\subsection{Symbol rate, decoder and chance}\label{appD:funcube-rate}
+
+With the pass no longer "too weak", every other cause was tested. A sweep of 93 symbol rates (the 91 from 1199.0 to 1208.0~Bd in 0.1~Hz steps, plus two earlier estimates of this pass's rate, 1203.509 and 1203.893~Bd) (worst-case sync-word slip 0.22 symbols) over four time windows never reached the sync threshold of 8 bit errors in 65, and a signal-free stretch of the same file scored better for its number of trials. The decoder passed 13 checks against gr-satellites' known AO-73 vector, and a synthetic AO-73 transmission injected into this recording's own noise at this pass's $E_s/N_0$ decoded 89–100~\% of its frames through the identical command line. gr-satellites in 15 configurations returned nothing.
+
+Then a public recording added a fact. The known-good AO-73 recording in the gr-satellites corpus has a symbol clock of 1202.10~Bd, 1753 ppm above nominal; satlink-rx decodes it only when told to use the measured rate, while gr-satellites' clock loop absorbs the offset. So a clock 0.2–0.3~\% above 1200~Bd is how AO-73 transmits, or how its audio recordings are clocked. It is not, by itself, a sign that this recording is damaged.
+
+\subsection{The Doppler prior: a quadratic on a short window}\label{appD:funcube-doppler}
+
+An early version of the receiver built its Doppler prior by fitting a degree-2 polynomial to the recorder's detection peaks. The detections covered only the middle 67–69~\% of each pass, so the fit was extrapolated over the rest, and a quadratic extrapolated past a Doppler S-curve runs away. In a hold-out test (fit the earliest detections, predict the rest) the quadratic missed by 492–660~Hz rms on one pass, worst 1693~Hz, and 90~s past the last detection it reached 6.9–8.1~kHz, more than twice what the oscillator tolerance allows. The closed-form flyby shape of Chapter~4, $f(t) = c - K(t - t_{ca})/\sqrt{b^2 + (t - t_{ca})^2}$, saturates instead of running away; it missed by 52~Hz rms, worst 162~Hz. A second version of the same mistake appeared when a user analysed a 10~s slice: with only 7 detections inside it, the receiver fell back to a polynomial fitted to the slice. Fitting the shape on the whole pass and only evaluating it over the slice cut the residual from 51~Hz to 10.6~Hz rms. On T-MicroSat-2 the flyby fit to the project's per-block centroid track leaves 92.5~Hz rms where a quadratic through the same points leaves 1084~Hz. (Chapter~4's simpler burst-averaged centroids give 134~Hz, and the burst-by-burst carrier estimates of Chapter~11 give about 6~Hz: the residual measures the track as much as the model.)
+
+\subsection{A detector that fires on noise}\label{appD:funcube-4fsk}
+
+The fully blind receiver also tries detectors for other modulation families. Its 4-FSK detector was calibrated on noise at 100~kS/s with 290-symbol bursts. On this 20~kS/s recording it fired on 52 of 55 signal bursts, which are BPSK, and on \textbf{17 of 55 noise-only stretches}. On T-MicroSat-2 it fired on 103 of 103 GMSK bursts and on CANVAS on 24 of 24. A binary FSK signal has strong spectral lines that a four-tone signature can read as four teeth, and at 20~kS/s the detector had never been calibrated at all. None of these claims became a frame, because the 4-FSK sync word and CRC rejected every one. But a receiver that reports "4-FSK detected" on noise is making a false identification, and the time spent demodulating GMSK as 4-FSK was 300~s of one run. A threshold is calibrated for a sample rate, a burst length and a noise; move any of them and calibrate again.
+
+\subsection{The antenna nobody wrote down}\label{appD:funcube-antenna}
+
+The station's antenna is an eggbeater rated for 400–470~MHz: right for T-MicroSat-2 at 401~MHz and CANVAS at 437~MHz, far outside its band at 145.935~MHz. The FUNcube recording's metadata does not say which antenna was connected. If it was the eggbeater, an out-of-band antenna is a candidate contributor to the weak signal. That is \emph{not established}, and it cannot be now: the recording cannot be traced back to its hardware. Across 205 of the station's logged passes, the 137/145~MHz band ran 6.5~dB below the 435~MHz band in median $C/N_0$, which is consistent with, but does not prove, an antenna problem at VHF.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_funcube_coherence.png}
+\caption{The FUNcube symbol-clock line against two controls (off-line, and a noise-only simulation through the same processing). The line never separates from them, so a lost-time estimate rests on assumptions: 6.5~\% with a $2\sigma$ range of 0–24.7~\%, moving from 3~\% to 23~\% with plausible pulse shapes and drop sizes. The rising line is illustrative only. Records: \emph{docs/\allowbreak{}v3/\allowbreak{}INTEGRITY.md} §4; \emph{scripts/appD-E-records/appD\_funcube\_coherence.py}.}\label{fig:appD-12}
+\end{figure}
+
+\subsection{Result}
+
+Inconclusive. Both receivers return 0 frames. The integrity check, which worked on CANVAS through the spacecraft's timestamps, has no decoded frame to use here and falls back on a clock-coherence test that cannot tell "none lost" from "a quarter lost" at this SNR.
+
+\begin{keybox}{What it establishes}
+The failure is not in the symbol-rate search or the FEC decoder, the sync is better than chance, and the link budget, first blamed, is not the cause. Ruling these out is a useful negative result.
+\end{keybox}
+
+\begin{pitfallbox}{What it does not establish}
+Why. The recording may have lost time, the pass may be too weak, the antenna may have been out of band, or more than one of these. The next step needs a frame-clock reference (AO-73 frame counters from SatNOGS against a decode) or a better, fully documented pass.
+\end{pitfallbox}
+
+\subsection{Postscript: the clean pass of 18 October}\label{appD:funcube-oct}
+
+After the station's receiver was repaired, a FUNcube-1 pass at 35° (145.935~MHz, recorded 15~kHz off the centre of the file) was recorded without sample loss. It settled several of the open questions above.
+
+\begin{steps}
+\item \textbf{At 1200~Bd: nothing.} Version 3.4 of the decoder, run at the nominal rate, returned 0 frames.
+\item \textbf{At the measured rate: frames.} The symbol-clock line sat at 1201.82~Bd, 1519 ppm above nominal. The station's own clock was checked on two 9600-baud satellites the same day (−12 and +46 ppm), so the offset is the satellite's. Told this rate, the same decoder returned 8 frames.
+\item \textbf{A better decoder.} Version 3.5 adopts the measured rate itself, adds a coherent detector beside the differential one, re-demodulates each failed block with its own timing and carrier, and predicts the frame slots from the 5~s cadence. It returned \textbf{26 frames}, every one corrected by Reed–Solomon and every one on the satellite's 5~s schedule. gr-satellites, given a Doppler-corrected copy of the file, returned 14, all among the 26. With no side information at all, not even the file's centre frequency, it returned 24.
+\end{steps}
+
+\begin{keybox}{What it changes}
+The August null now looks like a recording problem, not a receiver or link problem: the same receiver decodes the same satellite on a clean recording, and the symbol rate that defeated version 3.4 is a property of the satellite. The August pass itself has not been re-run with version 3.5, so its own verdict stays open.
+\end{keybox}
+
+\textbf{Illustrates:} Chapter~1 and Chapter~6 (averaging in decibels), Chapter~2 (detectors that fire on noise), Chapter~4 (flyby against polynomial), Chapter~7 (antenna band and metadata), Chapter~10 (calibrated thresholds), Chapter~17 (units, independent estimates).
+
+\section{The public corpus: two receivers, file by file}\label{sec:appD-D.4}\label{appD:corpus}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+question & On recordings neither team made, where does each receiver win? \\
+signal & 14 recordings from \code{daniestevez/\allowbreak{}satellite-recordings}, 9 modulation and framing families: 48~kHz mono audio, FM-discriminator output for FSK satellites and SSB audio for PSK satellites. Each gets a matched noise-only file with its length and RMS. \\
+truth & Reed–Solomon success for the CCSDS files; elsewhere, agreement between the two receivers or a legal frame structure. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{workedbox}{Walkthrough D.4: Same files, the fitting mode for each, controls for both}
+\begin{steps}
+\item gr-satellites runs on each WAV with the options in its own \code{test.sh}, three times, because it is not deterministic on one file (BY70-1).
+\item satlink-rx runs in the mode that fits: its CCSDS decoder for CCSDS files; otherwise the audio is turned into complex baseband (FSK re-modulated at $h = 0.5$ from the discriminator audio, PSK as the analytic signal) for the IQ receivers. Fairness check: gr-satellites on those IQ files recovers the same frames as from the WAV on 9 of 12.
+\item Both run on the matched noise files.
+\item For three files, a threshold sweep: noise added to the audio, 5 seeds per level, both receivers on identical files. The 50~\% point is reported by interpolation and by a logistic fit (Chapter~17).
+\end{steps}
+\end{workedbox}
+
+Distinct verified frames on the public recordings, satlink-rx's best mode against gr-satellites (union of its 3 runs); modes are labelled as first identified (version 3.0), and CAPE-3 later turned out to be FSK with AX5043 framing (WS1 \emph{scorecard.json}; data: gr-satellites recording corpus, D.~Estévez, github.com/\allowbreak{}daniestevez/\allowbreak{}satellite-recordings, public domain under the Unlicense):
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule \sfoth{recording} & \sfoth{as identified in v3.0} & \sfoth{satlink-rx only} & \sfoth{both} & \sfoth{gr-sat.\ only} \\
+\midrule
+BY70-1 & BPSK 9600, CCSDS concatenated & 3 & 24 & 0 \\
+\sforowrule
+TRISAT & FSK 9766, CCSDS concatenated & 0 & 5 & 0 \\
+\sforowrule
+KS-1Q & FSK 20k, CCSDS concatenated & 0 & 4 & 0 \\
+\sforowrule
+US01 & FSK 9600, AX.25 G3RUH & 0 & 1 & 0 \\
+\sforowrule
+Quetzal-1 & FSK 4800, AX.25 G3RUH & 0 & 1 & 0 \\
+\sforowrule
+KOYO & FSK 9600, AX.25 G3RUH & 0 & 3 & 0 \\
+\sforowrule
+AO-73 & DBPSK 1200, AO-40 FEC & 0 & 1 & 0 \\
+\sforowrule
+Suomi 100 & FSK 9600, AX100 ASM+Golay & 0 & 2 & 0 \\
+\sforowrule
+InnoSat-2 & FSK 4800, AX100 ASM+Golay & 0 & 7 & 0 \\
+\sforowrule
+TW-1B & FSK 4800, AX100 Reed–Solomon & 0 & 1 & 0 \\
+\sforowrule
+IL01 & BPSK 9600, AX.25 G3RUH & 0 & 0 & 1 \\
+\sforowrule
+FMN-1 & BPSK 9600, AX.25 G3RUH & 0 & 0 & 1 \\
+\sforowrule
+CAPE-3 & AFSK 1200, AX.25 & 0 & 0 & 1 \\
+\sforowrule
+AU03 & AFSK 4800, U482C & 0 & 0 & 1 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_thresholds.png}
+\caption{Threshold sweeps on identical degraded files. BY70-1 uses $E_s/N_0$ measured on each file; KOYO and TRISAT use the SNR of the noise added to the audio, which ranks the receivers against each other but is not a link threshold. Data: gr-satellites recording corpus (D.~Estévez, github.com/\allowbreak{}daniestevez/\allowbreak{}satellite-recordings), public domain (Unlicense). Source: \emph{scripts/appD-E-records/appD\_thresholds.py}, WS1, \emph{fig\_ws1\_thresholds.png}.}\label{fig:appD-14}
+\end{figure}
+
+\subsection{Result}
+
+\begin{itemize}
+\item \textbf{Matched on 10 of 14:} CCSDS × 3, AX.25 G3RUH FSK × 3, AO-40 FEC, AX100 ASM+Golay × 2, AX100 Reed–Solomon. On BY70-1 satlink-rx recovers 3 frames gr-satellites does not (27 against a union of 24).
+\item \textbf{gr-satellites wins outright on 4:} BPSK 9600 AX.25 G3RUH (IL01, FMN-1), where satlink-rx gets 0 to its 1 each, and AFSK (CAPE-3, AU03), for which satlink-rx had no demodulator. That was version 3.0. Since version 3.1 satlink-rx decodes all four, the same frame as gr-satellites each; CAPE-3 turned out to be FSK with AX5043 framing, and AU03 4800-baud AFSK with U482C framing.
+\item \textbf{Fully blind is weaker:} satlink-rx with no hints recovers frames on 5 of 12. It misses KOYO because the real callsign \code{GS-H20} fails its strict address rule, and AO-73 because the clock is 1202.1~Bd. Version 3.1 fixed both (a graded address score, and demodulation at the measured symbol clock), and with a BPSK G3RUH family added, version 3.2 recovers frames on 9 of 12.
+\item \textbf{Thresholds:} on BY70-1, −1.96~dB $E_s/N_0$ for satlink-rx against +1.50~dB for gr-satellites tuned to the file (+0.85~dB by logistic fit) and +3.07~dB at its \code{test.sh} settings. On TRISAT the margin over tuned gr-satellites is 0.4~dB. On KOYO the 0.3–0.9~dB edge rests on 3 frames and 5 seeds and is not claimed.
+\item \textbf{Controls:} pooled over 12 noise files, the fully blind mode emitted 2 false frames against 3.9 expected by chance; gr-satellites emitted none.
+\end{itemize}
+
+\begin{keybox}{What it establishes}
+Where each tool's coverage ends. On the families it implements, satlink-rx matches gr-satellites and on BY70-1 beats a tuned gr-satellites by 2–3~dB. gr-satellites then covered families satlink-rx lacked, and covers 1073 satellites against a hand-checked catalogue of 16.
+\end{keybox}
+
+\begin{pitfallbox}{What it does not establish}
+Link thresholds. The comparison runs on audio, not RF samples: the noise is added after the discriminator, and the amplitude contrast between bursts and noise is gone. Most files hold 1–7 frames. And gr-satellites' yield on BY70-1 varies from run to run (11–23 frames on the same clean file), so its 50~\% point carries about ±0.7~dB of protocol noise.
+\end{pitfallbox}
+
+\textbf{Illustrates:} Chapter~16 (frame identity, chance passes), Chapter~17 (fair comparisons, logistic fits, what an axis means).
+
+\section{SatNOGS audio: what the .ogg keeps and what it throws away}\label{sec:appD-D.5}\label{appD:satnogs}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+question & Can an offline decoder recover more from SatNOGS' published audio than the stations logged, and do observations with no frames hide data? \\
+signal & 114 SatNOGS observations of 13 satellites in three modes (G3RUH 9600, G3RUH 4800, AFSK 1200), chosen newest first in three strata by the station's own frame count (0, 1–5, more than 5). Each comes with the station's decoded frames. \\
+truth & The stations' frames, plus byte-identical copies in other stations' observations of the same pass within ±20~min. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appD_d04}
+\caption{The SatNOGS FSK chain, rebuilt in GNU Radio 3.10 with the flowgraph's own parameters and fed the T-MicroSat-2 recording. Frame counts are measured at each tap.}\label{fig:appD-15}
+\end{figure}
+
+\begin{workedbox}{Walkthrough D.5: Benchmark, find the explanatory variable, then look for hidden frames}
+\begin{steps}
+\item \textbf{Decode all 114 files} with 5 timing hypotheses per 20~s chunk, counting every CRC trial. Overall: satlink-rx 650 unique FCS-valid frames, stations 942; 540 in both, 110 only satlink-rx, 402 only the stations.
+\item \textbf{Find the explanatory variable.} The file's tag says which software wrote the audio. 49 files came from gr-satnogs' own encoder at Vorbis quality 1.0 (240~kb/s); 65 from libsndfile's default, quality 0.4 (86~kb/s). For 9600~Bd the split is clean: on q1.0 audio satlink-rx found 235 frames against the stations' 228; on q0.4, 18 against 235.
+\item \textbf{Measure why.} The Vorbis coder at q0.4 leaves only 9–12~dB of signal-to-coding-noise ratio across the 2.5–9.6~kHz band that 9600~Bd needs. AFSK 1200, at 1.2–2.2~kHz, keeps 14–20~dB and survives.
+\item \textbf{Hidden frames.} In the 39 observations where the station logged nothing, satlink-rx produced 8 FCS-valid frames against 3.6 expected by chance. Seven have no structure. One is a real AX.25 frame: \code{HA2GRB > CQ}, digipeated through one satellite in one observation.
+\item \textbf{Controls at a matched hypothesis count.} Time-reversed audio from 66 observations: 494 965 trials, 7.55 expected, 5 FCS-valid, 0 legal. Signal-free observations (26, 10 225~s): 191 386 trials, 2.92 expected, 1 FCS-valid, 0 legal.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_satnogs_scatter.png}
+\caption{Per observation: frames recovered from the published .ogg against the station's own frames. G3RUH at q1.0 sits on the diagonal, G3RUH at q0.4 collapses, AFSK survives either way. Both axes are $\log(1+n)$, and the points are moved by a small random amount so that equal counts stay visible. Data: SatNOGS Network observations (audio and the stations' decoded frames), CC~BY-SA~4.0; figure CC~BY-SA~4.0. Source: \emph{scripts/appD-E-records/appD\_satnogs\_scatter.py}, WS4, \emph{ws4\_bench\_scatter.png}.}\label{fig:appD-16}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_satnogs_ladder.png}
+\caption{The IQ-to-audio ladder on the same inputs. T-MicroSat-2: 21 → 9 → 8 → 7 → 0 legal frames; CANVAS gives 0 in every arm, as \S\ref{sec:appD-D.2} predicts. Source: \emph{scripts/appD-E-records/appD\_satnogs\_ladder.py}, WS4, \emph{ws4\_iq\_vs\_audio\_ladder.png}.}\label{fig:appD-17}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_vorbis_snr.png}
+\caption{What a perceptual coder does to data: signal-to-coding-noise ratio of 9600~Bd discriminator audio by band. q1.0 keeps 34.6~dB overall; q0.4 keeps 12.8~dB, and 9.2~dB at the top of the data band. Source: \emph{scripts/appD-E-records/appD\_vorbis\_snr.py}, WS4, \emph{ws4\_vorbis\_snr.png}.}\label{fig:appD-18}
+\end{figure}
+
+\subsection{Result}
+
+On a synthetic GFSK sweep (50 frames per point) the 50~\% frame-error point was 11.9~dB $E_s/N_0$ for the IQ receiver and 12.3~dB after Vorbis q1.0, but q0.4 never reached 50~\%: the frame error rate stayed at 0.82 even at 20~dB, an error floor. Of the 110 frames only satlink-rx found, 93 have structure and 27 are confirmed byte for byte by other stations; none of the 17 unstructured ones is.
+
+\begin{keybox}{What it establishes}
+At quality 1.0 the published audio is as good as the live decoder's input, and an offline multi-hypothesis decoder finds about as many frames, partly different ones. At quality 0.4, the client 2.x default, 9600~Bd is lost. Zero-frame observations hide little: 1 in 39 held a recoverable frame, a negative result for the hope that "SatNOGS shows nothing, but the data is there".
+\end{keybox}
+
+\begin{pitfallbox}{What it does not establish}
+The 114 observations were chosen newest first within strata, not at random, and stations differ in antenna, SDR and software. The 33 frames only the stations found on q1.0 audio were not diagnosed one by one. The emulated flowgraph replaced two gr-satnogs blocks (Doppler correction and the AX.25 decoder). A later benchmark removes the first limit: 90 observations from August 2026, drawn at random and frozen before any decode (\code{docs/\allowbreak{}v3/\allowbreak{}HELDOUT\_BENCHMARK.md}). After the version 3.3 fix for BPSK audio, satlink-rx recovered 527 of the 572 station frames there, across all four modes: a recall of 0.921 [0.874–0.953] (\code{docs/\allowbreak{}v3/\allowbreak{}BPSK\_AUDIO\_FIX.md} §7).
+\end{pitfallbox}
+
+\subsection{The held-out benchmark, and what its answer key holds}\label{appD:satnogs-heldout}
+
+The held-out benchmark drew 90 observations from August 2026 at random, by mode and by the station's frame count, and froze the commands before any file was decoded. Two results from it belong in this book, because they are about signals and archives, not about one tool.
+
+\begin{steps}
+\item \textbf{BPSK at 1196.3~Bd.} The first run recovered 0 of 103 BPSK frames. The cause was the symbol rate: most of these satellites send 1196.3~Bd, 0.31~\% slow, and AO-73 and ITASAT-1 send 1202–1203.5~Bd. At a fixed 1200~Bd the timing slips about 3.7 symbols per second, and a 200-byte frame lasts about 1.34~s at 1196~Bd. With the rate measured and the timing tracked block by block (a fix developed on separate observations and frozen before the BPSK stratum was run a second time), the receiver recovered 94 of the 103; gr-satellites, whose clock loop absorbs the offset, recovered 83.
+\item \textbf{Junk in the answer key.} On the three AX.25 modes (G3RUH 9600, G3RUH 4800 and AFSK 1200; 78 observations) the receiver recovered 0.923 of the frames the stations logged, and gr-satellites with generic decoders 0.736; on BPSK the figures are 94 and 83 of 103, as above. Across all four modes the receiver's figure is 527 of 572 (recall 0.921). Of the 45 frames it missed, 12 turned out to be no frames at all: strings of 3–55 bytes with no address and no recurring structure, which had passed the station decoder's 16-bit check by chance. Filtered by structure, the recall is 527 of 560, or 0.941. This filter was added after the frozen run, so 0.941 is a post-hoc figure; the benchmark's own number stays 0.921. Another 11 needed a framing the frozen command did not run (one satellite used fixed 74-byte GEOSCAN frames; decoded afterwards with that framing, all 7 of its frames matched, again post hoc), and 20 were real frames too weak or overlapping to recover.
+\item \textbf{Hidden data in "bad" observations.} Morse beacons are not decoded by the network, and observations of them are vetted by eye. On RS-44 the callsign was readable in 5 observations that had been vetted as containing no signal, and on KOSEN-1 one more such observation held the beacon, detected by folding though too weak to read. On the S-NET satellites a deframer written for this study found 429 frame headers and 8 complete, checksum-verified messages in 32 observations where the network had logged nothing: the current gr-satellites release (5.9.0) decodes nothing from its own S-NET test recording under NumPy 2, and it drops header-only ``hailing'' frames without a message (\S\ref{sec:appD-D.10}).
+\end{steps}
+
+\textbf{Illustrates:} Chapter~2 (audio is not IQ), Chapter~8 (what a recording keeps), Chapter~12 (real symbol rates), Chapter~16 (chance passes in many trials), Chapter~17 (controls, strata, archived inputs), \hyperref[page:lab02]{Lab~2}.
+
+\section{Where the decibels go: a stage ledger in simulation}\label{sec:appD-D.6}\label{appD:ledger}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+question & How far is each receiver from the best any receiver could do for the same frame, and which stage costs the most? \\
+signal & Simulated bursts in white Gaussian noise for 12 waveform families, with a residual carrier of up to ±600~Hz and a Doppler rate of −150~Hz/s. Each frame's own block length $n$ and information $k$ set its limit. \\
+truth & The simulator's own bits. The reference is the Polyanskiy–Poor–Verdú (PPV) normal approximation at 50~\% frame error rate (Chapter~16). \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+A \term{genie ladder} (Chapter~17) runs the same noisy records through the receiver several times. The first rung is given everything (carrier, timing, phase, sync); each later rung replaces one genie with the shipped estimator. The loss charged to a stage is the difference between adjacent rungs, measured on matched noise draws. Each 50~\% point comes from a logistic fit to 7 points × 30 trials, so a step smaller than about 0.25~dB is not resolved.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_ledger.png}
+\caption{The implementation-loss ledger for 12 families, end to end. For the uncoded G3RUH row the second segment is the shipped demodulator against a coherent genie (5.0~dB), drawn in the synchronisation colour. Source: \emph{scripts/appD-E-records/appD\_ledger.py}, WS3, \emph{ws3\_ledger\_overview.png}.}\label{fig:appD-19}
+\end{figure}
+
+\begin{workedbox}{Walkthrough D.6: Read the BPSK line, then fix its biggest item}
+\begin{steps}
+\item \textbf{The limit.} A BPSK burst with RRC 0.35 pulses and a 24-byte payload coded with Reed–Solomon plus a convolutional code has $n = 956$ channel symbols and $k = 200$ bits. The PPV limit at 50~\% frame error is $E_s/N_0 = -7.85$~dB.
+\item \textbf{The end-to-end measurement.} The shipped receiver reaches 50~\% at +2.20~dB (95~\% interval 2.02–2.37~dB): 10.05~dB from the limit.
+\item \textbf{Split it.} Code 5.59~dB; demodulator 0.22; phase 0.08; carrier and Doppler 0.18; sync 0.00; timing −0.08; rate 0.00; detection 4.06~dB. The 0.22, 0.08 and −0.08~dB steps are inside the 0.25~dB resolution: they are zero, not gains or losses.
+\item \textbf{Read it like a budget: biggest line first.} The code's 5.59~dB is a property of the test frame. The outer Reed–Solomon code buys only 0.37~dB over the convolutional code alone and halves the rate, which moves the limit 4.2~dB lower. Detection's 4.06~dB is the receiver's own: its detector thresholded one 13.3~ms window at a time ($z = 8$) instead of integrating over the 110~ms burst.
+\item \textbf{Fix the cheap one, with a control.} Setting the threshold for a false-alarm probability of 0.01 per 1~s record, measured on 400 noise records, gives $z = 4.32$. The detection cost falls to 1.72~dB and the 50~\% point to −0.15~dB. On 200 noise records the lower threshold produced 1 detection, 0 CRC calls and 0 frames.
+\end{steps}
+\end{workedbox}
+
+The same ledger answers two questions the chapters raise.
+
+\textbf{Implementation loss of a simple demodulator} (Chapter~14). For uncoded 9600-baud G3RUH AX.25 ($n = 681$, $k = 512$) the limit is +0.31~dB. A coherent receiver given all its parameters needs 6.92~dB, 6.6~dB above the limit, because an uncoded frame has no coding gain. The shipped non-coherent demodulator needs 11.94~dB with the carrier given: \textbf{5.0~dB} of implementation loss against the coherent genie, more than many error-correcting codes gain. That gap has since been closed: a coherent trellis demodulator for the GMSK signal needs 6.85~dB on the same burst and channel, against 11.63~dB for the old demodulator and 7.00~dB for the genie. By contrast, the GMSK BT 0.3 Laurent demodulator lost 0.48~dB against BPSK, where its minimum distance ($d^2_{\min} = 1.787$) predicts 0.49~dB: at theory.
+
+\phantomsection\label{appD:decoders}\textbf{Software decoders against the limits} (Chapter~16). Fed ideal soft symbols on a binary-input AWGN channel, the shipped decoders reached 50~\% frame error at these distances from the PPV limit for their own $(n, k)$: AR4JA LDPC (2048, 1024), 0.99~dB; convolutional $K = 7$ alone (444, 200), 1.80~dB; CCSDS RS(255,223) + convolutional (4080, 1784), 1.97~dB; AO-40 FEC (5135, 2048), 2.23~dB (5200 symbols per block go out, counting the 65-bit sync vector); the test frame's RS + convolutional (956, 200), 5.65~dB.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_fec.png}
+\caption{Five decoders, code alone, against the finite-blocklength limit for the same $(n, k)$. At 50~\% frame error the dispersion term of the normal approximation vanishes, so the gaps would be larger at 1~\% frame error. AO-40 is drawn against the limit for its code, (5135, 2048); WS3's original plot used $n = 5200$, which counts the sync vector, and gave 2.31~dB. Source: WS3 data, redrawn by \emph{scripts/appD-E-records/appD\_fec.py}.}\label{fig:appD-20}
+\end{figure}
+
+\begin{pitfallbox}{What it does not establish}
+Anything about real passes. Every number in this section is simulation in white Gaussian noise; \S\ref{sec:appD-D.7} shows how a gain measured on white noise can change sign on a real channel.
+\end{pitfallbox}
+
+\textbf{Illustrates:} Chapter~10 (integration and thresholds), Chapter~14 (implementation loss), Chapter~16 (codes against the limits), Chapter~17 (genie ladders, resolution).
+
+\section{Claims overturned by re-measurement}\label{sec:appD-D.7}\label{appD:overturned}
+
+Four performance claims from the project's benchmarking work were reversed by later measurement, one of them changing sign, and one diagnosis turned out to blame the wrong component. Add the units bug of \S\ref{sec:appD-D.3} and the CANVAS sentences of \S\ref{sec:appD-D.2}, and the pattern is clear: the first number for anything is a hypothesis.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_overturned.png}
+\caption{Four claims, first measurement against re-measurement. For GMSK the first value is the end-to-end penalty against BPSK as first measured (3.51~dB); the re-measured value is the part of the penalty that acquisition really causes (0.29~dB). In the matched re-measurement the whole penalty was 3.60~dB: 3.14~dB from the pairwise differential decode, 0.29~dB from acquisition and 0.17~dB left with a joint trellis (table below). Source: the project's \emph{RESULTS.md}; \emph{scripts/appD-E-records/appD\_overturned.py}.}\label{fig:appD-21}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.412\hsize}X>{\raggedleft\arraybackslash\hsize=0.541\hsize}X>{\raggedleft\arraybackslash\hsize=0.635\hsize}X>{\raggedright\arraybackslash\hsize=1.412\hsize}X@{}}
+\toprule \sfoth{claim} & \sfoth{first} & \sfoth{re-measured} & \sfoth{what changed} \\
+\midrule
+\phantomsection\label{appD:detector-reversal}a frame-integrating burst detector beats the shipped one & +4.08~dB & −1.73~dB & the test channel: white noise, then the station's own measured noise \\
+\sforowrule
+\phantomsection\label{appD:sync-rule}a likelihood-based frame-sync rule beats the shipped one & +1.68~dB & +0.08~dB & matched draws, one change at a time \\
+\sforowrule
+\phantomsection\label{appD:gmsk-penalty}a GMSK loss blamed on acquisition, removed by a joint trellis & 3.51~dB & 0.29~dB from acquisition & decomposed rung by rung on matched payloads: of a 3.60~dB penalty, 3.14~dB was the pairwise differential decode, 0.29~dB acquisition, and 0.17~dB remained with a joint trellis, genie timing and carrier \\
+\sforowrule
+\phantomsection\label{appD:rate-tax}knowing the symbol rate (a "rate tax") & 2.20~dB; 5~dB in August & 0.00~dB & the receiver walks a ranked list of rates and lets the CRC decide \\
+\sforowrule
+\phantomsection\label{appD:units-bug}FUNcube-1 too weak to decode & 3.5~dB short & clears the floor for 15.5~s & average in linear units; compare like with like (\S\ref{sec:appD-D.3}) \\
+\sforowrule
+\phantomsection\label{appD:geoscan}a satellite's frames missed because the framing table was wrong & table at fault & table right & the table already had the 74-byte frames; the audio route never consulted it (\S\ref{sec:appD-D.5}) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{The detector that changed sign}
+
+The candidate detector integrated over whole frames instead of thresholding short windows. On white Gaussian noise, with thresholds for the same false-alarm probability (0.005 per record, 800 noise-only records), it reached 90~\% detection 4.08~dB earlier than the shipped detector. On noise shaped like the station's own measured noise floor, which is coloured, impulsive and drifting, it came out 1.73~dB worse, and took more than twice the run time. The inflation of its false-alarm rate on the real floor came almost entirely from the floor's spectral colour. It ships switched off.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_reversal.png}
+\caption{The same two detectors, thresholds set for the same false-alarm rate on each channel ($P_{fa}$ = 0.005 per record from 800 noise-only records; 100 trials per point). (a) White Gaussian noise: an apparent 4.08~dB gain. (b) The station's measured channel: a 1.73~dB loss. Source: the project's benchmarking record; \emph{scripts/appD-E-records/appD\_reversal.py}.}\label{fig:appD-22}
+\end{figure}
+
+\begin{keybox}{In short}
+The test channel is part of the claim. Each overturned number was measured on something the real receiver does not face: white noise instead of the station's noise, several changes at once instead of one, or a rate committed to instead of verified. Chapter~17's checklist (Figure~\ref{fig:ch17-15}) turns these into questions to ask before quoting any gain.
+\end{keybox}
+
+\textbf{Illustrates:} Chapter~6 and Chapter~17 (units), Chapter~10 (detectors on real noise), Chapter~12 (rate estimation verified by the CRC), Chapter~17 (the claim checklist).
+
+\section{Three shorter episodes}\label{sec:appD-D.8}\label{appD:episodes}
+
+\subsection{The theory curve that was wrong}\label{appD:false-floor}
+
+A stage-by-stage study plotted measured symbol error rates for non-coherent 4-FSK against a theory curve. Above 11~dB the measured points fell \emph{below} the theory, apparently beating an optimum receiver. The theory function had computed the error as one minus the probability of a correct decision, with the logarithm of the Bessel function $I_0(a)$ replaced by its large-argument form $a - \tfrac12\ln(2\pi a)$ once $a$ exceeded 30. That form is off by about $1/(8a)$, and one minus a number a few tenths of a per cent too small is a few $\times10^{-3}$: a false floor near $2$–$3\times10^{-3}$. The figure was published in the study's report with the floor in it, and the note "measured points unaffected" was added only later, when the curves for Chapter~14 were checked against a second, exact formula (the alternating sum).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/appD_false_floor.png}
+\caption{The project's measured 4-FSK points (genie tone bank; 95~\% Clopper–Pearson intervals) against the theory as first written and the exact sum. At 12~dB: measured $5.4\times10^{-4}$, exact $5.2\times10^{-4}$, first curve $2.9\times10^{-3}$. The 13~dB point (1 error in 114 400 symbols, where the exact curve predicts about 8) sits below the exact curve too; that is unexplained and is not part of this story. Source: \emph{scripts/appD-E-records/appD\_false\_floor.py} from \emph{analysis/\allowbreak{}ws3/\allowbreak{}out/\allowbreak{}s5.json}.}\label{fig:appD-23}
+\end{figure}
+
+\textbf{Illustrates:} Chapter~14 (check the theory curve too).
+
+\subsection{Long frames that never decoded}\label{appD:long-frames}
+
+An early simulated receiver passed every test with 24-byte payloads. Raising the payload to 190 bytes drove frame success to zero at every $C/N_0$, including 60~dB-Hz, where the link is effectively noiseless. Bisecting on payload length put the break between 924 and 1692 coded bits (96 and 176~ms of burst). The cause was not length. Carrier recovery modelled the carrier as a constant tone, and near closest approach the simulated pass had a Doppler rate of −113~Hz/s. With $\Delta\varphi = \pi\dot{f}T^2$ (Chapter~4) that is 3.3~rad over 96~ms and 39~rad over 333~ms. Every earlier test had used short frames, which is exactly why the bug had stayed invisible. The fix estimated the frequency in blocks of the squared signal and regressed it on time, then started the phase-tracking loop at the sync marker; every payload from 16 to 190 bytes then decoded.
+
+\textbf{Illustrates:} Chapter~4 (Doppler rate within a burst), Chapter~11 (estimating the rate), Chapter~17 (test with the longest burst at the steepest rate).
+
+\subsection{A network that lost to a random forest}\label{appD:student-baseline}
+
+An earlier student dataset held 80 000 examples of 128 complex samples: four modulations, four channel types and five SNR labels. A recurrent convolutional network (ConvLSTM) trained on it scored 45.4~\%. Ten hand-computed statistics per example (log power, envelope kurtosis, squared, fourth- and eighth-power line strengths, spectral centroid and spread, phase-step statistics, peak-to-average ratio) fed to a random forest scored 76.0~\% on the same classes. The network beat the forest at one SNR only, 0~dB (0.946 against 0.763), and 83.7~\% of its errors landed on a single class. Total power alone recovered the SNR label 43.1~\% of the time against 20~\% chance, because noise had been added to a unit-power signal without renormalising. Several blocks of the dataset showed no SNR sweep at all, and a label file used different names from the data. The model had not yet beaten simple features on its own synthetic data, so the problem was in the data and the training before it was in the architecture. \hyperref[appE:student]{Appendix~E \S\ref{sec:appE-E.3}} describes a later, simulated dataset from the same project and the four checks it failed.
+
+\textbf{Illustrates:} Chapter~13 (beat a simple baseline; the dataset checklist).
+
+\section{Exercise: the HackRF passes of 4 October 2026}\label{sec:appD-D.9}\label{appD:hackrf}
+
+On 4 October 2026 the station recorded more than 30 passes with a HackRF and ran the blind receiver on each. The recordings could not be copied off the recording computer, so only the logs are available. Write a three-line case study (result, control, verdict) for each pass below, using the tools of Chapters~16 and 17.
+
+\begin{enumerate}
+\item \textbf{COSMOS 2499.} The receiver reports "1 verified frame": a 33-byte frame with an ASM and a CRC-16, from a list-Viterbi search on a "GFSK 1200" hypothesis, with no address check possible. The pass's chance expectation of a false frame was 0.23. The control arm placed 0 of 1 planned segments. A waterfall check found "no signal along predicted Doppler" (contrast 0.2~dB).
+\item \textbf{TORO.} "2 verified" frames at a chance expectation of 0.14, both from one burst, with an undersized control. The detector logged 987 bursts at a regular 0.35/0.65~s cadence, all at $C/N_0$ 16.3~dB-Hz. (A crash in this run was a real receiver bug, since fixed.)
+\item \textbf{SNIPE-2.} Energy follows the predicted Doppler curve (contrast 5.3~dB), and the receiver verifies 0 frames.
+\item \textbf{SAUDISAT-1C.} The run ends with exit code −2 inside a list-Viterbi memory allocation. Is that a crash, a null, or neither?
+\end{enumerate}
+
+\subsection*{Answer sketch}
+
+\begin{enumerate}
+\item With $E = 0.23$, $P(N \ge 1) = 1 - e^{-0.23} = 0.21$: one false frame in five such passes. The control measured nothing, because no segment was placed, and the waterfall shows no satellite. Verdict: not evidence of a signal; a pass should not be kept on one CRC-16 frame with an empty control.
+\item Two frames from one burst are not independent, and the control is undersized. Detections on a fixed cadence at a fixed level are the signature of a periodic spur, not a satellite, whose level changes through a pass. Verdict: not evidence.
+\item A signal was probably present (energy on the predicted curve) and was not decoded: a detection without a decode, which is a result worth recording.
+\item The pass loop stopped the run (a keyboard interrupt): neither a crash nor a null, just no measurement.
+\end{enumerate}
+
+\section{October 2026: a repaired station, weak passes, and other people's recordings}\label{sec:appD-D.10}\label{appD:oct2026}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+question & When a station hears a satellite but no frame comes out, what can still be recovered, and how do you tell a weak signal from no signal? \\
+signal & Passes recorded at the Cambridge station on 17–18 October 2026 (RTL-SDR at 256 and 64~kS/s), two passes from a temporary window antenna in Ottawa on 20 October (HackRF), and public SatNOGS recordings of the same satellites. \\
+truth & Frame checks where there are frames; decodes by other stations; the satellites' own schedules and counters; and, for one beacon, the true frame copied from another station's decode. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{A repaired station}\label{appD:oct2026-station}
+
+For two weeks the station recorded nothing usable. A patch to the SDR driver had told the tuner its reference crystal was 28.8~MHz; this dongle's tuner runs on 16~MHz, so its synthesiser never locked, and every capture was mis-tuned. An A/B test on FM broadcast stations found it in minutes. Once fixed, the fully blind receiver decoded \textbf{113 frames from 6 satellites} in the first day and a half, with 0 frames from its controls and no lost samples (Figure~\ref{fig:appD-oct}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{fig/appD_cambridge_oct.png}
+\caption{Verified frames per satellite on 17–18 October 2026, fully blind (the receiver was given the recording and its sample rate only), with each pass's maximum elevation. The dashed bar is FUNcube-1 with the version 3.5 AO-40 decoder (\S\ref{sec:appD-D.3}). Source: \emph{scripts/ch10-17-labs-appendices/appD\_cambridge\_oct.py}, \emph{tools/\allowbreak{}figs\_rev3/\allowbreak{}rev3\_figs.py}, from the project's run records.}\label{fig:appD-oct}
+\end{figure}
+
+Six other passes showed a signal on the predicted Doppler curve and produced no frame. The rest of this section is about them.
+
+\subsection{Morse beacons where the frame decoders saw bursts}\label{appD:oct2026-cw}
+
+The receiver reported ``400 bursts on a flyby Doppler track, 0 frames'' for KOSEN-1, and ``203 bursts'' for RS-44. Both numbers were true and both were misleading. KOSEN-1's 400 bursts were the dots and dashes of a Morse beacon, about 15 words per minute, a 12~s message every 35.1~s. Read with a narrow channel that follows the Doppler curve and an adaptive threshold (\hyperref[page:ch10]{Chapter~10, \S\ref{sec:ch10-10.10}}), it spelled \code{JR5YGJ KOSEN-1}, then two lines of hexadecimal telemetry labelled S1 and S2, in a fixed cycle. The same decoder run 300–800~Hz off the tone, or in the gaps between bursts, printed only scattered E, T and I. RS-44's 203 bursts were the syllables of a voice conversation on its linear transponder; its own beacon, found 5.5~kHz from its published frequency (receiver error or an outdated listing; not resolved), read \code{RS44} 21 times in 10 minutes, and twice more with one letter wrong.
+
+Public recordings added more. SatNOGS logs no decoded text for Morse observations, so anything read from them is new:
+
+\begin{itemize}
+\item KOSEN-1's callsign was read in 9 of 15 observations. Three stations that heard the same pass on 19 October read the same telemetry bytes at the same times.
+\item Public notes on the beacon say that S2's last three bytes are solar-cell currents. They read \code{00 00 00} on every pass where the satellite was in Earth's shadow (computed from its orbit) and non-zero in sunlight. That is the kind of independent check a Morse beacon needs, since it has no checksum.
+\item RS-44's callsign was read in 8 of 11 observations, including 5 the network had vetted as ``bad'', meaning no signal.
+\end{itemize}
+
+\subsection{Combining what repeats}\label{appD:oct2026-combine}
+
+CubeBug-2 sends the same 80-byte frame every 32.7~s, as low-index AFSK. \hyperref[page:ch14]{Worked example~14.5} follows the combination of eight of its bursts: +7.4~dB, a readable message, and about 16 bits still wrong, so no verified frame. The true frame, decoded by another station on the satellite's 9600-baud downlink, later confirmed the reading: 626 of the 642 bit positions compared, and all 16 checksum bits. A known frame is also a detector: correlating the true frame against 30 SatNOGS recordings found 17 bursts in 10 observations, against random-frame controls that never scored as high. Combining those bursts across stations and days took bit agreement to 0.985, and to 0.993 with the Cambridge pass added. Aligning the phases across stations made things worse; weighting each block by how well it agreed with the others made them better. Still no frame passed: the bits around the start of the frame, where each burst is weakest, stayed wrong.
+
+The same idea, applied to 9600-baud passes heard by 11–17 SatNOGS stations at once, did produce frames that no station had decoded: 9 on the development pass (CANVAS, 1 October) and 6 and 1 on two held-out passes (CANVAS, 30 September; FRAMSAT-1), with nothing from controls that combine the wrong bursts. Searching afterwards for CANVAS's known 16-byte header on the 30 September pass, rather than waiting for a flag, found one more (a post-hoc result). With a 7-byte header the same search found two frames that were false, because 7 bytes fix too little to hold the false-pass rate down; the tool now refuses short headers (\hyperref[appC:combine]{Appendix~C}).
+
+\subsection{Structure under the noise}\label{appD:oct2026-meteor}
+
+Meteor-M N2-3 transmits weather images as 72~ksym/s QPSK, in 1024-byte frames that each start with a fixed sync marker. On a 52° pass to an antenna built for 70~cm, the signal sat 4–7~dB below the noise per symbol, far too weak for its decoder, yet a carrier line appeared at four times the carrier frequency. Folding the matched-filter output every 8192 symbols (one frame) on the satellite's own clock gave a peak of $z = 72$. Folding at 8191, 8200 or 8000 symbols, without the Doppler correction, or on a wrong clock gave 3.6–6.6. So the frame period is there, exactly, under the noise. That is not an image, and it was not reported as one.
+
+\subsection{A pass that was not there}\label{appD:oct2026-absent}
+
+An 87° pass of S-NET D was kept because ``energy follows the predicted Doppler''. Nothing in the recording followed S-NET D's Doppler curve. Early in a high pass the Doppler shift barely changes, so a steady local carrier at 435.974~MHz lined up with the prediction for long enough to pass the check. The S-NET satellites also use a framing of their own (900/2100~Hz tones, BCH-protected headers, a 13-bit CRC) that the receiver could not decode anyway. A deframer written for this study, checked against gr-satellites' test recording, later found S-NET frames in public observations (\S\ref{sec:appD-D.5}).
+
+The same week showed how easily time can slip. The receiver's channelised copies of each recording began when the satellite rose above 10°, about 154~s after the original, while the file of predicted Doppler still counted from the original's start. Every Doppler-guided analysis of those copies was 154~s out until the offset was fitted from the data.
+
+\subsection{How far short is an antenna?}\label{appD:oct2026-window}
+
+In Ottawa a powered antenna stuck to a north-facing window recorded two high Orbcomm passes and a low Meteor pass, with nothing visible. A null is more useful with a number attached. Signals of known strength were added to the recordings' own spectrograms and searched for along the predicted Doppler curve, weighted by range and by the window's field of view: they were found down to about 17~dB-Hz at closest approach. An Orbcomm signal that is plain on an ordinary waterfall is roughly 44~dB-Hz or more, so this setup was at least about 25~dB short at 137~MHz. A blind search over all possible flyby curves gave the same answer, with an elegant control: the same curves run backwards in time, rising in frequency, which no orbiting transmitter can produce. Real and impossible curves scored alike.
+
+\subsection{Result}
+
+Of the six Cambridge passes that produced ``no frames'', five produced something: two decoded Morse beacons with telemetry, a combined beacon that reads correctly but is about 3~dB short of a verified frame, a proven frame period under −4~dB of noise, and a pass where the satellite was absent and a local carrier was present. The sixth, a low ROBUSTA-3A pass at 14° (not the 85° pass in Figure~\ref{fig:appD-oct}), gave nothing: its beacon changes 68 of its 270 bytes from one burst to the next, so there was nothing identical to combine. The Ottawa passes added a quantified antenna deficit.
+
+\begin{keybox}{What it establishes}
+``No frames'' is not one result. The useful question is which step failed, and each step has its own test: a decoder for the right modulation, a combination of repeats, a fold at a known period, a search with a physically impossible control, and an injected signal of known strength.
+\end{keybox}
+
+\begin{pitfallbox}{What it does not establish}
+These passes were examined after the fact, chosen because they had failed, and the methods were tuned on them; a pre-registered set of passes would be needed before quoting any of these gains as general. Morse readings have no checksum: their evidence is the controls, cross-station agreement and the physics of the telemetry. The CubeBug-2 text is a reading, not a verified frame.
+\end{pitfallbox}
+
+\textbf{Illustrates:} Chapter~4 (flat Doppler early in a pass), Chapter~10 (Morse beacons, folding, impossible-curve controls), Chapter~14 (combining repeated bursts), Chapter~16 (structure as evidence), Chapter~17 (archived inputs, injected signals, time origins).
+
+\section{Summary}
+
+\begin{itemize}
+\item T-MicroSat-2: 70 real frames in the canonical answer key; one documented configuration recovers 68 of them and the current receiver 78 (the 70 plus 8 never decoded before), against gr-satellites' 13 best-run frames; $h = 0.500$ measured blind from the squared signal.
+\item CANVAS: header within 1 bit of 128, but every frame 85–124 bits short; spacecraft timestamps show the recording lost 8.45~\% of real time.
+\item FUNcube-1: an open negative in August. A units bug and a decibel average made it look weak; corrected, it was unexplained. A clean pass in October decodes 26 frames at the satellite's real 1201.82~Bd.
+\item Public corpus: matched on 10 of 14 recordings, gr-satellites winning on 4 (version 3.0); since version 3.1 satlink-rx decodes all 14.
+\item SatNOGS: Vorbis q0.4 destroys 9600~Bd; 1 of 39 zero-frame observations hid a real frame; IQ beat audio 21 to 7 on one pass. On a frozen held-out set: 527 of 572 station frames (0.923 against gr-satellites' 0.736 on the three AX.25 modes; 94 against 83 of 103 on BPSK), and, found afterwards, 12 of the 572 were junk; BPSK satellites send 1196.3~Bd, not 1200.
+\item October: a clean station decodes 113 frames from 6 satellites; Morse beacons read where the frame decoders saw ``400 bursts''; combining 8 identical AFSK bursts gains 7.4~dB and reads the text but not a verified frame.
+\item Simulation ledger: the biggest receiver loss for BPSK was its detector (4.06~dB), cut to 1.72~dB by a threshold set on noise.
+\item Four measured gains changed size or sign when re-measured; a theory curve and an SNR figure were wrong in ways only an independent check could catch.
+\end{itemize}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://github.com/daniestevez/satellite-recordings}{daniestevez/satellite-recordings} — the public corpus of \S\ref{sec:appD-D.4}.
+\item \href{https://network.satnogs.org}{SatNOGS Network} — observations, audio and demodulated data used in \S\ref{sec:appD-D.2} and \S\ref{sec:appD-D.5}.
+\item \href{https://github.com/daniestevez/gr-satellites}{gr-satellites} — the reference decoder compared throughout.
+\end{itemize}

@@ -997,7 +997,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
     <span class="sa-lbl">TM TIER</span>
     <span class="sa-val" id="sa-tier">--</span>
   </span>
-  <span class="sa-item" id="sa-store-wrap" title="Fullest on-board TM store (S15.14), or the OBDH buffer fills if no store report has arrived">
+  <span class="sa-item" id="sa-store-wrap" title="Fullest on-board TM store (S15.13), or the OBDH buffer fills if no store report has arrived">
     <span class="sa-lbl">STORE</span>
     <span class="sa-val" id="sa-store">--</span>
   </span>
@@ -1022,7 +1022,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
     <option value="flight_director">Flight Director</option>
 
     <option value="eps_tcs">Power &amp; Thermal</option>
-    <option value="aocs">Flight Dynamics</option>
+    <option value="aocs">Flight Dynamics (FDYN)</option>
     <option value="ttc">TT&amp;C</option>
     <option value="payload_ops">Payload Operations</option>
     <option value="fdir_systems">FDIR / Systems</option>
@@ -1477,7 +1477,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
   </div>
   <!-- EPS Charts -->
   <!-- The "Request S15 TM Dump" button that used to sit here was a
-       TC(15,9) telecommand on a display page. It now lives on the
+       TC(15,128) telecommand on a display page. It now lives on the
        COMMAND page ("STORED TM (S15) & HK STRUCTURE (S3)"); the
        playback chart below still renders here once a dump arrives. -->
   <div style="font-size:9px;margin-bottom:4px;"><span id="eps-dump-status" style="color:var(--text-tertiary);"></span></div>
@@ -1620,7 +1620,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
   </div>
   <!-- TCS Charts -->
   <!-- The "Request S15 TM Dump" button that used to sit here was a
-       TC(15,9) telecommand on a display page. It now lives on the
+       TC(15,128) telecommand on a display page. It now lives on the
        COMMAND page ("STORED TM (S15) & HK STRUCTURE (S3)"); the
        playback chart below still renders here once a dump arrives. -->
   <div style="font-size:9px;margin-bottom:4px;"><span id="tcs-dump-status" style="color:var(--text-tertiary);"></span></div>
@@ -1885,7 +1885,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
   </div>
   <!-- AOCS Charts -->
   <!-- The "Request S15 TM Dump" button that used to sit here was a
-       TC(15,9) telecommand on a display page. It now lives on the
+       TC(15,128) telecommand on a display page. It now lives on the
        COMMAND page ("STORED TM (S15) & HK STRUCTURE (S3)"); the
        playback chart below still renders here once a dump arrives. -->
   <div style="font-size:9px;margin-bottom:4px;"><span id="aocs-dump-status" style="color:var(--text-tertiary);"></span></div>
@@ -2263,7 +2263,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
   </div>
   <!-- Payload Chart -->
   <!-- The "Request S15 TM Dump" button that used to sit here was a
-       TC(15,9) telecommand on a display page. It now lives on the
+       TC(15,128) telecommand on a display page. It now lives on the
        COMMAND page ("STORED TM (S15) & HK STRUCTURE (S3)"); the
        playback chart below still renders here once a dump arrives. -->
   <div style="font-size:9px;margin-bottom:4px;"><span id="payload-dump-status" style="color:var(--text-tertiary);"></span></div>
@@ -2448,7 +2448,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
 
   <!-- PROP charts -->
   <!-- The "Request S15 TM Dump" button that used to sit here was a
-       TC(15,9) telecommand on a display page. It now lives on the
+       TC(15,128) telecommand on a display page. It now lives on the
        COMMAND page ("STORED TM (S15) & HK STRUCTURE (S3)"); the
        playback chart below still renders here once a dump arrives. -->
   <div style="font-size:9px;margin-bottom:4px;"><span id="prop-dump-status" style="color:var(--text-tertiary);"></span></div>
@@ -2623,7 +2623,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
       </div>
       <!-- These three gauges are the S15 on-board stores, carried in routine
            HK (0x0312/0x0313/0x0314) so the fill is visible without polling
-           TC(15,13). They are the SAME numbers as PUS SERVICES -> S15 Storage,
+           TC(15,12). They are the SAME numbers as PUS SERVICES -> S15 Storage,
            which is why each row names its store id. They are NOT the
            mass-memory usage — that is "Memory Used" (0x0303). -->
       <div class="panel" role="region" aria-label="On-board S15 store fill" style="margin-top:8px">
@@ -2650,7 +2650,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
   </div>
   <!-- OBDH Chart -->
   <!-- The "Request S15 TM Dump" button that used to sit here was a
-       TC(15,9) telecommand on a display page. It now lives on the
+       TC(15,128) telecommand on a display page. It now lives on the
        COMMAND page ("STORED TM (S15) & HK STRUCTURE (S3)"); the
        playback chart below still renders here once a dump arrives. -->
   <div style="font-size:9px;margin-bottom:4px;"><span id="obdh-dump-status" style="color:var(--text-tertiary);"></span></div>
@@ -2725,7 +2725,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
        These two controls used to be scattered across the subsystem tabs: a
        "Request S15 TM Dump (<SUBSYSTEM>)" button on each of EPS, TCS, AOCS,
        PAYLOAD, PROP and OBDH, and an "ENABLE SID 9 / ONE-SHOT REQUEST" pair
-       on the PROP banner. They are telecommands — TC(15,9), TC(3,5), TC(3,6)
+       on the PROP banner. They are telecommands — TC(15,128), TC(3,5), TC(3,6)
        and TC(3,27) — so by the console's own rule they belong on the COMMAND
        page and nowhere else. The subsystem tabs keep the DISPLAY half: the
        playback chart and its scrubber still render there once a dump has been
@@ -2763,7 +2763,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
         <span id="cmd-dump-status" style="font-size:9px;color:var(--text-tertiary);"></span>
       </div>
       <div style="font-size:9px;color:var(--text-tertiary);margin-top:4px;">
-        TC(15,9) downlink-request. The playback chart appears on the target's
+        TC(15,128) downlink-request. The playback chart appears on the target's
         own tab; per-store Enable / Disable / Clear live on PUS SERVICES &rarr; S15 Storage.
       </div>
       <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:10px;
@@ -2849,7 +2849,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
       <h2 class="panel-hdr">TIME-TAGGED COMMAND SCHEDULE (S11)</h2>
       <div class="panel-body">
         <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="s11ListCommands()">Refresh List (S11.17)</button>
+          <button class="btn btn-primary" onclick="s11ListCommands()">Refresh List (S11.16)</button>
           <button class="btn" onclick="s11EnableSchedule()">Enable Schedule</button>
           <button class="btn" onclick="s11DisableSchedule()">Disable Schedule</button>
           <button class="btn btn-danger" onclick="s11ClearAll()">Clear All</button>
@@ -3055,12 +3055,12 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
       <h2 class="panel-hdr">ONBOARD MONITORING (S12)</h2>
       <div class="panel-body">
         <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="s12ReportDefs()">Refresh from Spacecraft (S12.12)</button>
+          <button class="btn btn-primary" onclick="s12ReportDefs()">Refresh from Spacecraft (S12.8)</button>
           <button class="btn" onclick="s12Enable()">Enable Monitoring</button>
           <button class="btn" onclick="s12Disable()">Disable Monitoring</button>
           <span style="font-size:10px;color:var(--text-tertiary);" id="s12-source-note"></span>
         </div>
-        <div style="font-size:10px;font-weight:600;color:var(--text-secondary);letter-spacing:1px;margin-bottom:6px;">ADD MONITORING DEFINITION — TC(12,6)</div>
+        <div style="font-size:10px;font-weight:600;color:var(--text-secondary);letter-spacing:1px;margin-bottom:6px;">ADD MONITORING DEFINITION — TC(12,5)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px;">
           <div>
             <label style="font-size:9px;color:var(--text-tertiary);">Monitor ID (hex)</label>
@@ -3104,7 +3104,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
       <h2 class="panel-hdr">EVENT-ACTION RULES (S19)</h2>
       <div class="panel-body">
         <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="s19ReportDefs()">Refresh from Spacecraft (S19.8)</button>
+          <button class="btn btn-primary" onclick="s19ReportDefs()">Refresh from Spacecraft (S19.10)</button>
           <span style="font-size:10px;color:var(--text-tertiary);" id="s19-source-note"></span>
         </div>
         <div style="font-size:10px;font-weight:600;color:var(--text-secondary);letter-spacing:1px;margin-bottom:6px;">ADD EVENT-ACTION RULE — TC(19,1)</div>
@@ -3168,7 +3168,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
               <span class="val" id="s9-delta" style="font-family:monospace;font-weight:600;">--</span>
             </div>
             <div class="data-row">
-              <span class="lbl" title="0 NONE (never set since the last bootloader reset) / 1 GROUND (set by S9,1, free-running with drift) / 2 GPS (disciplined, no drift) / 3 HOLDOVER (was GPS, fix lost, drifting again)">TIME REF</span>
+              <span class="lbl" title="0 NONE (never set since the last bootloader reset) / 1 GROUND (set by S9,128, free-running with drift) / 2 GPS (disciplined, no drift) / 3 HOLDOVER (was GPS, fix lost, drifting again)">TIME REF</span>
               <span class="val" id="s9-time-ref">--</span>
             </div>
             <div class="data-row">
@@ -3407,7 +3407,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
        (a) state strip   (b) S12 monitor table   (c) S19 rule table
        (d) alarm / anomaly journal                (e) recovery controls
      Everything is fed by GET /api/fdir, which assembles the model the
-     server builds from TM(12,13), TM(19,128), TM(12,9)/(12,10) and S5. -->
+     server builds from TM(12,9), TM(19,11), TM(12,12) and S5. -->
 <div class="tab-pane" id="pane-fdir" role="tabpanel" aria-labelledby="tab-fdir">
 
   <!-- (a) FDIR STATE STRIP -->
@@ -3477,19 +3477,19 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
     <h2 class="panel-hdr">RECOVERY &amp; RESPONSE CONTROLS</h2>
     <div class="panel-body">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn btn-primary" onclick="fdirRefresh()">REFRESH ALL (S12.12 + S19.8 + S15.13)</button>
-        <button class="btn" onclick="fdirReportMonitors()">Report Monitors (S12.12)</button>
-        <button class="btn" onclick="fdirReportRules()">Report Rules (S19.8)</button>
+        <button class="btn btn-primary" onclick="fdirRefresh()">REFRESH ALL (S12.8 + S19.10 + S15.12)</button>
+        <button class="btn" onclick="fdirReportMonitors()">Report Monitors (S12.8)</button>
+        <button class="btn" onclick="fdirReportRules()">Report Rules (S19.10)</button>
         <span style="width:12px;"></span>
-        <button class="btn" onclick="s12Enable()" title="TC(12,1) — enables the whole monitoring service">Enable Monitoring (S12.1)</button>
-        <button class="btn btn-danger" onclick="fdirDisableMonitoring()" title="TC(12,2) — disables ALL on-board limit checking">Disable Monitoring (S12.2)</button>
+        <button class="btn" onclick="s12Enable()" title="TC(12,15) — enables the whole monitoring service">Enable Monitoring (S12.15)</button>
+        <button class="btn btn-danger" onclick="fdirDisableMonitoring()" title="TC(12,16) — disables ALL on-board limit checking">Disable Monitoring (S12.16)</button>
         <span style="width:12px;"></span>
         <button class="btn" onclick="fdirAckAll()" title="Acknowledge every active alarm in the ground journal">ACK ALL ALARMS</button>
       </div>
       <div style="margin-top:8px;font-size:10px;color:var(--text-tertiary);line-height:1.5;" id="fdir-controls-note">
         Only controls backed by a real command are offered here: per-monitor enable/disable is
-        TC(12,3)/TC(12,4), per-rule enable/disable is TC(19,4)/TC(19,5), and the report requests are
-        TC(12,12)/TC(19,8) — all in <code>commands/tc_catalog.yaml</code>. There is no
+        TC(12,1)/TC(12,2), per-rule enable/disable is TC(19,4)/TC(19,5), and the report requests are
+        TC(12,8)/TC(19,10) — all in <code>commands/tc_catalog.yaml</code>. There is no
         &ldquo;set FDIR level&rdquo; or &ldquo;clear latched flag&rdquo; telecommand on this
         spacecraft: the level shown above is derived on the ground, and the SAFE / EMERGENCY latches
         clear on board when the triggering condition clears. ACK is a ground action only — it silences
@@ -3794,7 +3794,7 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
   <div class="alarm-journal-header">
     <h2>ALARM JOURNAL</h2>
     <div style="display:flex;gap:6px;align-items:center;">
-      <!-- The "DUMP S12 STORE" button that used to sit here was a TC(15,9)
+      <!-- The "DUMP S12 STORE" button that used to sit here was a TC(15,128)
            telecommand in a display dialog. It moved to the COMMAND page
            ("STORED TM (S15) & HK STRUCTURE (S3)", target ALARMS /
            Alarm_Store). The ARCHIVE link below is a read-only view of what
@@ -3930,7 +3930,7 @@ function _hexOctets(value, nBytes) {
  *   `hex4` — coarse only. The S11,4 time tag stays 4 octets because the
  *            on-board scheduler reads the embedded TC from octet 4.
  *   `hex6` — coarse+fine, the ECSS CUC of TIME_ARCHITECTURE Part A. Used for
- *            S9,1 SET_TIME, whose time field is at the front of the body and
+ *            S9,128 SET_TIME, whose time field is at the front of the body and
  *            therefore takes the wider form.
  */
 function cucFromParts(seconds) {
@@ -4985,14 +4985,14 @@ function renderOnDemand() {
 }
 
 async function fetchOnDemand(pid) {
-  // Send PUS S20.3 Report Parameter Values — param_id as uint16 big-endian.
+  // Send PUS S20.1 Report Parameter Values — param_id as uint16 big-endian.
   const hex = ((pid >> 8) & 0xff).toString(16).padStart(2,'0')
             + (pid & 0xff).toString(16).padStart(2,'0');
   try {
     await fetch('/api/pus-command', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({service: 20, subtype: 3, data_hex: hex})
+      body: JSON.stringify({service: 20, subtype: 1, data_hex: hex})
     });
     // Pull the value from /api/state which reflects the engine params.
     setTimeout(async () => {
@@ -5121,7 +5121,7 @@ function connectWebSocket() {
         // every age/countdown drawn this frame is on the server's clock.
         adoptServerClock(state);
         // The last schedule report rides on the state broadcast so the S11
-        // table survives a tab switch / reload without re-issuing TC(11,17);
+        // table survives a tab switch / reload without re-issuing TC(11,16);
         // a sim-time jump clears it server-side rather than leaving stale
         // execution times on screen (defect #79).
         if (state.schedule) s11ApplyScheduleReport(state.schedule);
@@ -5204,7 +5204,7 @@ function buildPacketRow(pkt, ts) {
     e.info = eventInfoText(pkt.event) || `severity ${pkt.event.severity}`;
   }
   if (pkt.monitoring && pkt.monitoring.param_id != null) {
-    // S12.9/.10 carry the monitored parameter id in the RID position.
+    // S12.12 carries the monitored parameter id in the RID position.
     e.rid = pkt.monitoring.param_id;
     e.info = `PID ${hex4(pkt.monitoring.param_id)} = ${pkt.monitoring.value} [${pkt.monitoring.transition}]`;
   }
@@ -5270,7 +5270,7 @@ function handleTMPacket(pkt) {
     }
   }
 
-  // Monitoring transitions — TM(12,9)/(12,10) now carry the monitor id, the
+  // Monitoring transitions — TM(12,12) now carry the monitor id, the
   // check type, the severity and both limits, so the log line can say what
   // was actually violated instead of just "param X = Y".
   if (pkt.monitoring) {
@@ -5286,14 +5286,14 @@ function handleTMPacket(pkt) {
     if (activeTab === 'fdir' || activeTab === 'pus') loadFdirData(true);
   }
 
-  // On-board schedule report — TM(11,18)
+  // On-board schedule report — TM(11,10)
   if (pkt.schedule) {
     s11ApplyScheduleReport(pkt.schedule);
     pushEventLog({ ts, sev: 'nom', sevLabel: 'S11',
       msg: `On-board schedule: ${pkt.schedule.count} command(s), ` +
            `schedule ${pkt.schedule.enabled ? 'ENABLED' : 'DISABLED'}, next id ${pkt.schedule.next_id}` });
   }
-  // Monitoring / event-action definition tables — TM(12,13), TM(19,128)
+  // Monitoring / event-action definition tables — TM(12,9), TM(19,11)
   if (pkt.monitor_defs) {
     pushEventLog({ ts, sev: 'nom', sevLabel: 'S12',
       msg: `Monitoring definition table received: ${pkt.monitor_defs.count} definition(s)` });
@@ -7456,9 +7456,9 @@ function renderSaPass() {
 }
 
 function updateStorageStatus() {
-  // Update the S15 store cards from the state broadcast (populated by TM(15,14)).
+  // Update the S15 store cards from the state broadcast (populated by TM(15,13)).
   //
-  // Written defensively on purpose: today TM(15,14) carries id/count/capacity/
+  // Written defensively on purpose: today TM(15,13) carries id/count/capacity/
   // enabled, and a simulator-side change is adding name / fill % / overflow /
   // wrap. Every one of those is optional here — anything absent is either
   // derived (fill % from count/capacity) or simply not shown, so this works
@@ -7487,7 +7487,7 @@ function updateStorageStatus() {
     if (stateEl) {
       const bits = [];
       if (s.enabled != null) bits.push(s.enabled ? 'ENABLED' : 'DISABLED');
-      // 0.1 % — the resolution TM(15,14) carries, and the resolution the OBDH
+      // 0.1 % — the resolution TM(15,13) carries, and the resolution the OBDH
       // page renders the same stores at, so the two pages read identically.
       if (pct != null) bits.push(`${pct.toFixed(1)}% full`);
       if (s.overflow) bits.push('OVERFLOW');
@@ -9542,7 +9542,7 @@ function updateOBDH() {
 
   // S15 store fill carried in routine HK. Same quantity as the store cards on
   // PUS SERVICES -> S15 Storage (stores 1 / 2 / 4), so it is rendered to the
-  // same 0.1 % resolution TM(15,14) reports — rounding to whole percent here
+  // same 0.1 % resolution TM(15,13) reports — rounding to whole percent here
   // made a 0.4 % store read "0 %" next to the S15 card's "0.4%" and invited
   // exactly the "these two disagree" question this panel exists to answer.
   const bufHk = param(0x0312);
@@ -9898,26 +9898,26 @@ function sidToHex(sid) {
 
 // ===== S11 TIME-TAGGED SCHEDULER (defect #77) =====
 // The panel now has the full command builder plus a UTC/CUC time-tag widget,
-// and the on-board schedule table is actually populated: TM(11,18) is parsed
+// and the on-board schedule table is actually populated: TM(11,10) is parsed
 // server-side into {count, enabled, next_id, entries[]} with each entry's
 // command resolved to a catalogue mnemonic and its CUC execution time
 // converted to ground UTC through the OBC clock correlation.
 
 function s11ListCommands() {
-  sendPusCmd(11, 17, '', 'S11_LIST_COMMANDS');
+  sendPusCmd(11, 16, '', 'S11_LIST_COMMANDS');
   const note = document.getElementById('s11-schedule-note');
-  if (note) note.textContent = 'TC(11,17) sent — waiting for TM(11,18)…';
+  if (note) note.textContent = 'TC(11,16) sent — waiting for TM(11,10)…';
 }
-function s11EnableSchedule() { sendPusCmd(11, 13, '', 'S11_ENABLE'); }
-function s11DisableSchedule() { sendPusCmd(11, 9, '', 'S11_DISABLE'); }
+function s11EnableSchedule() { sendPusCmd(11, 1, '', 'S11_ENABLE'); }
+function s11DisableSchedule() { sendPusCmd(11, 2, '', 'S11_DISABLE'); }
 function s11ClearAll() {
-  if (!confirm('TC(11,11) CLEAR ALL deletes every time-tagged command on board.\n\nProceed?')) return;
-  sendPusCmd(11, 11, '', 'S11_CLEAR_ALL');
+  if (!confirm('TC(11,3) CLEAR ALL deletes every time-tagged command on board.\n\nProceed?')) return;
+  sendPusCmd(11, 3, '', 'S11_CLEAR_ALL');
 }
 function s11Delete(id) {
   const hex = ('0000' + Number(id).toString(16)).slice(-4).match(/.{2}/g).join(' ');
-  sendPusCmd(11, 7, hex, `S11_DELETE_${id}`);
-  addEventLog('info', 'S11', `TC(11,7) delete id=${id} sent — press Refresh List to confirm`);
+  sendPusCmd(11, 5, hex, `S11_DELETE_${id}`);
+  addEventLog('info', 'S11', `TC(11,5) delete id=${id} sent — press Refresh List to confirm`);
 }
 
 // ── time-tag widget ────────────────────────────────────────────────
@@ -10112,7 +10112,7 @@ function renderS11Schedule() {
 
   if (!rep) {
     tbody.innerHTML = `<tr><td colspan="9" style="color:var(--text-tertiary);">` +
-      `No schedule report received. Press &ldquo;Refresh List&rdquo; to send TC(11,17).</td></tr>`;
+      `No schedule report received. Press &ldquo;Refresh List&rdquo; to send TC(11,16).</td></tr>`;
     if (badge) { badge.textContent = 'UNKNOWN'; badge.className = 'fdir-latch'; }
     if (nextIdEl) nextIdEl.textContent = '--';
     if (note) note.textContent = '';
@@ -10155,7 +10155,7 @@ function renderS11Schedule() {
   if (note) {
     // reported_ts is stamped by the server on sim time.
     const age = rep.reported_ts ? Math.round(simNowSec() - rep.reported_ts) : null;
-    note.textContent = `${entries.length} of ${rep.count} entries decoded from TM(11,18)` +
+    note.textContent = `${entries.length} of ${rep.count} entries decoded from TM(11,10)` +
       (age != null ? ` · reported ${age}s ago` : '') +
       ' · execution times converted from on-board CUC via the OBC clock correlation.';
   }
@@ -10469,11 +10469,11 @@ function memInitPatchFile() {
 }
 
 // --- S15 Storage ---
-function s15GetStatus() { sendPusCmd(15, 13, '', 'S15_STATUS'); }
-// S15 status polling disabled — use "Refresh Status" button or send TC(15,13) manually
+function s15GetStatus() { sendPusCmd(15, 12, '', 'S15_STATUS'); }
+// S15 status polling disabled — use "Refresh Status" button or send TC(15,12) manually
 function s15Enable(id) { sendPusCmd(15, 1, ('0' + id.toString(16)).slice(-2), `S15_ENABLE_${id}`); }
 function s15Disable(id) { sendPusCmd(15, 2, ('0' + id.toString(16)).slice(-2), `S15_DISABLE_${id}`); }
-function s15Dump(id) { sendPusCmd(15, 9, ('0' + id.toString(16)).slice(-2), `S15_DUMP_${id}`); }
+function s15Dump(id) { sendPusCmd(15, 128, ('0' + id.toString(16)).slice(-2), `S15_DUMP_${id}`); }
 
 /**
  * TC(15,11) DELETE_STORE — the "clear" half of the S15 service.
@@ -10673,11 +10673,11 @@ function renderFdirMonitors() {
       <td>${m.violation_count || 0}</td>
       <td style="white-space:nowrap;">
         <button class="btn" style="font-size:9px;padding:2px 5px;" onclick="s12EnableDef(${m.mon_id})"
-                title="TC(12,3) enable this definition">En</button>
+                title="TC(12,1) enable this definition">En</button>
         <button class="btn" style="font-size:9px;padding:2px 5px;" onclick="s12DisableDef(${m.mon_id})"
-                title="TC(12,4) disable this definition">Dis</button>
+                title="TC(12,2) disable this definition">Dis</button>
         <button class="btn btn-danger" style="font-size:9px;padding:2px 5px;" onclick="s12DeleteDef(${m.mon_id})"
-                title="TC(12,7) delete this definition">Del</button>
+                title="TC(12,6) delete this definition">Del</button>
       </td>
     </tr>`;
   }).join('');
@@ -10770,17 +10770,17 @@ function fdirJournalText(e) {
 
 // ── (e) recovery / response controls ───────────────────────────────
 // Only commands that genuinely exist in commands/tc_catalog.yaml are offered.
-function fdirReportMonitors() { sendPusCmd(12, 12, '', 'MON_REPORT_DEFS'); }
-function fdirReportRules()    { sendPusCmd(19, 8, '', 'EA_REPORT_DEFS'); }
+function fdirReportMonitors() { sendPusCmd(12, 8, '', 'MON_REPORT_DEFS'); }
+function fdirReportRules()    { sendPusCmd(19, 10, '', 'EA_REPORT_DEFS'); }
 function fdirRefresh() {
   fdirReportMonitors();
   fdirReportRules();
-  sendPusCmd(15, 13, '', 'S15_STATUS');
-  addEventLog('info', 'FDIR', 'TC(12,12) + TC(19,8) + TC(15,13) sent — tables update on the replies');
+  sendPusCmd(15, 12, '', 'S15_STATUS');
+  addEventLog('info', 'FDIR', 'TC(12,8) + TC(19,10) + TC(15,12) sent — tables update on the replies');
   setTimeout(() => loadFdirData(true), 800);
 }
 function fdirDisableMonitoring() {
-  if (!confirm('TC(12,2) disables ALL on-board limit checking.\n\n' +
+  if (!confirm('TC(12,16) disables ALL on-board limit checking.\n\n' +
                'The spacecraft will stop raising S12 alarms and every parameter-triggered ' +
                'S19 rule stops firing. Proceed?')) return;
   s12Disable();
@@ -10795,28 +10795,28 @@ async function fdirAckAll() {
 }
 
 // ── S12 monitoring commands ────────────────────────────────────────
-function s12Enable()  { sendPusCmd(12, 1, '', 'MON_ENABLE'); }
-function s12Disable() { sendPusCmd(12, 2, '', 'MON_DISABLE'); }
+function s12Enable()  { sendPusCmd(12, 15, '', 'MON_ENABLE'); }
+function s12Disable() { sendPusCmd(12, 16, '', 'MON_DISABLE'); }
 function s12ReportDefs() {
   fdirReportMonitors();
   setTimeout(() => loadFdirData(true), 800);
 }
 function s12EnableDef(monId) {
-  sendPusCmd(12, 3, spaced(hex16(monId)), `MON_ENABLE_DEF_${monId}`);
+  sendPusCmd(12, 1, spaced(hex16(monId)), `MON_ENABLE_DEF_${monId}`);
   setTimeout(s12ReportDefs, 400);
 }
 function s12DisableDef(monId) {
-  sendPusCmd(12, 4, spaced(hex16(monId)), `MON_DISABLE_DEF_${monId}`);
+  sendPusCmd(12, 2, spaced(hex16(monId)), `MON_DISABLE_DEF_${monId}`);
   setTimeout(s12ReportDefs, 400);
 }
 function s12DeleteDef(monId) {
-  if (!confirm(`TC(12,7) permanently deletes monitor 0x${hex16(monId)} on board.\n\nProceed?`)) return;
-  sendPusCmd(12, 7, spaced(hex16(monId)), `MON_DELETE_DEF_${monId}`);
+  if (!confirm(`TC(12,6) permanently deletes monitor 0x${hex16(monId)} on board.\n\nProceed?`)) return;
+  sendPusCmd(12, 6, spaced(hex16(monId)), `MON_DELETE_DEF_${monId}`);
   setTimeout(s12ReportDefs, 400);
 }
 
 /**
- * TC(12,6) MON_ADD_DEF — 13 bytes:
+ * TC(12,5) MON_ADD_DEF — 13 bytes:
  *   mon_id(u16) param_id(u16) check_type(u8) low(f32) high(f32)
  * The old panel sent the 11-byte legacy form (param_id first, no mon_id), so a
  * parameter could carry only one monitor and the definition id the other
@@ -10830,7 +10830,7 @@ function s12Add() {
   const check = parseInt((document.getElementById('mon-check') || {}).value || '0', 10);
   const low = parseFloat(document.getElementById('mon-low').value) || 0;
   const high = parseFloat(document.getElementById('mon-high').value) || 0;
-  sendPusCmd(12, 6,
+  sendPusCmd(12, 5,
     spaced(hex16(useMon)) + ' ' + spaced(hex16(pid)) + ' ' + hex8(check) + ' ' +
     floatToHex(low) + ' ' + floatToHex(high),
     `MON_ADD_DEF_0x${hex16(useMon)}`);
@@ -10845,12 +10845,12 @@ function renderS12Table() {
   if (note) {
     const st = (fdirData && fdirData.state) || {};
     note.textContent = st.s12_reported
-      ? `${rows.length} definitions reported by the spacecraft (TM(12,13))`
+      ? `${rows.length} definitions reported by the spacecraft (TM(12,9))`
       : `${rows.length} definitions from the ground database — not yet confirmed on board`;
   }
   if (!rows.length) {
     tbody.innerHTML = `<tr><td colspan="10" style="color:var(--text-tertiary);">` +
-      `No monitoring definitions. Press &ldquo;Refresh from Spacecraft&rdquo; to send TC(12,12).</td></tr>`;
+      `No monitoring definitions. Press &ldquo;Refresh from Spacecraft&rdquo; to send TC(12,8).</td></tr>`;
     return;
   }
   tbody.innerHTML = rows.map(m => `<tr class="${m.status === 'OUT_OF_LIMITS' ? 'fdir-row-ool' : ''}">
@@ -10934,12 +10934,12 @@ function renderS19Table() {
   if (note) {
     const st = (fdirData && fdirData.state) || {};
     note.textContent = st.s19_reported
-      ? `${rows.length} rules reported by the spacecraft (TM(19,128))`
+      ? `${rows.length} rules reported by the spacecraft (TM(19,11))`
       : `${rows.length} rules from the ground database — not yet confirmed on board`;
   }
   if (!rows.length) {
     tbody.innerHTML = `<tr><td colspan="7" style="color:var(--text-tertiary);">` +
-      `No event-action rules. Press &ldquo;Refresh from Spacecraft&rdquo; to send TC(19,8).</td></tr>`;
+      `No event-action rules. Press &ldquo;Refresh from Spacecraft&rdquo; to send TC(19,10).</td></tr>`;
     return;
   }
   tbody.innerHTML = rows.map(r => `<tr class="${r.enabled ? '' : 'fdir-row-disabled'}">
@@ -10959,7 +10959,7 @@ function renderS19Table() {
 
 // --- S9 Time ---
 //
-// S9,1 SET_TIME tells the spacecraft what time it is, so its body carries a
+// S9,128 SET_TIME tells the spacecraft what time it is, so its body carries a
 // TRUE UTC -> CUC conversion (utcToCuc), NOT the correlated on-board value —
 // correlating here would just hand the OBC back its own error.
 //
@@ -10970,7 +10970,7 @@ function renderS19Table() {
 //
 // What was here before: `Math.floor(d.getTime() / 1000)` — a Unix epoch
 // second written into a J2000 field, ~9.5e8 s wrong.
-function s9RequestTime() { sendPusCmd(9, 2, '', 'S9_TIME_REPORT'); }
+function s9RequestTime() { sendPusCmd(9, 129, '', 'S9_TIME_REPORT'); }
 
 /** Space-separated hex octets of a CUC, for the command builder. */
 function s9CucBody(cuc) { return cuc.hex6.match(/.{2}/g).join(' '); }
@@ -10980,7 +10980,7 @@ function s9SyncTime() {
   // on a real mission — simNow() is the same answer in both cases.
   const d = simNowDate();
   const cuc = utcToCuc(d);
-  sendPusCmd(9, 1, s9CucBody(cuc), 'S9_SET_TIME');
+  sendPusCmd(9, 128, s9CucBody(cuc), 'S9_SET_TIME');
   logToConsole('[S9] Sync to ' + d.toISOString() + ' (CUC coarse=' + cuc.coarse
                + ', fine=' + cuc.fine + ')', 'info');
 }
@@ -11008,7 +11008,7 @@ function s9SetArbitraryTime() {
     const d = new Date(inp);
     if (isNaN(d.getTime())) { logToConsole('[S9] Invalid date: ' + inp, 'error'); return; }
     const cuc = utcToCuc(d);
-    sendPusCmd(9, 1, s9CucBody(cuc), 'S9_SET_TIME_' + cuc.coarse);
+    sendPusCmd(9, 128, s9CucBody(cuc), 'S9_SET_TIME_' + cuc.coarse);
     logToConsole('[S9] Setting SC time to ' + d.toISOString()
                  + ' (CUC=' + cuc.coarse + '.' + cuc.fine + ')', 'info');
   } catch(e) { logToConsole('[S9] Error: ' + e.message, 'error'); }
@@ -11117,7 +11117,7 @@ function updateTimeCorrelation() {
         + ' s. A time-tagged (S11) command will execute '
         + Math.abs(tc.offset_s).toFixed(1) + ' s '
         + (tc.offset_s > 0 ? 'EARLY' : 'LATE')
-        + ' in mission time. Sync the clock (S9,1 or the GPS time sync).';
+        + ' in mission time. Sync the clock (S9,128 or the GPS time sync).';
       note.style.color = stateName === 'alarm'
         ? 'var(--status-alarm)' : 'var(--status-warning)';
     }
@@ -12893,7 +12893,7 @@ async function requestTmDump(subsystem, storeOverride) {
     });
     const result = await res.json();
     // A corrupt ground archive is not a command failure and must not be
-    // reported as one — the S15.9 telecommand still went to the spacecraft.
+    // reported as one — the S15.128 telecommand still went to the spacecraft.
     const archiveDown = applyArchiveState(
       result, subsystem + '-dump-status');
     if (result.status === 'sent' || result.dump_key) {

@@ -1,9 +1,10 @@
 # SpaceCDF Instructor Book
 
-**Supplement to SpaceCDF_Textbook.pdf · Audience: simulator operator and instructor coach**
+**Supplement to the open textbook *Spacecraft Mission Operations* (Book 2) · Audience: simulator operator and instructor coach**
 
-This short volume covers the simulator-side material referenced in the
-textbook's Part 2 (CubeSat Operations). It is not for trainees on
+This short volume covers the simulator-side material behind the
+operations weeks of the course; the operator-facing text and cards are
+in Book 2. It is not for trainees on
 console; it is the runbook for the person driving the simulator and
 the coach watching the room.
 
@@ -143,7 +144,7 @@ durations are the `duration_s` in the file.
 
 | File | Difficulty | Sim duration | What it does | Canonical procedure | Suggested day |
 |---|---|---|---|---|---|
-| `aocs_actuator_stuck.yaml` | Medium | continuous | Seizes one reaction wheel (`rw_seizure`) — 4 wheels are flown, so this leaves 3 | CTG-026 / CTG-007 | Day 3 LEOP |
+| `aocs_actuator_stuck.yaml` | Medium | continuous | Seizes one reaction wheel (`rw_seizure`) — 4 wheels are flown, so this leaves 3 | CTG-007 (CTG-026 merged into it) | Day 3 LEOP |
 | `aocs_sensor_cascade.yaml` | Hard | 2700 s | ST1 fails, +X CSS head fails, the magnetometer fails, then at T+600 s a **persistent 0.05 °/s gyro bias** on all three channels | CTG-008 → CTG-002 | Day 4 |
 | `aocs_star_tracker_failure.yaml` | Medium | continuous | Star tracker fails outright | CTG-008 | Day 3 or 4 |
 | `aocs_wheel_failure.yaml` | Hard | continuous | Wheel bearing failure mid-pass | CTG-007 | Day 4 (chain with `transponder_failure.yaml`) |
@@ -230,7 +231,7 @@ intent.
 
 # Chapter 2 — Mission Simulation Day (Instructor Walkthrough)
 
-> **Expected reading before this session.** Open textbook *Concurrent Spacecraft Design* (OER), ch. 19, §§19.1–19.6 (why agencies rehearse, structuring a rehearsal, role allocation, scripting the phases, the anomaly library, the debrief); this book, ch. 5.10 (scenario catalogue); course textbook, Part 2 (*CubeSat Operations*), §8.1 (pass cycle overview); ECSS-E-ST-70C *Ground systems and operations* (31 July 2008), §5.5 *Operations teams build-up and training* and §5.6 *Operational validation* (simulations and rehearsals with the operational simulator, §5.6.2 b).
+> **Expected reading before this session.** Open textbook *Spacecraft Mission Operations* (Book 2), ch. 13, §13.4 (why agencies simulate, kinds of simulation, the simulation team, designing a campaign, from findings to changes, the limits of simulation) and ch. 17 (handling anomalies; §17.2 the method); this book, ch. 5.10 (scenario catalogue); Book 2 §16.2.3 (the routine pass) and ch. 12 (phases of operations); ECSS-E-ST-70C *Ground systems and operations* (31 July 2008), §5.5 *Operations teams build-up and training* and §5.6 *Operational validation* (simulations and rehearsals with the operational simulator, §5.6.2 b).
 
 
 
@@ -308,7 +309,7 @@ Teams should verify:
 
 | Parameter | Mnemonic (id) | Value | Expected Range | Status |
 |-----------|---------------|-------|---------------|--------|
-| Bus voltage | `eps.bus_voltage` (0x0105) | 32.4 V | 29.6 - 34.6 V | Nominal |
+| Bus voltage | `eps.bus_voltage` (0x0105) | 32.4 V | ≥ 28.8 V (cross-check of SoC); red line < 27.7 or > 34.6 V | Nominal |
 | Battery SoC | `eps.bat_soc` (0x0101) | 88 % | > 50 % | Nominal |
 | Power generation | `eps.power_gen` (0x0107) | 12 W | low while tumbling | Nominal |
 | OBC temperature | `tcs.temp_obc` (0x0406) | 22 C | -10 to +50 C | Nominal |
@@ -624,8 +625,8 @@ Card format:
   while its current (`aocs.rw2_current`, 0x0251) stays high —
   the motor trying to turn a stuck rotor — and its bearing health
   (`aocs.rw2_bearing_health`, 0x0285) collapsing.
-- **Recovery procedure.** CTG-026 AOCS Actuator Stuck Recovery /
-  CTG-007 Reaction Wheel Anomaly.
+- **Recovery procedure.** CTG-007 Reaction Wheel Anomaly (the
+  stuck-wheel case; CTG-026 is now a pointer to it).
 - **Pass criterion.** Team identifies the affected wheel within
   60 s; disables it with `AOCS_DISABLE_WHEEL(wheel_idx=N)` (S8
   func 2); confirms `aocs.wheels_enabled` (0x0260) = 3; verifies
@@ -696,7 +697,7 @@ Card format:
   **re-issues `HK_ENABLE` (S3.5) for every SID except 1 and 11**,
   because application boot re-applies
   `default_enabled_sids: [1, 11]`; restores time sync
-  (`SET_TIME` S9.1); re-clears beacon mode and re-selects the LOW
+  (`SET_TIME` S9.128); re-clears beacon mode and re-selects the LOW
   tier; logs every step lost; files anomaly ticket.
 - **Debrief Qs.**
   1. Did SPACON immediately recognise the bootloader beacon

@@ -9,13 +9,13 @@ The housekeeping structures turned out to be fine — the largest, AOCS SID 2,
 is 152 octets on the wire (174 before the visibility reclassification), well
 inside the limit. But the *unbounded* reports were not:
 
-* **TM(12,13)**, report all monitoring definitions, built one packet of
+* **TM(12,9)**, report all monitoring definitions, built one packet of
   ``2 + 14 x n`` octets. With the 41 shipped monitors that is **593 octets** —
   2.3x the limit, emitted on every request.
-* **TM(11,18)**, the on-board schedule report, is ``12 + detail`` octets per
+* **TM(11,10)**, the on-board schedule report, is ``12 + detail`` octets per
   entry and overflowed at roughly a dozen time-tagged commands — i.e. on any
   realistic pass upload.
-* **TM(19,128)**, report all event-action rules, came to 243 octets with the
+* **TM(19,11)**, report all event-action rules, came to 243 octets with the
   32 shipped rules. It fit, with three octets to spare; the 33rd rule would
   have overflowed it silently.
 
@@ -99,7 +99,7 @@ def test_the_shipped_monitor_table_is_segmented(builder):
     n = len(yaml.safe_load(
         (CONFIG / "monitoring" / "s12_definitions.yaml").read_text())["s12_definitions"])
     pkts = builder.pack_tm_segmented(
-        12, 13, prefix=lambda k: struct.pack(">H", k), records=_s12_records(n))
+        12, 9, prefix=lambda k: struct.pack(">H", k), records=_s12_records(n))
     assert len(pkts) > 1, (
         f"{n} monitoring definitions still fit in one packet — check the "
         "record size, or the limit has been raised")
@@ -110,7 +110,7 @@ def test_the_shipped_monitor_table_is_segmented(builder):
 def test_every_record_survives_segmentation(builder):
     recs = _s12_records(41)
     pkts = builder.pack_tm_segmented(
-        12, 13, prefix=lambda k: struct.pack(">H", k), records=recs)
+        12, 9, prefix=lambda k: struct.pack(">H", k), records=recs)
     recovered = sum(struct.unpack(">H", p[PRIMARY_HEADER_LEN + TM_SEC_HDR_LEN:
                                           PRIMARY_HEADER_LEN + TM_SEC_HDR_LEN + 2])[0]
                     for p in pkts)
@@ -124,13 +124,13 @@ def test_grouping_flags_follow_ccsds(builder):
         return struct.unpack(">H", p[2:4])[0] >> 14
 
     many = builder.pack_tm_segmented(
-        12, 13, prefix=lambda k: struct.pack(">H", k), records=_s12_records(41))
+        12, 9, prefix=lambda k: struct.pack(">H", k), records=_s12_records(41))
     assert [flags(p) for p in many][0] == 0b01
     assert [flags(p) for p in many][-1] == 0b10
     assert all(flags(p) == 0b00 for p in many[1:-1])
 
     one = builder.pack_tm_segmented(
-        12, 13, prefix=lambda k: struct.pack(">H", k), records=_s12_records(3))
+        12, 9, prefix=lambda k: struct.pack(">H", k), records=_s12_records(3))
     assert len(one) == 1 and flags(one[0]) == 0b11, (
         "a report that fits must stay a standalone packet — segmenting it "
         "would change the wire format for every existing receiver")
@@ -140,9 +140,9 @@ def test_a_report_that_fits_is_byte_identical_to_the_unsegmented_form(builder):
     """The common case must not change on the wire."""
     recs = _s12_records(3)
     seg = builder.pack_tm_segmented(
-        12, 13, prefix=lambda k: struct.pack(">H", k), records=recs)[0]
+        12, 9, prefix=lambda k: struct.pack(">H", k), records=recs)[0]
     body = struct.pack(">H", len(recs)) + b"".join(recs)
-    direct = builder._pack_tm(service=12, subtype=13, data=body)
+    direct = builder._pack_tm(service=12, subtype=9, data=body)
     # The two packets carry different sequence counts (two were built), and
     # the CRC covers that, so compare the packet id and the payload between
     # the primary header and the CRC -- the part that is the report itself.
@@ -151,11 +151,11 @@ def test_a_report_that_fits_is_byte_identical_to_the_unsegmented_form(builder):
 
 
 def test_the_schedule_report_keeps_its_field_order(builder):
-    """TM(11,18) puts the count FIRST; segmentation must not reorder it."""
+    """TM(11,10) puts the count FIRST; segmentation must not reorder it."""
     entries = [struct.pack(">HIHBBBB", i, 1000 + i, 1, 8, 1, 0, 0)
                for i in range(30)]
     pkts = builder.pack_tm_segmented(
-        11, 18,
+        11, 10,
         prefix=lambda k: struct.pack(">HBH", k, 1, 42),
         records=entries)
     assert len(pkts) > 1
@@ -183,7 +183,7 @@ def dispatcher():
 
 #: (service, REQUEST subtype, report subtype) — the request subtype is what a
 #: ground station actually sends; the report is what comes back.
-REPORT_REQUESTS = [(12, 12, 13), (19, 8, 128), (11, 17, 18)]
+REPORT_REQUESTS = [(12, 8, 9), (19, 10, 11), (11, 16, 10)]
 
 
 @pytest.mark.parametrize("service,req,rep", REPORT_REQUESTS,
@@ -205,7 +205,7 @@ def test_the_service_emits_only_conformant_packets(dispatcher, service, req, rep
 
 def test_the_shipped_monitor_report_really_does_segment(dispatcher):
     """The specific defect: 41 monitors must not come back as one packet."""
-    packets = dispatcher._handle_s12(12, b"") or []
+    packets = dispatcher._handle_s12(8, b"") or []
     assert len(packets) > 1, (
-        "TM(12,13) came back as a single packet. With the shipped monitor "
+        "TM(12,9) came back as a single packet. With the shipped monitor "
         "table that is ~593 octets — over twice the limit.")

@@ -1,0 +1,557 @@
+\chapter{References and further reading}\label{page:appG}
+% local layout for the annotated bibliography
+\newlist{reflist}{enumerate}{1}
+\setlist[reflist]{label={\sffamily\footnotesize\color{sfoacc}[\arabic*]}, leftmargin=2.4em, labelsep=0.6em, itemsep=0.55em, topsep=0.4em, before={\setlength{\parskip}{0pt}}}
+\newcommand{\refnote}[1]{\par{\small\color{sfomuted}#1\par}}
+\begingroup\urlstyle{same}
+\begin{lede}Where to go next for each chapter: textbooks, papers, standards, tools, datasets and courses, each with a line on what it gives a beginner.\end{lede}
+
+Every link here was checked in November 2026, for revision 4; two that had gone dead point to Internet Archive snapshots. Journal papers are given by DOI, which outlasts publisher URLs. Books are linked to a publisher, catalogue or table-of-contents page; none of these links is a pirated copy. Items that could not be verified have been left out, except for a few classic books listed at the end without links.
+
+\section{Core textbooks}\label{appG:core}
+
+If you buy or borrow only a few books, make them these. Each is cited again under the chapters it supports.
+
+\begin{reflist}
+\item M. Lichtman, \emph{PySDR: A Guide to SDR and DSP using Python}, free online (\href{https://pysdr.org/}{\nolinkurl{pysdr.org}})
+  \refnote{free, Python-first and written for the same reader as this book; the best companion text.}
+\item M. Rice, \emph{Digital Communications: A Discrete-Time Approach}, Pearson/Prentice Hall, 2009, ISBN 978-0-13-030497-1 (\href{https://books.google.com/books/about/Digital\_Communications\_A\_Discrete\_Time\_A.html?id=xhevLimV6JAC}{Google Books})
+  \refnote{the closest textbook to a sample-based receiver: carrier and timing synchronisation done on samples.}
+\item B. Sklar \& F. Harris, \emph{Digital Communications: Fundamentals and Applications}, 3rd ed., Pearson, 2020, ISBN 978-0-13-458856-8 (\href{https://www.informit.com/store/digital-communications-fundamentals-and-applications-9780134588568}{publisher})
+  \refnote{gentle and heavily illustrated; strongest on the link budget and on modulation and coding trade-offs.}
+\item J. G. Proakis \& M. Salehi, \emph{Digital Communications}, 5th ed., McGraw-Hill, 2008, ISBN 978-0-07-295716-7 (\href{https://catdir.loc.gov/catdir/enhancements/fy0804/2007036509-t.html}{table of contents})
+  \refnote{the graduate reference; the place to look up an exact BER formula.}
+\item R. G. Lyons, \emph{Understanding Digital Signal Processing}, 3rd ed., Pearson, 2011, ISBN 978-0-13-702741-5 (\href{https://www.informit.com/store/understanding-digital-signal-processing-9780137027415}{publisher})
+  \refnote{the friendliest DSP book.}
+\item U. Mengali \& A. N. D'Andrea, \emph{Synchronization Techniques for Digital Receivers}, Springer, 1997, doi:\href{https://doi.org/10.1007/978-1-4899-1807-9}{\nolinkurl{10.1007/978-1-4899-1807-9}}
+  \refnote{the reference for synchronisation estimators and their bounds.}
+\item S. Lin \& D. J. Costello, \emph{Error Control Coding}, 2nd ed., Pearson/Prentice Hall, 2004, ISBN 978-0-13-042672-7 (\href{https://books.google.com/books/about/Error\_Control\_Coding.html?id=ENwdtAEACAAJ}{Google Books})
+  \refnote{the standard coding text.}
+\item T. Pratt \& J. E. Allnutt, \emph{Satellite Communications}, 3rd ed., Wiley, 2019, ISBN 978-1-119-48217-8 (\href{https://www.wiley.com/en-us/Satellite+Communications\%2C+3rd+Edition-p-9781119482178}{publisher})
+  \refnote{an introductory satellite-communications text with worked link budgets.}
+\item T. F. Collins, R. Getz, D. Pu \& A. M. Wyglinski, \emph{Software-Defined Radio for Engineers}, Artech House/Analog Devices, 2018, free from ADI (\href{https://www.analog.com/en/resources/technical-books/software-defined-radio-for-engineers.html}{ADI})
+  \refnote{free; SDR hardware and synchronisation.}
+\end{reflist}
+
+The sections below follow the order of the chapters. Then come tools and labs, datasets, standards, and the courses and curricula that shaped this edition.
+
+\section[Chapter~1 · Electromagnetic waves]{\hyperref[page:ch01]{Chapter~1 · Electromagnetic waves}}\label{appG:ch01}
+
+\begin{reflist}
+\item F. T. Ulaby \& U. Ravaioli, \emph{Fundamentals of Applied Electromagnetics}, 8th ed., Pearson (\href{https://www.pearson.de/media/muster/toc/toc\_9781292436760.pdf}{table of contents})
+  \refnote{opens with waves and phasors before any field theory and ends with satellite links; the model for this chapter.}
+\item C. A. Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley, 2016, ISBN 978-1-118-64206-1 (\href{https://www.wiley.com/en-us/Antenna+Theory\%3A+Analysis+and+Design\%2C+4th+Edition-p-9781118642061}{publisher})
+  \refnote{Chapter~2 covers gain, effective aperture, polarisation and the Friis transmission equation at exactly the level needed here.}
+\item NASA/JPL, \emph{Basics of Space Flight}, Chapter~10 ``Telecom'' (\href{https://science.nasa.gov/learn/basics-of-space-flight/chapter10-1/}{online})
+  \refnote{a free, beginner-level tour of signal power, carriers and subcarriers.}
+\item ITU, \emph{Radio Regulations} (\href{https://www.itu.int/pub/R-REG-RR}{ITU})
+  \refnote{the treaty text that allocates the spectrum to services, including the amateur-satellite service.}
+\item IARU satellite frequency coordination (\href{https://www.iaru.org/reference/satellites/}{IARU}; \href{https://iaru.amsat-uk.org/}{coordinator}; ITU-R \href{https://www.itu.int/en/ITU-R/space/Pages/default.aspx}{space services})
+  \refnote{how amateur satellites obtain their frequencies.}
+\item ITU-R Recommendation P.531, \emph{Ionospheric propagation data and prediction methods required for the design of satellite networks and systems} (\href{https://www.itu.int/rec/R-REC-P.531/en}{ITU}; \href{https://www.itu.int/dms\_pubrec/itu-r/rec/p/R-REC-P.531-15-202308-S!!PDF-E.pdf}{P.531-15 PDF}, the version used here; P.531-16, 2025, is current)
+  \refnote{the formulas and magnitudes for Faraday rotation and ionospheric delay.}
+\item JE9PEL amateur satellite frequency list (\href{https://www.ne.jp/asahi/hamradio/je9pel/satslist.htm}{online})
+  \refnote{the community list of downlink frequencies and modes; useful for Lab~1.}
+\item M. Lichtman, \emph{PySDR: A Guide to SDR and DSP using Python}, free online (\href{https://pysdr.org/}{\nolinkurl{pysdr.org}})
+  \refnote{the ``Frequency Domain'' chapter is a gentle Python introduction to spectra.}
+\end{reflist}
+
+\section[Chapter~2 · Modulation]{\hyperref[page:ch02]{Chapter~2 · Modulation}}\label{appG:ch02}
+
+\begin{reflist}
+\item NASA/JPL, \emph{Basics of Space Flight}, Chapter~10 ``Telecom'' (\href{https://science.nasa.gov/learn/basics-of-space-flight/chapter10-1/}{online})
+  \refnote{explains carrier, subcarrier and residual carrier as ``power sharing''.}
+\item M. Lichtman, PySDR, ``Digital Modulation'' (\href{https://pysdr.org/content/digital\_modulation.html}{online})
+  \refnote{constellations, ASK, PSK, QAM and FSK in Python.}
+\item S. Haykin \& M. Moher, \emph{Communication Systems}, 5th ed., Wiley, 2009, ISBN 978-0-471-69790-9 (\href{https://www.wiley.com/en-us/Communication+Systems\%2C+5th+Edition-p-9780471697909}{publisher})
+  \refnote{an undergraduate survey that is good on AM, FM and noise.}
+\item L. W. Couch II, \emph{Digital and Analog Communication Systems}, 8th ed., Pearson, 2013, ISBN 978-0-13-291538-0 (\href{http://www.couch.ece.ufl.edu/Book-8Ed/BookContentsPreface-Couch8thEd.pdf}{contents and preface})
+  \refnote{strong on spectra and on FM/FSK, including the discriminator.}
+\item K. Murota \& K. Hirade, ``GMSK modulation for digital mobile radio telephony,'' \emph{IEEE Trans. Commun.} 29(7):1044–1050, 1981, doi:\href{https://doi.org/10.1109/TCOM.1981.1095089}{\nolinkurl{10.1109/TCOM.1981.1095089}}
+  \refnote{the origin of GMSK and the BT product.}
+\item J. Miller G3RUH, ``9600 Baud Packet Radio Modem Design'' (\href{https://www.amsat.org/amsat/articles/g3ruh/109.html}{AMSAT})
+  \refnote{the 9600-baud direct-FM modem used by many cubesats.}
+\item Semtech AN1200.22, \emph{LoRa Modulation Basics}, rev. 2, 2015 (\href{http://wiki.lahoud.fr/lib/exe/fetch.php?media=an1200.22.pdf}{mirror PDF})
+  \refnote{chirps, spreading factor and processing gain.}
+\item L. Vangelista, ``Frequency Shift Chirp Modulation: The LoRa Modulation,'' \emph{IEEE Signal Processing Letters} 24(12):1818–1821, 2017, doi:\href{https://doi.org/10.1109/LSP.2017.2762960}{\nolinkurl{10.1109/LSP.2017.2762960}}
+  \refnote{the clean mathematical description of LoRa.}
+\item Signal Identification Wiki (\href{https://www.sigidwiki.com/wiki/Signal\_Identification\_Guide}{guide}; \href{https://www.sigidwiki.com/wiki/Category:Satellite}{satellites})
+  \refnote{waterfalls and audio for recognising signals by eye and ear; pairs with Lab~2.}
+\item AMSAT, \emph{Getting Started with Amateur Satellites} (\href{https://www.amsat.org/product/getting-started-with-amateur-satellites-hard-copy/}{AMSAT})
+  \refnote{an operator's introduction, including how digital satellite data are received.}
+\end{reflist}
+
+\section[Chapter~3 · Protocol stacks]{\hyperref[page:ch03]{Chapter~3 · Protocol stacks}}\label{appG:ch03}
+
+\begin{reflist}
+\item CCSDS 130.0-G-4, \emph{Overview of Space Communications Protocols}, Green Book, 2023 (\href{https://ccsds.org/Pubs/130x0g4e1.pdf}{PDF})
+  \refnote{a one-document map of the whole CCSDS stack.}
+\item CCSDS 130.2-G-3, Green Book on the space data link protocols (\href{https://ccsds.org/Pubs/130x2g3.pdf}{PDF})
+  \refnote{the readable rationale behind the TM, TC and AOS data link protocols.}
+\item CCSDS 132.0-B-3, \emph{TM Space Data Link Protocol}, 2021 (\href{https://ccsds.org/Pubs/132x0b3.pdf}{PDF})
+  \refnote{TM transfer frames, virtual channels and the frame error control field.}
+\item CCSDS 133.0-B-2, \emph{Space Packet Protocol}, 2020 (\href{https://ccsds.org/Pubs/133x0b2e2.pdf}{PDF})
+  \refnote{the space packet header: APID, sequence count and length.}
+\item CCSDS 232.0-B-4, \emph{TC Space Data Link Protocol} (\href{https://ccsds.org/Pubs/232x0b4e1c1.pdf}{PDF})
+  \refnote{the uplink counterpart of the TM protocol.}
+\item CCSDS 732.0-B-4, \emph{AOS Space Data Link Protocol} (\href{https://ccsds.org/Pubs/732x0b4.pdf}{PDF}); superseded by Issue~5 (732.0-B-5, October 2025), see Standards
+  \refnote{the advanced orbiting systems protocol used on higher-rate links.}
+\item \emph{AX.25 Link Access Protocol for Amateur Packet Radio}, v2.2, July 1998 (\href{https://www.ax25.net/AX25.2.2-Jul\%2098-2.pdf}{PDF})
+  \refnote{flags, bit stuffing, address fields, UI frames and the FCS.}
+\item P. Fortescue, G. Swinerd \& J. Stark (eds.), \emph{Spacecraft Systems Engineering}, 4th ed., Wiley, 2011 (\href{https://www.perlego.com/book/1012856/spacecraft-systems-engineering-pdf}{listing})
+  \refnote{separates the RF chapter from telemetry and data handling, the split this book follows.}
+\end{reflist}
+
+\section[Chapter~4 · Orbits, geometry and Doppler]{\hyperref[page:ch04]{Chapter~4 · Orbits, geometry and Doppler}}\label{appG:ch04}
+
+\begin{reflist}
+\item CelesTrak orbital elements (\href{https://celestrak.org/NORAD/elements/}{element sets}; \href{https://celestrak.org/columns/v04n03/}{TLE FAQ})
+  \refnote{current TLEs for any satellite by catalogue number, and a clear explanation of the format.}
+\item Space-Track (\href{https://www.space-track.org/}{\nolinkurl{www.space-track.org}})
+  \refnote{the authoritative source of element sets (free account).}
+\item Skyfield, Python astronomy and SGP4 library (\href{https://rhodesmill.org/skyfield/}{\nolinkurl{rhodesmill.org/skyfield}})
+  \refnote{SGP4 propagation, look angles and range rate in a few lines of Python; used in Lab~4.}
+\item Gpredict (\href{https://oz9aec.dk/gpredict/}{online}) and PREDICT (\href{https://www.qsl.net/kd2bd/predict.html}{online})
+  \refnote{pass prediction with rotator and Doppler control.}
+\item J. R. Wertz \& W. J. Larson (eds.), \emph{Space Mission Analysis and Design}, 3rd ed. (\href{https://catdir.loc.gov/catdir/toc/fy0703/2005283477.html}{table of contents})
+  \refnote{chapters 5–7 cover mission geometry, astrodynamics and orbit design.}
+\item G. Maral, M. Bousquet \& Z. Sun, \emph{Satellite Communications Systems}, 6th ed., Wiley, 2020, doi:\href{https://doi.org/10.1002/9781119673811}{\nolinkurl{10.1002/9781119673811}}
+  \refnote{orbits, Doppler and link budgets in one systems text.}
+\item T. Pratt \& J. E. Allnutt, \emph{Satellite Communications}, 3rd ed., Wiley, 2019, ISBN 978-1-119-48217-8 (\href{https://www.wiley.com/en-us/Satellite+Communications\%2C+3rd+Edition-p-9781119482178}{publisher})
+  \refnote{an introductory satellite-communications text with good worked examples.}
+\end{reflist}
+
+\section[Chapter~5 · Noise]{\hyperref[page:ch05]{Chapter~5 · Noise}}\label{appG:ch05}
+
+\begin{reflist}
+\item ITU-R Recommendation P.372, \emph{Radio noise} (\href{https://www.itu.int/rec/R-REC-P.372/en}{ITU}; \href{https://www.itu.int/dms\_pubrec/itu-r/rec/p/R-REC-P.372-17-202408-S!!PDF-E.pdf}{P.372-17 PDF}, the version used here; P.372-18, 2026, is current)
+  \refnote{the galactic, atmospheric and man-made noise models behind \S\ref{sec:ch05-5.6}–5.7.}
+\item NTIA TR-02-390, \emph{Man-Made Noise Power Measurements at VHF and UHF Frequencies} (\href{https://its.ntia.gov/publications/download/TR-02-390.pdf}{PDF})
+  \refnote{measured man-made noise above the frequency range of the P.372 formula.}
+\item D. M. Pozar, \emph{Microwave Engineering}, 4th ed., Wiley, 2011, ISBN 978-0-470-63155-3 (\href{https://www.wiley.com/en-us/Microwave+Engineering\%2C+4th+Edition-p-9780470631553}{publisher})
+  \refnote{noise figure, cascaded noise (Friis), intermodulation and dynamic range.}
+\item D. Rowe, ``Measuring SDR Noise Figure in Real Time,'' rowetel.com, 2018 (\href{https://web.archive.org/web/20250514074920/http://www.rowetel.com/wordpress/?p=5867}{archived copy}; original offline)
+  \refnote{measured noise figures of common SDRs at 435~MHz, with and without an LNA.}
+\item M. Lichtman, PySDR, ``Noise and Random Variables'' (\href{https://pysdr.org/content/noise.html}{online})
+  \refnote{noise as a random signal, in Python.}
+\item D. Estévez, ``Trying to observe the Vega-C MEO cubesats'' (\href{https://destevez.net/2022/07/trying-to-observe-the-vega-c-meo-cubesats/}{blog})
+  \refnote{a worked antenna-noise measurement on a real recording.}
+\item JPL DESCANSO \emph{Deep Space Communications and Navigation Series}, 15 volumes (\href{https://descanso.jpl.nasa.gov/monograph/mono.html}{series index})
+  \refnote{Vol. 10 (Reid, \emph{Low-Noise Systems in the Deep Space Network}) is the deep reference on system noise temperature.}
+\end{reflist}
+
+\section[Chapter~6 · The link budget]{\hyperref[page:ch06]{Chapter~6 · The link budget}}\label{appG:ch06}
+
+\begin{reflist}
+\item T. Pratt \& J. E. Allnutt, \emph{Satellite Communications}, 3rd ed., Wiley, 2019, ISBN 978-1-119-48217-8 (\href{https://www.wiley.com/en-us/Satellite+Communications\%2C+3rd+Edition-p-9781119482178}{publisher})
+  \refnote{very good worked link budgets and system-noise-temperature examples.}
+\item B. Sklar \& F. Harris, \emph{Digital Communications: Fundamentals and Applications}, 3rd ed., Pearson, 2020, ISBN 978-0-13-458856-8 (\href{https://www.informit.com/store/digital-communications-fundamentals-and-applications-9780134588568}{publisher})
+  \refnote{the link-analysis chapter is the most readable treatment of $E_b/N_0$, G/T and system noise temperature.}
+\item G. Maral, M. Bousquet \& Z. Sun, \emph{Satellite Communications Systems}, 6th ed., Wiley, 2020, doi:\href{https://doi.org/10.1002/9781119673811}{\nolinkurl{10.1002/9781119673811}}
+  \refnote{link performance, G/T and propagation for every orbit class.}
+\item L. J. Ippolito, \emph{Satellite Communications Systems Engineering}, 2nd ed., Wiley, 2017 (\href{https://www.perlego.com/book/996172/satellite-communications-systems-engineering-atmospheric-effects-satellite-link-design-and-system-performance-pdf}{listing})
+  \refnote{the RF link, impairments and propagation modelling in depth.}
+\item J. H. Yuen (ed.), \emph{Deep Space Telecommunications Systems Engineering}, JPL Publication 82-76, 1982 (\href{https://descanso.jpl.nasa.gov/dstse/DSTSE.pdf}{PDF})
+  \refnote{statistical link design with tolerances, as JPL does it.}
+\item M. Lichtman, PySDR, ``Link Budgets'' (\href{https://pysdr.org/content/link\_budgets.html}{online})
+  \refnote{a short Python-flavoured link budget.}
+\item AMSAT tools for spacecraft link budgets (\href{https://www.amsat.org/tools-for-calculating-spacecraft-communications-link-budgets-and-other-design-issues/}{AMSAT})
+  \refnote{spreadsheets used by amateur and cubesat teams; pairs with Lab~6.}
+\item ITU-R Recommendation P.618, Earth–space propagation (\href{https://www.itu.int/rec/R-REC-P.618/en}{ITU}); ITU-R Recommendation P.676, attenuation by atmospheric gases (\href{https://www.itu.int/rec/R-REC-P.676/en}{ITU}); ITU-R Recommendation P.837, rainfall statistics (\href{https://www.itu.int/rec/R-REC-P.837/en}{ITU})
+  \refnote{atmospheric and rain losses: negligible at VHF/UHF, important at Ku and Ka band.}
+\end{reflist}
+
+\section[Chapter~7 · Antennas and the ground station]{\hyperref[page:ch07]{Chapter~7 · Antennas and the ground station}}\label{appG:ch07}
+
+\begin{reflist}
+\item C. A. Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed., Wiley, 2016, ISBN 978-1-118-64206-1 (\href{https://www.wiley.com/en-us/Antenna+Theory\%3A+Analysis+and+Design\%2C+4th+Edition-p-9781118642061}{publisher})
+  \refnote{gain, directivity, beamwidth, polarisation mismatch, helices and arrays.}
+\item ARRL, \emph{The ARRL Antenna Book}, current edition (\href{https://www.arrl.org/arrl-antenna-book}{ARRL})
+  \refnote{practical construction of satellite antennas and feedlines (QFH, turnstile, Yagi).}
+\item Times Microwave Systems, LMR-240-UF data sheet (\href{https://www.talleycom.com/images/pdf/timlmr240uf.pdf}{PDF, distributor copy})
+  \refnote{the attenuation formula $A = 0.290501\sqrt{F} + 0.000396\,F$ dB per 100~ft used for the example station's feedline (\cref{page:ch05}, \cref{page:ch07}).}
+\item 4nec2 antenna modelling software (\href{https://www.qsl.net/4nec2/}{online})
+  \refnote{a free NEC modeller for checking a home-built antenna's pattern.}
+\item SatNOGS documentation and wiki (\href{https://docs.satnogs.org/}{docs}; \href{https://wiki.satnogs.org/Main\_Page}{wiki}; \href{https://gitlab.com/librespacefoundation/satnogs/satnogs-client}{client source})
+  \refnote{how volunteer stations are built, scheduled and run.}
+\item J. R. Wertz, D. F. Everett \& J. J. Puschell (eds.), \emph{Space Mission Engineering: The New SMAD}, 2011 (\href{http://www.sme-smad.com/}{publisher site})
+  \refnote{Chapter~28, ground system design, puts a station in its mission context.}
+\item RTL-SDR Blog (\href{https://www.rtl-sdr.com/rtl-sdr-blog-v-3-dongles-user-guide/}{V3 guide}; \href{https://www.rtl-sdr.com/v4/}{V4}) and HackRF documentation (\href{https://hackrf.readthedocs.io/en/latest/hackrf\_one.html}{HackRF One}; \href{https://hackrf.readthedocs.io/en/latest/setting\_gain.html}{gain})
+  \refnote{specifications, bias-tee limits and gain settings for the two receivers this book uses.}
+\item Airspy (\href{https://airspy.com/airspy-r2/}{R2}; \href{https://airspy.com/airspy-mini/}{Mini}) and SDRplay (\href{https://sdrplay.com/product/rsp1b/}{RSP1B})
+  \refnote{alternative receivers with better converters.}
+\item AMSAT, \emph{Getting Started with Amateur Satellites} (\href{https://www.amsat.org/product/getting-started-with-amateur-satellites-hard-copy/}{AMSAT})
+  \refnote{chapters on the antenna system and the radio system, from an operator's point of view.}
+\end{reflist}
+
+\section[Chapter~8 · From antenna to samples]{\hyperref[page:ch08]{Chapter~8 · From antenna to samples}}\label{appG:ch08}
+
+\begin{reflist}
+\item R. G. Lyons, \emph{Understanding Digital Signal Processing}, 3rd ed., Pearson, 2011, ISBN 978-0-13-702741-5 (\href{https://www.informit.com/store/understanding-digital-signal-processing-9780137027415}{publisher})
+  \refnote{the friendliest DSP book; its chapter on quadrature signals is the best beginner explanation of I/Q.}
+\item M. Lichtman, PySDR, ``IQ Sampling'' (\href{https://pysdr.org/content/sampling.html}{online}) and ``IQ Files and SigMF'' (\href{https://pysdr.org/content/iq\_files.html}{online})
+  \refnote{complex sampling and recording formats in Python.}
+\item PySDR hardware chapters: \href{https://pysdr.org/content/rtlsdr.html}{RTL-SDR}, \href{https://pysdr.org/content/hackrf.html}{HackRF}
+  \refnote{how to drive the two receivers from Python.}
+\item T. F. Collins, R. Getz, D. Pu \& A. M. Wyglinski, \emph{Software-Defined Radio for Engineers}, Artech House/Analog Devices, 2018, free from ADI (\href{https://www.analog.com/en/resources/technical-books/software-defined-radio-for-engineers.html}{ADI})
+  \refnote{SDR hardware, sampling and synchronisation, free from Analog Devices.}
+\item M. Rice, \emph{Digital Communications: A Discrete-Time Approach}, Pearson/Prentice Hall, 2009, ISBN 978-0-13-030497-1 (\href{https://books.google.com/books/about/Digital\_Communications\_A\_Discrete\_Time\_A.html?id=xhevLimV6JAC}{Google Books})
+  \refnote{Chapter~3 covers multirate processing and complex baseband before any modulation.}
+\item SigMF, the Signal Metadata Format (\href{https://www.sigmf.org/}{\nolinkurl{www.sigmf.org}}; \href{https://github.com/sigmf/SigMF}{GitHub})
+  \refnote{the open metadata format that keeps a recording's sample rate, frequency and time with the samples.}
+\item HackRF documentation, ``Sampling rate and baseband filters'' (\href{https://hackrf.readthedocs.io/en/latest/sampling\_rate.html}{online})
+  \refnote{why low sample rates are not recommended on a HackRF.}
+\end{reflist}
+
+\section[Chapter~9 · Choosing a modulation]{\hyperref[page:ch09]{Chapter~9 · Choosing a modulation}}\label{appG:ch09}
+
+\begin{reflist}
+\item B. Sklar \& F. Harris, \emph{Digital Communications: Fundamentals and Applications}, 3rd ed., Pearson, 2020, ISBN 978-0-13-458856-8 (\href{https://www.informit.com/store/digital-communications-fundamentals-and-applications-9780134588568}{publisher})
+  \refnote{its ``modulation and coding trade-offs'' chapter is the model for this one.}
+\item J. G. Proakis \& M. Salehi, \emph{Digital Communications}, 5th ed., McGraw-Hill, 2008, ISBN 978-0-07-295716-7 (\href{https://catdir.loc.gov/catdir/enhancements/fy0804/2007036509-t.html}{table of contents})
+  \refnote{the reference for the exact BER formula of every classic modulation.}
+\item CCSDS 401.0-B-32, \emph{Radio Frequency and Modulation Systems — Part 1}, 2021 (\href{https://ccsds.org/Pubs/401x0b32.pdf}{PDF})
+  \refnote{the modulations space agencies recommend, with spectral masks and Doppler tolerances.}
+\item IRIG 106-22 \emph{Telemetry Standards}, Chapter~2 (\href{https://www.irig106.org/docs/106-22/chapter2.pdf}{PDF})
+  \refnote{defines SOQPSK-TG, FQPSK and the ARTM multi-h CPM waveforms.}
+\item ETSI EN 302 307-1 (DVB-S2) (\href{https://www.etsi.org/deliver/etsi\_en/302300\_302399/30230701/01.04.01\_60/en\_30230701v010401p.pdf}{PDF})
+  \refnote{APSK constellations and LDPC coding on a bandwidth-limited satellite link.}
+\item JPL DESCANSO \emph{Deep Space Communications and Navigation Series}, 15 volumes (\href{https://descanso.jpl.nasa.gov/monograph/mono.html}{series index})
+  \refnote{Vol. 3 (Simon, \emph{Bandwidth-Efficient Digital Modulation with Application to Deep-Space Communications}) treats the constant-envelope family in depth.}
+\item P. A. Laurent, ``Exact and approximate construction of digital phase modulations by superposition of amplitude modulated pulses,'' \emph{IEEE Trans. Commun.} 34(2):150–160, 1986, doi:\href{https://doi.org/10.1109/TCOM.1986.1096504}{\nolinkurl{10.1109/TCOM.1986.1096504}}
+  \refnote{shows how GMSK can be treated almost as offset QPSK.}
+\item M. Lichtman, PySDR, ``Pulse Shaping'' (\href{https://pysdr.org/content/pulse\_shaping.html}{online})
+  \refnote{raised-cosine pulses and the eye diagram in Python.}
+\end{reflist}
+
+\section[Chapter~10 · Signal detection]{\hyperref[page:ch10]{Chapter~10 · Signal detection}}\label{appG:ch10}
+
+\begin{reflist}
+\item S. M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory}, Prentice Hall, 1998 (\href{https://www.dsprelated.com/books/140.php}{book page})
+  \refnote{Neyman–Pearson, energy detectors, matched filters, Pfa and Pd.}
+\item M. Lichtman, PySDR, ``Detection using Correlation'' (\href{https://pysdr.org/content/detection.html}{online})
+  \refnote{correlation detection with Python examples.}
+\item W. A. Gardner \& C. M. Spooner, ``Signal interception: performance advantages of cyclic-feature detectors,'' \emph{IEEE Trans. Commun.} 40(1):149–159, 1992, doi:\href{https://doi.org/10.1109/26.126716}{\nolinkurl{10.1109/26.126716}}
+  \refnote{why exploiting a signal's periodic structure beats a plain energy detector.}
+\item D. R. Lorimer \& M. Kramer, \emph{Handbook of Pulsar Astronomy}, Cambridge University Press, 2005, ISBN 978-0-521-82823-9 (\href{https://www.cambridge.org/us/universitypress/subjects/physics/astrophysics/handbook-pulsar-astronomy}{publisher})
+  \refnote{epoch folding: the radio astronomer's way to integrate a weak periodic signal.}
+\item J. Hamkins \& M. K. Simon (eds.), \emph{Autonomous Software-Defined Radio Receivers for Deep Space Applications}, JPL DESCANSO series Vol. 9, 2006 (\href{https://descanso.jpl.nasa.gov/monograph/series9\_chapter.html}{chapters online})
+  \refnote{detection and estimation for receivers that know little about the signal.}
+\end{reflist}
+
+\section[Chapter~11 · Estimating the carrier and Doppler]{\hyperref[page:ch11]{Chapter~11 · Estimating the carrier and Doppler}}\label{appG:ch11}
+
+\begin{reflist}
+\item S. M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory}, Prentice Hall, 1993, ISBN 978-0-13-345711-7 (\href{https://www.abebooks.com/9780133457117/Fundamentals-Statistical-Signal-Processing-Volume-0133457117/plp}{ISBN listing})
+  \refnote{the Cramér–Rao bound, maximum likelihood and sinusoid frequency estimation worked in full.}
+\item D. C. Rife \& R. R. Boorstyn, ``Single tone parameter estimation from discrete-time observations,'' \emph{IEEE Trans. Inf. Theory} 20(5):591–598, 1974, doi:\href{https://doi.org/10.1109/TIT.1974.1055282}{\nolinkurl{10.1109/TIT.1974.1055282}}
+  \refnote{the FFT peak as a maximum-likelihood estimator, the tone CRB and the threshold effect.}
+\item S. Kay, ``A fast and accurate single frequency estimator,'' \emph{IEEE Trans. ASSP} 37(12):1987–1990, 1989, doi:\href{https://doi.org/10.1109/29.45547}{\nolinkurl{10.1109/29.45547}}
+  \refnote{the weighted phase-difference estimator.}
+\item B. G. Quinn, ``Estimating frequency by interpolation using Fourier coefficients,'' \emph{IEEE Trans. SP} 42(5):1264–1268, 1994, doi:\href{https://doi.org/10.1109/78.295186}{\nolinkurl{10.1109/78.295186}}; E. Aboutanios \& B. Mulgrew, ``Iterative frequency estimation by interpolation on Fourier coefficients,'' \emph{IEEE Trans. SP} 53(4):1237–1242, 2005, doi:\href{https://doi.org/10.1109/TSP.2005.843719}{\nolinkurl{10.1109/TSP.2005.843719}}
+  \refnote{practical FFT-bin interpolation.}
+\item M. Luise \& R. Reggiannini, ``Carrier frequency recovery in all-digital modems for burst-mode transmissions,'' \emph{IEEE Trans. Commun.} 43(2/3/4):1169–1178, 1995, doi:\href{https://doi.org/10.1109/26.380149}{\nolinkurl{10.1109/26.380149}}; U. Mengali \& M. Morelli, ``Data-aided frequency estimation for burst digital transmission,'' \emph{IEEE Trans. Commun.} 45(1):23–25, 1997, doi:\href{https://doi.org/10.1109/26.554282}{\nolinkurl{10.1109/26.554282}}
+  \refnote{burst-mode frequency estimators.}
+\item A. N. D'Andrea, U. Mengali \& R. Reggiannini, ``The modified Cramér–Rao bound and its application to synchronization problems,'' \emph{IEEE Trans. Commun.} 42(2/3/4):1391–1399, 1994, doi:\href{https://doi.org/10.1109/TCOMM.1994.580247}{\nolinkurl{10.1109/TCOMM.1994.580247}}
+  \refnote{the MCRB.}
+\item U. Mengali \& A. N. D'Andrea, \emph{Synchronization Techniques for Digital Receivers}, Springer, 1997, doi:\href{https://doi.org/10.1007/978-1-4899-1807-9}{\nolinkurl{10.1007/978-1-4899-1807-9}}
+  \refnote{maximum-likelihood derivations of frequency, phase and timing estimators and their bounds; the standard text for this chapter and the next.}
+\item H. Meyr, M. Moeneclaey \& S. A. Fechtel, \emph{Digital Communication Receivers: Synchronization, Channel Estimation, and Signal Processing}, Wiley, 1998, doi:\href{https://doi.org/10.1002/0471200573}{\nolinkurl{10.1002/0471200573}}
+  \refnote{the receiver-architecture companion to Mengali \& D'Andrea; its Chapter~8 is frequency estimation.}
+\item J. Hamkins \& M. K. Simon (eds.), \emph{Autonomous Software-Defined Radio Receivers for Deep Space Applications}, JPL DESCANSO series Vol. 9, 2006 (\href{https://descanso.jpl.nasa.gov/monograph/series9\_chapter.html}{chapters online})
+  \refnote{Chapters~4 and 6: frequency correction and SNR estimation for unknown signals.}
+\end{reflist}
+
+\section[Chapter~12 · Symbol rate, timing and phase]{\hyperref[page:ch12]{Chapter~12 · Symbol rate, timing and phase}}\label{appG:ch12}
+
+\begin{reflist}
+\item M. Rice, \emph{Digital Communications: A Discrete-Time Approach}, Pearson/Prentice Hall, 2009, ISBN 978-0-13-030497-1 (\href{https://books.google.com/books/about/Digital\_Communications\_A\_Discrete\_Time\_A.html?id=xhevLimV6JAC}{Google Books})
+  \refnote{Chapters~7 and 8 (carrier phase and symbol timing synchronisation) are the best beginner-to-intermediate treatment of loops, TEDs and interpolators.}
+\item F. M. Gardner, ``A BPSK/QPSK timing-error detector for sampled receivers,'' \emph{IEEE Trans. Commun.} 34(5):423–429, 1986, doi:\href{https://doi.org/10.1109/TCOM.1986.1096561}{\nolinkurl{10.1109/TCOM.1986.1096561}}
+  \refnote{the Gardner TED.}
+\item M. Oerder \& H. Meyr, ``Digital filter and square timing recovery,'' \emph{IEEE Trans. Commun.} 36(5):605–612, 1988, doi:\href{https://doi.org/10.1109/26.1476}{\nolinkurl{10.1109/26.1476}}
+  \refnote{the feed-forward |x|² timing estimator.}
+\item K. H. Mueller \& M. Müller, ``Timing recovery in digital synchronous data receivers,'' \emph{IEEE Trans. Commun.} 24(5):516–531, 1976, doi:\href{https://doi.org/10.1109/TCOM.1976.1093326}{\nolinkurl{10.1109/TCOM.1976.1093326}}
+  \refnote{the decision-directed TED.}
+\item F. M. Gardner, ``Interpolation in digital modems — Part I: Fundamentals,'' \emph{IEEE Trans. Commun.} 41(3):501–507, 1993, doi:\href{https://doi.org/10.1109/26.221081}{\nolinkurl{10.1109/26.221081}}; L. Erup, F. M. Gardner \& R. A. Harris, ``Part II: Implementation and performance,'' 41(6):998–1008, 1993, doi:\href{https://doi.org/10.1109/26.231921}{\nolinkurl{10.1109/26.231921}}
+  \refnote{Farrow interpolators.}
+\item A. J. Viterbi \& A. M. Viterbi, ``Nonlinear estimation of PSK-modulated carrier phase with application to burst digital transmission,'' \emph{IEEE Trans. Inf. Theory} 29(4):543–551, 1983, doi:\href{https://doi.org/10.1109/TIT.1983.1056713}{\nolinkurl{10.1109/TIT.1983.1056713}}
+  \refnote{the M-th power phase estimator.}
+\item P. Ciblat, P. Loubaton, E. Serpedin \& G. B. Giannakis, ``Asymptotic analysis of blind cyclic correlation-based symbol-rate estimators,'' \emph{IEEE Trans. Inf. Theory} 48(7):1922–1934, 2002, doi:\href{https://doi.org/10.1109/TIT.2002.1013133}{\nolinkurl{10.1109/TIT.2002.1013133}}
+  \refnote{the theory of blind symbol-rate estimation.}
+\item W. A. Gardner, ``Exploitation of spectral redundancy in cyclostationary signals,'' \emph{IEEE Signal Processing Magazine} 8(2):14–36, 1991, doi:\href{https://doi.org/10.1109/79.81007}{\nolinkurl{10.1109/79.81007}}
+  \refnote{the classic tutorial on cyclostationarity.}
+\item M. Lichtman, PySDR, ``Synchronization'' (\href{https://pysdr.org/content/sync.html}{online})
+  \refnote{Mueller–Müller timing and a Costas loop in Python.}
+\item Q. Chaudhari, \emph{Wireless Pi} (\href{https://wirelesspi.com/}{\nolinkurl{wirelesspi.com}})
+  \refnote{clear illustrated articles on PLLs, the Gardner TED and matched filtering.}
+\end{reflist}
+
+\section[Chapter~13 · Identifying the modulation]{\hyperref[page:ch13]{Chapter~13 · Identifying the modulation}}\label{appG:ch13}
+
+\begin{reflist}
+\item O. A. Dobre, A. Abdi, Y. Bar-Ness \& W. Su, ``Survey of automatic modulation classification techniques: classical approaches and new trends,'' \emph{IET Communications} 1(2):137–156, 2007, doi:\href{https://doi.org/10.1049/iet-com:20050176}{\nolinkurl{10.1049/iet-com:20050176}}
+  \refnote{the classical survey: likelihood-based against feature-based.}
+\item F. Hameed, O. A. Dobre \& D. C. Popescu, ``On the likelihood-based approach to modulation classification,'' \emph{IEEE Trans. Wireless Commun.} 8(12):5884–5892, 2009, doi:\href{https://doi.org/10.1109/TWC.2009.12.080883}{\nolinkurl{10.1109/TWC.2009.12.080883}}
+  \refnote{the average-likelihood classifier of \S\ref{sec:ch13-13.7}.}
+\item C. M. Spooner, A. N. Mody, J. Chuang \& J. Petersen, ``Modulation recognition using second- and higher-order cyclostationarity,'' IEEE DySPAN 2017, doi:\href{https://doi.org/10.1109/DYSPAN.2017.7920744}{\nolinkurl{10.1109/DYSPAN.2017.7920744}}
+  \refnote{cyclic features as classifiers.}
+\item T. J. O'Shea, J. Corgan \& T. C. Clancy, ``Convolutional radio modulation recognition networks,'' EANN 2016, doi:\href{https://doi.org/10.1007/978-3-319-44188-7\_16}{\nolinkurl{10.1007/978-3-319-44188-7_16}} (\href{https://arxiv.org/abs/1602.04105}{arXiv})
+  \refnote{the first CNN modulation classifier.}
+\item T. J. O'Shea, T. Roy \& T. C. Clancy, ``Over-the-air deep learning based radio signal classification,'' \emph{IEEE J. Sel. Topics Signal Process.} 12(1):168–179, 2018, doi:\href{https://doi.org/10.1109/JSTSP.2018.2797022}{\nolinkurl{10.1109/JSTSP.2018.2797022}} (\href{https://arxiv.org/abs/1712.04578}{arXiv})
+  \refnote{residual networks on RadioML 2018.01A.}
+\item T. Huynh-The et al., ``Automatic Modulation Classification: A Deep Architecture Survey,'' \emph{IEEE Access} 9:142950–142971, 2021, doi:\href{https://doi.org/10.1109/ACCESS.2021.3120419}{\nolinkurl{10.1109/ACCESS.2021.3120419}}
+  \refnote{a survey of deep-learning classifiers.}
+\item M. Lichtman, PySDR, ``Cyclostationary Processing'' (\href{https://pysdr.org/content/cyclostationary.html}{online})
+  \refnote{spectral correlation in Python.}
+\item C. Spooner, \emph{Cyclostationary Signal Processing} blog (\href{https://cyclostationary.blog/}{\nolinkurl{cyclostationary.blog}})
+  \refnote{careful tutorials on cycle frequencies, and a sustained critique of how classification datasets are built.}
+\item J. Hamkins \& M. K. Simon (eds.), \emph{Autonomous Software-Defined Radio Receivers for Deep Space Applications}, JPL DESCANSO series Vol. 9, 2006 (\href{https://descanso.jpl.nasa.gov/monograph/series9\_chapter.html}{chapters online})
+  \refnote{Chapters~5, 9 and 11: format and modulation classification, and how classifiers interact with the estimators.}
+\end{reflist}
+
+\section[Chapter~14 · Demodulation and bit decisions]{\hyperref[page:ch14]{Chapter~14 · Demodulation and bit decisions}}\label{appG:ch14}
+
+\begin{reflist}
+\item J. G. Proakis \& M. Salehi, \emph{Digital Communications}, 5th ed., McGraw-Hill, 2008, ISBN 978-0-07-295716-7 (\href{https://catdir.loc.gov/catdir/enhancements/fy0804/2007036509-t.html}{table of contents})
+  \refnote{Chapter~4, optimum receivers for AWGN: the matched filter, decision regions and BER derived.}
+\item M. Rice, \emph{Digital Communications: A Discrete-Time Approach}, Pearson/Prentice Hall, 2009, ISBN 978-0-13-030497-1 (\href{https://books.google.com/books/about/Digital\_Communications\_A\_Discrete\_Time\_A.html?id=xhevLimV6JAC}{Google Books})
+  \refnote{Chapters~5 and 6: linear modulation, detection and performance on samples.}
+\item S. Haykin \& M. Moher, \emph{Communication Systems}, 5th ed., Wiley, 2009, ISBN 978-0-471-69790-9 (\href{https://www.wiley.com/en-us/Communication+Systems\%2C+5th+Edition-p-9780471697909}{publisher})
+  \refnote{the matched filter and FM noise performance at undergraduate level.}
+\item P. A. Laurent, ``Exact and approximate construction of digital phase modulations by superposition of amplitude modulated pulses,'' \emph{IEEE Trans. Commun.} 34(2):150–160, 1986, doi:\href{https://doi.org/10.1109/TCOM.1986.1096504}{\nolinkurl{10.1109/TCOM.1986.1096504}}
+  \refnote{the basis of coherent GMSK demodulation.}
+\item D. Chase, ``A class of algorithms for decoding block codes with channel measurement information,'' \emph{IEEE Trans. Inf. Theory} 18(1):170–182, 1972, doi:\href{https://doi.org/10.1109/TIT.1972.1054746}{\nolinkurl{10.1109/TIT.1972.1054746}}
+  \refnote{Chase decoding: use the least reliable soft bits to try a few flips before giving up.}
+\end{reflist}
+
+\section[Chapter~15 · Scrambling, line codes and differential coding]{\hyperref[page:ch15]{Chapter~15 · Scrambling, line codes and differential coding}}\label{appG:ch15}
+
+\begin{reflist}
+\item J. Miller G3RUH, ``9600 Baud Packet Radio Modem Design'' (\href{https://www.amsat.org/amsat/articles/g3ruh/109.html}{AMSAT})
+  \refnote{the self-synchronising 1 + x¹² + x¹⁷ scrambler and why it is paired with NRZI.}
+\item \emph{AX.25 Link Access Protocol for Amateur Packet Radio}, v2.2, July 1998 (\href{https://www.ax25.net/AX25.2.2-Jul\%2098-2.pdf}{PDF})
+  \refnote{NRZI, flags and bit stuffing as the amateur stack uses them.}
+\item CCSDS 131.0-B-5, \emph{TM Synchronization and Channel Coding}, Blue Book, 2023 (\href{https://ccsds.org/Pubs/131x0b5.pdf}{PDF})
+  \refnote{the CCSDS pseudo-randomiser and where it sits relative to the ASM and the codes.}
+\item M. C. Davey \& D. J. C. MacKay, ``Reliable communication over channels with insertions, deletions, and substitutions,'' \emph{IEEE Trans. Inf. Theory} 47(2):687–698, 2001, doi:\href{https://doi.org/10.1109/18.910582}{\nolinkurl{10.1109/18.910582}}
+  \refnote{the channel model for bit slips and dropped samples.}
+\end{reflist}
+
+\section[Chapter~16 · Error control, framing and checks]{\hyperref[page:ch16]{Chapter~16 · Error control, framing and checks}}\label{appG:ch16}
+
+\begin{reflist}
+\item S. Lin \& D. J. Costello, \emph{Error Control Coding}, 2nd ed., Pearson/Prentice Hall, 2004, ISBN 978-0-13-042672-7 (\href{https://books.google.com/books/about/Error\_Control\_Coding.html?id=ENwdtAEACAAJ}{Google Books})
+  \refnote{block codes, Reed–Solomon, convolutional codes and Viterbi decoding.}
+\item Wikipedia, ``Cyclic redundancy check'' (\href{https://en.wikipedia.org/wiki/Cyclic_redundancy_check}{online}), accessed November 2026
+  \refnote{further reading on CRC variants and their parameters.}
+\item W. E. Ryan \& S. Lin, \emph{Channel Codes: Classical and Modern}, Cambridge University Press, 2009, doi:\href{https://doi.org/10.1017/CBO9780511803253}{\nolinkurl{10.1017/CBO9780511803253}} (2nd ed. with S. G. Wilson, 2024, doi:\href{https://doi.org/10.1017/9781009335928}{\nolinkurl{10.1017/9781009335928}})
+  \refnote{the modern-codes reference: LDPC, turbo and iterative decoding.}
+\item T. K. Moon, \emph{Error Correction Coding: Mathematical Methods and Algorithms}, 2nd ed., Wiley, 2021, ISBN 978-1-119-56747-9 (\href{https://www.wiley.com/en-us/Error+Correction+Coding\%3A+Mathematical+Methods+and+Algorithms\%2C+2nd+Edition-p-9781119567479}{publisher})
+  \refnote{algorithm-level detail, enough to implement an RS(255,223) decoder yourself.}
+\item CCSDS 131.0-B-5, \emph{TM Synchronization and Channel Coding}, Blue Book, 2023 (\href{https://ccsds.org/Pubs/131x0b5.pdf}{PDF})
+  \refnote{the ASM, randomiser, K = 7 convolutional code, RS(255,223) with interleaving, turbo and AR4JA LDPC codes.}
+\item CCSDS 130.1-G-3, \emph{TM Synchronization and Channel Coding — Summary of Concept and Rationale}, Green Book (\href{https://ccsds.org/Pubs/130x1g3e1.pdf}{PDF})
+  \refnote{why 131.0-B is built the way it is, with performance curves.}
+\item P. Karn KA9Q, ``A Proposal for a Coded AO-40 Telemetry Format'' (\href{https://www.ka9q.net/papers/ao40tlm.html}{online})
+  \refnote{the AO-40 FEC used by FUNcube: two RS(160,128) codewords, a K = 7 code, an 80 × 65 interleaver and a spread sync vector.}
+\item GOMspace NanoCom AX100 manual v3.13.0 (\href{https://web.archive.org/web/20260521141521/https://gomspace.com/wp-content/uploads/2026/01/gs-man-nanocom-ax100-3.13.0.pdf}{archived PDF}; \href{https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanocom-ax100.pdf}{datasheet}; \href{https://gomspace.com/product/nanocom-ax100/}{product page})
+  \refnote{framing modes including ``ASM + Golay'' and Reed–Solomon on a common commercial cubesat radio.}
+\item SPUTNIX, \emph{Unified SPUTNIX Protocol (USP)}, rev. 1.04 (\href{https://sputnix.ru/tpl/docs/amateurs/USP\%20protocol\%20description\%20v1.04.pdf}{PDF})
+  \refnote{another small-satellite physical and data-link specification.}
+\item Y. Polyanskiy, H. V. Poor \& S. Verdú, ``Channel Coding Rate in the Finite Blocklength Regime,'' \emph{IEEE Trans. Inf. Theory} 56(5):2307–2359, 2010, doi:\href{https://doi.org/10.1109/TIT.2010.2043769}{\nolinkurl{10.1109/TIT.2010.2043769}}
+  \refnote{the finite-blocklength limit of \S\ref{sec:ch16-16.7}.}
+\item C. E. Shannon, ``A Mathematical Theory of Communication,'' \emph{Bell System Technical Journal} 27(3):379–423, 1948, doi:\href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{\nolinkurl{10.1002/j.1538-7305.1948.tb01338.x}}
+  \refnote{the capacity theorem behind the Shannon bound of \cref{page:ch09} and \S\ref{sec:ch16-16.7}.}
+\item C. Berrou, A. Glavieux \& P. Thitimajshima, ``Near Shannon limit error-correcting coding and decoding: Turbo-codes,'' Proc. ICC '93, pp. 1064–1070, doi:\href{https://doi.org/10.1109/ICC.1993.397441}{\nolinkurl{10.1109/ICC.1993.397441}}
+  \refnote{the paper that started iterative decoding.}
+\item N. Seshadri \& C.-E. W. Sundberg, ``List Viterbi decoding algorithms with applications,'' \emph{IEEE Trans. Commun.} 42(2/3/4):313–323, 1994, doi:\href{https://doi.org/10.1109/TCOMM.1994.577040}{\nolinkurl{10.1109/TCOMM.1994.577040}}
+  \refnote{keep the L best paths and let the CRC choose.}
+\item I. Tal \& A. Vardy, ``List decoding of polar codes,'' \emph{IEEE Trans. Inf. Theory} 61(5):2213–2226, 2015, doi:\href{https://doi.org/10.1109/TIT.2015.2410251}{\nolinkurl{10.1109/TIT.2015.2410251}}
+  \refnote{CRC-aided list decoding for short frames.}
+\item D. Chase, ``A class of algorithms for decoding block codes with channel measurement information,'' \emph{IEEE Trans. Inf. Theory} 18(1):170–182, 1972, doi:\href{https://doi.org/10.1109/TIT.1972.1054746}{\nolinkurl{10.1109/TIT.1972.1054746}}
+  \refnote{soft-decision decoding of block codes by flipping unreliable bits; every extra flip pattern is another chance for a false pass.}
+\end{reflist}
+
+\section[Chapter~17 · Measuring a receiver]{\hyperref[page:ch17]{Chapter~17 · Measuring a receiver}}\label{appG:ch17}
+
+\begin{reflist}
+\item S. M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory}, Prentice Hall, 1998 (\href{https://www.dsprelated.com/books/140.php}{book page})
+  \refnote{false alarms, detection probability and the statistics behind controls and chance expectations.}
+\item Y. Polyanskiy, H. V. Poor \& S. Verdú, ``Channel Coding Rate in the Finite Blocklength Regime,'' \emph{IEEE Trans. Inf. Theory} 56(5):2307–2359, 2010, doi:\href{https://doi.org/10.1109/TIT.2010.2043769}{\nolinkurl{10.1109/TIT.2010.2043769}}
+  \refnote{the fair target against which to measure a decoder on short frames.}
+\item A. M. Wyglinski, D. Pu \& D. J. Cullen, ``Digital Communication Systems Education via Software-Defined Radio Experimentation,'' ASEE Annual Conference, Vancouver, 2011, doi:\href{https://doi.org/10.18260/1-2--17783}{\nolinkurl{10.18260/1-2--17783}} (\href{https://courses.washington.edu/ee506/projects/asee2011.pdf}{PDF})
+  \refnote{a laboratory that compares theory, simulation and over-the-air BER, the pattern this chapter follows.}
+\item D. Rowe, ``Measuring SDR Noise Figure in Real Time,'' rowetel.com, 2018 (\href{https://web.archive.org/web/20250514074920/http://www.rowetel.com/wordpress/?p=5867}{archived copy}; original offline)
+  \refnote{a practical noise-figure measurement on SDRs.}
+\item D. Estévez, gr-satellites (\href{https://gr-satellites.readthedocs.io/en/latest/}{documentation}; \href{https://github.com/daniestevez/gr-satellites}{source})
+  \refnote{the reference decoder for head-to-head comparisons on shared recordings.}
+\item SatNOGS Network (\href{https://network.satnogs.org/}{\nolinkurl{network.satnogs.org}}; \href{https://docs.satnogs.org/projects/satnogs-network/en/stable/api.html}{API docs})
+  \refnote{a public archive of observations to benchmark against.}
+\end{reflist}
+
+\section{Labs and tools}\label{appG:labs}
+
+Software and services used in the labs (\hyperref[page:appA]{Appendix~A}); installation is in \hyperref[page:appB]{Appendix~B}.
+
+\begin{reflist}
+\item D. Estévez, gr-satellites (\href{https://gr-satellites.readthedocs.io/en/latest/}{documentation}; \href{https://github.com/daniestevez/gr-satellites}{source})
+  \refnote{decoders for more than 400 satellites, configured by SatYAML files; \href{https://gr-satellites.readthedocs.io/en/latest/command\_line.html}{command-line usage}, \href{https://gr-satellites.readthedocs.io/en/latest/satyaml.html}{SatYAML}, \href{https://gr-satellites.readthedocs.io/en/latest/supported\_satellites.html}{supported satellites}; also on \href{https://anaconda.org/conda-forge/gnuradio-satellites}{conda-forge}.}
+\item GNU Radio (\href{https://www.gnuradio.org/}{\nolinkurl{www.gnuradio.org}})
+  \refnote{the open-source signal-processing framework gr-satellites runs on.}
+\item inspectrum (\href{https://github.com/miek/inspectrum}{source and README})
+  \refnote{visual IQ analysis; reads .cf32, .cu8, .cs16 and SigMF.}
+\item Gqrx (\href{https://gqrx.dk/}{\nolinkurl{gqrx.dk}}) and SDR++ (\href{https://www.sdrpp.org/}{\nolinkurl{www.sdrpp.org}})
+  \refnote{receiver programs for a first look at a pass.}
+\item Universal Radio Hacker (\href{https://github.com/jopohl/urh}{source}; \href{https://www.usenix.org/conference/woot18/presentation/pohl}{paper})
+  \refnote{protocol reverse engineering on demodulated bits.}
+\item SatDump (\href{https://www.satdump.org/}{\nolinkurl{www.satdump.org}}; \href{https://docs.satdump.org/}{docs})
+  \refnote{decoding suite for weather and other LEO satellites.}
+\item Skyfield, Python astronomy and SGP4 library (\href{https://rhodesmill.org/skyfield/}{\nolinkurl{rhodesmill.org/skyfield}})
+  \refnote{pass and Doppler prediction from TLEs (Lab~4, Lab~11).}
+\item Gpredict (\href{https://oz9aec.dk/gpredict/}{online})
+  \refnote{pass prediction with rotator and radio control.}
+\item CelesTrak orbital elements (\href{https://celestrak.org/NORAD/elements/}{element sets}; \href{https://celestrak.org/columns/v04n03/}{TLE FAQ})
+  \refnote{TLEs by catalogue number, for example \href{https://celestrak.org/NORAD/elements/gp.php?CATNR=39444&FORMAT=tle}{FUNcube-1 (39444)}.}
+\item SatNOGS (\href{https://www.satnogs.org/}{project}; \href{https://network.satnogs.org/api/}{Network API}; \href{https://db.satnogs.org/}{DB}; \href{https://docs.satnogs.org/projects/satnogs-db/en/stable/api.html}{DB API docs})
+  \refnote{observations, waterfalls, audio and decoded frames; the transmitter table gives mode, baud rate and frequency. Filter observations with \code{norad\_cat\_id=}.}
+\item SatNOGS GNU Radio code (\href{https://gitlab.com/librespacefoundation/satnogs/gr-satnogs}{gr-satnogs}; \href{https://gitlab.com/librespacefoundation/satnogs/satnogs-flowgraphs}{flowgraphs}; \href{https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders}{decoders})
+  \refnote{the receive flowgraphs and Kaitai Struct frame decoders the network uses.}
+\item WB2OSZ, Dire Wolf documentation, ``A Better APRS Packet Demodulator'', Parts 1 and 2, and ``WA8LMF TNC Test CD Results'' (\href{https://github.com/wb2osz/direwolf/tree/master/doc}{direwolf/doc})
+  \refnote{the only published head-to-head decode counts for open AFSK modems (Appendix~C, \S\ref{sec:appC-C.8}).}
+\item onsemi, AX5043 data sheet (\href{https://www.onsemi.com/download/data-sheet/pdf/ax5043-d.pdf}{PDF}); Safran Data Systems, Cortex CRT data sheet (\href{https://www.safran-group.com/sites/default/files/2022-10/Safran\%20Data\%20Systems\%20-\%20Base-bands\%20units\%20Cortex\%20CRT\%20-\%20Datasheet.pdf}{PDF})
+  \refnote{hardware sensitivity and commercial-modem implementation loss quoted in Appendix~C, \S\ref{sec:appC-C.8}.}
+\item V. Singh, A. Prabhakara, D. Zhang, O. Yağan \& S. Kumar, Quasar, ACM MobiCom 2021, pp.~1–14, doi:\href{https://doi.org/10.1145/3447993.3448630}{\nolinkurl{10.1145/3447993.3448630}}
+  \refnote{coherent combining across ground stations: 8~dB with 8 stations; background to Chapter~14, \S\ref{sec:ch14-14.10}.}
+\item Chen et al., RAFF-AMACNet, \emph{Sensors} 25(24):7514, 2025, doi:\href{https://doi.org/10.3390/s25247514}{\nolinkurl{10.3390/s25247514}}; Y. Zhang et al., FCAN, \emph{J. King Saud Univ.\ Comput.\ Inf.\ Sci.} 38(5):256, 2026, doi:\href{https://doi.org/10.1007/s44443-026-00675-w}{\nolinkurl{10.1007/s44443-026-00675-w}}
+  \refnote{later classifiers on RML24; read their class sets and splits before comparing (Appendix~E).}
+\item D. Estévez, blog (\href{https://destevez.net/}{\nolinkurl{destevez.net}}; \href{https://destevez.net/rf-recordings/}{RF recordings index})
+  \refnote{worked decodes and measurements, for example \href{https://destevez.net/2022/11/decoding-the-artemis-i-orion-vehicle/}{decoding Artemis I Orion}.}
+\item D. Estévez, Breakthrough Listen REU GNU Radio tutorials, 2024 (\href{https://raw.githubusercontent.com/daniestevez/reu-2024/main/README.md}{README})
+  \refnote{hands-on GNU Radio sessions on IQ sampling, $C/N_0$ and Doppler drift.}
+\item AMSAT (\href{https://www.amsat.org/}{\nolinkurl{www.amsat.org}}; \href{https://status.amsat.org/}{satellite status})
+  \refnote{which amateur satellites are active and on what frequencies.}
+\item M. Lichtman, \emph{PySDR: A Guide to SDR and DSP using Python}, free online (\href{https://pysdr.org/}{\nolinkurl{pysdr.org}})
+  \refnote{the companion text for every lab: free, Python-first, beginner-friendly.}
+\item DSPRelated (\href{https://www.dsprelated.com/}{\nolinkurl{www.dsprelated.com}}; \href{https://www.dsprelated.com/blogs.php}{blogs})
+  \refnote{practical DSP articles on frequency estimation, CIC filters and interpolation.}
+\end{reflist}
+
+\section{Datasets and recordings}\label{appG:datasets}
+
+\begin{reflist}
+\item Y. Zhang, B. Zang, H. Ji, L. Li, S. Li \& L. Chen, ``Cognitive Radio for Satellite TT\&C System: A General Dataset Using Software-defined Radio,'' \emph{Scientific Data} 13:860, 2026, doi:\href{https://doi.org/10.1038/s41597-026-07182-7}{\nolinkurl{10.1038/s41597-026-07182-7}}; data on Zenodo, doi:\href{https://doi.org/10.5281/zenodo.17800058}{\nolinkurl{10.5281/zenodo.17800058}} (\href{https://zenodo.org/records/17800058}{record})
+  \refnote{RML24: simulated TT\&C modulations passed through USRP hardware, labelled by class and SNR. \hyperref[appE:rml24]{Appendix~E} explains what it does and does not support.}
+\item RadioML datasets, DeepSig (\href{https://www.deepsig.ai/datasets/}{DeepSig})
+  \refnote{RadioML 2016.10A, 2016.04C and 2018.01A, the most used classification benchmarks (CC BY-NC-SA 4.0).}
+\item T. J. O'Shea \& N. West, ``Radio Machine Learning Dataset Generation with GNU Radio,'' Proc. 6th GNU Radio Conference, 2016 (\href{https://pubs.gnuradio.org/index.php/grcon/article/view/11}{online})
+  \refnote{how RadioML 2016 was synthesised; read it before trusting any synthetic dataset.}
+\item D. Estévez, Vega-C MEO cubesat recordings, Zenodo, doi:\href{https://doi.org/10.5281/zenodo.6907821}{\nolinkurl{10.5281/zenodo.6907821}} (\href{https://zenodo.org/records/6907821}{record})
+  \refnote{SigMF recordings at 40~kS/s from a Yagi and a USRP B205mini (CC BY 4.0).}
+\item D. Estévez, satellite-recordings (\href{https://github.com/daniestevez/satellite-recordings}{GitHub})
+  \refnote{92 short 48~kHz audio recordings of real satellites, in the public domain; used in the labs.}
+\item SatNOGS Network (\href{https://network.satnogs.org/}{\nolinkurl{network.satnogs.org}}; \href{https://docs.satnogs.org/projects/satnogs-network/en/stable/api.html}{API docs})
+  \refnote{every public observation's audio, waterfall and decoded frames; see \hyperref[page:appB]{Appendix~B} for download recipes.}
+\end{reflist}
+
+\section{Standards and specifications}\label{appG:standards}
+
+CCSDS documents are free from ccsds.org; ITU-R recommendations are free as PDFs.
+
+\begin{reflist}
+\item CCSDS 130.0-G-4, \emph{Overview of Space Communications Protocols}, Green Book, 2023 (\href{https://ccsds.org/Pubs/130x0g4e1.pdf}{PDF})
+  \refnote{start here for the CCSDS family.}
+\item CCSDS 131.0-B-5, \emph{TM Synchronization and Channel Coding}, Blue Book, September 2023 (\href{https://ccsds.org/Pubs/131x0b5.pdf}{PDF})
+  \refnote{channel coding and synchronisation; the issue this book cites. Superseded by \href{https://ccsds.org/publications/bluebooks/entry/4803/}{131.0-B-6} (April 2026), which adds a turbo interleaver, allows slicing for all block codes and makes the pseudo-randomiser mandatory; the ASM, codes and both randomiser sequences used here are unchanged.}
+\item CCSDS 130.1-G-3, \emph{TM Synchronization and Channel Coding — Summary of Concept and Rationale}, Green Book (\href{https://ccsds.org/Pubs/130x1g3e1.pdf}{PDF})
+  \refnote{the rationale and performance curves for 131.0-B.}
+\item CCSDS 132.0-B-3, \emph{TM Space Data Link Protocol}, 2021 (\href{https://ccsds.org/Pubs/132x0b3.pdf}{PDF})
+  \refnote{TM transfer frames.}
+\item CCSDS 133.0-B-2, \emph{Space Packet Protocol}, 2020 (\href{https://ccsds.org/Pubs/133x0b2e2.pdf}{PDF})
+  \refnote{space packets.}
+\item CCSDS 232.0-B-4, \emph{TC Space Data Link Protocol} (\href{https://ccsds.org/Pubs/232x0b4e1c1.pdf}{PDF})
+  \refnote{TC (uplink) frames.}
+\item CCSDS 732.0-B-5, \emph{AOS Space Data Link Protocol}, October 2025 (\href{https://ccsds.org/publications/bluebooks/}{CCSDS Blue Books}; Issue~4, 2021: \href{https://ccsds.org/Pubs/732x0b4.pdf}{PDF})
+  \refnote{AOS frames.}
+\item CCSDS 130.2-G-3, Green Book on the space data link protocols (\href{https://ccsds.org/Pubs/130x2g3.pdf}{PDF})
+  \refnote{concept and rationale of the data link protocols.}
+\item CCSDS 401.0-B-32, \emph{Radio Frequency and Modulation Systems — Part 1}, 2021 (\href{https://ccsds.org/Pubs/401x0b32.pdf}{PDF})
+  \refnote{RF and modulation.}
+\item \emph{AX.25 Link Access Protocol for Amateur Packet Radio}, v2.2, July 1998 (\href{https://www.ax25.net/AX25.2.2-Jul\%2098-2.pdf}{PDF})
+  \refnote{the amateur link layer.}
+\item J. Miller G3RUH, ``9600 Baud Packet Radio Modem Design'' (\href{https://www.amsat.org/amsat/articles/g3ruh/109.html}{AMSAT})
+  \refnote{the de facto 9600-baud amateur standard.}
+\item P. Karn KA9Q, ``A Proposal for a Coded AO-40 Telemetry Format'' (\href{https://www.ka9q.net/papers/ao40tlm.html}{online})
+  \refnote{the AO-40 FEC.}
+\item IRIG 106-22 \emph{Telemetry Standards} (\href{https://www.irig106.org/docs/106-22/}{index})
+  \refnote{aeronautical telemetry waveforms.}
+\item ETSI EN 302 307-1 (DVB-S2) (\href{https://www.etsi.org/deliver/etsi\_en/302300\_302399/30230701/01.04.01\_60/en\_30230701v010401p.pdf}{PDF})
+  \refnote{satellite broadcasting with APSK and LDPC.}
+\item ECSS-E-ST-50C Rev.2, \emph{Communications}, 5 December 2024 (\href{https://ecss.nl/standard/ecss-e-st-50c-rev-1-communications-5-december-2024/}{ECSS})
+  \refnote{the European umbrella standard, which adopts CCSDS.}
+\item ITU, \emph{Radio Regulations} (\href{https://www.itu.int/pub/R-REG-RR}{ITU})
+  \refnote{spectrum allocations.}
+\item ITU-R Recommendation P.372, \emph{Radio noise} (\href{https://www.itu.int/rec/R-REC-P.372/en}{ITU}; \href{https://www.itu.int/dms\_pubrec/itu-r/rec/p/R-REC-P.372-17-202408-S!!PDF-E.pdf}{P.372-17 PDF}, the version used here; P.372-18, 2026, is current); ITU-R Recommendation P.531, \emph{Ionospheric propagation data and prediction methods required for the design of satellite networks and systems} (\href{https://www.itu.int/rec/R-REC-P.531/en}{ITU}; \href{https://www.itu.int/dms\_pubrec/itu-r/rec/p/R-REC-P.531-15-202308-S!!PDF-E.pdf}{P.531-15 PDF}); ITU-R Recommendation P.618, Earth–space propagation (\href{https://www.itu.int/rec/R-REC-P.618/en}{ITU}); ITU-R Recommendation P.676, attenuation by atmospheric gases (\href{https://www.itu.int/rec/R-REC-P.676/en}{ITU}); ITU-R Recommendation P.837, rainfall statistics (\href{https://www.itu.int/rec/R-REC-P.837/en}{ITU})
+  \refnote{radio noise, the ionosphere, and Earth–space propagation.}
+\item SigMF, the Signal Metadata Format (\href{https://www.sigmf.org/}{\nolinkurl{www.sigmf.org}}; \href{https://github.com/sigmf/SigMF}{GitHub})
+  \refnote{recording metadata.}
+\end{reflist}
+
+\section{Courses and curricula}\label{appG:courses}
+
+The chapter order and the learning objectives of this edition were checked against published university courses, training courses and textbooks. The table of each is summarised in the project's curriculum research; the sources are listed here so a teacher can compare.
+
+\begin{reflist}
+\item MIT 16.36 \emph{Communication Systems Engineering} (Modiano, 2009) (\href{https://ocw.mit.edu/courses/16-36-communication-systems-engineering-spring-2009/pages/syllabus/}{syllabus}; \href{https://ocw.mit.edu/courses/16-36-communication-systems-engineering-spring-2009/pages/calendar/}{calendar})
+  \refnote{an aero/astro undergraduate course from sampling through link budget to data-link framing.}
+\item MIT 16.851 \emph{Satellite Engineering} (2003) (\href{https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/pages/lecture-notes/}{lecture notes})
+  \refnote{TT\&C, satellite communication and ground-system design as parts of spacecraft design.}
+\item Georgia Tech ECE 6390 \emph{Satellite Communications and Navigation Systems} (\href{https://ece.gatech.edu/courses/ece6390}{course page}; \href{https://propagation.ece.gatech.edu/ECE6390/}{course site})
+  \refnote{orbits first, an EM review before the link, and a team design project.}
+\item University of Surrey EEEM031 \emph{Satellite Communications Fundamentals} (\href{https://catalogue.surrey.ac.uk/2025-6/module/EEEM031/SEMR1/1}{module})
+  \refnote{a systems-planning sequence from path loss through G/T and C/N to modulation and FEC trade-offs.}
+\item UPC 230257 \emph{Space Telecommunications} (\href{https://www.upc.edu/content/grau/guiadocent/pdf/ing/230257/space-telecommunications.pdf}{course guide})
+  \refnote{orbits, channel and noise, link budget, then physical and MAC layers, each with lab hours.}
+\item Carleton University ELEC 4509 \emph{Communications Links} (\href{https://carleton.ca/doe/wp-content/uploads/sites/27/ELEC-4509.course-outline-2024.pdf}{outline})
+  \refnote{decibels, noise, noise figure and the Y-factor before antennas and satellite links.}
+\item University of Ottawa ELG courses (\href{https://catalogue.uottawa.ca/en/courses/elg/}{catalogue})
+  \refnote{ELG 4176 Communication Systems with separate EM (ELG 3106) and antennas (ELG 4118) courses.}
+\item TU Berlin \emph{Satellite Communication} project module 50902 (\href{https://moseskonto.tu-berlin.de/moses/modultransfersystem/bolognamodule/beschreibung/anzeigen.html?nummer=50902&version=3}{module})
+  \refnote{students build ground-station components and measure link quality.}
+\item University of Colorado TLEN 5350 \emph{Satellite Communication Systems} (\href{https://catalog-archive.colorado.edu/2012-13/node/39511.html}{catalogue})
+  \refnote{orbits, spacecraft and earth-station design, link budgets, modulation, multiple access and coding.}
+\item Virginia Tech ECE 4634 \emph{Digital Communications} (\href{https://ece.vt.edu/undergrad/courses/4634.html}{course page})
+  \refnote{includes the objective of designing a system (for example, choosing the modulation scheme) under constraints on data rate, bandwidth, power and bit error rate, the aim of Chapter~9.}
+\item ESA Academy, \emph{Ladybird Guide to Spacecraft Communications} training course (\href{https://education.esa.int/eseo_fys_ladybird_guide_to_spacecraft_communications_training_course_readies_students_to_command_their_own_satellites/}{ESA})
+  \refnote{concrete examples and few equations for cubesat teams.}
+\item ESA Academy, \emph{Satellite Communication Systems Training Course}, pilot 2023 (\href{https://education.esa.int/take_a_sneak_peek_into_the_pilot_edition_of_satellite_communication_systems_training_course_2023/}{ESA})
+  \refnote{link budget, modulation, ground segment and antennas with a ground-station visit.}
+\item A. M. Wyglinski, D. Pu \& D. J. Cullen, ``Digital Communication Systems Education via Software-Defined Radio Experimentation,'' ASEE Annual Conference, Vancouver, 2011, doi:\href{https://doi.org/10.18260/1-2--17783}{\nolinkurl{10.18260/1-2--17783}} (\href{https://courses.washington.edu/ee506/projects/asee2011.pdf}{PDF})
+  \refnote{theory, then simulation, then over-the-air measurement in each lab; the authors moved from GNU Radio to Simulink because of its learning curve, one reason this book uses Python first.}
+\item S. Mao, Y. Huang \& Y. Li, ``On Developing a Software Defined Radio Laboratory Course for Undergraduate Wireless Engineering Curriculum,'' ASEE Annual Conference, 2014, Auburn University (\href{https://peer.asee.org/on-developing-a-software-defined-radio-laboratory-course-for-undergraduate-wireless-engineering-curriculum.pdf}{PDF})
+  \refnote{a spiral from AM and FM to digital transmitters and receivers in GNU Radio.}
+\item UC Berkeley EE123 (\href{https://www.rtl-sdr.com/rtl-sdr-used-in-a-university-course/}{report}) and UCCS ECE 4670 (\href{https://www.rtl-sdr.com/university-lab-sheet-explaining-rtl-sdr-demodulation-theory/}{report})
+  \refnote{courses built around the RTL-SDR (Berkeley EE123 gives every student one; the UCCS report describes an RTL-SDR lab sheet).}
+\item D. Estévez, Breakthrough Listen REU GNU Radio tutorials, 2024 (\href{https://raw.githubusercontent.com/daniestevez/reu-2024/main/README.md}{README})
+  \refnote{research-student sessions from IQ sampling to Doppler drift.}
+\item J. Hamkins \& M. K. Simon (eds.), \emph{Autonomous Software-Defined Radio Receivers for Deep Space Applications}, JPL DESCANSO series Vol. 9, 2006 (\href{https://descanso.jpl.nasa.gov/monograph/series9\_chapter.html}{chapters online})
+  \refnote{the strongest published precedent for this book's detection → estimation → synchronisation → identification order.}
+\item Textbook sequences compared: G. Maral, M. Bousquet \& Z. Sun, \emph{Satellite Communications Systems}, 6th ed., Wiley, 2020, doi:\href{https://doi.org/10.1002/9781119673811}{\nolinkurl{10.1002/9781119673811}}; T. Pratt \& J. E. Allnutt, \emph{Satellite Communications}, 3rd ed., Wiley, 2019, ISBN 978-1-119-48217-8 (\href{https://www.wiley.com/en-us/Satellite+Communications\%2C+3rd+Edition-p-9781119482178}{publisher}); L. J. Ippolito, \emph{Satellite Communications Systems Engineering}, 2nd ed., Wiley, 2017 (\href{https://www.perlego.com/book/996172/satellite-communications-systems-engineering-atmospheric-effects-satellite-link-design-and-system-performance-pdf}{listing}); J. G. Proakis \& M. Salehi, \emph{Digital Communications}, 5th ed., McGraw-Hill, 2008, ISBN 978-0-07-295716-7 (\href{https://catdir.loc.gov/catdir/enhancements/fy0804/2007036509-t.html}{table of contents}); M. Rice, \emph{Digital Communications: A Discrete-Time Approach}, Pearson/Prentice Hall, 2009, ISBN 978-0-13-030497-1 (\href{https://books.google.com/books/about/Digital\_Communications\_A\_Discrete\_Time\_A.html?id=xhevLimV6JAC}{Google Books}); T. F. Collins, R. Getz, D. Pu \& A. M. Wyglinski, \emph{Software-Defined Radio for Engineers}, Artech House/Analog Devices, 2018, free from ADI (\href{https://www.analog.com/en/resources/technical-books/software-defined-radio-for-engineers.html}{ADI}); J. R. Wertz \& W. J. Larson (eds.), \emph{Space Mission Analysis and Design}, 3rd ed. (\href{https://catdir.loc.gov/catdir/toc/fy0703/2005283477.html}{table of contents}); P. Fortescue, G. Swinerd \& J. Stark (eds.), \emph{Spacecraft Systems Engineering}, 4th ed., Wiley, 2011 (\href{https://www.perlego.com/book/1012856/spacecraft-systems-engineering-pdf}{listing}); F. T. Ulaby \& U. Ravaioli, \emph{Fundamentals of Applied Electromagnetics}, 8th ed., Pearson (\href{https://www.pearson.de/media/muster/toc/toc\_9781292436760.pdf}{table of contents}); AMSAT, \emph{Getting Started with Amateur Satellites} (\href{https://www.amsat.org/product/getting-started-with-amateur-satellites-hard-copy/}{AMSAT})
+  \refnote{their tables of contents show the two common orders (orbits first, or physics first) that this book combines.}
+\item K. E. Wage, J. R. Buck, T. B. Welch \& C. H. G. Wright, ``The Signals and Systems Concept Inventory,'' ASEE Annual Conference, 2002 (\href{https://peer.asee.org/the-signals-and-systems-concept-inventory.pdf}{PDF})
+  \refnote{evidence that frequency-domain intuition is weak after traditional courses, which is why the early chapters lean on spectra and waterfalls.}
+\item Cambridge Assessment, ``Perspectives on curriculum design: comparing the spiral and the network models'' (\href{https://www.cambridgeassessment.org.uk/Images/598388-perspectives-on-curriculum-design-comparing-the-spiral-and-the-network-models.pdf}{PDF}); \href{https://en.wikipedia.org/wiki/Spiral\_approach}{``Spiral approach'', Wikipedia}
+  \refnote{background to the spiral structure of this edition.}
+\end{reflist}
+
+\section{Further classic books}\label{appG:nolink}
+
+Well-known books whose details were not checked against a catalogue for this edition, so no link is given.
+
+\begin{reflist}
+\item D. Roddy, \emph{Satellite Communications}, 4th ed., McGraw-Hill, 2006
+  \refnote{a physics-first satellite text: propagation, polarisation and antennas before signals.}
+\item J. D. Kraus, \emph{Antennas}
+  \refnote{the classic antenna text, with radio-astronomy examples of antenna noise temperature.}
+\end{reflist}
+\endgroup

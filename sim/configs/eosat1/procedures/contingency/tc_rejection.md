@@ -74,7 +74,7 @@ telemetry either.
 **Note:** Read the failure notice of each rejected telecommand in the MCS command
 log, or the text of event 0x030B. Use the code and the stage:
 - **0x0006 at acceptance** with `obdh.sw_image` (0x0311) = 0: the OBC is in the
-  bootloader, which accepts only the bootloader subset (S17.1, S9.1, S3 beacon
+  bootloader, which accepts only the bootloader subset (S17.1, S9.128, S3 beacon
   HK, S20.1/3 and the S8.1 maintenance functions). Boot the application:
   LEOP-001 Step 5 on first contact, CTG-021 (OBC Bootloader Recovery) after a
   reboot. Inside the 10 s CRC window after OBC_BOOT_APP the OBC is still the
@@ -138,4 +138,4 @@ hide the real state.
 - On-board state unchanged by this card (it sends only HK requests and a
   connection test)
 
-**NEXT:** resume the interrupted activity or pass plan.
+**NEXT:** RETURN to the interrupted card (from the Book 2 card; NOM-009 if no card was in progress)

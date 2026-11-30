@@ -19,7 +19,7 @@ ties: {}
 sources:
   - sim/docs/PUS_SERVICE_REFERENCE.md (Service 1; failure reports and the failure notice)
   - sim/packages/smo-simulator/src/smo_simulator/engine.py (_dispatch_tc, deferred completion)
-  - design/docs/oer/chapters/17_ground_segment.md (§ 17.3)
+  - books/D1-concurrent-spacecraft-design/chapters/17_ground_segment.md (§ 17.3)
 
 setup:
   - goto: {app: viz, path: "/video/explainers/tc-life.html?lang={lang}", settle: 1.5}

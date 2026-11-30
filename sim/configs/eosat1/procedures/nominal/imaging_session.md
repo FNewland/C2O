@@ -1,8 +1,9 @@
 # NOM-002: Imaging Session
 **Subsystem:** PAYLOAD / AOCS / TCS
 **Phase:** NOMINAL
-**Revision:** 1.1 --- 2026-11-03: the FPA cooler is OFF in STANDBY; Step 2
-switches it on (imaging preparation) and Step 6 releases it.
+**Revision:** 1.2 --- 2026-11-28: steps reordered to the Book 2 card (cooler first,
+then storage, then FINE_POINT). 1.1 --- 2026-11-03: the FPA cooler is OFF in STANDBY;
+Step 1 switches it on (imaging preparation) and Step 6 releases it.
 **Approved:** Flight Operations Director
 
 ## Purpose
@@ -14,7 +15,7 @@ thermal conditions must be confirmed before imaging begins.
 ## Prerequisites
 - [ ] NOM-001 Pass Startup completed with all-GO declaration
 - [ ] Payload in STANDBY mode (`payload.mode` (0x0600) = 1)
-- [ ] FPA cooler switched on (Step 2) at least 10 min before the imaging window.
+- [ ] FPA cooler switched on (Step 1) at least 10 min before the imaging window.
       STANDBY no longer runs the cooler: the cool-down is part of the preparation.
 - [ ] Target scene parameters uploaded to onboard scheduler
 - [ ] AOCS in FINE_POINT (`aocs.mode` (0x020F) = **5**). The payload capture gate
@@ -28,7 +29,35 @@ thermal conditions must be confirmed before imaging begins.
 
 ## Procedure Steps
 
-### Step 1 --- Verify Fine Pointing Performance
+### Step 1 --- Prepare the Focal Plane (FPA Cooler On)
+**Note:** The FPA cooler is OFF in STANDBY (2026-11-03). Switching it on is the
+imaging preparation: from the uncooled STANDBY equilibrium (about +10 C) the
+detector needs about 6.5 min to reach `payload.fpa_ready` = 1 (60 s of that is
+the readiness hysteresis). Send this step at least 10 min before the imaging
+window; the planner's `imaging_pass` books
+480 s for it. If `tcs.cooler_fpa` (0x040C) already reads 1, skip the TC.
+**TC:** `FPA_COOLER(on=1)` (Service 8, Subtype 1, func_id 43) --- FPA cooler ON
+**TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) --- request TCS housekeeping
+**Verify:** `tcs.cooler_fpa` (0x040C) = 1 (ACTIVE) within 10 s
+**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- payload housekeeping (`payload.fpa_ready`)
+**Verify:** `payload.fpa_ready` (0x0610) = 1 within 600 s
+**Verify:** `tcs.temp_fpa` (0x0408) < -10.0 C within 5 s
+**GO/NO-GO:** If `payload.fpa_ready` is still 0 after 10 min, HOLD. Read
+`payload.cooler_margin_k` (0x064B): a value <= 0 means the setpoint is out of
+reach at the present sink. If the temperature is not decreasing, check the
+cooler status and abort if necessary.
+
+### Step 2 --- Verify Storage Capacity
+**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- request Payload housekeeping
+**Verify:** `payload.store_used` (0x0604) < 90 % within 5 s
+**Note:** Record `payload.product_count` (0x0648) as baseline N0 and
+`payload.product_mb` (0x0647) as the catalogued volume. These are the Phase 4
+parameters that count REAL products; `payload.store_used` (0x0604) also carries
+the store's pre-existing ~20 % non-product fill, so it is not a product count.
+**GO/NO-GO:** If storage >= 90 %, abort imaging. Schedule data downlink first
+(NOM-003) to free storage before retrying.
+
+### Step 3 --- Verify Fine Pointing Performance
 **TC:** `AOCS_FINE_READY_CHECK` (Service 8, Subtype 1, func_id 89) --- read the FINE precondition mask
 **Verify:** `aocs.fine_ready == 0` (0x02C5, timeout 10 s) --- every precondition bit clear
 **TC:** `AOCS_SET_MODE(mode=5)` (Service 8, Subtype 1, func_id 0) --- FINE_POINT
@@ -52,34 +81,6 @@ planning warning BEFORE committing to a long strip.
 **Verify:** `aocs.rate_yaw` (0x0206) < 0.01 deg/s
 **GO/NO-GO:** If att_error >= 0.1 deg, HOLD. Wait up to 60 s for convergence.
 If still not met, abort imaging and investigate AOCS performance.
-
-### Step 2 --- Prepare the Focal Plane (FPA Cooler On)
-**Note:** The FPA cooler is OFF in STANDBY (2026-11-03). Switching it on is the
-imaging preparation: from the uncooled STANDBY equilibrium (about +10 C) the
-detector needs about 6.5 min to reach `payload.fpa_ready` = 1 (60 s of that is
-the readiness hysteresis). Send this step at least 10 min before the imaging
-window, before Step 1 if the window is close; the planner's `imaging_pass` books
-480 s for it. If `tcs.cooler_fpa` (0x040C) already reads 1, skip the TC.
-**TC:** `FPA_COOLER(on=1)` (Service 8, Subtype 1, func_id 43) --- FPA cooler ON
-**TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) --- request TCS housekeeping
-**Verify:** `tcs.cooler_fpa` (0x040C) = 1 (ACTIVE) within 10 s
-**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- payload housekeeping (`payload.fpa_ready`)
-**Verify:** `payload.fpa_ready` (0x0610) = 1 within 600 s
-**Verify:** `tcs.temp_fpa` (0x0408) < -10.0 C within 5 s
-**GO/NO-GO:** If `payload.fpa_ready` is still 0 after 10 min, HOLD. Read
-`payload.cooler_margin_k` (0x064B): a value <= 0 means the setpoint is out of
-reach at the present sink. If the temperature is not decreasing, check the
-cooler status and abort if necessary.
-
-### Step 3 --- Verify Storage Capacity
-**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- request Payload housekeeping
-**Verify:** `payload.store_used` (0x0604) < 90 % within 5 s
-**Note:** Record `payload.product_count` (0x0648) as baseline N0 and
-`payload.product_mb` (0x0647) as the catalogued volume. These are the Phase 4
-parameters that count REAL products; `payload.store_used` (0x0604) also carries
-the store's pre-existing ~20 % non-product fill, so it is not a product count.
-**GO/NO-GO:** If storage >= 90 %, abort imaging. Schedule data downlink first
-(NOM-003) to free storage before retrying.
 
 ### Step 4 --- Command Imaging Mode
 **TC:** `PAYLOAD_SET_MODE(mode=2)` (Service 8, Subtype 1, func_id 26) --- command IMAGING
@@ -152,3 +153,5 @@ notice names which gate refused it.
 - [ ] AOCS remained in fine-pointing throughout (att_error < 0.1 deg)
 - [ ] FPA temperature remained at setpoint (<= -10.0 C) throughout
 - [ ] Pass log updated with imaging session summary
+
+**NEXT:** NOM-003 (Data Downlink)

@@ -2,7 +2,7 @@
 
 **Document ID:** EOSAT1-UM-REF-010  
 **Issue:** 2.0  
-**Source revision:** `tc_catalog.yaml@5540a9a08163`  
+**Source revision:** `tc_catalog.yaml@ecb398e3af97`  
 **Classification:** UNCLASSIFIED — Mission Operations
 
 > **GENERATED FILE — DO NOT EDIT BY HAND.**  
@@ -72,7 +72,7 @@
 | `S2_TTC_POWER_AMPLIFIER` | S2.1 | — | 3 | device_id, state | nominal |
 | `S2_TTC_TRANSPONDER_A` | S2.1 | — | 3 | device_id, state | nominal |
 | `S2_TTC_TRANSPONDER_B` | S2.1 | — | 3 | device_id, state | nominal |
-| `S2_REPORT_STATUS` | S2.6 | — | 2 | device_id | nominal |
+| `S2_REPORT_STATUS` | S2.8 | — | 2 | device_id | nominal |
 | `HK_ENABLE` | S3.5 | — | 2 | sid | nominal |
 | `HK_DISABLE` | S3.6 | — | 2 | sid | nominal |
 | `HK_REQUEST` | S3.27 | — | 2 | sid | nominal |
@@ -207,43 +207,43 @@
 | `PROP_GET_STATUS` | S8.1 | 118 (0x76) | 1 | — | nominal |
 | `PAYLOAD_SET_SHUTTER` | S8.1 | 119 (0x77) | 2 | position | caution |
 | `SYS_SET_MISSION_PHASE` | S8.1 | 120 (0x78) | 3 | phase, flags | critical |
-| `SET_TIME` | S9.1 | — | 4 | cuc_seconds | nominal |
-| `REQUEST_TIME` | S9.2 | — | 0 | — | nominal |
+| `SET_TIME` | S9.128 | — | 4 | cuc_seconds | nominal |
+| `REQUEST_TIME` | S9.129 | — | 0 | — | nominal |
+| `ENABLE_SCHEDULE` | S11.1 | — | 0 | — | nominal |
+| `DISABLE_SCHEDULE` | S11.2 | — | 0 | — | nominal |
+| `DELETE_ALL_SCHEDULED` | S11.3 | — | 0 | — | caution |
 | `SCHEDULE_TC` | S11.4 | — | var | exec_time_cuc, tc_data | nominal |
-| `DELETE_SCHEDULED` | S11.7 | — | 2 | cmd_id | nominal |
-| `DISABLE_SCHEDULE` | S11.9 | — | 0 | — | nominal |
-| `DELETE_ALL_SCHEDULED` | S11.11 | — | 0 | — | caution |
-| `ENABLE_SCHEDULE` | S11.13 | — | 0 | — | nominal |
-| `LIST_SCHEDULE` | S11.17 | — | 0 | — | nominal |
-| `MON_ENABLE` | S12.1 | — | 0 | — | nominal |
-| `MON_DISABLE` | S12.2 | — | 0 | — | nominal |
-| `MON_ENABLE_DEF` | S12.3 | — | 2 | mon_id | nominal |
-| `MON_DISABLE_DEF` | S12.4 | — | 2 | mon_id | nominal |
-| `MON_ADD_DEF` | S12.6 | — | 13 | mon_id, param_id, check_type, low_limit, high_limit | nominal |
-| `MON_DELETE_DEF` | S12.7 | — | 2 | mon_id | nominal |
-| `MON_REPORT_DEFS` | S12.12 | — | 0 | — | nominal |
-| `S13_CREATE_TRANSFER` | S13.1 | — | 4 | scene_id, size_mb | nominal |
-| `S13_DOWNLOAD_SEGMENT` | S13.3 | — | 4 | transfer_id, segment_num | nominal |
-| `S13_END_TRANSFER` | S13.5 | — | 2 | transfer_id | nominal |
-| `S13_REPORT_STATUS` | S13.9 | — | 2 | transfer_id | nominal |
+| `DELETE_SCHEDULED` | S11.5 | — | 2 | cmd_id | nominal |
+| `LIST_SCHEDULE` | S11.16 | — | 0 | — | nominal |
+| `MON_ENABLE_DEF` | S12.1 | — | 2 | mon_id | nominal |
+| `MON_DISABLE_DEF` | S12.2 | — | 2 | mon_id | nominal |
+| `MON_ADD_DEF` | S12.5 | — | 13 | mon_id, param_id, check_type, low_limit, high_limit | nominal |
+| `MON_DELETE_DEF` | S12.6 | — | 2 | mon_id | nominal |
+| `MON_REPORT_DEFS` | S12.8 | — | 0 | — | nominal |
+| `MON_ENABLE` | S12.15 | — | 0 | — | nominal |
+| `MON_DISABLE` | S12.16 | — | 0 | — | nominal |
+| `S13_CREATE_TRANSFER` | S13.128 | — | 4 | scene_id, size_mb | nominal |
+| `S13_DOWNLOAD_SEGMENT` | S13.130 | — | 4 | transfer_id, segment_num | nominal |
+| `S13_END_TRANSFER` | S13.132 | — | 2 | transfer_id | nominal |
+| `S13_REPORT_STATUS` | S13.133 | — | 2 | transfer_id | nominal |
 | `ENABLE_STORE` | S15.1 | — | 1 | store_id | nominal |
 | `DISABLE_STORE` | S15.2 | — | 1 | store_id | nominal |
-| `DUMP_STORE` | S15.9 | — | 1 | store_id | nominal |
 | `DELETE_STORE` | S15.11 | — | 1 | store_id | caution |
-| `STORE_STATUS` | S15.13 | — | 0 | — | nominal |
+| `STORE_STATUS` | S15.12 | — | 0 | — | nominal |
+| `DUMP_STORE` | S15.128 | — | 1 | store_id | nominal |
 | `CONNECTION_TEST` | S17.1 | — | 0 | — | nominal |
 | `OBCP_LOAD` | S18.1 | — | var | obcp_blob | caution |
 | `OBCP_DELETE` | S18.2 | — | 2 | proc_id | nominal |
 | `OBCP_START` | S18.3 | — | 3 | proc_id, param | nominal |
 | `OBCP_STOP` | S18.4 | — | 2 | proc_id | caution |
-| `OBCP_STATUS_REPORT` | S18.6 | — | 0 | — | nominal |
+| `OBCP_STATUS_REPORT` | S18.8 | — | 0 | — | nominal |
 | `EA_ADD` | S19.1 | — | 6 | ea_id, trigger_kind, trigger_id, action_func_id | nominal |
 | `EA_DELETE` | S19.2 | — | 2 | ea_id | nominal |
 | `EA_ENABLE` | S19.4 | — | 2 | ea_id | nominal |
 | `EA_DISABLE` | S19.5 | — | 2 | ea_id | nominal |
-| `EA_REPORT_DEFS` | S19.8 | — | 0 | — | nominal |
-| `SET_PARAM` | S20.1 | — | 6 | param_id, value | nominal |
-| `GET_PARAM` | S20.3 | — | 2 | param_id | nominal |
+| `EA_REPORT_DEFS` | S19.10 | — | 0 | — | nominal |
+| `GET_PARAM` | S20.1 | — | 2 | param_id | nominal |
+| `SET_PARAM` | S20.3 | — | 6 | param_id, value | nominal |
 
 ## 3. S8.1 Function Management commands
 
@@ -1751,7 +1751,7 @@ Example: `77 01`  (position=1)
 
 **S8.1** · func_id **120** (0x78) · 3 data byte(s) · CRITICAL · readback eps.spacecraft_phase — the achieved mission phase (0x0129)
 
-Declare the mission phase. Nothing else advances the phase past 4 (LEOP): the on-board state machine only implements the automatic power-up chain 1->2->3->4 and the reboot revert to 3, so COMMISSIONING (5) and NOMINAL (6) are ground declarations and this is the telecommand that makes them. WHAT THE PHASE ACTUALLY GATES — the phase is not a label, it is a live interlock on six mechanisms:   * which subsystems tick at all (phases 0-1 tick nothing);   * telecommand acceptance — at phase <= 3 the OBC is running the     bootloader and only the bootloader command subset is accepted     (S17.1, S9.1, S3 beacon HK, S20.1/3, S8.1 funcs 19/20/52-57/61/     66/67/69, and this command);   * the derived spacecraft mode — sc_mode (and its telemetered copy     sat.mode 0x0001) is forced to SAFE at any phase < 6, so the console     header cannot read NOMINAL until this command has been sent;   * arming of the advanced fault-propagation model, which is disarmed     below phase 6 because during LEOP the wheels are legitimately     unpowered;   * the phase-gated legacy FDIR rules (fdir.yaml `min_phase`);   * the propulsion interlock — prop.yaml declares `min_phase: 6`, so     with the phase stuck at 4 no burn can ever be armed.  GUARDS. Out-of-range (> 6) is refused with 0x0C01. Phases 0-2 are pre-separation states owned by the launch vehicle and are never ground-commandable, forced or not (0x0C02) — commanding phase 0 would stop the subsystem ticks that carry the uplink and lock the operator out. Entering an application phase (>= 4) while the OBC is running the bootloader is refused with 0x0C03; boot the application first with OBC_BOOT_APP (func 55) and the state machine advances 3->4 by itself. A BACKWARDS transition is refused with 0x0C04 unless the FORCE flag is set: a real mission does not casually go NOMINAL -> LEOP, but an operator rehearsing a regression or unwinding a premature declaration must be able to, so the answer is reject-with-reason plus an explicit opt-in, not a blanket refusal. Every accepted change raises the S5 event MISSION_PHASE_CHANGED (0x0055) carrying the from and to phases.
+Declare the mission phase. Nothing else advances the phase past 4 (LEOP): the on-board state machine only implements the automatic power-up chain 1->2->3->4 and the reboot revert to 3, so COMMISSIONING (5) and NOMINAL (6) are ground declarations and this is the telecommand that makes them. WHAT THE PHASE ACTUALLY GATES — the phase is not a label, it is a live interlock on six mechanisms:   * which subsystems tick at all (phases 0-1 tick nothing);   * telecommand acceptance — at phase <= 3 the OBC is running the     bootloader and only the bootloader command subset is accepted     (S17.1, S9.128, S3 beacon HK, S20.1/3, S8.1 funcs 19/20/52-57/61/     66/67/69, and this command);   * the derived spacecraft mode — sc_mode (and its telemetered copy     sat.mode 0x0001) is forced to SAFE at any phase < 6, so the console     header cannot read NOMINAL until this command has been sent;   * arming of the advanced fault-propagation model, which is disarmed     below phase 6 because during LEOP the wheels are legitimately     unpowered;   * the phase-gated legacy FDIR rules (fdir.yaml `min_phase`);   * the propulsion interlock — prop.yaml declares `min_phase: 6`, so     with the phase stuck at 4 no burn can ever be armed.  GUARDS. Out-of-range (> 6) is refused with 0x0C01. Phases 0-2 are pre-separation states owned by the launch vehicle and are never ground-commandable, forced or not (0x0C02) — commanding phase 0 would stop the subsystem ticks that carry the uplink and lock the operator out. Entering an application phase (>= 4) while the OBC is running the bootloader is refused with 0x0C03; boot the application first with OBC_BOOT_APP (func 55) and the state machine advances 3->4 by itself. A BACKWARDS transition is refused with 0x0C04 unless the FORCE flag is set: a real mission does not casually go NOMINAL -> LEOP, but an operator rehearsing a regression or unwinding a premature declaration must be able to, so the answer is reject-with-reason plus an explicit opt-in, not a blanket refusal. Every accepted change raises the S5 event MISSION_PHASE_CHANGED (0x0055) carrying the from and to phases.
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -2819,9 +2819,9 @@ Example: `00 00 00`  (device_id=0, state=0)
 
 #### S2_REPORT_STATUS
 
-**S2.6** · 2 data byte(s)
+**S2.8** · 2 data byte(s)
 
-Report device on/off status
+Acquire the on/off status of one device, answered by TM[2,9]
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -3059,9 +3059,9 @@ Example: `00 00 00 00 00 00 00`  (memory_id=0, address=0, length=0)
 
 #### SET_TIME
 
-**S9.1** · 4 data byte(s)
+**S9.128** · 4 data byte(s)
 
-Set spacecraft time
+Set spacecraft time (mission-specific TC[9,128]; ECSS-E-ST-70-41C has no set-time request)
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -3072,9 +3072,9 @@ Example: `00 00 00 00`  (cuc_seconds=0)
 
 #### REQUEST_TIME
 
-**S9.2** · 0 data byte(s)
+**S9.129** · 0 data byte(s)
 
-Request time report
+Request a one-shot time report, answered by TM[9,2] (mission-specific TC[9,129])
 
 *Aliases:* TIME_REPORT_REQUEST
 
@@ -3083,6 +3083,36 @@ Request time report
 Example: ``
 
 ### 4.6 Service 11 — Time-tagged Scheduling
+
+#### ENABLE_SCHEDULE
+
+**S11.1** · 0 data byte(s)
+
+Enable TC schedule execution
+
+*No arguments.*
+
+Example: ``
+
+#### DISABLE_SCHEDULE
+
+**S11.2** · 0 data byte(s)
+
+Disable TC schedule execution
+
+*No arguments.*
+
+Example: ``
+
+#### DELETE_ALL_SCHEDULED
+
+**S11.3** · 0 data byte(s) · CAUTION
+
+Reset the time-based schedule: execution DISABLED and every scheduled command deleted (TC[11,3]); re-enable with ENABLE_SCHEDULE
+
+*No arguments.*
+
+Example: ``
 
 #### SCHEDULE_TC
 
@@ -3104,7 +3134,7 @@ Example: _variable length — see the field table_
 
 #### DELETE_SCHEDULED
 
-**S11.7** · 2 data byte(s)
+**S11.5** · 2 data byte(s)
 
 Delete scheduled command by ID
 
@@ -3115,41 +3145,11 @@ Delete scheduled command by ID
 
 Example: `00 00`  (cmd_id=0)
 
-#### DISABLE_SCHEDULE
-
-**S11.9** · 0 data byte(s)
-
-Disable TC schedule execution
-
-*No arguments.*
-
-Example: ``
-
-#### DELETE_ALL_SCHEDULED
-
-**S11.11** · 0 data byte(s) · CAUTION
-
-Delete all scheduled commands
-
-*No arguments.*
-
-Example: ``
-
-#### ENABLE_SCHEDULE
-
-**S11.13** · 0 data byte(s)
-
-Enable TC schedule execution
-
-*No arguments.*
-
-Example: ``
-
 #### LIST_SCHEDULE
 
-**S11.17** · 0 data byte(s)
+**S11.16** · 0 data byte(s)
 
-Request schedule summary report
+Detail-report all scheduled commands, answered by TM[11,10]
 
 *No arguments.*
 
@@ -3157,31 +3157,11 @@ Example: ``
 
 ### 4.7 Service 12 — On-board Monitoring
 
-#### MON_ENABLE
-
-**S12.1** · 0 data byte(s)
-
-Enable on-board parameter monitoring
-
-*No arguments.*
-
-Example: ``
-
-#### MON_DISABLE
-
-**S12.2** · 0 data byte(s)
-
-Disable on-board parameter monitoring
-
-*No arguments.*
-
-Example: ``
-
 #### MON_ENABLE_DEF
 
-**S12.3** · 2 data byte(s)
+**S12.1** · 2 data byte(s)
 
-Enable ONE monitoring definition (12,1 enables the whole service)
+Enable ONE monitoring definition (12,15 enables the whole service)
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -3193,9 +3173,9 @@ Example: `00 00`  (mon_id=0)
 
 #### MON_DISABLE_DEF
 
-**S12.4** · 2 data byte(s)
+**S12.2** · 2 data byte(s)
 
-Disable ONE monitoring definition (12,2 disables the whole service)
+Disable ONE monitoring definition (12,16 disables the whole service)
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -3207,7 +3187,7 @@ Example: `00 00`  (mon_id=0)
 
 #### MON_ADD_DEF
 
-**S12.6** · 13 data byte(s)
+**S12.5** · 13 data byte(s)
 
 Add parameter monitoring definition (mon_id addresses the definition, not the parameter)
 
@@ -3229,7 +3209,7 @@ Example: `00 00 00 00 00 00 00 00 00 00 00 00 00`  (mon_id=0, param_id=0, check_
 
 #### MON_DELETE_DEF
 
-**S12.7** · 2 data byte(s)
+**S12.6** · 2 data byte(s)
 
 Delete parameter monitoring definition
 
@@ -3243,9 +3223,29 @@ Example: `00 00`  (mon_id=0)
 
 #### MON_REPORT_DEFS
 
-**S12.12** · 0 data byte(s)
+**S12.8** · 0 data byte(s)
 
-Report all monitoring definitions -> TM(12,13)
+Report all monitoring definitions -> TM(12,9)
+
+*No arguments.*
+
+Example: ``
+
+#### MON_ENABLE
+
+**S12.15** · 0 data byte(s)
+
+Enable on-board parameter monitoring
+
+*No arguments.*
+
+Example: ``
+
+#### MON_DISABLE
+
+**S12.16** · 0 data byte(s)
+
+Disable on-board parameter monitoring
 
 *No arguments.*
 
@@ -3255,9 +3255,9 @@ Example: ``
 
 #### S13_CREATE_TRANSFER
 
-**S13.1** · 4 data byte(s)
+**S13.128** · 4 data byte(s)
 
-Create a download transfer session for a STORED image product. 2026-08b PL-c: the session is now bound to a real catalogue entry. A scene that is not in the payload's image catalogue is REFUSED (S1.8 error 0x0003 plus a TM(13,4) NAK) — previously a transfer for scene 9999 against an EMPTY catalogue returned transfer_id 1, 4 MB and ACTIVE, so the ground could open, run and complete the download of an image that had never been taken. Use PAYLOAD_GET_IMAGE_CATALOG (S8 func 32) to see what is actually on board. The session is sized from the product's own COMPRESSED size, so `size_mb` is now advisory: it is ignored whenever the scene is catalogued. TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fields are appended, so a decoder that reads only the transfer id is unaffected; `crc32` is the checksum the instrument computed over the product at capture, and the ground should recompute it over the received blocks — a CORRUPT product (catalogue status 2) will not match, which is how a corrupted image is now diagnosable.
+Create a download transfer session for a STORED image product. 2026-08b PL-c: the session is now bound to a real catalogue entry. A scene that is not in the payload's image catalogue is REFUSED (S1.8 error 0x0003 plus a TM(13,131) NAK) — previously a transfer for scene 9999 against an EMPTY catalogue returned transfer_id 1, 4 MB and ACTIVE, so the ground could open, run and complete the download of an image that had never been taken. Use PAYLOAD_GET_IMAGE_CATALOG (S8 func 32) to see what is actually on board. The session is sized from the product's own COMPRESSED size, so `size_mb` is now advisory: it is ignored whenever the scene is catalogued. TM(13,129) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fields are appended, so a decoder that reads only the transfer id is unaffected; `crc32` is the checksum the instrument computed over the product at capture, and the ground should recompute it over the received blocks — a CORRUPT product (catalogue status 2) will not match, which is how a corrupted image is now diagnosable.
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -3271,7 +3271,7 @@ Example: `00 00 00 00`  (scene_id=0, size_mb=0)
 
 #### S13_DOWNLOAD_SEGMENT
 
-**S13.3** · 4 data byte(s)
+**S13.130** · 4 data byte(s)
 
 Request one 1024-byte segment of image data. The bytes are DERIVED from the product (a keyed stream over the catalogue entry's data_seed), so the same segment requested twice is identical and the whole product checksums to the crc32 that S13_CREATE_TRANSFER reported. They used to be a `(segment_num + i) % 256` ramp identical for every scene.
 
@@ -3287,7 +3287,7 @@ Example: `00 00 00 00`  (transfer_id=0, segment_num=0)
 
 #### S13_END_TRANSFER
 
-**S13.5** · 2 data byte(s)
+**S13.132** · 2 data byte(s)
 
 Complete transfer session and free resources. 2026-08b PL-c: it now really does free them — a session whose blocks were ALL sent deletes the product and returns its storage (event 0x0614, 0x0647/0x0648 fall). Previously nothing was freed, so a spacecraft could downlink its entire store and still report it full. A partial or aborted session leaves the product on board, which is the "the pass dropped, re-dump next orbit" case this service exists for.
 
@@ -3301,7 +3301,7 @@ Example: `00 00`  (transfer_id=0)
 
 #### S13_REPORT_STATUS
 
-**S13.9** · 2 data byte(s)
+**S13.133** · 2 data byte(s)
 
 Get transfer progress status
 
@@ -3342,24 +3342,11 @@ Disable onboard TM store
 
 Example: `00`  (store_id=0)
 
-#### DUMP_STORE
-
-**S15.9** · 1 data byte(s)
-
-Dump contents of onboard TM store
-
-| Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
-|---|---|---|---|---|---|---|
-| `store_id` | uint8 | 0 | — | raw = eng | — | — |
-
-
-Example: `00`  (store_id=0)
-
 #### DELETE_STORE
 
 **S15.11** · 1 data byte(s) · CAUTION
 
-Delete contents of onboard TM store
+Delete the contents of an onboard TM store (TC[15,11]; EOSAT-1 deletes the whole store, no time limit)
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -3370,13 +3357,26 @@ Example: `00`  (store_id=0)
 
 #### STORE_STATUS
 
-**S15.13** · 0 data byte(s)
+**S15.12** · 0 data byte(s)
 
-Request onboard TM store status
+Summary-report the onboard TM stores (fill, counts, flags), answered by TM[15,13]
 
 *No arguments.*
 
 Example: ``
+
+#### DUMP_STORE
+
+**S15.128** · 1 data byte(s)
+
+Dump the whole contents of an onboard TM store, then clear it (mission-specific TC[15,128])
+
+| Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
+|---|---|---|---|---|---|---|
+| `store_id` | uint8 | 0 | — | raw = eng | — | — |
+
+
+Example: `00`  (store_id=0)
 
 ### 4.10 Service 17 — Connection Test
 
@@ -3452,9 +3452,9 @@ Example: `00 00`  (proc_id=0)
 
 #### OBCP_STATUS_REPORT
 
-**S18.6** · 0 data byte(s)
+**S18.8** · 0 data byte(s)
 
-Request OBCP status report — TM(18,7) lists every loaded procedure with run state and current step
+Request OBCP status report — TM(18,9) lists every loaded procedure with run state and current step
 
 *No arguments.*
 
@@ -3524,9 +3524,9 @@ Example: `00 00`  (ea_id=0)
 
 #### EA_REPORT_DEFS
 
-**S19.8** · 0 data byte(s)
+**S19.10** · 0 data byte(s)
 
-Report all event-action definitions -> TM(19,128)
+Report all event-action definitions -> TM(19,11)
 
 *No arguments.*
 
@@ -3534,9 +3534,22 @@ Example: ``
 
 ### 4.13 Service 20 — Parameter Management
 
+#### GET_PARAM
+
+**S20.1** · 2 data byte(s)
+
+Request parameter value
+
+| Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
+|---|---|---|---|---|---|---|
+| `param_id` | uint16 | 0 | — | raw = eng | — | — |
+
+
+Example: `00 00`  (param_id=0)
+
 #### SET_PARAM
 
-**S20.1** · 6 data byte(s)
+**S20.3** · 6 data byte(s)
 
 Set parameter value
 
@@ -3547,19 +3560,6 @@ Set parameter value
 
 
 Example: `00 00 00 00 00 00`  (param_id=0, value=0)
-
-#### GET_PARAM
-
-**S20.3** · 2 data byte(s)
-
-Request parameter value
-
-| Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
-|---|---|---|---|---|---|---|
-| `param_id` | uint16 | 0 | — | raw = eng | — | — |
-
-
-Example: `00 00`  (param_id=0)
 
 ## 5. MCS quick commands
 

@@ -2,12 +2,12 @@
 
 A bare ``MagicMock`` engine silently breaks two pieces of the dispatcher API:
 
-* ``engine.param_visibility(pid)`` — S20.3 refuses any parameter whose
+* ``engine.param_visibility(pid)`` — S20.1 refuses any parameter whose
   visibility is not ``"real"`` (ground-derived / instructor-only values the
   spacecraft could not report). On a MagicMock the call returns a mock, which
-  is never ``"real"``, so every S20.3 read is refused.
+  is never ``"real"``, so every S20.1 read is refused.
 * ``engine.tm_builder.pack_tm_segmented(...)`` — the "report all" services
-  (TM(11,18), TM(12,13), TM(19,128)) segment on the CCSDS grouping flags. On
+  (TM(11,10), TM(12,9), TM(19,11)) segment on the CCSDS grouping flags. On
   a mock builder the call returns a MagicMock of length 0, so every report is
   silently empty and negative tests pass without testing anything.
 

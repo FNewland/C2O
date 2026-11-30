@@ -14,7 +14,7 @@
 #                      low  -> only a lower-limit crossing (low yield)
 #                      any  -> either (default; right for symmetric bands such
 #                              as wheel overspeed ±5000 rpm or tank pressure)
-#                    The other side is still reported to the ground (TM(12,9)
+#                    The other side is still reported to the ground (TM(12,12)
 #                    + S5 0x9xxx); it just does not drive this action.
 #   action_func_id   the S8 function dispatched when the rule fires
 #
@@ -26,8 +26,8 @@
 # read as kind `event`.
 #
 # The trigger ids themselves are UNCHANGED by the disambiguation. Where a
-# rule's chosen id does not agree with its own description (1001, 1002, 1003,
-# 2004) that is trigger drift, an FDIR-domain decision owned by Flight Ops; it
+# rule's chosen id does not agree with its own description (1001, 2004; 1002
+# and 1003 were corrected on 2026-11-28) that is trigger drift, an FDIR-domain decision owned by Flight Ops; it
 # is recorded in tests/test_content/test_s19_rules_content.py (KNOWN_TRIGGER_DRIFT)
 # rather than silently "fixed" here. The same applies to the rules whose
 # action_func_id contradicts their description (KNOWN_MISROUTED).
@@ -36,7 +36,9 @@
 # the OBC in SAFE, not drive the battery heater), every rule whose function id
 # or missing argument bytes were unambiguous given its own description was
 # corrected: 3001, 3002, 3003, 4002, 5003, 5004, 6001, 6002. The rest
-# (1002, 1003, 5001, 5002) stay pinned in KNOWN_MISROUTED for Flight Ops
+# (1002, 1003, 5001, 5002, and 6003 found later) were corrected on
+# 2026-11-28 by the author's ruling before the Book 2 baseline freeze, with
+# the 1002/1003 triggers moved to BATTERY_SOC_CRITICAL (0x0102)
 # (1004/1005 corrected 2026-11-03, then deleted the same day, below).
 # 2026-11-03 (Franz's ruling): ea 1001 fired on BATTERY_SOC_CRITICAL but
 # dispatched func 10 = AOCS_SLEW_TO, so the payload stayed on. It now
@@ -71,18 +73,20 @@ s19_rules:
   - name: eps_soc_critical_fpa_cooler_off
     ea_id: 1002
     trigger:
-      kind: event          # 0x0100 = EPS_MODE_CHANGE. NOTE: description says "SoC critical" (=0x0102) — trigger drift, flagged for Flight Ops, id unchanged
-      id: 0x0100   # was: SOC_CRITICAL (battery <20%)
-    action_func_id: 11   # S8 func 11: FPA cooler OFF
+      kind: event          # 0x0102 = BATTERY_SOC_CRITICAL (2026-11-28; was 0x0100 EPS_MODE_CHANGE, trigger drift)
+      id: 0x0102
+    action_func_id: 17   # S8 func 17: EPS_FPA_COOLER (2026-11-28; was 11 = AOCS_CHECK_MOMENTUM, misrouted)
+    action_data: [0]     # on = 0 -> cooler OFF
     description: "EPS Battery SoC Critical -> FPA Cooler Off"
     enabled: true
 
   - name: eps_soc_critical_payload_power_off
     ea_id: 1003
     trigger:
-      kind: event          # 0x0100 = EPS_MODE_CHANGE. NOTE: description says "SoC critical" — trigger drift, flagged for Flight Ops, id unchanged
-      id: 0x0100   # was: SOC_CRITICAL
-    action_func_id: 14   # S8 func 14: power line OFF (dynamic load shedding)
+      kind: event          # 0x0102 = BATTERY_SOC_CRITICAL (2026-11-28; was 0x0100 EPS_MODE_CHANGE, trigger drift)
+      id: 0x0102
+    action_func_id: 16   # S8 func 16: EPS_PAYLOAD_MODE (2026-11-28; was 14 = AOCS_RW_RAMP_DOWN, misrouted)
+    action_data: [0]     # mode 0 = payload power OFF (releases the FPA cooler)
     description: "EPS Battery SoC Critical -> Payload Power Off"
     enabled: true
 
@@ -161,7 +165,7 @@ s19_rules:
     trigger:
       kind: param          # S12 monitor on 0x0406 TCS OBC temperature
       id: 0x0406   # was: TCS OBC temperature (from S12)
-      limit: high          # OVERtemp only (2026-11-03). The monitor also has a LOW limit, and the rule used to fire on it: every OBC cold soak put the OBC in SAFE. A cold OBC is the OBC heater thermostat's job; the low crossing is still reported (TM(12,9) + S5 0x9406) for the ground (manual 08 §OBC under-temperature)
+      limit: high          # OVERtemp only (2026-11-03). The monitor also has a LOW limit, and the rule used to fire on it: every OBC cold soak put the OBC in SAFE. A cold OBC is the OBC heater thermostat's job; the low crossing is still reported (TM(12,12) + S5 0x9406) for the ground (manual 08 §OBC under-temperature)
     action_func_id: 50   # S8 func 50: OBC_SET_MODE. Was func 40 = HEATER_BATTERY with no argument (author ruling 2026-10-30).
     action_data: [1]     # mode 1 = SAFE
     description: "TCS OBC Overtemp -> OBC Safe Mode"
@@ -209,8 +213,8 @@ s19_rules:
     trigger:
       kind: event          # 0x0301 = OBC_REBOOT in event_catalog.yaml
       id: 0x0301   # was: OBC_REBOOT
-    action_func_id: 42   # S8 func 42: OBC reboot
-    description: "OBC Reboot Event -> Acknowledge"
+    action_func_id: 61   # S8 func 61: OBC_DIAGNOSTIC — a health report, no state change (2026-11-28; was 42 = HEATER_THRUSTER, misrouted). Allowed in the bootloader.
+    description: "OBC Reboot Event -> Acknowledge (OBC diagnostic report)"
     enabled: true
 
   - name: obdh_excessive_reboots_switch_bus
@@ -218,8 +222,9 @@ s19_rules:
     trigger:
       kind: param          # S12 monitor on 0x030A OBDH reboot count
       id: 0x030A   # was: OBDH reboot_count (from S12)
-    action_func_id: 44   # S8 func 44: OBC select bus (switch CAN bus)
-    description: "OBDH Excessive Reboots -> Switch CAN Bus"
+    action_func_id: 54   # S8 func 54: OBC_SELECT_BUS (2026-11-28; was 44 = HEATER_SET_SETPOINT, misrouted)
+    action_data: [1]     # bus 1 = CAN bus B, the redundant bus
+    description: "OBDH Excessive Reboots -> Switch CAN Bus (select bus B)"
     enabled: true
 
   - name: obdh_memory_errors_scrub
@@ -268,8 +273,8 @@ s19_rules:
     trigger:
       kind: param          # S12 monitor on 0x0609 payload checksum errors
       id: 0x0609   # was: Payload checksum_errors (from S12)
-    action_func_id: 26   # S8 func 26: get_image_catalog (diagnostics)
-    description: "Payload Checksum Errors -> Verify Data"
+    action_func_id: 32   # S8 func 32: PAYLOAD_GET_IMAGE_CATALOG — reports each product's status (2026-11-28; was 26 = PAYLOAD_SET_MODE with no argument, misrouted)
+    description: "Payload Checksum Errors -> Verify Data (image catalogue report)"
     enabled: true
 
   # ===== Reaction Wheel Monitoring =====
@@ -318,7 +323,7 @@ s19_rules:
   # off based on the seriousness of the fault, and/or the load-shed will send
   # it off automatically." The degraded-string DETECTION stays on board — the
   # S12 yield monitors 0x014C/0x014D (valid only while the string is lit,
-  # repetition 30) report TM(12,9) and the S5 event 0x914C/0x914D — but no
+  # repetition 30) report TM(12,12) and the S5 event 0x914C/0x914D — but no
   # S19 rule acts on it any more. A PUS S19 definition always names an action,
   # so the former ea 1004/1005 (-> EPS_POWER_OFF payload) are deleted rather
   # than left action-less. The ground decides with CTG-009 (yield + power

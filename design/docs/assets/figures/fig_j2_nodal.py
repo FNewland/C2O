@@ -14,7 +14,7 @@ incs_deg = np.linspace(0, 180, 361)
 incs = np.deg2rad(incs_deg)
 altitudes = [300, 500, 700, 900, 1200]
 
-fig, ax = plt.subplots(figsize=(8.6, 5.2))
+fig, ax = plt.subplots(figsize=(5.3, 4.4))
 for h in altitudes:
     a = RE + h
     n = np.sqrt(mu / a**3)
@@ -23,14 +23,15 @@ for h in altitudes:
 
 SSO = 0.9856
 ax.axhline(SSO, color=COLORS["accent_2"], lw=2.0, ls="--",
-           label=f"SSO target Ω̇ = +{SSO} °/day")
+           label=f"SSO target $\\dot{{\\Omega}}$ = +{SSO} °/day")
 ax.axhline(0, color=COLORS["grey_light"], lw=0.8)
 ax.set_xlim(0, 180)
 ax.set_ylim(-9, 9)
 ax.set_xlabel("Inclination (deg)")
-ax.set_ylabel("Nodal regression rate Ω̇ (°/day)")
-ax.set_title("J₂ nodal regression vs inclination — Sun-synchronous condition shown")
-ax.legend(loc="lower right", fontsize=9, ncol=2)
+ax.set_ylabel("Nodal regression rate $\\dot{\\Omega}$ (°/day)")
+ax.set_title("J₂ nodal regression vs inclination\nSun-synchronous condition shown", fontsize=10.5)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), fontsize=8.5, ncol=3,
+          columnspacing=1.2, handlelength=1.8)
 
 a = RE + 700
 n = np.sqrt(mu / a**3)

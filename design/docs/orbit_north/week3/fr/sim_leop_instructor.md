@@ -117,8 +117,9 @@ l'arborescence du simulateur le 2026-10-30). La console les affiche sous leur
 champ `name:` : *No Telemetry at AOS*, *LCL Overcurrent Trip*,
 *Reaction Wheel Stuck at Speed*, *Star Tracker Failure*, *OBC
 Watchdog Reset*, *CAN Bus A Failure* et *Ground Station Antenna
-Failure*. Le catalogue du guide de l'enseignant (§5.10.2) indique CTG-026
-à côté de CTG-007 pour `aocs_actuator_stuck.yaml`.
+Failure*. Le catalogue du guide de l'enseignant (§5.10.2) indique CTG-007 pour
+`aocs_actuator_stuck.yaml` ; CTG-026 (actionneur bloqué) a été fusionnée
+dans CTG-007 (livre 2, §18.8, fiches retirées).
 
 ### Carte d'injection
 

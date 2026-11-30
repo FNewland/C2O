@@ -35,7 +35,7 @@
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/22-battery",
    "en_hash": "97b9ad33cb378048",
-   "fr_hash": "964372366af4b737"
+   "fr_hash": "8c471c663d234f28"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/23-power-distribution-module-pdm",
@@ -49,8 +49,8 @@
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/23-power-distribution-module-pdm/switchable-lines",
-   "en_hash": "1a102b73f107010e",
-   "fr_hash": "bbfa3e8ac2669bde"
+   "en_hash": "5849e51c087f9b63",
+   "fr_hash": "a9be26f35ec0fcee"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/23-power-distribution-module-pdm/load-shed-order",
@@ -64,8 +64,8 @@
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/24-dedicated-pdm-command-channel",
-   "en_hash": "7a996ca3a1b75357",
-   "fr_hash": "48ab3cba1e0d5566"
+   "en_hash": "61dc7d8b85b9ceda",
+   "fr_hash": "bead81a99129edef"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/25-separation-timer-circuit",
@@ -85,7 +85,7 @@
   {
    "id": "eosat-1-electrical-power-subsystem-eps/3-power-modes/32-orbit-average-budget-worst-beta-eol",
    "en_hash": "8571bf90d9b50682",
-   "fr_hash": "9bfeb81ec27872fe"
+   "fr_hash": "564efcf5469cbafd"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/4-telemetry-parameters",
@@ -104,8 +104,8 @@
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/6-relevant-commands",
-   "en_hash": "f5d4237536629d79",
-   "fr_hash": "f33013c97348ce8e"
+   "en_hash": "43072827bfbef754",
+   "fr_hash": "3d142352178bb2f3"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/6-relevant-commands/61-battery-heater-control",
@@ -120,7 +120,7 @@
   {
    "id": "eosat-1-electrical-power-subsystem-eps/8-failure-modes",
    "en_hash": "2593e3f326126517",
-   "fr_hash": "11e1e0f4ff3ed9c1"
+   "fr_hash": "0607a1f620c757f2"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/8-failure-modes/81-per-panel-degradation-and-loss",
@@ -129,9 +129,9 @@
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/8-failure-modes/82-progressive-load-shed-thresholds",
-   "en_hash": "6f684a69fc5a9ed5",
-   "fr_hash": "6cef7a38a10a69c9"
+   "en_hash": "711e46934a35b958",
+   "fr_hash": "f54ea3536fd72f46"
   }
  ],
- "en_commit": "08e21e1"
+ "en_commit": "94106f9"
 }

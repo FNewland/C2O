@@ -1,0 +1,3 @@
+EOL-001: starts p.14 (verso), steps p.15
+EOL-002: starts p.16 (verso), steps p.17
+EOL-003: starts p.18 (verso), steps p.19

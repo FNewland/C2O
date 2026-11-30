@@ -178,9 +178,9 @@ code 0x0A08.
 **Verify:** `aocs.gyro_cal_result` (0x02CF) == 1 sous 30s --- SUCCESS
 **Verify:** `aocs.gyro_cal_reject` (0x02D0) == 0 sous 30s
 **Verify:** `event 0x0211 AOCS_GYRO_CAL_COMPLETE` reçu sous 30s
-**TC:** `GET_PARAM(param_id=0x02CB)` (Service 20, Subtype 3) --- biais X estimé
-**TC:** `GET_PARAM(param_id=0x02CC)` (Service 20, Subtype 3) --- biais Y estimé
-**TC:** `GET_PARAM(param_id=0x02CD)` (Service 20, Subtype 3) --- biais Z estimé
+**TC:** `GET_PARAM(param_id=0x02CB)` (Service 20, Subtype 1) --- biais X estimé
+**TC:** `GET_PARAM(param_id=0x02CC)` (Service 20, Subtype 1) --- biais Y estimé
+**TC:** `GET_PARAM(param_id=0x02CD)` (Service 20, Subtype 1) --- biais Z estimé
 **Verify:** `aocs.gyro_cal_bias_x` (0x02CB) rapporté sous 20s --- consigner
 **Verify:** `aocs.gyro_cal_bias_y` (0x02CC) rapporté sous 20s --- consigner
 **Verify:** `aocs.gyro_cal_bias_z` (0x02CD) rapporté sous 20s --- consigner

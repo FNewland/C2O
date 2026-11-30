@@ -49,8 +49,8 @@
   },
   {
    "id": "eosat-1-leop-operations-guide/3-separation-sequence/35-beacon-transmission-start",
-   "en_hash": "bff05ffc12aef912",
-   "fr_hash": "31e4ff15a4f074a1"
+   "en_hash": "bfbd213f097cce07",
+   "fr_hash": "ad9c017e92605dfe"
   },
   {
    "id": "eosat-1-leop-operations-guide/4-first-contact--rf-acquisition",
@@ -64,13 +64,13 @@
   },
   {
    "id": "eosat-1-leop-operations-guide/4-first-contact--rf-acquisition/42-beacon-tm-interpretation",
-   "en_hash": "fa25aecb3c627f79",
-   "fr_hash": "cfbf5c20e62a5872"
+   "en_hash": "8cdaac6604cd8719",
+   "fr_hash": "3603cb013a3adbc8"
   },
   {
    "id": "eosat-1-leop-operations-guide/4-first-contact--rf-acquisition/43-first-contact-procedure",
-   "en_hash": "17dbc36d4ee0a6e0",
-   "fr_hash": "0f4c71e45d848331"
+   "en_hash": "2d29b2460be41b92",
+   "fr_hash": "cea8c55dc876e06d"
   },
   {
    "id": "eosat-1-leop-operations-guide/5-bootloader-operations",
@@ -84,8 +84,8 @@
   },
   {
    "id": "eosat-1-leop-operations-guide/5-bootloader-operations/52-restricted-commands-in-the-bootloader",
-   "en_hash": "32575522ea328259",
-   "fr_hash": "f78da1cf5eb15bfa"
+   "en_hash": "839b713788a95536",
+   "fr_hash": "e85cd7b0cb155eb4"
   },
   {
    "id": "eosat-1-leop-operations-guide/6-application-boot-and-verification",
@@ -99,8 +99,8 @@
   },
   {
    "id": "eosat-1-leop-operations-guide/6-application-boot-and-verification/62-post-boot-verification",
-   "en_hash": "d270caa1fbc54ce0",
-   "fr_hash": "84b7caa417741d0a"
+   "en_hash": "d6ab29b2921eb7dc",
+   "fr_hash": "4bccd3410060851c"
   },
   {
    "id": "eosat-1-leop-operations-guide/6-application-boot-and-verification/63-recovery-from-failed-boot",
@@ -268,5 +268,5 @@
    "fr_hash": "9dda5fbfec2ee26e"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

@@ -69,8 +69,8 @@
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/mission-control-system-mcs/limit-colouring",
-   "en_hash": "60c32570be142271",
-   "fr_hash": "f39c421ce0d8e238"
+   "en_hash": "b0aca2b609369014",
+   "fr_hash": "ea7f98e1fc2d54ec"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/mission-control-system-mcs/console-seats",
@@ -109,13 +109,13 @@
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/commanding-the-spacecraft/example-1-simple-mode-change",
-   "en_hash": "c2816e3f172121f6",
-   "fr_hash": "b7168a9cab6afd8c"
+   "en_hash": "5f646cd6c420cb9f",
+   "fr_hash": "b89703634a63ee31"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/commanding-the-spacecraft/example-2-complex-command-imaging-pass",
-   "en_hash": "fd4623a0e26bf2a3",
-   "fr_hash": "da3da889e7ea7333"
+   "en_hash": "ad9754eaf3017997",
+   "fr_hash": "175bd0ea263fe1d8"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/commanding-the-spacecraft/command-error-recovery",
@@ -214,8 +214,8 @@
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/common-operational-scenarios/scenario-1-standard-imaging-pass-60-minutes",
-   "en_hash": "3db4f621238e0105",
-   "fr_hash": "38ce7d8c7951b166"
+   "en_hash": "a74aa8d0c5dc747d",
+   "fr_hash": "264ba7ea14e85381"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/common-operational-scenarios/scenario-2-safe-mode-recovery-post-anomaly",
@@ -229,8 +229,8 @@
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/common-operational-scenarios/scenario-4-scheduled-maintenance-window",
-   "en_hash": "8e7f24c67a3aeac9",
-   "fr_hash": "6b058733b7464a13"
+   "en_hash": "a8d5bfe59d7fcf90",
+   "fr_hash": "d765a1312c2492b4"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/trends-and-history",
@@ -319,13 +319,13 @@
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/appendix-common-commands-quick-reference/slowest-commands-10-seconds",
-   "en_hash": "baa586e86a361854",
-   "fr_hash": "8f347bc1e27763c6"
+   "en_hash": "70131dab8e63e7df",
+   "fr_hash": "f8ab76378ace4f71"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/appendix-common-commands-quick-reference/most-critical-safety-limiting",
-   "en_hash": "a7403fd23fa7d8cd",
-   "fr_hash": "28b617c5619a3bd8"
+   "en_hash": "8545ca4e1e47532f",
+   "fr_hash": "dac9798d22a13c82"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/leop-commissioning-sequence",
@@ -335,7 +335,7 @@
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/leop-commissioning-sequence/overview",
    "en_hash": "f8727bfdd747714e",
-   "fr_hash": "f7cb8d3234b17422"
+   "fr_hash": "7ac79c1fac7e4d57"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/leop-commissioning-sequence/spacecraft-phases",
@@ -359,7 +359,7 @@
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/leop-commissioning-sequence/nominal-commissioning-sequence-73-steps/pass-2-obc-boot-initial-power-troll-t-01-53",
-   "en_hash": "2b4eac9ffa7e4e8b",
+   "en_hash": "127d18d6aec1a56e",
    "fr_hash": "77a0508a4ce02b14"
   },
   {
@@ -414,8 +414,8 @@
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/leop-commissioning-sequence/nominal-commissioning-sequence-73-steps/pass-13-high-rate-downlink-test-troll-t-19-08",
-   "en_hash": "d06a8027ebdab1de",
-   "fr_hash": "7dc24ca28649f27e"
+   "en_hash": "44ef0268cd99bdb4",
+   "fr_hash": "a155cedf6742a5c3"
   },
   {
    "id": "operations-guide-eosat-1-spacecraft-simulator/leop-commissioning-sequence/nominal-commissioning-sequence-73-steps/pass-14-fdir-arming-system-test-iqaluit-t-19-45",
@@ -473,5 +473,5 @@
    "fr_hash": "be0fc2c2cfac45ae"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "c14c476"
 }

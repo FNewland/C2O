@@ -652,7 +652,7 @@ phases:
       - id: CDR-EC-10
         question: "Do the budgets close with the CDR system margin?"
         category: budgets
-        evidence: "dry mass × (1 + CDR system margin) <= mass target AND power demand × (1 + CDR system margin) <= EOL array power (margin_policy.yaml system_margin_ladder: 10 %)"
+        evidence: "dry mass × (1 + CDR system margin) <= mass target AND power demand × (1 + CDR system margin) <= EOL array power (margin_policy.yaml system_margin_ladder: 5 %)"
         status: auto
         priority: must_pass
         owner_seat: systems_engineer

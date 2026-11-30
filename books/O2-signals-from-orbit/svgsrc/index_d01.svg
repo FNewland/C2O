@@ -1,0 +1,64 @@
+<svg viewBox="0 0 640 452" role="img" aria-label="The signal's journey through the book in seventeen steps. Part I: 1 wave, 2 modulation, 3 stack, 4 orbit, 5 noise, 6 link. Part II: 7 antenna, 8 samples, 9 choice. Part III: 10 detect, 11 estimate, 12 sync, 13 identify, 14 demodulate. Part IV: 15 descramble, 16 decode, 17 measure.">
+<defs><marker id="ixarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path d="M78 62 H146 M182 62 H250 M286 62 H354 M390 62 H458 M494 62 H562 M598 62 H624 V113 H24 V174 H42" fill="none" stroke="currentColor" stroke-opacity=".55"/>
+<text x="40" y="24" font-size="15" font-weight="700" letter-spacing="0.6" fill="currentColor">PART I · WAVES, SIGNALS AND THE LINK</text>
+<circle cx="60" cy="62" r="18" class="fig-sig" fill-opacity=".18" stroke-width="1.5"/>
+<text x="60" y="67.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">1</text>
+<text x="60" y="100" font-size="15" fill="currentColor" text-anchor="middle">wave</text>
+<circle cx="164" cy="62" r="18" class="fig-sig" fill-opacity=".18" stroke-width="1.5"/>
+<text x="164" y="67.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">2</text>
+<text x="164" y="100" font-size="15" fill="currentColor" text-anchor="middle">modulation</text>
+<circle cx="268" cy="62" r="18" class="fig-sig" fill-opacity=".18" stroke-width="1.5"/>
+<text x="268" y="67.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">3</text>
+<text x="268" y="100" font-size="15" fill="currentColor" text-anchor="middle">stack</text>
+<circle cx="372" cy="62" r="18" class="fig-sig" fill-opacity=".18" stroke-width="1.5"/>
+<text x="372" y="67.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">4</text>
+<text x="372" y="100" font-size="15" fill="currentColor" text-anchor="middle">orbit</text>
+<circle cx="476" cy="62" r="18" class="fig-sig" fill-opacity=".18" stroke-width="1.5"/>
+<text x="476" y="67.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">5</text>
+<text x="476" y="100" font-size="15" fill="currentColor" text-anchor="middle">noise</text>
+<circle cx="580" cy="62" r="18" class="fig-sig" fill-opacity=".18" stroke-width="1.5"/>
+<text x="580" y="67.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">6</text>
+<text x="580" y="100" font-size="15" fill="currentColor" text-anchor="middle">link</text>
+<path d="M78 174 H146 M182 174 H250 M286 174 H624 V225 H24 V286 H42" fill="none" stroke="currentColor" stroke-opacity=".55"/>
+<text x="40" y="136" font-size="15" font-weight="700" letter-spacing="0.6" fill="currentColor">PART II · THE GROUND STATION</text>
+<circle cx="60" cy="174" r="18" class="fig-noise" fill-opacity=".2" stroke-width="1.5"/>
+<text x="60" y="179.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
+<text x="60" y="212" font-size="15" fill="currentColor" text-anchor="middle">antenna</text>
+<circle cx="164" cy="174" r="18" class="fig-noise" fill-opacity=".2" stroke-width="1.5"/>
+<text x="164" y="179.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">8</text>
+<text x="164" y="212" font-size="15" fill="currentColor" text-anchor="middle">samples</text>
+<circle cx="268" cy="174" r="18" class="fig-noise" fill-opacity=".2" stroke-width="1.5"/>
+<text x="268" y="179.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">9</text>
+<text x="268" y="212" font-size="15" fill="currentColor" text-anchor="middle">choice</text>
+<path d="M78 286 H146 M182 286 H250 M286 286 H354 M390 286 H458 M494 286 H624 V337 H24 V398 H42" fill="none" stroke="currentColor" stroke-opacity=".55"/>
+<text x="40" y="248" font-size="15" font-weight="700" letter-spacing="0.6" fill="currentColor">PART III · THE RECEIVER, STAGE BY STAGE</text>
+<circle cx="60" cy="286" r="18" class="fig-acc" fill-opacity=".18" stroke-width="1.5"/>
+<text x="60" y="291.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">10</text>
+<text x="60" y="324" font-size="15" fill="currentColor" text-anchor="middle">detect</text>
+<circle cx="164" cy="286" r="18" class="fig-acc" fill-opacity=".18" stroke-width="1.5"/>
+<text x="164" y="291.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">11</text>
+<text x="164" y="324" font-size="15" fill="currentColor" text-anchor="middle">estimate</text>
+<circle cx="268" cy="286" r="18" class="fig-acc" fill-opacity=".18" stroke-width="1.5"/>
+<text x="268" y="291.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">12</text>
+<text x="268" y="324" font-size="15" fill="currentColor" text-anchor="middle">sync</text>
+<circle cx="372" cy="286" r="18" class="fig-acc" fill-opacity=".18" stroke-width="1.5"/>
+<text x="372" y="291.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">13</text>
+<text x="372" y="324" font-size="15" fill="currentColor" text-anchor="middle">identify</text>
+<circle cx="476" cy="286" r="18" class="fig-acc" fill-opacity=".18" stroke-width="1.5"/>
+<text x="476" y="291.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">14</text>
+<text x="476" y="324" font-size="15" fill="currentColor" text-anchor="middle">demodulate</text>
+<path d="M78 398 H146 M182 398 H250" fill="none" stroke="currentColor" stroke-opacity=".55"/>
+<line x1="286" y1="398" x2="332" y2="398" stroke="currentColor" marker-end="url(#ixarr)"/>
+<text x="338" y="403" font-size="15" fill="currentColor">checked frames</text>
+<text x="40" y="360" font-size="15" font-weight="700" letter-spacing="0.6" fill="currentColor">PART IV · FROM BITS TO DATA</text>
+<circle cx="60" cy="398" r="18" class="fig-acc" fill-opacity=".4" stroke-width="1.5"/>
+<text x="60" y="403.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">15</text>
+<text x="60" y="436" font-size="15" fill="currentColor" text-anchor="middle">descramble</text>
+<circle cx="164" cy="398" r="18" class="fig-acc" fill-opacity=".4" stroke-width="1.5"/>
+<text x="164" y="403.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">16</text>
+<text x="164" y="436" font-size="15" fill="currentColor" text-anchor="middle">decode</text>
+<circle cx="268" cy="398" r="18" class="fig-acc" fill-opacity=".4" stroke-width="1.5"/>
+<text x="268" y="403.5" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">17</text>
+<text x="268" y="436" font-size="15" fill="currentColor" text-anchor="middle">measure</text>
+</svg>

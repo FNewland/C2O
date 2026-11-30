@@ -1,0 +1,200 @@
+\chapter{Protocol stacks: a map of the book}\label{page:ch03}
+\begin{lede}How one telemetry reading is wrapped, coded and modulated on its way down, how a receiver unwraps it, and which chapter of this book handles each step.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Explain layering and encapsulation, and trace one telemetry value from sensor to packet, frame, coded bits, symbols and waveform.
+\item Compare the OSI model with the CCSDS space stack (physical; synchronisation and channel coding; TM/TC/AOS data link; Space Packet) and with AX.25 and KISS.
+\item Justify why space links put synchronisation and coding in a sublayer of their own.
+\item Map each later chapter of this book to the layer it works on.
+\end{itemize}
+\end{keybox}
+
+\cref{page:ch01,page:ch02} described the wave and how it carries symbols. A satellite does not send symbols for their own sake. It sends a temperature, a battery voltage, an image, wrapped up so that the receiver can find it, check it and know what it is. The rules for that wrapping are \phantomsection\label{ch03:t-protocol}\term{protocols}, and a set of protocols stacked one on another is a \phantomsection\label{ch03:t-protocol-stack}\term{protocol stack}. This chapter is short on purpose. It is a map. Byte-by-byte detail of real frames is in \cref{page:ch16} and Lab~3; here the aim is to see the whole journey once, and to know which chapter covers which leg.
+
+\section{Layers and encapsulation}\label{sec:ch03-3.1}
+
+Sending data over a radio link involves many separate jobs: deciding what to send, labelling it, marking where it starts and ends, protecting it against errors, and turning it into a waveform. A \phantomsection\label{ch03:t-layered-design}\term{layered} design gives each job to one layer, and lets each layer use the one below it as a service without knowing how it works. The layer that labels telemetry does not care whether the link below it uses GMSK or BPSK.
+
+On the way down, each layer takes the unit of data handed to it from above, treats it as an opaque payload, and adds its own information, usually a \phantomsection\label{ch03:t-header}\term{header} in front and sometimes a \phantomsection\label{ch03:t-trailer}\term{trailer} behind. This is \phantomsection\label{ch03:t-encapsulation}\term{encapsulation}. On the way up, each layer in the receiver strips off the header its partner layer added, checks it, and passes the payload up. Each layer talks, in effect, only to its opposite number at the other end.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch03_d01}
+\caption{Encapsulation. Going down, each layer wraps the unit from above in its own header (and sometimes a trailer). The receiver unwraps in reverse order. The names and sizes here are generic; \S\ref{sec:ch03-3.3} and \S\ref{sec:ch03-3.4} give real ones.}\label{fig:ch03-1}
+\end{figure}
+
+\begin{pitfallbox}{Misconception}
+Layers are not boxes of hardware. They are a way of dividing responsibilities. In a CubeSat radio, a single chip may do framing, coding and modulation; in a software receiver, the ``layers'' are functions calling functions. What matters is the interface between them: what each layer promises the one above.
+\end{pitfallbox}
+
+\section{The OSI model}\label{sec:ch03-3.2}
+
+The \phantomsection\label{ch03:t-osi-reference-model}\term{OSI reference model} (Open Systems Interconnection, ISO/IEC 7498) is the standard vocabulary for layers. It has seven. Satellite links rarely implement all seven as separate protocols, but people use the OSI names to say where something sits.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch03_d02}
+\caption{The seven OSI layers with a satellite example for each. Receiving a satellite is mostly about layers 1 and 2. Space standards split layer 2 in two, with a sublayer for synchronisation and coding (\S\ref{sec:ch03-3.3}).}\label{fig:ch03-2}
+\end{figure}
+
+\section{The CCSDS space stack}\label{sec:ch03-3.3}
+
+The \phantomsection\label{ch03:t-ccsds}\term{Consultative Committee for Space Data Systems} (CCSDS) is the body through which the world's space agencies agree on communication standards. Its stack is described in the overview document CCSDS 130.0-G. For a telemetry downlink, the main pieces are:
+
+\begin{itemize}
+\item \textbf{Physical layer.} RF and modulation: carrier frequencies, PCM/PM with subcarriers, BPSK, OQPSK, GMSK (CCSDS 401.0-B). \cref{page:ch01,page:ch02,page:ch09,page:ch14} cover this.
+\item \textbf{Synchronisation and channel coding sublayer} (CCSDS 131.0-B, ``TM Synchronization and Channel Coding''). It marks the start of each frame with an \phantomsection\label{ch03:t-attached-sync-marker}\term{attached sync marker} (ASM, the 32-bit pattern 1ACFFC1D in hex), whitens the bits with a pseudo-random sequence, and adds forward error correction: convolutional, Reed–Solomon, turbo or LDPC codes. \cref{page:ch15,page:ch16}.
+\item \textbf{Data link layer} (CCSDS 132.0-B, the TM Space Data Link Protocol). Data travel in fixed-length \phantomsection\label{ch03:t-transfer-frame}\term{transfer frames}, each with a 6-byte header carrying the spacecraft ID, a \phantomsection\label{ch03:t-virtual-channel}\term{virtual channel} number and frame counters, and optionally a 16-bit CRC (the frame error control field). TC (telecommand, uplink) and AOS (Advanced Orbiting Systems) are sister protocols. \cref{page:ch16} reads these headers.
+\item \textbf{Network layer}: the \phantomsection\label{ch03:t-space-packet}\term{Space Packet} (CCSDS 133.0-B). Variable-length packets, each with a 6-byte header whose 11-bit \phantomsection\label{ch03:t-apid}\term{APID} (application process identifier) says which instrument or subsystem produced it. IP packets over CCSDS links, and the delay-tolerant Bundle Protocol, also sit here.
+\item \textbf{Above}: file delivery (CFDP) and the mission's own definitions of what each byte means.
+\end{itemize}
+
+Why does space put synchronisation and coding in a sublayer of their own? On a terrestrial network, the physical layer usually delivers bits with very few errors and the data link layer checks frames with a CRC. A deep-space or CubeSat link runs near its noise limit, so error-correcting codes do much of the work, and the receiver must first find where each coded block starts in a stream of noisy symbols. Those jobs (find the block, undo the randomiser, decode) belong neither to the modulation nor to the framing, and they are standardised so that any agency's ground station can decode any spacecraft's frames.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch03_d03}
+\caption{The OSI model next to the CCSDS stack and the amateur AX.25 stack. Both space stacks split OSI layer 2 into a framing part and a synchronisation-and-coding part. Numbers in brackets are CCSDS Blue Book identifiers.}\label{fig:ch03-3}
+\end{figure}
+
+\section{The amateur stack: AX.25 and KISS}\label{sec:ch03-3.4}
+
+Most amateur and university CubeSats do not use CCSDS. They use \phantomsection\label{ch03:t-ax-25}\term{AX.25}, the amateur adaptation of the HDLC data link protocol, often with the G3RUH 9600-baud physical layer (\S\ref{sec:ch02-2.6}). An AX.25 frame contains:
+
+\begin{itemize}
+\item \textbf{flags} (the byte 7E hex) to mark the start and end;
+\item an \textbf{address field} with the destination and source call signs, each six characters plus a station number (SSID);
+\item a \textbf{control} byte and a \textbf{protocol identifier} (PID); most satellite beacons are ``UI'' (unnumbered information) frames with no layer-3 protocol;
+\item an \textbf{information field} holding the mission's telemetry;
+\item a 16-bit \phantomsection\label{ch03:t-frame-check-sequence}\term{frame check sequence} (FCS), a CRC that lets the receiver detect corrupted frames.
+\end{itemize}
+
+Below the frame, HDLC \phantomsection\label{ch03:t-bit-stuffing}\term{bit stuffing} inserts a 0 after any five consecutive 1s, so that the flag pattern 01111110 never appears inside a frame. Then the bits are NRZI-coded and, in the G3RUH format, scrambled (\cref{page:ch15}). Plain AX.25 has no error correction: one wrong bit and the FCS fails. Some newer formats add Reed–Solomon codes around AX.25 for that reason.
+
+\phantomsection\label{ch03:t-kiss}\term{KISS} (``keep it simple, stupid'') is not a radio protocol at all. It is the simple byte format a terminal node controller or software decoder uses to hand complete frames to a computer: each frame between two 0xC0 bytes, with escape codes for any 0xC0 inside. When gr-satellites writes a \code{.kiss} file, that is what it contains.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch03_d04}
+\caption{An AX.25 UI frame on the air, and the same frame as a KISS record. The FCS is usually checked and removed before the frame is written as KISS. \cref{page:ch16} reads every field of a real frame.}\label{fig:ch03-4}
+\end{figure}
+
+\section{One telemetry value, all the way down}\label{sec:ch03-3.5}
+
+Follow a single number down the stack of a hypothetical CubeSat that uses CCSDS packets and frames. The battery voltage is 7.42~V.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch03_d05}
+\caption{One battery voltage on its way down a CCSDS-style stack. The numbers are illustrative (a hypothetical CubeSat with RS(255,223) and a rate-½ convolutional code, interleave depth 1), but the header sizes, the ASM and the code parameters are those of CCSDS 131.0-B, 132.0-B and 133.0-B.}\label{fig:ch03-5}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Sensor to number.} An analogue-to-digital converter turns 7.42~V into a count, here 3038 (0x0BDE) on a 12-bit, 0–10~V scale. What the count means (the scale factor) is a presentation-layer fact, written in the mission's telemetry database, not in any frame.
+\item \textbf{Number to packet.} The flight software collects housekeeping values into a record and wraps it in a Space Packet. The 6-byte header carries the APID of the power subsystem, a sequence count and the length.
+\item \textbf{Packet to frame.} Packets are laid end to end in the data field of fixed-length TM transfer frames. The 6-byte frame header carries the spacecraft ID, the virtual channel and frame counters.
+\item \textbf{Frame to coded block.} Reed–Solomon parity is appended to the frame, then frame and parity together are randomised (XORed with a fixed pseudo-random sequence so that long runs of identical bits are unlikely), and the 32-bit ASM, which is not randomised, is placed in front so that the receiver can find the block.
+\item \textbf{Coded block to channel bits.} A rate-½ convolutional encoder doubles the number of bits. The receiver will use the redundancy to correct errors.
+\item \textbf{Bits to symbols to waveform.} Each channel bit becomes a symbol (+1 or −1), the symbols are shaped and modulated onto the carrier (here GMSK), and the transmitter amplifies the result.
+\end{enumerate}
+
+In an amateur AX.25 satellite the same idea holds with different parts: the telemetry record goes into an AX.25 information field; the frame gets its address, control, PID and FCS; bit stuffing, flags, NRZI and the G3RUH scrambler stand in for the sync-and-coding sublayer; and the bits go straight onto FM as 9600-baud GMSK.
+
+\section{The receiver reverses it: a map of this book}\label{sec:ch03-3.6}
+
+A receiver climbs back up the same stack. Each step needs the one below it to have worked, and each step is a chapter of this book. Figure~\ref{fig:ch03-6} is the book's roadmap.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch03_d06}
+\caption{The book as a receiver, read from the bottom up. The physical layer takes most of the book because, for a weak satellite signal, that is where most of the difficulty lies. The order is roughly the order a practical receiver works in; \cref{page:ch12} explains where the steps depend on each other.}\label{fig:ch03-6}
+\end{figure}
+
+The order of Part III is not fixed by nature. Some receivers identify the modulation before recovering timing, and steps feed back on each other: a better carrier estimate helps timing, and a decoded frame can confirm a carrier estimate. But the broad order, from ``is anything there?'' up to ``what does this byte mean?'', is the order in which a receiver's uncertainty shrinks, and it is the order of this book.
+
+\begin{keybox}{In short}
+Every step up the stack can fail, and a failure low down cannot be repaired higher up. A frame cannot be found in bits that were demodulated at the wrong symbol rate. When a receiver produces nothing, the first question is always: which layer stopped working?
+\end{keybox}
+
+\section{A real burst, layer by layer}\label{sec:ch03-3.7}
+
+Figure~\ref{fig:ch03-7} takes one real 87~ms burst from the T-MicroSat-2 pass and marks where each layer sits in time. A decoder (Lab~3) recovered an 82-byte AX.25 frame from this burst whose FCS checks. The frame's expected bit pattern (flags, then the stuffed bits of all 82 bytes) was then slid along the burst's demodulated, descrambled and NRZI-decoded bits: it matches at one position in 666 of 678 bits. That position fixes the timing of every field.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch03_burst_layers.png}
+\caption{One T-MicroSat-2 burst (42.92~s into the pass). Top: in-channel power in 1~ms blocks, shaded by layer. About 13~ms (125 bits) of repeated flags come first, so that the receiver's loops can lock before the frame starts. Bottom: the instantaneous frequency over the last flag and the first three address bytes. On the air the bits are scrambled, so the waveform does not look like ``T'', ``R'', ``O''; the receiver must descramble first (\cref{page:ch15}). Source: \emph{scripts/chapters-recordings/ch03\_burst\_layers.py}.}\label{fig:ch03-7}
+\end{figure}
+
+\begin{workedbox}{Worked example~3.1: Where the airtime of a real burst goes}
+\begin{steps}
+\item The frame in Figure~\ref{fig:ch03-7} has 82 bytes: 14 of address, 1 control, 1 PID, 64 of information and 2 of FCS. That is 656 bits.
+\item \textbf{Bit stuffing} adds a 0 after every run of five 1s inside the frame. This frame needed 6 stuffed bits, so 662 bits lie between the flags.
+\item \textbf{Flags.} One opening and one closing flag add 16 bits. The preamble before the opening flag, measured from the burst's power edge, is about 13~ms, or 125 bits at 9600~Bd.
+\item \textbf{Total on the air:} $125 + 16 + 662 = 803$ bits, which at 9600~Bd is 83.6~ms. The measured burst lasts 87~ms; the rest is the closing flags and the transmitter ramping down, within the 1~ms resolution of the power blocks.
+\item \textbf{Efficiency.} The information field is 512 bits of 803, or 64\,\%. Headers and FCS are 18\,\%, flags and preamble 18\,\%, stuffing under 1\,\%. Plain AX.25 spends nothing on error correction. A CCSDS link (next example) spends much more on coding, and gets a large gain in noise tolerance for it (\cref{page:ch16}).
+\end{steps}
+\end{workedbox}
+
+\begin{workedbox}{Worked example~3.2: How many channel bits carry one battery voltage?}
+\begin{steps}
+\item Take Figure~\ref{fig:ch03-5}'s hypothetical CubeSat. Each housekeeping packet is a 6-byte header and a 2-byte reading: 8 bytes.
+\item A 223-byte TM frame has a 6-byte header and a 217-byte data field (no frame CRC, because Reed–Solomon will detect errors). It holds 27 such packets (216 bytes) plus 1 byte of fill.
+\item Coding: ASM (4 bytes) + frame (223) + RS parity (32) $=$ 259 bytes $=$ 2072 bits. A rate-½ convolutional code doubles them: 4144 channel bits.
+\item The 27 readings are $27 \times 16 = 432$ bits. Share of the channel: $432 / 4144 = 10.4\,\%$. Each battery voltage costs about 153 channel bits.
+\item That looks wasteful next to AX.25's 64\,\%. But the concatenated code lets the link work at an energy per bit several dB lower than uncoded AX.25 needs, which for a power-limited satellite is worth far more than the bits spent (\cref{page:ch09,page:ch16} put numbers on it). Bigger packets help, but only up to a ceiling: even if all 217 data-field bytes were readings, they would be 1736 of 4144 channel bits, 42\,\%.
+\end{steps}
+\end{workedbox}
+
+\begin{trybox}{Try it · Lab~3}
+Decode this exact frame from the recording, then label every byte and every bit of it yourself: \hyperref[lab03:step-2]{Lab~3, step~2: decode one frame} and \hyperref[lab03:step-3]{step~3: name the fields}. Then take it back down the stack to channel bits and check that it really is inside the burst: \hyperref[lab03:step-5]{Lab~3, step~5}.
+\end{trybox}
+
+\section{Telemetry, telecommand and tracking}\label{sec:ch03-3.8}
+
+A spacecraft's radio usually does three jobs at once, known together as \phantomsection\label{ch03:t-tt-c}\term{TT\&C}: \textbf{telemetry} (data down, the subject of this book), \textbf{telecommand} (commands up), and \textbf{tracking} (measuring range and range-rate, from which orbits are determined). Agency missions run all three on one link with the CCSDS TM and TC protocols and a ranging signal. Many amateur and university satellites send telemetry as a public beacon, which anyone may receive and decode; commanding is restricted to the operators' own station. How operators use the link, from commanding to pass procedures, is covered in \emph{Mission Operations}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch03_d07}
+\caption{The three jobs of a TT\&C link. A listening station receives telemetry and can measure Doppler itself (\cref{page:ch11}), but does not command.}\label{fig:ch03-8}
+\end{figure}
+
+\begin{pitfallbox}{Misconception}
+``A CRC fixes errors.'' A CRC only \emph{detects} them; framing is not coding either. A CRC also passes some wrong frames by chance: a 16-bit check passes a random block about once in 65\,536 tries. A receiver that tries many hypotheses on noise will therefore produce occasional ``valid'' frames from nothing, so every frame count in this book is reported next to a noise-only control (\cref{page:ch17} and \hyperref[appD:controls]{Appendix~D}).
+\end{pitfallbox}
+
+\section{Summary}
+
+\begin{itemize}
+\item Protocols are layered. Going down, each layer encapsulates the unit from above with its own header and trailer; going up, the receiver unwraps in reverse.
+\item The OSI model gives the names. Satellite reception lives mainly in layer 1 (physical) and layer 2 (data link), and space standards split layer 2 into framing and a synchronisation-and-coding sublayer.
+\item CCSDS: RF and modulation (401.0-B); sync and channel coding with the ASM 1ACFFC1D, randomiser and FEC (131.0-B); TM/TC/AOS transfer frames (132.0-B and siblings); Space Packets with APIDs (133.0-B).
+\item Amateur: AX.25 frames with flags, call-sign addresses, control, PID and a 16-bit FCS; bit stuffing, NRZI and the G3RUH scrambler below; KISS between radio and computer.
+\item A real 87~ms T-MicroSat-2 burst carries one 82-byte frame: 803 bits on the air, 64\,\% of them information.
+\item The receive chain climbs the stack, and the chapters of this book follow it: detection, carrier, timing, modulation, bits, descrambling, decoding and framing, then measurement.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Place each of these in an OSI layer: an AX.25 source call sign; the CCSDS ASM; a GMSK modulator; a Space Packet APID; a JPEG image header; the G3RUH scrambler.
+\item An AX.25 beacon has a 40-byte information field. How many bits lie between the flags before stuffing? If the preamble is 16 flags and the closing is 2 flags, how long is the burst at 9600~Bd, ignoring stuffing?
+\item Repeat Worked example~3.2 for a frame of 1115 bytes with Reed–Solomon interleave depth 5 ($5 \times 223$ bytes of information, $5 \times 32$ of parity) and the same 8-byte packets. Does the information share go up or down?
+\item Why must bit stuffing happen \emph{after} the FCS is computed and appended on transmit, and be undone \emph{before} the FCS is checked on receive?
+\item A KISS record contains the byte 0xC0 in its information field. How is it sent, and why?
+\item Conceptual: a ground station sees bursts on the waterfall, at the right frequency, but decodes nothing. List, from the bottom of the stack upwards, four different things that could have gone wrong, and the chapter that deals with each.
+\item Conceptual: explain in two or three sentences why space links put channel coding in a separate sublayer, rather than leaving it to the CRC of the data link layer.
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://ccsds.org/Pubs/130x0g4e1.pdf}{CCSDS 130.0-G-4, Overview of Space Communications Protocols} — the one-document map of the CCSDS stack.
+\item \href{https://public.ccsds.org/Pubs/131x0b5.pdf}{CCSDS 131.0-B-5, TM Synchronization and Channel Coding} — the ASM, randomiser and codes of Figure~\ref{fig:ch03-5}.
+\item \href{https://public.ccsds.org/Pubs/132x0b3.pdf}{CCSDS 132.0-B-3, TM Space Data Link Protocol} and \href{https://public.ccsds.org/Pubs/133x0b2e2.pdf}{CCSDS 133.0-B-2, Space Packet Protocol} — transfer frames and packets.
+\item \href{https://www.ax25.net/AX25.2.2-Jul\%2098-2.pdf}{AX.25 Link Access Protocol v2.2} — flags, bit stuffing, addresses and the FCS.
+\item \href{https://gr-satellites.readthedocs.io/en/latest/}{gr-satellites documentation} — how one open decoder organises dozens of satellites' stacks; used in the labs.
+\item \href{https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders}{satnogs-decoders} — Kaitai Struct descriptions of many satellites' telemetry layouts, the layer above the frame.
+\end{itemize}

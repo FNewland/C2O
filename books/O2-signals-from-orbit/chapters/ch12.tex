@@ -1,0 +1,386 @@
+\chapter{Symbol rate, timing and phase}\label{page:ch12}
+\begin{lede}With the carrier found, the receiver must still learn how fast the symbols come, exactly when to sample each one, and how the constellation is rotated. This chapter shows where that information hides in the signal, how loops and block estimators recover it, and how they fail.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Estimate a symbol rate from spectral lines or cyclostationary features, and check it against a noise-only control.
+\item Implement and tune a timing-error detector loop (Gardner or Mueller–Müller) and a carrier phase loop (Costas or PLL).
+\item Analyse loop-bandwidth trade-offs (acquisition against jitter) under a Doppler rate.
+\item Identify phase ambiguity and cycle slips in constellation plots, and tell a timing slip from lost samples.
+\item Explain why frequency, timing, phase and modulation identification depend on each other, and why receivers iterate.
+\end{itemize}
+\end{keybox}
+
+A demodulator makes one decision per symbol. To do that it needs three numbers. The \phantomsection\label{ch12:t-symbol-rate}\term{symbol rate} $R_s$ tells it how far apart the decisions are. The \phantomsection\label{ch12:t-timing-phase}\term{timing phase} $\tau$ tells it where, inside each symbol period, to take the sample. The \phantomsection\label{ch12:t-carrier-phase}\term{carrier phase} $\theta$ tells it how the constellation is rotated once the frequency offset of Chapter~11 has been removed. Figure~\ref{fig:ch12-1} shows the three on one picture.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch12_d01}
+\caption{The three unknowns of this chapter. Left: a BPSK waveform (orange) and the receiver's sampling instants (blue), set by the symbol period $T$ and the timing offset $\tau$. Right: after frequency correction a constant rotation $\theta$ remains.}\label{fig:ch12-1}
+\end{figure}
+
+The usual order is rate, then timing, then phase: the rate must be roughly known before timing can be tracked, and timing before the phase can be measured on clean symbol samples. Section~\ref{sec:ch12-12.10} explains when that order can be changed.
+
+\section{Cyclostationarity: the line at \texorpdfstring{$R_s$}{Rs}}\label{sec:ch12-12.1}\label{ch12:s12-1}
+
+Random data has no periodic component, so the spectrum of $x(t)$ shows no line at the symbol rate. But its statistics repeat every symbol. For a pulse-shaped linear signal the expected power $\mathrm{E}\lvert x(t)\rvert^2$ is larger at the symbol centres and smaller at the transitions, every $T$ seconds. A signal whose statistics are periodic is called \phantomsection\label{ch12:t-cyclostationary}\term{cyclostationary}. Pass it through a nonlinearity such as $\lvert x\rvert^2$, and the periodic part becomes a real spectral line at $R_s$ (Figure~\ref{fig:ch12-2}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_line_sim.png}
+\caption{Simulated BPSK, RRC roll-off 0.35, 8~samples per symbol. Left: $\lvert x(t)\rvert^2$ dips where the data change sign, halfway between the symbol instants (grey lines). Right: the spectrum of $\lvert x\rvert^2$ has a line at $R_s$. The line grows with the roll-off, because the excess bandwidth is what lets the envelope fluctuate. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_line\_sim.py}.}\label{fig:ch12-2}
+\end{figure}
+
+Constant-envelope signals such as GMSK need one extra step. The envelope $\lvert x\rvert^2$ of an ideal GMSK signal is constant. But a receiver's channel filter trims the outer part of the spectrum, and the filtered envelope then dips at symbol transitions too, so a low-pass filter before squaring is part of the estimator. For FSK and GMSK there is a second route: square the output of an FM \phantomsection\label{ch12:t-discriminator}\term{discriminator} (the instantaneous frequency, $\arg\bigl(z[n]\,z^*[n-1]\bigr)$), which swings between the two tones once per symbol.
+
+A blind rate estimate is the frequency of the strongest line in that spectrum, inside a plausible range. On one short burst the line is weak, so the spectra of many bursts are averaged in power. Each burst has its own random timing phase, so their lines do not add coherently.
+
+\begin{pitfallbox}{Pitfall}
+\textbf{The symbol rate is not the occupied bandwidth.} The T-MicroSat-2 signal's 99\,\% bandwidth is about 10.3~kHz and its 50\,\% bandwidth about 2.7~kHz, yet its symbol rate is 9600~Bd. The ratio depends on the pulse shape and modulation index. Read the rate from a cyclostationary line, not from the width of the hump.
+\end{pitfallbox}
+
+\begin{workedbox}{Worked example~12.1: The symbol rate of a real pass, blind}
+\begin{steps}
+\item \textbf{Select bursts.} From the bursts detected in Lab~10, keep those 70–120~ms long with an in-band SNR above 5~dB: 68 bursts.
+\item \textbf{Remove the carrier and filter.} Multiply each burst by the conjugate of the fitted Doppler curve of Chapter~11 (\S\ref{sec:ch11-11.6}), then low-pass to ±7~kHz with an FFT mask.
+\item \textbf{Make the nonlinearity and transform.} Compute either
+\[
+ e = \lvert z\rvert^2 \quad\text{or}\quad e = (\text{discriminator output})^2,
+\]
+subtract the mean, apply a Hann window and take a $2^{20}$-point FFT (0.095~Hz bins). Normalise each burst's power spectrum by its median between 0.6 and 14~kHz, then average over bursts.
+
+\begin{codeblock}
+z = seg * np.exp(-2j*np.pi*np.cumsum(doppler(t))/fs)     # Chapter 11 fit
+Z = np.fft.fft(z); Z[np.abs(np.fft.fftfreq(len(z), 1/fs)) > 7000] = 0
+z = np.fft.ifft(Z)
+d = np.angle(z[1:] * np.conj(z[:-1])) * fs / (2*np.pi)   # discriminator, Hz
+e = d**2 - np.mean(d**2)
+P = np.abs(np.fft.rfft(e * np.hanning(len(e)), 1 << 20))**2
+\end{codeblock}
+\item \textbf{Run the control.} Push 68 noise-only windows of the same lengths, from quiet stretches of the same recording, through the identical steps.
+\item \textbf{Read the line.} Envelope: a line 11.5~dB above the median at \textbf{9599.9~Hz}; the noise windows' largest value between 8 and 11~kHz is 3.3~dB. Squared discriminator: 14.0~dB at \textbf{9600.0~Hz}; null maximum 4.2~dB (Figure~\ref{fig:ch12-3}). In both, the line is the largest feature from 1 to 13.5~kHz.
+\item \textbf{Put an error bar on it.} Resample the 68 bursts with replacement 100 times and re-estimate. The spread is 0.14~Hz (envelope) and 0.19~Hz (discriminator). The two methods agree within that.
+\item \textbf{Say what the number means.} The rate is measured against the recorder's sample clock, which has its own ppm error; 1~ppm is 0.01~Hz here, so that does not matter at this precision. A bootstrap measures how much the answer moves when the data are resampled. It cannot detect a bias built into the method, which is why two different nonlinearities are worth running. (An earlier characterisation of this recording reported 9600.83~Hz, but measured on 3.05~Hz FFT bins; it agrees with 9600.0~Hz within its own bin.)
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_line_real.png}
+\caption{Worked example~12.1. Averaged spectra of two nonlinearities for 68 T-MicroSat-2 bursts (teal) and for 68 noise-only windows (grey). The falling floor is the ±7~kHz filter. Source: \emph{ch12\_timing.py} (script not yet published).}\label{fig:ch12-3}
+\end{figure}
+
+\begin{keybox}{In short}
+The symbol rate is written into the signal's second-order statistics, not into its spectrum. A nonlinearity ($\lvert x\rvert^2$, or the squared discriminator for FSK and GMSK) turns it into a line. A noise-only control processed the same way tells you whether the line is real.
+\end{keybox}
+
+\begin{trybox}{Try it · Lab~12}
+Find the symbol-rate line in one burst, then in all of them, and see how averaging steadies it: \hyperref[lab12:step-1]{Lab 12, step 1: the spectral line}.
+\end{trybox}
+
+\section{Timing-error detectors}\label{sec:ch12-12.2}\label{ch12:s12-2}
+
+Once the rate is known, the receiver must sample each symbol at its centre, where the eye is most open. A \phantomsection\label{ch12:t-timing-error-detector}\term{timing-error detector} (TED) produces, from a few samples, a number whose average is proportional to the timing error. Two are standard.
+
+The \phantomsection\label{ch12:t-gardner-timing-error-detector}\term{Gardner detector} (Gardner, 1986) uses two samples per symbol: the strobes $y[k-1]$ and $y[k]$ at the presumed symbol centres, and the sample $y[k-\tfrac12]$ halfway between them:
+
+\begin{equation}\label{eq:ch12-gardner}
+e[k] = y[k-\tfrac12]\,\bigl(y[k-1] - y[k]\bigr)
+\end{equation}
+for real BPSK; for complex signals take $e[k] = \operatorname{Re}\bigl\{y^*[k-\tfrac12]\,\bigl(y[k-1] - y[k]\bigr)\bigr\}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch12_d02}
+\caption{How the Gardner detector reads timing. At a $-1 \to +1$ transition, $y[k-1] - y[k] \approx -2$. On time, the midpoint sits on the zero crossing and $e = 0$. Early strobes put the midpoint before the crossing (negative), so $e$ is positive; late strobes make it negative. For a $+1 \to -1$ transition both factors change sign, so the sign of $e$ still says early or late. Without a transition $y[k-1] - y[k] \approx 0$ and the detector says nothing.}\label{fig:ch12-4}
+\end{figure}
+
+The Gardner detector has three useful properties. It needs only two samples per symbol. It does not need the carrier phase, because the product of the midpoint and the difference is unchanged by a sign flip of the whole signal. And it gives no output when there is no transition, which is one reason scrambled data (Chapter~15) helps every timing loop.
+
+The \phantomsection\label{ch12:t-mueller-muller-detector}\term{Mueller–Müller detector} (1976) needs only one sample per symbol, but it uses the symbol decisions $\hat a[k]$:
+
+\begin{equation}\label{eq:ch12-mm}
+e[k] = \hat a[k-1]\,y[k] - \hat a[k]\,y[k-1] .
+\end{equation}
+
+It is cheaper, but its decisions are only right once the carrier phase is right, so it couples timing to phase. The mean of a detector's output as a function of the timing error is its \phantomsection\label{ch12:t-s-curve}\term{S-curve}. A loop settles where the S-curve crosses zero with the slope that pushes back, and that slope is the detector gain $K_p$ a loop design needs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_scurves.png}
+\caption{S-curves for BPSK, RRC 0.35, 6000~symbols, with the late direction positive. Both cross zero at $\tau = 0$ and push back. The Gardner curve also crosses zero at ±0.5~symbol with the wrong slope: an unstable point. The Mueller–Müller curve is flattened by noise because wrong decisions bias it. Noise leaves the Gardner mean almost unchanged; it adds jitter, not bias. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_scurves.py}.}\label{fig:ch12-5}
+\end{figure}
+
+\section{Timing loops}\label{sec:ch12-12.3}\label{ch12:s12-3}
+
+A TED alone only says ``early'' or ``late'', and noisily. A \phantomsection\label{ch12:t-timing-loop}\term{timing loop} turns its output into a correction (Figure~\ref{fig:ch12-6}). An \phantomsection\label{ch12:t-interpolator}\term{interpolator} produces the sample at the current estimate of the strobe time, which is almost never an exact sample instant. The TED compares strobes and midpoints. A \phantomsection\label{ch12:t-loop-filter}\term{loop filter} smooths the error, and a controller moves the next strobe.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch12_d03}
+\caption{A timing loop. The proportional gain $k_1$ corrects the timing phase; the integrator $k_2$ learns a clock-rate offset. Both are set by one design number, the loop's noise bandwidth $B_n$, usually quoted as $B_nT$, normalised to the symbol rate.}\label{fig:ch12-6}
+\end{figure}
+
+For a second-order loop with damping $\zeta = 0.707$ the standard gains (Rice, 2009) are
+\begin{equation}\label{eq:ch12-loop-gains}
+\theta = \frac{B_nT}{\zeta + 1/(4\zeta)}, \qquad k_1 = \frac{4\zeta\theta}{1 + 2\zeta\theta + \theta^2}, \qquad k_2 = \frac{4\theta^2}{1 + 2\zeta\theta + \theta^2},
+\end{equation}
+each divided by the detector gain $K_p$. A wide loop locks fast and follows clock drift; a narrow loop is quiet but slow. The same trade governs the carrier loops of Section~\ref{sec:ch12-12.6}.
+
+\begin{workedbox}{Worked example~12.2: A Gardner loop that has to work for its living}
+\begin{steps}
+\item \textbf{Make a hard test signal.} 3000 BPSK symbols, RRC 0.35, at 4~samples per symbol, with the transmitter's clock 400~ppm fast and the first symbol 0.37~symbol away from where the receiver expects it. Add noise for $E_s/N_0 = 10$~dB and matched-filter.
+\item \textbf{Interpolate.} The strobe positions are fractional, so use a cubic (Farrow) interpolator through four neighbouring samples:
+
+\begin{codeblock}
+def cubic(x, n, mu):                       # value at n + mu, 0 <= mu < 1
+    xm1, x0, x1, x2 = x[n-1], x[n], x[n+1], x[n+2]
+    c1 = x1 - xm1/3 - x0/2 - x2/6
+    c2 = (xm1 + x1)/2 - x0
+    c3 = (x2 - xm1)/6 + (x0 - x1)/2
+    return ((c3*mu + c2)*mu + c1)*mu + x0
+\end{codeblock}
+\item \textbf{Close the loop.} At each symbol, interpolate the strobe and the midpoint, compute the Gardner error normalised by the signal power, and move the next strobe with $B_nT = 0.01$:
+
+\begin{codeblock}
+cur = cubic(y, int(pos), pos % 1)
+mid = cubic(y, int(pos - sps/2), (pos - sps/2) % 1)
+e = (prev - cur) * mid / power
+integ += k2 * e
+pos += sps + k1 * e + integ                # next strobe, in samples
+prev = cur
+\end{codeblock}
+\item \textbf{Check it.} Within about 300~symbols the strobes fall into two tight clusters at ±1 (Figure~\ref{fig:ch12-7}). After symbol 300, 0 of the next 2000 decisions are wrong. The mean strobe spacing settles at 3.9983~samples against a true 3.9984: the integrator has learned the clock offset (it reads 425~ppm against the true 400~ppm, within its own noise).
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_gardner_loop.png}
+\caption{Worked example~12.2: a Gardner loop with a cubic interpolator at 4~samples per symbol, $E_s/N_0 = 10$~dB, initial offset 0.37~symbol, clock +400~ppm, $B_nT = 0.01$. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_gardner\_loop.py}.}\label{fig:ch12-7}
+\end{figure}
+
+The same loop runs on real data. For GMSK, feed it the FM discriminator output, which looks like a filtered binary waveform swinging between about ±2.4~kHz. The T-MicroSat-2 recording has $100\,000/9600 = 10.4167$ samples per symbol, a fractional number, which is exactly what the interpolator is for. Figure~\ref{fig:ch12-8} shows the loop on one 89~ms burst, with no knowledge of the clock beyond the nominal 9600~Bd. The strobes split into two clusters, the eye opens at the strobe instant, and after descrambling and NRZI decoding the bits contain the six-flag preamble of Chapter~10. Run on all 68 strong bursts, the loop's mean strobe spacing gives a median rate of 9600.1~Hz (standard error 0.4~Hz), agreeing with worked example~12.1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_gardner_real.png}
+\caption{A Gardner loop ($B_nT = 0.005$) on the discriminator output of a real burst at $t = 103.87$~s, $E_s/N_0 \approx 12$~dB. The clusters are wider than in simulation: discriminator noise, and inter-symbol interference from the Gaussian filter. Source: \emph{scripts/chapters-recordings/ch12\_gardner\_real.py}.}\label{fig:ch12-8}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{Loops can hang.} If a loop starts near the unstable zero of its S-curve (±0.5~symbol for Gardner), the restoring force is tiny and it can sit there for hundreds of symbols before it drifts off and locks. A 1000-symbol burst can be over before that happens. This \phantomsection\label{ch12:t-hang-up}\term{hang-up} is a known property of feedback loops, and one reason burst receivers often prefer a feed-forward estimate (next section) or a search over a few timing phases.
+\end{pitfallbox}
+
+\begin{trybox}{Try it · Lab~12}
+Run the Gardner loop on a simulated signal and then on a real burst, and look for the flags in the recovered bits: \hyperref[lab12:step-3]{Lab 12, step 3: a timing loop on a real burst}.
+\end{trybox}
+
+\section{Feed-forward timing: Oerder–Meyr}\label{sec:ch12-12.4}\label{ch12:s12-4}
+
+The spectral line of Section~\ref{sec:ch12-12.1} also carries the timing. Its \emph{phase} says where in the symbol the envelope peaks. The \phantomsection\label{ch12:t-oerder-meyr-estimator}\term{Oerder–Meyr} estimator (1988) measures that phase directly, on a block of the matched-filter output sampled at $N_s \ge 4$ samples per symbol:
+
+\begin{equation}\label{eq:ch12-oerder-meyr}
+X = \sum_n \lvert y[n]\rvert^2\, e^{-j2\pi n/N_s}, \qquad \frac{\hat\tau}{T} = -\frac{1}{2\pi}\arg X .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch12_d04}
+\caption{The Oerder–Meyr feed-forward timing estimator: one DFT bin of $\lvert y\rvert^2$ at the symbol rate, whose phase is the timing. No loop, so no hang-up; the price is a block delay and some self-noise from the random data.}\label{fig:ch12-9}
+\end{figure}
+
+Like the frequency estimators of Chapter~11, timing estimators have a bound. For a linear modulation with pulse spectrum $P(f)$, the MCRB on the timing, as a fraction of a symbol, is
+
+\begin{align}
+\frac{\mathrm{MCRB}(\tau)}{T^2} &= \frac{1}{8\pi^2\,\xi\,N\,E_s/N_0} \label{eq:ch12-mcrb-tau}\\
+\xi &= \frac{T^2\int f^2\lvert P(f)\rvert^2\,df}{\int \lvert P(f)\rvert^2\,df} = \frac{1}{12} + \beta^2\left(\frac14 - \frac{2}{\pi^2}\right) \label{eq:ch12-xi}
+\end{align}
+Here $\beta$ is the RRC roll-off; for $\beta = 0.35$, $\xi = 0.0891$. The factor $\xi$ measures how much of the pulse's energy is at high frequencies: sharp edges make timing easy to measure. For $N = 853$ symbols at $E_s/N_0 = 0$~dB, $\sqrt{\mathrm{MCRB}(\tau)} = 0.013$~symbol.
+
+Practical feed-forward estimators sit some decibels above this bound even at high SNR. The reason is \phantomsection\label{ch12:t-self-noise}\term{self-noise}: the random data make the line's phase jitter even with no noise at all. A burst receiver can live with that, because a timing error of a few per cent of a symbol costs little (next section), or it can refine the estimate with a short loop afterwards.
+
+\section{Eyes, timing error and fractional samples per symbol}\label{sec:ch12-12.5}\label{ch12:s12-5}
+
+An \term{eye diagram} overlays many two-symbol windows of the matched-filter output, all aligned to the presumed symbol clock. When the clock is right the eye is open at the sampling instant. Figure~\ref{fig:ch12-10} shows what a timing error does, and a trap that real recordings set.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_eyes.png}
+\caption{Left: BPSK, RRC 0.35, $E_s/N_0 = 14$~dB, sampled at the eye centre. Middle: the same, 0.25~symbol late; the samples (orange) spread towards zero, which costs SNR on every bit. Right: a 9600~Bd signal at 100~kS/s has 10.4167~samples per symbol; folding it at an integer 10 lets the clock slip 0.42 sample per symbol, and the eye closes. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_eyes.py}.}\label{fig:ch12-10}
+\end{figure}
+
+The right panel is why every receiver needs either an interpolator or a resampler. There are two clean options for 100~kS/s and 9600~Bd. Interpolate at fractional positions inside the loop, as in worked example~12.2. Or resample once to an integer number of samples per symbol: $4 \times 9600 = 38\,400~\text{S/s} = 100\,000 \times 48/125$, so \code{scipy.signal.resample\_poly(x, 48, 125)} gives exactly 4~samples per symbol. The recorder's clock error still leaves a slow drift, which a loop then tracks.
+
+\section{Carrier phase: PLL and Costas loops}\label{sec:ch12-12.6}\label{ch12:s12-6}
+
+After the frequency estimate of Chapter~11, a small residual frequency and an unknown phase remain. A \phantomsection\label{ch12:t-phase-locked-loop}\term{phase-locked loop} (PLL) follows them sample by sample. It multiplies the input by a local oscillator (an NCO), measures the remaining phase error, filters it and steers the oscillator to drive the error to zero. If the signal has a \term{residual carrier}, as many deep-space and older PCM/PM links do, the PLL simply locks to that carrier line. Most cubesat links use \phantomsection\label{ch12:t-suppressed-carrier-signal}\term{suppressed-carrier} modulations such as BPSK, with no line to lock to; then the phase detector must ignore the data. The \phantomsection\label{ch12:t-costas-loop}\term{Costas loop} does this for BPSK by multiplying the in-phase and quadrature arms, which is the same as using the squared signal of Chapter~11. A decision-directed version uses $e = \operatorname{sign}(I)\cdot Q$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch12_d05}
+\caption{A decision-directed Costas loop for BPSK. The proportional gain $k_1$ corrects phase; the integrator $k_2$ learns a frequency offset. The loop filter is the same as in Figure~\ref{fig:ch12-6}.}\label{fig:ch12-11}
+\end{figure}
+
+For a linear loop at high SNR the phase jitter is roughly
+
+\begin{equation}\label{eq:ch12-jitter}
+\sigma_\varphi^2 \approx \frac{B_nT}{E_s/N_0} \qquad [\text{rad}^2]
+\end{equation}
+At $E_s/N_0 = 6$~dB and $B_nT = 0.02$, $\sigma_\varphi \approx 0.071$~rad (4.1°).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_costas.png}
+\caption{A second-order decision-directed Costas loop on BPSK at $E_s/N_0 = 6$~dB, with a 9.6~Hz offset at 9600~Bd (0.001 cycle per symbol), starting 1~rad off. $B_nT = 0.02$: locked within about 30~symbols, $\sigma = 3.9^\circ$ (formula 4.1°). $B_nT = 0.002$: locked after about 1200~symbols, $\sigma = 1.2^\circ$ (formula 1.3°). Source: \emph{scripts/ch10-17-labs-appendices/ch12\_costas.py}.}\label{fig:ch12-12}
+\end{figure}
+
+A short burst cannot afford a slow loop: a 900-symbol burst would be over before the narrow loop of Figure~\ref{fig:ch12-12} locked. Burst receivers therefore estimate the frequency in a block first (Chapter~11) and use a loop only to track the small residual. But a LEO carrier is never still. The loop must also follow the Doppler rate, and a narrow loop cannot.
+
+A second-order loop tracks a constant frequency offset with no steady-state error, thanks to its integrator. A frequency \emph{ramp}, which is what a Doppler rate is, leaves a constant phase lag:
+
+\begin{equation}\label{eq:ch12-ramp-lag}
+\theta_e = \frac{2\pi k}{\omega_n^2} \quad [\text{rad}], \qquad \omega_n = \frac{2B_n}{\zeta + 1/(4\zeta)}
+\end{equation}
+where $k$ is the Doppler rate in Hz/s, $\omega_n$ the loop's natural frequency in rad/s and $B_n$ its noise bandwidth in Hz. A third-order loop (a second integrator) tracks a ramp with no lag, at the cost of harder design.
+
+\begin{workedbox}{Worked example~12.3: Choosing a loop bandwidth for a Doppler rate}
+\begin{steps}
+\item \textbf{State the requirement.} Track a 9600-baud BPSK carrier at closest approach, $k = 131$~Hz/s (Chapter~11), with a steady phase lag under about 6° and jitter under about 3° at $E_s/N_0 = 10$~dB.
+\item \textbf{Lag sets the minimum bandwidth.} $\theta_e \le 0.10$~rad needs $\omega_n^2 \ge 2\pi\cdot131/0.10 = 8230~\text{s}^{-2}$, so $\omega_n \ge 90.7$~rad/s. With $\zeta = 0.707$, $\zeta + 1/(4\zeta) = 1.061$, so $B_n \ge 90.7 \times 1.061/2 = 48$~Hz, or $B_nT \ge 0.005$.
+\item \textbf{Jitter sets the maximum.} $\sigma_\varphi \le 3^\circ = 0.052$~rad needs $B_nT \le 0.052^2 \times 10 = 0.027$.
+\item \textbf{Pick and check.} Any $B_nT$ from 0.005 to about 0.027 works; take 0.01. Simulation (Figure~\ref{fig:ch12-13}) gives a lag of 1.47° (theory 1.44°) and jitter of 1.8°. At $B_nT = 0.005$ the lag is 5.76° (theory 5.76°).
+\item \textbf{See what a narrow loop does.} At $B_nT = 0.002$ the lag is 39° (theory 36°): the loop is close to the edge. At 0.001 the predicted lag, 144°, is beyond the 90° a BPSK Costas loop can hold, and in simulation it never locks: it slips continuously.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_loop_doppler.png}
+\caption{Worked example~12.3: a second-order Costas loop chasing a 131~Hz/s ramp at 9600~Bd, $E_s/N_0 = 10$~dB, 30\,000~symbols, statistics over the second half. Lag falls as $1/B_n^2$; jitter rises as $\sqrt{B_n}$. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_loop\_doppler.py}.}\label{fig:ch12-13}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{``A narrower loop is always quieter, so always better.''} Only on a still carrier. Under a Doppler rate the lag grows as $1/B_n^2$, and a loop that looks perfect on a bench signal slips at closest approach, exactly where the signal is strongest. Design the loop for the worst Doppler rate of the pass, or remove the rate first with an orbit prior (Chapter~11, \S\ref{sec:ch11-11.7}).
+\end{pitfallbox}
+
+\section{Feed-forward phase: Viterbi \& Viterbi and decision-directed tracking}\label{sec:ch12-12.7}\label{ch12:s12-7}
+
+The \phantomsection\label{ch12:t-viterbi-and-viterbi-estimator}\term{Viterbi and Viterbi} estimator (1983) is the $M$-th power method of Chapter~11 applied to phase. For QPSK with points at 45°, 135°, 225° and 315°, each $r^4$ points at 180° plus four times the phase error, so
+
+\begin{equation}\label{eq:ch12-vv}
+\hat\theta = \frac14 \arg\Bigl(-\sum_k r[k]^4\Bigr)
+\end{equation}
+over a block of $L$ symbols.
+
+A \phantomsection\label{ch12:t-decision-directed}\term{decision-directed} loop instead rotates each symbol by the current estimate, decides which constellation point it is nearest, and uses the angle between the two as the error: $e = \arg(y\,d^*)$. It tracks a slowly changing phase, but at low SNR wrong decisions feed back as wrong corrections.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_phase.png}
+\caption{QPSK at $E_s/N_0 = 12$~dB with a 0.6~rad initial phase and a residual offset of 0.0004 cycle per symbol (3.8~Hz at 9600~Bd). Left: uncorrected, the points smear into arcs because the phase has not been recovered. Block Viterbi \& Viterbi on 64-symbol blocks: RMS phase error 3.1°. A decision-directed loop tracks the same ramp continuously. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_phase.py}.}\label{fig:ch12-14}
+\end{figure}
+
+The bound for phase is simple. With $N$ known symbols, the data-aided CRB is $\operatorname{var}(\hat\theta) \ge 1/(2N E_s/N_0)$. The $M$-th power estimator approaches it at high SNR and falls away by the squaring loss at low SNR, just as its frequency cousin did in Chapter~11.
+
+\section{Phase ambiguity and cycle slips}\label{sec:ch12-12.8}\label{ch12:s12-8}
+
+Every phase estimator in this chapter has a blind spot. The squared or fourth-powered signal looks the same if the whole constellation is rotated by $360^\circ/M$. So a BPSK loop is equally happy at $\theta$ and at $\theta + 180^\circ$, and a QPSK loop at any multiple of 90°. This is the \phantomsection\label{ch12:t-phase-ambiguity}\term{phase ambiguity}. Which of the $M$ answers a loop picks depends only on where it started (Lab~12 shows it locking at 0° from half of all starting phases and at 180° from the other half). If it picks the wrong one, every BPSK bit comes out inverted.
+
+Worse, a loop can change its answer mid-burst. Noise can push the phase error over the unstable point at ±90° (for BPSK), and the loop then settles at the other stable point. This is a \phantomsection\label{ch12:t-cycle-slip}\term{cycle slip}. Before it, the bits are right; after it, they are all inverted (Figure~\ref{fig:ch12-15}). In QPSK a 90° slip swaps the I and Q bits and inverts one of them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_slip.png}
+\caption{A 180° cycle slip in a BPSK Costas loop ($E_s/N_0 = 0$~dB, $B_nT = 0.05$, offset 0.0005 cycle per symbol). Before symbol 2480, 9.1\,\% of bits are wrong (theory for BPSK at 0~dB: 7.9\,\%, plus loop jitter). After it, 91\,\% are wrong: the same errors, inverted. Colours mark what was sent. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_slip.py}.}\label{fig:ch12-15}
+\end{figure}
+
+The receiver cannot fix this at the physical layer. The data must carry the answer. Three remedies are standard. \phantomsection\label{ch12:t-differential-coding}\term{Differential coding} sends information in the change between symbols, so a constant rotation cancels and a slip costs only a symbol or two (Chapter~15 resolves the 180° ambiguity this way, and NRZI does the same job in AX.25). A known \term{sync word} can be searched for in both polarities, and its sign tells which way up the data are (Chapter~16). And the frame check catches whatever slips through. GMSK received with an FM discriminator, as in Section~\ref{sec:ch12-12.3}, avoids the carrier-phase problem altogether, because the discriminator measures phase changes, not phase.
+
+\begin{trybox}{Try it · Lab~12}
+Start a Costas loop from 181 different initial phases and watch it pick 0° or 180°: \hyperref[lab12:step-4]{Lab 12, step 4: see the phase ambiguity}.
+\end{trybox}
+
+\section{Timing slips and lost samples}\label{sec:ch12-12.9}\label{ch12:s12-9}
+
+A timing loop can slip too: noise pushes it over the unstable point and it relocks one symbol early or late. The demodulator then inserts or deletes one bit. That is bad, but local, and a slip-tolerant deframer can repair it. A recording that \emph{loses samples} is worse. Chapter~8 (\S\ref{sec:ch08-8.12}) showed how a recorder that cannot keep up drops whole chunks of samples; the CANVAS recording in this book lost 8.4\,\% of its real time that way.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch12_d06}
+\caption{Two different failures that both look like ``bit slips'' downstream. A timing slip changes the bit count by one. A recording that drops a chunk deletes many symbols at once, and the timing phase after the gap is unrelated to the phase before it.}\label{fig:ch12-16}
+\end{figure}
+
+Figure~\ref{fig:ch12-17} simulates the second case. A BPSK stream loses one chunk of 8.192~ms: 629~samples at 8~samples per symbol, or 78.625~symbols. The feed-forward timing estimate is 0.00~symbol before the gap and 0.37~symbol after it, which is 1 − 0.625, the fractional part of the loss. A timing loop must reacquire, and 78~bits have vanished from the middle of the frame. No timing loop can put them back.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch12_dropped.png}
+\caption{A simulated BPSK stream that loses 629~samples (8.192~ms at 9600~Bd, 8~samples per symbol) at symbol 400. Oerder–Meyr in sliding 64-symbol windows. The timing jumps by the fractional part of the missing symbols; the whole part is simply gone. Source: \emph{scripts/ch10-17-labs-appendices/ch12\_dropped.py}.}\label{fig:ch12-17}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{Do not blame the demodulator for the recorder.} If frames fail with many errors in one place, check the recording's integrity (Chapter~8, \S\ref{sec:ch08-8.12}) before tuning loops. A receiver test on a recording that loses time measures the recording.
+\end{pitfallbox}
+
+\section{How the stages interact}\label{sec:ch12-12.10}\label{ch12:s12-10}
+
+\begin{keybox}{Interaction box · frequency $\leftrightarrow$ timing $\leftrightarrow$ phase $\leftrightarrow$ modulation}
+Part~III presents detection, carrier, rate, timing, phase and modulation identification as separate stages. They are not independent, and every estimator in this chapter assumed something another stage provides:
+
+\begin{itemize}
+\item \textbf{Frequency needs modulation and timing.} The power law of Chapter~11 needs the right $M$ (modulation) and, for OQPSK, the right sampling instant (timing).
+\item \textbf{Timing needs frequency.} A residual frequency rotates the constellation; Mueller–Müller and decision-directed detectors then make wrong decisions. Gardner and Oerder–Meyr tolerate it, which is why they come first.
+\item \textbf{Phase needs timing.} Samples taken off the eye centre are smeared towards zero and give poor phase estimates.
+\item \textbf{Modulation identification (Chapter~13) needs all three,} and each estimator above needs to know the modulation. Rate and cyclostationary features need only coarse frequency, so they can run early.
+\end{itemize}
+
+Receivers break the circle by iterating: a coarse frequency estimate, then rate and timing with phase-blind detectors, then fine frequency and phase, then modulation identification, then a second pass with everything known. JPL's DESCANSO monograph on autonomous receivers (Vol. 9) is organised exactly this way, with a chapter on the interaction itself. A simpler trick is to try several candidates (rates, timing phases, ambiguity rotations) and let the frame check pick. That costs computation and adds hypotheses, which must then be counted in the chance expectation (Chapter~10, \S\ref{sec:ch10-10.9}).
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch12_d07}
+\caption{The synchronisation loop of stages. Each stage uses what the others provide; a practical receiver goes round more than once.}\label{fig:ch12-18}
+\end{figure}
+
+\section{Summary}
+
+\begin{itemize}
+\item Rate, timing and phase are three separate unknowns, usually estimated in that order with detectors that tolerate the errors still left.
+\item Linear and filtered CPM signals are cyclostationary: $\lvert x\rvert^2$ (or the squared discriminator) has a line at $R_s$. On 68 real bursts it gives 9599.9 and 9600.0~Hz (bootstrap spread 0.14–0.19~Hz), against a noise-only control with no line. The symbol rate is not the occupied bandwidth.
+\item The Gardner detector needs two samples per symbol and no carrier phase; Mueller–Müller needs one sample and decisions. The S-curve slope is the detector gain. Loops can hang near the unstable point.
+\item Fractional samples per symbol (10.4167 at 100~kS/s and 9600~Bd) need interpolation or resampling (here 48/125 gives exactly 4).
+\item Oerder–Meyr reads timing from the phase of the $\lvert y\rvert^2$ line: no loop, no hang-up, some self-noise. $\mathrm{MCRB}(\tau)/T^2 = 1/(8\pi^2\xi N E_s/N_0)$.
+\item PLLs lock to a residual carrier; Costas loops handle suppressed carriers. Loop bandwidth trades jitter ($\sqrt{B_n}$) against lag under a Doppler rate ($1/B_n^2$): for 131~Hz/s at 9600~Bd, $B_nT$ between 0.005 and about 0.027.
+\item Every $M$-th-power or Costas phase estimate is ambiguous by $360^\circ/M$, and can slip in noise. Differential coding (Chapter~15) and sync-word polarity (Chapter~16) resolve it.
+\item Lost samples are not timing slips: a dropped chunk deletes many symbols, and no loop can restore them.
+\item The stages depend on each other; receivers iterate, or try candidates and let the frame check decide.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Compute $\xi$ for RRC roll-offs 0.2, 0.35 and 0.5, and the resulting $\sqrt{\mathrm{MCRB}(\tau)}$ in fractions of a symbol for $N = 853$ at $E_s/N_0 = 0$~dB.
+\item Rerun worked example~12.1 with the low-pass filter widened to ±12~kHz, and with no filter. How do the line height and the null change? Explain.
+\item Show that the Gardner error is unchanged if the whole signal is multiplied by −1. Why does that matter for a receiver that has not yet resolved the carrier phase?
+\item A recording at 250~kS/s carries a 4800-baud signal. Find integers $L$ and $M$ so that \code{resample\_poly(x, L, M)} gives exactly 4~samples per symbol.
+\item A 145.9~MHz BPSK beacon at 1200~Bd has a peak Doppler rate of 42~Hz/s. Using the method of worked example~12.3, find the range of $B_nT$ that keeps the lag under 6° and the jitter under 3° at $E_s/N_0 = 8$~dB.
+\item A recording loses 4.096~ms chunks. At 9600~Bd and 8~samples per symbol, how many samples and symbols does each chunk remove? What timing jump do you expect after it?
+\item In Figure~\ref{fig:ch12-14}, why does the Viterbi \& Viterbi estimate move in steps? What block length would you choose for a residual of 10~Hz at 9600~Bd and $E_s/N_0 = 6$~dB?
+\item A BPSK receiver decodes a frame, then finds the CRC fails and every bit after the middle is inverted. Which failure of this chapter is the likely cause, and how would differential coding have changed the outcome?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item F. M. Gardner, ``A BPSK/QPSK timing-error detector for sampled receivers,'' \emph{IEEE Trans. Commun.} 34(5):423–429, 1986, doi:\nolinkurl{10.1109/TCOM.1986.1096561}.
+\item K. H. Mueller \& M. Müller, ``Timing recovery in digital synchronous data receivers,'' \emph{IEEE Trans. Commun.} 24(5):516–531, 1976, doi:\nolinkurl{10.1109/TCOM.1976.1093326}.
+\item M. Oerder \& H. Meyr, ``Digital filter and square timing recovery,'' \emph{IEEE Trans. Commun.} 36(5):605–612, 1988, doi:\nolinkurl{10.1109/26.1476}.
+\item F. M. Gardner, ``Interpolation in digital modems — Part I: Fundamentals,'' \emph{IEEE Trans. Commun.} 41(3):501–507, 1993, doi:\nolinkurl{10.1109/26.221081} — Farrow interpolators.
+\item A. J. Viterbi \& A. M. Viterbi, ``Nonlinear estimation of PSK-modulated carrier phase with application to burst digital transmission,'' \emph{IEEE Trans. Inf. Theory} 29(4):543–551, 1983, doi:\nolinkurl{10.1109/TIT.1983.1056713}.
+\item M. Rice, \emph{Digital Communications: A Discrete-Time Approach}, Pearson, 2009 — PLL, Costas and timing loops with worked loop-filter gains.
+\item W. A. Gardner, ``Exploitation of spectral redundancy in cyclostationary signals,'' \emph{IEEE Signal Processing Magazine} 8(2):14–36, 1991, doi:\nolinkurl{10.1109/79.81007}; and C. Spooner, \href{https://cyclostationary.blog/}{Cyclostationary Signal Processing} — spectral correlation and blind rate estimation.
+\item M. Lichtman, \emph{PySDR}, \href{https://pysdr.org/content/sync.html}{synchronisation chapter} — runnable Costas and Mueller–Müller loops.
+\item J. Hamkins \& M. K. Simon (eds.), \emph{Autonomous Software-Defined Radio Receivers for Deep Space Applications}, JPL DESCANSO Vol. 9 (\href{https://descanso.jpl.nasa.gov/monograph/series9\_chapter.html}{chapters online}) — rate, carrier and symbol synchronisation for unknown signals, and how they interact.
+\end{itemize}

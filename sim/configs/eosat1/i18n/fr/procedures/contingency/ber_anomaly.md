@@ -178,3 +178,5 @@ configuration.
 - Si le TEB continue de se dégrader pendant le contact : risque de perte totale de la liaison. Envoyer
   immédiatement toute commande critique tant que la liaison est disponible. Se préparer à des opérations
   autonomes jusqu'au contact suivant.
+
+**PROCÉDURE SUIVANTE :** NOM-011 (Changement de débit, pour revenir en HIGH une fois autorisé)

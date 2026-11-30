@@ -1,0 +1,326 @@
+# COM-007 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/obdh_checkout.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-007
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: OBDH Checkout
+  fr: Vérification de l'OBDH
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: fdir_systems
+support: []
+go_authority: flight_director
+duration:
+  en: 1 pass
+  fr: 1 passage
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c: `OBC_SET_MODE` encodings corrected throughout (0 = NOMINAL, 1 = SAFE, 2 = EMERGENCY — the old card
+      had them BACKWARDS and its final step left the OBC in SAFE while believing it had restored NOMINAL), and the
+      card now ends by explicitly restoring `obdh.mode` = 0.
+    fr: >-
+      2026-08c : codages de `OBC_SET_MODE` corrigés dans toute la fiche (0 = NOMINAL, 1 = SAFE, 2 = EMERGENCY —
+      l'ancienne fiche les avait INVERSÉS et sa dernière étape laissait l'OBC en SAFE en croyant avoir rétabli NOMINAL),
+      et la fiche se termine désormais en rétablissant explicitement `obdh.mode` = 0.
+objective:
+  en: >-
+    Check the on-board computer, its memory, counters and watchdog, and prove a clean SAFE excursion and return.
+  fr: >-
+    Vérifier l'ordinateur de bord, sa mémoire, ses compteurs et son chien de garde, et démontrer une excursion SAFE
+    propre avec retour.
+trigger: null
+entry_state:
+  en: COM-006 end state. OBC NOMINAL (`obdh.mode` = 0); downlink LOW, antenna deployed.
+  fr: État final de COM-006. OBC NOMINAL (`obdh.mode` = 0) ; liaison descendante LOW, antenne déployée.
+preconditions:
+- en: COM-001 to COM-006 complete
+  fr: COM-001 à COM-006 terminées
+- en: '`aocs.mode` 4 or 8; `obdh.mode` = 0'
+  fr: '`aocs.mode` 4 ou 8 ; `obdh.mode` = 0'
+- en: Two-way link; `eps.bat_soc` > 60 %
+  fr: Liaison bidirectionnelle ; `eps.bat_soc` > 60 %
+telemetry:
+- parameter: obdh.mode
+  label:
+    en: OBC mode
+    fr: Mode OBC
+  expected:
+    en: 0 (NOMINAL) at start and end
+    fr: 0 (NOMINAL) au début et à la fin
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.cpu_load
+  label:
+    en: null
+    fr: null
+  expected:
+    en: 10–50 %
+    fr: 10–50 %
+  watch_for: null
+  red_line: '> 98 %'
+  derived: false
+- parameter: obdh.mem_errors
+  label:
+    en: Memory errors
+    fr: Erreurs mémoire
+  expected:
+    en: baseline, not rising
+    fr: référence, sans hausse
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.seu_count
+  label:
+    en: Single-event upset counter
+    fr: Compteur d'aléas logiques
+  expected:
+    en: baseline, not rising
+    fr: référence, sans hausse
+  watch_for: null
+  red_line: '> 50'
+  derived: false
+- parameter: obdh.tc_rej_count
+  label:
+    en: TCs rejected
+    fr: TC rejetées
+  expected:
+    en: '0'
+    fr: '0'
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: '`obdh.mem_errors` rising between reads: send `OBC_MEMORY_SCRUB`; persistent errors mean CTG-016.'
+    fr: >-
+      SI : `obdh.mem_errors` en hausse entre deux lectures : envoyer `OBC_MEMORY_SCRUB` ; si les erreurs persistent,
+      CTG-016.
+  goto:
+  - CTG-016
+- kind: HOLD
+  text:
+    en: '`obdh.cpu_load` > 60 %: investigate with FD before going on; no reboot below 90 %.'
+    fr: >-
+      ATTENTE : `obdh.cpu_load` > 60 % : analyser avec le DV avant de poursuivre ; pas de redémarrage sous 90 %.
+  goto: []
+- kind: ABORT
+  text:
+    en: 'OBC will not return to NOMINAL after step 7: stop; go to CTG-010.'
+    fr: 'ABANDON : l''OBC ne revient pas en NOMINAL après l''étape 7 : arrêter ; passer à CTG-010.'
+  goto:
+  - CTG-010
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Verify OBC mode
+    fr: Vérifier le mode OBC
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: '`obdh.mode` = 0'
+    fr: '`obdh.mode` = 0'
+  if_not:
+    en: 'SAFE: an earlier card left it; investigate'
+    fr: 'SAFE : laissé par une fiche précédente ; analyser'
+- n: '2'
+  title:
+    en: Record CPU load and memory
+    fr: Consigner charge processeur et mémoire
+  who: fdir_systems
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.cpu_load
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.mmm_used
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.mem_errors
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.seu_count
+  expected:
+  - en: '`obdh.cpu_load` 10–50 %; mass memory < 70 %'
+    fr: '`obdh.cpu_load` 10–50 % ; mémoire de masse < 70 %'
+  - en: Error and upset counts recorded as baseline
+    fr: Compteurs d'erreurs et d'aléas consignés comme référence
+- n: '3'
+  title:
+    en: Check the TC and TM counters
+    fr: Contrôler les compteurs TC et TM
+  who: fdir_systems
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.tc_rx_count
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.tc_rej_count
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.tm_pkt_count
+  expected:
+  - en: TCs received match the ground log; rejected = 0
+    fr: TC reçues conformes au journal sol ; rejetées = 0
+- n: '4'
+  title:
+    en: Verify autonomous HK (60 s, no TCs)
+    fr: Vérifier les HK autonomes (60 s, sans TC)
+  who: fdir_systems
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.tm_pkt_count (before, after)
+    args_fr: obdh.tm_pkt_count (avant, après)
+  expected:
+  - en: TM counter has risen
+    fr: Le compteur TM a augmenté
+- n: '5'
+  title:
+    en: Check the watchdog and last reboot
+    fr: Contrôler le chien de garde et le dernier redémarrage
+  who: fdir_systems
+  tc:
+  - pus: TC[8,1]
+    name: OBC_DIAGNOSTIC
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.last_reboot_cause
+  expected:
+  - en: Diagnostic report shows the watchdog armed
+    fr: Le rapport de diagnostic indique le chien de garde armé
+  - en: Last reboot cause = 0 (none)
+    fr: Cause du dernier redémarrage = 0 (aucune)
+  if_not:
+    en: 'Watchdog disarmed: send `OBC_WATCHDOG_ENABLE`; repeat'
+    fr: 'Chien de garde désarmé : envoyer `OBC_WATCHDOG_ENABLE` ; recommencer'
+- n: '6'
+  title:
+    en: OBC excursion to SAFE
+    fr: Excursion de l'OBC en SAFE
+  who: fdir_systems
+  tc:
+  - pus: TC[8,1]
+    name: OBC_SET_MODE
+    args: mode=1 (SAFE)
+  expected:
+  - en: '`obdh.mode` = 1 (≤ 15 s); subsystems stable'
+    fr: '`obdh.mode` = 1 (≤ 15 s) ; sous-systèmes stables'
+- n: '7'
+  title:
+    en: Restore NOMINAL
+    fr: Rétablir NOMINAL
+  who: fdir_systems
+  caution:
+  - en: Never end this card with the OBC in SAFE.
+    fr: Ne jamais terminer cette fiche avec l'OBC en SAFE.
+  tc:
+  - pus: TC[8,1]
+    name: OBC_SET_MODE
+    args: mode=0 (NOMINAL)
+  expected:
+  - en: '`obdh.mode` = 0 (≤ 15 s)'
+    fr: '`obdh.mode` = 0 (≤ 15 s)'
+- n: '8'
+  title:
+    en: Record the OBDH baseline
+    fr: Consigner la référence OBDH
+  who: fdir_systems
+  expected: []
+  go:
+    en: OBDH checkout complete
+    fr: Vérification de l'OBDH terminée
+end_state:
+- en: OBC NOMINAL, re-verified after the excursion; watchdog armed; nothing else changed
+  fr: OBC NOMINAL, revérifié après l'excursion ; chien de garde armé ; rien d'autre modifié
+next_card:
+  id: COM-008
+  title:
+    en: FDIR Configuration & Protection Functions
+    fr: Configuration de la FDIR et fonctions de protection
+  note: null
+signoff:
+  lead: fdir_systems
+  third: pass
+notes:
+- en: >-
+    Post-conditions: OBC operating in NOMINAL mode (`obdh.mode` = 0) / CPU load baselined (expected 15-25% idle)
+    / Memory healthy — no uncorrectable EDAC errors / TC/TM counters consistent with operations history / Autonomous
+    housekeeping generation confirmed / Watchdog timer enabled and functional / Mode transitions (SAFE <-> NOMINAL)
+    verified / OBDH Checkout Report generated
+  fr: null
+- en: >-
+    C1 cut, background: Confirm OBC operational mode, CPU utilization, memory integrity, TC/TM packet counters,
+    and watchdog timer function. Validate mode transitions between SAFE and NOMINAL and confirm autonomous housekeeping
+    generation.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `obdh.cpu_load` > 60%: Investigate the CPU load trend (there is no task-list telemetry;
+    `obdh.tm_pkt_count` is the TM packet counter). If unexpected task consuming resources, consider targeted task
+    kill after Flight Director approval. Do not reboot unless CPU > 90%.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `obdh.mem_errors` increments between reads: Memory corruption detected. Attempt a memory
+    scrub with `OBC_MEMORY_SCRUB`. If errors persist, identify affected memory region. May require fallback to redundant
+    OBC.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If OBC mode transition fails: Retry command once. If still fails, check TC acceptance status.
+    Verify command authentication. If NOMINAL mode unreachable, continue commissioning in SAFE mode with manual
+    HK requests.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If OBC_DIAGNOSTIC reply byte 5 = 0 (watchdog disarmed): Re-enable with `OBC_WATCHDOG_ENABLE`
+    and repeat the diagnostic. Investigate why watchdog was disabled — may indicate recovery from earlier fault.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If TC rejected counter > 0: Review ground command log for any invalid sequences. After
+    investigation, record the counter value as the new baseline (there is no counter-reset command; never write
+    `obdh.sw_image`, which is `obdh.sw_image`).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If last reset cause ≠ POWER_ON: Investigate reset cause code. If brownout or watchdog reset
+    occurred during LEOP, review corresponding telemetry timeline. Document in anomaly log.
+  fr: null
+position_roles:
+  flight_director: Authorize OBC tests
+  fdir_systems: Verify OBC, CAN bus, memory subsystems
+source:
+  en: sim/configs/eosat1/procedures/commissioning/obdh_checkout.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/obdh_checkout.md
+  baseline: 4a59821
+  index_name: OBDH Checkout
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (9 steps, 14 TCs, 363 words on the do side)
+  stats:
+    steps: 9
+    tc: 14
+    branches: 0
+    tlm_rows: 5
+    do_words: 363
+    brief_words: 255
+  flags:
+  - 'tlm-derived: 5 of 5 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 2

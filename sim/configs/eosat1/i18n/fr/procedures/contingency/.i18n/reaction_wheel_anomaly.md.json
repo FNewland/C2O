@@ -9,13 +9,13 @@
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly",
-   "en_hash": "4f6d5d004d04d93b",
-   "fr_hash": "5d247e4d847574d4"
+   "en_hash": "e1cbca8992681dbe",
+   "fr_hash": "41c3df2b617bb2f7"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/purpose",
-   "en_hash": "dc997ba41bdb3b6d",
-   "fr_hash": "a846b754b81d7fe0"
+   "en_hash": "042363ab69c84bd5",
+   "fr_hash": "63e2454a340f6aff"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/prerequisites",
@@ -29,23 +29,23 @@
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/procedure-steps/step-1-identify-the-affected-reaction-wheel",
-   "en_hash": "fc63e34d3a4d0203",
-   "fr_hash": "a676baac86529f13"
+   "en_hash": "e6d825f2b36283ec",
+   "fr_hash": "c95a0544a8109c5e"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/procedure-steps/step-2-disable-the-anomalous-wheel",
-   "en_hash": "10aca9ac3af26c7f",
-   "fr_hash": "106653b4a04ca325"
+   "en_hash": "af28b9bf0cdd106f",
+   "fr_hash": "a49241319b43e39b"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/procedure-steps/step-3-command-three-wheel-control-mode",
-   "en_hash": "529a7d30ab67e916",
-   "fr_hash": "47069fcbb6c2cc36"
+   "en_hash": "982ba5c56b10605e",
+   "fr_hash": "1360d53e0c96c461"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/procedure-steps/step-4-desaturate-remaining-wheels",
-   "en_hash": "3ddd0a19c6f49823",
-   "fr_hash": "1afdc3b49b66ea11"
+   "en_hash": "c5a1546c1483c03a",
+   "fr_hash": "45b55b56b4950778"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/procedure-steps/step-5-verify-stable-pointing-in-three-wheel-mode",
@@ -59,19 +59,19 @@
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/procedure-steps/step-7-assess-wheel-recovery-feasibility",
-   "en_hash": "3b220fa08ff8d767",
-   "fr_hash": "56fecd4fa05db378"
+   "en_hash": "34040662b8dcfc31",
+   "fr_hash": "f54a1d7ef21944de"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/off-nominal-handling",
-   "en_hash": "cac3b2cf95af3e60",
-   "fr_hash": "bf912141b6c5b15c"
+   "en_hash": "e16d364b398ecac9",
+   "fr_hash": "8b1bafb084e9d5c1"
   },
   {
    "id": "ctg-007-reaction-wheel-anomaly/post-conditions",
-   "en_hash": "8b384dfbc846b67c",
-   "fr_hash": "130cac916a3c353d"
+   "en_hash": "9536712917cb6970",
+   "fr_hash": "9160c41099e35c3d"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

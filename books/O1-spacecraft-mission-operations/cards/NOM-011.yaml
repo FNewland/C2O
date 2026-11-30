@@ -1,0 +1,306 @@
+# NOM-011 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/data_rate_change.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-011
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Data Rate Change
+  fr: Changement de débit
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: ttc
+support:
+- payload_ops
+go_authority: flight_director
+duration:
+  en: 2 min; > 2 min of contact left
+  fr: 2 min ; > 2 min de contact restant
+revision: null
+objective:
+  en: Move the downlink between the LOW and HIGH rungs during a contact, and release HIGH after the dump.
+  fr: >-
+    Faire passer la liaison descendante entre les paliers LOW et HIGH pendant un contact, et libérer HIGH après
+    le vidage.
+trigger: null
+entry_state:
+  en: Contact in progress on LOW, the routine rung. HIGH is earned for a dump and released afterwards.
+  fr: Contact en cours sur LOW, le palier courant. HIGH se mérite pour un vidage et se libère ensuite.
+preconditions:
+- en: '`ttc.link_status` = 2; `ttc.carrier_lock` = 1'
+  fr: '`ttc.link_status` = 2 ; `ttc.carrier_lock` = 1'
+- en: More than 2 min of contact left
+  fr: Plus de 2 min de contact restantes
+- en: Ground modem set for the target rung
+  fr: Modem sol réglé pour le palier visé
+telemetry:
+- parameter: ttc.tm_data_rate
+  label:
+    en: Active TM information rate
+    fr: Débit d'information TM actif
+  expected:
+    en: 16000 (LOW) / 128000 (HIGH)
+    fr: 16000 (LOW) / 128000 (HIGH)
+  watch_for: null
+  red_line: < 900 or > 130000 bps
+  derived: false
+- parameter: ttc.tm_symbol_rate
+  label:
+    en: Symbol rate now on air = active bit rate /…
+    fr: Débit symbole émis = débit binaire actif /…
+  expected:
+    en: 16 kBd LOW, 64 kBd HIGH
+    fr: 16 kBd LOW, 64 kBd HIGH
+  watch_for: null
+  red_line: < 900 or > 65000 Bd
+  derived: false
+- parameter: ttc.link_margin
+  label:
+    en: Link margin
+    fr: Marge de liaison
+  expected:
+    en: '> 3 dB to go HIGH; > 1 dB after'
+    fr: '> 3 dB pour HIGH ; > 1 dB après'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.eb_n0
+  label:
+    en: Energy per bit to noise density
+    fr: Énergie par bit sur densité de bruit
+  expected:
+    en: '> 10 dB to go HIGH; > 8 dB after'
+    fr: '> 10 dB pour HIGH ; > 8 dB après'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.ber
+  label:
+    en: Bit error rate
+    fr: Taux d'erreur binaire
+  expected:
+    en: < −5 (BER < 10⁻⁵)
+    fr: < −5 (TEB < 10⁻⁵)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.contact_elevation
+  label:
+    en: null
+    fr: null
+  expected:
+    en: ≥ 10° for HIGH (ground rule)
+    fr: ≥ 10° pour HIGH (règle sol)
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: >-
+      Carrier lock lost and not back in 15 s, or no bit/frame sync in 30 s: command LOW; check the ground modem;
+      else CTG-014.
+    fr: >-
+      ABANDON : verrouillage porteuse perdu et non revenu en 15 s, ou pas de synchronisation bit/trame en 30 s :
+      commander LOW ; vérifier le modem sol ; sinon CTG-014.
+  goto:
+  - CTG-014
+- kind: ABORT
+  text:
+    en: 'BER ≥ −5 at HIGH: back to LOW at once; log; re-baseline the link budget.'
+    fr: >-
+      ABANDON : TEB ≥ −5 en HIGH : retour immédiat sur LOW ; consigner ; refaire la référence du bilan de liaison.
+  goto: []
+- kind: IF
+  text:
+    en: 'Less than 1 min of contact left: no rate change.'
+    fr: 'SI : moins de 1 min de contact restante : aucun changement de débit.'
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Assess the link
+    fr: Évaluer la liaison
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: ttc.tm_tier_cmd
+  expected:
+  - en: Locked, bit sync; record margin, Eb/N0, BER, elevation
+    fr: Verrouillée, synchronisation bit ; consigner marge, Eb/N0, TEB, élévation
+  - en: Active tier = commanded tier
+    fr: Palier actif = palier commandé
+  if_not:
+    en: 'They differ: a gate refuses the tier; resolve first'
+    fr: 'Différents : une condition refuse le palier ; la résoudre d''abord'
+- row: branch
+  if:
+    en: Target is LOW
+    fr: Cible LOW
+  then:
+    step: '4'
+  else:
+    step: '2'
+- n: '2'
+  title:
+    en: Check the HIGH gates
+    fr: Contrôler les conditions de HIGH
+  who: ttc
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: ttc.antenna_deployed
+  expected:
+  - en: Antenna deployed; margin > 3 dB; Eb/N0 > 10 dB
+    fr: Antenne déployée ; marge > 3 dB ; Eb/N0 > 10 dB
+  - en: Elevation ≥ 10° for the whole dump (4 MB ≥ 262 s at HIGH)
+    fr: Élévation ≥ 10° pour tout le vidage (4 Mo ≥ 262 s en HIGH)
+  if_not:
+    en: Stay on LOW; wait for a higher pass
+    fr: Rester sur LOW ; attendre un passage plus haut
+- n: '3'
+  title:
+    en: Enter DOWNLINK mode (HIGH only)
+    fr: Entrer en mode DOWNLINK (HIGH seulement)
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=1
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: ttc.downlink_mode
+  expected:
+  - en: '`ttc.downlink_mode` = 1 (≤ 5 s)'
+    fr: '`ttc.downlink_mode` = 1 (≤ 5 s)'
+- n: '4'
+  title:
+    en: Command the rung
+    fr: Commander le palier
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=1 (HIGH) or rate=0 (LOW)
+    args_fr: rate=1 (HIGH) ou rate=0 (LOW)
+  expected:
+  - en: '`ttc.tm_data_rate` = new rate ≤ 10 s; symbol rate matches'
+    fr: '`ttc.tm_data_rate` = nouveau débit ≤ 10 s ; débit symbole conforme'
+  - en: Carrier held; bit sync ≤ 5 s; frame sync ≤ 10 s
+    fr: Porteuse maintenue ; synchro bit ≤ 5 s ; synchro trame ≤ 10 s
+  if_not:
+    en: TM[1,8] names the open gate; do not retry blind
+    fr: TM[1,8] indique la condition ouverte ; ne pas réessayer à l'aveugle
+- n: '5'
+  title:
+    en: Check the BER (after 30 s)
+    fr: Contrôler le TEB (après 30 s)
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  expected:
+  - en: BER < −5; margin > 1 dB; Eb/N0 > 8 dB
+    fr: TEB < −5 ; marge > 1 dB ; Eb/N0 > 8 dB
+  go:
+    en: Rate change complete
+    fr: Changement de débit terminé
+- n: '6'
+  title:
+    en: Release HIGH after the dump
+    fr: Libérer HIGH après le vidage
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=0 (LOW)
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=0
+  expected:
+  - en: '`ttc.tm_data_rate` = 16000 (≤ 10 s); `ttc.downlink_mode` = 0'
+    fr: '`ttc.tm_data_rate` = 16000 (≤ 10 s) ; `ttc.downlink_mode` = 0'
+end_state:
+- en: Active rung = commanded; BER < −5; lock held throughout
+  fr: Palier actif = commandé ; TEB < −5 ; verrouillage maintenu
+- en: 'After a dump: LOW with DOWNLINK mode off'
+  fr: 'Après un vidage : LOW avec mode DOWNLINK désactivé'
+next_card:
+  id: NOM-003
+  title:
+    en: Data Downlink
+    fr: Transmission des données au sol
+  note: null
+signoff:
+  lead: ttc
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: The ladder is defined in and has three rungs: The spacecraft sits at **LOW** for routine
+    operations. HIGH is not a "better" rate to be left on: it is earned for a dump and released afterwards. A tier
+    whose gates are not satisfied is **rejected** with an TM[1,8] execution failure (error 0x0007) — never silently
+    clamped — so a failed rate change tells you exactly which gate is open. This procedure verifies adequate link
+    margin before commanding a rate change and confirms that the new bit error rate remains acceptable after the
+    transition.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the tier command is rejected (TM[1,8], error 0x0007): read the failure text. It names
+    the gate — beacon mode latched, antenna stowed or DOWNLINK mode off (there is no on-board elevation gate: the
+    10° rule is an MCS warning). Fix the gate or accept LOW for this pass.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `ttc.tm_tier` stays below `ttc.tm_tier_cmd` after the command was accepted: a gate is
+    demoting the ACTIVE tier (beacon mode latched, antenna stowed or DOWNLINK mode off — `ttc.beacon_mode` / `ttc.antenna_deployed`
+    / `ttc.downlink_mode`). The commanded tier is retained and HIGH resumes once the gate clears. Do not re-command.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If BER exceeds -5 at HIGH: immediately revert to LOW using `TTC_SET_DATA_RATE(rate=0)`.
+    Verify BER returns to acceptable levels. Log the anomaly and re-baseline the link budget before the next high-rate
+    pass.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If contact is about to end (< 1 min remaining): do NOT attempt a rate change. Wait for
+    the next contact.
+  fr: null
+position_roles:
+  ttc: Configure and verify new data rate
+  payload_ops: Coordinate payload data volume with the rate change (card Cross-Position)
+source:
+  en: sim/configs/eosat1/procedures/nominal/data_rate_change.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/data_rate_change.md
+  baseline: 4a59821
+  index_name: Data Rate Change
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (9 steps, 7 TCs, 265 words on the do side)
+  stats:
+    steps: 9
+    tc: 7
+    branches: 4
+    tlm_rows: 15
+    do_words: 265
+    brief_words: 389
+  flags:
+  - 'no-revision: no Revision field'
+  - 'ui-ref: page (ground)'
+  - 'hex-left: 0x0007'
+  - 'code-ref: `subsystems/ttc.yaml tm_rate_tiers`'
+  - 'background-long: 93 words (spec ≤ 80)'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  incoming_refs: 0

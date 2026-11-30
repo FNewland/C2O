@@ -24,8 +24,8 @@
   },
   {
    "id": "ctg-012-overcurrent-response/required-telemetry",
-   "en_hash": "5e18ba619c337c2a",
-   "fr_hash": "797e6c71caf509b5"
+   "en_hash": "9ec3618d6ed7acc5",
+   "fr_hash": "c136decd6b04b91a"
   },
   {
    "id": "ctg-012-overcurrent-response/required-commands",
@@ -44,8 +44,8 @@
   },
   {
    "id": "ctg-012-overcurrent-response/procedure-steps/step-2-check-per-line-current-for-fault-assessment",
-   "en_hash": "f1a865c25e46aac6",
-   "fr_hash": "36ab4ef834bd8b81"
+   "en_hash": "68417b7473cd0bb2",
+   "fr_hash": "4ec51521a72e267e"
   },
   {
    "id": "ctg-012-overcurrent-response/procedure-steps/step-3-isolate-fault-coordinate-with-affected-subsystem",
@@ -54,8 +54,8 @@
   },
   {
    "id": "ctg-012-overcurrent-response/procedure-steps/step-4-reset-overcurrent-flag",
-   "en_hash": "aa89b1c3c764319e",
-   "fr_hash": "845fcddb1dc2402f"
+   "en_hash": "60d464e0da6dfc8b",
+   "fr_hash": "5339ea606cdccacd"
   },
   {
    "id": "ctg-012-overcurrent-response/procedure-steps/step-5-re-enable-power-line",
@@ -64,13 +64,13 @@
   },
   {
    "id": "ctg-012-overcurrent-response/procedure-steps/step-6-verify-downstream-subsystem-recovery",
-   "en_hash": "5beaea07cfe2ac9c",
-   "fr_hash": "4803d86152cdb49f"
+   "en_hash": "ebaeae569cac042a",
+   "fr_hash": "a113b28b0f9819b7"
   },
   {
    "id": "ctg-012-overcurrent-response/verification-criteria",
-   "en_hash": "a4b5b8f7d1bf6035",
-   "fr_hash": "3f2ee5af05bf7a87"
+   "en_hash": "964c09165e82172e",
+   "fr_hash": "fecc436b8e7bc17e"
   },
   {
    "id": "ctg-012-overcurrent-response/contingency",
@@ -79,9 +79,9 @@
   },
   {
    "id": "ctg-012-overcurrent-response/recovery-path-re-powering-shed-loads",
-   "en_hash": "ff3d6989d5306388",
-   "fr_hash": "2a26fa93111780b1"
+   "en_hash": "fd78d99d790798cd",
+   "fr_hash": "f82c89265cbf3653"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

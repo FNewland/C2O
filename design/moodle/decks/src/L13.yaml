@@ -1,4 +1,5 @@
 slot: {en: "Week 3 · Day 4 · Simulation day 2", fr: "Semaine 3 · Jour 4 · jour de simulation 2"}
+slot_term: {en: "Week 11 · Simulation 2", fr: "Semaine 11 · simulation 2"}
 title: {en: "Simulation briefing: nominal operations and contingency", fr: "Briefing de simulation : exploitation nominale et contingence"}
 subtitle: {en: "Routine passes, the checks every shift runs, and two contingencies worked down step by step", fr: "Passages de routine, les vérifications de chaque quart, et deux contingences traitées pas à pas"}
 slides:
@@ -15,12 +16,12 @@ slides:
   h: {en: "The cards you will fly most", fr: "Les fiches que vous utiliserez le plus"}
   header: [{en: "Card", fr: "Fiche"}, {en: "Lead", fr: "Responsable"}, {en: "What it does", fr: "Ce qu'elle fait"}]
   rows:
-  - ["NOM-001", "FD", {en: "Pass startup: link, health, FDIR sweep", fr: "Démarrage de passage : liaison, santé, revue FDIR"}]
-  - ["NOM-002", {en: "Payload", fr: "Charge utile"}, {en: "Imaging session; halt imaging at 95 % store and downlink first", fr: "Séance d'imagerie ; arrêter à 95 % de mémoire et vider d'abord"}]
+  - ["NOM-001", "TT&C", {en: "Pass startup: link, health, FDIR sweep", fr: "Démarrage de passage : liaison, santé, revue FDIR"}]
+  - ["NOM-002", {en: "PAY", fr: "CU"}, {en: "Imaging session; halt imaging at 95 % store and downlink first", fr: "Séance d'imagerie ; arrêter à 95 % de mémoire et vider d'abord"}]
   - ["NOM-003", "TT&C", {en: "Data downlink", fr: "Vidage des données"}]
-  - ["NOM-004", {en: "FDS · AOCS", fr: "FDS · SCAO"}, {en: "Plan an orbit-maintenance manoeuvre; 66.9 m/s is the whole budget", fr: "Planifier une manœuvre de maintien d'orbite ; 66,9 m/s, c'est tout le budget"}]
-  - ["NOM-007", "AOCS", {en: "Momentum management: dump wheel momentum with the magnetorquers", fr: "Gestion du moment cinétique : décharger les roues avec les magnétocoupleurs"}]
-  - ["NOM-012", "FD", {en: "Shift handover", fr: "Passation de quart"}]
+  - ["NOM-004", {en: "FDYN", fr: "DYN"}, {en: "Plan an orbit-maintenance burn; keep ≥ 38 m/s after it (disposal reserve)", fr: "Planifier une poussée de maintien d'orbite ; garder ≥ 38 m/s après (réserve de désorbitation)"}]
+  - ["NOM-007", {en: "FDYN", fr: "DYN"}, {en: "Momentum management: dump wheel momentum with the magnetorquers", fr: "Gestion du moment cinétique : décharger les roues avec les magnétocoupleurs"}]
+  - ["NOM-012", {en: "FD", fr: "DV"}, {en: "Shift handover", fr: "Passation de quart"}]
 - kind: table
   k: {en: "Operator checks", fr: "Vérifications d'opérateur"}
   h: {en: "Arithmetic every shift does", fr: "Les calculs de chaque quart"}
@@ -35,16 +36,16 @@ slides:
 - kind: statement
   k: {en: "Contingency 1 · CTG-001", fr: "Contingence 1 · CTG-001"}
   text: {en: "Under-voltage: confirming the cause before shedding loads.", fr: "Sous-tension : confirmer la cause avant de délester."}
-  sub: {en: "Request EPS housekeeping and confirm the flag, bus voltage, state of charge, generation and consumption. Then shed in priority order, one load at a time, verifying each.", fr: "Demander les données de servitude EPS et confirmer l'indicateur, la tension du bus, l'état de charge, la production et la consommation. Puis délester par ordre de priorité, une charge à la fois, en vérifiant chacune."}
+  sub: {en: "Read the spacecraft first: bus voltage, state of charge, shed stage and which lines it has already shed. Then, with the FD's GO, shed what is left from the ground, one level ahead of the spacecraft, one load at a time, verifying each.", fr: "Lire d'abord le satellite : tension du bus, état de charge, palier de délestage et lignes déjà délestées. Puis, avec le GO du DV, délester depuis le sol ce qui reste, un niveau avant le satellite, une charge à la fois, en vérifiant chacune."}
 - kind: steps
   k: {en: "CTG-001 shedding order", fr: "Ordre de délestage CTG-001"}
   h: {en: "Least essential first; restore in reverse", fr: "Le moins essentiel d'abord ; rétablir dans l'ordre inverse"}
   items:
-  - {en: "Payload off", fr: "Charge utile coupée"}
-  - {en: "Focal-plane cooler off", fr: "Refroidisseur du plan focal coupé"}
-  - {en: "S-band transmitter off (the UHF beacon keeps reporting)", fr: "Émetteur en bande S coupé (la balise UHF continue d'émettre)"}
-  - {en: "Reaction wheels off", fr: "Roues de réaction coupées"}
-  - {en: "Last resort: OBC emergency mode. Then monitor, and restore loads in reverse order once the bus recovers", fr: "Dernier recours : mode urgence de l'OBC. Puis surveiller, et rétablir les charges dans l'ordre inverse une fois le bus rétabli"}
+  - {en: "Payload off (the spacecraft sheds it at 28.4 V)", fr: "Charge utile coupée (le satellite la déleste à 28,4 V)"}
+  - {en: "Focal-plane cooler off (27.8 V)", fr: "Refroidisseur du plan focal coupé (27,8 V)"}
+  - {en: "S-band transmitter off (27.2 V; the UHF beacon keeps reporting)", fr: "Émetteur en bande S coupé (27,2 V ; la balise UHF continue d'émettre)"}
+  - {en: "Reaction wheels off (26.5 V)", fr: "Roues de réaction coupées (26,5 V)"}
+  - {en: "Bus below 26.5 V with every line shed: OBC emergency mode, EMG-001. Restore only at SoC > 50 % (bus ≈ 28.8 V) on the FD's GO, one load every 5 min, wheels first", fr: "Bus sous 26,5 V avec toutes les lignes délestées : mode urgence de l'OBC, EMG-001. Ne rétablir qu'à SoC > 50 % (bus ≈ 28,8 V) sur GO du DV, une charge toutes les 5 min, les roues d'abord"}
 - kind: statement
   k: {en: "Contingency 2 · CTG-019", fr: "Contingence 2 · CTG-019"}
   text: {en: "No telemetry at acquisition of signal: tracing the fault, ground first.", fr: "Pas de télémesure à l'acquisition : descendre la chaîne, le sol d'abord."}
@@ -53,7 +54,7 @@ slides:
   k: {en: "CTG-019", fr: "CTG-019"}
   h: {en: "From the ground station out to the antenna", fr: "De la station au sol jusqu'à l'antenne"}
   items:
-  - {en: "**Ground station**: antenna tracking, baseband healthy, received signal above −126 dBm?", fr: "**Station au sol** : poursuite de l'antenne, bande de base saine, signal reçu au-dessus de −126 dBm ?"}
+  - {en: "**Ground station**: antenna tracking, baseband healthy, received signal above −133 dBm?", fr: "**Station au sol** : poursuite de l'antenne, bande de base saine, signal reçu au-dessus de −133 dBm ?"}
   - {en: "**Blind housekeeping request**: it also keys the transmitter. Telemetry back? Then verify the link", fr: "**Demande de servitude à l'aveugle** : elle déclenche aussi l'émetteur. La télémesure revient ? Alors vérifier la liaison"}
   - {en: "**Transponder switch**, blind, to the cold-redundant unit; or **PA on** if the beacon shows the amplifier off", fr: "**Bascule de transpondeur**, à l'aveugle, vers l'unité redondante froide ; ou **PA en marche** si la balise montre l'amplificateur coupé"}
   - {en: "**Antenna deployment**: only if its state is genuinely uncertain", fr: "**Déploiement de l'antenne** : seulement si son état est réellement incertain"}
@@ -70,16 +71,19 @@ slides:
   - [{en: "Payload", fr: "Charge utile"}, {en: "Mode not entered, corrupted image", fr: "Mode non atteint, image corrompue"}]
   - [{en: "FDIR safe mode", fr: "Mode survie FDIR"}, {en: "The spacecraft has already acted: understand why before recovering", fr: "Le satellite a déjà agi : comprendre pourquoi avant de rétablir"}]
 - kind: bullets
-  k: {en: "Load-shed thresholds", fr: "Seuils de délestage"}
+  k: {en: "Load-shed thresholds · Book 2 §17.3.4", fr: "Seuils de délestage · livre 2, §17.3.4"}
   h: {en: "What the spacecraft will do on its own", fr: "Ce que le satellite fera de lui-même"}
   items:
   - {en: "Stage 1, power conservation: 30 % state of charge", fr: "Étage 1, économie d'énergie : 30 % d'état de charge"}
   - {en: "Stage 2, payload offline: 20 %", fr: "Étage 2, charge utile hors ligne : 20 %"}
   - {en: "Stage 3, survival mode: 10 %", fr: "Étage 3, mode survie : 10 %"}
-  - {en: "The operator restores shed loads; they do not come back by themselves", fr: "C'est l'opérateur qui rétablit les charges délestées ; elles ne reviennent pas d'elles-mêmes"}
+  - {en: "Lines shed on bus voltage come back by themselves, one at a time in reverse order, once the bus is above 28.9 V", fr: "Les lignes délestées sur tension de bus reviennent d'elles-mêmes, une à une dans l'ordre inverse, quand le bus dépasse 28,9 V"}
+  - {en: "Loads switched off by a safe mode or by the EPS mode come back only when the ground restores them", fr: "Les charges coupées par un mode survie ou par le mode de l'EPS ne reviennent que si le sol les rétablit"}
 - kind: close
   h: {en: "Before and during the shift", fr: "Avant et pendant le quart"}
   items:
   - {en: "Watch: Under-voltage: confirming the cause before shedding loads; No telemetry at acquisition of signal: tracing the fault", fr: "À regarder : Sous-tension : confirmer la cause avant de délester ; Pas de télémesure à l’acquisition du signal : localiser la panne"}
-  - {en: "Teams swap roles relative to yesterday", fr: "Les équipes échangent leurs rôles par rapport à hier"}
+  - term: {en: "Teams swap roles relative to Simulation 1", fr: "Les équipes échangent leurs rôles par rapport à la simulation 1"}
+    intensive: {en: "Teams swap roles relative to yesterday", fr: "Les équipes échangent leurs rôles par rapport à hier"}
   - {en: "Operators: sim log and anomaly tickets. Observers: critique notes", fr: "Opérateurs : journal de simulation et fiches d'anomalie. Observateurs : notes de critique"}
+  - {en: "Read: Book 2 Ch 16 and 18; Ch 17 §17.4–17.9; §10.5 for CTG-019", fr: "À lire : livre 2, chap. 16 et 18 ; chap. 17, §17.4 à 17.9 ; §10.5 pour CTG-019"}

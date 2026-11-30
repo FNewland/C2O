@@ -57,7 +57,7 @@ application-running platform.
 ### Step 3 — Verify Carrier Lock and Link Quality
 **Action:** Confirm ground station receiver has achieved carrier lock. Record measured Doppler offset for Flight Dynamics.
 **Verify:** Beacon frames decode continuously (top bar: "Can I see it?" live) within 30s. `ttc.link_status` (0x0501) is in SID 6, which the bootloader does not emit: it is verified = 2 (LOCKED) in Step 5a
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm within 30s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm within 30s
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB
 **GO/NO-GO:** Stable carrier lock with positive link margin
 
@@ -105,13 +105,13 @@ application-running platform.
 never been set and every packet timestamp reads year-2000 CUC. That is correct
 behaviour, not a fault.
 **Note:** Time synchronisation is **LEOP-006's job** — both the ground path
-(S9.1 set-time) and the GPS path (S8.1 func 80) live in that one card so the
+(S9.128 set-time) and the GPS path (S8.1 func 80) live in that one card so the
 boot-then-sync logic is written exactly once. This card sends no time command.
 **GO/NO-GO:** Clock state understood and logged
 
 ### Step 7 — Request EPS Housekeeping (Power Sanity Check)
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
-**Verify:** `eps.bus_voltage` (0x0105) in range [29.6V, 34.6V] within 10s
+**Verify:** `eps.bus_voltage` (0x0105) in range [28.4V, 34.6V] within 10s
 **Verify:** `eps.bat_soc` (0x0101) > 50% within 10s
 **Verify:** `eps.pl_ttc_tx` (0x0112) = 1 — the auto-TX hold-down from Step 2 (SID 1)
 **Verify:** `eps.power_gen` (0x0107) reported (value will be small while spacecraft is tumbling and not yet sun-pointed)
@@ -130,7 +130,7 @@ boot-then-sync logic is written exactly once. This card sends no time command.
 
 ## Exit state
 - Bidirectional S-band link established (auto-TX hold-down active; `ttc_tx`
-  will drop again if the operator goes 15 min without commanding — LEOP cards
+  will drop again if the operator goes 300 s (5 min) without commanding — LEOP cards
   that need the downlink re-establish it, they do not assume it)
 - OBC in application image (`obdh.sw_image` 0x0311 = 1); mission phase = 4
   (LEOP, advanced automatically by the boot)

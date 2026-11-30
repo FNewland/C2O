@@ -1,0 +1,300 @@
+# NOM-001 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/startup.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-001
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Pass Startup
+  fr: Ouverture de passage
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: ttc
+support:
+- payload_ops
+- eps_tcs
+- aocs
+- fdir_systems
+go_authority: flight_director
+duration:
+  en: First 5 min of each pass
+  fr: 5 premières minutes de chaque passage
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: At every AOS, confirm the link and the health of every subsystem, then give the pass a GO.
+  fr: >-
+    À chaque AOS, confirmer la liaison et la santé de chaque sous-système, puis donner le GO pour le passage.
+trigger: null
+entry_state:
+  en: Routine operations (phase 6); AOS of a scheduled pass.
+  fr: Exploitation courante (phase 6) ; AOS d'un passage programmé.
+preconditions:
+- en: Station acquired and tracking EOSAT-1
+  fr: Station en acquisition et en poursuite d'EOSAT-1
+- en: Pass plan reviewed and loaded in the MCS
+  fr: Plan de passage revu et chargé dans le MCS
+- en: Orbit prediction less than 4 h old
+  fr: Prévision d'orbite datant de moins de 4 h
+- en: FD on console; voice loop checked
+  fr: DV en console ; boucle vocale vérifiée
+telemetry:
+- parameter: ttc.link_status
+  label:
+    en: null
+    fr: null
+  expected:
+    en: 2 (locked) ≤ 15 s
+    fr: 2 (verrouillée) ≤ 15 s
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.mode
+  label:
+    en: OBC mode
+    fr: Mode OBC
+  expected:
+    en: '0'
+    fr: '0'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 50 % (governs)'
+    fr: '> 50 % (critère)'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.8 V (cross-check)
+    fr: ≥ 28,8 V (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 4 or 8
+    fr: 4 ou 8
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.att_error
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 1°
+    fr: < 1°
+  watch_for: null
+  red_line: < -2 or > 2 °
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: 'No lock on either transponder: go to CTG-019.'
+    fr: 'ABANDON : aucun verrouillage sur l''un ou l''autre transpondeur : passer à CTG-019.'
+  goto:
+  - CTG-019
+- kind: ABORT
+  text:
+    en: '`eps.bat_soc` < 50 % or EPS in safe mode: no payload work; go to CTG-005.'
+    fr: 'ABANDON : `eps.bat_soc` < 50 % ou EPS en mode sûr : aucune activité charge utile ; passer à CTG-005.'
+  goto:
+  - CTG-005
+- kind: ABORT
+  text:
+    en: '`obdh.mode` ≠ 0: go to CTG-010. `aocs.mode` not 4 or 8: go to CTG-002.'
+    fr: 'ABANDON : `obdh.mode` ≠ 0 : passer à CTG-010. `aocs.mode` différent de 4 ou 8 : passer à CTG-002.'
+  goto:
+  - CTG-010
+  - CTG-002
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Confirm the link
+    fr: Confirmer la liaison
+  who: ttc
+  expected:
+  - en: '`ttc.link_status` = 2 (≤ 15 s); margin > 3 dB'
+    fr: '`ttc.link_status` = 2 (≤ 15 s) ; marge > 3 dB'
+  if_not:
+    en: '`TTC_SWITCH_REDUNDANT`; still none: CTG-019'
+    fr: '`TTC_SWITCH_REDUNDANT` ; toujours rien : CTG-019'
+- n: '2'
+  title:
+    en: Check the OBC
+    fr: Contrôler l'OBC
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: '`obdh.mode` = 0; `obdh.cpu_load` < 80 %'
+    fr: '`obdh.mode` = 0 ; `obdh.cpu_load` < 80 %'
+  - en: '`obdh.uptime` consistent with last pass'
+    fr: '`obdh.uptime` cohérent avec le passage précédent'
+- n: '3'
+  title:
+    en: Check the EPS
+    fr: Contrôler l'EPS
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.bat_soc` > 50 %; bus ≥ 28.8 V'
+    fr: '`eps.bat_soc` > 50 % ; bus ≥ 28,8 V'
+  - en: Generation > consumption (sunlit)
+    fr: Production > consommation (au soleil)
+- n: '4'
+  title:
+    en: Check pointing
+    fr: Contrôler le pointage
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  expected:
+  - en: '`aocs.mode` 4 or 8; `aocs.att_error` < 1° (≤ 400 s after a disturbance)'
+    fr: '`aocs.mode` 4 ou 8 ; `aocs.att_error` < 1° (≤ 400 s après une perturbation)'
+  - en: Roll, yaw < 0.05 °/s; pitch 0.043–0.083 °/s
+    fr: Roulis, lacet < 0,05 °/s ; tangage 0,043–0,083 °/s
+  if_not:
+    en: Hold; consider NOM-007
+    fr: Attente ; envisager NOM-007
+- n: '5'
+  title:
+    en: Collect the remaining housekeeping
+    fr: Recueillir les autres données de servitude
+  who: flight_director
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TCS HK
+    args_fr: HK TCS
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: payload HK
+    args_fr: HK charge utile
+  expected:
+  - en: All reports ≤ 30 s; no MCS limit violations
+    fr: Tous les rapports ≤ 30 s ; aucun dépassement de limite MCS
+  if_not:
+    en: Re-request once; then flag the subsystem
+    fr: Redemander une fois ; puis signaler le sous-système
+- n: '6'
+  title:
+    en: Payload to STANDBY (if imaging or dump planned)
+    fr: Charge utile en STANDBY (si prise de vue ou vidage prévu)
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=1 (STANDBY)
+  expected:
+  - en: '`payload.mode` = 1 (≤ 20 s); store < 90 %'
+    fr: '`payload.mode` = 1 (≤ 20 s) ; mémoire < 90 %'
+- row: hold
+  text:
+    en: 'FD polls EPS/TCS, FDYN, TT&C, SYS, PAY: GO for pass activities.'
+    fr: 'Le DV interroge EPS/TCS, DYN, TT&C, SYS, CU : GO pour les activités du passage.'
+- n: '7'
+  title:
+    en: Declare the pass GO
+    fr: Déclarer le GO du passage
+  who: flight_director
+  expected: []
+  go:
+    en: All positions GO
+    fr: Toutes les positions GO
+  if_not:
+    en: 'NO-GO: run the card named in the abort box'
+    fr: 'NO-GO : appliquer la fiche indiquée dans l''encadré d''abandon'
+end_state:
+- en: All subsystems nominal; link margin > 3 dB; housekeeping archived; payload STANDBY if needed
+  fr: >-
+    Tous les sous-systèmes nominaux ; marge > 3 dB ; HK archivées ; charge utile en STANDBY si nécessaire
+- en: 'Then per the pass plan: NOM-002 imaging, NOM-003 downlink, NOM-009 health check'
+  fr: 'Ensuite selon le plan de passage : NOM-002 prise de vue, NOM-003 vidage, NOM-009 bilan de santé'
+next_card:
+  id: NOM-002
+  title:
+    en: Imaging Session
+    fr: Séance de prise de vue
+  note: null
+signoff:
+  lead: ttc
+  third: pass
+notes:
+- en: 'C1 cut, background: This procedure is executed at the start of every scheduled ground contact.'
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If TTC primary and redundant both fail: Declare loss of comm; wait for next pass.
+  fr: null
+- en: 'C1 cut, off-nominal: If `obdh.cpu_load` > 90 %: Investigate runaway process; consider OBC reset.'
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If any HK packet not received: Re-request once; if still missing, flag subsystem.
+  fr: null
+position_roles:
+  flight_director: Authorize pass start, initial GO/NO-GO
+  ttc: Verify link acquisition
+  payload_ops: Command the payload to STANDBY at pass start
+source:
+  en: sim/configs/eosat1/procedures/nominal/startup.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/startup.md
+  baseline: 4a59821
+  index_name: Pass Startup
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (7 steps, 11 TCs, 300 words on the do side)
+  stats:
+    steps: 7
+    tc: 11
+    branches: 0
+    tlm_rows: 6
+    do_words: 300
+    brief_words: 132
+  flags:
+  - 'ui-ref: page (ground)'
+  - >-
+    label-unmapped: 'GO/NO-GO Gate --- Flight Director Poll' in Step 7 --- Pass Readiness Declaration (kept as a
+    note)
+  - 'label-unmapped: ''Decision'' in Step 7 --- Pass Readiness Declaration (kept as a note)'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 18 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 5

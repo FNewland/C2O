@@ -80,7 +80,7 @@ them (all but -Z, which carries the imager aperture and the radiator) carry a bo
 |------------------|----------------|
 | Dry Mass         | ~12 kg (6U)   |
 | Peak Power Gen.  | ~89 W (sunlit, wings deployed and sun-tracking, BOL) |
-| Avg. Power Cons. | ~29 W (NOMINAL, orbit-average) |
+| Avg. Power Cons. | ~22.9 W (NOMINAL, orbit-average) |
 | Battery Capacity | 100 Wh, 3.5 Ah (GomSpace BPX 8S1P), 24.0–33.6 V, 28.8 V nominal |
 | OBC Power        | 6 W            |
 
@@ -128,7 +128,7 @@ Iqaluit ~9, O'Higgins ~8) with a median gap of about 33 minutes and a maximum ga
 
 The Mission Control System (MCS) provides:
 
-- Real-time telemetry monitoring and limit checking via 6 operator positions.
+- Real-time telemetry monitoring and limit checking via 7 operator positions.
 - Telecommand generation, validation, and uplink with PUS command builder.
 - Flight dynamics support (orbit determination via onboard GPS).
 - Pass-based mission planning and payload scheduling with power/data budget tracking.
@@ -139,16 +139,17 @@ The Mission Control System (MCS) provides:
 
 ### 5.3 Operator Positions {#53-operator-positions}
 
-The MCS supports 6 operator positions with role-based access control:
+The MCS supports 7 operator positions (`configs/eosat1/mcs/positions.yaml`) with role-based access control:
 
 | Position          | Abbreviation | Responsibility                              |
 |-------------------|--------------|---------------------------------------------|
 | Flight Director   | FD           | Overall mission authority, GO/NO-GO polls   |
-| Power/Thermal     | PT           | EPS and TCS monitoring and commanding       |
-| AOCS Operator     | AOCS         | Attitude determination and control           |
-| TTC Operator      | TTC          | Communications link management               |
-| OBDH Operator     | OBDH         | OBC health, data handling, software mgmt     |
-| Payload Operator  | PLD          | Imaging operations and data management       |
+| Power & Thermal   | EPS/TCS      | EPS and TCS monitoring and commanding       |
+| Flight Dynamics   | FDYN         | Attitude determination and control, orbit   |
+| TT&C              | TTC          | Communications link management               |
+| Payload Operations | PLD         | Imaging operations and data management       |
+| FDIR / Systems    | FDIR         | OBC health, on-board monitoring, data handling, software |
+| Propulsion        | PROP         | Propulsion system and manoeuvres             |
 
 ## 6. Mission Phases {#6-mission-phases}
 
@@ -182,9 +183,9 @@ work:
 
 1. **Subsystem ticking** — nothing runs at phases 0–1.
 2. **Telecommand acceptance** — at phase ≤ 3 the OBC is in the bootloader and
-   only the bootloader command subset is accepted (S17.1, S9.1, S3 beacon HK,
+   only the bootloader command subset is accepted (S17.1, S9.128, S3 beacon HK,
    S20.1/3, and S8.1 funcs 19/20, 52–57, 61, 66/67, 69, 120). Everything else
-   is refused at acceptance with failure code 0x0006. S9.1 (`SET_TIME`) passes
+   is refused at acceptance with failure code 0x0006. S9.128 (`SET_TIME`) passes
    this gate but fails at execution until `OBC_BOOT_APP` has run.
 3. **The derived spacecraft mode** — `sc_mode`, and its telemetered copy
    `sat.mode` (0x0001), is forced to SAFE at any phase below 6 regardless of

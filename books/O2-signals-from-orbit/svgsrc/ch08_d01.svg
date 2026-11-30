@@ -1,0 +1,40 @@
+<svg viewBox="0 0 640 292" role="img" aria-label="Two receiver block diagrams. Superheterodyne: antenna, RF filter, LNA, mixer with LO, IF filter, ADC sampling the IF, then a digital I/Q downconverter. Direct conversion: antenna, RF filter, LNA, two mixers with LO at 0 and 90 degrees, two low-pass filters, two ADCs giving I and Q.">
+    <defs><marker id="c08a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <text x="8" y="20" font-size="15.5" font-weight="700" fill="currentColor">Superheterodyne (low IF), e.g. RTL-SDR</text>
+    <text x="8" y="162" font-size="15.5" font-weight="700" fill="currentColor">Direct conversion (zero IF), e.g. HackRF</text>
+    <g fill="none" stroke="currentColor">
+      <rect x="8" y="46" width="76" height="36" rx="4"/><rect x="104" y="46" width="50" height="36" rx="4"/>
+      <rect x="230" y="46" width="76" height="36" rx="4"/><rect x="326" y="46" width="52" height="36" rx="4"/>
+      <rect x="8" y="214" width="76" height="36" rx="4"/><rect x="104" y="214" width="50" height="36" rx="4"/>
+      <rect x="236" y="176" width="76" height="30" rx="4"/><rect x="236" y="258" width="76" height="30" rx="4"/>
+      <rect x="330" y="176" width="52" height="30" rx="4"/><rect x="330" y="258" width="52" height="30" rx="4"/>
+      <line x1="84" y1="64" x2="102" y2="64" marker-end="url(#c08a1)"/><line x1="154" y1="64" x2="172" y2="64" marker-end="url(#c08a1)"/>
+      <line x1="210" y1="64" x2="228" y2="64" marker-end="url(#c08a1)"/><line x1="306" y1="64" x2="324" y2="64" marker-end="url(#c08a1)"/>
+      <line x1="378" y1="64" x2="396" y2="64" marker-end="url(#c08a1)"/><line x1="556" y1="64" x2="572" y2="64" marker-end="url(#c08a1)"/>
+      <line x1="192" y1="110" x2="192" y2="84" marker-end="url(#c08a1)"/>
+      <line x1="84" y1="232" x2="102" y2="232" marker-end="url(#c08a1)"/>
+      <path d="M154 232 H162 V191 H174" marker-end="url(#c08a1)"/><path d="M162 232 V273 H174" marker-end="url(#c08a1)"/>
+      <line x1="192" y1="220" x2="192" y2="209" marker-end="url(#c08a1)"/><line x1="192" y1="244" x2="192" y2="255" marker-end="url(#c08a1)"/>
+      <line x1="208" y1="191" x2="234" y2="191" marker-end="url(#c08a1)"/><line x1="208" y1="273" x2="234" y2="273" marker-end="url(#c08a1)"/>
+      <line x1="312" y1="191" x2="328" y2="191" marker-end="url(#c08a1)"/><line x1="312" y1="273" x2="328" y2="273" marker-end="url(#c08a1)"/>
+      <line x1="382" y1="191" x2="400" y2="191" marker-end="url(#c08a1)"/><line x1="382" y1="273" x2="400" y2="273" marker-end="url(#c08a1)"/>
+    </g>
+    <circle cx="192" cy="64" r="18" class="fig-acc" fill-opacity=".14"/>
+    <circle cx="192" cy="191" r="16" class="fig-acc" fill-opacity=".14"/><circle cx="192" cy="273" r="16" class="fig-acc" fill-opacity=".14"/>
+    <rect x="172" y="220" width="40" height="24" rx="4" class="fig-soft" stroke="currentColor"/>
+    <rect x="398" y="44" width="158" height="40" rx="4" class="fig-acc" fill-opacity=".14" stroke="currentColor"/>
+    <g font-size="15.5" fill="currentColor" text-anchor="middle">
+      <text x="46" y="69.5">RF filter</text><text x="129" y="69.5">LNA</text><text x="192" y="70" font-size="18">×</text>
+      <text x="268" y="69.5">IF filter</text><text x="352" y="69.5">ADC</text><text x="477" y="60" font-size="14.5">digital mix to 0 Hz,</text><text x="477" y="77" font-size="14.5">filter, decimate</text>
+      <text x="576" y="69.5" text-anchor="start">I + jQ</text>
+      <text x="192" y="128" font-size="14.5">LO = f_c − f_IF (image at f_c − 2f_IF)</text>
+      <text x="46" y="237.5">RF filter</text><text x="129" y="237.5">LNA</text>
+      <text x="192" y="197" font-size="17">×</text><text x="192" y="279" font-size="17">×</text>
+      <text x="192" y="237" font-size="14.5">LO</text>
+      <text x="274" y="196" font-size="14.5">low-pass</text><text x="274" y="278" font-size="14.5">low-pass</text>
+      <text x="356" y="196.5">ADC</text><text x="356" y="278.5">ADC</text>
+      <text x="404" y="196.5" text-anchor="start">I</text><text x="404" y="278.5" text-anchor="start">Q</text>
+      <text x="218" y="230" font-size="14.5" text-anchor="start">at f_c: cos (to I),</text>
+      <text x="218" y="247" font-size="14.5" text-anchor="start">−sin (to Q)</text>
+    </g>
+  </svg>

@@ -56,10 +56,10 @@ class TestS11StoreAndFire:
             data=struct.pack(">I", cuc + 30) + inner, seq_count=71)
         engine._dispatch_tc(outer)
         assert engine._tc_scheduler.get_status()["count"] == 1
-        # TM(11,5) insert ack present
+        # TM(11,128) insert ack present
         acks = [decommutate_packet(p) for p in _drain_tm(engine)]
         assert any(p and p.secondary and p.secondary.service == 11
-                   and p.secondary.subtype == 5 for p in acks)
+                   and p.secondary.subtype == 128 for p in acks)
 
     @staticmethod
     def _fine_pointing_ok(payload):

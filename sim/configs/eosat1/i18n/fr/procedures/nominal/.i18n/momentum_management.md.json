@@ -29,13 +29,13 @@
   },
   {
    "id": "nom-007-momentum-management/procedure-steps/step-1-assess-reaction-wheel-momentum-state",
-   "en_hash": "081e5f712dac3d31",
-   "fr_hash": "b7d6df07f388d52f"
+   "en_hash": "beb1544e1249e2fd",
+   "fr_hash": "34d8b4d75e7fa4c6"
   },
   {
    "id": "nom-007-momentum-management/procedure-steps/step-2-pre-desaturation-attitude-snapshot",
    "en_hash": "51d3826490047ae8",
-   "fr_hash": "844e79fb2cf8ec37"
+   "fr_hash": "b297512f5e625afa"
   },
   {
    "id": "nom-007-momentum-management/procedure-steps/step-3-command-desaturation",
@@ -64,9 +64,9 @@
   },
   {
    "id": "nom-007-momentum-management/post-conditions",
-   "en_hash": "1896fc1788e5ea0c",
-   "fr_hash": "3bf5a2ee59e76035"
+   "en_hash": "a50e9e272a1c2205",
+   "fr_hash": "ac63ca091a940098"
   }
  ],
- "en_commit": "d6b51dd"
+ "en_commit": "94106f9"
 }

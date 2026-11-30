@@ -34,13 +34,13 @@
   },
   {
    "id": "leop-003-initial-orbit-determination/procedure-steps/step-2-read-the-position-fix",
-   "en_hash": "4de49719f7d9d497",
-   "fr_hash": "ec87226278824edd"
+   "en_hash": "e728f11081826657",
+   "fr_hash": "dd54e29e1751c0bb"
   },
   {
    "id": "leop-003-initial-orbit-determination/procedure-steps/step-3-read-the-ecef-state-vector",
-   "en_hash": "bd293386ed29bef2",
-   "fr_hash": "04bc8122ea266bf9"
+   "en_hash": "506d6ef0a1cd6ddd",
+   "fr_hash": "adf8c60d698a986a"
   },
   {
    "id": "leop-003-initial-orbit-determination/procedure-steps/step-4-flight-dynamics-comparison",
@@ -78,5 +78,5 @@
    "fr_hash": "4f8c936d800b5d2b"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

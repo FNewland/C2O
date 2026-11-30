@@ -12,11 +12,11 @@ Root causes these tests pin down:
 
 * A played-back (S15 dump) packet was byte-identical to a real-time one and
   arrived on the same stream, so the MCS processed it as live: every stored
-  S12 TM(12,9) and S5 alarm event raised a fresh alarm, and every stored HK
+  S12 TM(12,12) and S5 alarm event raised a fresh alarm, and every stored HK
   packet overwrote live values with old ones (and re-ran the ground limit
   check on them). Played-back TM now travels on virtual channel 1 and the MCS
   keeps it out of every live path.
-* Alarms had no return-to-normal for S12 (TM(12,10) was ignored) and the S5
+* Alarms had no return-to-normal for S12 (TM(12,12) was ignored) and the S5
   mirror of every S12 violation (0x9xxx) raised a second, point-event alarm
   that nothing could clear. The journal now follows the ISA-18.2 states.
 """
@@ -76,8 +76,9 @@ def _sent(ws, kind):
 
 
 def _s12(param_id, value, *, entered, mon_id, low, high, cuc=800_000_000):
-    data = struct.pack(">HfHBBff", param_id, value, mon_id, 0, 3, low, high)
-    return build_tm_packet(apid=1, service=12, subtype=9 if entered else 10,
+    data = struct.pack(">HfHBBffB", param_id, value, mon_id, 0, 3, low, high,
+                       1 if entered else 0)
+    return build_tm_packet(apid=1, service=12, subtype=12,
                            data=data, cuc_time=cuc)
 
 
@@ -85,7 +86,7 @@ def _s12_defs(rows, cuc=800_000_000):
     body = struct.pack(">H", len(rows))
     for mon_id, pid, ctype, enabled, lo, hi in rows:
         body += struct.pack(">HHBBff", mon_id, pid, ctype, 1 if enabled else 0, lo, hi)
-    return build_tm_packet(apid=1, service=12, subtype=13, data=body, cuc_time=cuc)
+    return build_tm_packet(apid=1, service=12, subtype=9, data=body, cuc_time=cuc)
 
 
 def _s5(event_id, severity, text="x", cuc=800_000_000):
@@ -372,7 +373,7 @@ def test_disabled_or_deleted_monitor_clears_its_alarm():
 
 def test_reconcile_after_reconnect_or_reset_clears_missed_rtn():
     """The on-board monitor cleared while the MCS was not listening (or the
-    sim was reset, which re-arms monitors without any TM(12,10))."""
+    sim was reset, which re-arms monitors without any TM(12,12))."""
     srv = _server()
     _ws(srv)
     pid = 0x0105
@@ -421,7 +422,7 @@ def test_api_alarms_serves_the_live_list_and_history_on_request():
 
 
 def test_new_pass_reconciles_an_rtn_sent_during_los():
-    """The TM(12,10) for an excursion that ended out of coverage is in the
+    """The TM(12,12) for an excursion that ended out of coverage is in the
     on-board store, and stored TM never clears a live alarm — the first
     real-time packets of the next pass must reconcile it on value."""
     srv = _server()
@@ -431,7 +432,7 @@ def test_new_pass_reconciles_an_rtn_sent_during_los():
     (al,) = srv.live_alarms()
     srv._alarm_reconcile = None
     srv._last_rt_rx_ts = srv.sim_now_ts() - 5400.0          # LOS: 90 min
-    # The dump of that TM(12,10) changes nothing ...
+    # The dump of that TM(12,12) changes nothing ...
     _run(srv, _s12(pid, 50.0, entered=False, mon_id=8, low=20, high=100),
          stored=True)
     assert A.is_active(al)

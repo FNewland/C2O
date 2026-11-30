@@ -30,6 +30,7 @@ L'un quelconque des cas suivants :
 
 ### Étape 1 --- Lire l'ensemble de la télémesure de propulsion
 **TC:** `HK_ENABLE(sid=9)` (Service 3, Subtype 5) --- s'assurer que la structure PROP est active
+**TC:** `PROP_GET_STATUS` (Service 8, Subtype 1, func_id 118) --- rapport ponctuel de l'état de la propulsion
 **Verify:** Relever et consigner TOUS les paramètres suivants : `prop.state` (0x0B00),
 `prop.tank_pressure` (0x0B01) + tendance, `prop.propellant_mass` (0x0B02),
 `prop.tank_temp` (0x0B04), `prop.catbed_temp` (0x0B05), états des vannes
@@ -81,3 +82,5 @@ préparer EMG-001 (mode survie) — le mode survie désarme la propulsion par la
 - dV restant borné consigné et communiqué au FD
 - Inhibition sol verrouillée ; sa levée (PROP_INHIBIT_CLR, func 117) exige une
   fiche d'anomalie close et l'autorisation du FD
+
+**PROCÉDURE SUIVANTE :** NOM-004 (Planification des manœuvres, avec le ΔV borné)

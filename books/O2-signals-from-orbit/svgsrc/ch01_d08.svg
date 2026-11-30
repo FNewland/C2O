@@ -1,0 +1,55 @@
+<svg viewBox="0 0 640 238" role="img" aria-label="A logarithmic frequency axis from 100 megahertz to 40 gigahertz showing the VHF, UHF and SHF ranges, the letter bands L, S, C, X, Ku, K and Ka, and markers for amateur-satellite allocations at 145.8 to 146 megahertz, 435 to 438 megahertz, 2.4 gigahertz and 10.45 gigahertz, plus the three recorded satellites.">
+<line x1="20" y1="136" x2="626.3" y2="136" stroke="currentColor"/>
+<line x1="20.0" y1="132" x2="20.0" y2="140" stroke="currentColor"/>
+<text x="4" y="155" font-size="15" fill="currentColor">100 MHz</text>
+<line x1="131.2" y1="134" x2="131.2" y2="138" stroke="currentColor"/>
+<text x="131.2" y="155" font-size="15" fill="currentColor" text-anchor="middle">300 MHz</text>
+<line x1="253.0" y1="132" x2="253.0" y2="140" stroke="currentColor"/>
+<text x="253.0" y="155" font-size="15" fill="currentColor" text-anchor="middle">1 GHz</text>
+<line x1="364.2" y1="134" x2="364.2" y2="138" stroke="currentColor"/>
+<text x="364.2" y="155" font-size="15" fill="currentColor" text-anchor="middle">3 GHz</text>
+<line x1="486.0" y1="132" x2="486.0" y2="140" stroke="currentColor"/>
+<text x="486.0" y="155" font-size="15" fill="currentColor" text-anchor="middle">10 GHz</text>
+<line x1="597.2" y1="134" x2="597.2" y2="138" stroke="currentColor"/>
+<text x="597.2" y="155" font-size="15" fill="currentColor" text-anchor="middle">30 GHz</text>
+<rect x="20.0" y="102" width="111.2" height="24" class="fig-soft" stroke="currentColor" stroke-width=".6"/>
+<text x="75.6" y="119" font-size="15" fill="currentColor" text-anchor="middle">VHF</text>
+<rect x="131.2" y="102" width="233.0" height="24" class="fig-soft" stroke="currentColor" stroke-width=".6"/>
+<text x="247.7" y="119" font-size="15" fill="currentColor" text-anchor="middle">UHF 0.3–3 GHz</text>
+<rect x="364.2" y="102" width="233.0" height="24" class="fig-soft" stroke="currentColor" stroke-width=".6"/>
+<text x="480.7" y="119" font-size="15" fill="currentColor" text-anchor="middle">SHF 3–30 GHz</text>
+<rect x="253.0" y="166" width="70.1" height="21" fill="none" stroke="currentColor" stroke-width=".6"/>
+<text x="288.1" y="182" font-size="15" fill="currentColor" text-anchor="middle">L</text>
+<rect x="323.1" y="166" width="70.1" height="21" fill="none" stroke="currentColor" stroke-width=".6"/>
+<text x="358.2" y="182" font-size="15" fill="currentColor" text-anchor="middle">S</text>
+<rect x="393.3" y="166" width="70.1" height="21" fill="none" stroke="currentColor" stroke-width=".6"/>
+<text x="428.3" y="182" font-size="15" fill="currentColor" text-anchor="middle">C</text>
+<rect x="463.4" y="166" width="41.0" height="21" fill="none" stroke="currentColor" stroke-width=".6"/>
+<text x="483.9" y="182" font-size="15" fill="currentColor" text-anchor="middle">X</text>
+<rect x="504.4" y="166" width="41.0" height="21" fill="none" stroke="currentColor" stroke-width=".6"/>
+<text x="525.0" y="182" font-size="15" fill="currentColor" text-anchor="middle">Ku</text>
+<rect x="545.5" y="166" width="41.0" height="21" fill="none" stroke="currentColor" stroke-width=".6"/>
+<text x="566.0" y="182" font-size="15" fill="currentColor" text-anchor="middle">K</text>
+<rect x="586.5" y="166" width="39.8" height="21" fill="none" stroke="currentColor" stroke-width=".6"/>
+<text x="606.4" y="182" font-size="15" fill="currentColor" text-anchor="middle">Ka</text>
+<text x="247.0" y="182" font-size="15" fill="currentColor" text-anchor="end">IEEE letter bands →</text>
+<rect x="56.7" y="64" width="3" height="38" class="fig-acc"/>
+<text x="58.2" y="42" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">145.8–146</text>
+<text x="58.2" y="59" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">MHz</text>
+<rect x="167.6" y="64" width="3" height="38" class="fig-acc"/>
+<text x="169.1" y="42" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">435–438</text>
+<text x="169.1" y="59" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">MHz</text>
+<rect x="341.1" y="64" width="3" height="38" class="fig-acc"/>
+<text x="342.6" y="42" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">2.40–2.45</text>
+<text x="342.6" y="59" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">GHz</text>
+<rect x="489.2" y="64" width="3" height="38" class="fig-acc"/>
+<text x="490.7" y="42" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">10.45–10.5</text>
+<text x="490.7" y="59" font-size="15" class="fig-acc" stroke="none" text-anchor="middle">GHz</text>
+<text x="4" y="17" font-size="15" class="fig-acc" stroke="none">blue bars: amateur-satellite allocations</text>
+<g class="fig-sig" stroke="none"><circle cx="58.2" cy="204" r="4"/><circle cx="160.5" cy="204" r="4"/><circle cx="169.3" cy="222" r="4"/></g>
+<text x="58.2" y="227" font-size="15" fill="currentColor" text-anchor="middle">FUNcube-1</text>
+<text x="169.5" y="209" font-size="15" fill="currentColor">T-MicroSat-2 (401.025 MHz)</text>
+<text x="178.3" y="227" font-size="15" fill="currentColor">CANVAS (437.25 MHz)</text>
+<text x="626" y="209" font-size="15" fill="currentColor" text-anchor="end">S: TT&amp;C ≈ 2.2 GHz</text>
+<text x="626" y="227" font-size="15" fill="currentColor" text-anchor="end">X: data ≈ 8.2 GHz</text>
+</svg>

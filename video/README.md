@@ -137,7 +137,7 @@ Every script follows these rules (from the 2026-11-06 script review,
    No videos for instructors.
 6. When a step needs more depth than the card gives, do not lengthen the
    walkthrough: point to (or make) a short concept explainer built from the
-   textbook (`design/docs/oer/chapters/`), animated by replaying a
+   textbook (`books/D1-concurrent-spacecraft-design/chapters/`), animated by replaying a
    `shared/ui-viz` module or with Manim / Motion Canvas.
 
 ## Rebuild everything that changed

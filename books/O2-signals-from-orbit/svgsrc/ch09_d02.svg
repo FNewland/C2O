@@ -1,0 +1,17 @@
+<svg viewBox="0 0 640 236" role="img" aria-label="Three time-frequency grids showing multiple access. FDMA: each user has its own frequency band for all time. TDMA: users take turns in time slots across the whole band. CDMA: users share the whole band and all time, separated by codes, drawn as overlapping hatched layers.">
+    <defs><marker id="c09ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">
+      <text x="115" y="20">FDMA</text><text x="320" y="20">TDMA</text><text x="525" y="20">CDMA</text>
+    </g>
+    <g stroke="currentColor" fill="none"><rect x="40" y="32" width="150" height="140"/><rect x="245" y="32" width="150" height="140"/><rect x="450" y="32" width="150" height="140"/></g>
+    <rect x="40" y="32" width="150" height="44" class="fig-acc" fill-opacity=".35"/><rect x="40" y="80" width="150" height="44" class="fig-sig" fill-opacity=".3"/><rect x="40" y="128" width="150" height="44" class="fig-noise" fill-opacity=".35"/>
+    <rect x="245" y="32" width="46" height="140" class="fig-acc" fill-opacity=".35"/><rect x="297" y="32" width="46" height="140" class="fig-sig" fill-opacity=".3"/><rect x="349" y="32" width="46" height="140" class="fig-noise" fill-opacity=".35"/>
+    <rect x="450" y="32" width="150" height="140" class="fig-acc" fill-opacity=".2"/><rect x="456" y="38" width="138" height="128" class="fig-sig" fill-opacity=".18"/><rect x="462" y="44" width="126" height="116" class="fig-noise" fill-opacity=".2"/>
+    <g stroke="currentColor" fill="none"><line x1="24" y1="172" x2="24" y2="120" marker-end="url(#c09ax)"/><line x1="40" y1="184" x2="92" y2="184" marker-end="url(#c09ax)"/></g>
+    <g font-size="15" fill="currentColor"><text x="18" y="112" text-anchor="middle">f</text><text x="100" y="189">t</text></g>
+    <g font-size="15" fill="currentColor" text-anchor="middle">
+      <text x="115" y="210">own frequency,</text><text x="115" y="228">all the time</text>
+      <text x="320" y="210">whole band,</text><text x="320" y="228">own time slot</text>
+      <text x="525" y="210">whole band and time,</text><text x="525" y="228">own code</text>
+    </g>
+  </svg>

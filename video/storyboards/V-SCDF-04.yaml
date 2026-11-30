@@ -19,7 +19,7 @@ ties:
 sources:
   - design/frontend/src/workbench/RequirementsPanel.tsx
   - design/packages/spacecdf-server/src/spacecdf_server/services/requirement_engine.py (validate_smart)
-  - design/docs/oer/chapters/05_requirements.md (§ 5.2–5.4)
+  - books/D1-concurrent-spacecraft-design/chapters/05_requirements.md (§ 5.2–5.4)
 
 setup:
   - python: {call: "video/c2ovideo/helpers.py:seed_spacecdf_eosat", app: spacecdf, save: study}

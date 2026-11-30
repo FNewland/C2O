@@ -14,8 +14,8 @@
   },
   {
    "id": "10-desk-based-procedure-assignments/operator-positions",
-   "en_hash": "4836162b8d4ae2bd",
-   "fr_hash": "df14a68d735315dd"
+   "en_hash": "dadc8d681bcca9d3",
+   "fr_hash": "8fe4dadb16028825"
   },
   {
    "id": "10-desk-based-procedure-assignments/commissioning-procedures-by-desk",
@@ -34,8 +34,8 @@
   },
   {
    "id": "10-desk-based-procedure-assignments/commissioning-procedures-by-desk/aocs--flight-dynamics",
-   "en_hash": "f423613e50bca8e8",
-   "fr_hash": "a1db0bc72a48e891"
+   "en_hash": "f83f1f7ea9e8bc9f",
+   "fr_hash": "ab945c5f897a6111"
   },
   {
    "id": "10-desk-based-procedure-assignments/commissioning-procedures-by-desk/ttc--ttc",
@@ -64,8 +64,8 @@
   },
   {
    "id": "10-desk-based-procedure-assignments/contingency-procedures-by-desk/aocs--flight-dynamics-contingencies",
-   "en_hash": "f18e8aaa364b771b",
-   "fr_hash": "10b5674f2462b8f6"
+   "en_hash": "0bd611dedb3fef84",
+   "fr_hash": "81a80cf88bbdfcdd"
   },
   {
    "id": "10-desk-based-procedure-assignments/contingency-procedures-by-desk/ttc--ttc-contingencies",
@@ -79,8 +79,8 @@
   },
   {
    "id": "10-desk-based-procedure-assignments/contingency-procedures-by-desk/fdir_systems--obdh--systems-contingencies",
-   "en_hash": "4598f4b6cf70d975",
-   "fr_hash": "051d8096ad69056f"
+   "en_hash": "57da3e508a0cc75c",
+   "fr_hash": "62681360288f133f"
   },
   {
    "id": "10-desk-based-procedure-assignments/mcs-interface-gaps-for-contingency-support",
@@ -104,9 +104,9 @@
   },
   {
    "id": "10-desk-based-procedure-assignments/emergency-escalation-paths",
-   "en_hash": "c0cc1c8bf4bcaf10",
-   "fr_hash": "911b92f86dbddc8b"
+   "en_hash": "86be1d64575796f8",
+   "fr_hash": "977b04873685f547"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

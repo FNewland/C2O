@@ -2,7 +2,7 @@
 **Sous-système :** OBDH / gestion du temps
 **Phase :** LEOP
 **Révision :** 3.0 --- refonte du déroulement 2026-08c. Cette fiche UNIQUE porte désormais toute la
-logique LEOP « amorcer puis synchroniser », selon les deux voies : le réglage SOL (S9.1) comme
+logique LEOP « amorcer puis synchroniser », selon les deux voies : le réglage SOL (S9.128) comme
 action immédiate, puis l'asservissement GPS (S8.1 func 80) dès que le récepteur --- alimenté dans
 LEOP-007 --- dispose d'un point. L'étape `SET_TIME` en double qui figurait autrefois dans
 LEOP-001 a été supprimée ; NOM-008 reste la fiche d'horloge des opérations courantes.
@@ -60,7 +60,7 @@ faut.
 **GO/NO-GO:** OBC réactif et liaison de communication saine.
 
 ### Étape 2 --- Lire l'horloge, sa référence et la distance oblique
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- demander l'heure courante de l'OBC ; la réponse est une TM(9,2)
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- demander l'heure courante de l'OBC ; la réponse est une TM(9,2)
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- données de servitude TT&C, pour l'état de la liaison
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- données de servitude plateforme, pour le contrôle croisé de l'horloge
 **Verify:** Rapport de temps TM(9,2) reçu sous 10 s
@@ -78,16 +78,16 @@ réglée au cours de cette mission --- établir par qui avant de continuer.
 **Action:** Consigner l'heure UTC sol au moment de la réception du rapport de temps sous le nom
 T_ground, exprimée dans les mêmes secondes CUC depuis J2000.
 **Action:** Lire le temps de propagation aller sur la page PUS, onglet S9 TIME
-(« Temps de propagation aller (géométrie sol) ») : la distance oblique jusqu'à la station
-en visibilité divisée par c, OWLT_ms = range_km / 299792.458 * 1000. S'attendre à 3-22 ms ;
+(« Temps de propagation aller (géométrie sol) ») : la distance oblique jusqu'à la station
+en visibilité divisée par c, OWLT_ms = range_km / 299792.458 * 1000. S'attendre à 3-22 ms ;
 le consigner, et noter qu'il est inférieur de deux ordres de grandeur au seuil d'acceptation de 1,0 s
 de cette fiche.
 **Note:** `REQUEST_TIME` est le mnémonique du catalogue (`tc_catalog.yaml`).
 `TIME_REPORT_REQUEST` est un alias --- il est résolu à l'émission, mais un opérateur
 qui le cherche dans le panneau de commande ne le trouvera pas.
-**Note:** La distance oblique est un produit SOL : le MCS propage le TLE de la mission
+**Note:** La distance oblique est un produit SOL : le MCS propage le TLE de la mission
 jusqu'à la station en visibilité. Le satellite ne la transmet pas ---
-`ttc.range_km` (0x0509) ne figure dans aucun SID HK --- elle se lit donc au sol : le réseau
+`ttc.range_km` (0x0509) ne figure dans aucun SID HK --- elle se lit donc au sol : le réseau
 de stations sol de la page TT&C affiche la distance et l'OWLT de la station en contact
 (1000-2000 km pendant un passage).
 **Note:** L'horloge de l'OBC est AUSSI transmise en continu sous la forme `obdh.obc_time`
@@ -126,7 +126,7 @@ de corriger ; il ne s'agit pas d'une dérive ordinaire, qui est d'environ 12 
 **Action:** Confirmer que T_corrected est rapporté à l'époque J2000. Un horodatage Unix serait ici
 trop grand d'environ 9.5e8 s ; le satellite l'accepte et tous les horodatages
 suivants sont faux d'une trentaine d'années.
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) --- régler l'horloge de l'OBC
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) --- régler l'horloge de l'OBC
 **Verify:** Télémesure d'acceptation de la commande (Service 1, Subtype 1) reçue sous 5 s
 **Verify:** Aucun rejet de commande (Service 1, Subtype 2) reçu
 **Note:** L'argument doit rester À L'INTÉRIEUR des accents graves. Écrit à l'extérieur,
@@ -136,7 +136,7 @@ cuc_seconds = 0 --- une remise à zéro de l'époque, et non une synchronisation
 à bord.
 **Note:** Le satellite émet l'événement **`OBC_TIME_SET` (0x030C)** qui porte le
 saut SIGNÉ en secondes et la référence résultante, sous la forme
-`OBC clock set by ground (S9,1): jump +831000000.000s, time_ref=GROUND`. Lors de la
+`OBC clock set by ground (S9,128): jump +831000000.000s, time_ref=GROUND`. Lors de la
 première synchronisation en LEOP, ce saut représente tout le décalage depuis J2000 et sera un très
 grand nombre ; c'est la lecture attendue, et c'est la mesure, par le satellite lui-même, de l'écart
 de l'horloge.
@@ -145,7 +145,7 @@ de l'horloge.
 **GO/NO-GO:** Commande de mise à l'heure acceptée par l'OBC.
 
 ### Étape 5 --- Vérifier l'exactitude du temps
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- demander l'heure de l'OBC mise à jour
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- demander l'heure de l'OBC mise à jour
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- données de servitude plateforme, pour l'état de la référence
 **Verify:** `obdh.time_ref == 1` (0x0A13, timeout 15 s) --- GROUND : le réglage a été appliqué et la référence est désormais un réglage sol
 **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- l'OBC n'a pas été perturbé par le saut de temps
@@ -158,12 +158,12 @@ de 4294967295. S'il indique toujours « jamais synchronisée », l'horloge n
 qu'affiche 0x0309.
 **Note:** En LEOP, une précision inférieure à la seconde suffit. `SET_TIME` ne transporte que des secondes
 CUC entières ; une précision plus fine provient de l'asservissement GPS, et le seuil plus strict
-de 0,1 s relève de NOM-008 en opérations nominales.
+de 1 s relève de NOM-008 en opérations nominales.
 **GO/NO-GO:** Écart résiduel inférieur à 1.0 s. Synchronisation temporelle réussie.
 
 ### Étape 6 --- Valider la dérive de l'horloge
 **LABEL:** `STEP-6`
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- seconde demande de confirmation
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- seconde demande de confirmation
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- second échantillon du SID 4
 **Verify:** Rapport de temps reçu sous 10 s
 **Action:** Comparer deux échantillons séparés par un intervalle sol connu :
@@ -229,7 +229,7 @@ lors de leur production. Noter l'heure de synchronisation dans le registre LEOP 
 être interprétées.
 
 ## Conduite à tenir hors nominal
-- Si `REQUEST_TIME` (S9.2) n'est pas acquittée : vérifier l'intégrité de la liaison TTC. Renvoyer
+- Si `REQUEST_TIME` (S9.129) n'est pas acquittée : vérifier l'intégrité de la liaison TTC. Renvoyer
   une fois. Toujours sans réponse : le service de gestion du temps de l'OBC n'est peut-être pas
   initialisé --- avec l'accord du FD, faire passer l'OBC par SAFE puis revenir :
   `OBC_SET_MODE(mode=1)` (SAFE) puis `OBC_SET_MODE(mode=0)` (NOMINAL --- toujours

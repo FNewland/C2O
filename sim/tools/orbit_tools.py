@@ -5,7 +5,7 @@ Orbit Tools: TLE and State Vector to Telecommand (TC) Converter
 Converts orbital elements (TLEs or Cartesian state vectors) to TC command
 sequences for uploading orbit state to spacecraft. Supports CLI and web interface.
 
-Spacecraft Parameter IDs (SET_PARAM S20.1):
+Spacecraft Parameter IDs (SET_PARAM S20.3):
   - 0x0231: GPS ECEF X position (meters)
   - 0x0232: GPS ECEF Y position (meters)
   - 0x0233: GPS ECEF Z position (meters)
@@ -208,7 +208,7 @@ class TelecommandEncoder:
         """
         Generate a single SET_PARAM command.
 
-        Service 20, Subtype 1: SET_PARAM
+        Service 20, Subtype 3: SET_PARAM
         Data format: param_id (2 bytes BE) + value (4 bytes IEEE754 BE)
 
         Args:
@@ -1218,7 +1218,7 @@ function drawElements() {
   }).join("");
   const n = Object.keys(last.commands || {}).length;
   $("tcs").innerHTML = `<details class="ds-disclosure" id="tc-d"${$("tc-d") && $("tc-d").open ? " open" : ""}>` +
-    `<summary>${esc(T("Telecommands: {{n}} × TC(20,1) set parameter", { n }))}<span class="r">${esc(T("ECEF state at epoch"))}</span></summary>` +
+    `<summary>${esc(T("Telecommands: {{n}} × TC(20,3) set parameter", { n }))}<span class="r">${esc(T("ECEF state at epoch"))}</span></summary>` +
     `<div class="bd ot-tc" style="padding-left:var(--sp-4)"><table class="ds-table"><thead><tr><th>${esc(T("Parameter"))}</th><th>${esc(T("Name"))}</th>` +
     `<th class="n">${esc(T("Value"))}</th><th>${esc(T("Command (hex)"))}</th><th><span class="ds-sr">${esc(T("Copy"))}</span></th></tr></thead><tbody>${rows}</tbody></table>` +
     `<div class="ds-row" style="margin-top:var(--sp-2)">${renderButton({ label: T("Copy all commands"), size: "sm", attrs: `data-copy-all="1"` })}</div></div></details>`;
@@ -1234,7 +1234,7 @@ function drawMeta() {
   }
   $("map-meta").textContent = meta;
   document.getElementById("tf-meta").textContent = last
-    ? `${T("Epoch")} ${last.epoch}` : T("EOSAT-1 · TLE or state vector to TC(20,1)");
+    ? `${T("Epoch")} ${last.epoch}` : T("EOSAT-1 · TLE or state vector to TC(20,3)");
 }
 
 function renderAll() { drawMeta(); drawMap(); legend(); drawPasses(); drawEclipses(); drawTimeline(); drawElements(); }

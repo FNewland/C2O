@@ -22,7 +22,7 @@ doit être évalué après chaque action de reprise.
 - [ ] La télémesure SCAO (SID 2) est reçue à >= 1 Hz
 - [ ] Liaison TT&C active — `ttc.link_status` (0x0501) = 2 (LOCKED)
 - [ ] Directeur de vol informé de l'anomalie de capteur d'attitude
-- [ ] Alimentation de la plateforme nominale — `eps.bus_voltage` (0x0105) > 30.9 V
+- [ ] Alimentation de la plateforme nominale — `eps.bus_voltage` (0x0105) > 28.4 V
 - [ ] La procédure CTG-002 (Reprise après anomalie SCAO) a été relue pour les voies d'escalade
 - [ ] La procédure CTG-008 (Panne du senseur stellaire) a été relue pour les étapes propres aux ST
 
@@ -308,3 +308,5 @@ planification de mission de la capacité réduite.
 - Si le bilan de puissance ne permet pas la mise sous tension du capteur redondant : vérifier
   `eps.bat_soc` (0x0101). S'il est < 40 %, ne pas alimenter les deux senseurs stellaires simultanément.
   Fonctionner sur un seul ST jusqu'à ce que la batterie soit suffisante.
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

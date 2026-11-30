@@ -165,7 +165,7 @@ corresponding bit of `eps.oc_trip_flags` (0x010D) and drops the line until reset
 **Every switchable line defaults OFF at power-up.** There is no line that comes up hot
 by itself — LEOP-007 (Sequential Power-On) is what energises them, in dependency order.
 The one exception in practice is `ttc_tx`, which the platform's auto-TX hold-down turns
-on autonomously for 15 minutes on any accepted telecommand (see §2.4).
+on autonomously for 300 s (5 min, on-board parameter `ttc.auto_tx_hold_s`) on any accepted telecommand (see §2.4).
 
 Note there are **no** separate "AOCS sensors" and "AOCS actuators" lines, and no
 redundant-OBC or redundant-transponder lines: the whole AOCS suite is on `aocs_wheels`
@@ -202,7 +202,7 @@ independent of the main switchable line for the transmitter and power amplifier.
 design ensures that the spacecraft remains commandable even when the transmitter is off
 (e.g., during the 30-minute separation timer). The dedicated command channel powers only
 the receiver chain; the transmitter and power amplifier are on a separate switchable line
-with a 15-minute auto-off timer after the last command decode to conserve power.
+with a 300 s (5 min) auto-off hold after the last accepted telecommand to conserve power.
 
 ### 2.5 Separation Timer Circuit {#25-separation-timer-circuit}
 
@@ -360,8 +360,8 @@ high limits are 100 % because a full battery is normal.
 | HEATER_CONTROL    | S8,S1    | Control battery heater circuit        |
 | OBC_SET_MODE      | S8,S1    | Transition to SAFE (triggers load shed)|
 | HK_REQUEST        | S3,S27   | Request EPS housekeeping (SID=1)      |
-| GET_PARAM         | S20,S3   | Read individual EPS parameter         |
-| SET_PARAM         | S20,S1   | Modify EPS configuration parameter    |
+| GET_PARAM         | S20,S1   | Read individual EPS parameter         |
+| SET_PARAM         | S20,S3   | Modify EPS configuration parameter    |
 | EPS_DEPLOY_WING   | S8,S1    | Deploy solar wing (func_id 81)        |
 | EPS_WING_STATUS   | S8,S1    | Query wing deployment status (func_id 82) |
 
@@ -418,14 +418,16 @@ degradation requiring power budget re-assessment.
 
 ### 8.2 Progressive Load Shed Thresholds {#82-progressive-load-shed-thresholds}
 
-When battery state of charge declines, the EPS FDIR implements progressive load shedding:
+When battery state of charge declines, the on-board FDIR sheds load in three stages
+(on-board table `eps.load_shed.soc_stage_thresholds_pct`):
 
 | SoC Threshold | Action                                              |
 |---------------|-----------------------------------------------------|
-| < 50%         | Payload operations inhibited                        |
-| < 35%         | Non-essential loads shed (AOCS to COARSE_SUN)       |
-| < 25%         | Safe mode entry                                     |
-| < 15%         | Emergency mode (OBC + TTC only)                     |
+| < 30%         | Stage 1: payload to STANDBY, FPA cooler off, heater duty halved |
+| < 20%         | Stage 2: payload line off, AOCS to COARSE_SUN       |
+| < 10%         | Stage 3 (survival): propulsion off, TX power minimal |
+
+A separate bus-voltage shed opens lines from 28.4 V down (see `08_fdir.md` §8).
 
 See `08_fdir.md` for the complete FDIR response matrix.
 

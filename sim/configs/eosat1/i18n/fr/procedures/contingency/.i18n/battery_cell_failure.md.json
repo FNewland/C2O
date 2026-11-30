@@ -24,8 +24,8 @@
   },
   {
    "id": "ctg-013-battery-cell-failure/required-telemetry",
-   "en_hash": "4848fb873e423d0a",
-   "fr_hash": "e547ff0b83cad9ad"
+   "en_hash": "0a5631ad81328b00",
+   "fr_hash": "08a554c899f3ab4d"
   },
   {
    "id": "ctg-013-battery-cell-failure/required-commands",
@@ -39,8 +39,8 @@
   },
   {
    "id": "ctg-013-battery-cell-failure/procedure-steps/step-1-detect-and-characterize-battery-voltage-anomaly",
-   "en_hash": "b9cff24d43b9f8dd",
-   "fr_hash": "d172c0cdfe52ae9e"
+   "en_hash": "53f1bdb298d9898e",
+   "fr_hash": "0f9126ef130bc563"
   },
   {
    "id": "ctg-013-battery-cell-failure/procedure-steps/step-2-check-battery-temperature",
@@ -49,23 +49,23 @@
   },
   {
    "id": "ctg-013-battery-cell-failure/procedure-steps/step-3-assess-remaining-battery-capacity",
-   "en_hash": "c6eebf739cd9bdf0",
-   "fr_hash": "8ba6b5a46a838f70"
+   "en_hash": "979149e76c6a9601",
+   "fr_hash": "523698c5ea45a8bb"
   },
   {
    "id": "ctg-013-battery-cell-failure/procedure-steps/step-4-reduce-loads-if-needed",
-   "en_hash": "f490de2d3863cc9b",
-   "fr_hash": "0765bdb10ff80705"
+   "en_hash": "490ba51740cbb59a",
+   "fr_hash": "dde815fb72cc2bf8"
   },
   {
    "id": "ctg-013-battery-cell-failure/procedure-steps/step-5-monitor-battery-through-eclipse-if-applicable",
-   "en_hash": "95466daa3402907e",
-   "fr_hash": "2ca4c8ef9a2da4c0"
+   "en_hash": "3b5ca1551ed88812",
+   "fr_hash": "1e991575afbf613b"
   },
   {
    "id": "ctg-013-battery-cell-failure/procedure-steps/step-6-long-term-capacity-verification",
-   "en_hash": "cf72c63865fe8fb2",
-   "fr_hash": "9223066109c58b80"
+   "en_hash": "6ee139f8c2337893",
+   "fr_hash": "091c6b891ea14b03"
   },
   {
    "id": "ctg-013-battery-cell-failure/verification-criteria",
@@ -74,9 +74,9 @@
   },
   {
    "id": "ctg-013-battery-cell-failure/contingency",
-   "en_hash": "13af8f39bf6c940b",
-   "fr_hash": "6432a9899482e8f3"
+   "en_hash": "d68419203cfe8c15",
+   "fr_hash": "e553b07c9208f816"
   }
  ],
- "en_commit": "08e21e1"
+ "en_commit": "94106f9"
 }

@@ -1,0 +1,265 @@
+% Shared preamble: do not edit in chapter work; ask the lead.
+%
+% Page design follows "Because we need you! Learning advocacy for educational change"
+% (Kim et al., 2025): 6.14 x 9.21 in trim (442.08 x 663.12 bp), 0.125 in (9 bp) bleed in the
+% print build, 62.5 bp side margins, Crimson Text 10.2 pt on a 19.85 pt line, ragged right,
+% block paragraphs, Montserrat headings, centred running heads (book title on odd pages,
+% subtitle on even), centred "- n -" folios, cream page.
+%
+% Engine: XeLaTeX. Fonts are bundled in fonts/ (SIL Open Font Licence).
+% Builds: `make` -> main.pdf (trim size, for screen); `make print` -> main-print.pdf (with
+% bleed, TrimBox/BleedBox set, for the printer).
+
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage{pdftexcmds}
+
+% ------------------------------------------------------------------ build switch
+\newif\ifbleed
+\makeatletter
+\ifnum\pdf@strcmp{\jobname}{main-print}=0 \bleedtrue \fi
+\makeatother
+\newif\ifcreampage \creampagetrue      % the reference paints a cream page; \creampagefalse for white
+\ifbleed \creampagefalse \fi            % print interior: white stock (the screen edition keeps the cream page)
+
+% ------------------------------------------------------------------ page
+\usepackage{geometry}
+\geometry{
+  layoutwidth=442.08bp, layoutheight=663.12bp,
+  left=62.5bp, right=62.5bp,
+  top=79.6bp, textheight=494bp,
+  headheight=12bp, headsep=16.9bp, footskip=21.5bp,
+  marginparwidth=40bp, marginparsep=8bp}
+\ifbleed
+  \geometry{paperwidth=460.08bp, paperheight=681.12bp, layouthoffset=9bp, layoutvoffset=9bp}
+  \AddToHook{shipout/background}{\put(0,0){\special{pdf:put @thispage << /TrimBox [9 9 451.08 672.12] /BleedBox [0 0 460.08 681.12] >>}}}
+\else
+  \geometry{paperwidth=442.08bp, paperheight=663.12bp}
+\fi
+\raggedbottom
+
+% ------------------------------------------------------------------ fonts
+\usepackage{amsmath,mathtools}
+\usepackage{fontspec}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{CrimsonText}[Path=fonts/, Extension=.ttf,
+  UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold, BoldItalicFont=*-BoldItalic,
+  FontFace={sb}{n}{*-SemiBold}, FontFace={sb}{it}{*-SemiBoldItalic}]
+\setsansfont{Montserrat}[Path=fonts/, Extension=.ttf, Scale=0.94,
+  UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold,
+  FontFace={sb}{n}{*-SemiBold}, FontFace={m}{n}{*-Medium}]
+\newfontfamily\headingfont{Montserrat}[Path=fonts/, Extension=.ttf,
+  UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Bold, FontFace={sb}{n}{*-SemiBold}]
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase, BoldFont={Latin Modern Mono Light}, BoldFeatures={FakeBold=2}]
+\setmathfont{Latin Modern Math}[Scale=MatchLowercase]
+\setmathfont{CrimsonText-Regular.ttf}[Path=fonts/, range=up/{latin,Latin,num}]
+\setmathfont{CrimsonText-Italic.ttf}[Path=fonts/, range=it/{latin,Latin}]
+\providecommand{\bm}[1]{\symbf{#1}}
+
+% sizes: body 10.2 pt on 19.85 pt (as measured on the reference); lists of things that are
+% read rather than scanned (tables, captions, boxes, notes) are set tighter
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.2bp}{19.85bp}%
+  \abovedisplayskip 8bp plus 3bp minus 3bp \belowdisplayskip \abovedisplayskip
+  \abovedisplayshortskip 4bp plus 2bp \belowdisplayshortskip 6bp plus 2bp}
+\renewcommand\small{\@setfontsize\small{9.4bp}{12.6bp}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{8.6bp}{11.2bp}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{7.4bp}{9bp}}
+\renewcommand\tiny{\@setfontsize\tiny{6.2bp}{7.4bp}}
+\renewcommand\large{\@setfontsize\large{11.5bp}{15bp}}
+\renewcommand\Large{\@setfontsize\Large{13.2bp}{18bp}}
+\renewcommand\LARGE{\@setfontsize\LARGE{16bp}{21bp}}
+\renewcommand\huge{\@setfontsize\huge{22bp}{27bp}}
+\renewcommand\Huge{\@setfontsize\Huge{26bp}{31bp}}
+\makeatother
+\normalsize
+\setlength{\topskip}{10.2bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.9bp plus 2bp minus 1bp}
+\usepackage{ragged2e}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}   % greedy, unhyphenated lines, as in the reference
+\AtBeginDocument{\RaggedRight}
+\usepackage[final]{microtype}
+
+% ------------------------------------------------------------------ colours
+\usepackage{xcolor}
+\definecolor{orreryblue}{HTML}{1F6FEB}
+\definecolor{orrerygrey}{HTML}{5B616B}
+\definecolor{holered}{HTML}{B03A2E}
+\definecolor{pagecream}{HTML}{FFFDE9}
+\definecolor{quotegrey}{HTML}{6A6A6A}
+\definecolor{subtitlegrey}{HTML}{6B6B6B}
+\ifcreampage \pagecolor{pagecream} \fi
+
+% ------------------------------------------------------------------ packages
+\usepackage{siunitx}
+\sisetup{per-mode=symbol,group-separator={,},group-minimum-digits=4,group-digits=integer}
+\usepackage{booktabs,tabularx,array,longtable,makecell}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\graphicspath{{figures/generated/}{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,calc,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{enumitem}
+\setlist{itemsep=0pt, topsep=2bp, parsep=0pt, before=\RaggedRight}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{algorithm2e}
+\usepackage[font=small, labelfont=bf, skip=6bp, justification=RaggedRight, singlelinecheck=false]{caption}
+\AtBeginEnvironment{table}{\small}
+\AtBeginEnvironment{longtable}{\small}
+\usepackage[round,authoryear]{natbib}
+\setlength{\bibsep}{4bp}
+\renewcommand{\bibfont}{\small}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ------------------------------------------------------------------ breakable code in running text
+% The 4.4 in measure cannot take long module paths and identifiers unbroken: allow a break
+% after _ . / = , and - inside \texttt (no hyphen is added).
+\ExplSyntaxOn
+\tl_new:N \l__orrery_tt_tl
+\cs_new_protected:Npn \orrery_breakable_tt:n #1
+  {
+    \tl_set:Nn \l__orrery_tt_tl {#1}
+    \regex_replace_all:nnN { ( \c{_} | [\.\/\=\,] ) } { \1 \c{penalty} 50 \c{relax} } \l__orrery_tt_tl
+    { \ttfamily \tl_use:N \l__orrery_tt_tl }
+  }
+\AtBeginDocument{\DeclareRobustCommand\texttt[1]{\texorpdfstring{\orrery_breakable_tt:n{#1}}{#1}}}
+\ExplSyntaxOff
+
+% ------------------------------------------------------------------ running heads and folios
+\newcommand{\runningtitle}{Space Situational Awareness Analysis}
+\newcommand{\runningsubtitle}{The orbital environment, infrastructure and assets}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CO]{\normalfont\fontsize{10.2bp}{12bp}\selectfont\runningtitle}
+\fancyhead[CE]{\normalfont\fontsize{10.2bp}{12bp}\selectfont\runningsubtitle}
+\fancyfoot[C]{\normalfont\fontsize{10.2bp}{12bp}\selectfont -\,\thepage\,-}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{}   % chapter openings keep the running head, as in the reference
+
+% numbering runs on in arabic from the title page, as in the reference
+\makeatletter
+\renewcommand\frontmatter{\clearpage\@mainmatterfalse}
+\renewcommand\mainmatter{\clearpage\@mainmattertrue}
+\renewcommand\backmatter{\clearpage\@mainmatterfalse}
+\makeatother
+
+% ------------------------------------------------------------------ headings
+\titleformat{\chapter}[block]
+  {\headingfont\bfseries\fontsize{13.2bp}{24.3bp}\selectfont\RaggedRight}
+  {\chaptertitlename\ \thechapter:}{0.3em}{}
+\titleformat{name=\chapter, numberless}[block]
+  {\headingfont\bfseries\fontsize{13.2bp}{24.3bp}\selectfont\RaggedRight}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-30bp}{2bp}
+\titleformat{\part}[display]
+  {\headingfont\bfseries\fontsize{13.2bp}{24.3bp}\selectfont\centering}
+  {\partname\ \thepart}{4bp}{\fontsize{16bp}{24bp}\selectfont}
+\titleformat{\section}
+  {\headingfont\fontsize{10.2bp}{14bp}\selectfont\RaggedRight}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12bp plus 4bp minus 2bp}{2bp}
+\titleformat{\subsection}
+  {\normalfont\itshape\fontsize{10.2bp}{14bp}\selectfont\RaggedRight}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10bp plus 3bp minus 2bp}{1bp}
+\titleformat{\subsubsection}
+  {\normalfont\itshape\fontsize{10.2bp}{14bp}\selectfont\RaggedRight}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8bp plus 2bp}{0pt}
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{4bp}{0.5em}
+
+% ------------------------------------------------------------------ table of contents
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Table of contents}
+\newcommand{\tocchaptername}{\chaptername}
+\titlecontents{part}[0pt]{\addvspace{9bp}\headingfont\bfseries\fontsize{9.6bp}{12bp}\selectfont}
+  {\partname\ \thecontentslabel: }{}{}[\addvspace{2bp}]
+\titlecontents{chapter}[0pt]{\addvspace{1bp}\bfseries\fontsize{9.8bp}{12bp}\selectfont}
+  {\tocchaptername\ \thecontentslabel: }{}{\hfill\contentspage}
+\titlecontents{section}[17bp]{\fontsize{9.8bp}{12bp}\selectfont}
+  {\thecontentslabel\enspace}{}{\hfill\contentspage}
+\makeatletter
+\renewcommand\tableofcontents{\chapter*{\contentsname}\begingroup\setlength{\parskip}{0pt plus 0.5bp}%
+  \@starttoc{toc}\endgroup}
+\makeatother
+\makeatletter
+\g@addto@macro\appendix{\addtocontents{toc}{\protect\renewcommand\protect\tocchaptername{\appendixname}}}
+\makeatother
+
+% ------------------------------------------------------------------ quotations and epigraphs
+\renewenvironment{quote}
+  {\list{}{\leftmargin=24.6bp \rightmargin=0pt \topsep=4bp \parsep=8.9bp}%
+   \item\relax\itshape\color{quotegrey}\fontsize{10.2bp}{13.25bp}\selectfont}
+  {\endlist}
+\renewenvironment{quotation}{\begin{quote}}{\end{quote}}
+
+% ------------------------------------------------------------------ code
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,breaklines=true,frame=single,rulecolor=\color{orrerygrey!40},
+  backgroundcolor=\color{orrerygrey!5},keywordstyle=\color{orreryblue},commentstyle=\color{orrerygrey}\itshape,
+  showstringspaces=false,language=Python}
+
+% ------------------------------------------------------------------ environments
+\tcbuselibrary{theorems}
+\tcbset{orrerystyle/.style={fonttitle=\headingfont\bfseries\fontsize{9.4bp}{12bp}\selectfont,
+  fontupper=\fontsize{10.2bp}{14.5bp}\selectfont\RaggedRight, before upper={\parskip=6bp}, breakable,
+  arc=1.5bp, boxrule=0.6bp, left=6bp, right=6bp, top=4bp, bottom=4bp}}
+\newtcolorbox{outcomes}{orrerystyle,colback=orreryblue!4,colframe=orreryblue!60,title=Learning outcomes}
+\newtcolorbox{orrerybox}[1][]{orrerystyle,colback=orrerygrey!4,colframe=orrerygrey!60,title={In Orrery#1}}
+\newtcolorbox{holebox}[1][]{orrerystyle,colback=holered!4,colframe=holered!70,title={Hole in the data or model#1}}
+\newtcolorbox{workedexample}[1]{orrerystyle,colback=white,colframe=orreryblue!40,title={Worked example: #1}}
+\newtcolorbox{derivation}[1]{orrerystyle,colback=white,colframe=orrerygrey!40,title={Derivation: #1}}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newenvironment{exercises}{\section*{Exercises}\addcontentsline{toc}{section}{Exercises}\begin{enumerate}[label=\thechapter.\arabic*,leftmargin=*]}{\end{enumerate}}
+\newenvironment{furtherreading}{\section*{Further reading}\addcontentsline{toc}{section}{Further reading}}{}
+
+% ------------------------------------------------------------------ title pages
+\makeatletter
+\renewcommand\maketitle{%
+  \thispagestyle{fancy}%
+  \vspace*{6bp}%
+  \begin{center}
+    {\headingfont\bfseries\fontsize{24bp}{28bp}\selectfont\MakeUppercase{\@booktitle}\par}
+    \vspace{10bp}
+    {\headingfont\color{subtitlegrey}\fontsize{12.5bp}{15.5bp}\selectfont\@booksubtitle\par}
+    \vspace{14bp}
+    {\fontsize{10.2bp}{19.85bp}\selectfont by\par}
+    \vspace{6bp}
+    {\fontsize{10.2bp}{19.85bp}\selectfont\@author\par}
+  \end{center}
+  \clearpage
+  \thispagestyle{fancy}%
+  {\itshape\color{quotegrey}\fontsize{9.4bp}{13.25bp}\selectfont\setlength{\parskip}{8.9bp}%
+   \@imprint\par}
+  \clearpage}
+\newcommand\booktitle[1]{\gdef\@booktitle{#1}\title{#1}}
+\newcommand\booksubtitle[1]{\gdef\@booksubtitle{#1}}
+\newcommand\imprint[1]{\gdef\@imprint{#1}}
+\gdef\@booksubtitle{}\gdef\@imprint{}
+\makeatother
+
+% ------------------------------------------------------------------ series pages (books/kit/series.py)
+% "In this series": \seriesvol{number}{badge colour hex}{title}{note}{about}
+\newenvironment{seriespage}{\clearpage\thispagestyle{fancy}\vspace*{6bp}\begingroup
+  {\headingfont\bfseries\fontsize{14.5bp}{18bp}\selectfont In this series\par}\vspace{10bp}
+  \fontsize{9.6bp}{14.9bp}\selectfont\setlength{\parskip}{0pt}\RaggedRight}{\par\endgroup\clearpage}
+\newcommand\seriesvol[5]{\par\vspace{10bp}\noindent
+  \begin{minipage}[t]{26bp}\vspace{0pt}\colorbox[HTML]{#2}{\makebox[20bp][c]{\rule{0pt}{14bp}\headingfont\bfseries
+  \fontsize{9.5bp}{11bp}\selectfont\color{white}#1}}\end{minipage}\hspace{8bp}%
+  \begin{minipage}[t]{\dimexpr\linewidth-34bp\relax}\vspace{0pt}{\headingfont\bfseries\fontsize{9.4bp}{12bp}\selectfont #3}%
+  \if\relax\detokenize{#4}\relax\else{\headingfont\fontsize{9.4bp}{12bp}\selectfont\color{subtitlegrey}\ \textperiodcentered\ #4}\fi
+  \par\vspace{2bp}{\fontsize{9.2bp}{13.3bp}\selectfont #5\par}\end{minipage}\par}
+% Full-page cover image (screen edition only)
+\newcommand\coverpage[1]{\clearpage\begingroup\thispagestyle{empty}\pagecolor{white}%
+  \noindent\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{#1}};
+  \end{tikzpicture}\null\clearpage\endgroup\ifcreampage\pagecolor{pagecream}\fi}
+
+\input{notation}

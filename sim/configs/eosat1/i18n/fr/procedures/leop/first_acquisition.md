@@ -57,7 +57,7 @@ exécutant son logiciel applicatif.
 ### Étape 3 — Vérifier le verrouillage de la porteuse et la qualité de la liaison
 **Action:** Confirmer que le récepteur de la station sol a verrouillé la porteuse. Consigner le décalage Doppler mesuré pour la dynamique du vol.
 **Verify:** Les trames balise sont décodées en continu (barre supérieure : « Je le vois ? » actif) sous 30s. `ttc.link_status` (0x0501) est dans le SID 6, que le chargeur d'amorçage n'émet pas : il est vérifié = 2 (LOCKED) à l'étape 5a
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm sous 30s
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm sous 30s
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 3.0 dB
 **GO/NO-GO:** Verrouillage stable de la porteuse avec une marge de liaison positive
 
@@ -105,13 +105,13 @@ exécutant son logiciel applicatif.
 jamais été réglée et l'horodatage CUC de chaque paquet indique l'an 2000. C'est un
 comportement correct, pas une panne.
 **Note:** La synchronisation temporelle **relève de LEOP-006** — la voie sol
-(réglage de l'heure S9.1) comme la voie GPS (S8.1 func 80) figurent dans cette seule fiche, de sorte que
+(réglage de l'heure S9.128) comme la voie GPS (S8.1 func 80) figurent dans cette seule fiche, de sorte que
 la logique « amorcer puis synchroniser » n'est écrite qu'une fois. Cette fiche n'envoie aucune commande de temps.
 **GO/NO-GO:** État de l'horloge compris et consigné
 
 ### Étape 7 — Demander les données de servitude EPS (contrôle de cohérence de l'alimentation)
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
-**Verify:** `eps.bus_voltage` (0x0105) dans la plage [29.6V, 34.6V] sous 10s
+**Verify:** `eps.bus_voltage` (0x0105) dans la plage [28.4V, 34.6V] sous 10s
 **Verify:** `eps.bat_soc` (0x0101) > 50 % sous 10s
 **Verify:** `eps.pl_ttc_tx` (0x0112) = 1 — le maintien auto-TX de l'étape 2 (SID 1)
 **Verify:** `eps.power_gen` (0x0107) rapportée (valeur faible tant que le satellite est en rotation libre et pas encore pointé vers le Soleil)
@@ -130,7 +130,7 @@ la logique « amorcer puis synchroniser » n'est écrite qu'une fois. Cette 
 
 ## État de sortie
 - Liaison bidirectionnelle en bande S établie (maintien automatique de l'émetteur actif ; `ttc_tx`
-  retombe si l'opérateur reste 15 min sans envoyer de commande — les fiches LEOP
+  retombe si l'opérateur reste 300 s (5 min) sans envoyer de commande — les fiches LEOP
   qui ont besoin de la liaison descendante la rétablissent, elles ne la supposent pas acquise)
 - OBC sur l'image applicative (`obdh.sw_image` 0x0311 = 1) ; phase de mission = 4
   (LEOP, avancée automatiquement par l'amorçage)

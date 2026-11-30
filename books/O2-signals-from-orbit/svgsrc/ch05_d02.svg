@@ -1,0 +1,52 @@
+<svg viewBox="0 0 640 264" role="img" aria-label="Three receive chains at 437 MHz. No LNA: antenna, 35 m cable, SDR, receiver temperature 7293 K. LNA at the receiver: antenna, cable, LNA, SDR, 1632 K. LNA at the antenna: antenna, LNA, cable, SDR, 140 K.">
+<defs><marker id="c05b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="15.5" fill="currentColor" text-anchor="middle">
+<text x="44" y="34.0">no LNA</text>
+<rect x="94" y="6.0" width="76" height="44" rx="4" fill="none" stroke="currentColor"/>
+<text x="132.0" y="33.5">antenna</text>
+<rect x="192" y="6.0" width="112" height="44" rx="4" class="fig-noise" fill-opacity=".25" stroke="currentColor"/>
+<text x="248.0" y="24.0">35 m cable</text>
+<text x="248.0" y="43.0">7.2 dB</text>
+<rect x="326" y="6.0" width="90" height="44" rx="4" class="fig-sig" fill-opacity=".15" stroke="currentColor"/>
+<text x="371.0" y="33.5">SDR, 7 dB</text>
+<text x="562" y="24.0" font-weight="700" font-size="16">7293 K</text>
+<text x="562" y="43.0" font-weight="700" font-size="16">NF 14.2 dB</text>
+<text x="44" y="105.0">LNA at</text>
+<text x="44" y="123.0">receiver</text>
+<rect x="94" y="84.0" width="76" height="44" rx="4" fill="none" stroke="currentColor"/>
+<text x="132.0" y="113.5">antenna</text>
+<rect x="192" y="84.0" width="112" height="44" rx="4" class="fig-noise" fill-opacity=".25" stroke="currentColor"/>
+<text x="248.0" y="104.0">35 m cable</text>
+<text x="248.0" y="123.0">7.2 dB</text>
+<rect x="326" y="84.0" width="56" height="44" rx="4" class="fig-acc" fill-opacity=".2" stroke="currentColor"/>
+<text x="354.0" y="113.5">LNA</text>
+<rect x="404" y="84.0" width="56" height="44" rx="4" class="fig-sig" fill-opacity=".15" stroke="currentColor"/>
+<text x="432.0" y="113.5">SDR</text>
+<text x="562" y="104.0" font-weight="700" font-size="16">1632 K</text>
+<text x="562" y="123.0" font-weight="700" font-size="16">NF 8.2 dB</text>
+<text x="44" y="185.0">LNA at</text>
+<text x="44" y="203.0">antenna</text>
+<rect x="94" y="164.0" width="76" height="44" rx="4" fill="none" stroke="currentColor"/>
+<text x="132.0" y="193.5">antenna</text>
+<rect x="192" y="164.0" width="56" height="44" rx="4" class="fig-acc" fill-opacity=".2" stroke="currentColor"/>
+<text x="220.0" y="193.5">LNA</text>
+<rect x="270" y="164.0" width="112" height="44" rx="4" class="fig-noise" fill-opacity=".25" stroke="currentColor"/>
+<text x="326.0" y="184.0">35 m cable</text>
+<text x="326.0" y="203.0">7.2 dB</text>
+<rect x="404" y="164.0" width="56" height="44" rx="4" class="fig-sig" fill-opacity=".15" stroke="currentColor"/>
+<text x="432.0" y="193.5">SDR</text>
+<text x="562" y="184.0" font-weight="700" font-size="16">140 K</text>
+<text x="562" y="203.0" font-weight="700" font-size="16">NF 1.7 dB</text>
+</g><g stroke="currentColor" fill="none">
+<line x1="170" y1="28.0" x2="190" y2="28.0" marker-end="url(#c05b)"/>
+<line x1="304" y1="28.0" x2="324" y2="28.0" marker-end="url(#c05b)"/>
+<line x1="170" y1="108.0" x2="190" y2="108.0" marker-end="url(#c05b)"/>
+<line x1="304" y1="108.0" x2="324" y2="108.0" marker-end="url(#c05b)"/>
+<line x1="382" y1="108.0" x2="402" y2="108.0" marker-end="url(#c05b)"/>
+<line x1="170" y1="188.0" x2="190" y2="188.0" marker-end="url(#c05b)"/>
+<line x1="248" y1="188.0" x2="268" y2="188.0" marker-end="url(#c05b)"/>
+<line x1="382" y1="188.0" x2="402" y2="188.0" marker-end="url(#c05b)"/>
+</g>
+<text x="12" y="236" font-size="14.5" fill="currentColor">LNA: 0.9 dB NF, 20 dB gain (datasheet, at 1 GHz). SDR: 7 dB NF (assumed).</text>
+<text x="12" y="256" font-size="14.5" fill="currentColor">Cable: LMR-240-UF at 437 MHz.</text>
+</svg>

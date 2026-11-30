@@ -1,0 +1,37 @@
+<svg viewBox="0 0 460 236" role="img" aria-label="A checklist for a performance claim: same files and answer key, matched draws and hypotheses, a placed control with its chance expectation, the real channel rather than only white noise, and a gain larger than its confidence interval; a no at any step sends the claim back to be re-measured">
+<defs><marker id="c17k0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="11" text-anchor="middle" fill="currentColor">
+<rect x="4" y="6" width="136" height="48" rx="6" class="fig-sig" fill-opacity=".12"/>
+<text x="72.0" y="26">a claimed</text>
+<text x="72.0" y="41">gain of X dB</text>
+<rect x="164" y="6" width="136" height="48" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="232.0" y="26">same files,</text>
+<text x="232.0" y="41">same answer key?</text>
+<rect x="324" y="6" width="136" height="48" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="392.0" y="26">matched draws</text>
+<text x="392.0" y="41">and hypotheses?</text>
+<rect x="4" y="82" width="136" height="48" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="72.0" y="102">control placed,</text>
+<text x="72.0" y="117">chance computed?</text>
+<rect x="164" y="82" width="136" height="48" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="232.0" y="102">real channel,</text>
+<text x="232.0" y="117">not only AWGN?</text>
+<rect x="324" y="82" width="136" height="48" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="392.0" y="102">gain larger than</text>
+<text x="392.0" y="117">its interval?</text>
+<rect x="324" y="158" width="136" height="48" rx="6" class="fig-soft" stroke="currentColor"/>
+<text x="392.0" y="178">all yes: report it,</text>
+<text x="392.0" y="193">with its interval</text>
+<rect x="4" y="158" width="136" height="48" rx="6" class="fig-noise" fill-opacity=".15"/>
+<text x="72.0" y="178">any no: re-measure</text>
+<text x="72.0" y="193">before quoting</text>
+</g><g stroke="currentColor" fill="none">
+<path d="M140 30 H163 M300 30 H323" marker-end="url(#c17k0)"/>
+<path d="M140 106 H163 M300 106 H323" marker-end="url(#c17k0)"/>
+<path d="M392.0 54 V68 H72.0 V80" marker-end="url(#c17k0)"/>
+<path d="M392.0 130 V156" marker-end="url(#c17k0)"/>
+</g>
+<text x="232.0" y="178" font-size="10.5" text-anchor="middle" fill="currentColor">arrows: answer “yes”,</text>
+<text x="232.0" y="192" font-size="10.5" text-anchor="middle" fill="currentColor">go to the next question</text>
+<text x="230" y="228" font-size="11" text-anchor="middle" fill="currentColor">Each question is cheap to ask; each one has overturned a real claim.</text>
+</svg>

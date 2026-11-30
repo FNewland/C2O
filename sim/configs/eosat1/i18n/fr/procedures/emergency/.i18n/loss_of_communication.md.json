@@ -19,8 +19,8 @@
   },
   {
    "id": "emg-004-loss-of-communication/prerequisites",
-   "en_hash": "ea8ab07923afc1ef",
-   "fr_hash": "c749b74456411360"
+   "en_hash": "70e941887761b9c3",
+   "fr_hash": "b874718d6f16de09"
   },
   {
    "id": "emg-004-loss-of-communication/what-the-spacecraft-can-and-cannot-do",
@@ -39,8 +39,8 @@
   },
   {
    "id": "emg-004-loss-of-communication/procedure-steps/step-2-attempt-contact-on-all-available-ground-stations",
-   "en_hash": "d1f4c9f8661332cb",
-   "fr_hash": "90c3dd58dfbb7fc1"
+   "en_hash": "cbcb069d0eb0521a",
+   "fr_hash": "5942b7f2f0af6c88"
   },
   {
    "id": "emg-004-loss-of-communication/procedure-steps/step-3-blind-command-on-primary-transponder",
@@ -84,9 +84,9 @@
   },
   {
    "id": "emg-004-loss-of-communication/post-conditions",
-   "en_hash": "2072cfec6fd70949",
-   "fr_hash": "bf561b76262141ea"
+   "en_hash": "d293600bbd3e1e23",
+   "fr_hash": "165f4cac3cb38446"
   }
  ],
- "en_commit": "5f4fa5a"
+ "en_commit": "2373ae0"
 }

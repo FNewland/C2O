@@ -188,3 +188,5 @@ temperature, or accept a cold soak on that zone).
   the zone can survive eclipse without active heating. If not, consider brief
   re-enabling of the power line during eclipse only, with continuous monitoring.
   This requires Flight Director approval and continuous operator attention.
+
+**NEXT:** CTG-004 (Thermal Exceedance, to bring the zone back in limits)

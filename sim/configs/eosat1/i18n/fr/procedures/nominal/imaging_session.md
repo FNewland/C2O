@@ -1,8 +1,9 @@
 # NOM-002 : Séance de prise de vue
 **Sous-système :** PAYLOAD / AOCS / TCS
 **Phase :** NOMINAL
-**Révision :** 1.1 --- 2026-11-03 : le refroidisseur du FPA est ARRÊTÉ en STANDBY ; l'étape 2
-le met en marche (préparation de la prise de vue) et l'étape 6 l'arrête.
+**Révision :** 1.2 --- 2026-11-28 : étapes réordonnées selon la fiche du Livre 2 (refroidisseur d'abord,
+puis stockage, puis FINE_POINT). 1.1 --- 2026-11-03 : le refroidisseur du FPA est ARRÊTÉ en STANDBY ;
+l'étape 1 le met en marche (préparation de la prise de vue) et l'étape 6 l'arrête.
 **Approuvé par :** directeur des opérations de vol
 
 ## Objet
@@ -14,7 +15,7 @@ du plan focal doivent être confirmées avant le début de la prise de vue.
 ## Prérequis
 - [ ] NOM-001 Ouverture de passage achevée avec une déclaration tout GO
 - [ ] Charge utile en mode STANDBY (`payload.mode` (0x0600) = 1)
-- [ ] Refroidisseur du FPA mis en marche (étape 2) au moins 10 min avant la fenêtre de prise de vue.
+- [ ] Refroidisseur du FPA mis en marche (étape 1) au moins 10 min avant la fenêtre de prise de vue.
       Le mode STANDBY ne fait plus fonctionner le refroidisseur : la mise en froid fait partie de la préparation.
 - [ ] Paramètres de la scène visée envoyés à l'ordonnanceur de bord
 - [ ] AOCS en FINE_POINT (`aocs.mode` (0x020F) = **5**). La condition d'acquisition de la charge utile
@@ -28,7 +29,35 @@ du plan focal doivent être confirmées avant le début de la prise de vue.
 
 ## Déroulement
 
-### Étape 1 --- Vérifier les performances de pointage fin
+### Étape 1 --- Préparer le plan focal (refroidisseur du FPA en marche)
+**Note:** Le refroidisseur du FPA est ARRÊTÉ en STANDBY (2026-11-03). Le mettre en marche
+constitue la préparation de la prise de vue : depuis l'équilibre non refroidi en STANDBY (environ +10 °C),
+le détecteur a besoin d'environ 6.5 min pour atteindre `payload.fpa_ready` = 1 (dont 60 s
+d'hystérésis de disponibilité). Envoyer cette étape au moins 10 min avant la fenêtre de
+prise de vue ; l'activité `imaging_pass` du planificateur
+lui réserve 480 s. Si `tcs.cooler_fpa` (0x040C) vaut déjà 1, ne pas envoyer la TC.
+**TC:** `FPA_COOLER(on=1)` (Service 8, Subtype 1, func_id 43) --- refroidisseur du FPA en marche
+**TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) --- demander les données de servitude TCS
+**Verify:** `tcs.cooler_fpa` (0x040C) = 1 (ACTIVE) sous 10 s
+**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- données de servitude de la charge utile (`payload.fpa_ready`)
+**Verify:** `payload.fpa_ready` (0x0610) = 1 sous 600 s
+**Verify:** `tcs.temp_fpa` (0x0408) < -10.0 °C sous 5 s
+**GO/NO-GO:** Si `payload.fpa_ready` vaut encore 0 après 10 min, se mettre en attente (HOLD). Lire
+`payload.cooler_margin_k` (0x064B) : une valeur <= 0 signifie que la consigne est hors de portée
+avec le puits thermique actuel. Si la température ne baisse pas, vérifier l'état du
+refroidisseur et interrompre si nécessaire.
+
+### Étape 2 --- Vérifier la capacité de stockage
+**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- demander les données de servitude de la charge utile
+**Verify:** `payload.store_used` (0x0604) < 90 % sous 5 s
+**Note:** Consigner `payload.product_count` (0x0648) comme référence N0 et
+`payload.product_mb` (0x0647) comme volume catalogué. Ce sont les paramètres de la phase 4
+qui comptent les produits RÉELS ; `payload.store_used` (0x0604) inclut aussi
+le remplissage préexistant d'environ 20 % hors produits ; ce n'est donc pas un compte de produits.
+**GO/NO-GO:** Si le stockage >= 90 %, interrompre la prise de vue. Programmer d'abord un vidage des données
+(NOM-003) pour libérer de la mémoire avant de réessayer.
+
+### Étape 3 --- Vérifier les performances de pointage fin
 **TC:** `AOCS_FINE_READY_CHECK` (Service 8, Subtype 1, func_id 89) --- lire le masque des conditions préalables à FINE
 **Verify:** `aocs.fine_ready == 0` (0x02C5, timeout 10 s) --- tous les bits de condition à zéro
 **TC:** `AOCS_SET_MODE(mode=5)` (Service 8, Subtype 1, func_id 0) --- FINE_POINT
@@ -48,38 +77,10 @@ le bit 4 de `0x02C5` (enveloppe de moment cinétique >= 70 %) : c'est l'averti
 « une désaturation approche », à consulter AVANT de s'engager dans une longue bande.
 **Verify:** `aocs.att_error` (0x0217) < 0.1 deg sous 5 s
 **Verify:** `aocs.rate_roll` (0x0204) < 0.01 deg/s
-**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.053, 0.073] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
+**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.053, 0.073] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
 **Verify:** `aocs.rate_yaw` (0x0206) < 0.01 deg/s
 **GO/NO-GO:** Si att_error >= 0.1 deg, se mettre en attente (HOLD). Attendre jusqu'à 60 s la convergence.
 Si la condition n'est toujours pas remplie, interrompre la prise de vue et analyser les performances de l'AOCS.
-
-### Étape 2 --- Préparer le plan focal (refroidisseur du FPA en marche)
-**Note:** Le refroidisseur du FPA est ARRÊTÉ en STANDBY (2026-11-03). Le mettre en marche
-constitue la préparation de la prise de vue : depuis l'équilibre non refroidi en STANDBY (environ +10 °C),
-le détecteur a besoin d'environ 6.5 min pour atteindre `payload.fpa_ready` = 1 (dont 60 s
-d'hystérésis de disponibilité). Envoyer cette étape au moins 10 min avant la fenêtre de
-prise de vue, avant l'étape 1 si la fenêtre est proche ; l'activité `imaging_pass` du planificateur
-lui réserve 480 s. Si `tcs.cooler_fpa` (0x040C) vaut déjà 1, ne pas envoyer la TC.
-**TC:** `FPA_COOLER(on=1)` (Service 8, Subtype 1, func_id 43) --- refroidisseur du FPA en marche
-**TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) --- demander les données de servitude TCS
-**Verify:** `tcs.cooler_fpa` (0x040C) = 1 (ACTIVE) sous 10 s
-**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- données de servitude de la charge utile (`payload.fpa_ready`)
-**Verify:** `payload.fpa_ready` (0x0610) = 1 sous 600 s
-**Verify:** `tcs.temp_fpa` (0x0408) < -10.0 °C sous 5 s
-**GO/NO-GO:** Si `payload.fpa_ready` vaut encore 0 après 10 min, se mettre en attente (HOLD). Lire
-`payload.cooler_margin_k` (0x064B) : une valeur <= 0 signifie que la consigne est hors de portée
-avec le puits thermique actuel. Si la température ne baisse pas, vérifier l'état du
-refroidisseur et interrompre si nécessaire.
-
-### Étape 3 --- Vérifier la capacité de stockage
-**TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) --- demander les données de servitude de la charge utile
-**Verify:** `payload.store_used` (0x0604) < 90 % sous 5 s
-**Note:** Consigner `payload.product_count` (0x0648) comme référence N0 et
-`payload.product_mb` (0x0647) comme volume catalogué. Ce sont les paramètres de la phase 4
-qui comptent les produits RÉELS ; `payload.store_used` (0x0604) inclut aussi
-le remplissage préexistant d'environ 20 % hors produits ; ce n'est donc pas un compte de produits.
-**GO/NO-GO:** Si le stockage >= 90 %, interrompre la prise de vue. Programmer d'abord un vidage des données
-(NOM-003) pour libérer de la mémoire avant de réessayer.
 
 ### Étape 4 --- Commander le mode prise de vue
 **TC:** `PAYLOAD_SET_MODE(mode=2)` (Service 8, Subtype 1, func_id 26) --- commander IMAGING
@@ -152,3 +153,5 @@ nomme la condition qui a refusé.
 - [ ] AOCS resté en pointage fin tout du long (att_error < 0.1 deg)
 - [ ] Température du FPA restée à la consigne (<= -10.0 °C) tout du long
 - [ ] Journal de passage mis à jour avec la synthèse de la séance de prise de vue
+
+**PROCÉDURE SUIVANTE :** NOM-003 (Transmission des données au sol)

@@ -32,8 +32,8 @@ pressure (0.85 m/s ~ 32 s at beginning of life).
 **TC:** `EPS_POWER_ON(line_index=8)` (Service 8, Subtype 1) func_id = 19 --- energise the propulsion line
 **Verify:** `eps.pl_prop` (0x014A) = 1
 **TC:** `HEATER_THRUSTER(on=1)` (Service 8, Subtype 1) func_id = 42 --- catbed preheat, 12 W
-**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 3) — `tcs.temp_thruster` (on-demand: no HK SID carries it)
-**TC:** `GET_PARAM(param_id=0x041B)` (Service 20, Subtype 3) — `tcs.htr_thruster` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 1) — `tcs.temp_thruster` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x041B)` (Service 20, Subtype 1) — `tcs.htr_thruster` (on-demand: no HK SID carries it)
 **Verify:** `tcs.htr_thruster` (0x041B) = 1; `tcs.temp_thruster` (0x0409)
 rising (~10 C/min initially)
 **Note:** Preheat to the 180 C arm interlock takes ~18-20 min (4 Wh). A
@@ -53,7 +53,7 @@ leaks sin(theta) into a lateral (orbit-normal) component.
 **Verify:** `prop.burn_dv_cmd` (0x0B0E) = planned dV; `prop.burn_time_cmd`
 (0x0B10) within 10 % of the FDS prediction — a disagreement means the ground
 model and the spacecraft disagree about tank state: STOP and resolve.
-**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 3) — `tcs.temp_thruster` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 1) — `tcs.temp_thruster` (on-demand: no HK SID carries it)
 **Verify:** `tcs.temp_thruster` (0x0409) >= 180; `prop.arm_inhibit_mask`
 (0x0B15) = 0
 **TC:** `PROP_ARM(arm_code=0xA5C3)` (Service 8, Subtype 1) func_id = 108 --- arm (within 300 s of SET_BURN)
@@ -87,7 +87,7 @@ only PROP_INHIBIT_CLR (func 117) clears it after investigation.
 **Verify:** event PROP_BURN_COMPLETE (0x0804); `prop.burn_dv_achieved`
 (0x0B0F) vs `prop.burn_dv_cmd` (0x0B0E) — within 2 % nominally
 **Verify:** the ground orbit determination after the burn: `prop.sma_km`
-(0x0B1A, ground OD product) moved by the predicted da (1.79 km per m/s
+(0x0B1A, ground OD product) moved by the predicted da (1.80 km per m/s
 prograde). Once flight dynamics has published the new element set, the
 planner and MCS contact predictions follow the new orbit
 **Evaluate:** At the next pass, compare observed AOS against the pre-burn
@@ -100,7 +100,7 @@ raise a ticket (possible catbed degradation — see CTG-028).
 **TC:** `HEATER_THRUSTER(on=0)` (Service 8, Subtype 1) func_id = 42 --- catbed heater off
 **TC:** `EPS_POWER_OFF(line_index=8)` (Service 8, Subtype 1) func_id = 20 --- de-energise the propulsion line
 **Verify:** `prop.state` (0x0B00) = 0; `eps.pl_prop` (0x014A) = 0
-**Verify:** `aocs.total_momentum` (0x025B) < 0.02 N m s. The thrust-offset
+**Verify:** `aocs.total_momentum` (0x025B) < 0.018 N m s. The thrust-offset
 torque loads the wheels during a burn — if momentum approached the envelope,
 GO NOM-007 (Momentum Management).
 **Record:** Achieved dV, propellant consumed (0x0B02 delta), burn count
@@ -112,3 +112,5 @@ GO NOM-007 (Momentum Management).
 - **Burn under-performs** -> complete post-burn OD, then re-plan a trim burn
   (NOM-004). Do not extend the burn ad hoc.
 - **AOCS off-axis during burn** -> the auto-abort fires; GO CTG-002.
+
+**NEXT:** NOM-001 (Pass Startup)

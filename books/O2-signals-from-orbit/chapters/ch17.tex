@@ -1,0 +1,419 @@
+\chapter{Measuring a receiver}\label{page:ch17}
+\begin{lede}Turn a pile of decode attempts into a threshold with an error bar, say where every decibel of loss goes, tell a real frame from a lucky checksum, and compare two receivers without fooling yourself.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Design a BER or FER measurement against $E_s/N_0$, fit its 50~\% and 90~\% points by maximum likelihood, and give a bootstrap confidence interval.
+\item Work out how many trials a $\pm0.2$~dB answer needs, and state every threshold on a named axis ($E_s/N_0$, $E_b/N_0$ or $C/N_0$).
+\item Split a receiver's implementation loss among its stages with a genie ladder on matched noise draws.
+\item Run a control at a matched hypothesis count, compute the chance expectation, and judge whether a frame count means anything.
+\item Benchmark a receiver against a reference decoder on the same recordings, with the same answer key and confidence intervals.
+\item Measure a station's G/T with Sun noise (a Y-factor), monitor its noise floor, and check a recording for lost time.
+\end{itemize}
+\end{keybox}
+
+Chapters~\ref{page:ch10} to~\ref{page:ch16} built a receiver stage by stage. This chapter asks a different question: how good is it? That sounds simple, and it is not. A receiver can look 4~dB better than it is because it was tested on the wrong noise. A frame can pass its checksum by luck. Two receivers can each beat the other on the same pass. All of these happen in practice, and each is caught only by measuring with care.
+
+The tools are few: a clear definition of what is counted, a fitted threshold with a confidence interval, a ladder that charges each stage its share of the loss, a control, and the arithmetic of chance from \S\ref{sec:ch16-16.2}. Figure~\ref{fig:ch17-3} shows how they fit together.
+
+\section{What to count: BER, FER and frame recovery}\label{sec:ch17-17.1}\label{ch17:s17-1}
+
+A receiver turns samples into bits and bits into frames. Three things can be counted (Figure~\ref{fig:ch17-1}).
+
+\begin{itemize}
+\item The \phantomsection\label{ch17:t-bit-error-rate}\term{bit error rate} (BER): the fraction of bits that come out wrong. You can measure it only when you know the transmitted bits.
+\item The \phantomsection\label{ch17:t-frame-error-rate}\term{frame error rate} (FER): the fraction of frames not delivered intact. A frame counts as delivered when every byte is right and its check (a CRC or a Reed–Solomon decode) passes.
+\item \phantomsection\label{ch17:t-frame-recovery}\term{Frame recovery}: the same idea on a real recording, where nobody knows what was sent. You count distinct, verified frames.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch17_d01}
+\caption{Three things a receiver test can count. BER and FER need the transmitted truth, so they come from simulation or a test transmitter. On a real pass only frame recovery is available, and it needs the extra checks of \S\ref{sec:ch17-17.5} because the truth is unknown.}\label{fig:ch17-1}
+\end{figure}
+
+BER suits a demodulator on its own (\cref{page:ch14}). FER is what a user of the link feels: a 2128-bit AX.25 frame with one wrong bit is lost. If bit errors were independent with probability $p$, an uncoded frame of $n$ bits would survive with probability
+
+\begin{equation}
+P(\text{frame OK}) = (1 - p)^n.\label{eq:ch17-frame-ok}
+\end{equation}
+For $n = 128$, $P = 0.5$ needs $p = 1 - 0.5^{1/128} = 0.0054$. For $n = 2128$ it needs $p = 3.3\times10^{-4}$.
+
+A BER that sounds small still loses half the frames (Figure~\ref{fig:ch17-2}). For coded frames the bit errors after the decoder are not independent; they come in bursts when the decoder fails (\S\ref{sec:ch16-16.5}). That is one more reason to count frames directly rather than infer FER from BER.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_ber_fer.png}
+\caption{Uncoded BPSK with hard decisions. The frame error rate reaches 0.5 at $E_s/N_0 = 5.12$~dB for a 128-bit frame and 7.64~dB for a 2128-bit frame, where the BER is only $5.4\times10^{-3}$ and $3.3\times10^{-4}$. Source: \emph{scripts/ch10-17-labs-appendices/ch17\_ber\_fer.py}.}\label{fig:ch17-2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch17_d02}
+\caption{The measurement harness this chapter builds up. Signal and control go through the identical chain. A frame count means something only beside the control's count and the verifier's chance expectation.}\label{fig:ch17-3}
+\end{figure}
+
+\section{Thresholds: the 50~\% and 90~\% points}\label{sec:ch17-17.2}\label{ch17:s17-2}
+
+Plot the fraction of frames recovered against $E_s/N_0$ and you get an S-shaped threshold curve (the coding literature calls it a ``waterfall''). A whole curve is hard to compare, so summarise it by one number: the \phantomsection\label{ch17:t-50-pct-point}\term{50~\% point}, the $E_s/N_0$ at which half the frames come back. The \phantomsection\label{ch17:t-90-pct-point}\term{90~\% point} says where a link becomes usable. The 50~\% point is the steadier of the two because the curve is steepest there.
+
+Two ways to read a 50~\% point off measured points:
+
+\begin{itemize}
+\item \textbf{Linear interpolation} between the first pair of points that straddle 0.5. Simple, but it uses only two points and jumps around with sampling noise.
+\item \textbf{A logistic fit} to all the points:
+\end{itemize}
+
+\begin{equation}
+P(x) = \frac{1}{1 + \exp\bigl(-(x - x_{50})/s\bigr)},\label{eq:ch17-logistic}
+\end{equation}
+where $x$ is $E_s/N_0$ in dB, $x_{50}$ the 50~\% point and $s$ a width in dB. The 90~\% point follows from the same fit: $x_{90} = x_{50} + s\ln 9 \approx x_{50} + 2.20\,s$.
+
+Fit by \phantomsection\label{ch17:t-maximum-likelihood}\term{maximum likelihood}. At each point you saw $k$ successes in $n$ trials, which is a binomial draw, so choose $x_{50}$ and $s$ to make those counts most probable. Least squares on the fractions is worse: a point at 0/30 and a point at 15/30 carry very different amounts of information.
+
+For an error bar, use the \phantomsection\label{ch17:t-bootstrap}\term{bootstrap}. Make many fake data sets by redrawing each point's successes from a binomial with the measured fraction, refit each one, and take the 2.5~\% and 97.5~\% percentiles of the refitted $x_{50}$. That is a 95~\% \phantomsection\label{ch17:t-confidence-interval}\term{confidence interval} (CI).
+
+\begin{workedbox}{Worked example~17.1: A 50~\% point with a confidence interval, from simulated trials}
+Use a frame we can solve exactly: 128 uncoded bits of BPSK, hard decisions.
+
+\begin{steps}
+\item The truth, from \S\ref{sec:ch17-17.1}: $P = 0.5$ where $p = 0.0054$. With $p = Q\bigl(\sqrt{2E_s/N_0}\bigr)$ and $Q^{-1}(0.0054) = 2.549$, $E_s/N_0 = 2.549^2/2 = 3.249$, or 5.12~dB.
+\item Simulate as a real test would, without using that answer: 7 points from 3.5 to 6.5~dB, 0.5~dB apart, 30 frames each. The script draws 1, 5, 9, 18, 19, 22 and 25 good frames out of 30.
+\item Linear interpolation between 4.5~dB (0.30) and 5.0~dB (0.60) gives 4.83~dB, 0.29~dB from the truth, because the 5.0~dB point happened to land high.
+\item The maximum-likelihood logistic fit uses all seven points: $x_{50} = 5.12$~dB, $s = 0.72$~dB.
+\item Bootstrap with 2000 resamples: 95~\% CI [4.89, 5.36] dB, a half-width of about $\pm0.24$~dB. The truth is inside. The fitted 90~\% point is $5.12 + 2.20 \times 0.72 = 6.70$~dB; the exact curve gives 6.95~dB. The logistic shape is only an approximation in the tails.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_logistic_fit.png}
+\caption{Worked example~17.1. Orange: frames recovered out of 30 at each $E_s/N_0$, with 95~\% Wilson intervals. Blue: the logistic fit; shaded: its bootstrap 95~\% CI. Dashed grey: the exact curve $(1 - p)^{128}$. Source: \emph{scripts/ch10-17-labs-appendices/ch17\_logistic\_fit.py}, seed 16.}\label{fig:ch17-4}
+\end{figure}
+
+\subsection{How many trials for \texorpdfstring{$\pm0.2$}{±0.2}~dB?}
+
+Each point is a binomial count. At $P = 0.5$ its standard deviation is $\sqrt{0.25/n}$: 0.09 for 30 trials. The fit converts that spread into decibels through the slope of the curve, so a shallow curve needs more trials than a steep one. The honest way to find the number is to simulate the whole protocol many times and look at the spread of $x_{50}$ (Figure~\ref{fig:ch17-5}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_trials_needed.png}
+\caption{The 95~\% half-width of $x_{50}$ against the number of frames, for the grid of Worked example~17.1 (300 repeats of the whole fit at each size). It falls as $1.45\ \text{dB}/\sqrt{\text{frames per point}}$: $\pm0.2$~dB needs about 52 frames per point, 366 in all, for this shallow uncoded curve. Source: \emph{ch17\_threshold\_fit.py} (script not yet published).}\label{fig:ch17-5}
+\end{figure}
+
+The rule of thumb: to halve the error bar, take four times as many trials. A coded curve is much steeper (Figure~\ref{fig:ch16-8}), so 7 points $\times$ 30 trials after a coarse 1~dB bracket typically give $\pm0.1$–0.2~dB. A difference between two 50~\% points is not resolved below roughly $\sqrt2$ times the half-width.
+
+\begin{keybox}{In short}
+Quote every threshold with its interval. Fit all the points by maximum likelihood, bootstrap the fit, and do not interpret differences smaller than the interval.
+\end{keybox}
+
+\begin{trybox}{Try it · Lab~17}
+Measure the 50~\% point of two receivers on the same noisy CCSDS files, with a bootstrap interval for each: \hyperref[lab17:step-2]{Lab~17, step 2: fit a threshold with a confidence interval}.
+\end{trybox}
+
+\section{Which axis? $E_s/N_0$, $E_b/N_0$, $C/N_0$ and the others}\label{sec:ch17-17.3}\label{ch17:s17-3}
+
+A threshold is a position on an axis, and the axis must be named. \cref{page:ch06} defined the three link quantities. They differ by fixed offsets:
+
+\begin{align}
+C/N_0\ [\text{dB-Hz}] &= E_s/N_0\ [\text{dB}] + 10\log_{10}(R_s),\label{eq:ch17-cn0}\\
+E_b/N_0\ [\text{dB}] &= E_s/N_0\ [\text{dB}] - 10\log_{10}(m\,r),\label{eq:ch17-ebn0}
+\end{align}
+where $R_s$ is the symbol rate in symbols per second, $m$ the bits per channel symbol (1 for BPSK and binary FSK/GMSK, 2 for QPSK) and $r$ the code rate. For 9600~baud, $10\log_{10}(9600) = 39.82$~dB.
+
+$E_s/N_0$ per channel symbol is what the demodulator sees, and it does not depend on the code. $C/N_0$ is what a link budget predicts, and it compares signals of different rates. $E_b/N_0$ puts codes of different rates on one footing. Figure~\ref{fig:ch17-6} puts one threshold on all three rulers.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch17_d03}
+\caption{One threshold on three rulers. The conversions are exact offsets; what changes is which comparison the number is fit for. A link budget (\cref{page:ch06}) speaks $C/N_0$; a coding comparison speaks $E_b/N_0$; the synchronisers of Chapters~\ref{page:ch11}–\ref{page:ch12} live at $E_s/N_0$.}\label{fig:ch17-6}
+\end{figure}
+
+Three other axes appear in practice, and none of them is a link quantity.
+
+\begin{itemize}
+\item \textbf{Full-band SNR}: signal power over the noise in the whole sampled bandwidth. At $f_s = 100$~kS/s and 9600~baud, $E_s/N_0 = \mathrm{SNR} + 10\log_{10}(100\,000/9600) = \mathrm{SNR} + 10.18$~dB.
+\item \textbf{Labelled SNR} in machine-learning datasets: a dataset convention whose relation to $E_s/N_0$ must be measured, and can change with symbol rate (\hyperref[appE:rml24-snr]{Appendix~E}).
+\item \textbf{Audio SNR} of noise added to demodulated audio. The noise enters after the FM discriminator, so it has no simple relation to the RF link. Thresholds on this axis compare receivers with each other; they are not link thresholds.
+\end{itemize}
+
+\begin{workedbox}{Worked example~17.2: Put a real pass on all the axes}
+Lab~17 measures the T-MicroSat-2 pass (9600-baud GMSK, uncoded AX.25, sampled at 100~kS/s). For each burst it takes the signal power $C$ (power during the burst minus the floor) and $N_0$ (the floor's power spectral density in the flat middle of the band). For the median burst, $C/(N_0 R_s) = 7.4$~dB.
+
+\begin{steps}
+\item $E_s/N_0 = 7.4$~dB, so $C/N_0 = 7.4 + 39.8 = 47.2$~dB-Hz.
+\item Code rate $r = 1$ and $m = 1$, so $E_b/N_0 = E_s/N_0 = 7.4$~dB.
+\item Full-band $\mathrm{SNR} = 7.4 - 10.18 = -2.8$~dB. On a waterfall the bursts look faint, yet each symbol carries 7.4~dB.
+\item Use the frame-survival formula of \S\ref{sec:ch17-17.1}: this pass sends 82-byte frames, about 690 bits on the air, and an ideal coherent BPSK receiver with hard decisions loses half of those at 6.8~dB (half of the 2128-bit frames of Figure~\ref{fig:ch17-2} at 7.64~dB). This pass sits right at the threshold of an uncoded link, which is why a receiver recovers some frames and misses others, and why a few dB of extra noise matter so much in Lab~17.
+\end{steps}
+\end{workedbox}
+
+\begin{pitfallbox}{Pitfall}
+Average powers in linear units and convert to decibels at the end. The mean of dB values is the log of a geometric mean, which sits below the arithmetic mean whenever the values vary. And never compare a number that measures one thing (say, the SNR of a differential product) with a requirement quoted in another (true $E_s/N_0$): the gap can be several dB. \hyperref[appD:funcube-units]{Appendix~D} describes one such case and how an independent link budget caught it.
+\end{pitfallbox}
+
+\section{Implementation loss and the genie ladder}\label{sec:ch17-17.4}\label{ch17:s17-4}
+
+A threshold tells you where a receiver works. It does not tell you why it is not better. For that, compare it with an ideal. The \term{implementation loss} of a receiver is how many dB more it needs than an ideal receiver for the same waveform, code and frame to reach the same FER. The ideal is the finite-blocklength (PPV) bound for that code's n, k and target FER (\S\ref{sec:ch16-16.7}), not Shannon.
+
+To split the loss among stages, use a \phantomsection\label{ch17:t-genie-ladder}\term{genie ladder}. A \phantomsection\label{ch17:t-genie}\term{genie} is a stage replaced by the truth: a simulator knows the exact carrier frequency, timing phase and frame position, so it can hand them to the receiver. The bottom rung has every genie in place. Each rung above it swaps exactly one more genie for the real estimator. The loss charged to a stage is the difference between two adjacent rungs (Figure~\ref{fig:ch17-7}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch17_d04}
+\caption{The genie ladder. Each rung swaps one genie for the real estimator, and the loss of a stage is the step to the rung below. Below the bottom rung sits the PPV bound; the gap between them is the code's own.}\label{fig:ch17-7}
+\end{figure}
+
+Two details make the ladder honest.
+
+\begin{itemize}
+\item \textbf{Matched noise draws.} Every rung decodes exactly the same noisy records. A step between rungs then shares most of its sampling noise, and the difference is much sharper than either rung alone. Figure~\ref{fig:ch17-8} shows the effect: measuring a true 0.3~dB step with 7 points × 30 frames, matched draws give a spread of 0.08~dB, independent draws 0.19~dB, and with independent draws 4~\% of experiments even report the step with the wrong sign.
+\item \textbf{Order.} A stage's cost can depend on what is already estimated, so the ladder states its order and charges each stage the step it caused in that order.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_matched_pairs.png}
+\caption{The same 0.3~dB step measured 300 times, each with 7 points × 30 uncoded 128-bit frames per receiver. Matched noise draws (the same noise records for both receivers) shrink the spread from 0.19 to 0.08~dB. Source: \emph{ch17\_measure.py} (script not yet published).}\label{fig:ch17-8}
+\end{figure}
+
+\subsection{Reading an implementation-loss ledger}
+
+Run a ladder for one waveform and you get an \phantomsection\label{ch17:t-implementation-loss-ledger}\term{implementation-loss ledger}: the distance from the PPV bound to the full receiver, split by stage. Read it the way an engineer reads a budget: find the biggest line first. Figure~\ref{fig:ch17-9} is one example, for a BPSK burst receiver with an RS + convolutional test frame, from \hyperref[appD:ledger]{Appendix~D}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_example_ledger.png}
+\caption{An example ledger: one BPSK burst receiver (RRC 0.35, RS + convolutional test frame, 24-byte payload), 10.05~dB above the PPV limit at 50~\% FER in white Gaussian noise. Each bar starts where the previous rung ended. Only two lines matter: the test frame's code (5.59~dB, a property of the frame) and burst detection at its original threshold (4.06~dB). Source: \emph{scripts/ch10-17-labs-appendices/ch17\_example\_ledger.py}, \hyperref[appD:ledger]{Appendix~D}, workstream 3.}\label{fig:ch17-9}
+\end{figure}
+
+The example turned a vague worry into a cheap fix. The detector thresholded one short window at a time at $z = 8$. Lowering the threshold to $z = 4.32$, which gives a false-alarm probability of 0.01 per 1 s record measured on 400 noise-only records, cut the detection cost from 4.06 to 1.72~dB. The noise control at the new threshold gave 1 detection in 200 records, no CRC calls and no frames: the fix bought decibels without buying false frames.
+
+\begin{pitfallbox}{Pitfall}
+Negative steps are not gains. A real estimator cannot beat its genie. Ladders routinely show steps such as −0.08 or −0.15~dB; with a resolution of about $\pm0.25$~dB these are zero. Check a suspicious step directly: run both rungs at one $E_s/N_0$ with a few hundred trials each and compare the fractions.
+\end{pitfallbox}
+
+\begin{keybox}{In short}
+A ledger turns ``the receiver is X dB from the limit'' into a list of work items, each with a price. Effort pays on the largest line; a line smaller than the measurement resolution cannot be told from zero.
+\end{keybox}
+
+\section{Controls, chance and structure}\label{sec:ch17-17.5}\label{ch17:s17-5}
+
+On a real recording there is no truth file. Every frame the receiver outputs passed some check, but \S\ref{sec:ch16-16.2} showed that a check can pass by chance. A \phantomsection\label{ch17:t-control}\term{control} answers the question ``what does this exact machinery output when there is no signal?'' It is the receiver's own null experiment. Keep as much of the real situation as possible (level, spectrum, settings) and remove only the signal (Figure~\ref{fig:ch17-10}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch17_d05}
+\caption{Four kinds of control. Noise-only stretches of the same file keep the station's real noise; time-reversed audio keeps the spectrum and level but destroys valid bit sequences; signal-free observations from the same station and mode keep the sky; a matched noise file is the fallback when a clip has no quiet part.}\label{fig:ch17-10}
+\end{figure}
+
+The rule that matters most is a \phantomsection\label{ch17:t-matched-hypothesis-count}\term{matched hypothesis count}. A blind receiver tries many hypotheses per burst (symbol rates, pulse shapes, carrier seeds, timing phases, polarities), and each one that yields a candidate is another chance for a false checksum. The control must try exactly as many, or its ``zero false frames'' means nothing. A good control replays each burst's exact search on a noise-only segment of the same length.
+
+\begin{pitfallbox}{Pitfall}
+A control that measured nothing. If the bursts are closely spaced, there may be no quiet stretch long enough to place a control segment, and ``control: 0 frames'' then means ``0 segments tested''. Always print how many control segments were placed. Lab~16 shows exactly this warning on a 5 s slice of a real pass. A related trap: on a file whose signal is on all the time, a ``noise-only'' segment lands on signal, and its ``false'' frame turns out to be a real one.
+\end{pitfallbox}
+
+\subsection{Chance expectations, and what counts as surprising}
+
+For each run, compute the chance expectation $\mathrm{E}$ from the number of candidates (\S\ref{sec:ch16-16.2}). False passes are Poisson with mean $\mathrm{E}$, so the probability of at least $k$ of them is a Poisson tail (Figure~\ref{fig:ch17-11}). One pass at $\mathrm{E} = 0.26$ happens 23~\% of the time; three or more happen 0.24~\% of the time. At $\mathrm{E} = 2.6$, three or more happen nearly half the time.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_poisson.png}
+\caption{The distribution of false passes in one run for a chance expectation of 0.26 (a tuned search) and 2.6 (a blind one). An observed count is surprising only far out in the tail. Source: \emph{scripts/ch10-17-labs-appendices/ch17\_poisson.py}.}\label{fig:ch17-11}
+\end{figure}
+
+A \phantomsection\label{ch17:t-structural-check}\term{structural check} is a test applied after the checksum. For AX.25 it asks whether the address field holds valid callsign characters, shifted left one bit, with SSID bytes and extension bits in the right places (\S\ref{sec:ch16-16.9}). A random 16-bit pass almost never satisfies it. When a satellite uses one fixed address pair, matching that pair is stronger still. Structure is cheap to check, and the share of frames that have it belongs beside every count.
+
+\begin{workedbox}{Worked example~17.3: Chance accounting for a real decode}
+Lab~16 decodes the whole 301 s T-MicroSat-2 pass with one receiver, told the symbol rate and the pulse shape and allowed a Chase stage (\S\ref{sec:ch16-16.8}).
+
+\begin{steps}
+\item The receiver finds 103 bursts and hands 12 990 distinct candidates to the FCS. Plain checksum: 12 990 / 65 536 = 0.198 expected false passes.
+\item The Chase stage adds its own trials, which its ledger prices at 0.046. Total $\mathrm{E} = 0.244 \approx 0.24$. The chance of at least one false FCS pass somewhere in the pass is $1 - e^{-0.244} = 0.22$.
+\item Observed: 39 distinct FCS-valid frames, every one with the legal address TRON 2-0 > TRONGS-0 and a distinct counter byte. The Poisson probability of 39 or more chance passes at $\mathrm{E} = 0.24$ is about $5\times10^{-71}$. With the address check as well, the expected number of false \emph{legal} frames is about $5\times10^{-8}$.
+\item The control: 103 noise-only segments placed, the same hypotheses, 16 997 distinct candidates (E = 0.26). It returns 0 FCS passes and 0 legal frames, as chance predicts.
+\item Report it as: ``39 legal frames; $\mathrm{E}[\text{false FCS}]$ 0.24; $\mathrm{E}[\text{false legal}]$ $5\times10^{-8}$; control 0 of 103 segments.'' Each part answers a different doubt.
+\end{steps}
+\end{workedbox}
+
+The same arithmetic disposes of weak claims quickly. One ``verified'' frame from a search with $\mathrm{E} = 0.23$ and an empty control is what chance produces about one time in five. It is not evidence of a signal, however tempting.
+
+\begin{trybox}{Try it · Lab~17}
+Run a decoder on pure noise at the same level as a test rung, count what comes out, and compare with the chance expectation: \hyperref[lab17:step-3]{Lab~17, step 3: the noise-only control}.
+\end{trybox}
+
+\section{Comparing two receivers fairly}\label{sec:ch17-17.6}\label{ch17:s17-6}
+
+``Ours beats theirs'' is the most tempting sentence in engineering, and the easiest to make false. A fair comparison needs five things.
+
+\begin{enumerate}
+\item \textbf{The same files.} Both receivers decode identical inputs. If noise is added, add it once and give both receivers the same noisy file. If one receiver needs a pre-processing step the other does not (a Doppler correction, a conversion from audio to I/Q), apply it to the same noisy file, and show that the step does not hurt the receiver that needs it.
+\item \textbf{Each receiver at its defaults and at its best, reported separately.} A reference decoder at its default settings is not the fair opponent; the tuned one is. Say which is which.
+\item \textbf{Equal treatment of randomness.} Some decoders are not deterministic. Then the protocol (one run, or the union of five) changes the answer, and both protocols bracket the truth.
+\item \textbf{The same answer key.} On a real pass, decide in advance what counts as a frame and what set of frames is ``all of them''. The union of everything either receiver ever decoded, with legal structure, is a fair key.
+\item \textbf{Match frames, do not just count them.} Two lists of 13 and 39 frames say little until you know which frames are in both. Treat two frames as the same transmission when the shorter hex string lies inside the longer (one decoder may strip the FCS bytes).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch17_d06}
+\caption{Complementarity on one real pass (T-MicroSat-2, measured in Lab~17). Receiver A finds three times as many frames, yet B still finds one that A misses. That is not proof that the two are complementary: a later configuration of A with a wider carrier search recovered every frame B had ever produced (\hyperref[appD:tms-count]{Appendix~D}), so the apparent complementarity was a search that was too narrow. Either way, a fair report gives both sets and their overlap.}\label{fig:ch17-12}
+\end{figure}
+
+\begin{pitfallbox}{Misconception}
+``We compared the two receivers on our recordings.'' On which recordings, at which settings, with what answer key? Comparing receivers on \emph{different} recordings, or quoting a single-run count without an interval, is the commonest way a benchmark misleads.
+\end{pitfallbox}
+
+\begin{trybox}{Try it · Lab~17}
+Add noise to a real pass in steps, decode every step with two receivers, and fit both curves against the same answer key: \hyperref[lab17:step-5]{Lab~17, step 5: two receivers, one noisy pass}.
+\end{trybox}
+
+\section{Measuring the station}\label{sec:ch17-17.7}\label{ch17:s17-7}
+
+A receiver threshold in $E_s/N_0$ becomes a statement about real passes only through the station's G/T and noise. \cref{page:ch07} treated G/T as a number from a datasheet and a budget. Here is how to measure it.
+
+\subsection{G/T from Sun noise: the Y-factor}
+
+The Sun is a strong, well-measured radio source. Point the antenna at it, then at cold sky nearby, and measure the ratio of the two noise powers, the \term{Y-factor}. The Sun adds an antenna temperature
+
+\begin{gather}
+\Delta T = \frac{S A_e}{2k} \qquad\text{with}\qquad A_e = \frac{G\lambda^2}{4\pi},\label{eq:ch17-sun-dt}\\
+Y = 1 + \frac{\Delta T}{T_\text{sys}} \quad\Longrightarrow\quad \frac{G}{T} = \frac{8\pi k\,(Y - 1)}{S\lambda^2 L},\label{eq:ch17-gt-sun}
+\end{gather}
+where $S$ is the solar flux density (in solar flux units, sfu; 1~sfu is $10^{-22}$\,W\,m$^{-2}$\,Hz$^{-1}$), $k$ Boltzmann's constant, and the factor 2 because the antenna receives one polarisation of an unpolarised source. $L \ge 1$ corrects for a beam that is narrower than the Sun's disc; for small antennas $L \approx 1$.
+
+Take $S$ for the day and frequency from a solar radio observatory's daily report, because it varies by a factor of several over the solar cycle and can jump during a flare. Repeat the measurement and average $Y$ in linear units.
+
+\begin{workedbox}{Worked example~17.4: G/T of a small S-band dish from one Sun scan}
+\begin{steps}
+\item A 1.2\,m dish at 2.4~GHz ($\lambda = 0.125$\,m) with 55~\% efficiency: $G = 0.55\,(\pi \times 1.2 / 0.125)^2 = 500$, or 27.0~dBi. $A_e = 500 \times 0.125^2 / (4\pi) = 0.62$\,m$^2$.
+\item Take $S = 100$~sfu $= 10^{-20}$\,W\,m$^{-2}$\,Hz$^{-1}$. $\Delta T = 10^{-20} \times 0.62 / (2 \times 1.38\times10^{-23}) = 225$\,K.
+\item With $T_{\text{sys}} = 150$\,K the receiver would see $Y = 1 + 225/150 = 2.50$, or 3.98~dB. Conversely, measuring $Y = 3.98$~dB gives $G/T = 8\pi \times 1.38\times10^{-23} \times 1.5 / (10^{-20} \times 0.125^2) = 3.33$, or 5.23~dB/K, which equals 500/150.
+\item Sensitivity: a $\pm0.1$~dB error in $Y$ moves $G/T$ by $\pm0.17$~dB. An error in $S$ moves it one for one, so the flux value is usually the biggest uncertainty.
+\item The same scan with a 13~dBi Yagi at 435~MHz and $T_{\text{sys}} = 300$\,K: $A_e = 0.76$\,m$^2$, and at a quiet-Sun flux of 30~sfu the Sun adds only 82\,K, so $Y = 1.05$~dB. Small UHF antennas give small Y-factors; average many scans (Figure~\ref{fig:ch17-13}).
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_sun_yfactor.png}
+\caption{The Y-factor a Sun scan should produce, against station G/T. At UHF a low-gain antenna sees a Y of only about 1~dB, close to what is hard to read reliably. Flux values are illustrative; use the day's measured flux. Source: \emph{scripts/ch10-17-labs-appendices/ch17\_sun\_yfactor.py}.}\label{fig:ch17-13}
+\end{figure}
+
+The same ratio idea measures a receiver's own noise. With a ``hot'' load at $T_h$ (a terminator at room temperature, about 290 K, or the warm ground) and a ``cold'' one at $T_c$ (cold sky), $Y = (T_h + T_{\text{rx}})/(T_c + T_{\text{rx}})$, so $T_{\text{rx}} = (T_h - Y\,T_c)/(Y - 1)$. This is the classic \phantomsection\label{ch17:t-y-factor-method}\term{Y-factor method} for noise temperature (\cref{page:ch05}).
+
+\subsection{Noise-floor monitoring}
+
+Every recording carries its own noise measurement: the parts of the band with no signal. Track the median power there through the pass and you see the station's health. Figure~\ref{fig:ch17-14} does this for the three station recordings used in this book. Over five minutes each floor holds within $\pm0.3$~dB (standard deviations 0.11–0.15~dB), with two kinds of event: a 0.3~dB step down about 250 s into the T-MicroSat-2 recording, and short interference spikes of up to +1.3~dB in the CANVAS recording around 180–210 s. The right panel shows why ``the noise floor'' needs a frequency range: the channelisation filter pulls the edges of each file down by about 6~dB at 0.9 of the Nyquist frequency, and the FUNcube file has a 2~dB hump in the middle. Measure $N_0$ in the flat part where the signal lives.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_noise_floor.png}
+\caption{Noise-floor monitoring on real recordings: a 9600-baud GMSK beacon at 401~MHz (T-MicroSat-2), a 9600-baud GMSK beacon at 437~MHz (CANVAS), and a 1200-baud BPSK beacon at 146~MHz (FUNcube-1), all recorded on an RTL-SDR in Cambridge, Ontario. Left: median power in a signal-free band, 0.5 s steps, relative to its own median. Right: median spectrum shape relative to that floor. Source: \emph{ch17\_measure.py} (script not yet published).}\label{fig:ch17-14}
+\end{figure}
+
+\subsection{Recording integrity: is time missing?}
+
+A recording can lose samples without warning. An SDR that drops USB transfers keeps writing, and the file is simply shorter than the time it spans. Every timing measurement (Doppler rate, symbol clock, frame schedule) is then wrong, and long frames are cut. Three checks find it.
+
+\begin{itemize}
+\item \textbf{Wall clock.} Note the start and stop times; missing fraction $= (\text{wall time} - \text{samples}/f_s)/\text{wall time}$. Use minutes, not seconds, because start-up latency also counts as missing.
+\item \textbf{Frame clock.} If the spacecraft timestamps its frames or beacons on a fixed schedule, compare spacecraft time with sample time across the pass.
+\item \textbf{Signal-clock coherence.} A continuous signal's symbol-rate line keeps growing with integration time only while the recording keeps time; drops make it stall.
+\end{itemize}
+
+The CANVAS recording in Figure~\ref{fig:ch17-14} looks healthy by its noise floor, yet its frame clock shows that it lost 8.45~\% of real time, enough to break every one of its long frames. \hyperref[appD:canvas-time]{Appendix~D} tells that story.
+
+\section{Reproducibility}\label{sec:ch17-17.8}\label{ch17:s17-8}
+
+A measurement you cannot repeat is a story. A few working rules cover most of it.
+
+\begin{itemize}
+\item \textbf{Seeds.} Record every random seed. The scripts of this book set theirs in the first lines, and every simulated file should carry its seeds beside it.
+\item \textbf{Provenance.} Every number is either run in the session that reports it, or cited with the file it came from.
+\item \textbf{Machine-readable records.} Write results to JSON beside the prose, so a figure can be regenerated and checked against its caption.
+\item \textbf{Re-measure before you quote.} Code changes, and so do counts. When a number moves, trace the cause before reporting the new one.
+\item \textbf{Check the control's control.} A test that certifies other results (an equivalence check, a regression suite) can itself be contaminated, for example by importing the code under test in both arms. Then its PASS means nothing.
+\end{itemize}
+
+\section{How claims get overturned}\label{sec:ch17-17.9}\label{ch17:s17-9}
+
+Some measured improvements do not survive being measured again. The ways they fail repeat, so they make a checklist (Figure~\ref{fig:ch17-15}).
+
+\begin{itemize}
+\item \textbf{The wrong test channel.} A gain measured in white Gaussian noise can vanish, or change sign, on the station's real noise, which is coloured, impulsive and drifting. If a template of the real noise fails to load and the code falls back to white noise without an error, every check that might have disagreed is flattened too.
+\item \textbf{Free side information.} A competing method looks better because the test handed it something the real receiver does not know, such as the polarity.
+\item \textbf{The wrong cause.} A loss blamed on one stage turns out, when one thing is removed at a time on the same noise draws, to come from another.
+\item \textbf{The wrong axis or units} (\S\ref{sec:ch17-17.3}), and \textbf{controls that measured nothing} (\S\ref{sec:ch17-17.5}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch17_d07}
+\caption{A checklist for any performance claim. \hyperref[appD:overturned]{Appendix~D} describes four of this book's own measured claims (a detector gain, a frame-sync rule, a GMSK penalty and a symbol-rate ``tax'') that changed size or sign when re-measured.}\label{fig:ch17-15}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+The test channel is part of the claim. A gain measured on a channel your receiver will never see is a property of the test, not of the receiver. Measure on the real channel too, or on a model of it that you have checked against real recordings.
+\end{pitfallbox}
+
+\section{When the input is someone else's recording}\label{sec:ch17-17.10}\label{ch17:s17-10}
+
+Public archives (Chapter~\ref{page:ch08}; \hyperref[appB:public]{Appendix~B}) let you test a receiver on thousands of passes you did not record. They also bring problems you did not make, and each can masquerade as a receiver result. Five recur.
+
+\begin{enumerate}
+\item \textbf{Lossy audio.} An archive may store FM-discriminator audio rather than IQ, compressed with a perceptual coder. A perceptual coder throws away what the ear will not miss, and a modem's data band is not what it was designed for. In the SatNOGS archive, Vorbis audio at quality 1.0 keeps 9600-baud data almost intact; at quality 0.4 it leaves only 9–12~dB of signal-to-coding-noise across the data band, and the frame error rate never falls below about 0.8, however strong the satellite (\hyperref[appD:satnogs]{Appendix~D, \S\ref{sec:appD-D.5}}). Find out which encoder wrote each file before you compare anything.
+\item \textbf{Nominal is not actual.} A database says 1200~baud; the satellite sends 1196.3 or 1201.8. At 0.3~\% off, a receiver that fixes its timing at the nominal rate slips about 4 symbols every second and loses every frame. Measure the rate (Chapter~\ref{page:ch12}) before blaming the SNR.
+\item \textbf{The answer key has junk in it.} If you score your receiver against the frames another station logged, remember that its decoder also tried many candidates against a 16-bit check. Some of its ``frames'' are random strings that happened to pass (Figure~\ref{fig:ch17-chance}). In one audit, 12 of 572 logged frames were short strings with no structure at all. Count them as misses and your receiver looks worse than it is; filter them by structure (a legal address field, or a length and first byte that recur) before you compute recall.
+\item \textbf{The file is not continuous.} A recorder that drops samples makes a recording that is shorter than the time it covers. Every frame that straddles a gap is missing bits, and no demodulator can put them back (\hyperref[appD:canvas]{Appendix~D, \S\ref{sec:appD-D.2}}).
+\item \textbf{Time zero is not where you think.} A channelised copy of a recording may start later than the original, for instance at the moment the satellite rose above 10°, while the side-car file holding the predicted Doppler curve still counts from the start of the recording. One such file started 154~s late; every Doppler-guided step on it was 154~s out until the offset was fitted from the data.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch17_chance_trials.png}
+\caption{The probability that at least one of $N$ random candidate frames passes a 16-bit check, $1-e^{-N/65\,536}$, with the trial counts of worked examples in this book; and the same with a legal AX.25 address required as well, which multiplies the chance by about $2^{-22}$. A search of 100 000 candidates on pure noise ``finds'' a frame more often than not. Source: \emph{scripts/ch10-17-labs-appendices/ch17\_chance\_trials.py}, \emph{tools/\allowbreak{}figs\_rev3/\allowbreak{}rev3\_figs.py}.}\label{fig:ch17-chance}
+\end{figure}
+
+\begin{keybox}{In short}
+An archive turns a receiver test into an audit of someone else's chain. Before you report a number on it, write down which encoder made the file, what rate the satellite really sends, how many of the reference frames have structure, whether time is missing, and where the file's time zero is.
+\end{keybox}
+
+\section{Summary}
+
+\begin{itemize}
+\item Count BER for a demodulator, FER for a link, and distinct verified frames on a real recording. An uncoded frame of $n$ bits survives with probability $(1 - p)^n$.
+\item Summarise a threshold curve by its 50~\% point, fitted by maximum likelihood to all the points, with a bootstrap confidence interval. Error bars shrink as $1/\sqrt{n}$; $\pm0.2$~dB took about 50 trials per point for an uncoded 128-bit frame.
+\item Name the axis. $C/N_0 = E_s/N_0 + 10\log_{10}(R_s)$; $E_b/N_0$ adds the code rate. Full-band, labelled and audio SNR are not link quantities.
+\item A genie ladder on matched noise draws charges each stage the step between adjacent rungs, measured against the PPV bound. Steps below the resolution are zero.
+\item Every count on real data needs a control at a matched hypothesis count (with the number of segments actually placed), its chance expectation, and a structural check.
+\item Compare receivers on the same files, at defaults and tuned, against one answer key, by frame identity. An apparent complementarity may only mean that one receiver searched too narrowly.
+\item Measure G/T with a Sun-noise Y-factor, watch the noise floor in a flat, signal-free band, and check recordings for lost time.
+\item Record seeds and provenance, re-measure before quoting, and run every claim through the checklist of Figure~\ref{fig:ch17-15}.
+\item Archived recordings bring their own faults: lossy audio, real symbol rates that differ from the nominal ones, answer keys with chance-pass junk frames, lost samples and shifted time origins. Audit each before quoting a result on it.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Rerun Worked example~17.1 with 10 trials per point and with 100 (the book's \code{ch17\_\allowbreak{}threshold\_\allowbreak{}fit.py} is not yet published, so write the bootstrap yourself). Plot the three bootstrap intervals side by side. Does the 10-trial interval contain the true 5.12~dB?
+\item A receiver tries 5 rates × 4 pulse shapes × 3 carrier seeds on each of 80 bursts, and each hypothesis hands on average 3 candidates to a CRC-16. Compute E[false]. What is the smallest number of unstructured CRC passes whose Poisson tail probability is below 1~\%?
+\item Convert to $C/N_0$: an uncoded 9600-baud link with a 50~\% point of 13.4~dB $E_s/N_0$, and a 1200-baud DBPSK link with AO-40 FEC at 2.7~dB $E_s/N_0$. Which needs more received carrier power per unit noise density, and by how many dB?
+\item Your receiver finds 3 frames in a pass with E[false] = 0.4, and its control placed 2 of 30 requested segments and found nothing. Write the two sentences you would put in a report.
+\item A ladder shows the steps +0.22, +0.08, −0.08 and +4.06~dB, each with a resolution of about $\pm0.25$~dB. Which stages would you work on, and what single experiment would confirm that the +0.22~dB step is real?
+\item A 3 m dish at 1.7~GHz (efficiency 0.6) measures a Sun-noise Y-factor of 9.0~dB on a day when the flux is 120 sfu. Compute its G/T, ignoring the source-size correction. Is ignoring it reasonable for this dish?
+\item Design a fair comparison of two receivers on a SatNOGS audio observation of a 9600-baud AX.25 satellite: which inputs, which settings, how many runs, what answer key, and what control?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://doi.org/10.1109/TIT.2010.2043769}{Y. Polyanskiy, H. V. Poor and S. Verdú, ``Channel Coding Rate in the Finite Blocklength Regime,'' 2010} — the yardstick for implementation loss.
+\item \href{https://ccsds.org/Pubs/130x1g3e1.pdf}{CCSDS 130.1-G-3, TM Synchronization and Channel Coding — Summary of Concept and Rationale} — published FER curves to compare a coded receiver against.
+\item \href{https://courses.washington.edu/ee506/projects/asee2011.pdf}{The WPI ASEE 2011 paper on an SDR communications lab} — BER measured against theory, simulation and over the air, the classroom version of \S\S\ref{sec:ch17-17.1}–\ref{sec:ch17-17.2}.
+\item \href{https://pysdr.org/content/link\_budgets.html}{PySDR: link budgets} — the $E_s/N_0$, $E_b/N_0$ and $C/N_0$ bookkeeping in Python.
+\item \href{https://web.archive.org/web/20250514074920/http://www.rowetel.com/wordpress/?p=5867}{D. Rowe, ``Measuring SDR Noise Figure in Real Time''} — a practical noise-figure measurement on common SDRs.
+\item \href{https://www.itu.int/rec/R-REC-P.372/en}{ITU-R P.372, Radio noise} — sky, galactic and man-made noise levels, the background against which a Sun scan is made.
+\item \href{https://network.satnogs.org/}{SatNOGS Network} — public observations, with audio, waterfalls and decoded frames, for building a shared benchmark set.
+\end{itemize}

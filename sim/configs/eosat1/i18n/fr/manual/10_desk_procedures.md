@@ -9,7 +9,7 @@ poste opérateur précis et définit, pour chacune, les annonces GO/NO-GO requis
 |------------------|--------------------|-------------------------|-------------------|
 | flight_director  | Direction de vol   | Tous (supervision)      | Toutes            |
 | eps_tcs          | Puissance et thermique | EPS, TCS            | 16-25, 40-49, 81-82 |
-| aocs             | Dynamique du vol   | AOCS                    | 0-15              |
+| aocs             | Dynamique du vol (FDYN) | AOCS                    | 0-15              |
 | ttc              | TT&C               | TTC                     | 63-78             |
 | payload_ops      | Opérations charge utile | Charge utile       | 26-39             |
 | fdir_systems     | FDIR / Systèmes    | OBDH, FDIR, inter-systèmes | 50-62, 80      |
@@ -60,7 +60,7 @@ jalon GO/NO-GO. Il n'exécute pas lui-même d'étapes, sauf mention contraire ci
 
 ---
 
-### aocs — Dynamique du vol {#aocs--flight-dynamics}
+### aocs — Dynamique du vol (FDYN) {#aocs--flight-dynamics}
 
 | ID proc.  | Titre                        | Pilote | Appui     | GO/NO-GO FD |
 |-----------|------------------------------|------|-------------|-------------|
@@ -208,14 +208,14 @@ avant que ses équipements ne soient délestés, et le FD autorise chaque niveau
 
 ---
 
-### aocs — Contingences dynamique du vol {#aocs--flight-dynamics-contingencies}
+### aocs — Contingences dynamique du vol (FDYN) {#aocs--flight-dynamics-contingencies}
 
 | ID proc.      | Titre                            | Pilote | Appui        | GO/NO-GO FD | Critique en temps |
 |---------------|----------------------------------|------|--------------|-------------|---------------|
 | CTG-002       | Reprise après anomalie SCAO      | aocs | eps_tcs      | OUI — si 2 roues ou plus sont défaillantes | OUI — attitude en dégradation |
 | CTG-007       | Anomalie de palier/vitesse de roue de réaction | aocs | eps_tcs      | OUI — avant la désactivation de la roue | OUI — risque sur l'attitude |
 | CTG-025       | Défaillance en cascade des capteurs SCAO | aocs | payload_ops  | OUI — décision sur le mode de repli | OUI — commutation de capteurs |
-| CTG-026       | Reprise d'une roue de réaction bloquée | aocs | fdir_systems | OUI — avant la tentative de reprise | Non (évaluation sur 2 orbites) |
+| CTG-007       | Anomalie de roue de réaction (absorbe CTG-026, retirée) | aocs | fdir_systems | OUI — avant la tentative de reprise | Non (évaluation sur 2 orbites) |
 | CTG-008 | Panne du senseur stellaire   | aocs | payload_ops  | OUI — si passage en COARSE_SUN | OUI — amorçage de ST2 en 60 s |
 
 **Schéma de coordination clé :** aocs pilote toutes les contingences d'attitude. Si le pointage
@@ -276,7 +276,7 @@ Les défaillances mémoire peuvent imposer une replanification de la mission si 
 | CTG-017 | Basculement sur panne du bus CAN | fdir_systems | tous les postes | OUI — avant le basculement de bus | OUI — lacune HK de 10 s |
 | CTG-011 | Basculement sur l'OBC redondant | fdir_systems | tous les postes | OUI — CRITIQUE : plus aucune redondance ensuite | OUI — lacune TM de 60 s |
 | CTG-021 | Reprise par le chargeur d'amorçage de l'OBC | fdir_systems | eps_tcs | OUI — avant le rechargement de l'image | OUI — sur plusieurs contacts |
-| CTG-022 | Isolation du bus CAN         | fdir_systems | tous les postes | OUI — avant le basculement de bus | OUI — lacune HK de 10 s |
+| CTG-017 | Basculement sur panne de bus (absorbe CTG-022, retirée) | fdir_systems | tous les postes | OUI — avant le basculement de bus | OUI — lacune HK de 10 s |
 | CTG-027  | Synchronisation temporelle GPS et reprise SCAO | fdir_systems | aocs | OUI — si saut de temps > 5 s | OUI — l'AOCS peut se réinitialiser |
 
 **Schéma de coordination clé :** fdir_systems pilote toutes les contingences OBDH. Les pannes de l'OBC et
@@ -347,9 +347,9 @@ des procédures de contingence :
 
 | Contingence d'origine | Déclencheur d'escalade | Procédure d'urgence |
 |------------------|--------------------|---------------------|
-| CTG-023 (délestage) | SoC < 10 % ou bus < 28.4 V | EMG-002 Perte totale d'alimentation |
+| CTG-023 (délestage) | SoC < 10 % ou bus < 26,1 V | EMG-002 Perte totale d'alimentation |
 | CTG-003 (perte de liaison) | 2 passages consécutifs en échec | EMG-004 Perte de communication |
-| CTG-002 (anomalie AOCS) | défaillance de 3 roues ou plus, ou vitesse angulaire > 5°/s | EMG-005 Perte d'attitude |
+| CTG-002 (anomalie AOCS) | Toute vitesse angulaire > 2°/s (ou encore > 2°/s 300 s après DETUMBLE) | EMG-005 Perte d'attitude |
 | CTG-004 (thermique) | Dépassement d'une limite rouge (toute zone) | EMG-006 Emballement thermique |
 | CTG-010 (chien de garde OBC) | 3 réinitialisations ou plus en 1 orbite | EMG-003 Redémarrage de l'OBC (évaluer le basculement) |
 | CTG-011 (basculement) | OBC-B également en panne | EMG-003 Redémarrage de l'OBC |

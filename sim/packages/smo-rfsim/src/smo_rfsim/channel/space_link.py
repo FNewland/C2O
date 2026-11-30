@@ -90,6 +90,7 @@ class SpaceLinkConfig:
     """Configuration for the space link channel model."""
     # Link budget
     eirp_dbw: float = 0.0
+    sc_gain_dbi: float = 0.0
     frequency_hz: float = 437.0e6
     gs_gt_dbk: float = 12.0
     atmospheric_loss_db: float = 0.5
@@ -155,6 +156,7 @@ class SpaceLinkChannel:
         # Link budget calculator
         self._link_budget = LinkBudget(
             eirp_dbw=cfg.eirp_dbw,
+            sc_gain_dbi=cfg.sc_gain_dbi,
             frequency_hz=cfg.frequency_hz,
             gs_gt_dbk=cfg.gs_gt_dbk,
             atmospheric_loss_db=cfg.atmospheric_loss_db,

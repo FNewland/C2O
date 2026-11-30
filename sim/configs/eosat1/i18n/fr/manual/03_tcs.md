@@ -194,8 +194,8 @@ détecteur de son enveloppe de fonctionnement, et la console doit le signaler.
 |-------------------|----------|-------------------------|------------------------------------|
 | HEATER_CONTROL    | S8,S1    | circuit, on             | Activer/désactiver un circuit de réchauffeur |
 | HK_REQUEST        | S3,S27   | sid=4                   | Demander le paquet de servitude TCS |
-| GET_PARAM         | S20,S3   | param_id (0x0400–040C)  | Lire un paramètre TCS individuel   |
-| SET_PARAM         | S20,S1   | param_id, value         | Modifier un paramètre de configuration TCS |
+| GET_PARAM         | S20,S1   | param_id (0x0400–040C)  | Lire un paramètre TCS individuel   |
+| SET_PARAM         | S20,S3   | param_id, value         | Modifier un paramètre de configuration TCS |
 
 ## 8. Couplage entre la température des panneaux et l'éclairement solaire {#8-panel-temperature-coupling-to-solar-illumination}
 

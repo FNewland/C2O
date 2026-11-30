@@ -49,8 +49,8 @@ about the nominal -15 C setpoint — within 300 s
 spacecraft could be commanded to reach: the check could never pass. Verify
 `fpa_ready` rather than a remembered number — readiness follows the ACTIVE
 setpoint, so it stays correct if the campaign runs at -20 C instead.
-**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 3) — `payload.mem_used_mb`
-**TC:** `GET_PARAM(param_id=0x060A)` (Service 20, Subtype 3) — `payload.mem_total_mb`
+**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 1) — `payload.mem_used_mb`
+**TC:** `GET_PARAM(param_id=0x060A)` (Service 20, Subtype 1) — `payload.mem_total_mb`
 **Verify:** `mem_total_mb - mem_used_mb` > 1000 MB within 10 s. (0x0605 is
 `payload.image_count`, not free storage.)
 **GO/NO-GO:** Payload and storage ready for calibration sequence
@@ -58,7 +58,7 @@ setpoint, so it stays correct if the campaign runs at -20 C instead.
 ### Step 2 — Close the Shutter for Dark Frame Acquisition
 **TC:** `PAYLOAD_SET_SHUTTER(position=0)` (Service 8, Subtype 1, func_id 119) — CLOSED
 **Wire:** `77 00`
-**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 3) — `payload.shutter_pos`
+**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 1) — `payload.shutter_pos`
 **Verify:** `payload.shutter_pos == 0` (0x063C, timeout 10 s) — CLOSED
 **Note:** Func 119 is new in Phase 4 and is an ABSOLUTE position command. This
 step used `PAYLOAD_CYCLE_SHUTTER(cycles=1)` and called it "cycle to CLOSED",
@@ -94,7 +94,7 @@ rather than stopping early
 calibration produced nothing: 1 detector unpowered, 2 shutter moved, 3 lamp
 state changed, 4 FPA left its regulation band, 5 operator abort. Without it the
 operator sees a progress bar that stopped and no reason anywhere.
-**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 3) — `payload.dark_frame_cnt` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 1) — `payload.dark_frame_cnt` (on-demand: no HK SID carries it)
 **Verify:** `payload.dark_frame_cnt` (0x0642) — dark frames acquired, non-zero
 **GO/NO-GO:** Dark frame set captured with `cal_abort_reason` = 0
 
@@ -106,9 +106,9 @@ does both in one command with the on-board sequencer driving the optics across
 the phase boundary.
 **TC:** `PAYLOAD_SET_SHUTTER(position=1)` (Service 8, Subtype 1, func_id 119) — OPEN
 **TC:** `PAYLOAD_CAL_LAMP(on=1)` (Service 8, Subtype 1, func_id 95) — internal lamp ON
-**TC:** `GET_PARAM(param_id=0x0615)` (Service 20, Subtype 3) — `payload.cal_lamp_on`
+**TC:** `GET_PARAM(param_id=0x0615)` (Service 20, Subtype 1) — `payload.cal_lamp_on`
 **Verify:** `payload.cal_lamp_on == 1` (0x0615, timeout 10 s)
-**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 3) — `payload.shutter_pos` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 1) — `payload.shutter_pos` (on-demand: no HK SID carries it)
 **Verify:** `payload.shutter_pos == 1` (0x063C, timeout 10 s) — OPEN
 **TC:** `PAYLOAD_START_CALIBRATION(mode=1)` (Service 8, Subtype 1, func_id 37) — FLAT phase
 **Wire:** `25 01`
@@ -121,7 +121,7 @@ the phase boundary.
 **GO/NO-GO:** `cal_valid_mask` = 0x0F — the instrument is fully calibrated
 
 ### Step 4 — Verify Dark Frame Data Quality
-**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 3) — dark frames acquired
+**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 1) — dark frames acquired
 **Verify:** on the ground, from the downlinked dark frames: mean dark signal < 100 DN (12-bit scale, 0-4095)
 **Verify:** on the ground, from the same frames: dark signal std dev < 10 DN
 **Action:** Low mean indicates minimal dark current at the -15C setpoint. Low std dev indicates uniform FPA response. Record values as baseline.
@@ -136,7 +136,7 @@ have to wait for a new cool-down.
 **Wire:** `77 01`
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — payload housekeeping
 **Verify:** `payload.mode == 1` (0x0600, timeout 15 s) — STANDBY
-**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 3) — `payload.shutter_pos` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 1) — `payload.shutter_pos` (on-demand: no HK SID carries it)
 **Verify:** `payload.shutter_pos == 1` (0x063C, timeout 10 s) — OPEN
 **GO/NO-GO:** Shutter open, payload in STANDBY
 
@@ -155,7 +155,7 @@ have to wait for a new cool-down.
 **Verify:** `payload.mode == 2` (0x0600, timeout 30 s) — IMAGING
 **TC:** `PAYLOAD_CAPTURE(scene_id=0, lines=2048)` (Service 8, Subtype 1, func_id 28) — trigger the capture at the site overpass  
 **Wire:** `1C 00 00 08 00` (scene_id 0 = on-board auto-assign; geolocation is stamped on board)
-**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 3) — `payload.last_scene_id` increments within 30 s
+**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 1) — `payload.last_scene_id` increments within 30 s
 **Action:** Record image timestamp, spacecraft position (GPS), sun angle, and view geometry for radiometric analysis.
 **GO/NO-GO:** Calibration site image captured
 
@@ -187,10 +187,10 @@ nadir-pointing operational mode is 4. The card called mode 3 "NOMINAL".
 **GO/NO-GO:** Payload and AOCS returned to standard configuration
 
 ### Step 10 — Verify Data Stored and Schedule Downlink
-**TC:** `GET_PARAM(param_id=0x0647)` (Service 20, Subtype 3) — `payload.product_mb`
+**TC:** `GET_PARAM(param_id=0x0647)` (Service 20, Subtype 1) — `payload.product_mb`
 **Action:** Confirm all calibration data stored (10 dark frames + 3 calibration images).
 **Verify:** Storage consumption consistent with ~13 frames within 10s
-**TC:** `GET_PARAM(param_id=0x0648)` (Service 20, Subtype 3) — `payload.product_count`
+**TC:** `GET_PARAM(param_id=0x0648)` (Service 20, Subtype 1) — `payload.product_count`
 **Action:** Schedule full data downlink during next available ground station pass. Calibration engineer will perform offline analysis including:
 - Dark current map generation from averaged dark frames
 - Fixed-pattern noise characterization

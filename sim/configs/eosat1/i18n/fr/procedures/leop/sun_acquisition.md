@@ -64,7 +64,7 @@ sous 0.5 deg/s
 ### Étape 4 --- Vérifier le maintien solaire
 **TC:** `HK_REQUEST(sid=2)` (Service 3, Subtype 27) --- renouveler toutes les 60s pendant 5 minutes
 **Verify:** `aocs.att_error` (0x0217) < 15.0 deg sous 600s --- convergence vers le vecteur Soleil
-**TC:** `GET_PARAM(param_id=0x0215)` (Service 20, Subtype 3) — `aocs.css_sun_confidence` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0215)` (Service 20, Subtype 1) — `aocs.css_sun_confidence` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `aocs.css_sun_confidence` (0x0215) > 0.5 sous 60s --- les CSS voient le Soleil
 **Verify:** `aocs.rate_roll` (0x0204) < 0.5 deg/s sous 10s
 **Verify:** `aocs.rate_pitch` (0x0205) < 0.5 deg/s sous 10s

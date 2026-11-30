@@ -1,0 +1,478 @@
+% Chapter 07 - Collision avoidance and controllability (writer W2)
+\chapter{Collision avoidance and controllability}\label{ch:07}
+
+\Cref{ch:06} gave a no-avoidance collision rate of about 41 per year for the catalogued
+population of November 2026. The real rate is far lower: no accidental catastrophic
+collision between intact catalogued objects has been confirmed since 2009. The difference
+is collision avoidance. Thousands of satellites now manoeuvre every day, and Starlink alone
+reports more than \num{200000} avoidance manoeuvres in six months \citep{spacex2026status}.
+That makes two questions central to any honest risk analysis: which satellites can move,
+and how much of the risk do their manoeuvres actually remove? Public data answers the
+first only through indirect evidence, and the second hardly at all. This chapter shows
+what can be inferred, derives why the obvious measurement of avoidance from public orbits
+fails, and quantifies how much the answer moves the headline numbers.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Explain how manoeuvrability is inferred from names, regimes, element histories and
+        ephemeris publication, and critique the expiry and ``dead satellite'' rules.
+  \item Derive a robust manoeuvre detector from element-set differences and estimate a
+        manoeuvre's $\Delta v$ from the change in semi-major axis and inclination.
+  \item Derive the residual risk left by an operator's manoeuvre threshold and the
+        manoeuvre rate it implies.
+  \item Derive why the avoidance residual measured from public-orbit $\Pc$ is biased
+        towards one, and compute the bias for given covariance and hard-body sizes.
+  \item Compute the effect of the avoidance residual on collision rates and interpret the
+        CRASH clock as a stress measure.
+\end{itemize}
+\end{outcomes}
+
+\section{Who can move?}\label{sec:07-who}
+
+The catalogue does not say which satellites carry propulsion, still have propellant, are
+still commanded, or are operated by someone who acts on conjunction warnings. Orrery
+splits active payloads into two species: \emph{S}, active and manoeuvrable, and
+\emph{Su}, active and not known to be manoeuvrable. Derelict payloads and rocket bodies
+form species D and debris species N (\cref{ch:08}). A payload is \emph{active} when its
+SATCAT operational status code is one of \texttt{+}, \texttt{P}, \texttt{B}, \texttt{S},
+\texttt{X} and it has not decayed. An active payload is placed in S if Orrery finds one
+of these pieces of evidence, checked in order:
+\begin{enumerate}
+  \item a manoeuvrable flag in a GCAT-style mission record;
+  \item membership of a constellation whose operator states that it station-keeps and
+        avoids collisions (matched by name: Starlink, OneWeb, Kuiper/Amazon Leo, Qianfan,
+        Guowang, Iridium, Globalstar, O3B, Orbcomm and others), or a crewed station;
+  \item an active GEO or MEO payload (station keeping is needed there to provide service);
+  \item Orrery's own orbit-health flag ``holding station against drag'';
+  \item manoeuvres detected by Orrery in the element history (\cref{sec:07-detect});
+  \item an operator that publishes ephemerides (CelesTrak SupGP or operator sources).
+\end{enumerate}
+Evidence from observations (items 4 and 5) \emph{expires} after 90 days without a new
+detection. And a payload that Orrery has seen decaying with drag and no station keeping for
+more than 30 days, or whose status is non-operational, is \emph{dead}: the static rules
+(1, 2, 3 and 6) can no longer make it manoeuvrable, although fresh observed control still
+counts.
+
+\begin{orrerybox}[: manoeuvrability evidence]
+\orrery{orbits\_model.manoeuvrable\_evidence} returns the reason a payload is treated as
+manoeuvrable, or \texttt{None} (\texttt{orrery/risk/environment/orbits\_model.py}):
+\begin{lstlisting}
+def manoeuvrable_evidence(name, regime, mission_type, *, mvr_flag=None,
+                          holding_station=False, manoeuvres=False,
+                          operator_ephemeris=False, dead=False):
+    if dead:
+        if holding_station:
+            return "holds station against drag (Orrery orbit-health flag)"
+        if manoeuvres:
+            return "manoeuvres detected by Orrery"
+        return None
+    if mvr_flag:
+        return "manoeuvrable flag (mission record)"
+    if name and MANOEUVRABLE_PATTERNS.match(name.strip()):
+        return "station-keeping constellation or station"
+    if mission_type == "crewed_station":
+        return "crewed station"
+    if regime in ("GEO", "MEO"):
+        return f"active {regime} payload (station keeping required)"
+    if holding_station:
+        return "holds station against drag (Orrery orbit-health flag)"
+    if manoeuvres:
+        return "manoeuvres detected by Orrery"
+    if operator_ephemeris:
+        return "operator publishes ephemerides (SupGP / operator)"
+    return None
+\end{lstlisting}
+\texttt{EVIDENCE\_DAYS = 90} and \texttt{DEAD\_DECAY\_DAYS = 30} are module constants;
+\orrery{orbits\_data.manoeuvre\_evidence\_sets} applies the expiry and counts
+\texttt{station\_keeping} detections as evidence (they were ignored before November 2026).
+\end{orrerybox}
+
+\begin{workedexample}{the active fleet on 13 November 2026}
+Of the payloads with a usable orbit, Orrery classifies \num{13495} as S and \num{3392} as Su.
+The reasons for S are: constellation name \num{12655}; active GEO 565; active MEO 156;
+operator ephemerides 119. No satellite was placed in S by Orrery's own detections, because
+the store's element histories were too short and sparse for the manoeuvre detector on that
+date; 674 active payloads were judged dead and lost their static evidence. Of active LEO
+payloads, 20.8~\% are Su. Most of them are CubeSats and small satellites without
+propulsion, so most are probably genuinely unable to move, but the share is an inference
+from absent evidence.
+\end{workedexample}
+
+\begin{holebox}[: manoeuvrability from public evidence]
+\textbf{What is missing.} Propulsion, propellant, operational state and the operator's
+avoidance policy for each satellite.
+\textbf{Which way it biases.} Name rules put every Starlink or Qianfan satellite in S,
+including failed ones that have not yet shown uncontrolled decay (false S). Absent
+evidence puts manoeuvrable satellites of small operators in Su (false Su). False S
+shortens the CRASH clock and lowers the avoidance-adjusted rate; false Su does the
+opposite.
+\textbf{How big.} The 674 ``dead'' satellites on the snapshot are 5~\% of S; the share of
+false Su is unknown.
+\textbf{What would fix it.} A maintained public register of propulsion capability and
+operational status, and longer element histories so that detected manoeuvres can carry
+more of the classification.
+\end{holebox}
+
+\section{Detecting manoeuvres from element histories}\label{sec:07-detect}
+
+A manoeuvre changes the mean elements abruptly; drag and fitting noise change them slowly
+or randomly. A detector therefore looks for jumps between consecutive element sets that are
+large compared with the object's own scatter \citep{kelecy2007satellite,lemmens2014two}.
+Orrery uses three series per object and per source (sources are never mixed, because
+different fitting spans produce offsets that look like manoeuvres):
+\begin{itemize}
+  \item $\Delta a_k$, the change in mean semi-major axis between sets $k-1$ and $k$,
+        minus the object's median drift rate times the gap (so ordinary decay is not a
+        manoeuvre);
+  \item $\Delta i_k$, the change in inclination;
+  \item the along-track residual: set $k-1$ propagated to the epoch of set $k$ and
+        compared with set $k$, divided by $\sqrt{\Delta t}$ because residuals grow with the
+        gap.
+\end{itemize}
+
+\begin{derivation}{robust z-scores and the $\Delta v$ of a jump}
+For each series $x_k$ the scatter is estimated with the median absolute deviation,
+\begin{equation}
+  \hat\sigma = \max\!\left(1.4826\,\operatorname{median}_k\left|x_k-\operatorname{median}(x)\right|,\ \sigma_\mathrm{floor}\right),
+  \label{eq:07-mad}
+\end{equation}
+where 1.4826 makes $\hat\sigma$ consistent with the standard deviation for Gaussian data
+\citep{rousseeuw1993alternatives} and the floor stops a very quiet history from flagging
+noise. The robust z-score is $z_k=(x_k-\operatorname{median}(x))/\hat\sigma$. Unlike a mean
+and standard deviation, the median and MAD are not dragged by the manoeuvres themselves.
+
+To size a detected jump, use the vis-viva equation $v^2=\GM(2/r-1/a)$. For a small
+tangential burn on a near-circular orbit at fixed $r=a$, differentiating gives
+$2v\,\delta v = \GM\,\delta a/a^2 = v^2\delta a/a$, so
+\begin{equation}
+  \Delta v_t \approx \frac{v\,|\Delta a|}{2a} .
+  \label{eq:07-dvt}
+\end{equation}
+A plane change $\Delta i$ at the node rotates the velocity vector by $\Delta i$:
+\begin{equation}
+  \Delta v_n = 2v\sin\frac{|\Delta i|}{2} .
+  \label{eq:07-dvn}
+\end{equation}
+\end{derivation}
+
+\begin{workedexample}{a Starlink avoidance burn}
+At \SI{480}{km}, $a=\SI{6858}{km}$ and $v=\SI{7.62}{km/s}$. A jump of $\Delta a=\SI{0.5}{km}$
+after removing drag implies $\Delta v_t = 7620\times0.5/(2\times6858) = \SI{0.28}{m/s}$.
+Orrery's floor on $\Delta a$ is \SI{30}{m} (\texttt{FLOOR\_DA\_KM}), and a jump must exceed
+three times the floor and six robust standard deviations (\texttt{Z\_JUMP = 6}), so the
+smallest detectable in-plane burn changes $a$ by \SI{90}{m}, about \SI{0.05}{m/s}, and only for a satellite with a quiet history.
+A plane change of \ang{0.01} costs $2\times7620\times\sin(\ang{0.005})=\SI{1.3}{m/s}$.
+\end{workedexample}
+
+\begin{orrerybox}[: manoeuvre detector]
+\orrery{orrery.analytics.manoeuvre.detect\_manoeuvres} flags a step when
+$|z|>6$ on $\Delta a$ or $\Delta i$ (with a physical floor of three times
+\SI{30}{m} or \ang{0.006}), or $|z|>8$ on the along-track residual alone. It labels each
+detection:
+\texttt{station\_keeping} when a payload repeats similar burns (at least three earlier
+detections of the same kind, $\Delta v$ within a factor of three of their median, and the
+mean semi-major axis back within \SI{2}{km} of its long-term median);
+\texttt{manoeuvre} for other jumps of a payload; \texttt{anomaly} for jumps of objects that
+cannot manoeuvre (debris, rocket bodies), which usually indicate a bad element set or a
+fragmentation. Detections are stored as \texttt{orbit\_event} index values with the
+estimated $\Delta v$.
+\end{orrerybox}
+
+The detector has known blind spots. Starlink satellites fly with frequent small,
+operator-planned adjustments; GP fits average over several of them, so many avoidance burns
+are invisible in the public element history. Low-thrust electric propulsion spreads a
+manoeuvre over hours or days and appears as an anomalous drift rather than a jump.
+Conversely, a poor element set or a change of fitting span can look like a burn.
+\citet{lemmens2014two} discuss the trade-off between detection rate and false alarms for
+TLE-based detectors in detail.
+
+\section{Thresholds and residual risk}\label{sec:07-threshold}
+
+An operator receives conjunction warnings with a $\Pc$ for each (\cref{ch:06}) and
+manoeuvres when $\Pc$ exceeds a threshold $P_\mathrm{th}$. NASA's handbook describes
+\num{e-4} as a common threshold \citep{nasa2023ca}, ESA's practice is similar
+\citep{braun2016operational}, and SpaceX states that Starlink satellites manoeuvre when
+$\Pc>\num{3e-7}$, ``3 in \num{10000000}'' \citep{spacex2026status}.
+
+\begin{derivation}{residual risk and manoeuvre rate}
+Suppose an operator sees, over a period, conjunctions $k=1,\dots,K$ with probabilities
+$P_k$ computed from realistic covariances. The expected number of collisions without
+avoidance is $\sum_kP_k$. If every event above the threshold is manoeuvred to a negligible
+$\Pc$, the expected number with avoidance is $\sum_{P_k<P_\mathrm{th}}P_k$. Define the
+\emph{avoidance residual}
+\begin{equation}
+  \epsilon(P_\mathrm{th}) = \frac{\sum_{k:\,P_k<P_\mathrm{th}}P_k}{\sum_kP_k},
+  \label{eq:07-eps}
+\end{equation}
+the share of collision risk left unmitigated, and the manoeuvre rate
+$M(P_\mathrm{th})=\#\{k:P_k\geq P_\mathrm{th}\}$ per unit time. Lowering the threshold
+lowers $\epsilon$ and raises $M$; the operator's choice is a point on that curve. Two
+further terms add to the real residual: events where the covariance is unrealistic (so
+$P_k$ is wrong), and manoeuvres that fail or are not executed in time.
+\end{derivation}
+
+With an isotropic encounter-plane covariance of 1-sigma $\sigma$, a hard-body radius $\HBR$
+small compared with $\sigma$, and conjunctions whose miss vectors are spread uniformly over
+the encounter plane, \cref{eq:06-pcsmall} gives $P(d)=P_0e^{-d^2/2\sigma^2}$ with
+$P_0=\HBR^2/2\sigma^2$. The total is $\int P\,2\pi d\,\dd d\propto 2\pi\sigma^2P_0=\pi\HBR^2$,
+independent of $\sigma$: a calibrated covariance conserves the expected number of
+collisions. The part below the threshold is the integral from the miss $d_\mathrm{th}$
+where $P=P_\mathrm{th}$ outward, $2\pi\sigma^2P_\mathrm{th}$. Therefore
+\begin{equation}
+  \epsilon = \min\!\left(1,\ \frac{P_\mathrm{th}}{P_0}\right)
+  = \min\!\left(1,\ \frac{2\sigma^2P_\mathrm{th}}{\HBR^2}\right).
+  \label{eq:07-epsmodel}
+\end{equation}
+This simple model carries the main message of the rest of the chapter: the residual
+depends as much on the \emph{precision} $\sigma$ of the orbits used to compute $\Pc$ as on
+the threshold.
+
+\begin{workedexample}{residuals for an operator and for the public}
+Take a pair of V2 Mini satellites with equal-area radii, $\HBR=\SI{6.2}{m}$. With operator
+ephemerides, $\sigma=\SI{100}{m}$ at a few days: at $P_\mathrm{th}=\num{3e-7}$,
+$\epsilon=2\times(100)^2\times\num{3e-7}/6.2^2=\num{1.6e-4}$; at \num{e-4},
+$\epsilon=0.05$. With public GP orbits, $\sigma\approx\SI{5}{km}$: at \num{3e-7},
+$\epsilon=2\times(5000)^2\times\num{3e-7}/6.2^2=0.39$; at \num{e-4}, $\epsilon=1$: no event can
+reach the threshold at all, because $P_0=6.2^2/(2\times5000^2)=\num{7.7e-7}$. The same
+avoidance practice looks almost perfect through precise orbits and almost useless through
+public ones.
+\end{workedexample}
+
+\subsection{The cost of a lower threshold}\label{sec:07-cost}
+
+The same model gives the manoeuvre rate. Let conjunctions arrive with miss vectors spread
+uniformly over the encounter plane at $\eta$ per unit area per year. An event is
+manoeuvred when $P(d)\geq P_\mathrm{th}$, that is when $d^2\leq2\sigma^2\ln(P_0/P_\mathrm{th})$,
+so
+\begin{equation}
+  M = 2\pi\eta\sigma^2\ln\frac{P_0}{P_\mathrm{th}} = 2\pi\eta\sigma^2\ln\frac{1}{\epsilon}.
+  \label{eq:07-mrate}
+\end{equation}
+Every halving of the residual costs the same number of additional manoeuvres,
+$2\pi\eta\sigma^2\ln2$ per year, and that number is proportional to $\sigma^2$. Precise orbits
+therefore pay twice: they lower the residual at a given threshold and they lower the
+manoeuvre cost of pushing the threshold down. That is the economic logic behind operators
+publishing ephemerides and buying commercial tracking.
+
+\begin{workedexample}{Starlink's manoeuvre count}
+SpaceX reports \num{207152} avoidance manoeuvres from December 2025 to May 2026
+\citep{spacex2026status}, about \num{1100} a day across the fleet. With a threshold of
+\num{3e-7} and the operator residual of \num{1.6e-4} estimated above, \cref{eq:07-mrate}
+says that moving the threshold to \num{e-4} would cut the manoeuvre count by
+$\ln(\num{1.6e-4})/\ln(0.05)\approx$ a factor of 2.9 while raising the residual from
+\num{1.6e-4} to 0.05, a factor of 300 more risk left on the table. With public-orbit
+precision ($\sigma=\SI{5}{km}$ instead of \SI{100}{m}) the same fleet would need
+$(5000/100)^2=2500$ times more manoeuvres for the same residual, which is why nobody
+manoeuvres on GP data alone.
+\end{workedexample}
+
+\section{Why public-orbit Pc cannot measure avoidance}\label{sec:07-measure}
+
+It is tempting to measure \cref{eq:07-eps} directly from Orrery's own screening of public
+orbits: take every conjunction involving an operator's satellites, sum the $\Pc$ below the
+operator's threshold, and divide by the total. \Cref{eq:07-epsmodel} shows why this fails.
+Public GP orbits have errors of kilometres (\cref{ch:04}), so their $\Pc$ is spread thinly
+over many events, few of which reach any operator's threshold. The measured residual is
+pushed towards one by the poor precision of the data, not by the operator's behaviour.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_residual}
+  \caption{Left: $\Pc$ of Orrery's non-diluted screening events involving Starlink
+  satellites (public orbits, next 7 days). Right: share of their summed $\Pc$ lying below a
+  manoeuvre threshold. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:07-residual}
+\end{figure}
+
+\begin{workedexample}{Starlink on the snapshot}
+Orrery's screening on 13 November 2026 holds \num{12737} non-diluted events with a $\Pc$
+that involve Starlink satellites (\cref{fig:07-residual}). The share of their summed $\Pc$
+below \num{3e-7} is 0.27; below \num{e-4} it is 1.0, because none of them reaches \num{e-4}.
+\orrery{avoidance\_residual} reports a raw value of 0.287 over \num{6931} events for the
+GCAT operator code of SpaceX. Read literally, Starlink would fail to avoid 29~\% of its
+collision risk; by \cref{eq:07-epsmodel} that is about what a covariance of a few
+kilometres produces with any threshold near \num{3e-7}, whatever the operator does.
+\end{workedexample}
+
+\begin{orrerybox}[: avoidance residual]
+\orrery{orbits\_data.avoidance\_residual(engine)} measures \cref{eq:07-eps} per operator
+from stored conjunctions with a covariance-based $\Pc$ (SOCRATES maximum-$\Pc$ rows and
+diluted events excluded), and then refuses to believe it beyond what public data can show:
+\begin{lstlisting}
+if n >= min_events and total > 0 and above >= AVOID_MIN_ABOVE:
+    # Orrery's Pc comes from public GP orbits, whose errors spread the probability over
+    # many low-Pc events; an operator with precise ephemerides sees it concentrated in
+    # the few it avoids. So the measurement can only move eps within the range plausible
+    # for the operator's published practice (AVOID_FALLBACK lo-hi), never beyond it.
+    raw = below / total
+    eps = float(np.clip(raw, f[1], f[2]))
+\end{lstlisting}
+An operator needs at least 200 such events (\texttt{AVOID\_MIN\_EVENTS}), ten of them above
+its threshold; otherwise a documented fallback applies: Starlink $\epsilon=0.01$ (range
+0.003--0.03) at \num{3e-7}, other operators 0.2 (range 0.05--0.5) at \num{e-4}. On the
+snapshot the measured Starlink value 0.287 is clipped to 0.03, the top of the plausible
+range. These fallbacks are judgements, labelled approximate on the method cards.
+\end{orrerybox}
+
+\begin{holebox}[: the avoidance residual is not observable in public data]
+\textbf{What is missing.} Operator covariances and manoeuvre logs; only aggregate
+manoeuvre counts are published \citep{spacex2026status}.
+\textbf{Which way it biases.} Measuring $\epsilon$ from public-orbit $\Pc$ biases it
+towards one; the clipping and fallbacks replace a biased measurement by a judgement.
+\textbf{How big.} The plausible range for one operator spans a factor of ten
+(0.003--0.03 for Starlink), and the collision rate after avoidance is nearly proportional
+to $\epsilon$ (\cref{sec:07-rates}).
+\textbf{What would fix it.} Operators publishing, for a period, the distribution of $\Pc$ of
+the events they screened (with their own covariances) and of those they manoeuvred for.
+That is aggregate data that reveals no orbit, and it would make $\epsilon$ measurable.
+\end{holebox}
+
+\section{The effect on rates and attribution}\label{sec:07-rates}
+
+Orrery applies the residual to pairs that involve manoeuvrable satellites. With
+$C_\mathrm{all}$ the particle-in-a-box rate of all catalogued pairs and $C_S$ the rate of
+pairs with at least one S member (both from \cref{eq:06-pib}),
+\begin{equation}
+  C(\epsilon) = C_\mathrm{all} - (1-\epsilon)\,C_S ,
+  \label{eq:07-rate}
+\end{equation}
+where $\epsilon$ is the encounter-rate-weighted mean residual of the S satellites. Pairs of
+two S satellites are treated like pairs of one S and one passive object: the residual
+applies once. That is generous when both operators act independently on the same warning
+(they may both move, or neither), and the coordination problem is real.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_eps_rate}
+  \caption{Expected catalogued collisions per year against the avoidance residual
+  $\epsilon$, \cref{eq:07-rate}, with the snapshot value and the two fallbacks marked.
+  Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:07-eps-rate}
+\end{figure}
+
+\begin{workedexample}{one order of magnitude from one parameter}
+On the snapshot $C_\mathrm{all}=41.12$ and $C_S=40.80$ per year. The floor, pairs with no
+manoeuvrable member, is $0.33$ per year. With the snapshot's weighted residual
+$\epsilon=0.031$, $C=41.12-0.969\times40.80=1.60$ per year. With $\epsilon=0.01$ it would be
+$0.73$; with $\epsilon=0.2$, $8.5$ (\cref{fig:07-eps-rate}). Because 99~\% of the
+no-avoidance rate involves manoeuvrable satellites, the headline collision rate is almost
+proportional to an unmeasured parameter. Orrery's forecast (\cref{ch:08}) samples
+$\epsilon$ log-uniformly over the satellite-weighted range, \numrange{0.013}{0.12} on the
+snapshot, so that the uncertainty appears in the fan.
+\end{workedexample}
+
+Avoidance also changes \emph{attribution}. Without avoidance a Starlink-on-Starlink pair
+is the largest single contributor to collision risk; with avoidance, the residual risk is
+dominated by the 0.33 per year of passive pairs (derelicts and debris, mostly from the
+1970s--1990s and a few breakups) plus a small share of the manoeuvrable pairs. Orrery
+splits each pair's rate equally between its two members, which is the exact Shapley value
+for a sum of pairwise terms (\cref{ch:12}); whether that split should be done before or
+after applying $\epsilon$ is a choice, and it changes the league table.
+
+\begin{holebox}[: what avoidance cannot remove]
+\textbf{What is missing.} Objects of \SIrange{1}{10}{cm}: about 1.2 million
+\citep{esa2026ser}, untracked, able to end a mission, and impossible to avoid. The
+Sentinel-1A solar array was struck by a particle of about a centimetre in 2016
+\citep{krag2017sentinel}.
+\textbf{Which way it biases.} A catalogue-only rate after avoidance understates the
+probability of losing a mission.
+\textbf{How big.} For a manoeuvrable satellite in a busy shell, the small-debris term is
+typically larger than the catalogued residual; Orrery's ``probability of mission loss''
+adds an approximate small-debris flux for this reason (\cref{ch:12}).
+\textbf{What would fix it.} Cited model fluxes (MASTER, ORDEM) rather than scaled
+catalogue fluxes, and impact data from operators.
+\end{holebox}
+
+\section{The CRASH clock as a stress measure}\label{sec:07-crash}
+
+The CRASH clock (\cref{sec:06-crash}) sets $\epsilon=1$ for the S pairs: it is the waiting
+time if avoidance stopped. That makes it a measure of \emph{dependence} rather than of
+risk. If an outage of length $\tau$ halts all avoidance, the probability of at least one
+collision during it is
+\begin{equation}
+  P_\mathrm{outage} = 1-\exp(-\tau/\Tcrash) .
+  \label{eq:07-outage}
+\end{equation}
+With $\Tcrash=\num{9.0}$ days on the snapshot, a three-day halt gives
+$1-e^{-1/3}=0.28$; a one-day halt, 0.11. Such outages are not hypothetical: geomagnetic
+storms degrade orbit determination and drag predictions for days (\cref{ch:09}), and a
+fleet-wide software or ground-segment failure would stop avoidance for one operator at a
+time. The clock is therefore useful as a stress test, and dangerous as a headline: it says
+nothing about the probability of a collision while operations continue normally.
+
+\begin{holebox}[: avoidance as a dependency]
+\textbf{What is missing.} The correlation of avoidance failures. \Cref{eq:07-rate} treats
+residual risk as independent per event; a storm or a common software fault removes
+avoidance for many satellites at once.
+\textbf{Which way it biases.} Annual expected rates are unchanged, but the tail is much
+fatter: collisions cluster in rare outages.
+\textbf{How big.} Unknown; \cref{eq:07-outage} gives the scale.
+\textbf{What would fix it.} Treat avoidance as critical infrastructure with its own
+availability and single points of failure (\cref{ch:11}).
+\end{holebox}
+
+\section{Summary}\label{sec:07-summary}
+
+Manoeuvrability is inferred, not observed: names, regimes, ephemeris publication and
+detected manoeuvres place satellites in S, with expiry and ``dead'' rules to limit stale
+evidence. Robust z-scores on element-set differences detect burns down to about
+\SI{0.05}{m/s} when histories are long and quiet, and vis-viva converts jumps into $\Delta v$.
+An operator's threshold leaves a residual share $\epsilon$ of collision risk, which in a
+simple model is $2\sigma^2P_\mathrm{th}/\HBR^2$: it depends on orbit precision as much as on
+the threshold, so measuring it from public orbits drives it towards one. Orrery clips the
+measurement to a judged range, and because almost all no-avoidance risk involves
+manoeuvrable satellites, the collision rate after avoidance is nearly proportional to that
+judgement. The CRASH clock removes avoidance altogether and is best read as a measure of how
+much the environment depends on it.
+
+\begin{exercises}
+  \item Derive \cref{eq:07-dvt} from vis-viva and estimate the $\Delta v$ for a
+        \SI{2}{km} raise at \SI{550}{km}. What is it for a Hohmann transfer of the same
+        $\Delta a$?
+  \item A history of 40 element sets has $\Delta a$ residuals with median \SI{2}{m} and MAD
+        \SI{10}{m}. One step shows \SI{150}{m}. Compute its robust z-score with and without
+        the \SI{30}{m} floor. Is it flagged?
+  \item Explain why a mean and standard deviation would be a poor choice in
+        \cref{eq:07-mad} for a satellite that station-keeps every week.
+  \item Derive \cref{eq:07-epsmodel}, stating each assumption. Under which conditions does
+        it fail?
+  \item For $\HBR=\SI{20}{m}$ and $\sigma=\SI{200}{m}$, compute $\epsilon$ at thresholds
+        \num{e-4}, \num{e-5} and \num{3e-7}. If an operator sees \num{50000} events a year
+        with miss vectors uniform within \SI{5}{km}, estimate its manoeuvre rate at each
+        threshold.
+  \item Using \cref{eq:07-mrate}, show that the threshold that minimises the sum of a
+        manoeuvre cost $c_M M$ and a collision cost $c_C\epsilon\pi\HBR^2\eta$ satisfies
+        $P_\mathrm{th}=c_M/c_C$, independent of $\sigma$. Interpret the result.
+  \item Using \cref{eq:07-rate} and the snapshot values, find the residual at which the
+        avoidance-adjusted rate equals the rate of passive pairs.
+  \item With $\Tcrash=9$ days, compute the probability of at least one collision during a
+        36-hour outage. How long an outage gives a 50~\% probability?
+  \item (Coding.) Run \orrery{orbits\_data.avoidance\_residual} on a demo database and on a
+        copy of the snapshot. Which operators have a measured value? Why are the demo values
+        all fallbacks?
+  \item (Coding.) Run \orrery{orrery.analytics.manoeuvre.detect\_manoeuvres} on the element
+        history of one ISS module and list the reboosts. Compare their $\Delta v$ with
+        published values.
+  \item ($\star$) Generalise \cref{eq:07-epsmodel} to an anisotropic covariance with
+        $\sigma_x\ll\sigma_y$. How does the residual scale with each?
+  \item (Critique.) A report concludes from public data that an operator ``fails to
+        avoid a third of its collision risk''. Write a short response explaining what the
+        number measures.
+  \item (Critique.) Should a satellite with no evidence of manoeuvrability get avoidance
+        credit when it belongs to an operator that publishes no data? Argue both sides, and
+        say which bias you prefer for an environment indicator and which for an
+        operator's league table.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{nasa2023ca} describes conjunction assessment and avoidance practice in detail;
+\citet{braun2016operational} describe ESA's operational service. SpaceX's semi-annual
+reports to the FCC \citep{spacex2026status} are the main public source on Starlink
+manoeuvre counts and thresholds. For manoeuvre detection from element sets see
+\citet{kelecy2007satellite} and \citet{lemmens2014two}; for robust scale estimates,
+\citet{rousseeuw1993alternatives}. \citet{balch2019satellite} explains why a low $\Pc$ from
+poor data is not evidence of safety, which underlies \cref{sec:07-measure}.
+\citet{thiele2025orbital} introduce the CRASH clock as a measure of dependence on
+avoidance. \citet{krag2017sentinel} document a centimetre-sized impact on an operational
+satellite.
+\end{furtherreading}

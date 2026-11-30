@@ -18,7 +18,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/18_operations_and_fdir.md (§ 18.3.2 FDIR hierarchy)
+  - books/D1-concurrent-spacecraft-design/chapters/18_operations_and_fdir.md (§ 18.3.2 FDIR hierarchy)
   - sim/docs/PUS_SERVICE_REFERENCE.md (Service 12; Service 19)
   - sim/configs/eosat1/monitoring/s12_definitions.yaml (0x02BA, 70 %)
   - sim/configs/eosat1/monitoring/s19_rules.yaml (ea_id 2001 → func 1)

@@ -1,0 +1,53 @@
+<svg viewBox="0 0 440 204" role="img" aria-label="Block interleaver: codewords A to E written as rows, sent column by column; a channel burst of five symbols hits one symbol of each codeword">
+<rect x="94" y="6" width="34" height="120" class="fig-sig" fill-opacity=".22" stroke="none"/>
+<path d="M26 6 H264 M26 30 H264 M26 54 H264 M26 78 H264 M26 102 H264 M26 126 H264 M26 6 V126 M60 6 V126 M94 6 V126 M128 6 V126 M162 6 V126 M196 6 V126 M230 6 V126 M264 6 V126" fill="none" stroke="currentColor" stroke-opacity=".5"/>
+<text x="12" y="22" font-size="11" text-anchor="middle" fill="currentColor">A</text>
+<text x="43.0" y="22" font-size="10.5" text-anchor="middle" fill="currentColor">A0</text>
+<text x="77.0" y="22" font-size="10.5" text-anchor="middle" fill="currentColor">A1</text>
+<text x="111.0" y="22" font-size="10.5" text-anchor="middle" fill="currentColor">A2</text>
+<text x="145.0" y="22" font-size="10.5" text-anchor="middle" fill="currentColor">A3</text>
+<text x="179.0" y="22" font-size="10.5" text-anchor="middle" fill="currentColor">A4</text>
+<text x="213.0" y="22" font-size="10.5" text-anchor="middle" fill="currentColor">…</text>
+<text x="247.0" y="22" font-size="10.5" text-anchor="middle" fill="currentColor">A254</text>
+<text x="12" y="46" font-size="11" text-anchor="middle" fill="currentColor">B</text>
+<text x="43.0" y="46" font-size="10.5" text-anchor="middle" fill="currentColor">B0</text>
+<text x="77.0" y="46" font-size="10.5" text-anchor="middle" fill="currentColor">B1</text>
+<text x="111.0" y="46" font-size="10.5" text-anchor="middle" fill="currentColor">B2</text>
+<text x="145.0" y="46" font-size="10.5" text-anchor="middle" fill="currentColor">B3</text>
+<text x="179.0" y="46" font-size="10.5" text-anchor="middle" fill="currentColor">B4</text>
+<text x="213.0" y="46" font-size="10.5" text-anchor="middle" fill="currentColor">…</text>
+<text x="247.0" y="46" font-size="10.5" text-anchor="middle" fill="currentColor">B254</text>
+<text x="12" y="70" font-size="11" text-anchor="middle" fill="currentColor">C</text>
+<text x="43.0" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">C0</text>
+<text x="77.0" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">C1</text>
+<text x="111.0" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">C2</text>
+<text x="145.0" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">C3</text>
+<text x="179.0" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">C4</text>
+<text x="213.0" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">…</text>
+<text x="247.0" y="70" font-size="10.5" text-anchor="middle" fill="currentColor">C254</text>
+<text x="12" y="94" font-size="11" text-anchor="middle" fill="currentColor">D</text>
+<text x="43.0" y="94" font-size="10.5" text-anchor="middle" fill="currentColor">D0</text>
+<text x="77.0" y="94" font-size="10.5" text-anchor="middle" fill="currentColor">D1</text>
+<text x="111.0" y="94" font-size="10.5" text-anchor="middle" fill="currentColor">D2</text>
+<text x="145.0" y="94" font-size="10.5" text-anchor="middle" fill="currentColor">D3</text>
+<text x="179.0" y="94" font-size="10.5" text-anchor="middle" fill="currentColor">D4</text>
+<text x="213.0" y="94" font-size="10.5" text-anchor="middle" fill="currentColor">…</text>
+<text x="247.0" y="94" font-size="10.5" text-anchor="middle" fill="currentColor">D254</text>
+<text x="12" y="118" font-size="11" text-anchor="middle" fill="currentColor">E</text>
+<text x="43.0" y="118" font-size="10.5" text-anchor="middle" fill="currentColor">E0</text>
+<text x="77.0" y="118" font-size="10.5" text-anchor="middle" fill="currentColor">E1</text>
+<text x="111.0" y="118" font-size="10.5" text-anchor="middle" fill="currentColor">E2</text>
+<text x="145.0" y="118" font-size="10.5" text-anchor="middle" fill="currentColor">E3</text>
+<text x="179.0" y="118" font-size="10.5" text-anchor="middle" fill="currentColor">E4</text>
+<text x="213.0" y="118" font-size="10.5" text-anchor="middle" fill="currentColor">…</text>
+<text x="247.0" y="118" font-size="10.5" text-anchor="middle" fill="currentColor">E254</text>
+<text x="145.0" y="143" font-size="11" text-anchor="middle" fill="currentColor">write codewords as rows; send column by column</text>
+<text x="282" y="44" font-size="11" fill="currentColor">a 5-symbol burst on</text>
+<text x="282" y="59" font-size="11" fill="currentColor">the channel costs</text>
+<text x="282" y="74" font-size="11" fill="currentColor">each codeword only</text>
+<text x="282" y="89" font-size="11" fill="currentColor">one symbol</text>
+<text x="2" y="170" font-size="11" fill="currentColor">channel order:</text>
+<text x="2" y="190" font-size="11" fill="currentColor" xml:space="preserve">A0 B0 C0 D0 E0 A1 B1 C1 D1 E1 </text>
+<text x="200.7" y="190" font-size="11" class="fig-sig" style="stroke:none" font-weight="700">A2 B2 C2 D2 E2</text>
+<text x="293.4" y="190" font-size="11" fill="currentColor" xml:space="preserve"> A3 B3 …</text>
+</svg>

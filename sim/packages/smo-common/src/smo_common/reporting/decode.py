@@ -6,7 +6,7 @@ S5 events — note the S5 body is ``event_id(u16) severity(u8) cuc(u32)
 aux_len(u8) aux``; the historical ``tools/tm_report.py`` parse treated
 ``data[2:]`` as text and prefixed every description with the severity/CUC
 bytes) and adds the two report structures the MCS documents in
-``smo_mcs.pus_reports`` (S12 transitions, S15.14 store status) so the report
+``smo_mcs.pus_reports`` (S12 transitions, S15.13 store status) so the report
 library does not depend on the ground segment package.
 """
 from __future__ import annotations
@@ -138,15 +138,22 @@ def decode_verification(data_field: bytes, subtype: int) -> dict[str, Any]:
 
 
 def decode_s12_transition(data_field: bytes, subtype: int) -> Optional[dict]:
-    """Decode TM(12,9)/(12,10) — 18-byte form, 6-byte historical prefix ok."""
+    """Decode TM(12,12) — 19-byte form, 6-byte historical prefix ok.
+
+    The 19th octet (``entered``: 1 = into violation, 0 = back to nominal)
+    carries the direction; before the 2026-11 PUS-C renumbering the
+    direction was the subtype (9 = entered, 10 = cleared), which a short
+    historical packet without that octet still reports through ``subtype``.
+    """
     if len(data_field) < 6:
         return None
     param_id, value = struct.unpack(">Hf", data_field[:6])
+    entered = (data_field[18] != 0) if len(data_field) >= 19 else subtype == 9
     out: dict[str, Any] = {
         "param_id": param_id,
         "value": value,
-        "entered": subtype == 9,
-        "transition": "out_of_limits" if subtype == 9 else "back_to_nominal",
+        "entered": entered,
+        "transition": "out_of_limits" if entered else "back_to_nominal",
     }
     if len(data_field) >= 18:
         mon_id, check_type, severity = struct.unpack(">HBB", data_field[6:10])
@@ -157,7 +164,7 @@ def decode_s12_transition(data_field: bytes, subtype: int) -> Optional[dict]:
 
 
 def decode_s12_definitions(data_field: bytes) -> list[dict]:
-    """Decode TM(12,13) — the on-board monitoring definition table.
+    """Decode TM(12,9) — the on-board monitoring definition table.
 
     Wire format (big-endian): ``count(u16)`` then ``count`` records of
     ``mon_id(u16) param_id(u16) check_type(u8) enabled(u8) low(f32) high(f32)``
@@ -193,7 +200,7 @@ def decode_s12_definitions(data_field: bytes) -> list[dict]:
 
 
 def decode_s15_store_status(data_field: bytes) -> list[dict]:
-    """Decode TM(15,14) — variable stride (12 + name_len) per record."""
+    """Decode TM(15,13) — variable stride (12 + name_len) per record."""
     if len(data_field) < 1:
         return []
     n_stores = data_field[0]

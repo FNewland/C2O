@@ -1,14 +1,15 @@
-# NOM-014 : Retrait de service en fin de vie (abaissement du périgée et passivation)
+# NOM-014 : Poussées de retrait en fin de vie (abaissement du périgée)
 
 **Sous-système :** Propulsion / dynamique du vol / tous sous-systèmes
 **Phase :** NOMINAL (fin de mission)
-**Révision :** 1.0 --- nouvelle fiche (décision de l'auteur Q3 modifiée, 2026-10-30)
+**Révision :** 1.1 --- 2026-11-28 (décision de l'auteur 13 : la fiche s'arrête à l'étape 9, propulsion mise en sécurité ; la passivation et le silence radio passent dans EOL-001 et EOL-002). 1.0 --- nouvelle fiche (décision de l'auteur Q3 modifiée, 2026-10-30)
 **Approuvé par :** directeur des opérations de vol
 
 ## Objet
 Abaisser le périgée avec le propulseur existant afin qu'EOSAT-1 rentre dans l'atmosphère en moins de
-5 ans même au minimum solaire, puis passiver le satellite : épuiser le
-propergol, décharger la batterie et faire taire les émetteurs.
+5 ans même au minimum solaire, épuiser le propergol et mettre la propulsion en sécurité.
+La passivation de l'autonomie, des roues et de la batterie relève d'EOL-001 ; l'arrêt définitif
+des émetteurs, d'EOL-002 ; les rapports et la clôture, d'EOL-003.
 
 **Pourquoi une poussée est nécessaire.** Depuis l'orbite opérationnelle de 513 km (coefficient
 balistique B = 77.9 kg/m2), le déclin d'orbite naturel prend environ 5,0 ans à activité solaire
@@ -80,7 +81,7 @@ valeurs par défaut.
 **TC:** `PROP_ISO_OPEN(branch=2)` (Service 8, Subtype 1, func_id 113) --- ouvrir les deux branches de vannes à verrouillage
 **Verify:** `eps.pl_prop` (0x014A) = 1 sous 10s
 **Verify:** `prop.latch_a_state` (0x0B06) = 1 sous 10s
-**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 3) — `tcs.temp_thruster` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 1) — `tcs.temp_thruster` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `tcs.temp_thruster` (0x0409) >= 180 sous 1500s
 **GO/NO-GO:** Lit catalytique chaud et circuit de propergol ouvert
 
@@ -143,31 +144,6 @@ de 600 s.
 (environ 9-10 bar) ne peut pas être évacuée avec les commandes existantes. La consigner dans le
 rapport de retrait de service comme limitation connue.
 
-### Étape 10 --- Arrêt de la charge utile et de l'attitude
-**TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1) func_id = 26 --- charge utile sur OFF
-**TC:** `EPS_POWER_OFF(line_index=3)` (Service 8, Subtype 1) func_id = 20 --- ligne de la charge utile coupée
-**TC:** `AOCS_RW_RAMP_DOWN(wheel_idx=255, target_rpm=0)` (Service 8, Subtype 1, func_id 14) --- arrêter toutes les roues
-**Verify:** `payload.mode` (0x0600) = 0 sous 30s
-**Verify:** `aocs.total_momentum` (0x025B) < 0.01 sous 120s
-**Note:** Roues arrêtées, le satellite n'est plus stabilisé trois axes.
-C'est voulu : il ne reste aucune énergie cinétique stockée dans les roues.
-
-### Étape 11 --- Passivation de la batterie
-**TC:** `S2_EPS_CHARGE_REGULATOR(device_id=271, state=0)` (Service 2, Subtype 1) --- régulateur de charge sur OFF : les panneaux ne peuvent plus charger la batterie
-**Verify:** `eps.bat_soc` (0x0101) en baisse au cours des 30 minutes suivantes en éclairement
-**Note:** Les charges restantes (OBC, récepteur, émetteur) déchargent désormais la
-batterie. À ~20 W, elle est vide en quelques heures ; le satellite s'éteint alors
-définitivement. Les étapes 11 et 12 doivent être envoyées pendant le même passage.
-
-### Étape 12 --- Silence radio (dernières commandes)
-**TC:** `TTC_BEACON_TX_OFF` (Service 8, Subtype 1) func_id = 98 --- émetteur de balise UHF coupé
-**TC:** `TTC_PA_OFF` (Service 8, Subtype 1) func_id = 67 --- amplificateur de puissance bande S coupé
-**TC:** `EPS_TRANSPONDER_TX(on=0)` (Service 8, Subtype 1) func_id = 18 --- émetteur bande S coupé
-**Note:** Après cette étape, aucune télémesure ne peut plus être reçue. La perte du signal est la
-vérification attendue. Confirmer aux deux passages programmés suivants qu'aucune porteuse
-n'est reçue.
-**GO/NO-GO:** Satellite silencieux --- retrait de service terminé
-
 ## Écarts
 - **Une poussée est interrompue.** Appliquer NOM-013 (étape 5) et CTG-028. Le dV partiel est déjà
   dans l'orbite ; le FDS replanifie les poussées restantes à partir de la nouvelle orbite.
@@ -175,8 +151,8 @@ n'est reçue.
   propergol le permet et rapporter la durée de vie résiduelle obtenue. Chaque tranche de 1 m/s de
   dV rétrograde abaisse le périgée d'environ 3,6 km.
 - **Propulsion inutilisable en fin de vie.** Le satellite subit un déclin d'orbite naturel en
-  environ 5 ans à activité solaire moyenne, 14 au minimum solaire. Passiver (étapes
-  9-12) et signaler la non-conformité.
+  environ 5 ans à activité solaire moyenne, 14 au minimum solaire. Mettre la propulsion
+  en sécurité (étape 9), passiver avec EOL-001 et signaler la non-conformité.
 - **Phase de mission.** Il n'existe pas de phase DISPOSAL dans `SYS_SET_MISSION_PHASE`
   (phases 3-6 seulement). Le satellite reste en phase 6 tout du long ; le verrouillage
   de la propulsion l'exige.
@@ -184,7 +160,7 @@ n'est reçue.
 ## Postconditions
 - [ ] Périgée ~390 km confirmé par le GPS et l'ajustement d'orbite du FDS
 - [ ] Durée de vie résiduelle < 5 ans au minimum solaire
-- [ ] Propergol épuisé (< 5 g) et propulsion inhibée
-- [ ] Voie de charge de la batterie désactivée
-- [ ] Tous les émetteurs coupés ; perte du signal confirmée à deux passages
-- [ ] Rapport de retrait de service établi (orbite, dV consommé, propergol résiduel, pression résiduelle du réservoir)
+- [ ] Propergol épuisé (< 5 g) et propulsion inhibée ; `eps.pl_prop` (0x014A) = 0
+- [ ] Données de retrait consignées pour EOL-003 (orbite, dV consommé, propergol résiduel, pression résiduelle du réservoir)
+
+**PROCÉDURE SUIVANTE :** EOL-001 (Passivation de l'autonomie de bord et de l'énergie stockée)

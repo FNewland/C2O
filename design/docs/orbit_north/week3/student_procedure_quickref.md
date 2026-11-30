@@ -1,9 +1,9 @@
 ---
 title: "Procedure Quick-Reference"
-subtitle: "ORBIT NORTH · Week 3 operator pocket guide"
+subtitle: "ORBIT NORTH · operator pocket guide for the simulations"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Summer 2026"
-version: "v1 — 2026-05-05"
+term: "Winter 2027"
+version: "v2 — 2026-11-29"
 language: en
 brand: uottawa-horizon
 publisher: "Faculty of Engineering · School of Engineering Design and Teaching Innovation (SEDTI)"
@@ -13,9 +13,13 @@ expected-reading: "Skim before each simulation day. Read in full any procedure y
 
 # Procedure Quick-Reference
 
-Twenty-seven procedures students will most likely use during Week 3, in
-one-card format. The full procedure files are the authoritative
-source — these cards are pointers, not substitutes.
+Twenty-seven procedures students will most likely use during the
+simulations, in one-card format. The full cards are printed in the open
+textbook *Spacecraft Mission Operations* (Book 2), Chapters 14–19, with the catalogue in
+Appendix A; the procedure files are the authoritative source. These
+cards are pointers, not substitutes. Owner positions are given by
+console name; the cards print the short call-signs (FD, SYS, EPS/TCS,
+FDYN, TT&C, PAY, PROP; Book 2 Table 4.2a).
 
 Card format: **ID · Title · Owner positions · Trigger · Top 3 steps ·
 Exit criterion · File**.
@@ -39,7 +43,7 @@ Each card follows this template; LEOP-001 is shown in full.
 > *Exit:* App SW running, full HK reporting.
 > *File:* `procedures/leop/first_acquisition.md`
 
-The other LEOP cards, one row each. The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in textbook Part 2, §14.1;
+The other LEOP cards, one row each. The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in Book 2, Chapter 14 (§14.3);
 the file is the authority. LEOP-003 and LEOP-005 are for advanced
 students who reach them in the simulation.
 
@@ -52,16 +56,16 @@ students who reach them in the simulation.
 | LEOP-003 · Initial Orbit Determination | Flight Director · Flight Dynamics · TT&C | After LEOP-006; COARSE_SUN; GPS fix and SID 12. Last LEOP card: refined TLE to the ground tools, then declares phase 5 | `procedures/leop/initial_orbit_determination.md` |
 
 Running order under the cold-boot initial state: LEOP-001 → LEOP-002 →
-LEOP-004 → LEOP-007 → LEOP-005 → LEOP-006 → LEOP-003 (textbook Part 2,
-§14.1).
+LEOP-004 → LEOP-007 → LEOP-005 → LEOP-006 → LEOP-003 (Book 2,
+Table 14.1).
 
 ---
 
 ## Commissioning procedures
 
-The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in textbook Part 2, §14.2. COM-003 (AOCS Sensor Calibration),
+The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in Book 2, Chapter 15. COM-003 (AOCS Sensor Calibration),
 COM-004 (AOCS Actuator Checkout) and COM-013 are not on this list;
-see §14.2.
+see Book 2 Table 15.1 for the full running order. First light (COM-012) flies before payload calibration (COM-011).
 
 | ID · Title | Owner positions | Trigger | File |
 |---|---|---|---|
@@ -73,14 +77,14 @@ see §14.2.
 | COM-008 · FDIR Configuration & Protection Functions | Flight Director · FDIR / Systems | After COM-007 GO; FDIR moves from the LEOP set to the nominal set | `procedures/commissioning/fdir_configuration.md` |
 | COM-009 · Payload Power On | Flight Director · Payload Operations · Power & Thermal | Nominal FDIR set armed; SoC > 75 %; generation > 40 W | `procedures/commissioning/payload_power_on.md` |
 | COM-010 · FPA Cooler Activation | Flight Director · Payload Operations · Power & Thermal | Immediately after COM-009 GO; payload in STANDBY | `procedures/commissioning/fpa_cooler_activation.md` |
-| COM-011 · Payload Calibration | Flight Director · Payload Operations | FPA in the −16.5…−14.5 °C band; `payload.fpa_ready` = 1 | `procedures/commissioning/payload_calibration.md` |
-| COM-012 · First Light | Flight Director · Payload Operations · Flight Dynamics | After COM-011 GO | `procedures/commissioning/first_light.md` |
+| COM-012 · First Light | Flight Director · Payload Operations · Flight Dynamics · TT&C | After COM-010 GO; `payload.fpa_ready` = 1 | `procedures/commissioning/first_light.md` |
+| COM-011 · Payload Calibration | Flight Director · Payload Operations · Flight Dynamics | After COM-012 GO (first image downlinked; payload in STANDBY) | `procedures/commissioning/payload_calibration.md` |
 
 ---
 
 ## Nominal procedures
 
-The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in textbook Part 2, §14.3.
+The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in Book 2, Chapter 16 (§16.4).
 
 | ID · Title | Owner positions | Trigger | File |
 |---|---|---|---|
@@ -92,16 +96,16 @@ The trigger is the card's entry condition. Top steps and the exit criterion are 
 
 ---
 
-## Contingency procedures (the most likely ones for Week 3)
+## Contingency procedures (the most likely ones in the simulations)
 
-The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in textbook Part 2, §14.4.
+The trigger is the card's entry condition. Top steps and the exit criterion are on the full card in Book 2, Chapter 18; Chapter 17 gives the method behind them.
 
 | ID · Title | Owner positions | Trigger | File |
 |---|---|---|---|
 | CTG-001 · Under-Voltage Load Shed | Flight Director · Power & Thermal | `eps.uv_flag` (0x010E) = 1, rule ea 1001 fires, or bus below 28.4 V | `procedures/contingency/undervoltage_loadshed.md` |
 | CTG-002 · AOCS Anomaly Recovery | Flight Director · Flight Dynamics | `aocs.att_error` (0x0217) > 5°, a wheel above 60 °C, or a star tracker BLIND | `procedures/contingency/aocs_anomaly.md` |
 | CTG-003 · TTC Link Loss Recovery | Flight Director · TT&C | `ttc.link_status` (0x0501) = 0 for > 30 s after AOS, or the link lost mid-pass | `procedures/contingency/ttc_link_loss.md` |
-| CTG-007 · Reaction Wheel Anomaly | Flight Director · Flight Dynamics | Speed jitter > ±500 rpm over 10 s, speed > 6500 rpm, or bearing above 60 °C | `procedures/contingency/reaction_wheel_anomaly.md` |
+| CTG-007 · Reaction Wheel Anomaly | Flight Director · Flight Dynamics | Speed jitter > ±500 rpm over 10 s, speed beyond ±5500 rpm, bearing above 60 °C, or a wheel speed frozen (the stuck-wheel case, formerly CTG-026) | `procedures/contingency/reaction_wheel_anomaly.md` |
 | CTG-012 · Overcurrent Response | Flight Director · Power & Thermal | A trip bit set in `eps.oc_trip_flags` (0x010D) | `procedures/contingency/overcurrent_response.md` |
 | CTG-019 · No Telemetry at Pass Start | Flight Director · TT&C | No beacon and no HK at the expected AOS, or a beacon but no full HK after boot | `procedures/contingency/no_telemetry_at_pass.md` |
 
@@ -109,7 +113,7 @@ The trigger is the card's entry condition. Top steps and the exit criterion are 
 
 ## Emergency procedures (read once, never expected to invoke)
 
-Brief mention only — students should know these exist:
+Brief mention only — students should know these exist (Book 2, Chapter 19, §19.2):
 
 - EMG-001 Emergency Safe Mode (`procedures/emergency/emergency_safe_mode.md`)
 - EMG-002 Total Power Failure (`total_power_failure.md`)
@@ -126,8 +130,9 @@ do not invoke safe-mode without FD authorisation.
 
 ## How to read a procedure file
 
-Every procedure file has the same shape; textbook Part 2, §7.4,
-gives the template. Open `procedures/leop/first_acquisition.md`
+Every procedure file has the same shape; Book 2 §7.2 (the anatomy
+of a procedure) and Appendix C (flying the cards on the simulator)
+explain it. Open `procedures/leop/first_acquisition.md`
 alongside this:
 
 1. **Header** — `# LEOP-001: First Acquisition of Signal & OBC Boot`,
@@ -190,6 +195,9 @@ yourself.
 
 ## References
 
+- *Spacecraft Mission Operations: An Open Textbook on Flying a Small
+  Satellite* (Book 2, CC BY 4.0): Chapters 14–19 and Appendix A (card
+  catalogue)
 - Simulator procedure index:
   `~/SpaceMissionSimulation/configs/eosat1/procedures/procedure_index.yaml`
 - ECSS-E-ST-70-32C — Test and operations procedures

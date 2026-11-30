@@ -50,7 +50,7 @@ REBOOT_SWITCHOVER = 4
 # ── Onboard clock: time reference (obdh.time_ref, param 0x0A13) ──
 # See docs/plan_2026-08c/TIME_ARCHITECTURE.md Part B.
 TIME_REF_NONE = 0      # never set since the last bootloader reset (free-running from CUC 0)
-TIME_REF_GROUND = 1    # last set by ground command (S9,1); free-running with drift
+TIME_REF_GROUND = 1    # last set by ground command (S9,128); free-running with drift
 TIME_REF_GPS = 2       # GPS-disciplined; NO drift while the fix is good
 TIME_REF_HOLDOVER = 3  # was GPS-disciplined, fix lost; free-running with drift
 
@@ -76,7 +76,7 @@ TIME_SINCE_SYNC_NEVER = 0xFFFFFFFF
 # ── Buffer-fill telemetry ↔ S15 on-board stores ──────────────────────
 # obdh.hktm_buf_fill / event_buf_fill / alarm_buf_fill (0x0312/0x0313/0x0314)
 # are NOT a second, independent set of buffers living inside the OBC. They are
-# the fill of the S15 on-board stores that TM(15,14) reports and that the
+# the fill of the S15 on-board stores that TM(15,13) reports and that the
 # console's PUS SERVICES → S15 Storage page shows. There is exactly one set of
 # stores on board, so there must be exactly one number per store.
 #
@@ -101,7 +101,7 @@ def _pct(count: float, capacity: float) -> float:
     return max(0.0, min(100.0, float(count) / float(capacity) * 100.0))
 
 # Onboard-clock S5 events (event_catalog.yaml, OBDH block).
-EV_OBC_TIME_SET = 0x030C       # S9,1 ground SET_TIME
+EV_OBC_TIME_SET = 0x030C       # S9,128 ground SET_TIME
 EV_OBC_TIME_SYNC = 0x030D      # GPS sync (commanded or automatic re-acquisition)
 EV_OBC_TIME_REF_LOST = 0x030E  # GPS fix lost → HOLDOVER
 
@@ -179,7 +179,7 @@ class OBDHState:
     # All three *_buf_fill values are PERCENTAGES (0.0–100.0) of the matching
     # S15 on-board store (BUFFER_STORE_IDS): store 1 HK, store 2 events,
     # store 4 alarms. They are refreshed from the store every tick and are the
-    # same numbers TM(15,14) reports — see the note at the top of this module.
+    # same numbers TM(15,13) reports — see the note at the top of this module.
     hktm_buf_fill: float = 0.0
     event_buf_fill: float = 0.0
     alarm_buf_fill: float = 0.0
@@ -340,7 +340,7 @@ class OBDHBasicModel(SubsystemModel):
 
         # The OBC clock starts at J2000 (CUC 0) on first start-up — it is NOT
         # initialised from the wall clock and NOT from sim time. Ground has to
-        # set it (S9,1) or GPS has to discipline it. This is the LEOP flow.
+        # set it (S9,128) or GPS has to discipline it. This is the LEOP flow.
         self._reset_clock()
         self._clock_drift_drawn = False
 
@@ -520,7 +520,7 @@ class OBDHBasicModel(SubsystemModel):
         ``engine._tm_storage``, or None when no storage is reachable (the
         model constructed standalone in a unit test, or an engine mock).
         The percentages are exactly ``count / capacity * 100`` — the same
-        expression ``OnboardTMStorage.get_status()`` reports in TM(15,14), so
+        expression ``OnboardTMStorage.get_status()`` reports in TM(15,13), so
         the two consoles pages are numerically identical by construction.
         """
         eng = getattr(self, "_engine", None)
@@ -1081,7 +1081,7 @@ class OBDHBasicModel(SubsystemModel):
                 return {"success": True}
 
         elif command == "set_time":
-            # S9,1 SET_TIME. The commanded value is CUC seconds since J2000
+            # S9,128 SET_TIME. The commanded value is CUC seconds since J2000
             # (coarse + optional fine), NOT a Unix timestamp.
             self._ensure_clock_drift()
             new_s = float(cmd.get("cuc_seconds",

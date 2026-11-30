@@ -1,0 +1,662 @@
+% Chapter 05 - Population modelling (writer W2)
+\chapter{Population modelling}\label{ch:05}
+
+Every number in the environment tier of this book starts from one question: how many
+objects are where, and how fast do they move relative to each other? A catalogue answers
+the first part only in a raw form, as a list of some \num{36000} element sets. To turn that
+list into collision rates, fluxes and indicators you have to say how much time each object
+spends at each altitude, how crowded each altitude is, how the crowding varies with
+latitude, and how fast two members of different families cross each other's paths. Each of
+those steps is a model, and each model hides choices that move the answer by tens of per
+cent, sometimes by a factor of two or more. This chapter builds the population model that
+Orrery uses, derives each step, shows it on the 13 November 2026 catalogue, and is plain
+about which way each simplification pushes the result.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Derive the fraction of an orbit spent in an altitude band from Kepler's equation,
+        and compute residence-weighted spatial densities for a catalogue.
+  \item Derive the latitude density of a circular orbit family,
+        $2/(\pi\sqrt{\sin^2 i-\sin^2\phi})$, and the heading-based relative speed of two
+        families at a given latitude.
+  \item Compute the flux on a target and the encounter rate of one object from a
+        density table, and explain the exact population average of the combined
+        cross-section.
+  \item Interpret the ratio of latitude-resolved to shell-averaged pair rates for real
+        inclination families, and explain why sun-synchronous satellites meet the Cosmos
+        derelicts about twice as often as a shell average says.
+  \item Critique survivor reconstructions of past catalogues and the coverage corrections
+        applied to them.
+\end{itemize}
+\end{outcomes}
+
+\section{From a catalogue to a population}\label{sec:05-population}
+
+A public catalogue entry gives, for one object, a set of mean elements at an epoch
+(\cref{ch:02}), a type (payload, rocket body, debris, unknown), sometimes a radar
+cross-section and, if the object has left orbit, a decay date. A \emph{population model}
+replaces the list by a few smooth fields: the number density $n(\vect{r})$ of objects in
+space, split by family, and the distribution of their velocities at each point. Rates of
+collision follow from those fields with the kinetic theory of gases, the subject of
+\cref{ch:06}.
+
+Three simplifications make the problem tractable and are used throughout:
+\begin{enumerate}
+  \item \textbf{Phase averaging.} Over months to years the mean anomaly, the argument of
+        perigee and the right ascension of the ascending node of a LEO orbit all drift
+        (\cref{ch:02}). If we do not care \emph{where on its orbit} an object is today but
+        only how often it visits a region, we can treat these angles as uniformly
+        distributed. What remains is a time-averaged density that depends on the
+        semi-major axis $a$, the eccentricity $e$ and the inclination $i$.
+  \item \textbf{Longitude averaging.} With a uniform node, a population is symmetric
+        about the polar axis: its density depends on radius $r$ and latitude $\phi$ only.
+  \item \textbf{Binning.} Orrery keeps counts on a grid of altitude bands and inclination
+        bins. Altitude bands are \SI{25}{km} wide from \SIrange{200}{2000}{km} (named
+        \texttt{LEO-0500-0525} and so on), with a transient band below \SI{200}{km}, one
+        MEO band, a GEO band of $\pm\SI{200}{km}$ around the geostationary radius and a
+        band above it. The inclination bins (degrees) are
+        0--30, 30--45, 45--60, 60--75, 75--85, 85--90, 90--96, 96--100 and 100--180: their
+        edges separate Starlink's \ang{53} shells, the Cosmos derelicts at
+        \ang{82}--\ang{83}, OneWeb at \ang{87.9} and the sun-synchronous orbits (SSO) at
+        \ang{96}--\ang{100}.
+\end{enumerate}
+The first two are excellent approximations for statistical rates over a year; they are
+exactly wrong for a single conjunction next Tuesday, which is why \cref{ch:06} treats
+screening and statistical rates as different problems.
+
+\begin{workedexample}{the catalogue on 13 November 2026}
+Orrery's live snapshot of 13 November 2026 holds \num{36599} objects in orbit, of which
+\num{32873} have a usable element set (the other \num{3726} are catalogued but have no
+recent public orbit, mostly analyst objects and recently decayed or lost entries). By
+type: \num{20479} payloads, \num{2402} rocket bodies, \num{12454} debris and \num{1263}
+analyst objects. By regime: \num{28347} in LEO (apogee below \SI{2000}{km}), \num{1151} in
+MEO, \num{1000} in the GEO band, \num{1742} on highly eccentric orbits and 633 above GEO.
+The LEO share is 86~\%, and LEO is where nearly all collision risk sits. Compare ESA's
+model estimate of about \num{54000} objects larger than \SI{10}{cm}
+\citep{esa2026ser}: the public catalogue is a lower bound, a point we return to in
+\cref{sec:05-holes}.
+\end{workedexample}
+
+\section{Residence: where an orbit spends its time}\label{sec:05-residence}
+
+A circular orbit of radius $a$ sits in one altitude band. An eccentric orbit sweeps from
+perigee $r_p=a(1-e)$ to apogee $r_a=a(1+e)$ and lingers near apogee, where it moves
+slowest. The time it spends in each band follows from Kepler's equation.
+
+\begin{derivation}{time below a radius}
+Measure time from perigee. The eccentric anomaly $E$ relates to radius and time through
+\begin{equation}
+  r = a(1-e\cos E), \qquad n\,t = E - e\sin E,
+  \label{eq:05-kepler}
+\end{equation}
+where $n=\sqrt{\GM/a^3}$ is the mean motion and $\GM$ Earth's gravitational parameter.
+On the outbound half of the orbit ($0\le E\le\pi$) the radius grows monotonically, so the
+object is below radius $R$ from perigee until $E_R$ with
+$\cos E_R = (1-R/a)/e$, and again for the same time on the way back. The fraction of a
+period $T=2\pi/n$ spent below $R$ is therefore
+\begin{equation}
+  f(<R) = \frac{2\,t(E_R)}{T} = \frac{E_R - e\sin E_R}{\pi},
+  \qquad \cos E_R = \frac{1-R/a}{e}, \quad r_p \le R \le r_a ,
+  \label{eq:05-below}
+\end{equation}
+with $f=0$ below perigee and $f=1$ above apogee. The fraction in a band $[R_1,R_2)$ is
+$f(<R_2)-f(<R_1)$, and the fractions of one object over all bands add up to one.
+
+Differentiating gives the radial probability density. With $\dd r = a e \sin E\,\dd E$ and
+$\dd t/\dd E = (1-e\cos E)/n$,
+\begin{equation}
+  p(r) = \frac{1}{\pi}\frac{1-e\cos E}{a e\sin E}
+       = \frac{r}{\pi a\sqrt{a^2e^2-(r-a)^2}}, \qquad r_p<r<r_a .
+  \label{eq:05-pr}
+\end{equation}
+The density is integrable but infinite at perigee and apogee, where the radial velocity
+vanishes; the apogee peak is higher by the factor $r_a/r_p$.
+\end{derivation}
+
+\Cref{fig:05-residence} compares Orrery's band fractions with \cref{eq:05-pr} for an orbit
+with perigee \SI{400}{km} and apogee \SI{1200}{km}: each band's fraction divided by its
+\SI{25}{km} width follows the analytic curve, and the orbit spends about a quarter of its
+time in the top \SI{100}{km}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_residence}
+  \caption{Residence of an eccentric orbit (perigee \SI{400}{km}, apogee \SI{1200}{km},
+  $e=0.055$): Orrery's band fractions per kilometre (bars) and the analytic radial density
+  \cref{eq:05-pr} (dashed). Analytic.}
+  \label{fig:05-residence}
+\end{figure}
+
+\begin{orrerybox}[: residence fractions]
+\orrery{orrery.risk.core.flux.residence\_fractions} evaluates \cref{eq:05-below} for all
+objects and band edges at once (file \texttt{orrery/risk/core/flux.py}):
+\begin{lstlisting}
+def residence_fractions(a_km, e, edges_alt_km) -> np.ndarray:
+    a = np.asarray(a_km, dtype=float)[:, None]
+    ecc = np.clip(np.asarray(e, dtype=float), 0.0, 0.999999)[:, None]
+    R = np.asarray(edges_alt_km, dtype=float)[None, :] + RE
+    rp, ra = a * (1 - ecc), a * (1 + ecc)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        cosE = np.clip((1 - R / a) / np.where(ecc > 0, ecc, 1.0), -1.0, 1.0)
+    E = np.arccos(cosE)
+    f = (E - ecc * np.sin(E)) / np.pi
+    f = np.where(R <= rp, 0.0, np.where(R >= ra, 1.0, f))
+    circ = (ra - rp) < 1e-6
+    f = np.where(circ, (R > a).astype(float), f)
+    f = np.maximum.accumulate(f, axis=1)
+    full = np.concatenate([np.zeros((f.shape[0], 1)), f,
+                           np.ones((f.shape[0], 1))], axis=1)
+    return np.clip(np.diff(full, axis=1), 0.0, 1.0)
+\end{lstlisting}
+The rows are cumulative fractions below each edge; differencing them gives the band
+fractions. Circular orbits are handled separately (a step at $R=a$), and
+\texttt{maximum.accumulate} guards against round-off making the cumulative curve dip.
+The result for the whole catalogue is an $N\times A$ matrix ($N$ objects, $A$ bands) that
+every later step multiplies.
+\end{orrerybox}
+
+\section{Spatial density in shells}\label{sec:05-density}
+
+The residence-weighted count of a band is $N_h=\sum_k f_{kh}$, the sum over objects $k$ of
+their fractions in band $h$. It is the expected number of objects in the band at a random
+instant. Dividing by the volume of the spherical shell gives the mean spatial density
+\begin{equation}
+  \bar n_h = \frac{N_h}{V_h}, \qquad V_h = \tfrac43\pi\left(r_{h,\mathrm{hi}}^3-r_{h,\mathrm{lo}}^3\right)
+          \approx 4\pi r_h^2\,\Delta r ,
+  \label{eq:05-density}
+\end{equation}
+in objects per cubic kilometre, where $r_h$ is the mean radius and $\Delta r$ the band
+width. Orrery keeps $N_h$ separately for each inclination bin and each population group:
+manoeuvrable active payloads (S), non-manoeuvrable active payloads (Su), derelict payloads
+and rocket bodies (D), and debris (N); \cref{ch:07} explains how a satellite is judged
+manoeuvrable.
+
+\begin{workedexample}{the densest band in 2026}
+On 13 November 2026 the band \SIrange{450}{475}{km} holds \num{6226} residence-weighted
+objects, almost all of them Starlink satellites. Its volume is
+$4\pi(\SI{6840.6}{km})^2\times\SI{25}{km}=\SI{1.47e10}{km^3}$, so
+$\bar n = 6226/\num{1.47e10} = \SI{4.2e-7}{km^{-3}}$. The next band up holds
+\num{4035} objects ($\SI{2.7e-7}{km^{-3}}$); a typical band between 500 and \SI{900}{km}
+holds 400--800 objects, densities of $\SIrange{3e-8}{5e-8}{km^{-3}}$. The shells used by
+Starlink are now ten times denser than the historical peak near \SI{800}{km}.
+\Cref{fig:05-shells} shows the profile by group.
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_shells}
+  \caption{The catalogued LEO population on 13 November 2026. Top: residence-weighted
+  objects per \SI{25}{km} band by group (log scale). Bottom: inclination histogram
+  (\ang{1} bins) of objects with apogee below \SI{2000}{km}, stacked by group, with the
+  main families labelled. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:05-shells}
+\end{figure}
+
+\subsection{Inclination families}
+
+The bottom panel of \cref{fig:05-shells} shows why inclination cannot be ignored. LEO is
+not a gas of randomly oriented orbits; it is a handful of families with almost identical
+inclinations. The largest on the snapshot are:
+\begin{itemize}
+  \item \ang{53} (about \num{5100} objects in the \ang{53} bin) and \ang{43} (about
+        \num{3000}): Starlink shells;
+  \item \ang{97}--\ang{99} (about \num{8500}): sun-synchronous Earth observation, rideshare
+        CubeSats and their debris;
+  \item \ang{82}--\ang{83} (about \num{1500}): Soviet-era Cosmos navigation and
+        communications satellites, their SL-8 stages and debris, the population that
+        dominates the list of statistically most concerning derelicts
+        \citep{mcknight2021identifying};
+  \item \ang{70}--\ang{74}: SL-16 (Zenit-2) and SL-3 stages and their payloads;
+  \item \ang{87}--\ang{89}: OneWeb, Iridium and some Chinese constellations.
+\end{itemize}
+Within a family the orbits differ in node, and the node drifts at a rate that depends on
+altitude and inclination (\cref{ch:02}), so over a few years the nodes of a family spread
+around the equator. That justifies longitude averaging. It does \emph{not} justify
+averaging over inclination, because inclination is constant: a family's orbits never
+leave their latitude band, and they all turn at the same latitude.
+
+\section{Latitude crowding}\label{sec:05-latitude}
+
+A satellite on a circular orbit of inclination $i$ moves uniformly in its argument of
+latitude $u$ (the angle from the ascending node). Its latitude obeys
+\begin{equation}
+  \sin\phi = \sin i\,\sin u .
+  \label{eq:05-latitude}
+\end{equation}
+Near the equator $\phi$ changes quickly; near the turning latitude $\phi=\pm i$ (or
+$\pm(180^\circ-i)$ for retrograde orbits) it changes slowly. A family of such orbits with
+uniformly spread nodes is therefore denser near its turning latitudes than near the
+equator.
+
+\begin{derivation}{Kessler's latitude density}
+Over one orbit $u$ is uniform on $[0,2\pi)$, so each $u$ carries probability
+$\dd u/2\pi$. Each latitude $|\phi|<i$ is reached at two values of $u$. Differentiating
+\cref{eq:05-latitude},
+$\cos\phi\,\dd\phi = \sin i\cos u\,\dd u$, and
+$|\cos u| = \sqrt{1-\sin^2\phi/\sin^2 i}$, so
+\begin{equation}
+  p(\phi)\,\dd\phi = 2\cdot\frac{1}{2\pi}\left|\frac{\dd u}{\dd\phi}\right|\dd\phi
+  = \frac{\cos\phi}{\pi\sqrt{\sin^2 i-\sin^2\phi}}\,\dd\phi .
+  \label{eq:05-pphi}
+\end{equation}
+A uniform shell puts a fraction $\tfrac12\cos\phi\,\dd\phi$ of its volume between
+$\phi$ and $\phi+\dd\phi$. The family's density relative to a uniform shell is the ratio:
+\begin{equation}
+  \rho_i(\phi) = \frac{p(\phi)}{\tfrac12\cos\phi} = \frac{2}{\pi\sqrt{\sin^2 i-\sin^2\phi}},
+  \qquad |\phi| < \min(i,180^\circ-i),
+  \label{eq:05-kessler}
+\end{equation}
+and zero at higher latitudes. This is the result of \citet{kessler1981derivation}, who
+derived it to estimate collision lifetimes of Jupiter's outer moons. In the variable
+$s=\sin\phi$ the volume weight is uniform ($\tfrac12\dd s$ on $[-1,1]$), which makes
+$\tfrac12\int\rho_i\,\dd s=1$ easy to check.
+\end{derivation}
+
+\Cref{fig:05-latitude} plots \cref{eq:05-kessler} for four families. At the equator a
+\ang{53} family is $2/(\pi\sin\ang{53}) = 0.80$ times the shell mean; at \ang{50} latitude
+it is 1.6 times; at its turning latitude the density diverges like an inverse square root
+(integrable, so the total is finite). A near-polar family is almost flat until it rises
+steeply in the last few degrees.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_latitude}
+  \caption{Spatial density of a circular-orbit family relative to a uniform shell,
+  \cref{eq:05-kessler}, for the main LEO families. Analytic.}
+  \label{fig:05-latitude}
+\end{figure}
+
+\subsection{Headings and relative speed}
+
+Crowding alone does not set the collision rate; the relative speed matters as much. Two
+satellites at the same point and the same altitude move at the same circular speed $v$, so
+their relative speed depends only on the angle between their headings. Conservation of the
+polar component of angular momentum gives the heading $\beta$ measured from east:
+\begin{equation}
+  \cos i = \cos\phi\,\cos\beta \quad\Longrightarrow\quad \cos\beta = \frac{\cos i}{\cos\phi},
+  \label{eq:05-heading}
+\end{equation}
+with two branches $\pm\beta$ for the ascending (northbound) and descending passes. Two
+headings $\beta_1,\beta_2$ give a relative speed $2v|\sin\tfrac12(\beta_1-\beta_2)|$.
+Averaging over the four equally likely branch pairs,
+\begin{equation}
+  \frac{\mean{v_{\mathrm{rel}}}(\phi)}{v} = \left|\sin\tfrac12(\beta_1-\beta_2)\right| + \left|\sin\tfrac12(\beta_1+\beta_2)\right| .
+  \label{eq:05-vr}
+\end{equation}
+Two members of the \emph{same} family at their turning latitude both head due east (or
+west): $\beta_1=\beta_2=0$ and the relative speed vanishes. A sun-synchronous satellite at
+\ang{97.6} meets a Cosmos derelict at \ang{82.5} near latitude \ang{82}: there
+$\cos\beta_\mathrm{SSO} = \cos\ang{97.6}/\cos\ang{82.4}\approx -1$, so the SSO satellite
+heads west while the Cosmos heads east, and they meet head-on at $2v\approx\SI{15}{km/s}$.
+
+\subsection{The pair factor and the shell average}
+
+Combine density and speed. For two families of residence-weighted counts $N_1,N_2$ in a band
+of volume $V$, the encounter rate density at latitude $\phi$ is proportional to
+\begin{equation*}
+  \frac{N_1}{V}\rho_1(\phi)\;\frac{N_2}{V}\rho_2(\phi)\;\mean{v_\mathrm{rel}}(\phi)\,\sigma .
+\end{equation*}
+Integrating
+over the band with the volume weight $\tfrac12\dd s$ defines the dimensionless
+\emph{latitude-resolved pair factor}
+\begin{equation}
+  L(i_1,i_2) = \frac12\int_{-m}^{m} \rho_1(s)\,\rho_2(s)\,
+  \frac{\mean{v_\mathrm{rel}}(s)}{v}\,\dd s, \qquad m=\min(|\sin i_1|,|\sin i_2|),
+  \label{eq:05-L}
+\end{equation}
+so that the pair rate is $N_1N_2\sigma v L/V$. The traditional \emph{shell average}
+ignores latitude structure: it assumes both families fill the shell evenly and averages the
+crossing speed over a uniform node difference $\Delta\Omega$,
+\begin{equation}
+  U(i_1,i_2) = \mean{2\sin\tfrac{\theta}{2}}_{\Delta\Omega}, \qquad
+  \cos\theta = \cos i_1\cos i_2 + \sin i_1\sin i_2\cos\Delta\Omega ,
+  \label{eq:05-U}
+\end{equation}
+where $\theta$ is the angle between the two orbit planes (equal to the angle between the
+velocities where the orbits cross). For randomly oriented orbits $U$ averages to $4/3$,
+the factor used by \citet{thiele2025orbital} for the CRASH clock (\cref{ch:06}).
+
+\begin{derivation}{handling the singularities}
+The integrand of \cref{eq:05-L} has inverse-square-root singularities at $s=\pm m$ from
+the family with the smaller reach, and, when the two turning latitudes coincide, a
+logarithmic one where both densities diverge together. Orrery substitutes $s=m\sin t$,
+which turns $\rho_\mathrm{small}\,\dd s$ into a bounded integrand:
+\begin{equation}
+  L = \frac{4}{\pi^2 S_b}\int_0^{\pi/2}\frac{\mean{v_\mathrm{rel}}(t)/v}{\sqrt{1-k^2\sin^2 t}}\,\dd t,
+  \qquad k = m/S_b ,
+  \label{eq:05-Lt}
+\end{equation}
+with $S_b$ the larger $|\sin i|$. As $k\to1$ (coinciding turning latitudes) the integral
+has a logarithmic singularity at $t=\pi/2$; Orrery subtracts the value of the speed factor
+there times the complete elliptic integral of the first kind $K(k)$, integrates the smooth
+remainder with 32-point Gauss--Legendre quadrature, and adds $K(k)$ back from the
+arithmetic--geometric mean. Real families also have a spread of inclinations, which keeps
+the coinciding case finite; Orrery tabulates $L$ on a \ang{0.25} grid and smooths it with a
+$\pm\ang{0.5}$ box in both inclinations.
+\end{derivation}
+
+\begin{table}[t]
+  \centering
+  \caption{Ratio $L/U$ of the latitude-resolved to the shell-average pair rate for
+  circular families, computed with \orrery{flux.latitude\_ratio} (no spread) and with the
+  $\pm\ang{0.5}$ spread used by the flux table. Analytic.}
+  \label{tab:05-ratios}
+  \begin{tabular}{@{}llcc@{}}
+    \toprule
+    Families & Example & $L/U$ & with spread \\
+    \midrule
+    \ang{53} $\times$ \ang{53} & Starlink with Starlink & 0.79 & 0.80 \\
+    \ang{97.6} $\times$ \ang{97.6} & SSO with SSO & 1.10 & 1.10 \\
+    \ang{87.9} $\times$ \ang{87.9} & OneWeb with OneWeb & 1.50 & 1.49 \\
+    \ang{53} $\times$ \ang{97.6} & Starlink with SSO & 0.84 & 0.84 \\
+    \ang{0.1} $\times$ \ang{97.6} & equatorial with SSO & 0.64 & 0.64 \\
+    \ang{98.6} $\times$ \ang{82.9} & SSO with Cosmos derelicts & 1.79 & 1.81 \\
+    \ang{97.6} $\times$ \ang{82.5} & SSO with Cosmos derelicts & 2.64 & 2.32 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:05-ratios,fig:05-ratio} show the result. Two lessons stand out. First, most
+same-family and low-inclination pairs are \emph{over}stated by the shell average, by
+15--35~\%: crowding near the turning latitude is real, but that is exactly where members
+of the same family fly side by side at low relative speed. Second, pairs whose turning
+latitudes nearly coincide but whose motions are opposite are \emph{under}stated by a factor
+of 1.8 to 2.6. The \ang{97.6}\,$\times$\,\ang{82.5} pair is the extreme case of a family
+heading west meeting one heading east in the same thin latitude band.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{ch05_ratio_map}
+  \caption{Ratio $L/U$ of latitude-resolved to shell-average pair rates for all pairs of
+  circular-orbit inclinations (no spread). Marked: A \ang{53}$\times$\ang{53};
+  B \ang{97.6}$\times$\ang{82.5}; C \ang{87.9}$\times$\ang{87.9}; D near-equatorial with SSO.
+  The ridge along $i_1+i_2=180^\circ$ is the head-on case. Analytic.}
+  \label{fig:05-ratio}
+\end{figure}
+
+\begin{workedexample}{Starlink against Starlink}
+For $i_1=i_2=\ang{53}$, \cref{eq:05-U} gives $U=1.017$: two \ang{53} orbits with random
+nodes cross at a mean relative speed of about $v$. Evaluating \cref{eq:05-Lt} gives
+$L=0.805$. The ratio $L/U=0.79$ means that a shell-average model overstates collisions
+among Starlink satellites by 26~\% ($1/0.79=1.26$). At \SI{475}{km}, $v=\SI{7.63}{km/s}$, so
+the latitude-resolved pair kernel is $vL=\SI{6.1}{km/s}$ against \SI{7.8}{km/s} for the
+shell average.
+\end{workedexample}
+
+\section{Flux and the encounter rate of one object}\label{sec:05-flux}
+
+With densities and pair kernels in hand, the \emph{flux} on a target is the number of
+objects that cross a unit area per unit time:
+\begin{equation}
+  F_{h,i} = \sum_j \frac{N_{hj}}{V_h}\,K_{h,ij}, \qquad K_{h,ij} = v_h\,L(i,j),
+  \label{eq:05-flux}
+\end{equation}
+where $h$ indexes bands, $i$ and $j$ inclination families, and $v_h$ is the circular speed
+at the band's mid-altitude. Orrery reports $F$ in impacts per square metre per year.
+A target of cross-section $a$ meets objects of cross-section $A_j$ when their centres pass
+within $\sqrt{a/\pi}+\sqrt{A_j/\pi}$, so the effective target area is
+$\sigma = (\sqrt a+\sqrt{A_j})^2$. Averaged over the population this is exact from two
+stored moments:
+\begin{equation}
+  \mean{(\sqrt a+\sqrt A)^2} = a + 2\sqrt a\,\mean{\sqrt A} + \mean{A} .
+  \label{eq:05-sigma}
+\end{equation}
+The encounter rate of one object, summed over the bands it visits with its residence
+fractions $f_h$, is
+\begin{equation}
+  \lambda = \sum_h f_h \sum_j \frac{K_{h,ij}}{V_h}
+  \left( a N_{hj} + 2\sqrt a\, S^{(1)}_{hj} + S^{(2)}_{hj}\right),
+  \label{eq:05-lambda}
+\end{equation}
+where $S^{(1)}_{hj}=\sum_k f_{kh}\sqrt{A_k}$ and $S^{(2)}_{hj}=\sum_k f_{kh}A_k$ are the
+residence-weighted moments of family $j$. The object's own contribution is removed. Since
+encounters in disjoint time intervals are independent to a good approximation, the number
+in a year is Poisson and $P(\geq1) = 1-e^{-\lambda}$ for $\lambda$ per year.
+
+\begin{workedexample}{a Starlink V2 Mini at \SI{475}{km}}
+Take $\bar n = \SI{4.2e-7}{km^{-3}}$, a target of \SI{30}{m^2} (the bus-table value for a
+V2 Mini) meeting objects of similar size, so $\sigma\approx(2\sqrt{30})^2=\SI{120}{m^2}
+=\SI{1.2e-4}{km^2}$, and a pair kernel of \SI{6.1}{km/s}. Then
+$\lambda = 4.2\times10^{-7}\times1.2\times10^{-4}\times6.1\times\num{3.16e7} \approx
+\num{9.7e-3}$ per year. Orrery's full calculation for the snapshot gives a median $\lambda$
+of \num{5.3e-3} per year for manoeuvrable satellites and a 95th percentile over all objects
+of \num{9.9e-3}, consistent with this estimate. Without avoidance, a V2 Mini in that shell
+would expect to hit a catalogued object about once a century; a fleet of several thousand
+would expect tens of collisions a year among its own members. \Cref{ch:06,ch:07} turn this into the
+particle-in-a-box rate and then subtract what avoidance removes.
+\end{workedexample}
+
+\begin{orrerybox}[: the flux table]
+\orrery{flux.build\_flux\_table(pairs, at, groups, alt\_step=25, latitude=True)} builds
+a \texttt{FluxTable} with residence-weighted counts \texttt{n} and moments \texttt{s1},
+\texttt{s2} per (group, band, inclination bin), the band volumes and the pair kernel
+\texttt{v\_rel}. With \texttt{latitude=True} (the default since November 2026) each
+band also keeps a residence-weighted histogram of inclinations on the \ang{0.25} grid, and
+\texttt{collision\_rates} uses each object's own inclination against that histogram, so a
+\ang{97.6} satellite sees the \ang{82.5} Cosmos family through $L(97.6,82.5)$ rather
+than through a bin average. With \texttt{latitude=False} the kernel is the shell average,
+clipped to \SIrange{0.5}{15}{km/s}:
+\begin{lstlisting}
+def _crossing_factor(i1, i2, n_nodes: int = 64) -> np.ndarray:
+    """< 2 sin(theta/2) > over a uniform node difference."""
+    dO = np.linspace(0, 2 * np.pi, n_nodes, endpoint=False)
+    r1, r2 = np.radians(i1)[..., None], np.radians(i2)[..., None]
+    c = np.cos(r1) * np.cos(r2) + np.sin(r1) * np.sin(r2) * np.cos(dO)
+    return np.sqrt(np.clip(2 * (1 - c), 0, 4)).mean(axis=-1)
+\end{lstlisting}
+(\texttt{orrery/risk/core/flux.py}). The GEO band uses a fixed \SI{0.5}{km/s}, a judgement
+for drifting and inclined derelicts against the station-kept belt. On the 13 November 2026
+snapshot the latitude-resolved table gives \num{41.1} expected collisions per year among
+all catalogued pairs with no avoidance at all; the shell-average table gives \num{48.7}.
+The difference, 16~\%, is the net effect of \cref{tab:05-ratios} on today's population,
+dominated by Starlink-against-Starlink pairs.
+\end{orrerybox}
+
+\section{How shell averaging biases rates}\label{sec:05-bias}
+
+It is worth asking in general why averaging moves the answer. A collision rate is an
+integral of a \emph{product} of densities and speeds. Averaging each factor over latitude
+before multiplying replaces $\mean{\rho_1\rho_2 v_\mathrm{rel}}$ by
+$\mean{\rho_1}\mean{\rho_2}\mean{v_\mathrm{rel}}$, and the difference is the covariance
+of the three. When high density coincides with low speed (same family near its turning
+latitude) the covariance is negative and the shell average overstates the rate; when high
+density coincides with high speed (opposed families at a shared turning latitude) it is
+positive and the shell average understates it. The same logic applies to every other
+average in this book: averaging over altitude within a \SI{50}{km} shell of the source-sink
+model (\cref{ch:08}), over cross-section within a species, and over solar activity within a
+year (\cref{ch:09}).
+
+The bias matters most for \emph{attribution}. The total rate on the snapshot moves by
+16~\%, which is small next to the factor-of-two uncertainty in cross-sections. But the
+share of collision risk carried by the sun-synchronous fleet against the Cosmos derelicts
+roughly doubles, and that changes which derelicts look most worth removing
+\citep{mcknight2021identifying} and how risk is shared between operators (\cref{ch:12}).
+
+\begin{holebox}[: circular orbits and a fixed inclination spread]
+\textbf{What is missing.} The latitude profile \cref{eq:05-kessler} and the heading law
+\cref{eq:05-heading} are for circular orbits; Orrery gives eccentric orbits the circular
+profile and ignores their radial velocity. The $\pm\ang{0.5}$ inclination spread is a
+modelling choice, not a measurement.
+\textbf{Which way it biases.} Eccentric objects (mostly rocket bodies and debris on
+transfer orbits) cross bands at an angle, adding a radial component to the relative
+speed: rates involving them are slightly understated. The spread matters only where
+turning latitudes nearly coincide: without it the \ang{97.6}$\times$\ang{82.5} ratio is
+2.64, with it 2.32, and at exactly \ang{98}$\times$\ang{82} it would be 3.7.
+\textbf{How big.} A few per cent on totals; up to $\pm15$~\% on SSO-against-Cosmos pair rates.
+\textbf{What would fix it.} Use each family's measured inclination distribution (the
+histogram Orrery already keeps) without extra smoothing, and add the radial velocity of
+eccentric orbits to \cref{eq:05-vr}; better still, compute rates from propagated
+ephemerides \citep{hall2021expected}.
+\end{holebox}
+
+\section{Reconstructing the catalogue back in time}\label{sec:05-reconstruction}
+
+Indicators need a history and a reference year (\cref{ch:13}). The obvious way to get a
+past population is to use the element sets that were current at the time. A public user
+can download historical element sets, but bulk history is costly to fetch politely
+(\cref{ch:03}) and Orrery's own store only starts in April 2026. Orrery therefore uses a
+\emph{survivor reconstruction}: the population on date $t$ is every object launched
+before $t$ and still in orbit at $t$ (from launch and decay dates), placed at its
+\emph{current} orbit.
+
+Two errors follow. Objects that decayed between $t$ and today have no stored orbit and are
+missing. Objects still in orbit have moved: they have decayed, been manoeuvred, or, like
+thousands of Starlink satellites in 2025--26, been lowered to a new shell. Orrery records the
+first error as the \emph{coverage}
+\begin{equation}
+  c(t) = \frac{\text{objects in orbit at $t$ with a stored orbit}}{\text{objects in orbit at $t$}} .
+  \label{eq:05-coverage}
+\end{equation}
+If the missing objects were distributed like the survivors, densities would be low by the
+factor $c$ and pair rates by $c^2$, so $\hat C=C_\mathrm{raw}/c^2$. They are not: the
+missing objects are the ones that decayed, so they were lower and, being from the same
+families, overlapped the same bands. Orrery therefore stores the geometric mean
+$\sqrt{C_\mathrm{raw}\hat C}=C_\mathrm{raw}/c$ as the value and the raw and fully corrected
+values as the interval, and it does not store reconstructions with $c<0.5$
+(\texttt{assess\_orbits.MIN\_COVERAGE}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_reconstruction}
+  \caption{Survivor reconstructions on 1 July of each year. Left: coverage
+  \cref{eq:05-coverage}. Right: expected collisions per year among all catalogued pairs
+  with no avoidance, raw, corrected by $1/c^2$, and the geometric mean Orrery stores.
+  Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:05-reconstruction}
+\end{figure}
+
+\begin{workedexample}{the 2014 reference year}
+The 2014 reconstruction has \num{23746} objects in orbit on 1 July 2014, of which
+\num{14367} still have a stored orbit: $c=0.605$. The raw all-pairs rate is
+\num{0.121} per year; the corrected value is $0.121/0.605^2=0.331$; Orrery stores the
+geometric mean $0.121/0.605=0.200$ with the interval $[0.121, 0.331]$. The 2026 value is
+\num{41.1}, so on this measure the catalogued collision hazard (before avoidance) has grown
+by a factor of about 200 in twelve years. \Cref{fig:05-reconstruction} shows the series:
+flat until 2020, then rising steeply as Starlink fills its shells.
+\end{workedexample}
+
+\begin{orrerybox}[: reconstructions and stored snapshots]
+\orrery{orbits\_data.snapshot(pop, at)} computes every ``now'' quantity for the
+population in orbit at \texttt{at}, using each object's best stored state;
+\orrery{assess\_orbits.backfill} builds yearly reconstructions from 2005 with
+\texttt{correction = 1/coverage}, and weekly snapshots from the element sets Orrery held
+at the time. A series never mixes the two bases: reconstructions are kept only before the
+first weekly snapshot covering at least half the catalogue (ARCHITECTURE section 8). The
+monthly object counts since 1957 (\orrery{population\_monthly}) need only launch and decay
+dates, so they are complete back to Sputnik.
+\end{orrerybox}
+
+\begin{holebox}[: survivor reconstructions]
+\textbf{What is missing.} The orbits of objects that have since re-entered, and the
+historical orbits of those that survive.
+\textbf{Which way it biases.} Missing objects make past densities too low, so past rates
+too low and growth too fast. Moving survivors to today's orbits can bias either way: a
+Starlink satellite launched in 2022 to \SI{550}{km} and lowered to \SI{480}{km} in 2026
+is counted in the 2022 reconstruction at \SI{480}{km}, crowding a shell that was emptier
+then. Debris clouds are counted at today's, more decayed, spread.
+\textbf{How big.} Coverage is 0.55--0.65 for 2005--2021; the stored interval spans a
+factor of $1/c\approx1.6$--1.8 each way around the value. The relocation error is not
+bounded by that interval.
+\textbf{What would fix it.} Historical element sets for the reference years (from
+Space-Track's history service, fetched within its rate limits), or published catalogue
+counts for cross-checks \citep{esa2026ser}.
+\end{holebox}
+
+\section{Holes in the population itself}\label{sec:05-holes}
+
+\begin{holebox}[: a catalogue is not a population]
+\textbf{What is missing.} Objects below the tracking threshold (about \SI{10}{cm} in LEO,
+nearer \SI{1}{m} at GEO), classified objects, and catalogued objects without a public
+orbit. ESA estimates about \num{54000} objects larger than \SI{10}{cm} and 1.2 million of
+\SIrange{1}{10}{cm} \citep{esa2026ser}; the snapshot has \num{32873} usable orbits.
+\textbf{Which way it biases.} Every density and rate in this chapter is a lower bound on
+the real environment. Mission-ending impacts are dominated by the untracked 1--\SI{10}{cm}
+population (\cref{ch:07,ch:12}).
+\textbf{How big.} For objects above \SI{10}{cm}, perhaps a factor of 1.5 in number; for
+mission loss, an order of magnitude.
+\textbf{What would fix it.} Model populations (ESA MASTER, NASA ORDEM) cited, not
+reproduced, and new sensors such as commercial radar. Orrery adds an approximate
+1--\SI{10}{cm} flux for mission loss scaled to ESA's counts; it is labelled approximate
+everywhere.
+\end{holebox}
+
+\begin{holebox}[: sizes and masses]
+\textbf{What is missing.} Measured cross-sections. The public catalogue gives at most a
+radar cross-section class. Orrery's bus table assigns average projected areas by name
+(Starlink V2 Mini about \SI{30}{m^2}, an SL-16 stage about \SI{40}{m^2}), then DISCOS
+areas, then radar cross-sections, then type defaults (payload \SI{2}{m^2}, rocket body
+\SI{10}{m^2}, debris \SI{0.05}{m^2}).
+\textbf{Which way it biases.} Rates scale with $\sigma$, so a factor of two in area is a
+factor of two in a same-species rate. Before the bus table existed, Starlink V2 Mini pairs
+were understated about fifteen-fold.
+\textbf{How big.} Bus-table values are marked approximate; Orrery's forecast samples a
+lognormal area multiplier with $\sigma_{\ln}=0.35$ (about $\pm40$~\%).
+\textbf{What would fix it.} Operator-published dimensions and attitude laws, or
+light-curve and radar-derived sizes.
+\end{holebox}
+
+\section{Summary}\label{sec:05-summary}
+
+A population model turns a catalogue into densities and pair kernels. Residence fractions
+from Kepler's equation spread each eccentric orbit over the bands it crosses. Densities are
+residence-weighted counts per band volume. Because LEO consists of a few inclination
+families, density varies with latitude as $2/(\pi\sqrt{\sin^2i-\sin^2\phi})$, and relative
+speed follows from headings that depend on latitude. Integrating density times speed over
+latitude gives pair rates that differ from the shell average by $-35$~\% to $+160$~\%,
+with the largest effect for sun-synchronous satellites against the Cosmos derelicts. Flux
+and per-object encounter rates follow with an exact population average of the combined
+cross-section. Past populations are survivor reconstructions whose coverage must be
+reported and whose corrections are bounded, not exact. Every number is a lower bound on the
+real environment and is only as good as the cross-sections that go into it.
+
+\begin{exercises}
+  \item Starting from \cref{eq:05-kepler}, derive \cref{eq:05-below} and show that the
+        fraction of time spent above the semi-major axis ($R=a$) is
+        $\tfrac12+e/\pi$. Evaluate it for $e=0.055$.
+  \item An orbit has perigee \SI{350}{km} and apogee \SI{2350}{km}. Compute the fraction of
+        its period spent below \SI{2000}{km} and the fraction in the band
+        \SIrange{350}{375}{km}. Check your answers with
+        \orrery{flux.residence\_fractions}.
+  \item Show that $\tfrac12\int_{-\sin i}^{\sin i}\rho_i(s)\,\dd s = 1$ for
+        \cref{eq:05-kessler}, using $s=\sin\phi$.
+  \item For a \ang{53} family, compute the relative density at latitudes \ang{0},
+        \ang{30}, \ang{50} and \ang{52.5}. At which latitude is it equal to the shell mean?
+  \item Show that for orbits with isotropically random orientation the mean of
+        $2\sin(\theta/2)$ is $4/3$, where $\theta$ is uniformly distributed on the sphere.
+        What does this imply for the shell-average kernel of a mixed population?
+  \item Using \cref{eq:05-heading}, compute the headings of a \ang{97.6} satellite and an
+        \ang{82.5} satellite at latitude \ang{80} and their relative speed at
+        \SI{800}{km}. Compare with the shell-average speed $vU(97.6,82.5)$.
+  \item A band at \SI{775}{km} holds 300 residence-weighted objects of mean area
+        \SI{1}{m^2} and mean $\sqrt A=\SI{0.6}{m}$. Compute $\bar n$ and the encounter rate
+        of a \SI{10}{m^2} target, using a pair kernel of \SI{10}{km/s}. Use
+        \cref{eq:05-sigma}.
+  \item (Coding.) Load the snapshot population with
+        \orrery{orbits\_data.load\_population}, build flux tables with
+        \texttt{latitude=True} and \texttt{False}, and list the five bands whose rates
+        change most. Explain each in terms of the families present.
+  \item ($\star$) Derive \cref{eq:05-Lt} from \cref{eq:05-L} with $s=m\sin t$, and show
+        that the remaining singularity when $k\to1$ is logarithmic.
+  \item ($\star$) A reconstruction has coverage $c=0.6$, and the missing objects were all in
+        bands below \SI{500}{km} where the survivors are 30~\% of the population. Estimate
+        the bias of the $1/c^2$ correction for the all-LEO rate. Is the geometric mean a
+        better or worse estimate here?
+  \item (Critique.) A report states that ``shell-averaged models overstate collision
+        risk by 16~\%, so they are conservative''. Using \cref{tab:05-ratios}, explain why
+        this is wrong for attribution between operators.
+  \item (Critique.) Why can a survivor reconstruction show a growing collision rate for
+        a year in which no object was launched? Give two mechanisms.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{kessler1981derivation} is the origin of the latitude density and still the
+clearest derivation; \citet{kessler1978collision} applies the kinetic-gas view to the
+Earth's satellite population and introduced the debris-belt argument. \citet{klinkrad2006space}
+covers population models, flux and the ESA MASTER approach in depth; \citet{vallado2013fundamentals}
+is the reference for the orbital mechanics. \citet{letizia2016assessment} build an
+environmental index on catalogue flux of the same kind as Orrery's.
+\citet{hall2021expected} computes expected collision rates from propagated ephemerides
+rather than densities, the natural next step beyond this chapter; \citet{thiele2025orbital}
+use the shell-average approach for the CRASH clock. ESA's annual environment report
+\citep{esa2026ser} gives the population numbers this book quotes for comparison.
+\end{furtherreading}

@@ -29,8 +29,8 @@
   },
   {
    "id": "nom-008-clock-synchronisation/procedure-steps/step-1-read-the-onboard-clock-and-its-time-reference",
-   "en_hash": "33e36d3e6291581b",
-   "fr_hash": "db91ef35adf4673c"
+   "en_hash": "a9f523cd61a331a0",
+   "fr_hash": "98996824ab5c357f"
   },
   {
    "id": "nom-008-clock-synchronisation/procedure-steps/step-2-assess-the-offset-against-expected-drift",
@@ -44,13 +44,13 @@
   },
   {
    "id": "nom-008-clock-synchronisation/procedure-steps/step-4-send-the-time-correction",
-   "en_hash": "3efba9a2c0a6bd42",
-   "fr_hash": "91c4be9cab9c5fc1"
+   "en_hash": "5fe7dede16a78e77",
+   "fr_hash": "fe392856fe97547b"
   },
   {
    "id": "nom-008-clock-synchronisation/procedure-steps/step-5-verify-the-correction",
-   "en_hash": "7ad07de79e5080fe",
-   "fr_hash": "1000a93d5918f131"
+   "en_hash": "98c028bb1d62596d",
+   "fr_hash": "78eae63cc503a768"
   },
   {
    "id": "nom-008-clock-synchronisation/procedure-steps/step-6-validate-the-clock-rate",
@@ -69,9 +69,9 @@
   },
   {
    "id": "nom-008-clock-synchronisation/post-conditions",
-   "en_hash": "6b9ae2f8042977ac",
-   "fr_hash": "e8413e4bfd043404"
+   "en_hash": "bac86a9710c2aab6",
+   "fr_hash": "9c39b09c0ae1d31d"
   }
  ],
- "en_commit": "d55eff7"
+ "en_commit": "94106f9"
 }

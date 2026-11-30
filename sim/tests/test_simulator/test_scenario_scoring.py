@@ -162,7 +162,7 @@ def test_commands_before_the_fault_do_not_count(cat):
 def test_link_refused_command_is_wrong_not_done(cat):
     s = _scorer(cat, EXP[:2])
     cmd = cat.get("GET_PARAM")
-    s.observe_tc(150.0, 20, 3, encode("GET_PARAM", {"param_id": 0x014C}, catalog=cat), 0x65, 9,
+    s.observe_tc(150.0, 20, 1, encode("GET_PARAM", {"param_id": 0x014C}, catalog=cat), 0x65, 9,
                  link_refused=True)
     r = s.evaluate(900.0)["responses"][1]
     assert r["status"] == "wrong" and "not uplinked" in r["note"]["text"]

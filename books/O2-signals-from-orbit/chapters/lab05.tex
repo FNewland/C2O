@@ -1,0 +1,171 @@
+\section{Lab 5: Measure a noise floor}\label{page:lab05}
+\begin{lede}Find the signal-free parts of a real satellite recording, measure $N_0$ bin by bin, test whether the noise is white, Gaussian and steady, and then see why the "noise" in SatNOGS audio behaves the opposite way.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have a number for $N_0$ in a recording's own units, a check that it is right (the sample power must equal the integral of $N_0(f)$ over frequency), three tests of the AWGN model of \S\ref{sec:ch05-5.2}, and a control that tells statistics from hardware. You will also have seen that FM-discriminator audio is not a place to measure $N_0$ (\cref{page:ch05}, \S\ref{sec:ch05-5.9}).
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{The 401.025\,MHz recording}, \code{tmicrosat2\_chan100k.cf32} (241\,MB, complex float32 at 100\,kS/s, 0\,Hz = nominal downlink): \hyperref[appB:station-recordings]{Appendix B: station recordings}.
+\item \textbf{Python 3} with numpy, scipy and matplotlib (\hyperref[appB:python]{Appendix B: Python setup}), and \code{pip install soundfile} for step 7 (it reads Ogg Vorbis).
+\item \textbf{Internet access} to the SatNOGS Network for step 7 (\hyperref[appB:satnogs]{Appendix B: SatNOGS}). The audio file is 6\,MB.
+\item About 1\,GB of free memory: the waterfall of the whole file is 29\,408 rows × 1024 bins of float32.
+\end{itemize}
+
+The complete script is \code{lab05\_noise.py} (not yet published with the book's sources); it ran in 27\,s here, and produced every output shown below.
+
+\begin{workedbox}{Steps: From a recording to a tested noise floor}
+\begin{steps}
+\item \phantomsection\label{lab05:step-1}\textbf{Make a density-scaled waterfall.} Hann-windowed 1024-point FFTs, each scaled by $1/(f_s\sum w^2)$. That scaling turns bin power into power per hertz, with the window's noise bandwidth (1.5 bins, \S\ref{sec:ch05-5.3}) already accounted for, so the mean of a noise-only bin is $N_0$.
+
+\begin{codeblock}
+import numpy as np
+fs, N = 100e3, 1024
+x = np.memmap("tmicrosat2_chan100k.cf32", dtype=np.complex64, mode="r")
+nrow = x.size // N
+w = np.hanning(N)
+F = np.empty((nrow, N), np.float32)
+for r0 in range(0, nrow, 2000):                      # 2000 rows at a time
+    y = np.asarray(x[r0*N:min(r0+2000, nrow)*N]).reshape(-1, N)
+    F[r0:r0+y.shape[0]] = np.abs(np.fft.fftshift(np.fft.fft(y*w, axis=1), axes=1))**2 / (fs*np.sum(w**2))
+f = np.fft.fftshift(np.fft.fftfreq(N, 1/fs))
+t = np.arange(nrow) * N / fs
+\end{codeblock}
+
+\begin{codeblock}
+rows 29408, row length 10.24 ms, bin width 97.7 Hz
+\end{codeblock}
+\item \phantomsection\label{lab05:step-2}\textbf{Find the signal-free rows.} Average each row's density over the central ±20\,kHz, smooth over 9 rows, and mark rows more than 1\,dB above the median as busy. The median is the noise level because the bursts fill only about 8\,\% of the time. Then stay 1\,s (100 rows each side) away from anything busy, so that burst edges and filter tails do not leak in.
+
+\begin{codeblock}
+p = F[:, np.abs(f) < 20e3].mean(1)
+p = np.convolve(p, np.ones(9)/9, "same")
+busy = 10*np.log10(p / np.median(p)) > 1.0
+quiet = ~np.convolve(busy, np.ones(200), "same").astype(bool)
+\end{codeblock}
+
+\begin{codeblock}
+signal-free rows: 22452 (229.9 s of 301.1 s)
+\end{codeblock}
+
+Look at panel (a) of Figure~\ref{fig:lab05-1}: the blue points are what you keep. They cover the gaps between the five groups of bursts.
+\item \phantomsection\label{lab05:step-3}\textbf{Measure} $\boldsymbol{N_0}$\textbf{, bin by bin, and check it.} Average the signal-free rows. Then check the result against the samples themselves: the mean power of a complex sample must equal the integral of the PSD over the band, $\sum N_0(f)\,\Delta f$.
+
+\begin{codeblock}
+N0 = F[quiet].mean(0)                      # file units per Hz, one value per bin
+mid = np.abs(f) < 0.4*fs
+rows = np.flatnonzero(quiet)
+q = np.concatenate([np.asarray(x[r*N:(r+1)*N]) for r in rows])
+print(np.median(N0[mid]), np.mean(np.abs(q)**2), N0.sum()*fs/N, np.median(N0[mid])*fs)
+\end{codeblock}
+
+\begin{codeblock}
+N0 (median over |f| < 40 kHz) = 4.888e-08 per Hz = -73.1 dB re 1 per Hz
+pedestal tilt over |f| < 40 kHz: 1.14 dB peak to peak
+check: sample power 4.223e-03  vs  integral of N0(f) df 4.223e-03  vs  N0 x fs 4.888e-03
+\end{codeblock}
+
+The first two agree exactly, as they must (Parseval's theorem). The third, "$N_0 \times f_s$", is 16\,\% too big: it assumes the floor is flat across the whole 100\,kHz, but the channel filter rolls it off beyond ±40\,kHz (panel b). Keep $N_0$ per bin for that reason.
+\item \phantomsection\label{lab05:step-4}\textbf{Is it Gaussian?} Compute the excess kurtosis and skew of I and Q, their power ratio and their correlation. For 23 million Gaussian samples the excess kurtosis should be 0 with a standard error of $\sqrt{24/n} \approx 0.001$.
+
+\begin{codeblock}
+from scipy import stats
+print(stats.kurtosis(q.real), stats.kurtosis(q.imag), np.sqrt(24/q.size),
+      stats.skew(q.real), q.real.var()/q.imag.var(), np.corrcoef(q.real, q.imag)[0, 1])
+\end{codeblock}
+
+\begin{codeblock}
+excess kurtosis I 0.0023, Q 0.0006 (standard error 0.0010); skew I -0.0011;
+I/Q power ratio 0.9993; I-Q correlation 0.0001
+\end{codeblock}
+
+Gaussian, balanced and uncorrelated, to the precision 230\,s of noise allows. (I is 2.3 standard errors from zero; with two components and two statistics tested, one value that far out is not surprising.)
+\item \phantomsection\label{lab05:step-5}\textbf{Is it white?} Two views. In frequency, the \phantomsection\label{lab05:t-spectral-flatness}\term{spectral flatness} (geometric mean over arithmetic mean of $N_0$ across the band you will use) is 1 for a perfectly flat floor. In time, white noise has zero correlation between neighbouring samples.
+
+\begin{codeblock}
+flat = np.exp(np.mean(np.log(N0[mid]))) / np.mean(N0[mid])
+r1 = np.vdot(q[:-1], q[1:]) / np.vdot(q, q)
+\end{codeblock}
+
+\begin{codeblock}
+spectral flatness over |f| < 40 kHz: 0.9996 (1 = perfectly flat)
+lag-1 autocorrelation 0.153 (white: 0 +- 0.0002)
+\end{codeblock}
+
+Both are right. Within ±40\,kHz the floor is flat. But the samples are correlated, because the filter that cut this file down to 100\,kHz rolled off the band edges, and a non-flat spectrum anywhere means correlated samples. For a signal inside ±40\,kHz, treat the noise as white; for anything that uses every sample independently (a sample-level detector, say), remember the correlation.
+\item \phantomsection\label{lab05:step-6}\textbf{Is it steady? Use a control.} Average the signal-free rows in blocks of 10 rows (0.1\,s) and look at the spread. Then run white noise of the same length through the same estimator: that spread is what statistics alone produces.
+
+\begin{codeblock}
+blk = 10
+nb = rows.size // blk
+bp = F[rows[:nb*blk]][:, mid].mean(1).reshape(nb, blk).mean(1)
+tb = t[rows[:nb*blk]].reshape(nb, blk).mean(1)
+print(bp.std()/bp.mean(), 10*np.log10(bp[tb > 250].mean() / bp[tb < 200].mean()))
+\end{codeblock}
+
+\begin{codeblock}
+0.1 s blocks: std/mean 0.030; first 200 s vs last 50 s: -0.27 dB
+\end{codeblock}
+
+\cref{page:ch05}'s script ran the white-noise control: 1.5\,\% spread. The recording's 3.0\,\% is about twice that, and panel (c) of Figure~\ref{fig:lab05-2} shows why: the floor steps down by about 0.27\,dB after 250\,s. Something in the receiving chain changed slightly near the end of the pass. Measure $N_0$ near, in time, the burst whose $C/N_0$ you want (\hyperref[page:lab06]{Lab~6}).
+\item \phantomsection\label{lab05:step-7}\textbf{Noise in FM audio.} SatNOGS stations publish, for each observation, the output of an FM discriminator as Ogg Vorbis audio. Take a 9600-baud pass of the 437\,MHz satellite of \cref{page:ch04} (CANVAS), observed by station PE0SAT-21 on 2 October 2026:
+
+\begin{codeblock}
+import json, urllib.request, soundfile as sf
+obs = json.load(urllib.request.urlopen(
+    "https://network.satnogs.org/api/observations/15108081/?format=json", timeout=30))
+urllib.request.urlretrieve(obs["payload"], "satnogs_15108081.ogg")
+a, fa = sf.read("satnogs_15108081.ogg")
+seg = int(0.1*fa); nb = a.size // seg
+ap = 10*np.log10((a[:nb*seg].reshape(nb, seg)**2).mean(1))      # power in 0.1 s blocks
+\end{codeblock}
+
+\begin{codeblock}
+audio: 347.5 s at 48000 Hz, mode GMSK 9600 Bd, client 1.8.1
+audio block power: median -8.13 dB, 5th pct -13.79 dB; blocks more than 2 dB below the median: 313
+  audio noise PSD at  1000 Hz: +0.0 dB re 1 kHz
+  audio noise PSD at  4000 Hz: -1.4 dB re 1 kHz
+  audio noise PSD at  8000 Hz: -3.9 dB re 1 kHz
+  audio noise PSD at 10000 Hz: -18.8 dB re 1 kHz
+  audio noise PSD at 12000 Hz: -56.5 dB re 1 kHz
+audio noise excess kurtosis -0.627 (Gaussian: 0)
+\end{codeblock}
+
+Look for: in panel (d) of Figure~\ref{fig:lab05-2}, the audio power \emph{drops}, by up to 6–7\,dB, whenever a burst arrives, at a regular cadence. An FM discriminator's output between bursts is the discriminator's response to noise alone, which is loud; when a carrier stronger than the noise arrives, it "captures" the discriminator and the noise falls. This is \phantomsection\label{lab05:t-fm-quieting}\term{FM quieting}. The audio noise is also strongly shaped by the station's filters (it falls by 57\,dB from 1 to 12\,kHz) and is not Gaussian (excess kurtosis −0.63). None of it is the RF noise floor, and $N_0$ cannot be read from it.
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab05_noise_floor.png}
+\caption{(a) Choosing signal-free rows. (b) $N_0(f)$ in file units: flat to 1.1\,dB over ±40\,kHz. Source: tmicrosat2\_chan100k.cf32, \emph{scripts/labs-recordings/lab05\_noise\_floor.py}.}\label{fig:lab05-1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab05_noise_floor2.png}
+\caption{(c) The floor's stability in 0.1\,s blocks, with a small step late in the pass. (d) In FM-discriminator audio the power falls when a burst arrives. Data for panel (d): SatNOGS Network observation 15108081 (station PE0SAT-21), CC~BY-SA~4.0; figure CC~BY-SA~4.0. Source: tmicrosat2\_chan100k.cf32 and that observation's audio, \emph{scripts/labs-recordings/lab05\_noise\_floor.py}.}\label{fig:lab05-2}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item $\boldsymbol{N_0}$ \textbf{comes out 10$\times$ too big or too small.} Check the scaling: $|X|^2/(f_s\sum w^2)$, not $|X|^2/N$. The check in step 3 (sample power $= \sum N_0\,\Delta f$) catches any scaling error.
+\item \textbf{Almost no signal-free rows.} Your signal is continuous (the 146\,MHz BPSK beacon is on about 98\,\% of the time). Use signal-free \emph{bins} instead: frequencies the signal never reaches, or a low percentile per bin rescaled to the mean, as the project's characterisation did for that file.
+\item \textbf{Kurtosis far from zero.} A steady tone in the band (Figure~\ref{fig:ch05-11}) makes it negative; impulsive interference or a burst you did not exclude makes it positive. Plot the histogram on a log scale and look at the tails.
+\item \textbf{Memory error.} Build the waterfall for a slice of the file (say 60\,s) instead of all of it.
+\item \textbf{\code{soundfile} cannot open the .ogg.} Your libsndfile is too old for Vorbis; convert with \code{ffmpeg -i in.ogg out.wav} and read the WAV.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Repeat steps 2–6 on the 437\,MHz recording, \code{canvas\_chan100k.cf32}. Find the tone near −43.3\,kHz, and measure the excess kurtosis with and without it notched out (\cref{page:ch05} found −0.021 and −0.008).
+\item For the 146\,MHz recording, measure $N_0$ from the bins at $|f| = 7.5$--$9.5$\,kHz, where the signal never reaches, and compare with a 25th-percentile-per-bin estimate.
+\item With your own SDR: record 30\,s with the antenna connected and 30\,s with a 50\,Ω load on the input, at the same gain. The difference in $N_0$ tells you whether the sky and site or the receiver dominates (\S\ref{sec:ch05-5.10}). This step cannot be run here; it needs live hardware.
+\item Download a SatNOGS observation whose waterfall shows no signal (vetted "without signal") and repeat step 7. Is there still a cadence of dips?
+\end{itemize}

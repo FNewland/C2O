@@ -54,13 +54,13 @@
   },
   {
    "id": "ctg-027-gps-time-synchronisation-and-aocs-recovery/procedure-steps/step-4-verify-continued-aocs-operation-if-not-in-safeboot",
-   "en_hash": "c543b1d05a13c450",
-   "fr_hash": "4b847f5e22fe87ed"
+   "en_hash": "25f4e7f7135fd2fe",
+   "fr_hash": "f2cd5f9f9a7290ac"
   },
   {
    "id": "ctg-027-gps-time-synchronisation-and-aocs-recovery/procedure-steps/step-5-aocs-re-commissioning-if-entered-safeboot",
    "en_hash": "349eb2c99486c39e",
-   "fr_hash": "9910af1488875aaf"
+   "fr_hash": "d57db1c0c36791af"
   },
   {
    "id": "ctg-027-gps-time-synchronisation-and-aocs-recovery/procedure-steps/step-6-post-recovery-verification",
@@ -79,9 +79,9 @@
   },
   {
    "id": "ctg-027-gps-time-synchronisation-and-aocs-recovery/references",
-   "en_hash": "66322f8c8b1d0626",
-   "fr_hash": "f2c665744b260d49"
+   "en_hash": "e11117be97fa5f1c",
+   "fr_hash": "7da2be5654779b4b"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

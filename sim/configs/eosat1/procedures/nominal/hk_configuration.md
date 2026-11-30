@@ -133,3 +133,5 @@ enabled SIDs are arriving at the configured intervals.
 ---
 *AIG --- Artificial Intelligence Generated Content*
 *Reference: https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
+
+**NEXT:** NOM-001 (Pass Startup)

@@ -220,8 +220,8 @@ violated, and nothing alarms.
 |-------------------|----------|---------------|--------------------------------------|
 | PAYLOAD_SET_MODE  | S8,S1    | mode (0/1/2/3) | Set payload operating mode           |
 | HK_REQUEST        | S3,S27   | sid=6         | Request payload housekeeping packet  |
-| GET_PARAM         | S20,S3   | param_id      | Read individual payload parameter    |
-| SET_PARAM         | S20,S1   | param_id, val | Modify payload config parameter      |
+| GET_PARAM         | S20,S1   | param_id      | Read individual payload parameter    |
+| SET_PARAM         | S20,S3   | param_id, val | Modify payload config parameter      |
 
 ### 7.1 Typical Imaging Sequence {#71-typical-imaging-sequence}
 

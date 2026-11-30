@@ -1,4 +1,5 @@
 slot: {en: "Week 3 · Day 5", fr: "Semaine 3 · Jour 5"}
+slot_term: {en: "Week 12 · Review of the whole mission", fr: "Semaine 12 · revue de toute la mission"}
 title: {en: "Debrief, synthesis and pathways", fr: "Débriefing, synthèse et parcours"}
 subtitle: {en: "What the simulations taught us, how design decisions came back as operations, and where you go from here", fr: "Ce que les simulations nous ont appris, comment les décisions de conception sont revenues sous forme d'exploitation, et la suite pour vous"}
 slides:
@@ -11,10 +12,12 @@ slides:
   - {en: "Present a final mission review to your peers", fr: "Présenter une revue de mission finale à vos pairs"}
   - {en: "Name concrete next steps into the Canadian space sector", fr: "Nommer des étapes concrètes pour entrer dans le secteur spatial canadien"}
 - kind: steps
-  k: {en: "Morning debrief", fr: "Débriefing du matin"}
+  k:
+    term: {en: "Debrief", fr: "Débriefing"}
+    intensive: {en: "Morning debrief", fr: "Débriefing du matin"}
   h: {en: "Led by the student Flight Directors", fr: "Mené par les directeurs de vol étudiants"}
   items:
-  - {en: "Each FD: what the shift set out to do, what it did, what it left open", fr: "Chaque FD : ce que le quart devait faire, ce qu'il a fait, ce qu'il a laissé en suspens"}
+  - {en: "Each FD: what the shift set out to do, what it did, what it left open", fr: "Chaque DV : ce que le quart devait faire, ce qu'il a fait, ce qu'il a laissé en suspens"}
   - {en: "Observers present to operators, axis by axis, with timestamps", fr: "Les observateurs présentent aux opérateurs, axe par axe, horodatage à l'appui"}
   - {en: "Operators accept one point and defend one point per axis", fr: "Les opérateurs acceptent un point et en défendent un par axe"}
   - {en: "Cross-team synthesis: what both teams got wrong is a training finding, not a team finding", fr: "Synthèse entre équipes : ce que les deux équipes ont manqué relève de la formation, pas d'une équipe"}
@@ -34,10 +37,12 @@ slides:
   - [{en: "Load-shed order fixed in design", fr: "Ordre de délestage fixé à la conception"}, {en: "Under-voltage response was already decided for you", fr: "La réponse à la sous-tension était déjà décidée pour vous"}]
 - kind: bullets
   k: {en: "Final mission review", fr: "Revue de mission finale"}
-  h: {en: "This afternoon, within the cohort", fr: "Cet après-midi, au sein de la cohorte"}
+  h:
+    term: {en: "In the studio, within the cohort", fr: "En atelier, au sein de la cohorte"}
+    intensive: {en: "This afternoon, within the cohort", fr: "Cet après-midi, au sein de la cohorte"}
   items:
   - {en: "Your mission from need to operations, in one story", fr: "Votre mission, du besoin à l'exploitation, en un seul récit"}
-  - {en: "What you would change in your Week 2 design after flying EOSAT-1", fr: "Ce que vous changeriez à votre conception de la semaine 2 après avoir piloté EOSAT-1"}
+  - {en: "What you would change in your PDR design after flying EOSAT-1", fr: "Ce que vous changeriez à votre conception de la PDR après avoir piloté EOSAT-1"}
   - {en: "Your three most important lessons, with the evidence for each", fr: "Vos trois leçons les plus importantes, avec les preuves de chacune"}
 - kind: cards
   k: {en: "Pathways", fr: "Parcours"}
@@ -57,5 +62,7 @@ slides:
 - kind: close
   h: {en: "Today", fr: "Aujourd'hui"}
   items:
-  - {en: "Morning: debrief, observer presentations, lessons-learned synthesis", fr: "Matin : débriefing, présentations des observateurs, synthèse des leçons apprises"}
-  - {en: "Afternoon: course synthesis, pathways, course evaluation, final mission review", fr: "Après-midi : synthèse du cours, parcours, évaluation du cours, revue de mission finale"}
+  - term: {en: "Lecture: debrief led by the student Flight Directors, lessons-learned synthesis, pathways", fr: "Cours : débriefing mené par les directeurs de vol étudiants, synthèse des leçons apprises, parcours"}
+    intensive: {en: "Morning: debrief, observer presentations, lessons-learned synthesis", fr: "Matin : débriefing, présentations des observateurs, synthèse des leçons apprises"}
+  - term: {en: "Studio: observer presentations, course evaluation, final mission review", fr: "Atelier : présentations des observateurs, évaluation du cours, revue de mission finale"}
+    intensive: {en: "Afternoon: course synthesis, pathways, course evaluation, final mission review", fr: "Après-midi : synthèse du cours, parcours, évaluation du cours, revue de mission finale"}

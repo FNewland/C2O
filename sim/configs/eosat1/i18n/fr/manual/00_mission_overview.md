@@ -80,7 +80,7 @@ d'entre elles (toutes sauf -Z, qui porte l'ouverture de l'imageur et le radiateu
 |------------------|----------------|
 | Masse sèche      | ~12 kg (6U)   |
 | Puissance produite max. | ~89 W (phase éclairée, ailes déployées et orientées vers le Soleil, début de vie) |
-| Puissance consommée moy. | ~29 W (NOMINAL, moyenne sur l'orbite) |
+| Puissance consommée moy. | ~22,9 W (NOMINAL, moyenne sur l'orbite) |
 | Capacité de la batterie | 100 Wh, 3,5 Ah (GomSpace BPX 8S1P), 24,0–33,6 V, 28,8 V nominal |
 | Puissance de l'OBC | 6 W          |
 
@@ -128,7 +128,7 @@ médian d'environ 33 minutes et un intervalle maximal d'environ 80 minutes entre
 
 Le système de contrôle de mission (MCS) assure :
 
-- la surveillance de la télémesure en temps réel et le contrôle de limites depuis 6 postes opérateur ;
+- la surveillance de la télémesure en temps réel et le contrôle de limites depuis 7 postes opérateur ;
 - la génération, la validation et l'envoi des télécommandes avec le générateur de commandes PUS ;
 - le soutien à la dynamique du vol (restitution d'orbite par le GPS de bord) ;
 - la planification de mission par passage et la programmation de la charge utile avec suivi des bilans de puissance et de données ;
@@ -139,16 +139,17 @@ Le système de contrôle de mission (MCS) assure :
 
 ### 5.3 Postes opérateur {#53-operator-positions}
 
-Le MCS prend en charge 6 postes opérateur avec contrôle d'accès par rôle :
+Le MCS prend en charge 7 postes opérateur (`configs/eosat1/mcs/positions.yaml`) avec contrôle d'accès par rôle :
 
 | Poste             | Abréviation  | Responsabilité                              |
 |-------------------|--------------|---------------------------------------------|
 | Directeur de vol  | FD           | Autorité générale sur la mission, tours de table GO/NO-GO |
-| Puissance/thermique | PT         | Surveillance et commande de l'EPS et du TCS |
-| Opérateur AOCS    | AOCS         | Détermination et contrôle d'attitude         |
-| Opérateur TTC     | TTC          | Gestion de la liaison de communication       |
-| Opérateur OBDH    | OBDH         | Santé de l'OBC, gestion des données, gestion du logiciel |
-| Opérateur charge utile | PLD     | Opérations de prise de vue et gestion des données |
+| Puissance et thermique | EPS/TCS | Surveillance et commande de l'EPS et du TCS |
+| Dynamique du vol  | FDYN         | Détermination et contrôle d'attitude, orbite |
+| TT&C              | TTC          | Gestion de la liaison de communication       |
+| Opérations charge utile | PLD    | Opérations de prise de vue et gestion des données |
+| FDIR / Systèmes   | FDIR         | Santé de l'OBC, surveillance de bord, gestion des données, logiciel |
+| Propulsion        | PROP         | Système de propulsion et manœuvres           |
 
 ## 6. Phases de la mission {#6-mission-phases}
 
@@ -182,9 +183,9 @@ fonctionner :
 
 1. **Cadencement des sous-systèmes** — rien ne s'exécute aux phases 0–1.
 2. **Acceptation des télécommandes** — à la phase ≤ 3, l'OBC est sous chargeur d'amorçage et
-   seul le sous-ensemble de commandes du chargeur d'amorçage est accepté (S17.1, S9.1, HK balise S3,
+   seul le sous-ensemble de commandes du chargeur d'amorçage est accepté (S17.1, S9.128, HK balise S3,
    S20.1/3, et S8.1 fonctions 19/20, 52–57, 61, 66/67, 69, 120). Tout le reste
-   est refusé à l'acceptation avec le code d'échec 0x0006. S9.1 (`SET_TIME`) franchit
+   est refusé à l'acceptation avec le code d'échec 0x0006. S9.128 (`SET_TIME`) franchit
    cette condition, mais échoue à l'exécution tant que `OBC_BOOT_APP` n'a pas été exécutée.
 3. **Le mode satellite dérivé** — `sc_mode`, et sa copie en télémesure
    `sat.mode` (0x0001), est forcé à SAFE à toute phase inférieure à 6, quel que soit

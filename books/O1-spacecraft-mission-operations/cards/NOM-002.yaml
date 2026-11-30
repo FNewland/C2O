@@ -1,0 +1,312 @@
+# NOM-002 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/imaging_session.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-002
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Imaging Session
+  fr: Séance de prise de vue
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: payload_ops
+support:
+- aocs
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: Cooler ≥ 10 min before the window, then per plan
+  fr: Refroidisseur ≥ 10 min avant la fenêtre, puis selon le plan
+revision:
+  id: '1.1'
+  date: '2026-11-03'
+  note:
+    en: >-
+      2026-11-03: the FPA cooler is OFF in STANDBY; Step 2 switches it on (imaging preparation) and Step 6 releases
+      it.
+    fr: >-
+      2026-11-03 : le refroidisseur du FPA est ARRÊTÉ en STANDBY ; l'étape 2 le met en marche (préparation de la
+      prise de vue) et l'étape 6 l'arrête.
+objective:
+  en: >-
+    Cool the focal plane, go to fine pointing, take the planned captures and return the payload to STANDBY.
+  fr: >-
+    Refroidir le plan focal, passer en pointage fin, réaliser les prises de vue prévues et ramener la charge utile
+    en STANDBY.
+trigger: null
+entry_state:
+  en: NOM-001 GO. Payload STANDBY, cooler off; AOCS NOMINAL.
+  fr: GO de NOM-001. Charge utile en STANDBY, refroidisseur arrêté ; AOCS NOMINAL.
+preconditions:
+- en: NOM-001 complete with all GO
+  fr: NOM-001 terminée, tout GO
+- en: Targets and windows confirmed by FDYN
+  fr: Cibles et fenêtres confirmées par FDYN
+- en: '`payload.mode` = 1; `aocs.mode` = 4'
+  fr: '`payload.mode` = 1 ; `aocs.mode` = 4'
+- en: '`eps.bat_soc` > 50 %'
+  fr: '`eps.bat_soc` > 50 %'
+telemetry:
+- parameter: payload.fpa_ready
+  label:
+    en: FPA ready
+    fr: FPA prêt
+  expected:
+    en: 1 before IMAGING
+    fr: 1 avant IMAGING
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: tcs.temp_fpa
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < −10 °C; abort > −5 °C
+    fr: < −10 °C ; abandon > −5 °C
+  watch_for: null
+  red_line: < -25.5 or > 17.5 °C
+  derived: false
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 5 (FINE_POINT) for captures
+    fr: 5 (FINE_POINT) pour les prises de vue
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.att_error
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 0.1°; abort ≥ 0.5°
+    fr: < 0,1° ; abandon ≥ 0,5°
+  watch_for: null
+  red_line: < -2 or > 2 °
+  derived: false
+- parameter: payload.store_used
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 90 % start; stop at 95 %
+    fr: < 90 % au départ ; arrêt à 95 %
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 50 %; abort < 40 %'
+    fr: '> 50 % ; abandon < 40 %'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: >-
+      `aocs.att_error` ≥ 0.5°, `tcs.temp_fpa` > −5 °C, store ≥ 95 % or `eps.bat_soc` < 40 %: go to step 7 now; flag
+      affected images.
+    fr: >-
+      ABANDON : `aocs.att_error` ≥ 0,5°, `tcs.temp_fpa` > −5 °C, mémoire ≥ 95 % ou `eps.bat_soc` < 40 % : passer
+      tout de suite à l'étape 7 ; signaler les images concernées.
+  goto: []
+- kind: IF
+  text:
+    en: 'Store ≥ 90 % at start: dump first (NOM-003).'
+    fr: 'SI : mémoire ≥ 90 % au départ : vider d''abord (NOM-003).'
+  goto:
+  - NOM-003
+- kind: IF
+  text:
+    en: 'No IMAGING after a resend, or image count not rising: STANDBY; go to CTG-006.'
+    fr: 'SI : pas d''IMAGING après un renvoi, ou compteur d''images figé : STANDBY ; passer à CTG-006.'
+  goto:
+  - CTG-006
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Cooler on (≥ 10 min before the window)
+    fr: Refroidisseur en marche (≥ 10 min avant la fenêtre)
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: FPA_COOLER
+    args: on=1
+  expected:
+  - en: '`tcs.cooler_fpa` = 1 (≤ 10 s)'
+    fr: '`tcs.cooler_fpa` = 1 (≤ 10 s)'
+  - en: '`payload.fpa_ready` = 1 (≤ 600 s) (≈ 6.5 min)'
+    fr: '`payload.fpa_ready` = 1 (≤ 600 s) (≈ 6,5 min)'
+  if_not:
+    en: 'Read `payload.cooler_margin_k`; ≤ 0: hold'
+    fr: 'Lire `payload.cooler_margin_k` ; ≤ 0 : attente'
+- n: '2'
+  title:
+    en: Check storage; record baseline
+    fr: Vérifier la mémoire ; consigner la référence
+  who: payload_ops
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: payload HK
+    args_fr: HK charge utile
+  expected:
+  - en: '`payload.store_used` < 90 %; record `payload.product_count` (N0)'
+    fr: '`payload.store_used` < 90 % ; consigner `payload.product_count` (N0)'
+- n: '3'
+  title:
+    en: Go to FINE_POINT
+    fr: Passer en FINE_POINT
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_FINE_READY_CHECK
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=5 (FINE_POINT)
+  expected:
+  - en: '`aocs.fine_ready` = 0; `aocs.mode` = 5 (≤ 60 s); `aocs.mode_demoted` = 0'
+    fr: '`aocs.fine_ready` = 0 ; `aocs.mode` = 5 (≤ 60 s) ; `aocs.mode_demoted` = 0'
+  - en: '`aocs.att_error` < 0.1°; pitch 0.053–0.073 °/s'
+    fr: '`aocs.att_error` < 0,1° ; tangage 0,053–0,073 °/s'
+  if_not:
+    en: Hold 60 s; then abort the session
+    fr: Attente 60 s ; puis abandon de la séance
+- n: '4'
+  title:
+    en: Command IMAGING
+    fr: Commander IMAGING
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=2 (IMAGING)
+  expected:
+  - en: '`payload.mode` = 2 (≤ 15 s); `eps.power_cons` up'
+    fr: '`payload.mode` = 2 (≤ 15 s) ; `eps.power_cons` en hausse'
+- n: '5'
+  title:
+    en: Capture each planned target
+    fr: Acquérir chaque cible prévue
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_CAPTURE
+    args: scene_id=N, lines=2048
+  expected:
+  - en: '`payload.last_scene_id` = N (≤ 10 s); log scene ids'
+    fr: '`payload.last_scene_id` = N (≤ 10 s) ; consigner les identifiants'
+  if_not:
+    en: TM[1,8] names the refused gate
+    fr: TM[1,8] indique la condition refusée
+- n: '6'
+  title:
+    en: Monitor (payload, AOCS, TCS HK every 30 s)
+    fr: Surveiller (HK charge utile, AOCS, TCS toutes les 30 s)
+  who: payload_ops
+  expected:
+  - en: Image count rising; error < 0.1°; FPA < −10 °C; store < 95 %
+    fr: Compteur en hausse ; erreur < 0,1° ; FPA < −10 °C ; mémoire < 95 %
+- n: '7'
+  title:
+    en: End the session (STANDBY)
+    fr: Terminer la séance (STANDBY)
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=1 (STANDBY)
+  expected:
+  - en: '`payload.mode` = 1 (≤ 15 s); `tcs.cooler_fpa` = 0'
+    fr: '`payload.mode` = 1 (≤ 15 s) ; `tcs.cooler_fpa` = 0'
+- n: '8'
+  title:
+    en: Back to NOMINAL; log the session
+    fr: Retour en NOMINAL ; consigner la séance
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=4 (NOMINAL)
+  expected:
+  - en: '`aocs.mode` = 4 (≤ 30 s); images = Nf − N0 logged'
+    fr: '`aocs.mode` = 4 (≤ 30 s) ; images = Nf − N0 consignées'
+end_state:
+- en: Payload STANDBY, cooler off; AOCS NOMINAL
+  fr: Charge utile en STANDBY, refroidisseur arrêté ; AOCS NOMINAL
+- en: Image count, storage and scene ids in the pass log
+  fr: Compteur d'images, mémoire et identifiants de scène au journal de passage
+next_card:
+  id: NOM-003
+  title:
+    en: Data Downlink
+    fr: Transmission des données au sol
+  note: null
+signoff:
+  lead: payload_ops
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: This procedure transitions the payload from STANDBY to IMAGING mode, monitors image acquisition,
+    and returns the payload to STANDBY upon completion. Fine pointing performance and focal plane thermal conditions
+    must be confirmed before imaging begins.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `payload.mode` does not transition to IMAGING within 15 s: Re-send command once. If
+    still no transition, abort and flag payload anomaly.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `payload.image_count` not incrementing: Possible detector or data-path fault. Command
+    STANDBY and report anomaly.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `aocs.att_error` exceeds 0.5° during imaging: Abort session immediately. Images captured
+    during high error may be unusable — flag for ground review.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `tcs.temp_fpa` rises above -5.0 C: Abort imaging to protect detector. Investigate cooler
+    performance.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `eps.bat_soc` drops below 40 % during session: Abort imaging to preserve power margin
+    for safe spacecraft operations.
+  fr: null
+position_roles:
+  payload_ops: Configure and execute imaging
+  aocs: Ensure pointing for imaging windows
+  eps_tcs: Monitor FPA thermal state and power draw during imaging (Steps 2, 4, 5a, 6)
+source:
+  en: sim/configs/eosat1/procedures/nominal/imaging_session.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/imaging_session.md
+  baseline: 4a59821
+  index_name: Imaging Session
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (8 steps, 14 TCs, 256 words on the do side)
+  stats:
+    steps: 8
+    tc: 14
+    branches: 0
+    tlm_rows: 6
+    do_words: 256
+    brief_words: 273
+  flags:
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 14 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 0

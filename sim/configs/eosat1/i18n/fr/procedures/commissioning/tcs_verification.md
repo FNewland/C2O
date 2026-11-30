@@ -90,8 +90,8 @@ piège dans lequel l'ancienne fiche était tombée.
 **GO/NO-GO:** Circuit du réchauffeur OBC opérationnel, ligne sur ON sous contrôle thermostatique
 
 ### Étape 6 — Vérifier les réglages des thermostats autonomes des réchauffeurs
-**TC:** `GET_PARAM(param_id=0x0330)` (Service 20, Subtype 3) — `tcs.setpoint_bat`, seuil de mise sur ON du réchauffeur batterie
-**TC:** `GET_PARAM(param_id=0x0331)` (Service 20, Subtype 3) — `tcs.setpoint_obc`, seuil de mise sur ON du réchauffeur OBC
+**TC:** `GET_PARAM(param_id=0x0330)` (Service 20, Subtype 1) — `tcs.setpoint_bat`, seuil de mise sur ON du réchauffeur batterie
+**TC:** `GET_PARAM(param_id=0x0331)` (Service 20, Subtype 1) — `tcs.setpoint_obc`, seuil de mise sur ON du réchauffeur OBC
 **Verify:** `tcs.setpoint_bat` (0x0330) = +5C sous 10s (le circuit repasse sur OFF à +10C : hystérésis fixe de 5 K, non télémesurée)
 **Verify:** `tcs.setpoint_obc` (0x0331) = -10C sous 10s (OFF à -5C)
 **Note:** Révision 2.2 (2026-11-06) : cette étape lisait 0x0410 et 0x0411, qui sont `tcs.htr_duty_thruster` et `tcs.htr_total_power`, et non des seuils.
@@ -100,9 +100,9 @@ piège dans lequel l'ancienne fiche était tombée.
 
 ### Étape 7 — Contrôle de l'interface du refroidisseur du FPA (avant activation)
 **Action:** Vérifier l'interface d'alimentation du refroidisseur du FPA et la relecture de la thermistance avant la recette en orbite de la charge utile.
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa`, l'état effectif du refroidisseur
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa`, l'état effectif du refroidisseur
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 (refroidisseur sur OFF) sous 10s
-**TC:** `GET_PARAM(param_id=0x0114)` (Service 20, Subtype 3) — `eps.pl_fpa_cooler`, l'alimentation EPS du refroidisseur
+**TC:** `GET_PARAM(param_id=0x0114)` (Service 20, Subtype 1) — `eps.pl_fpa_cooler`, l'alimentation EPS du refroidisseur
 **Verify:** `eps.pl_fpa_cooler` (0x0114) = 0 (ligne non alimentée) sous 10s
 **Verify:** `tcs.temp_fpa` (0x0408) cohérente avec la plage non refroidie (environ -5C à +7C, étape 1) sous 10s
 **Action:** Consigner la température de référence du FPA pour comparaison lors de l'activation du refroidisseur (COM-010).

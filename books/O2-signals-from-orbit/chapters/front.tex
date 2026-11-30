@@ -1,0 +1,138 @@
+\chapter*{About this book}\addcontentsline{toc}{chapter}{About this book}\markboth{About this book}{}\label{page:index}
+\begin{lede}A small satellite a few hundred kilometres up sends a burst of radio with about a watt of power. By the time it reaches the ground it is weaker than the noise around it, shifted in frequency, and gone again in ten minutes. This book follows that signal from the transmitter to the decoded frame, and shows you how to receive it yourself.\end{lede}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/index_cover.png}
+\caption{A real satellite pass. T-MicroSat-2's 9600-baud beacon at 401.025~MHz, recorded on a low-cost software-defined radio in Cambridge, Ontario, on 4 August 2026. Time runs down the page. Each band is a group of bursts, each a fraction of a second long. The steady slide to the left, toward lower frequency, is the Doppler shift of a satellite moving at about 7.6~km/s (\cref{page:ch04}). Brightness is the largest power in each 123~ms row of 195~Hz-wide bins, relative to the median.}\label{fig:index-1}
+\end{figure}
+
+\section*{Who this book is for}\label{index:who}
+
+It is for motivated beginners: second- or third-year engineering and science students, and radio amateurs who want to know what their software is doing. You need algebra, trigonometry, complex numbers and a little Python. You do not need to know anything yet about electromagnetism, signal processing or communications; each idea is introduced when the signal first needs it, and every new term is defined where it first appears and collected in the \hyperref[page:appF]{glossary}.
+
+The book is about RF signals, not about one program. Its examples are real recordings of real satellites, mostly three passes recorded for the book on a ground station built from inexpensive parts, plus public recordings that anyone can download. The code is plain numpy, scipy and matplotlib that you can type and change.
+
+It also teaches a habit: a measurement means something only next to its control and its chance expectation. Receivers always produce something, and a careful engineer asks whether that something came from the satellite or from the noise. You will see that question asked, and sometimes answered ``the noise'', throughout.
+
+\section*{How the book is organised}\label{index:organisation}
+
+The chapters follow the physics outward. They start with the wave leaving the satellite, follow it through orbit geometry, noise and the link budget to the antenna and the SDR, and then go through a receiver one stage at a time until the bits become checked frames. The last chapter asks how you know a receiver works. Figure~\ref{fig:index-2} shows the journey.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/index_d01}
+\caption{The signal's journey, one step per chapter. Part I follows the wave from the transmitter to the ground; Part II is the station that catches it; Part III is the receiver that finds and demodulates it; Part IV turns the bits into checked data and asks how well the whole chain works.}\label{fig:index-2}
+\end{figure}
+
+The book is a spiral: several ideas appear twice, first simply and then properly. \cref{page:ch02} meets modulation by eye, and \cref{page:ch09} compares modulations by the numbers. \cref{page:ch06} takes antenna gain as a given number, and \cref{page:ch07} explains where it comes from and re-runs the budget. \cref{page:ch04} predicts the Doppler curve of a pass, and \cref{page:ch11} measures it on a recording. \cref{page:ch03} is a short map of the protocol layers; the byte-level detail waits for \cref{page:ch16}, when you have bits to look at.
+
+Seven appendices support the chapters. \hyperref[page:appA]{Appendix~A} indexes the labs, \hyperref[page:appB]{B} tells you where to get every signal and how to install every tool, and \hyperref[page:appC]{C} describes satlink-rx, the research receiver written alongside the book. \hyperref[page:appD]{Appendix~D} holds case studies on the real recordings, including the results that did not survive checking; \hyperref[page:appE]{E} covers the datasets used to train modulation classifiers; \hyperref[page:appF]{F} is the glossary and \hyperref[page:appG]{G} the references.
+
+\raggedbottom
+\section*{Contents}\label{index:contents}
+
+\subsection*{Part I · Waves, signals and the link}
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{1.6em}>{\raggedright\arraybackslash\hsize=1.25\hsize}X>{\raggedright\arraybackslash\hsize=0.75\hsize}X@{}}
+\toprule \sfoth{\#} & \sfoth{Chapter} & \sfoth{Lab} \\
+\midrule
+1 & \hyperref[page:ch01]{\textbf{Electromagnetic waves}}\newline Fields, frequency and wavelength, phasors, spectrum, polarisation, decibels and the radio bands satellites use. & \hyperref[page:lab01]{Lab~1}: See a satellite band \\
+\sforowrule
+2 & \hyperref[page:ch02]{\textbf{Modulation: putting information on a wave}}\newline Amplitude, frequency and phase; symbols and constellations; the downlinks you will meet in practice. & \hyperref[page:lab02]{Lab~2}: Recognise modulations on a waterfall \\
+\sforowrule
+3 & \hyperref[page:ch03]{\textbf{Protocol stacks: a map of the book}}\newline The OSI model, the CCSDS space stack and AX.25, and where each later chapter sits. & \hyperref[page:lab03]{Lab~3}: Follow one frame down the stack \\
+\sforowrule
+4 & \hyperref[page:ch04]{\textbf{Orbits, geometry and Doppler}}\newline Orbits, passes, slant range, elevation, and the Doppler shift and Doppler rate a ground station sees. & \hyperref[page:lab04]{Lab~4}: Predict a pass and its Doppler \\
+\sforowrule
+5 & \hyperref[page:ch05]{\textbf{Noise in the space-to-ground channel}}\newline Thermal noise, noise density, noise figure and temperature, sky and man-made noise, and the propagation path. & \hyperref[page:lab05]{Lab~5}: Measure a noise floor \\
+\sforowrule
+6 & \hyperref[page:ch06]{\textbf{The link: SNR and the link budget}}\newline EIRP, path loss, G/T, $C/N_0$, $E_b/N_0$ and $E_s/N_0$, margins, and a full cubesat downlink budget. & \hyperref[page:lab06]{Lab~6}: Build a link budget and check it against a pass \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection*{Part II · The ground station}
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{1.6em}>{\raggedright\arraybackslash\hsize=1.25\hsize}X>{\raggedright\arraybackslash\hsize=0.75\hsize}X@{}}
+\toprule \sfoth{\#} & \sfoth{Chapter} & \sfoth{Lab} \\
+\midrule
+7 & \hyperref[page:ch07]{\textbf{Antennas and the ground station}}\newline Gain, beamwidth, polarisation and Faraday rotation, feedlines and LNAs, station architecture, and the budget re-run with real hardware. & \hyperref[page:lab07]{Lab~7}: Audit a station's noise and gain \\
+\sforowrule
+8 & \hyperref[page:ch08]{\textbf{From antenna to samples}}\newline Downconversion, sampling and aliasing, complex I/Q, the FFT and the waterfall, decimation, and front-end artefacts. & \hyperref[page:lab08]{Lab~8}: Open and explore an IQ recording \\
+\sforowrule
+9 & \hyperref[page:ch09]{\textbf{Choosing a modulation}}\newline Power and bandwidth efficiency, the Shannon bound, constant-envelope waveforms, Doppler tolerance and receiver complexity. & \hyperref[page:lab09]{Lab~9}: Pick a modulation that closes the link \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection*{Part III · The receiver, stage by stage}
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{1.6em}>{\raggedright\arraybackslash\hsize=1.25\hsize}X>{\raggedright\arraybackslash\hsize=0.75\hsize}X@{}}
+\toprule \sfoth{\#} & \sfoth{Chapter} & \sfoth{Lab} \\
+\midrule
+10 & \hyperref[page:ch10]{\textbf{Signal detection}}\newline Hypothesis tests, energy and correlation detectors, thresholds and false alarms, integration gain and ROC curves. & \hyperref[page:lab10]{Lab~10}: Detect bursts in a real pass \\
+\sforowrule
+11 & \hyperref[page:ch11]{\textbf{Estimating the carrier and Doppler}}\newline FFT and interpolation estimators, power-law recovery, tracking a pass, SNR estimation, and the Cramér–Rao bound. & \hyperref[page:lab11]{Lab~11}: Measure the Doppler curve of a pass \\
+\sforowrule
+12 & \hyperref[page:ch12]{\textbf{Symbol rate, timing and phase}}\newline Cyclostationary features, timing-error detectors and loops, carrier phase recovery, ambiguity and cycle slips. & \hyperref[page:lab12]{Lab~12}: Recover the symbol clock \\
+\sforowrule
+13 & \hyperref[page:ch13]{\textbf{Identifying the modulation}}\newline Features, likelihood methods and learned classifiers; confusion matrices and why classes get confused. & \hyperref[page:lab13]{Lab~13}: Classify signals from their features \\
+\sforowrule
+14 & \hyperref[page:ch14]{\textbf{Demodulation and bit decisions}}\newline The matched filter, decision regions, coherent and non-coherent detection, soft bits, and BER derived. & \hyperref[page:lab14]{Lab~14}: Turn a burst into bits \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection*{Part IV · From bits to data}
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{1.6em}>{\raggedright\arraybackslash\hsize=1.25\hsize}X>{\raggedright\arraybackslash\hsize=0.75\hsize}X@{}}
+\toprule \sfoth{\#} & \sfoth{Chapter} & \sfoth{Lab} \\
+\midrule
+15 & \hyperref[page:ch15]{\textbf{Scrambling, line codes and differential coding}}\newline Why bits are whitened, NRZ-I and differential coding, self-synchronising and additive scramblers, bit stuffing. & \hyperref[page:lab15]{Lab~15}: Descramble a real burst \\
+\sforowrule
+16 & \hyperref[page:ch16]{\textbf{Error control, framing and checks}}\newline Sync words, CRCs, convolutional, Reed–Solomon, concatenated and LDPC codes, and the Shannon and finite-length limits; reading AX.25 and CCSDS frames. & \hyperref[page:lab16]{Lab~16}: Find, check and decode a frame \\
+\sforowrule
+17 & \hyperref[page:ch17]{\textbf{Measuring a receiver}}\newline BER and FER curves, threshold points, implementation loss, controls and chance, fair comparisons, and station measurements. & \hyperref[page:lab17]{Lab~17}: Measure a receiver on real recordings \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection*{Appendices}
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{1.6em}>{\raggedright\arraybackslash}X@{}}
+\toprule \sfoth{\#} & \sfoth{Appendix} \\
+\midrule
+A & \hyperref[page:appA]{\textbf{Labs: try it with real signals}}\newline The seventeen labs at a glance: signals, tools, time and hardware, and the ground rules for using them. \\
+\sforowrule
+B & \hyperref[page:appB]{\textbf{Signal library and tool setup}}\newline Where to get the station recordings and public signals, how to check them, and how to install the tools. \\
+\sforowrule
+C & \hyperref[page:appC]{\textbf{The satlink-rx receiver}}\newline The blind research receiver written alongside the book: architecture, commands, reports and limitations. \\
+\sforowrule
+D & \hyperref[page:appD]{\textbf{Case studies on real recordings}}\newline What happened when the methods of the book met three real passes, including the claims that were overturned. \\
+\sforowrule
+E & \hyperref[page:appE]{\textbf{Modulation-classification datasets}}\newline Labelled signal collections for modulation classification, and what they can and cannot teach. \\
+\sforowrule
+F & \hyperref[page:appF]{\textbf{Glossary}}\newline Every term defined in the book, in one place. \\
+\sforowrule
+G & \hyperref[page:appG]{\textbf{References and further reading}}\newline The sources behind each chapter, and where to read further. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\raggedbottom
+\section*{How to use the labs}\label{index:labs}
+
+Every chapter has a lab: a hands-on walkthrough that tests the chapter's idea on a real signal. Read the chapter first, then do the lab. While you read, the dashed \textbf{Try it} boxes point to the lab step you can already do. Before you run anything, write down what you expect to see; afterwards, run the same measurement on a stretch with no signal, and compare what you found with what chance alone would give. That habit matters more than any single technique in the book.
+
+No radio is needed: all seventeen labs run on recordings and simulations, on an ordinary laptop with Python. Only two optional steps use hardware. \hyperref[page:appA]{Appendix~A} lists the labs with their signals, tools and times, and \hyperref[page:appB]{Appendix~B} gets you set up.
+
+\begin{trybox}{Try it · Lab~1}
+Open the pass in Figure~\ref{fig:index-1} yourself, draw its waterfall in a dozen lines of numpy and measure the width of one burst: \hyperref[page:lab01]{Lab~1: See a satellite band}.
+\end{trybox}
+
+
+\section*{How this book was made}\label{index:ai}
+
+The book was written by Franz Newland with the assistance of generative AI. What the AI did, what the author did, and how the text was checked are set out in the \hyperref[page:backmatter-ai]{Acknowledgement of generative AI} at the end of the book.
+

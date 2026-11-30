@@ -1,0 +1,24 @@
+<svg viewBox="0 24 640 186" role="img" aria-label="Quadrature downconverter. The RF input splits to two mixers driven by cos 2 pi f LO t and minus sin 2 pi f LO t. Each output passes a low-pass filter and an ADC, giving I and Q samples that form x of n equals I plus j Q.">
+    <defs><marker id="c08a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g stroke="currentColor" fill="none">
+      <path d="M14 115 H70"/><path d="M70 115 V55 H146" marker-end="url(#c08a2)"/><path d="M70 115 V175 H146" marker-end="url(#c08a2)"/>
+      <path d="M190 55 H244" marker-end="url(#c08a2)"/><path d="M190 175 H244" marker-end="url(#c08a2)"/>
+      <path d="M324 55 H374" marker-end="url(#c08a2)"/><path d="M324 175 H374" marker-end="url(#c08a2)"/>
+      <path d="M440 55 H488" marker-end="url(#c08a2)"/><path d="M440 175 H488" marker-end="url(#c08a2)"/>
+      <path d="M168 104 V79" marker-end="url(#c08a2)"/><path d="M168 128 V151" marker-end="url(#c08a2)"/>
+    </g>
+    <circle cx="168" cy="55" r="22" class="fig-acc" fill-opacity=".14"/><circle cx="168" cy="175" r="22" class="fig-acc" fill-opacity=".14"/>
+    <rect x="112" y="102" width="112" height="28" rx="5" class="fig-soft" stroke="currentColor"/>
+    <rect x="246" y="37" width="78" height="36" rx="5" fill="none" stroke="currentColor"/><rect x="246" y="157" width="78" height="36" rx="5" fill="none" stroke="currentColor"/>
+    <rect x="376" y="37" width="64" height="36" rx="5" class="fig-acc" fill-opacity=".14"/><rect x="376" y="157" width="64" height="36" rx="5" class="fig-acc" fill-opacity=".14"/>
+    <g font-size="15.5" fill="currentColor" text-anchor="middle">
+      <text x="168" y="60" font-size="19">×</text><text x="168" y="180" font-size="19">×</text>
+      <text x="168" y="121.5" font-size="14.5">LO, f_LO, 90°</text>
+      <text x="285" y="60" font-size="14.5">low-pass</text><text x="285" y="180" font-size="14.5">low-pass</text>
+      <text x="408" y="60.5">ADC</text><text x="408" y="180.5">ADC</text>
+      <text x="496" y="60.5" text-anchor="start">I[n]</text><text x="496" y="180.5" text-anchor="start">Q[n]</text>
+      <text x="30" y="104">RF in</text>
+      <text x="230" y="95" font-size="14.5">cos(2πf_LO t)</text><text x="232" y="147" font-size="14.5">−sin(2πf_LO t)</text>
+      <text x="632" y="121" text-anchor="end">x[n] = I[n] + jQ[n]</text>
+    </g>
+  </svg>

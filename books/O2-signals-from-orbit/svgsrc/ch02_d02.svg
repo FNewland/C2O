@@ -1,0 +1,17 @@
+<svg viewBox="0 16 640 160" role="img" aria-label="A modulator block with a carrier input and a message input, and three knobs labelled amplitude, frequency and phase. Its output is the modulated signal.">
+<defs><marker id="c02arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="232" y="32" width="190" height="104" rx="8" class="fig-sig" fill-opacity=".1"/>
+<text x="327" y="56" font-size="15" fill="currentColor" text-anchor="middle">modulator</text>
+<g font-size="15" fill="currentColor" text-anchor="middle">
+<circle cx="272" cy="90" r="14" fill="none" stroke="currentColor"/><line x1="272" y1="90" x2="280" y2="79" stroke="currentColor" stroke-width="2"/><text x="272" y="124">A</text>
+<circle cx="327" cy="90" r="14" fill="none" stroke="currentColor"/><line x1="327" y1="90" x2="318" y2="80" stroke="currentColor" stroke-width="2"/><text x="327" y="124">f</text>
+<circle cx="382" cy="90" r="14" fill="none" stroke="currentColor"/><line x1="382" y1="90" x2="393" y2="86" stroke="currentColor" stroke-width="2"/><text x="377.1" y="124" text-anchor="start">φ</text>
+</g>
+<line x1="14" y1="66" x2="230" y2="66" stroke="currentColor" marker-end="url(#c02arr2)"/>
+<text x="14" y="58" font-size="15" fill="currentColor">carrier cos(2πf<tspan dy="4" font-size="14.4">c</tspan><tspan dy="-4">t)</tspan></text>
+<line x1="14" y1="114" x2="230" y2="114" stroke="currentColor" marker-end="url(#c02arr2)"/>
+<text x="14" y="106" font-size="15" fill="currentColor">message: voice, or bits</text>
+<line x1="422" y1="84" x2="626" y2="84" class="fig-sig" stroke-width="1.6" marker-end="url(#c02arr2)"/>
+<text x="432" y="76" font-size="15" fill="currentColor">modulated signal s(t)</text>
+<text x="327" y="164" font-size="15" fill="currentColor" text-anchor="middle">turn one knob (or a combination) in step with the message</text>
+</svg>

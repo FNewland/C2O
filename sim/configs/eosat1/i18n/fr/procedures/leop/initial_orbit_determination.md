@@ -43,9 +43,9 @@ au centre de la Terre ».
 **GO/NO-GO:** Qualité du point suffisante pour la restitution d'orbite
 
 ### Étape 2 --- Lire le point de position
-**TC:** `GET_PARAM(param_id=0x0210)` (Service 20, Subtype 3) --- `aocs.gps_lat` (deg)
-**TC:** `GET_PARAM(param_id=0x0211)` (Service 20, Subtype 3) --- `aocs.gps_lon` (deg)
-**TC:** `GET_PARAM(param_id=0x0212)` (Service 20, Subtype 3) --- `aocs.gps_alt` (km)
+**TC:** `GET_PARAM(param_id=0x0210)` (Service 20, Subtype 1) --- `aocs.gps_lat` (deg)
+**TC:** `GET_PARAM(param_id=0x0211)` (Service 20, Subtype 1) --- `aocs.gps_lon` (deg)
+**TC:** `GET_PARAM(param_id=0x0212)` (Service 20, Subtype 1) --- `aocs.gps_alt` (km)
 **Verify:** `aocs.gps_lat` (0x0210) dans la plage [-90, +90] sous 10s
 **Verify:** `aocs.gps_lon` (0x0211) dans la plage [-180, +180] sous 10s
 **Verify:** `aocs.gps_alt` (0x0212) dans la plage [495 km, 540 km] sous 10s --- la plage de CONTRÔLE
@@ -61,12 +61,12 @@ prendre un second point et le signaler à la dynamique du vol.
 **GO/NO-GO:** Point de position valide et altitude dans la plage de contrôle de 495-540 km
 
 ### Étape 3 --- Lire le vecteur d'état ECEF
-**TC:** `GET_PARAM(param_id=0x0231)` (Service 20, Subtype 3) --- ECEF X (m)
-**TC:** `GET_PARAM(param_id=0x0232)` (Service 20, Subtype 3) --- ECEF Y (m)
-**TC:** `GET_PARAM(param_id=0x0233)` (Service 20, Subtype 3) --- ECEF Z (m)
-**TC:** `GET_PARAM(param_id=0x0234)` (Service 20, Subtype 3) --- vitesse ECEF X (m/s)
-**TC:** `GET_PARAM(param_id=0x0235)` (Service 20, Subtype 3) --- vitesse ECEF Y (m/s)
-**TC:** `GET_PARAM(param_id=0x0236)` (Service 20, Subtype 3) --- vitesse ECEF Z (m/s)
+**TC:** `GET_PARAM(param_id=0x0231)` (Service 20, Subtype 1) --- ECEF X (m)
+**TC:** `GET_PARAM(param_id=0x0232)` (Service 20, Subtype 1) --- ECEF Y (m)
+**TC:** `GET_PARAM(param_id=0x0233)` (Service 20, Subtype 1) --- ECEF Z (m)
+**TC:** `GET_PARAM(param_id=0x0234)` (Service 20, Subtype 1) --- vitesse ECEF X (m/s)
+**TC:** `GET_PARAM(param_id=0x0235)` (Service 20, Subtype 1) --- vitesse ECEF Y (m/s)
+**TC:** `GET_PARAM(param_id=0x0236)` (Service 20, Subtype 1) --- vitesse ECEF Z (m/s)
 **Verify:** Norme de la position sqrt(X^2+Y^2+Z^2) dans la plage [6700 km, 6950 km]
 **Verify:** Norme de la vitesse dans la plage [7400 m/s, 7900 m/s] --- vitesse d'orbite
 circulaire à l'altitude mesurée (sqrt(mu/a), mu = 398600.4418 km^3/s^2)

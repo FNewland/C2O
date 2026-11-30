@@ -44,8 +44,8 @@
   },
   {
    "id": "leop-005-sun-acquisition/procedure-steps/step-4-verify-the-sun-hold",
-   "en_hash": "ba1da40db7e95b08",
-   "fr_hash": "ffc1e20ba2cd4361"
+   "en_hash": "9107efd497bbbdd0",
+   "fr_hash": "c882793e7f10d969"
   },
   {
    "id": "leop-005-sun-acquisition/procedure-steps/step-5-verify-power-generation-in-the-hold",
@@ -73,5 +73,5 @@
    "fr_hash": "1ef324e28f1d5900"
   }
  ],
- "en_commit": "d6b51dd"
+ "en_commit": "94106f9"
 }

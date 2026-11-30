@@ -4,7 +4,7 @@ Queues TC packets for future execution at specified CUC times.
 
 Each entry caches the *identity* of the deferred command (APID, service,
 subtype, the leading application-data bytes) at insert time, decommutated once
-from the embedded packet. Without it the on-board schedule report TM(11,18)
+from the embedded packet. Without it the on-board schedule report TM(11,10)
 carried only ``(id, exec_time)`` and an operator had no way to find out which
 command was queued on board (defect #72).
 """
@@ -95,6 +95,13 @@ class TCScheduler:
         """Delete all scheduled commands."""
         with self._lock:
             self._commands.clear()
+
+    def reset(self) -> None:
+        """TC[11,3] reset the time-based schedule (ECSS-E-ST-70-41C 6.11.4.4):
+        set execution to DISABLED, then delete every scheduled activity."""
+        with self._lock:
+            self._enabled = False
+        self.delete_all()
 
     def list_commands(self) -> list[dict]:
         """Return the scheduled commands, each with its command identity.

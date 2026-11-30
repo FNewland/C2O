@@ -1,0 +1,290 @@
+# COM-008 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/fdir_configuration.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-008
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: FDIR Configuration & Protection Functions
+  fr: Configuration de la FDIR et fonctions de protection
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: fdir_systems
+support:
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: 1 pass
+  fr: 1 passage
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      rewritten 2026-08c. Revision 1.0 read and wrote "FDIR threshold" parameters that are actually TCS heater-duty
+      telemetry, and its recovery step commanded `OBC_SET_MODE(mode=1)` believing 1 = NOMINAL — it is SAFE, so the
+      card ended with the OBC in SAFE mode and every later card inherited it. The real on-board protection interfaces
+      are Service 12 (parameter monitoring), Service 19 (event-actions), the FDIR rule table and the commanded EPS
+      load-shed ladder; this revision exercises those, and ends in the state it started.
+    fr: >-
+      réécrite en 2026-08c. La révision 1.0 lisait et écrivait des paramètres de « seuils FDIR » qui sont en réalité
+      la télémesure de rapport cyclique des réchauffeurs du TCS, et son étape de rétablissement commandait `OBC_SET_MODE(mode=1)`
+      en croyant que 1 = NOMINAL — c'est SAFE ; la fiche se terminait donc avec l'OBC en mode SAFE et toutes les
+      fiches suivantes en héritaient. Les véritables interfaces de protection de bord sont le service 12 (surveillance
+      des paramètres), le service 19 (événements-actions), la table des règles FDIR et l'échelle de délestage EPS
+      commandée ; cette révision les met en œuvre et se termine dans l'état où elle a commencé.
+objective:
+  en: >-
+    Confirm the on-board monitoring and event-action tables, check that FDIR is quiet, and prove the commanded load-shed
+    latch.
+  fr: >-
+    Confirmer les tables de surveillance et d'événements-actions à bord, vérifier que la FDIR est au repos et éprouver
+    le verrou de délestage commandé.
+trigger: null
+entry_state:
+  en: >-
+    COM-007 end state. OBC NOMINAL; payload and cooler lines off; no shed latch (`eps.load_shed_stage` = 0).
+  fr: >-
+    État final de COM-007. OBC NOMINAL ; lignes charge utile et refroidisseur coupées ; aucun verrou de délestage
+    (`eps.load_shed_stage` = 0).
+preconditions:
+- en: COM-001 to COM-007 complete; `obdh.mode` = 0
+  fr: COM-001 à COM-007 terminées ; `obdh.mode` = 0
+- en: '`eps.bat_soc` > 70 %'
+  fr: '`eps.bat_soc` > 70 %'
+- en: Link margin > 6 dB
+  fr: Marge de liaison > 6 dB
+- en: FD has approved protection testing
+  fr: Le DV a approuvé les essais de protection
+telemetry:
+- parameter: fdir.level
+  label:
+    en: FDIR level
+    fr: Niveau FDIR
+  expected:
+    en: '0'
+    fr: '0'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: fdir.active_alarms
+  label:
+    en: Active alarms
+    fr: Alarmes actives
+  expected:
+    en: '0'
+    fr: '0'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.load_shed_stage
+  label:
+    en: Load-shed stage
+    fr: Niveau de délestage
+  expected:
+    en: 0 → 1 → 0
+    fr: 0 → 1 → 0
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.pl_payload
+  label:
+    en: Power line Payload
+    fr: Ligne d'alimentation charge utile
+  expected:
+    en: 0 (unchanged)
+    fr: 0 (inchangé)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.mode
+  label:
+    en: OBC mode
+    fr: Mode OBC
+  expected:
+    en: 0 throughout
+    fr: 0 en permanence
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: HOLD
+  text:
+    en: >-
+      `fdir.level` ≠ 0 at step 3 or 5: find the latched rule in the FDIR journal and clear its cause; never disable
+      the rule to pass.
+    fr: >-
+      ATTENTE : `fdir.level` ≠ 0 à l'étape 3 ou 5 : trouver la règle verrouillée dans le journal FDIR et en supprimer
+      la cause ; ne jamais désactiver la règle pour passer.
+  goto: []
+- kind: ABORT
+  text:
+    en: >-
+      Shed stage does not latch, or stage 0 re-powers a line: stop; raise a defect; no payload commissioning until
+      fixed.
+    fr: >-
+      ABANDON : le niveau de délestage ne se verrouille pas, ou le niveau 0 réalimente une ligne : arrêter ; ouvrir
+      un défaut ; pas de mise en service de la charge utile avant correction.
+  goto: []
+- kind: IF
+  text:
+    en: >-
+      A table is empty or incomplete: reload the definitions from the operations database; request the report again.
+    fr: >-
+      SI : une table est vide ou incomplète : recharger les définitions depuis la base de données d'opérations ;
+      redemander le rapport.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Enable and inventory parameter monitoring
+    fr: Activer et inventorier la surveillance des paramètres
+  who: fdir_systems
+  tc:
+  - pus: TC[12,15]
+    name: MON_ENABLE
+  - pus: TC[12,8]
+    name: MON_REPORT_DEFS
+  expected:
+  - en: TM[12,9] ≤ 10 s; set matches the database
+    fr: TM[12,9] ≤ 10 s ; jeu conforme à la base
+- n: '2'
+  title:
+    en: Inventory the event-action table
+    fr: Inventorier la table événements-actions
+  who: fdir_systems
+  tc:
+  - pus: TC[19,10]
+    name: EA_REPORT_DEFS
+  expected:
+  - en: TM[19,11] ≤ 10 s; rules present and enabled (momentum and overtemperature chains)
+    fr: TM[19,11] ≤ 10 s ; règles présentes et activées (chaînes moment cinétique et surchauffe)
+- n: '3'
+  title:
+    en: Read FDIR summary
+    fr: Lire la synthèse FDIR
+  who: fdir_systems
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: fdir.level
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: fdir.active_alarms
+  expected:
+  - en: Both = 0
+    fr: Les deux = 0
+- n: '4'
+  title:
+    en: Test the load-shed latch (stage 1 only)
+    fr: Essayer le verrou de délestage (niveau 1 seulement)
+  who: eps_tcs
+  action:
+  - en: Record `eps.pl_payload`, `eps.pl_fpa_cooler`, `eps.pl_ttc_tx`.
+    fr: Consigner `eps.pl_payload`, `eps.pl_fpa_cooler`, `eps.pl_ttc_tx`.
+  caution:
+  - en: Never stage 2 or 3 here; stage 3 drops the downlink.
+    fr: Jamais les niveaux 2 ou 3 ici ; le niveau 3 coupe la liaison descendante.
+  tc:
+  - pus: TC[8,1]
+    name: EPS_EMERGENCY_LOAD_SHED
+    args: stage=1
+  - pus: TC[8,1]
+    name: EPS_EMERGENCY_LOAD_SHED
+    args: stage=0
+  expected:
+  - en: '`eps.load_shed_stage` = 1 (≤ 5 s); stage-1 event logged'
+    fr: '`eps.load_shed_stage` = 1 (≤ 5 s) ; événement de niveau 1 consigné'
+  - en: Stage 0 ≤ 5 s; no line re-powered
+    fr: Niveau 0 ≤ 5 s ; aucune ligne réalimentée
+- n: '5'
+  title:
+    en: Confirm no residual protection state
+    fr: Confirmer l'absence d'état de protection résiduel
+  who: fdir_systems
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: fdir.level
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: '`fdir.level` = 0; `eps.load_shed_stage` = 0; `obdh.mode` = 0'
+    fr: '`fdir.level` = 0 ; `eps.load_shed_stage` = 0 ; `obdh.mode` = 0'
+  go:
+    en: Protection stack armed; state as at entry
+    fr: Chaîne de protection armée ; état identique à l'entrée
+end_state:
+- en: Unchanged from the entry state; parameter monitoring enabled
+  fr: Inchangé par rapport à l'état d'entrée ; surveillance des paramètres activée
+- en: Protection tables inventoried and latch demonstrated
+  fr: Tables de protection inventoriées et verrou démontré
+next_card:
+  id: COM-009
+  title:
+    en: Payload Power On
+    fr: Mise sous tension de la charge utile
+  note: null
+signoff:
+  lead: fdir_systems
+  third: pass
+notes:
+- en: >-
+    Post-conditions: S12 definitions and S19 event-actions verified against the database / Load-shed latch semantics
+    demonstrated (latch, event, clear, no re-power) / FDIR summary telemetry quiescent / OBC confirmed NOMINAL at
+    exit / FDIR Configuration Report generated
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If TM(12,9) or TM(19,11) is empty or missing definitions: reload the monitoring/event-action
+    configuration from the operations database (`MON_ADD_DEF` / `EA_ADD` per the database record) and re-request
+    the report.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `eps.load_shed_stage` does not latch at Step 4: the 2026-08c shed handler fix has regressed
+    — raise a simulator/FSW defect; do not proceed to payload commissioning with an unproven shed ladder.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If stage 0 re-powers any line: same — that is the specific defect the 2026-08c fix removed.
+    Record and escalate.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `fdir.level` ≠ 0 at Step 3 or 5: read the FDIR journal, identify the latched rule, clear
+    the underlying cause. Never mask it by disabling the rule to pass the card.
+  fr: null
+position_roles:
+  flight_director: Approve FDIR configuration
+  fdir_systems: Inventory S12/S19 tables, run the load-shed latch test
+  eps_tcs: Send the commanded load-shed functional test (Step 4, EPS_EMERGENCY_LOAD_SHED)
+source:
+  en: sim/configs/eosat1/procedures/commissioning/fdir_configuration.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/fdir_configuration.md
+  baseline: 4a59821
+  index_name: FDIR Configuration & Protection Functions
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (5 steps, 10 TCs, 293 words on the do side)
+  stats:
+    steps: 5
+    tc: 10
+    branches: 0
+    tlm_rows: 5
+    do_words: 293
+    brief_words: 233
+  flags:
+  - 'tlm-derived: 5 of 5 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 2

@@ -471,7 +471,7 @@ class SimulationEngine:
         # S12 monitoring: edge-triggered violation tracking.  Only the
         # transition into violation (OK → violated) emits an S5 event.
         self._s12_violation_active: set[int] = set()
-        # mon_id -> last violation record, so the clear transition (TM 12,10)
+        # mon_id -> last violation record, so the clear transition (TM 12,12)
         # can name the parameter and limits it belongs to.
         self._s12_violation_records: dict[int, dict] = {}
 
@@ -986,6 +986,11 @@ class SimulationEngine:
             # "set_eps_mode". The old name silently returned success:False, so
             # FDIR-driven EPS safing never happened.
             self._fdir_callbacks["safe_mode_eps"] = lambda: eps.handle_command({"command": "set_eps_mode", "mode": 1})
+        ttc = self.subsystems.get("ttc")
+        if ttc:
+            # 2026-11-28: PA over-temperature backstop (fdir.yaml) acts on the
+            # PA itself, like S19 ea 4002 — it used to call safe_mode_eps.
+            self._fdir_callbacks["pa_off"] = lambda: ttc.handle_command({"command": "pa_off"})
         # sc_mode is now derived; the emergency callback latches a flag that
         # _update_sc_mode() reads. The flag is cleared when the triggering FDIR
         # rule un-triggers (see _tick_fdir).
@@ -2822,7 +2827,7 @@ class SimulationEngine:
 
         A non-`real` parameter is not downlinkable: `instructor` is simulation
         ground truth and `ground_derived` is something the ground measures
-        about the downlink. Neither is in an HK structure any more, and S20.3
+        about the downlink. Neither is in an HK structure any more, and S20.1
         refuses to read them, so the two doors are shut together.
         """
         cached = getattr(self, '_param_visibility', None)
@@ -2905,7 +2910,7 @@ class SimulationEngine:
         0x0004 = subsystem power off
         """
         # 13 was missing (2026-08c item 9): ServiceDispatcher._handle_s13
-        # implements 13,1/13,3/13,5/13,9 and the catalogue ships
+        # implements 13,1/13,3/13,5/13,9 (now 13,128/130/132/133) and the catalogue ships
         # S13_CREATE_TRANSFER etc., but every S13 TC arriving over the real
         # uplink was refused here with 0x0001 "unknown service" before the
         # handler could run — NOM-003's whole downlink chain was dead on
@@ -2914,30 +2919,36 @@ class SimulationEngine:
         if service not in known_services:
             return False, 0x0001
 
+        # ECSS-E-ST-70-41C numbering (2026-11 renumbering, see
+        # docs/CHANGES_2026-11_BOOK2_BASELINE.md). Subtypes >= 128 are
+        # EOSAT-1 mission-specific (the range the standard leaves to
+        # missions): 5,128/129 enable/disable all events; 9,128 set time;
+        # 9,129 one-shot time report; 13,128/130/132/133 the ground-driven
+        # image download; 15,128 dump a whole store.
         valid_subtypes = {
-            2: {1, 5, 6},   # S2 Device Access: distribute on/off (1/5), report status (6)
-            3: {1, 2, 3, 4, 5, 6, 27, 31},
-            5: {5, 6, 7, 8},
+            2: {1, 8},      # S2: distribute on/off (1), acquire device status (8)
+            3: {1, 3, 5, 6, 27, 31},
+            5: {5, 6, 128, 129},
             6: {2, 5, 9},
             8: {1},
-            9: {1, 2},
-            11: {4, 7, 9, 11, 13, 17},
-            # S12: 1/2 global enable-disable, 3/4 per-definition
-            # enable-disable, 6 add, 7 delete, 12 report definitions ->
-            # TM(12,13). 3, 4 and 12 were implemented in ServiceDispatcher.
-            # _handle_s12 and catalogued as MON_ENABLE_DEF / MON_DISABLE_DEF /
-            # MON_REPORT_DEFS, but missing from this list, so all three were
-            # refused at acceptance with "S12.12 is not an implemented
-            # subtype" and the MCS "Refresh from Spacecraft" button could
-            # never populate the monitoring table.
-            12: {1, 2, 3, 4, 6, 7, 12},
-            # S13 large data transfer: 1 create, 3 download segment,
-            # 5 end transfer, 9 report status (2, 4, 10, 11 are TM replies).
-            13: {1, 3, 5, 9},
-            15: {1, 2, 9, 11, 13},
+            9: {128, 129},
+            # S11: 1 enable, 2 disable, 3 reset, 4 insert, 5 delete one,
+            # 16 detail-report all -> TM(11,10).
+            11: {1, 2, 3, 4, 5, 16},
+            # S12: 15/16 enable-disable the monitoring function, 1/2
+            # per-definition enable-disable, 5 add, 6 delete, 8 report
+            # definitions -> TM(12,9). (Before the renumbering the report was
+            # 12 and was once missing from this list, so the MCS "Refresh
+            # from Spacecraft" button could never populate the table.)
+            12: {1, 2, 5, 6, 8, 15, 16},
+            # S13 ground-driven download (mission-specific): 128 open,
+            # 130 request block, 132 close, 133 report status
+            # (129, 131, 134 are TM replies).
+            13: {128, 130, 132, 133},
+            15: {1, 2, 11, 12, 128},
             17: {1},
-            18: {1, 2, 3, 4, 6},
-            19: {1, 2, 4, 5, 8},
+            18: {1, 2, 3, 4, 8},
+            19: {1, 2, 4, 5, 10},
             20: {1, 3},
         }
         if service in valid_subtypes and subtype not in valid_subtypes[service]:
@@ -3111,7 +3122,7 @@ class SimulationEngine:
         #
         # Allowed in bootloader:
         #   • S17.1  connection test (ping)
-        #   • S9.1   set OBT
+        #   • S9.128   set OBT
         #   • S8.1 with the OBDH bootloader-maintenance func_ids — these
         #     mirror obdh_basic._BOOTLOADER_ALLOWED. The OBDH route table
         #     places these in the 50–62 range:
@@ -3121,7 +3132,7 @@ class SimulationEngine:
         #     Plus EPS power-line on/off so the operator can energise
         #     ttc_tx (and any other line) before exiting the bootloader:
         #       19 power_line_on      20 power_line_off
-        #   • S3.1 / S3.3 / S3.5 / S3.6 / S3.9: housekeeping enable/disable/
+        #   • S3.1 / S3.3 / S3.5 / S3.6 / S3.27: housekeeping create/delete/enable/disable/
         #     report for SID 11 (beacon) so operators can request a one-shot
         #     beacon packet from the ground.
         #   • S1 telemetry is produced by the engine, not dispatched, so no
@@ -3131,9 +3142,9 @@ class SimulationEngine:
             allowed = False
             if svc == 17 and sub == 1:
                 allowed = True
-            elif svc == 9 and sub == 1:
+            elif svc == 9 and sub == 128:
                 allowed = True
-            elif svc == 3 and sub in (1, 3, 5, 6, 9, 27):
+            elif svc == 3 and sub in (1, 3, 5, 6, 27):
                 # HK management for the beacon SID is allowed; the dispatcher
                 # will reject anything that isn't SID 11 via normal validation.
                 allowed = True
@@ -3583,14 +3594,14 @@ class SimulationEngine:
             name = v.get('name', f"param_0x{param_id:04X}")
             description = v.get('description', '')
 
-            # Real S12 check-transition report, TM(12,9) "limit entered".
+            # Real S12 check-transition report, TM(12,12) "limit entered".
             # This is what the ground actually decodes as monitoring telemetry;
             # without it every S12 alarm arrived only as a synthesised 0x9xxx
             # S5 event and was filed under "unknown" (defect #69).
             self._emit_s12_transition(v, entered=True)
 
             # Generate S5 event for the violation (transition IN). Kept in
-            # addition to TM(12,9) because the S19 event-action path and the
+            # addition to TM(12,12) because the S19 event-action path and the
             # alarm store both hang off _emit_event.
             event_id = 0x9000 | (param_id & 0x0FFF)
 
@@ -3621,7 +3632,7 @@ class SimulationEngine:
         self._s12_violation_active = currently_violated
 
     def _emit_s12_transition(self, violation: dict, entered: bool) -> None:
-        """Queue a TM(12,9)/(12,10) check-transition report for `violation`."""
+        """Queue a TM(12,12) check-transition report for `violation`."""
         try:
             pkt = self._dispatcher.build_s12_transition_report(violation, entered)
         except Exception as e:  # noqa: BLE001 — never let a report kill the tick
@@ -3713,7 +3724,7 @@ class SimulationEngine:
     def queue_dump(self, store_id: int) -> int:
         """Queue all packets from a store for paced downlink.
 
-        Returns the number of packets queued. Called from S15.9 handler.
+        Returns the number of packets queued. Called from S15.128 handler.
         Packets are released at the TTC TM data rate on each tick. If the
         downlink is not active at the moment a packet is released, that
         packet is lost (consistent with real RF behaviour). Override-on

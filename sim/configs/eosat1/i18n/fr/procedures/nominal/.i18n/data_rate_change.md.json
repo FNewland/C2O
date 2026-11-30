@@ -44,8 +44,8 @@
   },
   {
    "id": "nom-011-data-rate-change/procedure-steps/step-2-verify-the-gates-and-the-margin-for-the-target-tier",
-   "en_hash": "adc421504fd56964",
-   "fr_hash": "528e1db465fd54c5"
+   "en_hash": "68b9b38105b1605c",
+   "fr_hash": "6f3f66580c7ca022"
   },
   {
    "id": "nom-011-data-rate-change/procedure-steps/step-3-enter-downlink-mode-high-only",
@@ -74,9 +74,9 @@
   },
   {
    "id": "nom-011-data-rate-change/contingency",
-   "en_hash": "68441693535870e1",
-   "fr_hash": "36d56d3ce28a0b3f"
+   "en_hash": "7ba2682a9fe1d8b2",
+   "fr_hash": "625b07b0c11ed968"
   }
  ],
- "en_commit": "8067e5b"
+ "en_commit": "94106f9"
 }

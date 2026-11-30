@@ -79,8 +79,8 @@
   },
   {
    "id": "eosat-1-thermal-control-subsystem-tcs/7-commands",
-   "en_hash": "81ef062d144d5229",
-   "fr_hash": "6c35ab7d08ac9943"
+   "en_hash": "6c65812093e39dc3",
+   "fr_hash": "331e98e6863e5881"
   },
   {
    "id": "eosat-1-thermal-control-subsystem-tcs/8-panel-temperature-coupling-to-solar-illumination",
@@ -98,5 +98,5 @@
    "fr_hash": "76a13b86d567f68f"
   }
  ],
- "en_commit": "b41c0a9"
+ "en_commit": "94106f9"
 }

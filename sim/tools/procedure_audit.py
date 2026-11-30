@@ -27,7 +27,7 @@ Each reference is then cross-checked:
      that tells an operator to read one is a content defect:
      PARAM_INSTRUCTOR_ONLY.
 4. An ``on_demand`` parameter that NO HK structure carries reaches the
-   console only when the operator fetches it with ``GET_PARAM`` (S20.3).
+   console only when the operator fetches it with ``GET_PARAM`` (S20.1).
    A Verify / BRANCH / GO-NO-GO that reads one in a step that does not fetch
    it is reading a cell that is empty (or minutes stale): ON_DEMAND_NOT_FETCHED
    (2026-11-02 role walkthrough — LEOP-007 verified ``aocs.wheels_enabled``
@@ -137,17 +137,17 @@ RE_SERVICE = re.compile(r"\(\s*Service\s+(\d+)\s*\)")
 RE_EVENT_NAMED = re.compile(
     r"\b([A-Z][A-Z0-9_]{3,})\s*\(\s*(0x[0-9A-Fa-f]{3,4})\s*\)")
 
-# "GET_PARAM ... Subtype 1". The S20 pair was inverted across the payload and
-# AOCS procedures. THIS suite's S20 is `service_dispatch._handle_s20`:
-#   subtype 1 = SET parameter (param_id + float32 value)
-#   subtype 3 = GET parameter (param_id -> S20.2 value report)
-# which is a documented deviation from ECSS-E-ST-70-41 (where 20,1 is the
-# report *request* and 20,3 is the set) — see docs/PUS_SERVICE_REFERENCE.md
-# Service 20. The procedures must match the wire, not the standard, because
-# it is the wire the student's command reaches.
+# "GET_PARAM ... Subtype 3". The S20 pair was inverted across the payload and
+# AOCS procedures. THIS suite's S20 is `service_dispatch._handle_s20`, which
+# since the 2026-11 renumbering follows ECSS-E-ST-70-41C exactly:
+#   subtype 1 = report parameter values (param_id -> TM[20,2] value report)
+#   subtype 3 = set parameter values (param_id + float32 value)
+# (Before the renumbering EOSAT-1 had the pair reversed as a declared
+# deviation.) The procedures must match the wire, because it is the wire the
+# student's command reaches.
 RE_S20_SUBTYPE = re.compile(
     r"`?(GET_PARAM|SET_PARAM)`?[^\n]{0,120}?[Ss]ubtype\s+(\d+)")
-S20_SUBTYPE = {"GET_PARAM": 3, "SET_PARAM": 1}
+S20_SUBTYPE = {"GET_PARAM": 1, "SET_PARAM": 3}
 
 # Phase E (brief 04 drift gate 4): a procedure that names a mnemonic and a
 # func_id must agree with tc_catalog.yaml. This is the check that would have

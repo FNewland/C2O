@@ -1,0 +1,22 @@
+<svg viewBox="0 0 400 200" role="img" aria-label="A ladder of four detectors ordered by how much the receiver knows about the signal: whole waveform and start time known, matched filter; a short known preamble, correlator; band and time cell known, energy detector; nothing known, search over many cells. Knowing more allows a weaker signal to be detected.">
+      <defs><marker id="c10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-size="10" fill="currentColor">
+        <rect x="4" y="6" width="312" height="40" rx="5" class="fig-acc" fill-opacity=".16"/>
+        <text x="13" y="22" font-weight="700">whole waveform and start known</text>
+        <text x="13" y="38" font-size="9.5">noncoherent matched filter: |Σ x[n]·s*[n]|²</text>
+        <rect x="4" y="54" width="312" height="40" rx="5" class="fig-acc" fill-opacity=".11"/>
+        <text x="13" y="70" font-weight="700">a short known part (preamble, sync word, flags)</text>
+        <text x="13" y="86" font-size="9.5">correlator on that part, slid over possible starts</text>
+        <rect x="4" y="102" width="312" height="40" rx="5" class="fig-acc" fill-opacity=".07"/>
+        <text x="13" y="118" font-weight="700">only the band and the time window</text>
+        <text x="13" y="134" font-size="9.5">energy detector: Σ|x[n]|²</text>
+        <rect x="4" y="150" width="312" height="40" rx="5" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+        <text x="13" y="166" font-weight="700">not even the cell</text>
+        <text x="13" y="182" font-size="9.5">search many cells; each one adds false alarms</text>
+      </g>
+      <line x1="334" y1="184" x2="334" y2="12" stroke="currentColor" marker-end="url(#c10b)"/>
+      <text x="342" y="94" font-size="10" fill="currentColor">know</text>
+      <text x="342" y="107" font-size="10" fill="currentColor">more,</text>
+      <text x="342" y="120" font-size="10" fill="currentColor">detect</text>
+      <text x="342" y="133" font-size="10" fill="currentColor">weaker</text>
+    </svg>

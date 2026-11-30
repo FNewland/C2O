@@ -1,4 +1,5 @@
 slot: {en: "Week 2 · Day 3 · CDF Day 2", fr: "Semaine 2 · Jour 3 · jour 2 de CDF"}
+slot_term: {en: "Week 5 · CDF 2", fr: "Semaine 5 · CDF 2"}
 title: {en: "Orbit, power, attitude and thermal", fr: "Orbite, énergie, attitude et thermique"}
 subtitle: {en: "The orbit trade, array and battery sizing, AOCS architecture and a first thermal balance", fr: "Le compromis d'orbite, le dimensionnement des panneaux et de la batterie, l'architecture SCAO et un premier équilibre thermique"}
 slides:

@@ -9,15 +9,15 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Polygon
 from oer_style import apply_style, COLORS, save
 
 apply_style()
-fig = plt.figure(figsize=(7.15, 8.2))
+fig = plt.figure(figsize=(6.0, 8.4))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, 100)
 ax.set_ylim(0, 100)
 ax.set_axis_off()
 ax.grid(False)
 
-XC = 30          # main column centre
-W, H = 34, 4.6   # box width / height
+XC = 22.5        # main column centre
+W, H = 42, 4.6   # box width / height
 steps = [
     ("Receive flight hardware", "term"),
     ("Initial functional test (baseline)", "func"),
@@ -52,10 +52,10 @@ ypos = {}
 for (label, kind), y in zip(steps, ys):
     ypos[label] = y
     if kind == "dec":
-        d = Polygon([(XC - 13, y), (XC, y + 3.2), (XC + 13, y), (XC, y - 3.2)], closed=True,
+        d = Polygon([(XC - 15, y), (XC, y + 3.2), (XC + 15, y), (XC, y - 3.2)], closed=True,
                     facecolor=face[kind], edgecolor=edge[kind], lw=1.4, zorder=3)
         ax.add_patch(d)
-        ax.text(XC, y, label, ha="center", va="center", fontsize=9, fontweight="bold",
+        ax.text(XC, y, label, ha="center", va="center", fontsize=9.5, fontweight="bold",
                 color=edge[kind], zorder=4)
         continue
     hh = H + (1.6 if "\n" in label else 0)
@@ -64,7 +64,7 @@ for (label, kind), y in zip(steps, ys):
                          else "square,pad=0.02",
                          facecolor=face[kind], edgecolor=edge[kind], lw=1.4, zorder=3)
     ax.add_patch(box)
-    ax.text(XC, y, label, ha="center", va="center", fontsize=9, zorder=4, linespacing=1.15)
+    ax.text(XC, y, label, ha="center", va="center", fontsize=9.5, zorder=4, linespacing=1.15)
 
 # vertical connectors
 for i in range(n - 1):
@@ -74,34 +74,34 @@ for i in range(n - 1):
                                  color=COLORS["ink"], lw=1.1, zorder=2, shrinkA=0, shrinkB=0))
 # "no" label on the decision exit
 yd = ypos["Anomaly?"]
-ax.text(XC + 1.2, yd - 4.6, "no", fontsize=8.5, va="center", ha="left", color=COLORS["grey"])
+ax.text(XC + 1.5, yd - 4.6, "no", fontsize=9, va="center", ha="left", color=COLORS["grey"])
 
 # anomaly loop: decision → investigate (right) → back to post-vibration functional
 yf = ypos["Post-vibration functional test"]
-xr = 62
-ax.add_patch(FancyBboxPatch((xr - 11, yd - H / 2), 22, H, boxstyle="square,pad=0.02",
+xr = 60
+ax.add_patch(FancyBboxPatch((xr - 12, yd - H / 2), 24, H, boxstyle="square,pad=0.02",
                             facecolor="#ffffff", edgecolor=COLORS["accent_4"], lw=1.4, zorder=3))
-ax.text(xr, yd, "Investigate and\nresolve", ha="center", va="center", fontsize=9, zorder=4,
+ax.text(xr, yd, "Investigate and\nresolve", ha="center", va="center", fontsize=9.5, zorder=4,
         linespacing=1.15)
-ax.add_patch(FancyArrowPatch((XC + 13, yd), (xr - 11, yd), arrowstyle="-|>", mutation_scale=11,
+ax.add_patch(FancyArrowPatch((XC + 15, yd), (xr - 12, yd), arrowstyle="-|>", mutation_scale=11,
                              color=COLORS["accent_4"], lw=1.2, zorder=2, shrinkA=0, shrinkB=0))
-ax.text((XC + 13 + xr - 11) / 2, yd + 1.1, "yes", fontsize=8.5, ha="center", va="bottom",
+ax.text((XC + 15 + xr - 12) / 2, yd + 1.1, "yes", fontsize=9, ha="center", va="bottom",
         color=COLORS["accent_4"])
 # return path: up from the box, then left into the functional-test box
 ax.add_patch(FancyArrowPatch((xr, yd + H / 2), (xr, yf), arrowstyle="-", color=COLORS["accent_4"],
                              lw=1.2, zorder=2, shrinkA=0, shrinkB=0))
 ax.add_patch(FancyArrowPatch((xr, yf), (XC + W / 2, yf), arrowstyle="-|>", mutation_scale=11,
                              color=COLORS["accent_4"], lw=1.2, zorder=2, shrinkA=0, shrinkB=0))
-ax.text(xr + 1.2, (yd + H / 2 + yf) / 2, "re-test", fontsize=8.5, ha="left", va="center",
+ax.text(xr + 1.5, (yd + H / 2 + yf) / 2, "re-test", fontsize=9, ha="left", va="center",
         color=COLORS["accent_4"])
 
 # ---- level annotations (Chapter 14 §14.2.2 table and §14.3.4)
 def note(y, title, lines):
-    x0 = 52
+    x0 = 48
     ax.plot([XC + W / 2 + 0.8, x0 - 1.2], [y, y], color=COLORS["accent_2"], lw=0.8, ls=":")
-    ax.text(x0, y + 0.3, title, fontsize=8.5, fontweight="bold", va="bottom", ha="left",
+    ax.text(x0, y + 0.3, title, fontsize=9.5, fontweight="bold", va="bottom", ha="left",
             color=COLORS["accent_2"])
-    ax.text(x0, y - 0.6, lines, fontsize=8, va="top", ha="left", linespacing=1.25)
+    ax.text(x0, y - 0.6, lines, fontsize=9, va="top", ha="left", linespacing=1.25)
 
 
 yv = (ypos["Sine vibration, 3 axes"] + ypos["Random vibration, 3 axes"]) / 2
@@ -114,17 +114,17 @@ note(yt, "Thermal-vacuum levels",
      "Qualification: predicted ± 15 °C, 8 cycles\n"
      "Acceptance: predicted ± 10 °C, 4 cycles\n"
      "Proto-flight: predicted ± 10 °C, 4 cycles\n"
-     "Vacuum < 10⁻⁵ mbar; ≥ 1 h dwell at each extreme")
+     "Vacuum < 10⁻⁵ mbar;\n≥ 1 h dwell at each extreme")
 
 # legend of box types
-lx, ly = 52, 22
+lx, ly = 48, 22
 items = [("Environmental test", "env"), ("Functional test", "func"), ("Measurement / inspection", "meas")]
 for k, (lab, kind) in enumerate(items):
     yy = ly - k * 3.2
-    ax.add_patch(FancyBboxPatch((lx, yy - 1.0), 5, 2.0, boxstyle="square,pad=0",
+    ax.add_patch(FancyBboxPatch((lx, yy - 1.0), 6, 2.0, boxstyle="square,pad=0",
                                 facecolor=face[kind], edgecolor=edge[kind], lw=1.2))
-    ax.text(lx + 6.5, yy, lab, fontsize=8.5, va="center")
-ax.text(lx, ly - 3 * 3.2 - 0.8, "MPE = maximum predicted environment", fontsize=8,
+    ax.text(lx + 7.5, yy, lab, fontsize=9, va="center")
+ax.text(lx, ly - 3 * 3.2 - 0.8, "MPE = maximum predicted\nenvironment", fontsize=9,
         style="italic", color=COLORS["grey"], va="center")
 
 save(fig, Path(__file__).stem)

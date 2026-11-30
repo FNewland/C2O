@@ -3,7 +3,7 @@
 1. S19 ea 3003 "OBC overtemp -> OBC SAFE" fired on the LOW limit of the S12
    monitor on 0x0406 too, so every OBC cold soak safed the OBC. Param rules
    are now armed on one side (`trigger.limit`); the cold crossing is still
-   reported to the ground (TM(12,9) + S5 0x9406).
+   reported to the ground (TM(12,12) + S5 0x9406).
 2. The battery-cold FDIR response sent HEATER ON (manual), bypassing the
    thermostat for good. It now returns the heater to thermostat control, and
    the battery-overtemp response hands the heater back to the thermostat when
@@ -87,7 +87,7 @@ def test_obc_cold_soak_does_not_fire_3003_or_safe_the_obc(engine):
         engine._tick_once(1.0)
 
     assert engine.params[0x0406] < -40.0
-    assert (0x0406, "low") in entered, "cold OBC must still be reported (TM(12,9))"
+    assert (0x0406, "low") in entered, "cold OBC must still be reported (TM(12,12))"
     assert 3003 not in fired, fired
     assert obdh._state.mode == 0, "a cold OBC must not be put in SAFE"
 
@@ -173,7 +173,7 @@ def test_battery_overtemp_response_releases_to_thermostat(engine):
 # Franz, 2026-11-03: "the team needs to decide if the payload goes off based
 # on the seriousness of the fault, and/or the load-shed will send it off
 # automatically." The yield monitors stay (lit-only validity, repetition 30)
-# and report TM(12,9) + S5 0x914C/0x914D; S19 ea 1004/1005 are deleted, so no
+# and report TM(12,12) + S5 0x914C/0x914D; S19 ea 1004/1005 are deleted, so no
 # autonomous payload action; the EPS bus-voltage load shed still sheds the
 # payload when the power really runs out.
 
@@ -215,7 +215,7 @@ def test_eclipse_does_not_report_array_degradation(engine):
 
 
 def test_mild_degradation_in_sun_is_reported_not_acted_on(engine):
-    """String A at 60 % yield in sunlight: TM(12,9) + S5 report, no S19
+    """String A at 60 % yield in sunlight: TM(12,12) + S5 report, no S19
     action, payload stays ON — the team decides (CTG-009)."""
     fired = _spy_s19(engine)
     entered = _spy_s12_entries(engine)

@@ -1,9 +1,12 @@
 slot: {en: "Week 2 · Day 1 · Morning", fr: "Semaine 2 · Jour 1 · matin"}
+slot_term: {en: "Week 3 · Lecture and seminar", fr: "Semaine 3 · cours et séminaire"}
 title: {en: "Closing the MCR and locking the concept", fr: "Clore la MCR et figer le concept"}
 subtitle: {en: "Action items, concept v1, top-level requirements and the programmatic envelope", fr: "Actions de revue, concept v1, exigences de haut niveau et enveloppe programmatique"}
 slides:
 - kind: objectives
-  k: {en: "By the end of this morning", fr: "À la fin de la matinée"}
+  k:
+    term: {en: "By the end of this session", fr: "À la fin de cette séance"}
+    intensive: {en: "By the end of this morning", fr: "À la fin de la matinée"}
   h: {en: "You will be able to", fr: "Vous saurez"}
   items:
   - {en: "Close review action items with evidence, not promises", fr: "Clore les actions de revue avec des preuves, pas des promesses"}
@@ -46,7 +49,11 @@ slides:
   - {en: "Regulatory and schedule risks belong here too, not only technical ones", fr: "Les risques réglementaires et de calendrier y ont leur place, pas seulement les risques techniques"}
   - {en: "Every high or critical risk gets a mitigation with a date", fr: "Tout risque élevé ou critique reçoit une mesure d'atténuation datée"}
 - kind: close
-  h: {en: "Today", fr: "Aujourd'hui"}
+  h:
+    term: {en: "This week", fr: "Cette semaine"}
+    intensive: {en: "Today", fr: "Aujourd'hui"}
   items:
-  - {en: "Morning: close MCR actions, lock concept v1, write top-level requirements", fr: "Matin : clore les actions de la MCR, figer le concept v1, rédiger les exigences de haut niveau"}
-  - {en: "Afternoon: the Canadian regulatory landscape, then your two-page regulatory brief", fr: "Après-midi : le paysage réglementaire canadien, puis votre note réglementaire de deux pages"}
+  - term: {en: "Lecture: close MCR actions and lock concept v1 (L04), then the regulatory landscape (L05)", fr: "Cours : clore les actions de la MCR et figer le concept v1 (L04), puis le paysage réglementaire (L05)"}
+    intensive: {en: "Morning: close MCR actions, lock concept v1, write top-level requirements", fr: "Matin : clore les actions de la MCR, figer le concept v1, rédiger les exigences de haut niveau"}
+  - term: {en: "Studio: concept v1, top-level requirements, then your two-page regulatory brief (due at the end of week 4)", fr: "Atelier : concept v1, exigences de haut niveau, puis votre note réglementaire de deux pages (due à la fin de la semaine 4)"}
+    intensive: {en: "Afternoon: the Canadian regulatory landscape, then your two-page regulatory brief", fr: "Après-midi : le paysage réglementaire canadien, puis votre note réglementaire de deux pages"}

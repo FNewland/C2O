@@ -1,0 +1,10 @@
+{
+ "figure": "fig_b2_02_4_ground_segment",
+ "lang": "en",
+ "width_in": 5.3,
+ "printed_scale": 0.834,
+ "min_printed_pt": 6.5,
+ "min_text": "Any UHF receiver\n(beacon, 437.5 MHz)",
+ "n_text": 25,
+ "problems": []
+}

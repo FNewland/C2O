@@ -119,7 +119,7 @@ Once the antenna is deployed:
 1. The TX switchable PDM line (SW-1) is enabled.
 2. The transmitter and power amplifier power on.
 3. The OBC begins transmitting beacon packets (**SID 11**) on the **SAFE tier** of the TM rate ladder (renamed from BEACON, 2026-08c — “beacon” now always means the UHF whip transmitter) — 1 kbps, 1 kBd, BPSK with conv(7,1/2)+RS, ~3.1 kHz occupied bandwidth — sourced from the **bootloader APID (0x002)**. This is the ONLY HK packet emitted in bootloader mode — SIDs 1–6 remain silent until application boot. No TM storage, no attitude control, and no payload operations are possible while in bootloader. SAFE is a lifeline rung, not an operations rate: at 1 kbps it carries SID 11 with over 100x headroom but cannot carry the 1557 bps periodic housekeeping stream at all.
-4. The 15-minute TX auto-off timer starts, but is reset each time a beacon is transmitted.
+4. The auto-TX hold (300 s, on-board parameter `ttc.auto_tx_hold_s`) keeps the transmitter line on and is re-armed by each accepted telecommand.
 
 The spacecraft is now ready for ground acquisition.
 
@@ -147,7 +147,7 @@ The beacon packet (SID 11) contains minimal but critical health information:
 | Parameter       | Expected Value         | Concern If                        |
 |-----------------|------------------------|-----------------------------------|
 | sw_image        | 0 (bootloader)         | Any other value                   |
-| bat_voltage     | 30.9-33.4 V                | < 29.6 V (low battery)             |
+| bat_voltage     | 28.8-33.6 V                | < 28.4 V (low battery)             |
 | bat_soc         | > 60%                  | < 40% (unexpected power drain)    |
 | obc_temp        | 10-40 deg C            | Outside range (thermal issue)     |
 | uptime          | ~1800+ s (30 min+)     | < 1800 s (recent reset)          |
@@ -158,7 +158,7 @@ The beacon packet (SID 11) contains minimal but critical health information:
 1. Acquire beacon signal at AOS. Verify carrier lock on ground receiver.
 2. Decode beacon packet (SID 11). Record all parameter values.
 3. Verify spacecraft health from beacon parameters (see table above).
-4. Do not uplink `SET_TIME` yet: S9.1 is accepted in the bootloader but fails at execution.
+4. Do not uplink `SET_TIME` yet: S9.128 is accepted in the bootloader but fails at execution.
 5. Record the beacon timestamp offset; the clock is set after `OBC_BOOT_APP` (LEOP-006).
 
 **GO/NO-GO Checkpoint 2: First Contact Health Assessment**
@@ -185,9 +185,9 @@ Only the following commands are accepted:
 | Command              | Use During LEOP                                   |
 |----------------------|---------------------------------------------------|
 | OBC_BOOT_APP (S8.1 func 55) | Boot application software                 |
-| SET_TIME (S9.1)      | Accepted, but fails at execution until the application runs — set time after OBC_BOOT_APP (LEOP-006) |
+| SET_TIME (S9.128)      | Accepted, but fails at execution until the application runs — set time after OBC_BOOT_APP (LEOP-006) |
 | HK_REQUEST (SID 11)  | Request immediate beacon packet (vs. waiting 30 s) |
-| OBC_REBOOT, OBC_SWITCH_UNIT, OBC_SELECT_BUS, OBC_BOOT_INHIBIT, OBC_CLEAR_REBOOT_CNT, OBC_DIAGNOSTIC (funcs 52–54, 56, 57, 61); S17.1; S20.1/S20.3 | Bootloader maintenance, connection test, parameter get/set |
+| OBC_REBOOT, OBC_SWITCH_UNIT, OBC_SELECT_BUS, OBC_BOOT_INHIBIT, OBC_CLEAR_REBOOT_CNT, OBC_DIAGNOSTIC (funcs 52–54, 56, 57, 61); S17.1; S20.3/S20.1 | Bootloader maintenance, connection test, parameter get/set |
 | EPS_POWER_ON / EPS_POWER_OFF (19/20), TTC_PA_ON / TTC_PA_OFF (66/67), TTC_DEPLOY_ANTENNA (69), SYS_SET_MISSION_PHASE (120) | First-contact power lines, transmitter, antenna and mission phase |
 
 All other commands will be rejected at acceptance with failure code 0x0006. Do not attempt subsystem commanding in the bootloader.
@@ -213,7 +213,7 @@ Once application software is running, verify:
 | CPU load                       | cpu_load (0x0302)| < 50% (post-boot settling)  |
 | HK generation                  | tm_pkt_count     | Incrementing at 1 Hz        |
 | Battery health                 | bat_soc (0x0101) | > 50%                       |
-| Bus voltage                    | bus_voltage      | 30.9-33.4 V                     |
+| Bus voltage                    | bus_voltage      | 28.8-34.0 V                     |
 | TC processing                  | tc_exec_count    | Incrementing normally       |
 
 ### 6.3 Recovery from Failed Boot {#63-recovery-from-failed-boot}

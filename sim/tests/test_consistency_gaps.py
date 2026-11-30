@@ -4,7 +4,7 @@ Validates that simulator capabilities are fully exposed in MCS and planner confi
 and that all declared commands are backed by handlers.
 
 D1: Sim capabilities exposed in MCS (S3.27, S5, S12, S19, per-panel solar)
-D2: MCS-declared commands are implemented in sim (S9.2, S3.4, S8.1 func 50+)
+D2: MCS-declared commands are implemented in sim (S9.129, S3.6, S8.1 func 50+)
 D3: Sim/MCS capabilities known to planner (thermal_rebalance, load_shedding, FDIR_recovery)
 """
 import struct
@@ -113,7 +113,7 @@ class TestD1_S5EventEmission:
         assert len(d._s5_enabled_types) == 0
 
         # Enable all via S5.7
-        d.dispatch(5, 7, b'', None)
+        d.dispatch(5, 128, b'', None)
         assert len(d._s5_enabled_types) >= 4
         for etype in range(1, 5):
             assert d.is_event_enabled(etype)
@@ -126,19 +126,19 @@ class TestD1_S5EventEmission:
         d = ServiceDispatcher(engine)
 
         # Disable all via S5.8
-        d.dispatch(5, 8, b'', None)
+        d.dispatch(5, 129, b'', None)
         assert len(d._s5_enabled_types) == 0
         assert not d.is_event_enabled(0)
         assert not d.is_event_enabled(100)
 
 
-# ─── D2: Verify S9.2 time report works ──────────────────────────────────────
+# ─── D2: Verify S9.129 time report request works ──────────────────────────────────────
 
 class TestD2_S92TimeReport:
-    """Validate S9.2 (request time report) returns current OBT."""
+    """Validate S9.129 (request time report) returns current OBT."""
 
     def test_s92_returns_time_report(self):
-        """S9.2 (subtype 2) returns 1 time report packet."""
+        """S9.129 (time report request) returns 1 time report packet."""
         from smo_simulator.service_dispatch import ServiceDispatcher
 
         engine = MagicMock()
@@ -148,7 +148,7 @@ class TestD2_S92TimeReport:
         engine._get_cuc_time = MagicMock(return_value=12345)
 
         d = ServiceDispatcher(engine)
-        responses = d.dispatch(9, 2, b'', None)
+        responses = d.dispatch(9, 129, b'', None)
 
         assert len(responses) == 1
         # No argument: the TM builder reads on-board time through its time
@@ -156,22 +156,23 @@ class TestD2_S92TimeReport:
         engine.tm_builder.build_time_report.assert_called_with()
 
 
-# ─── D2: Verify S3.4 HK disable works ──────────────────────────────────────
+# ─── D2: Verify S3.6 HK disable works ──────────────────────────────────────
 
 class TestD2_S34HKDisable:
-    """Validate S3.4 (disable periodic HK) disables the SID."""
+    """Validate S3.6 (disable periodic HK) disables the SID."""
 
     def test_s34_disable_periodic_hk(self):
-        """S3.4 (disable) with SID=20 calls set_hk_enabled(20, False)."""
+        """TC(3,6) (disable) with SID=20 calls set_hk_enabled(20, False)."""
         from smo_simulator.service_dispatch import ServiceDispatcher
 
         engine = MagicMock()
         d = ServiceDispatcher(engine)
 
-        # Send S3.4 (subtype 4) for SID 20
+        # Send TC(3,6) for SID 20 (the legacy subtype-4 alias was removed in
+        # the 2026-11 PUS-C renumbering: TC[3,4] deletes a diagnostic report)
         sid = 20
         data = struct.pack('>H', sid)
-        d.dispatch(3, 4, data, None)
+        d.dispatch(3, 6, data, None)
 
         # Should have called set_hk_enabled(20, False)
         engine.set_hk_enabled.assert_called_with(20, False)

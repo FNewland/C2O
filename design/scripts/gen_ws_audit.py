@@ -55,7 +55,7 @@ backend + built frontend, an Earth-observation study created through Mission Def
 every V&V section, Export and Guide, after accepting the proposed interfaces and proposing the
 electrical, data, TM/TC, FDIR, AOCS and operations models, and running every analysis.
 For each question: can the student answer it from the screens (which view), only from the open
-textbook *Concurrent Spacecraft Design* (`design/docs/oer`, § numbers below), or not at all?
+textbook *Concurrent Spacecraft Design* (`books/D1-concurrent-spacecraft-design`, § numbers below), or not at all?
 
 **Status vocabulary.**
 

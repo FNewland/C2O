@@ -283,7 +283,7 @@ uOttawa administrative names (course titles, regulations, « plan de cours �
 > ```
 > ### Step 1 --- Read the Onboard Clock and Its Time Reference
 > **LABEL:** `STEP-1`
-> **TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- explicit TM(9,2) time report
+> **TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- explicit TM(9,2) time report
 > **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- NOMINAL
 > **Note:** Record `obdh.time_ref` (0x0A13): 0 = NONE (never set since the last
 > bootloader reset --- the clock is still near J2000), 1 = GROUND, 2 = GPS
@@ -292,7 +292,7 @@ uOttawa administrative names (course titles, regulations, « plan de cours �
 > ```
 > ### Étape 1 --- Lire l'horloge de bord et sa référence de temps
 > **LABEL:** `STEP-1`
-> **TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- rapport de temps TM(9,2) explicite
+> **TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- rapport de temps TM(9,2) explicite
 > **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- NOMINAL
 > **Note:** Consigner `obdh.time_ref` (0x0A13) : 0 = NONE (jamais réglée depuis la dernière
 > réinitialisation du chargeur d'amorçage --- l'horloge est encore proche de J2000), 1 = GROUND, 2 = GPS

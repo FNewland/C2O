@@ -41,7 +41,7 @@ class TMProcessor:
             return self._process_hk(pkt.data_field)
         elif svc == 5:
             return self._process_event(pkt.data_field, sub)
-        elif svc == 12 and sub in (9, 10):
+        elif svc == 12 and sub == 12:
             return self._process_monitoring(pkt.data_field, sub)
         return {"service": svc, "subtype": sub}
 
@@ -92,12 +92,12 @@ class TMProcessor:
         return result
 
     def _process_monitoring(self, data: bytes, subtype: int) -> dict:
-        """Process an S12 check-transition report, TM(12,9) / TM(12,10).
+        """Process an S12 check-transition report, TM(12,12).
 
         This used to unpack only the historical 6-byte prefix (param_id +
         value) and throw away `mon_id`, `check_type`, `severity` and both
         limits — four of the six fields that make a limit violation legible —
-        even though the full 18-byte parser sat next door in
+        even though the full parser sat next door in
         `smo_mcs.pus_reports`. The raised alarm therefore said "0x0101 = 8.2"
         with no band, no severity and no monitor id, so two monitors on the
         same parameter (the WARNING and ALARM tiers on battery SoC, for
@@ -118,7 +118,7 @@ class TMProcessor:
 
         # If out-of-limits, add as alarm — now carrying the whole report, so
         # the journal can say which monitor fired and against what band.
-        if subtype == 9:
+        if rec.get("entered"):
             alarm = {
                 "param_id": rec["param_id"],
                 "value": rec["value"],

@@ -373,10 +373,10 @@ class TestCanonicalSchemaAndAdapters:
             "# Clock sync\n"
             "**TC:** `HK_REQUEST` (Service 3, Subtype 25)\n"
             "Some prose that must not become a step.\n"
-            "**TC:** `SET_TIME` (Service 9, Subtype 1)\n"
+            "**TC:** `SET_TIME` (Service 9, Subtype 128)\n"
         )
         steps = from_markdown(text)
-        assert [(s["service"], s["subtype"]) for s in steps] == [(3, 25), (9, 1)]
+        assert [(s["service"], s["subtype"]) for s in steps] == [(3, 25), (9, 128)]
         assert all(s["type"] == "command" for s in steps)
         assert steps[1]["mnemonic"] == "SET_TIME"
 

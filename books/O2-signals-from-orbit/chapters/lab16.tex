@@ -1,0 +1,239 @@
+\section{Lab~16: Find, check and decode a frame}\label{page:lab16}
+\begin{lede}Find frames in two real signals by correlation, check a CRC by hand, read every header field, and decode the same recordings with two independent receivers.\end{lede}
+
+\begin{keybox}{Goal}
+\begin{itemize}
+\item Demodulate one T-MicroSat-2 burst with 40 lines of numpy, find its AX.25 flags, cut out the frame and verify its FCS by hand.
+\item Find CCSDS frames by correlating decoded bits against the ASM, in both polarities, and read a transfer-frame and space-packet header.
+\item Decode the whole pass with satlink-rx and with gr-satellites, compare their frame lists, and account for chance.
+\end{itemize}
+
+Goes with \hyperref[page:ch16]{\cref{page:ch16}}. About 45 minutes; every command below was run for this page.
+\end{keybox}
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{The T-MicroSat-2 recording} \code{tmicrosat2\_\allowbreak{}chan100k.cf32}: a 9600-baud GMSK beacon (G3RUH-scrambled, NRZI, AX.25) at 401.025~MHz, recorded on an RTL-SDR in Cambridge, Ontario, channelised to 100~kS/s complex float32, 301 s. 0~Hz in the file is the nominal downlink frequency. Download: \hyperref[appB:recordings]{Appendix~B, station recordings}.
+\item \textbf{The CCSDS test signal} \code{examples/\allowbreak{}data/\allowbreak{}pus\_\allowbreak{}master.cf32} and its \code{.truth.json}, shipped with satlink-rx: 40 noiseless CCSDS TM frames (9600-baud BPSK, RRC 0.35, 76.8~kS/s, 250~Hz offset, RS(255,223) + $K = 7$, ECSS/PUS packets).
+\item \textbf{satlink-rx} (\hyperref[page:appC]{Appendix~C}; install: \hyperref[appB:satlink-rx]{Appendix~B}). The commands use the installed names (\code{satlink-g3ruh}, \code{satlink-ccsds}); from a source checkout use \code{PYTHONPATH=. python3 -m satlink.field.decode\_\allowbreak{}g3ruh} and \code{python3 -m satlink.cli.ccsds} instead.
+\item \textbf{gr-satellites 5.9} with GNU Radio 3.10 (\hyperref[appB:gr-satellites]{Appendix~B}).
+\item Python 3 with numpy and scipy, and the book's scripts \code{lab16\_ax25.py}, \code{lab16\_asm.py}, \code{lab16\_compare.py} and \code{lab16\_fig.py} (not yet published with the book's sources).
+\end{itemize}
+
+\subsection{Steps}
+
+\begin{workedbox}{Step 1: Remove the Doppler curve}\phantomsection\label{lab16:step-1}
+The pass sweeps several kHz of Doppler (\cref{page:ch04}). A simple demodulator, and gr-satellites, whose command line has no Doppler input, both want the carrier near 0~Hz. A straight-line flyby model fitted to the carrier of every burst (the method of \cref{page:ch11} and Lab~11) gives, for this pass, $f(t) = f_0 - D\,(t - T)/\sqrt{(t - T)^2 + a^2}$ with $f_0 = -6085.34$~Hz, $D = 9851.66$~Hz, $T = 153.235$~s and $a = 75.308$ s. Integrate it to a phase and de-rotate the whole file:
+
+\begin{codeblock}
+import numpy as np
+fs = 100_000
+f0, D, T, a = -6085.34, 9851.66, 153.235, 75.308
+x = np.memmap("tmicrosat2_chan100k.cf32", np.complex64, "r")
+with open("tms_dop.cf32", "wb") as out:
+    for i in range(0, len(x), 1 << 20):
+        s = np.asarray(x[i:i + (1 << 20)])
+        t = (i + np.arange(len(s))) / fs
+        phase = f0 * t - D * np.sqrt((t - T) ** 2 + a ** 2)   # integral of f(t)
+        (s * np.exp(-2j * np.pi * phase)).astype(np.complex64).tofile(out)
+\end{codeblock}
+
+This takes about 5 s and writes a 241 MB file. The model's residual over the pass is about 6~Hz rms, small against the ±2400~Hz deviation of the signal.
+\end{workedbox}
+
+\begin{workedbox}{Step 2: Find the AX.25 flags in one burst}\phantomsection\label{lab16:step-2}
+Take the burst that starts 102.33 s into the recording. \code{lab16\_ax25.py} does the whole chain of Chapters~\ref{page:ch14} and~\ref{page:ch15} in a few functions, with nothing estimated except the timing phase:
+
+\begin{enumerate}
+\item a 7~kHz channel filter, an FM discriminator (the phase difference of consecutive samples), a 6~kHz post-detection filter;
+\item one slice per symbol at exactly 9600~baud from a chosen timing offset, deciding each bit by its sign;
+\item the G3RUH descrambler (1 + $x^{12}$ + $x^{17}$) and NRZI decoding;
+\item a correlation of the bit stream with the flag pattern 01111110, as ±1 values: a flag scores exactly 8.
+\end{enumerate}
+
+\begin{codeblock}
+python3 lab16_ax25.py tms_dop.cf32
+\end{codeblock}
+
+\begin{codeblock}
+burst at 102.33 s: 1718 bits, flags at [4, 221, 316, 399, 556, 564, 572, 580, 1247, 1255, 1263, 1347, 1624]
+timing offsets tried 21, candidate frames 15, FCS passes 1, chance expectation 0.0002
+\end{codeblock}
+
+Look at the flag positions (Figure~\ref{fig:lab16-1}, top). Four flags 8 bits apart at 556–580 are the opening run; three at 1247–1263 close the frame. The other six are random 01111110 patterns in the noise around the burst: in random bits each position matches with probability 1/256, so in about 1700 bits of mostly noise you expect several. Bit stuffing guarantees that none can appear \emph{inside} a frame. Polarity does not matter here: try \code{(y[idx] < 0)} instead of \code{> 0} and the same flags appear, because NRZI decoding ignores inversion.
+\end{workedbox}
+
+\begin{workedbox}{Step 3: Check the FCS by hand}\phantomsection\label{lab16:step-3}
+Between the last opening flag and the first closing flag lie 659 line bits. Remove the stuffed zeros (a 0 after five 1s), group the rest into bytes least significant bit first, and you have an 82-byte candidate. The script's CRC is the bit-at-a-time register of \cref{page:ch16}:
+
+\begin{codeblock}
+def crc16_x25(data):
+    crc = 0xFFFF
+    for byte in data:
+        crc ^= byte
+        for _ in range(8):
+            crc = (crc >> 1) ^ 0x8408 if crc & 1 else crc >> 1
+    return crc ^ 0xFFFF
+\end{codeblock}
+
+\begin{codeblock}
+first passing frame: 82 bytes, a8a49e9c8ea6e0a8a49e9c4064e103f0ca1101330a050151000121dbf93d2222...0000b64d
+FCS sent 0x4db6 (bytes b6 4d, low byte first), computed 0x4db6
+flip one bit -> computed 0x2166
+\end{codeblock}
+
+The FCS matches. Check your function first on the standard string: \code{crc16\_\allowbreak{}x25(b"123456789")} must return 0x906E. Only one of the 21 timing offsets yields a passing frame for this burst; the others give candidates with a few wrong bits, which the CRC rejects.
+\end{workedbox}
+
+\begin{workedbox}{Step 4: Parse the addresses, and count the cost}\phantomsection\label{lab16:step-4}
+\begin{codeblock}
+destination ('TRONGS-0', 1, 0) source ('TRON 2-0', 1, 1) control 0x03 PID 0xf0 info 64 bytes, first info byte 0xca
+9 bursts: 85 candidates, 7 FCS passes, 3 distinct frames, E[false] 0.001; counters ['ca', 'cc', 'cd']
+\end{codeblock}
+
+Each tuple is (callsign-SSID, command/response bit, extension bit): TRON 2-0 sends to TRONGS-0, the extension bit closes the address field after the source, and the frame is a UI frame with no layer-3 protocol (Worked example~16.7). Run over the nine bursts between 100 and 105 s with 21 timing offsets each, this tiny receiver checks 85 candidates and finds 3 distinct legal frames. The chance expectation, 85/65 536 = 0.001, is far below what it found, and every passing frame carries the legal TRON address.
+\end{workedbox}
+
+\begin{workedbox}{Step 5: Find the ASM and read a CCSDS frame}\phantomsection\label{lab16:step-5}
+The CCSDS test signal puts the ASM under the convolutional code, so the search runs on the Viterbi decoder's output (\cref{page:ch16}). \code{lab16\_asm.py} demodulates the BPSK with everything known (offset, pulse shape, timing by eye opening, carrier phase from the squared signal, so it is only known modulo 180°), decodes with satlink's Viterbi decoder for both choices of which symbol starts a code pair, and correlates the bits with the ASM. Run it as received and with every symbol negated:
+
+\begin{codeblock}
+PYTHONPATH=/path/to/satlink-rx python3 lab16_asm.py examples/data/pus_master.cf32
+PYTHONPATH=/path/to/satlink-rx python3 lab16_asm.py examples/data/pus_master.cf32 --negate
+\end{codeblock}
+
+\begin{codeblock}
+timing phase 1 of 8; 174559 soft symbols; polarity as received
+pair offset 0: 0 sync hits, max |c| 22, first at [], signs [], on the 2072-bit frame grid 0
+pair offset 1: 43 sync hits, max |c| 32, first at [4002, 6074, 6375], signs [-1, -1, 1], on the 2072-bit frame grid 40
+randomiser starts ff480ec0 (CCSDS: ff 48 0e c0)
+TM header 0ab000000000 SCID 171 VCID 0 MC count 0 VC count 0 first-header pointer 0
+space packet 0864c0010028 APID 100 seq count 1 data field 41 bytes
+packet error control: sent bf51, computed bf51
+matches truth frame: [0]
+\end{codeblock}
+
+These lines show three things. With the wrong pairing the decoder outputs garbage and no correlation passes 22. With the right one, 40 hits sit exactly on the 2072-bit frame grid (4 ASM bytes + 255 RS bytes), and three more are random data that happened to come within 4 bits of the marker: a sync hit is a candidate. And the peaks are \textbf{negative}: the carrier phase locked 180° away, so every bit is inverted. With \code{--negate} the signs flip to +1. The script inverts the bits when c < 0, removes the CCSDS randomiser, and reads the headers of Worked example~16.8; the packet error control (CRC-16/CCITT-FALSE) checks out, and the frame matches the transmitter's truth file.
+\end{workedbox}
+
+\begin{workedbox}{Step 6: Two decoders, one recording}\phantomsection\label{lab16:step-6}
+\textbf{(a) satlink-rx on a 5 s slice, with its control.} Cut 100–105 s out of the raw recording, with \code{x} and \code{fs} as in step 1:
+
+\begin{codeblock}
+np.asarray(x[100 * fs:105 * fs]).tofile("tms_100_105.cf32")
+\end{codeblock}
+
+Then run the G3RUH field decoder with its control arm:
+
+\begin{codeblock}
+satlink-g3ruh tms_100_105.cf32 --fs 100000 --baud 9600 --carrier perburst --control --json-out s.json
+\end{codeblock}
+
+\begin{codeblock}
+  -> 4 unique FCS-valid, 4 with a legal AX.25 address field
+  0 control segments placed, 9 unplaceable (9 signal segments)
+  ** CONTROL ARM EMPTY: no noise-only stretch could be placed. Nothing about chance has been measured. **
+\end{codeblock}
+
+The bursts come every 0.5 s, so no quiet stretch is long enough for the default control placement. ``Control: 0'' here would have meant ``nothing tested'' (\S\ref{sec:ch17-17.5}). Allow segments closer to the bursts and add the Chase stage of \S\ref{sec:ch16-16.8}:
+
+\begin{codeblock}
+satlink-g3ruh tms_100_105.cf32 --fs 100000 --baud 9600 --carrier perburst --control --control-away 0.05 --chase 8 --json-out s.json
+\end{codeblock}
+
+\begin{codeblock}
+  signal       2604 candidates, 2415 distinct,     34 FCS-valid,     7 unique   (chance expects 0.04 — 923x chance)
+  -> 7 unique FCS-valid, 7 with a legal AX.25 address field
+  9 control segments placed, 0 unplaceable (9 signal segments)
+  control      2522 candidates, 2412 distinct,      1 FCS-valid,     1 unique   (chance expects 0.04 — CONSISTENT WITH CHANCE)
+  control: 1 unique FCS-valid, 0 legal-address
+\end{codeblock}
+
+Now the control is real, and it produced one false FCS pass with no legal address where 0.04 were expected. That happens about 4~\% of the time; the structural check is what keeps it out of the frame count.
+
+\textbf{(b) The whole pass, both receivers.}
+
+\begin{codeblock}
+satlink-g3ruh tmicrosat2_chan100k.cf32 --fs 100000 --control --carrier poly --baud 9600 --bt 2.0 --chase 8 --json-out tms_L3.json
+gr_satellites tron2.yml --rawfile tms_dop.cf32 --samp_rate 100000 --iq --kiss_out tms.kiss \
+              --deviation 1000 --clk_bw 0.1 --use_agc --disable_dc_block
+python3 lab16_compare.py tms_L3.json tms.kiss
+\end{codeblock}
+
+gr-satellites 5.9 has no entry for T-MicroSat-2, so \code{tron2.yml} describes it:
+
+\begin{codeblock}
+name: TRON-2
+alternative_names:
+  - T.MicroSat-2
+norad: 68433
+data:
+  &tlm Telemetry:
+    unknown:
+transmitters:
+  9k6 GFSK downlink:
+    frequency: 401.025e+6
+    modulation: FSK
+    baudrate: 9600
+    framing: AX.25 G3RUH
+    data:
+      - *tlm
+\end{codeblock}
+
+\begin{codeblock}
+signal      13917 candidates, 12990 distinct,    191 FCS-valid,     39 unique   (chance expects 0.20 — 964x chance)
+control     17234 candidates, 16997 distinct,      0 FCS-valid,     0 unique   (chance expects 0.26 — CONSISTENT WITH CHANCE)
+satlink-g3ruh 39, gr-satellites 13, both 12, only satlink 27, only gr-satellites 1
+  only gr-satellites: a8a49e9c8ea6e0a8a49e9c4064e103f0eb1101332a050135 ... counter byte eb
+\end{codeblock}
+
+satlink takes about 25 s and gr-satellites about 5 s. Twelve of gr-satellites' 13 frames are in satlink's 39, and gr-satellites finds one (counter byte 0xEB) that satlink misses: the two are complementary (Figure~\ref{fig:ch17-12}). Note that gr-satellites strips the FCS, which is why frames are matched by substring.
+
+\textbf{(c) The CCSDS signal, both receivers, both polarities.} satlink's repository wraps gr-satellites' own BPSK demodulator and CCSDS concatenated deframer in \code{satlink/\allowbreak{}gr/\allowbreak{}gr\_\allowbreak{}rx.py}; run it with the GNU Radio Python:
+
+\begin{codeblock}
+satlink-ccsds examples/data/pus_master.cf32 --truth examples/data/pus_master.truth.json
+python3 satlink/gr/gr_rx.py examples/data/pus_master.cf32 --truth examples/data/pus_master.truth.json --single-pol
+python3 satlink/gr/gr_rx.py examples/data/pus_master.cf32 --truth examples/data/pus_master.truth.json
+\end{codeblock}
+
+\begin{codeblock}
+transfer frames : 40 recovered
+                  40/40 correct, 0 false
+{"n_pdus": 0, "n_frames_truth": 40, "n_correct_unique": 0, "n_false": 0, ...}
+{"n_pdus": 40, "n_frames_truth": 40, "n_correct_unique": 40, "n_false": 0, ...}
+\end{codeblock}
+
+With one polarity the gr-satellites chain decodes \textbf{nothing}, even with no noise at all: its Costas loop locked 180° away and its deframer looks for positive ASM peaks only. Feeding it the negated soft symbols as well (the default in the wrapper) recovers all 40 (occasionally 39; see below). Step 5 showed the same inversion directly.
+
+\textbf{Why the count can vary.} Expect 40 of 40 (occasionally 39) from the last command. The missing frame is always the last one in the file. GNU Radio runs each block in its own thread, and the scheduler hands blocks buffers of different sizes from run to run, so the soft symbols differ slightly every time. That is not what loses the frame: in our runs the bits handed to the deframer's message stage were the same in good and bad runs. The loss happens at shutdown. The recording ends about 80\,ms after the last frame. The deframer passes each frame on as a message, through the descrambler and the Reed–Solomon decoder, and when the file runs out the flowgraph stops, sometimes before that last message reaches the output. The script's 3-second wait after \code{run()} cannot help, because the message threads have already stopped. In 26 runs the last frame was lost 4 times; with 1\,s of noise appended to the file, 24 runs out of 24 gave 40 of 40.
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab16_sync.png}
+\caption{Top: flag correlation of the burst at 102.33 s (step 2); a score of 8 is a perfect flag. Bottom: ASM correlation of the first 12 000 decoded bits of the CCSDS test signal (step 5), as demodulated (negative hits) and with every symbol negated (positive hits); dashed lines at ±24, four wrong bits. Source: \emph{lab16\_ax25.py}, \emph{lab16\_asm.py}, \emph{lab16\_fig.py} (scripts not yet published).}\label{fig:lab16-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{No flags, or flags but no FCS pass.} Check the Doppler correction: plot the discriminator output of the burst; it should swing about ±2400~Hz around 0. A residual offset of a few hundred hertz shifts every decision. Then widen the timing search (step 0.25 sample) or try rates 9598 and 9602~baud: the transmitter's clock is not exactly 9600.
+\item \textbf{The CRC never matches, even on the frame above.} Test your CRC on ``123456789'' first. The usual mistakes are processing bits most significant first, forgetting the final inversion, or reading the FCS bytes in the wrong order.
+\item \textbf{Characters come out as nonsense.} AX.25 address bytes must be shifted right by one bit before reading them as ASCII, and the bits of each byte arrive least significant first.
+\item \textbf{No ASM hits at all.} Try the other pair offset and the other polarity before suspecting anything else.
+\item \textbf{gr-satellites finds nothing on the pass.} It needs the Doppler-corrected file and the options shown; at its defaults it found 0 frames on the raw file and 3 on the corrected one in our run. Conversely, do not give satlink-g3ruh the corrected file: it fits its own Doppler curve, and on a file with the curve already removed that fit misbehaved (0 frames in our run).
+\item \textbf{The control reports ``EMPTY''.} That is the receiver being honest. Lower \code{--control-away} or decode a longer stretch so that quiet segments exist.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Run \code{lab16\_ax25.py} over every burst of the pass. How many frames does a 40-line receiver get, and how does its chance expectation grow if you also scan three symbol rates and three filter bandwidths?
+\item Change one byte of the decoded frame's information field and recompute the FCS. Then find two different single-bit errors that give the same FCS change. Why does that not contradict the CRC's guarantees?
+\item Add noise to the CCSDS test signal with \code{satlink-awgn} (Lab~17, step 1) and rerun step 5. At what $E_s/N_0$ do the ASM hits start to drop below 24? How does that compare with the 50~\% frame point?
+\item Decode a SatNOGS observation of an AX.25 satellite (\hyperref[page:appB]{Appendix~B}) with gr-satellites, and parse its frames with the step-4 code.
+\end{itemize}

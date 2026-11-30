@@ -32,29 +32,39 @@ Ce document constitue une référence complète de tous les services PUS (*Packe
 | Service | Sous-types mis en œuvre (TC → TM) | Rôle | Sous-systèmes |
 |---------|-------------------------------|---------|-----------|
 | S1 | (TM seulement) 1, 2, 3, 4, 5, 6, 7, 8 | Rapports d'acceptation et d'exécution des commandes | Tous |
-| S2 | 1, 5, 6 → 6 | Marche/arrêt bas niveau des équipements + rapport d'état | EPS, AOCS, TCS, TTC, OBDH, charge utile |
-| S3 | 1, 2, 3, 4, 5, 6, 27, 31 → 25 | Collecte périodique de données de télémesure | Tous |
-| S5 | 5, 6, 7, 8 → 1, 2, 3, 4 | Génération autonome d'événements | Tous |
+| S2 | 1, 8 → 9 | Marche/arrêt bas niveau des équipements + rapport d'état | EPS, AOCS, TCS, TTC, OBDH, charge utile |
+| S3 | 1, 3, 5, 6, 27, 31 → 25 | Collecte périodique de données de télémesure | Tous |
+| S5 | 5, 6, 128\*, 129\* → 1, 2, 3, 4 | Génération autonome d'événements | Tous |
 | S6 | 2, 5, 9 → 6, 10 | Vidage, chargement et vérification de la mémoire bord | OBDH |
 | S8 | 1 (func_id 0–98, 100–120) → — | Exécution directe de fonctions et de commandes | Tous |
-| S9 | 1, 2 → 2 | Synchronisation et corrélation du temps bord | OBDH, TTC |
-| S11 | 4, 7, 9, 11, 13, 17 → 5, 18 | Programmation temporelle des télécommandes | OBDH |
-| S12 | 1, 2, 3, 4, 6, 7, 12 → 9, 10, 13 | Surveillance de seuils de paramètres | Tous |
-| S13 | 1, 3, 5, 9 → 2, 4, 10 | Transmission de données par blocs (images) | Charge utile |
-| S15 | 1, 2, 9, 11, 13 → 14 | Gestion du stockage de la télémesure | OBDH |
+| S9 | 128\*, 129\* → 2 | Synchronisation et corrélation du temps bord | OBDH, TTC |
+| S11 | 1, 2, 3, 4, 5, 16 → 10, 128\* | Programmation temporelle des télécommandes | OBDH |
+| S12 | 1, 2, 5, 6, 8, 15, 16 → 9, 12 | Surveillance de seuils de paramètres | Tous |
+| S13 | 128\*, 130\*, 132\*, 133\* → 129\*, 131\*, 134\* | Transmission de données par blocs (images) | Charge utile |
+| S15 | 1, 2, 11, 12, 128\* → 13 | Gestion du stockage de la télémesure | OBDH |
 | S17 | 1 → 2 | Test de connexion, validation de la liaison | TTC |
-| S18 | 1, 2, 3, 4, 6 → 7 | Procédures de contrôle bord (OBCP) | OBDH |
-| S19 | 1, 2, 4, 5, 8 → 128 | Réponse autonome déclenchée par un événement | Tous |
-| S20 | 1 (écriture), 3 (lecture) → 2 (rapport) | Écriture de paramètres / lecture à la demande. **L'allocation des sous-types s'écarte de l'ECSS — voir le service 20** | Tous les sous-systèmes |
+| S18 | 1, 2, 3, 4, 8 → 9 | Procédures de contrôle bord (OBCP) | OBDH |
+| S19 | 1, 2, 4, 5, 10 → 11 | Réponse autonome déclenchée par un événement | Tous |
+| S20 | 1 (lecture), 3 (écriture) → 2 (rapport) | Écriture de paramètres / lecture à la demande | Tous les sous-systèmes |
 
-Les sous-types 3/4 de S3 sont des alias historiques des sous-types ECSS 5/6 (activation/désactivation de la HK périodique) ;
-S3.1/S3.2 créent et suppriment un SID personnalisé. Les sous-types 7/8 de S5 sont des raccourcis
-« tout activer » et « tout désactiver ».
+Depuis la renumérotation de 2026-11, chaque service et chaque sous-type suit
+exactement l'ECSS-E-ST-70-41C (15 avril 2016) (`docs/CHANGES_2026-11_BOOK2_BASELINE.md`
+donne la table ancien → nouveau). Les sous-types marqués \* sont **propres à la
+mission** : ils appartiennent à la plage que la norme laisse aux missions (≥ 128)
+et couvrent des fonctions que la norme ne définit pas — le réglage du temps bord
+(TC[9,128]), la demande ponctuelle de rapport de temps (TC[9,129]), le
+téléchargement d'images piloté par le sol (S13), le vidage d'une mémoire entière
+(TC[15,128]), l'accusé d'insertion dans le plan (TM[11,128]) et l'activation ou
+la désactivation de tous les événements (TC[5,128] / TC[5,129]). Les formats de
+données sont ceux, simplifiés, d'EOSAT-1 (un identifiant par requête) ; les
+*types* de message sont ceux de la norme.
 
-La liste de référence est `ServiceDispatcher.dispatch()` dans
-`packages/smo-simulator/src/smo_simulator/service_dispatch.py` ; tout service ou
-sous-type absent du tableau ci-dessus est ignoré sans signalement par l'OBC (journalisé au niveau DEBUG,
-sans rejet S1.2).
+S3.1 / S3.3 créent et suppriment un SID personnalisé.
+
+La liste de référence est `SimulationEngine._check_tc_acceptance()` (qui refuse
+à l'acceptation tout autre service ou sous-type par un TM[1,2], code d'échec
+0x0001 ou 0x0002) et `ServiceDispatcher.dispatch()` dans
+`packages/smo-simulator/src/smo_simulator/service_dispatch.py`.
 
 ---
 
@@ -190,17 +200,18 @@ source est éteint est neutralisée au lieu de lever une alarme de limite intemp
 
 | Sous-type | Sens | Signification | Format sur la liaison |
 |---------|-----------|---------|-------------|
-| 1 | TC | Distribuer marche/arrêt | `device_id (uint16) + state (uint8)` |
-| 5 | TC | Distribuer marche/arrêt avec vérification → TM(2,6) | `device_id (uint16) + state (uint8)` |
-| 6 | TC | Rendre compte de l'état marche/arrêt → TM(2,6) | `device_id (uint16)` |
-| 6 | TM | Rapport d'état d'équipement | `device_id (uint16) + state (uint8)` |
+| 1 | TC | Distribuer des commandes marche/arrêt | `device_id (uint16) + state (uint8)` |
+| 8 | TC | Acquérir les données d'un équipement physique (état marche/arrêt) → TM(2,9) | `device_id (uint16)` |
+| 9 | TM | Rapport de données d'équipement physique | `device_id (uint16) + state (uint8)` |
 
 **Plages d'identifiants d'équipement** (`ServiceDispatcher._set_device_state`) : 0x0100–0x010F EPS,
 0x0200–0x021F AOCS, 0x0300–0x030F TCS, 0x0400–0x040F TT&C, 0x0500–0x050F OBDH,
 0x0600–0x060F charge utile. Les entrées `S2_*` du catalogue nomment les équipements livrés.
 
-Les sous-types 2 et 3 (chargement / vidage de registres) sont **déclarés dans le commentaire
-du code source mais non mis en œuvre** — ils sont acceptés et ignorés.
+Le chargement et le vidage de registres (TC[2,2] / TC[2,5]) ne sont pas mis en œuvre
+et sont refusés à l'acceptation. Avant la renumérotation de 2026-11, la demande d'état
+était la TC[2,6] et il existait une TC[2,5] « marche/arrêt avec vérification » hors
+catalogue ; dans la norme, ces numéros appartiennent aux vidages de registres.
 
 ---
 
@@ -345,6 +356,13 @@ Exemple : désactiver BATTERY_SOC_WARNING (0x0101)
 Réponse : aucun paquet S5 ne sera généré pour cet événement
 ```
 
+### S5 sous-types 128 / 129 — Activer / désactiver tous les types d'événements {#s5-subtypes-128--129--enable--disable-all-event-types}
+```
+Paramètre : aucun
+Propres à la mission (l'ECSS-E-ST-70-41C ne prévoit pas de requête « tout activer » ; sa
+TC[5,7] rend compte de la liste des événements désactivés). Absents du catalogue des commandes.
+```
+
 **Format du paquet d'événement :**
 ```
 En-tête primaire (PUS)
@@ -437,11 +455,11 @@ Data: function-specific parameters
 | 16 | EPS_PAYLOAD_MODE | mode (0=off, 1=standby, 2=imaging) | Commander l'alimentation de la charge utile |
 | 17 | EPS_FPA_COOLER | on (0/1) | Activer/désactiver le refroidisseur du FPA |
 | 18 | EPS_TRANSPONDER_TX | on (0/1) | Activer/désactiver l'émission du transpondeur |
-| 19 | EPS_POWER_ON | line_index (0-8; 8 = prop) | Mettre une ligne d'alimentation sous tension |
-| 20 | EPS_POWER_OFF | line_index (0-8; 8 = prop) | Mettre une ligne d'alimentation hors tension |
-| 21 | EPS_RESET_OC_FLAG | line_index (0-8; 8 = prop) | Réarmer l'indicateur de surintensité et réactiver la ligne |
+| 19 | EPS_POWER_ON | line_index (0-8 ; 8 = prop) | Mettre une ligne d'alimentation sous tension |
+| 20 | EPS_POWER_OFF | line_index (0-8 ; 8 = prop) | Mettre une ligne d'alimentation hors tension |
+| 21 | EPS_RESET_OC_FLAG | line_index (0-8 ; 8 = prop) | Réarmer l'indicateur de surintensité et réactiver la ligne |
 | 22 | EPS_SWITCH_LOAD | load_id (0-7), state (0/1) | Commuter une charge d'alimentation individuelle |
-| 23 | EPS_SET_CHARGE_RATE | rate_a (float, A; 0=auto) | Forcer le courant de charge de la batterie |
+| 23 | EPS_SET_CHARGE_RATE | rate_a (float, A ; 0=auto) | Forcer le courant de charge de la batterie |
 | 24 | EPS_SOLAR_ARRAY_DRIVE | angle_deg (int16, centi-degrees, -9000..9000) | Régler l'angle d'entraînement du générateur solaire |
 | 25 | EPS_EMERGENCY_LOAD_SHED | stage (0-3) | Délester immédiatement jusqu'au niveau indiqué |
 | 81 | EPS_DEPLOY_WING | wing (0=+Y, 1=-Y, 2=both) | Déployer une aile solaire (fil thermofusible) |
@@ -459,7 +477,7 @@ Data: function-specific parameters
 | 30 | PAYLOAD_DELETE_IMAGE | scene_id | Supprimer l'image de la mémoire |
 | 31 | PAYLOAD_MARK_BAD_SEGMENT | segment_id (0-7) | Déclarer un segment mémoire inutilisable (num_memory_segments = 8) |
 | 32 | PAYLOAD_GET_IMAGE_CATALOG | — | Demander le catalogue des images stockées |
-| 33 | PAYLOAD_SET_BAND_CONFIG | mask (bits 0-3: B/G/R/NIR) | Régler le masque d'activation des bandes spectrales |
+| 33 | PAYLOAD_SET_BAND_CONFIG | mask (bits 0-3 : B/G/R/NIR) | Régler le masque d'activation des bandes spectrales |
 | 34 | PAYLOAD_SET_INTEGRATION_TIME | blue/green/red/nir_ms | Régler les temps d'intégration par bande |
 | 35 | PAYLOAD_SET_GAIN | gain (0.1-10.0) | Régler le gain du détecteur |
 | 36 | PAYLOAD_COOLER_SETPOINT | setpoint_C (-20 to 0) | Régler la température cible du refroidisseur du FPA |
@@ -594,10 +612,22 @@ retombe simplement sur LOW jusqu'à ce que l'on revienne dans le mode DOWNLINK.
 
 **Rôle :** synchroniser le temps bord avec le temps sol.
 
-**Mise en œuvre :** assurée par les sous-systèmes OBDH et TTC.
-- l'OBC entretient une horloge UTC interne ;
-- le TTC peut corréler l'horodatage d'une commande avec le temps bord ;
-- tous les paquets TM sont horodatés (8 octets : secondes + microsecondes).
+**Sous-types :**
+
+| Sous-type | Sens | Signification | Format sur la liaison |
+|---------|-----------|---------|-------------|
+| 128 | TC | Régler le temps bord (`SET_TIME`, propre à la mission) | CUC grossier `uint32` [+ fin `uint16`, 1/65 536 s] |
+| 129 | TC | Demander un rapport de temps ponctuel (`REQUEST_TIME`, propre à la mission) → TM(9,2) | — |
+| 2 | TM | Rapport de temps CUC | CUC sur 6 octets (4 grossiers + 2 fins) |
+
+L'ECSS-E-ST-70-41C définit la TC[9,1] (régler la cadence des rapports de temps) et les
+rapports de temps TM[9,2] / TM[9,3], mais aucune requête pour régler l'horloge de bord
+ni de demande de rapport ponctuel ; EOSAT-1 utilise la plage des missions pour les deux.
+(Avant la renumérotation de 2026-11, c'étaient la TC[9,1] et la TC[9,2].)
+
+**Mise en œuvre :** assurée par l'OBDH. L'horloge de l'OBC compte des secondes CUC depuis
+l'époque de la mission (J2000) ; chaque paquet TM porte un horodatage CUC sur 6 octets
+(4 octets grossiers + 2 fins). Voir `manual/12_time_and_clocks.md`.
 
 ---
 
@@ -609,19 +639,21 @@ retombe simplement sur LOW jusqu'à ce que l'on revienne dans le mode DOWNLINK.
 
 | Sous-type | Sens | Signification | Format sur la liaison |
 |---------|-----------|---------|-------------|
+| 1 | TC | Activer l'exécution du plan bord | — |
+| 2 | TC | Désactiver l'exécution du plan bord (file conservée, rien ne s'exécute) | — |
+| 3 | TC | **Réinitialiser** le plan : exécution désactivée ET toutes les commandes programmées supprimées | — |
 | 4 | TC | **Insérer** une télécommande datée | `exec_time_cuc (uint32)` + le paquet TC complet encapsulé |
-| 7 | TC | Supprimer UNE commande programmée | `cmd_id (uint16)` |
-| 9 | TC | Désactiver le plan bord (file conservée, rien ne s'exécute) | — |
-| 11 | TC | Supprimer TOUTES les commandes programmées | — |
-| 13 | TC | Activer le plan bord | — |
-| 17 | TC | Demander un rapport détaillé du plan bord | — |
-| 5 | TM | Accusé d'insertion | `cmd_id (uint16)` — l'identifiant à utiliser avec le sous-type 7 |
-| 18 | TM | Rapport détaillé du plan bord (réponse au 17) | voir ci-dessous |
+| 5 | TC | Supprimer UNE commande programmée | `cmd_id (uint16)` |
+| 16 | TC | Rapport détaillé de toutes les commandes programmées → TM(11,10) | — |
+| 10 | TM | Rapport détaillé du plan bord (réponse au 16) | voir ci-dessous |
+| 128 | TM | Accusé d'insertion (propre à la mission) | `cmd_id (uint16)` — l'identifiant à utiliser avec le sous-type 5 |
 
-**L'insertion est le sous-type 4, pas le sous-type 11.** Des révisions antérieures de ce document
-décrivaient « S11 subtype 11 (insert scheduled activity) ». Le sous-type 11 est la
-*suppression totale* — l'envoyer à la place d'une insertion efface sans avertissement tout le
-plan bord. Voir `ServiceDispatcher._handle_s11`.
+**La réinitialisation (TC[11,3]) laisse le plan désactivé**, comme l'exige
+l'ECSS-E-ST-70-41C 6.11.4.4 : après une réinitialisation, envoyer la TC[11,1] avant de
+charger un nouveau plan qui doit s'exécuter. Avant la renumérotation de 2026-11, la
+TC[11,11] d'EOSAT-1 supprimait toutes les commandes sans désactiver l'exécution ; dans
+la norme, la TC[11,11] est une demande de rapport, et c'est pourquoi la renumérotation
+importait le plus pour ce service. Voir `ServiceDispatcher._handle_s11`.
 
 **Exemple :** commander une prise de vue à l'AOS (acquisition du signal) :
 
@@ -633,14 +665,14 @@ TC (from MCS):
         scene_id=42, lines=4096
 
 Response:
-  TM(11,5): cmd_id (uint16) — the on-board handle for this activity
+  TM(11,128): cmd_id (uint16) — the on-board handle for this activity
   S1.1 / S1.7 for the S11 telecommand itself (it was accepted and executed)
   [At the scheduled CUC time]
   The embedded TC is dispatched exactly as if uplinked, so it produces
   its own S1.1 / S1.7 and any S5 events (e.g. IMAGING_START).
 ```
 
-**TM(11,18) — rapport détaillé du plan bord** (étendu par le défaut n° 72 pour que le rapport
+**TM(11,10) — rapport détaillé du plan bord** (étendu par le défaut n° 72 pour que le rapport
 porte l'*identité* de la commande, et pas seulement une date) :
 
 ```
@@ -654,8 +686,9 @@ Le paquet encapsulé lui-même reste à bord ; seuls son identité et au plus 
 octets de son champ de données sont rapportés.
 
 **Contraintes :**
-- la file du programmateur est **non bornée** (`TCScheduler._commands` est un simple
-  dict). Des révisions antérieures annonçaient une limite de 1000 activités ; cette limite n'existe pas ;
+- la file de bord (`TCScheduler._commands`) est un simple dict et ne refuse pas
+  elle-même d'insertion ; la capacité configurée sur laquelle le sol planifie est
+  `max_commands` de s11 dans `mcs/pus_services.yaml` (256) ;
 - programmation en temps CUC **absolu** uniquement. Il n'existe pas de sous-type relatif ou à décalage —
   le sol calcule l'instant d'exécution absolu ;
 - les ID de commande sont attribués de façon monotone à partir de 1 et ne sont pas réutilisés après
@@ -677,27 +710,32 @@ attendre une télémesure ou se ramifier selon sa valeur.
 ## Service 12 : surveillance bord {#service-12-on-board-monitoring}
 
 **Rôle :** surveillance autonome de seuils de paramètres. Les violations génèrent un
-rapport de transition de contrôle TM(12,9), un événement S5, et peuvent déclencher une action S19.
+rapport de transition de contrôle TM(12,12), un événement S5, et peuvent déclencher une action S19.
 
 **Sous-types :**
 
 | Sous-type | Sens | Signification | Format sur la liaison |
 |---------|-----------|---------|-------------|
-| 1 / 2 | TC | Activer / désactiver la surveillance globalement | — |
-| 3 / 4 | TC | Activer / désactiver UNE définition | `mon_id (uint16)` |
-| 6 | TC | Ajouter une définition | 13 octets : `mon_id(u16) + param_id(u16) + check_type(u8) + low(f32) + high(f32)`. Une forme historique sur 11 octets omet `mon_id` et réutilise `param_id`. |
-| 7 | TC | Supprimer une définition | `mon_id (uint16)` |
-| 12 | TC | Rendre compte de toutes les définitions → TM(12,13) | — |
-| 9 / 10 | TM | Transition de contrôle : **entrée** en violation / **retour au nominal** | émis à chaque transition |
-| 13 | TM | Rapport des définitions (réponse au 12) | — |
+| 15 / 16 | TC | Activer / désactiver la fonction de surveillance (globalement) | — |
+| 1 / 2 | TC | Activer / désactiver UNE définition | `mon_id (uint16)` |
+| 5 | TC | Ajouter une définition | 13 octets : `mon_id(u16) + param_id(u16) + check_type(u8) + low(f32) + high(f32)`. Une forme historique sur 11 octets omet `mon_id` et réutilise `param_id`. |
+| 6 | TC | Supprimer une définition | `mon_id (uint16)` |
+| 8 | TC | Rendre compte de toutes les définitions → TM(12,9) | — |
+| 9 | TM | Rapport des définitions (réponse au 8) | segmenté ; 14 octets par définition |
+| 12 | TM | Rapport de transition de contrôle, émis à chaque transition | 19 octets ; le dernier (`entered`) vaut 1 à l'entrée en violation, 0 au retour au nominal |
+
+Avant la renumérotation de 2026-11, l'interrupteur global était 1/2, l'interrupteur par
+définition 3/4, l'ajout/suppression 6/7, la demande de rapport 12 → TM(12,13), et les deux sens
+de transition étaient deux rapports distincts, TM(12,9) et TM(12,10).
 
 **check_type :** `0` = absolu (la valeur doit rester dans `[low, high]`),
 `1` = delta (la *variation* depuis le contrôle précédent doit rester dans `[low, high]` ;
 le premier échantillon après un démarrage ou une mise hors tension n'a pas de référence et ne peut pas être en violation).
-Les deux sont mis en œuvre ; **les 38 définitions livrées utilisent toutes check_type 0**.
+Les deux sont mis en œuvre ; 40 des 41 définitions livrées utilisent check_type 0 et une
+utilise check_type 1.
 
-**Règles de surveillance : 38 configurées** (`configs/eosat1/monitoring/s12_definitions.yaml`
-— 30 WARNING, 8 ALARM)
+**Définitions de surveillance : 41 configurées** (`configs/eosat1/monitoring/s12_definitions.yaml`
+— 30 WARNING, 11 ALARM ; capacité 64 dans `mcs/pus_services.yaml`)
 
 | Paramètre | Règle | Seuil | Événement | Action S19 |
 |-----------|------|-----------|-------|-----------|
@@ -722,7 +760,7 @@ Quand un paramètre franchit un seuil (OK → violé) :
      (entièrement ignorée si le sous-système source du paramètre n'est pas alimenté,
      ou tant que la condition de validité PUS-C de la définition est fausse ; signalée
      seulement après `repetition` contrôles consécutifs hors limites)
-  2. Rapport de transition de contrôle TM(12,9) « limite atteinte » — la vraie télémesure
+  2. Rapport de transition de contrôle TM(12,12) « limite atteinte » — la vraie télémesure
      de surveillance que décode le sol (ajoutée par le défaut #69)
   3. Événement S5 généré, event_id = 0x9000 | (param_id & 0x0FFF)
   4. Règle S19 déclenchée (si l'une correspond à l'identifiant d'événement, ou à l'identifiant
@@ -732,7 +770,7 @@ Quand un paramètre franchit un seuil (OK → violé) :
   6. Événement consigné dans le stockage TM S15
 
 Au rétablissement (violé → OK) :
-  1. Rapport de transition de contrôle TM(12,10) « retour au nominal »
+  1. Rapport de transition de contrôle TM(12,12) « retour au nominal »
   2. Événement S5, event_id = 0xA000 | (mon_id & 0x0FFF), gravité INFO
 ```
 
@@ -764,64 +802,42 @@ MCS displays alert: Battery critical, Payload disabled
 
 **Rôle :** transmission efficace par blocs de gros volumes de télémesure (images de la charge utile).
 
-**Gestion des sessions :**
-
-```
-1. Ground: S13 subtype 1 (initiate transfer)
-   Parameters: transfer_id, data_type (image), block_size
-   Response: S1.1 (accepted), TM packet with transfer_id
-
-2. Ground: S13 subtype 3 (request data block)
-   Parameters: transfer_id, block_number
-   Response: TM packet with 4 KB of image data + CRC
-
-3. Ground: S13 subtype 3 (repeat for all blocks)
-   Image size: 2 MB → 512 blocks × 4 KB
-
-4. Ground: S13 subtype 5 (end transfer)
-   Parameters: transfer_id
-   Response: S1.7 (transfer complete)
-```
+Le téléchargement d'EOSAT-1 est **piloté par le sol** : le sol ouvre une session pour un
+produit image stocké, demande chaque bloc de 1024 octets l'un après l'autre, puis ferme la
+session. Le service 13 de l'ECSS-E-ST-70-41C découpe au contraire un paquet trop grand en
+parties (TM[13,1]–[13,3] en descente, TC[13,9]–[13,11] en montée) et ne prévoit aucune
+demande de bloc : EOSAT-1 utilise donc des sous-types propres à la mission (≥ 128) dans le
+service 13. Avant la renumérotation de 2026-11, c'étaient les TC 1/3/5/9 et les TM 2/4/10.
 
 **Protocole de transfert :**
 
-| Phase | Sous-type | Sens | Rôle |
-|-------|---------|-----------|---------|
-| Ouverture | 1 | TC → — | Ouvrir la session de transfert |
-| Données | 3 | TC → TM | Demander / recevoir un bloc de données |
-| Fin | 5 | TC → — | Clore le transfert |
-| État | 9 | TC → TM | Rendre compte de l'état du transfert (S13_REPORT_STATUS) |
+| Phase | Sous-type | Sens | Rôle | Format sur la liaison |
+|-------|---------|-----------|---------|-------------|
+| Ouverture | 128 | TC | Ouvrir une session pour une scène cataloguée (`S13_CREATE_TRANSFER`) | `scene_id (u16) + size_mb (u16)` |
+| Ouverte | 129 | TM | Session ouverte | `transfer_id (u16) [+ total_blocks (u32) + crc32 (u32)]` |
+| Données | 130 | TC | Demander un bloc (`S13_DOWNLOAD_SEGMENT`) | `transfer_id (u16) + segment (u16)` |
+| Données | 131 | TM | Rapport de bloc ; un corps de 2 octets (ID de transfert seul) est le refus | `transfer_id (u16) + segment (u16) + 1024 octets` |
+| Fermeture | 132 | TC | Fermer la session ; un transfert complet libère le produit (`S13_END_TRANSFER`) | `transfer_id (u16)` |
+| État | 133 | TC | Rendre compte de l'état du transfert (`S13_REPORT_STATUS`) | `transfer_id (u16)` |
+| État | 134 | TM | Rapport d'état du transfert | `transfer_id (u16) + blocks_sent (u32) + total_blocks (u32) + status (u8)` |
 
 **Exemple de déroulement — téléchargement d'une image :**
 
 ```
-Ground: S13.1 initiate transfer
-  Parameters: transfer_id=1, data_type=image_id_42, block_size=4096
-  Response: S1.1 (accepted)
+Ground: TC(13,128) open session for scene 42
+  Response: S1.1, TM(13,129) transfer_id=1, total_blocks, crc32
 
-Ground: S13.3 request block 0
-  Parameters: transfer_id=1, block_num=0
-  Response: TM (4096 bytes of image data + CRC)
+Ground: TC(13,130) request block 0 … block total_blocks-1
+  Response: TM(13,131) per block (1024 octets each)
 
-Ground: [verify CRC, store block]
+Ground: [recompute the CRC-32 over the received blocks; compare with crc32]
 
-Ground: S13.3 request block 1
-  ...repeat for blocks 1-511...
-
-Ground: S13.5 end transfer
-  Parameters: transfer_id=1
-  Response: S1.7 (transfer complete, total_bytes=2097152)
-
-Result: 2 MB image downloaded in ~131 s at HIGH (128 kbit/s)
+Ground: TC(13,132) close session
+  Response: S1.7; a complete transfer releases the product's storage
 ```
 
-**Caractéristiques :**
-- jusqu'à 16 sessions de transfert simultanées ;
-- taille de bloc : de 256 octets à 64 Ko (configurable) ;
-- CRC-32 par bloc (détection automatique des erreurs) ;
-- reprise possible (les blocs déjà téléchargés sont sautés) ;
-- délai d'attente de transfert : 60 secondes d'inactivité ;
-- taille maximale de transfert : 256 Mo par session.
+Un produit de 4 Mo représente environ 4 000 blocs ; en HIGH (128 kbit/s), les seules données
+d'image demandent environ 262 s (NUMBER_LOG), plus le surcoût des paquets et des requêtes.
 
 ---
 
@@ -833,8 +849,8 @@ Result: 2 MB image downloaded in ~131 s at HIGH (128 kbit/s)
 
 ```
 4 stockages :
-  Stockage 1 : HK_Store       — circulaire, capacité 5000   paquets (alimenté par la HK S3)
-  Stockage 2 : Event_Store    — linéaire,   capacité 1000   paquets (alimenté par les événements S5)
+  Stockage 1 : HK_Store       — circulaire, capacité 18000  paquets (alimenté par la HK S3)
+  Stockage 2 : Event_Store    — linéaire,   capacité 2000   paquets (alimenté par les événements S5)
   Stockage 3 : Science_Store  — linéaire,   capacité 10000  paquets (fourre-tout : charge utile, science, etc.)
   Stockage 4 : Alarm_Store    — linéaire,   capacité 500    paquets (événements S5 de gravité ≥ ALARM)
 
@@ -860,9 +876,12 @@ Paramètre : store_id (uint8)
 Effet : arrête l'enregistrement dans le stockage. Les paquets existants sont conservés.
 ```
 
-### S15 sous-type 9 — Vider une mémoire de paquets (cadencé) {#s15-subtype-9--dump-store-paced}
+### S15 sous-type 128 — Vider une mémoire de paquets (cadencé) {#s15-subtype-9--dump-store-paced}
 ```
-Paramètre : store_id (uint8)
+Propre à la mission (c'était la TC(15,9) avant la renumérotation de 2026-11 ; dans
+l'ECSS-E-ST-70-41C, la TC(15,9) est une extraction par plage temporelle, qu'EOSAT-1 ne
+met pas en œuvre).
+Paramètre : store_id (uint8)
 Effet : met en file la totalité (ALL) des paquets présents dans le stockage pour une transmission
         cadencée. Les paquets sont libérés sur plusieurs pas de simulation, à l'échelon ACTIVE
         de l'échelle des débits TM — 16 kbps en LOW, 128 kbps en HIGH (et 1 kbps en mode
@@ -882,27 +901,29 @@ Comportement de la liaison descendante :
 
 ### S15 sous-type 11 — Effacer une mémoire de paquets {#s15-subtype-11--delete-store}
 ```
-Paramètre : store_id (uint8)
+« Supprimer le contenu jusqu'à un instant » de l'ECSS ; EOSAT-1 supprime toujours tout.
+Paramètre : store_id (uint8)
 Effet : efface tous les paquets du stockage, réinitialise l'indicateur de débordement et les horodatages.
 ```
 
-### S15 sous-type 13 — Demande d'état {#s15-subtype-13--status-request}
+### S15 sous-type 12 — Demande d'état {#s15-subtype-13--status-request}
 ```
 Paramètres : aucun
-Réponse : rapport d'état S15.14 listant tous les stockages avec :
-            - store_id (uint8)
-            - nombre de paquets (uint16)
-            - capacité (uint16)
-            - indicateur d'activation (uint8)
+Réponse : résumé du contenu TM(15,13) listant tous les stockages avec :
+            - store_id (uint8), nombre de paquets (uint16), capacité (uint16)
+            - indicateur d'activation (uint8), fill_pct x10 (uint16)
+            - flags (uint8 : bit0 débordement, bit1 circulaire), wrap_count (uint16)
+            - name_len (uint8) + nom (ASCII)
+Avant la renumérotation de 2026-11, c'était TC(15,13) → TM(15,14).
 ```
 
-### S15 sous-type 14 — Rapport d'état {#s15-subtype-14--status-report}
+### S15 sous-type 13 — Rapport d'état {#s15-subtype-14--status-report}
 ```
-TM response to S15.13. See format above.
+Réponse TM à la TC(15,12). Voir le format ci-dessus.
 ```
 
 **Remarques et limites :**
-- il n'existe pas de filtre par plage temporelle des paquets lors des vidages ; S15.9 vide la totalité de la mémoire ;
+- il n'existe pas de filtre par plage temporelle des paquets lors des vidages ; S15.128 vide la totalité de la mémoire ;
 - il n'existe pas de commande de durée de conservation (TTL) ; l'expiration ne se produit que par débordement linéaire ou par effacement S15.11 ;
 - la cadence de vidage suit le `ttc.tm_data_rate` courant. Changer de débit en cours de vidage
   (func_id 65, TTC_SET_DATA_RATE) modifie immédiatement le rythme de libération des paquets.
@@ -937,18 +958,20 @@ de la TM(17,2) prouve que l'OBC a accepté et exécuté une télécommande.
 exécute de façon autonome, sans le sol dans la boucle. L'interpréteur d'étapes réside dans
 `ObcpManager` (`packages/smo-simulator/src/smo_simulator/obcp.py`) et est cadencé
 par la boucle principale du moteur. Les procédures livrées se trouvent dans `configs/eosat1/obcp/`
-(préparation de passage, passage en mode survie, contrôle fonctionnel de la charge utile).
+(préparation de passage, passage en mode survie, contrôle fonctionnel de la charge utile, manœuvre d'orbite).
+Avant la renumérotation de 2026-11, la demande d'état était TC(18,6) → TM(18,7) ; dans
+l'ECSS-E-ST-70-41C, la TC(18,6) reprend une OBCP suspendue.
 
 **Sous-types :**
 
 | Sous-type | Sens | Signification | Format sur la liaison |
 |---------|-----------|---------|-------------|
 | 1 | TC | Charger directement une procédure | `proc_id` + nom + étapes sérialisées (voir `ObcpManager.parse_load_blob`) |
-| 2 | TC | Supprimer une procédure | `proc_id (uint16)` |
+| 2 | TC | Décharger (supprimer) une procédure | `proc_id (uint16)` |
 | 3 | TC | Activer (lancer) une procédure | `proc_id (uint16)` + `param (uint8)` facultatif |
 | 4 | TC | Arrêter / interrompre une procédure | `proc_id (uint16)` ; `0` = tout arrêter |
-| 6 | TC | Demander l'état des procédures → TM(18,7) | — |
-| 7 | TM | Rapport d'état des procédures | `count(u8)` + pour chaque procédure `proc_id(u16) + status(u8) + current_step(u8) + n_steps(u8)` |
+| 8 | TC | Rendre compte de l'état d'exécution de chaque OBCP → TM(18,9) | — |
+| 9 | TM | Rapport d'état d'exécution des OBCP | `count(u8)` + pour chaque procédure `proc_id(u16) + status(u8) + current_step(u8) + n_steps(u8)` |
 
 **Les échecs sont signalés, pas passés sous silence :** un chargement dont le blob ne peut être analysé, un
 chargement dans une mémoire pleine, une suppression ou un arrêt d'une procédure absente, et le
@@ -969,20 +992,22 @@ inconnu). Voir `docs/OBCP_GUIDE.md` pour la rédaction des procédures.
 | 1 | TC | Ajouter une définition événement-action | 6 octets : `ea_id(u16) + trigger_kind(u8) + trigger_id(u16) + action_func_id(u8)`. Une forme historique sur 4 octets (`ea_id(u16) + event_type(u8) + action_func_id(u8)`) est encore acceptée, mais ne peut exprimer aucun ID d'événement réel d'EOSAT-1 — tous sont ≥ 0x0100. |
 | 2 | TC | Supprimer une définition | `ea_id (uint16)` |
 | 4 / 5 | TC | Activer / désactiver une définition | `ea_id (uint16)` |
-| 8 | TC | Rendre compte de toutes les définitions → TM(19,128) | — |
-| 128 | TM | Rapport des définitions | `count(u16)` + pour chaque règle `ea_id(u16) + trigger_kind(u8) + trigger_id(u16) + action_func_id(u8) + enabled(u8)` |
+| 10 | TC | Rendre compte de toutes les définitions → TM(19,11) | — |
+| 11 | TM | Rapport des définitions événement-action | `count(u16)` + pour chaque règle `ea_id(u16) + trigger_kind(u8) + trigger_id(u16) + action_func_id(u8) + enabled(u8)` |
 
 **`trigger_kind` compte.** Les ID d'événements S5 et les ID de paramètres surveillés par S12
 occupent tous la plage 0x0000–0x0FFF : un ID seul est donc ambigu, et la correspondance exige que l'ID
 *et* l'espace de noms concordent. Avant le défaut n° 70, seul l'ID était comparé, et 17
-des 26 règles livrées se déclenchaient deux fois.
+des 26 règles alors livrées se déclenchaient deux fois. Avant la renumérotation de
+2026-11, la demande de rapport était TC(19,8) → TM(19,128) ; dans l'ECSS-E-ST-70-41C, la
+TC(19,8) active la fonction événement-action.
 
 **Règles de paramètre à un seul côté (2026-11-03).** Une règle de paramètre peut porter
 `limit: high` ou `limit: low` dans `s19_rules.yaml` ; elle ignore alors l'autre limite de la
 surveillance, qui reste signalée au sol. Les règles de surchauffe (3001, 3002, 3003, 4002,
 6002) sont `high` ; avant cette modification, elles se déclenchaient aussi sur le froid (3003
 mettait l'OBC en SAFE à chaque refroidissement prolongé). Ce réglage ne figure ni dans
-TC(19,1) ni dans TM(19,128) : une règle ajoutée depuis le sol agit des deux côtés.
+TC(19,1) ni dans TM(19,11) : une règle ajoutée depuis le sol agit des deux côtés.
 
 **Une action est exactement un appel de fonction S8 sans paramètre** — ni séquence, ni
 argument, ni délai, ni condition. Utilisez une OBCP (service 18) lorsqu'il vous faut une
@@ -992,26 +1017,48 @@ séquence.
 inhibition du démarrage) sont refusées sur la voie autonome S19 tant que l'OBC est sous le
 chargeur d'amorçage, de sorte qu'aucune règle ne peut démarrer ou redémarrer l'OBC à l'insu de l'opérateur.
 
-**Règles : 26 configurées** (`configs/eosat1/monitoring/s19_rules.yaml`)
+**Règles : 30 configurées, 29 activées** (`configs/eosat1/monitoring/s19_rules.yaml`)
 
-> **Point ouvert connu :** quatre règles livrées (1002, 1003, 5001, 5002) appellent
-> un `action_func_id` qui ne correspond pas à leur `description` ; elles sont
-> épinglées dans `tests/test_content/test_s19_rules_content.py` (`KNOWN_MISROUTED`)
-> en vue de leur revue. La règle ea 1001 appelait la fonction 10 (`AOCS_SLEW_TO`) ;
-> depuis le 2026-11-03, elle coupe la ligne de la charge utile (`EPS_POWER_OFF`,
-> ligne 3). Le tableau ci-dessous montre le comportement voulu.
+Chaque règle déclenche désormais l'action que nomme sa description. Les cinq
+dernières règles mal routées ont été corrigées le 2026-11-28 (référence du
+Livre 2) : 1002 et 1003 se déclenchent maintenant sur l'état de charge
+critique de la batterie (événement 0x0102) et coupent le refroidisseur du FPA
+(func 17) et la charge utile (func 16) ; 5001 demande un rapport de
+diagnostic de l'OBC (func 61) ; 5002 sélectionne le bus CAN B (func 54,
+donnée 1) ; 6003 demande le catalogue d'images (func 32).
+`tests/test_content/test_s19_rules_content.py` échoue désormais sur toute
+règle mal routée. La règle ea 1001 déclenchait autrefois la func 10
+(`AOCS_SLEW_TO`) ; depuis le 2026-11-03, elle coupe la ligne de la charge utile.
 
-| ID de règle | Déclencheur | Action | Rôle |
+| ID de règle | Déclencheur | Action | Objet |
 |---------|---------|--------|---------|
-| 1001 | SoC batterie critique (événement 0x0102) | Coupure de la ligne de la charge utile (`EPS_POWER_OFF`, ligne 3) | Économie d'énergie |
-| 1002 | SoC batterie critique (0x0102) | Arrêt du refroidisseur du FPA | Économie d'énergie |
-| 2001 | Saturation du moment cinétique (0x0205) | Désaturer les roues | Contrôle SCAO |
-| 2002 | Senseur stellaire 1 aveuglé (0x0203) | Basculer sur ST2 | Contrôle d'attitude |
-| 3001 | Surchauffe du FPA (0x0604) | Arrêt de la charge utile | Protection thermique |
-| 4001 | Décrochage de la liaison montante (événement 0x0513) | Augmenter la puissance d'émission (HIGH, 5 W) | Rétablissement de la liaison |
-| 4003 | Minuterie de perte de commande, toutes les 24 h (événement 0x0514) | Basculer sur l'autre transpondeur (func 99) | Rétablissement de la liaison (FDIR TTC-01) |
-| 5001 | Redémarrage de l'OBC (0x0301) | Acquitter | Surveillance du système |
-| 6001 | Stockage plein (0x0609) | Arrêter la prise de vue | Gestion des données |
+| 1001 | État de charge batterie critique (événement 0x0102) | Ligne de la charge utile coupée (`EPS_POWER_OFF`, ligne 3) | Économie d'énergie |
+| 1002 | État de charge batterie critique (événement 0x0102) | Refroidisseur du FPA coupé (`EPS_FPA_COOLER`, 0) | Économie d'énergie |
+| 1003 | État de charge batterie critique (événement 0x0102) | Charge utile hors tension (`EPS_PAYLOAD_MODE`, 0) | Économie d'énergie |
+| 2001 | Saturation du moment cinétique (paramètre 0x02BA) | Désaturation des roues (`AOCS_DESATURATE`) | Contrôle SCAO |
+| 2002 | Senseur stellaire 1 aveuglé (paramètre 0x0240) | Sélection de ST2 (`ST_SELECT`, 2) | Contrôle d'attitude |
+| 2003 | Senseur stellaire 2 aveuglé (paramètre 0x0243) | Sélection de ST1 (`ST_SELECT`, 1) | Contrôle d'attitude |
+| 2004 | Erreur d'attitude élevée (paramètre 0x0217) | Mode sûr SCAO (`AOCS_SET_MODE`, 3) — **désactivée** | Contrôle d'attitude |
+| 2005–2008 | Survitesse des roues 1 à 4 (paramètres 0x0207–0x020A) | Désactivation de cette roue (`AOCS_DISABLE_WHEEL`) | Protection des roues |
+| 3001 | Surchauffe du FPA, limite haute (paramètre 0x0408) | Ligne de la charge utile coupée (`EPS_POWER_OFF`, 3) | Protection thermique |
+| 3002 | Surchauffe batterie, limite haute (paramètre 0x0407) | PA coupé (`TTC_PA_OFF`) | Protection thermique |
+| 3003 | Surchauffe de l'OBC, limite haute (paramètre 0x0406) | Mode sûr de l'OBC (`OBC_SET_MODE`, 1) | Protection thermique |
+| 4001 | Perte de verrouillage montant (événement 0x0513) | Augmentation de la puissance d'émission (`TTC_SET_TX_POWER`, HIGH) | Rétablissement de la liaison |
+| 4002 | Surchauffe du PA, limite haute (paramètre 0x050F) | PA coupé (`TTC_PA_OFF`) | Protection thermique |
+| 4003 | Minuterie de perte de commande, toutes les 24 h (événement 0x0514) | Bascule sur l'autre transpondeur (`TTC_SWITCH_OTHER`) | Rétablissement de la liaison (FDIR TTC-01) |
+| 5001 | Redémarrage de l'OBC (événement 0x0301) | Rapport de diagnostic de l'OBC (`OBC_DIAGNOSTIC`) | Surveillance système |
+| 5002 | Redémarrages excessifs (paramètre 0x030A) | Sélection du bus CAN B (`OBC_SELECT_BUS`, 1) | Rétablissement du bus |
+| 5003 | Erreurs mémoire (paramètre 0x031E) | Nettoyage mémoire (`OBC_MEMORY_SCRUB`) | Protection mémoire |
+| 5004 | Surcharge CPU (paramètre 0x0302) | Mode sûr de l'OBC (`OBC_SET_MODE`, 1) | Protection système |
+| 6001 | Mémoire pleine (paramètre 0x0604) | Ligne de la charge utile coupée (`EPS_POWER_OFF`, 3) | Gestion des données |
+| 6002 | Surchauffe du FPA, limite haute (paramètre 0x0601) | Charge utile en attente (`PAYLOAD_SET_MODE`, 1) | Protection thermique |
+| 6003 | Erreurs de somme de contrôle (paramètre 0x0609) | Rapport du catalogue d'images (`PAYLOAD_GET_IMAGE_CATALOG`) | Vérification des données |
+| 8001 | Erreur d'attitude pendant une poussée (paramètre 0x0217) | Interruption de la poussée (`PROP_ABORT`) | Sécurité propulsion |
+| 8002 | Pression réservoir hors plage (paramètre 0x0B01) | Interruption de la poussée (`PROP_ABORT`) | Sécurité propulsion |
+| 8003 | Surchauffe du lit catalytique (événement 0x0809) | Interruption de la poussée (`PROP_ABORT`) | Sécurité propulsion |
+| 8004 | Fuite d'ergol (événement 0x080B) | Fermeture des deux branches de vannes à verrouillage (`PROP_ISO_CLOSE`, 2) | Sécurité propulsion |
+| 8005 | Entrée en mode sûr (événement 0x0F0A) | Désarmement de la propulsion (`PROP_DISARM`) | Sécurité propulsion |
+| 8006 | État de charge batterie critique (événement 0x0102) | Interruption de la poussée (`PROP_ABORT`) | Économie d'énergie |
 
 **Déroulement de l'exécution :**
 
@@ -1050,26 +1097,17 @@ s19_rules:
 **Rôle :** ajuster les paramètres réglables par télécommande (gains, décalages, constantes), et
 lire à la demande tout paramètre catalogué.
 
-> **Allocation des sous-types — un écart délibéré par rapport à l'ECSS-E-ST-70-41.**
->
-> | Sous-type | Cette suite | ECSS-E-ST-70-41 |
-> |---|---|---|
-> | **20,1** | **écriture** d'un paramètre (`param_id` + valeur float32) | *demande* de rapport des valeurs de paramètres |
-> | **20,2** | rapport de valeur de paramètre (liaison descendante) | rapport des valeurs de paramètres |
-> | **20,3** | **lecture** d'un paramètre (`param_id` → rapport 20,2) | écriture des valeurs de paramètres |
->
-> La mise en œuvre est `service_dispatch._handle_s20`, et `tc_catalog.yaml`,
-> le constructeur de commandes du MCS, les procédures et `tools/procedure_audit.py` suivent tous
-> **ce tableau**, pas la norme. Jusqu'à la phase G, les *procédures* suivaient
-> l'ECSS tandis que la liaison suivait la mise en œuvre : un opérateur qui déroulait une
-> fiche envoyait le mauvais sous-type à 79 endroits répartis dans dix fichiers — la fiche indiquait
-> « GET_PARAM (Service 20, Subtype 1) » et le satellite écrivait dans le paramètre
-> ce qui se trouvait par hasard dans le tampon.
->
-> L'écart n'est pas défendu comme une bonne conception ; il est consigné parce que
-> réallouer un protocole en service entre six consommateurs est un changement plus lourd
-> que la confusion qu'il dissiperait, et `tests/test_content/test_procedure_audit_gate.py`
-> contraint désormais chaque consommateur à une réponse unique.
+| Sous-type | Sens | Signification | Format sur la liaison |
+|---------|-----------|---------|-------------|
+| 1 | TC | Rendre compte des valeurs de paramètres (`GET_PARAM`) → TM(20,2) | `param_id (uint16)` |
+| 2 | TM | Rapport de valeur de paramètre | `param_id (uint16) + value (float32)` |
+| 3 | TC | Écrire des valeurs de paramètres (`SET_PARAM`) | `param_id (uint16) + value (float32)` |
+
+C'est l'allocation de l'ECSS-E-ST-70-41C. Jusqu'à la renumérotation de 2026-11, EOSAT-1
+inversait l'écriture et la lecture (20,1 écriture, 20,3 lecture), un écart déclaré ; le
+catalogue, le MCS, les procédures et `tools/procedure_audit.py` suivent désormais tous la
+norme, et `tests/test_content/test_procedure_audit_gate.py` contraint chaque consommateur à
+cette allocation.
 
 **Cas d'usage :**
 - ajuster les gains de contrôle du SCAO ;
@@ -1081,7 +1119,7 @@ lire à la demande tout paramètre catalogué.
 
 ```
 TC (from MCS):
-  S20 subtype 1 (set parameter)
+  S20 subtype 3 (set parameter)
   param_id: 0x2064 (aocs.att_deadband)
   value: 0.5 (degrees)
 
@@ -1141,16 +1179,16 @@ Response:
 
 ### 5. Télécharger l'image {#5-download-image}
 ```
-MCS: S13 subtype 1 (initiate transfer), transfer_id=1
+MCS: S13 subtype 128 (initiate transfer), transfer_id=1
 Response:
   S1.1: Transfer initiated
 
-MCS: S13 subtype 3 (request blocks 0-511)
+MCS: S13 subtype 130 (request blocks 0-511)
 Response:
   512 × TM packets, each 4 KB image data
   [Block download continues in background]
 
-MCS: S13 subtype 5 (end transfer)
+MCS: S13 subtype 132 (end transfer)
 Response:
   S1.7: Transfer complete
 ```
@@ -1267,15 +1305,15 @@ sheds the two least-essential loads, or all of them, in one command.
 
 ### Passage de prise de vue (automatisé) {#imaging-pass-automated}
 ```
-1. S11 subtype 4 (insert time-tagged command)   ← subtype 4, NOT 11
+1. S11 subtype 4 (insert time-tagged command)   ← subtype 4, NOT 3
    Data: exec_time_cuc (absolute CUC, from TLE propagation + AOS prediction)
        + the embedded TC: S8.1 func_id=28 (PAYLOAD_CAPTURE)
-   Reply: TM(11,5) with the on-board cmd_id
-2. Optional: S11 subtype 17 → TM(11,18) to read the schedule back and confirm
+   Reply: TM(11,128) with the on-board cmd_id
+2. Optional: S11 subtype 16 → TM(11,10) to read the schedule back and confirm
    the queued command's apid/service/subtype before the pass
 3. Spacecraft executes automatically at the scheduled time
 4. Ground downloads via S13 after LOS
-(Subtype 11 is DELETE-ALL; sending it here wipes the on-board schedule.)
+(Subtype 3 is RESET — it disables the schedule and deletes every command.)
 ```
 
 ---
@@ -1288,8 +1326,8 @@ sheds the two least-essential loads, or all of them, in one command.
 - Les actions S19 s'exécutent immédiatement (sans approbation du sol), à l'exception des
   fonctions 52/53/55/56, critiques pour l'OBC, qui sont bloquées tant que l'OBC est sous le
   chargeur d'amorçage.
-- Les violations S12 sont **déclenchées sur front** : une TM(12,9) + un événement S5 à l'entrée et
-  une TM(12,10) + un événement S5 au retour. Elles ne se répètent PAS à chaque période de contrôle
+- Les violations S12 sont **déclenchées sur front** : une TM(12,12) + un événement S5 à l'entrée et
+  une TM(12,12) + un événement S5 au retour. Elles ne se répètent PAS à chaque période de contrôle
   tant que le paramètre reste hors limites.
 - Les contrôles S12 sont entièrement neutralisés pour les paramètres dont le sous-système source
   n'est pas alimenté, de sorte qu'un capteur éteint ne génère pas d'alarme de limite.

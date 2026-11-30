@@ -14,8 +14,8 @@
   },
   {
    "id": "ctg-009-solar-array-degradation/purpose",
-   "en_hash": "851642df66c5306d",
-   "fr_hash": "41760025572f9178"
+   "en_hash": "cbc716b5342c2955",
+   "fr_hash": "17065d6fd095bc13"
   },
   {
    "id": "ctg-009-solar-array-degradation/prerequisites",
@@ -29,8 +29,8 @@
   },
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-1-quantify-the-degradation",
-   "en_hash": "9b161ebceee0ae56",
-   "fr_hash": "b06e7e402d910496"
+   "en_hash": "b5cf550efef94757",
+   "fr_hash": "e23556623a1e3f4f"
   },
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-2-compare-sa-a-versus-sa-b-performance",
@@ -45,12 +45,12 @@
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-4-decide-shed-the-payload-or-continue",
    "en_hash": "346b556c7831514a",
-   "fr_hash": "86333a762e9dd593"
+   "fr_hash": "ac0deaadc09897b0"
   },
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-5-reduce-loads-to-match-degraded-power-budget",
-   "en_hash": "d3fdb7b768312d79",
-   "fr_hash": "8e170e2759460c60"
+   "en_hash": "cb4fa4ffcb5d72f9",
+   "fr_hash": "e87c37a3b0bbb66b"
   },
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-6-optimise-attitude-for-solar-array-illumination",
@@ -59,8 +59,8 @@
   },
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-7-establish-long-term-monitoring-plan",
-   "en_hash": "d612ed65ddae4536",
-   "fr_hash": "2d9ebcb25e2e2ce6"
+   "en_hash": "f3c00b3f6db49e54",
+   "fr_hash": "88262fabb1edae07"
   },
   {
    "id": "ctg-009-solar-array-degradation/off-nominal-handling",
@@ -69,9 +69,9 @@
   },
   {
    "id": "ctg-009-solar-array-degradation/post-conditions",
-   "en_hash": "2df3040cad964fec",
-   "fr_hash": "dc82d78bc70ba839"
+   "en_hash": "13c1084abb7be8a2",
+   "fr_hash": "9fabaaead4810851"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

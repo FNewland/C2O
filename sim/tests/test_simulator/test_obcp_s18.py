@@ -2,7 +2,7 @@
 
 Covers defect #48 (on-board scripting absent): load via TC(18,1), activate via
 TC(18,3), step execution over engine ticks on sim time, stop mid-run via
-TC(18,4), status report TM(18,7), bad-step failure events, breakpoint
+TC(18,4), status report TM(18,9), bad-step failure events, breakpoint
 save/restore of a running procedure, and validation that the shipped example
 procedures in configs/eosat1/obcp/ only use implemented S8 functions.
 
@@ -160,7 +160,7 @@ class TestStopMidRun:
         assert 20 in eng._obcp_manager._running
 
 
-# ─── Status report TM(18,7) ─────────────────────────────────────────────────
+# ─── Status report TM(18,9) ─────────────────────────────────────────────────
 
 
 class TestStatusReport:
@@ -175,11 +175,11 @@ class TestStatusReport:
         eng._dispatch_tc(s18_tc(3, struct.pack('>H', 30)))
         eng._tick_once(1.0)   # step 0 executed; now waiting at step 1
 
-        responses = eng._dispatcher.dispatch(18, 6, b'', None)
+        responses = eng._dispatcher.dispatch(18, 8, b'', None)
         assert len(responses) == 1
         tm = decommutate_packet(responses[0])
         assert tm is not None and tm.secondary is not None
-        assert tm.secondary.service == 18 and tm.secondary.subtype == 7
+        assert tm.secondary.service == 18 and tm.secondary.subtype == 9
 
         count = tm.data_field[0]
         entries = {}

@@ -290,9 +290,9 @@ class TestNoCommandControlsOnSubsystemPages:
     @pytest.mark.parametrize("pane", SUBSYSTEM_PANES)
     def test_no_subsystem_page_issues_a_telecommand(self, pane):
         src = _pane_source(pane)
-        # The S15.9 dump request — the control the owner tripped over on OBDH.
+        # The S15.128 dump request — the control the owner tripped over on OBDH.
         assert "requestTmDump(" not in src, (
-            f"the {pane.upper()} tab issues a TC(15,9) stored-TM dump")
+            f"the {pane.upper()} tab issues a TC(15,128) stored-TM dump")
         # The S3 housekeeping commands.
         for fn in ("hkEnableSid(", "hkDisableSid(", "hkRequest(", "hkToggle(",
                    "sendPusCmd(", "sendPUSCommand("):

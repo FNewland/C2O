@@ -5,7 +5,7 @@
 #                   (1 Hz) before the monitor reports it. Default 1.
 #   validity: { param_id, mask, value }  check only while
 #                   (int(param) & mask) == value; otherwise UNCHECKED.
-# The S12 report (TM(12,9) + S5 0x9xxx) says which limit was crossed; an S19
+# The S12 report (TM(12,12) + S5 0x9xxx) says which limit was crossed; an S19
 # rule may be armed on one side only (`trigger.limit` in s19_rules.yaml).
 #
 # This configuration defines 25+ monitoring rules covering all spacecraft subsystems.

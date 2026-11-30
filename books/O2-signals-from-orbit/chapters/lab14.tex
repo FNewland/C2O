@@ -1,0 +1,247 @@
+\section{Lab~14: Turn a burst into bits}\label{page:lab14}
+\begin{lede}Take one 9600-baud burst from a real pass, find its carrier, build a discriminator demodulator, choose a sampling instant, and turn it into soft values and channel bits. Then find out how narrow the window is in which those bits are good enough, and compare with two open-source receivers.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have 1650 soft values and channel bits from the T-MicroSat-2 burst at $t = 102.33$~s, a plot of channel-bit errors against sampling instant, and the same frame recovered by gr-satellites and by satlink-rx. You will also have seen a demodulator's implementation loss from the inside: the frame survives only inside a window well under one sample wide (\cref{page:ch14}, \S\S\ref{sec:ch14-14.8}–\ref{sec:ch14-14.9}).
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{The T-MicroSat-2 recording}, \code{tmicrosat2\_\allowbreak{}chan100k.cf32}: complex float32 at 100~kS/s, 0~Hz = 401.025~MHz (\hyperref[appB:station-recordings]{Appendix~B: station recordings}).
+\item \textbf{Python 3} with numpy, scipy and matplotlib (\hyperref[appB:python]{Appendix~B}). The script is \code{lab14\_\allowbreak{}burst\_\allowbreak{}to\_\allowbreak{}bits.py} (about 3 s;(not yet published with the book's sources); run it in an empty working folder, because it writes three files there.
+\item For step 6: \textbf{gr-satellites} 5.x (\hyperref[appB:gr-satellites]{Appendix~B: gr-satellites}) and a checkout of \textbf{satlink-rx} (\hyperref[appB:satlink-rx]{Appendix~B}, and \hyperref[page:appC]{Appendix~C} for what it does).
+\end{itemize}
+
+\begin{workedbox}{Steps: From 17 200 complex samples to 1650 channel bits}
+\begin{steps}
+\item \phantomsection\label{lab14:step-1}\textbf{Cut the burst.} 172~ms starting at 102.3344 s. Memory-map the file so the 241 MB are never loaded at once.
+
+\begin{codeblock}
+"""Lab 14: turn a burst into bits.
+
+Run in the folder that holds the recording:  python3 lab14_burst_to_bits.py
+Writes tms_burst.cf32 (for gr-satellites), tms_soft.npy and tms_hard.npy in the working directory.
+"""
+import os
+import numpy as np
+from scipy import signal
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+REC = "tmicrosat2_chan100k.cf32"            # path to the recording
+fs, Rs = 100e3, 9600.0
+\end{codeblock}
+
+\begin{codeblock}
+x = np.memmap(REC, np.complex64, "r")
+t0 = 102.3344
+z = np.asarray(x[int(t0 * fs):int((t0 + 0.172) * fs)]).astype(complex)
+print(f"step 1: {len(z)} samples = {len(z) / fs * 1e3:.0f} ms")
+\end{codeblock}
+
+Output: \code{step 1: 17200 samples = 172 ms}.
+\item \phantomsection\label{lab14:step-2}\textbf{Find the carrier from $\boldsymbol{z^2}$.} Squaring an $h = 1/2$ FSK burst produces two spectral lines exactly $R_s$ apart, centred on twice the carrier (\cref{page:ch11}). Search for the pair, rather than the single strongest line.
+
+\begin{codeblock}
+N = 1 << 20
+Y = np.abs(np.fft.fft(z ** 2, N)) ** 2
+f = np.fft.fftfreq(N, 1 / fs)
+k = int(round(Rs / (fs / N)))
+m = np.flatnonzero(np.abs(f) < 15000); m = m[np.argsort(f[m])]
+j = int(np.argmax(Y[m][:-k] * Y[m][k:]))
+lo, hi = f[m][j], f[m][j + k]
+fc = (lo + hi) / 4
+print(f"step 2: z^2 lines at {lo:.0f} and {hi:.0f} Hz -> carrier {fc:.0f} Hz")
+\end{codeblock}
+
+Output: \code{step 2: z\textasciicircum{}2 lines at -5943 and 3656 Hz -> carrier -572 Hz}. The lines are 9600~Hz apart, which also confirms the symbol rate. The left panel of Figure~\ref{fig:lab14-1} shows them.
+\item \phantomsection\label{lab14:step-3}\textbf{Discriminator.} Mix the carrier to 0~Hz, low-pass at 7~kHz, take the phase change between samples (the instantaneous frequency), and average it over one symbol: a matched filter for a rectangular frequency pulse.
+
+\begin{codeblock}
+zz = z * np.exp(-2j * np.pi * fc * np.arange(len(z)) / fs)
+zz = signal.lfilter(signal.firwin(81, 7000, fs=fs), 1, zz)
+fq = np.angle(zz[1:] * np.conj(zz[:-1])) * fs / (2 * np.pi)          # Hz
+sps = fs / Rs
+fi = np.convolve(fq, np.ones(round(sps)) / round(sps), "same")       # integrate over one symbol
+print(f"step 3: discriminator rms {np.std(fi):.0f} Hz, {sps:.3f} samples per symbol")
+\end{codeblock}
+
+Output: \code{step 3: discriminator rms 2877 Hz, 10.417 samples per symbol}. Plot \code{fi} against time, folded modulo two symbols, to draw the eye diagram of Figure~\ref{fig:ch14-15}. The levels sit near $\pm2.4$~kHz, the peak deviation $hR_s/2$ of a 9600-baud signal with $h = 1/2$.
+\item \phantomsection\label{lab14:step-4}\textbf{Choose a sampling instant and take soft values.} 10.417 samples per symbol is not an integer, so sample by interpolation. Try 48 offsets across one symbol and keep the one with the largest mean |f|, the simplest timing metric.
+
+\begin{codeblock}
+def sample(offset):
+    n = int((len(fi) - 2) / sps)
+    return np.interp(offset + np.arange(n) * sps, np.arange(len(fi)), fi)
+
+
+offs = np.linspace(0, sps, 48, endpoint=False)
+metric = np.array([np.mean(np.abs(sample(o))) for o in offs])
+o_best = offs[np.argmax(metric)]
+soft = sample(o_best)
+print(f"step 4: timing metric peaks at offset {o_best:.2f} samples; {len(soft)} soft values")
+\end{codeblock}
+
+Output: \code{step 4: timing metric peaks at offset 7.81 samples; 1650 soft values}. The sign of each soft value is a hard channel bit; its magnitude is its reliability (\cref{page:ch14}, \S\ref{sec:ch14-14.4}).
+\item \phantomsection\label{lab14:step-5}\textbf{Does a frame come out?} Push the hard bits through the receive chain of \cref{page:ch15} (G3RUH descrambler, NRZI decoder, flag search, destuffing, CRC-16) and ask whether any frame passes its check. Then repeat for every offset, and count how many channel bits in the frame differ from the bits that did pass.
+
+\begin{codeblock}
+def chain(hard):
+    h = np.r_[np.zeros(17, np.uint8), hard]
+    d = h[17:] ^ h[5:-12] ^ h[:-17]                         # G3RUH descramble
+    nr = 1 ^ (d ^ np.r_[0, d[:-1]])                         # NRZI decode
+    w = np.lib.stride_tricks.sliding_window_view(nr, 8)
+    fl = np.flatnonzero((w == [0, 1, 1, 1, 1, 1, 1, 0]).all(1))
+    for a, b in zip(fl[:-1] + 8, fl[1:]):
+        out, ones, bad = [], 0, False
+        for v in nr[a:b]:                                   # destuff
+            if ones == 5:
+                bad = bool(v); ones = 0
+                if bad:
+                    break
+                continue
+            out.append(int(v)); ones = ones + 1 if v else 0
+        if bad or len(out) < 80 or len(out) % 8:
+            continue
+        by = bytes(int("".join(map(str, out[i:i + 8][::-1])), 2) for i in range(0, len(out), 8))
+        c = 0xFFFF
+        for byte in by[:-2]:
+            c ^= byte
+            for _ in range(8):
+                c = (c >> 1) ^ 0x8408 if c & 1 else c >> 1
+        if c ^ 0xFFFF == by[-2] | by[-1] << 8:
+            return a, b, by
+    return None
+
+
+hard = (soft > 0).astype(np.uint8)
+res = chain(hard)
+print("step 5: at the metric's peak:", "FCS-valid frame" if res else "no valid frame")
+ok_offs, frames = [], {}
+for o in offs:
+    r = chain((sample(o) > 0).astype(np.uint8))
+    if r:
+        ok_offs.append(o); frames[round(o, 2)] = r
+print("        offsets that give a valid frame:", [round(float(o), 2) for o in ok_offs])
+o_ok = ok_offs[0]
+a, b, frame = frames[round(o_ok, 2)]
+ref = (sample(o_ok) > 0).astype(np.uint8)
+print(f"        frame: {len(frame)} bytes, channel bits {a}..{b}, hex {frame.hex()[:40]}...")
+
+# channel-bit errors inside the frame at every offset, against the bits that passed the FCS
+errs = []
+for o in offs:
+    h = (sample(o) > 0).astype(np.uint8)
+    errs.append(min(int(np.sum(h[a - 17 + s:b + s] != ref[a - 17:b])) for s in (-1, 0, 1)))
+errs = np.array(errs)
+print("        channel-bit errors per offset:", errs.tolist())
+
+# soft values -> LLR-like reliabilities (Chapter 14): scale so that the two groups sit near +-1
+rel = np.abs(soft[a:b]) / np.median(np.abs(soft[a:b]))
+print(f"        weakest 5 soft values in the frame (relative): {np.sort(rel)[:5].round(2).tolist()}")
+np.save("tms_soft.npy", sample(o_ok)); np.save("tms_hard.npy", ref)
+
+# file for gr-satellites: 0.8 s around the burst, carrier moved to 0 Hz
+w = np.asarray(x[int(102.0 * fs):int(102.8 * fs)]).astype(complex)
+(w * np.exp(-2j * np.pi * fc * np.arange(len(w)) / fs)).astype(np.complex64).tofile("tms_burst.cf32")
+print("wrote tms_burst.cf32, tms_soft.npy, tms_hard.npy in", os.getcwd())
+\end{codeblock}
+
+Output:
+
+\begin{codeblock}
+step 5: at the metric's peak: no valid frame
+        offsets that give a valid frame: [8.46, 8.68, 8.9]
+        frame: 82 bytes, channel bits 550..1209, hex a8a49e9c8ea6e0a8a49e9c4064e103f0ca110133...
+        channel-bit errors per offset: [5, 11, 15, 19, 30, 37, 51, 72, 90, 112, 145, 170, 162, ...
+                                        ..., 3, 3, 3, 3, 2, 2, 2, 2, 1, 0, 0, 0, 1, 2, 2, 2, 2, 4]
+        weakest 5 soft values in the frame (relative): [0.06, 0.07, 0.11, 0.14, 0.16]
+wrote tms_burst.cf32, tms_soft.npy, tms_hard.npy in ...
+\end{codeblock}
+
+The timing metric's peak (7.81 samples) gives 2 channel-bit errors in 676 bits, and one error is enough to fail the check. Only 3 of 48 offsets, a window of about half a sample, 5–6~\% of a symbol, give a clean frame. With a few dB of implementation loss at a fixed SNR, the margin is thin enough that a timing error of half a sample decides the outcome. The weakest soft values (0.06 of the median) mark the bits most likely to be wrong; a decoder that flips them and rechecks (Chase decoding, \cref{page:ch16}) could rescue the frame at the metric's peak.
+\item \phantomsection\label{lab14:step-6}\textbf{Compare with gr-satellites and satlink-rx.} Step 5 wrote \code{tms\_burst.cf32}: 0.8 s around the burst with the carrier moved to 0~Hz (gr-satellites has no Doppler input). gr-satellites needs a SatYAML file describing the transmitter; save this as \code{tron2.yml}:
+
+\begin{codeblock}
+name: TRON-2
+alternative_names:
+  - T.MicroSat-2
+norad: 68433
+data:
+  &tlm Telemetry:
+    unknown:
+transmitters:
+  9k6 GFSK downlink:
+    frequency: 401.025e+6
+    modulation: FSK
+    baudrate: 9600
+    framing: AX.25 G3RUH
+    data:
+      - *tlm
+\end{codeblock}
+
+Then run it three ways:
+
+\begin{codeblock}
+gr_satellites tron2.yml --rawfile tms_burst.cf32 --iq --samp_rate 100000 --hexdump
+gr_satellites tron2.yml --rawfile tms_burst.cf32 --iq --samp_rate 100000 --hexdump \
+    --deviation 1000 --clk_bw 0.04 --use_agc --disable_dc_block
+gr_satellites tron2.yml --rawfile tms_burst.cf32 --iq --samp_rate 100000 --hexdump \
+    --deviation 700 --clk_bw 0.1 --use_agc --disable_dc_block
+\end{codeblock}
+
+With gr-satellites 5.9.0 the first two print nothing. The third prints the frame:
+
+\begin{codeblock}
+pdu length =         80 bytes
+0000: a8 a4 9e 9c 8e a6 e0 a8 a4 9e 9c 40 64 e1 03 f0
+0010: ca 11 01 33 0a 05 01 51 00 01 21 db f9 3d 22 22
+...
+\end{codeblock}
+
+80 bytes, because gr-satellites strips the 2-byte check sequence after verifying it; the first 80 bytes match yours. Now satlink-rx's G3RUH decoder, from a checkout of the repository:
+
+\begin{codeblock}
+python3 satlink/field/decode_g3ruh.py tms_burst.cf32 --fs 100000
+\end{codeblock}
+
+It reports
+
+\begin{codeblock}
+hypotheses per segment: 1 baud x (3 BT x 2 coh + 1 noncoh) x 16 phases x 4 conventions = 448
+SIGNAL
+  signal        212 candidates, 183 distinct,     12 FCS-valid,     1 unique   (chance expects 0.00 — 4297x chance)
+    TRON 2-0>TRONGS-0       82 B  LEGAL  baud 9600   BT 1.0  a8a49e9c8ea6e0a8a49e9c4064e103f0ca1101330a050151...
+LEDGER  signal: 183 distinct trials, E[false FCS] = 0.003, E[false FCS+legal address] = 1.95e-13
+\end{codeblock}
+
+Three receivers, one frame. Notice how each got there: you tried 48 timing offsets and kept the ones that passed; gr-satellites needed the right deviation and loop bandwidth; satlink-rx tried 448 combinations of pulse shape, coherent and non-coherent branches, timing phases and bit conventions, and printed how many false passes that many trials could produce by chance (0.003). Trying many hypotheses is legitimate only if you count them.
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab14_timing.png}
+\caption{Left (step 2): the two lines of $z^2$, centred on twice the carrier. Right (steps 4–5): channel-bit errors in the 659-bit frame plus its 17 bits of descrambler history at each of 48 timing offsets (bars; green = no errors), and the timing metric $\mathrm{mean}|f|$ (line). The metric's peak is broad and sits 0.7 samples from the error-free window. Source: \emph{scripts/labs-recordings/lab14\_timing.py}.}\label{fig:lab14-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{The $\boldsymbol{z^2}$ search finds one line, or a line at the wrong place.} Restrict the search to $|f| < 15$~kHz and require the partner line $R_s$ away, as in step 2. A single strongest line can be a birdie.
+\item \textbf{No offset gives a frame.} Check the carrier sign: the mix must multiply by $e^{-j2\pi f_c t}$. Check the low-pass: 7~kHz passes the $\pm2.4$~kHz deviation plus the modulation sidebands; 3~kHz does not.
+\item \textbf{Errors are near 50~\% at every offset.} The bits are probably shifted by one against your reference; compare with shifts of −1, 0 and +1, as the script does.
+\item \textbf{gr-satellites prints nothing.} It is sensitive to \code{--deviation} and \code{--clk\_bw} on this burst; try a small grid, and give it at least 0.3 s before the burst so its loops can settle. Count every configuration you try.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Replace the $\mathrm{mean}|f|$ timing metric with the spectral-line estimator of \cref{page:ch12} applied to $|f_i|^2$ or to $(df_i/dt)^2$. Does it land inside the error-free window?
+\item Implement a Chase-style rescue at the metric's peak: flip each combination of the 8 least reliable channel bits, rerun the chain, and accept a frame only if its check passes. How many trials did that take, and what is the chance of a false pass (\cref{page:ch16})?
+\item Repeat the lab on another burst in the same pass (for example near $t = 101.92$~s) and on the CANVAS recording, where the same chain applies but, as \hyperref[appD:canvas-time]{Appendix~D} explains, the recording itself has gaps.
+\end{itemize}

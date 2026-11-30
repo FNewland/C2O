@@ -1,0 +1,16 @@
+<svg viewBox="0 0 640 178" role="img" aria-label="Recommended front end, left to right: antenna, optional band-pass filter, LNA, long coaxial cable carrying RF and DC, bias-tee injecting DC at the receiver end, SDR. Notes: filter first only if a strong signal would overload the LNA; the first active stage sets the noise figure; DC travels up the coax.">
+<defs><marker id="c07a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="8" y="56" width="78" height="48" rx="5" fill="none" stroke="currentColor"/>
+<rect x="104" y="56" width="102" height="48" rx="5" fill="none" stroke-dasharray="4 3" stroke="currentColor"/>
+<rect x="224" y="56" width="60" height="48" rx="5" class="fig-acc" fill-opacity=".2" stroke="currentColor"/>
+<rect x="302" y="56" width="140" height="48" rx="20" class="fig-noise" fill-opacity=".25" stroke="currentColor"/>
+<rect x="460" y="56" width="82" height="48" rx="5" fill="none" stroke="currentColor"/>
+<rect x="560" y="56" width="60" height="48" rx="5" class="fig-sig" fill-opacity=".14" stroke="currentColor"/>
+<g fill="none" stroke="currentColor"><line x1="86" y1="80" x2="102" y2="80" marker-end="url(#c07a2)"/><line x1="206" y1="80" x2="222" y2="80" marker-end="url(#c07a2)"/><line x1="284" y1="80" x2="300" y2="80" marker-end="url(#c07a2)"/><line x1="442" y1="80" x2="458" y2="80" marker-end="url(#c07a2)"/><line x1="542" y1="80" x2="558" y2="80" marker-end="url(#c07a2)"/></g>
+<g font-size="15.5" fill="currentColor" text-anchor="middle"><text x="47.0" y="85.5">antenna</text><text x="155.0" y="77">band-pass</text><text x="155.0" y="95" font-size="14.5">(if needed)</text><text x="254.0" y="85.5">LNA</text><text x="372.0" y="77">long coax</text><text x="372.0" y="95">RF + DC</text><text x="501.0" y="85.5">bias-tee</text><text x="590.0" y="85.5">SDR</text></g>
+<g font-size="14.5" fill="currentColor">
+<text x="8" y="22">band-pass first only if a strong out-of-band</text><text x="8" y="40">signal would otherwise overload the LNA</text>
+<text x="254.0" y="130" text-anchor="middle">first active</text><text x="254.0" y="148" text-anchor="middle">stage sets the</text><text x="254.0" y="166" text-anchor="middle">noise figure</text>
+<text x="372.0" y="130" text-anchor="middle">its loss is</text><text x="372.0" y="148" text-anchor="middle">divided by the</text><text x="372.0" y="166" text-anchor="middle">LNA's gain</text>
+<text x="501.0" y="130" text-anchor="middle">DC up the coax</text><text x="501.0" y="148" text-anchor="middle">(RTL-SDR V3:</text><text x="501.0" y="166" text-anchor="middle">4.5 V)</text>
+</g></svg>

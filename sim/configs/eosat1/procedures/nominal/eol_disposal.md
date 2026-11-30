@@ -1,14 +1,15 @@
-# NOM-014: End-of-Life Disposal (Perigee Lowering and Passivation)
+# NOM-014: End-of-Life Disposal Burns (Perigee Lowering)
 
 **Subsystem:** Propulsion / Flight Dynamics / all subsystems
 **Phase:** NOMINAL (end of mission)
-**Revision:** 1.0 --- new card (author ruling Q3 as amended, 2026-10-30)
+**Revision:** 1.1 --- 2026-11-28 (author ruling 13: card ends at Step 9, propulsion safed; passivation and RF silence moved to EOL-001 and EOL-002). 1.0 --- new card (author ruling Q3 as amended, 2026-10-30)
 **Approved:** Flight Operations Director
 
 ## Purpose
 Lower the perigee with the existing thruster so that EOSAT-1 re-enters within
-5 years even at solar minimum, then passivate the spacecraft: deplete the
-propellant, discharge the battery and silence the transmitters.
+5 years even at solar minimum, deplete the propellant and safe the propulsion.
+Passivation of the autonomy, the wheels and the battery is EOL-001; the final
+transmitter shut-down is EOL-002; reporting and close-out is EOL-003.
 
 **Why a burn is needed.** From the 513 km operational orbit (ballistic
 coefficient B = 77.9 kg/m2) natural decay takes about 5.0 years at mean solar
@@ -80,7 +81,7 @@ default values.
 **TC:** `PROP_ISO_OPEN(branch=2)` (Service 8, Subtype 1, func_id 113) --- open both latch-valve branches
 **Verify:** `eps.pl_prop` (0x014A) = 1 within 10s
 **Verify:** `prop.latch_a_state` (0x0B06) = 1 within 10s
-**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 3) — `tcs.temp_thruster` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0409)` (Service 20, Subtype 1) — `tcs.temp_thruster` (on-demand: no HK SID carries it)
 **Verify:** `tcs.temp_thruster` (0x0409) >= 180 within 1500s
 **GO/NO-GO:** Catbed hot and propellant path open
 
@@ -143,31 +144,6 @@ watchdog.
 (about 9-10 bar) cannot be vented with the existing commands. Record it in the
 disposal report as a known limitation.
 
-### Step 10 --- Payload and Attitude Shutdown
-**TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1) func_id = 26 --- payload OFF
-**TC:** `EPS_POWER_OFF(line_index=3)` (Service 8, Subtype 1) func_id = 20 --- payload line off
-**TC:** `AOCS_RW_RAMP_DOWN(wheel_idx=255, target_rpm=0)` (Service 8, Subtype 1, func_id 14) --- spin all wheels down
-**Verify:** `payload.mode` (0x0600) = 0 within 30s
-**Verify:** `aocs.total_momentum` (0x025B) < 0.01 within 120s
-**Note:** With the wheels stopped the spacecraft is no longer three-axis
-controlled. That is intended: no stored kinetic energy is left in the wheels.
-
-### Step 11 --- Battery Passivation
-**TC:** `S2_EPS_CHARGE_REGULATOR(device_id=271, state=0)` (Service 2, Subtype 1) --- charge regulator OFF: the arrays can no longer charge the battery
-**Verify:** `eps.bat_soc` (0x0101) falling over the next 30 minutes in sunlight
-**Note:** The remaining loads (OBC, receiver, transmitter) now discharge the
-battery. At ~20 W it is empty within a few hours; the spacecraft then goes
-dark for good. Steps 11 and 12 must be sent in the same pass.
-
-### Step 12 --- RF Silence (last commands)
-**TC:** `TTC_BEACON_TX_OFF` (Service 8, Subtype 1) func_id = 98 --- UHF beacon transmitter off
-**TC:** `TTC_PA_OFF` (Service 8, Subtype 1) func_id = 67 --- S-band power amplifier off
-**TC:** `EPS_TRANSPONDER_TX(on=0)` (Service 8, Subtype 1) func_id = 18 --- S-band transmitter off
-**Note:** After this step no telemetry can be received. Loss of signal is the
-expected verification. Confirm at the next two scheduled passes that no carrier
-is received.
-**GO/NO-GO:** Spacecraft silent --- disposal complete
-
 ## Deviations
 - **A burn aborts.** Follow NOM-013 Step 5 and CTG-028. The partial dV is already
   in the orbit; FDS re-plans the remaining burns from the new orbit.
@@ -175,8 +151,8 @@ is received.
   propellant allows and report the achieved residual lifetime. Every 1 m/s of
   retrograde dV lowers the perigee by about 3.6 km.
 - **Propulsion unusable at end of life.** The spacecraft decays naturally in
-  about 5 years at mean solar activity, 14 at solar minimum. Passivate (Steps
-  9-12) and report the non-compliance.
+  about 5 years at mean solar activity, 14 at solar minimum. Safe the
+  propulsion (Step 9), passivate with EOL-001 and report the non-compliance.
 - **Mission phase.** There is no DISPOSAL phase in `SYS_SET_MISSION_PHASE`
   (phases 3-6 only). The spacecraft stays in phase 6 throughout; the propulsion
   interlock needs it.
@@ -184,7 +160,7 @@ is received.
 ## Post-Conditions
 - [ ] Perigee ~390 km confirmed by GPS and FDS orbit fit
 - [ ] Residual lifetime < 5 years at solar minimum
-- [ ] Propellant depleted (< 5 g) and propulsion inhibited
-- [ ] Battery charge path disabled
-- [ ] All transmitters off; loss of signal confirmed at two passes
-- [ ] Disposal report filed (orbit, dV used, residual propellant, residual tank pressure)
+- [ ] Propellant depleted (< 5 g) and propulsion inhibited; `eps.pl_prop` (0x014A) = 0
+- [ ] Disposal data recorded for EOL-003 (orbit, dV used, residual propellant, residual tank pressure)
+
+**NEXT:** EOL-001 (Passivation of On-Board Autonomy and Stored Energy)

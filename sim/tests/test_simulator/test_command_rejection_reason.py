@@ -297,8 +297,8 @@ REJECTION_CASES = [
     ),
     (
         "bootloader-blocked service — S15 dump",
-        _bootloader, 15, 9, bytes([1]), 0x0006,
-        ["bootloader", "S15.9"],
+        _bootloader, 15, 128, bytes([1]), 0x0006,
+        ["bootloader", "S15.128"],
     ),
     (
         "unknown service",

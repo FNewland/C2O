@@ -34,16 +34,16 @@ quoi que ce soit ; les événements 0x0106-0x0108 sont émis à chaque niveau)
 ## Déroulement
 
 ### Étape 1 --- Activer et inventorier le service de surveillance S12
-**TC:** `MON_ENABLE` (Service 12, Subtype 1) --- activer la surveillance bord des paramètres
-**TC:** `MON_REPORT_DEFS` (Service 12, Subtype 12) --- demander la table des définitions
-**Verify:** Rapport de définitions TM(12,13) reçu sous 10s
+**TC:** `MON_ENABLE` (Service 12, Subtype 15) --- activer la surveillance bord des paramètres
+**TC:** `MON_REPORT_DEFS` (Service 12, Subtype 8) --- demander la table des définitions
+**Verify:** Rapport de définitions TM(12,9) reçu sous 10s
 **Action:** Comparer l'ensemble de surveillances rapporté à la base de données d'opérations
 (`monitoring/s12_defs`) : toutes les définitions livrées présentes, aucune inattendue.
 **GO/NO-GO:** Service de surveillance activé avec la table de définitions attendue
 
 ### Étape 2 --- Inventorier la table événements-actions S19
-**TC:** `EA_REPORT_DEFS` (Service 19, Subtype 8) --- demander la table événements-actions
-**Verify:** Rapport TM(19,128) reçu sous 10s
+**TC:** `EA_REPORT_DEFS` (Service 19, Subtype 10) --- demander la table événements-actions
+**Verify:** Rapport TM(19,11) reçu sous 10s
 **Action:** Confirmer que les règles livrées sont présentes et ACTIVÉES --- en particulier
 la chaîne de gestion du moment cinétique (surveillance S12 sur `aocs.h_env_frac` 0x02BA déclenchant
 l'ea_id 2001, dont l'action est la S8 func 1, la fonction de désaturation) et la chaîne de mise
@@ -53,8 +53,8 @@ de la FDIR.
 **GO/NO-GO:** Table événements-actions conforme à la base de données d'opérations
 
 ### Étape 3 --- Lire la télémesure de synthèse FDIR
-**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 3) --- `fdir.level`
-**TC:** `GET_PARAM(param_id=0x0701)` (Service 20, Subtype 3) --- `fdir.active_alarms`
+**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 1) --- `fdir.level`
+**TC:** `GET_PARAM(param_id=0x0701)` (Service 20, Subtype 1) --- `fdir.active_alarms`
 **Verify:** `fdir.level` (0x0700) = 0 sous 10s --- aucune contingence verrouillée
 **Verify:** `fdir.active_alarms` (0x0701) = 0 sous 10s
 **Action:** Toute lecture non nulle signale ici une alarme verrouillée inexpliquée ---
@@ -83,7 +83,7 @@ verrou et ne réalimente RIEN ; le rétablissement est toujours un acte explic
 **GO/NO-GO:** Verrou positionné, événement émis, verrou levé ; aucune ligne réalimentée par le niveau 0
 
 ### Étape 5 --- Confirmer l'absence d'état de protection résiduel
-**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 3) --- `fdir.level`
+**TC:** `GET_PARAM(param_id=0x0700)` (Service 20, Subtype 1) --- `fdir.level`
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27)
 **Verify:** `fdir.level` (0x0700) = 0 sous 10s
@@ -93,7 +93,7 @@ excursion de mode de l'OBC et ne doit pas se terminer avec un OBC en SAFE (le d�
 **GO/NO-GO:** Chaîne de protection armée, état du satellite exactement identique à l'entrée
 
 ## Conduite à tenir hors nominal
-- Si TM(12,13) ou TM(19,128) est vide ou s'il manque des définitions : recharger la configuration de surveillance et d'événements-actions depuis la base de données d'opérations (`MON_ADD_DEF` / `EA_ADD` selon l'enregistrement de la base) et redemander le rapport.
+- Si TM(12,9) ou TM(19,11) est vide ou s'il manque des définitions : recharger la configuration de surveillance et d'événements-actions depuis la base de données d'opérations (`MON_ADD_DEF` / `EA_ADD` selon l'enregistrement de la base) et redemander le rapport.
 - Si `eps.load_shed_stage` ne se verrouille pas à l'étape 4 : la correction 2026-08c du gestionnaire de délestage a régressé --- ouvrir un défaut simulateur/logiciel de vol ; ne pas engager la recette en orbite de la charge utile avec une échelle de délestage non éprouvée.
 - Si le niveau 0 réalimente une ligne : idem --- c'est précisément le défaut que la correction 2026-08c a supprimé. Consigner et faire remonter.
 - Si `fdir.level` != 0 à l'étape 3 ou 5 : lire le journal FDIR, identifier la règle verrouillée, supprimer la cause sous-jacente. Ne jamais la masquer en désactivant la règle pour valider la fiche.

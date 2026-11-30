@@ -1,0 +1,78 @@
+% Signals from Orbit — LaTeX edition. Build:  latexmk   (XeLaTeX via latexmkrc; LuaLaTeX also works)
+\documentclass[11pt,openany]{book}
+\usepackage{sfo}
+\usepackage{tikz}
+\input{series_generated}   % ISBNs and "In this series", from books/series.yaml (run build.py)
+\title{Signals from Orbit}
+\subtitle{A beginner's textbook on RF signal processing\\for satellite ground stations}
+\author{Franz Newland}
+\date{}
+\sfoedition{Open Educational Resource \textperiodcentered{} Edition 2, revision 4 \textperiodcentered{} November 2026}
+\begin{document}
+\frontmatter
+% Front cover as page 1 of the reading (screen) edition, as in the series; the print interior (bleed build) has no
+% cover, because the printer takes the cover wrap separately.
+\ifdefined\sfobleedopt\else
+\begingroup\thispagestyle{empty}\pagecolor{white}%
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/series_front_en.png}};
+\end{tikzpicture}\null\clearpage\endgroup
+\pagecolor{sfopaper}\thispagestyle{empty}\null\clearpage
+\fi
+\sfotitlepage
+\begin{sfocredits}
+\sfolicence{Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)}
+\sfonote{You are free to share and adapt this work for any purpose, including commercially, provided you give appropriate credit, provide a link to the licence and indicate if changes were made. Full licence text: \url{https://creativecommons.org/licenses/by/4.0/}. Figures built from data under other licences say so in their captions; see the Licence page at the end of the book.}
+\sfonote{This textbook is an open educational resource. Standards, handbooks and papers cited remain the property of their publishers; products and services named in examples are representative and are not endorsements.}
+\sfonote{Written by Franz Newland with the assistance of generative AI (Anthropic's Claude), which is a tool, not an author; what it did is set out in the Acknowledgement of generative AI in the back matter. Most plotted figures are drawn by scripts published with the sources, from the author's own recordings, from simulations or from the third-party data listed on the Licence page.}
+\sfonote{Set in Crimson Text and Montserrat (SIL Open Font License).}
+\sfoaia{assets/aia_logo.png}{AIA (AI-aided) logo: ``Logos for transparent use of artificial intelligence'' © 2023 by Martine Peters, licensed under CC BY-NC-SA 4.0; the logo is governed by its own licence, separate from the licence of this book.}
+\sfoisbn{Signals from Orbit}{\ifdefined\sfobleedopt\seriesisbnprint\else\seriesisbnebook\fi}
+\sfonote{Published by Franz Newland \textperiodcentered{} Edition 2, revision 4 \textperiodcentered{} November 2026}
+\end{sfocredits}
+\seriespagecontent
+\assignpagestyle{\chapter}{sfotoc}
+\tableofcontents
+\assignpagestyle{\chapter}{plain}
+\clearpage
+\input{chapters/front}
+\mainmatter
+\part[WAVES, SIGNALS AND THE LINK]{Waves, signals and the link}
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\part[THE GROUND STATION]{The ground station}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\part[THE RECEIVER, STAGE BY STAGE]{The receiver, stage by stage}
+\input{chapters/ch10}
+\input{chapters/ch11}
+\input{chapters/ch12}
+\input{chapters/ch13}
+\input{chapters/ch14}
+\part[FROM BITS TO DATA]{From bits to data}
+\input{chapters/ch15}
+\input{chapters/ch16}
+\input{chapters/ch17}
+\appendix
+\part*{APPENDICES}
+\input{chapters/appA}
+\input{chapters/appB}
+\input{chapters/appC}
+\input{chapters/appD}
+\input{chapters/appE}
+\input{chapters/appF}
+\input{chapters/appG}
+\input{chapters/backmatter}
+\ifdefined\sfobleedopt\else
+% Back cover as the last page of the reading (screen) edition; the print copy takes it on the cover wrap.
+\clearpage\begingroup\thispagestyle{empty}\pagecolor{white}%
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover/series_back_en.png}};
+\end{tikzpicture}\null\clearpage\endgroup
+\fi
+\end{document}

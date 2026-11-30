@@ -307,14 +307,14 @@ parameters:
   - { id: 0x0310, name: obdh.bus_b_status, subsystem: obdh, description: "Bus B status (0=OK, 1=ERROR)" }
   - { id: 0x0311, name: obdh.sw_image, subsystem: obdh, description: "Running image (0=bootloader, 1=application)" }
   # Buffer fills = the S15 on-board store fills, reported in routine HK so an
-  # operator does not have to poll TC(15,13) to see how full the stores are.
-  # These are the SAME stores TM(15,14) reports (packets/capacity x 100), not a
+  # operator does not have to poll TC(15,12) to see how full the stores are.
+  # These are the SAME stores TM(15,13) reports (packets/capacity x 100), not a
   # second set of buffers: 0x0312 is S15 store 1, 0x0313 store 2, 0x0314
   # store 4. Do not confuse them with obdh.storage_fill (0x0A10), which is the
   # mass-memory unit.
-  - { id: 0x0312, name: obdh.hktm_buf_fill, subsystem: obdh, units: "%", description: "S15 store 1 (HK_Store) fill — same value as TM(15,14) for store 1" }
-  - { id: 0x0313, name: obdh.event_buf_fill, subsystem: obdh, units: "%", description: "S15 store 2 (Event_Store) fill — same value as TM(15,14) for store 2" }
-  - { id: 0x0314, name: obdh.alarm_buf_fill, subsystem: obdh, units: "%", description: "S15 store 4 (Alarm_Store) fill — same value as TM(15,14) for store 4" }
+  - { id: 0x0312, name: obdh.hktm_buf_fill, subsystem: obdh, units: "%", description: "S15 store 1 (HK_Store) fill — same value as TM(15,13) for store 1" }
+  - { id: 0x0313, name: obdh.event_buf_fill, subsystem: obdh, units: "%", description: "S15 store 2 (Event_Store) fill — same value as TM(15,13) for store 2" }
+  - { id: 0x0314, name: obdh.alarm_buf_fill, subsystem: obdh, units: "%", description: "S15 store 4 (Alarm_Store) fill — same value as TM(15,13) for store 4" }
   - { id: 0x0316, name: obdh.last_reboot_cause, subsystem: obdh, description: "Last reboot cause (0=none,1=commanded,2=watchdog,3=memory,4=switchover)" , on_demand: true }
   - { id: 0x0317, name: obdh.boot_count_a, subsystem: obdh, description: Total boot count for OBC-A , on_demand: true }
   - { id: 0x0318, name: obdh.boot_count_b, subsystem: obdh, description: Total boot count for OBC-B , on_demand: true }
@@ -367,7 +367,7 @@ parameters:
   # 2026-08b cooler authority (DISPLAY_REQUESTS_PAYLOAD.md §5.3). Written every
   # tick by tcs_basic (`_fpa_achievable_lift_k`) and mirrored by the payload at
   # 0x064A / 0x064B (HK SID 5). Declared on-demand in the TCS range as well, so
-  # an S20.3 read returns the live value instead of a plausible 0.0.
+  # an S20.1 read returns the live value instead of a plausible 0.0.
   - { id: 0x0424, name: tcs.fpa_cooler_floor_c, subsystem: tcs, units: C, description: "Coldest FPA temperature the cooler can hold at the present sink and load", on_demand: true }
   - { id: 0x0425, name: tcs.fpa_cooler_margin_k, subsystem: tcs, units: K, description: "Commanded FPA setpoint minus achievable floor; <= 0 means the setpoint is out of reach", on_demand: true }
   # 2026-11-03: validity of the FPA/imager limit monitors (S12 0x0408/0x0601
@@ -603,7 +603,7 @@ parameters:
 
   # ===== Reserved diagnostic / on-demand stubs =====
   # Auto-added by procedure audit — marked on_demand + stub so they're
-  # served via S20.3 (returns 0.0 until subsystem populates them).
+  # served via S20.1 (returns 0.0 until subsystem populates them).
   - { id: 0x0002, name: sys.mission_flag, subsystem: sys, description: "Reserved mission status bit", on_demand: true, stub: true }
   - { id: 0x0215, name: aocs.css_sun_confidence, subsystem: aocs, description: "CSS sun-pointing confidence (0..1)", on_demand: true }
   - { id: 0x0230, name: aocs.wheel_torque_cmd, subsystem: aocs, units: 'Nm', description: "Commanded total RW torque", on_demand: true, stub: true }

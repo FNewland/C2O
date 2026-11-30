@@ -38,7 +38,7 @@ n = np.log(0.5) / np.log(np.cos(np.deg2rad(HPBW2 / 2)))
 deg2 = np.linspace(-90, 90, 721)
 G2 = Gmax2 + 10 * np.log10(np.clip(np.cos(np.deg2rad(deg2)) ** n, 1e-6, None))
 
-fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.2), sharey=True)
+fig, axes = plt.subplots(2, 1, figsize=(5.2, 5.6), sharey=True)
 
 panels = [
     (axes[0], deg1, G1, Gmax1, HPBW1, 20,
@@ -51,24 +51,28 @@ for ax, th, G, Gmax, HPBW, span, label, color in panels:
     ax.fill_between(th, -10, G, color=color, alpha=0.15)
     ax.axvspan(-HPBW / 2, HPBW / 2, color=COLORS["band"], alpha=0.8, zorder=0)
     ax.axhline(Gmax - 3, color=COLORS["grey"], lw=0.8, ls=":")
-    ax.text(-span + 0.03 * 2 * span, Gmax - 3 + 1, "−3 dB", fontsize=8,
+    ax.text(-span + 0.03 * 2 * span, Gmax - 3 + 1, "−3 dB", fontsize=8.5,
             color=COLORS["grey"], va="bottom", clip_on=True)
     ax.set_xlim(-span, span)
-    ax.set_ylim(-10, 40)
+    ax.set_ylim(-10, 45)
+    ax.set_yticks([0, 20, 40])
     ax.set_xlabel("Angle from boresight (deg)")
-    ax.set_title(label, fontsize=10.5)
+    ax.set_ylabel("Gain (dBi)")
+    ax.set_title(label, fontsize=10)
     ax.grid(True, alpha=0.4)
 
-axes[0].set_ylabel("Gain (dBi)")
-axes[0].text(0, -6, "half-power beamwidth\n(shaded)", ha="center", va="bottom",
-             fontsize=8, color=COLORS["grey"], clip_on=True)
-axes[0].annotate("sidelobes\n(−17.6 dB first)", xy=(5.0, Gmax1 - 17.6),
-                 xytext=(11, 28), fontsize=8, color=COLORS["accent"],
+axes[0].annotate("half-power beamwidth\n(shaded)", xy=(-0.9, 27), xytext=(-12.5, 21),
+                 ha="center", va="center", fontsize=8.5, color=COLORS["grey"],
+                 arrowprops=dict(arrowstyle="->", color=COLORS["grey"], lw=0.9),
+                 annotation_clip=True)
+axes[0].annotate("sidelobes\n(−17.6 dB first)", xy=(4.6, Gmax1 - 17.6),
+                 xytext=(12.5, 23), ha="center", va="center", fontsize=8.5, color=COLORS["accent"],
                  arrowprops=dict(arrowstyle="->", color=COLORS["accent"], lw=0.9),
                  annotation_clip=True)
-axes[1].text(0, -6, "half-power beamwidth (shaded)", ha="center", va="bottom",
-             fontsize=8, color=COLORS["grey"], clip_on=True)
+axes[1].text(0, 14, "half-power beamwidth (shaded)", ha="center", va="bottom",
+             fontsize=8.5, color=COLORS["grey"], clip_on=True)
 
-fig.suptitle(f"Antenna gain patterns at {freq/1e9:.2f} GHz — high-gain dish vs low-gain patch",
-             fontsize=12, fontweight="bold", y=1.03)
+fig.suptitle(f"Antenna gain patterns at {freq/1e9:.2f} GHz\nhigh-gain dish vs low-gain patch",
+             fontsize=11, fontweight="bold")
+fig.tight_layout(h_pad=1.2)
 save(fig, Path(__file__).stem)

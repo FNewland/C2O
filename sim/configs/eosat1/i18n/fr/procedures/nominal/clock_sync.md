@@ -38,7 +38,7 @@ de bord sur l'AOCS sont traités par CTG-027.
 **LABEL:** `STEP-1`
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- données de servitude plateforme/OBDH : l'horloge, sa référence et le temps écoulé depuis la synchronisation
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- données de servitude TT&C, pour l'état de la liaison
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- rapport de temps TM(9,2) explicite
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- rapport de temps TM(9,2) explicite
 **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- NOMINAL
 **Note:** Consigner le temps bord T_obc = `obdh.obc_time` (0x0309) +
 `obdh.obc_time_fine` (0x0A12) / 65536. 0x0309 est la seconde CUC GROSSIÈRE et
@@ -58,7 +58,7 @@ secondes depuis l'AMORÇAGE, et non depuis l'époque de référence : un écart
 saine. L'uptime reste utile comme indicateur de redémarrage et comme corroboration
 de la cadence --- jamais comme époque de référence.
 **Note:** Lire le temps de propagation aller sur la page PUS, onglet S9 TIME (géométrie
-sol : range_km / 299792.458 * 1000 ; le satellite ne transmet pas la distance oblique,
+sol : range_km / 299792.458 * 1000 ; le satellite ne transmet pas la distance oblique,
 0x0509 ne figure dans aucun SID HK), soit **3–22 ms** sur
 cette orbite, négligeable devant le seuil de 1 s.
 **Note:** Recouper le rapport TM(9,2) avec 0x0309. Ils arrivent par des
@@ -113,12 +113,12 @@ GPS, et non de cette fiche.
 un saut net plutôt qu'étalé sur un top.
 
 ### Étape 4 --- Envoyer la correction de temps
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) --- régler l'horloge de l'OBC
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) --- régler l'horloge de l'OBC
 **Verify:** acceptation de la commande (Service 1, Subtype 1) reçue sous 5 s
 **Verify:** aucun rejet de commande (Service 1, Subtype 2) reçu
 **Note:** Le satellite émet l'événement **`OBC_TIME_SET` (0x030C)** portant le
 saut SIGNÉ en secondes et la référence obtenue, sous la forme
-`OBC clock set by ground (S9,1): jump +12.345s, time_ref=GROUND`. Consigner ce
+`OBC clock set by ground (S9,128): jump +12.345s, time_ref=GROUND`. Consigner ce
 saut : c'est la mesure, par le satellite lui-même, de l'erreur de l'horloge, et
 il doit concorder avec votre delta_t.
 **Note:** Les sauts inférieurs au seuil d'événement configuré (1.0 s) sont
@@ -130,12 +130,12 @@ cuc_seconds = 0 --- une remise à zéro de l'époque, et non une synchronisation
 
 ### Étape 5 --- Vérifier la correction
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- données de servitude plateforme/OBDH
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- rapport de temps de confirmation
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- rapport de temps de confirmation
 **Verify:** `obdh.time_ref == 1` (0x0A13, timeout 15 s) --- GROUND, c.-à-d. que le réglage a été appliqué
 **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- OBC non affecté par le saut de temps
 **Action:** Recalculer le résidu :
   delta_residual = T_obc_new - (T_ground_verify - OWLT)
-**Verify:** |delta_residual| < 0.1 s (correction appliquée avec succès)
+**Verify:** |delta_residual| ≤ 1 s (correction appliquée avec succès)
 **Note:** `obdh.time_since_sync_s` (0x0A14) doit être reparti de ~0. S'il
 affiche encore 4294967295 ou une valeur élevée, l'horloge n'a pas été réglée, quoi qu'indique
 0x0309.
@@ -202,7 +202,7 @@ d'asservissement, et non l'oscillateur.
   pour suivi de tendance, et consigner la valeur mesurée en ppm afin de constituer une tendance.
 
 ## Postconditions
-- [ ] Horloge de bord à moins de 0.1 s de l'UTC sol (ou déjà confirmée dans la tolérance)
+- [ ] Horloge de bord à moins de 1 s de l'UTC sol (ou déjà confirmée dans la tolérance)
 - [ ] `obdh.time_ref` (0x0A13) = 1 (GROUND) après un réglage sol, inchangé sinon
 - [ ] `obdh.time_since_sync_s` (0x0A14) reparti de ~0 après une correction
 - [ ] Dérive de l'oscillateur mesurée et consignée (nominalement ~12 ppm, < 50 ppm)
@@ -210,3 +210,5 @@ d'asservissement, et non l'oscillateur.
 - [ ] Entrée du journal de synchronisation temporelle complétée
 - [ ] Aucune perturbation de l'autonomie bord ni de l'exécution des télécommandes datées
 - [ ] OBDH toujours en mode NOMINAL
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage)

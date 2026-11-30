@@ -1,0 +1,345 @@
+\chapter{The link: SNR and the link budget}\label{page:ch06}
+\begin{lede}Predict how strong a satellite will be at your station, convert that strength into the ratio a demodulator cares about, and check the prediction against real passes.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Construct an end-to-end downlink budget (EIRP, free-space path loss, polarisation, pointing and atmospheric losses, G/T) that yields $C/N_0$.
+\item Derive the free-space path loss from the spreading of power and the aperture of an isotropic antenna.
+\item Convert between $C/N_0$, $E_b/N_0$, $E_s/N_0$ and SNR in a stated bandwidth, and state the assumptions behind each conversion.
+\item Determine the link margin against a required $E_b/N_0$, and evaluate how it changes from zenith to horizon and with data rate.
+\item Compare a predicted $C/N_0$ with one measured from a real pass, and average such measurements correctly.
+\end{itemize}
+\end{keybox}
+
+\cref{page:ch04} gave the distance to the satellite at every moment of a pass. \cref{page:ch05} gave the noise density at the station. This chapter puts them together. A \phantomsection\label{ch06:t-link-budget}\term{link budget} lists, line by line, every gain and loss the signal meets on its way from the transmitter's power amplifier to the receiver's demodulator. Its bottom line is a signal-to-noise ratio, and its purpose is to say, before a satellite is built or a station is bought, whether the link will work and by how much.
+
+The antenna gains and the station's noise temperature appear here as given numbers. \cref{page:ch07} explains where they come from and re-runs the budget with real hardware.
+
+\section{The link in one picture}\label{sec:ch06-6.1}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{svg/ch06_d01}
+\caption{The downlink as a chain. The satellite's contribution is its EIRP; the path takes away the free-space loss and a few small losses; the station's contribution is its figure of merit G/T. In decibels everything adds, and the result is $C/N_0$. The constant 228.6 is $-10\log_{10}k$.}\label{fig:ch06-1}
+\end{figure}
+
+\section{The transmitter: EIRP}\label{sec:ch06-6.2}
+
+A satellite's transmitter produces a power $P_t$. Some is lost in cables, filters and switches before the antenna ($L_\mathrm{sat}$), and the antenna concentrates what is left toward some directions at the expense of others. Its \phantomsection\label{ch06:t-gain}\term{gain} $G_t$, in dBi, says how much more power it sends toward the station than an \phantomsection\label{ch06:t-isotropic-antenna-2}\term{isotropic antenna} (an ideal antenna radiating equally in all directions) would. The product of the three is the \term{effective isotropic radiated power}:
+
+\begin{equation}
+\mathrm{EIRP}\;[\text{dBW}] = P_t\;[\text{dBW}] - L_\mathrm{sat}\;[\text{dB}] + G_t\;[\text{dBi}]
+\label{eq:ch06-eirp}
+\end{equation}
+\eqwhere{EIRP is the power an isotropic antenna would need to produce the same power density toward the station. 1\,W $=$ 0\,dBW $=$ 30\,dBm.}
+
+A small satellite typically has 0.5–2\,W and a monopole or dipole antenna whose gain toward the ground depends on its attitude, somewhere between a null and a few dBi. A gain of 0\,dBi is a reasonable planning value for an antenna on a tumbling or spinning spacecraft. So a 1\,W small satellite with 1\,dB of internal loss has an EIRP of about −1\,dBW.
+
+\section{Free-space path loss}\label{sec:ch06-6.3}
+
+\S\ref{sec:ch01-1.2} introduced the inverse-square law. Here it is in full. At distance $d$, the power from an isotropic source is spread evenly over a sphere of area $4\pi d^2$. The \term{power flux density} at the station is therefore
+
+\begin{equation}
+\mathrm{PFD} = \frac{\mathrm{EIRP}}{4\pi d^2} \quad [\text{W/m}^2]
+\label{eq:ch06-pfd}
+\end{equation}
+
+The receiving antenna collects that flux over its \term{effective aperture} $A_e$. Antenna theory (\cref{page:ch07}) shows that gain and aperture are tied together by $A_e = G\lambda^2/4\pi$, so even an isotropic antenna ($G = 1$) has an aperture: $\lambda^2/4\pi$. Received power, with an isotropic receiving antenna, is then
+
+\begin{align}
+C &= \mathrm{EIRP}\cdot\frac{1}{4\pi d^2}\cdot\frac{\lambda^2}{4\pi} = \mathrm{EIRP}\left(\frac{\lambda}{4\pi d}\right)^{\!2} \label{eq:ch06-friis-tx}\\
+\mathrm{FSPL} &= \left(\frac{4\pi d}{\lambda}\right)^{\!2}, \qquad \mathrm{FSPL}\;[\text{dB}] = 20\log_{10}\frac{4\pi d}{\lambda} = 20\log_{10}\frac{4\pi d f}{c} \label{eq:ch06-fspl}
+\end{align}
+\eqwhere{where $d$ is the slant range (m) and $\lambda = c/f$ the wavelength (m). At 437.25\,MHz, $\lambda = 0.686$\,m; at $d = 600$\,km, $\mathrm{FSPL} = 140.8$\,dB.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch06_d02}
+\caption{Where the free-space path loss comes from. The power spreads over a sphere, and an isotropic receiving antenna catches the fraction $(\lambda/4\pi d)^2$ of it. Nothing is absorbed: "loss" here means spreading.}\label{fig:ch06-2}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+"Higher frequencies are lost faster in space" is wrong. Free space does not absorb anything. FSPL rises as $f^2$ only because it is defined between isotropic antennas, and an isotropic antenna's aperture $\lambda^2/4\pi$ shrinks as the frequency rises. Replace the isotropic receiving antenna with a dish of fixed size, whose gain rises as $f^2$, and the frequency dependence cancels.
+\end{pitfallbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch06_fspl.png}
+\caption{Free-space path loss. Left: 20\,dB per decade of distance, and 20\,dB per decade of frequency. Right: across a 600\,km pass the loss changes by 13.5\,dB at any frequency: 131.3\,$\rightarrow$\,144.8\,dB at 145.9\,MHz, 140.8\,$\rightarrow$\,154.3\,dB at 437.25\,MHz. Source: computed, \emph{scripts/ch01-09/ch06\_fspl.py}.}\label{fig:ch06-3}
+\end{figure}
+
+\section{The other losses}\label{sec:ch06-6.4}
+
+Path loss is most of the budget, but several smaller terms add up to several decibels. Each value below is typical for planning; a real station can differ.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.767\hsize}X>{\raggedright\arraybackslash\hsize=0.837\hsize}X>{\raggedright\arraybackslash\hsize=1.395\hsize}X@{}}
+\toprule \sfoth{loss} & \sfoth{typical value (VHF/UHF LEO)} & \sfoth{where it comes from} \\
+\midrule
+polarisation, $L_\mathrm{pol}$ & 3\,dB & a linearly polarised satellite received on a circularly polarised ground antenna: always 3\,dB, never a deep fade (\S\ref{sec:ch01-1.6}, \cref{page:ch07}). Linear to linear can fade completely under Faraday rotation (\S\ref{sec:ch05-5.8}). \\
+\sforowrule
+pointing, $L_\mathrm{point}$ & 0\,dB (omni); 0.5–3\,dB (tracked Yagi) & for a beam of half-power width $\theta_\mathrm{3dB}$ pointed $\theta$ off target, $L \approx 12\,(\theta/\theta_\mathrm{3dB})^2$\,dB. A 50° Yagi beam 10° off loses 0.5\,dB. \\
+\sforowrule
+atmospheric and ionospheric, $L_\mathrm{atm}$ & 0.5\,dB & gases, plus a margin for ionospheric effects (\S\ref{sec:ch05-5.8}). Rain adds several dB at Ku/Ka, nothing that matters at UHF. \\
+\sforowrule
+satellite losses, $L_\mathrm{sat}$ & 0.5–2\,dB & cables, filters, switches between transmitter and antenna. \\
+\sforowrule
+station feed losses & in $T_\mathrm{sys}$ & a cable before the LNA is counted in the system noise temperature through Friis (\S\ref{sec:ch05-5.4}), not as a separate loss here. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\section{The receiving station: G/T}\label{sec:ch06-6.5}
+
+The station contributes two numbers: its antenna gain toward the satellite, $G_r$, and its system noise temperature, $T_\mathrm{sys}$ (\S\ref{sec:ch05-5.5}). Only their ratio matters for the signal-to-noise ratio, because the received power $C$ grows with $G_r$ and the noise density $N_0$ grows with $T_\mathrm{sys}$. That ratio, in decibels, is the station's \phantomsection\label{ch06:t-g-t}\term{figure of merit}:
+
+\begin{equation}
+G/T\;[\text{dB/K}] = G_r\;[\text{dBi}] - 10\log_{10}\!\left(T_\mathrm{sys}\;[\text{K}]\right)
+\label{eq:ch06-g-over-t}
+\end{equation}
+\eqwhere{For example, a 5.5\,dBic omni with $T_\mathrm{sys} = 1932$\,K has $G/T = 5.5 - 32.9 = -27.4$\,dB/K. With the LNA moved to the antenna (440\,K) it is −20.9\,dB/K.}
+
+For this chapter, take a fixed, circularly polarised omnidirectional antenna (an "eggbeater" or turnstile type) with an assumed gain of 5.5\,dBic toward the zenith, 3.0 at 30° elevation, 0.0 at 10° and −2.0 at the horizon. The zenith value is a manufacturer's figure; an independent anechoic-chamber measurement of a similar 432\,MHz eggbeater found only 1–2\,dBi at zenith (\href{https://antennatestlab.com/antenna-examples/example-10-eggbeater-leo-satellite-antenna-for-432-mhz-70cm}{Antenna Test Lab Co., 2018}), so treat it as optimistic. \cref{page:ch07} explains these patterns. For $T_\mathrm{sys}$, take three stations from \cref{page:ch05}: 440\,K (quiet site, LNA at the antenna), 1932\,K (quiet site, LNA at the receiver end of a 35\,m cable) and 4632\,K (city-level antenna noise of 3000\,K, LNA at the receiver).
+
+\section{\texorpdfstring{$C/N_0$}{C/N0}: the number to compare passes with}\label{sec:ch06-6.6}
+
+Divide the received carrier power $C$ by the noise density $N_0 = kT_\mathrm{sys}$ and you get the \phantomsection\label{ch06:t-c-n0}\term{carrier-to-noise-density ratio}, $C/N_0$. Its unit is hertz, written dB-Hz in decibels.
+
+\begin{align}
+C\;[\text{dBW}] &= \mathrm{EIRP} - \mathrm{FSPL} - L_\mathrm{pol} - L_\mathrm{point} - L_\mathrm{atm} + G_r \label{eq:ch06-c}\\
+C/N_0\;[\text{dB-Hz}] &= C - 10\log_{10}k - 10\log_{10}T_\mathrm{sys} \notag\\ &= C + 228.6 - 10\log_{10}T_\mathrm{sys} \label{eq:ch06-cn0}
+\end{align}
+\eqwhere{where $10\log_{10}k = 10\log_{10}(1.380649\times10^{-23}) = -228.6$\,dBW/(K$\cdot$Hz).}
+
+$C/N_0$ does not depend on any bandwidth, data rate or modulation. That makes it the right number to compare passes, stations and satellites, and the right number to measure from a recording (\S\ref{sec:ch06-6.10}).
+
+\begin{workedbox}{Worked example 6.1: A full downlink budget: 1 W at 437 MHz from 600 km}
+\begin{steps}
+\item \textbf{Inputs} (assumptions, except where noted): $P_t = 1$\,W = 0\,dBW; $G_t = 0$\,dBi; $L_\mathrm{sat} = 1$\,dB; $L_\mathrm{pol} = 3$\,dB; $L_\mathrm{atm} = 0.5$\,dB; $L_\mathrm{point} = 0$\,dB (omni); $G_r$ as in \S\ref{sec:ch06-6.5}; $T_\mathrm{sys} = 1932$\,K; 9600\,bit/s, uncoded; orbit 600\,km; $f = 437.25$\,MHz. This is a CANVAS-like 9600-baud GMSK beacon.
+\item \textbf{Geometry} (\S\ref{sec:ch04-4.5}). Slant range 600\,km at 90° elevation, 1075\,km at 30°, 1932\,km at 10°. FSPL 140.8, 145.9 and 151.0\,dB.
+\item \textbf{Received power, overhead.} $C = 0 + 0 - 1 - 140.8 - 3 - 0.5 + 5.5 = -139.8$\,dBW ($1.0\times10^{-14}$\,W). At 30°: $-1 - 145.9 - 3.5 + 3.0 = -147.4$\,dBW. At 10°: $-1 - 151.0 - 3.5 + 0.0 = -155.5$\,dBW.
+\item \textbf{Station.} $10\log_{10}1932 = 32.9$\,dB, so G/T = −27.4\,dB/K overhead, −29.9 at 30°, −32.9 at 10°.
+\item $\boldsymbol{C/N_0} = C + 228.6 - 32.9$: 55.9\,dB-Hz overhead, 48.3 at 30°, 40.3 at 10°.
+\item $\boldsymbol{E_b/N_0} = C/N_0 - 10\log_{10}9600 = C/N_0 - 39.8$: 16.1\,dB overhead, 8.5\,dB at 30°, 0.4\,dB at 10°.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch06_d03}
+\caption{The budget of Worked example~6.1 as a staircase, overhead. Path loss is almost the whole story: 140.8\,dB, against a few dB for everything else.}\label{fig:ch06-4}
+\end{figure}
+
+\section{\texorpdfstring{$E_b/N_0$, $E_s/N_0$}{Eb/N0, Es/N0} and SNR: one link, four ratios}\label{sec:ch06-6.7}
+
+Four signal-to-noise ratios appear in this book. They describe the same received signal and differ only in what you divide by. Confusing them is the single most common way to be ten decibels wrong.
+
+\begin{itemize}
+\item $\boldsymbol{C/N_0}$, carrier power over noise density. Units: Hz (dB-Hz). Independent of rate, bandwidth and modulation.
+\item $\boldsymbol{E_s/N_0}$, \phantomsection\label{ch06:t-es-n0}\term{energy per symbol} over $N_0$. A symbol lasts $1/R_s$ seconds, so $E_s = C/R_s$. Dimensionless (dB). Detection and synchronisation performance is drawn against it.
+\item $\boldsymbol{E_b/N_0}$, \phantomsection\label{ch06:t-eb-n0}\term{energy per information bit} over $N_0$. $E_b = C/R_b$. Used to compare schemes with different numbers of bits per symbol or different code rates.
+\item $\boldsymbol{\mathrm{SNR}_B}$, signal power over the noise power in a bandwidth $B$, that is over $N_0 B$. Meaningless unless $B$ is stated.
+\end{itemize}
+
+\begin{align}
+C/N_0\;[\text{dB-Hz}] &= E_s/N_0\;[\text{dB}] + 10\log_{10}R_s \notag\\
+ &= E_b/N_0\;[\text{dB}] + 10\log_{10}R_b \notag\\
+ &= \mathrm{SNR}_B\;[\text{dB}] + 10\log_{10}B \label{eq:ch06-ratios}\\
+E_s/N_0 &= E_b/N_0 + 10\log_{10}(k_b\, r) \label{eq:ch06-es-eb}
+\end{align}
+\eqwhere{where $R_s$ is the symbol rate (symbols/s), $R_b$ the information bit rate (bit/s), $B$ the noise bandwidth of the SNR measurement (Hz), $k_b$ the number of bits per symbol ($\log_2 M$ for $M$-ary modulation) and $r$ the code rate. Uncoded binary modulation: $R_b = R_s$ and $E_b/N_0 = E_s/N_0$.}
+
+Every conversion carries assumptions; state them with the number.
+
+\begin{itemize}
+\item \textbf{Which rate?} Use the measured symbol rate for $E_s/N_0$, and the information bit rate (after coding and framing overheads are removed) for $E_b/N_0$. With a rate-½ code, $E_b/N_0$ is 3\,dB above $E_s/N_0$ for BPSK.
+\item \textbf{Which $\boldsymbol{C}$?} $C$ is the whole received signal power, including any residual carrier. If part of the power sits in a carrier that carries no data, the data's $E_s/N_0$ is lower.
+\item \textbf{Which $\boldsymbol{B}$?} $\mathrm{SNR}_B$ uses the noise bandwidth of the measurement (\S\ref{sec:ch05-5.3}), and assumes the whole signal falls inside $B$. If the filter cuts off part of the signal, $C$ is also smaller.
+\item \textbf{Which $\boldsymbol{N_0}$?} The noise density at the signal's frequency, measured or calculated in the same reference plane as $C$ (\S\ref{sec:ch05-5.9}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch06_d04}
+\caption{One measured burst level, three numbers. The median burst $C/N_0$ of the 401\,MHz pass, 49.1\,dB-Hz, is an $E_s/N_0$ of 9.3\,dB at 9600\,baud, and a "full-band SNR" of −0.9\,dB if you divide by the whole 100\,kHz recording bandwidth. All three are correct; only one is the input to a bit-error-rate curve.}\label{fig:ch06-5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch06_snr_vs_bandwidth.png}
+\caption{The SNR of the same signal measured in different bandwidths, for $C/N_0 = 49.1$\,dB-Hz. "The SNR" has no meaning until you name the bandwidth. Source: computed, \emph{scripts/ch01-09/ch06\_snr\_vs\_bandwidth.py}.}\label{fig:ch06-6}
+\end{figure}
+
+\begin{workedbox}{Worked example 6.2: Three recorded passes in four units}
+\begin{steps}
+\item The project's characterisation measured the median burst $C/N_0$ of three passes recorded at one station (CHARACTERISE.md): a 401.025\,MHz 9600-baud GMSK beacon (T-MicroSat-2), 49.1\,dB-Hz; a 437.25\,MHz 9600-baud GMSK beacon (CANVAS), 51.3\,dB-Hz; a 145.935\,MHz 1200-baud BPSK beacon (FUNcube-1), 30.3\,dB-Hz. \textbf{Caveat.} The FUNcube level comes from the project's first (v1) characterisation, and the project's later records dispute it. A later probe at the measured symbol clock reads about −6.1\,dB on differential products, about 10\,dB short of what AO-40 FEC needs, and finds no AO-40 sync. The disagreement is not resolved (RESULTS.md, §3). \hyperref[appD:funcube]{Appendix D} tells the story. Read the FUNcube numbers below as an exercise in units, not as a settled level.
+\item $\boldsymbol{E_s/N_0}$. $49.1 - 10\log_{10}9600 = 49.1 - 39.8 = 9.3$\,dB. $51.3 - 10\log_{10}9600 = 51.3 - 39.8 = 11.5$\,dB. $30.3 - 10\log_{10}1200 = 30.3 - 30.8 = -0.5$\,dB.
+\item $\boldsymbol{E_b/N_0}$. All three are binary (GMSK carries one bit per symbol; BPSK too), so $E_b/N_0 = E_s/N_0$ on the channel bits. The 1200-baud BPSK beacon carries forward error correction: each frame sends 256 data bytes (2048 bits) as 5200 channel symbols, so its $E_b/N_0$ per information bit is $10\log_{10}(5200/2048) = 4.0$\,dB above its $E_s/N_0$, about +3.5\,dB.
+\item \textbf{SNR in the recording bandwidth.} $49.1 - 50.0 = -0.9$\,dB in 100\,kHz; $51.3 - 50.0 = +1.3$\,dB in 100\,kHz; $30.3 - 10\log_{10}20\,000 = 30.3 - 43.0 = -12.7$\,dB in 20\,kHz.
+\item \textbf{Lesson.} The weakest-looking number, −12.7\,dB, belongs to a signal whose $E_s/N_0$ is −0.5\,dB, which a strong code can work with. The strongest-looking, +1.3\,dB, is a signal at 11.5\,dB $E_s/N_0$. Only $E_s/N_0$ (or $E_b/N_0$) can be compared with a modulation's requirement.
+\end{steps}
+\end{workedbox}
+
+\begin{pitfallbox}{Pitfall}
+\textbf{The full-band SNR labelling trap.} Simulated datasets often add noise to a unit-power signal across the whole sampled band and label each file with that ratio. With $f_s = 100$\,kS/s and 9600\,baud, a file labelled "SNR 10\,dB" has $E_s/N_0 = 10 + 10\log_{10}(100\,000/9600) = 20.2$\,dB, a nearly noiseless signal for most receivers. The label is not wrong, but it is in different units from every BER curve. Convert before comparing: $E_s/N_0 = \mathrm{SNR}_{f_s} + 10\log_{10}(f_s/R_s)$. \hyperref[appE:rml24-snr]{Appendix E} shows a real dataset where this offset was 10.18\,dB.
+\end{pitfallbox}
+
+\section{What is needed: required \texorpdfstring{$E_b/N_0$}{Eb/N0} and margin}\label{sec:ch06-6.8}
+
+A modulation needs a certain $E_b/N_0$ to deliver a target bit error rate (BER). Figure~\ref{fig:ch06-7} gives two standard curves as given results; \cref{page:ch09} compares more modulations and \cref{page:ch14} derives these curves. Coherent BPSK, and ideal MSK, need 9.6\,dB for a BER of $10^{-5}$. Non-coherent binary FSK, whose BER is $\tfrac12\exp(-E_b/2N_0)$, needs 13.4\,dB.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch06_ber_given.png}
+\caption{Left: BER against $E_b/N_0$ for two binary modulations (given here; derived in \cref{page:ch14}). Right: with no forward error correction, a 2128-bit frame (a 266-byte AX.25 frame) survives only if every bit is right: $(1 - \mathrm{BER})^{2128}$. Source: computed, \emph{scripts/ch01-09/ch06\_ber\_given.py}.}\label{fig:ch06-7}
+\end{figure}
+
+The \phantomsection\label{ch06:t-link-margin}\term{link margin} is the amount by which the available $E_b/N_0$ exceeds the required one:
+
+\begin{equation}
+\text{margin}\;[\text{dB}] = (E_b/N_0)_\text{available} - (E_b/N_0)_\text{required} - \text{implementation loss}
+\label{eq:ch06-margin}
+\end{equation}
+\eqwhere{Implementation loss is how far a real receiver falls short of the theoretical curve: imperfect synchronisation, filtering, quantisation. It is typically 1–3\,dB for a good receiver and can be much more for a poor one (\cref{page:ch17} measures it).}
+
+How much margin is enough depends on what can vary: the satellite's attitude (its antenna gain toward you), fading, scintillation, local interference. A few decibels is a common design target for a fixed link; for an amateur LEO station that only needs to catch some frames from some passes, a pass is useful whenever the margin is positive for long enough. Choosing margins at design level, to size a spacecraft's link, is covered in \emph{Concurrent Spacecraft Design}.
+
+\begin{keybox}{In short}
+Without error correction, frames are less forgiving than bits. At BER $10^{-5}$ a 2128-bit frame survives 98\,\% of the time; at $5\times10^{-5}$, 90\,\%; at $10^{-4}$, 81\,\%. The step from "no frames" to "almost all frames" spans only about 2.3–2.7\,dB of $E_b/N_0$ (from 5\,\% to 95\,\% of frames, for non-coherent FSK and BPSK).
+\end{keybox}
+
+\section{The budget across a pass}\label{sec:ch06-6.9}
+
+A budget at one elevation is a snapshot. Running it for every elevation shows where in the pass the link closes (Figure~\ref{fig:ch06-8}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch06_budget_vs_elevation.png}
+\caption{The budget of Worked example~6.1 across a pass, for three stations. With $T_\mathrm{sys} = 1932$\,K, a 9600\,bit/s non-coherent FSK link (53.2\,dB-Hz needed for BER $10^{-5}$) closes only above 57° elevation; with 440\,K, above 26°; with 4632\,K, never. Source: computed, \emph{scripts/ch01-09/ch06\_budget\_vs\_elevation.py}.}\label{fig:ch06-8}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch06_margin_rates.png}
+\caption{The same budget at three data rates. Each factor of 8 in rate costs 9\,dB of margin. At 1200\,bit/s the link closes above about 19° elevation; at 9600\,bit/s only near the top of a high pass; at 38\,400\,bit/s not at all. Source: computed, \emph{scripts/ch01-09/ch06\_margin\_rates.py}.}\label{fig:ch06-9}
+\end{figure}
+
+\begin{workedbox}{Worked example 6.3: What data rate closes at 30° with 3 dB of margin?}
+\begin{steps}
+\item From Worked example~6.1, $C/N_0$ at 30° elevation with $T_\mathrm{sys} = 1932$\,K is 48.3\,dB-Hz.
+\item Required: 13.4\,dB (non-coherent FSK, BER $10^{-5}$) + 2\,dB implementation loss + 3\,dB margin = 18.4\,dB of $E_b/N_0$.
+\item Highest rate: $10\log_{10}R_b = 48.3 - 18.4 = 29.9$, so $R_b = 10^{2.99} \approx 980$\,bit/s.
+\item With the LNA at the antenna (440\,K, +6.4\,dB): $10^{3.63} \approx 4300$\,bit/s. With a coherent BPSK receiver (9.6\,dB instead of 13.4\,dB) as well: about 10\,kbit/s. Hardware and modulation each buy a factor of several in rate; \cref{page:ch09} makes that trade properly.
+\end{steps}
+\end{workedbox}
+
+\begin{pitfallbox}{Pitfall}
+Computing the margin at the zenith only. The zenith is where the budget looks best and where a pass spends the least time. Run the budget at the elevations where the satellite actually is, and weight by time: in a 600\,km pass that peaks at 60°, the satellite spends more than half the pass below 20°.
+\end{pitfallbox}
+
+\section{Checking the budget against real passes}\label{sec:ch06-6.10}
+
+A budget is a prediction with an assumption in every line. The check is a measurement of $C/N_0$ from a recording, which needs no calibration, because $C$ and $N_0$ are measured in the same arbitrary file units and the ratio cancels them:
+
+\begin{enumerate}
+\item Measure the noise floor $N_0(f)$ bin by bin from signal-free rows (\S\ref{sec:ch05-5.9}).
+\item For each burst, average its density-scaled spectrum over the burst and subtract $N_0(f)$. What is left is the signal's own spectrum.
+\item Integrate that excess over the signal's band: that is $C$. Divide by $N_0$ in the same band.
+\end{enumerate}
+
+Figure~\ref{fig:ch06-10} applies this to every burst of two recorded passes and puts the Worked example~6.1 budget beside them, evaluated at each burst's elevation. Elevations come from SGP4 with TLEs of the right epoch (\S\ref{sec:ch04-4.4}), aligned at the closest approach found by the Doppler fit of \S\ref{sec:ch04-4.8}, and corrected for the time each recording lost (\S\ref{sec:ch04-4.9}). Only detections whose carrier lies within 1\,kHz of the fitted Doppler curve count as bursts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch06_measured_vs_budget.png}
+\caption{Measured $C/N_0$ of every burst (teal) against the budget of Worked example~6.1 (orange: 1\,W, 0\,dBi, $T_\mathrm{sys}$ 1932\,K, the same omni gain pattern), along two recorded passes. Left: 401.025\,MHz, 95 bursts, maximum elevation 67.7°. Right: 437.25\,MHz, 21 bursts, maximum elevation 39.5°. Source: tmicrosat2\_chan100k.cf32 and canvas\_chan100k.cf32, \emph{ch06\_figs.py} (script not yet published).}\label{fig:ch06-10}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.867\hsize}X>{\raggedleft\arraybackslash\hsize=0.733\hsize}X>{\raggedleft\arraybackslash\hsize=0.733\hsize}X>{\raggedleft\arraybackslash\hsize=0.667\hsize}X@{}}
+\toprule
+ & \sfoth{401\,MHz GMSK} & \sfoth{437\,MHz GMSK} & \sfoth{146\,MHz BPSK} \\
+\midrule
+median burst $C/N_0$, project characterisation (CHARACTERISE.md) & 49.1\,dB-Hz & 51.3\,dB-Hz & 30.3\,dB-Hz \\
+\sforowrule
+median burst $C/N_0$, this chapter's script & 49.2\,dB-Hz (95 bursts) & 51.4\,dB-Hz (21 bursts) & not measured here \\
+\sforowrule
+budget at the same instants (1\,W, 1932\,K) & 51.6\,dB-Hz & 49.1\,dB-Hz & no budget (see text) \\
+\sforowrule
+measured − budget, median (10–90\,\%) & −1.5\,dB (−5.5 to +0.7) & +2.7\,dB (−4.8 to +5.8) & — \\
+\sforowrule
+elevations of the bursts & 24°–68° & 20°–40° & — \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+First, the budget lands within a few decibels for both GMSK passes, with no tuning. For a calculation in which the transmitter power and the satellite's antenna gain toward the station are both unknown, that is as good as a budget gets. Second, the shape is wrong for the 401\,MHz pass. Near closest approach (68°) the bursts are about 5\,dB below the budget, while near 25° they match it. Two lines of the budget can cause that and nothing in this recording can separate them: the ground antenna's gain toward the zenith may be lower than the 5.5\,dBic assumed (\S\ref{sec:ch06-6.5} noted an independent measurement of 1–2\,dBi), and the satellite's own antenna may have a null pointing at the station when it is overhead, as a monopole along the satellite's axis would. Third, the spread from burst to burst (10\,dB on the 437\,MHz pass) is larger than any budget line; it is the satellite's attitude changing under you, and it is why a margin is needed.
+
+The 146\,MHz BPSK pass has no budget in the table, because its transmitter power and the antenna that recorded it are not documented well enough to write the lines down. Its measured 30.3\,dB-Hz has no prediction to test. The level itself is disputed by the project's later records (see the caveat in Worked example~6.2, and \hyperref[appD:funcube]{Appendix D}).
+
+\begin{keybox}{In short}
+A link budget tells you which few decibels matter. The measurement from the file is what you report. The gap between the two, and especially how the gap changes across the pass, is what you investigate.
+\end{keybox}
+
+\begin{trybox}{Try it · Lab 6}
+Write the budget as a small Python function with one named line per term, and print it at three elevations: \hyperref[lab06:step-1]{Lab 6, step 1: a budget you can change}. Then measure every burst's $C/N_0$ in two real passes: \hyperref[lab06:step-3]{Lab 6, step 3}.
+\end{trybox}
+
+\section{Averaging link measurements}\label{sec:ch06-6.11}
+
+\S\ref{sec:ch01-1.9} showed that the mean of decibel values is not the decibel value of the mean. Link measurements make the mistake easy to commit and costly. A burst-by-burst or block-by-block $C/N_0$ estimate is noisy; for a weak signal, an unbiased estimator (one that does not clip at zero) returns some negative values of $C$, which have no logarithm. Two bad habits follow: averaging the decibel values, and substituting a large negative number such as −99\,dB for the blocks with no logarithm. Both bias the average down, and the second can bias it enormously.
+
+\begin{gather*}
+\text{mean of dB} \neq \text{dB of mean:}\\
+\tfrac12(0\,\text{dB} + 10\,\text{dB}) = 5.0\,\text{dB}, \quad\text{but}\quad 10\log_{10}\!\left(\tfrac12(1 + 10)\right) = 7.4\,\text{dB}
+\end{gather*}
+\eqwhere{Average $C$ and $N_0$ in linear units first, then take the logarithm. Negative block estimates are kept as negative linear values.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch06_db_averaging.png}
+\caption{Averaging decibels across a pass. Left: a synthetic fading pass (400 half-second blocks, exponential fading, unbiased but noisy estimates; 87 blocks come out negative). The linear average (blue) peaks at 6.92\,dB; the decibel average with −99\,dB for missing blocks (orange) peaks at 5.60\,dB and dives wherever a gap falls in the window. Right: the two-block example. Source: synthetic, \emph{scripts/ch01-09/ch06\_db\_averaging.py}.}\label{fig:ch06-11}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+An averaging error can turn into a physical conclusion. A pass averaged in decibels, with −99\,dB for the missing blocks, can appear to stay several decibels below a decoder's threshold, and that looks like an explanation for a failed decode. Recomputed linearly, the same pass may sit above the threshold for long stretches, and the explanation disappears. \hyperref[appD:funcube-units]{Appendix D} tells the story of a claim that was published this way and then withdrawn. Measure the quantity you compare, in the units you compare it in.
+\end{pitfallbox}
+
+\section{How would you measure it?}\label{sec:ch06-6.12}
+
+Every line of a link budget can be measured, though not all at a small station. $C/N_0$ comes straight from the recording (\S\ref{sec:ch06-6.10}). $N_0$ and $T_\mathrm{sys}$ come from the noise floor with a hot/cold or Sun reference (\S\ref{sec:ch05-5.10}, \cref{page:ch17}). The ground antenna's gain needs a known source or a pattern range. The satellite's EIRP is the hardest: it is what remains once everything else is known, and it varies with attitude. When a measured $C/N_0$ disagrees with a budget, check the time base and the noise floor before suspecting the satellite.
+
+\section{Summary}
+
+\begin{itemize}
+\item $C/N_0\;[\text{dB-Hz}] = \mathrm{EIRP} - \mathrm{FSPL} - L_\mathrm{pol} - L_\mathrm{point} - L_\mathrm{atm} + G/T + 228.6$, with $\mathrm{EIRP} = P_t - L_\mathrm{sat} + G_t$ and $G/T = G_r - 10\log_{10}T_\mathrm{sys}$.
+\item $\mathrm{FSPL} = 20\log_{10}(4\pi d/\lambda)$ comes from spreading over a sphere and the $\lambda^2/4\pi$ aperture of an isotropic antenna. Nothing is absorbed. At 437\,MHz it is 140.8\,dB at 600\,km and 154.3\,dB at the horizon.
+\item $C/N_0 = E_s/N_0 + 10\log_{10}R_s = E_b/N_0 + 10\log_{10}R_b = \mathrm{SNR}_B + 10\log_{10}B$. Always state the bandwidth, the rate and whether the bits are coded.
+\item 1\,W at 437\,MHz from 600\,km gives 55.9\,dB-Hz overhead and 40.3\,dB-Hz at 10° for a station with $T_\mathrm{sys} = 1932$\,K. At 9600\,bit/s, non-coherent FSK needs 53.2\,dB-Hz for BER $10^{-5}$, so the link closes only above 57°.
+\item Margin = available − required $E_b/N_0$ − implementation loss. Run it across the pass, not just at the zenith. Every factor of 8 in data rate costs 9\,dB.
+\item Measured median burst $C/N_0$ of three recorded passes: 49.1, 51.3 and 30.3\,dB-Hz (the last is disputed; \hyperref[appD:funcube]{Appendix D}). The budget lands within a few dB for the two GMSK passes, but the shape across the 401\,MHz pass points to lower gain near the zenith than assumed.
+\item Average powers linearly, never in decibels, and keep negative estimates as negative linear values.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item A satellite at 145.935\,MHz has $P_t = 0.5$\,W, $L_\mathrm{sat} = 0.5$\,dB and $G_t = 0$\,dBi. Compute its EIRP in dBW and dBm, and the received power C at a slant range of 1000\,km into a 3\,dBic antenna with 3\,dB polarisation and 0.5\,dB atmospheric loss.
+\item Show that FSPL between two antennas of fixed effective aperture $A_t$ and $A_r$ is $d^2\lambda^2/(A_t A_r)$, and explain why it falls with frequency.
+\item The 146\,MHz BPSK pass measured 30.3\,dB-Hz. What is its $E_s/N_0$ at 1200\,baud, and its SNR in its 20\,kHz recording bandwidth? If the decoder needs $E_s/N_0 = +1.75$\,dB, how many dB short or over is the median? (30.3\,dB-Hz is the v1 level, which the project's later records dispute; see \hyperref[appD:funcube]{Appendix D}. Use it as given.)
+\item A dataset labels a file "SNR 20\,dB", meaning signal power over noise power across $f_s = 48$\,kS/s, for a 1200-baud signal. What is $E_s/N_0$? What is $C/N_0$ in dB-Hz?
+\item Repeat Worked example~6.1 at 145.935\,MHz, with $T_\mathrm{sys} = 1642$\,K (rural site, LNA at the antenna, Figure~\ref{fig:ch05-9}) and the same antenna gains. At what elevation does a 1200\,bit/s non-coherent FSK link reach 3\,dB of margin?
+\item Three block estimates of $C/N_0$ are 45\,dB-Hz, 42\,dB-Hz and one block whose excess power is −0.3 times the second block's linear C. Average them correctly. What would averaging in dB, with −99\,dB for the third, give?
+\item Using Figure~\ref{fig:ch06-10}, propose two experiments that would separate "the ground antenna has less gain toward the zenith than assumed" from "the satellite's antenna has a null toward the station when overhead".
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://pysdr.org/content/link\_budgets.html}{PySDR: Link budgets}: a short, practical walk through the same terms.
+\item \href{https://www.amsat.org/tools-for-calculating-spacecraft-communications-link-budgets-and-other-design-issues/}{AMSAT: tools for calculating spacecraft communications link budgets}: spreadsheet budgets used for amateur satellites.
+\item \href{https://www.itu.int/rec/R-REC-P.618/en}{ITU-R P.618}: the propagation terms of an Earth–space budget, including rain and scintillation.
+\item B. Sklar and F. Harris, \emph{Digital Communications}, 3rd ed., Pearson, 2020: link budgets, G/T and $E_b/N_0$ explained clearly.
+\item T. Pratt and J. E. Allnutt, \emph{Satellite Communications}, 3rd ed., Wiley, 2019: many worked link budgets, including system noise temperature.
+\item G. Maral, M. Bousquet and Z. Sun, \emph{Satellite Communications Systems}, 6th ed., Wiley, 2020: the full treatment, including availability and statistical link design.
+\end{itemize}

@@ -145,10 +145,10 @@ dans un état autonome sûr.
   en aveugle par la station dégradée : `CONNECTION_TEST` (S17.1) et `HK_REQUEST(sid=5)`.
   Si plusieurs commandes en aveugle restent sans réponse et qu'une station de secours ne reçoit pas non plus de
   signal, le problème vient peut-être du satellite. Appliquer CTG-003.
-- Si aucune station de secours n'est disponible pendant > 6 heures : vérifier la temporisation du mode
-  survie autonome du satellite. Si la temporisation d'absence de contact de 24 heures doit expirer avant le
-  prochain contact, le satellite passera en mode survie autonome. Prévoir la reprise
-  en conséquence.
+- Si aucune station de secours n'est disponible pendant > 6 heures : noter l'heure de la dernière
+  télécommande acceptée. Si 24 h doivent s'écouler avant le prochain contact, la règle de bord de perte de
+  commande (S19 ea 4003) basculera le satellite sur l'autre transpondeur (il n'existe pas de temporisation
+  de mode survie sur absence de contact). Prévoir le prochain passage sur cette unité.
 - Si plusieurs stations sol sont touchées simultanément : suspecter un problème au niveau du réseau
   (panne du NOC, interférence de fréquence, événement solaire). Faire remonter aus opérations du
   réseau et le directeur de vol.

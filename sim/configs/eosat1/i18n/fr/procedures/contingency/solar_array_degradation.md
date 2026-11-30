@@ -8,11 +8,11 @@
 Traiter une dégradation détectée de la puissance fournie par le générateur solaire, signalée par un courant
 inférieur à la valeur attendue pour les conditions d'éclairement du moment. EOSAT-1 dispose de six panneaux montés sur les faces et de deux
 ailes solaires déployables (+/-Y) qui fournissent ensemble environ 64 W sous un angle solaire optimal
-(ailes déployées, surface totale de 0,78 m²). Un déficit de courant persistant de plus de 20 % par rapport aux valeurs prévues sur l'un ou l'autre
+(ailes déployées, surface totale de 0,438 m²). Un déficit de courant persistant de plus de 20 % par rapport aux valeurs prévues sur l'un ou l'autre
 des générateurs impose une investigation et, le cas échéant, des ajustements opérationnels pour maintenir un
 bilan de puissance positif sur chaque orbite.
 
-Le satellite détecte une chaîne dégradée (surveillance S12 du rendement, TM(12,9) et événement S5
+Le satellite détecte une chaîne dégradée (surveillance S12 du rendement, TM(12,12) et événement S5
 0x914C / 0x914D) mais n'agit pas : mettre ou non la charge utile hors tension est une décision de
 l'équipe, prise à l'étape 4 selon la gravité de la perte (rendement des chaînes et bilan de
 puissance). Si la puissance vient réellement à manquer avant, le délestage bord sur tension bus
@@ -33,10 +33,10 @@ sécurité, pas le plan.
 **Verify:** `eps.sa_a_current` (0x0103) — consigner la valeur et la comparer à la prévision (> 1.0 A attendu en conditions optimales)
 **Verify:** `eps.sa_b_current` (0x0104) — consigner la valeur et la comparer à la prévision (> 1.0 A attendu en conditions optimales)
 **Verify:** `eps.power_gen` (0x0107) — consigner la production totale
-**TC:** `GET_PARAM(param_id=0x014C)` (Service 20, Subtype 3) — `eps.sa_a_yield_pct`
-**TC:** `GET_PARAM(param_id=0x014D)` (Service 20, Subtype 3) — `eps.sa_b_yield_pct`
-**TC:** `GET_PARAM(param_id=0x014E)` (Service 20, Subtype 3) — `eps.sa_string_lit`
-**Verify:** `eps.sa_a_yield_pct` (0x014C) et `eps.sa_b_yield_pct` (0x014D) — rendement bord de chaque chaîne par rapport à une chaîne saine dans la même géométrie solaire (valide seulement tant que le bit de la chaîne est positionné dans `eps.sa_string_lit` (0x014E)). Sous 70 % pendant 30 s en éclairement, le satellite le signale (TM(12,9) et événement S5 0x914C pour A, 0x914D pour B) et ne fait rien d'autre : la charge utile est toujours dans l'état où vous l'avez laissée. Vérifier `eps.pl_payload` (0x0113) : si elle est déjà hors tension, c'est le délestage sur tension bus qui l'a coupée (événement 0x0106) et la situation de puissance est déjà grave
+**TC:** `GET_PARAM(param_id=0x014C)` (Service 20, Subtype 1) — `eps.sa_a_yield_pct`
+**TC:** `GET_PARAM(param_id=0x014D)` (Service 20, Subtype 1) — `eps.sa_b_yield_pct`
+**TC:** `GET_PARAM(param_id=0x014E)` (Service 20, Subtype 1) — `eps.sa_string_lit`
+**Verify:** `eps.sa_a_yield_pct` (0x014C) et `eps.sa_b_yield_pct` (0x014D) — rendement bord de chaque chaîne par rapport à une chaîne saine dans la même géométrie solaire (valide seulement tant que le bit de la chaîne est positionné dans `eps.sa_string_lit` (0x014E)). Sous 70 % pendant 30 s en éclairement, le satellite le signale (TM(12,12) et événement S5 0x914C pour A, 0x914D pour B) et ne fait rien d'autre : la charge utile est toujours dans l'état où vous l'avez laissée. Vérifier `eps.pl_payload` (0x0113) : si elle est déjà hors tension, c'est le délestage sur tension bus qui l'a coupée (événement 0x0106) et la situation de puissance est déjà grave
 **Action:** Calculer le déficit en pourcentage : (prévu - réel) / prévu x 100 pour chaque générateur
 **GO/NO-GO:** Si le déficit dépasse 20 % sur l'un des générateurs pendant une phase éclairée confirmée, continuer. S'il est < 20 %, consigner pour le seul suivi de tendance. -> GO `STEP-2` | NO-GO `STEP-END`
 
@@ -55,7 +55,7 @@ sécurité, pas le plan.
 **Action:** Si l'erreur d'attitude dépasse 5°, exécuter d'abord CTG-002, puis réévaluer les performances du générateur
 **GO/NO-GO:** Attitude confirmée nominale — la dégradation est intrinsèque au matériel du générateur ou à l'environnement
 
-### Étape 4 — Décider : délester la charge utile ou poursuivre
+### Étape 4 — Décider : délester la charge utile ou poursuivre
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **Verify:** `eps.power_gen` (0x0107) — production réelle
 **Verify:** `eps.power_cons` (0x0106) — consommation courante
@@ -70,7 +70,7 @@ sécurité, pas le plan.
 **LABEL:** `STEP-5`
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1) — passer d'IMAGING à STANDBY
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) en 10 s
-**Verify:** `eps.power_cons` (0x0106) diminue de >= 12 W
+**Verify:** `eps.power_cons` (0x0106) diminue de >= 3 W
 **GO/NO-GO:** Marge toujours insuffisante après le passage en STANDBY -> GO `STEP-5B` | NO-GO `STEP-6`
 **LABEL:** `STEP-5B`
 **Note:** Uniquement si la marge reste insuffisante après le passage en STANDBY.
@@ -98,7 +98,7 @@ aurait commuté le mauvais circuit.
 **Action:** Programmer une comparaison quotidienne de la tendance du courant du générateur avec la prévision sur les 7 jours suivants
 **Action:** Se coordonner avec la planification de mission pour adapter le programme de prise de vue au bilan de puissance dégradé
 **Action:** Si la défaillance d'une aile est confirmée, évaluer l'exploitation avec une surface solaire réduite (~42 W en crête avec une seule aile, ~32 W avec les seuls panneaux de structure). Contrôler l'état de déploiement des ailes :
-**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 3) — `eps.wing_status`
+**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 1) — `eps.wing_status`
 (0x0144 figure désormais aussi dans la HK SID 1 ; un SID 1 activé le transporte donc déjà).
 **GO/NO-GO:** Plan de surveillance établi et plan d'opérations adapté — reprise terminée
 
@@ -115,3 +115,5 @@ aurait commuté le mauvais circuit.
 - [ ] Plan d'opérations adapté (fréquence des prises de vue, utilisation des réchauffeurs, mode SCAO)
 - [ ] Suivi de tendance lancé, avec compte rendu quotidien au directeur de mission
 - [ ] Hypothèse de cause première documentée (dégradation des cellules, déploiement, câblage, rayonnement)
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

@@ -81,7 +81,9 @@ loops:
       eps_tcs: TALK
 
   - id: aocs_fd
-    label: {en: "AOCS / FD", fr: "SCAO / DV"}
+    # 2026-11-28: label renamed FDYN — "FD" is the Flight Director. The id
+    # stays aocs_fd (internal room name, not shown to the operator).
+    label: {en: "AOCS / FDYN", fr: "SCAO / FDYN"}
     colour: cat-4
     instructor_only: false
     access:

@@ -1,0 +1,298 @@
+\chapter{Data sources and their holes}\label{ch:03}
+
+Every number in this book is only as good as the data behind it, and public space data are a patchwork. A single analysis of, say, a constellation's collision risk may draw on element sets from the United States catalogue, operator ephemerides republished by CelesTrak, masses from an independent catalogue, cross-sections from ESA, space-weather indices from Germany and the United States, and launch schedules from a volunteer database. Each source has its own coverage, delay, format, licence and failure modes, and each changes without notice. This chapter is a field guide to those sources. It describes what each provides and how Orrery ingests it, then turns to the properties that matter for analysis: what the sources cannot see (completeness thresholds and survivorship), how late they are (latency and staleness), how they name and classify objects, what their licences allow, and how to keep demo, live and licensed data apart. It ends with the engineering of polite, recoverable ingest, because an analysis that cannot be rerun tomorrow is not an analysis.
+
+\begin{outcomes}
+After working through this chapter you should be able to:
+\begin{enumerate}[nosep]
+  \item \textbf{Explain} what each major public source (Space-Track, CelesTrak GP, SupGP and SATCAT, GCAT, DISCOS, Launch Library 2, SatNOGS, GFZ, NOAA SWPC, DONKI, IGS, NAVCEN, GSC, the SWF ASAT sheet, population grids) provides, at what cadence and under what licence.
+  \item \textbf{Derive} how the minimum detectable size of a radar or an optical sensor scales with range, and use it to explain the catalogue's completeness thresholds in LEO and GEO.
+  \item \textbf{Compute} data-age statistics for a catalogue snapshot and interpret them against freshness classes.
+  \item \textbf{Critique} a dataset for survivorship, back-dating, status staleness and naming problems, and estimate the direction and size of the bias each introduces.
+  \item \textbf{Interpret} the licence terms of a source and decide what may be republished, in what form and with what attribution.
+  \item \textbf{Design} an ingest job that respects rate limits, halts on unexpected responses and can be resumed without loss or duplication.
+\end{enumerate}
+\end{outcomes}
+
+\section{A map of the sources}\label{sec:03-map}
+
+\Cref{tab:03-sources} summarises the sources used in this book. They fall into six groups: catalogues of objects and orbits; observations; space weather; navigation-system status; incident records; and ground data such as population. The rest of the section takes them in turn.
+
+\begin{table}[p]
+\centering
+\footnotesize
+\caption{Public sources used in this book and in Orrery. ``Account'' means a free registration. Cadences are those Orrery uses, within each source's policy. Licences as stated by the source on 13 Nov 2026; ``terms'' means a user agreement rather than an open licence.}
+\label{tab:03-sources}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{2.5cm}>{\raggedright}X>{\raggedright}p{1.5cm}>{\raggedright}p{1.6cm}>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+Source & What it provides & Access & Cadence & Licence / terms \\
+\midrule
+Space-Track.org & GP (OMM), GP history, SATCAT, decay, TIP re-entry messages, public CDMs & account & 1 h (SATCAT, decay 1 d) & user agreement; aggregates only \\
+CelesTrak GP, SATCAT & GP groups (active, analyst, last 30 days), SATCAT with status codes & open & 1 h per dataset; SATCAT 1 d & usage policy; attribute \\
+CelesTrak SupGP & GP fitted to operator ephemerides (Starlink, OneWeb, Kuiper, Planet, Iridium, SES, Intelsat; GPS, GLONASS from almanacs) & open & 1 h & usage policy \\
+CelesTrak SOCRATES & 7-day conjunction screening of active payloads, minimum range, maximum Pc & open & 8 h & usage policy \\
+GCAT (McDowell) & independent catalogue: owners, operators, masses, phases, launch history & open & 1 d & CC BY 4.0 \\
+ESA DISCOS & masses, dimensions, mean cross-sections, fragmentation events & account, token & 1 d & ESA terms \\
+Launch Library 2 & upcoming launches, pads, target orbits & open (key optional) & 1 h & terms \\
+SatNOGS & RF observations of satellites (signal present, decoded telemetry) & open & 1 h & open data; see terms \\
+MMT, NEOSSat & optical light curves; space-telescope frames & open & 1 d & varies \\
+GFZ Potsdam & Kp, ap, Ap since 1932; Hp30, Hp60; $\Ften$ & open & 3 h & CC BY 4.0 (sunspot numbers CC BY-NC) \\
+NOAA SWPC & G/S/R scales, Kp, $\Ften$, alerts, solar-cycle prediction, 45-day forecast & open & 1--3 h & US government \\
+NASA DONKI & CME, flare, storm and SEP event catalogue & open & 1 d & as is, acknowledge \\
+IGS broadcast navigation & merged multi-GNSS navigation messages with health flags (RINEX) & open & 6 h & IGS open data \\
+NAVCEN, GSC & GPS operational advisories and NANUs; Galileo constellation status and NAGUs & open & 6 h & government \\
+NOAA OSPO, WMO OSCAR & weather-satellite notices; mission metadata & open & 3 h, 1 d & government; WMO \\
+SWF ASAT sheet & anti-satellite tests with debris pieces & open & 7 d & CC BY-NC 4.0 \\
+GPWv4, GHSL & gridded population & open & static & CC BY 4.0 \\
+ESA, NASA reports & reference values (environment report, ODQN) & open & yearly, quarterly & cite, do not reproduce figures \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Catalogues of objects and orbits}
+
+\paragraph{Space-Track.org.} The authoritative public outlet of the United States Space Force's catalogue. Its \texttt{gp} class gives the newest GP element set for every public object, \texttt{gp\_history} every element set since 1957, \texttt{satcat} the catalogue record (designator, name, type, owner, launch and decay dates, size class), \texttt{decay} and \texttt{tip} the observed and predicted re-entries, and \texttt{cdm\_public} a subset of conjunction data messages. Access needs a free account. The API limits are fewer than 30 requests per minute and 300 per hour, and exceeding them suspends the account \citep{spacetrackpy}. The user agreement restricts redistribution of the data to third parties; the safe reading, which Orrery follows, is to publish aggregates and derived results, never raw element sets.
+
+\paragraph{CelesTrak.} T.\,S.\ Kelso's CelesTrak republishes the GP data in OMM form, grouped for convenience (all active satellites, analyst objects, objects launched in the last 30 days, constellations), with a SATCAT that adds an operational status code. It asks users to query each dataset no more than once an hour and to stop on any non-200 response, and it blocks addresses that ignore this \citep{celestrak2026usage}. CelesTrak also publishes two derived products used in this book. \emph{Supplemental GP} (SupGP) element sets are fitted to operator ephemerides: SpaceX's public Starlink ephemerides, OneWeb, Kuiper, Iridium and SES ephemerides shared on Space-Track with the operators' permission, Planet's and Intelsat's, and almanac-based sets for GPS and GLONASS \citep{celestrak2026supgp}. They are typically several times more accurate than the corresponding GP, and \cref{ch:04} uses them as a reference. \emph{SOCRATES} screens active payloads against the catalogue three times a day and lists close approaches with their minimum range and a \emph{maximum} probability of collision, which is not a probability of collision (\cref{ch:06}).
+
+\paragraph{GCAT.} Jonathan McDowell's General Catalog of Artificial Space Objects is an independent catalogue built from decades of records \citep{mcdowell2026gcat}. It has better owner, operator and mission data than SATCAT, masses for most payloads and stages, life-cycle phase codes and complete launch lists, and it is released under CC BY 4.0. It is the backbone of Orrery's country, sector and mass attributions.
+
+\paragraph{ESA DISCOS.} ESA's Database and Information System Characterising Objects in Space holds masses, dimensions, shapes and mean cross-sections, launch and re-entry records and fragmentation events, and underlies ESA's unified catalogue for debris modelling \citep{stevenson2019unified}. Access needs an account and a personal token; ESA's terms do not address bulk redistribution, so Orrery uses DISCOS values internally and attributes them.
+
+\paragraph{Launch Library 2.} The Space Devs' volunteer-maintained database of launches \citep{ll2api}: dates, windows, vehicles, pads and target orbits. Orrery uses it to predict the planes of new objects before they are catalogued and to forecast deployments. Without a key it allows about 15 calls per hour.
+
+\subsection{Observation sources}
+
+The public catalogue rests on the United States Space Surveillance Network: phased-array and dish radars for LEO, the S-band Space Fence on Kwajalein since 2020 \citep{haimerl2015spacefence}, and optical sensors for deep space. Its raw observations are not public. Three kinds of observation are:
+\begin{itemize}[nosep]
+  \item \textbf{Radio.} The SatNOGS network of volunteer ground stations records satellites' downlinks; an observation says whether a signal was present at the predicted time and frequency and may include decoded telemetry. Orrery turns these into evidence of mission health (\cref{ch:12}).
+  \item \textbf{Optical light curves.} Wide-field monitors such as Mini-\allowbreak MegaTORTORA publish brightness histories of satellites, from which tumble periods and changes of attitude can be inferred. Canada's NEOSSat space telescope archive holds frames that include satellites in its field.
+  \item \textbf{Free robotic telescopes.} University and outreach telescopes accept requests. Orrery plans and drafts such requests and processes the returned frames into angles, light curves and orbit updates (\cref{ch:04}).
+\end{itemize}
+Commercial radar and optical networks publish visualisations and reports but not open data; this book cites them for methods and events only.
+
+\subsection{Space weather}
+
+\paragraph{GFZ Potsdam.} The definitive source of the geomagnetic Kp index and its derivatives ap and Ap since 1932, and of the half-hourly and hourly Hpo indices, which are not capped at 9 and so resolve the peaks of great storms \citep{matzka2021kp}. The files also carry the observed and adjusted solar flux $\Ften$. GFZ indices are CC BY 4.0; the sunspot numbers in the same files are CC BY-NC 4.0 from WDC-SILSO, a distinction Orrery keeps.
+
+\paragraph{NOAA SWPC.} The operational forecaster for the United States: current and three-day G (geomagnetic), S (solar radiation) and R (radio blackout) scales, planetary Kp, $\Ften$, alerts, the 45-day forecast of $\Ap$ and $\Ften$, and the predicted solar cycle with its uncertainty band. In March 2026 SWPC changed the format of its key JSON products and retired some paths \citep{noaa2026scn2621}; a parser written before the change fails. This is typical of operational services and is why every Orrery adapter halts on the unexpected.
+
+\paragraph{NASA DONKI.} The Community Coordinated Modeling Center's catalogue of coronal mass ejections, flares, geomagnetic storms and solar energetic particle events, cross-linked so that a storm can be traced to its cause \citep{donki}. Orrery uses it as the spine of the space-weather incident record.
+
+\subsection{Navigation-system status}
+
+GNSS health is published by the systems' authorities and can be checked independently. The International GNSS Service merges the navigation messages broadcast by every GNSS into daily RINEX files \citep{johnston2017igs,igs2021rinex4}; each message carries the satellite's health flags as the system itself broadcasts them. The US Coast Guard Navigation Center publishes the GPS operational advisory and Notices Advisory to NAVSTAR Users (NANUs); the European GNSS Service Centre publishes the Galileo constellation status and NAGUs; other systems publish similar notices with varying regularity. \Cref{ch:11} combines these into availability margins. Each system encodes health differently, and a naive ``health flag non-zero means unhealthy'' test is wrong for several of them.
+
+\subsection{Incident records}
+
+No agency publishes a machine-readable register of space incidents. Orrery assembles one from GCAT's phase codes (exploded, collided, re-entered), McDowell's constellation statistics, ESA and NASA reports (cited, not reproduced), the Secure World Foundation's spreadsheet of anti-satellite tests and their debris \citep{swf2025counterspace}, which is CC BY-NC 4.0, and curated entries with sources and a verification grade. \Cref{ch:14} analyses it.
+
+\subsection{Population grids}
+
+Casualty expectation for re-entries (\cref{ch:10}) needs the population under the ground track. The Gridded Population of the World, version 4 \citep{ciesin2018gpw}, and the Global Human Settlement Layer provide gridded counts under CC BY. Orrery ships only small derived arrays, such as population by \SI{0.5}{\degree} latitude band, built offline by a script.
+
+\section{What the catalogue cannot see}\label{sec:03-completeness}
+
+\subsection{Detection thresholds}
+
+The catalogue is complete only above a size that depends on altitude: roughly \SI{10}{cm} in LEO and roughly \SI{1}{m} at geostationary altitude. These thresholds follow from how sensors work.
+
+\begin{derivation}{minimum detectable size against range}
+\textbf{Radar.} The radar equation gives the received signal-to-noise ratio of a monostatic radar as
+\[
+  \mathrm{SNR} = \frac{P_t G^2 \lambda^2 \sigma}{(4\pi)^3 R^4\, k T_s B L},
+\]
+where $P_t$ is transmitted power, $G$ antenna gain, $\lambda$ wavelength, $\sigma$ radar cross-section, $R$ range, $k$ Boltzmann's constant, $T_s$ system temperature, $B$ bandwidth and $L$ losses. Detection needs $\mathrm{SNR}$ above a threshold, so the smallest detectable cross-section scales as $\sigma_{\min} \propto R^4$. For a conducting sphere of diameter $d$, $\sigma \approx \pi d^2/4$ when $d \gg \lambda$ (optical regime) and $\sigma \propto d^6/\lambda^4$ when $d \ll \lambda$ (Rayleigh regime). Hence
+\[
+  d_{\min} \propto R^2 \ \ (\text{optical regime}), \qquad d_{\min} \propto R^{2/3}\lambda^{2/3} \ \ (\text{Rayleigh regime}).
+\]
+
+\textbf{Optical.} A diffusely reflecting sphere of diameter $d$ and albedo $p$ at range $R$, seen at phase angle $\varphi$, has apparent magnitude
+\[
+  m = m_\odot - 2.5\log_{10}\!\left[\frac{p\, d^2\, F(\varphi)}{4 R^2}\right], \qquad F(0) = \tfrac{2}{3}\ \text{(Lambert sphere)},
+\]
+with $m_\odot = -26.74$. A telescope reaches some limiting magnitude $m_{\lim}$, so $d_{\min} \propto R\, 10^{-0.2\,m_{\lim}}$: linear in range, but only for a target that is sunlit against a dark sky.
+\end{derivation}
+
+Radars are the workhorse in LEO, where ranges are hundreds to a few thousand kilometres; their $R^4$ penalty makes them impractical at \SI{36000}{km}. Optical telescopes take over at GEO, where the $d_{\min}\propto R$ scaling is gentler but only sunlit objects in a dark sky can be seen.
+
+\begin{workedexample}{how bright is a 1 m object at GEO?}
+A Lambert sphere of \SI{1}{m} diameter with albedo $0.1$ at phase angle $0$ and range $R = \SI{36000}{km}$:
+\[
+  \frac{p\,d^2 F}{4R^2} = \frac{0.1 \times 1 \times 0.667}{4 \times (3.6\times10^{7})^2} = 1.29\times10^{-17},
+  \quad m = -26.74 + 42.2 = 15.5.
+\]
+A \SI{10}{cm} object is 100 times fainter, magnitude 20.5. The same \SI{10}{cm} object at \SI{1000}{km} range would be magnitude 12.7, but it crosses a telescope's field in seconds, so its light is trailed over many pixels and the effective limit is much brighter. Survey telescopes of about \SI{1}{m} aperture used for debris reach magnitudes near 19--20, so at GEO they see far below the catalogue's threshold, which is set by the operational network's routine coverage rather than by physics; dedicated optical surveys have revealed a large population of uncatalogued fragments at high altitude \citep{schildknecht2007optical}.
+\end{workedexample}
+
+\subsection{Survivorship, back-dating and late cataloguing}
+
+The catalogue is a list of objects that were detected, correlated, identified and published. Every step filters. Fragments of a breakup appear over weeks to years, as the network separates and correlates them; some are never catalogued and decay unseen. Objects found by new sensors can have been in orbit for decades: when the Space Fence began operating in 2020, the catalogue gained pieces from old events. And, as \cref{ch:01} showed, a fragment inherits its parent's launch date. Three biases follow.
+
+\begin{enumerate}[nosep]
+  \item \textbf{Undercount of recent breakups.} Immediately after a fragmentation only a fraction of its trackable fragments are catalogued; counts of recent events are low and are revised upwards for years.
+  \item \textbf{Back-dating.} Reconstructions from launch and decay dates place fragments in orbit before they existed (\cref{fig:01-population}).
+  \item \textbf{Missing decayed objects.} Short-lived fragments that re-entered before being catalogued never appear, so historical counts of what was in orbit are biased low, more so in low orbits and at high solar activity.
+\end{enumerate}
+
+\begin{holebox}[: the first ingest looks like an explosion]
+\textbf{What goes wrong.} A detector that flags ``several new catalogue entries with the same old international designator first seen within a few days'' is a reasonable breakup detector, if ``first seen'' means first catalogued. In a fresh database, every object is first seen on the day of the first ingest.
+
+\textbf{Size.} On the first live run of 13 November 2026, Orrery's breakup detector (\orrery{orrery.analytics.manoeuvre.detect\_breakups}) wrote 1,794 ``breakup'' events, one for almost every old launch with three or more catalogued pieces, starting with Vanguard~1's 1958 launch. None was real.
+
+\textbf{Fix.} Define first appearance from the source's own history (Space-Track's catalogue history or the first \texttt{gp\_history} epoch), not from Orrery's ingest time; suppress the detector until the store holds a baseline; and, as Orrery's incident analysis does (\cref{ch:14}), check detections against partial ingests before treating them as events. Orrery now does the second: the detector starts only after the catalogue baseline (the first complete ingest plus three days), and each run replaces its stored breakups, which removed all 1,794.
+\end{holebox}
+
+\section{How late are the data?}\label{sec:03-latency}
+
+Two times matter for every orbit: its \emph{epoch} (the time the element set describes) and its \emph{ingest time} (when Orrery received it). Orrery defines \emph{data age} as now minus the epoch of the newest state used for an object, reports ingest latency separately, and assigns each object a freshness class: fresh (under 1 hour), recent (1--6 hours), aging (6--48 hours), stale (more than 48 hours) and lost (more than 7 days).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch03_data_age}
+\caption{Cumulative distribution of data age (reference time minus epoch of the newest element set) for the newest Space-Track GP element set per object, by object type, and for CelesTrak SupGP. Dashed lines separate Orrery's freshness classes. Orrery live snapshot, 13 Nov 2026 (reference time 22:44 UTC).}
+\label{fig:03-age}
+\end{figure}
+
+\Cref{fig:03-age} shows the distribution in the live snapshot. The median GP element set was 12 hours old (10 hours for rocket bodies, 12 for payloads, 13 for debris). SupGP sets were younger, with a median of 5 hours, because they are produced from operator ephemerides several times a day. The tails are what matter: 2,249 objects (7\,\%) had a newest GP element set more than 48 hours old and 462 more than a week old, and the debris tail is longer than the payload tail. Analyst objects, which are tracked but not identified, had a median age of 56 hours.
+
+Data age feeds directly into uncertainty: the position error of a GP orbit grows by kilometres per day of propagation in LEO (\cref{ch:04}). A conjunction or a density computed ``now'' from a week-old element set is a prediction a week ahead.
+
+\begin{workedexample}{from data age to position error}
+A debris object in LEO has a newest GP element set 13 hours old (the median for debris in the snapshot). With Orrery's literature LEO row (\cref{ch:04}) and no drag boost, the along-track 1-sigma at that span is
+\[
+  \sigma_T = \sqrt{1.0^2 + (3.0 \times 0.54)^2 + (0.5\times0.54^2)^2} = \SI{1.9}{km}.
+\]
+For an object in the 7-day tail, the same row gives $\sqrt{1 + 21^2 + 24.5^2} = \SI{32}{km}$; for one at \SI{380}{km} perigee (boost 3), about \SI{100}{km}. Data age is the single largest driver of the uncertainty of a public orbit, which is why Orrery shows it next to every position.
+\end{workedexample}
+
+\subsection{Identity and naming}
+
+The catalogue number is the only reliable key. The international (COSPAR) designator, \texttt{YYYY-NNNP}, records the launch year, the launch's sequence number in that year and a piece code (\texttt{A}, \texttt{B}, \ldots, then \texttt{AA}, \texttt{AAA}); pieces of one launch share the first two parts, which makes the designator the natural way to group fragments with their parent (\cref{ch:08}). Names are for people: they change, repeat across operators and are sometimes placeholders. Three examples from the snapshot illustrate the traps. Analyst objects (tracked but not associated with a launch) are numbered from 80000 to 89999 (and, in the snapshot, also in a range near 270000) and are named \texttt{TBA - TO BE ASSIGNED}. One SupGP record carried the nine-digit number 799602294 and no name, matching no catalogued object; an ingest that trusted it would have created a phantom satellite. And satellites of a constellation keep their names after they fail, so a name pattern is evidence of ownership, not of operation.
+
+\begin{holebox}[: status codes and names go stale]
+\textbf{What is missing.} The operational status of a payload (CelesTrak's ``+'' operational, ``$-$'' non-operational, and partial codes) is curated by hand from public information. It is updated irregularly, it is missing for almost all rocket bodies and debris, and it often lags a satellite's failure by months. Names are also unreliable keys: analyst objects carry names such as \texttt{TBA - TO BE ASSIGNED}, operators rename satellites, and constellation names do not say whether a satellite is in service.
+
+\textbf{Size and direction.} In the snapshot, 92\,\% of payloads in orbit had a status code (\cref{fig:03-coverage}); the code is stale for an unknown share. Treating ``+'' as ``manoeuvrable'' overstates the avoiding population, which understates the no-avoidance collision rate, and counting satellites by name pattern credits dead satellites with avoidance (\cref{ch:07}).
+
+\textbf{Fix.} Combine status with orbital evidence (station keeping, decay, manoeuvre detections) and let evidence expire, as Orrery's population model does (\cref{ch:07}); join sources on catalogue number, never on name.
+\end{holebox}
+
+\section{What the records contain}\label{sec:03-fields}
+
+An analysis of risk needs more than orbits: sizes for cross-sections, masses for the energy of collisions and for re-entry, owners and operators for attribution, mission types and status for exposure. \Cref{fig:03-coverage} shows how much of this the public record supplies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch03_field_coverage}
+\caption{Share of on-orbit catalogued objects (no decay date; analyst objects excluded) with each field filled in Orrery's merged object record, by type. Orrery live snapshot, 13 Nov 2026.}
+\label{fig:03-coverage}
+\end{figure}
+
+Owner (the launching state, as SATCAT records it) is nearly complete. Masses are known for 93\,\% of payloads and 98\,\% of rocket bodies, mostly from GCAT, but for under 4\,\% of debris. Radar cross-sections are present for three-quarters of debris and rocket bodies but only 17\,\% of payloads in the merged record. Mission type is known for 61\,\% of payloads, from curated tags and source hints. ESA's measured mean cross-sections covered under 3\,\% of objects in this snapshot, because Orrery fetches at most 1,000 DISCOS records per run (\texttt{DISCOS\_MAX\_PER\_RUN}) to respect ESA's service, and the snapshot was taken after one run. No public source gives an end-of-mission date.
+
+The ``operator'' field for debris is filled 99\,\% of the time, which is misleading: it is the owning organisation from GCAT, not an operator in any active sense. A field being filled is not the same as it meaning what its name suggests.
+
+Every field in an Orrery object record carries its provenance. For the International Space Station (catalogue number 25544), the snapshot record takes the name, designator, type, owner and launch date from Space-Track, the operator, operator country and mass from GCAT, the status and radar cross-section from CelesTrak, and the mission type from a curated tag. When two sources disagree, a per-field precedence decides: Space-Track and CelesTrak are authoritative for catalogue fields, DISCOS for mass and area, GCAT fills gaps.
+
+\begin{holebox}[: default sizes and masses]
+\textbf{What is missing.} Masses for most debris and measured cross-sections for most objects.
+
+\textbf{Direction and size.} Analyses fill the gaps with defaults: a radar-cross-section size class, a type default (Orrery uses \SI{0.2}{kg} for a \SI{10}{cm} fragment) or a bus table for known satellite types. Defaults regress every object to the middle. For collision rates, a default of \SI{2}{m^2} for all payloads understates a large broadband satellite with solar arrays by an order of magnitude in cross-section, and so understates pair rates within constellations; for re-entry, a default mass misstates casualty area.
+
+\textbf{Fix.} Use a bus table with sourced values for the common satellite and stage types before falling back to defaults (Orrery's \orrery{orrery/data/buses.json}, \cref{ch:06}); fetch DISCOS values for all objects over several runs; carry the basis of each value (measured, table, default) into the uncertainty of every result that uses it.
+\end{holebox}
+
+\section{Licences, terms and provenance}\label{sec:03-licences}
+
+\subsection{What may be republished}
+
+Licences decide what an analyst may publish. Four regimes occur in this book.
+\begin{itemize}[nosep]
+  \item \textbf{Open with attribution (CC BY 4.0).} GCAT and the GFZ geomagnetic indices may be reused for any purpose if attributed.
+  \item \textbf{Non-commercial (CC BY-NC 4.0).} The SWF anti-satellite sheet and the WDC-SILSO sunspot numbers may be reused only for non-commercial purposes. Orrery keeps such records in a separate layer (\texttt{licence\_layer = "ccbync"}) and labels every analysis that uses them.
+  \item \textbf{User agreements.} Space-Track's agreement restricts redistribution; CelesTrak asks for attribution and polite use; DISCOS's terms limit use to peaceful purposes and require that accounts not be shared. Orrery publishes derived aggregates from these sources and can be configured (\texttt{ORRERY\_PUBLIC\_EXCLUDE\_SOURCES}) to keep named sources out of every public endpoint.
+  \item \textbf{Reports.} ESA's environment report may be cited but its figures not reproduced without permission; NASA's publications are generally public domain. Orrery quotes reference values with citations and does not redraw agency figures.
+\end{itemize}
+
+\subsection{Provenance, replay and the separation of demo and live data}
+
+Good practice for scientific data is that they be findable, accessible, interoperable and reusable \citep{wilkinson2016fair}. For an analysis that will be challenged, the practical requirements are narrower: every value must say where it came from and when, and every result must be reproducible as of the time it was made. Orrery implements this in four ways. Every record carries a \texttt{source}, an epoch and an ingest time. Every derived result records the identifiers of the input records it used. The store can return ``what Orrery knew at time $t$'': for each object and source, the newest state ingested no later than $t$. And synthetic data can never be mistaken for real data: every demo source name ends in \texttt{\_demo}, demo objects are named \texttt{DEMO~\ldots} and numbered from 700000, fixture records ingested offline are relabelled the same way, and while a database is in demo mode its public reads return only demo records and Orrery's own computed results. Licensed records, if a deployment had them, carry an access tag that keeps them out of every public endpoint.
+
+\section{Polite, recoverable ingest}\label{sec:03-ingest}
+
+The public sources are run by small teams or volunteers, and several block clients that misbehave. An analyst who hammers them loses access, and loses it for others. Polite ingest has four parts:
+
+\begin{enumerate}[nosep]
+  \item \textbf{Rate limits below the published ceilings}, enforced across restarts. Orrery's limits sit below each source's: Space-Track 25 per minute and 250 per hour (limits 30 and 300); CelesTrak 10 per minute and each dataset at most once an hour; Launch Library 2 14 per hour without a key; DISCOS 15 per minute.
+  \item \textbf{Halting on the unexpected.} Any response other than the one expected (a non-200 status, a redirect to another site, a login failure) halts the source until a human clears it. A changed format is an event to investigate, not an error to retry.
+  \item \textbf{Download once.} Histories, files and frames already fetched are never fetched again; incremental queries use cursors (for Space-Track GP, the publication \texttt{FILE} number).
+  \item \textbf{Commit after save.} Cursors and download-once markers advance only after the records of a run are safely stored, so a crash never skips data.
+\end{enumerate}
+
+\begin{orrerybox}[: the polite client]
+Every adapter in \orrery{orrery/ingest/} uses one HTTP client, \orrery{PoliteClient} in \orrery{orrery/ingest/base.py}. Its sliding-window limiter stores request times in the database (\texttt{system\_state}, key \texttt{ratelimit:<source>}), so restarting the scheduler cannot burst a source:
+\begin{lstlisting}
+def delay(self, now=None):
+    """Seconds to wait before the next request is allowed."""
+    now = self.clock() if now is None else now
+    self.prune(now)
+    d = 0.0
+    if self.per_minute is not None:
+        recent = [t for t in self._calls if now - t < 60]
+        if len(recent) >= self.per_minute:
+            d = max(d, 60 - (now - recent[-self.per_minute]) + 0.1)
+    if self.per_hour is not None and len(self._calls) >= self.per_hour:
+        d = max(d, 3600 - (now - self._calls[-self.per_hour]) + 0.1)
+    return d
+
+def get(self, url, ok=(200,), **kw):
+    self._before()
+    r = self.http.get(url, **kw)
+    r = self._same_site_redirects(r, url, ok, **kw)
+    if r.status_code not in ok:
+        raise SourceHalted(f"{self.name}: HTTP {r.status_code} for {url}")
+    return r
+\end{lstlisting}
+Redirects are followed only within the same site, so a source can never be silently replaced by another. \orrery{ingest\_source} in \orrery{orrery/ingest/registry.py} marks a halted source and skips it until a human runs \texttt{orrery refresh --retry} or clears it; per-dataset clocks and cursors (\orrery{orrery/ingest/state.py}) are committed only after the run's records are saved.
+
+\textbf{Result on real data.} In the live run of 13 November 2026, 16 of 19 sources succeeded and three halted, each on an HTTP 404: the NOAA SWPC 45-day text forecast (a path retired in SWPC's 2026 format change \citep{noaa2026scn2621}), the NEOSSat archive query service and the GPS operational advisory file at NAVCEN. Nothing was retried automatically; each needs a human to update the adapter. Meanwhile the analyses that depend on those sources said ``no data'' rather than using stale values, and the space-weather tier used GFZ and SWPC's other products.
+\end{orrerybox}
+
+\begin{holebox}[: adapters built from documentation]
+\textbf{What is missing.} Several Orrery adapters were written against documented formats in a sandbox without network access and tested on fixtures written from the documentation (marked \texttt{format\_verified = False}): GFZ, DONKI, IGS broadcast navigation, NAVCEN, GSC, OSPO, OSCAR, the McDowell pages, the SWF sheet and parts of SWPC and GCAT.
+
+\textbf{Direction.} An adapter that parses the documented format but not the real one either halts (safe) or, worse, parses plausible but wrong values, for example a health bit field decoded as ``unhealthy''.
+
+\textbf{Fix.} Check each adapter against a live response before relying on it, compare its outputs with an independent source (for GNSS health, the authority's own constellation table), and record the check. Orrery schedules unverified adapters only when the user enables them.
+\end{holebox}
+
+\section{Summary}\label{sec:03-summary}
+
+\begin{itemize}[nosep]
+  \item Public SSA data come from catalogues (Space-Track, CelesTrak, GCAT, DISCOS, Launch Library 2), observation networks (SatNOGS, optical monitors), space-weather services (GFZ, SWPC, DONKI), navigation authorities and IGS, incident sources and population grids. Each has its own cadence, format and licence.
+  \item The catalogue is complete above about \SI{10}{cm} in LEO and \SI{1}{m} in GEO. Radar sensitivity falls as $R^4$, so $d_{\min}\propto R^2$ (optical regime) or $R^{2/3}$ (Rayleigh regime); optical $d_{\min}\propto R$ for sunlit targets.
+  \item Survivorship, late cataloguing and back-dating bias histories; a fresh database makes everything look new.
+  \item In the live snapshot the median GP element set was 12 hours old, 7\,\% of objects had data more than two days old, and debris and analyst objects had the longest tails.
+  \item Masses and cross-sections are sparse for debris; status codes and names are stale; defaults regress to the mean.
+  \item Respect licences: CC BY with attribution, CC BY-NC in a separate layer, Space-Track as aggregates only, agency figures cited, not reproduced. Keep provenance on every value and keep demo data unmistakable.
+  \item Ingest politely: limits below the ceilings, halt on the unexpected, download once, commit cursors after saving.
+\end{itemize}
+
+\begin{exercises}
+\item A radar detects a \SI{10}{cm} sphere at \SI{1000}{km} range with just enough SNR. Assuming the optical regime, what is the smallest sphere it detects at \SI{2000}{km}? Repeat in the Rayleigh regime. At an L-band wavelength of \SI{23}{cm}, which regime applies to a \SI{10}{cm} sphere?
+\item Compute the apparent magnitude of a \SI{30}{cm} Lambert sphere of albedo 0.15 at phase angle $30^\circ$ at \SI{36000}{km}. (For a Lambert sphere, $F(\varphi) = \tfrac{2}{3\pi}[(\pi-\varphi)\cos\varphi + \sin\varphi]$.) Could a \SI{0.5}{m} telescope with limiting magnitude 18 detect it?
+\item Using the data-age quantiles cached in \texttt{figures/scripts/ch03\_data\_age.json}, compute the share of debris in each freshness class. If the along-track error of a LEO GP orbit grows by \SI{3}{km} per day, estimate the median along-track error of a debris object's newest orbit at the reference time.
+\item A breakup in LEO produces 400 trackable fragments. Suppose the catalogue adds fragments at a rate proportional to those not yet catalogued, with a time constant of 60 days, and fragments decay with a mean lifetime of 2 years. Write and solve the equations for catalogued and uncatalogued fragments. What fraction of the trackable fragments is ever catalogued?
+\item Explain the difference between an element set's epoch and its ingest time. Give a scenario in which an analysis that filters on ingest time gives a different answer from one that filters on epoch, and say which is right for (a) a replay of what an operator knew, (b) a density estimate.
+\item For each source in \cref{tab:03-sources}, state whether you could publish (a) a map of every object's position, (b) a monthly count of objects by shell, (c) a list of anti-satellite tests with debris counts, in a commercial product. Justify each answer from the licence.
+\item \textbf{Orrery.} Run \texttt{orrery ingest --offline} on a fresh demo database and list the sources and record counts. Confirm that every source name ends in \texttt{\_demo}. Then query \texttt{/api/sources} and explain each field.
+\item \textbf{Orrery.} Write a unit test for \orrery{orrery.ingest.base.RateLimit} that simulates 400 requests with an injected clock and checks that no 60-second window contains more than 25 and no hour more than 250. Then show that merging persisted request times after a restart preserves the limit.
+\item \textbf{Orrery.} Modify a copy of the demo database so that 10\,\% of debris objects have no state newer than 10 days, and rerun \texttt{orrery analyze}. Which indicators change, and in which direction?
+\item ($\star$) Design a breakup detector that is robust to the first-ingest problem and to partial ingests. Specify its inputs, the baseline it needs, its false-positive controls and how you would estimate its detection delay against a set of known events.
+\item ($\star$) Critique the statement ``the catalogue holds 35,000 objects in orbit, so the environment holds 35,000 objects''. Give at least four reasons why the true number is larger, with an order of magnitude for each where you can, citing your sources.
+\end{exercises}
+
+\begin{furtherreading}
+CelesTrak's usage policy and GP documentation \citep{celestrak2026usage,kelso2020gpformats} and Space-Track's own documentation are required reading before writing any ingest code. \citet{stevenson2019unified} explain how ESA builds a unified catalogue from several networks, and why its counts differ from the public US catalogue. \citet{schildknecht2007optical} reviews optical surveys of the GEO region and what they reveal below the catalogue threshold; \citet{haimerl2015spacefence} describes the Space Fence radar. \citet{matzka2021kp} is the reference for the Kp family of indices. \citet{johnston2017igs} describes the IGS and its data products. For data stewardship in general, \citet{wilkinson2016fair} set out the FAIR principles.
+\end{furtherreading}

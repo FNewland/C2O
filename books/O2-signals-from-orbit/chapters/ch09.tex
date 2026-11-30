@@ -1,0 +1,313 @@
+\chapter{Choosing a modulation}\label{page:ch09}
+\begin{lede}Chapter~2 introduced modulations by how they look. This chapter compares them by what they cost, in power, in bandwidth, in amplifier efficiency and in receiver complexity, and picks one that closes the link we built in Chapters~6 and 7.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Compare modulations on power efficiency ($E_b/N_0$ for a target bit error rate) and bandwidth efficiency (bit/s/Hz), using standard curves and the Shannon bound.
+\item Relate constellation geometry, pulse shaping and roll-off to error rate and occupied bandwidth.
+\item Justify constant-envelope schemes (FSK, MSK, GMSK, OQPSK-family) for the non-linear amplifiers of small spacecraft.
+\item Evaluate Doppler tolerance and receiver complexity (coherent against non-coherent) for a LEO cubesat downlink.
+\item Select a modulation and data rate that closes a given link budget with a stated margin.
+\end{itemize}
+\end{keybox}
+
+By the end of Chapter~7 we had a number for every elevation: the carrier-to-noise-density ratio $C/N_0$ that a real station delivers. What it buys depends on the modulation. Divide $C/N_0$ by the bit rate and you get the energy per bit relative to the noise density, $E_b/N_0$ (Chapter~6). Every modulation needs a certain $E_b/N_0$ to deliver bits with a certain error rate, and each occupies a certain bandwidth for a given bit rate. Those two facts, plus what the satellite's amplifier tolerates and what the receiver can track, decide the choice.
+
+The bit-error-rate curves in this chapter are given results. Chapter~10 introduces the matched filter that achieves them, and Chapter~14 derives them. Here we use them as a designer would: to compare options.
+
+\section{Two currencies: power and bandwidth}\label{sec:ch09-9.1}
+
+A modulation spends two scarce resources.
+
+\begin{itemize}
+\item \phantomsection\label{ch09:t-power-efficiency}\term{Power efficiency}: how little $E_b/N_0$ it needs for a target bit error rate (BER). Lower is better. A small satellite has a watt or two and a small antenna, so its links are usually short of power.
+\item \phantomsection\label{ch09:t-bandwidth-efficiency}\term{Bandwidth efficiency} $\eta = R_b/B$, in bit/s/Hz: how many bits per second it carries in each hertz of spectrum. Higher is better. Spectrum is allocated by regulators, in amateur bands through coordination with the IARU, and neighbours must not be disturbed.
+\end{itemize}
+
+``Bandwidth'' needs a definition, because no real spectrum has hard edges. This chapter uses the \phantomsection\label{ch09:t-99-pct-power-bandwidth}\term{99\,\% power bandwidth}, $B_{99}$, which contains 99\,\% of the signal's power, unless it says otherwise. For root-raised-cosine pulses we also quote the full width $(1+\beta)R_s$, outside which the ideal spectrum is zero.
+
+The link budget connects the two currencies. With $C/N_0$ fixed by the hardware,
+
+\begin{equation}\label{eq:ch09-ebn0}
+\frac{E_b}{N_0}\ [\text{dB}] = \frac{C}{N_0}\ [\text{dB-Hz}] - 10\log_{10} R_b ,
+\end{equation}
+so every doubling of the bit rate costs 3~dB of $E_b/N_0$. A modulation that needs 3~dB less $E_b/N_0$ can carry twice the data through the same link.
+
+\section{Error-rate curves}\label{sec:ch09-9.2}
+
+Figure~\ref{fig:ch09-1} shows the textbook BER curves of the binary modulations that small satellites use, in additive white Gaussian noise with perfect synchronisation. They are the best these modulations can do. Real receivers lose a few decibels to imperfect carrier, timing and phase recovery (Chapters~11–12), which is called \term{implementation loss} and is measured in Chapter~17.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_ber_given.png}
+\caption{Binary modulations in white Gaussian noise, with ideal synchronisation. These are given results here; Chapter~14 derives them. The GMSK curve is the bound for the best (maximum-likelihood) receiver, using GMSK BT 0.3's minimum distance of 1.787 against MSK's 2. Source: \emph{scripts/ch01-09/ch09\_ber\_given.py}.}\label{fig:ch09-1}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=2.432\hsize}X>{\raggedright\arraybackslash\hsize=1.149\hsize}X>{\raggedleft\arraybackslash\hsize=0.473\hsize}X>{\raggedleft\arraybackslash\hsize=0.473\hsize}X>{\raggedleft\arraybackslash\hsize=0.473\hsize}X@{}}
+\toprule \sfoth{modulation and receiver} & \sfoth{BER formula} & \sfoth{$E_b/N_0$ for $10^{-3}$} & \sfoth{for $5\times10^{-5}$} & \sfoth{for $10^{-5}$} \\
+\midrule
+coherent BPSK; QPSK and MSK per bit & $Q\bigl(\sqrt{2E_b/N_0}\bigr)$ & 6.8~dB & 8.8~dB & 9.6~dB \\
+\sforowrule
+coherent GMSK BT 0.3 (best receiver) & $Q\bigl(\sqrt{1.787\,E_b/N_0}\bigr)$ & 7.3~dB & 9.3~dB & 10.1~dB \\
+\sforowrule
+DBPSK, differential detection & $\tfrac12 e^{-E_b/N_0}$ & 7.9~dB & 9.6~dB & 10.3~dB \\
+\sforowrule
+coherent orthogonal 2-FSK & $Q\bigl(\sqrt{E_b/N_0}\bigr)$ & 9.8~dB & 11.8~dB & 12.6~dB \\
+\sforowrule
+non-coherent orthogonal 2-FSK & $\tfrac12 e^{-E_b/2N_0}$ & 10.9~dB & 12.7~dB & 13.4~dB \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Which BER should you design for? It depends on what follows the demodulator. An AX.25 beacon (Chapter~3) carries no error correction: one wrong bit in a frame of about 266 bytes (2\,128~bits) fails its checksum and the frame is lost. The probability that a frame survives is $(1-\mathrm{BER})^{2128}$, so $\mathrm{BER} = 5\times10^{-5}$ lets about 90\,\% of frames through, and $10^{-5}$ about 98\,\%. With strong error correction (Chapter~16), a raw BER of $10^{-2}$ or worse may be fine.
+
+\begin{keybox}{In short}
+Steep curves mean small margins matter. Near BER $10^{-5}$, 1~dB of $E_b/N_0$ changes the BER of BPSK by about a factor of 10. A link that is 2~dB short does not deliver slightly fewer frames; it delivers almost none.
+\end{keybox}
+
+\section{The efficiency plane and the Shannon bound}\label{sec:ch09-9.3}
+
+Plot each modulation as a point: the $E_b/N_0$ it needs across the bottom, its bandwidth efficiency up the side (Figure~\ref{fig:ch09-2}). In 1948 Claude Shannon showed that error-free communication is possible at any rate below the channel \phantomsection\label{ch09:t-channel-capacity}\term{capacity}
+
+\begin{equation}\label{eq:ch09-shannon}
+C = B\log_2\!\left(1+\frac{S}{N}\right), \qquad \text{with}\quad \frac{S}{N} = \frac{E_b}{N_0}\cdot\frac{R_b}{B} .
+\end{equation}
+Setting $R_b = C$ and $\eta = C/B$ gives the boundary
+\begin{equation}\label{eq:ch09-shannon-bound}
+\frac{E_b}{N_0} \ge \frac{2^{\eta}-1}{\eta} .
+\end{equation}
+As $\eta\to 0$ it falls to $\ln 2$, or $-1.59$~dB: no scheme of any kind can work below that.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_plane.png}
+\caption{Uncoded modulations at BER $10^{-5}$ against the Shannon bound. Bandwidth: $(1+\beta)R_s$ with $\beta = 0.35$ for PSK and QAM, the 99\,\% bandwidth for GMSK, $M$ tones for $M$-FSK, the chirp bandwidth for LoRa (coding rate ignored). Every point is 6–14~dB from the bound; closing that gap is the job of error-correcting codes (Chapter~16). Source: \emph{scripts/ch01-09/ch09\_plane.py}.}\label{fig:ch09-2}
+\end{figure}
+
+The plane has two regions. In the \phantomsection\label{ch09:t-bandwidth-limited-link}\term{bandwidth-limited} region (upper right), spectrum is scarce and power is plentiful: geostationary broadcast links, terrestrial microwave. Designers climb to 16APSK and 64QAM and pay in power. In the \phantomsection\label{ch09:t-power-limited-link}\term{power-limited} region (lower left), power is scarce and spectrum is relatively cheap: deep space, and most small satellites. Designers stay with binary or quaternary modulations, or move down and left with orthogonal FSK, chirps and strong codes, spending bandwidth to save power.
+
+\begin{workedbox}{Worked example~9.1: How far is our link from the Shannon bound?}
+\begin{steps}
+\item Station B of Chapter~7 (eggbeater, LNA at the antenna) gives $C/N_0 = 62.3$~dB-Hz overhead and 46.7~dB-Hz at 10° elevation. Suppose the regulator allows $B = 25$~kHz.
+\item Overhead: $S/N = C/N_0 - 10\log_{10}B = 62.3 - 44.0 = 18.3$~dB ($68\times$). Capacity $C = 25\,000 \times \log_2(1 + 68) \approx {}$\textbf{153~kbit/s}.
+\item At 10°: $S/N = 46.7 - 44.0 = 2.7$~dB ($1.87\times$). $C = 25\,000 \times \log_2(2.87) \approx {}$\textbf{38~kbit/s}.
+\item Uncoded 9600~bit/s GMSK, by contrast, needs 10.1~dB of $E_b/N_0$, so $C/N_0 \ge 49.9$~dB-Hz, and fails at 10° (Chapter~7). The bound says a perfect code could move four times as much data through that same low-elevation link. Real codes recover much of that gap, but not all, at the cost of decoder complexity and extra bandwidth (\S\ref{sec:ch09-9.8}).
+\end{steps}
+\end{workedbox}
+
+\section{Constellations, quantitatively}\label{sec:ch09-9.4}
+
+For linear modulations (Chapter~2), errors happen when noise pushes a received point across the half-way line to a neighbour. What matters is the \phantomsection\label{ch09:t-minimum-distance}\term{minimum distance} $d_{\min}$ between constellation points at a given average energy. Figure~\ref{fig:ch09-3} shows the common constellations at unit average symbol energy, each with enough noise to make its clouds just separable.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_constellations.png}
+\caption{Constellations at unit average energy, with complex Gaussian noise. $d_{\min}$ shrinks as points are added: from 2.00 (BPSK) to 0.31 (64QAM). Source: \emph{scripts/ch01-09/ch09\_constellations.py}.}\label{fig:ch09-3}
+\end{figure}
+
+Two quantities come straight from the geometry.
+
+\begin{itemize}
+\item \textbf{Noise penalty.} The error rate depends on $d_{\min}/\sigma$, so a constellation whose points are $k$ times closer needs $k^2$ ($20\log_{10}k$~dB) more symbol energy for the same symbol error rate. 64QAM's points are 4.6 times closer than QPSK's (1.414/0.309), so it needs about 13~dB more $E_s/N_0$, and it carries three times as many bits per symbol.
+\item \textbf{Peak-to-average power.} PSK points all sit on one circle (0~dB). 16QAM's corner points are 2.55~dB above the average, 64QAM's 3.68~dB. 16APSK (two rings, used in DVB-S2) needs only 1.07~dB. An amplifier must handle the peaks without distortion, so it must be \emph{backed off} from its maximum output by about that much (\S\ref{sec:ch09-9.6}).
+\end{itemize}
+
+Gray coding (neighbours differ in one bit) makes the common error, to a neighbour, cost one bit. Gray-coded QPSK is two BPSK signals on the I and Q axes, so it has exactly the BER of BPSK at the same $E_b/N_0$.
+
+\section{Pulse shaping and occupied bandwidth}\label{sec:ch09-9.5}
+
+A linear transmitter sends each symbol as a copy of one pulse. Rectangular pulses have a sinc-shaped spectrum with side lobes that fall slowly and disturb neighbouring channels. Smooth pulses are narrower in frequency but longer in time, so neighbouring symbols overlap. Overlap is harmless if every pulse is exactly zero at every other pulse's sampling instant. That is the \phantomsection\label{ch09:t-nyquist-criterion}\term{Nyquist criterion} for zero intersymbol interference (ISI), and the \phantomsection\label{ch09:t-raised-cosine-pulse}\term{raised-cosine} (RC) family meets it (Figure~\ref{fig:ch09-4}). Its \phantomsection\label{ch09:t-roll-off-factor}\term{roll-off} $\beta$, between 0 and 1, sets the trade: occupied width $(1+\beta)R_s$, and tails that decay faster as $\beta$ grows.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_rc_pulses.png}
+\caption{Raised-cosine pulses in time (left) and frequency (right) for $\beta = 0$, 0.35 and 1. Source: \emph{scripts/ch01-09/ch09\_rc\_pulses.py}.}\label{fig:ch09-4}
+\end{figure}
+
+In practice the raised-cosine response is split in two: a \phantomsection\label{ch09:t-root-raised-cosine-pulse}\term{root-raised-cosine} (RRC) filter in the transmitter and an identical one in the receiver. Their product is raised-cosine, so the zero-ISI property holds at the receiver's sampling instants, and the receiver's RRC is also the matched filter that maximises SNR (Chapter~10). An \phantomsection\label{ch09:t-eye-diagram}\term{eye diagram} overlays many symbol-length traces of the signal and shows the result directly (Figure~\ref{fig:ch09-5}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_eyes.png}
+\caption{Eye diagrams of BPSK with RRC $\beta = 0.35$, 200 traces each. The eye opens fully only after the matched receive filter. Source: \emph{scripts/ch01-09/ch09\_eyes.py}.}\label{fig:ch09-5}
+\end{figure}
+
+\begin{workedbox}{Worked example~9.2: Four ways to send 9600~bit/s}
+\begin{steps}
+\item \textbf{BPSK, RRC $\beta = 0.35$.} $R_s = 9600$~Bd. $B_{99} = 1.17R_b = 11.2$~kHz (full width $1.35\times 9600 = 13.0$~kHz). Needs 9.6~dB for $10^{-5}$.
+\item \textbf{QPSK, RRC $\beta = 0.35$.} Two bits per symbol, so $R_s = 4800$~Bd and $B_{99} = 0.58R_b = 5.6$~kHz. Same 9.6~dB. Half the bandwidth for free, in power terms; the price is a second channel to synchronise and a varying envelope (\S\ref{sec:ch09-9.6}).
+\item \textbf{GMSK BT 0.3.} $B_{99} = 0.91R_b = 8.7$~kHz. Needs 10.1~dB with the best receiver: 0.5~dB more than BPSK. Constant envelope.
+\item \textbf{2-FSK, $h = 1$, non-coherent.} $B_{99} = 2.15R_b = 20.6$~kHz. Needs 13.4~dB. The simplest receiver, but 3.8~dB and twice the bandwidth worse than BPSK.
+\item The 99\,\% bandwidths were measured from simulated spectra (Figure~\ref{fig:ch09-6}). In a 25~kHz amateur channel all four fit; in a 12.5~kHz channel, the FSK does not.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_spectra.png}
+\caption{Six waveforms at the same bit rate. 99\,\% bandwidths: QPSK RRC 0.35 0.58 $R_b$, GMSK BT 0.3 0.91, GFSK BT 0.5 1.03, BPSK RRC 0.35 1.17, MSK 1.19, 2-FSK $h = 1$ 2.15. Simulated, 40\,000 random bits each, Welch averaging. Source: \emph{scripts/ch01-09/ch09\_spectra.py}.}\label{fig:ch09-6}
+\end{figure}
+
+\section{Constant envelope and the spacecraft amplifier}\label{sec:ch09-9.6}
+
+A small satellite's transmitter is limited by DC power and heat. Its power amplifier (PA) is most efficient when driven into \phantomsection\label{ch09:t-saturation}\term{saturation}, where the output no longer grows with the input. A saturated amplifier squashes amplitude variations: it passes a constant-envelope signal unharmed, but distorts a signal whose envelope varies. The distortion is non-linear, so it spreads the spectrum into neighbouring channels, called \phantomsection\label{ch09:t-spectral-regrowth}\term{spectral regrowth}, and moves points of the constellation. The alternative is to \phantomsection\label{ch09:t-back-off}\term{back off} the amplifier into its linear range, which wastes power the satellite cannot spare.
+
+Figure~\ref{fig:ch09-7} compares three signals at the same bit rate. RRC-filtered QPSK's envelope passes through zero whenever the symbol changes by 180°. \phantomsection\label{ch09:t-offset-qpsk}\term{Offset QPSK} (OQPSK) delays Q by half a symbol so that I and Q never switch together; its envelope never falls below 0.41 of its rms value, although its peaks are similar. \term{GMSK} has a perfectly constant envelope. Through a saturated amplifier (Rapp model), QPSK's power 1–2 $R_b$ away from the carrier rises from −58.7~dB to −26.5~dB, OQPSK's to −28.9~dB, while GMSK's spectrum does not change at all.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_envelope_pa.png}
+\caption{Envelope variation and spectral regrowth (simulated, same bit rate; amplifier driven so that the rms input equals its saturation level). Source: \emph{scripts/ch01-09/ch09\_envelope\_pa.py}.}\label{fig:ch09-7}
+\end{figure}
+
+Constant-envelope modulations change only the phase or frequency of the carrier:
+
+\begin{itemize}
+\item \term{FSK} switches between tones. With the modulation index $h = \Delta f_{\text{pk-pk}}/R_s = 1$ the tones are orthogonal and can be detected non-coherently, one energy detector per tone. Continuous-phase FSK (CPFSK) avoids phase jumps between symbols, which would spread the spectrum.
+\item \phantomsection\label{ch09:t-msk}\term{MSK} is CPFSK with $h = 0.5$, the smallest index at which the two tones are still orthogonal over one bit. Each bit turns the phase by ±90°. MSK can also be viewed as OQPSK with half-sine pulses, so a coherent receiver achieves the BPSK error rate.
+\item \term{GMSK} smooths MSK's frequency steps with a Gaussian filter of bandwidth-time product BT. Smaller BT gives a narrower spectrum but spreads each bit over neighbouring bits: BT 0.3 costs 0.49~dB of minimum distance against MSK (Figure~\ref{fig:ch09-1}). GSM phones use BT 0.3; some cubesat radios use BT 0.5, and the amateur G3RUH 9600-baud system is a closely related filtered FSK.
+\item \phantomsection\label{ch09:t-soqpsk}\term{SOQPSK} (shaped offset QPSK) is a constant-envelope variant of OQPSK used in aeronautical telemetry (IRIG-106) and recommended for some space links. CCSDS recommendations for spacecraft downlinks cover BPSK, QPSK, OQPSK, GMSK and filtered OQPSK variants.
+\end{itemize}
+
+\section{Doppler tolerance and receiver complexity}\label{sec:ch09-9.7}
+
+Chapter~4 showed that a LEO downlink at 437~MHz moves by up to about ±10~kHz in frequency during a pass, changing fastest, by up to about 130~Hz/s, near closest approach. A receiver must remove that shift, and how precisely it must do so depends on how it detects the symbols (Figure~\ref{fig:ch09-8}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch09_d01}
+\caption{Coherent and non-coherent receivers. The coherent receiver must recover the carrier's phase (shaded); the non-coherent one only compares energies or phase changes between neighbouring symbols.}\label{fig:ch09-8}
+\end{figure}
+
+A \phantomsection\label{ch09:t-coherent-detection}\term{coherent} receiver tracks the carrier's phase and decides on the absolute phase of each symbol. It achieves the best curves of Figure~\ref{fig:ch09-1}, but its phase loop must first be brought within its pull-in range by a frequency search (Chapter~11), and then must follow the Doppler rate without slipping (Chapter~12). Phase-symmetric constellations leave an ambiguity, such as 180° for BPSK, that differential coding resolves (Chapter~15). A \phantomsection\label{ch09:t-non-coherent-detection}\term{non-coherent} receiver never estimates the absolute phase. FSK detection compares the energy in each tone; differential detection compares each symbol's phase with the previous one. These receivers are simpler and tolerate a small residual frequency error, at a cost in $E_b/N_0$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_doppler.png}
+\caption{Tolerance to a frequency offset the receiver has not removed, simulated in AWGN at an $E_b/N_0$ that gives about $(2\text{--}4)\times10^{-4}$ with no offset. Wide-tone FSK forgives an offset of 10\,\% of the bit rate; differential detectors do not. The DBPSK curve uses a simple model of an integrate-and-dump detector. Source: \emph{scripts/ch01-09/ch09\_doppler.py}.}\label{fig:ch09-9}
+\end{figure}
+
+Figure~\ref{fig:ch09-9} puts numbers on ``tolerate''. At 9600~bit/s, 10\,\% of the bit rate is 960~Hz: wide FSK keeps working with that much residual error, while a one-bit differential detector loses an order of magnitude in BER at only 5\,\% (480~Hz). For scale, ±10~kHz of Doppler is about one bit rate at 9600~bit/s and eight bit rates at 1200~bit/s. Every receiver therefore needs a frequency estimate, from an orbit prediction or from the signal itself (Chapter~11); the modulation decides how good that estimate must be.
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.766\hsize}X>{\raggedright\arraybackslash\hsize=0.979\hsize}X>{\raggedright\arraybackslash\hsize=1.277\hsize}X>{\raggedright\arraybackslash\hsize=0.979\hsize}X@{}}
+\toprule \sfoth{receiver} & \sfoth{needs} & \sfoth{$E_b/N_0$ cost against ideal BPSK} & \sfoth{typical use} \\
+\midrule
+coherent BPSK / QPSK & carrier phase lock; phase ambiguity resolution & 0~dB (plus implementation loss) & CCSDS downlinks, FUNcube-style 1200~bit/s BPSK \\
+\sforowrule
+coherent GMSK & phase lock; Laurent or trellis receiver & 0.5~dB (BT 0.3) & GSM; capable cubesat receivers \\
+\sforowrule
+DBPSK, differential detection & frequency within a few \% of $R_b$ & 0.7~dB at $10^{-5}$ & simple PSK receivers \\
+\sforowrule
+FM discriminator / differential GFSK & frequency within a few \% of $R_b$ & several dB (Lab~9 measures 6.4~dB for one simple design at $5\times 10^{-5}$) & amateur 9600-baud FSK through FM radios \\
+\sforowrule
+non-coherent 2-FSK, $h = 1$ & frequency within $\sim$10\,\% of $R_b$ & 3.8~dB at $10^{-5}$ & low-cost links, wide channels \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{trybox}{Try it · Lab~9}
+Simulate GMSK with a coherent receiver and with a one-bit differential detector, and measure the gap yourself: \hyperref[lab09:step-4]{Lab 9, step 4: two receivers for one GMSK signal}.
+\end{trybox}
+
+\section{Coding: buying power with bandwidth}\label{sec:ch09-9.8}
+
+An error-correcting code adds redundant bits. At code rate $r$ (useful bits ÷ transmitted bits), the channel must carry $R_b/r$ bits per second, so the bandwidth grows by $1/r$. In exchange, the decoder corrects errors, and the BER curve moves left. The horizontal distance at a target BER is the \phantomsection\label{ch09:t-coding-gain}\term{coding gain}. A classic example is the rate-½, constraint-length-7 convolutional code with soft-decision Viterbi decoding, which gains about 5~dB at BER $10^{-5}$ (Chapter~16). On the plane of Figure~\ref{fig:ch09-2} it moves a point about 5~dB to the left and halves its bandwidth efficiency.
+
+\begin{pitfallbox}{Pitfall}
+``Coding gain is free.'' It is not. It costs bandwidth (a rate-½ code doubles it), decoder complexity, latency, and a receiver that delivers soft decisions rather than hard bits (Chapter~14). Quote coding gain together with the code rate, and compare schemes at the same information bit rate.
+\end{pitfallbox}
+
+\section{What small satellites use, and why}\label{sec:ch09-9.9}
+
+The amateur and university satellites in this book use a small set of downlinks, and the reasons are mostly historical and practical rather than optimal:
+
+\begin{itemize}
+\item \textbf{AFSK 1200 on FM.} Bell-202 audio tones (1200 and 2200~Hz) frequency-modulating an FM transmitter: two layers of modulation. Any FM radio and a sound card can receive it. It is power-inefficient, but the hardware is everywhere.
+\item \textbf{9600-baud FSK/GMSK (G3RUH).} Filtered data drives the FM transmitter's frequency directly. The receiver is an FM discriminator followed by a slicer, a non-coherent design that tolerates Doppler and works through ordinary FM transceivers. The transmitter's amplifier runs saturated because the envelope is constant.
+\item \textbf{BPSK 1200 with strong coding.} FUNcube-1 and other satellites use the AO-40 telemetry format: 1200~bit/s BPSK protected by Reed–Solomon and convolutional codes with interleaving. Coherent BPSK plus coding buys the power efficiency a 1~W transmitter needs at 145~MHz.
+\item \textbf{CCSDS-standard links} on larger missions use BPSK, QPSK, OQPSK or GMSK with Reed–Solomon, convolutional or LDPC codes, chosen against the bandwidth and power rules of CCSDS 401.0-B.
+\end{itemize}
+
+\begin{keybox}{Sidebar · LoRa chirps}
+\term{LoRa} sends each symbol as a frequency sweep (a chirp) across a bandwidth BW, starting at one of $2^{\mathrm{SF}}$ positions, where SF is the spreading factor. The receiver multiplies by a reference chirp and takes an FFT: the symbol's energy collects in one bin (Chapter~2 showed the picture). It is non-coherent orthogonal signalling with very large $M$, so it sits far down and to the left on Figure~\ref{fig:ch09-2}: SF12 needs about 4.8~dB of $E_b/N_0$ for $10^{-5}$ but carries only 0.003~bit/s/Hz. With BW = 125~kHz the raw bit rate is $\mathrm{SF}\cdot\mathrm{BW}/2^{\mathrm{SF}}$: about 6.8~kbit/s at SF7 and 366~bit/s at SF12, before coding. A frequency offset shifts the FFT bin just as a timing offset does, which makes LoRa forgiving of small offsets but couples frequency and timing errors. Several cubesats and the TinyGS amateur network use it for low-rate telemetry.
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch09_d02}
+\caption{Sidebar: multiple access. Time runs across each grid and frequency up. Amateur satellites share spectrum mainly by FDMA (coordinated frequencies) and by geometry (each satellite is overhead at a different time); a single satellite's beacons share its channel in time. CDMA, as in GPS, lets many transmitters share the same band at once.}\label{fig:ch09-10}
+\end{figure}
+
+\section{Choosing for our link}\label{sec:ch09-9.10}
+
+We now close the loop with Chapters~6 and 7. The question a designer asks is: for the stations we expect, which modulation and data rate give a usable margin over a usable part of the pass? (Sizing the link together with the rest of the spacecraft is the subject of \emph{Concurrent Spacecraft Design}; this book looks at the receiver's side.)
+
+\begin{workedbox}{Worked example~9.3: Select a modulation and data rate for the 1~W, 437~MHz cubesat}
+\begin{steps}
+\item \textbf{Requirement.} AX.25 frames of about 2\,128~bits with no error correction; we want about 90\,\% of frames, so $\mathrm{BER} \le 5\times10^{-5}$. We add an \textbf{implementation-loss allowance of 2~dB} (an assumption; Chapter~17 shows how to measure the real figure) and ask for a \textbf{3~dB margin} on top.
+\item \textbf{Required $E_b/N_0$} (Figure~\ref{fig:ch09-1} and Lab~9): coherent BPSK 8.8~dB; coherent GMSK BT 0.3 9.3~dB; non-coherent 2-FSK 12.7~dB; a simple one-bit differential detector for GFSK BT 0.5, as simulated in Lab~9, 15.2~dB. Adding 2 + 3~dB: 13.8, 14.3, 17.7 and 20.2~dB.
+\item \textbf{Available $C/N_0$} from Worked example~7.4. Station A (today) at 30° elevation: 48.3~dB-Hz. Station B (LNA moved): 54.8~dB-Hz.
+\item \textbf{Maximum bit rate} $R_b = 10^{(C/N_0 - \text{required})/10}$. Station A at 30°: BPSK 2.8~kbit/s, coherent GMSK 2.5~kbit/s, non-coherent FSK 1.2~kbit/s, simple differential GFSK 0.65~kbit/s. Station B at 30°: 12.6, 11.3, 5.2 and 2.9~kbit/s.
+\item \textbf{Read Figure~\ref{fig:ch09-11}.} At 9600~bit/s, coherent GMSK keeps a 3~dB margin above 28° for station B but only above 65° for station A. The simple differential receiver never reaches 3~dB at station A. BPSK at 1200~bit/s keeps 3~dB above 20° even at station A, and over the whole pass at station B.
+\item \textbf{Choose.} For a satellite that must be heard by modest stations like A, 1200~bit/s BPSK (or 9600~bit/s with error correction) is the choice that keeps a margin at station A. If the target stations look like B and use coherent receivers, 9600~bit/s GMSK delivers eight times the data during the top half of each pass. The receiver matters as much as the modulation: the simple differential detector needs about 6~dB more than a coherent receiver, and on BT 0.3 GMSK it does not reach this BER at all (Lab~9).
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch09_closing.png}
+\caption{Margin over BER $5\times 10^{-5}$, after a 2~dB implementation-loss allowance, for four modulation choices through the two eggbeater stations of Chapter~7. Dashed line: the 3~dB design margin. Source: \emph{scripts/ch01-09/ch09\_closing.py}, with the differential-detector requirement from lab09\_ber.py.}\label{fig:ch09-11}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch09_d03}
+\caption{Three questions that narrow the choice. Then size the data rate from the link budget, as in Worked example~9.3.}\label{fig:ch09-12}
+\end{figure}
+
+\begin{trybox}{Try it · Lab~9}
+Use your simulated curves to find the highest data rate each modulation supports at your own station's $C/N_0$, and defend a choice: \hyperref[lab09:step-6]{Lab 9, step 6: pick a modulation that closes the link}.
+\end{trybox}
+
+\begin{keybox}{How would you measure it?}
+Every required $E_b/N_0$ here assumes a perfect receiver in white noise. To know your real margin you need two measurements: the $C/N_0$ your station actually delivers on a pass (Chapter~11 estimates it from the signal), and the $E_b/N_0$ your receiver actually needs, from a BER or frame-error curve measured with known signals (Chapter~17). The difference between that curve and Figure~\ref{fig:ch09-1} is your implementation loss, and it replaces the 2~dB allowance above.
+\end{keybox}
+
+\section{Summary}
+
+\begin{itemize}
+\item Modulations spend two currencies: $E_b/N_0$ for a target BER (power efficiency) and bit/s/Hz (bandwidth efficiency). $E_b/N_0 = C/N_0 - 10\log_{10}R_b$ links them to the budget.
+\item Coherent BPSK, QPSK and MSK need 9.6~dB for BER $10^{-5}$; GMSK BT 0.3 needs 0.5~dB more; non-coherent 2-FSK 13.4~dB. Without error correction, a 2\,128-bit frame needs $\mathrm{BER}\approx 5\times10^{-5}$ for 90\,\% success.
+\item The Shannon bound $E_b/N_0 \ge (2^{\eta}-1)/\eta$, with an absolute floor of −1.59~dB, sits 6–14~dB left of every uncoded scheme; codes close part of the gap at the cost of bandwidth.
+\item Denser constellations shrink $d_{\min}$ (64QAM needs about 13~dB more than QPSK) and raise peak-to-average power. RRC shaping gives an occupied width of $(1+\beta)R_s$ with zero ISI after the matched filter.
+\item Saturated spacecraft amplifiers favour constant-envelope waveforms: FSK, MSK, GMSK and the OQPSK family. Filtered QPSK through a saturated amplifier regrows its spectrum by about 30~dB.
+\item Non-coherent receivers are simpler and tolerate small residual frequency errors but cost 1–6~dB; coherent receivers achieve the best curves but must track phase through Doppler.
+\item For the 1~W, 437~MHz cubesat and the stations of Chapter~7, 9600~bit/s GMSK with a coherent receiver keeps 3~dB of margin above 28° only if the LNA is at the antenna; 1200~bit/s BPSK works for both stations.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item A link delivers $C/N_0$ = 52~dB-Hz. What is $E_b/N_0$ at 1200, 4800 and 9600~bit/s? Which of the modulations in the \S\ref{sec:ch09-9.2} table reach BER $10^{-5}$ at each rate?
+\item Show that QPSK and BPSK have the same BER against $E_b/N_0$ but QPSK needs half the bandwidth. Why, then, would anyone choose BPSK?
+\item Using $(1-\mathrm{BER})^N$, find the BER needed for 99\,\% success of 2\,128-bit frames. How many more decibels of $E_b/N_0$ does coherent BPSK need for that than for 90\,\% success?
+\item Compute the Shannon bound on $E_b/N_0$ at $\eta = 0.5$ and at $\eta = 4$~bit/s/Hz. How far is 64QAM (17.8~dB at 4.44~bit/s/Hz) from the bound?
+\item Conceptual: a team proposes 16QAM for a cubesat downlink ``to save bandwidth''. List two reasons, one from the link budget and one from the amplifier, why this is a poor choice, and suggest an alternative that saves bandwidth with a constant envelope.
+\item A 1200~bit/s BPSK signal at 437~MHz has a ±10~kHz Doppler range and a Doppler rate up to 100~Hz/s. How many bit rates of offset must a frequency search cover? If the carrier loop can pull in from ±50~Hz, how often must the frequency estimate be updated to stay inside that range near closest approach?
+\item LoRa SF10 with BW = 125~kHz: compute the raw bit rate and bandwidth efficiency. Why does a lower bandwidth efficiency let it work at lower $E_b/N_0$?
+\item Repeat Worked example~9.3 for station B at 10° elevation ($C/N_0 = 46.7$~dB-Hz). What is the highest rate for coherent GMSK? Is there a standard rate (1200, 2400, 4800, 9600~bit/s) that still closes?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://www.informit.com/store/digital-communications-fundamentals-and-applications-9780134588568}{B. Sklar and F. Harris, \emph{Digital Communications: Fundamentals and Applications}} — the chapter on modulation and coding trade-offs, and the bandwidth-efficiency plane.
+\item \href{https://ccsds.org/Pubs/401x0b32.pdf}{CCSDS 401.0-B, Radio Frequency and Modulation Systems} — which modulations space agencies recommend, and their bandwidth rules.
+\item \href{https://pysdr.org/content/digital\_modulation.html}{PySDR: digital modulation} and \href{https://pysdr.org/content/pulse\_shaping.html}{pulse shaping} — constellations, RRC filters and eye diagrams in Python.
+\item \href{https://www.amsat.org/amsat/articles/g3ruh/109.html}{J. Miller (G3RUH), ``9600 baud packet radio modem design''} — the origin of the 9600-baud amateur satellite standard.
+\item \href{https://www.ka9q.net/papers/ao40tlm.html}{P. Karn, ``A proposal for a coded AO-40 telemetry format''} — the coded BPSK format used by FUNcube-1.
+\item \href{https://www.irig106.org/docs/106-22/chapter2.pdf}{IRIG 106, Chapter~2} — SOQPSK and the other telemetry waveforms of aeronautical and range telemetry.
+\item \href{https://descanso.jpl.nasa.gov/monograph/mono.html}{JPL DESCANSO monographs} — bandwidth-efficient modulations for deep-space and near-Earth missions.
+\end{itemize}

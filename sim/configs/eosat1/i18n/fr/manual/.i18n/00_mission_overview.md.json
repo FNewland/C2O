@@ -39,8 +39,8 @@
   },
   {
    "id": "eosat-1-mission-overview/4-spacecraft-bus-overview/42-mass-and-power-budget",
-   "en_hash": "cb8dbe753347481a",
-   "fr_hash": "18bd45984e9e6e1b"
+   "en_hash": "c188d05b58f94295",
+   "fr_hash": "8b7ed98697bad624"
   },
   {
    "id": "eosat-1-mission-overview/4-spacecraft-bus-overview/43-redundancy-architecture",
@@ -59,13 +59,13 @@
   },
   {
    "id": "eosat-1-mission-overview/5-ground-segment/52-mission-control-system",
-   "en_hash": "1f496e742426cd6f",
-   "fr_hash": "cc73e09dd56828c1"
+   "en_hash": "603116299a3219fc",
+   "fr_hash": "b2ad0cfb902d09b0"
   },
   {
    "id": "eosat-1-mission-overview/5-ground-segment/53-operator-positions",
-   "en_hash": "c35baf3cace1e55e",
-   "fr_hash": "04fee9e7573be42a"
+   "en_hash": "eefd609abc06746d",
+   "fr_hash": "cf88ef0ea56c4347"
   },
   {
    "id": "eosat-1-mission-overview/6-mission-phases",
@@ -74,8 +74,8 @@
   },
   {
    "id": "eosat-1-mission-overview/6-mission-phases/60-the-on-board-mission-phase--and-what-it-gates",
-   "en_hash": "9ee0d1956c1aaa13",
-   "fr_hash": "4848d0a52bc9cb65"
+   "en_hash": "0e66a834e10f1033",
+   "fr_hash": "921ce54d1f2d4a0d"
   },
   {
    "id": "eosat-1-mission-overview/6-mission-phases/61-separation-sequence",
@@ -98,5 +98,5 @@
    "fr_hash": "691acc88ac99724c"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

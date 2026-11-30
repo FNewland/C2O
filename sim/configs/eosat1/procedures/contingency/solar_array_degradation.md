@@ -8,11 +8,11 @@
 Respond to detected degradation in solar array power output, indicated by array current
 falling below the expected value for the current illumination conditions. EOSAT-1 has six body-mounted panels and two
 deployable solar wings (+/-Y) that together produce approximately 64W at optimal sun angle
-(wings deployed, 0.78 m² total area). A sustained current shortfall of more than 20% from predicted values on either
+(wings deployed, 0.438 m² total area). A sustained current shortfall of more than 20% from predicted values on either
 array requires investigation and potential operational adjustments to maintain a positive
 power budget throughout each orbit.
 
-The spacecraft detects a degraded string (S12 yield monitor, TM(12,9) and S5 event
+The spacecraft detects a degraded string (S12 yield monitor, TM(12,12) and S5 event
 0x914C / 0x914D) but takes no action on it: whether the payload goes off is the
 team's decision, made at Step 4 from how serious the loss is (string yield and power
 balance). If the power really runs out first, the on-board bus-voltage load shed
@@ -33,10 +33,10 @@ not the plan.
 **Verify:** `eps.sa_a_current` (0x0103) — record value and compare to predicted (expected > 1.0A at optimal)
 **Verify:** `eps.sa_b_current` (0x0104) — record value and compare to predicted (expected > 1.0A at optimal)
 **Verify:** `eps.power_gen` (0x0107) — record total generation
-**TC:** `GET_PARAM(param_id=0x014C)` (Service 20, Subtype 3) — `eps.sa_a_yield_pct`
-**TC:** `GET_PARAM(param_id=0x014D)` (Service 20, Subtype 3) — `eps.sa_b_yield_pct`
-**TC:** `GET_PARAM(param_id=0x014E)` (Service 20, Subtype 3) — `eps.sa_string_lit`
-**Verify:** `eps.sa_a_yield_pct` (0x014C) and `eps.sa_b_yield_pct` (0x014D) — the on-board yield of each string against a healthy string at the same sun geometry (valid only while `eps.sa_string_lit` (0x014E) has the string's bit set). Below 70 % for 30 s in sunlight the spacecraft reports it (TM(12,9) and S5 event 0x914C for A, 0x914D for B) and does nothing else: the payload is still as you left it. Check `eps.pl_payload` (0x0113): if it is already OFF, the bus-voltage load shed took it (event 0x0106) and the power situation is already serious
+**TC:** `GET_PARAM(param_id=0x014C)` (Service 20, Subtype 1) — `eps.sa_a_yield_pct`
+**TC:** `GET_PARAM(param_id=0x014D)` (Service 20, Subtype 1) — `eps.sa_b_yield_pct`
+**TC:** `GET_PARAM(param_id=0x014E)` (Service 20, Subtype 1) — `eps.sa_string_lit`
+**Verify:** `eps.sa_a_yield_pct` (0x014C) and `eps.sa_b_yield_pct` (0x014D) — the on-board yield of each string against a healthy string at the same sun geometry (valid only while `eps.sa_string_lit` (0x014E) has the string's bit set). Below 70 % for 30 s in sunlight the spacecraft reports it (TM(12,12) and S5 event 0x914C for A, 0x914D for B) and does nothing else: the payload is still as you left it. Check `eps.pl_payload` (0x0113): if it is already OFF, the bus-voltage load shed took it (event 0x0106) and the power situation is already serious
 **Action:** Calculate percentage shortfall: (predicted - actual) / predicted x 100 for each array
 **GO/NO-GO:** If shortfall > 20% on either array during confirmed sunlit phase, proceed. If < 20%, log for trend monitoring only. -> GO `STEP-2` | NO-GO `STEP-END`
 
@@ -70,7 +70,7 @@ not the plan.
 **LABEL:** `STEP-5`
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1) — reduce from IMAGING to STANDBY
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) within 10s
-**Verify:** `eps.power_cons` (0x0106) decreases by >= 12W
+**Verify:** `eps.power_cons` (0x0106) decreases by >= 3W
 **GO/NO-GO:** Margin still insufficient after STANDBY -> GO `STEP-5B` | NO-GO `STEP-6`
 **LABEL:** `STEP-5B`
 **Note:** Only if the margin is still insufficient after STANDBY.
@@ -98,7 +98,7 @@ would have switched the wrong circuit.
 **Action:** Schedule daily trend comparison for array current vs prediction over next 7 days
 **Action:** Coordinate with mission planning to adjust imaging schedule based on degraded power budget
 **Action:** If single-wing failure confirmed, assess operations on reduced solar area (~42W peak with one wing, ~32W body-only). Check wing deployment status:
-**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 3) — `eps.wing_status`
+**TC:** `GET_PARAM(param_id=0x0144)` (Service 20, Subtype 1) — `eps.wing_status`
 (0x0144 is now in HK SID 1 as well, so an enabled SID 1 already carries it).
 **GO/NO-GO:** Monitoring plan established and operations plan adjusted — recovery complete
 
@@ -115,3 +115,5 @@ would have switched the wrong circuit.
 - [ ] Operations plan adjusted (imaging frequency, heater usage, AOCS mode)
 - [ ] Trend monitoring initiated with daily reporting to Mission Director
 - [ ] Root cause hypothesis documented (cell degradation, deployment, wiring, radiation)
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

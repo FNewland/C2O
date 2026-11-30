@@ -15,7 +15,7 @@ de la capacité de détermination d'attitude et réduit au minimum l'impact sur 
 - [ ] Panne du senseur stellaire 1 détectée — `aocs.st1_status` (0x0240) = 4 (FAILED)
 - [ ] Liaison TT&C active — `ttc.link_status` (0x0501) = 2 (LOCKED)
 - [ ] Directeur de vol informé de l'anomalie du capteur d'attitude
-- [ ] Alimentation du bus du satellite nominale — `eps.bus_voltage` (0x0105) > 30.9 V
+- [ ] Alimentation du bus du satellite nominale — `eps.bus_voltage` (0x0105) > 28.4 V
 
 ## Télémesure requise
 | Paramètre | ID | Valeur attendue |
@@ -32,7 +32,7 @@ de la capacité de détermination d'attitude et réduit au minimum l'impact sur 
 | aocs.css_sun_x | 0x0245 | Vecteur Soleil CSS, X |
 | aocs.css_sun_y | 0x0246 | Vecteur Soleil CSS, Y |
 | aocs.css_sun_z | 0x0247 | Vecteur Soleil CSS, Z |
-| eps.bus_voltage | 0x0105 | > 30.9 V |
+| eps.bus_voltage | 0x0105 | > 28.4 V |
 
 ## Télécommandes requises
 | Commande | Service | Sous-type | Func ID | Description |
@@ -104,7 +104,7 @@ même que traite cette fiche. Le nombre d'étoiles est la confirmation fiable
 que ST1 est sorti de la boucle.
 **Verify:** `aocs.att_error` (0x0217) < 0.1° (pointage fin rétabli)
 **Verify:** `aocs.rate_roll` (0x0204) < 0.01°/s
-**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.053, 0.073] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
+**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.053, 0.073] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
 **Verify:** `aocs.rate_yaw` (0x0206) < 0.01°/s
 **Action:** Consigner la panne de ST1 et l'activation de ST2 dans le rapport d'anomalie.
 **Note:** Le satellite fonctionne désormais sur le seul senseur stellaire restant. Toute
@@ -171,3 +171,5 @@ repli COARSE_SUN (fin de l'étape 5). Consigner dans le rapport d'anomalie la br
   faire remonter l'anomalie immédiatement.
 - Si le bilan de puissance ne permet pas d'alimenter les deux senseurs stellaires simultanément : ne garder que ST2
   sous tension. Ne pas tenter d'alimenter les deux unités si `eps.bat_soc` < 40 %.
+
+**PROCÉDURE SUIVANTE :** CTG-025 (Reprise après perte de capteur SCAO, si en COARSE_SUN ; sinon la fiche interrompue)

@@ -1,4 +1,5 @@
 slot: {en: "Week 2 · Day 5 · CDF Day 4", fr: "Semaine 2 · Jour 5 · jour 4 de CDF"}
+slot_term: {en: "Week 7 · CDF 4 and the PDR", fr: "Semaine 7 · CDF 4 et la PDR"}
 title: {en: "Integration, verification, cost, risk, and the PDR", fr: "Intégration, vérification, coûts, risques, et la PDR"}
 subtitle: {en: "Closing interfaces, the verification matrix, test levels, cost estimates, FMECA, and presenting to a review board", fr: "Fermer les interfaces, la matrice de vérification, les niveaux d'essai, l'estimation des coûts, l'AMDEC, et la présentation devant un comité de revue"}
 slides:
@@ -65,7 +66,9 @@ slides:
   - {f: "R_parallel = 1 − Π (1 − Rᵢ)", d: {en: "Any unit suffices: redundancy removes a single-point failure", fr: "Une seule unité suffit : la redondance supprime un point de défaillance unique"}}
   - {f: "R(t) = e^(−λt)", d: {en: "Constant failure rate λ over mission time t", fr: "Taux de défaillance constant λ sur la durée de mission t"}}
 - kind: bullets
-  k: {en: "PDR-style review, this afternoon", fr: "Revue de type PDR, cet après-midi"}
+  k:
+    term: {en: "PDR-style review, in this week's studio", fr: "Revue de type PDR, dans l'atelier de cette semaine"}
+    intensive: {en: "PDR-style review, this afternoon", fr: "Revue de type PDR, cet après-midi"}
   h: {en: "Does the preliminary design meet the requirements?", fr: "La conception préliminaire satisfait-elle les exigences ?"}
   items:
   - {en: "Design description; mass, power, link and cost budgets with margins", fr: "Description de la conception ; bilans de masse, d'énergie, de liaison et de coûts avec marges"}
@@ -77,5 +80,7 @@ slides:
   h: {en: "Today", fr: "Aujourd'hui"}
   items:
   - {en: "Watch: Interfaces and the N² chart in SpaceCDF; Verification and validation; Cost and design reviews; Risk, failure modes and redundancy", fr: "À regarder : Les interfaces et la matrice N² dans SpaceCDF ; Vérification et validation ; Coûts et revues de conception ; Risques, modes de défaillance et redondance"}
-  - {en: "Morning: close interfaces, V&V, cost, risks. Afternoon: optimiser run, document export, PDR", fr: "Matin : fermer interfaces, V et V, coûts, risques. Après-midi : optimiseur, export des documents, PDR"}
-  - {en: "Next week you fly a spacecraft someone else designed: EOSAT-1", fr: "La semaine prochaine, vous pilotez un satellite conçu par d'autres : EOSAT-1"}
+  - term: {en: "Studio: close interfaces, V&V, cost, risks; optimiser run, document export, then the PDR", fr: "Atelier : fermer interfaces, V et V, coûts, risques ; optimiseur, export des documents, puis la PDR"}
+    intensive: {en: "Morning: close interfaces, V&V, cost, risks. Afternoon: optimiser run, document export, PDR", fr: "Matin : fermer interfaces, V et V, coûts, risques. Après-midi : optimiseur, export des documents, PDR"}
+  - term: {en: "After the PDR you train to fly a spacecraft someone else designed: EOSAT-1 (weeks 8–11)", fr: "Après la PDR, vous vous formez à piloter un satellite conçu par d'autres : EOSAT-1 (semaines 8 à 11)"}
+    intensive: {en: "Next week you fly a spacecraft someone else designed: EOSAT-1", fr: "La semaine prochaine, vous pilotez un satellite conçu par d'autres : EOSAT-1"}

@@ -19,13 +19,13 @@
   },
   {
    "id": "ctg-008-star-tracker-failure/prerequisites",
-   "en_hash": "4481a694b2098a1b",
-   "fr_hash": "c8b7c6cdb58db9c7"
+   "en_hash": "02ab5b47496df1a7",
+   "fr_hash": "bdc18e22979d3704"
   },
   {
    "id": "ctg-008-star-tracker-failure/required-telemetry",
-   "en_hash": "6a286f8e8d1e7067",
-   "fr_hash": "7ffaaa5245fedda8"
+   "en_hash": "165f0999f4d92cfd",
+   "fr_hash": "798ad530f7931a0c"
   },
   {
    "id": "ctg-008-star-tracker-failure/required-commands",
@@ -55,7 +55,7 @@
   {
    "id": "ctg-008-star-tracker-failure/procedure-steps/step-4-isolate-failed-star-tracker-1",
    "en_hash": "bfca337160a1db53",
-   "fr_hash": "5418d5adca688637"
+   "fr_hash": "c96977e0691b2766"
   },
   {
    "id": "ctg-008-star-tracker-failure/procedure-steps/step-5-fallback-both-star-trackers-failed-enter-coarsesun-mode",
@@ -74,9 +74,9 @@
   },
   {
    "id": "ctg-008-star-tracker-failure/contingency",
-   "en_hash": "663a5317a92a6995",
-   "fr_hash": "e284194cb01d1f0c"
+   "en_hash": "096adf358f6125cd",
+   "fr_hash": "950f3a5b0cfac481"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

@@ -163,7 +163,7 @@ During commissioning, consult this document immediately when encountering unexpe
 ### Failure: Battery Voltage Below Minimum Threshold {#failure-battery-voltage-below-minimum-threshold}
 
 **Symptoms:**
-- Battery voltage telemetry < 29.6 V (or defined minimum)
+- Battery voltage telemetry < 28.4 V (or defined minimum)
 - Voltage trending downward across consecutive beacons
 - EPS load shedding may be active
 - Battery temperature nominal
@@ -196,7 +196,7 @@ During commissioning, consult this document immediately when encountering unexpe
 - Transient spikes or sustained deviation observed
 - Correlates with load switching events
 
-**Procedure:** [CTG-022](../procedures/contingency/bus_failure_isolation.md) (bus_failure_isolation.md) or [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
+**Procedure:** [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
 
 **Recovery:** Issue isolation command to identify faulty power distribution path. If primary bus fails, switch loads to secondary bus (CTG-017). If both buses affected, suspect battery or regulator fault—escalate to CTG-013 or contact Flight Director. Return to normal operations only after voltage stable for 10 minutes.
 
@@ -251,7 +251,7 @@ During commissioning, consult this document immediately when encountering unexpe
 ### Failure: Time Set Command Rejected {#failure-time-set-command-rejected}
 
 **Symptoms:**
-- S9.1 (`SET_TIME`) command rejected or not acknowledged
+- S9.128 (`SET_TIME`) command rejected or not acknowledged
 - Time value in OBC not updating
 - OBC may be in wrong mode for time commands
 - Time offset error flagged in response
@@ -344,7 +344,7 @@ During commissioning, consult this document immediately when encountering unexpe
 
 **Procedure:** [CTG-002](../procedures/contingency/aocs_anomaly.md) (aocs_anomaly.md)
 
-**Recovery:** Verify AOCS has power, OBC is operational, and attitude sensor data valid. Check reaction wheel health telemetry for mechanical faults. Retry detumble command with brief delay. If AOCS remains unresponsive, confirm star tracker and rate gyro powered. Escalate to CTG-026 if reaction wheel suspected stuck.
+**Recovery:** Verify AOCS has power, OBC is operational, and attitude sensor data valid. Check reaction wheel health telemetry for mechanical faults. Retry detumble command with brief delay. If AOCS remains unresponsive, confirm star tracker and rate gyro powered. Escalate to CTG-007 if reaction wheel suspected stuck (CTG-026 is merged into it).
 
 ---
 
@@ -356,7 +356,7 @@ During commissioning, consult this document immediately when encountering unexpe
 - Mechanical vibration or friction noise detected on spacecraft
 - Torque produced by wheel significantly reduced
 
-**Procedure:** [CTG-026](../procedures/contingency/aocs_actuator_stuck_recovery.md) (aocs_actuator_stuck_recovery.md) or [CTG-007](../procedures/contingency/reaction_wheel_anomaly.md) (reaction_wheel_anomaly.md)
+**Procedure:** [CTG-007](../procedures/contingency/reaction_wheel_anomaly.md) (reaction_wheel_anomaly.md)
 
 **Recovery:** If wheel is stuck, do not force—confirm fault via telemetry. AOCS can continue with 2 of 3 wheels; isolate faulty wheel and use redundant wheels for attitude control. Issue mechanical impulse command (brief reverse acceleration) to free wheel if safe. If wheel remains stuck, document for post-mission analysis and continue with available actuation.
 
@@ -564,7 +564,7 @@ During commissioning, consult this document immediately when encountering unexpe
 - Redundant bus not activated
 - Power distribution unchanged
 
-**Procedure:** [CTG-022](../procedures/contingency/bus_failure_isolation.md) (bus_failure_isolation.md) or [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
+**Procedure:** [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
 
 **Recovery:** Verify EPS switchover hardware is functional. Check for voltage conditions preventing switch (may require manual threshold override). Confirm secondary bus is healthy before retrying. If switchover command still fails, suspect EPS firmware or switch hardware fault. Escalate to Flight Director and proceed with remaining redundancy tests on other systems.
 

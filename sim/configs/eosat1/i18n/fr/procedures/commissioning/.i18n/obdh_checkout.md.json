@@ -34,18 +34,18 @@
   },
   {
    "id": "com-007-obdh-checkout/procedure-steps/step-2-check-cpu-utilization",
-   "en_hash": "c75b1888a3db3de1",
-   "fr_hash": "d526416b1fc8bf89"
+   "en_hash": "251dac1d05e35094",
+   "fr_hash": "30f5d9a6696e0580"
   },
   {
    "id": "com-007-obdh-checkout/procedure-steps/step-3-verify-memory-status",
-   "en_hash": "c4de09921da39639",
-   "fr_hash": "627e4a937f8deeb5"
+   "en_hash": "8948ac4a5eab5d07",
+   "fr_hash": "6d660c60ec97a2e1"
   },
   {
    "id": "com-007-obdh-checkout/procedure-steps/step-4-check-tc-tm-packet-counters",
-   "en_hash": "6252536d7decb65c",
-   "fr_hash": "518d0449a3dcaf4c"
+   "en_hash": "17e396340a679a81",
+   "fr_hash": "2cf0ce2638752c52"
   },
   {
    "id": "com-007-obdh-checkout/procedure-steps/step-5-confirm-nominal-mode-services",
@@ -54,13 +54,13 @@
   },
   {
    "id": "com-007-obdh-checkout/procedure-steps/step-6-verify-autonomous-hk-generation",
-   "en_hash": "244b6bd115364ff7",
-   "fr_hash": "1447617de3f9b1ea"
+   "en_hash": "08338c9111ab3d36",
+   "fr_hash": "f2d6b739906ad418"
   },
   {
    "id": "com-007-obdh-checkout/procedure-steps/step-7-verify-watchdog-timer",
-   "en_hash": "70debd820b35932d",
-   "fr_hash": "9efedd6d5f154f00"
+   "en_hash": "219edeab752a283a",
+   "fr_hash": "41efc157c28395ea"
   },
   {
    "id": "com-007-obdh-checkout/procedure-steps/step-8-test-obc-mode-excursion-nominal-safe-nominal",
@@ -88,5 +88,5 @@
    "fr_hash": "4d3ee08a3ce59952"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

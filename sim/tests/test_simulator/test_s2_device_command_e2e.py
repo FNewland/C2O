@@ -27,8 +27,8 @@ def _engine():
     return eng
 
 
-def _send_s2(eng, hexstr):
-    eng._dispatch_tc(build_tc_packet(100, 2, 1, bytes.fromhex(hexstr)))
+def _send_s2(eng, hexstr, subtype=1):
+    eng._dispatch_tc(build_tc_packet(100, 2, subtype, bytes.fromhex(hexstr)))
     subs = []
     while not eng.tm_queue.empty():
         d = decommutate_packet(eng.tm_queue.get_nowait())
@@ -54,8 +54,11 @@ def test_s2_gps_device_command_accepted_and_executes():
     assert aocs._state.device_states.get(0x020F) is True
 
 
-def test_s2_status_report_returns_s2_6():
+def test_s2_status_report_returns_s2_9():
     eng = _engine()
-    subs = _send_s2(eng, "020F")  # S2.6 report status (device_id only)
-    # Should not be rejected; a S2.6 status report is returned
+    # TC(2,8) acquire device status (device_id only) — ECSS-E-ST-70-41C;
+    # it was TC(2,6) before the 2026-11 renumbering.
+    subs = _send_s2(eng, "020F", subtype=8)
+    # Should not be rejected; a TM(2,9) device data report is returned
     assert (1, 2) not in subs
+    assert (2, 9) in subs, f"no TM(2,9) status report: {subs}"

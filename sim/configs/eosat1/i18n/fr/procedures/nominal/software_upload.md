@@ -34,18 +34,18 @@ de banc d'amorçage : l'image précédente n'est pas conservée à bord, et rev
 **Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL)
 **Verify:** `obdh.cpu_load` (0x0302) < 50 % (marge pour le traitement du chargement)
 **Verify:** `obdh.mmm_used` (0x0303) < 70 % (mémoire libre suffisante pour l'image)
-**Verify:** `obdh.mem_errors` (0x031E) sans augmentation --- la consigner comme référence de cette fiche. Le compteur inclut les perturbations corrigées par l'EDAC, qui s'accumulent en orbite (2 après ~3 h le 2026-11-02), donc 0 n'est pas la valeur saine ; une AUGMENTATION pendant le chargement est la panne
+**Verify:** `obdh.mem_errors` (0x031E) sans augmentation --- la consigner comme référence de cette fiche. Le compteur inclut les perturbations corrigées par l'EDAC, qui s'accumulent en orbite (2 après ~3 h le 2026-11-02), donc 0 n'est pas la valeur saine ; une AUGMENTATION pendant le chargement est la panne
 **Verify:** `obdh.heap_usage` (0x031D) < 60 % (tas suffisant pour la tâche de chargement)
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- demander les données de servitude EPS
 **Verify:** `eps.bat_soc` (0x0101) > 60 %
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1 V
+**Verify:** `eps.bus_voltage` (0x0105) > 29.8 V
 **GO/NO-GO:** Le directeur de vol confirme le GO pour le chargement. Si un paramètre est limite, se mettre en attente (HOLD).
 
 ### Étape 2 --- Suspendre les tâches de bord non critiques
-**TC:** `DISABLE_SCHEDULE` (Service 11, Subtype 9) --- suspendre l'ordonnancement de bord
+**TC:** `DISABLE_SCHEDULE` (Service 11, Subtype 2) --- suspendre l'ordonnancement de bord
 **Note:** Était `FUNC_PERFORM func_id=10`. La fonction S8 10 est `AOCS_SLEW_TO` — un
 basculement d'attitude. Il n'existe pas de commande générique FUNC_PERFORM ; la suspension du
-plan des télécommandes datées est le sous-type 9 du S11.
+plan des télécommandes datées est le sous-type 2 du S11.
 **Verify:** acceptation de la commande sous 5 s
 **TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1) --- charge utile OFF (si ce n'est pas déjà le cas)
 **Verify:** `payload.mode` (0x0600) = 0 (OFF) sous 10 s
@@ -111,12 +111,12 @@ commande d'application directe du correctif. Consulter l'ingénieur OBDH pour l'
 **Action:** Attendre la séquence d'amorçage --- l'OBC ne répond plus pendant environ 60 s.
 **Verify:** `obdh.mode` (0x0300) répond dans les 90 s qui suivent la commande de redémarrage
 **Verify:** `obdh.sw_image` (0x0311) = 0 (BOOTLOADER) sur la balise (SID 11) sous 90 s. Un `OBC_REBOOT` commandé aboutit sur le chargeur d'amorçage et, lors de l'essai du 2026-11-02, y est RESTÉ jusqu'à `OBC_BOOT_APP` (pas d'amorçage automatique après 45 s), et le chargeur d'amorçage n'émet que le SID 11 — un 1 lu avant la balise suivante est la valeur d'avant le redémarrage
-**TC:** `OBC_BOOT_APP` (Service 8, Subtype 1, func_id 55) --- amorcer la nouvelle image applicative (fenêtre de CRC de 10 s ; attendre son S1.7)
+**TC:** `OBC_BOOT_APP` (Service 8, Subtype 1, func_id 55) --- amorcer la nouvelle image applicative (fenêtre de CRC de 10 s ; attendre son S1.7)
 **Verify:** `obdh.sw_image` (0x0311) = 1 (application, et non chargeur d'amorçage) sous 45 s
-**TC:** `HK_ENABLE(sid=4)` (Service 3, Subtype 5) --- l'amorçage de l'application réapplique `default_enabled_sids: [1, 11]` ; réactiver tous les autres SID utilisés pendant le passage (2, 3, 5, 6, 7, 12 comme dans LEOP-001 / LEOP-007 / COM-009)
-**TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50) --- rendre NOMINAL explicite : le redémarrage met l'OBC en SAFE (`obdh.mode` = 1) dans le chargeur d'amorçage et un amorçage applicatif réussi rétablit normalement 0 ; l'étape 8 le vérifie
+**TC:** `HK_ENABLE(sid=4)` (Service 3, Subtype 5) --- l'amorçage de l'application réapplique `default_enabled_sids: [1, 11]` ; réactiver tous les autres SID utilisés pendant le passage (2, 3, 5, 6, 7, 12 comme dans LEOP-001 / LEOP-007 / COM-009)
+**TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50) --- rendre NOMINAL explicite : le redémarrage met l'OBC en SAFE (`obdh.mode` = 1) dans le chargeur d'amorçage et un amorçage applicatif réussi rétablit normalement 0 ; l'étape 8 le vérifie
 **Note:** Le redémarrage remet aussi l'horloge de l'OBC à J2000 (resynchroniser avec NOM-008) et la phase du satellite vaut 4 après l'amorçage, et non 6 : le directeur de vol la redéclare avec `SYS_SET_MISSION_PHASE(phase=6)` (func 120) avant de rendre la main aux opérations courantes.
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.last_reboot_cause` (0x0316) = 1 (commandé)
 **Verify:** `obdh.active_obc` (0x030C) inchangé (même unité OBC qu'avant)
 **Critique :** Si l'OBC ne répond pas sous 120 s, ou s'il démarre sur le chargeur d'amorçage (sw_image=0),
@@ -129,7 +129,7 @@ la nouvelle image a peut-être échoué à la validation d'amorçage. Exécuter 
 **Verify:** `obdh.cpu_load` (0x0302) < 50 %
 **Verify:** `obdh.mem_errors` (0x031E) = la référence de l'étape 1 (aucune nouvelle erreur pendant le chargement)
 **Verify:** `obdh.bus_a_status` (0x030F) = 0 (OK) --- communication par bus CAN rétablie
-**TC:** `ENABLE_SCHEDULE` (Service 11, Subtype 13) --- reprendre l'ordonnancement de bord
+**TC:** `ENABLE_SCHEDULE` (Service 11, Subtype 1) --- reprendre l'ordonnancement de bord
 **Note:** Était `FUNC_PERFORM func_id=11`, qui correspond à `AOCS_CHECK_MOMENTUM`.
 **Verify:** acceptation de la commande sous 5 s
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- vérifier la communication avec le sous-système EPS
@@ -202,3 +202,5 @@ somme de contrôle, anomalies éventuellement observées.
 ---
 *AIG --- contenu généré par l'intelligence artificielle*
 *Référence : https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
+
+**PROCÉDURE SUIVANTE :** NOM-008 (Synchronisation de l'horloge)

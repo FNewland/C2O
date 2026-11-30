@@ -46,7 +46,7 @@ magnetorquers.
 **TC:** `AOCS_ENABLE_WHEEL(wheel_idx=1)` (Service 8, Subtype 1, func_id 3)
 **TC:** `AOCS_ENABLE_WHEEL(wheel_idx=2)` (Service 8, Subtype 1, func_id 3)
 **TC:** `AOCS_ENABLE_WHEEL(wheel_idx=3)` (Service 8, Subtype 1, func_id 3)
-**TC:** `GET_PARAM(param_id=0x0260)` (Service 20, Subtype 3) — `aocs.wheels_enabled` (on-demand: no HK SID carries it)
+**TC:** `GET_PARAM(param_id=0x0260)` (Service 20, Subtype 1) — `aocs.wheels_enabled` (on-demand: no HK SID carries it)
 **Verify:** `aocs.wheels_enabled` (0x0260) == 4 within 10s
 **Verify:** `aocs.rw1_enabled` (0x0254) == 1 within 10s
 **Verify:** `aocs.rw2_enabled` (0x0255) == 1 within 10s
@@ -122,11 +122,11 @@ shadow-side handover of the same commanded state
 **GO/NO-GO:** RW4 speed control verified in both directions
 
 ### Step 7 — Check Wheel Temperatures
-**TC:** `GET_PARAM(param_id=0x0218)` (Service 20, Subtype 3) — `aocs.rw1_temp`
-**TC:** `GET_PARAM(param_id=0x0219)` (Service 20, Subtype 3) — `aocs.rw2_temp`
-**TC:** `GET_PARAM(param_id=0x021A)` (Service 20, Subtype 3) — `aocs.rw3_temp`
-**TC:** `GET_PARAM(param_id=0x021B)` (Service 20, Subtype 3) — `aocs.rw4_temp`
-**Verify:** All wheel temperatures in range [-10C, +55C] within 10s
+**TC:** `GET_PARAM(param_id=0x0218)` (Service 20, Subtype 1) — `aocs.rw1_temp`
+**TC:** `GET_PARAM(param_id=0x0219)` (Service 20, Subtype 1) — `aocs.rw2_temp`
+**TC:** `GET_PARAM(param_id=0x021A)` (Service 20, Subtype 1) — `aocs.rw3_temp`
+**TC:** `GET_PARAM(param_id=0x021B)` (Service 20, Subtype 1) — `aocs.rw4_temp`
+**Verify:** All wheel temperatures in range [0C, +55C] within 10s (below 0C is the MCS yellow limit)
 **Note:** 0x028A-0x028D are not wheel temperatures; only 0x0218-0x021B are.
 **Action:** Post-test temperatures may be slightly elevated. Record for trending.
 **GO/NO-GO:** All wheel temperatures within operational limits

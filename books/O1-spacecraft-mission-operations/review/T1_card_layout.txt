@@ -1,0 +1,70 @@
+COM-001: starts p.14 (verso), steps p.15–16  ** steps overflow the facing page by 1 page(s) **
+COM-002: starts p.18 (verso), steps p.19–21  ** steps overflow the facing page by 2 page(s) **
+COM-003: starts p.22 (verso), steps p.25–28  ** brief side runs onto p.23; steps overflow the facing page by 3 page(s) **
+COM-004: starts p.30 (verso), steps p.31–34  ** steps overflow the facing page by 3 page(s) **
+COM-005: starts p.36 (verso), steps p.39–40  ** brief side runs onto p.37; steps overflow the facing page by 1 page(s) **
+COM-006: starts p.42 (verso), steps p.43–47  ** steps overflow the facing page by 4 page(s) **
+COM-007: starts p.48 (verso), steps p.49–51  ** steps overflow the facing page by 2 page(s) **
+COM-008: starts p.52 (verso), steps p.53–55  ** steps overflow the facing page by 2 page(s) **
+COM-009: starts p.56 (verso), steps p.59–61  ** brief side runs onto p.57; steps overflow the facing page by 2 page(s) **
+COM-010: starts p.62 (verso), steps p.63–66  ** steps overflow the facing page by 3 page(s) **
+COM-011: starts p.68 (verso), steps p.69–73  ** steps overflow the facing page by 4 page(s) **
+COM-012: starts p.74 (verso), steps p.75–80  ** steps overflow the facing page by 5 page(s) **
+COM-013: starts p.82 (verso), steps p.85–88  ** brief side runs onto p.83; steps overflow the facing page by 3 page(s) **
+CTG-001: starts p.90 (verso), steps p.93–96  ** brief side runs onto p.91; steps overflow the facing page by 3 page(s) **
+CTG-002: starts p.98 (verso), steps p.99–100  ** steps overflow the facing page by 1 page(s) **
+CTG-003: starts p.102 (verso), steps p.105–107  ** brief side runs onto p.103; steps overflow the facing page by 2 page(s) **
+CTG-004: quick card on p.108; content 2.98 in of 3.62 in
+CTG-005: starts p.110 (verso), steps p.113–115  ** brief side runs onto p.111; steps overflow the facing page by 2 page(s) **
+CTG-006: quick card on p.116; content 3.11 in of 3.62 in
+CTG-007: starts p.118 (verso), steps p.119–121  ** steps overflow the facing page by 2 page(s) **
+CTG-008: starts p.122 (verso), steps p.125–127  ** brief side runs onto p.123; steps overflow the facing page by 2 page(s) **
+CTG-009: starts p.128 (verso), steps p.131–133  ** brief side runs onto p.129; steps overflow the facing page by 2 page(s) **
+CTG-010: starts p.134 (verso), steps p.135–137  ** steps overflow the facing page by 2 page(s) **
+CTG-011: starts p.138 (verso), steps p.141–143  ** brief side runs onto p.139; steps overflow the facing page by 2 page(s) **
+CTG-012: quick card on p.144; content 2.98 in of 3.62 in
+CTG-013: quick card on p.144; content 3.11 in of 3.81 in
+CTG-014: quick card on p.145; content 2.64 in of 3.62 in
+CTG-015: quick card on p.145; content 3.26 in of 3.81 in
+CTG-016: quick card on p.146; content 2.82 in of 3.62 in
+CTG-017: quick card on p.146; content 2.79 in of 3.81 in
+CTG-018: quick card on p.147; content 1.68 in of 3.62 in
+CTG-019: starts p.148 (verso), steps p.151–154  ** brief side runs onto p.149; steps overflow the facing page by 3 page(s) **
+CTG-020: quick card on p.155; content 2.95 in of 3.62 in
+CTG-021: starts p.156 (verso), steps p.159–164  ** brief side runs onto p.157; steps overflow the facing page by 5 page(s) **
+CTG-022: quick card on p.165; content 2.95 in of 3.62 in
+CTG-023: quick card on p.165; content 3.66 in of 3.81 in
+CTG-024: quick card on p.166; content 3.61 in of 3.62 in
+CTG-025: quick card on p.166; content 3.66 in of 3.81 in
+CTG-026: quick card on p.167; content 3.61 in of 3.62 in
+CTG-027: starts p.168 (verso), steps p.169–172  ** steps overflow the facing page by 3 page(s) **
+CTG-028: quick card on p.173; content 2.82 in of 3.62 in
+CTG-029: quick card on p.173; content 3.66 in of 3.81 in
+CTG-030: quick card on p.174; content 3.74 in of 3.62 in  ** OVERFLOW: shorten the quick block **
+EMG-001: starts p.176 (verso), steps p.179–183  ** brief side runs onto p.177; steps overflow the facing page by 4 page(s) **
+EMG-002: starts p.184 (verso), steps p.185–189  ** steps overflow the facing page by 4 page(s) **
+EMG-003: starts p.190 (verso), steps p.191–196  ** steps overflow the facing page by 5 page(s) **
+EMG-004: starts p.198 (verso), steps p.199–201  ** steps overflow the facing page by 2 page(s) **
+EMG-005: starts p.202 (verso), steps p.203–205  ** steps overflow the facing page by 2 page(s) **
+EMG-006: starts p.206 (verso), steps p.209–211  ** brief side runs onto p.207; steps overflow the facing page by 2 page(s) **
+LEOP-001: starts p.212 (verso), steps p.215–219  ** brief side runs onto p.213; steps overflow the facing page by 4 page(s) **
+LEOP-002: starts p.220 (verso), steps p.221–222  ** steps overflow the facing page by 1 page(s) **
+LEOP-003: starts p.224 (verso), steps p.227–230  ** brief side runs onto p.225; steps overflow the facing page by 3 page(s) **
+LEOP-004: starts p.232 (verso), steps p.235–237  ** brief side runs onto p.233; steps overflow the facing page by 2 page(s) **
+LEOP-005: starts p.238 (verso), steps p.241–242  ** brief side runs onto p.239; steps overflow the facing page by 1 page(s) **
+LEOP-006: starts p.244 (verso), steps p.247–252  ** brief side runs onto p.245; steps overflow the facing page by 5 page(s) **
+LEOP-007: starts p.254 (verso), steps p.257–259  ** brief side runs onto p.255; steps overflow the facing page by 2 page(s) **
+NOM-001: starts p.260 (verso), steps p.261–263  ** steps overflow the facing page by 2 page(s) **
+NOM-002: starts p.264 (verso), steps p.265–267  ** steps overflow the facing page by 2 page(s) **
+NOM-003: starts p.268 (verso), steps p.269–271  ** steps overflow the facing page by 2 page(s) **
+NOM-004: starts p.272 (verso), steps p.275–276  ** brief side runs onto p.273; steps overflow the facing page by 1 page(s) **
+NOM-005: starts p.278 (verso), steps p.279–281  ** steps overflow the facing page by 2 page(s) **
+NOM-006: starts p.282 (verso), steps p.283–288  ** steps overflow the facing page by 5 page(s) **
+NOM-007: starts p.290 (verso), steps p.291–293  ** steps overflow the facing page by 2 page(s) **
+NOM-008: starts p.294 (verso), steps p.295–297  ** steps overflow the facing page by 2 page(s) **
+NOM-009: starts p.298 (verso), steps p.299–302  ** steps overflow the facing page by 3 page(s) **
+NOM-010: starts p.304 (verso), steps p.307–309  ** brief side runs onto p.305; steps overflow the facing page by 2 page(s) **
+NOM-011: starts p.310 (verso), steps p.313–316  ** brief side runs onto p.312; steps overflow the facing page by 3 page(s) **
+NOM-012: quick card on p.317; content 2.95 in of 3.62 in
+NOM-013: starts p.318 (verso), steps p.319–321  ** steps overflow the facing page by 2 page(s) **
+NOM-014: starts p.322 (verso), steps p.325–328  ** brief side runs onto p.323; steps overflow the facing page by 3 page(s) **

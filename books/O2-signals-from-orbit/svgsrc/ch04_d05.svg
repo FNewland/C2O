@@ -1,0 +1,20 @@
+<svg viewBox="0 0 640 246" role="img" aria-label="A straight satellite track past a station. At three positions the velocity is split into a component along the line of sight. Approaching: large component toward the station, positive Doppler. At closest approach: zero component, zero Doppler, changing fastest. Receding: large component away, negative Doppler.">
+<defs><marker id="c04c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="c04cs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fig-sig"/></marker></defs>
+<line x1="10" y1="50" x2="632" y2="50" stroke="currentColor" stroke-dasharray="5 4"/>
+<circle cx="320" cy="210" r="6" class="fig-acc"/>
+<g stroke="currentColor" fill="none" stroke-opacity=".45"><line x1="320" y1="210" x2="60" y2="50"/><line x1="320" y1="210" x2="320" y2="50"/><line x1="320" y1="210" x2="560" y2="50"/></g>
+<rect x="52" y="44" width="16" height="12" class="fig-sig"/><rect x="312" y="44" width="16" height="12" class="fig-sig"/><rect x="552" y="44" width="16" height="12" class="fig-sig"/>
+<g stroke="currentColor" fill="none" stroke-width="1.8"><line x1="60" y1="50" x2="130" y2="50" marker-end="url(#c04c)"/><line x1="320" y1="50" x2="390" y2="50" marker-end="url(#c04c)"/><line x1="560" y1="50" x2="630" y2="50" marker-end="url(#c04c)"/></g>
+<g class="fig-sig" stroke-width="2" fill="none"><line x1="60" y1="50" x2="110.8" y2="81.2" marker-end="url(#c04cs)"/><line x1="560" y1="50" x2="608.5" y2="17.7" marker-end="url(#c04cs)"/></g>
+<text x="64" y="30" font-size="15" fill="currentColor" text-anchor="middle">approaching</text>
+<text x="320" y="30" font-size="15" fill="currentColor" text-anchor="middle">closest approach</text>
+<text x="522" y="30" font-size="15" fill="currentColor" text-anchor="middle">receding</text>
+<text x="95" y="128" font-size="15" fill="currentColor" text-anchor="middle">toward station:</text>
+<text x="34" y="146" font-size="15" fill="currentColor">f<tspan dy="4" font-size="14.4">D</tspan><tspan dy="-4">​</tspan> large, positive</text>
+<text x="326" y="82" font-size="15" fill="currentColor" text-anchor="start">across the line of</text>
+<text x="326" y="100" font-size="15" fill="currentColor">sight: f<tspan dy="4" font-size="14.4">D</tspan><tspan dy="-4">​</tspan> = 0,</text>
+<text x="326" y="118" font-size="15" fill="currentColor" text-anchor="start">changing fastest</text>
+<text x="560" y="128" font-size="15" fill="currentColor" text-anchor="middle">away from station:</text>
+<text x="494" y="146" font-size="15" fill="currentColor">f<tspan dy="4" font-size="14.4">D</tspan><tspan dy="-4">​</tspan> large, negative</text>
+<text x="320" y="236" font-size="15" fill="currentColor" text-anchor="middle">station</text></svg>

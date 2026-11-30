@@ -44,23 +44,23 @@
   },
   {
    "id": "com-009-payload-power-on/procedure-steps/step-4-verify-payload-power-draw",
-   "en_hash": "c1919deed2bf1274",
-   "fr_hash": "8de92edce85402bc"
+   "en_hash": "424126202f6eaffa",
+   "fr_hash": "fe5b330bbc1c34dc"
   },
   {
    "id": "com-009-payload-power-on/procedure-steps/step-5-verify-payload-electronics-health",
-   "en_hash": "465aef1c5186913c",
-   "fr_hash": "004c3831d10b9f12"
+   "en_hash": "a4ef07c200d68b82",
+   "fr_hash": "9dc4144cfcedc8ae"
   },
   {
    "id": "com-009-payload-power-on/procedure-steps/step-6-check-fpa-temperature-pre-cooler",
-   "en_hash": "0a56ba00357cfe43",
-   "fr_hash": "23d2d542baf76944"
+   "en_hash": "3a360d30a2e330fc",
+   "fr_hash": "dd52a9ab62428d36"
   },
   {
    "id": "com-009-payload-power-on/procedure-steps/step-7-verify-payload-data-interface",
-   "en_hash": "a43b96710c35f7f1",
-   "fr_hash": "f6b58f33977a48e5"
+   "en_hash": "be18c4b5d2120d8e",
+   "fr_hash": "d6949b3585e56d2d"
   },
   {
    "id": "com-009-payload-power-on/procedure-steps/step-8-maintain-standby-for-thermal-stabilization",
@@ -74,8 +74,8 @@
   },
   {
    "id": "com-009-payload-power-on/off-nominal-handling",
-   "en_hash": "227a7c5ab82bc3d3",
-   "fr_hash": "b3f52f3f6af70ccc"
+   "en_hash": "7799501bd22d84d6",
+   "fr_hash": "a2dd8b04008cb692"
   },
   {
    "id": "com-009-payload-power-on/post-conditions",
@@ -88,5 +88,5 @@
    "fr_hash": "88218906d72b5eaa"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

@@ -1,0 +1,426 @@
+\chapter{From antenna to samples}\label{page:ch08}
+\begin{lede}The antenna delivers a voltage at hundreds of megahertz. A computer needs a list of numbers. This chapter follows the signal through the radio front end into a file, and shows how to read that file without fooling yourself.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Explain superheterodyne and direct-conversion receivers, and quadrature downconversion to I and Q.
+\item Apply the Nyquist criterion to real and complex sampling, and predict where an out-of-band signal aliases.
+\item Relate ADC bits to dynamic range, and set gain so that a weak signal is neither quantised away nor clipped.
+\item Compute FFT bin width and processing gain, and choose a sample rate and FFT size for a target resolution.
+\item Make a spectrum and a waterfall from a raw IQ file, and channelise a signal (mix, filter, decimate).
+\item Identify front-end artefacts (DC spike, IQ imbalance, LO ppm offset, clipping), record IQ with SigMF metadata, and check a recording for lost samples.
+\end{itemize}
+\end{keybox}
+
+\cref{page:ch01} described a radio wave with a phasor, a rotating arrow, and \cref{page:ch02} drew modulations as points in the I/Q plane. Both pictures assumed we could see the wave's amplitude and phase directly. A radio cannot: it sees a real voltage oscillating 437 million times a second. This chapter explains how a software-defined radio (SDR) turns that voltage into the stream of complex numbers that every later chapter processes, and what can go wrong on the way.
+
+The running example is a 301\,s recording of the T-MicroSat-2 cubesat, a 9600-baud GMSK beacon on 401.025\,MHz, recorded with an RTL-SDR in Cambridge, Ontario, and channelised to 100\,kS/s with 0\,Hz at the nominal downlink frequency.
+
+\section{Two ways down from radio frequency}\label{sec:ch08-8.1}
+
+No affordable converter samples a 437\,MHz voltage directly with enough resolution. Every receiver first moves the signal to a lower frequency by \phantomsection\label{ch08:t-mixing}\term{mixing}: multiplying it by a locally generated sinusoid, the \phantomsection\label{ch08:t-local-oscillator}\term{local oscillator} (LO). There are two classic designs (Figure~\ref{fig:ch08-1}).
+
+\begin{itemize}
+\item A \phantomsection\label{ch08:t-superheterodyne-receiver}\term{superheterodyne} receiver mixes the signal down to a fixed \phantomsection\label{ch08:t-intermediate-frequency}\term{intermediate frequency} (IF), filters it there with a sharp, fixed filter, and then digitises it or mixes it again. Mixing a real signal with a real LO makes two inputs land on the same IF: the wanted one at $f_\mathrm{LO} + f_\mathrm{IF}$ and an \phantomsection\label{ch08:t-image}\term{image} at $f_\mathrm{LO} - f_\mathrm{IF}$. The RF filter before the mixer must remove the image. The RTL-SDR's R820T tuner works this way, with a low IF of a few megahertz that the RTL2832U chip digitises and moves to 0\,Hz digitally.
+\item A \phantomsection\label{ch08:t-direct-conversion-receiver}\term{direct-conversion} (zero-IF) receiver mixes straight to 0\,Hz with two mixers driven a quarter-cycle apart (\S\ref{sec:ch08-8.2}). It has no image filter to build, but any LO leakage or DC offset lands exactly on 0\,Hz, and any mismatch between the two paths creates a mirror image (\S\ref{sec:ch08-8.10}). The HackRF One works this way in its final stage. At satellite frequencies it first mixes the signal up to an IF near 2.6\,GHz; its MAX2837 (MAX2839 on r9 boards) then mixes that IF straight to 0\,Hz. The DC and mirror effects come from that last stage.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch08_d01}
+\caption{Two receiver architectures. Both end with the same thing: a stream of complex samples $I + jQ$ centred on the tuned frequency.}\label{fig:ch08-1}
+\end{figure}
+
+\section{Quadrature downconversion: where I and Q come from}\label{sec:ch08-8.2}
+
+Multiplying by a complex exponential shifts every frequency by the same amount, because exponents add:
+
+\begin{equation}
+e^{j2\pi f t}\cdot e^{-j2\pi f_\mathrm{LO} t} = e^{j2\pi (f - f_\mathrm{LO}) t}
+\label{eq:ch08-mix}
+\end{equation}
+\eqwhere{A component at $f$ moves to $f - f_\mathrm{LO}$. Nothing else changes: amplitude and phase are kept.}
+
+A circuit cannot multiply by a complex number, but $e^{-j2\pi f_\mathrm{LO} t} = \cos(2\pi f_\mathrm{LO} t) - j\sin(2\pi f_\mathrm{LO} t)$. So the radio uses two real mixers, one driven by the cosine and one by minus the sine, a quarter-cycle apart. Their low-pass-filtered outputs are the real and imaginary parts of the shifted signal: the \phantomsection\label{ch08:t-in-phase}\term{in-phase} (I) and \phantomsection\label{ch08:t-quadrature}\term{quadrature} (Q) components (Figure~\ref{fig:ch08-2}). Together they are the \phantomsection\label{ch08:t-complex-baseband}\term{complex baseband} signal: the same information as the radio signal, centred near 0\,Hz and slow enough to sample.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch08_d02}
+\caption{A quadrature downconverter, the front half of every direct-conversion SDR (and the digital back half of a low-IF one). Two mixers a quarter-cycle apart, two low-pass filters and two ADCs make one stream of complex samples.}\label{fig:ch08-2}
+\end{figure}
+
+Why bother with two streams? Because one real number per instant cannot tell an arrow turning anticlockwise from one turning clockwise: their shadows on the real axis are identical. A real signal always has a mirror-image spectrum, since $\cos(2\pi f t) = \tfrac12\left(e^{j2\pi f t} + e^{-j2\pi f t}\right)$. A complex signal can have energy at $+f$ and none at $-f$ (Figure~\ref{fig:ch08-3}). After downconversion, "+3\,kHz" means 3\,kHz above the tuned frequency and "−3\,kHz" means 3\,kHz below it. Both are real places in the radio spectrum.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_real_vs_complex.png}
+\caption{A real cosine has two spectral lines, at ±5\,Hz; the complex signal $I + jQ$ has one, at +5\,Hz. Source: \emph{scripts/ch01-09/ch08\_real\_vs\_complex.py}.}\label{fig:ch08-3}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+"Negative frequencies are not real." In a complex recording they are as real as positive ones: they are the part of the radio band below the tuned frequency. A satellite approaching the station appears at positive offset (\cref{page:ch04}), and drifts through 0\,Hz to negative offsets as it recedes.
+\end{pitfallbox}
+
+\section{Sampling and the Nyquist rate}\label{sec:ch08-8.3}
+
+The ADC measures I and Q at regular instants, $f_s$ times per second. $f_s$ is the \phantomsection\label{ch08:t-sample-rate}\term{sample rate}, and the sampled signal is $x[n] = x(n/f_s)$. Sampling throws away everything between samples. That is harmless only if the signal cannot wiggle between them. The \phantomsection\label{ch08:t-nyquist-shannon-sampling-theorem}\term{Nyquist–Shannon sampling theorem} states the condition. A signal is captured exactly if it is confined to
+
+\begin{align}
+0 \ldots f_s/2 &\quad\text{for real samples at } f_s, \label{eq:ch08-nyquist-real}\\
+-f_s/2 \ldots +f_s/2 &\quad\text{for complex samples at } f_s. \label{eq:ch08-nyquist-complex}
+\end{align}
+\eqwhere{where $f_s/2$ is the Nyquist frequency. A complex stream at 100\,kS/s covers 100\,kHz of spectrum; a real stream at 100\,kS/s covers 50\,kHz.}
+
+A complex sample is two numbers, so the data rate is the same either way: complex sampling at $f_s$ and real sampling at $2f_s$ both give $2f_s$ numbers per second for $f_s$ of bandwidth. Complex sampling simply puts the band where we want it, centred on 0\,Hz.
+
+\section{Aliasing}\label{sec:ch08-8.4}
+
+A frequency outside the captured band does not vanish. It appears somewhere inside the band, disguised as a different frequency. This is \phantomsection\label{ch08:t-aliasing}\term{aliasing}. Figure~\ref{fig:ch08-4} shows a 9\,Hz cosine sampled at 10\,Hz. Its samples are exactly those of a 1\,Hz cosine, and once sampled nothing can tell the two apart.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_aliasing.png}
+\caption{Aliasing. Left: a 9\,Hz cosine sampled at 10\,Hz is indistinguishable from 1\,Hz. Right: where every true frequency lands after sampling at 10\,Hz: folded into 0…5\,Hz for real samples, wrapped into −5…+5\,Hz for complex samples. Source: \emph{scripts/ch01-09/ch08\_aliasing.py}.}\label{fig:ch08-4}
+\end{figure}
+
+For complex samples the rule is a wrap-around: the apparent frequency is the true one plus or minus a whole number of $f_s$, whichever lands in the band.
+
+\begin{equation}
+f_\mathrm{apparent} = \bigl((f + f_s/2) \bmod f_s\bigr) - f_s/2
+\label{eq:ch08-alias}
+\end{equation}
+
+The only defence is to remove out-of-band signals \emph{before} sampling, with an analogue anti-alias filter in the SDR, and before any later reduction of the sample rate, with a digital filter (\S\ref{sec:ch08-8.8}). Strong signals just outside the band are the danger: a weak satellite can sit under the alias of a pager or a broadcast station.
+
+\begin{workedbox}{Worked example 8.1: Why the HackRF documentation advises against sampling below 8 MS/s}
+\begin{steps}
+\item The HackRF's analogue baseband filter has a minimum bandwidth of 1.75\,MHz. Its documentation says that at a 2\,MS/s sample rate this filter gives only about 4\,dB of attenuation at ±1\,MHz and about 33\,dB at ±2\,MHz.
+\item Suppose a strong paging transmitter sits 1.3\,MHz above the tuned frequency. At $f_s = 2$\,MS/s the band is −1 … +1\,MHz, so the pager is outside it. It wraps to $\bigl((1.3 + 1) \bmod 2\bigr) - 1 = \mathbf{-0.7}$\,\textbf{MHz}.
+\item It lies between the ±1\,MHz and ±2\,MHz points, so it is attenuated by more than 4\,dB but much less than 33\,dB. A pager 60\,dB above the satellite still appears some 30--55\,dB above it, at −0.7\,MHz, looking exactly like a real signal there.
+\item The documented fix is to sample at 8\,MS/s (band ±4\,MHz, so the pager is captured honestly at +1.3\,MHz) and then filter digitally and decimate by 4 to 2\,MS/s. A digital filter can be made as sharp as you like, so the pager is removed before it can alias.
+\item The lesson is general. The sample rate you \emph{record} at is set by the analogue filter, not by the bandwidth you need. The bandwidth you need is obtained afterwards, digitally.
+\end{steps}
+\end{workedbox}
+
+\section{Quantisation, dynamic range and gain staging}\label{sec:ch08-8.5}
+
+The ADC also rounds each sample to one of $2^N$ levels, where $N$ is its number of bits. The rounding error is \phantomsection\label{ch08:t-quantisation-noise}\term{quantisation noise}. For a full-scale sine wave its power relative to the signal is
+
+\begin{equation}
+\mathrm{SNR}_q \approx 6.02\,N + 1.76 \quad \text{dB}
+\label{eq:ch08-quant}
+\end{equation}
+\eqwhere{Each extra bit halves the step size, cutting the error power by 4 (6.02\,dB). For 8 bits: 49.9\,dB, and a simulation gives 50.1\,dB.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_quantisation.png}
+\caption{Quantisation. Each bit is worth about 6\,dB of range. Source: \emph{scripts/ch01-09/ch08\_quantisation.py}.}\label{fig:ch08-5}
+\end{figure}
+
+An RTL-SDR or HackRF has an 8-bit converter, about 50\,dB of \phantomsection\label{ch08:t-dynamic-range}\term{dynamic range}: the ratio between the largest signal it can represent and the quantisation noise floor. That sounds ample for a signal a few decibels above the noise. The catch, as \S\ref{sec:ch07-7.8} warned, is that the converter sees everything its filters pass. \phantomsection\label{ch08:t-gain-staging}\term{Gain staging} is setting each stage's gain so that the noise floor sits clearly above the converter's smallest step while the strongest signals stay below its largest (Figure~\ref{fig:ch08-6}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_gain_staging.png}
+\caption{Gain staging into an 8-bit I/Q converter (simulation). Left: SNR lost by a weak signal as the gain changes, with and without a strong carrier 25\,dB above the noise; with the carrier present the loss stays under 1\,dB only between about 0.6 and 5 steps of noise rms. Right: at 0.58 steps rms, 99\,\% of samples fall on three codes. A real capture with the front-end gain off had exactly that noise level. Source: \emph{scripts/ch01-09/ch08\_gain\_staging.py}.}\label{fig:ch08-6}
+\end{figure}
+
+Rules of thumb:
+
+\begin{itemize}
+\item Put gain at the front (the LNA) for noise figure, and add only as much later gain as is needed to put the noise floor a few steps above zero.
+\item Watch for samples at the extremes (±127 for signed 8-bit data, 0 and 255 for unsigned). Any is a warning.
+\item Turn automatic gain control (AGC) off for recordings you will measure. AGC moves the noise floor under you.
+\end{itemize}
+
+\section{The DFT and the FFT}\label{sec:ch08-8.6}
+
+To see frequency we use the \phantomsection\label{ch08:t-discrete-fourier-transform}\term{discrete Fourier transform} (DFT). Take $N$ consecutive samples $x[0] \ldots x[N-1]$. The DFT computes $N$ numbers:
+
+\begin{equation}
+X[k] = \sum_{n=0}^{N-1} x[n]\, e^{-j2\pi k n/N}, \qquad k = 0 \ldots N-1
+\label{eq:ch08-dft}
+\end{equation}
+\eqwhere{where $X[k]$ measures how much of a rotation at frequency $k f_s/N$ the block contains. Each $k$ is a bin. Bins above $N/2$ are the negative frequencies; numpy's \code{fftshift} reorders them to run from $-f_s/2$ to $+f_s/2$.}
+
+Read the formula as a correlation. For each bin it multiplies the samples by a rotation turning the opposite way at that bin's frequency. If the signal contains that rotation, the two cancel into a steady arrow and the sum grows in proportion to $N$. If not, the products point in all directions and largely cancel. \cref{page:ch10} builds detectors on exactly this idea. The \phantomsection\label{ch08:t-fast-fourier-transform}\term{fast Fourier transform} (FFT) computes the same $N$ numbers in about $N\log_2 N$ operations instead of $N^2$: about 10\,000 instead of a million for $N = 1024$.
+
+Three numbers describe an FFT:
+
+\begin{itemize}
+\item its \phantomsection\label{ch08:t-bin-width}\term{bin width} $\Delta f = f_s/N$: 97.7\,Hz for $N = 1024$ at 100\,kS/s;
+\item its time span $N/f_s$: 10.24\,ms. You cannot have fine frequency and fine time at once: $\Delta f\times\text{span} = 1$;
+\item its \phantomsection\label{ch08:t-processing-gain}\term{processing gain}. White noise spreads over all $N$ bins, while a steady tone collects in one, so a tone's signal-to-noise ratio in its bin is $N$ times ($10\log_{10}N$\,dB) higher than in the full band.
+\end{itemize}
+
+\subsection{Windows and leakage}
+
+The DFT quietly assumes that the $N$-sample block repeats forever. If a tone completes a whole number of cycles in the block, all its energy lands in one bin. If not, the repetition has a jump at the join, and energy \phantomsection\label{ch08:t-spectral-leakage}\term{leaks} into every other bin. A strong signal's leakage can hide a weak one nearby. The cure is a \phantomsection\label{ch08:t-window}\term{window}: a taper that goes smoothly to zero at both ends, applied before the FFT. The Hann window, $w[n] = \tfrac12\bigl(1 - \cos(2\pi n/(N-1))\bigr)$, widens the main peak a little but pushes leakage tens of decibels down (Figure~\ref{fig:ch08-7}). It also widens each bin's effective noise bandwidth by 1.5 times (1.76\,dB).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_leakage.png}
+\caption{Spectral leakage for a 64-point DFT. Lines: the underlying (zero-padded) response; dots: the 64 bins actually computed. Source: \emph{scripts/ch01-09/ch08\_leakage.py}.}\label{fig:ch08-7}
+\end{figure}
+
+\subsection{Resolution against integration}
+
+Noise makes a single FFT ragged: each noise bin's power fluctuates by about ±100\,\% from block to block. More samples can be used in two ways, and they buy different things (Figure~\ref{fig:ch08-8}). A longer FFT gives finer resolution and separates close tones, but each bin is just as ragged. Averaging $M$ shorter FFTs (Welch's method) keeps the resolution but shrinks the fluctuation by about $\sqrt{M}$, which reveals weak, wide signals against a smooth floor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_resolution_integration.png}
+\caption{The same 16\,384 samples used three ways: two equal tones 4\,Hz apart, each 20\,dB below the noise power, $f_s = 1$\,kHz. Averaging smooths; a long FFT resolves. Source: \emph{scripts/ch01-09/ch08\_resolution\_integration.py}.}\label{fig:ch08-8}
+\end{figure}
+
+\begin{workedbox}{Worked example 8.2: Choose an FFT to see a weak carrier}
+\begin{steps}
+\item A recording at $f_s = 100$\,kS/s contains a steady carrier whose power is 20\,dB below the total noise power in the 100\,kHz band. We want about 10\,Hz resolution.
+\item $N = f_s/\Delta f = 100\,000/10 = 10\,000$. FFTs are fastest at powers of two, so take $N = 16\,384$: $\Delta f = 6.1$\,Hz, span 164\,ms.
+\item Processing gain: $10\log_{10}16\,384 = 42.1$\,dB. With a Hann window, subtract 1.76\,dB for its wider noise bandwidth. The carrier stands about $-20 + 42.1 - 1.8 \approx \mathbf{+20}$\,\textbf{dB} above the noise in its bin: clearly visible in a single FFT.
+\item Check that the carrier stays in one bin for 164\,ms. A LEO beacon can drift by up to about 130 Hz/s near closest approach (\cref{page:ch04}), that is 21\,Hz in 164\,ms, which smears it over three or four bins and costs a few decibels. A longer FFT would not help: Doppler rate, not noise, limits coherent integration. \cref{page:ch10} returns to this trade.
+\end{steps}
+\end{workedbox}
+
+\section{Spectrum and waterfall from a real file}\label{sec:ch08-8.7}
+
+A \phantomsection\label{ch08:t-spectrogram}\term{spectrogram}, or \term{waterfall}, cuts a recording into consecutive blocks, takes a windowed FFT of each, optionally averages a few neighbours, and stacks the results as rows of an image (Figure~\ref{fig:ch08-9}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch08_d03}
+\caption{How a waterfall is made. Each block of N samples becomes one row: window, FFT, power in decibels. Bursts appear as bright patches; Doppler appears as a slant.}\label{fig:ch08-9}
+\end{figure}
+
+\begin{workedbox}{Worked example 8.3: Open a raw IQ file and draw its spectrum}
+\begin{steps}
+\item The file is raw interleaved float32 I/Q, little-endian, with no header: 8 bytes per complex sample. Map it into memory rather than reading it, so that numpy only reads the parts you touch:
+
+\begin{codeblock}
+import numpy as np
+fs = 100_000
+x = np.memmap("tmicrosat2_chan100k.cf32", dtype=np.complex64, mode="r")
+print(x.size, x.size / fs)      # 30113792 samples, 301.14 s
+\end{codeblock}
+
+$240\,910\,336$ bytes $\div\,8 = 30\,113\,792$ samples, which at 100\,kS/s is 301.14\,s.
+\item Cut it into blocks of $N = 1024$ ($\Delta f = 97.7$\,Hz), apply a Hann window, FFT, and average the power over all 29\,408 blocks, a chunk at a time so memory stays small:
+
+\begin{codeblock}
+N = 1024; w = np.hanning(N); nrow = x.size // N
+P = np.zeros(N)
+for s0 in range(0, nrow * N, 2000 * N):
+    y = np.asarray(x[s0:min(s0 + 2000 * N, nrow * N)]).reshape(-1, N)
+    P += (np.abs(np.fft.fftshift(np.fft.fft(y * w, axis=1), axes=1)) ** 2).sum(0)
+f = np.fft.fftshift(np.fft.fftfreq(N, 1 / fs))
+Pdb = 10 * np.log10(P / np.median(P))
+\end{codeblock}
+\item Plot \code{Pdb} against \code{f} (Figure~\ref{fig:ch08-10}, left). The floor is smooth because so many FFTs were averaged. It drops by 24.6\,dB at the channel edges: that is the anti-alias filter of the channeliser that made this file, visible in the data. The satellite is barely visible, because it transmits only a few per cent of the time.
+\item Separate signal from noise. Using the rows where the in-band power is high (2\,286 rows inside bursts) and rows at least 1\,s from any burst (230.5\,s of them, a slightly different cut from the 229.9\,s of Chapter~5), the right panel shows a signal several decibels above a flat noise-only spectrum, spread over about 25\,kHz because the Doppler shift moves it during the pass.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_tms_spectrum.png}
+\caption{Spectrum of the T-MicroSat-2 recording. Left: all 301\,s averaged. Right: rows inside bursts against rows at least 1\,s from any burst. Source: tmicrosat2\_chan100k.cf32, \emph{ch08\_figs.py} (script not yet published).}\label{fig:ch08-10}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_tms_waterfall.png}
+\caption{A waterfall computed from the same file: 1024-point Hann FFTs, 10 averaged per row (102.4\,ms per row), first 120\,s. Each thin horizontal stripe is one beacon; the satellite sends them in groups. Source: \emph{scripts/chapters-recordings/ch08\_tms\_waterfall.py}.}\label{fig:ch08-11}
+\end{figure}
+
+\begin{trybox}{Try it · Lab 8}
+Do the same with a different satellite, CANVAS, and find its beacons by eye in the waterfall: \hyperref[lab08:step-3]{Lab 8, step 3: spectrum, waterfall and bursts}.
+\end{trybox}
+
+\section{Channelising: mix, filter, decimate}\label{sec:ch08-8.8}
+
+A 100\,kHz channel is far wider than a 9600-baud signal needs. Most of it is noise, and every later stage would process ten times more samples than necessary. \phantomsection\label{ch08:t-channelising}\term{Channelising} cuts out a narrower channel in three steps (Figure~\ref{fig:ch08-12}):
+
+\begin{enumerate}
+\item \textbf{mix} the wanted signal to 0\,Hz by multiplying by $e^{-j2\pi f_c n/f_s}$;
+\item \textbf{low-pass filter} to remove everything outside the new, narrower band;
+\item \textbf{decimate}: keep one sample in $D$. The new rate is $f_s/D$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch08_d04}
+\caption{A channeliser. The order matters: filter first, then decimate, or everything between $f_s/(2D)$ and $f_s/2$ aliases into the new band.}\label{fig:ch08-12}
+\end{figure}
+
+\begin{workedbox}{Worked example 8.4: Channelise 2 s of the pass from 100 kS/s to 25 kS/s}
+\begin{steps}
+\item Take 2\,s starting at $t = 150$\,s, near closest approach. From the waterfall the burst group is centred near $f_c = -6$\,kHz. To make aliasing visible, add a synthetic test tone at +33\,kHz (it is not in the recording):
+
+\begin{codeblock}
+seg = np.asarray(x[int(150*fs):int(152*fs)], dtype=np.complex128)
+n = np.arange(seg.size)
+seg = seg + 0.05 * np.exp(2j*np.pi*33e3*n/fs)       # test tone, added
+mixed = seg * np.exp(-2j*np.pi*(-6e3)*n/fs)          # burst now at 0 Hz
+\end{codeblock}
+\item Design a 129-tap windowed-sinc low-pass filter with a cut-off of 10\,kHz, 80\,\% of the new Nyquist frequency (25\,kHz$/2 = 12.5$\,kHz), and decimate by $D = 4$:
+
+\begin{codeblock}
+D, ntap, cut = 4, 129, 0.8 * fs / 4 / 2              # 10 kHz
+k = np.arange(ntap) - (ntap - 1) / 2
+h = np.sinc(2 * cut / fs * k) * np.blackman(ntap); h /= h.sum()
+good = np.convolve(mixed, h, "same")[::D]            # 25 kS/s
+bad  = mixed[::D]                                    # no filter
+\end{codeblock}
+\item Compare spectra (Figure~\ref{fig:ch08-13}). With the filter, the burst sits at 0\,Hz between the filter edges at ±10\,kHz, and the test tone is gone. Without it, the tone, now at +39\,kHz after mixing, wraps to $39 - 25\times2 = \mathbf{-11}$\,\textbf{kHz} and sits inside the band looking exactly like a real signal. The formula of \S\ref{sec:ch08-8.4} predicts −11\,kHz.
+\item Note what did not change: the noise floor. White noise folds onto white noise, so the floor stays flat either way. Aliasing hurts when something with structure (a broadcast station, a spur, another satellite) folds onto your signal.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_channelise.png}
+\caption{Channelising 2\,s of T-MicroSat-2 ($t = 150$--$152$\,s) with a synthetic +33\,kHz test tone added. The two lobes of the burst near ±2.4\,kHz are the two frequencies of its frequency modulation (\cref{page:ch09}). Source: \emph{scripts/chapters-recordings/ch08\_channelise.py}.}\label{fig:ch08-13}
+\end{figure}
+
+\begin{trybox}{Try it · Lab 8}
+The CANVAS recording contains a real spur outside the band of interest. Decimate it without a filter and predict where the spur lands before you look: \hyperref[lab08:step-4]{Lab 8, step 4: aliasing on a real spur}.
+\end{trybox}
+
+\section{File formats and metadata}\label{sec:ch08-8.9}
+
+An IQ file is just numbers. Its format says how each number is stored (Figure~\ref{fig:ch08-14}). Nothing in a raw file says which format it is, what the sample rate was, or where the radio was tuned. That information must travel with the file, or the file is useless.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch08_d05}
+\caption{One complex sample in four common formats, little-endian, I first. A SigMF metadata file (bottom, abbreviated) carries the datatype, rate, frequency and time that a raw file cannot.}\label{fig:ch08-14}
+\end{figure}
+
+\phantomsection\label{ch08:t-sigmf}\term{SigMF} (the Signal Metadata Format) is an open standard that pairs a raw data file (\code{.sigmf-data}) with a small JSON file (\code{.sigmf-meta}). The \emph{global} object gives the datatype and sample rate; \emph{captures} give the centre frequency and start time; \emph{annotations} can mark bursts or other features by sample index. Add the hardware and the antenna: they explain results later. Two other formats are common in satellite work. SatNOGS observations and many public recordings are WAV or Ogg audio at 48\,kHz: the output of an FM discriminator or an SSB demodulator, not IQ, so the phase information is gone. And many public IQ archives use SigMF with 16-bit integers to halve the file size.
+
+\begin{trybox}{Try it · Lab 8}
+Write and validate a SigMF metadata file for a recording, with an annotation marking its strongest beacon: \hyperref[lab08:step-6]{Lab 8, step 6}.
+\end{trybox}
+
+\section{Front-end artefacts}\label{sec:ch08-8.10}
+
+A cheap SDR adds features of its own to every recording. Each one looks like a signal, and each has a recognisable signature (Figure~\ref{fig:ch08-15}).
+
+\begin{itemize}
+\item \textbf{DC spike.} LO leakage and small DC offsets in the converters put a steady line at exactly 0\,Hz. It is strongest in direct-conversion radios. The usual cure is to tune a little off the wanted signal, so it lies clear of the spike, and to shift it to 0\,Hz digitally afterwards (as the recordings in this book were).
+\item \textbf{I/Q imbalance.} If the two paths of Figure~\ref{fig:ch08-2} have slightly different gains or are not exactly 90° apart, a signal at $+f$ leaves a weaker mirror \term{image} at $-f$. With gain ratio $g$ and phase error $\varphi$, the image is down by
+\begin{equation}
+\mathrm{IRR} = 10\log_{10}\frac{1 + 2g\cos\varphi + g^2}{1 - 2g\cos\varphi + g^2}.
+\label{eq:ch08-irr}
+\end{equation} For 5\,\% and 3° this is 28.9\,dB; the simulation measures 29.0\,dB.
+\item \textbf{Reference-oscillator error.} The LO is derived from a crystal that is off by some parts per million (ppm). 1 ppm at 437\,MHz is 437\,Hz, so a 2 ppm error puts every signal 874\,Hz away from where it should be. That is small beside ±10\,kHz of Doppler, but larger than a phase-locked loop can pull in, so every receiver needs a frequency search first (\cref{page:ch11}). A temperature-compensated crystal (TCXO) keeps the error small and steady; calibrate it on a known carrier.
+\item \textbf{Clipping.} A signal that exceeds the converter's range is flattened at full scale. Clipping is a non-linearity: it creates harmonics and intermodulation products across the whole band (\S\ref{sec:ch07-7.8}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_artefacts.png}
+\caption{Four front-end artefacts, simulated. (a) DC spike. (b) Image from 5\,\% gain and 3° phase imbalance, 29\,dB down. (c) A 2 ppm reference error at 437.25\,MHz moves a carrier by 874\,Hz. (d) Clipping a strong tone sprays spurs across the band. Source: \emph{scripts/ch01-09/ch08\_artefacts.py}.}\label{fig:ch08-15}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+"The DC spike is a signal." It is not, but it looks exactly like an unmodulated carrier at the tuned frequency, and an automatic detector will happily report it. Know where your radio's artefacts sit (0\,Hz, mirror images, the comb of spurs some dongles produce), and process a recording with the antenna disconnected through the same steps as a control.
+\end{pitfallbox}
+
+\section{Choosing an SDR}\label{sec:ch08-8.11}
+
+\begingroup\centering\small
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.70\hsize}X>{\raggedright\arraybackslash\hsize=1.40\hsize}X>{\raggedright\arraybackslash\hsize=1.10\hsize}X>{\raggedright\arraybackslash\hsize=0.95\hsize}X>{\raggedright\arraybackslash\hsize=0.85\hsize}X@{}}
+\toprule
+ & \sfoth{RTL-SDR (R820T2)} & \sfoth{HackRF One} & \sfoth{Airspy R2} & \sfoth{SDRplay RSPdx-R2} \\
+\midrule
+ADC bits & 8 & 8 & 12 & 14 \\
+\sforowrule
+sample rate & up to 3.2\,MS/s; 2.56\,MS/s is the stated maximum without dropped samples & 2–20\,MS/s; below 8\,MS/s "not recommended" & 10\,MS/s & 2–10.66\,MS/s \\
+\sforowrule
+tuning & $\sim$24–1766\,MHz & 1\,MHz–6\,GHz; also transmits & 24–1700\,MHz & 1\,kHz–2\,GHz \\
+\sforowrule
+noise figure & tuner 3.5\,dB; whole receiver assumed $\sim$6–8\,dB & 11.1\,dB at 435\,MHz (measured, Rowe) & 7.0\,dB at 435\,MHz (measured, Rowe) & datasheet 2.1–6.0\,dB \\
+\sforowrule
+reference & RTL-SDR Blog V3: <1 ppm TCXO (2 ppm max initial) & crystal; external 10\,MHz input & 0.5 ppm & — \\
+\sforowrule
+maximum input & — & −5\,dBm (damage) & +10\,dBm & 0\,dBm continuous \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Sources: vendors' pages and D. Rowe's measurements (Further reading). For a narrow LEO beacon any of these works. What separates them in practice is the converter's dynamic range in a noisy RF environment, the stability of the reference, and whether the host computer can keep up with the sample stream, which is the subject of the last section.
+
+\section{Sample drops and recording integrity}\label{sec:ch08-8.12}
+
+An SDR delivers samples over USB in buffers. If the host does not collect a buffer in time, because the CPU is busy, the disk stalls or another device hogs the USB controller, the buffer is overwritten and lost. The samples after the gap are written next to those before it. The file is shorter than real time by the missing buffers, and nothing in it marks where they were. Some recording programs print a warning when this happens; in its default mode \code{rtl\_sdr} does not.
+
+For a receiver this is worse than noise. A frame with bytes missing cannot pass its checksum at any signal-to-noise ratio, and timing loops that expect a continuous symbol clock see sudden jumps. So check every recording you intend to measure. Three generic tests, in increasing strength:
+
+\begin{enumerate}
+\item \textbf{Samples against the wall clock.} Note the UTC time at start and stop. Compare $(\text{stop} - \text{start})$ with $(\text{number of samples})/f_s$. A shortfall is lost time. Use long recordings, because start-up latency counts as loss.
+\item \textbf{Phase continuity of a steady tone.} A stable carrier (a broadcast pilot, a spur, a beacon) is a free clock. If $d$ seconds of samples go missing, its phase jumps by $2\pi f d$ (modulo $2\pi$). Track the tone's phase in short blocks and look for steps (Figure~\ref{fig:ch08-16}).
+\item \textbf{The satellite's own clock.} Many satellites put a timestamp or a counter in each frame. Decoded frames give spacecraft time against recording time; their ratio should be 1.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch08_drops.png}
+\caption{A simulated recording at 100\,kS/s that drops 819-sample buffers (8.19\,ms) at random times: 16 drops in 2.13\,s of real time, 6.1\,\% missing. Left: a 1234.5\,Hz tone's phase steps by 0.69 rad at each drop. Right: the file's own time scale falls behind the wall clock. Source: \emph{scripts/ch01-09/ch08\_drops.py}.}\label{fig:ch08-16}
+\end{figure}
+
+This is not hypothetical. Two of the three station recordings used in this book lose time. The CANVAS pass lost \textbf{8.45\,±\,0.28\,\%} of real time, measured with the spacecraft's own timestamps: the satellite's clock advanced 1.0923\,s per recording second across six cleanly decoded beacons, while the same clock keeps time against UTC in other stations' frames. The beacons, 10\,s apart by the spacecraft clock, are about 9.1\,s apart in the file. The recording rate (1\,MS/s) was well below the dongle's limit, so the likely cause is the host computer, although the file cannot show it. The T-MicroSat-2 recording of this chapter loses much less, 0.87\,\%, measured against the satellite's beacon schedule. \hyperref[appD:canvas-time]{Appendix D} tells the full story, including a \hyperref[appD:canvas-spur]{spur-phase test} that turned out to be weaker evidence than it first seemed.
+
+\begin{workedbox}{Worked example 8.5: How fast must the disk be, and is this file complete?}
+\begin{steps}
+\item At 1\,MS/s, native cu8 is 2 bytes per sample, so 2 MB/s; cf32 is 8 bytes, so 8 MB/s. A 300\,s pass is 600\,MB as cu8 or 2.4\,GB as cf32.
+\item Converting cu8 to cf32 while recording quadruples the write rate and adds CPU work on the same computer that must keep up with the USB stream. Record the native format, and convert afterwards.
+\item Check a finished file: samples $=$ bytes $\div$ bytes per sample. A cu8 file of 599\,000\,000 bytes holds 299\,500\,000 samples, or 299.5\,s at 1\,MS/s. If your notes say the recording ran from 08:24:00 to 08:29:00 UTC (300\,s), about 0.5\,s, or 0.17\,\%, is missing, some of it start-up latency.
+\item A file can also lose time and look the right length, for example if a program pads gaps. So add test 2 or 3 above whenever a result depends on timing.
+\end{steps}
+\end{workedbox}
+
+\begin{keybox}{In short}
+No receiver can recover samples that were never written. Check the recording before you blame the demodulator: compare samples with the wall clock, track a steady tone's phase, and, when the satellite carries a clock, use it.
+\end{keybox}
+
+\section{Summary}
+
+\begin{itemize}
+\item Superheterodyne receivers mix to an intermediate frequency and need an image filter; direct-conversion receivers mix straight to 0\,Hz and pay with a DC spike and I/Q imbalance.
+\item Quadrature downconversion produces I and Q; a complex stream at $f_s$ covers $f_s$ of spectrum and separates $+f$ from $-f$.
+\item Anything outside the captured band aliases into it. Filter before sampling and before decimating; record wide and decimate digitally.
+\item An $N$-bit converter gives about $6.02N + 1.76$\,dB of range (50\,dB for 8 bits). Gain staging keeps the noise a few steps above zero and strong signals below full scale.
+\item The FFT gives bins $f_s/N$ apart and $10\log_{10}N$ of processing gain. Windows control leakage; long FFTs resolve; averaging smooths.
+\item A channeliser mixes, filters, then decimates, in that order.
+\item Raw IQ carries no metadata: store it with SigMF. Know the DC spike, images, ppm offset and clipping.
+\item Recordings can lose time without warning. One recording in this book lost 8.45\,\% of real time and another 0.87\,\%; check every file against the wall clock and a steady tone.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item A raw capture is 1\,MS/s complex, tuned 60\,kHz above a satellite. What range of radio frequencies does it cover? At what offset does the satellite appear, and where is the DC spike?
+\item A real-valued audio recording at 48\,kS/s holds an FM-discriminator output carrying 9600-baud data. What is the highest frequency it can represent? Could it carry the same kind of signal at 38\,400\,baud?
+\item You want 2\,Hz resolution on a 20\,kS/s recording. What FFT length do you need, how long is each block, and what is the processing gain? Would a carrier drifting at 40 Hz/s stay in one bin?
+\item Where does a +45\,kHz signal land after decimating a 100\,kS/s recording by 4 without filtering? Check with the formula in \S\ref{sec:ch08-8.4}.
+\item An 8-bit SDR records a satellite 10\,dB above the noise in a 20\,kHz channel, while a broadcast station 70\,dB stronger sits 1\,MHz away inside the converter's bandwidth. Explain, with the 6 dB-per-bit rule, why the satellite may be lost. List two remedies.
+\item Compute the image rejection for 2\,\% gain error and 1° phase error. Would the image of a strong beacon at +20\,kHz hide a weak one at −20\,kHz that is 35\,dB weaker?
+\item A recording at 1\,MS/s loses buffers of 8192 samples about 11 times a second. What fraction of real time is lost? How large is the phase step of a 19\,kHz pilot tone at each drop? Why should you record at 1.0\,MS/s rather than 1.024\,MS/s for this test? (Hint: work out $19\,000\times8192/1\,024\,000$.)
+\item Conceptual: two receivers are compared on the same recording, and one decodes fewer frames. Before concluding that it is worse, which properties of the recording would you check, and how?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://pysdr.org/content/sampling.html}{PySDR: IQ sampling} — quadrature sampling, negative frequencies and the DC spike, with Python.
+\item \href{https://pysdr.org/content/iq\_files.html}{PySDR: IQ files and SigMF} — the same memmap recipe, with SigMF metadata.
+\item \href{https://www.informit.com/store/understanding-digital-signal-processing-9780137027415}{R. G. Lyons, \emph{Understanding Digital Signal Processing}, 3rd ed.} — the friendliest treatment of quadrature signals, leakage and decimation.
+\item \href{https://www.sigmf.org/}{SigMF} — the metadata standard every recording should carry; the \href{https://github.com/sigmf/SigMF}{specification on GitHub}.
+\item \href{https://hackrf.readthedocs.io/en/latest/sampling\_rate.html}{HackRF documentation: sampling rate} — the baseband filter and the advice to sample at 8\,MS/s or more.
+\item \href{https://www.rtl-sdr.com/about-rtl-sdr/}{RTL-SDR: about} — the dongle's architecture and safe sample rates.
+\item \href{https://github.com/miek/inspectrum}{inspectrum} — an interactive viewer that opens raw IQ files directly.
+\item \href{https://raw.githubusercontent.com/daniestevez/reu-2024/main/README.md}{D. Estévez, REU 2024 course material} — sessions on real and IQ sampling with satellite signals.
+\end{itemize}

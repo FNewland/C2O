@@ -1,0 +1,576 @@
+\chapter{Error control, framing and checks}\label{page:ch16}
+\begin{lede}The bits are clean of scrambling and line coding. Now find where each frame starts, check whether it arrived intact, correct what can be corrected, and read the headers inside.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Locate frames by correlating against a sync word (the CCSDS ASM or the AX.25 flag), including soft and inverted-polarity matches.
+\item Compute a CRC by hand, check a real AX.25 FCS, and explain why a CRC detects errors but does not correct them.
+\item Calculate the chance expectation of false CRC passes for a search that tries many candidates.
+\item Decode a short convolutional code with the Viterbi algorithm by hand, and describe what Reed–Solomon, interleaving, concatenation and LDPC codes each add.
+\item Quantify coding gain and its rate cost in $E_b/N_0$ terms, and compare a code with the Shannon and finite-blocklength limits.
+\item Parse a real AX.25 UI frame and a CCSDS transfer frame and space packet, field by field.
+\end{itemize}
+\end{keybox}
+
+\cref{page:ch15} ended with a clean bit stream: the scrambler removed, the line code undone, and the 180° ambiguity of \cref{page:ch12} resolved by differential coding. That stream still has no landmarks. This chapter answers three questions about it, the same three for every satellite you will meet:
+
+\begin{enumerate}
+\item \textbf{Where does a frame start?} A flag or a sync word marks it.
+\item \textbf{How long is it?} Bit stuffing between flags, a length field, or a fixed length.
+\item \textbf{Did it arrive intact?} A checksum says yes or no; an error-correcting code may also repair it.
+\end{enumerate}
+
+In the map of \cref{page:ch03} this is the \phantomsection\label{ch16:t-synchronisation-and-channel-coding-sublayer}\term{synchronisation and channel coding sublayer} (CCSDS 131.0-B) and the bottom of the \phantomsection\label{ch16:t-data-link-layer}\term{data link layer} (AX.25, CCSDS 132.0-B). A \phantomsection\label{ch16:t-frame}\term{frame} is a block of bits with a known start, a known layout and a check. A \phantomsection\label{ch16:t-packet}\term{packet} is the unit of data the spacecraft software produced; one or more packets ride inside a frame (Figure~\ref{fig:ch16-1}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d01}
+\caption{The layers this chapter peels apart. A sync word or flag marks where a frame starts, a CRC says whether it is intact, and packets inside carry the spacecraft's own headers and telemetry fields.}\label{fig:ch16-1}
+\end{figure}
+
+\section{Finding the start of a frame}\label{sec:ch16-16.1}\label{ch16:s16-1}
+
+Two families of solution dominate space links.
+
+\begin{itemize}
+\item \textbf{Flags with bit stuffing.} HDLC and AX.25 mark both ends of a frame with the \term{flag} byte 0x7E, which is 01111110 on the line. The transmitter inserts a 0 after any five 1s inside the frame (\term{bit stuffing}, \cref{page:ch15}), so six 1s in a row can only be a flag. Frames can have any length.
+\item \textbf{Sync words.} A fixed pattern, the \term{attached sync marker} (ASM), precedes every frame. The frame length is fixed or given in a header. CCSDS uses the 32-bit ASM \code{1ACFFC1D}. GomSpace's AX100 radio uses \code{930B51DE}, and radios built on CC11xx chips commonly use \code{D391D391}.
+\end{itemize}
+
+\subsection{Correlation: the matched filter again}
+
+A receiver finds a sync word by \phantomsection\label{ch16:t-correlation}\term{correlation}. Write the ASM as 32 values $a_i = \pm1$ (bit $0 \to +1$, bit $1 \to -1$). Slide it along the received soft values $y_k$ and form the sum at every offset:
+
+\begin{equation}
+c[k] = \sum_{i=0}^{31} y_{k+i}\, a_i.\label{eq:ch16-asm-correlation}
+\end{equation}
+With unit-amplitude symbols and no noise, $c$ reaches 32 where the ASM sits. Elsewhere the terms are random and largely cancel.
+
+This is the correlator of \cref{page:ch10} used as a detector of a known 32-bit waveform. A good sync word has a sharp peak: shifted copies of itself correlate poorly. For \code{1ACFFC1D} the largest aperiodic \phantomsection\label{ch16:t-sidelobe}\term{sidelobe} is 9 against the peak of 32 (Figure~\ref{fig:ch16-2}, left). Its value elsewhere is also predictable: over random data with noise variance $\sigma^2$ per symbol, $c$ has standard deviation $\sqrt{32(1 + \sigma^2)}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch16_asm_correlation.png}
+\caption{Left: the CCSDS ASM correlated with itself. Right: a simulated 3000-bit BPSK stream at $E_s/N_0 = 4$~dB with the ASM at bit 700 and an inverted copy at bit 2100. Dashed: a threshold of $\pm24$, the soft equivalent of allowing 4 wrong bits. The inverted marker shows up as a negative peak. One position of random data also crosses. Source: \emph{scripts/ch10-17-labs-appendices/ch16\_asm\_correlation.py}.}\label{fig:ch16-2}
+\end{figure}
+
+\subsection{Soft, hard and inverted matches}
+
+A \phantomsection\label{ch16:t-soft-match}\term{soft match} uses the demodulator's real-valued outputs, as above. A \phantomsection\label{ch16:t-hard-match}\term{hard match} first decides each bit, then counts the bits that disagree with the sync word. With $e$ wrong bits the hard correlation is $32 - 2e$, so ``allow up to 4 wrong bits'' is the same rule as ``$c \ge 24$''. Soft matching is better because a weak, doubtful bit counts for little.
+
+An \phantomsection\label{ch16:t-inverted-match}\term{inverted match} is a negative peak. It appears when every bit arrived flipped, which is exactly what a phase-locked loop does when it settles 180° from the truth (\cref{page:ch12}). A CCSDS link that sends NRZ-L data, without differential coding, leaves the receiver to resolve that ambiguity at frame sync. (The CCSDS standards also allow NRZ-M, a differential format, and it is widely used: CCSDS 401.0-B, Recommendation 2.4.2, recommends it for suppressed-carrier links that carry no synchronisation marker. NRZ-M decoding, like NRZI, gives the same bits for either polarity.) It tests $|c|$ against the threshold and, if $c$ is negative, inverts the whole frame. A deframer that only looks for positive peaks finds nothing on half of all lock-ups. Flags behave differently: AX.25 is NRZI-coded, and NRZI decoding gives the same bits for either polarity (\cref{page:ch15}), so a flag search never sees an inverted flag.
+
+When a convolutional code sits under the ASM, as in CCSDS concatenated coding, the marker is encoded together with the frame and the search happens after the Viterbi decoder (\S\ref{sec:ch16-16.4}). The decoder must also know which received symbol starts each pair of coded symbols. With the wrong pairing it outputs garbage and no ASM appears. A receiver simply tries both.
+
+\subsection{Thresholds and false hits}
+
+Figure~\ref{fig:ch16-2} shows why the threshold is a trade-off. In 3000 positions of random data, one value climbed to 27, as high as the real marker. A threshold low enough to catch weak frames also lets through random patterns that look like the marker. So treat every sync hit as a \emph{candidate}, not a frame. Real receivers add more evidence: the next marker should appear exactly one frame length later, and the frame's own check must pass.
+
+The AO-40 format used by FUNcube-1 goes further. Its 65-bit sync vector is spread across the whole 5200-symbol block, one bit every 80 symbols. The correlation is longer, so it is more reliable, and a short fade cannot wipe out all of it.
+
+\begin{trybox}{Try it · Lab~16}
+Demodulate a real T-MicroSat-2 burst with a few lines of numpy, then find its flags by correlation, including the random flag patterns in the noise around it: \hyperref[lab16:step-2]{Lab~16, step 2: find the AX.25 flags}.
+\end{trybox}
+
+\section{Detecting errors: parity and the CRC}\label{sec:ch16-16.2}\label{ch16:s16-2}
+
+The simplest check is a \phantomsection\label{ch16:t-parity-bit}\term{parity bit}: append one bit so that the number of 1s is even. Any single wrong bit makes the count odd and is detected. Two wrong bits cancel and pass unseen.
+
+A \phantomsection\label{ch16:t-cyclic-redundancy-check}\term{cyclic redundancy check} (CRC) is a stronger checksum built on polynomial division. Treat the message bits as the coefficients of a polynomial $M(x)$ over GF(2), the arithmetic of bits in which addition is XOR and there are no carries. Choose a \phantomsection\label{ch16:t-generator-polynomial}\term{generator polynomial} $G(x)$ of degree $r$. The transmitter computes the remainder and appends it:
+
+\begin{align}
+R(x) &= M(x)\, x^r \bmod G(x),\label{eq:ch16-crc-remainder}\\
+T(x) &= M(x)\, x^r + R(x).\label{eq:ch16-crc-codeword}
+\end{align}
+$T(x)$ is exactly divisible by $G(x)$. The receiver divides what it received by $G(x)$; a non-zero remainder means the frame was damaged.
+
+Long division over GF(2) is just repeated XOR. Figure~\ref{fig:ch16-3} works a small case with $G(x) = x^3 + x + 1$ (bits 1011, $r = 3$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d02}
+\caption{A CRC by long division over GF(2): message 11001010111110 followed by three zeros, generator $x^{3} + x + 1$. Each orange row is the generator XORed in wherever the leading bit is 1, and greyed digits are already eliminated. The last three bits (blue), 101, are the remainder that the transmitter appends. Source: \emph{tools/diagram\_geometry/ch16\_d02\_crc.py}, which also checks that the 17 bits sent divide exactly.}\label{fig:ch16-3}
+\end{figure}
+
+What does a CRC catch? With a generator of degree r it detects every burst of errors of length r or less. It detects every odd number of bit errors if G(x) has ($x + 1$) as a factor. A well-chosen G(x) also catches every single and double error in frames of practical length. In hardware the division is a shift register with XOR gates at the generator's taps; table-driven software does eight of those steps per byte.
+
+\begin{pitfallbox}{Misconception}
+``The CRC fixed the frame.'' A CRC only \emph{detects}. It says intact or damaged and nothing about where the damage is. Correction needs the codes of \S\S\ref{sec:ch16-16.3}–\ref{sec:ch16-16.6}, or a search that tries corrections and lets the CRC judge them (\S\ref{sec:ch16-16.8}), which has its own price.
+\end{pitfallbox}
+
+\subsection{CRC-16-CCITT, the AX.25 FCS and its relatives}
+
+AX.25 protects each frame with a 16-bit \term{frame check sequence} (FCS) built on the CCITT polynomial
+
+\begin{equation}
+\begin{split}
+G(x) &= x^{16} + x^{12} + x^5 + 1 \qquad (\texttt{0x1021})\\
+     &= (x + 1)(x^{15} + x^{14} + x^{13} + x^{12} + x^4 + x^3 + x^2 + x + 1)
+\end{split}\label{eq:ch16-crc-ccitt}
+\end{equation}
+
+The factor ($x + 1$) means every odd number of bit errors is caught. Real CRCs add details the long division leaves out, and you must match all of them or no frame will ever pass. The AX.25 variant, called \phantomsection\label{ch16:t-crc-16-x-25}\term{CRC-16/X.25}:
+
+\begin{itemize}
+\item processes each byte least significant bit first (``reflected''), matching HDLC's bit order, so the register shifts right and the polynomial appears as 0x8408;
+\item starts the register at 0xFFFF, so leading zero bytes still change the result;
+\item inverts the final value (XOR 0xFFFF);
+\item sends the two FCS bytes low byte first.
+\end{itemize}
+
+Each variant has a standard \phantomsection\label{ch16:t-check-value}\term{check value}, the CRC of the ASCII string ``123456789''. It is the quickest test that your code matches the standard. The table lists the three variants you will meet; all three values were computed by \code{ch16\_\allowbreak{}frames.py} (not yet published with the book's sources).
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.95\hsize}X>{\raggedright\arraybackslash\hsize=1.4\hsize}Xl>{\raggedright\arraybackslash\hsize=0.65\hsize}Xr@{}}
+\toprule \sfoth{name} & \sfoth{where it is used} & \sfoth{polynomial} & \sfoth{reflected / preset / final XOR} & \sfoth{check value} \\
+\midrule
+CRC-16/X.25 & AX.25 FCS & 0x1021 & yes / FFFF / FFFF & 0x906E \\
+\sforowrule
+CRC-16/\allowbreak{}CCITT-FALSE & CCSDS frame error control field; ECSS/PUS packet error control & 0x1021 & no / FFFF / 0 & 0x29B1 \\
+\sforowrule
+CRC-32 & Ethernet; the CubeSat Space Protocol uses its relative CRC-32C & 0x04C11DB7 & yes / FFFFFFFF / FFFFFFFF & 0xCBF43926 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{workedbox}{Worked example~16.1: Check the FCS of a real T-MicroSat-2 frame}
+The frame comes from a 9600-baud GMSK beacon recorded at 401.025~MHz on an RTL-SDR in Cambridge, Ontario. It is 82 bytes long: 80 bytes of AX.25 body and the FCS bytes \code{b6 4d}.
+
+\begin{steps}
+\item Read the transmitted FCS. It is sent low byte first, so \code{b6 4d} means the 16-bit value 0x4DB6.
+\item Run CRC-16/X.25 over the 80 body bytes. Start with $r = \texttt{0xFFFF}$. For each byte $b$, XOR it into the low end of $r$, then shift right eight times, XORing in 0x8408 whenever the bit shifted out is 1. The register goes 0xFFFF → 0x26C5 (after byte \code{a8}) → 0x72A9 (\code{a4}) → 0x454E (\code{9e}) → 0xF5DA (\code{9c}) → 0x1454 (\code{8e}) → 0xD489 (\code{a6}) → … → 0xB249 after the last body byte.
+\item Invert: 0xB249 $\oplus$ 0xFFFF = 0x4DB6. It matches the transmitted FCS, so the frame is accepted.
+\item A shortcut many receivers use: run the register over the body \emph{and} the two FCS bytes, without the final inversion. Any intact frame leaves the same constant, the \phantomsection\label{ch16:t-residue}\term{residue}, which is 0xF0B8 for CRC-16/X.25. This frame leaves 0xF0B8.
+\item Flip one bit (bit 2 of byte 20) and recompute: the CRC becomes 0x2166, which no longer matches 0x4DB6. The damage is detected, but nothing in 0x2166 says which bit was hit.
+\end{steps}
+\end{workedbox}
+
+\begin{trybox}{Try it · Lab~16}
+Write the bit-at-a-time CRC yourself and run it on the frame you cut out of the recording: \hyperref[lab16:step-3]{Lab~16, step 3: check the FCS by hand}.
+\end{trybox}
+
+\subsection{The chance pass, and why it matters when you try many candidates}\label{ch16:s16-2-chance}
+
+Feed a CRC-16 a string of random bits, such as a candidate frame cut out of noise. Its remainder is then effectively a random 16-bit number, so the string passes with probability
+
+\begin{equation}
+P(\text{chance pass}) = 2^{-16} = 1/65\,536.\label{eq:ch16-chance-pass}
+\end{equation}
+
+That is the most important number in this chapter. A receiver working on a weak or unknown signal does not check one candidate. It tries several symbol rates, timing phases, polarities and framing conventions, and every flag-to-flag stretch or sync hit under every hypothesis is handed to the CRC. Each candidate is a lottery ticket that wins with probability 1/65 536. So the expected number of false frames, the \term{chance expectation}, is
+
+\begin{equation}
+\mathrm{E}[\text{false passes}] = \frac{\text{number of candidates checked}}{65\,536}\label{eq:ch16-chance-expectation}
+\end{equation}
+for a 16-bit check. For a check of $s$ bits the denominator is $2^s$. Independent checks in series multiply their probabilities.
+
+False passes are rare and independent, so their count follows a Poisson distribution with mean E. Figure~\ref{fig:ch16-4} checks this with 4 million random 82-byte strings: 65 passed where 61.0 were expected.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch16_chance_passes.png}
+\caption{CRC-16 passes against the number of candidates checked. Line: the chance expectation; band: the 95~\% range of a Poisson count. Triangles: random 82-byte strings, checked in batches (zero counts drawn at 0.1). About 65 000 candidates buy one false frame on average. Source: \emph{scripts/ch10-17-labs-appendices/ch16\_chance\_passes.py}.}\label{fig:ch16-4}
+\end{figure}
+
+\begin{workedbox}{Worked example~16.2: How many false frames does a blind search expect?}
+A receiver decodes a pass of 100 bursts without being told the signal's parameters.
+
+\begin{steps}
+\item Count hypotheses per burst: 6 symbol rates × 4 pulse shapes × 16 timing phases × 4 polarity and framing conventions = 1536.
+\item Each hypothesis yields on average 2 flag-delimited stretches long enough to be a frame. Candidates for the whole pass: 1536 × 2 × 100 = 307 200.
+\item Chance expectation: $307\,200 / 65\,536 = 4.7$ false frames. The probability of at least one is $1 - e^{-4.7} = 0.99$.
+\item Add a structural check after the CRC: AX.25 address bytes must be legal callsign characters shifted left one bit, with the extension bits in the right places. Suppose only 1 random 14-byte address field in $10^{6}$ passes it. The checks are in series, so $\mathrm{E}[\text{false legal frames}] = 4.7\times10^{-6}$.
+\item Compare the tuned case: the receiver is told the rate, pulse shape and polarity, so 16 timing phases × 2 × 100 = 3200 candidates and $\mathrm{E} = 0.05$. Every piece of prior knowledge you use also reduces the false-alarm cost.
+\end{steps}
+\end{workedbox}
+
+\begin{keybox}{In short}
+``The CRC passed'' is necessary, not sufficient. Report every frame count beside the number of candidates checked and the chance expectation, and run the identical search on noise-only data (\cref{page:ch17}). A count near its chance expectation is nothing.
+\end{keybox}
+
+\section{Correcting errors: distance and block codes}\label{sec:ch16-16.3}\label{ch16:s16-3}
+
+\phantomsection\label{ch16:t-forward-error-correction}\term{Forward error correction} (FEC) adds structured redundancy at the transmitter so that the receiver can find and fix errors without asking for a retransmission. A pass lasts ten minutes and a cubesat cannot resend what nobody heard, so FEC is how professional links survive weak signals. The price is rate. A code of \phantomsection\label{ch16:t-code-rate}\term{rate} $R = k/n$ sends $n$ coded bits for every $k$ information bits.
+
+The \phantomsection\label{ch16:t-hamming-distance}\term{Hamming distance} between two bit strings is the number of positions in which they differ. A code is a chosen set of codewords, and its \term{minimum distance} $d_{\text{min}}$ is the smallest Hamming distance between any two of them. A code with minimum distance $d_{\text{min}}$ can
+
+\begin{itemize}
+\item detect any pattern of up to $d_{\text{min}} - 1$ errors, because the received word cannot be another codeword; and
+\item correct any pattern of up to $t = \lfloor (d_{\text{min}} - 1)/2 \rfloor$ errors, because the received word is still closer to the transmitted codeword than to any other.
+\end{itemize}
+
+The parity bit has $d_{\text{min}} = 2$: it detects one error and corrects none. The 3-bit repetition code (send 000 or 111) has $d_{\text{min}} = 3$ and corrects one error by majority vote, at rate 1/3.
+
+\subsection{Linear block codes and Hamming(7,4)}
+
+A \phantomsection\label{ch16:t-linear-block-code}\term{linear block code} $(n, k)$ maps each block of $k$ data bits to an $n$-bit codeword with a $k \times n$ generator matrix $G$: $c = dG$, all arithmetic modulo 2. The receiver checks a word $r$ with the $(n - k) \times n$ \phantomsection\label{ch16:t-parity-check-matrix}\term{parity-check matrix} $H$. The \phantomsection\label{ch16:t-syndrome}\term{syndrome} $s = H r^{\mathsf T}$ is zero for every codeword. If exactly one bit is wrong, the syndrome equals the column of $H$ at the wrong position.
+
+Hamming's (7,4) code has $d_{\text{min}} = 3$, so it corrects one error in seven bits at rate 4/7. Its three parity bits are $p_1 = d_1 \oplus d_2 \oplus d_4$, $p_2 = d_1 \oplus d_3 \oplus d_4$ and $p_3 = d_2 \oplus d_3 \oplus d_4$, and the codeword is $[d_1\,d_2\,d_3\,d_4\,p_1\,p_2\,p_3]$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d03}
+\caption{Hamming(7,4) as three parity circles. Each circle must hold an even number of 1s. A single error makes exactly the circles that contain it odd, and each set of odd circles points to one region, so the error is located and corrected.}\label{fig:ch16-5}
+\end{figure}
+
+\begin{workedbox}{Worked example~16.3: Encode 1011, flip a bit, find it with the syndrome}
+\begin{steps}
+\item Data $d = 1\,0\,1\,1$. Parities: $p_1 = 1 \oplus 0 \oplus 1 = 0$, $p_2 = 1 \oplus 1 \oplus 1 = 1$, $p_3 = 0 \oplus 1 \oplus 1 = 0$. Codeword $c = 1011\,010$.
+\item The channel flips the third bit. Received $r = 1001\,010$.
+\item Recompute each check on $r$. Check 1 ($d_1\,d_2\,d_4\,p_1$): $1 \oplus 0 \oplus 1 \oplus 0 = 0$, satisfied. Check 2 ($d_1\,d_3\,d_4\,p_2$): $1 \oplus 0 \oplus 1 \oplus 1 = 1$, fails. Check 3 ($d_2\,d_3\,d_4\,p_3$): $0 \oplus 0 \oplus 1 \oplus 0 = 1$, fails. Syndrome $s = (0, 1, 1)$.
+\item The only bit in checks 2 and 3 but not in check 1 is d3. Flip it back: 1011 010. The script \code{ch16\_\allowbreak{}codes.py} (not yet published with the book's sources) builds G and H, confirms $GH^{\mathsf T} = 0$ and $d_{\text{min}} = 3$, and finds that the syndrome (0,1,1) matches column 3 of H.
+\end{steps}
+\end{workedbox}
+
+A bigger relative of the same idea protects short fields that must arrive intact. The \phantomsection\label{ch16:t-golay-code}\term{Golay(24,12)} code turns 12 bits into 24 with $d_{\text{min}} = 8$, so it corrects up to 3 errors. The AX100 radio's ``ASM + Golay'' mode uses it for the frame-length field (\S\ref{sec:ch16-16.9}): a wrong length loses the whole frame however good the payload's own code is.
+
+\section{Convolutional codes and the Viterbi algorithm}\label{sec:ch16-16.4}\label{ch16:s16-4}
+
+A \phantomsection\label{ch16:t-convolutional-code}\term{convolutional code} does not cut the data into blocks. It slides a short shift register along the stream and, for every input bit, outputs a few parity bits computed from the current bit and the previous $K - 1$ bits. $K$ is the \phantomsection\label{ch16:t-constraint-length}\term{constraint length}. The code used by CCSDS, by NASA for decades and by AO-40 has $K = 7$ and rate 1/2, with generator polynomials 171 and 133 in octal, 1111001 and 1011011 in binary (Figure~\ref{fig:ch16-6}). CCSDS transmits the second output inverted.
+
+\begin{align}
+c_1[n] &= u[n] \oplus u[n-1] \oplus u[n-2] \oplus u[n-3] \oplus u[n-6] ,\label{eq:ch16-conv-g1}\\
+c_2[n] &= u[n] \oplus u[n-2] \oplus u[n-3] \oplus u[n-5] \oplus u[n-6] .\label{eq:ch16-conv-g2}
+\end{align}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d04}
+\caption{The $K = 7$, rate-1/2 convolutional encoder of CCSDS and AO-40. Each input bit produces two output bits, each the XOR of a different subset of the last seven input bits. The register holds six past bits, so the encoder has $2^6 = 64$ states.}\label{fig:ch16-6}
+\end{figure}
+
+The register contents are the encoder's \phantomsection\label{ch16:t-state}\term{state}. Every input bit moves the encoder from one state to one of two next states and emits two output bits. Drawing the states as rows and time as columns gives the \phantomsection\label{ch16:t-trellis}\term{trellis}, and every codeword is a path through it. The code's \phantomsection\label{ch16:t-free-distance}\term{free distance}, the smallest Hamming distance between two paths that split and merge again, is 10 for the 171/133 code: a single 1 followed by zeros produces an output of weight 10.
+
+\subsection{The Viterbi algorithm}
+
+The receiver wants the path whose output is closest to what it received. Trying all $2^{k}$ paths is impossible for any real frame. The \phantomsection\label{ch16:t-viterbi-algorithm}\term{Viterbi algorithm} finds the best path with work proportional to the length. Its key observation: if two paths reach the same state at the same time, the worse one can never become the best later, because everything after that point is shared. So at every step, for every state, keep only the best incoming path (the \phantomsection\label{ch16:t-survivor}\term{survivor}) and its score (the \phantomsection\label{ch16:t-path-metric}\term{path metric}).
+
+\begin{enumerate}
+\item For each branch compute a \phantomsection\label{ch16:t-branch-metric}\term{branch metric}: how badly the branch's output disagrees with what was received. With hard decisions it is the Hamming distance, 0, 1 or 2 for rate 1/2.
+\item Add it to the metric of the state the branch leaves. Compare the two candidates arriving at each state and keep the smaller: \phantomsection\label{ch16:t-add-compare-select}\term{add–compare–select}.
+\item At the end (the encoder is driven back to state 0 by $K - 1$ tail zeros) trace the survivors back from state 0 and read off the input bits.
+\end{enumerate}
+
+\begin{workedbox}{Worked example~16.4: Viterbi-decode a tiny code by hand}
+Use $K = 3$, rate 1/2, generators 7 and 5 octal: $c_1 = u[n] \oplus u[n-1] \oplus u[n-2]$, $c_2 = u[n] \oplus u[n-2]$. It has 4 states, named by the last two inputs, newest first.
+
+\begin{steps}
+\item Message: 1 0 1 1 plus two tail zeros. From state 00 the encoder goes 00 → 10 → 01 → 10 → 11 → 01 → 00 and outputs \code{11 10 00 01 01 11}.
+\item The channel flips two bits (the second bit of pair 1 and the first of pair 4). Received: \code{10 10 00 11 01 11}.
+\item Step 1 (received 10). From 00: input 0 outputs 00 (distance 1) → state 00, metric 1; input 1 outputs 11 (distance 1) → state 10, metric 1.
+\item Step 2 (received 10). From 00: input 0 → 00 with $1 + 1 = 2$; input 1 → 10 with $1 + 1 = 2$. From 10: input 0 outputs 10 (distance 0) → 01 with metric 1; input 1 outputs 01 (distance 2) → 11 with metric 3.
+\item Step 3 (received 00). Now two branches enter every state. Into 10: from 00 with input 1 (output 11, distance 2) gives $2 + 2 = 4$; from 01 with input 1 (output 00, distance 0) gives $1 + 0 = 1$. Keep 1. Do the same for the other three states.
+\item Continue to step 6. Surviving path metric of each state after each step (– = not yet reachable):
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.200\hsize}X>{\raggedright\arraybackslash\hsize=0.960\hsize}X>{\raggedleft\arraybackslash\hsize=0.960\hsize}X>{\raggedleft\arraybackslash\hsize=0.960\hsize}X>{\raggedleft\arraybackslash\hsize=0.960\hsize}X>{\raggedleft\arraybackslash\hsize=0.960\hsize}X@{}}
+\toprule \sfoth{after step} & \sfoth{received} & \sfoth{00} & \sfoth{01} & \sfoth{10} & \sfoth{11} \\
+\midrule
+0 & – & 0 & – & – & – \\
+\sforowrule
+1 & 10 & 1 & – & 1 & – \\
+\sforowrule
+2 & 10 & 2 & 1 & 2 & 3 \\
+\sforowrule
+3 & 00 & 2 & 3 & 1 & 3 \\
+\sforowrule
+4 & 11 & 3 & 2 & 2 & 2 \\
+\sforowrule
+5 & 01 & 3 & 2 & 3 & 2 \\
+\sforowrule
+6 & 11 & 2 & 3 & 3 & 3 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\item Trace back from state 00 at step 6 (metric 2, which equals the number of channel errors). The survivors lead 00 ← 01 ← 11 ← 10 ← 01 ← 10 ← 00, which is the input 1 0 1 1 0 0. Both errors are corrected. No tie occurred at any comparison, so the answer does not depend on a tie-break rule (checked by \code{ch16\_\allowbreak{}codes.py}).
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d05}
+\caption{Worked example~16.4 as a trellis. Columns are time steps, rows are states (last two inputs, newest first), and each node shows its surviving path metric. Solid branches carry input 0, dashed input 1. Blue: survivors; grey: discarded candidates; orange: the traced-back path.}\label{fig:ch16-7}
+\end{figure}
+
+\subsection{Soft decisions are worth about 2~dB}
+
+The worked example used hard decisions: each received bit was decided first. That throws away how confident the demodulator was. A soft-decision Viterbi decoder uses the demodulator's real-valued output directly, as the log-likelihood ratio $\mathrm{LLR} = 2y/\sigma^2$ of \cref{page:ch14}, and correlates it with each branch's $\pm1$ symbols. A value just above zero then counts for little, and a strong one counts for a lot.
+
+Figure~\ref{fig:ch16-8} shows the effect for the $K = 7$ code in white Gaussian noise. Soft decisions reach a bit error rate of $10^{-3}$ at $E_b/N_0 = 2.60$~dB and $10^{-4}$ at 3.52~dB. Hard decisions need 4.78 and 5.58~dB. The soft-decision gain is 2.1–2.2~dB, the classic ``about 2~dB'', and the reason \cref{page:ch14} keeps soft bits.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch16_ber_curves.png}
+\caption{BER against $E_b/N_0$, the energy per \emph{information} bit. Convolutional curves: simulated, 4000-bit frames, up to 100 million bits per point, points with fewer than 100 bit errors omitted. RS + conv: the RS(255,223) output BER computed from the simulated byte-error rate at the Viterbi output, assuming ideal interleaving (a formula, not a full simulation). Source: \emph{ch16\_codes.py} (script not yet published).}\label{fig:ch16-8}
+\end{figure}
+
+\section{Reed–Solomon codes, interleaving and concatenation}\label{sec:ch16-16.5}\label{ch16:s16-5}
+
+A Viterbi decoder does not make isolated errors. When it goes wrong it follows a wrong path for a while, so its errors come in bursts. Fades and interference also cause bursts. A code that works on multi-bit symbols handles bursts naturally.
+
+A \phantomsection\label{ch16:t-reed-solomon-code}\term{Reed–Solomon} (RS) code is a block code over symbols. The CCSDS code RS(255,223) uses 8-bit symbols. Each codeword is 255 bytes: 223 data bytes and 32 parity bytes. It corrects any $t = 16$ wrong bytes anywhere in the codeword, however many bits inside each byte are wrong. The bytes are elements of the Galois field GF(256): 256 values with an addition (bitwise XOR) and a multiplication under which every non-zero value has an inverse. You do not need that arithmetic to use the code. The intuition is enough: the 223 data bytes define a polynomial, and the codeword is that polynomial evaluated at 255 points. Any 223 correct values pin the polynomial down, and the 32 extra ones let the decoder find and outvote up to 16 wrong ones.
+
+So a burst of 9 wrong bits that straddles a byte boundary costs only 2 of the 16 corrections. Any burst of up to 121 bits touches at most 16 bytes and is always corrected.
+
+\begin{pitfallbox}{Misconception}
+``RS(255,223) corrects 16 bit errors.'' It corrects 16 \emph{symbol} errors. Sixteen scattered single-bit errors in sixteen different bytes use up all of its power; one 121-bit burst uses the same amount.
+\end{pitfallbox}
+
+Longer bursts are handled by \phantomsection\label{ch16:t-interleaving}\term{interleaving}: write several codewords as the rows of a table, send the table column by column, and undo it at the receiver. A burst on the channel then lands as one symbol in each of several codewords (Figure~\ref{fig:ch16-9}). CCSDS allows interleaving depth $I = 1$ to 5 and 8. With $I = 5$, a burst of up to $16 \times 5 = 80$ consecutive bytes is corrected.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d06}
+\caption{A block interleaver of depth $I = 5$. The burst (orange) that would have destroyed five symbols of one codeword is spread over five codewords, one symbol each.}\label{fig:ch16-9}
+\end{figure}
+
+\subsection{Concatenation, and the AO-40 FEC}
+
+The two families complement each other. A soft-decision Viterbi decoder is excellent at turning noisy symbols into mostly-correct bits, but its residual errors come in bursts. An RS decoder ignores soft information but cleans up bursts. CCSDS therefore \phantomsection\label{ch16:t-concatenated-code}\term{concatenates} them: RS(255,223) as the outer code, an interleaver, the randomiser of \cref{page:ch15}, the ASM, and the $K = 7$ convolutional code as the inner code next to the channel (Figure~\ref{fig:ch16-10}). In Figure~\ref{fig:ch16-8} the concatenated curve falls almost vertically near 2~dB: once the Viterbi output's byte-error rate drops below a few per cent, the RS decoder corrects nearly everything.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d07}
+\caption{Two concatenated schemes. Top: CCSDS RS + convolutional coding (CCSDS 131.0-B). Bottom: the AO-40 FEC designed by Phil Karn, KA9Q, and used by FUNcube-1. Receivers undo each chain from right to left.}\label{fig:ch16-10}
+\end{figure}
+
+The \phantomsection\label{ch16:t-ao-40-fec}\term{AO-40 FEC} is a compact concatenated design for weak amateur downlinks. A 256-byte FUNcube frame becomes two interleaved RS(160,128) codewords (shortened from RS(255,223), so each still corrects 16 bytes): 320 bytes. These are scrambled, convolutionally encoded with the $K = 7$ code plus 6 tail bits into 5132 symbols, and spread through an 80 × 65 block interleaver. The 65-bit sync vector of \S\ref{sec:ch16-16.1} fills one symbol in every 80, and 3 spare symbols complete the block: 5132 + 65 + 3 = 5200 symbols, which take 4.33 s at 1200~baud.
+
+\begin{keybox}{In short}
+Concatenation splits the job. The inner code uses soft information to turn noise into a few bursts, the interleaver spreads the bursts, and the outer code removes them.
+\end{keybox}
+
+\subsection{Coding gain and what it costs}
+
+The \term{coding gain} of a code at a target BER is how much less $E_b/N_0$ it needs than uncoded transmission. Using $E_b$, the energy per \emph{information} bit, charges the code for its rate. But the gain is not free, in two ways.
+
+\begin{itemize}
+\item \textbf{Bandwidth.} A rate-$R$ code sends $1/R$ channel symbols per information bit. To keep the same information rate you need $1/R$ times the symbol rate and bandwidth; to keep the same bandwidth you accept $R$ times the information rate.
+\item \textbf{Lower energy per channel symbol.} Each channel symbol carries $E_s = R E_b$. Every stage before the decoder (detection, carrier recovery, timing, frame sync) has to work at that lower $E_s/N_0$.
+\end{itemize}
+
+\begin{workedbox}{Worked example~16.5: Coding gain at BER $10^{-5}$, and the hidden cost}
+\begin{steps}
+\item Uncoded BPSK: $\mathrm{BER} = Q\bigl(\sqrt{2E_b/N_0}\bigr) = 10^{-5}$ needs $\sqrt{2E_b/N_0} = 4.265$, so $E_b/N_0 = 9.09$, or 9.59~dB.
+\item $K = 7$ soft Viterbi (Figure~\ref{fig:ch16-8}): 4.18~dB. Coding gain $9.59 - 4.18 = 5.41$~dB, at rate 1/2: twice the bandwidth.
+\item RS(255,223) + $K = 7$: 2.18~dB (formula curve). Gain 7.4~dB at overall rate $R = (223/255) \times (1/2) = 0.437$: 2.29 times the bandwidth.
+\item The hidden cost: $E_s/N_0 = E_b/N_0 + 10\log_{10}(R) = 2.18 - 3.59 = -1.41$~dB per channel symbol. The demodulator, carrier loop, symbol clock and sync search must all work below 0~dB. Chapters~\ref{page:ch10}–\ref{page:ch12} showed what that asks of them; \cref{page:ch17} measures what they actually lose.
+\end{steps}
+\end{workedbox}
+
+\begin{pitfallbox}{Pitfall}
+$E_b/N_0$ and $E_s/N_0$ differ by $10\log_{10}(R)$: 3.01~dB for a rate-1/2 code and 3.59~dB for RS + conv. Comparing a threshold quoted per channel symbol with one quoted per information bit is an easy way to ``find'' a 3~dB improvement that does not exist. Always ask which quantity a number is.
+\end{pitfallbox}
+
+\section{LDPC codes and iterative decoding}\label{sec:ch16-16.6}\label{ch16:s16-6}
+
+A \phantomsection\label{ch16:t-low-density-parity-check-code}\term{low-density parity-check} (LDPC) code is a linear block code whose parity-check matrix H is very sparse: each check involves only a few bits, and each bit takes part in only a few checks. Draw it as a \phantomsection\label{ch16:t-tanner-graph}\term{Tanner graph}, with a node for every bit, a node for every check, and an edge wherever H has a 1. Hamming(7,4) would have 7 bit nodes and 3 check nodes; real LDPC codes have thousands.
+
+LDPC codes are decoded by \phantomsection\label{ch16:t-belief-propagation}\term{belief propagation}. Each bit node starts with its channel LLR. Each check node tells each of its bits what the other bits in the check imply (``the rest of my bits XOR to 1, so you are probably 1''). Each bit node combines its channel value with the messages from its other checks and sends updated beliefs back. After a few tens of iterations the hard decisions usually satisfy every check, and the decoder stops. The common \phantomsection\label{ch16:t-min-sum-decoding}\term{min-sum} approximation replaces the exact check-node rule with a product of signs and a minimum of magnitudes. Turbo codes, two convolutional codes joined by an interleaver and decoded iteratively, work on the same principle.
+
+CCSDS 131.0-B specifies the \phantomsection\label{ch16:t-ar4ja-codes}\term{AR4JA} family of LDPC codes for telemetry, at rates 1/2, 2/3 and 4/5 and information block lengths of 1024, 4096 and 16 384 bits. Long LDPC and turbo codes operate within about 1~dB of the limits of \S\ref{sec:ch16-16.7}, where the classic $K = 7$ schemes sit about 2~dB away. \hyperref[appD:decoders]{Appendix~D} shows one set of software decoders measured against those limits.
+
+\section{How good can a code be? Shannon and finite blocklength}\label{sec:ch16-16.7}\label{ch16:s16-7}
+
+Shannon's capacity theorem gives the largest rate at which information can cross a noisy channel with arbitrarily small error. For a channel of bandwidth $B$ and signal-to-noise ratio $S/N$:
+
+\begin{gather}
+C = B\log_2(1 + S/N) \quad \text{[bit/s]},\label{eq:ch16-shannon}\\
+\frac{E_b}{N_0} \ge \frac{2^\eta - 1}{\eta} \quad \text{with } \eta = C/B \ \text{[bit/s per Hz]},\label{eq:ch16-shannon-ebn0}\\
+\text{as } \eta \to 0\text{:}\quad \frac{E_b}{N_0} \ge \ln 2 = 0.693 = -1.59\ \text{dB},\label{eq:ch16-shannon-limit}
+\end{gather}
+where $\eta$ is the spectral efficiency in bits per complex symbol. No code at any rate works below $-1.59$~dB.
+
+Restricting the transmitter changes the limit. A rate-1/2 code on BPSK (binary $\pm1$ inputs, one real dimension) needs at least $E_b/N_0 = 0.19$~dB, from the binary-input AWGN capacity (Figure~\ref{fig:ch16-11}). Coding moves an operating point left, towards the curve, by spending bandwidth (a lower $\eta$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch16_shannon_plane.png}
+\caption{The Shannon bound in the efficiency–energy plane, with three operating points at BER $10^{-4}$ from Figure~\ref{fig:ch16-8} (uncoded BPSK 8.4~dB from the formula; $K = 7$ soft 3.52~dB; RS + conv about 2.1~dB). Source: \emph{scripts/ch10-17-labs-appendices/ch16\_shannon\_plane.py}.}\label{fig:ch16-11}
+\end{figure}
+
+\subsection{The finite-blocklength (PPV) limit}
+
+Shannon's limit assumes infinitely long codewords. A satellite frame is short, a few hundred to a few thousand bits. Polyanskiy, Poor and Verdú (2010) showed that at blocklength $n$ and frame error rate $\varepsilon$ the best possible number of information bits is approximately
+
+\begin{equation}
+k \approx nC - \sqrt{nV}\,Q^{-1}(\varepsilon) + \tfrac12\log_2 n,\label{eq:ch16-ppv}
+\end{equation}
+where $C$ is the capacity per channel use, $V$ the channel dispersion (the variance of the information density), and $Q^{-1}$ the inverse Gaussian tail function. For binary-input AWGN both are one-dimensional integrals.
+
+The middle term is the price of a short block. Set $k$ and solve for the $E_b/N_0$ that makes the equation hold: that is the \phantomsection\label{ch16:t-ppv-normal-approximation}\term{PPV normal approximation}. Figure~\ref{fig:ch16-12} shows it for rate 1/2. At FER $10^{-4}$ a 256-bit code needs at least 2.26~dB and a 2048-bit code at least 1.01~dB, against 0.19~dB for an infinitely long one. At FER 0.5 the dispersion term vanishes ($Q^{-1}(0.5) = 0$) and the bound sits near capacity, slightly below it for short blocks because the $\tfrac12\log_2 n$ term is positive.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch16_ppv.png}
+\caption{PPV normal approximation for rate-1/2 codes on the binary-input AWGN channel. Short frames pay a real penalty at low error rates. The dashed line marks 2128 bits, the length of one CANVAS beacon frame. Source: \emph{scripts/ch10-17-labs-appendices/ch16\_ppv.py}.}\label{fig:ch16-12}
+\end{figure}
+
+The practical rule: compare a code or a receiver with the PPV value for its own n, k and target FER, not with Shannon. \cref{page:ch17} uses exactly this yardstick.
+
+\section{List decoding: spending the false-alarm budget}\label{sec:ch16-16.8}\label{ch16:s16-8}
+
+Many amateur downlinks send AX.25 with no correcting code at all, only the 16-bit FCS. Two techniques still extract extra frames from them. Both produce several candidate frames and let the CRC choose.
+
+\begin{itemize}
+\item \textbf{Chase decoding} (Chase, 1972). Find the $p$ least reliable channel bits from their soft values, try all $2^{p}$ patterns of flips on them, run each pattern through the descrambler, NRZI decoder and destuffer, and keep a candidate whose FCS passes.
+\item \textbf{List Viterbi decoding} (Seshadri and Sundberg, 1994). Instead of the single best trellis path, produce the $L$ best, and give each to the CRC. Modern polar codes use the same idea with a CRC-aided list decoder.
+\end{itemize}
+
+Each extra candidate is another lottery ticket. With a 16-bit check, $N$ candidates produce on average $N/65\,536$ false frames (\S\ref{sec:ch16-16.2}). So list decoding \emph{spends false-alarm budget} to buy frames. A careful receiver keeps a ledger: every CRC evaluation adds $2^{-16}$ to $\mathrm{E}[\text{false}]$, and a deeper search is allowed only while the total stays within a stated budget (Figure~\ref{fig:ch16-13}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d08}
+\caption{Chase decoding of an uncoded AX.25 frame, with the ledger that prices it. Every FCS evaluation is a trial, and the ledger turns the number of trials into an expected number of false frames.}\label{fig:ch16-13}
+\end{figure}
+
+\begin{workedbox}{Worked example~16.6: What does a Chase stage cost in false frames?}
+\begin{steps}
+\item One candidate stretch with $p = 8$: $2^{8} = 256$ FCS evaluations. Chance expectation $256/65\,536 = 0.0039$ false frames.
+\item A budget of $\mathrm{E}[\text{false}] \le 0.05$ buys $0.05 \times 65\,536 \approx 3277$ evaluations: about 12 Chase stretches protected by the FCS alone.
+\item Add the AX.25 structural check of Worked example~16.2 as a second, independent test, and the cost of each stretch falls by the factor that check provides. Many more stretches become affordable without raising the expected number of false \emph{legal} frames.
+\item The other side of the ledger: if a single ``verified'' frame comes out of a search whose $\mathrm{E}[\text{false}]$ was 0.23, the chance of at least one false frame was $1 - e^{-0.23} = 0.21$. One success at that expectation is not evidence of a signal.
+\end{steps}
+\end{workedbox}
+
+\section{Reading frames}\label{sec:ch16-16.9}\label{ch16:s16-9}
+
+\subsection{AX.25 UI frames, byte by byte}
+
+\term{AX.25} is the amateur packet-radio link layer. Satellites almost always send \phantomsection\label{ch16:t-ui-frame}\term{UI frames} (unnumbered information): broadcast frames with no connection and no acknowledgement. Between the flags, a UI frame is:
+
+\begin{itemize}
+\item \textbf{Destination address}, 7 bytes: a callsign of 6 characters padded with spaces, each ASCII code shifted left by one bit, then an SSID byte.
+\item \textbf{Source address}, 7 bytes, the same way. Up to two optional repeater addresses may follow.
+\item \textbf{Control}, 1 byte: 0x03 for a UI frame.
+\item \textbf{PID} (protocol identifier), 1 byte: 0xF0 means ``no layer-3 protocol''.
+\item \textbf{Information field}, up to 256 bytes: the satellite's payload.
+\item \textbf{FCS}, 2 bytes, CRC-16/X.25, low byte first.
+\end{itemize}
+
+The left shift frees bit 0 of every address byte for the \phantomsection\label{ch16:t-extension-bit}\term{extension bit}: 0 means ``another address byte follows'', 1 means ``this was the last address''. The SSID byte packs a command/response bit C, two reserved bits (normally 1), the 4-bit SSID and the extension bit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d09}
+\caption{A real frame from the T-MicroSat-2 pass (burst 102.33 s into the recording): \code{TRON 2-0 > TRONGS-0}, UI, PID 0xF0, 64 information bytes, FCS 0x4DB6. Each address character is its ASCII code shifted left by one bit.}\label{fig:ch16-14}
+\end{figure}
+
+\begin{workedbox}{Worked example~16.7: Parse a real AX.25 hex dump field by field}
+\begin{codeblock}
+0000  a8 a4 9e 9c 8e a6 e0 a8 a4 9e 9c 40 64 e1 03 f0
+0010  ca 11 01 33 0a 05 01 51 00 01 21 db f9 3d 22 22
+0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 11
+0030  11 00 00 02 01 01 aa 6b 7c 62 0d 0a 64 00 03 2c
+0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0050  b6 4d
+\end{codeblock}
+
+\begin{steps}
+\item Bytes 0–5: shift each right by one bit. a8 → 0x54 'T', a4 → 0x52 'R', 9e → 0x4F 'O', 9c → 0x4E 'N', 8e → 0x47 'G', a6 → 0x53 'S'. Destination TRONGS.
+\item Byte 6, e0 = 1110\,0000: C = 1, reserved bits 11, SSID = (0xE0 >> 1) \& 0x0F = 0, extension bit 0, so another address follows.
+\item Bytes 7–12: a8 a4 9e 9c 40 64 → 'T' 'R' 'O' 'N' ' ' '2'. Source TRON 2. Byte 13, e1: C = 1, SSID 0, extension bit 1: the last address.
+\item Byte 14, 03: a UI frame. Byte 15, f0: no layer 3. Bytes 16–79: 64 information bytes. Bytes 80–81: the FCS 0x4DB6, verified in Worked example~16.1.
+\item The first information byte (0xCA here) increases from frame to frame across the pass (0xC8, 0xC9, 0xCA, 0xCB, 0xCC … in consecutive bursts), as a frame counter does. The payload format is not public, so we stop at the AX.25 layer.
+\end{steps}
+\end{workedbox}
+
+Once decoded, frames travel between programs (a decoder, a telemetry parser, an uploader) in \term{KISS} framing, inherited from terminal node controllers. A KISS frame is \code{C0} (FEND), a command byte (\code{00} = data on port 0), the AX.25 frame without its FCS, and a closing \code{C0}. Any \code{C0} inside the data is sent as \code{DB DC}, and any \code{DB} as \code{DB DD}, so FEND only ever marks a boundary.
+
+\begin{trybox}{Try it · Lab~16}
+Decode the whole pass with two independent receivers and compare their frame lists, frame by frame: \hyperref[lab16:step-6]{Lab~16, step 6: two decoders, one recording}.
+\end{trybox}
+
+\subsection{CCSDS: transfer frames and space packets}
+
+Professional missions follow the CCSDS recommendations. Two structures matter to a ground station.
+
+The \phantomsection\label{ch16:t-tm-transfer-frame}\term{TM transfer frame} (CCSDS 132.0-B) is the fixed-length frame on the link. On the channel it follows the ASM and is protected by the codes of \S\S\ref{sec:ch16-16.4}–\ref{sec:ch16-16.6}. It starts with a 6-byte primary header (Figure~\ref{fig:ch16-15}): which spacecraft (the 10-bit \phantomsection\label{ch16:t-spacecraft-id}\term{spacecraft ID}) and which \term{virtual channel} (a logical sub-stream) it belongs to, two frame counters for spotting lost frames, and a \phantomsection\label{ch16:t-first-header-pointer}\term{first-header pointer} to the first packet that starts inside the data field. It may end with a 4-byte operational control field and a 2-byte frame error control field (CRC-16/CCITT-FALSE).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch16_d10}
+\caption{The CCSDS TM transfer frame (CCSDS 132.0-B) and its 6-byte primary header. The first-header pointer lets a receiver find packet boundaries even when packets span frames.}\label{fig:ch16-15}
+\end{figure}
+
+The \term{space packet} (CCSDS 133.0-B) is the spacecraft software's unit of data. Its 6-byte primary header gives the packet type, the 11-bit \term{APID} (application process identifier: which on-board process produced it), a 14-bit sequence count, and the length of the data field minus one. ECSS missions add a PUS secondary header (service type and subtype) and end each packet with a 2-byte packet error control field, again CRC-16/CCITT-FALSE. Small satellites often put space packets straight inside AX.25 frames instead of transfer frames; CANVAS does.
+
+\begin{workedbox}{Worked example~16.8: Read a CCSDS transfer frame and its first packet}
+The frame comes from a noiseless CCSDS test signal (9600-baud BPSK, RS(255,223) + $K = 7$, carrying ECSS/PUS telemetry), the same file Lab~16 decodes. Its first 12 bytes are \code{0a b0 00 00 00 00 08 64 c0 01 00 28}.
+
+\begin{steps}
+\item Bytes 0–1, 0x0AB0 = 00\,0010101011\,000\,0: version 0; spacecraft ID 0010101011 = 171; virtual channel 0; no operational control field.
+\item Byte 2 = 0 and byte 3 = 0: master and virtual channel frame counts 0. This is the first frame.
+\item Bytes 4–5 = 0x0000: no secondary header, and first-header pointer 0, so a packet starts at the first byte of the data field.
+\item Packet header bytes 6–7, 0x0864 = 000 0 1 000 0110 0100: version 0, type 0 (telemetry), secondary header present, APID 0x064 = 100.
+\item Bytes 8–9, 0xC001: sequence flags 11 (an unsegmented packet), sequence count 1. Bytes 10–11, 0x0028 = 40: the data field holds 41 bytes, so the packet is 47 bytes long.
+\item The packet's last two bytes are \code{bf 51}. CRC-16/CCITT-FALSE over its first 45 bytes gives 0xBF51: intact. The next packet header follows immediately at byte 53.
+\end{steps}
+\end{workedbox}
+
+\begin{trybox}{Try it · Lab~16}
+Find these frames yourself by correlating the decoded bits against the ASM, in both polarities, then derandomise one and read its headers: \hyperref[lab16:step-5]{Lab~16, step 5: find the ASM and read a CCSDS frame}.
+\end{trybox}
+
+\subsection{Other cubesat formats}
+
+The same three questions (start, length, check) have different answers on other common radios. The table summarises the formats you are most likely to meet; the names are the ones gr-satellites uses.
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.034\hsize}X>{\raggedright\arraybackslash\hsize=0.991\hsize}X>{\raggedright\arraybackslash\hsize=1.078\hsize}X>{\raggedright\arraybackslash\hsize=0.991\hsize}X>{\raggedright\arraybackslash\hsize=0.905\hsize}X@{}}
+\toprule \sfoth{format} & \sfoth{start of frame} & \sfoth{length} & \sfoth{check / code} & \sfoth{example} \\
+\midrule
+AX.25 over G3RUH 9600 & HDLC flag 7E & bit stuffing & CRC-16/X.25 FCS, no FEC & T-MicroSat-2, CANVAS \\
+\sforowrule
+AX.25 1200 AFSK & HDLC flag 7E & bit stuffing & CRC-16/X.25 FCS & many older cubesats \\
+\sforowrule
+AO-40 FEC & 65-bit distributed sync & fixed, 256 bytes & 2 × RS(160,128) + $K = 7$ & FUNcube-1 (AO-73) \\
+\sforowrule
+AX100 ``ASM + Golay'' & sync word 930B51DE & Golay(24,12) length field & RS(255,223), shortened & GomSpace radios \\
+\sforowrule
+CCSDS concatenated & ASM 1ACFFC1D & fixed & RS(255,223) + $K = 7$ & professional missions \\
+\sforowrule
+Unified SPUTNIX Protocol & 64-bit sync word & signalled, 2 choices & RS(255,223) + $K = 7$ & SPUTNIX platforms \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\section{Summary}
+
+\begin{itemize}
+\item Frames are found by flags (HDLC 0x7E with bit stuffing) or sync words (CCSDS ASM 1ACFFC1D), located by correlation. A sync hit only marks a candidate. Test $|c|$ so that inverted matches are found; NRZI-coded flags cannot be inverted.
+\item A CRC is the remainder of polynomial division over GF(2). It detects errors and corrects none. AX.25 uses CRC-16/X.25 (0x1021 reflected, preset 0xFFFF, inverted, low byte first; check value 0x906E; residue 0xF0B8); CCSDS frames and PUS packets use CRC-16/CCITT-FALSE.
+\item Random input passes a 16-bit CRC with probability $1/65\,536$, so $\mathrm{E}[\text{false}] = \text{candidates}/65\,536$. Every hypothesis a receiver tries, and every Chase pattern or list path, spends that budget.
+\item A code with distance $d_{\text{min}}$ detects $d_{\text{min}} - 1$ errors and corrects $\lfloor (d_{\text{min}} - 1)/2 \rfloor$. The $K = 7$, rate-1/2 code is decoded by the Viterbi algorithm; soft decisions gain about 2~dB over hard.
+\item RS(255,223) corrects 16 wrong bytes; interleaving spreads longer bursts; concatenation with the convolutional code reaches BER $10^{-5}$ near 2.2~dB $E_b/N_0$. LDPC and turbo codes come within about 1~dB of the limits.
+\item Coding gain costs bandwidth and lowers $E_s/N_0$ for every stage before the decoder. Shannon: nothing works below $-1.59$~dB; rate-1/2 BPSK needs 0.19~dB; short frames need more, as the PPV approximation shows.
+\item An AX.25 UI frame is two shifted callsign addresses, control 0x03, PID 0xF0, information and FCS. A CCSDS transfer frame has a 6-byte header with spacecraft ID, virtual channel, counters and a first-header pointer; space packets inside carry an APID, a sequence count and a length.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Compute the CRC of the message 101101 with generator $x^{3} + x + 1$ by long division. Then show that the message followed by its CRC divides exactly.
+\item A receiver tries 5 symbol rates × 4 pulse shapes × 16 timing phases × 4 conventions × 3 detector branches on each of 24 bursts, and each hypothesis yields on average 30 flag-delimited candidates. What is the chance expectation of FCS passes? How many frames with legal AX.25 structure would you want before claiming a decode, and why does the structure matter more than the count?
+\item Decode the CANVAS address field \code{86 82 9c ac 82 a6 60 98 82 a6 a0 40 40 e1} by hand. What is the command/response bit of each SSID byte?
+\item Repeat Worked example~16.4 with the errors in pairs 2 and 3 instead (received \code{11 00 10 01 01 11}). Does the Viterbi algorithm still recover the message? What is the final metric?
+\item A burst of 130 bit errors hits one RS(255,223) codeword. Is it always correctable? With interleaving depth $I = 2$?
+\item A link must deliver 9600~bit/s of information. Compare the symbol rate and the $E_s/N_0$ at which the demodulator must work for (a) uncoded BPSK at BER $10^{-5}$ and (b) RS + conv at the same BER (Worked example~16.5). Which receiver stages does option (b) make harder?
+\item Use Figure~\ref{fig:ch16-12} to estimate the minimum $E_b/N_0$ for a 2128-bit rate-1/2 code at FER $10^{-2}$. An uncoded 2128-bit frame needs $E_b/N_0 \approx 7.7$~dB for 50~\% frame success with an ideal coherent receiver (\S\ref{sec:ch17-17.1}). How much could a code of that length save?
+\item KISS-encode the bytes \code{01 C0 DB 02}. How long is the result?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://public.ccsds.org/Pubs/131x0b5.pdf}{CCSDS 131.0-B-5, TM Synchronization and Channel Coding} — the ASM, randomiser, convolutional, RS, concatenated, turbo and LDPC codes; its rationale is \href{https://ccsds.org/Pubs/130x1g3e1.pdf}{CCSDS 130.1-G-3}, with performance curves.
+\item \href{https://public.ccsds.org/Pubs/132x0b3.pdf}{CCSDS 132.0-B-3, TM Space Data Link Protocol} and \href{https://public.ccsds.org/Pubs/133x0b2e2.pdf}{CCSDS 133.0-B-2, Space Packet Protocol} — the transfer-frame and packet headers.
+\item \href{https://www.ax25.net/AX25.2.2-Jul\%2098-2.pdf}{AX.25 Link Access Protocol v2.2} — flags, bit stuffing, the address field and the FCS.
+\item \href{https://www.ka9q.net/papers/ao40tlm.html}{P. Karn, KA9Q, ``A Proposal for a Coded AO-40 Telemetry Format''} — the AO-40 FEC used by FUNcube.
+\item S. Lin and D. J. Costello, \emph{Error Control Coding}, 2nd ed., Pearson, 2004 — block codes, Reed–Solomon, convolutional codes and Viterbi decoding. T. K. Moon, \emph{Error Correction Coding}, 2nd ed., Wiley, 2021, has enough algorithm detail to implement the RS decoder yourself.
+\item \href{https://doi.org/10.1017/CBO9780511803253}{W. E. Ryan and S. Lin, \emph{Channel Codes: Classical and Modern}, Cambridge University Press, 2009} — LDPC codes, Tanner graphs and iterative decoding.
+\item \href{https://doi.org/10.1109/TIT.2010.2043769}{Y. Polyanskiy, H. V. Poor and S. Verdú, ``Channel Coding Rate in the Finite Blocklength Regime,'' IEEE Trans. Inf. Theory, 2010} — the normal approximation of \S\ref{sec:ch16-16.7}.
+\item \href{https://doi.org/10.1109/TIT.1972.1054746}{D. Chase, ``A class of algorithms for decoding block codes with channel measurement information,'' 1972} and \href{https://doi.org/10.1109/TCOMM.1994.577040}{N. Seshadri and C.-E. W. Sundberg, ``List Viterbi decoding algorithms with applications,'' 1994} — the two list-decoding ideas of \S\ref{sec:ch16-16.8}.
+\item \href{https://web.archive.org/web/20260521141521/https://gomspace.com/wp-content/uploads/2026/01/gs-man-nanocom-ax100-3.13.0.pdf}{GomSpace NanoCom AX100 manual (archived copy)} — the ASM + Golay and Reed–Solomon framing modes.
+\end{itemize}

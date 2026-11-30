@@ -610,7 +610,7 @@ def _render_table(sec: TableSection, dataset, period) -> str:
     snaps = [s for s in dataset.store_status
              if period.start_cuc <= s["t"] <= period.end_cuc] or dataset.store_status
     if not snaps:
-        return title + ("<div class='nodata'>No TM(15,14) store-status "
+        return title + ("<div class='nodata'>No TM(15,13) store-status "
                         "report in the dumps.</div>")
     last = snaps[-1]
     body = "".join(

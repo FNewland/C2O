@@ -133,3 +133,5 @@ les SID activés arrivent aux intervalles configurés.
 ---
 *AIG --- contenu généré par l'intelligence artificielle*
 *Référence : https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage)

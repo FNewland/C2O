@@ -53,8 +53,8 @@ de conception essentielle garantit que le satellite est toujours commandable :
 | Émetteur (TX)      | Commutable `ttc_tx` (ligne 2) | Non      |
 | Amplificateur de puissance | Commutable `ttc_tx` (ligne 2) | Non |
 
-Après le dernier décodage d'une commande valide, une minuterie d'extinction automatique de 15 minutes démarre pour la ligne
-commutable du TX et du PA. Si aucune autre commande n'est reçue dans les 15 minutes, l'émetteur
+Après la dernière télécommande acceptée, un maintien de 300 s (5 min, paramètre de bord `ttc.auto_tx_hold_s`) avant extinction automatique démarre pour la ligne
+commutable du TX et du PA. Si aucune autre commande n'est acceptée dans les 300 s, l'émetteur
 et l'amplificateur de puissance sont automatiquement mis hors tension pour économiser l'énergie. Le récepteur reste
 alimenté indéfiniment par la ligne PDM non commutable.
 
@@ -193,14 +193,14 @@ le satellite a été construit.
 
 | Paramètre            | SAFE (1 kbit/s) | LOW (16 kbit/s) | HIGH (128 kbit/s) |
 |----------------------|-----------------|---------------|-----------------|
-| PIRE (10 dBW + 3 dBi)| 13 dBW          | 13 dBW        | 13 dBW          |
+| PIRE (3 dBW + 3 dBi)| 6 dBW          | 6 dBW        | 6 dBW          |
 | Affaiblissement en espace libre à 5° | -165,8 dB (2111,7 km) | -165,8 dB | -165,8 dB |
 | G/T de la station sol (Iqaluit) | 20 dB/K | 20 dB/K   | 20 dB/K         |
 | Codage               | conv(7,1/2)+RS, 7,5 dB | conv(7,1/2)+RS, 7,5 dB | RS(255,223), 6,0 dB |
 | Eb/N0 requis (9,6 dB non codé, moins le gain de codage) | 2,1 dB | 2,1 dB | 3,6 dB |
-| **Marge de liaison à 5°, Iqaluit** | **57,0 dB** | **45,0 dB** | **34,5 dB** |
-| **Marge de liaison à 5°, Troll (station la plus défavorable)** | **55,5 dB** | **43,5 dB** | **33,0 dB** |
-| **Marge de liaison au zénith, Iqaluit** | 73,2 dB | 61,2 dB | 50,6 dB |
+| **Marge de liaison à 5°, Iqaluit** | **50,0 dB** | **38,0 dB** | **27,5 dB** |
+| **Marge de liaison à 5°, Troll (station la plus défavorable)** | **48,5 dB** | **36,5 dB** | **26,0 dB** |
+| **Marge de liaison au zénith, Iqaluit** | 66,2 dB | 54,2 dB | 43,6 dB |
 
 Deux conséquences en découlent, et toutes deux figurent au programme :
 
@@ -280,8 +280,8 @@ La marge de liaison varie d'une station à l'autre par le G/T ; la géométrie
 
 | Paramètre             | Iqaluit | Troll   | Svalbard | Inuvik  | O'Higgins |
 |-----------------------|---------|---------|----------|---------|-----------|
-| Marge à 5°, palier HIGH  | 34,5 dB | 33,0 dB | 36,0 dB | 36,5 dB | 34,5 dB |
-| Marge à 10°, palier HIGH | 38,6 dB | 37,1 dB | 40,1 dB | 40,6 dB | 38,6 dB |
+| Marge à 5°, palier HIGH  | 27,5 dB | 26,0 dB | 29,0 dB | 29,5 dB | 27,5 dB |
+| Marge à 10°, palier HIGH | 31,6 dB | 30,1 dB | 33,1 dB | 33,6 dB | 31,6 dB |
 | Affaiblissement en espace libre (513 km, élévation de 10°) | -164,0 dB | -164,0 dB | -164,0 dB | -164,0 dB | -164,0 dB |
 
 Troll est la station la plus défavorable. EOSAT-1 bénéficie typiquement d'environ 51 contacts sol par jour sur l'ensemble
@@ -297,8 +297,8 @@ de la télémesure et des données, avec un intervalle médian d'environ 33 minu
 | TTC_SWITCH_REDUNDANT  | S8,S1    | —          | Activer le transpondeur redondant    |
 | TTC_SWITCH_OTHER      | S8,S1    | —          | Activer l'équipement non sélectionné (à l'aveugle ; action de FDIR TTC-01) |
 | HK_REQUEST            | S3,S27   | sid=5      | Demander le paquet de servitude TTC  |
-| GET_PARAM             | S20,S3   | param_id   | Lire un paramètre TTC individuel     |
-| SET_PARAM             | S20,S1   | param_id, value | Modifier un paramètre de configuration TTC |
+| GET_PARAM             | S20,S1   | param_id   | Lire un paramètre TTC individuel     |
+| SET_PARAM             | S20,S3   | param_id, value | Modifier un paramètre de configuration TTC |
 
 ### 6.1 Procédure de basculement de transpondeur {#61-transponder-switchover-procedure}
 
@@ -347,7 +347,7 @@ Programmer les commandes de basculement en conservant un temps de contact restan
 | Défaillance du transpondeur sélectionné (principal ou redondant) | Aucune télécommande valide depuis > 24 h (`cmd_loss_switch_timeout_s`) | Basculement sur l'autre équipement, puis de nouveau toutes les 24 h jusqu'à l'acceptation d'une TC (FDIR TTC-01, voir `08_fdir.md` §4.5) |
 | Dégradation du RSSI         | rssi < -105 dBm (`cmd_loss_rssi_threshold_dbm`) | Passage au bas débit, analyse   |
 | Échec du déploiement de l'antenne | Aucun RSSI après la fusion du fil | Essayer le circuit de fil thermofusible redondant |
-| Extinction automatique du TX (minuterie de 15 min) | Aucune liaison descendante, RX toujours actif | Comportement attendu ; envoyer une commande pour réactiver le TX |
+| Extinction automatique du TX (maintien de 300 s) | Aucune liaison descendante, RX toujours actif | Comportement attendu ; envoyer une commande pour réactiver le TX |
 | Aucune TM d'aucune station | Deux stations ou plus, l'une après l'autre, ne signalent aucun signal | Analyser l'attitude ; vérifier la santé du transpondeur |
 
 ---

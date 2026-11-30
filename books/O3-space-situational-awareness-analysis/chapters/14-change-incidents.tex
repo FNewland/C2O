@@ -1,0 +1,688 @@
+% Chapter 14: Change, trends and incidents (writer W4)
+\providecommand{\Sk}{S_{\mathrm{MK}}}
+\providecommand{\clip}{\operatorname{clip}}
+\providecommand{\OSI}{\mathrm{OSI}}
+\providecommand{\sgn}{\operatorname{sgn}}
+
+\sloppy
+\chapter{Change, trends and incidents}\label{ch:14}
+
+``Is it getting worse?'' is the question every briefing ends with, and it is harder than it
+looks. Orbital indicators grow in steps (a constellation shell fills, a breakup adds a thousand
+pieces), they are noisy and autocorrelated, and they are rebuilt from catalogues whose coverage
+changes over time. A straight line through such a series can mislead in either direction; a
+step can be an event in orbit or a change in how the catalogue is kept. And the events that
+matter most (breakups, collisions, ASAT tests) are rare, heavy-tailed and recorded unevenly.
+This chapter gives the analyst a toolkit for change: robust trends that ignore outliers, tests
+that say whether a trend is distinguishable from noise, change-point methods that find steps,
+decompositions that say \emph{who} or \emph{where} a change came from, and the statistics of
+incident records (rates with exposure, overdispersion, frequency--number curves and return
+periods). It ends with Orrery's automatic incident detectors and the traps that make them
+report events that never happened.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Compute a Theil--Sen slope and a Mann--Kendall statistic by hand, and explain when the
+        Mann--Kendall $p$-value is too small.
+  \item Derive the PELT pruning rule and the BOCPD run-length recursion, and interpret their
+        output on a real catalogue series.
+  \item Derive additive, logarithmic (LMDI) and Shapley decompositions of a change and show that
+        each sums exactly to the total.
+  \item Compute exact Poisson intervals, test for overdispersion and fit a negative-binomial
+        rate model with an exposure offset.
+  \item Compute a return period from a generalised Pareto tail and critique the F--N curve of
+        Orrery's incident record.
+  \item Critique automatic incident detectors and estimate their false-alarm rates.
+\end{itemize}
+\end{outcomes}
+
+\section{Change in the orbital environment}\label{sec:14-change}
+
+Three kinds of change appear in SSA series. \emph{Drift} is gradual: the number of catalogued
+objects grew by a few hundred a year for four decades. \emph{Steps} are abrupt: the Fengyun-1C
+ASAT test in 2007 and the Iridium 33/Cosmos 2251 collision in 2009 each added thousands of
+catalogued fragments within months \citep{anzmeador2018history}. \emph{Regime changes} alter the
+rate of drift: since 2019 constellation deployments have added more than a thousand objects a
+year. A method that assumes one kind of change misreads the others. A least-squares line through
+a stepped series reports a trend that never existed between the steps; a change-point method
+applied to smooth drift splits it into arbitrary segments.
+
+There is also a fourth kind that is not change at all: \emph{changes of basis}. A new radar
+(the US Space Fence entered service in 2020) lowers the size threshold of the catalogue and adds
+objects that were always there. A convention for dating debris moves fragments in time. A
+reconstruction that only contains survivors understates the past. Every method in this chapter
+will happily report such artefacts as change, so the first question about any detected change is
+whether the data could have produced it without anything happening in orbit.
+
+\section{Robust trends}\label{sec:14-trends}
+
+\subsection{The Theil--Sen slope}
+Given points $(t_i,y_i)$, $i=1,\dots,n$, the Theil--Sen estimator \citep{theil1950rank,sen1968estimates}
+is the median of all pairwise slopes,
+\begin{equation}
+  \hat\beta_{\mathrm{TS}} = \operatorname{median}\left\{\frac{y_j-y_i}{t_j-t_i} : i<j,\ t_i\neq t_j\right\}.
+  \label{eq:14-theilsen}
+\end{equation}
+The intercept is the median of $y_i-\hat\beta_{\mathrm{TS}}t_i$. Because it is a median, the
+estimator ignores a large share of wild points: its breakdown point, the fraction of points that
+can be moved arbitrarily far without moving the estimate arbitrarily far, is
+$1-1/\sqrt2\approx29\,\%$. (A slope is corrupted if either of its two points is; if a fraction
+$\epsilon$ of points is bad, a fraction $1-(1-\epsilon)^2$ of slopes is bad, and the median
+survives while that is below one half, i.e. $\epsilon<1-1/\sqrt2$.) Least squares has a breakdown
+point of zero: one outlier can move it anywhere.
+
+Sen's confidence interval comes from the distribution of Kendall's statistic: order the $N$
+pairwise slopes, and take the $k$-th smallest and $k$-th largest with
+$k=\left(N-z_{1-\alpha/2}\sqrt{\Var \Sk}\right)/2$, where $\Var\Sk$ is given below. Orrery uses
+the implementation in \texttt{scipy.stats.theilslopes} with a 90\,\% interval
+(\orrery{trend.theil\_sen}).
+
+\subsection{The Mann--Kendall test}
+Is the trend distinguishable from no trend? The Mann--Kendall statistic \citep{mann1945nonparametric,kendall1975rank}
+counts concordant minus discordant pairs,
+\begin{equation}
+  \Sk = \sum_{i<j}\sgn(y_j-y_i).
+  \label{eq:14-mk}
+\end{equation}
+Under the null hypothesis of independent, identically distributed observations every ordering
+is equally likely, $\E[\Sk]=0$, and
+\begin{equation}
+  \Var\Sk = \frac{1}{18}\left[n(n-1)(2n+5) - \sum_g t_g(t_g-1)(2t_g+5)\right],
+  \label{eq:14-mkvar}
+\end{equation}
+where the sum runs over groups of $t_g$ tied values. The standardised statistic with a
+continuity correction is $Z=(\Sk-\sgn\Sk)/\sqrt{\Var\Sk}$, and the two-sided $p$-value is
+$2\left(1-\Phi(|Z|)\right)$. Orrery calls an indicator \emph{flat} when $p\ge0.05$ or when the
+fitted change over the whole span is less than 1\,\% of the median level, \emph{rising} or
+\emph{falling} otherwise, and \emph{unknown} with fewer than six points (\orrery{trend.trend}).
+
+\begin{workedexample}{a trend by hand}
+Six yearly values of a shell's catalogued objects are $y=(410, 415, 409, 430, 428, 445)$ at
+$t=0,\dots,5$. There are 15 pairs. The pairwise slopes, sorted, are
+$-6, -2, -0.5, 4.33, 4.5, 5, 6.67, 7, 7.5, 7.5, 7.5, 9.5, 12, 17, 21$; the median (8th) is
+$\hat\beta_{\mathrm{TS}}=7.0$ objects per year, while least squares gives 6.7. Counting signs, 12 pairs increase and 3 decrease,
+so $\Sk=9$. With no ties, $\Var\Sk = 6\cdot5\cdot17/18=28.3$, $Z=(9-1)/5.32=1.50$, and
+$p=0.13$. The slope is positive but, with six points, not distinguishable from noise at the 5\,\%
+level: Orrery would label this indicator \emph{flat} and still show the slope.
+\end{workedexample}
+
+\begin{holebox}[: autocorrelation makes trends look significant]
+\Cref{eq:14-mkvar} assumes independent observations. A monthly catalogue count is nothing like
+independent: this month's count is last month's plus a few launches minus a few decays. With
+positive autocorrelation the true variance of $\Sk$ is larger than \cref{eq:14-mkvar}, so $Z$ is
+too large and $p$ too small. \citet{hamed1998modified} give a variance correction using the
+autocorrelation of the ranks; for a lag-one autocorrelation $\rho$ the effective sample size is
+roughly $n(1-\rho)/(1+\rho)$, which for monthly catalogue series with $\rho\approx0.9$ is about
+one twentieth of $n$. Orrery applies the test to whatever series it is given (thinned to at most
+2,000 points) without this correction. For monthly series the practical fix is to test annual
+values, as the figure script for \cref{fig:14-trend} does, or to apply the Hamed--Rao correction.
+\end{holebox}
+
+\section{Change points}\label{sec:14-changepoints}
+
+\subsection{PELT}
+Let $y_{1:n}$ be a series and $0=\tau_0<\tau_1<\dots<\tau_m<\tau_{m+1}=n$ a set of change
+points dividing it into $m+1$ segments. Optimal partitioning chooses the change points to
+minimise
+\begin{equation}
+  \sum_{k=0}^{m} \mathcal{C}\!\left(y_{(\tau_k+1):\tau_{k+1}}\right) + \beta m ,
+  \label{eq:14-pelt}
+\end{equation}
+where $\mathcal{C}$ is a segment cost and $\beta$ a penalty per change point. Orrery's costs
+(\orrery{changepoint.\_cost\_fn}) are the residual sum of squares about the segment mean
+(\emph{l2}, a change in mean), $n_s\left(\ln(2\pi\hat\sigma_s^2)+1\right)$ (\emph{normal}, a change
+in mean and variance) and $2(n_s\hat\lambda_s-S_s\ln\hat\lambda_s)$ (\emph{poisson}, a change in
+the rate of counts, with $S_s$ the segment sum), each computed in $O(1)$ from cumulative sums.
+
+Let $F(t)$ be the minimum of \cref{eq:14-pelt} for the first $t$ points. Dynamic programming
+gives the recursion
+\begin{equation}
+  F(t) = \min_{0\le s<t}\left[F(s) + \mathcal{C}(y_{(s+1):t}) + \beta\right],\qquad F(0)=-\beta ,
+  \label{eq:14-op}
+\end{equation}
+which costs $O(n^2)$. PELT \citep{killick2012optimal} makes it near-linear by pruning.
+
+\begin{derivation}{the PELT pruning rule}
+Assume the cost is additive under splitting up to a constant: for $s<t<T$,
+$\mathcal{C}(y_{(s+1):t})+\mathcal{C}(y_{(t+1):T})\le\mathcal{C}(y_{(s+1):T})$ (true for all three
+costs above, with constant zero). Suppose that at time $t$
+\[
+  F(s)+\mathcal{C}(y_{(s+1):t}) > F(t).
+\]
+Then for any later $T>t$,
+\[
+  F(s)+\mathcal{C}(y_{(s+1):T}) \ \ge\ F(s)+\mathcal{C}(y_{(s+1):t})+\mathcal{C}(y_{(t+1):T})
+  \ >\ F(t)+\mathcal{C}(y_{(t+1):T}),
+\]
+so a last change at $t$ always beats a last change at $s$, and $s$ can never again be the optimal
+last change point. It is removed from the candidate set. In Orrery's loop the condition is
+\texttt{R = R[vals <= F[t]]}, where \texttt{vals} already includes $\beta$; that is the same rule
+with the penalty folded in, which prunes slightly less and so remains exact. Under mild
+conditions (change points spread through the series) the candidate set stays bounded and the
+cost is $O(n)$.
+\end{derivation}
+
+The penalty decides how many change points are found. Orrery's default for the \emph{l2} cost is
+$\beta=3\ln(n)\,\hat\sigma^2$, a BIC-like penalty \citep{truong2020selective} inflated from 2 to 3
+so that pure noise produces a false change point in fewer than 5\,\% of series of up to 1,000
+points (a property checked in the tests). The noise variance is estimated from first differences,
+$\hat\sigma^2=(1.4826\,\mathrm{MAD}(\Delta y))^2/2$, so that the steps themselves do not inflate
+it: a step contributes one large difference, which the median ignores.
+
+\begin{workedexample}{one change point or none?}
+For $y=(1,1,1,5,5,5)$ and the \emph{l2} cost, one segment has mean 3 and cost
+$6\times2^2=24$. Two segments split at the step have cost $0+0$ plus the penalty. PELT reports
+the change point if $\beta<24$. With Orrery's default, $\hat\sigma^2$ from first differences
+$(0,0,4,0,0)$ has median absolute deviation 0, so the code falls back to $\Var(\Delta y)/2=1.28$
+and $\beta=3\ln6\times1.28=6.9<24$: the step is found.
+\end{workedexample}
+
+\subsection{BOCPD}
+PELT is offline: it uses the whole series. Bayesian online change-point detection
+\citep{adams2007bayesian} updates, after each observation, the posterior of the \emph{run length}
+$r_t$, the number of observations since the last change. With a constant hazard $H$ (the prior
+probability of a change at any step) and a predictive density $\pi_t^{(r)}=p(y_t\mid r_{t-1}=r,\text{data})$,
+\begin{align}
+  p(r_t=r+1, y_{1:t}) &= p(r_{t-1}=r, y_{1:t-1})\,\pi_t^{(r)}\,(1-H), \label{eq:14-growth}\\
+  p(r_t=0, y_{1:t}) &= \sum_r p(r_{t-1}=r, y_{1:t-1})\,\pi_t^{(r)}\,H. \label{eq:14-cp}
+\end{align}
+Normalising gives the run-length posterior. Orrery's implementation
+(\orrery{changepoint.bocpd}) uses a Gaussian model with unknown mean (normal prior) and known
+noise variance, for which $\pi_t^{(r)}$ is normal with the conjugate posterior mean and variance
+of run $r$. Because $p(r_t=0\mid y_{1:t})=H$ under a constant hazard, the instantaneous
+probability is uninformative; Orrery reports instead, for each index $i$, the posterior after a
+few more observations (lag $\ell$) that the run started at $i$. The price of being online is that
+lag.
+
+\subsection{On real data}
+\Cref{fig:14-trend} applies these tools to Orrery's monthly count of catalogued objects in orbit,
+reconstructed from launch and decay dates, on the live snapshot. Theil--Sen slopes for two decades
+differ by a factor of 45: 23 objects per year (90\,\% 11--35) for 2005--2015 and 1,025 per year
+(982--1,075) for 2016--2026. On annual values, Mann--Kendall gives $p=0.18$ for the first decade
+(flat) and $p<10^{-4}$ for the second. PELT on the yearly net change finds three change points,
+at 1998, 2001 and 2019, with segment means of 418, 1,657, 87 and 1,137 objects per year.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch14_trend}
+  \caption{Top: catalogued objects in orbit by month, reconstructed from launch and decay dates,
+  with Theil--Sen trends for 2005--2015 and 2016--2026 and their 90\,\% intervals. Bottom: net
+  change per year with PELT segment means (\emph{l2} cost, default penalty) and change points
+  (dotted); inset, the BOCPD change probability (hazard 1/20, lag 3). Orrery live snapshot,
+  13 Nov 2026 (aggregate indicator \texttt{env.objects\_on\_orbit}).}
+  \label{fig:14-trend}
+\end{figure}
+
+\begin{holebox}[: the catalogue dates debris by its parent's launch]
+The segment from 1998 to 2000 with 1,657 objects a year and the flat decade 2005--2015 are both
+wrong, and for the same reason. The public catalogue gives every fragment the launch date (and
+international designator) of its parent. A population rebuilt from launch and decay dates
+therefore puts the 3,000-plus catalogued fragments of the Fengyun-1C test of 2007 in 1999, when
+Fengyun-1C was launched, and the fragments of the 2009 Iridium 33/Cosmos 2251 collision in 1997
+and 1993. The breakups that dominate the real growth between 2005 and 2015 are moved out of that
+decade, so it looks flat, and the late 1990s acquire a growth spurt that never happened. Orrery's
+orbits assessor says so in its caveats (``breakups appear at the parent's launch in the population
+history''), but any trend or change-point fitted to this series inherits the error. The fix is to
+date fragments by first appearance in the catalogue (the epoch of their first element set, as the
+fragmentation detector does) or by the date of the parent's breakup from a fragmentation record
+\citep{anzmeador2018history}. The size of the bias is the whole size of the breakups: thousands of
+objects moved by up to sixteen years.
+\end{holebox}
+
+\subsection{Labelling change points}
+Orrery labels each change point with the nearest event within a tolerance
+(\orrery{changepoint.detect}: 45 days either side; \orrery{incidents.analysis.match\_changepoints}:
+up to 45 days before the change point or 7 days after, because a catalogue responds after the
+event). An unlabelled change point is a research flag, not a headline. A labelled one is a
+coincidence in time, not a demonstrated cause, and on demo data only demo incidents and Orrery's
+own detections may label a synthetic series, so that a made-up step is never named after a real
+breakup.
+
+\section{Single values: anomalies and exceedances}\label{sec:14-anomalies}
+
+Trends and change points describe a series; analysts also ask whether \emph{one} value is unusual:
+today's conjunction count, this week's re-entries, this month's GNSS notices. Orrery uses two
+robust tools (\orrery{orrery/risk/core/anomaly.py}).
+
+The \emph{robust $z$-score} \citep{iglewicz1993detect} replaces the mean and standard deviation by
+the median and the scaled median absolute deviation,
+\begin{equation}
+  z_i = \frac{y_i-\operatorname{median}(y)}{1.4826\,\operatorname{median}\left|y-\operatorname{median}(y)\right|},
+  \label{eq:14-robustz}
+\end{equation}
+where the factor 1.4826 makes the denominator equal to the standard deviation for normal data. Values
+with $|z|>3.5$ are flagged. Because the median and the MAD ignore up to half the data, the anomalies
+being sought cannot inflate the scale that judges them, which is the classic failure of the ordinary
+$z$-score (one huge value raises the standard deviation enough to hide itself). \Cref{ch:04} uses the
+same statistic to detect manoeuvres in element histories.
+
+For counts, the natural question is how surprising $n$ events are when $\mu$ were expected. Orrery
+reports the upper-tail probability $\Pr(X\ge n)$ for $X\sim\mathrm{Poisson}(\mu)$, or, when the
+counts are overdispersed with NB2 dispersion $\alpha$, for a negative binomial with the same mean
+and variance $\mu+\alpha\mu^2$ (\orrery{anomaly.count\_exceedance\_p}).
+
+\begin{workedexample}{is a week with nine re-entries unusual?}
+Suppose a ground view expects $\mu=4.2$ catalogued re-entries of large objects per week and nine
+occur. Under a Poisson model $\Pr(X\ge9)=0.028$: unusual at the 5\,\% level. If the weekly counts
+are overdispersed with $\alpha=0.3$ (variance $4.2+0.3\times4.2^2=9.5$, more than twice the mean),
+the negative binomial gives $\Pr(X\ge9)=0.093$: not unusual. The choice of model, which the data
+can test (\cref{sec:14-rates}), decides whether a briefing reports an anomaly.
+\end{workedexample}
+
+\section{Explaining change}\label{sec:14-explaining}
+
+A trend says that something changed; a decomposition says what. Orrery explains every change
+with a waterfall: a start bar, one bar per contributor, an end bar, and the guarantee that the
+bars add up exactly.
+
+\subsection{Additive totals}
+If $I=\sum_k c_k$ (objects by owner, collision rate by shell), then
+$\Delta I=\sum_k\left(c_k^{(1)}-c_k^{(0)}\right)$ exactly. Orrery shows the six largest
+$|\Delta c_k|$ and folds the rest into ``Other ($n$)'' (\orrery{decompose.waterfall\_additive}).
+
+\subsection{Multiplicative indices and LMDI}
+A geometric composite $R=\prod_k \dimscore_k^{w_k}$ is not additive, but its logarithm is:
+$\Delta\ln R=\sum_k w_k\Delta\ln \dimscore_k$. To express the contributions on the scale of $R$,
+\citet{ang2004decomposition} recommends the logarithmic mean Divisia index (LMDI-I).
+
+\begin{derivation}{LMDI sums exactly}
+Define the logarithmic mean $L(a,b)=(a-b)/(\ln a-\ln b)$ for $a\neq b$ and $L(a,a)=a$. Assign to
+factor $k$ the contribution
+\[
+  \delta_k = L(R_1,R_0)\,w_k\,\Delta\ln \dimscore_k .
+\]
+Summing,
+\[
+  \begin{aligned}
+  \sum_k\delta_k &= L(R_1,R_0)\sum_k w_k\Delta\ln \dimscore_k \\
+  &= \frac{R_1-R_0}{\ln R_1-\ln R_0}\,\left(\ln R_1-\ln R_0\right) = R_1-R_0 .
+  \end{aligned}
+\]
+The decomposition is exact, has no residual term and gives each factor a share proportional to
+its share of the log change. Orrery uses it for the environment tier and space-weather composites
+(\orrery{decompose.waterfall\_log}).
+\end{derivation}
+
+\subsection{Non-additive totals: Shapley values}
+The collision rate is not additive over groups: it is a sum over \emph{pairs},
+$\dot C=\sum_{i\le j}k_{ij}n_in_j$, so a new constellation raises the rate both through its own
+pairs and through its pairs with everything already there. To split a change from state 0 to
+state 1 among groups, define the value of a coalition $S$ of groups as the rate when the groups in
+$S$ are at their new numbers and the rest at their old ones, $v(S)$. The Shapley value
+\citep{shapley1953value,shorrocks2013decomposition} of group $i$ is its average marginal
+contribution over all orders of switching groups from old to new,
+\begin{equation}
+  \phi_i = \sum_{S\subseteq N\setminus\{i\}}\frac{|S|!\,(|N|-|S|-1)!}{|N|!}\left[v(S\cup\{i\})-v(S)\right],
+  \label{eq:14-shapley}
+\end{equation}
+which sums to $v(N)-v(\varnothing)$, the total change. For the quadratic rate the result is
+intuitive: with $\Delta n_i=n_i^{(1)}-n_i^{(0)}$, group $i$ receives its own term
+$k_{ii}\left[(n_i^{(1)})^2-(n_i^{(0)})^2\right]$ plus, for every other group $j$, \emph{half} of the
+cross-term change $k_{ij}\left(n_i^{(1)}n_j^{(1)}-n_i^{(0)}n_j^{(0)}\right)$ (\cref{ex:14-shapley}).
+\Cref{ch:12} uses the same tool to share out the current rate among countries and operators.
+
+\Cref{fig:14-waterfall} shows Orrery's explanation of the change in the expected catalogued
+collision rate over the year to the live snapshot. The rate roughly doubled, from 812 to 1,599
+expected collisions per thousand years. Shapley values by population group give 688 of the 787
+added to active, manoeuvrable satellites (with the operators' avoidance residual applied) and 84
+to active satellites with no evidence of manoeuvring; by altitude shell, 568 came from 450--475\,km
+alone.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch14_waterfall}
+  \caption{Change in the expected collision rate among catalogued objects over the year to
+  13 November 2026, in expected collisions per 1000 years. (a) Shapley values by population group
+  (the rate is a sum over pairs, so contributions are shared). (b) Additive contributions by
+  25\,km shell, six largest named. Hatched bars are increases. Orrery live snapshot, 13 Nov 2026
+  (orbits assessment change payloads).}
+  \label{fig:14-waterfall}
+\end{figure}
+
+\begin{holebox}[: the start of a waterfall is a reconstruction]
+The ``year ago'' bar of \cref{fig:14-waterfall} is not what Orrery computed a year ago; it is
+today's model applied to the objects that were in orbit a year ago and are still catalogued, at
+today's orbits (a survivor reconstruction, \cref{ch:05}). Objects that re-entered during the year
+are missing from the start, so the change is understated for shells with fast decay, and objects
+that have been raised since are placed at their new altitude a year early. Over one year the
+effect is small for most shells but not for the 450--475\,km shell, where new constellation
+satellites are inserted low and raised: some of the 568 attributed to that shell belongs to
+satellites that were lower a year ago. Note also that the shell waterfall ends at 1,597.6 while the
+group waterfall ends at 1,598.6: the per-shell rates do not include every pair term of the total
+(the one-unit gap is the rate outside the 25\,km LEO bands). A decomposition is exact only for the
+quantity it decomposes.
+\end{holebox}
+
+\section{Incidents}\label{sec:14-incidents}
+
+\subsection{The incident record}
+An incident in Orrery (\orrery{core.models.Incident}) is a dated event with a class
+(fragmentation, ASAT test, collision, near miss, avoidance manoeuvre, launch failure, satellite
+failure, space weather, GNSS outage, service outage, re-entry with ground effects, interference,
+cyber), the objects, countries and systems involved, a verification letter (V checked against a
+primary source, P secondary reporting only, U unverified), a status (curated, provisional,
+retracted), sources with licences, and a severity record. Records come from three places: a
+curated seed list of real incidents with sources (\orrery{orrery/data/incidents\_seed.csv}), the
+Secure World Foundation's ASAT test data \citep{swf2025counterspace} (CC BY-NC 4.0, kept in a
+separate licence layer and labelled wherever it is used) and Orrery's own detectors
+(\cref{sec:14-detectors}).
+
+On the live snapshot the record holds 462 non-retracted incidents: 162 detected near misses, 150
+re-entries of large or uncontrolled objects, 79 ASAT tests (64 from the SWF sheet), 21 launch
+failures, 15 fragmentations, 11 space-weather events, 3 collisions and a handful of failures and
+outages. Counts describe \emph{the record}, not the world: the curated list is a selection of
+notable events, the SWF sheet covers one class completely, and detectors see only what Orrery has
+stored since its history began.
+
+\subsection{The Orrery Severity Index}
+Incident classes have different natural measures: catalogued fragments for a breakup, satellites
+lost for a failure, user-hours of lost service for an outage, casualties for a re-entry. The
+Orrery Severity Index maps each onto an ordinal scale from 0 to 5 and takes the maximum over the
+dimensions present (\orrery{incidents.severity.osi}):
+\begin{equation}
+  \OSI = \max\left(s_{\mathrm{debris}}, s_{\mathrm{assets}}, s_{\mathrm{service}}, s_{\mathrm{human}}\right).
+  \label{eq:14-osi}
+\end{equation}
+Debris scores step at 3, 30, 300, 1,000 and 3,000 catalogued pieces; assets at one satellite (2),
+two to ten or one in GEO (3), and more than ten or more than 10\,\% of a fleet (4); service at
+$10^3$, $10^5$, $10^7$ and $10^9$ user-hours; human harm at property damage (1), injury (2), one
+to nine deaths or radiological contamination (3) and ten or more deaths (4). The basis, the
+dimension and evidence that set the value, is stored with the score.
+
+The debris score is \emph{lifetime-adjusted}, because a cloud that re-enters within a few years
+matters less than one that persists for centuries. When the number still in orbit is known at
+least a year after the event: fewer than 30 survivors and under 10\,\% of the catalogued count caps
+the score at 2; more than 100 survivors after ten years floors it at 3; more than 1,000 survivors
+after 25 years sets 5. Fengyun-1C (2007) scores 5, Iridium 33/Cosmos 2251 (2009) 4 and the
+Kosmos 1408 test (2021), whose 1,807 catalogued fragments had almost all decayed within four years,
+scores 2. An incident with no quantified dimension scores 0 with a basis that begins
+``unrated'': on the live snapshot 400 of the 462 records are OSI 0, most of them detected near
+misses and re-entries for which no harm measure exists. ``OSI 0'' must never be read as
+``harmless''.
+
+\subsection{Rates and exact intervals}\label{sec:14-rates}
+Let $N$ events be observed in exposure $E$ (years, object-years or thousands of object-years).
+The maximum-likelihood rate is $\hat\lambda=N/E$. For small $N$ the normal approximation fails,
+and Orrery uses the exact (Garwood) interval \citep{garwood1936fiducial}.
+
+\begin{derivation}{the Garwood interval from the Poisson--gamma link}
+For $X\sim\mathrm{Poisson}(\mu)$, $\Pr(X\ge n)=\Pr(G_n\le\mu)$ where $G_n\sim\mathrm{Gamma}(n,1)$: the
+probability of at least $n$ events by ``time'' $\mu$ equals the probability that the $n$-th
+arrival of a unit-rate Poisson process comes before $\mu$. Since $2G_n\sim\chi^2_{2n}$, the
+lower limit $\mu_\ell$ solving $\Pr(X\ge n\mid\mu_\ell)=\alpha/2$ is $\mu_\ell=\tfrac12\chi^2_{2n,\alpha/2}$,
+and the upper limit solving $\Pr(X\le n\mid\mu_u)=\alpha/2$ is
+$\mu_u=\tfrac12\chi^2_{2n+2,1-\alpha/2}$. For $n=0$ the lower limit is 0 and the 90\,\% upper limit
+is $\tfrac12\chi^2_{2,0.95}=-\ln0.05=3.0$: observing nothing in a year is consistent with a rate of
+up to three a year.
+\end{derivation}
+
+\subsection{Overdispersion and the negative binomial}
+Incident counts are rarely Poisson. Years with one ASAT test campaign or a run of upper-stage
+explosions cluster, so the variance across years exceeds the mean. Orrery tests this with the
+dispersion statistic $\hat\phi=s^2/\bar n$ and the chi-square test
+$\sum_t(n_t-\bar n)^2/\bar n\sim\chi^2_{T-1}$, and when the counts are overdispersed ($\hat\phi>1$,
+$p<0.05$) widens the Garwood interval quasi-Poisson style: the interval for $n/\hat\phi$ is
+computed and multiplied by $\hat\phi$ (\orrery{analysis.count\_interval}).
+
+For modelling and forecasting, the negative binomial (NB2) is the standard choice
+\citep{cameron2013regression}. It arises as a Poisson whose rate is itself gamma-distributed:
+if $Y\mid\Lambda\sim\mathrm{Poisson}(\Lambda)$ with $\Lambda\sim\mathrm{Gamma}(\text{shape }1/\alpha,\ \text{scale }\alpha\mu)$,
+then $\E[Y]=\mu$ and
+\begin{equation}
+  \Var[Y] = \E[\Var(Y\mid\Lambda)] + \Var(\E[Y\mid\Lambda]) = \mu + \alpha\mu^2 .
+  \label{eq:14-nb2}
+\end{equation}
+Exposure enters as an offset: $\ln\mu_t=\ln E_t+\vect{x}_t^{\top}\vect{\beta}$, so that
+$\exp(\beta_0)$ is a rate per unit exposure and the other coefficients multiply it. Orrery fits
+Poisson and NB2 models by maximum likelihood with analytic gradients and tests NB against Poisson
+with a likelihood ratio whose $p$-value is halved because $\alpha\ge0$ lies on the boundary
+(\orrery{forecast.fit\_count\_glm}); \cref{ch:15} uses the fitted model to forecast.
+
+\begin{workedexample}{debris-producing incidents per thousand objects}
+On the live snapshot, debris-producing incidents (fragmentations, ASAT tests and collisions,
+without double counting) number 97 between 1959 and 2025, with yearly counts from 0 to 7. The
+dispersion is $\hat\phi=1.88$ with $p<0.001$: overdispersed. With exposure $E_t$ the catalogued
+objects in orbit on 1 July in thousands, and a linear trend in decades since 2000,
+$\ln\mu_t=\ln E_t+\beta_0+\beta_1(t-2000)/10$, the NB2 fit gives
+\begin{gather*}
+  e^{\hat\beta_0}=0.116\ \text{per 1000 objects per year},\qquad \hat\alpha=2.05,\\
+  e^{\hat\beta_1}=0.48\ \text{per decade}\quad (\mathrm{se}(\hat\beta_1)=0.09),
+\end{gather*}
+and the likelihood-ratio test prefers NB2 over Poisson overwhelmingly ($\mathrm{LR}=57$). The rate
+\emph{per object in orbit} has halved each decade. That does not mean the environment is
+safer. The fit is driven by the many recorded breakups of the 1960s to 1980s, when upper stages
+were not passivated, set against a denominator that has grown by about 40\,\% since 2000 and is now
+rising fast with constellation satellites that rarely explode; and the numerator is a record whose
+completeness has changed (\cref{ex:14-rate}).
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch14_incidents}
+  \caption{(a) Debris-producing incidents per year in Orrery's record with 90\,\% intervals
+  (Garwood, widened quasi-Poisson style for overdispersion) and the fitted negative-binomial mean
+  with an exposure offset (objects in orbit) and a log-linear trend. (b) F--N curve: events per
+  year with at least $N$ catalogued fragments (step), the generalised Pareto tail above the
+  threshold (dashed, dotted line) and 90\,\% bootstrap ranges of the recurrence rate at 100, 300,
+  1,000 and 3,000 fragments. Orrery live snapshot, 13 Nov 2026: curated incidents and the Secure
+  World Foundation ASAT test data (CC BY-NC 4.0, non-commercial use, credit SWF).}
+  \label{fig:14-incidents}
+\end{figure}
+
+\subsection{F--N curves and return periods}\label{sec:14-fn}
+The frequency--number (F--N) curve, borrowed from industrial safety, answers ``how often does an
+event at least this large happen?''. For incidents with sizes $x_1\ge x_2\ge\dots\ge x_N$ recorded
+over $T$ years, the empirical exceedance rate at $x_k$ is $k/T$. The empirical curve says nothing
+beyond the largest event. To extrapolate, Orrery uses the peaks-over-threshold method
+\citep{coles2001introduction}: excesses $x-u$ over a threshold $u$ follow, for large $u$, a
+generalised Pareto distribution (GPD) with shape $\xi$ and scale $\sigma$, so
+\begin{equation}
+  \lambda(x) = \lambda_u\left(1+\xi\,\frac{x-u}{\sigma}\right)^{-1/\xi},\qquad x>u,
+  \label{eq:14-gpd}
+\end{equation}
+with $\lambda_u$ the rate of exceedances of $u$. The return period of size $x$ is $1/\lambda(x)$.
+Orrery sets $u$ at the 40th percentile of recorded sizes (requiring at least eight exceedances),
+fits $(\xi,\sigma)$ with the Zhang--Stephens estimator \citep{zhang2009new}, which is stable for
+small samples and heavy tails, reports the maximum-likelihood shape as a cross-check, and
+bootstraps the events (300 refits) for a 90\,\% range of each return period
+(\orrery{analysis.fn\_curve}).
+
+\begin{workedexample}{how often does a 1,000-fragment event happen?}
+On the live snapshot the record of debris-producing events with a fragment count spans
+$T=67.1$ years and 37 events. The threshold is $u=118.6$ fragments with 22 exceedances, so
+$\lambda_u=22/67.1=0.328$ per year, and the fit gives $\xi=1.61$, $\sigma=58.8$ (maximum
+likelihood: $\xi=1.57$). For $x=1000$,
+\begin{gather*}
+  1+\xi\frac{x-u}{\sigma} = 1+1.61\times\frac{881.4}{58.8} = 25.1,\\
+  \lambda(1000) = 0.328\times25.1^{-1/1.61} = 0.328\times0.135 = 0.044 ,
+\end{gather*}
+a return period of 23 years. The bootstrap range is 14--67 years. For 3,000 fragments the return
+period is 46 years (26--220), and for 100 fragments, inside the data, 2.6 years (1.9--3.7) from
+the empirical count.
+\end{workedexample}
+
+\begin{holebox}[: an infinite-mean tail fitted to decisions]
+A GPD shape $\xi\ge1$ means the fitted size distribution has \emph{no finite mean}: the expected
+size of the next large event is unbounded. With 22 exceedances the estimate of $\xi$ is very
+uncertain (the bootstrap range of the 3,000-fragment return period spans a factor of eight), and
+the heavy tail is produced by a handful of events. Worse, those events are of two different kinds.
+Accidental explosions and collisions are plausibly random in time; ASAT tests are political
+decisions, clustered by programme and by state (four states in five decades). Fitting one tail to
+both treats Fengyun-1C as a draw from the same process as a Briz-M tank rupture, and the
+``once every 23 years'' figure as a forecast of how often a state will choose to destroy a
+satellite. The honest options are to fit accidental events alone and to show deliberate events as
+scenarios (\cref{ch:15}), and to report $\xi$ with its interval so that readers see the tail is
+barely constrained.
+\end{holebox}
+
+\section{Automatic incident detection}\label{sec:14-detectors}
+
+A curated record lags events by weeks and misses the minor ones. Orrery therefore runs
+conservative detectors over the data it already stores (\orrery{incidents.detectors.run\_all}).
+Every detection has an identifier \texttt{det:<detector>:<key>} (stable, so a rerun updates rather
+than duplicates), status \emph{provisional}, verification \emph{U}, a confidence between 0 and 1,
+and the evidence that triggered it. A person confirms a detection before it becomes curated.
+
+\begin{description}
+  \item[Fragmentation.] At least three new \emph{debris} entries sharing a launch designator
+        (YYYY-NNN) first seen within 30 days of each other and more than 7 days after the launch;
+        ``first seen'' is the epoch of the oldest stored element set. The parent is the payload or
+        rocket body of that launch whose altitude best matches the fragments; the event time is
+        first appearance minus a day.
+  \item[Collision.] Two fragmentation clouds of different launches within one day whose median
+        altitudes agree within 50\,km and inclinations within $1^\circ$; or a cloud whose parent
+        had a stored conjunction with a miss distance under 1\,km between 10 days before and one
+        day after the event. The cloud rule finds only near-coplanar collisions; Iridium
+        33/Cosmos 2251, about $12^\circ$ apart, needs the conjunction rule.
+  \item[Near miss.] The final screening of an encounter with $\Pc>10^{-4}$ or a miss distance
+        under 200\,m. A maximum possible $\Pc$ (SOCRATES, \cref{ch:06}) is never used, because it
+        is an upper bound, not an estimate.
+  \item[Others.] Avoidance manoeuvres (a detected manoeuvre within 48\,h before a conjunction of
+        the object), re-entries (rocket bodies or objects over 1,000\,kg; presumed uncontrolled
+        unless within two days of launch), satellite failures (mission health falls silent; or a
+        GEO satellite that held its slot drifts faster than $0.05^\circ$ per day for 14 days with
+        no manoeuvre), space-weather events ($\Kp\ge7-$, NOAA G3+), GNSS outages from unscheduled
+        operator notices, and launch failures.
+\end{description}
+
+\subsection{False alarms}
+Detectors trade sensitivity against false alarms, and in a catalogue the false alarms have
+characteristic causes. Think of the fragmentation detector as a test applied to every launch
+designator in every 30-day window.
+
+\begin{workedexample}{false fragmentation alarms from late cataloguing}
+Suppose debris pieces of old launches enter the public catalogue at random (late
+identifications, re-designations, new sensors), at a rate of $\lambda$ pieces per designator per
+30-day window. The probability that a window holds three or more is
+\[
+  \Pr(N\ge3) = 1-e^{-\lambda}\left(1+\lambda+\tfrac{\lambda^2}{2}\right)\approx\frac{\lambda^3}{6}
+  \quad(\lambda\ll1).
+\]
+For $\lambda=0.02$, $\Pr=1.3\times10^{-6}$; over about 6,000 designators with catalogued objects
+and twelve windows a year this is 0.1 false alarms a year: acceptable. A sensor upgrade that
+catalogues 2,000 old fragments across 500 designators over a month raises $\lambda$ for those
+designators to 4, and $\Pr(N\ge3)=0.76$: about 380 false breakups in a month. The threshold of three
+pieces protects against background noise, not against a change of basis.
+\end{workedexample}
+
+\begin{holebox}[: partial ingests create breakups]
+The most damaging trap in practice is not a sensor upgrade but Orrery's own history. When a
+database is first filled from a partial download (a subset of the catalogue, then the rest the
+next day), every object in the second batch is ``first seen'' a day after the first, and every
+launch with three or more debris pieces in the second batch looks like a fresh fragmentation.
+Orrery guards against this twice: objects first seen within three days of the start of the stored
+history are treated as pre-existing (\orrery{BASELINE\_GRACE\_D}), and debris first seen before the
+\emph{catalogue baseline}, the time by which half of today's intact objects had been seen
+(\orrery{detectors.catalogue\_baseline}), is never new. The guards are heuristics: a database
+that ingests the catalogue over a week, or that loses a month of element sets, can still produce
+false detections, and the confidence score does not know. Each detection therefore stays
+provisional until a person checks it against a fragmentation record or the parent's element
+history.
+\end{holebox}
+
+\begin{orrerybox}[: change points, intervals and the incident API]
+The PELT loop (\orrery{orrery/risk/core/changepoint.py}) is the recursion of \cref{eq:14-op} with
+the pruning rule:
+\begin{lstlisting}
+    F = np.full(n + 1, np.inf)
+    F[0] = -pen
+    last = np.zeros(n + 1, dtype=int)
+    R = np.array([0], dtype=int)
+    for t in range(min_size, n + 1):
+        s_new = t - min_size
+        if s_new >= min_size and np.isfinite(F[s_new]):
+            R = np.append(R, s_new)
+        vals = F[R] + cost(R, t)
+        k = int(np.argmin(vals))
+        F[t] = vals[k] + pen
+        last[t] = R[k]
+        R = R[vals <= F[t]]
+\end{lstlisting}
+The Garwood and quasi-Poisson intervals (\orrery{orrery/risk/incidents/analysis.py}):
+\begin{lstlisting}
+def poisson_interval(n: float, level: float = LEVEL) -> tuple[float, float]:
+    a = (1 - level) / 2
+    lo = 0.0 if n <= 0 else float(stats.chi2.ppf(a, 2 * n) / 2)
+    hi = float(stats.chi2.ppf(1 - a, 2 * n + 2) / 2)
+    return lo, hi
+
+def count_interval(n: float, phi: float = 1.0, level: float = LEVEL):
+    if phi <= 1.0:
+        return poisson_interval(n, level)
+    lo, hi = poisson_interval(n / phi, level)
+    return lo * phi, hi * phi
+\end{lstlisting}
+The incident page reads \url{/api/incidents/analysis}, which returns the yearly rates
+(\orrery{rates\_by\_year}), the F--N curve with its GPD tail and recurrence sentences
+(\orrery{fn\_curve}), causes by decade, breakdowns by country and sector (count-weighted or
+\emph{legacy}-weighted by fragments still in orbit), and swim lanes. On the live snapshot the
+recurrence sentences read ``1,000 or more: about once every 23 years (14--67)''. Every payload built
+from CC BY-NC rows carries a \texttt{licences} entry naming the terms and the attribution, which a
+page must display. Detected possible collisions that restate fragmentations already in the set are
+dropped from every count (\orrery{analysis.countable}), so the same debris is never counted
+twice.
+\end{orrerybox}
+
+\section{Summary}\label{sec:14-summary}
+
+Change in SSA series comes as drift, steps and regime changes, and often as changes of basis that
+look like all three. The Theil--Sen slope is a robust trend (breakdown point 29\,\%), the
+Mann--Kendall test asks whether it is distinguishable from noise but overstates significance for
+autocorrelated series, PELT finds the optimal set of steps for a stated penalty with an exact
+pruning rule, and BOCPD gives the probability of a recent change online. Waterfalls explain change
+exactly: additively for sums, with LMDI for multiplicative composites, and with Shapley values for
+pair rates, where cross terms are shared equally. Incident statistics need exact intervals for
+small counts, a test for overdispersion, negative-binomial models with exposure offsets, and
+peaks-over-threshold tails for return periods, all applied to a record that is a selection of
+events and mixes accidents with decisions. Automatic detectors extend the record but inherit the
+catalogue's artefacts. On the live snapshot the tools agree that the catalogued population and the
+expected collision rate are growing fast, with one shell responsible for most of the past year's
+change, and they also expose two artefacts (debris dated by parent launch, an infinite-mean tail)
+that an unwary analyst would publish as findings.
+
+\begin{exercises}
+\item Prove that the breakdown point of the Theil--Sen estimator is $1-1/\sqrt2$, stating your
+  assumptions about how the corrupted pairwise slopes are distributed.
+\item Compute $\Sk$, $\Var\Sk$ and the two-sided $p$-value for $y=(3,3,4,6,5,8,8)$, taking care
+  with the two tie groups.
+\item ($\star$) A monthly series has lag-one autocorrelation 0.9. Using the effective sample size
+  $n(1-\rho)/(1+\rho)$, by what factor should $Z$ be reduced? What happens to a nominal
+  $p=0.001$ from a ten-year monthly series?
+\item Show that the \emph{l2} segment cost satisfies the additivity condition of the PELT pruning
+  derivation with constant zero.
+\item For the BOCPD recursion, explain why $p(r_t=0\mid y_{1:t})=H$ under a constant hazard, and
+  why Orrery reports a lagged probability instead.
+\item\label{ex:14-shapley} For $v(S)=\sum_{i\le j}k_{ij}n_i(S)n_j(S)$ with $n_i(S)=n_i^{(1)}$ if
+  $i\in S$ and $n_i^{(0)}$ otherwise, show from \cref{eq:14-shapley} that each cross term's change
+  is split equally between its two groups.
+\item Compute an LMDI waterfall for a composite of two dimensions with equal weights that moves
+  from $(4,2)$ to $(6,2.5)$. Check that the bars sum to $R_1-R_0$.
+\item Compute the 90\,\% Garwood interval for 4 events in 10 years, and the quasi-Poisson interval
+  when $\hat\phi=1.88$.
+\item\label{ex:14-rate} ($\star$) Critique the conclusion ``debris-producing incidents per
+  thousand objects in orbit halved each decade''. Name three changes in the numerator or the
+  denominator that could produce the fall without any change in risk, and propose a better
+  exposure measure.
+\item Using the GPD parameters of the worked example, compute the return period of an event with
+  at least 500 fragments. Then recompute it with $\xi=1.0$ and the same $\sigma$ and $\lambda_u$,
+  and comment on the sensitivity.
+\item Coding: with \orrery{orrery.risk.core.changepoint.pelt}, compare the change points found in
+  the yearly net change of \cref{fig:14-trend} under the \emph{l2} and \emph{poisson} costs, and
+  with penalties of $2\ln n$ and $4\ln n$ times the noise variance.
+\item Coding: run \orrery{incidents.detectors.detect\_fragmentations} on a demo database built in
+  two halves (ingest half of the catalogue, wait a simulated day, ingest the rest) with the
+  baseline guard disabled, and count the false detections. Then restore the guard.
+\end{exercises}
+
+\begin{furtherreading}
+For robust trends, \citet{sen1968estimates} remains readable and \citet{hamed1998modified} is the
+standard correction for autocorrelation. \citet{killick2012optimal} is the PELT paper and
+\citet{truong2020selective} a careful review of offline change-point methods and penalties;
+\citet{adams2007bayesian} is short and clear on BOCPD. \citet{ang2004decomposition} explains why
+LMDI is the preferred index decomposition, and \citet{shorrocks2013decomposition} shows how the
+Shapley value unifies decompositions. \citet{cameron2013regression} is the reference for count
+models and \citet{coles2001introduction} for peaks-over-threshold methods. For the incidents
+themselves, NASA's \emph{History of On-Orbit Satellite Fragmentations}
+\citep{anzmeador2018history} is the primary record of breakups and the Secure World Foundation's
+annual counterspace assessment \citep{swf2025counterspace} that of ASAT tests.
+\end{furtherreading}

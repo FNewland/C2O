@@ -56,13 +56,28 @@ SERIES = [
 ]
 
 
+FONT_DIR = HERE.parent / "fonts"      # bundled SIL OFL fonts (Montserrat, Crimson Text)
+
+
+def _register_fonts() -> None:
+    """Register the bundled static Montserrat instances so every machine renders
+    the figures in the book's heading face (system Montserrat is often a variable
+    font, which matplotlib reads as Thin)."""
+    from matplotlib import font_manager as fm
+    for f in sorted(FONT_DIR.glob("Montserrat-*.ttf")):
+        fm.fontManager.addfont(str(f))
+
+
 def apply_style() -> None:
+    _register_fonts()
     mpl.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+        # explicit list: matplotlib falls back glyph by glyph only for a list, and
+        # Montserrat has no Greek (Σ β σ θ ω) or ✓ ⊕ — those come from DejaVu Sans
+        "font.family": ["Montserrat", "DejaVu Sans"],
+        "mathtext.fontset": "dejavusans",
         "font.size": 10,
         "axes.titlesize": 12,
-        "axes.titleweight": "bold",
+        "axes.titleweight": "semibold",
         "axes.labelsize": 10,
         "axes.edgecolor": COLORS["ink"],
         "axes.labelcolor": COLORS["ink"],

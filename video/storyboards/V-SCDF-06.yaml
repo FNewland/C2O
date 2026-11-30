@@ -20,7 +20,7 @@ ties:
 sources:
   - design/frontend/src/workbench/VVPanel.tsx (RiskRegister)
   - design/frontend/src/components/FMECAPanel.tsx
-  - design/docs/oer/chapters/15_risk_interfaces_fmeca.md (§ 15.1, 15.2, 15.4)
+  - books/D1-concurrent-spacecraft-design/chapters/15_risk_interfaces_fmeca.md (§ 15.1, 15.2, 15.4)
 
 setup:
   - python: {call: "video/c2ovideo/helpers.py:seed_spacecdf_eosat", app: spacecdf, save: study}

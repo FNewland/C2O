@@ -1,0 +1,332 @@
+\chapter{Space situational awareness analysis}\label{ch:01}
+
+More than thirty-five thousand catalogued objects now orbit the Earth, and more than half of them are working satellites launched in the last six years. Navigation, weather forecasting, disaster response, banking time stamps and a growing share of the world's internet traffic depend on a few thousand of them. The rest, and the million or so fragments too small to track, are a hazard to all of them. People who are not orbital analysts now ask questions about this environment every week: is it getting worse, which systems are fragile, who is responsible, what happens if a storm or a breakup strikes? This chapter sets out how to answer such questions with analysis rather than with pictures of crowded orbits. It defines space situational awareness and the analysis that sits on top of it, introduces the three tiers of health and risk that organise the rest of the book, makes ``risk'' precise, explains why public data are both the constraint and the opportunity of this work, and takes a first tour of Orrery, the open tool that accompanies the book.
+
+\begin{outcomes}
+After working through this chapter you should be able to:
+\begin{enumerate}[nosep]
+  \item \textbf{Explain} the difference between space situational awareness (tracking and cataloguing) and space situational awareness \emph{analysis} (turning catalogues into statements about health and risk), and give an example of each.
+  \item \textbf{Interpret} a health or risk statement in terms of hazard, exposure, vulnerability and lack of coping capacity, and say which of the four a given indicator measures.
+  \item \textbf{Compute} the probability of at least one event in a period from an annual rate, and the mean time to the first event, and explain what a ``clock'' metric such as the CRASH clock does and does not mean.
+  \item \textbf{Compute} an INFORM-style composite from dimension scores, including Orrery's floor and min-override rules.
+  \item \textbf{Critique} a statement about the orbital environment by naming the population it refers to and the holes in the public data behind it.
+\end{enumerate}
+\end{outcomes}
+
+\section{From tracking to analysis}\label{sec:01-ssa}
+
+\subsection{Words in use}
+
+Several overlapping terms describe knowledge of what is in orbit. None has a single agreed definition, so it helps to fix how this book uses them.
+
+\begin{definition}[Space situational awareness]
+\emph{Space situational awareness} (SSA) is knowledge of the location and characteristics of objects in Earth orbit and of the environment that affects them, sufficient to predict where they will be. In United States policy it is ``the knowledge and characterization of space objects and their operational environment to support safe, stable, and sustainable space activities'' \citep{spd3}.
+\end{definition}
+
+\begin{definition}[Space domain awareness]
+\emph{Space domain awareness} (SDA) is the military and security successor term. It adds the intent and capability of other actors, threats and the terrestrial segments of space systems to the physical picture.
+\end{definition}
+
+\begin{definition}[Space traffic management and coordination]
+\emph{Space traffic management} (STM) is the planning, coordination and synchronisation of activities to make operations in orbit safe; \emph{space traffic coordination} is the softer form that relies on sharing data and warnings rather than on authority \citep{spd3}.
+\end{definition}
+
+SSA in this narrow sense is an observational and computational activity. Radars and telescopes measure angles, ranges and range rates; orbit determination turns the measurements into orbits; a catalogue keeps one record per object with its best current orbit; conjunction screening compares the orbits and warns operators of close approaches. This chain is the subject of whole books \citep{klinkrad2006space,vallado2013fundamentals}. Its products, catalogued orbits and conjunction messages, are the \emph{inputs} of this book.
+
+\subsection{Analysis as a distinct activity}
+
+Space situational awareness \emph{analysis}, as the term is used here, starts where cataloguing stops. Its unit is not one object at one time but a population, a system or a period. Its questions are of the form:
+
+\begin{itemize}[nosep]
+  \item How many catastrophic collisions should we expect per year among catalogued objects, and how has that rate changed since 2018?
+  \item Which altitude and inclination shells are under the most strain, and which derelict objects contribute most to it?
+  \item How much margin does each navigation constellation have above the number of satellites its service requires, and how long will that margin last?
+  \item What share of the expected collision rate is caused by each country, operator or constellation?
+  \item How likely is it that an uncontrolled re-entry this year puts a person at risk, and where?
+\end{itemize}
+
+Three things distinguish this analysis from tracking. First, it aggregates: it needs every object in a population, including those whose orbits are poor, and so it inherits every hole in the catalogue. Second, it models: almost every quantity of interest, such as a collision rate, a lifetime or a casualty expectation, is the output of a physical or statistical model with parameters the data do not fix. Third, it communicates: its audience is often a decision maker, not an operator, and the result has to survive that translation without becoming false.
+
+Analysis does not replace operational SSA. A collision-avoidance decision for a specific satellite needs the operator's own ephemeris and covariance, not a public catalogue. \Cref{ch:06,ch:07} show in detail why a collision probability computed from public orbits cannot drive such a decision. What analysis can do is describe the state of the system and how it is changing, with uncertainty that is honest about what was not seen.
+
+\section{Health and risk in three tiers}\label{sec:01-tiers}
+
+This book, and Orrery, organise every question into three tiers (\cref{fig:01-tiers}).
+
+\begin{figure}[t]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[
+  tier/.style={draw=orrerygrey, rounded corners=2pt, minimum width=3.4cm, minimum height=1.25cm, align=center, font=\footnotesize, fill=orreryblue!6},
+  q/.style={draw=orrerygrey!60, rounded corners=1pt, align=left, font=\scriptsize, fill=white, text width=3.7cm},
+  arr/.style={-{Stealth[length=2mm]}, thick, orrerygrey}]
+\node[tier] (env) {\textbf{Tier 1: Environment}\\orbits and debris, space weather,\\upper atmosphere, ground};
+\node[tier, right=0.3cm of env] (inf) {\textbf{Tier 2: Critical infrastructure}\\GNSS, weather, EO for disasters,\\communications, relay, stations};
+\node[tier, right=0.3cm of inf] (ast) {\textbf{Tier 3: Assets}\\countries, sectors, operators,\\constellations, single objects};
+\draw[arr] (env) -- node[above, font=\scriptsize]{hazard} (inf);
+\draw[arr] (inf) -- node[above, font=\scriptsize]{} (ast);
+\draw[arr, rounded corners] (env.south) -- ++(0,-0.35) -| node[pos=0.25, below, font=\scriptsize]{exposure of every asset to the environment} (ast.south);
+\node[q, below=1.15cm of inf, text width=11.6cm, align=center] (six) {Six questions for every subject: \textbf{health now} $\cdot$ \textbf{change over time} $\cdot$ \textbf{likely future} $\cdot$ \textbf{vulnerable points} $\cdot$ \textbf{past incidents} $\cdot$ \textbf{breakdown by country and sector}};
+\draw[arr, dashed] (ast.north) to[bend right=18] node[above, font=\scriptsize]{risk caused: debris, crowding, re-entries} (env.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The three tiers of health and risk used in this book and in Orrery. The environment is the hazard; infrastructure and assets are exposed to it, and assets also feed it (dashed arrow). Every subject in every tier answers the same six questions.}
+\label{fig:01-tiers}
+\end{figure}
+
+\paragraph{Tier 1: the environment.} The shared physical space and what flows through it: the population of objects in each orbital regime and the collision rate it implies; space weather and the upper atmosphere that drag satellites down; and the ground and air beneath re-entering objects. Its health is a property of the commons. No single actor owns it, and its most important indicators, such as the expected number of catastrophic collisions per year, belong to nobody in particular.
+
+\paragraph{Tier 2: critical infrastructure.} Space systems whose loss would disrupt essential services on the ground: global navigation satellite systems (GNSS) and their augmentations, meteorological satellites, Earth observation used in disaster response, communications, data relay, crewed stations and the space-weather monitors on which other forecasts depend. Health here is about service: is the required number of healthy satellites in place, how much margin is there, where are the single points of failure?
+
+\paragraph{Tier 3: assets.} Satellites and sets of satellites grouped by owner or purpose: a country's payloads, a sector (commercial, civil, military, academic), an operator, a constellation or a single object. Assets both \emph{face} risk from the environment and \emph{cause} it, by adding objects, crowding shells and leaving derelicts behind. Separating risk faced from risk caused, and attributing the second fairly, is the subject of \cref{ch:12}.
+
+For each subject in each tier, the same six questions are asked: what is its health now, how has it changed, what is its likely future, where is it vulnerable, what has gone wrong before, and how does the picture break down by country and sector? Asking the same questions everywhere is a discipline. It forces the analyst to say when one of them cannot be answered from public data, rather than silently leaving it out.
+
+\section{What ``risk'' means}\label{sec:01-risk}
+
+``Risk'' is used loosely in space debates, for the probability of an event, its consequences, or simply for anything worrying. This book uses the vocabulary of disaster-risk reduction, which separates the ingredients \citep{undrr2016terminology,marinferrer2017inform}.
+
+\begin{definition}[Hazard, exposure, vulnerability, coping capacity]
+\begin{itemize}[nosep]
+  \item \emph{Hazard}: a process or phenomenon that may cause loss, characterised by its likelihood and intensity. In orbit: debris flux, conjunctions, geomagnetic storms, atmospheric density spikes, re-entering mass.
+  \item \emph{Exposure}: the people, systems and assets located where the hazard acts. In orbit: the active satellites in a crowded shell, the cross-section they present, the population under a re-entry ground track.
+  \item \emph{Vulnerability}: the conditions that make an exposed element more likely to suffer loss when the hazard acts. In orbit: no propulsion, age beyond design life, a single-string design, a low perigee.
+  \item \emph{Lack of coping capacity}: the inability to absorb, respond and recover. In orbit: no spares, no replenishment launches, poor disposal record, no access to conjunction data.
+\end{itemize}
+\end{definition}
+
+\subsection{Risk as expected loss}
+
+Suppose events of some kind (catastrophic collisions involving a given satellite, say) arrive as a Poisson process with constant rate $\lambda$ per year. The number $N$ in a period of length $T$ has $\Prob(N=k) = (\lambda T)^k e^{-\lambda T}/k!$, so
+\begin{equation}
+  \Prob(N \ge 1) = 1 - e^{-\lambda T}, \qquad \E[\tau_1] = \frac{1}{\lambda},
+  \label{eq:01-poisson}
+\end{equation}
+where $\tau_1$ is the waiting time to the first event. For small $\lambda T$, $\Prob(N\ge1) \approx \lambda T$. If each event causes a loss $L$, a random variable with mean $\E[L]$, the expected loss in the period is
+\begin{equation}
+  \E[\text{loss}] = \lambda T\, \E[L].
+  \label{eq:01-expected-loss}
+\end{equation}
+Equation~\eqref{eq:01-expected-loss} is the engineering definition of risk: likelihood times consequence. The four ingredients above refine it. The rate $\lambda$ is the product of the hazard intensity and the exposure (a flux times a cross-section, \cref{ch:05,ch:06}); the loss given an event depends on vulnerability; and the loss that persists depends on the capacity to cope. A multiplicative reading follows:
+\begin{equation}
+  \text{risk} \;\propto\; \underbrace{\text{hazard} \times \text{exposure}}_{\text{rate of harmful events}} \;\times\; \underbrace{\text{vulnerability}}_{\text{loss per event}} \;\times\; \underbrace{\text{lack of coping capacity}}_{\text{persistence of loss}}.
+  \label{eq:01-risk-product}
+\end{equation}
+The product form says something important: a crowded shell (high hazard) full of manoeuvrable, redundant satellites (low vulnerability, good coping) carries moderate risk, not maximal risk. A single old weather satellite with no spare in a quiet orbit can carry more.
+
+\begin{workedexample}{collisions per year, probability and the CRASH clock}
+Orrery's live snapshot of 13 November 2026 estimates $\lambda = 1.6$ catastrophic collisions per year among \emph{catalogued} objects, assuming operators continue to avoid collisions as they do now. With \cref{eq:01-poisson}, the probability of at least one such collision in the next 12 months is
+\[
+  1 - e^{-1.6} = 0.80,
+\]
+and the mean waiting time to the first is $1/1.6 = 0.63$ years, about 7.5 months.
+
+The same snapshot gives a CRASH clock of 9.0 days. The CRASH clock \citep{thiele2025crash} is $1/\lambda_0$, where $\lambda_0$ is the expected rate of catastrophic collisions involving manoeuvrable satellites \emph{if all manoeuvres stopped}. It does not predict a collision in nine days. It measures how quickly the system would fail without the continuous work of avoidance: with $\lambda_0 = 365.25/9.0 = 40.6$ per year, the probability of at least one collision in a week without avoidance would be $1 - e^{-40.6 \times 7/365.25} = 0.54$. Thiele et al.\ report 164 days for 2018 and 5.5 days for June 2025; the difference from Orrery's value comes from different population cuts and cross-sections, which \cref{ch:06,ch:07} examine.
+\end{workedexample}
+
+\subsection{From four ingredients to a score: the INFORM structure}
+
+Decision makers want one number and analysts know that one number hides too much. The compromise used in humanitarian risk assessment is the INFORM index \citep{marinferrer2017inform}: each of the dimensions (hazard and exposure, vulnerability, lack of coping capacity) is scored from 0 to 10 from its own indicators, the scores are published separately, and a composite is formed by the geometric mean
+\begin{equation}
+  R = \left(S_{HE}\, S_{V}\, S_{C}\right)^{1/3},
+  \label{eq:01-inform}
+\end{equation}
+where $S_{HE}$, $S_V$ and $S_C$ are the dimension scores (0--10, higher is worse). The geometric mean is the composite analogue of the product in \cref{eq:01-risk-product}: it penalises imbalance and becomes zero if any dimension is zero. The general methodology of composite indicators, including normalisation, weighting, aggregation and sensitivity analysis, is set out in the OECD/JRC handbook \citep{oecd2008handbook} and developed in \cref{ch:13}.
+
+Orrery uses four dimensions (hazard and exposure separately) and makes two changes that matter in practice. First, a dimension score below 1 is raised to 1 before the geometric mean, so a near-zero dimension cannot cancel the others. Second, a \emph{min-override}: if any dimension reaches 6 (``Severe''), the composite is held at no less than that dimension minus 2. A severe problem cannot be averaged away into a reassuring colour. Scores map to five named bands: Healthy (below 2), Watch (2--4), Strained (4--6), Severe (6--8) and Critical (8 and above).
+
+\begin{workedexample}{the orbits and debris domain}
+On 13 November 2026, Orrery's orbits-and-debris assessment had dimension scores hazard $5.85$, exposure $10.0$, vulnerability $2.94$ and lack of coping capacity $0.0$. With the floor, the coping score enters as $1.0$, and the four-dimension geometric mean is
+\[
+  (5.85 \times 10.0 \times 2.94 \times 1.0)^{1/4} = (171.9)^{1/4} = 3.62,
+\]
+which alone would read ``Watch''. The exposure dimension is $10.0 \ge 6$, so the min-override holds the composite at $10.0 - 2 = 8.0$: ``Critical''. The published summary says so in words: \emph{``1.6 collisions expected per year among catalogued objects; CRASH clock 9.0 days. Exposure is the main concern (10.0/10). A critical exposure score holds the status up.''} Without the override, the composite would have hidden the fact that the active fleet sits almost entirely in the highest-flux cells.
+\end{workedexample}
+
+The composite is a communication device, not a measurement. Its value depends on goalposts (what score a given collision rate receives), on weights and on the aggregation rule. \Cref{ch:13} shows how to quantify that dependence with Monte Carlo sensitivity analysis and why every score in Orrery carries an interval.
+
+\section{Public data: constraint and opportunity}\label{sec:01-public}
+
+Everything in this book is computed from data anyone can obtain. That is a deliberate choice with costs.
+
+\paragraph{What public data show.} The public catalogue gives a mean-element orbit, updated roughly daily, for every object the United States Space Surveillance Network tracks and is willing to publish: about 35,300 objects in orbit on 13 November 2026, of which 20,500 payloads, 2,400 rocket bodies and 12,500 pieces of debris. Independent catalogues add owners, operators, masses and history \citep{mcdowell2026gcat}; ESA adds physical properties; operators publish ephemerides for a growing share of active satellites; space-weather agencies publish the indices that drive drag; navigation authorities publish the health of each satellite. \Cref{ch:03} describes each source.
+
+\paragraph{What they hide.} The catalogue is complete only above roughly \SI{10}{cm} in low Earth orbit and roughly \SI{1}{m} at geostationary altitude. ESA's MASTER model estimates about 54,000 objects larger than \SI{10}{cm}, 1.2 million between 1 and \SI{10}{cm} and 130 million between 1 mm and 1 cm \citep{esa2026ser}; the last two classes are invisible to public analysis and are large enough to end a mission. Public orbits carry no covariance, so their uncertainty must be modelled (\cref{ch:04}). Some objects are withheld, some are published late, and some fragments are catalogued years after the event that made them. Operators' own manoeuvre plans and avoidance decisions are mostly private.
+
+\paragraph{Why use them anyway.} Public data make analysis reproducible and contestable. A claim about the environment built on public data can be checked by anyone with a laptop; a claim built on restricted data must be taken on trust. Public data also level the field: a university, a small country or a journalist can ask the same questions as an agency. The price is that every result must state which population it describes and which way the holes bias it. That rule recurs throughout the book.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch01_population_history}
+\caption{Catalogued objects in Earth orbit at the end of each year, 1957--2026, by type, reconstructed from the launch and decay dates in the public catalogue. Debris inherits its parent's launch date, so a naive reconstruction (dotted) counts fragments years before they existed; re-dating the fragments of the four largest fragmentation events to the event date (dash-dot) removes most, but not all, of this artefact. Orrery live snapshot, 13 Nov 2026; public US catalogue, objects larger than about \SI{10}{cm}.}
+\label{fig:01-population}
+\end{figure}
+
+\Cref{fig:01-population} shows the history of the catalogued population, reconstructed in the simplest possible way. Two features stand out. Payloads were a small minority until 2019 and are now the majority, almost entirely because of large constellations \citep{mcdowell2020starlink}. And debris is dominated by a handful of events: the Chinese anti-satellite test on Fengyun-1C in 2007, the collision of Iridium~33 and Cosmos~2251 in 2009 \citep{kelso2009iridium} and the Russian test on Cosmos~1408 in 2021. The figure also shows the first hole of the book.
+
+\begin{holebox}[: debris that existed before it was made]
+\textbf{What is missing.} The catalogue records a launch date for every object, and a fragment's ``launch date'' is that of its parent. A reconstruction that counts an object as in orbit between its launch and decay dates therefore counts Fengyun-1C fragments from 1999 (the satellite's launch) instead of from 2007, and Cosmos~1408 fragments from 1982 instead of from 2021.
+
+\textbf{Size and direction.} In the snapshot the four largest events account for 7,712 catalogued fragments (3,534 from Fengyun-1C, 1,806 from Cosmos~1408, 1,716 from Cosmos~2251 and 656 from Iridium~33). Counting them from their parents' launches inflates the reconstructed debris population in 2000 from about 9,100 to 16,800, nearly a factor of two. Smaller events, and fragments catalogued years late, leave a residual inflation even after the four are re-dated. The bias overstates the past, so it \emph{understates} growth.
+
+\textbf{Fix.} Use the date each object was first catalogued (Space-Track's catalogue history or GCAT's records), or the event date for fragments with a known parent event, and state which basis a series uses. \Cref{ch:05} treats catalogue reconstruction properly; Orrery never mixes a reconstructed basis with stored snapshots in one series.
+\end{holebox}
+
+\begin{holebox}[: the catalogue is not the environment]
+\textbf{What is missing.} Objects below the tracking threshold: about 1.2 million between 1 and \SI{10}{cm} on ESA's estimate \citep{esa2026ser}. They cannot be avoided, and an impact can end a mission.
+
+\textbf{Direction and size.} Any risk computed from the catalogue alone is a lower bound on the risk of losing a mission. For a satellite at \SI{550}{km} the flux of 1--10 cm debris is comparable to or larger than the flux of catalogued objects, so the bound can be loose by a factor of a few.
+
+\textbf{Fix.} Label every catalogue-based number with its population (``public US catalogue, objects $\gtrsim$\SI{10}{cm}'') and add a modelled small-debris term where mission loss is the question, as Orrery's asset tier does (\cref{ch:12}).
+\end{holebox}
+
+\section{A tour of Orrery}\label{sec:01-orrery}
+
+Orrery is the open-source system that accompanies this book. It was written to make every analysis in the book reproducible on public data, and to show the age, source and uncertainty of every value it displays. This section gives an overview; \cref{ch:B} is the reference.
+
+\subsection{Principles}
+
+Six principles shape the code, and each corresponds to a lesson of this book.
+\begin{enumerate}[nosep]
+  \item \textbf{Every value carries provenance}: source, epoch, ingest time and, where known, uncertainty. Nothing is shown without its data age.
+  \item \textbf{Public first.} Every chain works on public data; licensed sources would plug in as new adapters with an access tag that keeps them out of the public interface.
+  \item \textbf{Polite ingest.} Each source's rate limits and terms are respected; an unexpected response halts the source until a human looks (\cref{ch:03}).
+  \item \textbf{Integer catalogue numbers.} Orbits are ingested as CCSDS Orbit Mean-elements Messages, never as two-line element text, because new objects have six-digit numbers (\cref{ch:02}).
+  \item \textbf{Replayable.} Every derived result records the input records it used, so any view can be rebuilt as of a past time.
+  \item \textbf{Offline-testable.} Every adapter has recorded fixtures, and a synthetic, clearly labelled demonstration dataset exercises every chain.
+\end{enumerate}
+
+\subsection{Layers}
+
+Data flow through Orrery in layers:
+\begin{center}
+\small
+sources $\to$ ingest adapters $\to$ raw archive and normalised records $\to$ registry (identity) $\to$ state engine (best state, propagation, error model) $\to$ analytics $\to$ risk assessors $\to$ store $\to$ API $\to$ web.
+\end{center}
+The \orrery{orrery/ingest} package holds one adapter per source. The \orrery{orrery/registry} package resolves identities (catalogue numbers, international designators, names). The \orrery{orrery/state} package selects the best state for each object, propagates it (SGP4 for mean elements, a numerical propagator for Cartesian states) and attaches a modelled uncertainty. The analytics in \orrery{orrery/analytics} detect manoeuvres, screen conjunctions, predict re-entries and lifetimes and process optical frames. The assessors in \orrery{orrery/risk} turn all of this into health and risk assessments in the three tiers. The command \orrery{orrery analyze} runs the analytics and then the assessors.
+
+\subsection{The assessment contract}
+
+Every subject in every tier, from ``the environment'' to one satellite, is described by the same record, an \emph{Assessment}: a status (score 0--10, band and word, interval and a plain-language summary), dimension scores with their drivers, indicators with values, units, goalposts and history, a forecast where one exists, the vulnerable points, incidents, a breakdown by country and sector, and provenance (sources with licence and data age, method cards, caveats and whether the data are synthetic). One page template in the web interface renders any assessment. Each indicator and method has a \emph{method card} in \texttt{docs/methods/} that states what it shows, how it is computed, its references and its caveats.
+
+\begin{orrerybox}[: bands and aggregation]
+The score bands are defined once, in \orrery{orrery/risk/contracts.py}, and the dimension aggregation with its floor and min-override in \orrery{orrery/risk/core/aggregate.py}. An excerpt of the latter:
+\begin{lstlisting}
+GEOM_FLOOR = 1.0
+OVERRIDE_AT = 6.0
+
+def geometric_mean(scores, weights=None, floor=GEOM_FLOOR):
+    s, w = _clean(scores, weights)
+    if s.size == 0:
+        return None
+    s = np.clip(s, floor, 10.0) if floor > 0 else np.clip(s, 0.0, 10.0)
+    if np.any(s == 0):
+        return 0.0
+    return float(np.exp(np.sum(w * np.log(s)) / np.sum(w)))
+
+# in combine_dimensions(...):
+    if min_override:
+        i = int(np.argmax(vals))
+        top = vals[i]
+        if top >= override_threshold and score < top - override_drop:
+            score = top - override_drop
+\end{lstlisting}
+\textbf{Result on real data.} \Cref{tab:01-snapshot} lists the headline statuses of the live snapshot of 13 November 2026, produced by \texttt{scripts/live.sh} followed by \orrery{orrery analyze}. Each line is the first sentence of the assessment's own summary.
+\end{orrerybox}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Headline assessments in Orrery's live snapshot, 13 Nov 2026. Scores are 0--10, higher is worse. Collision figures refer to the public US catalogue (objects larger than about \SI{10}{cm}).}
+\label{tab:01-snapshot}
+\begin{tabularx}{\linewidth}{@{}l r l X@{}}
+\toprule
+Subject & Score & Band & Summary (abridged) \\
+\midrule
+Environment, overall & 6.0 & Severe & orbits and debris is the main concern; it holds the overall status up \\
+\quad Orbits and debris & 8.0 & Critical & 1.6 collisions per year expected among catalogued objects; CRASH clock 9.0 days \\
+\quad Space weather & 1.0 & Healthy & NOAA G0; storm drag $\times 0.99$, solar-cycle drag $\times 0.88$ on active LEO satellites \\
+\quad Atmosphere & 5.0 & Strained & 473 t of catalogued mass ablated in the last year (estimated total about 1,750 t) \\
+\quad Ground & 5.2 & Strained & 40 re-entries expected in 30 days, 4 above the 1 in 10,000 casualty limit \\
+Infrastructure, overall & 6.0 & Severe & 6 of 14 assessed systems strained or worse; NavIC and SBAS critical \\
+\quad GPS & 1.2 & Healthy & 32 healthy satellites against 24 required \\
+\quad Galileo & 2.1 & Watch & 28 healthy against 24 required; main concern vulnerability \\
+Assets, overall & 7.1 & Severe & 18,998 active satellites; the top three countries cause 94\,\% of expected collisions \\
+\quad Starlink & 7.8 & Severe & exposure 9.8/10; causes 76.5\,\% of expected catalogued collisions \\
+\quad Canada & 5.6 & Strained & exposure 7.6/10; causes 0.1\,\% of expected collisions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:01-snapshot} is a good place to practise the critical reading this book asks for. The infrastructure tier is ``Severe'' because two systems, the Indian NavIC and the satellite-based augmentation systems, score ``Critical''; is that a statement about the systems or about the data Orrery has on them? (Orrery reports that it judged 153 member satellites on service-status data and 12,898 on orbit and catalogue data alone.) The asset tier says the top three countries cause 94\,\% of the expected collisions; what does ``cause'' mean for a rate that is a property of pairs of objects (\cref{ch:12})? The space-weather domain is ``Healthy'' on a quiet day; what does that say about next month? None of these numbers is wrong, but each needs the qualifications that the later chapters supply.
+
+\begin{holebox}[: scores are proxies]
+\textbf{What is missing.} Orrery's environmental scores approximate indices that agencies compute with restricted data and much larger models. ESA's environmental index, for example, uses the MASTER flux of all debris above a size threshold, a breakup model for the severity of each object's fragmentation and 100-year projections \citep{esa2026ser}. Orrery's proxy uses the catalogue's own density.
+
+\textbf{Direction.} The proxy omits sub-catalogue debris, so it understates absolute levels; it is better at ranking shells and objects and at tracking change than at absolute values.
+
+\textbf{Fix.} Label proxies as proxies, quote the official values with a citation instead of reproducing them, and validate the proxy's ranking and trend against the official index where the official index is published (\cref{ch:16}).
+\end{holebox}
+
+\section{The analyst's workflow}\label{sec:01-workflow}
+
+Every analysis in this book follows the same seven steps. Writing them down makes it harder to skip one.
+
+\begin{enumerate}[nosep]
+  \item \textbf{State the question} in a form that has an answer: a quantity, a population, a period and a decision it informs. ``Is space getting more crowded?'' is not yet a question; ``how many catalogued objects occupy the \SIrange{450}{500}{km} shell now compared with a year ago, and what does that do to the expected collision rate there?'' is.
+  \item \textbf{Name the population.} Which objects count: catalogued only, or modelled including small debris? Payloads only, or all types? Which catalogue, as of when?
+  \item \textbf{Choose the data} and record their provenance: sources, epochs, data ages and licences (\cref{ch:03}).
+  \item \textbf{Choose the model} and state its assumptions: how orbits are propagated (\cref{ch:02}), how densities, fluxes and rates are computed (\cref{ch:05,ch:06}), what is assumed about avoidance (\cref{ch:07}).
+  \item \textbf{Quantify the uncertainty}: measurement and orbit error (\cref{ch:04}), parameter uncertainty, and the structural uncertainty of choosing one model over another (\cref{ch:13}).
+  \item \textbf{List the holes}: what the data cannot see, and which way each hole pushes the answer.
+  \item \textbf{Communicate}: the number, its interval, its population and its main caveat, in words a non-specialist can repeat without making it false (\cref{ch:16}).
+\end{enumerate}
+
+\begin{workedexample}{is the 450--500 km shell more crowded?}
+\emph{Question.} How crowded is the shell between \SI{450}{km} and \SI{500}{km} mean altitude, and why?
+\emph{Population.} Public US catalogue, objects with a current GP orbit, all types.
+\emph{Data.} Orrery's live snapshot of 13 November 2026: newest GP element set per object, mean altitude from the mean motion (\cref{ch:02}).
+\emph{Result.} 10,222 objects have mean altitudes in the \SIrange{450}{500}{km} band, against 929 between \SI{525}{km} and \SI{575}{km} and 2,963 in the \SIrange{775}{875}{km} band where most derelicts live (\cref{fig:02-regimes}). The \SIrange{450}{500}{km} band holds almost a third of everything catalogued.
+\emph{Model and holes.} The count says nothing yet about risk: the collision rate depends on the cross-sections, the relative speeds (which depend on the mix of inclinations), the share of objects that avoid collisions, and the flux of debris too small to be catalogued (\cref{ch:05,ch:06,ch:07}). The band is crowded because one constellation lowered its shells there; most of its occupants manoeuvre, and drag clears failed satellites within a few years. A shell with a third of the objects and a fraction of the long-term hazard: both halves of that sentence are needed.
+\end{workedexample}
+
+Four rules of practice follow from the steps, and recur throughout the book:
+\begin{itemize}[nosep]
+  \item \emph{No number without its population.} ``35,334 objects in orbit'' must say ``catalogued, public US catalogue, $\gtrsim$\SI{10}{cm}''.
+  \item \emph{No number without its age.} An orbit, a count or a score is as of a time; say which.
+  \item \emph{No point estimate without an interval} when the interval is wide enough to change a decision.
+  \item \emph{No reproduction of what you may not redistribute}: cite reference values, publish aggregates, keep licensed and non-commercial data separate.
+\end{itemize}
+
+\section{How the book is organised}\label{sec:01-plan}
+
+The rest of Part I builds the foundations: orbits and the element sets that describe them (\cref{ch:02}), the data sources and their holes (\cref{ch:03}), and orbit determination and uncertainty (\cref{ch:04}). Part II builds the physics of the environment: population and flux (\cref{ch:05}), collision probability and rates (\cref{ch:06}), avoidance and controllability (\cref{ch:07}), separation as a service (\cref{ch:07b}), fragmentation and long-term evolution (\cref{ch:08}), drag and space weather (\cref{ch:09}) and re-entry (\cref{ch:10}). Part III applies the methods to critical infrastructure (\cref{ch:11}) and to assets (\cref{ch:12}). Part IV covers composite indicators (\cref{ch:13}), change and incidents (\cref{ch:14}), forecasts and boundaries (\cref{ch:15}) and the practice of honest analysis (\cref{ch:16}).
+
+Each chapter follows the same pattern: why it matters, the method and its derivation, its implementation in Orrery and its result on real data, and the holes. The holes are not an afterthought. In this field the gap between a careful analysis and a misleading one is almost always a hole that was not stated.
+
+\section{Summary}\label{sec:01-summary}
+
+\begin{itemize}[nosep]
+  \item SSA produces orbits and conjunction warnings for individual objects; SSA \emph{analysis} turns whole catalogues into statements about the health and risk of populations, systems and periods. It aggregates, models and communicates, and so it inherits every hole in the data.
+  \item The book organises questions in three tiers (environment, critical infrastructure, assets) and asks six questions of every subject.
+  \item Risk combines hazard, exposure, vulnerability and lack of coping capacity. For Poisson events, $\Prob(N\ge1)=1-e^{-\lambda T}$; expected loss is rate times consequence. INFORM-style composites combine dimension scores by a geometric mean; Orrery adds a floor and a min-override so that a severe dimension cannot be averaged away.
+  \item Public data cover objects above about \SI{10}{cm} in LEO and \SI{1}{m} in GEO, with no covariance and with delays. Every result must name its population and state which way the holes bias it.
+  \item Orrery implements the book's methods on public data, with provenance on every value and a common assessment contract for every subject.
+\end{itemize}
+
+\begin{exercises}
+\item An analyst reports that the expected number of catastrophic collisions among catalogued objects is $\lambda = 0.4$ per year. (a) What is the probability of at least one in the next five years? (b) What is the mean waiting time? (c) If $\lambda$ grows linearly from 0.4 to 1.2 per year over the five years, what is the probability of at least one? (Hint: integrate $\lambda(t)$.)
+\item Derive \cref{eq:01-poisson} from the assumptions of a Poisson process, and show that $\Prob(N\ge1) \le \lambda T$ for all $\lambda T \ge 0$. When is the approximation $\Prob(N\ge1) \approx \lambda T$ within 10\,\%?
+\item Classify each indicator as hazard, exposure, vulnerability or lack of coping capacity, and justify your choice: (a) the 81-day mean of $\Ften$; (b) the number of active satellites in cells where the flux exceeds a threshold; (c) the share of active satellites with no evidence of manoeuvres; (d) the share of ended missions that met the 25-year disposal rule; (e) derelict mass in LEO; (f) the number of in-orbit spares of a navigation system.
+\item A subject has dimension scores hazard 3.0, exposure 4.5, vulnerability 7.2 and lack of coping capacity 0.4. Compute (a) the unweighted four-dimension geometric mean without a floor, (b) with Orrery's floor of 1.0, (c) the status after the min-override, and (d) the band. Which rule changed the answer most?
+\item ($\star$) Show that for any set of positive scores the geometric mean is no larger than the arithmetic mean, and find the condition for equality. Explain why, when higher scores are worse, a geometric mean is ``optimistic'' and why Orrery uses the arithmetic mean \emph{within} a dimension and the geometric mean \emph{across} dimensions.
+\item The CRASH clock is $1/\lambda_0$, where $\lambda_0$ is the collision rate among pairs involving manoeuvrable satellites if all manoeuvres stopped. If the number of manoeuvrable satellites in a shell doubles and nothing else changes, by what factor does $\lambda_0$ change from pairs among themselves, and from pairs with derelicts? What happens to the clock?
+\item \textbf{Orrery.} Build the demo database (\texttt{scripts/demo.sh} with \texttt{NO\_SERVE=1}). Use the API endpoint \texttt{/api/assess/environment/orbits} (or \orrery{orrery.risk.store}) to read the dimension scores and reproduce the status by hand with \cref{eq:01-inform} and the min-override. List the sources in its provenance block and confirm that every one is a demo source.
+\item \textbf{Orrery.} In the demo database, count objects by type with and without a decay date, and rebuild \cref{fig:01-population} for the synthetic population. To do so, point the environment variable \texttt{ORRERY\_BOOK\_LIVE\_DB} at the demo database and run the figure script \texttt{ch01\_population\_history.py}. Does the synthetic catalogue reproduce the back-dating artefact? Why or why not?
+\item ($\star$) A newspaper headline reads ``Space is now 50 times too crowded''. Find the source of such a claim (for example the ESA health index), state which population, model and reference the ratio refers to, and rewrite the headline so that it is true.
+\item Critique the statement ``the top three countries cause 94\,\% of the expected collisions''. What would you need to know about how a pairwise collision rate was attributed before you repeated it? Propose two attribution rules that would give different answers.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{kessler1978collision} is the founding paper on collisional cascades and still the clearest statement of why the debris population can grow without launches; \citet{liou2006risks} is a short, influential update. \citet{klinkrad2006space} is the standard monograph on debris models and risk analysis. ESA's annual Space Environment Report \citep{esa2026ser} is the best single source of current reference values; read its sections on methods before quoting its indices. For the vocabulary of risk, read the UN terminology report \citep{undrr2016terminology} and the INFORM methodology \citep{marinferrer2017inform}; for composite indicators, the OECD/JRC handbook \citep{oecd2008handbook}. \citet{thiele2025crash} introduces the CRASH clock, and \citet{byers2022unnecessary} is an accessible example of public-data risk analysis for re-entries that reached policy makers.
+\end{furtherreading}

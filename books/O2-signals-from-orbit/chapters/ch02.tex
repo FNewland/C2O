@@ -1,0 +1,327 @@
+\chapter{Modulation: putting information on a wave}\label{page:ch02}
+\begin{lede}How a carrier's amplitude, frequency and phase carry voice and bits, what symbols and constellations are, and how to recognise the satellite downlinks you will meet on a waterfall.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Classify a waveform as AM, FM or PM, or as ASK, FSK, PSK or QAM, from its time plot, spectrum and constellation.
+\item Explain the difference between bit rate, symbol rate and bandwidth, using bits per symbol.
+\item Describe carrier, subcarrier and residual-carrier signalling (AFSK on FM, PCM/PSK/PM) as ways of sharing power.
+\item Recognise CW, FM voice, AFSK 1200, G3RUH 9600 GMSK, BPSK and LoRa downlinks on a waterfall.
+\end{itemize}
+\end{keybox}
+
+\cref{page:ch01} described a carrier: a sinusoid with an amplitude, a frequency and a phase. A pure carrier tells the receiver only that the transmitter is switched on. To carry information, the transmitter changes one or more of those three properties in step with the message. That is \phantomsection\label{ch02:t-modulation}\term{modulation}. This chapter is a qualitative tour. It shows what each kind of modulation does to the waveform, the spectrum and the picture in the I/Q plane, and it ends with the real downlinks in this book's recordings. \cref{page:ch09} returns to the same modulations with numbers (power and bandwidth efficiency, error rates), and \cref{page:ch14} shows how a receiver turns each one back into bits.
+
+\section{Why modulate?}\label{sec:ch02-2.1}
+
+A voice signal has most of its energy between about 300~Hz and 3~kHz. Could a satellite simply radiate that? Three facts rule it out:
+
+\begin{itemize}
+\item \textbf{Antenna size.} At 3~kHz, $\lambda = 100$~km. A half-wave antenna would be 50~km long (\S\ref{sec:ch01-1.2}). Moving the message up to 437~MHz makes the antenna 34~cm.
+\item \textbf{Sharing.} If everyone radiated their message at baseband, every signal would sit on top of every other. Putting each message on its own carrier frequency lets many users share the spectrum side by side.
+\item \textbf{Propagation.} Only some frequencies pass through the ionosphere to space. VHF and above do; the low frequencies of a voice do not.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch02_d01}
+\caption{Modulation moves a message from baseband to a carrier frequency, where antennas are a practical size and different users can sit side by side. Not to scale: at 437~MHz the carriers are more than a hundred thousand message bandwidths up.}\label{fig:ch02-1}
+\end{figure}
+
+Any sinusoid has three properties a modulator can vary:
+
+\begin{equation}
+  s(t) = A(t)\cos\bigl(2\pi f_c t + \varphi(t)\bigr)
+  \label{eq:ch02-modulated-carrier}
+\end{equation}
+where $f_c$ is the carrier frequency. Vary $A(t)$ and you have amplitude modulation; vary $\varphi(t)$ and you have phase modulation; vary the rate of change of $\varphi(t)$ and you have frequency modulation, because instantaneous frequency is $f_c + \frac{1}{2\pi}\,\mathrm{d}\varphi/\mathrm{d}t$.
+
+In the phasor picture of \S\ref{sec:ch01-1.3}, $A$ is the length of the turning arrow and $\varphi$ is its extra angle. Modulation is a hand on the arrow, stretching it or twisting it in step with the message.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch02_d02}
+\caption{A modulator has three knobs: amplitude, frequency and phase. Every scheme in this chapter is a rule for turning them.}\label{fig:ch02-2}
+\end{figure}
+
+\section{Analogue modulation: AM, FM and PM}\label{sec:ch02-2.2}
+
+In \phantomsection\label{ch02:t-amplitude-modulation}\term{amplitude modulation} (AM) the envelope follows the message. In \phantomsection\label{ch02:t-frequency-modulation}\term{frequency modulation} (FM) the instantaneous frequency follows the message: the waveform bunches up where the message is high and spreads out where it is low. In \phantomsection\label{ch02:t-phase-modulation}\term{phase modulation} (PM) the phase follows the message. On a time plot, FM and PM look alike, because changing the phase also changes the frequency for a moment. The difference is which one is proportional to the message.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_analogue.png}
+\caption{One message, three analogue modulations. AM changes the envelope (dashed). FM and PM keep the envelope constant and change the spacing of the cycles. Source: \emph{scripts/ch01-09/ch02\_analogue.py}.}\label{fig:ch02-3}
+\end{figure}
+
+FM and PM have a \phantomsection\label{ch02:t-constant-envelope}\term{constant envelope}: the arrow never changes length. That matters on a spacecraft. A power amplifier is most efficient when driven hard into saturation, where it squashes any amplitude variation. A constant-envelope signal passes through a saturated amplifier unharmed; an AM signal does not. Satellites, with every watt precious, therefore prefer FM, PM and the digital constant-envelope schemes of \S\ref{sec:ch02-2.5}.
+
+\subsection{How wide is FM?}
+
+For AM, the spectrum is the carrier plus two copies of the message spectrum, one on each side, so the bandwidth is twice the highest message frequency. FM is wider, and how much wider depends on the \phantomsection\label{ch02:t-peak-deviation}\term{peak deviation} $\Delta f$, the largest swing of the instantaneous frequency. For a single tone of frequency $f_m$, the \phantomsection\label{ch02:t-modulation-index}\term{modulation index} is $\beta = \Delta f / f_m$. The spectrum has lines at the carrier and at every multiple of $f_m$, and \phantomsection\label{ch02:t-carson-s-rule}\term{Carson's rule} estimates the width that holds about 98\,\% of the power:
+
+\begin{equation}
+  B_\text{Carson} \approx 2(\Delta f + f_m) = 2 f_m(\beta + 1)
+  \label{eq:ch02-carson}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_fm_spectrum.png}
+\caption{FM by a 1~kHz tone at $\beta = 0.5$, 2 and 5. Each line is $n$~kHz from the carrier; the shaded band is Carson's estimate. At $\beta = 2$ the carrier line keeps only 5\,\% of the power ($J_0(2)^2$); the rest has moved into the sidebands. Computed by FFT. Source: \emph{scripts/ch01-09/ch02\_fm\_spectrum.py}.}\label{fig:ch02-4}
+\end{figure}
+
+Amateur FM voice satellites use a peak deviation of a few kilohertz. With a 3~kHz voice bandwidth and ±5~kHz deviation, Carson gives 16~kHz. On a waterfall, FM voice looks like a band that wobbles in width with the speech (Figure~\ref{fig:ch02-15}).
+
+\section{Digital modulation: symbols}\label{sec:ch02-2.3}
+
+A digital transmitter sends one of a small set of distinct waveforms in each time slot. Each waveform is a \phantomsection\label{ch02:t-symbol}\term{symbol}, and the time slot is the \phantomsection\label{ch02:t-symbol-period}\term{symbol period} $T_s$. If there are $M$ possible symbols, each one carries $\log_2 M$ bits. Three rates follow:
+
+\begin{align}
+  \text{symbol rate:}\quad R_s &= 1/T_s && [\text{symbols/s} = \text{baud, Bd}] \label{eq:ch02-symbol-rate}\\
+  \text{bit rate:}\quad R_b &= R_s \log_2 M && [\text{bit/s}] \label{eq:ch02-bit-rate}\\
+  \text{bandwidth:}\quad B &\approx (1 + \alpha) R_s && \text{for a well-filtered linear modulation} \label{eq:ch02-bandwidth}
+\end{align}
+where $\alpha$ (the roll-off, 0 to 1) depends on the pulse shaping chosen (\cref{page:ch09}). Bandwidth follows the symbol rate, not the bit rate.
+
+A ``9600-baud'' signal sends 9600 symbols per second. With binary symbols ($M = 2$), that is also 9600~bit/s. With four symbols ($M = 4$), it would be 19\,200~bit/s in the same bandwidth. That is the attraction of larger M; the cost, in noise tolerance, is the subject of \cref{page:ch09}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch02_d03}
+\caption{Bits and symbols. With $M = 4$, each symbol carries two bits, so the bit rate is twice the symbol rate. ``Baud'' counts symbols, not bits; the two numbers are equal only for binary modulation.}\label{fig:ch02-5}
+\end{figure}
+
+\subsection{ASK, FSK, PSK and QAM}
+
+The digital schemes are named after the knob they turn:
+
+\begin{itemize}
+\item \phantomsection\label{ch02:t-amplitude-shift-keying}\term{ASK} (amplitude-shift keying) switches between amplitudes. Its simplest form, \phantomsection\label{ch02:t-on-off-keying}\term{on–off keying} (OOK), switches the carrier on and off. Morse code sent this way is called \phantomsection\label{ch02:t-cw}\term{CW} (continuous wave), and many satellites send their call sign in CW.
+\item \phantomsection\label{ch02:t-frequency-shift-keying}\term{FSK} (frequency-shift keying) switches between frequencies.
+\item \phantomsection\label{ch02:t-phase-shift-keying}\term{PSK} (phase-shift keying) switches between phases. BPSK uses two phases, 0° and 180°; QPSK uses four, 90° apart, and carries two bits per symbol.
+\item \phantomsection\label{ch02:t-quadrature-amplitude-modulation}\term{QAM} (quadrature amplitude modulation) changes amplitude and phase together, for example 16 combinations (16-QAM, four bits per symbol).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_digital.png}
+\caption{The same eight bits as ASK (on–off), FSK, BPSK and QPSK. In QPSK each symbol lasts two bit periods (heavy grid lines) and takes one of four phases. Source: \emph{scripts/ch01-09/ch02\_digital.py}.}\label{fig:ch02-6}
+\end{figure}
+
+\section{Constellations: symbols as points}\label{sec:ch02-2.4}
+
+The phasor picture gives a compact way to draw a digital modulation. During one symbol, the carrier is an arrow with some length and some angle. Forget the turning at $f_c$ (imagine riding along with the carrier, which \cref{page:ch08} does with a mixer) and the arrow stands still. Each symbol is then just a point: its distance from the origin is the amplitude, and its angle is the phase. The set of points is the \phantomsection\label{ch02:t-constellation}\term{constellation}. The two axes are the in-phase (I) and quadrature (Q) components of \S\ref{sec:ch01-1.3}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch02_d04}
+\caption{Five constellations. A point is an amplitude and a phase; more points carry more bits per symbol but sit closer together. The QPSK labels show a Gray mapping, where neighbours differ in one bit.}\label{fig:ch02-7}
+\end{figure}
+
+With noise, each received symbol lands near its ideal point instead of on it, and the constellation becomes a set of clouds (Figure~\ref{fig:ch02-8}). A receiver decides which point each cloud sample is nearest. When the clouds overlap, it makes mistakes. More points in the same power means smaller spacing, so 16-QAM needs a much cleaner signal than BPSK to be decoded. That trade is the core of \cref{page:ch09}; \cref{page:ch14} draws the decision boundaries.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_constellations.png}
+\caption{Constellations with noise, simulated at a symbol SNR of 20~dB (top) and 10~dB (bottom), 1500 symbols each, with perfect carrier and timing. At 10~dB, BPSK and QPSK are still easy to read; 16-QAM is not. Source: \emph{scripts/ch01-09/ch02\_constellations.py}.}\label{fig:ch02-8}
+\end{figure}
+
+\begin{pitfallbox}{Misconception}
+``Higher-order modulation is always better because it carries more bits.'' It carries more bits per hertz, but needs far more signal-to-noise ratio, and its varying amplitude does not survive a saturated amplifier. Small satellites, short of power and not of bandwidth, nearly always choose binary, constant-envelope schemes.
+\end{pitfallbox}
+
+\section{Continuous-phase FSK, MSK and GMSK}\label{sec:ch02-2.5}
+
+Switching between two free-running oscillators makes FSK with a jump in phase at most bit boundaries (dotted line in Figure~\ref{fig:ch02-9}). Each jump splatters energy far from the carrier. \phantomsection\label{ch02:t-continuous-phase-fsk}\term{Continuous-phase FSK} (CPFSK) avoids this by changing the frequency of one oscillator, so the phase never jumps; it only bends.
+
+The size of the frequency swing is measured by the \term{modulation index} $h = 2\Delta f / R_s$: the total frequency separation between the two tones divided by the symbol rate. Over one symbol, the phase moves by $\pm\pi h$ radians. At $h = 0.5$, each symbol turns the phase exactly a quarter-turn, +90° for a 1 and −90° for a 0. That special case is \phantomsection\label{ch02:t-minimum-shift-keying}\term{minimum-shift keying} (MSK): the smallest frequency separation at which the two tones can be told apart over one symbol. Its phase is a zig-zag of straight lines.
+
+\phantomsection\label{ch02:t-gaussian-minimum-shift-keying}\term{GMSK} (Gaussian MSK) smooths the frequency steps of MSK with a Gaussian filter before modulating. The filter's bandwidth, as a fraction of the symbol rate, is the \phantomsection\label{ch02:t-bt-product}\term{BT product}; BT = 0.3 and 0.5 are common. Smoothing narrows the spectrum further. The price is that each symbol's frequency pulse spreads into its neighbours, so the waveform no longer reaches the full ±90° in an isolated symbol (Figure~\ref{fig:ch02-9}, the 1-0-1 near $t = 3$). \phantomsection\label{ch02:t-gaussian-fsk}\term{GFSK} is the same idea at other values of $h$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_cpfsk.png}
+\caption{Ten bits sent as FSK with $h = 0.5$. Top: instantaneous frequency, in units of the symbol rate, for rectangular steps (MSK) and Gaussian-smoothed steps (GMSK, BT = 0.3). Bottom: phase. Switched oscillators jump; MSK bends at each bit; GMSK is smooth. Source: \emph{scripts/ch01-09/ch02\_cpfsk.py}.}\label{fig:ch02-9}
+\end{figure}
+
+Why do small satellites love GMSK? It has a constant envelope, so it survives a saturated amplifier. Its spectrum is compact (Figure~\ref{fig:ch02-10}). It can be received by a simple \phantomsection\label{ch02:t-fm-discriminator}\term{FM discriminator} that measures frequency, without knowing the carrier phase, which makes it tolerant of the Doppler shifts of \cref{page:ch04}. And it can also be received coherently, like a phase modulation, for a few dB better performance (\cref{page:ch14}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_spectra.png}
+\caption{Power spectra of five binary waveforms at the same bit rate $R_b$ (simulated). GMSK at BT 0.3 is the most compact; FSK with $h = 1$ is the widest and shows two strong lines at $\pm R_b/2$. \cref{page:ch09} measures their 99\,\% bandwidths. Source: \emph{scripts/ch01-09/ch02\_spectra.py}.}\label{fig:ch02-10}
+\end{figure}
+
+\section{Two layers: subcarriers and AFSK on FM}\label{sec:ch02-2.6}
+
+Sometimes a signal is modulated twice. The data first modulates an audio-frequency or low-frequency \phantomsection\label{ch02:t-subcarrier}\term{subcarrier}; then the subcarrier modulates the radio carrier. Two cases are common in space.
+
+\subsection{AFSK 1200 on FM}
+
+The oldest amateur packet-radio standard, Bell 202 \phantomsection\label{ch02:t-audio-fsk}\term{AFSK} (audio FSK), sends bits as two audio tones: 1200~Hz for a 1 (``mark'') and 2200~Hz for a 0 (``space''), at 1200 baud. That audio is then fed into an ordinary FM voice transmitter. On the receiving side, an FM receiver recovers the audio, and a modem turns the tones back into bits. It is two layers of modulation: FSK inside FM.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch02_d05}
+\caption{AFSK on FM. The data rides on audio tones, and the audio rides on an FM carrier. A satellite that ``sends AFSK'' sends an FM signal; what you see on the waterfall is the FM.}\label{fig:ch02-11}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_afsk.png}
+\caption{AFSK 1200. Left: ten bits of audio. A mark (1) is one cycle of 1200~Hz per bit; a space (0) is 1.83 cycles of 2200~Hz. Right: the audio spectrum of random bits sits between about 1 and 2.5~kHz. Source: \emph{scripts/ch01-09/ch02\_afsk.py}.}\label{fig:ch02-12}
+\end{figure}
+
+\subsection{G3RUH 9600: data straight onto FM}
+
+James Miller G3RUH's 9600-baud standard drops the audio tones. The data waveform, filtered and scrambled, drives the FM modulator directly, so the radio signal is binary FSK at 9600 baud. The original modem shaped each bit with a Nyquist (raised-cosine-like) pulse and specified ±3~kHz deviation. Many CubeSat radios that send ``G3RUH'' today keep its scrambler but use Gaussian shaping and ±2400~Hz deviation, so the modulation index is $h = 2 \times 2400 / 9600 = 0.5$ and the signal is GMSK. Both T-MicroSat-2 and CANVAS send this form: \hyperref[appD:tms-h]{Appendix~D} measures $h = 0.50$ on both. \cref{page:ch15} explains its scrambler.
+
+\begin{pitfallbox}{Misconception}
+``An FM satellite carrying AFSK is an FSK satellite.'' It is an FM signal whose audio contains FSK tones. A receiver that tried to find two RF tones 1000~Hz apart would find nothing of the kind: the RF spectrum is an FM band about 10~kHz wide. G3RUH 9600, by contrast, really is FSK at RF.
+\end{pitfallbox}
+
+\subsection{PM with a subcarrier, and residual carriers}
+
+Larger science and agency spacecraft often use phase modulation with a subcarrier, sometimes written PCM/PSK/PM. The bits phase-modulate a subcarrier (BPSK on a square wave at, say, tens of kilohertz), and the subcarrier phase-modulates the main carrier with a modest \term{modulation index} $m$ (in radians). If $m$ is less than 90°, some power stays in a pure carrier line, the \phantomsection\label{ch02:t-residual-carrier}\term{residual carrier}, and the rest goes into data sidebands around $\pm f_{sc}$. A ground station can lock onto the residual carrier for tracking and ranging while the data sit safely away from it. Modulation is then a way of sharing power: for a square-wave subcarrier, a fraction $\cos^2 m$ stays in the carrier and $\sin^2 m$ goes to the data.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_pm_subcarrier.png}
+\caption{PM by a BPSK-modulated 16~kHz square-wave subcarrier (2~kBd), at two modulation indices. Each curve is normalised to its own carrier line. With $m = \pi/4$, half the power stays in the residual carrier; with $m = 1.2$~rad, only 13\,\% does. Source: \emph{scripts/ch01-09/ch02\_pm\_subcarrier.py} (simulated).}\label{fig:ch02-13}
+\end{figure}
+
+\section{Spreading: chirps and LoRa}\label{sec:ch02-2.7}
+
+Some signals deliberately occupy far more bandwidth than their data rate needs. \phantomsection\label{ch02:t-lora}\term{LoRa}, used by several CubeSats and many ground-based sensors, sends each symbol as a \phantomsection\label{ch02:t-chirp}\term{chirp}: a tone that sweeps linearly across the whole bandwidth (125~kHz, say) and wraps around. The data value sets where in the sweep the chirp starts. With spreading factor SF, there are $2^\mathit{SF}$ possible starting points, so each symbol carries $\mathit{SF}$ bits and lasts $2^\mathit{SF}/\mathit{BW}$ seconds. At SF7 and 125~kHz that is 1.02~ms per symbol, 977 symbols per second.
+
+Why waste bandwidth? A receiver that multiplies by the opposite chirp turns each symbol back into a single tone, collecting all the energy spread across 125~kHz into one FFT bin. That makes LoRa decodable well below the noise floor, and robust against narrowband interference and frequency offsets. The cost is a low data rate for the bandwidth used.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_lora.png}
+\caption{LoRa, SF7, 125~kHz. A preamble of plain up-chirps, then three data symbols ($k = 30$, 100, 64), each starting $k/128$ of the way up the band and wrapping. Source: \emph{scripts/ch01-09/ch02\_lora.py}.}\label{fig:ch02-14}
+\end{figure}
+
+\section{The downlinks you will meet}\label{sec:ch02-2.8}
+
+Most small satellites in the amateur and university bands use one of a handful of formats. Figure~\ref{fig:ch02-15} simulates them side by side on the same waterfall scale (100~kHz wide, 2~s tall, with noise added), so you can learn their shapes before meeting them for real.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_gallery.png}
+\caption{Six downlink formats as they appear on a waterfall (simulated: 192~kS/s, 512-point FFTs; time runs down). Width on the waterfall follows the symbol rate and the deviation; texture and gating tell the rest. Source: \emph{scripts/ch01-09/ch02\_gallery.py}.}\label{fig:ch02-15}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.38\hsize}X>{\raggedright\arraybackslash\hsize=1.5\hsize}X>{\raggedleft\arraybackslash\hsize=0.47\hsize}X>{\raggedright\arraybackslash\hsize=1.65\hsize}X@{}}
+\toprule \sfoth{format} & \sfoth{what it is} & \sfoth{typical rate} & \sfoth{on a waterfall} \\
+\midrule
+CW beacon & Morse code by on–off keying of the carrier & 10–25 words/min & a thin line, dotted and dashed \\
+\sforowrule
+FM voice & analogue FM, a few kHz deviation & — & a band 10–16~kHz wide that breathes with speech \\
+\sforowrule
+AFSK 1200 & Bell 202 tones on FM & 1200~Bd & a steady band about 10~kHz wide while a packet lasts \\
+\sforowrule
+G3RUH 9600 & scrambled data straight onto FM; GMSK/GFSK, $h \approx 0.5$ & 9600~Bd & bursts about 10~kHz wide (T-MicroSat-2, CANVAS) \\
+\sforowrule
+BPSK & two-phase PSK, often differentially encoded & 1200~Bd & a narrow band 2–3~kHz wide, often continuous (FUNcube-1) \\
+\sforowrule
+LoRa & chirp spread spectrum & SF7–12, 125~kHz & packets filling a wide band; the chirps show as diagonal stripes only on a fast waterfall (Figure~\ref{fig:ch02-14}) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{The three recorded passes}
+
+Figure~\ref{fig:ch02-16} shows the three real recordings used throughout this book. Each is a full pass, time downwards, recorded on an RTL-SDR in Cambridge, Ontario, and channelised so that 0~Hz is the satellite's nominal frequency. All three slant from right to left as the satellite approaches and then recedes; that is the Doppler shift of \cref{page:ch04}.
+
+\begin{itemize}
+\item \textbf{T-MicroSat-2}, 401.025~MHz: a 9600~Bd G3RUH GMSK beacon, sent as groups of short bursts about twice a second.
+\item \textbf{CANVAS}, 437.25~MHz: the same format, one burst of about a quarter of a second every 10~s by the spacecraft's clock. In this recording the bursts are 9.16~s apart, because the recording lost 8.45\,\% of real time (\hyperref[appD:canvas-time]{Appendix~D}).
+\item \textbf{FUNcube-1}, 145.935~MHz: a continuous 1200~Bd BPSK beacon. Note the narrower frequency axis: the signal is only about 2~kHz wide, and the Doppler swing at VHF is a third of that at UHF.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_real_waterfalls.png}
+\caption{Waterfalls of the three recorded passes (time downwards). T-MicroSat-2 and CANVAS: 1024-point FFTs at 100~kS/s; FUNcube-1: 4096-point FFTs at 20~kS/s (note the ±6~kHz axis). Source: station recordings, pre-computed waterfalls; \emph{scripts/chapters-recordings/ch02\_real\_waterfalls.py}.}\label{fig:ch02-16}
+\end{figure}
+
+Zoom into one T-MicroSat-2 burst and measure its instantaneous frequency (Figure~\ref{fig:ch02-17}). The trace flips between two levels near ±2~kHz, once or more per symbol: this is binary FSK, with the Gaussian smoothing pulling isolated symbols short of the full ±2.4~kHz deviation. A measurement of the whole pass finds $9600.0 \pm 0.2$ symbols per second (\cref{page:ch12}, worked example~12.1) and a peak deviation of 2400~Hz, so $h = 2 \times 2400 / 9600 = 0.50$ (\hyperref[appD:tms-h]{Appendix~D} gives the method).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch02_real_closeup.png}
+\caption{Inside one real burst (42.92~s into the T-MicroSat-2 pass). Left: instantaneous frequency after removing the carrier offset, 6~kHz low-pass. Right: its histogram over 60~ms has two peaks, the signature of binary FSK. Dashed lines: ±2.4~kHz. Source: \emph{scripts/chapters-recordings/ch02\_real\_closeup.py}.}\label{fig:ch02-17}
+\end{figure}
+
+\begin{workedbox}{Worked example~2.1: Bit rate, symbol rate and bandwidth}
+\begin{steps}
+\item A CubeSat must send 9600~bit/s. Option A is BPSK; option B is QPSK. Both use root-raised-cosine pulses with roll-off $\alpha = 0.35$.
+\item \textbf{BPSK}: $M = 2$, so one bit per symbol and $R_s = 9600$~Bd. Bandwidth $\approx (1 + 0.35) \times 9600 = 12.96$~kHz.
+\item \textbf{QPSK}: $M = 4$, two bits per symbol, $R_s = 4800$~Bd. Bandwidth $\approx 1.35 \times 4800 = 6.48$~kHz, half that of BPSK.
+\item \textbf{G3RUH GMSK} at the same bit rate: binary, so $R_s = 9600$~Bd. The T-MicroSat-2 recording puts 99\,\% of its power in 10.4~kHz (\S\ref{sec:ch01-1.5}), about $1.08\,R_s$: between the BPSK and QPSK figures, with a constant envelope.
+\item \textbf{What you gave up.} QPSK halves the bandwidth at the same bit rate, and \cref{page:ch09} shows that it needs the same energy per bit as BPSK, provided the receiver can track phase precisely. That proviso is why simpler satellites still choose binary FSK.
+\end{steps}
+\end{workedbox}
+
+\begin{workedbox}{Worked example~2.2: How wide is an AFSK packet, and a G3RUH burst?}
+\begin{steps}
+\item \textbf{AFSK 1200 on FM.} The highest audio frequency of importance is about 2.2~kHz (the space tone; Figure~\ref{fig:ch02-12} shows little energy above 2.5~kHz). With a peak deviation of 3~kHz, Carson's rule gives $B \approx 2 \times (3 + 2.2) = 10.4$~kHz. A 1200~bit/s signal occupies about 10~kHz: the FM layer is generous with bandwidth.
+\item \textbf{G3RUH 9600.} Deviation ±2.4~kHz. The fastest data pattern, 1010…, is a square wave at 4.8~kHz, so Carson gives $2 \times (2.4 + 4.8) = 14.4$~kHz. Gaussian filtering removes the sharp edges, so the measured 99\,\% bandwidth, 10.4~kHz, is narrower. Carson's rule is a rough upper guide for digital FM, not a measurement.
+\item \textbf{Spectral efficiency.} AFSK: $1200 / 10\,400 \approx 0.12$~bit/s per Hz. G3RUH: $9600 / 10\,400 \approx 0.92$~bit/s per Hz. The same bandwidth carries eight times the data, and 9600-baud direct FSK has replaced AFSK on most new satellites.
+\end{steps}
+\end{workedbox}
+
+\begin{trybox}{Try it · Lab~2}
+Open the three recordings and a SatNOGS audio file, and name each modulation by eye before checking: \hyperref[lab02:step-1]{Lab~2, step~1: three waterfalls, three modulations}. Then use two quick tests, the squared spectrum and the I/Q plot, that separate PSK from FSK without demodulating anything: \hyperref[lab02:step-4]{Lab~2, step~4}.
+\end{trybox}
+
+\begin{keybox}{In short}
+On a waterfall, width follows the symbol rate (and, for FM, the deviation); shape over time tells you about gating and keying; texture tells you about chirps and tones. Two quick tests separate the families without decoding: is the envelope constant (FM, FSK, GMSK, PM) or not (ASK, filtered PSK, QAM)? Does squaring the signal produce one line (BPSK) or two (MSK-like FSK)?
+\end{keybox}
+
+\section{How would you measure it?}\label{sec:ch02-2.9}
+
+You can measure most of what this chapter describes from a recording, without decoding a single bit. Bandwidth comes from an averaged spectrum (\S\ref{sec:ch01-1.5}). Symbol rate shows up as spectral lines after simple nonlinear operations (\cref{page:ch12}). Deviation and $h$ come from the instantaneous frequency (Figure~\ref{fig:ch02-17}). Constant envelope shows up as a ring in the I/Q plane (Lab~2). \cref{page:ch13} builds these features into a modulation classifier and asks how often it is right.
+
+\begin{pitfallbox}{Measure honestly}
+Seeing a shape on a waterfall is not the same as decoding it, and a quick test can fire on noise. The squaring test on a weak, drifting signal produces chance peaks of its own. Run the same test on a noise-only stretch of the same file and compare. In this project's recordings, a detector for four-level FSK fired on 17 of 55 noise-only stretches of the FUNcube-1 pass (\hyperref[appD:funcube-4fsk]{Appendix~D}).
+\end{pitfallbox}
+
+\section{Summary}
+
+\begin{itemize}
+\item Modulation varies a carrier's amplitude, frequency or phase in step with a message, so that antennas are a practical size and many users can share the spectrum.
+\item FM and PM have a constant envelope, which survives an efficient saturated amplifier. FM bandwidth is roughly $2(\Delta f + f_m)$ (Carson).
+\item Digital modulation sends symbols. $R_b = R_s \log_2 M$; bandwidth follows $R_s$. ``Baud'' equals bit rate only for binary schemes.
+\item A constellation shows each symbol as a point in the I/Q plane: distance is amplitude, angle is phase. More points carry more bits but need more signal-to-noise ratio.
+\item Continuous-phase FSK with $h = 0.5$ is MSK; Gaussian smoothing gives GMSK. G3RUH 9600 is GMSK-like FSK sent straight onto FM; AFSK 1200 is audio FSK on FM, two layers deep.
+\item PM with a subcarrier shares power between a residual carrier and data sidebands. LoRa spreads each symbol into a chirp to work below the noise floor.
+\item The recordings in this book are a 9600~Bd GMSK burst beacon (T-MicroSat-2, CANVAS) and a 1200~Bd BPSK continuous beacon (FUNcube-1).
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item An 8PSK signal runs at 3000~Bd. What is its bit rate? With RRC roll-off 0.25, about how wide is it?
+\item A narrowband FM voice transmitter uses ±5~kHz deviation and 3~kHz audio. Estimate its bandwidth with Carson's rule. How many such channels fit in the 435–438~MHz band, ignoring guard bands?
+\item What is the modulation index $h$ of a 4800~Bd binary FSK signal with tones at ±1.2~kHz? Is it MSK?
+\item Sketch the phase trajectory of MSK for the bits 1 1 1 0 0 1, starting at 0°. Where does it end?
+\item For a PM signal with a square-wave subcarrier and modulation index 1.0~rad, what fraction of the power stays in the residual carrier? What index would put all the power into the data sidebands, and why might an operator avoid it?
+\item LoRa SF10 at 125~kHz: how long is one symbol, and what is the raw bit rate (before coding)? Compare with SF7.
+\item Conceptual: on a waterfall, two bursts look the same width. One is 9600~Bd GMSK; the other is AFSK 1200 on FM. Name two measurements that would tell them apart without decoding.
+\item Conceptual: why is a constant-envelope modulation preferred on a small satellite with a 1~W amplifier? What would happen to a 16-QAM signal passed through a saturated amplifier?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://pysdr.org/content/digital\_modulation.html}{PySDR, Digital modulation} — ASK/PSK/QAM/FSK with Python and constellations.
+\item \href{https://www.amsat.org/amsat/articles/g3ruh/109.html}{J. Miller G3RUH, ``9600 Baud Packet Radio Modem Design''} — the original description of the format T-MicroSat-2 and CANVAS use.
+\item \href{https://public.ccsds.org/Pubs/401x0b32.pdf}{CCSDS 401.0-B-32, Radio Frequency and Modulation Systems} — the agency view: PCM/PM, residual carriers, GMSK and filtered OQPSK.
+\item \href{https://doi.org/10.1109/LSP.2017.2762960}{L. Vangelista, ``Frequency Shift Chirp Modulation: The LoRa Modulation''} — a clean mathematical description of LoRa.
+\item \href{https://www.sigidwiki.com/wiki/Category:Satellite}{Signal Identification Wiki: satellites} — waterfalls and audio to learn signals by eye and ear.
+\item \href{https://www.funcube.org.uk/}{FUNcube / AMSAT-UK} — the FUNcube-1 mission and its 1200~Bd BPSK beacon.
+\end{itemize}

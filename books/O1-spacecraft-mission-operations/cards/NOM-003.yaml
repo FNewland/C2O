@@ -1,0 +1,352 @@
+# NOM-003 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/data_downlink.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-003
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Data Downlink
+  fr: Transmission des données au sol
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: ttc
+support:
+- payload_ops
+go_authority: flight_director
+duration:
+  en: One pass above 10°
+  fr: Un passage au-dessus de 10°
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: Downlink catalogued image products on the HIGH rung and return the link to LOW before LOS.
+  fr: Vider les produits d'image catalogués sur le palier HIGH et ramener la liaison sur LOW avant la LOS.
+trigger: null
+entry_state:
+  en: NOM-001 GO. Payload STANDBY; downlink LOW; DOWNLINK mode off.
+  fr: GO de NOM-001. Charge utile en STANDBY ; liaison descendante LOW ; mode DOWNLINK désactivé.
+preconditions:
+- en: NOM-001 complete with all GO
+  fr: NOM-001 terminée, tout GO
+- en: '`ttc.link_status` = 2; margin > 3 dB'
+  fr: '`ttc.link_status` = 2 ; marge > 3 dB'
+- en: '`payload.mode` = 1; `payload.product_count` > 0'
+  fr: '`payload.mode` = 1 ; `payload.product_count` > 0'
+- en: Station recorder armed
+  fr: Enregistreur de la station armé
+telemetry:
+- parameter: ttc.link_status
+  label:
+    en: null
+    fr: null
+  expected:
+    en: 2 throughout
+    fr: 2 en permanence
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.link_margin
+  label:
+    en: Link margin
+    fr: Marge de liaison
+  expected:
+    en: '> 3 dB; stop below 2 dB'
+    fr: '> 3 dB ; arrêt sous 2 dB'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.tm_data_rate
+  label:
+    en: Active TM information rate
+    fr: Débit d'information TM actif
+  expected:
+    en: 128000, then 16000
+    fr: 128000, puis 16000
+  watch_for: null
+  red_line: < 900 or > 130000 bps
+  derived: false
+- parameter: payload.transfer_progress
+  label:
+    en: Transfer progress
+    fr: Avancement du transfert
+  expected:
+    en: rising
+    fr: en hausse
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.product_mb
+  label:
+    en: Catalogued volume
+    fr: Volume catalogué
+  expected:
+    en: falls by the dumped volume
+    fr: baisse du volume vidé
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.mode
+  label:
+    en: Payload mode
+    fr: Mode charge utile
+  expected:
+    en: 1 throughout
+    fr: 1 en permanence
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: HOLD
+  text:
+    en: >-
+      Margin < 2 dB sustained, or LOS < 2 min: stop segments; go to step 6; resume next pass with the same transfer.
+    fr: >-
+      ATTENTE : marge < 2 dB durable, ou LOS < 2 min : arrêter les segments ; passer à l'étape 6 ; reprendre au
+      passage suivant avec le même transfert.
+  goto: []
+- kind: IF
+  text:
+    en: 'Link lost: `TTC_SWITCH_REDUNDANT`; no recovery, CTG-003.'
+    fr: 'SI : liaison perdue : `TTC_SWITCH_REDUNDANT` ; sans rétablissement, CTG-003.'
+  goto:
+  - CTG-003
+- kind: ABORT
+  text:
+    en: 'CRC-32 fails: do not end the transfer (it would delete the product); go to CTG-015.'
+    fr: >-
+      ABANDON : échec du CRC-32 : ne pas clore le transfert (cela effacerait le produit) ; passer à CTG-015.
+  goto:
+  - CTG-015
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Confirm link quality
+    fr: Confirmer la qualité de la liaison
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  expected:
+  - en: '`ttc.link_status` = 2; margin > 3 dB'
+    fr: '`ttc.link_status` = 2 ; marge > 3 dB'
+  if_not:
+    en: Hold 30 s; switch transponder; else defer
+    fr: Attente 30 s ; basculer de transpondeur ; sinon reporter
+- n: '2'
+  title:
+    en: Read the catalogue; choose the scene
+    fr: Lire le catalogue ; choisir la scène
+  who: payload_ops
+  caution:
+  - en: Command no payload mode in this card.
+    fr: Ne commander aucun mode charge utile dans cette fiche.
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_GET_IMAGE_CATALOG
+  expected:
+  - en: Record `payload.product_mb` (V0), `payload.product_count` (N0)
+    fr: Consigner `payload.product_mb` (V0), `payload.product_count` (N0)
+- n: '3'
+  title:
+    en: Raise the link to HIGH
+    fr: Passer la liaison en HIGH
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=1
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=1 (HIGH)
+  expected:
+  - en: '`ttc.tm_data_rate` = 128000 (≤ 10 s)'
+    fr: '`ttc.tm_data_rate` = 128000 (≤ 10 s)'
+  if_not:
+    en: 'Refused: read the TM[1,8] reason (antenna, DOWNLINK mode, beacon mode)'
+    fr: 'Refusée : lire le motif TM[1,8] (antenne, mode DOWNLINK, mode balise)'
+- n: '4'
+  title:
+    en: Open the transfer
+    fr: Ouvrir le transfert
+  who: payload_ops
+  tc:
+  - pus: TC[13,128]
+    name: S13_CREATE_TRANSFER
+    args: scene_id=N
+  expected:
+  - en: TM[13,129]; record transfer id, block count, CRC-32
+    fr: TM[13,129] ; consigner l'identifiant, le nombre de blocs, le CRC-32
+  - en: '`payload.transfer_active` = 1 (≤ 15 s)'
+    fr: '`payload.transfer_active` = 1 (≤ 15 s)'
+  if_not:
+    en: 'Refused: scene not catalogued; repeat step 2'
+    fr: 'Refusée : scène non cataloguée ; reprendre l''étape 2'
+- n: '5'
+  title:
+    en: Walk the segments
+    fr: Descendre les segments
+  who: payload_ops
+  action:
+  - en: K = 0 … blocks − 1; status and HK every 60 s.
+    fr: K = 0 … blocs − 1 ; état et HK toutes les 60 s.
+  tc:
+  - pus: TC[13,130]
+    name: S13_DOWNLOAD_SEGMENT
+    args: transfer_id=T, segment_num=K
+  - pus: TC[13,133]
+    name: S13_REPORT_STATUS
+    args: transfer_id=T
+  expected:
+  - en: Progress rising; `ttc.link_status` = 2; margin > 2 dB
+    fr: Avancement en hausse ; `ttc.link_status` = 2 ; marge > 2 dB
+  if_not:
+    en: 'Progress frozen: check `ttc.tx_active`'
+    fr: 'Avancement figé : vérifier `ttc.tx_active`'
+- row: branch
+  if:
+    en: '`ttc.link_margin` < 2 dB'
+    fr: '`ttc.link_margin` < 2 dB'
+  then:
+    step: '6'
+  else:
+    step: 5a
+- n: 5a
+  title:
+    en: Check the product on the ground
+    fr: Contrôler le produit au sol
+  who: ttc
+  expected:
+  - en: CRC-32 matches TM[13,129]; frame error rate < 10⁻⁶
+    fr: CRC-32 conforme à TM[13,129] ; taux d'erreur trames < 10⁻⁶
+- n: '6'
+  title:
+    en: End the transfer; release HIGH
+    fr: Clore le transfert ; libérer HIGH
+  who: ttc
+  tc:
+  - pus: TC[13,132]
+    name: S13_END_TRANSFER
+    args: transfer_id=T
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=0 (LOW)
+  - pus: TC[8,1]
+    name: TTC_SET_DOWNLINK_MODE
+    args: on=0
+  expected:
+  - en: '`payload.transfer_active` = 0 (≤ 15 s)'
+    fr: '`payload.transfer_active` = 0 (≤ 15 s)'
+  - en: '`ttc.tm_data_rate` = 16000 (≤ 10 s)'
+    fr: '`ttc.tm_data_rate` = 16000 (≤ 10 s)'
+- n: '7'
+  title:
+    en: Log the dump
+    fr: Consigner le vidage
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: payload HK
+    args_fr: HK charge utile
+  expected:
+  - en: Released V0 − Vf MB, N0 − Nf products; payload STANDBY
+    fr: V0 − Vf Mo et N0 − Nf produits libérés ; charge utile en STANDBY
+end_state:
+- en: Link LOW, DOWNLINK mode off; payload STANDBY
+  fr: Liaison LOW, mode DOWNLINK désactivé ; charge utile en STANDBY
+- en: Full products deleted on board; partial ones kept for the next pass
+  fr: Produits complets effacés à bord ; produits partiels conservés pour le passage suivant
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: ttc
+  third: pass
+notes:
+- en: >-
+    **Rewritten 2026-08b.** The previous revision commanded `PAYLOAD_SET_MODE(mode=3)` and called it "PLAYBACK".
+    There has never been a PLAYBACK mode: `PAYLOAD_SET_MODE`'s range was 0-2 (mode 3 is now CALIBRATION, added in
+    Phase 4), so the command was REJECTED and the whole downlink depended on a transition that could not happen.
+    The real bulk-data path is **Service 13**, and since Phase 4 it is bound to real image bytes with a CRC-32 the
+    ground can check.
+  fr: >-
+    **Réécrite en 2026-08b.** La révision précédente commandait `PAYLOAD_SET_MODE(mode=3)` en l'appelant « PLAYBACK ».
+    Il n'a jamais existé de mode PLAYBACK : la plage de `PAYLOAD_SET_MODE` était 0-2 (le mode 3 est désormais CALIBRATION,
+    ajouté en phase 4) ; la commande était donc REJETÉE et tout le vidage dépendait d'une transition impossible.
+    La véritable voie de transfert de masse est le **Service 13**, et depuis la phase 4 elle porte sur les octets
+    réels de l'image, avec un CRC-32 que le sol peut contrôler.
+- en: >-
+    C1 cut, background: This procedure raises the TM rate ladder to HIGH, opens an service 13 large-data transfer
+    against a CATALOGUED image product, walks the segments down, closes the transfer, and returns the link to LOW
+    before LOS.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `S13_CREATE_TRANSFER` is refused: the `scene_id` is not in the catalogue. Re-run `PAYLOAD_GET_IMAGE_CATALOG`
+    and pick a scene that is.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `payload.transfer_progress` is frozen: the downlink is not radiating. Check `ttc.tx_active`
+    and, if it is 0, `ttc.tx_gate_status` for which permission is missing — bit0 PA, bit1 `ttc_tx` line, bit2 station
+    in view, bit6 antenna. The transfer resumes on its own once the link returns.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the reassembled product fails its CRC-32: the product is corrupt on board, not corrupted
+    in transit — the checksum was computed at capture. Record the `scene_id`, do NOT `S13_END_TRANSFER` (which would
+    delete it), and raise a payload anomaly.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `ttc.link_status` drops to 0 (NO_LINK) or 1 (ACQUIRING) during transfer: Attempt `TTC_SWITCH_REDUNDANT`.
+    If link re-established, resume from current point. If not, wait and retry at next AOS.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `ttc.link_margin` < 2.0 dB sustained: Step the ladder back down to LOW via `TTC_SET_DATA_RATE(rate=0)`
+    and leave DOWNLINK mode with `TTC_SET_DOWNLINK_MODE(on=0)`. At LOW the remaining product needs eight times the
+    contact time, so re-plan the dump onto a higher pass rather than grinding it out at 16 kbps.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If LOS approaching (< 2 min remaining): Terminate downlink gracefully. Remaining data will
+    be scheduled for next available pass.
+  fr: null
+position_roles:
+  ttc: Configure high-rate downlink
+  payload_ops: Select and prioritize data for download
+source:
+  en: sim/configs/eosat1/procedures/nominal/data_downlink.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/data_downlink.md
+  baseline: 4a59821
+  index_name: Data Downlink
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (9 steps, 19 TCs, 187 words on the do side)
+  stats:
+    steps: 9
+    tc: 19
+    branches: 1
+    tlm_rows: 6
+    do_words: 187
+    brief_words: 332
+  flags:
+  - 'quote-to-notes: Purpose'
+  - 'ui-ref: page (ground)'
+  - 'hex-left: 0x0007'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 9 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 0

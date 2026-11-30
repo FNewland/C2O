@@ -1,0 +1,114 @@
+% sfo.sty — style for "Signals from Orbit" (LuaLaTeX)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sfo}[2026/10/05 Signals from Orbit book style]
+
+\RequirePackage{iftex}
+\ifxetex\else\ifluatex\else
+  \PackageError{sfo}{Please compile with XeLaTeX or LuaLaTeX (latexmk does this via latexmkrc)}{}
+\fi\fi
+
+% ---------------------------------------------------------------- page and fonts
+\RequirePackage[a4paper,inner=28mm,outer=24mm,top=26mm,bottom=28mm,headheight=14pt]{geometry}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage[sc]{mathpazo}        % Palatino maths to match the Pagella text
+\RequirePackage{fontspec}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}[Ligatures=TeX]}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]}{}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.84]}{\setmonofont{Latin Modern Mono}}
+\IfFontExistsTF{DejaVu Serif}{\newfontfamily\sfofallback{DejaVu Serif}[Scale=MatchLowercase]}{\let\sfofallback\relax}
+% the few characters Pagella lacks (sub/superscript digits etc.)
+\RequirePackage{newunicodechar}
+\def\sfofb#1{\newunicodechar{#1}{{\sfofallback#1}}}
+\sfofb{₀}\sfofb{₁}\sfofb{₂}\sfofb{₃}\sfofb{ₖ}\sfofb{ₘ}\sfofb{⁰}\sfofb{⁴}\sfofb{⁵}\sfofb{⁶}\sfofb{⁷}\sfofb{⁸}\sfofb{⁹}\sfofb{⁻}\sfofb{ḟ}\sfofb{ᵀ}\sfofb{≪}
+
+\RequirePackage[english]{babel}
+\ifluatex\RequirePackage{microtype}\fi
+\RequirePackage{xcolor}
+\definecolor{sfoink}{HTML}{16222C}
+\definecolor{sfoacc}{HTML}{0B6E83}
+\definecolor{sfosig}{HTML}{A2275D}
+\definecolor{sfomuted}{HTML}{56636E}
+\definecolor{sfotint}{HTML}{E6F0F2}
+\definecolor{sfotintsig}{HTML}{F6E8EE}
+\definecolor{sfocode}{HTML}{EEF2F4}
+
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,array,longtable}
+\RequirePackage{enumitem}
+\RequirePackage[font=small,labelfont={bf,sf},format=hang,skip=6pt]{caption}
+\RequirePackage{fvextra}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage[nameinlink,capitalise,noabbrev]{cleveref}
+\RequirePackage{needspace}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.75}
+
+% ---------------------------------------------------------------- headings
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{sfoink}}
+  {\color{sfoacc}\small\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\huge\raggedright}
+  [\vspace{2pt}{\color{sfoink}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\sffamily\bfseries\Large\raggedright}{\color{sfoacc}\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\raggedright}{\color{sfoacc}\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\raggedright}{}{0em}{}
+\titleformat{\part}[display]{\sffamily\bfseries\centering}{\color{sfoacc}\large\MakeUppercase{\partname}\ \thepart}{8pt}{\Huge}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\sffamily\small\color{sfomuted}\leftmark}
+\fancyhead[RO]{\sffamily\small\color{sfomuted}\rightmark}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---------------------------------------------------------------- title page
+\newcommand{\subtitle}[1]{\gdef\sfo@subtitle{#1}}
+\newcommand{\sfotitlepage}{%
+  \begin{titlepage}\sffamily\raggedright
+  \vspace*{30mm}
+  {\fontsize{40}{44}\selectfont\bfseries Signals from Orbit\par}\vspace{10pt}
+  {\color{sfoink}\rule{\linewidth}{1.4pt}\par}\vspace{12pt}
+  {\Large\rmfamily\sfo@subtitle\par}\vfill
+  {\large\@author\par}\vspace{4pt}
+  {\color{sfomuted}\@date\par}
+  \end{titlepage}}
+
+% ---------------------------------------------------------------- inline semantics
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\texttt{\color{sfoink}#1}}
+\newenvironment{lede}{\par\noindent\large\itshape\color{sfomuted}}{\par\bigskip}
+
+% equations: text block from the HTML (to be replaced by real maths)
+\DefineVerbatimEnvironment{eqblock}{Verbatim}{breaklines,breakanywhere,fontsize=\small,frame=leftline,framerule=1.2pt,rulecolor=\color{sfoacc},xleftmargin=6pt}
+\newcommand{\eqwhere}[1]{{\small\color{sfomuted}#1\par}}
+
+% code
+\DefineVerbatimEnvironment{codeblock}{Verbatim}{breaklines,breakanywhere,fontsize=\footnotesize,frame=none,xleftmargin=4pt}
+\BeforeBeginEnvironment{codeblock}{\begin{tcolorbox}[enhanced,breakable,colback=sfocode,colframe=sfocode,boxrule=0pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt]}
+\AfterEndEnvironment{codeblock}{\end{tcolorbox}}
+
+% ---------------------------------------------------------------- callout boxes
+\tcbset{sfobase/.style={enhanced,breakable,arc=2pt,boxrule=0pt,left=8pt,right=8pt,top=6pt,bottom=6pt}}
+\newcommand{\sfoboxtitle}[2]{\ifx\relax#2\relax\else{\sffamily\bfseries\footnotesize\color{#1}#2}\par\smallskip\fi}
+\newtcolorbox{keybox}[1]{sfobase,colback=sfotint,before upper={\sfoboxtitle{sfoacc}{#1}}}
+\newtcolorbox{pitfallbox}[1]{sfobase,colback=sfotintsig,before upper={\sfoboxtitle{sfosig}{#1}}}
+\newtcolorbox{trybox}[1]{sfobase,colback=white,borderline={0.8pt}{0pt}{sfoacc,dashed},before upper={\sfoboxtitle{sfoacc}{#1}}}
+\newtcolorbox{workedbox}[1]{enhanced,breakable,arc=3pt,boxrule=0.6pt,colframe=sfomuted!40,colback=white,
+  left=10pt,right=10pt,top=8pt,bottom=6pt,before upper={{\sffamily\bfseries\color{sfosig}#1}\par\medskip}}
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label=\sffamily\bfseries\color{sfoacc}\arabic*,leftmargin=2em,itemsep=0.5em}
+
+\endinput

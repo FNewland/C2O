@@ -54,8 +54,8 @@
   },
   {
    "id": "emg-003-obc-reboot/procedure-steps/step-5-verify-obc-heartbeat-and-mode",
-   "en_hash": "ba84a1b4cc92a5f5",
-   "fr_hash": "77cd6574eea78ff4"
+   "en_hash": "328e807d4b1b8bf3",
+   "fr_hash": "dc906e0441bd9f05"
   },
   {
    "id": "emg-003-obc-reboot/procedure-steps/step-6-check-boot-source-and-active-obc",
@@ -64,13 +64,13 @@
   },
   {
    "id": "emg-003-obc-reboot/procedure-steps/step-7-re-enable-hk-reporting-and-verify-subsystem-communication",
-   "en_hash": "edc03bf051f35a5e",
-   "fr_hash": "7155e10e1f3e6c7d"
+   "en_hash": "cae37bc66e08ca6e",
+   "fr_hash": "94953a45ab9f2071"
   },
   {
    "id": "emg-003-obc-reboot/procedure-steps/step-8-restore-operational-mode-and-log-results",
-   "en_hash": "5d4d28a0071c9115",
-   "fr_hash": "6d4f41e26d0bf34e"
+   "en_hash": "624c438219308648",
+   "fr_hash": "7716e75799aea7d1"
   },
   {
    "id": "emg-003-obc-reboot/recovery-actions",
@@ -84,8 +84,8 @@
   },
   {
    "id": "emg-003-obc-reboot/recovery-actions/recovery-action-2-obc-boots-into-bootloader-only",
-   "en_hash": "76dd0854ba169924",
-   "fr_hash": "738eea8f896f6e9f"
+   "en_hash": "0d4f6d81bef33712",
+   "fr_hash": "10820344b39c8d97"
   },
   {
    "id": "emg-003-obc-reboot/off-nominal-handling",
@@ -94,9 +94,9 @@
   },
   {
    "id": "emg-003-obc-reboot/post-conditions",
-   "en_hash": "ddea8390e3fe9b52",
-   "fr_hash": "01018e2c2027bcb3"
+   "en_hash": "c6432c572498a900",
+   "fr_hash": "9ca482cfb160329b"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

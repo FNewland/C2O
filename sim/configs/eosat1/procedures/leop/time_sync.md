@@ -2,7 +2,7 @@
 **Subsystem:** OBDH / Time Management
 **Phase:** LEOP
 **Revision:** 3.0 --- 2026-08c flow redesign. This ONE card now owns the whole
-LEOP boot-then-sync logic, both paths: the GROUND set (S9.1) as the immediate
+LEOP boot-then-sync logic, both paths: the GROUND set (S9.128) as the immediate
 action, then GPS discipline (S8.1 func 80) once the receiver --- powered in
 LEOP-007 --- holds a fix. The duplicate `SET_TIME` step that used to live in
 LEOP-001 is gone; NOM-008 remains the routine-ops clock card.
@@ -60,7 +60,7 @@ needed.
 **GO/NO-GO:** OBC responsive and communication link healthy.
 
 ### Step 2 --- Read the Clock, Its Reference and the Slant Range
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- request the current OBC time; the reply is TM(9,2)
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- request the current OBC time; the reply is TM(9,2)
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- TT&C housekeeping, for the link state
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- Platform housekeeping, for the clock cross-check
 **Verify:** TM(9,2) time report received within 10 s
@@ -126,7 +126,7 @@ correcting; this is not ordinary drift, which runs at about 12 ppm (~1 s/day).
 **Action:** Confirm T_corrected is on the J2000 epoch. A Unix timestamp here is
 about 9.5e8 s too large; the spacecraft accepts it and every timestamp
 afterwards is wrong by some thirty years.
-**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 1) --- set the OBC clock
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) --- set the OBC clock
 **Verify:** Command acceptance telemetry (Service 1, Subtype 1) received within 5 s
 **Verify:** No command rejection (Service 1, Subtype 2) received
 **Note:** The argument must stay INSIDE the backticks. Written outside, the
@@ -136,7 +136,7 @@ cuc_seconds = 0 --- an epoch reset, not a synchronisation.
 onboard.
 **Note:** The spacecraft raises event **`OBC_TIME_SET` (0x030C)** carrying the
 SIGNED jump in seconds and the resulting reference, in the form
-`OBC clock set by ground (S9,1): jump +831000000.000s, time_ref=GROUND`. On the
+`OBC clock set by ground (S9,128): jump +831000000.000s, time_ref=GROUND`. On the
 first LEOP sync that jump is the whole offset from J2000 and will be a very
 large number; that is the expected reading, and it is the spacecraft's own
 measurement of how far out the clock was.
@@ -145,7 +145,7 @@ measurement of how far out the clock was.
 **GO/NO-GO:** Time update command accepted by the OBC.
 
 ### Step 5 --- Verify Time Accuracy
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- request the updated OBC time
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- request the updated OBC time
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- Platform housekeeping, for the reference state
 **Verify:** `obdh.time_ref == 1` (0x0A13, timeout 15 s) --- GROUND: the set was applied and the reference is now a ground set
 **Verify:** `obdh.mode == 0` (0x0300, timeout 10 s) --- OBC was not disrupted by the time step
@@ -158,12 +158,12 @@ of 4294967295. If it still reads never-synced, the clock was not set, whatever
 0x0309 shows.
 **Note:** For LEOP, sub-second accuracy is sufficient. `SET_TIME` carries whole
 CUC seconds only; finer accuracy comes from GPS discipline, and the tighter
-0.1 s threshold belongs to NOM-008 in nominal operations.
+1 s threshold belongs to NOM-008 in nominal operations.
 **GO/NO-GO:** Residual delta within 1.0 s. Time synchronisation successful.
 
 ### Step 6 --- Validate the Clock Rate
 **LABEL:** `STEP-6`
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2) --- second confirmation request
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129) --- second confirmation request
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) --- second SID 4 sample
 **Verify:** Time report received within 10 s
 **Action:** Compare two samples separated by a known ground interval:
@@ -229,7 +229,7 @@ when they were made. Note the sync time in the LEOP record so the early data can
 be interpreted.
 
 ## Off-Nominal Handling
-- If `REQUEST_TIME` (S9.2) is not acknowledged: verify TTC link integrity. Re-send
+- If `REQUEST_TIME` (S9.129) is not acknowledged: verify TTC link integrity. Re-send
   once. If still no response, the OBC time management service may not be
   initialised --- with FD approval cycle the OBC through SAFE and back:
   `OBC_SET_MODE(mode=1)` (SAFE) then `OBC_SET_MODE(mode=0)` (NOMINAL --- always

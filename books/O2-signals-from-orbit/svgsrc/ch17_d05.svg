@@ -1,0 +1,35 @@
+<svg viewBox="0 0 460 236" role="img" aria-label="Four kinds of control arm: noise-only stretches of the same file, time-reversed audio, signal-free observations, and a matched synthetic noise file">
+<g font-size="11" fill="currentColor">
+<rect x="4" y="4" width="224" height="112" rx="6" class="fig-noise" fill-opacity=".10"/>
+<text x="12" y="21" font-weight="700" font-size="11.5">noise-only stretches</text>
+<text x="12" y="36" font-size="10.5">of the same recording</text>
+<text x="12" y="56" font-size="10.5">segments ≥ 1 s from any burst,</text>
+<text x="12" y="70" font-size="10.5">same length as the bursts,</text>
+<text x="12" y="84" font-size="10.5">same hypotheses</text>
+<text x="12" y="107" font-size="10.5" font-style="italic">built-in control mode</text>
+<rect x="151" y="10" width="72" height="16" fill="none" stroke="currentColor"/>
+<rect x="156" y="12" width="6" height="12" class="fig-sig" fill-opacity=".6"/><rect x="188" y="12" width="6" height="12" class="fig-sig" fill-opacity=".6"/>
+<rect x="164" y="12" width="18" height="12" class="fig-noise" fill-opacity=".5"/><rect x="196" y="12" width="23" height="12" class="fig-noise" fill-opacity=".5"/>
+<rect x="232" y="4" width="224" height="112" rx="6" class="fig-noise" fill-opacity=".10"/>
+<text x="240" y="21" font-weight="700" font-size="11.5">time-reversed</text>
+<text x="240" y="36" font-size="10.5">the same audio, backwards</text>
+<text x="240" y="56" font-size="10.5">same spectrum and level,</text>
+<text x="240" y="70" font-size="10.5">no valid bit sequences</text>
+<text x="240" y="107" font-size="10.5" font-style="italic">tests the decoder only</text>
+<path d="M384 22 l12 -8 l8 12 l10 -9 l7 5" fill="none" stroke="currentColor"/>
+<path d="M450 22 l-12 -8 l-8 12 l-10 -9 l-7 5" fill="none" class="fig-sig"/>
+<rect x="4" y="122" width="224" height="112" rx="6" class="fig-noise" fill-opacity=".10"/>
+<text x="12" y="139" font-weight="700" font-size="11.5">signal-free observations</text>
+<text x="12" y="154" font-size="10.5">same station and modes</text>
+<text x="12" y="174" font-size="10.5">real station noise, vetted</text>
+<text x="12" y="188" font-size="10.5">“without signal”, same</text>
+<text x="12" y="202" font-size="10.5">satellites and modes</text>
+<text x="12" y="225" font-size="10.5" font-style="italic">real sky, same station</text>
+<rect x="232" y="122" width="224" height="112" rx="6" class="fig-noise" fill-opacity=".10"/>
+<text x="240" y="139" font-weight="700" font-size="11.5">matched noise file</text>
+<text x="240" y="154" font-size="10.5">when there is no quiet part</text>
+<text x="240" y="174" font-size="10.5">white noise with the recording’s</text>
+<text x="240" y="188" font-size="10.5">length and RMS, same</text>
+<text x="240" y="202" font-size="10.5">conversion chain</text>
+<text x="240" y="225" font-size="10.5" font-style="italic">short public clips</text>
+</g></svg>

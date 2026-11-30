@@ -164,9 +164,14 @@ rules:
     action: spacecraft_emergency
     description: "CAN bus loss triggers emergency mode"
 
+  # 2026-11-28 (author ruling 3, Book 2 baseline): a PA over-temperature is
+  # answered on the TT&C side. This rule called safe_mode_eps (EPS SAFE),
+  # which neither cools the PA nor matches S19 ea 4002 (PA off at the 60 C
+  # S12 alarm) or the fault-propagation cascade (reduce TX power). It is now
+  # a backstop to ea 4002: PA off.
   - parameter: ttc.pa_temp
     condition: "> 75"
     threshold: 75.0
     level: 1
-    action: safe_mode_eps
-    description: "TTC PA overtemp reduction triggered"
+    action: pa_off
+    description: "TTC PA overtemp -> PA off (backstop to S19 ea 4002)"

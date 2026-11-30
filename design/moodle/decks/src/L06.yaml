@@ -1,4 +1,5 @@
 slot: {en: "Week 2 · Day 2 · CDF Day 1", fr: "Semaine 2 · Jour 2 · jour 1 de CDF"}
+slot_term: {en: "Week 4 · CDF 1", fr: "Semaine 4 · CDF 1"}
 title: {en: "The System-V, requirements and first budgets", fr: "Le cycle en V, les exigences et les premiers bilans"}
 subtitle: {en: "From mission objectives to SMART requirements, a function tree, and mass and power budgets with margins", fr: "Des objectifs de mission aux exigences SMART, un arbre fonctionnel, et des bilans de masse et d'énergie avec marges"}
 slides:
@@ -76,7 +77,8 @@ slides:
   items:
   - {f: {en: "MEV = CBE + equipment margin + system margin", fr: "MEV = CBE + marge équipement + marge système"}, d: {en: "Maximum expected value from the current best estimate plus margins", fr: "Valeur maximale attendue : meilleure estimation courante plus marges"}}
   - {f: {en: "equipment margin: 5 % / 10 % / 20 %", fr: "marge équipement : 5 % / 10 % / 20 %"}, d: {en: "Off-the-shelf, modified, new development (by maturity of each item)", fr: "Sur étagère, modifié, nouveau développement (selon la maturité de chaque élément)"}}
-  - {f: {en: "total margin ≈ 44 % (A) → 13 % (C/D)", fr: "marge totale ≈ 44 % (A) → 13 % (C/D)"}, d: {en: "Typical ECSS-style total margin from Phase A to Phase C/D", fr: "Marge totale type de style ECSS, de la phase A à la phase C/D"}}
+  - {f: {en: "system margin: 20 % (0/A) / 10 % (B) / 5 % (C) / 0 % (D)", fr: "marge système : 20 % (0/A) / 10 % (B) / 5 % (C) / 0 % (D)"}, d: {en: "On the summed MEV, by phase (Book 1 Table 8.4)", fr: "Sur la MEV totale, selon la phase (livre 1, tableau 8.4)"}}
+  - {f: {en: "total ≈ 44 % (A) → ≈ 10 % (C) → 0 above measured mass (D)", fr: "total ≈ 44 % (A) → ≈ 10 % (C) → 0 au-delà de la masse mesurée (D)"}, d: {en: "The two levels compound: 1.20 × 1.20 for new equipment in Phase A; 1.05 × 1.05 in Phase C (Book 1 §8.4.2)", fr: "Les deux niveaux se composent : 1,20 × 1,20 pour un équipement nouveau en phase A ; 1,05 × 1,05 en phase C (livre 1, §8.4.2)"}}
   - {f: {en: "margin < 0  ⇒  design does not close", fr: "marge < 0  ⇒  la conception ne converge pas"}, d: {en: "Cut demand or win more allocation; do not hide it", fr: "Réduire la demande ou obtenir plus d'allocation ; ne pas le cacher"}}
 - kind: formulas
   k: {en: "Power budget", fr: "Bilan d'énergie"}

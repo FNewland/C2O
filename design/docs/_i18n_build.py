@@ -1,4 +1,4 @@
-"""Shared helpers for the French PDF builds (docs/oer/build_oer.py --lang fr,
+"""Shared helpers for the French PDF builds (../books/D1-concurrent-spacecraft-design/build_oer.py --lang fr,
 docs/build_course_books.py --lang fr).
 
 Anchor mapping: French headings slugify to French ids, but every in-book link

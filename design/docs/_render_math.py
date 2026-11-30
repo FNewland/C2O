@@ -40,7 +40,7 @@ CACHE_DIR.mkdir(parents=True, exist_ok=True)
 # Bump when the output of an unchanged expression changes, to invalidate the cache.
 RENDER_VERSION = 3
 
-INLINE_FONTSIZE = 11.0    # pt — single line, sits on the baseline of body text
+INLINE_FONTSIZE = 10.6    # pt — single line, sits on the baseline of body text
 DISPLAY_FONTSIZE = 12.5    # pt — display equations stand off, but not overpowering
 
 plt.rcParams.update({

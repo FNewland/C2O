@@ -36,7 +36,7 @@ réalisée en routine une fois par orbite ou selon les indications des données 
   - `aocs.rw2_speed` (0x0208) --- consigner la valeur RPM2
   - `aocs.rw3_speed` (0x0209) --- consigner la valeur RPM3
   - `aocs.rw4_speed` (0x020A) --- consigner la valeur RPM4
-**TC:** `GET_PARAM(param_id=0x029B)` (Service 20, Subtype 3) --- `aocs.h_body_nms`
+**TC:** `GET_PARAM(param_id=0x029B)` (Service 20, Subtype 1) --- `aocs.h_body_nms`
 **Verify:** Consigner `aocs.h_body_nms` (0x029B) --- moment cinétique CORPS stocké |A.h_wheel|
 **Note:** **C'est le moment cinétique du corps, et non la vitesse des roues, qu'un déchargement magnétique élimine.** Une
 pyramide de quatre roues peut tourner à 5000 tr/min sur chaque roue avec un moment cinétique corps NUL (la
@@ -53,7 +53,7 @@ dépasse 4500 tr/min, ou au titre de la maintenance programmée.
 ### Étape 2 --- Instantané d'attitude avant désaturation
 **Verify:** `aocs.att_error` (0x0217) < 1.0 deg
 **Verify:** `aocs.rate_roll` (0x0204) < 0.05 deg/s
-**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.043, 0.083] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
+**Verify:** `aocs.rate_pitch` (0x0205) dans la plage [0.043, 0.083] deg/s (le suivi du nadir impose la vitesse orbitale, +0.063 deg/s sur cette console ; une vitesse de tangage nulle signifierait que le satellite NE suit PAS le nadir)
 **Verify:** `aocs.rate_yaw` (0x0206) < 0.05 deg/s
 **Note:** Consigner l'erreur d'attitude et les vitesses comme référence avant désaturation.
 
@@ -154,3 +154,5 @@ satellite est allé et pourquoi ; ce n'est qu'alors qu'il faut commander le mo
 - [ ] Erreur d'attitude < 1.0 deg et vitesses < 0.05 deg/s
 - [ ] Vitesses des roues avant et après désaturation consignées
 - [ ] Satellite prêt pour la prise de vue ou d'autres activités nominales
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage)

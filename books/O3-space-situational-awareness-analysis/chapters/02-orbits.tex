@@ -1,0 +1,381 @@
+\chapter{Orbits for the analyst}\label{ch:02}
+
+An analyst rarely integrates an orbit from first principles. She reads tens of thousands of element sets produced by someone else's orbit determination, propagates them with a model she did not choose, converts the results between frames and time scales, and aggregates them into densities, rates and lifetimes. Each of those steps has a convention that, if misunderstood, produces errors of kilometres or days without any warning. This chapter is a brisk refresher on orbital mechanics written from that point of view. It recalls two-body motion and the orbital elements, explains why the elements in the public catalogue are \emph{mean} elements that only make sense with the SGP4 propagator, derives the secular effects of the Earth's oblateness, gives orders of magnitude for drag, radiation pressure and third bodies, describes the orbital regimes and who occupies them, and explains the element-set formats (including the change to six-digit catalogue numbers in 2026), the accuracy of SGP4, and the frames and time systems that analysts must keep straight.
+
+\begin{outcomes}
+After working through this chapter you should be able to:
+\begin{enumerate}[nosep]
+  \item \textbf{Compute} the period, speed and semi-major axis of an orbit from a GP element set, and classify it into a regime.
+  \item \textbf{Derive} the secular nodal and apsidal rates due to $J_2$ and the sun-synchronous condition, and use them to explain the inclinations and plane spacing of real constellations.
+  \item \textbf{Estimate} the order of magnitude of drag, solar radiation pressure and third-body accelerations at a given altitude, and the decay rate of a circular orbit.
+  \item \textbf{Explain} the difference between mean and osculating elements, why GP elements must be propagated with SGP4, and the accuracy to expect.
+  \item \textbf{Interpret} the fields of a CCSDS Orbit Mean-elements Message and explain why OMM replaced the two-line element format for catalogue numbers above 69999.
+  \item \textbf{Convert} between the frames (TEME, GCRF, ITRF) and time scales (UTC, TAI, TT, UT1, GPS) that public data use, and estimate the error of common simplifications.
+\end{enumerate}
+\end{outcomes}
+
+\section{Two-body motion and the orbital elements}\label{sec:02-twobody}
+
+\subsection{The equation of motion}
+
+A satellite of negligible mass moving under the gravity of a spherical Earth obeys
+\begin{equation}
+  \ddot{\vect{r}} = -\frac{\GM}{r^3}\,\vect{r},
+  \label{eq:02-twobody}
+\end{equation}
+where $\vect{r}$ is the position vector from the Earth's centre, $r=\lVert\vect{r}\rVert$, and $\GM = \SI{398600.4418}{km^3.s^{-2}}$ is the Earth's gravitational parameter. Two quantities are conserved: the specific angular momentum $\vect{h} = \vect{r}\times\dot{\vect{r}}$ and the specific energy $\varepsilon = v^2/2 - \GM/r$. The solution is a conic. For a bound orbit it is an ellipse with semi-major axis $a$ and eccentricity $e$, and
+\begin{equation}
+  \varepsilon = -\frac{\GM}{2a}, \qquad v^2 = \GM\left(\frac{2}{r} - \frac{1}{a}\right), \qquad
+  n = \sqrt{\frac{\GM}{a^3}}, \qquad P = \frac{2\pi}{n},
+  \label{eq:02-visviva}
+\end{equation}
+where $v$ is the speed, $n$ the mean motion and $P$ the period. Perigee and apogee radii are $r_p = a(1-e)$ and $r_a = a(1+e)$; analysts usually quote altitudes $h_p = r_p - \Rearth$ and $h_a = r_a - \Rearth$ above the equatorial radius $\Rearth = \SI{6378.137}{km}$.
+
+\subsection{Elements and Kepler's equation}
+
+Six classical elements fix the orbit and the satellite's place on it: $a$, $e$, the inclination $i$ of the orbit plane to the equator, the right ascension of the ascending node $\Omega$, the argument of perigee $\omega$, and an angle that locates the satellite, usually the mean anomaly $M$. The mean anomaly grows uniformly,
+\begin{equation}
+  M(t) = M_0 + n\,(t - t_0),
+  \label{eq:02-mean-anomaly}
+\end{equation}
+and is related to the eccentric anomaly $E$ and the true anomaly $\nu$ by Kepler's equation and the geometry of the ellipse:
+\begin{equation}
+  M = E - e\sin E, \qquad \tan\frac{\nu}{2} = \sqrt{\frac{1+e}{1-e}}\,\tan\frac{E}{2}, \qquad r = a(1 - e\cos E).
+  \label{eq:02-kepler}
+\end{equation}
+Kepler's equation has no closed-form inverse; Newton's iteration $E_{k+1} = E_k - (E_k - e\sin E_k - M)/(1 - e\cos E_k)$ from $E_0 = M$ converges in a few steps for $e < 0.9$. The argument of latitude $u = \omega + \nu$ locates the satellite from the ascending node and is the natural angle for near-circular orbits, where $\omega$ and $\nu$ are individually ill defined.
+
+\Cref{eq:02-kepler} returns in \cref{ch:05}: the fraction of time a satellite spends between two radii follows from it, and that fraction is what turns a catalogue into a spatial density.
+
+\begin{workedexample}{from a GP element set to an orbit}
+A GP element set gives a mean motion of $15.06$ revolutions per day and $e = 0.0001$. Converting, $n = 15.06 \times 2\pi/86400 = \SI{1.0952e-3}{rad.s^{-1}}$, so
+\begin{gather*}
+  a = (\GM/n^2)^{1/3} = \SI{6926}{km}, \qquad h \approx a - \Rearth = \SI{548}{km},\\
+  P = 1440/15.06 = \SI{95.6}{min},
+\end{gather*}
+and the circular speed is $\sqrt{\GM/a} = \SI{7.59}{km.s^{-1}}$. This is a Starlink-like shell. (Strictly, the semi-major axis of a GP element set is a \emph{mean} value in the SGP4 theory, not the osculating one; \cref{sec:02-mean} explains the difference, which here is a few kilometres.)
+\end{workedexample}
+
+\section{Mean and osculating elements}\label{sec:02-mean}
+
+Any position and velocity at an instant define \emph{osculating} elements: the two-body orbit the satellite would follow if every perturbation were switched off at that instant. Under perturbations the osculating elements change continuously. For the Earth's oblateness the changes have three parts: \emph{short-periodic} oscillations at multiples of the orbital period (the osculating semi-major axis of a circular orbit at \SI{550}{km} oscillates by about \SI{10}{km} peak to peak over each orbit), \emph{long-periodic} oscillations at the period of $\omega$, and \emph{secular} drifts in $\Omega$, $\omega$ and $M$.
+
+\emph{Mean} elements remove the periodic terms by averaging, so that what remains varies slowly and is easy to fit and to propagate. But averaging is defined only within a particular analytical theory. The mean elements of Brouwer's theory \citep{brouwer1959solution} differ from those of Kozai's \citep{kozai1959motion}, and both differ from the elements used inside SGP4, which starts from Kozai's mean motion and converts it internally to a Brouwer-like value \citep{hoots1980models,vallado2006revisiting}.
+
+The practical consequence is a rule:
+
+\begin{center}
+\fbox{\parbox{0.88\linewidth}{\centering GP element sets are SGP4 mean elements. Propagate them with SGP4 and nothing else. To get an osculating state, run SGP4 at the epoch; never feed GP elements into a two-body or numerical propagator as if they were osculating.}}
+\end{center}
+
+Treating a GP semi-major axis as osculating gives position errors of several kilometres at once, and the error does not shrink with care elsewhere. Conversely, an operator's Cartesian ephemeris is osculating and must not be fitted as if it were a mean element set without the theory that defines the mean.
+
+\section{Perturbations that matter to analysts}\label{sec:02-perturbations}
+
+\Cref{fig:02-perturbations} shows the size of each acceleration acting on a satellite as a function of altitude. Below about \SI{20000}{km} the Earth's oblateness, measured by the zonal harmonic $J_2$, dominates every perturbation by two orders of magnitude. Drag dominates the remaining terms in low Earth orbit below about \SI{600}{km}, with a range of a factor of ten or more over the solar cycle. Lunar and solar gravity overtake the higher harmonics above a few thousand kilometres, and radiation pressure matters most for high area-to-mass objects and at high altitude.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch02_perturbations}
+\caption{Order of magnitude of the accelerations on an Earth satellite against altitude. Zonal terms use $(n+1)\lvert J_n\rvert \GM \Rearth^n / r^{n+2}$; lunar and solar terms are the tidal (differential) accelerations $2\GM_{\text{body}}\, r/d^3$; drag and radiation pressure are for $A/m = \SI{0.01}{m^2.kg^{-1}}$ with $C_D = 2.2$ and $C_R = 1.3$; the drag band spans solar minimum ($\Ften=70$, $\Ap=4$) to maximum ($\Ften=250$, $\Ap=15$) in Orrery's shared density model (\orrery{orrery.state.drag.density}). Analytic.}
+\label{fig:02-perturbations}
+\end{figure}
+
+\subsection{The Earth's oblateness}
+
+The gravitational potential of an axisymmetric Earth is
+\begin{equation}
+  U(r,\phi) = \frac{\GM}{r}\left[1 - \sum_{n=2}^{\infty} J_n \left(\frac{\Rearth}{r}\right)^n P_n(\sin\phi)\right],
+  \label{eq:02-potential}
+\end{equation}
+where $\phi$ is the geocentric latitude, $P_n$ is the Legendre polynomial of degree $n$ and $J_2 = 1.08263\times10^{-3}$ is the largest zonal coefficient ($J_3 \approx -2.5\times10^{-6}$, $J_4\approx-1.6\times10^{-6}$). The $J_2$ term flattens the potential towards the equatorial bulge. Its averaged effect on an orbit is a steady rotation of the orbit plane and of the ellipse within it.
+
+\begin{derivation}{secular rates due to $J_2$}
+Write the $J_2$ part of the potential as a disturbing function $\mathcal{R} = -\frac{\GM J_2 \Rearth^2}{2 r^3}\,(3\sin^2\phi - 1)$. On the orbit, $\sin\phi = \sin i \sin u$. Average over one orbit using $\dd M = (r^2/(a^2\sqrt{1-e^2}))\dd\nu$ and the identities $\langle (a/r)^3 \rangle = (1-e^2)^{-3/2}$ and $\langle (a/r)^3 \sin^2 u\rangle = \tfrac12 (1-e^2)^{-3/2}$ (the $\sin^2u$ averages to one half because the terms in $2\omega$ vanish on averaging over $\nu$ with $\omega$ fixed). The result is
+\[
+  \mean{\mathcal{R}} = \frac{\GM J_2 \Rearth^2}{4 a^3 (1-e^2)^{3/2}}\,\left(2 - 3\sin^2 i\right).
+\]
+Lagrange's planetary equations for the angles are
+\begin{align*}
+  \dot\Omega &= \frac{1}{n a^2 \sqrt{1-e^2}\,\sin i}\,\frac{\partial \mean{\mathcal{R}}}{\partial i}, \qquad
+  \dot\omega = \frac{\sqrt{1-e^2}}{n a^2 e}\frac{\partial \mean{\mathcal{R}}}{\partial e} - \cos i\,\dot\Omega, \\
+  \dot M - n &= -\frac{1-e^2}{n a e}\frac{\partial \mean{\mathcal R}}{\partial e} - \frac{2}{na}\frac{\partial\mean{\mathcal{R}}}{\partial a}.
+\end{align*}
+The averaged $\mathcal R$ does not depend on $\Omega$, $\omega$ or $M$, so $a$, $e$ and $i$ have no secular change. Differentiating and writing $p = a(1-e^2)$ for the semi-latus rectum gives \cref{eq:02-j2-rates}.
+\end{derivation}
+
+To first order in $J_2$:
+\begin{align}
+  \dot\Omega &= -\frac{3}{2}\, n J_2 \left(\frac{\Rearth}{p}\right)^2 \cos i, \nonumber\\
+  \dot\omega &= \frac{3}{4}\, n J_2 \left(\frac{\Rearth}{p}\right)^2 \left(5\cos^2 i - 1\right), \label{eq:02-j2-rates}\\
+  \dot M &= n\left[1 + \frac{3}{4} J_2 \left(\frac{\Rearth}{p}\right)^2 \sqrt{1-e^2}\,\left(3\cos^2 i - 1\right)\right]. \nonumber
+\end{align}
+
+Three consequences shape the orbital environment.
+
+\paragraph{Nodal regression.} Prograde orbits ($i<90^\circ$) regress westward, retrograde orbits precess eastward, and polar orbits keep their planes fixed in inertial space (\cref{fig:02-j2}a). Two satellites in the same shell but different inclinations therefore have planes that drift relative to each other, which is why a constellation's planes are spread evenly at one inclination, and why the relative geometry of two families of objects at different inclinations sweeps through every crossing angle over weeks.
+
+\paragraph{The sun-synchronous condition.} If $\dot\Omega$ equals the mean motion of the Sun along the equator, $360^\circ$ per tropical year or $+0.9856^\circ$ per day, the orbit plane keeps a fixed angle to the Sun and the satellite crosses each latitude at the same local solar time. Setting $\dot\Omega = \SI{0.9856}{\degree\per\day}$ in \cref{eq:02-j2-rates} for a circular orbit gives
+\begin{equation}
+  \cos i_{\text{SSO}} = -\frac{2\, \dot\Omega_{\odot}}{3\, n J_2}\left(\frac{a}{\Rearth}\right)^2,
+  \label{eq:02-sso}
+\end{equation}
+so $i_{\text{SSO}} = 97.4^\circ$ at \SI{500}{km} and $98.6^\circ$ at \SI{800}{km} (\cref{fig:02-j2}b). Sun-synchronous orbits host most Earth observation and weather satellites, and they converge on the same few degrees of inclination at every altitude. \Cref{ch:05} shows that this concentration, together with the latitude crowding near the turning points of the orbits, makes encounters between sun-synchronous satellites and the large population of derelicts at $82^\circ$--$83^\circ$ several times more frequent than a shell-averaged model predicts.
+
+\paragraph{The critical inclination.} At $\cos^2 i = 1/5$, that is $i = 63.4^\circ$ or $116.6^\circ$, the apsidal rate $\dot\omega$ vanishes. Molniya orbits use this to keep apogee over the northern hemisphere.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch02_j2_rates}
+\caption{Secular effects of $J_2$ on circular orbits. (a) Nodal rate $\dot\Omega$ against inclination at four altitudes; the horizontal line is the sun-synchronous rate. (b) Sun-synchronous inclination against altitude. Analytic, \cref{eq:02-j2-rates,eq:02-sso}.}
+\label{fig:02-j2}
+\end{figure}
+
+\begin{workedexample}{a Starlink plane and a sun-synchronous plane}
+Take a circular orbit at \SI{550}{km} and $i = 53^\circ$. With $a = \SI{6928}{km}$, $n = \SI{1.0948e-3}{rad.s^{-1}}$ and $(\Rearth/a)^2 = 0.8475$,
+\begin{align*}
+  \dot\Omega &= -\tfrac32 (1.0948\times10^{-3})(1.0826\times10^{-3})(0.8475)\cos 53^\circ\ \si{rad.s^{-1}} \\
+  &= \SI{-9.07e-7}{rad.s^{-1}} = \SI{-4.49}{\degree\per\day}.
+\end{align*}
+The plane regresses through a full circle in $360/4.49 \approx 80$ days. A sun-synchronous satellite at the same altitude ($i = 97.6^\circ$) precesses at $+0.99^\circ$ per day, so the two planes' relative node angle changes by $5.5^\circ$ a day and passes through every value in about 66 days. A conjunction geometry between these two families is never fixed: any statistic over less than two months is biased by the phase it happened to sample.
+\end{workedexample}
+
+\subsection{Atmospheric drag}
+
+Drag decelerates a satellite at
+\begin{equation}
+  \vect{a}_D = -\frac{1}{2}\,\rho\, \frac{C_D A}{m}\, v_{\text{rel}}\,\vect{v}_{\text{rel}},
+  \label{eq:02-drag}
+\end{equation}
+where $\rho$ is the neutral mass density, $C_D$ the drag coefficient (about 2.2 for a compact satellite in free-molecular flow), $A$ the cross-section, $m$ the mass and $\vect v_{\text{rel}}$ the velocity relative to the co-rotating atmosphere. Analysts collect the satellite's properties into the \emph{ballistic coefficient}; this book uses $\BC = m/(C_D A)$ in \si{kg.m^{-2}}, and its inverse $B = C_D A/m$ where that is more convenient. For a circular orbit, averaging the drag work over an orbit gives a decay of the semi-major axis
+\begin{equation}
+  \frac{\dd a}{\dd t} = -\rho\, B\, \sqrt{\GM a},
+  \label{eq:02-decay}
+\end{equation}
+which is the basis of King-Hele's lifetime theory developed in \cref{ch:09}. Density falls roughly exponentially with altitude, with a scale height from about \SI{40}{km} at \SI{300}{km} to \SI{70}{km} or more at \SI{700}{km}, and varies by a factor of ten or more between solar minimum and maximum. Empirical models such as NRLMSISE-00 \citep{picone2002nrlmsise} give $\rho$ as a function of altitude, local time, season and the solar and geomagnetic indices $\Ften$ and $\Ap$.
+
+\begin{workedexample}{decay rates at three altitudes}
+For $B = \SI{0.022}{m^2.kg^{-1}}$ ($A/m = 0.01$, $C_D = 2.2$), Orrery's density model gives at moderate activity ($\Ften = 150$, $\Ap = 15$) $\rho = \SI{3.7e-12}{kg.m^{-3}}$ at \SI{400}{km}, \SI{3.2e-13}{} at \SI{550}{km} and \SI{1.2e-14}{} at \SI{800}{km}. With \cref{eq:02-decay}, the semi-major axis falls by about \SI{370}{m}, \SI{32}{m} and \SI{1.2}{m} per day respectively. At solar maximum ($\Ften = 250$) the rates rise to \SI{1.0}{km}, \SI{107}{m} and \SI{5.5}{m} per day. A dead satellite at \SI{400}{km} re-enters in months; at \SI{550}{km} in a few years; at \SI{800}{km} in many decades. This steep gradient is why debris above about \SI{700}{km} is the long-term problem and why ``disposal'' below \SI{550}{km} is largely automatic.
+\end{workedexample}
+
+\paragraph{B* in GP element sets.} SGP4 does not model the atmosphere. It folds drag into one fitted parameter, the \emph{B-star} term,
+\begin{equation}
+  \Bstar = \frac{B\,\rho_0}{2}, \qquad \rho_0 = \SI{2.461e-5}{kg.m^{-2}}\,\text{per Earth radius},
+  \label{eq:02-bstar}
+\end{equation}
+with a fixed reference density and a fixed power-law atmosphere \citep{hoots1980models,vallado2013fundamentals}. Because $\Bstar$ is \emph{fitted} to the observed decay over the fit span, it absorbs whatever the density was then, plus any mismodelled drag, radiation pressure and manoeuvres. It can be negative. It is therefore a good short-term predictor and a poor physical property: using $\Bstar$ to infer a ballistic coefficient, and then multiplying it by a modelled density, counts the solar activity twice. \Cref{ch:09} shows how Orrery fits ballistic coefficients from observed decay instead.
+
+\subsection{Radiation pressure and third bodies}
+
+Solar radiation pressure accelerates a satellite at about $P_\odot C_R A/m$, where $P_\odot = \SI{4.56e-6}{N.m^{-2}}$ is the radiation pressure at 1 AU and $C_R$ between 1 and 2 is a reflectivity coefficient. For $A/m = \SI{0.01}{m^2.kg^{-1}}$ the acceleration is about \SI{6e-8}{m.s^{-2}}, less than drag below \SI{600}{km} but the largest non-gravitational force above it. For high area-to-mass debris (multi-layer insulation fragments with $A/m$ of \SI{1}{m^2.kg^{-1}} or more) it changes the eccentricity of geostationary-region debris by tenths within months.
+
+The Moon and Sun act through tidal accelerations $2\GM_{\text{body}} r/d^3$, where $d$ is the distance to the body: about \SI{1.2e-6}{m.s^{-2}} (Moon) and \SI{5.5e-7}{m.s^{-2}} (Sun) at \SI{550}{km}, and \SI{7.3e-6}{} and \SI{3.3e-6}{m.s^{-2}} at geostationary altitude, where they rival $J_2$ (\SI{1.7e-5}{m.s^{-2}}). Their main secular effect at GEO is a precession of the orbit plane: an uncontrolled geostationary satellite's inclination oscillates between $0^\circ$ and about $15^\circ$ with a period of about 53 years. That is why dead geostationary satellites cross the geostationary ring twice a day at speeds of hundreds of metres per second, and why the GEO protected region extends $\pm15^\circ$ in latitude.
+
+\begin{holebox}[: one model, two kinds of elements]
+\textbf{What goes wrong.} A pipeline that mixes GP mean elements with osculating states, for example by computing a ``mean altitude'' from SGP4 output at one instant and comparing it with a GP semi-major axis, or by differencing a GP element set against an operator vector converted to Keplerian elements, produces apparent jumps of up to about \SI{10}{km} in semi-major axis in LEO from the short-periodic $J_2$ terms alone.
+
+\textbf{Direction and size.} The error is periodic, not biased, but it is large compared with a manoeuvre (an orbit raise of \SI{1}{km} needs about \SI{0.5}{m/s}) or a day's decay. A manoeuvre detector fed with mixed elements fires constantly (\cref{ch:04}).
+
+\textbf{Fix.} Compare like with like: GP with GP from the same source, or positions with positions after propagating each state with its own model to a common time. Orrery's manoeuvre detector never mixes sources for one object (\cref{ch:04}), and its error-model refit compares positions, not elements.
+\end{holebox}
+
+\section{Orbital regimes and their populations}\label{sec:02-regimes}
+
+The environment is not uniform. Objects cluster where missions need them and where launch and physics put them (\cref{fig:02-regimes}). Orrery classifies an element set into a regime from its mean motion $n$ (revolutions per day) and eccentricity:
+\begin{itemize}[nosep]
+  \item \textbf{LEO}, low Earth orbit: $n \ge 11.25$ (period $\le$ \SI{128}{min}) and $e < 0.25$;
+  \item \textbf{GEO}, geosynchronous: $0.9 \le n \le 1.1$ and $e < 0.1$;
+  \item \textbf{HEO}, highly elliptical or beyond GEO: $e \ge 0.25$ or $n < 0.9$;
+  \item \textbf{MEO}, medium Earth orbit: everything else.
+\end{itemize}
+These boundaries follow common usage. The IADC protected regions are defined differently, by altitude (LEO below \SI{2000}{km}) and by a shell around the geostationary radius, so a count by ``regime'' must say which definition it uses.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ch02_regimes}
+\caption{Where the catalogued objects are. (a) Objects per logarithmic bin of mean altitude ($a - \Rearth$), by type, across all regimes. (b) Objects per \SI{25}{km} $\times$ $2^\circ$ cell of mean altitude and inclination in LEO, logarithmic colour scale. Newest GP element set per object, 32,297 objects with no decay date. Orrery live snapshot, 13 Nov 2026.}
+\label{fig:02-regimes}
+\end{figure}
+
+\paragraph{LEO.} About 87\,\% of the catalogued objects with a current orbit. Payloads now dominate between \SI{350}{km} and \SI{600}{km}, where the large broadband constellations sit at inclinations near $43^\circ$, $53^\circ$, $70^\circ$ and $97^\circ$ (the vertical stripes in \cref{fig:02-regimes}b). Debris and rocket bodies dominate from \SI{700}{km} to \SI{1000}{km}, the legacy of decades of sun-synchronous and military launches and of the breakups in \cref{ch:01}; the band of rocket bodies near $71^\circ$, $74^\circ$ and $83^\circ$ is the heaviest derelict population in orbit. Drag removes objects below about \SI{600}{km} within years; above \SI{800}{km} it takes centuries.
+
+\paragraph{MEO.} The navigation constellations: GPS (about \SI{20200}{km}, $55^\circ$), GLONASS (\SI{19100}{km}, $64.8^\circ$), Galileo (\SI{23200}{km}, $56^\circ$) and BeiDou's MEO satellites (\SI{21500}{km}, $55^\circ$), with O3b-type communications satellites near \SI{8000}{km} and geostationary transfer orbit debris crossing the region.
+
+\paragraph{GEO.} Communications, weather and early-warning satellites on the geostationary ring at \SI{35786}{km}, operational ones station-kept in longitude and latitude, and a growing population of retired satellites in graveyard orbits a few hundred kilometres above and drifting derelicts librating about the stable points at $75^\circ$E and $105^\circ$W.
+
+\paragraph{HEO.} Geostationary transfer orbits (perigee a few hundred kilometres, apogee near GEO), Molniya and Tundra orbits at the critical inclination, and science missions. Rocket bodies left in GTO cross LEO, MEO and GEO, and their perigees decay at rates that depend strongly on the luni-solar perturbation of perigee.
+
+\subsection{Ground tracks and latitude coverage}\label{sec:02-groundtrack}
+
+Two geometric facts about circular orbits are used repeatedly later in the book, for re-entry risk (\cref{ch:10}) and for latitude crowding (\cref{ch:05}).
+
+\paragraph{Latitude bounds and dwell.} A satellite's geocentric latitude satisfies $\sin\phi = \sin i\,\sin u$, so it ranges over $\lvert\phi\rvert \le i$ (or $180^\circ - i$ for retrograde orbits). Because $u$ advances uniformly on a circular orbit, the fraction of time spent at latitudes above $\lvert\phi\rvert$ is
+\begin{equation}
+  f(\lvert\text{lat}\rvert > \phi) = 1 - \frac{2}{\pi}\arcsin\frac{\sin\phi}{\sin i}, \qquad \phi < i,
+  \label{eq:02-latfraction}
+\end{equation}
+and the corresponding probability density in latitude,
+\[
+  p(\phi) = \frac{\cos\phi}{\pi\sqrt{\sin^2 i - \sin^2\phi}} ,
+\]
+diverges at the turning latitudes $\phi = \pm i$. Satellites linger near the extremes of their ground tracks.
+
+\begin{workedexample}{where does a $53^\circ$ satellite spend its time?}
+For $i = 53^\circ$ and $\phi = 50^\circ$, $\sin\phi/\sin i = 0.766/0.799 = 0.959$, $\arcsin 0.959 = 1.285$ rad, and \cref{eq:02-latfraction} gives $f = 1 - 0.818 = 0.18$. The satellite spends 18\,\% of its time in the $3^\circ$-wide bands between $50^\circ$ and $53^\circ$ north and south, which cover only 4\,\% of the Earth's surface between the equator and those latitudes. A population of such satellites is therefore much denser near $\pm53^\circ$ than a shell average suggests, and so is the ground exposure to their re-entries.
+\end{workedexample}
+
+\paragraph{Westward shift.} Between successive ascending nodes the Earth rotates under the orbit by $\Delta\lambda = (\omega_\oplus - \dot\Omega)\,P_{\text{node}}$, where $\omega_\oplus = \SI{360.9856}{\degree\per\day}$ is the Earth's sidereal rotation rate and $P_{\text{node}}$ the nodal period. For a \SI{95.6}{min} orbit at $53^\circ$ ($\dot\Omega = \SI{-4.49}{\degree\per\day}$) the shift is $(360.99 + 4.49)\times 95.6/1440 = 24.3^\circ$ of longitude per orbit, about 15 orbits a day. A re-entry predicted with a window of $\pm$\SI{1}{h} can therefore fall almost anywhere along a ground track that circles the Earth; only the latitude bound is firm.
+
+\section{General perturbations element sets}\label{sec:02-gp}
+
+\subsection{What a GP element set is}
+
+The United States Space Force maintains the public catalogue with a ``general perturbations'' (GP) theory: each object is described by SGP4 mean elements fitted to its recent tracking, typically over a span of a few days, and republished as new tracking arrives. Each element set has an epoch, the six mean elements (with mean motion in place of semi-major axis), the drag term $\Bstar$, and two legacy terms, the first and second derivatives of mean motion, which SGP4 does not use for propagation. Fit statistics and covariance are not published.
+
+\subsection{The two-line element format and its limit}
+
+For sixty years GP elements were distributed as \emph{two-line element sets} (TLEs): two 69-character lines of fixed-width ASCII fields with a check digit. The format reserves five characters for the catalogue number. CelesTrak's ``Alpha-5'' extension replaces the first digit by a letter to reach 339999, but the United States catalogue chose not to rely on it: as CelesTrak warned, five-digit numbers ran out at 69999 \citep{celestrak2026usage}, and from mid-July 2026 newly catalogued objects receive six-digit numbers from 100000 upwards. GP data for those objects are not available as TLEs.
+
+The orderly replacement is the CCSDS Orbit Mean-elements Message (OMM) \citep{ccsds2023odm}, which carries the same quantities as named fields in key-value, XML, JSON or CSV form with no width limit. CelesTrak has served OMM since 2020 \citep{kelso2020gpformats}. \Cref{tab:02-omm} lists the fields an analyst uses.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The OMM fields used by an analyst (CelesTrak and Space-Track JSON names). Angles in degrees, mean motion in revolutions per day, epoch in UTC.}
+\label{tab:02-omm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Field & Meaning \\
+\midrule
+\texttt{NORAD\_CAT\_ID} & catalogue number (integer; six digits from 100000 since July 2026) \\
+\texttt{OBJECT\_ID} & international (COSPAR) designator, \texttt{YYYY-NNNP} (launch year, launch number, piece) \\
+\texttt{OBJECT\_NAME} & name, e.g.\ \texttt{STARLINK-38128}, \texttt{FENGYUN 1C DEB}, \texttt{TBA - TO BE ASSIGNED} \\
+\texttt{EPOCH} & epoch of the mean elements (UTC, ISO 8601) \\
+\texttt{MEAN\_MOTION}, \texttt{ECCENTRICITY} & Kozai mean motion (rev/day) and mean eccentricity \\
+\texttt{INCLINATION}, \texttt{RA\_OF\_ASC\_NODE}, \texttt{ARG\_OF\_PERICENTER}, \texttt{MEAN\_ANOMALY} & mean angles (deg), TEME frame of epoch \\
+\texttt{BSTAR} & SGP4 drag term, Earth radii$^{-1}$ (\cref{eq:02-bstar}) \\
+\texttt{MEAN\_MOTION\_DOT}, \texttt{\_DDOT} & legacy derivatives; not used by SGP4 propagation \\
+\texttt{ELEMENT\_SET\_NO}, \texttt{REV\_AT\_EPOCH} & bookkeeping \\
+\texttt{FILE}, \texttt{GP\_ID} & Space-Track only: publication file and element-set identifiers (used for incremental downloads, \cref{ch:03}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{orrerybox}[: OMM only, integer keys]
+Orrery never parses TLE text. Its CelesTrak and Space-Track adapters request OMM JSON and keep \texttt{NORAD\_CAT\_ID} as an integer key everywhere (\orrery{orrery/ingest/celestrak.py}, \orrery{orrery/ingest/spacetrack.py}). The single function that builds an SGP4 record, in \orrery{orrery/state/propagate.py}, initialises it directly from OMM fields:
+\begin{lstlisting}
+def satrec_from_omm(omm, norad_id=0):
+    """Satrec from OMM mean elements (OMMElements or its JSON dict)."""
+    ep = _epoch_unix(_get(omm, "epoch", None))
+    sat = Satrec()
+    sat.sgp4init(
+        WGS72, "i", norad_id if 0 < norad_id <= MAX_SGP4_SATNUM else 0,
+        (ep - _EPOCH0_UNIX) / 86400.0,
+        float(_get(omm, "bstar")),
+        float(_get(omm, "mean_motion_dot")) / _NDOT_UNITS,
+        float(_get(omm, "mean_motion_ddot")) / _NDDOT_UNITS,
+        float(_get(omm, "eccentricity")),
+        float(_get(omm, "arg_of_pericenter")) * _DEG,
+        float(_get(omm, "inclination")) * _DEG,
+        float(_get(omm, "mean_anomaly")) * _DEG,
+        float(_get(omm, "mean_motion")) * 2 * np.pi / 1440.0,
+        float(_get(omm, "ra_of_asc_node")) * _DEG,
+    )
+    return sat
+\end{lstlisting}
+The constants are WGS-72 and the mode is Vallado's ``improved'' mode, as in the verification of \citet{vallado2006revisiting}. The catalogue number passed to SGP4 is zero for six-digit objects: SGP4 stores it in an Alpha-5-compatible field, but propagation never uses it.
+
+\textbf{Result on real data.} In the live snapshot of 13 November 2026, 1,309 objects carry six-digit numbers (100000 to 101357). The last five-digit number, 69999, went to a fragment of Vanguard (launched 1958), catalogued alongside Starlink satellites launched on 11 July 2026; 100000 is a payload launched in March 2026 and 100001 a Starlink satellite launched on 14 July 2026. A TLE-only pipeline would have silently lost every object launched since mid-July: in LEO's most active shells, several percent of the active population.
+\end{orrerybox}
+
+\section{SGP4 and SDP4}\label{sec:02-sgp4}
+
+SGP4 \citep{hoots1980models} is an analytical propagator built on Brouwer's theory with a power-law atmosphere for drag and the zonal harmonics $J_2$, $J_3$ and $J_4$. For periods of \SI{225}{min} or more it switches to the ``deep-space'' extension (historically SDP4), which adds lunar and solar perturbations and resonance terms for 12-hour and 24-hour orbits. The modern reference implementation is that of \citet{vallado2006revisiting}, which fixed many inconsistencies between versions; the open-source \texttt{sgp4} package used by Orrery wraps it.
+
+\paragraph{Accuracy.} SGP4 is not a high-fidelity propagator, and GP element sets are fitted to make SGP4 reproduce the observations over the fit span, not to be physically accurate elements. Published assessments put the position error at epoch at a few hundred metres to about a kilometre in LEO, dominated by the along-track component, growing by roughly 1--3 km per day of propagation in LEO and faster for low perigees \citep{vallado2008sgp4od,flohrer2009improving}. Flohrer et al.\ found catalogue-average along-track uncertainties near \SI{0.5}{km} at epoch in LEO and GEO, with individual objects much worse, and concluded that GEO accuracy should be taken as ``some kilometres''. \Cref{ch:04} measures this error directly from public data and shows how it depends on regime and drag.
+
+\paragraph{When to use it.} Use SGP4 for propagating GP element sets over days, for screening and for statistics over populations. Do not use it for precise conjunction assessment, for long-term lifetime prediction (its atmosphere is fixed) or for high-accuracy work in GEO. For an operator's Cartesian state, use a numerical propagator with the force model the state was produced with.
+
+\section{Reference frames}\label{sec:02-frames}
+
+Public data use three families of frames.
+
+\paragraph{Inertial: GCRF and its relatives.} The Geocentric Celestial Reference Frame (GCRF) is the modern quasi-inertial frame, aligned with the International Celestial Reference Frame \citep{petit2010iers}. EME2000 (J2000) differs from it by a frame bias of about 20 milliarcseconds, negligible for most analysis. Operator ephemerides, optical angles and most numerical propagators use GCRF or EME2000.
+
+\paragraph{TEME: SGP4's own frame.} SGP4 outputs positions and velocities in a ``true equator, mean equinox'' (TEME) frame of date: the $z$ axis along the true (precessing and nutating) celestial pole, the $x$ axis towards a mean equinox defined only by the SGP4 convention. Converting TEME to GCRF needs precession, nutation and the 1982 equation of the equinoxes, as \citet{vallado2006revisiting} explain; omitting the conversion gives errors up to tens of kilometres.
+
+\paragraph{Earth-fixed: ITRF.} The International Terrestrial Reference Frame rotates with the Earth. Converting to it from TEME or GCRF needs Earth rotation (Greenwich sidereal time, which needs UT1) and polar motion. Ground tracks, re-entry footprints, observer positions and population exposure are all computed in Earth-fixed coordinates, usually reported as geodetic latitude, longitude and height on the WGS-84 ellipsoid.
+
+For conjunctions and error models the natural frame is local: the \emph{RTN} frame (radial, transverse or along-track, normal) centred on the satellite, with $\hat{\vect R} = \vect r/r$, $\hat{\vect N} = \vect h/h$ and $\hat{\vect T} = \hat{\vect N}\times\hat{\vect R}$. Position errors of GP orbits are reported in RTN because they are very different along each axis (\cref{ch:04}).
+
+\begin{orrerybox}[: frames and their approximations]
+\orrery{orrery/state/frames.py} implements the conversions with ERFA (the library behind Astropy), so they work offline. GCRF to TEME uses IAU-76/80 precession and nutation and the 1982 equation of the equinoxes:
+\begin{lstlisting}
+def gcrf_to_teme_matrix(unix_s):
+    jd, fr = jd_parts(unix_s)
+    jd, fr = float(jd[0]), float(fr[0]) + 69.184 / 86400.0  # ~TT
+    pn = erfa.pnm80(jd, fr)                   # GCRS -> true of date
+    dpsi, _ = erfa.nut80(jd, fr)
+    eqeq = dpsi * np.cos(erfa.obl80(jd, fr))  # 1982 equation of the equinoxes
+    return rot3(np.array(eqeq)) @ pn
+\end{lstlisting}
+TEME to Earth-fixed rotates by GMST (1982 model) with UT1 taken equal to UTC and no polar motion. The module docstring states the consequence: positions are good to a few hundred metres on the ground, ample for map cells, ground tracks and population exposure, but not for precise geolocation. The constant $69.184$\,s approximates TT$-$UTC (37 leap seconds plus 32.184\,s); precession is insensitive to the difference. RTN axes are built by \orrery{frames.rtn\_basis}, used by the error model and conjunction code alike.
+\end{orrerybox}
+
+\begin{holebox}[: frame and time shortcuts]
+\textbf{What is missing.} Two common shortcuts: taking UT1 = UTC (the difference is kept below \SI{0.9}{s} by leap seconds) and ignoring polar motion (a few tenths of an arcsecond).
+
+\textbf{Size.} A UT1 error of \SI{0.9}{s} rotates the Earth by $0.9 \times 15'' = 13.5''$, about \SI{420}{m} at the equator on the ground and proportionally more at orbital radius in an Earth-fixed position. Polar motion contributes up to about \SI{10}{m} on the ground. Neither matters for densities, ground-track bands or casualty maps; both matter for comparing a sensor's measurements with a prediction at the arcsecond level (\cref{ch:04}).
+
+\textbf{Fix.} For optical work, use IERS Earth orientation parameters \citep{petit2010iers}; Orrery's optical chain computes topocentric directions in GCRS with the observer's own position, which avoids most of the issue.
+\end{holebox}
+
+\section{Time systems}\label{sec:02-time}
+
+Five time scales appear in public data:
+\begin{itemize}[nosep]
+  \item \textbf{TAI}, International Atomic Time: the uniform atomic scale.
+  \item \textbf{UTC}, Coordinated Universal Time: TAI minus an integer number of leap seconds, kept within \SI{0.9}{s} of UT1. Since 1 January 2017, TAI $-$ UTC $=$ \SI{37}{s}. GP epochs, space-weather indices, conjunction messages and most web services use UTC.
+  \item \textbf{UT1}: the Earth's rotation angle expressed as time; needed for Earth-fixed conversions.
+  \item \textbf{TT}, Terrestrial Time: TAI $+$ \SI{32.184}{s}; the argument of precession, nutation and planetary ephemerides.
+  \item \textbf{GPS time}: TAI $-$ \SI{19}{s}, with no leap seconds; navigation messages (\cref{ch:03,ch:11}) use GPS weeks and seconds of week, and the other GNSS have their own scales.
+\end{itemize}
+Leap seconds make UTC discontinuous. A propagator that converts UTC epochs to seconds by naive calendar arithmetic is wrong by a second across a leap second; at \SI{7.6}{km/s} that is \SI{7.6}{km} along track. Use a time library that knows the leap-second table, and store times as UTC with an explicit zone.
+
+\begin{holebox}[: what an element set does not say]
+\textbf{What is missing.} A GP element set carries no covariance, no fit span, no residuals, no indication of whether the object manoeuvred during the fit, and no statement of how many observations from which sensors supported it.
+
+\textbf{Direction.} An analyst who treats every element set as equally good underestimates the error of poorly tracked objects (small debris, analyst objects, objects after manoeuvres) and overestimates it for well-tracked ones. Collision probabilities, manoeuvre detections and freshness all inherit the error.
+
+\textbf{Fix.} Model the error from public evidence: regime, perigee, propagation span and comparison with better sources where they exist (\cref{ch:04}). Keep the element set's age visible wherever it is used (\cref{ch:03}).
+\end{holebox}
+
+\section{Summary}\label{sec:02-summary}
+
+\begin{itemize}[nosep]
+  \item Two-body motion gives the period, speed and Kepler's equation; the mean motion in a GP element set gives the semi-major axis through $a = (\GM/n^2)^{1/3}$.
+  \item GP elements are SGP4 mean elements. Propagate them with SGP4 only; compare like with like.
+  \item $J_2$ makes orbit planes regress at $\dot\Omega = -\tfrac32 nJ_2(\Rearth/p)^2\cos i$, sets the sun-synchronous inclination ($97.4^\circ$ at \SI{500}{km}, $98.6^\circ$ at \SI{800}{km}) and the critical inclination ($63.4^\circ$).
+  \item Drag dominates the remaining perturbations below about \SI{600}{km} and varies tenfold with the solar cycle; $\Bstar$ is a fitted drag term, not a physical property. Radiation pressure and luni-solar gravity dominate at high altitude.
+  \item Objects cluster by regime: payloads at \SIrange{350}{600}{km}, derelicts and debris at \SIrange{700}{1000}{km}, navigation satellites near \SI{20000}{km}, the geostationary ring.
+  \item Since July 2026 new catalogue numbers have six digits; only OMM can carry them.
+  \item SGP4 is good to about a kilometre at epoch in LEO, growing by kilometres per day; frames (TEME, GCRF, ITRF) and time scales (UTC, TAI, TT, UT1, GPS) must be converted explicitly.
+\end{itemize}
+
+\begin{exercises}
+\item A GP element set has mean motion 14.20 rev/day and eccentricity 0.0012. Compute $a$, the perigee and apogee altitudes and the period, and classify the regime.
+\item Starting from the averaged disturbing function in the derivation box, derive $\dot\Omega$ and $\dot\omega$ in \cref{eq:02-j2-rates}.
+\item Using \cref{eq:02-sso}, find the sun-synchronous inclination at \SI{300}{km}, \SI{700}{km} and \SI{1200}{km}. Above what altitude does no circular sun-synchronous orbit exist? Check your answer against \cref{fig:02-j2}b.
+\item A constellation shell at \SI{1200}{km} and $87.9^\circ$ and a sun-synchronous population at \SI{1200}{km} and $100.4^\circ$ share an altitude. Compute their nodal rates and the period with which their relative node angle repeats. Over what period should a conjunction statistic between them be averaged?
+\item Using \cref{eq:02-decay} with an exponential atmosphere $\rho = \rho_0 e^{-(h-h_0)/H}$, derive the time for a circular orbit to decay from $h_1$ to $h_2$. Evaluate it for $B = \SI{0.02}{m^2/kg}$, $\rho_0 = \SI{3e-13}{kg/m^3}$ at $h_0 = \SI{550}{km}$, $H = \SI{60}{km}$, from \SI{550}{km} to \SI{300}{km}. Why does this underestimate the lifetime at solar minimum?
+\item Show that for a circular orbit a tangential impulse $\Delta v$ changes the semi-major axis by $\Delta a \approx 2a\,\Delta v/v$. How large a burn raises a \SI{550}{km} orbit by \SI{1}{km}? Compare with one day of decay at solar maximum.
+\item Compute the radiation-pressure acceleration of a fragment of multi-layer insulation with $A/m = \SI{5}{m^2/kg}$ and compare it with drag at \SI{800}{km} at solar minimum (Orrery's density model gives $\rho \approx \SI{1.1e-15}{kg/m^3}$).
+\item \textbf{Orrery.} With \orrery{orrery.state.propagate.satrec\_from\_omm} and \orrery{propagate}, propagate one demo object's GP state for one orbit at one-minute steps, convert each position and velocity to osculating elements, and plot the osculating semi-major axis. Estimate the peak-to-peak short-periodic variation and compare it with $\tfrac32 J_2 \Rearth^2/a$ (a first-order estimate).
+\item \textbf{Orrery.} In \orrery{orrery.state.frames}, convert a TEME position to Earth-fixed with \orrery{teme\_to\_ecef}, then repeat with the time shifted by \SI{0.5}{s} to mimic a UT1 error. How far does the sub-satellite point move? Is this within the ``few hundred metres'' stated in the module?
+\item ($\star$) Explain why a GP element set's $\Bstar$ can be negative, and give two physical or procedural reasons. If you were building a population-wide lifetime model, what would you do with negative $\Bstar$ values, and how would your choice bias the predicted lifetimes?
+\item ($\star$) A colleague proposes to store element sets as TLE text ``because every tool reads it'' and to map six-digit numbers to Alpha-5 strings. List the failure modes, including what happens above 339999 and when different tools disagree about Alpha-5, and argue for or against.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{vallado2013fundamentals} is the standard reference for every topic in this chapter, with algorithms; \citet{curtis2020orbital} is a gentler undergraduate text. \citet{montenbruck2000satellite} cover force models, numerical propagation and frames with the precision needed for orbit determination, and their figure of perturbation magnitudes is the model for \cref{fig:02-perturbations}. For SGP4, read \citet{hoots1980models} for the original equations and \citet{vallado2006revisiting} for the modern reference implementation, its frame (TEME) and its test cases; \citet{vallado2008sgp4od} and \citet{flohrer2009improving} assess its accuracy. The CCSDS Orbit Data Messages standard \citep{ccsds2023odm} defines OMM, and CelesTrak's pages \citep{kelso2020gpformats,celestrak2026usage} explain the practical transition away from TLEs. The IERS Conventions \citep{petit2010iers} define the modern frames and time scales.
+\end{furtherreading}

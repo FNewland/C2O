@@ -25,9 +25,9 @@ What makes an alarm return to normal depends on its source:
   back to nominal (TMProcessor transition, with hysteresis), or a later limit
   transition on the same parameter supersedes it (yellow -> red, red ->
   yellow: the old band is no longer the condition).
-* ``S12`` (on-board monitor) — TM(12,10) back-to-limits for the same monitor,
-  the monitor is disabled or deleted (TM(12,13) definition table), or — after
-  a TM reconnect, a new pass (a TM(12,10) sent during LOS sits in the on-board
+* ``S12`` (on-board monitor) — TM(12,12) back-to-limits for the same monitor,
+  the monitor is disabled or deleted (TM(12,9) definition table), or — after
+  a TM reconnect, a new pass (a TM(12,12) sent during LOS sits in the on-board
   store and stored TM never clears a live alarm) or a simulator reset /
   scenario restart / breakpoint load — fresh real-time telemetry puts the
   value back inside the monitor's band.

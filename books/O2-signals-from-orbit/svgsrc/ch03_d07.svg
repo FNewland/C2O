@@ -1,0 +1,17 @@
+<svg viewBox="0 0 640 186" role="img" aria-label="A spacecraft and a ground station linked by two arrows: telemetry down and telecommand up; tracking measures range and Doppler. Receive-only stations such as SatNOGS take part only in the telemetry downlink.">
+<defs><marker id="c03arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="20" y="14" width="140" height="42" rx="6" class="fig-sig" fill-opacity=".15"/>
+<text x="90" y="40" font-size="15" fill="currentColor" text-anchor="middle">spacecraft</text>
+<rect x="20" y="118" width="140" height="42" rx="6" class="fig-acc" fill-opacity=".15"/>
+<text x="90" y="144" font-size="15" fill="currentColor" text-anchor="middle">ground station</text>
+<line x1="72" y1="58" x2="72" y2="114" stroke="currentColor" marker-end="url(#c03arr3)"/>
+<line x1="108" y1="116" x2="108" y2="60" stroke="currentColor" marker-end="url(#c03arr3)"/>
+<text x="66" y="92" font-size="15" fill="currentColor" text-anchor="end">TM</text>
+<text x="114" y="92" font-size="15" fill="currentColor">TC</text>
+<text x="196" y="26" font-size="15" fill="currentColor"><tspan font-weight="700">Telemetry</tspan> (down): status and payload data; CCSDS</text>
+<text x="196" y="44" font-size="15" fill="currentColor">TM or AX.25.</text>
+<text x="196" y="70" font-size="15" fill="currentColor"><tspan font-weight="700">Telecommand</tspan> (up): instructions; CCSDS TC;</text>
+<text x="196" y="88" font-size="15" fill="currentColor">restricted.</text>
+<text x="196" y="114" font-size="15" fill="currentColor"><tspan font-weight="700">Tracking</tspan>: range and Doppler, for orbit determination.</text>
+<text x="196" y="148" font-size="15" fill="currentColor">A receive-only station (this book, SatNOGS) takes part</text>
+<text x="196" y="166" font-size="15" fill="currentColor">only in the telemetry downlink.</text></svg>

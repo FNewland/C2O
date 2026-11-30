@@ -1,0 +1,82 @@
+{
+ "tool_version": "1.0.0",
+ "en_path": "configs/eosat1/procedures/nominal/eol_close_out.md",
+ "sections": [
+  {
+   "id": "_preamble",
+   "en_hash": "e3b0c44298fc1c14",
+   "fr_hash": "e3b0c44298fc1c14"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out",
+   "en_hash": "af825e4362a6d902",
+   "fr_hash": "3b6773bcffc7e584"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/purpose",
+   "en_hash": "3fa043e503d601a8",
+   "fr_hash": "a07b7b6ec3912efd"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/entry-state",
+   "en_hash": "6e70a729a1df7ea4",
+   "fr_hash": "0bf6550c93cb4072"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/prerequisites",
+   "en_hash": "99ec34cc4887229a",
+   "fr_hash": "44aca19414c3e6ba"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps",
+   "en_hash": "e9deaee9b2eda039",
+   "fr_hash": "a4f67ad0422702cd"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-1-record-the-end-of-operations",
+   "en_hash": "e285b2256faa01a0",
+   "fr_hash": "d5f948de04a89ee8"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-2-final-orbit-and-lifetime",
+   "en_hash": "b59dfb4e0b49c941",
+   "fr_hash": "9d28bd38e9dedd3d"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-3-notify-the-space-situational-awareness-provider",
+   "en_hash": "6aed9cb24844790a",
+   "fr_hash": "f7e5715a7cb308f6"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-4-final-debris-mitigation-report-to-ised",
+   "en_hash": "04267f85242b360b",
+   "fr_hash": "68e053a7bac8e3bf"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-5-remote-sensing-licence-and-registry",
+   "en_hash": "ec71c3e0142901c4",
+   "fr_hash": "c5667ed618b5e117"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-6-close-the-archive",
+   "en_hash": "331347bd766f1700",
+   "fr_hash": "69f6bb506da7f43f"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-7-track-to-re-entry",
+   "en_hash": "07737dacf941e2c6",
+   "fr_hash": "98705aada20265ee"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/abort-hold-and-branches",
+   "en_hash": "3adc2b05ab6099d7",
+   "fr_hash": "41db837b73fc47aa"
+  },
+  {
+   "id": "eol-003-disposal-reporting-and-close-out/post-conditions",
+   "en_hash": "d95e9c0c4110a9ff",
+   "fr_hash": "12a5fb744104c27a"
+  }
+ ],
+ "en_commit": "94106f9"
+}

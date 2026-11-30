@@ -85,7 +85,7 @@ async def test_seed_s2_rollup_reproduces_the_key_numbers(client):
 
 async def test_seed_s2_rollup_v2_totals_and_the_pdr_study_hold(client):
     """3.0c: the v2 totals (budgets.yaml) and the 20 % system margin the study holds through PDR,
-    quoted as the study's choice against the ladder's 15 %."""
+    quoted as the study's choice against the ladder's 10 %."""
     b = load("budgets")
     s = await seed_nfi(client, "S2")
     for gate in ("mdr", "pdr"):

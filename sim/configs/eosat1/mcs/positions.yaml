@@ -29,8 +29,10 @@ positions:
     manual_sections: [01_eps, 03_tcs]
 
   aocs:
-    display_name: "Flight Dynamics"
-    label: "Flight Dynamics"
+    # 2026-11-28 (author ruling 3): "FD" means Flight Director everywhere
+    # else, so the attitude console is FDYN, never FD.
+    display_name: "Flight Dynamics (FDYN)"
+    label: "Flight Dynamics (FDYN)"
     subsystems: [aocs]
     allowed_subsystems: [aocs]
     # Service 2 (device on/off) added so Flight Dynamics can command the

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 440 176" role="img" aria-label="Two equivalent receivers. Top: r of t multiplied by s of t, integrated from 0 to T, giving y. Bottom: r of t passed through a filter with impulse response s of T minus t and sampled at t equals T, giving the same y. Then y goes to a decision block that outputs a bit, or a soft value.">
+      <defs><marker id="c14a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <text x="4" y="58" font-size="11" fill="currentColor">r(t)</text>
+      <text x="4" y="134" font-size="11" fill="currentColor">r(t)</text>
+      <circle cx="58" cy="54" r="10" fill="none" stroke="currentColor"/>
+      <text x="58" y="58.5" text-anchor="middle" font-size="12" fill="currentColor">×</text>
+      <line x1="27" y1="54" x2="46" y2="54" stroke="currentColor" marker-end="url(#c14a1)"/>
+      <text x="58" y="25" text-anchor="middle" font-size="11" class="fig-sig" stroke="none">s(t)</text>
+      <line x1="58" y1="29" x2="58" y2="42" stroke="currentColor" marker-end="url(#c14a1)"/>
+      <rect x="84" y="38" width="80" height="32" rx="5" fill="none" stroke="currentColor"/>
+      <text x="99.8" y="58" font-size="11" fill="currentColor" text-anchor="start">∫<tspan dy="3.3" font-size="9.9">0</tspan><tspan dy="-7.9" font-size="9.9">T</tspan><tspan dy="4.6"> ( ) dt</tspan></text>
+      <line x1="68" y1="54" x2="82" y2="54" stroke="currentColor" marker-end="url(#c14a1)"/>
+      <text x="124" y="24" text-anchor="middle" font-size="11" fill="currentColor">correlator</text>
+      <rect x="44" y="114" width="120" height="32" rx="5" class="fig-acc" fill-opacity=".12"/>
+      <text x="104" y="134" text-anchor="middle" font-size="11" fill="currentColor">h(t) = s(T − t)</text>
+      <line x1="27" y1="130" x2="42" y2="130" stroke="currentColor" marker-end="url(#c14a1)"/>
+      <text x="104" y="166" text-anchor="middle" font-size="11" fill="currentColor">matched filter</text>
+      <line x1="164" y1="130" x2="184" y2="130" stroke="currentColor"/>
+      <line x1="184" y1="130" x2="200" y2="119" stroke="currentColor"/>
+      <circle cx="184" cy="130" r="1.6" fill="currentColor"/>
+      <circle cx="204" cy="130" r="1.6" fill="currentColor"/>
+      <text x="194" y="110" text-anchor="middle" font-size="10" fill="currentColor">t = T</text>
+      <line x1="204" y1="130" x2="222" y2="130" stroke="currentColor"/>
+      <line x1="164" y1="54" x2="222" y2="54" stroke="currentColor"/>
+      <line x1="222" y1="54" x2="222" y2="130" stroke="currentColor"/>
+      <line x1="222" y1="92" x2="258" y2="92" stroke="currentColor" marker-end="url(#c14a1)"/>
+      <text x="236" y="86" font-size="11" fill="currentColor">y</text>
+      <rect x="260" y="72" width="82" height="40" rx="5" fill="none" stroke="currentColor"/>
+      <text x="301" y="89" text-anchor="middle" font-size="11" fill="currentColor">decide</text>
+      <text x="301" y="104" text-anchor="middle" font-size="10" fill="currentColor">nearest point</text>
+      <line x1="342" y1="84" x2="372" y2="66" stroke="currentColor" marker-end="url(#c14a1)"/>
+      <line x1="342" y1="100" x2="372" y2="118" stroke="currentColor" marker-end="url(#c14a1)"/>
+      <text x="376" y="66" font-size="11" fill="currentColor">hard bit</text>
+      <text x="376" y="124" font-size="11" fill="currentColor">soft value</text>
+      <text x="376" y="138" font-size="10" fill="currentColor">(LLR)</text>
+    </svg>

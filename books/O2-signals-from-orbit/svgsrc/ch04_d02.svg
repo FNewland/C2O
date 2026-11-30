@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 273" role="img" aria-label="Orbit classes drawn around the Earth to scale in radius: LEO hugging the Earth, MEO at about four Earth radii, GEO at about six and a half Earth radii, and a Molniya ellipse for HEO with perigee near Earth and apogee far out on one side."><circle cx="186" cy="140" r="18.0" class="fig-acc" fill-opacity=".25" stroke="currentColor"/>
+<circle cx="186" cy="140" r="19.7" fill="none" class="fig-sig" stroke-width="1.6"/>
+<circle cx="186" cy="140" r="75.1" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<circle cx="186" cy="140" r="119.1" fill="none" stroke="currentColor"/>
+<ellipse cx="238.4" cy="120.9" rx="75.2" ry="50.4" fill="none" stroke="currentColor" stroke-dasharray="1.5 3" transform="rotate(-20 238.4 120.9)"/>
+<line x1="205.5" y1="140.0" x2="211" y2="140" class="fig-sig" stroke-width="0.8"/>
+<text x="213" y="145" font-size="15" class="fig-sig" stroke="none">LEO</text>
+<line x1="192.0" y1="128.0" x2="197" y2="116" stroke="currentColor" stroke-width="0.8"/>
+<text x="197" y="110" font-size="15" fill="currentColor">Earth</text>
+<text x="162" y="58.9" font-size="15" fill="currentColor" text-anchor="end">MEO</text>
+<text x="315.1" y="91.2" font-size="15" fill="currentColor">HEO</text>
+<text x="256" y="265.1" font-size="15" fill="currentColor">GEO (35 786 km)</text>
+<text x="420" y="40" font-size="15" fill="currentColor" font-weight="700">radius, Earth radii</text>
+<text x="420" y="62" font-size="15" fill="currentColor">LEO 600 km: 1.09</text>
+<text x="420" y="84" font-size="15" fill="currentColor">MEO 20 200 km: 4.2</text>
+<text x="420" y="106" font-size="15" fill="currentColor">GEO 35 786 km: 6.6</text>
+<text x="420" y="128" font-size="15" fill="currentColor">HEO apogee: about 7</text>
+<text x="420" y="170" font-size="15" fill="currentColor">All radii are to scale,</text>
+<text x="420" y="188" font-size="15" fill="currentColor">and so is the Molniya</text>
+<text x="420" y="206" font-size="15" fill="currentColor">ellipse (perigee 500 km,</text>
+<text x="420" y="224" font-size="15" fill="currentColor">apogee 40 000 km).</text></svg>

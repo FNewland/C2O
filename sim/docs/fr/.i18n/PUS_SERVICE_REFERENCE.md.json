@@ -19,8 +19,8 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-overview",
-   "en_hash": "74503282d9101b86",
-   "fr_hash": "4d28f64045015a9a"
+   "en_hash": "b32a6d0d7a3840b1",
+   "fr_hash": "7c064611d3ad0764"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-1-request-verification",
@@ -34,8 +34,8 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-2-device-access",
-   "en_hash": "87e8a8dfd9eab6f9",
-   "fr_hash": "c707bef353bd191a"
+   "en_hash": "6c7134bdf8aabfd6",
+   "fr_hash": "1d821d96a7c447ff"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-3-housekeeping",
@@ -74,8 +74,13 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-5-event-reporting/s5-subtype-6--disable-event-type",
-   "en_hash": "3e20ffbdee98f4eb",
-   "fr_hash": "6688d1ebc94f10fc"
+   "en_hash": "9482df832d4c60bd",
+   "fr_hash": "25dc6e44c5b2269a"
+  },
+  {
+   "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-5-event-reporting/s5-subtypes-128--129--enable--disable-all-event-types",
+   "en_hash": "7175ca6d5dec6dd6",
+   "fr_hash": "b673fcea142521b9"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-6-memory-management",
@@ -100,7 +105,7 @@
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-8-function-management",
    "en_hash": "f69b85c051779ad3",
-   "fr_hash": "7541e84fb9327a45"
+   "fr_hash": "c1831a294153ee68"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-8-function-management/func-65--ttc_set_data_rate-and-the-tm-rate-ladder",
@@ -114,28 +119,28 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-9-time-management",
-   "en_hash": "de387790bbb065b1",
-   "fr_hash": "7174d1584c4f609e"
+   "en_hash": "950b060ef4f06507",
+   "fr_hash": "9e7c8def4e3fa474"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-11-activity-scheduling",
-   "en_hash": "d47c68c3a12dd485",
-   "fr_hash": "7241e8a0bba96d1b"
+   "en_hash": "24ffce35ebfb1896",
+   "fr_hash": "f944b38ad8eba2c8"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-12-on-board-monitoring",
-   "en_hash": "dcebad91d5f8b83d",
-   "fr_hash": "c94e676663569dc4"
+   "en_hash": "64da61cf3cd5da28",
+   "fr_hash": "c81eaadb69fe8f6b"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-13-large-data-transfer",
-   "en_hash": "f122b2e97919a40e",
-   "fr_hash": "5017c7b2421389a1"
+   "en_hash": "19f088c53ee0f425",
+   "fr_hash": "d56aba7362e74592"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-15-tm-storage",
-   "en_hash": "bc52bbb8ac3dcec8",
-   "fr_hash": "b0c6f982b9a78dd8"
+   "en_hash": "8ba13da36a697232",
+   "fr_hash": "d3d3ad3fa536fd13"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-15-tm-storage/s15-subtype-1--enable-store",
@@ -149,23 +154,23 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-15-tm-storage/s15-subtype-9--dump-store-paced",
-   "en_hash": "9c3b24c323b3b4c0",
-   "fr_hash": "b79501b8529c6bbd"
+   "en_hash": "73331d26691e5ba6",
+   "fr_hash": "f1b69bd9675d6ab7"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-15-tm-storage/s15-subtype-11--delete-store",
-   "en_hash": "0533ea262135404e",
-   "fr_hash": "b4f7c317697c7255"
+   "en_hash": "210f1e83cb1d5798",
+   "fr_hash": "6abe0a6aecc208cc"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-15-tm-storage/s15-subtype-13--status-request",
-   "en_hash": "56440a07233613af",
-   "fr_hash": "7a487ce28df0f3ce"
+   "en_hash": "9998c3016532e293",
+   "fr_hash": "ff079abc6020da78"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-15-tm-storage/s15-subtype-14--status-report",
-   "en_hash": "8badc9768c6562af",
-   "fr_hash": "25660caf4b847f0f"
+   "en_hash": "d52624c8e36fbd94",
+   "fr_hash": "2a80d1697327f159"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-17-connection-test",
@@ -179,18 +184,18 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-18-on-board-control-procedures",
-   "en_hash": "7603d1fb1d7752ba",
-   "fr_hash": "af4a9687db697ac1"
+   "en_hash": "e01f117595ac9692",
+   "fr_hash": "eec95f3c1ae22137"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-19-event-action",
-   "en_hash": "f99d481cd9a32fb0",
-   "fr_hash": "ca7040ffe10f69de"
+   "en_hash": "514c06173a3fb86b",
+   "fr_hash": "e0b63629090c6758"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/service-20-parameter-management",
-   "en_hash": "77523cc2a9f9d132",
-   "fr_hash": "245520110bf18782"
+   "en_hash": "31a79fe674fa9189",
+   "fr_hash": "b8816ff44d278b43"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/commanding-from-the-mcs",
@@ -219,8 +224,8 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/commanding-from-the-mcs/5-download-image",
-   "en_hash": "0eb16c8e3ca3632b",
-   "fr_hash": "90bc9c4b422d5532"
+   "en_hash": "a6c759284d166207",
+   "fr_hash": "25aa9f53e25e4110"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/commanding-from-the-mcs/6-verify-status",
@@ -259,13 +264,13 @@
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/quick-reference--common-command-sequences/imaging-pass-automated",
-   "en_hash": "8f16ed1cd70d9206",
-   "fr_hash": "354e240516e5659f"
+   "en_hash": "9b8002c9c886e529",
+   "fr_hash": "97b48040a80aa9cf"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/implementation-notes",
-   "en_hash": "ff2adabb77e4ea7e",
-   "fr_hash": "716333501549ca02"
+   "en_hash": "6e63784669a60000",
+   "fr_hash": "bfc6cee250e84aac"
   },
   {
    "id": "pus-service-reference--eosat-1-spacecraft-simulator/references",
@@ -273,5 +278,5 @@
    "fr_hash": "f9b410c9af7972da"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

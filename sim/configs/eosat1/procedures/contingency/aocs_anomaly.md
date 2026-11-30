@@ -27,7 +27,7 @@ safety margins.
 
 ### Step 2 — Evaluate Reaction Wheel Health
 **TC:** `HK_REQUEST(sid=2)` (Service 3, Subtype 27)
-**Verify:** `aocs.rw1_speed` (0x0207), `aocs.rw2_speed` (0x0208), `aocs.rw3_speed` (0x0209), `aocs.rw4_speed` (0x020A) — all within +/-6000 rpm
+**Verify:** `aocs.rw1_speed` (0x0207), `aocs.rw2_speed` (0x0208), `aocs.rw3_speed` (0x0209), `aocs.rw4_speed` (0x020A) — all within +/-5500 rpm
 **Verify:** `aocs.rw1_temp` (0x0218), `aocs.rw2_temp` (0x0219), `aocs.rw3_temp` (0x021A), `aocs.rw4_temp` (0x021B) — all < 60 deg-C
 **GO/NO-GO:** If any wheel temp >= 60 deg-C or speed oscillating > +/-500 rpm/s, flag that wheel and proceed to Step 3. If all wheels nominal, skip to Step 5. -> GO `STEP-3` | NO-GO `STEP-5`
 
@@ -40,7 +40,7 @@ safety margins.
 
 ### Step 4 — Command Desaturation Manoeuvre
 **TC:** `AOCS_DESATURATE` (Service 8, Subtype 1, func_id 1)
-**Verify:** `aocs.rw1_speed` through `aocs.rw4_speed` (0x0207-0x020A) — active wheels trend toward 0 rpm within 120s
+**Verify:** `aocs.rw1_speed` through `aocs.rw4_speed` (0x0207-0x020A) — active wheels trend toward the bias speed; the magnetorquer dump can take up to 3600 s (worst measured 48 min)
 **Verify:** `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205), `aocs.rate_yaw` (0x0206) — all < 0.5 deg/s during manoeuvre
 **GO/NO-GO:** Momentum is reduced to < 20% capacity on all active wheels — proceed
 
@@ -63,13 +63,13 @@ safety margins.
 **TC:** `AOCS_SET_MODE(mode=2)` (Service 8, Subtype 1, func_id 0)
 **Verify:** `aocs.mode` (0x020F) = 2 (DETUMBLE) within 5s
 **Verify:** `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205), `aocs.rate_yaw` (0x0206) — all trending toward 0 within 300s
-**GO/NO-GO:** If rates do not decrease below 2.0 deg/s within 300s, escalate to EMG-001
+**GO/NO-GO:** If rates do not decrease below 2.0 deg/s within 300s, escalate to EMG-005 (Loss of Attitude)
 
 ## Off-Nominal Handling
 - If attitude error exceeds 15 deg at any step: Immediately command `AOCS_SET_MODE(mode=2)` for DETUMBLE
 - If two or more reaction wheels are flagged: Execute Step 7 directly and notify Flight Dynamics
 - If EPS bus voltage drops below 27.7V during recovery: Execute CTG-005 (EPS Safe Mode Recovery)
-- If star tracker remains blinded after DETUMBLE: Execute CTG-007 for wheel assessment, plan ground intervention
+- If star tracker remains blinded after DETUMBLE: Execute CTG-008 (Star Tracker Failure), plan ground intervention
 
 ## Post-Conditions
 **LABEL:** `STEP-END`
@@ -77,3 +77,5 @@ safety margins.
 - [ ] `aocs.att_error` (0x0217) < 1.0 deg (NOMINAL) or rates < 0.5 deg/s (DETUMBLE)
 - [ ] All active reaction wheel temperatures < 55 deg-C
 - [ ] Anomaly report filed with wheel status and root cause analysis pending
+
+**NEXT:** CTG-007 (Reaction Wheel Anomaly, if a wheel was disabled; else the interrupted card)

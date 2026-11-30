@@ -23,7 +23,7 @@ import yaml
 logger = logging.getLogger(__name__)
 
 # S19 trigger namespaces. Wire values; also used as the `kind` byte in
-# TC(19,1) / TM(19,128).
+# TC(19,1) / TM(19,11).
 TRIGGER_KIND_EVENT = 0   # id is an S5 event id (configs/.../event_catalog.yaml)
 TRIGGER_KIND_PARAM = 1   # id is a monitored parameter id (S12 limit violation)
 
@@ -38,7 +38,7 @@ _TRIGGER_KIND_NAMES = {
 
 # S12 definition ids auto-assigned to config-declared rules that do not carry
 # an explicit `mon_id:`. Kept above the ground-added range used by the MCS
-# (which addresses monitors by param id in the legacy TC(12,6) form) so the
+# (which addresses monitors by param id in the legacy TC(12,5) form) so the
 # two cannot collide.
 S12_CONFIG_MON_ID_BASE = 0x8000
 

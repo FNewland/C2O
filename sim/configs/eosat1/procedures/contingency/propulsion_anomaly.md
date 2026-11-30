@@ -30,6 +30,7 @@ Any of:
 
 ### Step 1 --- Read Full Propulsion Telemetry
 **TC:** `HK_ENABLE(sid=9)` (Service 3, Subtype 5) --- ensure the PROP structure is live
+**TC:** `PROP_GET_STATUS` (Service 8, Subtype 1, func_id 118) --- one-shot propulsion status report
 **Verify:** Capture and record ALL of: `prop.state` (0x0B00),
 `prop.tank_pressure` (0x0B01) + trend, `prop.propellant_mass` (0x0B02),
 `prop.tank_temp` (0x0B04), `prop.catbed_temp` (0x0B05), valve states
@@ -80,3 +81,5 @@ prepare EMG-001 (Safe Mode) — safe mode disarms propulsion by rule 8005.
 - Bounded remaining dV recorded and briefed to the FD
 - Ground inhibit latched; clearing it (PROP_INHIBIT_CLR, func 117) requires a
   closed anomaly ticket and FD authorisation
+
+**NEXT:** NOM-004 (Orbit Maintenance Manoeuvre Planning, with the bounded ΔV)

@@ -19,9 +19,9 @@ P_payload_imaging = 14.0
 P_thermal = 4.0
 P_gen = 28.0
 
-fig, axes = plt.subplots(2, 1, figsize=(10.0, 6.2), sharex=True,
-                         gridspec_kw={"height_ratios": [1, 1.2]})
-fig.subplots_adjust(hspace=0.3)
+fig, axes = plt.subplots(2, 1, figsize=(6.0, 6.0), sharex=True,
+                         gridspec_kw={"height_ratios": [1, 1.25]})
+fig.subplots_adjust(hspace=0.32)
 
 ax = axes[0]
 ax.fill_between(t, 0, np.where(sun_in, P_gen, 0), color=COLORS["accent_5"], alpha=0.9,
@@ -30,12 +30,12 @@ ax.axvspan(ecl_start, ecl_end, color="#d9d9d9", alpha=0.6, lw=0, zorder=0)
 ax.set_ylim(0, 32)
 ax.set_xlim(0, T)
 ax.set_ylabel("Generation (W)")
-ax.set_title("Power generation across one orbit — sunlit arc and eclipse")
+ax.set_title("Power generation across one orbit", fontsize=11)
 ax.text((ecl_start + ecl_end) / 2, 16, "eclipse", ha="center", va="center",
-        fontsize=10, color=COLORS["grey"], fontweight="bold")
-ax.legend(handles=[Patch(facecolor=COLORS["accent_5"], label="Solar-array generation"),
-                   Patch(facecolor="#d9d9d9", label="Eclipse")],
-          loc="upper right", fontsize=9)
+        fontsize=9.5, color=COLORS["grey"], fontweight="bold")
+for xc in (ecl_start / 2, (ecl_end + T) / 2):
+    ax.text(xc, 14, "solar-array\ngeneration", ha="center", va="center", fontsize=9,
+            color="white", fontweight="bold", linespacing=1.1)
 
 ax = axes[1]
 P_bus = np.full_like(t, P_bus_base)
@@ -51,7 +51,10 @@ ax.axvspan(ecl_start, ecl_end, color="#d9d9d9", alpha=0.4, lw=0, zorder=0)
 ax.set_ylim(0, 32)
 ax.set_xlabel("Time in orbit (min)")
 ax.set_ylabel("Load (W)")
-ax.set_title("Stacked load profile by subsystem (illustrative)")
-ax.legend(loc="upper right", fontsize=9, ncol=2)
+ax.set_title("Stacked load profile by subsystem (illustrative)", fontsize=11)
+ax.text((ecl_start + ecl_end) / 2, 27, "eclipse", ha="center", va="center",
+        fontsize=9.5, color=COLORS["grey"], fontweight="bold")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=9, ncol=2,
+          columnspacing=1.2, handlelength=1.5)
 
 save(fig, Path(__file__).stem)

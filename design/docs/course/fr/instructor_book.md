@@ -1,9 +1,10 @@
 # Guide de l'enseignant SpaceCDF
 
-**Supplément à SpaceCDF_Textbook.pdf · Public : opérateur du simulateur et enseignant chargé de l'accompagnement**
+**Supplément au manuel libre *Exploitation des missions spatiales* (livre 2) · Public : opérateur du simulateur et enseignant chargé de l'accompagnement**
 
-Ce court volume couvre les contenus côté simulateur auxquels renvoie la
-partie 2 du manuel (Opérations d'un CubeSat). Il n'est pas destiné aux stagiaires en
+Ce court volume couvre les contenus côté simulateur des semaines d'exploitation
+du cours ; le texte et les fiches destinés aux opérateurs sont dans le livre 2.
+Il n'est pas destiné aux stagiaires en
 console ; c'est le guide d'exploitation de la personne qui pilote le simulateur et
 de l'enseignant qui observe la salle.
 
@@ -143,7 +144,7 @@ simulées sont la valeur `duration_s` du fichier.
 
 | Fichier | Difficulté | Durée simulée | Effet | Procédure de référence | Jour suggéré |
 |---|---|---|---|---|---|
-| `aocs_actuator_stuck.yaml` | Moyen | continu | Grippe une roue de réaction (`rw_seizure`) — 4 roues sont embarquées, il en reste donc 3 | CTG-026 / CTG-007 | jour 3, LEOP |
+| `aocs_actuator_stuck.yaml` | Moyen | continu | Grippe une roue de réaction (`rw_seizure`) — 4 roues sont embarquées, il en reste donc 3 | CTG-007 (CTG-026 y est fusionnée) | jour 3, LEOP |
 | `aocs_sensor_cascade.yaml` | Difficile | 2700 s | Panne de ST1, panne de la tête CSS +X, panne du magnétomètre, puis à T+600 s un **biais gyrométrique persistant de 0,05 °/s** sur les trois voies | CTG-008 → CTG-002 | jour 4 |
 | `aocs_star_tracker_failure.yaml` | Moyen | continu | Panne franche du senseur stellaire | CTG-008 | jour 3 ou 4 |
 | `aocs_wheel_failure.yaml` | Difficile | continu | Défaillance du roulement d'une roue en milieu de passage | CTG-007 | jour 4 (enchaîner avec `transponder_failure.yaml`) |
@@ -229,7 +230,7 @@ la charge cognitive dépasse l'intention pédagogique de la semaine de formation
 
 # Chapitre 2 — Journée de simulation de mission (déroulé pour l'enseignant)
 
-> **Lectures attendues avant cette séance.** Manuel en libre accès *Conception concourante d'engins spatiaux* (REL), chap. 19, §§ 19.1 à 19.6 (pourquoi les agences répètent, structurer une répétition, répartition des rôles, scénariser les phases, bibliothèque de scénarios d'anomalie, débriefing) ; ce guide, chap. 5.10 (catalogue des scénarios) ; manuel du cours, partie 2 (*Opérations d'un CubeSat*), §8.1 (vue d'ensemble du cycle de passage) ; ECSS-E-ST-70C *Ground systems and operations* (31 juillet 2008), §5.5 *Operations teams build-up and training* et §5.6 *Operational validation* (simulations et répétitions avec le simulateur opérationnel, §5.6.2 b).
+> **Lectures attendues avant cette séance.** Manuel libre *Exploitation des missions spatiales* (livre 2), chap. 13, §13.4 (pourquoi les agences simulent, types de simulation, équipe de simulation, conception d'une campagne, des constats aux changements, limites de la simulation) et chap. 17 (traitement des anomalies ; §17.2 la méthode) ; ce guide, chap. 5.10 (catalogue des scénarios) ; livre 2, §16.2.3 (le passage de routine) et chap. 12 (phases de l'exploitation) ; ECSS-E-ST-70C *Ground systems and operations* (31 juillet 2008), §5.5 *Operations teams build-up and training* et §5.6 *Operational validation* (simulations et répétitions avec le simulateur opérationnel, §5.6.2 b).
 
 
 
@@ -307,7 +308,7 @@ Les équipes doivent vérifier :
 
 | Paramètre | Mnémonique (id) | Valeur | Plage attendue | État |
 |-----------|---------------|-------|---------------|--------|
-| Tension du bus | `eps.bus_voltage` (0x0105) | 32.4 V | 29.6 - 34.6 V | Nominal |
+| Tension du bus | `eps.bus_voltage` (0x0105) | 32.4 V | ≥ 28,8 V (contrôle croisé du SoC) ; ligne rouge < 27,7 ou > 34,6 V | Nominal |
 | SoC de la batterie | `eps.bat_soc` (0x0101) | 88 % | > 50 % | Nominal |
 | Production de puissance | `eps.power_gen` (0x0107) | 12 W | faible en culbutage | Nominal |
 | Température de l'OBC | `tcs.temp_obc` (0x0406) | 22 °C | -10 à +50 °C | Nominal |
@@ -623,8 +624,8 @@ Format des cartes :
   tandis que son courant (`aocs.rw2_current`, 0x0251) reste élevé —
   le moteur tente d'entraîner un rotor bloqué — et que l'état de son roulement
   (`aocs.rw2_bearing_health`, 0x0285) s'effondre.
-- **Procédure de reprise.** CTG-026 Reprise après blocage d'un actionneur SCAO /
-  CTG-007 Anomalie de roue de réaction.
+- **Procédure de reprise.** CTG-007 Anomalie de roue de réaction (le cas de la
+  roue bloquée ; CTG-026 n'est plus qu'un renvoi vers elle).
 - **Critère de réussite du passage.** L'équipe identifie la roue concernée dans les
   60 s ; la désactive avec `AOCS_DISABLE_WHEEL(wheel_idx=N)` (S8
   func 2) ; confirme que `aocs.wheels_enabled` (0x0260) = 3 ; vérifie que
@@ -695,7 +696,7 @@ Format des cartes :
   **renvoie `HK_ENABLE` (S3.5) pour chaque SID sauf 1 et 11**,
   car l'amorçage applicatif réapplique
   `default_enabled_sids: [1, 11]` ; rétablit la synchronisation temporelle
-  (`SET_TIME` S9.1) ; désactive à nouveau le mode balise et resélectionne le palier
+  (`SET_TIME` S9.128) ; désactive à nouveau le mode balise et resélectionne le palier
   LOW ; consigne chaque étape perdue ; remplit une fiche d'anomalie.
 - **Questions de débriefing.**
   1. SPACON a-t-il immédiatement reconnu la signature de la balise du chargeur

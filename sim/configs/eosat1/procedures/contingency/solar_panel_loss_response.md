@@ -113,13 +113,13 @@ to match available generation" on the operations loop.
 **Step 5a — Reduce Payload to STANDBY:**
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) — reduce from IMAGING to STANDBY
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) within 10 s
-**Verify:** `eps.power_cons` (0x0106) decreases by >= 12 W
+**Verify:** `eps.power_cons` (0x0106) decreases by >= 3 W
 **GO/NO-GO:** Margin still insufficient after STANDBY -> GO `STEP-5B` | NO-GO `STEP-5D`
 
 **Step 5b — If margin still insufficient, disable FPA cooler:**
 **LABEL:** `STEP-5B`
 **TC:** `FPA_COOLER(on=0)` (Service 8, Subtype 1, func_id 43)
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa`: SID 3 is periodic only every 60 s, so fetch the value this check reads
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa`: SID 3 is periodic only every 60 s, so fetch the value this check reads
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 within 5 s
 **Verify:** `eps.power_cons` (0x0106) decreases by ~15 W
 **GO/NO-GO:** Margin still insufficient with the FPA cooler off -> GO `STEP-5C` | NO-GO `STEP-5D`
@@ -177,7 +177,7 @@ complete.
 - [ ] Operations plan adjusted to fit within available power envelope
 - [ ] Daily trend monitoring initiated
 - [ ] `eps.bat_soc` (0x0101) > 25% and stable or rising
-- [ ] `eps.bus_voltage` (0x0105) > 30.9 V
+- [ ] `eps.bus_voltage` (0x0105) > 28.4 V
 
 ## Off-Nominal Handling
 - If all panels on sun-facing side are lost: Switch to COARSE_SUN immediately.
@@ -193,3 +193,5 @@ complete.
 - If per-panel telemetry is inconsistent (e.g., illuminated face shows 0 A but
   array total is nominal): Suspect telemetry sensor failure rather than panel
   failure. Cross-check with total array current values (0x0103, 0x0104).
+
+**NEXT:** NOM-009 (Routine Health Check, then the interrupted card)

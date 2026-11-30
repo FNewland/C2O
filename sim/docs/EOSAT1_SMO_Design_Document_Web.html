@@ -911,14 +911,14 @@
 </table>
 
 <h2>7.3 Command Dispatch Flow</h2>
-<p>When a telecommand arrives at the simulator, it passes through a multi-stage pipeline that mirrors real flight software behaviour. Phase gating restricts which services are available during early mission phases (e.g., during BOOTLOADER_OPS only S17, S9.1, and S8 functions 42–47 are permitted). Power state checks ensure the target subsystem is actually powered on before accepting commands.</p>
+<p>When a telecommand arrives at the simulator, it passes through a multi-stage pipeline that mirrors real flight software behaviour. Phase gating restricts which services are available during early mission phases (e.g., during BOOTLOADER_OPS only S17, S9.128, and S8 functions 42–47 are permitted). Power state checks ensure the target subsystem is actually powered on before accepting commands.</p>
 
 <pre><code>Raw TC bytes
   │
   ├─ decommutate_packet() → PrimaryHeader + SecondaryHeader + data
   │
   ├─ _check_tc_acceptance(service, subtype, data)
-  │   ├─ Phase gating (bootloader restricts to S17, S9.1, S8 func 42-47)
+  │   ├─ Phase gating (bootloader restricts to S17, S9.128, S8 func 42-47)
   │   ├─ Power state check (is target subsystem powered?)
   │   └─ Returns (accepted: bool, error_code: int)
   │
@@ -961,7 +961,7 @@
   │       └─ trigger_event_action() → may execute S8 auto-response
   │
   ├─ _tick_s12_monitoring() → ServiceDispatcher.check_monitoring()
-  │   └─ Out-of-limit? → S12.9 Transition Report TM
+  │   └─ Out-of-limit? → S12.12 Transition Report TM
   │
   └─ _enqueue_tm(pkt)
       ├─ if downlink_active: tm_queue.put(pkt)
@@ -981,7 +981,7 @@
   │   │   ├─ Decommutate parameters → _params[id], _history[id]
   │   │   └─ Limit check → alarms if out-of-range
   │   ├─ S5: Extract event → alarm_journal (if severity >= 3)
-  │   ├─ S12.9: Monitoring violation → alarm_journal
+  │   ├─ S12.12: Monitoring violation → alarm_journal
   │   └─ S15: Playback data → _tm_dump_data
   │
   ├─ TMArchive.store_parameters(params) — every 10 seconds

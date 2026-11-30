@@ -1,0 +1,48 @@
+<svg viewBox="0 0 640 310" role="img" aria-label="Two receiver block diagrams. Coherent: samples, frequency search and carrier-phase loop, matched filter, timing recovery, decision on the phase, then resolve the phase ambiguity. Non-coherent: samples, coarse frequency correction, tone or differential energy detectors, timing recovery, decision on energy or phase difference.">
+<defs><marker id="c09a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text x="6" y="20" font-size="15.5" font-weight="700" fill="currentColor">Coherent (BPSK, QPSK, coherent GMSK)</text>
+<text x="6" y="186" font-size="15.5" font-weight="700" fill="currentColor">Non-coherent (FSK, DBPSK, discriminator GMSK)</text>
+<g font-size="14.5" fill="currentColor" text-anchor="middle">
+<rect x="4" y="32" width="54" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="31.0" y="69">IQ in</text>
+<line x1="58" y1="64" x2="72" y2="64" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="74" y="32" width="164" height="64" rx="4" class="fig-acc" fill-opacity=".22" stroke="currentColor"/>
+<text x="156.0" y="60">frequency search +</text>
+<text x="156.0" y="78">carrier-phase loop</text>
+<line x1="238" y1="64" x2="252" y2="64" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="254" y="32" width="82" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="295.0" y="60">matched</text>
+<text x="295.0" y="78">filter</text>
+<line x1="336" y1="64" x2="350" y2="64" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="352" y="32" width="64" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="384.0" y="69">timing</text>
+<line x1="416" y1="64" x2="430" y2="64" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="432" y="32" width="64" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="464.0" y="60">decide</text>
+<text x="464.0" y="78">phase</text>
+<line x1="496" y1="64" x2="510" y2="64" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="512" y="32" width="126" height="64" rx="4" class="fig-acc" fill-opacity=".22" stroke="currentColor"/>
+<text x="575.0" y="51">resolve phase</text>
+<text x="575.0" y="69">ambiguity</text>
+<text x="575.0" y="87">(Ch 15)</text>
+<rect x="4" y="198" width="54" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="31.0" y="235">IQ in</text>
+<line x1="58" y1="230" x2="72" y2="230" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="74" y="198" width="126" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="137.0" y="226">coarse</text>
+<text x="137.0" y="244">frequency fix</text>
+<line x1="200" y1="230" x2="214" y2="230" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="216" y="198" width="136" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="284.0" y="226">tone energy or</text>
+<text x="284.0" y="244">phase change</text>
+<line x1="352" y1="230" x2="366" y2="230" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="368" y="198" width="64" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="400.0" y="235">timing</text>
+<line x1="432" y1="230" x2="446" y2="230" stroke="currentColor" marker-end="url(#c09a1)"/>
+<rect x="448" y="198" width="64" height="64" rx="4" fill="none" stroke="currentColor"/>
+<text x="480.0" y="235">decide</text>
+<text x="112.4" y="122" text-anchor="start">needs a residual offset ≪ the loop bandwidth; tracks the</text>
+<text x="320" y="140">Doppler rate; best error rate</text>
+<text x="320" y="284">tolerates a residual offset of a few % of R_b;</text>
+<text x="320" y="302">simpler; costs 1–6 dB</text>
+</g></svg>

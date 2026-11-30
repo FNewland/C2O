@@ -38,8 +38,8 @@ def _last_pack(mock_engine):
 
 
 def _create(dispatcher, scene_id=7, size_mb=4):
-    """S13.1 create-transfer; returns the assigned transfer id."""
-    dispatcher._handle_s13(1, struct.pack(">HH", scene_id, size_mb))
+    """S13.128 create-transfer; returns the assigned transfer id."""
+    dispatcher._handle_s13(128, struct.pack(">HH", scene_id, size_mb))
     return max(dispatcher._s13_transfers)
 
 
@@ -48,9 +48,9 @@ def _create(dispatcher, scene_id=7, size_mb=4):
 class TestCreateTransfer:
 
     def test_create_returns_s13_2_with_transfer_id(self, service_dispatcher, mock_engine):
-        service_dispatcher._handle_s13(1, struct.pack(">HH", 42, 8))
+        service_dispatcher._handle_s13(128, struct.pack(">HH", 42, 8))
         service, subtype, data = _last_pack(mock_engine)
-        assert (service, subtype) == (13, 2)
+        assert (service, subtype) == (13, 129)
         transfer_id = struct.unpack(">H", data[:2])[0]
         assert transfer_id in service_dispatcher._s13_transfers
 
@@ -74,7 +74,7 @@ class TestCreateTransfer:
 
     def test_uncatalogued_scene_is_refused_when_a_payload_is_attached(
             self, service_dispatcher, mock_engine):
-        """2026-08b PL-c: S13.1 binds to a REAL product.
+        """2026-08b PL-c: S13.128 binds to a REAL product.
 
         This test used to assert that a transfer opened successfully for
         scene 1 against a freshly-configured (therefore EMPTY) catalogue, and
@@ -87,9 +87,9 @@ class TestCreateTransfer:
         payload = PayloadBasicModel()
         payload.configure({"image_size_mb": 12.0, "total_storage_mb": 20000.0})
         mock_engine.subsystems["payload"] = payload
-        service_dispatcher._handle_s13(1, struct.pack(">HH", 1, 0))
+        service_dispatcher._handle_s13(128, struct.pack(">HH", 1, 0))
         assert service_dispatcher._s13_transfers == {}
-        assert _last_pack(mock_engine)[:2] == (13, 4), "expected a TM(13,4) NAK"
+        assert _last_pack(mock_engine)[:2] == (13, 131), "expected a TM(13,131) NAK"
 
     def test_catalogued_scene_is_sized_from_the_product(
             self, service_dispatcher, mock_engine):
@@ -105,7 +105,7 @@ class TestCreateTransfer:
         assert cap["success"], cap
         mock_engine.subsystems["payload"] = payload
         # `size_mb` on the wire is deliberately wrong — it must be ignored.
-        service_dispatcher._handle_s13(1, struct.pack(">HH", 77, 999))
+        service_dispatcher._handle_s13(128, struct.pack(">HH", 77, 999))
         tid = max(service_dispatcher._s13_transfers)
         xfer = service_dispatcher._s13_transfers[tid]
         assert xfer["size_bytes"] == payload.image_size_bytes(
@@ -131,7 +131,7 @@ class TestCreateTransfer:
 
     def test_short_create_request_is_rejected_without_session(
             self, service_dispatcher, mock_engine):
-        service_dispatcher._handle_s13(1, b"\x00")  # < 4 bytes
+        service_dispatcher._handle_s13(128, b"\x00")  # < 4 bytes
         assert service_dispatcher._s13_transfers == {}
         assert _packs(mock_engine) == []
 
@@ -143,9 +143,9 @@ class TestSegmentDownload:
     def test_segment_returns_block_and_advances_progress(
             self, service_dispatcher, mock_engine):
         tid = _create(service_dispatcher)
-        service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 5))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 5))
         service, subtype, data = _last_pack(mock_engine)
-        assert (service, subtype) == (13, 4)
+        assert (service, subtype) == (13, 131)
         got_tid, got_seg = struct.unpack(">HH", data[:4])
         assert (got_tid, got_seg) == (tid, 5)
         assert len(data) == 4 + BLOCK_BYTES
@@ -153,14 +153,14 @@ class TestSegmentDownload:
 
     def test_segment_for_unknown_transfer_is_naked(
             self, service_dispatcher, mock_engine):
-        """Unknown transfer id must produce a short S13.4 with no block payload.
+        """Unknown transfer id must produce a short S13.131 with no block payload.
 
         The operator's client distinguishes "here is your block" from "no such
-        transfer" purely by the length of the S13.4 it gets back.
+        transfer" purely by the length of the S13.131 it gets back.
         """
-        service_dispatcher._handle_s13(3, struct.pack(">HH", 4242, 0))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", 4242, 0))
         service, subtype, data = _last_pack(mock_engine)
-        assert (service, subtype) == (13, 4)
+        assert (service, subtype) == (13, 131)
         assert data == struct.pack(">H", 4242), (
             "NAK for an unknown transfer must not carry a data block")
         assert service_dispatcher._s13_transfers == {}, (
@@ -171,7 +171,7 @@ class TestSegmentDownload:
         tid = _create(service_dispatcher)
         service_dispatcher._s13_transfers[tid]["status"] = "PAUSED"
         mock_engine.tm_builder._pack_tm.reset_mock()
-        responses = service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 1))
+        responses = service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 1))
         assert responses == []
         assert _packs(mock_engine) == []
         assert service_dispatcher._s13_transfers[tid]["blocks_sent"] == 0
@@ -179,14 +179,14 @@ class TestSegmentDownload:
     def test_short_segment_request_is_ignored(self, service_dispatcher, mock_engine):
         tid = _create(service_dispatcher)
         mock_engine.tm_builder._pack_tm.reset_mock()
-        assert service_dispatcher._handle_s13(3, struct.pack(">H", tid)) == []
+        assert service_dispatcher._handle_s13(130, struct.pack(">H", tid)) == []
         assert _packs(mock_engine) == []
 
     def test_repeated_segment_request_is_idempotent(self, service_dispatcher):
         """Re-requesting a block (ground-side NAK / retransmit) is safe."""
         tid = _create(service_dispatcher)
-        service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 3))
-        service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 3))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 3))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 3))
         assert service_dispatcher._s13_transfers[tid]["blocks_sent"] == 4
 
     def test_out_of_order_segment_rewinds_progress(self, service_dispatcher):
@@ -197,9 +197,9 @@ class TestSegmentDownload:
         block moves the reported progress backwards.
         """
         tid = _create(service_dispatcher)
-        service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 10))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 10))
         assert service_dispatcher._s13_transfers[tid]["blocks_sent"] == 11
-        service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 2))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 2))
         assert service_dispatcher._s13_transfers[tid]["blocks_sent"] == 3
 
 
@@ -209,42 +209,42 @@ class TestEndTransfer:
 
     def test_end_removes_the_session(self, service_dispatcher):
         tid = _create(service_dispatcher)
-        service_dispatcher._handle_s13(5, struct.pack(">H", tid))
+        service_dispatcher._handle_s13(132, struct.pack(">H", tid))
         assert tid not in service_dispatcher._s13_transfers
 
     def test_abort_mid_transfer_leaves_no_state_behind(self, service_dispatcher):
         """Abort after partial delivery: no session, no leaked bookkeeping."""
         tid = _create(service_dispatcher, size_mb=16)
         for seg in range(3):
-            service_dispatcher._handle_s13(3, struct.pack(">HH", tid, seg))
+            service_dispatcher._handle_s13(130, struct.pack(">HH", tid, seg))
         assert service_dispatcher._s13_transfers[tid]["blocks_sent"] == 3
 
-        service_dispatcher._handle_s13(5, struct.pack(">H", tid))
+        service_dispatcher._handle_s13(132, struct.pack(">H", tid))
         assert service_dispatcher._s13_transfers == {}
 
     def test_end_of_unknown_transfer_is_a_no_op(self, service_dispatcher, mock_engine):
-        assert service_dispatcher._handle_s13(5, struct.pack(">H", 999)) == []
+        assert service_dispatcher._handle_s13(132, struct.pack(">H", 999)) == []
         assert _packs(mock_engine) == []
 
     def test_double_end_does_not_raise(self, service_dispatcher):
         tid = _create(service_dispatcher)
-        service_dispatcher._handle_s13(5, struct.pack(">H", tid))
-        service_dispatcher._handle_s13(5, struct.pack(">H", tid))
+        service_dispatcher._handle_s13(132, struct.pack(">H", tid))
+        service_dispatcher._handle_s13(132, struct.pack(">H", tid))
         assert service_dispatcher._s13_transfers == {}
 
     def test_segment_after_abort_is_naked(self, service_dispatcher, mock_engine):
         """A ground station that keeps pulling after an abort gets a NAK."""
         tid = _create(service_dispatcher)
-        service_dispatcher._handle_s13(5, struct.pack(">H", tid))
+        service_dispatcher._handle_s13(132, struct.pack(">H", tid))
         mock_engine.tm_builder._pack_tm.reset_mock()
-        service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 0))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 0))
         service, subtype, data = _last_pack(mock_engine)
-        assert (service, subtype) == (13, 4)
+        assert (service, subtype) == (13, 131)
         assert data == struct.pack(">H", tid)
 
     def test_short_end_request_is_ignored(self, service_dispatcher):
         tid = _create(service_dispatcher)
-        assert service_dispatcher._handle_s13(5, b"\x00") == []
+        assert service_dispatcher._handle_s13(132, b"\x00") == []
         assert tid in service_dispatcher._s13_transfers
 
 
@@ -255,11 +255,11 @@ class TestTransferStatus:
     def test_status_reports_progress(self, service_dispatcher, mock_engine):
         tid = _create(service_dispatcher, size_mb=1)
         total = service_dispatcher._s13_transfers[tid]["total_blocks"]
-        service_dispatcher._handle_s13(3, struct.pack(">HH", tid, 99))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", tid, 99))
 
-        service_dispatcher._handle_s13(9, struct.pack(">H", tid))
+        service_dispatcher._handle_s13(133, struct.pack(">H", tid))
         service, subtype, data = _last_pack(mock_engine)
-        assert (service, subtype) == (13, 10)
+        assert (service, subtype) == (13, 134)
         got_tid, sent, total_blocks, status = struct.unpack(">HIIB", data[:11])
         assert got_tid == tid
         assert sent == 100
@@ -268,18 +268,18 @@ class TestTransferStatus:
 
     def test_status_of_unknown_transfer_returns_nothing(
             self, service_dispatcher, mock_engine):
-        assert service_dispatcher._handle_s13(9, struct.pack(">H", 1234)) == []
+        assert service_dispatcher._handle_s13(133, struct.pack(">H", 1234)) == []
         assert _packs(mock_engine) == []
 
     def test_status_after_abort_returns_nothing(self, service_dispatcher):
         tid = _create(service_dispatcher)
-        service_dispatcher._handle_s13(5, struct.pack(">H", tid))
-        assert service_dispatcher._handle_s13(9, struct.pack(">H", tid)) == []
+        service_dispatcher._handle_s13(132, struct.pack(">H", tid))
+        assert service_dispatcher._handle_s13(133, struct.pack(">H", tid)) == []
 
     def test_status_code_reflects_paused_state(self, service_dispatcher, mock_engine):
         tid = _create(service_dispatcher)
         service_dispatcher._s13_transfers[tid]["status"] = "PAUSED"
-        service_dispatcher._handle_s13(9, struct.pack(">H", tid))
+        service_dispatcher._handle_s13(133, struct.pack(">H", tid))
         _, _, data = _last_pack(mock_engine)
         assert struct.unpack(">HIIB", data[:11])[3] == 2  # PAUSED
 
@@ -293,14 +293,14 @@ class TestConcurrentTransfers:
         b = _create(service_dispatcher, scene_id=2, size_mb=4)
         assert a != b
 
-        service_dispatcher._handle_s13(3, struct.pack(">HH", a, 7))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", a, 7))
         assert service_dispatcher._s13_transfers[a]["blocks_sent"] == 8
         assert service_dispatcher._s13_transfers[b]["blocks_sent"] == 0
 
     def test_aborting_one_transfer_leaves_the_other_running(self, service_dispatcher):
         a = _create(service_dispatcher, scene_id=1)
         b = _create(service_dispatcher, scene_id=2)
-        service_dispatcher._handle_s13(5, struct.pack(">H", a))
+        service_dispatcher._handle_s13(132, struct.pack(">H", a))
         assert a not in service_dispatcher._s13_transfers
         assert service_dispatcher._s13_transfers[b]["status"] == "ACTIVE"
         assert service_dispatcher._s13_transfers[b]["scene_id"] == 2
@@ -316,9 +316,9 @@ class TestConcurrentTransfers:
         """
         a = _create(service_dispatcher, scene_id=1)
         b = _create(service_dispatcher, scene_id=2)
-        service_dispatcher._handle_s13(3, struct.pack(">HH", a, 4))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", a, 4))
         block_a = _last_pack(mock_engine)[2][4:]
-        service_dispatcher._handle_s13(3, struct.pack(">HH", b, 4))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", b, 4))
         block_b = _last_pack(mock_engine)[2][4:]
         assert block_a == block_b
 
@@ -342,14 +342,14 @@ class TestConcurrentTransfers:
                                 "lines": 2048})
         mock_engine.subsystems["payload"] = payload
 
-        service_dispatcher._handle_s13(1, struct.pack(">HH", 11, 0))
+        service_dispatcher._handle_s13(128, struct.pack(">HH", 11, 0))
         a = max(service_dispatcher._s13_transfers)
-        service_dispatcher._handle_s13(1, struct.pack(">HH", 12, 0))
+        service_dispatcher._handle_s13(128, struct.pack(">HH", 12, 0))
         b = max(service_dispatcher._s13_transfers)
 
-        service_dispatcher._handle_s13(3, struct.pack(">HH", a, 4))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", a, 4))
         block_a = _last_pack(mock_engine)[2][4:]
-        service_dispatcher._handle_s13(3, struct.pack(">HH", b, 4))
+        service_dispatcher._handle_s13(130, struct.pack(">HH", b, 4))
         block_b = _last_pack(mock_engine)[2][4:]
 
         assert len(block_a) == BLOCK_BYTES
@@ -368,16 +368,16 @@ class TestUnsupportedRequests:
 
     def test_dispatch_routes_service_13(self, service_dispatcher, mock_engine):
         """The public dispatch() entry point reaches the S13 handler."""
-        service_dispatcher.dispatch(13, 1, struct.pack(">HH", 3, 1))
+        service_dispatcher.dispatch(13, 128, struct.pack(">HH", 3, 1))
         assert service_dispatcher._s13_transfers, "dispatch() did not reach S13"
-        assert _last_pack(mock_engine)[:2] == (13, 2)
+        assert _last_pack(mock_engine)[:2] == (13, 129)
 
     def test_abandoned_transfer_is_not_auto_reaped(self, service_dispatcher):
         """There is no S13 session timeout — sessions live until ended.
 
         Documents a known gap rather than asserting a behaviour that exists: a
         dump abandoned by a lost pass stays in ``_s13_transfers`` forever, so
-        the only cleanup is an explicit S13.5. If a timeout is ever added, this
+        the only cleanup is an explicit S13.132. If a timeout is ever added, this
         test should be replaced with one that asserts the expiry.
         """
         tid = _create(service_dispatcher)

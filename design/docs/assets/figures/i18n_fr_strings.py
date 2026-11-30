@@ -49,55 +49,55 @@ PER_FIGURE = {
     "half-power beamwidth\n(shaded)": "ouverture à\nmi-puissance (grisée)",
     "sidelobes\n(−17.6 dB first)": "lobes secondaires\n(premier à −17,6 dB)",
     "half-power beamwidth (shaded)": "ouverture à mi-puissance (zone grisée)",
-    "Antenna gain patterns at 2.25 GHz — high-gain dish vs low-gain patch":
-        "Diagrammes de rayonnement à 2,25 GHz — parabole à grand gain et patch à faible gain",
+    "Antenna gain patterns at 2.25 GHz\nhigh-gain dish vs low-gain patch":
+        "Diagrammes de rayonnement à 2,25 GHz\nparabole à grand gain et patch à faible gain",
 },
 # ---------------------------------------------------------------- Ch 10
 "fig_aocs_loop": {
     "Controller": "Correcteur",
     "control law\n(PD / PID)": "loi de commande\n(PD / PID)",
     "Actuators": "Actionneurs",
-    "wheels, magnetorquers,\nthrusters": ("roues, magnétocoupleurs,\npropulseurs", 0.9),
-    "Spacecraft dynamics": "Dynamique de l'engin",
+    "wheels,\nmagnetorquers,\nthrusters": "roues,\nmagnétocoupleurs,\npropulseurs",
+    "Spacecraft\ndynamics": "Dynamique\nde l'engin",
     "reference\nattitude $q_{ref}$": "attitude de\nréférence $q_{ref}$",
     "error": "erreur",
     "torque\ndemand": "couple\ndemandé",
     "Disturbance torques $T_{ext}$": "Couples perturbateurs $T_{ext}$",
     "gravity gradient, drag, SRP,\nresidual magnetic dipole (§10.2)":
-        ("gradient de gravité, traînée, radiation solaire,\ndipôle magnétique résiduel (§10.2)", 0.86),
+        "gradient de gravité, traînée, pression\nsolaire, dipôle magnétique résiduel (§10.2)",
     "true\nattitude\n$q, \\omega$": "attitude\nréelle\n$q, \\omega$",
     "Sensors": "Capteurs",
-    "star tracker, Sun sensors,\nmagnetometer, gyros": ("senseur stellaire, senseurs\nsolaires, magnétomètre, gyros", 0.88),
+    "star tracker,\nSun sensors,\nmagnetometer, gyros": "senseur stellaire,\nsenseurs solaires,\nmagnétomètre, gyros",
     "Attitude estimator": "Estimateur d'attitude",
     "Kalman filter fuses the\nmeasurements into $\\hat{q}, \\hat{\\omega}$":
         "le filtre de Kalman fusionne\nles mesures en $\\hat{q}, \\hat{\\omega}$",
     "measurements": "mesures",
     "estimated\nattitude $\\hat{q}$": "attitude\nestimée $\\hat{q}$",
     "sensor noise, bias, misalignment": "bruit, biais et désalignement des capteurs",
-    "The loop runs in the flight software; the same structure applies to every "
+    "The loop runs in the flight software; the same structure applies\nto every "
     "sensor/actuator architecture in this chapter.":
-        "La boucle s'exécute dans le logiciel de vol ; la même structure vaut pour toutes "
+        "La boucle s'exécute dans le logiciel de vol ; la même structure vaut pour\ntoutes "
         "les architectures capteurs/actionneurs du chapitre.",
 },
 # ---------------------------------------------------------------- Ch 09
 "fig_battery_dod": {
-    "1 year LEO (~5500 cycles)": "1 an en LEO (env. 5500 cycles)",
-    "Typical 5-yr LEO design:\nDoD = 30 % → 27 k cycles": "Conception type, LEO 5 ans :\nDoD = 30 % → 27 000 cycles",
+    "NMC (fit)": "NMC (ajustement)",
+    "NCA (fit)": "NCA (ajustement)",
+    "LFP (fit)": "LFP (ajustement)",
+    "Measured (Preger et al. 2020)": "Mesures (Preger et al. 2020)",
+    "1-yr LEO": "LEO 1 an",
+    "3-yr LEO": "LEO 3 ans",
+    "5-yr LEO": "LEO 5 ans",
+    "EOSat-3U: 22 Wh pack,\nDoD 13 % → 29 k cycles": "EOSat-3U : batterie de 22 Wh,\nDoD 13 % → 29 000 cycles",
     "Depth of discharge (% of full capacity)": "Profondeur de décharge (% de la capacité totale)",
-    "Cycles to end of life (knee)": "Cycles jusqu'à la fin de vie (coude)",
-    "Battery cycle life vs DoD — Li-ion families (illustrative)":
-        "Durée de vie en cycles selon la DoD — familles Li-ion (indicatif)",
-    "Heritage (LiCoO2)": "Ancienne génération (LiCoO2)",
-    "Aerospace (NCA/NMC)": "Qualité spatiale (NCA/NMC)",
-    "LFP (high-life)": "LFP (longue durée de vie)",
-    "5-year LEO (27 500 cycles)": "LEO 5 ans (27 500 cycles)",
-    "10-year LEO (55 000 cycles)": "LEO 10 ans (55 000 cycles)",
+    "Cycles to 80 % capacity": "Cycles jusqu'à 80 % de la capacité",
+    "Cycle life vs DoD — commercial 18650 cells, 25 °C": "Durée de vie selon la DoD — éléments 18650 commerciaux, 25 °C",
 },
 # ---------------------------------------------------------------- Ch 07
 "fig_beta_eclipse": {
     "ISS envelope ±(i + 23.4°) = ±75°": "Enveloppe ISS ±(i + 23,4°) = ±75°",
     "β* = 70° at 400 km — fully sunlit beyond": "β* = 70° à 400 km — sans éclipse au-delà",
-    "SSO band -24° … -17° (set by LTAN)": "Bande SSO −24° … −17° (fixée par la LTAN)",
+    "SSO band −24° … −17° (set by LTAN)": "Bande SSO −24° … −17° (fixée par la LTAN)",
     "Day of year": "Jour de l'année",
     "β-angle (deg)": "Angle β (°)",
     "β-angle through the year": "Angle β au cours de l'année",
@@ -117,16 +117,17 @@ PER_FIGURE = {
     "Qty": "Qté",
     "Mass\n(g)": "Masse\n(g)",
     "Power\n(W)": "Puiss.\n(W)",
-    "Cost\n(kEUR)": "Coût\n(k€)",
-    "Lowest\nTRL": "TRL\nmin.",
-    "Longest\nlead (wk)": "Délai\n(sem.)",
-    "Indent = BOM level (0 spacecraft, 1 subsystem, 2 assembly, 3 component, 4 part).\n"
-    "Bold rows are roll-ups of the rows beneath them.":
-        "Retrait = niveau de nomenclature (0 satellite, 1 sous-système, 2 ensemble, 3 composant, 4 pièce).\n"
-        "Les lignes en gras consolident les lignes situées en dessous.",
+    "Cost\n(kCAD)": "Coût\n(k\\$ CA)",
+    "TRL\n(min)": "TRL\nmin.",
+    "Lead\n(wk)": "Délai\n(sem.)",
+    "Indent = BOM level (0 spacecraft, 1 subsystem, 2 assembly,\n"
+    "3 component, 4 part). Bold rows are roll-ups of the rows beneath them.":
+        "Retrait = niveau de nomenclature (0 satellite, 1 sous-système,\n"
+        "2 ensemble, 3 composant, 4 pièce). Les lignes en gras consolident\n"
+        "les lignes situées en dessous.",
     "Spacecraft": "Satellite",
     "Structure": "Structure",
-    "Electrical power (EPS)": "Énergie (EPS)",
+    "Electrical power": "Énergie",
     "Solar array assembly": "Générateur solaire",
     "Solar cell string": "Chaîne de cellules",
     "Azur 3G30C cell": "Cellule Azur 3G30C",
@@ -139,19 +140,21 @@ PER_FIGURE = {
     "Communications": "Télécommunications",
     "Payload (imager)": "Charge utile (imageur)",
     "Harness": "Harnais",
-    "Roll-up rules: mass, power and cost are quantity-weighted sums of the children;\n"
-    "TRL is the minimum and lead time the maximum over the children.  "
+    "Roll-up rules: mass, power and cost are quantity-weighted sums of the\n"
+    "children; TRL is the minimum and lead time the maximum over the children.\n"
     "Leaf values are per unit (illustrative).":
-        "Consolidation : masse, puissance et coût sont les sommes des enfants pondérées par les quantités ;\n"
-        "le TRL est le minimum et le délai le maximum des enfants. Valeurs des feuilles par unité (indicatives).",
+        "Consolidation : masse, puissance et coût sont les sommes des enfants\n"
+        "pondérées par les quantités ; le TRL est le minimum et le délai le\n"
+        "maximum des enfants. Valeurs des feuilles par unité (indicatives).",
 },
 # ---------------------------------------------------------------- Ch 02
 "fig_canadian_sector": {
     "The Canadian space sector — illustrative map of actors": "Le secteur spatial canadien — carte indicative des acteurs",
     "Federal": "Fédéral",
     "· Canadian Space Agency (CSA)": "· Agence spatiale canadienne (ASC)",
-    "· ISED (spectrum / RSSSA)": "· ISDE (spectre / LSTS)",
-    "· Global Affairs Canada (export)": ("· Affaires mondiales Canada (export.)", 0.92),
+    "· ISED (spectrum licensing)": "· ISDE (licences de spectre)",
+    "· Global Affairs Canada (GAC)": "· Affaires mondiales Canada (AMC)",
+    "· GAC: RSSSA, export permits": "· AMC : LSTS, licences d'exportation",
     "Industry primes": "Maîtres d'œuvre",
     "New space": "New Space",
     "· GHGSat (methane)": "· GHGSat (méthane)",
@@ -173,8 +176,8 @@ PER_FIGURE = {
     "· Defence ISR · Disaster response · Forestry & agriculture":
         "· Renseignement et surveillance (défense) · catastrophes · forêts et agriculture",
     "· Indigenous community-led monitoring": "· Surveillance menée par les communautés autochtones",
-    "· MDA · Telesat": "· MDA · Telesat",
-    "· Magellan · Maxar Canada": "· Magellan · Maxar Canada",
+    "· MDA Space · Telesat": "· MDA Space · Telesat",
+    "· Magellan Aerospace": "· Magellan Aerospace",
     "· ABB Canada": "· ABB Canada",
     "· Kepler Communications": "· Kepler Communications",
     "· NorthStar (SSA)": "· NorthStar (SSA)",
@@ -186,21 +189,21 @@ PER_FIGURE = {
 },
 # ---------------------------------------------------------------- Ch 12
 "fig_cds_envelope": {
-    "deployment switches\n(−Z rail ends, ≥ 1 per\naccessible rail face)":
-        "interrupteurs de déploiement\n(extrémités −Z des rails,\n≥ 1 par face accessible)",
+    "deployment switches\n(−Z rail ends; CDS: at least\none, actuated in the deployer)":
+        "interrupteurs de déploiement\n(extrémités −Z des rails ; CDS : au\nmoins un, actionné dans le déployeur)",
     "6.5 mm protrusion\nenvelope on ±X/±Y faces\n(between rails, stowed)":
         "saillie max. 6,5 mm\nsur les faces ±X/±Y\n(entre les rails, replié)",
     "RBF pin access\n(accessible in the deployer)": "accès à la goupille RBF\n(dans le déployeur)",
-    "CG within 2 cm of the\ngeometric centre": "CdG à moins de 2 cm\ndu centre géométrique",
+    "CG within ±2 cm (X, Y)\nand ±7 cm (Z) of the\ngeometric centre (3U)": "CdG à ±2 cm (X, Y)\net ±7 cm (Z) du centre\ngéométrique (3U)",
     "hard-anodised Al rails\n(4 ×, 8.5 × 8.5 mm)": "rails Al anodisé dur\n(4 ×, 8,5 × 8,5 mm)",
     "rail-end contact pads\n(stand-offs)": "patins de contact en bout\nde rail (entretoises)",
     "Side view (X–Z)": "Vue de côté (X–Z)",
     "CG box\n±20 mm": "boîte CdG\n±20 mm",
-    "rails slide in the deployer guide channels;\nno protrusion beyond the rail envelope except\n"
-    "the 6.5 mm allowance between the rails":
-        "les rails coulissent dans les glissières du déployeur ;\naucune saillie hors de l'enveloppe des rails, "
-        "sauf\nla tolérance de 6,5 mm entre les rails",
-    "PC/104 stack inside": "pile PC/104 à l'intérieur",
+    "rails slide in the deployer guide channels;\nno protrusion beyond the rail envelope\n"
+    "except the 6.5 mm allowance\nbetween the rails":
+        "les rails coulissent dans les\nglissières du déployeur ; aucune saillie\nhors de l'enveloppe des rails, sauf la\n"
+        "tolérance de 6,5 mm entre les rails",
+    "PC/104 stack\ninside": "pile PC/104\nà l'intérieur",
     "End view (X–Y), 1U cross-section": "Vue en bout (X–Y), section 1U",
 },
 # ---------------------------------------------------------------- Ch 04
@@ -208,19 +211,22 @@ PER_FIGURE = {
     "Mission operations timeline (representative LEO mission)":
         "Chronologie des opérations (mission LEO représentative)",
     "LEOP": "LEOP",
-    "Days 0–7": "Jours 0 à 7",
-    "Sequential power-on,\nantenna deploy,\nfirst contact, detumble":
-        ("mise sous tension\nséquentielle, antenne\ndéployée, 1er contact,\namortissement", 0.88),
-    "Weeks 1–6": "Semaines 1 à 6",
-    "Subsystem checkouts,\npayload calibration,\nfirst light":
-        ("vérification des\nsous-systèmes,\nétalonnage charge utile,\npremière lumière", 0.88),
-    "Years 1–N": "Années 1 à N",
+    "1–3 days": "1 à 3 jours",
+    "Separation, antenna deploy,\nfirst contact, detumble,\ninitial health check":
+        "séparation, déploiement d'antenne,\npremier contact, amortissement,\nbilan de santé initial",
+    "2–4 weeks": "2 à 4 semaines",
+    "Subsystem checkout,\npayload calibration, first light,\norbit determination":
+        "vérification des sous-systèmes,\nétalonnage charge utile, première\nlumière, restitution d'orbite",
+    "Months to years": "Mois à années",
     "Pass planning, imaging, downlink,\nmomentum management,\nanomaly response":
         "planification des passages, prises\nde vue, transmission au sol, gestion\ndu moment cinétique, anomalies",
-    "EOL / disposal": "Fin de vie",
-    "≤ 25-yr clock": "délai ≤ 25 ans",
-    "De-orbit burn /\npassivation;\ndecay clock starts":
-        "manœuvre de désorbitation /\npassivation ; le décompte\nde rentrée commence",
+    "Extended ops": "Prolongation",
+    "Beyond design life": "Hors durée nominale",
+    "Continued operations\nwith degraded performance": "poursuite des opérations\navec performances dégradées",
+    "Disposal": "Fin de vie",
+    "Days to months": "Jours à mois",
+    "Passivation; de-orbit\nmanoeuvre or natural decay\n(≤ 25-yr decay clock)":
+        "passivation ; manœuvre de\ndésorbitation ou rentrée naturelle\n(délai de rentrée ≤ 25 ans)",
     "time": "temps",
 },
 # ---------------------------------------------------------------- Ch 16
@@ -235,52 +241,55 @@ PER_FIGURE = {
     "± 1σ accuracy band": "bande de précision ± 1σ",
 },
 "fig_cost_scurve": {
-    "Total mission cost (kEUR)": "Coût total de la mission (k€)",
+    "Total mission cost (kCAD)": "Coût total de la mission (k\\$ CA)",
     "Probability that cost ≤ x": "Probabilité que le coût soit ≤ x",
-    "point estimate (CBE)\n456.8 kEUR → P47": "estimation ponctuelle (CBE)\n456,8 k€ → P47",
-    "right-skewed tail →": "queue asymétrique à droite →",
-    "cost reserve P50 → P80\n= 31 kEUR": "réserve pour coûts P50 → P80\n= 31 k€",
-    "Monte Carlo, 200 000 draws, elements independent:\n"
-    "  COTS bus hardware (5.0): normal, ± 10 %\n"
-    "  Custom payload (4.0): lognormal, ± 30 %\n"
-    "  Integration and test (6.0): lognormal, ± 25 %\n"
-    "  Software (7.0): triangular, ± 40 %\n"
-    "  PM / SE / MA (1.0–3.0): uniform, ± 25 %\n"
-    "  Launch (8.0): normal, ± 15 %\n"
-    "  Ground segment (9.0): normal, ± 10 %\n"
-    "  Operations (10.0): uniform, ± 25 %":
-        ("Monte-Carlo, 200 000 tirages, éléments indépendants :\n"
-        "  Matériel plateforme COTS (5.0) : normale, ± 10 %\n"
-        "  Charge utile spécifique (4.0) : log-normale, ± 30 %\n"
-        "  Intégration et essais (6.0) : log-normale, ± 25 %\n"
-        "  Logiciel (7.0) : triangulaire, ± 40 %\n"
-        "  GP / IS / AM (1.0–3.0) : uniforme, ± 25 %\n"
-        "  Lancement (8.0) : normale, ± 15 %\n"
-        "  Segment sol (9.0) : normale, ± 10 %\n"
-        "  Opérations (10.0) : uniforme, ± 25 %", 0.9),
+    "point estimate (CBE)\n889.0 kCAD → P47": "estimation ponctuelle (CBE)\n889,0 k\\$ CA → P47",
+    "right-skewed tail →": "queue étirée à droite →",
+    "cost reserve P50 → P80\n= 56 kCAD": "réserve P50 → P80\n= 56 k\\$ CA",
+    "P50 = 893 kCAD": "P50 = 893 k\\$ CA",
+    "P70 = 928 kCAD": "P70 = 928 k\\$ CA",
+    "P80 = 949 kCAD": "P80 = 949 k\\$ CA",
+    "Monte Carlo, 200 000 draws, elements independent (1σ as % of estimate):\n"
+    "  COTS bus hardware (5.0): normal, 1σ = 10 %\n"
+    "  Custom payload (4.0): lognormal, 1σ = 30 %\n"
+    "  Integration and test (6.0): lognormal, 1σ = 25 %\n"
+    "  Software (7.0): triangular, 1σ = 40 %\n"
+    "  PM / SE / MA (1.0–3.0): uniform, 1σ = 25 %\n"
+    "  Launch (8.0): normal, 1σ = 15 %\n"
+    "  Ground segment (9.0): normal, 1σ = 10 %\n"
+    "  Operations (10.0): uniform, 1σ = 25 %":
+        ("Monte-Carlo, 200 000 tirages, éléments indépendants (1σ en % de l'estimation) :\n"
+        "  Matériel plateforme COTS (5.0) : normale, 1σ = 10 %\n"
+        "  Charge utile spécifique (4.0) : log-normale, 1σ = 30 %\n"
+        "  Intégration et essais (6.0) : log-normale, 1σ = 25 %\n"
+        "  Logiciel (7.0) : triangulaire, 1σ = 40 %\n"
+        "  GP / IS / AM (1.0–3.0) : uniforme, 1σ = 25 %\n"
+        "  Lancement (8.0) : normale, 1σ = 15 %\n"
+        "  Segment sol (9.0) : normale, 1σ = 10 %\n"
+        "  Opérations (10.0) : uniforme, 1σ = 25 %"),
 },
 # ---------------------------------------------------------------- Ch 04
 "fig_data_pipeline": {
-    "Instrument": ("Instrument", 0.88),
+    "Instrument": "Instrument",
     "GB/day =\nrate × duty\ncycle": "Go/jour =\ndébit × rapport\ncyclique",
     "On-board\nstorage": "Stockage\nà bord",
     "GB ≥ 1 day\nof data\n(2× margin)": "Go ≥ 1 jour\nde données\n(marge 2×)",
-    "Downlink": ("Liaison\ndescendante", 0.8),
+    "Downlink": "Liaison\ndescendante",
     "GB/pass =\nrate × contact\ntime": "Go/passage =\ndébit × durée\nde contact",
-    "Ground\nreception": ("Réception\nau sol", 0.94),
+    "Ground\nreception": "Réception\nau sol",
     "passes/day,\nstation\nnetwork": "passages/jour,\nréseau de\nstations",
-    "Processing\nL0→L1→L2": ("Traitement\nL0→L1→L2", 0.88),
+    "Processing\nL0→L1→L2": "Traitement\nL0→L1→L2",
     "latency (h):\nalgorithms,\ncompute": "latence (h) :\nalgorithmes,\ncalcul",
     "Archive": "Archive",
     "catalogue,\nAPI, long-term\nstorage": "catalogue,\nAPI, stockage\nà long terme",
-    "User\ndelivery": ("Livraison aux\nutilisateurs", 0.82),
+    "User\ndelivery": "Livraison aux\nutilisateurs",
     "latency (h):\nnetwork\nbandwidth": "latence (h) :\nbande passante\ndu réseau",
     "RF link\n(S/X-band)": "liaison RF\n(bande S/X)",
     "terrestrial\nnetwork": "réseau\nterrestre",
     "Sustainability condition: daily downlink capacity ≥ daily data generated,\n"
     "otherwise on-board storage fills.":
-        "Condition de viabilité : capacité quotidienne de transmission ≥ données produites par jour,\n"
-        "sinon le stockage à bord se remplit.",
+        "Condition de viabilité : capacité quotidienne de transmission ≥ données\n"
+        "produites par jour, sinon le stockage à bord se remplit.",
 },
 # ---------------------------------------------------------------- Ch 11
 "fig_data_volume": {
@@ -295,14 +304,14 @@ PER_FIGURE = {
     "X-band 50 Mbit/s": "Bande X 50 Mbit/s",
     "X-band 200 Mbit/s": "Bande X 200 Mbit/s",
     "Daily downlink capacity (GB/day, log)": "Capacité quotidienne de transmission (Go/jour, log)",
-    "Daily downlink capacity by band  (4 × 8-min passes, single polar station)":
-        "Capacité quotidienne de transmission par bande  (4 passages de 8 min, une station polaire)",
+    "Daily downlink capacity by band\n(4 × 8-min passes, single polar station)":
+        "Capacité quotidienne de transmission par bande\n(4 passages de 8 min, une station polaire)",
     "HK only (5 MB)": "Servitude seule (5 Mo)",
     "Imager, 1 band (0.5 GB)": "Imageur, 1 bande (0,5 Go)",
     "4-band imager (2.5 GB)": "Imageur 4 bandes (2,5 Go)",
     "SAR, compressed (30 GB)": "SAR, compressé (30 Go)",
     "Hyperspectral (60 GB)": "Hyperspectral (60 Go)",
-    "payload\nproduction:": ("production\ncharge utile :", 0.85),
+    "payload\nproduction:": "production\ncharge utile :",
 },
 # ---------------------------------------------------------------- Ch 18
 "fig_fdir_hierarchy": {
@@ -323,11 +332,11 @@ PER_FIGURE = {
     "Detection: subsystem health check": "Détection : contrôle de santé du sous-système",
     "Response: subsystem fallback mode": "Réponse : mode de repli du sous-système",
     "Latency: seconds to minutes": "Latence : secondes à minutes",
-    "e.g. switch to backup star tracker": "p. ex. bascule sur le senseur stellaire de secours",
+    "e.g. switch to backup star tracker": "p. ex. bascule sur le senseur stellaire secours",
     "Level 3": "Niveau 3",
     "System": "Système",
-    "Detection: system-level anomaly detection": "Détection : détection d'anomalies au niveau système",
-    "Response: mode change: enter Safe": "Réponse : changement de mode (passage en survie)",
+    "Detection: system-level anomaly detection": "Détection : anomalies au niveau système",
+    "Response: mode change: enter Safe": "Réponse : changement de mode → survie",
     "Latency: minutes": "Latence : minutes",
     "e.g. transition to safe mode": "p. ex. passage en mode survie",
     "Level 4": "Niveau 4",
@@ -341,17 +350,17 @@ PER_FIGURE = {
     "escalate if the fault is not cleared": "escalade si le défaut persiste",
     "ground override: every autonomous action is\nvisible in telemetry and reversible by command":
         "primauté du sol : toute action autonome est\nvisible en télémesure et réversible par télécommande",
-    "faults enter at the lowest layer that can detect them; the ground is the top level":
-        "un défaut est pris en charge au plus bas niveau capable de le détecter ; le sol est le niveau supérieur",
+    "faults enter at the lowest layer that can detect them;\nthe ground is the top level":
+        "un défaut est pris en charge au plus bas niveau capable de le détecter ;\nle sol est le niveau supérieur",
 },
 "fig_fspl": {
     "1000 km LEO slant": "LEO, oblique 1000 km",
     "polar pass, low elevation": "passage polaire, faible élévation",
-    "GEO direct": "GEO, zénith",
+    "GEO (zenith)": "GEO (zénith)",
     "Slant range (km, log)": "Distance oblique (km, log)",
     "Free-space path loss (dB)": "Affaiblissement en espace libre (dB)",
-    "Free-space path loss vs slant range across frequency bands":
-        "Affaiblissement en espace libre selon la distance oblique, par bande de fréquences",
+    "Free-space path loss vs slant range\nacross frequency bands":
+        "Affaiblissement en espace libre selon la\ndistance oblique, par bande de fréquences",
     "VHF (150 MHz)": "VHF (150 MHz)",
     "UHF (435 MHz)": "UHF (435 MHz)",
     "S-band (2.2 GHz)": "Bande S (2,2 GHz)",
@@ -370,10 +379,10 @@ PER_FIGURE = {
     "• Telemetry processing\n• Telecommand generation\n• Scheduling\n• Monitoring, limit checks\n"
     "• Anomaly management":
         ("• Traitement de la télémesure\n• Génération des TC\n• Ordonnancement\n"
-         "• Surveillance, seuils\n• Gestion des anomalies", 0.94),
-    "Flight\ndynamics\n(FDS)": "Dynamique\ndu vol\n(FDS)",
-    "• Orbit\n  determination\n• Orbit\n  prediction\n• Manoeuvre\n  planning\n• Conjunction\n  assessment":
-        "• Restitution\n  d'orbite\n• Prédiction\n  d'orbite\n• Manœuvres\n• Conjonctions",
+         "• Surveillance, seuils\n• Gestion des anomalies"),
+    "Flight dynamics\nsystem (FDS)": "Dynamique\ndu vol (FDS)",
+    "• Orbit determination\n• Orbit prediction\n• Manoeuvre planning\n• Conjunction assessment":
+        "• Restitution d'orbite\n• Prédiction d'orbite\n• Calcul des manœuvres\n• Analyse des conjonctions",
     "Data network (LAN / VPN between sites)": "Réseau de données (LAN / VPN entre sites)",
     "Mission planning system": "Planification de mission",
     "• Pass scheduling\n• Resource planning (power, data)\n• Conflict resolution":
@@ -393,14 +402,14 @@ PER_FIGURE = {
     "Ottawa": "Ottawa",
     "Longitude (deg)": "Longitude (°)",
     "Latitude (deg)": "Latitude (°)",
-    "Ground track — 600 km Sun-synchronous orbit (i = 97.79°), 1.5 revolutions":
-        "Trace au sol — orbite héliosynchrone à 600 km (i = 97,79°), 1,5 révolution",
+    "Ground track — 600 km Sun-synchronous orbit\n(i = 97.79°), 1.5 revolutions":
+        "Trace au sol — orbite héliosynchrone à 600 km\n(i = 97,79°), 1,5 révolution",
 },
 # ---------------------------------------------------------------- Ch 22
 "fig_gsd": {
     "Aperture diameter (cm)": "Diamètre d'ouverture (cm)",
-    "GSD vs aperture — diffraction and pixel limits  (visible band, λ = 550 nm)":
-        "GSD selon l'ouverture — limites de diffraction et de pixel  (visible, λ = 550 nm)",
+    "GSD vs aperture — diffraction and pixel limits\n(visible band, λ = 550 nm)":
+        "GSD selon l'ouverture : limites de diffraction\net de pixel (visible, λ = 550 nm)",
     "diffraction-limited @ 400 km": "limite de diffraction à 400 km",
     "diffraction-limited @ 500 km": "limite de diffraction à 500 km",
     "diffraction-limited @ 700 km": "limite de diffraction à 700 km",
@@ -420,10 +429,10 @@ PER_FIGURE = {
 # ---------------------------------------------------------------- Ch 22
 "fig_j2_nodal": {
     "Inclination (deg)": "Inclinaison (°)",
-    "Nodal regression rate Ω̇ (°/day)": "Vitesse de régression nodale Ω̇ (°/jour)",
-    "J₂ nodal regression vs inclination — Sun-synchronous condition shown":
-        "Régression nodale due à J₂ selon l'inclinaison — avec la condition d'héliosynchronisme",
-    "SSO target Ω̇ = +0.9856 °/day": "Ω̇ visée en SSO = +0,9856 °/jour",
+    "Nodal regression rate $\\dot{\\Omega}$ (°/day)": "Vitesse de régression nodale $\\dot{\\Omega}$ (°/jour)",
+    "J₂ nodal regression vs inclination\nSun-synchronous condition shown":
+        "Régression nodale due à J₂ selon l'inclinaison\ncondition héliosynchrone",
+    "SSO target $\\dot{\\Omega}$ = +0.9856 °/day": "$\\dot{\\Omega}$ visée en SSO = +0,9856 °/jour",
     "i = 98.2° at 700 km": "i = 98,2° à 700 km",
 },
 "fig_kepler_proof": {
@@ -433,8 +442,8 @@ PER_FIGURE = {
     "GEO (35 786 km)": "GEO (35 786 km)",
     "Altitude (km, log)": "Altitude (km, log)",
     "Orbital period (min, log)": "Période orbitale (min, log)",
-    "Kepler's third law — circular-orbit period vs altitude, checked against known orbits":
-        "Troisième loi de Kepler — période d'une orbite circulaire selon l'altitude, comparée à des orbites connues",
+    "Kepler's third law — circular-orbit\nperiod vs altitude":
+        "Troisième loi de Kepler — période d'une\norbite circulaire selon l'altitude",
 },
 }
 
@@ -446,8 +455,8 @@ PER_FIGURE.update({
     "ITU API filing (by ISED)": "dépôt de l'API à l'UIT (par ISDE)",
     "MIFR entry → radio licence": "inscription au MIFR → licence radio",
     "Start spectrum work in Phase A: ITU coordination alone can take\nlonger than the whole development schedule.":
-        "Lancez les démarches de spectre dès la phase A : la seule coordination UIT peut durer\n"
-        "plus longtemps que tout le calendrier de développement.",
+        "Lancez les démarches de spectre dès la phase A : la seule\n"
+        "coordination UIT peut durer plus que tout le développement.",
     "Months after project kick-off": "Mois après le lancement du projet",
     "ISED pre-application (2–4 wk)": "Préconsultation ISDE (2–4 sem.)",
     "ISED technical review (3–6 mo)": "Examen technique ISDE (3–6 mois)",
@@ -458,7 +467,7 @@ PER_FIGURE.update({
 # ---------------------------------------------------------------- Ch 01
 "fig_lifecycle": {
     "Concept\nStudies": "Études\nde concept",
-    "Pre-Phase A": "Pré-phase A",
+    "Pre-Phase A / 0": "Pré-phase A / 0",
     "Concept &\nTech Dev": "Concept et\ndév. techno.",
     "Preliminary\nDesign": "Conception\npréliminaire",
     "Final\nDesign": "Conception\nfinale",
@@ -472,23 +481,23 @@ PER_FIGURE.update({
 },
 # ---------------------------------------------------------------- Ch 11
 "fig_link_budget": {
-    "→ EIRP = +7.5 dBW": "→ PIRE = +7,5 dBW",
-    "Transmit power (2 W)": "Puissance d'émission (2 W)",
-    "Tx antenna gain (patch)": "Gain d'antenne d'émission (patch)",
-    "Tx line losses": "Pertes de ligne à l'émission",
-    "Free-space path loss (2.25 GHz, 1695 km)": "Affaiblissement en espace libre (2,25 GHz, 1695 km)",
-    "Atmospheric loss (10° elevation)": "Affaiblissement atmosphérique (élévation 10°)",
+    "→ EIRP = +4.5 dBW": "→ PIRE = +4,5 dBW",
+    "Transmit power (1 W)": "Puissance d'émission (1 W)",
+    "Tx antenna gain (patch)": "Gain d'antenne d'émission\n(patch)",
+    "Tx line losses": "Pertes de ligne\nà l'émission",
+    "Free-space path loss\n(2.25 GHz, 1695 km)": "Affaiblissement en espace\nlibre (2,25 GHz, 1695 km)",
+    "Atmospheric loss\n(10° elevation)": "Pertes atmosphériques\n(élévation 10°)",
     "Pointing loss": "Perte de dépointage",
     "Polarisation loss": "Perte de polarisation",
-    "Rx antenna gain (3 m dish)": "Gain d'antenne de réception (parabole 3 m)",
-    "System noise temperature (150 K)": "Température de bruit du système (150 K)",
-    "Boltzmann constant (−10·log k)": "Constante de Boltzmann (−10·log k)",
+    "Rx antenna gain\n(3 m dish)": "Gain d'antenne en\nréception (parabole 3 m)",
+    "System noise\ntemperature (150 K)": "Température de bruit\ndu système (150 K)",
+    "Boltzmann constant\n(−10·log k)": "Constante de Boltzmann\n(−10·log k)",
     "Cumulative C/N₀ (dBHz)": "C/N₀ cumulé (dBHz)",
-    "S-band downlink link budget — waterfall (500 km SSO, 10° elevation)":
-        "Bilan de liaison descendante en bande S — cascade (SSO 500 km, élévation 10°)",
-    "Received C/N₀ = 83.4 dBHz": "C/N₀ reçu = 83,4 dBHz",
-    "Required C/N₀ = 73.0 dBHz (5 Mbit/s)": "C/N₀ requis = 73,0 dBHz (5 Mbit/s)",
-    "Link margin = 83.4 − 73.0 = +10.4 dB": "Marge de liaison = 83,4 − 73,0 = +10,4 dB",
+    "S-band downlink budget — waterfall\n(500 km SSO, 10° elevation)":
+        "Bilan de liaison descendante en bande S\n(SSO 500 km, élévation 10°)",
+    "Received C/N₀ = 80.4 dBHz": "C/N₀ reçu = 80,4 dBHz",
+    "Required C/N₀ = 73.0 dBHz (4 Mbit/s)": "C/N₀ requis = 73,0 dBHz (4 Mbit/s)",
+    "Link margin\n80.4 − 73.0 = +7.4 dB": "Marge de liaison\n80,4 − 73,0 = +7,4 dB",
 },
 # ---------------------------------------------------------------- Ch 08
 "fig_mass_budget": {
@@ -501,13 +510,13 @@ PER_FIGURE.update({
     "Propulsion — 0.4 kg": "Propulsion — 0,4 kg",
     "Thermal — 0.2 kg": "Thermique — 0,2 kg",
     "Dry-mass distribution — 8.5 kg CBE": "Répartition de la masse sèche — CBE 8,5 kg",
-    "Phase A\n20%×20%": ("Phase A\n20 %×20 %", 0.82),
-    "Phase B\n10%×15%": ("Phase B\n10 %×15 %", 0.82),
-    "Phase C\n5%×10%": ("Phase C\n5 %×10 %", 0.82),
-    "Phase D\n0%×5%": ("Phase D\n0 %×5 %", 0.82),
-    "(equipment maturity × system margin, Table 8.3)": "(maturité des équipements × marge système, tableau 8.3)",
+    "Phase A\n20%×20%": "Phase A\n20 %×20 %",
+    "Phase B\n10%×10%": "Phase B\n10 %×10 %",
+    "Phase C\n5%×5%": "Phase C\n5 %×5 %",
+    "Phase D\n0%×0%": "Phase D\n0 %×0 %",
+    "(equipment maturity × system margin, Table 8.4)": "(maturité des équipements × marge système, tableau 8.4)",
     "Mass (kg)": "Masse (kg)",
-    "ECSS margin envelope by phase": "Enveloppe de marges ECSS par phase",
+    "Margin envelope by phase": "Enveloppe de marges par phase",
     "Dry mass (CBE)": "Masse sèche (CBE)",
     "Margin: equipment + system (compound)": "Marge : équipements + système (cumulées)",
 },
@@ -516,62 +525,61 @@ PER_FIGURE.update({
     # mode names are flight-software enums (DNT); descriptions are translated
     "SAFE MODE": "SAFE (mode survie)",
     "magnetorquers only": "magnétocoupleurs seuls",
-    "standby, Sun-pointing, 4.0 W": ("veille, pointage Soleil, 4,0 W", 0.9),
-    "fine pointing, 8.0 W": "pointage fin, 8,0 W",
-    "reduced ops, 3.5 W": ("activité réduite, 3,5 W", 0.8),
+    "standby,\nSun-pointing, 5.0 W": "veille,\npointage Soleil, 5,0 W",
+    "fine pointing, 13.5 W": "pointage fin, 13,5 W",
+    "reduced ops, 4.5 W": "activité réduite, 4,5 W",
     "S-band, 10.0 W": "bande S, 10,0 W",
-    "survival only, magnetic Sun-pointing, beacon, 2.0 W — holds until the ground intervenes":
-        "survie seule, pointage solaire magnétique, balise, 2,0 W — maintenu jusqu'à intervention du sol",
+    "survival only, magnetic Sun-pointing, beacon, 4.0 W —\nholds until the ground intervenes":
+        "survie seule, pointage solaire magnétique, balise, 4,0 W —\nmaintenu jusqu'à intervention du sol",
     "separation from deployer": "séparation du déployeur",
     "angular rate < threshold": "vitesse angulaire < seuil",
     "schedule, SoC > limit": "planning, SoC > limite",
     "complete": "terminé",
-    "station in view, link up": "station en visibilité, liaison établie",
+    "station in view,\nlink up": "station en visibilité,\nliaison établie",
     "complete / LOS": "terminé / LOS",
     "Sun not\nin view": "Soleil\nnon visible",
     "Sun in\nview": "Soleil\nvisible",
     "fault": "défaut",
-    "ground command only": "télécommande sol uniquement",
+    "ground command only": "télécommande sol seule",
     "rate limit exceeded": "vitesse limite dépassée",
 },
 # ---------------------------------------------------------------- Ch 04
 "fig_moe_mop_tpm": {
     "operational problem stated by the users": "problème opérationnel des utilisateurs",
-    "“Timely crop assessments for food security”": "« Évaluer les cultures à temps pour la sécurité alimentaire »",
+    "“Timely crop assessments\nfor food security”": "« Évaluer les cultures à\ntemps pour la sécurité\nalimentaire »",
     "MoE · Measure of Effectiveness": "MoE · mesure d'efficacité",
     "how well the system satisfies the need": "degré de satisfaction du besoin",
-    "“% of crop assessments delivered within\n5 days of acquisition”":
-        "« % des évaluations de cultures livrées\ndans les 5 jours suivant l'acquisition »",
-    "users / stakeholders — evaluated in Phase E": "utilisateurs / parties prenantes — évaluée en phase E",
+    "“% of crop assessments\ndelivered within 5 days\nof acquisition”":
+        "« % des évaluations de\ncultures livrées dans les\n5 jours après l'acquisition »",
+    "users / stakeholders —\nevaluated in Phase E": "utilisateurs / parties\nprenantes — évaluée en phase E",
     "Mission objective": "Objectif de mission",
     "specific, measurable goal": "but précis et mesurable",
-    "“Provide 10 m GSD multispectral imagery,\nrevisit ≤ 5 days, data latency ≤ 24 h”":
-        "« Fournir une imagerie multispectrale de GSD 10 m,\nrevisite ≤ 5 jours, latence des données ≤ 24 h »",
+    "“Provide 10 m GSD\nmultispectral imagery,\nrevisit ≤ 5 days,\ndata latency ≤ 24 h”":
+        "« Fournir une imagerie\nmultispectrale de GSD 10 m,\nrevisite ≤ 5 jours,\nlatence des données ≤ 24 h »",
     "MoP · Measure of Performance": "MoP · mesure de performance",
     "technical performance of the system": "performance technique du système",
     "“GSD ≤ 10 m at nadir”": "« GSD ≤ 10 m au nadir »",
-    "systems engineer — verified in Phase C/D": "ingénieur système — vérifiée en phase C/D",
+    "systems engineer —\nverified in Phase C/D": "ingénieur système —\nvérifiée en phase C/D",
     "Technical requirement": "Exigence technique",
     "verifiable “shall” statement": "énoncé « doit » vérifiable",
-    "“The payload shall achieve GSD ≤ 10 m at nadir\nfrom the operational orbit”":
-        "« La charge utile doit atteindre une GSD ≤ 10 m\nau nadir depuis l'orbite opérationnelle »",
+    "“The payload shall achieve\nGSD ≤ 10 m at nadir from\nthe operational orbit”":
+        "« La charge utile doit\natteindre une GSD ≤ 10 m\nau nadir depuis l'orbite\nopérationnelle »",
     "TPM · Technical Performance Measure": "TPM · indicateur de perf. technique",
-    "design parameter tracked over time": "paramètre de conception suivi dans le temps",
-    "“Current best estimate of imager mass\nversus the 1.5 kg allocation”":
-        "« Meilleure estimation actuelle de la masse\nde l'imageur face à l'allocation de 1,5 kg »",
-    "design team — tracked in every phase": "équipe de conception — suivi à chaque phase",
+    "design parameter tracked over time": "paramètre suivi dans le temps",
+    "“Current best estimate of\nimager mass versus the\n1.5 kg allocation”":
+        "« Meilleure estimation de la\nmasse de l'imageur face à\nl'allocation de 1,5 kg »",
+    "design team — tracked\nin every phase": "équipe de conception —\nsuivi à chaque phase",
     "Level": "Niveau",
-    "Agricultural-monitoring example  ·  owner and when evaluated":
-        "Exemple de surveillance agricole  ·  responsable et moment de l'évaluation",
+    "Example (agricultural monitoring)\nowner · when evaluated":
+        "Exemple (surveillance agricole)\nresponsable · quand évaluée",
 },
 # ---------------------------------------------------------------- Ch 08
 "fig_n2_matrix": {
     "AOCS": "SCAO",
     "Thermal": "Therm.",
-    "Payload": ("Ch. utile", 0.92),
+    "Payload": "Charge\nutile",
     "Struct.": "Struct.",
     "Prop.": "Prop.",
-    "from ↓ / to →": "de ↓ / vers →",
     "Mechanical (M)": "Mécanique (M)",
     "Electrical (E)": "Électrique (E)",
     "Thermal (T)": "Thermique (T)",
@@ -580,19 +588,19 @@ PER_FIGURE.update({
     "Optical (O)": "Optique (O)",
     "Software (S)": "Logiciel (S)",
     "Interface type": "Type d'interface",
-    "N² interface matrix — 6U CubeSat (illustrative), read row → column":
-        "Matrice N² des interfaces — CubeSat 6U (indicatif), lecture ligne → colonne",
+    "N² interface matrix — 6U CubeSat (illustrative)\nread from row → to column":
+        "Matrice N² des interfaces — CubeSat 6U (indicatif)\nlecture de la ligne → vers la colonne",
 },
 # ---------------------------------------------------------------- Ch 17
 "fig_ops_timeline": {
     "Early operations": "Premières opérations",
     "72 h: separation, beacon,\ndeployments, health check": "72 h : séparation, balise,\ndéploiements, bilan de santé",
-    "weeks 1–4: subsystem checkout, AOCS calibration, payload first light":
-        "semaines 1 à 4 : vérification des sous-systèmes, étalonnage SCAO, première lumière",
-    "to month 3: performance characterisation, procedure refinement":
-        "jusqu'au mois 3 : caractérisation des performances, mise au point des procédures",
-    "routine science or service; orbit maintenance; automated passes":
-        "science ou service de routine ; maintien à poste ; passages automatisés",
+    "weeks 1–4: subsystem checkout,\nAOCS calibration, payload first light":
+        "semaines 1 à 4 : vérification des sous-systèmes,\nétalonnage SCAO, première lumière",
+    "to month 3: performance characterisation,\nprocedure refinement":
+        "jusqu'au mois 3 : caractérisation des\nperformances, mise au point des procédures",
+    "routine science or service; orbit\nmaintenance; automated passes":
+        "science ou service de routine ; maintien\nà poste ; passages automatisés",
     "24/7  (3 shifts)": "24 h/24, 7 j/7  (3 quarts)",
     "16/7  (2 shifts)": "16 h/24, 7 j/7  (2 quarts)",
     "8/5  (1 shift, or automated)": "8 h/24, 5 j/7  (1 quart, ou automatisé)",
@@ -605,51 +613,51 @@ PER_FIGURE.update({
 },
 # ---------------------------------------------------------------- Ch 03
 "fig_orbital_lifetime": {
-    "decays within 5 yr — compliant everywhere": "rentrée en moins de 5 ans — conforme partout",
-    "5–25 yr — IADC-compliant, not FCC": "5 à 25 ans — conforme IADC, pas FCC",
-    "> 25 yr — non-compliant without active de-orbit": "> 25 ans — non conforme sans désorbitation active",
+    "< 5 yr: compliant everywhere": "< 5 ans : conforme partout",
+    "5–25 yr: IADC only": "5 à 25 ans : IADC seul",
+    "> 25 yr: active\ndeorbit needed": "> 25 ans : désorbitation\nactive requise",
     "Initial circular altitude (km)": "Altitude circulaire initiale (km)",
-    "Natural orbital lifetime (years, log)": "Durée de vie orbitale naturelle (années, log)",
-    "Approximate orbital lifetime vs altitude (drag-decay rule of thumb — illustrative)":
-        "Durée de vie orbitale approximative selon l'altitude (règle empirique de traînée — indicatif)",
+    "Natural orbital lifetime (years)": "Durée de vie orbitale naturelle (années)",
+    "Orbital lifetime vs altitude, B = m/(C$_D$A)\n(mean solar activity)":
+        "Durée de vie orbitale selon l'altitude, B = m/(C$_D$A)\n(activité solaire moyenne)",
     "FCC 5-year rule": "Règle FCC des 5 ans",
     "IADC 25-year rule": "Règle IADC des 25 ans",
 },
 # ---------------------------------------------------------------- Ch 17
 "fig_pass_geometry": {
     "minimum elevation mask 5°": "masque d'élévation minimale 5°",
-    "≥ 30° elevation: high-rate downlink window": "élévation ≥ 30° : fenêtre de transmission à haut débit",
+    "≥ 30°: high-rate\ndownlink, 2.9 min": "≥ 30° : liaison descendante\nà haut débit, 2,9 min",
     "Time from AOS (min)": "Temps depuis l'AOS (min)",
     "Elevation (deg)": "Élévation (°)",
-    "S-band pass geometry — high-latitude station, 450 km SSO (illustrative)":
-        "Géométrie d'un passage en bande S — station à haute latitude, SSO 450 km (indicatif)",
+    "S-band pass, high-latitude station, 450 km SSO\n(peak 60°, 8.5 min above the 5° mask)":
+        "Passage en bande S, station à haute latitude, SSO 450 km\n(culmination 60°, 8,5 min au-dessus du masque de 5°)",
 },
 # ---------------------------------------------------------------- Ch 10
 "fig_pointing_tree": {
     "Star tracker NEA": "NEA du senseur stellaire",
     "Gyro bias residual": "Biais gyrométrique résiduel",
-    "Time-tag uncertainty": "Incertitude d'étiquetage temporel",
+    "Time-tag uncertainty": "Incertitude de datation",
     "RW micro-vibration": "Microvibrations des RW",
-    "Disturbance torque (gravity grad.)": "Couple perturbateur (gradient de gravité)",
-    "Disturbance torque (drag)": "Couple perturbateur (traînée)",
-    "Thruster minimum impulse": "Impulsion minimale des propulseurs",
+    "Gravity-gradient torque": "Couple de gradient de gravité",
+    "Drag torque": "Couple de traînée",
+    "Thruster minimum impulse": "Impulsion min. des propulseurs",
     "Mounting alignment": "Alignement de montage",
     "Thermal distortion": "Distorsion thermique",
     "Structural flexure": "Flexion structurale",
     "Contribution (1σ, millidegrees)": "Contribution (1σ, millidegrés)",
-    "Pointing error budget — total RSS = 47.9 m°  ·  allocation ≤ 60 m°":
-        "Bilan d'erreurs de pointage — RSS totale = 47,9 m°  ·  allocation ≤ 60 m°",
+    "Pointing error budget (m°)\ntotal RSS = 47.9 m°  ·  allocation ≤ 60 m°":
+        "Bilan d'erreurs de pointage (m°)\nRSS totale = 47,9 m°  ·  allocation ≤ 60 m°",
     "Allocation 60 m°": "Allocation 60 m°",
     "Total RSS 47.9 m°": "RSS totale 47,9 m°",
-    "Knowledge group\nRSS = 13.3 m°": "Groupe connaissance\nRSS = 13,3 m°",
-    "Control group\nRSS = 24.3 m°": "Groupe commande\nRSS = 24,3 m°",
-    "Alignment group\nRSS = 39.1 m°": "Groupe alignement\nRSS = 39,1 m°",
+    "Knowledge group: RSS = 13.3 m°": "Groupe connaissance : RSS = 13,3 m°",
+    "Control group: RSS = 24.3 m°": "Groupe commande : RSS = 24,3 m°",
+    "Alignment group: RSS = 39.1 m°": "Groupe alignement : RSS = 39,1 m°",
 },
 # ---------------------------------------------------------------- Ch 09
 "fig_power_modes": {
     "Generation (W)": "Production (W)",
-    "Power generation across one orbit — sunlit arc and eclipse":
-        "Production d'énergie sur une orbite — arc ensoleillé et éclipse",
+    "Power generation across one orbit": "Production d'énergie sur une orbite",
+    "solar-array\ngeneration": "production du\ngénérateur solaire",
     "eclipse": "éclipse",
     "Solar-array generation": "Production du générateur solaire",
     "Eclipse": "Éclipse",
@@ -664,93 +672,92 @@ PER_FIGURE.update({
 # ---------------------------------------------------------------- Ch 12
 "fig_propulsion_map": {
     "Cold gas · < 1 W (valve)": "Gaz froid · < 1 W (vanne)",
-    "Warm gas / resistojet\n5–15 W": "Gaz chaud / résistojet\n5–15 W",
-    "Green monopropellant\n2–10 W (preheat)": "Monergol vert\n2–10 W (préchauffage)",
-    "Electrospray / FEEP\n20–60 W": "Électronébulisation / FEEP\n20–60 W",
+    "Warm gas / resistojet · 5–15 W": "Gaz chaud / résistojet · 5–15 W",
+    "Green\nmonopropellant\n2–10 W (preheat)": "Monergol vert\n2–10 W\n(préchauffage)",
+    "Electrospray / FEEP\n20–60 W": "Électronébulisation\n/ FEEP, 20–60 W",
     "Hall effect\n50–300 W": "Effet Hall\n50–300 W",
     "CubeSat power envelope ≈ 20–60 W during firing:\nelectrospray fits; Hall-effect thrusters need ≥ 50 W":
         "Puissance disponible sur CubeSat ≈ 20–60 W en poussée :\n"
         "l'électronébulisation convient ; l'effet Hall exige ≥ 50 W",
-    "cold gas: Isp 60 s,\n1.05 kg propellant": "gaz froid : Isp 60 s,\n1,05 kg d'ergols",
-    "green monopropellant: Isp 235 s,\n0.249 kg propellant": "monergol vert : Isp 235 s,\n0,249 kg d'ergols",
-    "electrospray: Isp 1200 s,\n0.048 kg propellant": "électronébulisation : Isp 1200 s,\n0,048 kg d'ergols",
+    "cold gas: Isp 60 s,\n1.05 kg propellant": "gaz froid : Isp 60 s,\n1,05 kg de gaz",
+    "green monoprop.: Isp 235 s,\n0.249 kg propellant": "monergol vert : Isp 235 s,\n0,249 kg d'ergol",
+    "electrospray: Isp 1200 s,\n0.048 kg propellant": "électronébulisation :\nIsp 1200 s, 0,048 kg d'ergol",
     "Thrust": "Poussée",
     "Specific impulse $I_{sp}$ (s)": "Impulsion spécifique $I_{sp}$ (s)",
-    "§12.2.5 design points (ΔV = 112 m/s, 5 kg dry)": "Points de conception du §12.2.5 (ΔV = 112 m/s, 5 kg à sec)",
-    "CubeSat propulsion options: specific impulse versus thrust":
-        "Options de propulsion pour CubeSat : impulsion spécifique selon la poussée",
+    "§12.2.5 design points\n(ΔV = 112 m/s, 5 kg dry)": "Points de conception du §12.2.5\n(ΔV = 112 m/s, 5 kg à sec)",
+    "CubeSat propulsion options:\nspecific impulse versus thrust":
+        "Options de propulsion pour CubeSat :\nimpulsion spécifique selon la poussée",
 },
 # ---------------------------------------------------------------- Ch 15
 "fig_rbd_wheels": {
-    "Configuration A: three wheels in series": "Configuration A : trois roues en série",
-    "all three must work (series)": "les trois doivent fonctionner (série)",
+    "A: three wheels in series": "A : trois roues en série",
+    "all three must work": "les trois doivent fonctionner",
     "Wheel 1": "Roue 1",
     "Wheel 2": "Roue 2",
     "Wheel 3": "Roue 3",
     "Wheel 4": "Roue 4",
     "one wheel failure ends 3-axis control": "la panne d'une roue met fin au contrôle 3 axes",
-    "Configuration B: four wheels, 3-of-4 voting": "Configuration B : quatre roues, vote 3 sur 4",
-    "any three of the four must work (k-of-n)": "3 roues quelconques sur 4 doivent fonctionner (k sur n)",
+    "B: four wheels, 3-of-4 voting": "B : quatre roues, vote 3 sur 4",
+    "any three of the four must work (k-of-n)": "3 roues quelconques sur 4 doivent fonctionner",
     "3\nof\n4": "3\nsur\n4",
-    "one wheel may fail: any three of the four span all three axes\n(pyramid geometry, Chapter 10 §10.3)":
-        "une roue peut tomber en panne : trois roues quelconques couvrent les trois axes\n"
-        "(géométrie pyramidale, chapitre 10, §10.3)",
+    "one wheel may fail: any three span all three axes (Chapter 10 §10.3)":
+        "une panne tolérée : 3 roues couvrent les 3 axes (chap. 10, §10.3)",
 },
 # ---------------------------------------------------------------- Ch 02
 "fig_regulatory_framework": {
     "Space activity": "Activité spatiale",
-    "design · build · launch\noperate · distribute data": ("concevoir · fabriquer · lancer\nexploiter · diffuser", 0.82),
+    "design · build · launch\noperate · distribute data": "concevoir · fabriquer · lancer\nexploiter · diffuser les données",
     "CSA": "ASC",
-    "Canadian Space Agency Act\ncoordination, policy, funding": "Loi sur l'Agence spatiale canadienne\ncoordination, politique, financement",
+    "Canadian Space Agency\nAct: coordination,\npolicy, funding": "Loi sur l'Agence\nspatiale canadienne ;\npolitique, financement",
     "ISED": "ISDE",
-    "Radiocommunication Act (radio licence)\nRSSSA (remote-sensing licence)":
-        ("Loi sur la radiocommunication (radio)\nLSTS (licence de télédétection)", 0.92),
+    "Radiocommunication\nAct: spectrum and\nradio licences": "Loi sur la\nradiocommunication :\nspectre et licences\nradio",
     "GAC": "AMC",
-    "Export and Import Permits Act (ECL)\nControlled Goods Program":
-        ("LLEI (licences d'export. et d'import.)\nProgramme des marchandises contrôlées", 0.9),
+    "RSSSA: remote-sensing\nlicence; Export and\nImport Permits Act": "LSTS (licence de\ntélédétection) ;\nLLEI (exportation,\nimportation)",
+    "PSPC": "SPAC",
+    "Controlled Goods\nProgram (Defence\nProduction Act)": "Programme des\nmarchandises\ncontrôlées (Loi sur la\nproduction de défense)",
     "DND / DRDC": "MDN / RDDC",
-    "National Defence Act\ndual-use technology, classification": "Loi sur la défense nationale\ndouble usage, classification",
+    "National Defence Act;\ndual-use technology,\nsecurity": "Loi sur la défense\nnationale ; double\nusage, sécurité",
     "Transport Canada": "Transports Canada",
-    "launch operations\n(no statute yet — future)": "opérations de lancement\n(pas encore de loi — à venir)",
+    "launch and re-entry\n(Bill C-28, not yet\nin force)": "lancements et rentrées\n(projet de loi C-28,\npas encore en vigueur)",
     "ITU": "UIT",
-    "Radio Regulations\nfrequency coordination, MIFR": ("Règlement des radiocom. (RR)\ncoordination des fréquences, MIFR", 0.85),
+    "Radio Regulations,\nMIFR; filed by ISED\nfor Canada": "Règlement des\nradiocommunications,\nMIFR ; dépôts par\nISDE pour le Canada",
     "UN COPUOS": "CUPEEA (ONU)",
-    "treaty obligations: registration,\ndebris-mitigation guidelines":
-        ("traités : immatriculation,\nlignes directrices sur les débris", 0.92),
-    "missile-technology controls\n(ECL Group 6)": "technologies de missiles\n(LMEC, groupe 6)",
-    "ITU filings are submitted\nby ISED on Canada's behalf": "les dossiers UIT sont déposés\npar ISDE au nom du Canada",
-    "MTCR controls enter the\nECL administered by GAC": "les contrôles du MTCR sont intégrés\nà la LMEC administrée par AMC",
+    "treaties: registration;\ndebris-mitigation\nguidelines": "traités :\nimmatriculation ;\nlignes directrices\nsur les débris",
+    "missile-technology\ncontrols; ECL\nGroup 6, via GAC": "technologies de\nmissiles ; LEC\ngroupe 6, via AMC",
     "Federal regulators and their statutes": "Organismes fédéraux et leurs lois",
     "International bodies": "Organismes internationaux",
 },
 # ---------------------------------------------------------------- Ch 05
 "fig_requirement_hierarchy": {
-    "Stakeholder\nneed": "Besoin des\nparties prenantes",
-    "Mission\nrequirement": "Exigence\nde mission",
-    "System\nrequirements": "Exigences\nsystème",
-    "Subsystem\nrequirements": "Exigences\nsous-système",
-    "Component\nrequirements": "Exigences\ncomposant",
-    "“Timely agricultural monitoring\nfor food security”": "« Surveillance agricole en temps utile\npour la sécurité alimentaire »",
-    "The system shall provide multispectral imagery\nwith GSD ≤ 10 m and revisit ≤ 5 days over the\ntarget region":
-        "Le système doit fournir une imagerie multispectrale\nde GSD ≤ 10 m avec une revisite ≤ 5 jours\nsur la région cible",
-    "derives": "dérive",
-    "The payload shall achieve\nGSD ≤ 10 m at nadir from\nthe operational orbit":
-        ("La charge utile doit atteindre\nune GSD ≤ 10 m au nadir\ndepuis l'orbite opérationnelle", 0.9),
-    "The AOCS shall provide\npointing accuracy ≤ 0.1°\n(3σ) during imaging":
-        "Le SCAO doit assurer une\nprécision de pointage ≤ 0,1°\n(3σ) pendant la prise de vue",
-    "The comms system shall\ndownlink ≥ 5 GB/day": "Les télécom. doivent\ntransmettre au sol\n≥ 5 Go/jour",
+    "Stakeholder need": "Besoin des parties prenantes",
+    "“Monitor crop health across the Canadian\nprairies with weekly updates”":
+        "« Surveiller l'état des cultures dans les\nPrairies canadiennes chaque semaine »",
+    "Mission level": "Niveau mission",
+    "derives": "se traduit par",
+    "The system shall provide NDVI-capable imagery with GSD ≤ 10 m\nand revisit ≤ 7 days over 49–54° N, 100–115° W":
+        "Le système doit fournir une imagerie permettant le NDVI, GSD ≤ 10 m,\nrevisite ≤ 7 jours sur la zone 49–54° N, 100–115° O",
+    "System level": "Niveau système",
     "decomposes into": "se décompose en",
-    "The telescope aperture\nshall be ≥ 80 mm": "L'ouverture du télescope\ndoit être ≥ 80 mm",
-    "The star tracker shall\nprovide ≤ 5 arcsec attitude\nknowledge (3σ)":
-        "Le senseur stellaire doit\nassurer une connaissance\nd'attitude ≤ 5″ (3σ)",
-    "The X-band transmitter\nshall provide ≥ 2 W\nRF power": "L'émetteur en bande X\ndoit fournir ≥ 2 W\nde puissance RF",
+    "The payload shall\nacquire imagery in at\nleast RED (630–690 nm)\nand NIR (760–900 nm)\nbands":
+        "La charge utile doit\nacquérir des images\nau moins en ROUGE\n(630–690 nm) et PIR\n(760–900 nm)",
+    "The AOCS shall\nprovide pointing\naccuracy ≤ 0.5° (3σ)\nduring imaging":
+        "Le SCAO doit assurer\nun pointage ≤ 0,5°\n(3σ) pendant la\nprise de vue",
+    "The comms system\nshall downlink\n≥ 2 GB per day to a\nCanadian ground\nstation":
+        "Les télécom. doivent\ntransmettre ≥ 2 Go\npar jour vers une\nstation sol\ncanadienne",
+    "Subsystem level": "Niveau sous-système",
+    "The imager shall\ncarry band-pass\nfilters 630–690 and\n760–900 nm": "L'imageur doit\nporter des filtres\npasse-bande 630–690\net 760–900 nm",
+    "The star tracker\nshall provide ≤ 30\narcsec attitude\nknowledge":
+        "Le senseur stellaire\ndoit fournir une\nconnaissance\nd'attitude ≤ 30″",
+    "The X-band\ntransmitter shall\nprovide ≥ 2 W RF\noutput power":
+        "L'émetteur bande X\ndoit fournir une\npuissance RF de\nsortie ≥ 2 W",
+    "Components": "Composants",
+    "allocates to": "est allouée à",
     "Component level": "Niveau composant",
-    "optics, detector, baffle\nspecifications": "spéc. de l'optique, du\ndétecteur et du baffle",
-    "allocates to": "s'alloue à",
-    "star-tracker optical head,\nIMU, wheel specifications": "spéc. de la tête optique,\nde l'IMU et des roues",
-    "transmitter, antenna,\ncable-loss specifications": "spéc. de l'émetteur, de\nl'antenne, pertes câbles",
-    "Every requirement traces up to its\nparent and down to its children (§5.4.3)":
-        "Chaque exigence se trace vers son parent\net vers ses enfants (§5.4.3)",
+    "optics, detector,\nbaffle specifications": "spéc. de l'optique,\ndu détecteur et\ndu baffle",
+    "star-tracker head,\nIMU, wheel\nspecifications": "spéc. de la tête\nstellaire, de l'IMU\net des roues",
+    "transmitter,\nantenna, cable-loss\nspecifications": "spéc. de l'émetteur,\nde l'antenne, pertes\ncâbles",
+    "Every requirement traces up to its parent and down to its\nchildren (§5.4.3). SR-PWR-001 (power margin) not shown.":
+        "Chaque exigence se trace vers son parent et vers ses\nenfants (§5.4.3). SR-PWR-001 (marge de puissance) non représentée.",
 },
 # ---------------------------------------------------------------- Ch 15
 "fig_risk_matrix": {
@@ -758,19 +765,21 @@ PER_FIGURE.update({
     "2\nMinor": "2\nMineure",
     "3\nModerate": "3\nModérée",
     "4\nMajor": "4\nMajeure",
-    "5\nCatastrophic": "5\nCatastrophique",
+    "5\nCatastrophic": "5\nCatastro-\nphique",
     "1\nVery low": "1\nTrès faible",
     "2\nLow": "2\nFaible",
     "3\nMedium": "3\nMoyenne",
     "4\nHigh": "4\nÉlevée",
     "5\nVery high": "5\nTrès élevée",
-    "Severity (consequence)": "Gravité (conséquence)",
+    "Consequence (severity)": "Conséquence (gravité)",
     "Likelihood": "Vraisemblance",
-    "Risk matrix (ECSS-M-ST-80C 5×5) — worked example": "Matrice des risques (ECSS-M-ST-80C, 5 × 5) — exemple résolu",
-    "R1 Reaction-wheel failure   R2 Battery degradation   R3 Star-tracker glare\n"
-    "R4 Ground-link outage   R5 Schedule slip   R6 Cosmic-ray SEU":
-        "R1 Panne de roue de réaction   R2 Dégradation de la batterie   R3 Éblouissement du senseur stellaire\n"
-        "R4 Coupure de la liaison sol   R5 Glissement du calendrier   R6 SEU dû au rayonnement cosmique",
+    "5×5 risk matrix (this book's scheme)\nwith the risks of §15.2.4": "Matrice des risques 5 × 5 (schéma de cet ouvrage)\navec les risques du §15.2.4",
+    "Low 1–4": "Faible 1–4",
+    "Medium 5–9": "Moyen 5–9",
+    "High 10–15": "Élevé 10–15",
+    "Critical 16–25": "Critique 16–25",
+    "R1  Deployment mechanism failure\nR2  Communication loss after separation\nR3  ADCS misses pointing specification\nR4  Power budget negative in eclipse\nR5  COTS radiation failure (SEU/SEL)\nR6  Software bug → spurious safe mode\nR7  Thermal exceedance (hot case)\nR8  Launch delay\nR9  Spectrum licensing delay":
+        "R1  Défaillance d'un mécanisme de déploiement\nR2  Perte des communications après séparation\nR3  Pointage SCAO hors spécification\nR4  Bilan de puissance négatif en éclipse\nR5  Défaillance COTS due aux radiations\nR6  Bogue → mode survie intempestif\nR7  Dépassement thermique (cas chaud)\nR8  Report du lancement\nR9  Retard de licence de spectre",
 },
 # ---------------------------------------------------------------- Ch 10
 "fig_rw_momentum": {
@@ -778,32 +787,34 @@ PER_FIGURE.update({
     "Small wheel 10 mN m s": "Petite roue 10 mN m s",
     "Medium wheel 40 mN m s": "Roue moyenne 40 mN m s",
     "Orbits since last desaturation": "Orbites depuis la dernière désaturation",
-    "Accumulated momentum (mN m s, log)": "Moment cinétique accumulé (mN m s, log)",
-    "Momentum accumulation — 3U CubeSat, 500 km": "Accumulation du moment cinétique — CubeSat 3U, 500 km",
+    "Accumulated momentum (mN m s)": "Moment cinétique accumulé (mN m s)",
+    "Momentum accumulation, 3U CubeSat at 500 km": "Moment cinétique accumulé, CubeSat 3U à 500 km",
     "Worst-case accumulation, 1.5 µN m": "Accumulation au pire cas, 1,5 µN m",
-    "Dipole uncertainty band (0.5–1.5×)": "Bande d'incertitude du dipôle (0,5–1,5×)",
+    "Dipole uncertainty band (0.5–1.5×)": "Incertitude sur le dipôle (0,5–1,5×)",
     "Residual dipole (0.05 A m²)": "Dipôle résiduel (0,05 A m²)",
-    "Aerodynamic drag (solar max)": "Traînée aérodynamique (max. solaire)",
-    "Gravity gradient (500 km)": "Gradient de gravité (500 km)",
-    "Aerodynamic drag (solar min)": "Traînée aérodynamique (min. solaire)",
-    "Solar radiation pressure": "Pression de radiation solaire",
-    "Disturbance torque (µN m, log)": "Couple perturbateur (µN m, log)",
-    "Disturbance torques — 3U CubeSat at 500 km": "Couples perturbateurs — CubeSat 3U à 500 km",
+    "Drag (solar max)": "Traînée (max. solaire)",
+    "Gravity gradient": "Gradient de gravité",
+    "Drag (solar min)": "Traînée (min. solaire)",
+    "Solar radiation pressure": "Pression de rayonnement solaire",
+    "Disturbance torque (µN m)": "Couple perturbateur (µN m)",
+    "Disturbance torques, 3U CubeSat at 500 km": "Couples perturbateurs, CubeSat 3U à 500 km",
 },
 "fig_rw_pyramid": {
-    "Four-wheel pyramid, cant angle β above the X–Y plane":
-        "Pyramide à 4 roues, inclinaison β sur le plan X–Y",
-    "+Z out of page": "+Z sortant de la page",
-    "View along +Z: azimuths 90° apart": "Vue selon +Z : azimuts à 90°",
-    "Columns of the distribution matrix D (wheel spin axes in the body frame):\n"
-    "w1 = (cos β, 0, sin β)     w2 = (0, cos β, sin β)     w3 = (−cos β, 0, sin β)     w4 = (0, −cos β, sin β)":
-        "Colonnes de la matrice de répartition D (axes de rotation des roues dans le repère satellite) :\n"
-        "w1 = (cos β ; 0 ; sin β)     w2 = (0 ; cos β ; sin β)     w3 = (−cos β ; 0 ; sin β)     w4 = (0 ; −cos β ; sin β)",
+    "Four-wheel pyramid,\ncant angle β above the X–Y plane":
+        "Pyramide à 4 roues,\ninclinaison β sur le plan X–Y",
+    "+Z out\nof page": "+Z sortant\nde la page",
+    "View along +Z:\nazimuths 90° apart": "Vue selon +Z :\nazimuts à 90°",
+    "Columns of the distribution matrix D (spin axes in the body frame):\n"
+    "w1 = (cos β, 0, sin β)      w2 = (0, cos β, sin β)\n"
+    "w3 = (−cos β, 0, sin β)      w4 = (0, −cos β, sin β)":
+        "Colonnes de la matrice de répartition D (axes des roues, repère satellite) :\n"
+        "w1 = (cos β ; 0 ; sin β)      w2 = (0 ; cos β ; sin β)\n"
+        "w3 = (−cos β ; 0 ; sin β)      w4 = (0 ; −cos β ; sin β)",
 },
 # ---------------------------------------------------------------- Ch 01
 "fig_seh_processes": {
-    "NASA SEH — 17 common technical processes (NPR 7123.1)":
-        "NASA SEH — les 17 processus techniques communs (NPR 7123.1)",
+    "NASA SEH — 17 common technical processes\n(NPR 7123.1)":
+        "NASA SEH — les 17 processus techniques communs\n(NPR 7123.1)",
     "SYSTEM DESIGN": "CONCEPTION DU SYSTÈME",
     "1. Stakeholder Expectations Definition": "1. Définition des attentes des parties prenantes",
     "2. Technical Requirements Definition": "2. Définition des exigences techniques",
@@ -827,41 +838,40 @@ PER_FIGURE.update({
 },
 # ---------------------------------------------------------------- Ch 11
 "fig_signal_noise": {
-    "BER = 10⁻⁵": "TEB = 10⁻⁵",
-    "BER = 10⁻⁷": "TEB = 10⁻⁷",
-    "coding gain ≈ 5 dB": "gain de codage ≈ 5 dB",
+    "BER = 10⁻⁶": "TEB = 10⁻⁶",
+    "coding gain 5.5 dB": "gain de codage 5,5 dB",
+    "coding gain 7.5 dB": "gain de codage 7,5 dB",
     "Eb/N₀ (dB)": "Eb/N₀ (dB)",
     "Bit error rate": "Taux d'erreur binaire",
-    "Eb/N₀ → BER for common modulations (theoretical, AWGN channel)":
-        "Eb/N₀ → TEB pour les modulations courantes (théorique, canal à BBAG)",
+    "BER versus Eb/N₀ (theoretical, AWGN channel)": "TEB selon Eb/N₀ (théorique, canal à BBAG)",
     "BPSK / QPSK, uncoded": "BPSK / QPSK, non codé",
     "8-PSK, uncoded": "8-PSK, non codé",
     "Non-coherent FSK": "FSK non cohérente",
-    "BPSK + conv. + RS(255,223) (≈ 5 dB gain)": "BPSK + conv. + RS(255,223) (gain ≈ 5 dB)",
+    "+ convolutional (K = 7, r = 1/2)": "+ convolutif (K = 7, r = 1/2)",
+    "+ conv. + RS(255,223)": "+ conv. + RS(255,223)",
 },
 # ---------------------------------------------------------------- Ch 09
 "fig_solar_array": {
     "Orbit-average load (W)": "Charge moyenne sur l'orbite (W)",
-    "Required array power, BOL (W)": "Puissance requise du générateur, BOL (W)",
+    "Required array power, BOL (W)": "Puissance requise, BOL (W)",
     "Load → BOL power (Steps 2–3)": "Charge → puissance BOL (étapes 2 et 3)",
     "eclipse fraction = 0.00": "fraction d'éclipse = 0,00",
     "eclipse fraction = 0.20": "fraction d'éclipse = 0,20",
     "eclipse fraction = 0.38": "fraction d'éclipse = 0,38",
-    "η_sun = 0.90, η_ecl = 0.79\nL_d·L_T = 0.86 (3 yr, 65 °C)": "η_sun = 0,90, η_ecl = 0,79\nL_d·L_T = 0,86 (3 ans, 65 °C)",
-    "EOSat-3U: 16.0 W BOL\n→ 0.053 m² at θ = 23°": "EOSat-3U : 16,0 W BOL\n→ 0,053 m² à θ = 23°",
-    "Array area A$_{SA}$ (m²)": "Surface du générateur A$_{SA}$ (m²)",
+    "$\\eta_{sun}$ = 0.90, $\\eta_{ecl}$ = 0.79\n$L_d L_T$ = 0.86 (3 yr, 65 °C)": "$\\eta_{sun}$ = 0,90, $\\eta_{ecl}$ = 0,79\n$L_d L_T$ = 0,86 (3 ans, 65 °C)",
+    "EOSat-3U: 21.45 W BOL\n→ 0.070 m² at θ = 23°": "EOSat-3U : 21,45 W BOL\n→ 0,070 m² à θ = 23°",
+    "Array area A$_{SA}$ (m²)": "Surface A$_{SA}$ (m²)",
     "BOL power → array area (Step 4)": "Puissance BOL → surface du générateur (étape 4)",
     "Sun angle θ = 0°": "Angle solaire θ = 0°",
     "Sun angle θ = 23°": "Angle solaire θ = 23°",
     "Sun angle θ = 45°": "Angle solaire θ = 45°",
-    "η_cell = 0.295, S = 1361 W/m²\nf_pack = 0.85, f_cover = 0.97": "η_cell = 0,295, S = 1361 W/m²\nf_pack = 0,85, f_cover = 0,97",
-    "Solar-array sizing nomograph — A = P_BOL / (η_cell · S · cos θ · f_pack · f_cover)":
-        "Abaque de dimensionnement du générateur solaire — A = P_BOL / (η_cell · S · cos θ · f_pack · f_cover)",
+    "$\\eta_{cell}$ = 0.295, S = 1361 W/m²\n$f_{pack}$ = 0.85, $f_{cover}$ = 0.97": "$\\eta_{cell}$ = 0,295, S = 1361 W/m²\n$f_{pack}$ = 0,85, $f_{cover}$ = 0,97",
+    "Solar-array sizing nomograph\n$A = P_{BOL}\\,/\\,(\\eta_{cell}\\, S \\cos\\theta\\, f_{pack}\\, f_{cover})$":
+        "Abaque de dimensionnement du générateur solaire\n$A = P_{BOL}\\,/\\,(\\eta_{cell}\\, S \\cos\\theta\\, f_{pack}\\, f_{cover})$",
 },
 # ---------------------------------------------------------------- Ch 01
 "fig_system_v": {
-    "System-V model — decomposition · integration and verification":
-        "Cycle en V — décomposition · intégration et vérification",
+    "System-V model": "Cycle en V",
     "traceability: each requirement ↔ the activity that verifies it":
         "traçabilité : chaque exigence ↔ l'activité qui la vérifie",
     "Mission needs": "Besoins de la mission",
@@ -873,7 +883,7 @@ PER_FIGURE.update({
     "Subsystem test": "Essais sous-systèmes",
     "Component test": "Essais composants",
     "Implementation": "Réalisation",
-    "(build · inspect · unit test)": ("(fabriquer · inspecter · tester)", 0.95),
+    "(build · inspect · unit test)": "(fabrication · inspection · essais)",
     "DECOMPOSITION": "DÉCOMPOSITION",
     "INTEGRATION & VERIFICATION": "INTÉGRATION ET VÉRIFICATION",
     "decompose": "décomposer",
@@ -903,98 +913,104 @@ PER_FIGURE.update({
         "Qualification : MPE + 3 dB, 2 min par axe\nRecette : MPE, 1 min par axe\nProtovol : MPE + 3 dB, 1 min par axe",
     "Thermal-vacuum levels": "Niveaux de vide thermique",
     "Qualification: predicted ± 15 °C, 8 cycles\nAcceptance: predicted ± 10 °C, 4 cycles\n"
-    "Proto-flight: predicted ± 10 °C, 4 cycles\nVacuum < 10⁻⁵ mbar; ≥ 1 h dwell at each extreme":
+    "Proto-flight: predicted ± 10 °C, 4 cycles\nVacuum < 10⁻⁵ mbar;\n≥ 1 h dwell at each extreme":
         "Qualification : prévision ± 15 °C, 8 cycles\nRecette : prévision ± 10 °C, 4 cycles\n"
-        "Protovol : prévision ± 10 °C, 4 cycles\nVide < 10⁻⁵ mbar ; palier ≥ 1 h à chaque extrême",
+        "Protovol : prévision ± 10 °C, 4 cycles\nVide < 10⁻⁵ mbar ;\npalier ≥ 1 h à chaque extrême",
     "Environmental test": "Essai d'environnement",
     "Functional test": "Essai fonctionnel",
     "Measurement / inspection": "Mesure / inspection",
-    "MPE = maximum predicted environment": "MPE = environnement maximal prévu",
+    "MPE = maximum predicted\nenvironment": "MPE = environnement\nmaximal prévu",
 },
 # ---------------------------------------------------------------- Ch 09
 "fig_thermal_balance": {
-    "typical electronics operating band (−40 … +60 °C)": "plage typique de l'électronique (−40 … +60 °C)",
-    "White paint (Z93)\nα/ε = 0.15/0.92 = 0.16": "Peinture blanche (Z93)\nα/ε = 0,15/0,92 = 0,16",
-    "Black paint (Chemglaze)\nα/ε = 0.95/0.85 = 1.12": "Peinture noire (Chemglaze)\nα/ε = 0,95/0,85 = 1,12",
-    "Aluminised Kapton\nα/ε = 0.40/0.63 = 0.63": "Kapton aluminisé\nα/ε = 0,40/0,63 = 0,63",
-    "Machined Al 6061\nα/ε = 0.35/0.10 = 3.50": "Al 6061 usiné\nα/ε = 0,35/0,10 = 3,50",
+    "typical electronics\noperating band (−40 … +60 °C)": "plage typique de\nl'électronique (−40 … +60 °C)",
+    "White paint (AZ-93)\nα/ε = 0.16": "Peinture blanche (AZ-93)\nα/ε = 0,16",
+    "Anodised Al\nα/ε = 0.50": "Al anodisé\nα/ε = 0,50",
+    "Black paint (Z306)\nα/ε = 1.05": "Peinture noire (Z306)\nα/ε = 1,05",
+    "Alodine on Al\nα/ε = 2.64": "Al alodiné\nα/ε = 2,64",
+    "Polished Al\nα/ε = 3.00": "Al poli\nα/ε = 3,00",
+    "Gold tape (Kapton + VDA)\nα/ε = 5.87": "Ruban doré (Kapton + VDA)\nα/ε = 5,87",
     "α / ε  (solar absorptance / IR emittance)": "α / ε  (absorptivité solaire / émissivité IR)",
     "Equilibrium temperature (°C)": "Température d'équilibre (°C)",
-    "Radiative thermal equilibrium — flat plate, LEO orbit-average":
-        "Équilibre thermique radiatif — plaque plane, moyenne sur une orbite LEO",
-    "Sun + Earth IR (LEO orbit-average)": "Soleil + IR terrestre (moyenne sur l'orbite LEO)",
-    "Eclipse only (no Sun): -61 °C": "Éclipse seule (sans Soleil) : −61 °C",
-    "Polished Al and MLI outer layers (α/ε ≈ 5–9) lie off-scale to the right.":
-        "Al poli, couches externes de MLI (α/ε ≈ 5–9) : hors échelle.",
+    "Radiative equilibrium of a flat plate,\nLEO orbit-average":
+        "Équilibre radiatif d'une plaque plane,\nmoyenne sur une orbite LEO",
+    "Sun + Earth IR (LEO orbit-average)": "Soleil + IR terrestre (moyenne orbitale)",
+    "Eclipse only (no Sun): -59 °C": "Éclipse seule (sans Soleil) : −59 °C",
 },
 "fig_thermal_schematic": {
     "deep space  T ≈ 2.7 K (sink)": "espace profond  T ≈ 2,7 K (puits)",
     "Earth — albedo $\\alpha_E$ ≈ 0.30, IR $q_{IR}$ ≈ 240 W/m²": "Terre — albédo $\\alpha_E$ ≈ 0,30, IR $q_{IR}$ ≈ 240 W/m²",
     "Sun\n$S$ = 1361 W/m²": "Soleil\n$S$ = 1361 W/m²",
-    "$Q_{int}$\nelectronics\ndissipation": ("$Q_{int}$\ndissipation\nélectronique", 0.9),
+    "$Q_{int}$\nelectronics\ndissipation": "$Q_{int}$\ndissipation\nélectronique",
     "zenith face (radiator)": "face zénith (radiateur)",
     "nadir face": "face nadir",
     "Sun-facing\nside, $\\alpha_s$": "face au\nSoleil, $\\alpha_s$",
-    "coatings:\n$\\alpha_s/\\varepsilon$": ("revêtements :\n$\\alpha_s/\\varepsilon$", 0.85),
+    "coatings:\n$\\alpha_s/\\varepsilon$": "revêtements :\n$\\alpha_s/\\varepsilon$",
     "direct solar\n$\\alpha_s A_{sun} S$": "solaire direct\n$\\alpha_s A_{sun} S$",
     "albedo\n$\\alpha_s A_{alb} F_{alb}\\, \\alpha_E S$": "albédo\n$\\alpha_s A_{alb} F_{alb}\\, \\alpha_E S$",
     "Earth IR\n$\\varepsilon A_{IR} F_{IR}\\, q_{IR}$": "IR terrestre\n$\\varepsilon A_{IR} F_{IR}\\, q_{IR}$",
     "radiated to space\n$Q_{out} = \\varepsilon \\sigma A_{rad} T^4$": "rayonné vers l'espace\n$Q_{out} = \\varepsilon \\sigma A_{rad} T^4$",
     "Hot case": "Cas chaud",
-    "$S$ = 1414 W/m² (perihelion)\nall units on: max $Q_{int}$\nworst Sun angle: max $A_{sun}$\n"
+    "$S$ = 1408 W/m² (perihelion)\nall units on: max $Q_{int}$\nworst Sun angle: max $A_{sun}$\n"
     "EOL coatings: $\\alpha_s$ increased\nalbedo 0.35":
-        "$S$ = 1414 W/m² (périhélie)\ntous équipements en marche : $Q_{int}$ max.\npire angle solaire : $A_{sun}$ max.\n"
+        "$S$ = 1408 W/m² (périhélie)\ntout en marche : $Q_{int}$ max.\npire angle solaire : $A_{sun}$ max.\n"
         "revêtements EOL : $\\alpha_s$ accru\nalbédo 0,35",
     "Cold case": "Cas froid",
     "eclipse: no solar, no albedo\nsafe mode: min $Q_{int}$\nBOL coatings: $\\alpha_s$ lowest\n"
     "Earth IR 200 W/m²\nfull deep-space view":
         "éclipse : ni Soleil ni albédo\nmode survie : $Q_{int}$ min.\nrevêtements BOL : $\\alpha_s$ minimal\n"
-        "IR terrestre 200 W/m²\nvue complète sur l'espace profond",
+        "IR terrestre 200 W/m²\nvue dégagée sur l'espace",
     "steady state: $Q_{in} = Q_{out}$\n$T = [(Q_{abs} + Q_{int})/(\\varepsilon\\sigma A_{rad})]^{1/4}$":
         "régime permanent : $Q_{in} = Q_{out}$\n$T = [(Q_{abs} + Q_{int})/(\\varepsilon\\sigma A_{rad})]^{1/4}$",
 },
 # ---------------------------------------------------------------- Ch 07
 "fig_tid_altitude": {
-    "≈ 600 km: COTS with modest\nshielding below, radiation a\ndesign driver above":
-        "≈ 600 km : COTS avec blindage\nmodeste en dessous ; au-dessus,\nle rayonnement dimensionne",
     "Orbit altitude (km)": "Altitude de l'orbite (km)",
     "Total ionising dose (krad(Si) / year)": "Dose ionisante totale (krad(Si) / an)",
-    "1 mm Al shielding": "Blindage Al 1 mm",
-    "2 mm Al shielding": "Blindage Al 2 mm",
-    "4 mm Al shielding": "Blindage Al 4 mm",
-    "§7.6.1 table range (2 mm Al)": "Plage du tableau du §7.6.1 (2 mm Al)",
-    "Trapped-proton dose versus altitude and shielding (LEO–MEO)":
-        "Dose due aux protons piégés selon l'altitude et le blindage (LEO–MEO)",
+    "Published annual dose in LEO\nby orbit, shielding and model":
+        "Dose annuelle publiée en LEO\nselon l'orbite, le blindage et le modèle",
+    "same orbit:\n1 mm → 5 mm Al\ncuts dose ≈ 16×":
+        "même orbite :\n1 mm → 5 mm Al\ndivise la dose par ≈ 16",
+    "500 km × 51°": "500 km × 51°",
+    "500 km × 89°": "500 km × 89°",
+    "550 km × 6°": "550 km × 6°",
+    "800 km × 98°": "800 km × 98°",
+    "800 km SSO": "800 km, héliosynchrone",
+    "1 mm Al": "1 mm Al",
+    "2.5 mm Al": "2,5 mm Al",
+    "5 mm Al": "5 mm Al",
+    "AP-8/AE-8 (SPENVIS)": "AP-8/AE-8 (SPENVIS)",
+    "AP9/AE9, 95 % (IRENE)": "AP9/AE9, 95 % (IRENE)",
 },
 # ---------------------------------------------------------------- Ch 13
 "fig_trl": {
     "Technology readiness level (TRL) ladder": "Échelle des niveaux de maturité technologique (TRL)",
     "Basic principles observed": "Principes de base observés",
     "Technology concept formulated": "Concept technologique formulé",
-    "Analytical / experimental proof of concept": "Preuve de concept analytique / expérimentale",
+    "Analytical / experimental proof\nof concept": "Preuve de concept\nanalytique/expérimentale",
     "Component validation in laboratory": "Composant validé en laboratoire",
-    "Component validation in relevant environment": "Composant validé en environnement représentatif",
-    "System/subsystem demo in relevant environment": "Système/sous-système démontré en env. représentatif",
-    "System prototype demo in space": "Prototype du système démontré dans l'espace",
-    "System qualified through test and demo": "Système qualifié par essais et démonstration",
-    "Flight-proven in successful mission": "Éprouvé en vol lors d'une mission réussie",
-    "Research and internal R&D —\nnot selectable for flight": "Recherche et R&D interne —\nnon retenable pour le vol",
-    "Ground evidence; CubeSat buses\ntypically buy COTS at TRL ≥ 6": "Preuves au sol ; les plateformes CubeSat\nachètent en général du COTS de TRL ≥ 6",
-    "First in-orbit demonstration —\nthe costliest gap to cross (6 → 7)": "Première démonstration en orbite —\nl'écart le plus coûteux à franchir (6 → 7)",
-    "Operational missions —\nflight heritage drives selection": "Missions opérationnelles —\nl'héritage en vol guide le choix",
+    "Component validation in\nrelevant environment": "Composant validé en\nenvironnement représentatif",
+    "System/subsystem demo in\nrelevant environment": "Démo système/sous-système\nen environnement représentatif",
+    "System prototype demo in space": "Prototype du système démontré\ndans l'espace",
+    "System qualified through test and demo": "Système qualifié par essais\net démonstration",
+    "Flight-proven in successful mission": "Éprouvé en vol lors d'une\nmission réussie",
+    "Research and internal\nR&D — not selectable\nfor flight": "Recherche et R&D\ninterne — non\nsélectionnable en vol",
+    "Ground evidence;\nCubeSat buses usually\nbuy COTS at TRL ≥ 6": "Preuves au sol ;\nCOTS acheté en\ngénéral à TRL ≥ 6",
+    "First in-orbit demo —\nthe costliest gap\n(6 → 7)": "Première démo en\norbite — l'écart le\nplus coûteux (6 → 7)",
+    "Operational missions —\nflight heritage\ndrives selection": "En exploitation :\nl'héritage en vol\nguide le choix",
 },
 # ---------------------------------------------------------------- Ch 12
 "fig_tsiolkovsky": {
-    "CubeSat deorbit / station-keeping (~100 m/s)": ("Désorbitation / maintien à poste (~100 m/s)", 0.88),
+    "CubeSat deorbit / station-keeping (~100 m/s)": "désorbitation / maintien à poste (~100 m/s)",
     "constellation phasing (~300 m/s)": "phasage de constellation (~300 m/s)",
-    "LEO → GTO injection (~1.5 km/s)": "injection LEO → GTO (~1,5 km/s)",
+    "GTO → GEO circularisation (~1.5 km/s)": "circularisation GTO → GEO (~1,5 km/s)",
     "LEO → GEO Hohmann (~3.9 km/s)": "Hohmann LEO → GEO (~3,9 km/s)",
-    "Mass ratio m₀ / m_f": "Rapport de masse m₀ / m_f",
-    "Tsiolkovsky — Δv vs mass ratio for selected Isp": "Tsiolkovski — Δv selon le rapport de masse, pour divers Isp",
+    "Mass ratio $m_0/m_f$": "Rapport de masse $m_0/m_f$",
+    "Tsiolkovsky: Δv versus mass ratio": "Tsiolkovski : Δv selon le rapport de masse",
     "Isp = 70 s (cold gas)": "Isp = 70 s (gaz froid)",
     "Isp = 220 s (monopropellant)": "Isp = 220 s (monergol)",
     "Isp = 320 s (bipropellant)": "Isp = 320 s (biergol)",
-    "Isp = 1500 s (Hall thruster)": "Isp = 1500 s (propulseur à effet Hall)",
+    "Isp = 1500 s (Hall thruster)": "Isp = 1500 s (effet Hall)",
     "Isp = 2200 s (ion thruster)": "Isp = 2200 s (propulseur ionique)",
 },
 # ---------------------------------------------------------------- Ch 16
@@ -1019,31 +1035,145 @@ PER_FIGURE.update({
     "5.7": "5.7",
     "5.8": "5.8",
     "Mission Total": "Total mission",
-    "Programme\nManagement": "Gestion de\nprogramme",
-    "Systems\nEngineering": "Ingénierie\nsystème",
-    "Mission\nAssurance": "Assurance\nmission",
-    "Spacecraft\nBus Hardware": "Matériel de\nla plateforme",
-    "Integration\nand Test": "Intégration\net essais",
-    "Software\n(flight + ground)": "Logiciel\n(vol + sol)",
-    "Launch\nServices": "Services de\nlancement",
-    "Ground\nSegment": "Segment\nsol",
-    "Structure and\nmechanisms": ("Structure et\nmécanismes", 0.9),
-    "EPS (array,\nbattery, board)": ("EPS (générateur,\nbatterie, carte)", 0.8),
-    "AOCS (sensors\n+ actuators)": ("SCAO (capteurs\n+ actionneurs)", 0.82),
-    "TT&C (radio\n+ antenna)": "TT&C (radio\n+ antenne)",
-    "OBC and data\nhandling": ("OBC et gestion\ndes données", 0.85),
-    "Thermal\ncontrol": "Contrôle\nthermique",
-    "Propulsion\n(if applicable)": ("Propulsion\n(le cas échéant)", 0.82),
-    "Harness and\ncabling": "Harnais et\ncâblage",
+    "Programme Management": "Gestion de programme",
+    "Systems Engineering": "Ingénierie système",
+    "Mission Assurance": "Assurance mission",
+    "Spacecraft Bus Hardware": "Matériel de la plateforme",
+    "Integration and Test": "Intégration et essais",
+    "Software (flight + ground)": "Logiciel (vol + sol)",
+    "Launch Services": "Services de lancement",
+    "Ground Segment": "Segment sol",
+    "share of total cost": "part du coût total",
+    "5.1   Structure and mechanisms": "5.1   Structure et mécanismes",
+    "5.2   EPS (array, battery, board)": "5.2   EPS (générateur, batterie, carte)",
+    "5.3   AOCS (sensors + actuators)": "5.3   SCAO (capteurs + actionneurs)",
+    "5.4   TT&C (radio + antenna)": "5.4   TT&C (radio + antenne)",
+    "5.5   OBC and data handling": "5.5   OBC et gestion des données",
+    "5.6   Thermal control": "5.6   Contrôle thermique",
+    "5.7   Propulsion (if applicable)": "5.7   Propulsion (le cas échéant)",
+    "5.8   Harness and cabling": "5.8   Harnais et câblage",
+    "5.0 Spacecraft Bus Hardware — Level-2 elements": "5.0 Matériel de la plateforme — éléments de niveau 2",
     "Level 2 of 5.0": "Niveau 2 de 5.0",
     "Management (1–3)": "Management (1–3)",
     "Space segment (4–6)": "Segment spatial (4–6)",
     "Software (7)": "Logiciel (7)",
     "Launch (8)": "Lancement (8)",
     "Ground and operations (9–10)": "Sol et opérations (9–10)",
-    "Percentages are a typical starting allocation for a university or small-company CubeSat;\n"
-    "4.0, 6.0 and 7.0 also have Level-2 elements (not shown).":
-        "Pourcentages : allocation de départ typique pour un CubeSat universitaire ou de petite entreprise ;\n"
-        "4.0, 6.0 et 7.0 ont aussi des éléments de niveau 2 (non représentés).",
+    "Percentages are a typical starting allocation for a university or\n"
+    "small-company CubeSat; 4.0, 6.0 and 7.0 also have Level-2 elements (not shown).":
+        "Pourcentages : allocation de départ typique pour un CubeSat universitaire\n"
+        "ou de petite entreprise ; 4.0, 6.0 et 7.0 ont aussi un niveau 2 (non représenté).",
+},
+})
+
+# ---------------------------------------------------------------- Ch 18 (agent O)
+PER_FIGURE["fig_fdir_flow"] = {
+    "NOMINAL OPERATIONS": "OPÉRATIONS NOMINALES",
+    "fault\nisolated?": "panne\nisolée ?",
+    "fault detected by on-board\nmonitoring (Levels 2–3)": "panne détectée par la\nsurveillance de bord (niveaux 2–3)",
+    "ISOLATE AND RECONFIGURE": "ISOLER ET RECONFIGURER",
+    "faulty unit off, backup unit\nor fallback mode (Levels 1–2)": "équipement fautif coupé,\nsecours ou mode dégradé (niv. 1–2)",
+    "SAFE MODE (LEVEL 3)": "MODE SURVIE (NIVEAU 3)",
+    "loads shed, Sun-pointing,\nbeacon, fault logged": "délestage, pointage Soleil,\nbalise, panne journalisée",
+    "yes": "oui",
+    "no:\ncannot isolate": "non :\nisolation impossible",
+    "recovered?": "rétabli ?",
+    "no": "non",
+    "GROUND (LEVEL 4)": "SOL (NIVEAU 4)",
+    "read the FDIR log, diagnose,\nclear or inhibit the cause": "lire le journal FDIR, diagnostic,\néliminer ou inhiber la cause",
+    "wait for the\nnext pass": "attente du\npassage suivant",
+    "RETURN TO NOMINAL": "RETOUR AU MODE NOMINAL",
+    "ground command\nonly (card CTG-12)": "télécommande sol\nseule (fiche CTG-12)",
+}
+
+PER_FIGURE.update({
+# ---------------------------------------------------------------- Ch 6 (M1, ruling 24)
+"fig_ftree_eo": {
+    "Acquire imagery of target area": "Acquérir des images de la zone cible",
+    "Point instrument at target": "Pointer l'instrument vers la cible",
+    "Capture image data (expose detector / SAR pulse)":
+        "Acquérir les données image\n(exposer le détecteur / impulsion SAR)",
+    "Store acquired data onboard": "Stocker à bord les données acquises",
+    "Downlink data to ground station": "Transmettre les données à la station sol",
+},
+"fig_ftree_relay": {
+    "Relay communications between users": "Relayer les communications entre utilisateurs",
+    "Receive uplink signal from user terminal": "Recevoir le signal montant du terminal utilisateur",
+    "Process and route data (store-and-forward or bent-pipe)":
+        "Traiter et acheminer les données\n(stockage et retransmission ou transparent)",
+    "Transmit downlink signal to destination terminal or gateway":
+        "Émettre le signal descendant vers le terminal\ndestinataire ou la passerelle",
+},
+"fig_ftree_ais": {
+    "Receive and process signals of interest": "Recevoir et traiter les signaux d'intérêt",
+    "Receive AIS/IoT signals (passive — no uplink transmission)":
+        "Recevoir les signaux AIS/IoT\n(passif — aucune émission montante)",
+    "Decode and validate messages": "Décoder et valider les messages",
+    "Store processed data onboard": "Stocker à bord les données traitées",
+    "Downlink to ground for distribution": "Transmettre au sol pour diffusion",
+},
+"fig_ftree_eosat": {
+    "Acquire multispectral imagery": "Acquérir des images multispectrales",
+    "Point telescope at target area": "Pointer le télescope vers la zone cible",
+    "AOCS": "SCAO",
+    "Expose detector and capture image frames": "Exposer le détecteur et acquérir\nles trames d'image",
+    "Payload": "Charge utile",
+    "Compress and store image data": "Compresser et stocker les données image",
+    "Downlink stored data to ground station": "Transmettre les données stockées\nà la station sol",
+    "Comms + AOCS": "Télécom + SCAO",
+    "Generate electrical power": "Produire l'énergie électrique",
+    "Convert solar energy to electrical": "Convertir l'énergie solaire\nen énergie électrique",
+    "SA": "Générateur solaire",
+    "Store energy for eclipse": "Stocker l'énergie pour l'éclipse",
+    "Battery": "Batterie",
+    "Regulate and distribute power": "Réguler et distribuer la puissance",
+    "EPS board": "Carte EPS",
+    "Maintain thermal environment": "Maintenir l'environnement thermique",
+    "Thermal": "Thermique",
+    "Reject waste heat from electronics": "Évacuer la chaleur dissipée par l'électronique",
+    "Radiator": "Radiateur",
+    "Maintain battery temperature during eclipse": "Maintenir la température de la batterie\npendant l'éclipse",
+    "Heater": "Réchauffeur",
+    "Survive launch environment": "Résister à l'environnement de lancement",
+    "Structure": "Structure",
+    "Communicate with ground for TTC": "Communiquer avec le sol pour la TT&C",
+    "Comms": "Télécom",
+    "Dispose at end of life": "Retirer le satellite du service en fin de vie",
+    "Propulsion/Ops": "Propulsion/opérations",
+},
+# ---------------------------------------------------------------- Ch 13 (M1, ruling 24)
+"fig_make_buy_flow": {
+    "For each subsystem or component": "Pour chaque sous-système\nou composant",
+    "1. Does a COTS product exist\nthat meets the requirements?":
+        "1. Existe-t-il un produit COTS\nconforme aux exigences ?",
+    "BUY": "BUY (acheter)",
+    "lowest risk,\nfastest schedule": "risque le plus faible,\ndélai le plus court",
+    "2. Does flight-proven hardware\nfrom a previous mission exist?":
+        "2. Existe-t-il un matériel éprouvé\nen vol sur une mission antérieure ?",
+    "REUSE": "REUSE (réutiliser)",
+    "low risk; may need\ndelta-qualification": "risque faible ;\ndelta-qualification\nparfois nécessaire",
+    "3. Can the requirement be met by\nmodifying existing hardware?":
+        "3. L'exigence peut-elle être\nsatisfaite en modifiant un\nmatériel existant ?",
+    "MODIFY": "MODIFY (modifier)",
+    "moderate risk,\nmoderate schedule": "risque modéré,\ndélai modéré",
+    "MAKE": "MAKE (développer)",
+    "highest risk, longest schedule,\nmost expensive": "risque le plus élevé,\ndélai le plus long,\ncoût le plus élevé",
+    "Yes": "Oui",
+    "No": "Non",
+},
+"fig_export_classification": {
+    "Component to classify": "Composant à classer",
+    "Is the component on the\nUS Munitions List (USML)?": "Le composant figure-t-il sur la\nUS Munitions List (USML) ?",
+    "ITAR-controlled": "Soumis à l'ITAR",
+    "a DSP-5 licence is needed\nfor export; USML categories:\nIV launch vehicles,\nXI military electronics,\nXV spacecraft systems":
+        "licence DSP-5 nécessaire pour\nl'exportation ; catégories USML :\nIV lanceurs,\nXI électronique militaire,\nXV systèmes spatiaux",
+    "Check the Commerce Control List\n(CCL): is it classified under an\nECCN, e.g. 9A515 (spacecraft)\nor 5A002 (encryption)?":
+        "Consulter la Commerce Control List\n(CCL) : est-il classé sous un ECCN,\npar ex. 9A515 (engins spatiaux)\nou 5A002 (chiffrement) ?",
+    "EAR-controlled": "Soumis aux EAR",
+    "may need a BIS licence": "une licence du BIS peut\nêtre nécessaire",
+    "EAR99 (likely)": "EAR99 (probablement)",
+    "no licence required for\nmost destinations": "aucune licence pour la plupart\ndes destinations",
+    "Yes": "Oui",
+    "No": "Non",
 },
 })

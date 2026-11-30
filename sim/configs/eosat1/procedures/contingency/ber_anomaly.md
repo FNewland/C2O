@@ -178,3 +178,5 @@ configuration.
 - If BER continues to degrade during the contact: Risk of complete link loss. Uplink
   any critical commands immediately while link remains. Prepare for autonomous
   operations until next contact.
+
+**NEXT:** NOM-011 (Data Rate Change, to return to HIGH when cleared)

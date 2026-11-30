@@ -370,7 +370,9 @@ def test_at_least_one_advisory_card_exists_and_is_justified():
     zero-command assertion above silently becomes unreachable for the one
     legitimate case, and the next genuinely inert card gets marked advisory
     instead of fixed."""
-    advisory = [e for e in INDEX if _is_advisory(e)]
+    # Retired/merged pointer cards (`retired_to`, Book 2 baseline 2026-11-28)
+    # command nothing by construction and are not exemptions from fixing.
+    advisory = [e for e in INDEX if _is_advisory(e) and not e.get("retired_to")]
     assert advisory, "no advisory cards — has the flag been dropped?"
     assert len(advisory) <= 3, (
         f"{len(advisory)} advisory cards. `advisory: true` is an exemption "

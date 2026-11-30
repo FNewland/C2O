@@ -1,0 +1,819 @@
+% Chapter 09 - Drag, space weather and orbital decay (writer W3)
+\providecommand{\Feff}{F_{\mathrm{eff}}}
+\providecommand{\Fbar}{\bar F_{81}}
+\providecommand{\DSI}{\mathrm{DSI}}
+\providecommand{\rhoSGP}{\rho_{\mathrm{SGP4}}}
+\providecommand{\hp}{h_p}
+
+\chapter{Drag, space weather and orbital decay}\label{ch:09}
+
+Below about \SI{1000}{km} the atmosphere decides how long anything stays in orbit. It
+clears debris for free, it sets the price of keeping an active satellite on station, and in
+a storm it can bring a fresh batch of satellites down within days. Every lifetime, every
+disposal-compliance figure, every re-entry window and every long-term population forecast
+in this book rests on a drag model, and the drag model rests on a thermosphere whose
+density at \SI{500}{km} can change by a factor of twenty over a solar cycle and by a factor
+of three in a day. This chapter builds the drag model that Orrery uses, shows where the
+public element sets hide drag information and how to get it out without counting the Sun
+twice, and is plain about how far a screening model can be trusted.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Derive the orbit-averaged decay rate of the semi-major axis under drag (King-Hele) and
+        estimate a lifetime from a scale height and a decay rate.
+  \item Explain how solar flux ($\Ften$) and geomagnetic activity ($\Ap$, $\Kp$, Hpo) change
+        thermospheric density, and compute the density ratios that define Orrery's Drag
+        Stress Index.
+  \item Derive why the SGP4 drag term $\Bstar$ double-counts solar activity in lifetime
+        forecasts, and compute the rescaling factor that converts $\Bstar$ to a physical
+        ballistic coefficient.
+  \item Fit a ballistic coefficient from an observed decay history and state the conditions
+        under which the fit is usable.
+  \item Interpret lifetime bands and disposal-compliance flags under the 25-year and
+        5-year rules, and critique what a screening model can and cannot say about them.
+\end{itemize}
+\end{outcomes}
+
+\section{Drag on a satellite}\label{sec:09-drag}
+
+A satellite moving through a rarefied gas feels a force opposite to its velocity relative to
+the air. Written as an acceleration,
+\begin{equation}
+  \vect{a}_D = -\tfrac12\,\rho\,\frac{C_D A}{m}\,v_r\,\vect{v}_r ,
+  \label{eq:09-drag}
+\end{equation}
+where $\rho$ is the mass density of the air (\si{kg\per\metre\cubed}), $C_D$ the drag
+coefficient (dimensionless, about 2.2 for a compact body in free-molecular flow), $A$ the
+cross-sectional area normal to the flow (\si{\metre\squared}), $m$ the mass (\si{kg}) and
+$\vect{v}_r$ the velocity relative to the atmosphere, of magnitude $v_r$. Two combinations
+of the satellite's properties recur so often that they get names:
+\begin{equation}
+  B = \frac{C_D A}{m}\quad[\si{\metre\squared\per\kilo\gram}], \qquad
+  \BC = \frac{m}{C_D A} = \frac{1}{B}\quad[\si{\kilo\gram\per\metre\squared}].
+  \label{eq:09-bc}
+\end{equation}
+The ballistic coefficient $\BC$ is large for dense, compact objects (a rocket body, about
+\SIrange{100}{300}{\kilo\gram\per\metre\squared}) and small for light, flat ones (a tumbling
+CubeSat, about \SI{60}{\kilo\gram\per\metre\squared}; a flat-panel satellite flying broadside,
+\SIrange{10}{30}{\kilo\gram\per\metre\squared}). This book uses $\BC$ when talking about
+objects and $B$ inside equations, because decay rates are proportional to $B$.
+
+The atmosphere co-rotates with the Earth, roughly. For a near-circular orbit of inclination
+$i$ the relative speed is reduced by the eastward component of the air's motion; averaged
+over the orbit the drag is multiplied by
+\begin{equation}
+  F_{\mathrm{rot}} = \left(1 - \frac{r\,\omega_\oplus\cos i}{v}\right)^{2},
+  \label{eq:09-rot}
+\end{equation}
+with $r$ the orbital radius, $v$ the inertial speed and
+$\omega_\oplus = \SI{7.292e-5}{rad\per\second}$ the Earth's rotation rate. At
+\SI{500}{km} and $i=\ang{53}$ this is about $0.91$; for a retrograde sun-synchronous orbit
+it is slightly above 1. Thermospheric winds, which can reach hundreds of metres per second
+in storms, are ignored here and in Orrery.
+
+\subsection{An exponential atmosphere}
+
+Hydrostatic balance in an isothermal layer gives density falling exponentially with height,
+\begin{equation}
+  \rho(h) = \rho_0 \exp\!\left(-\frac{h-h_0}{H}\right), \qquad H = \frac{k_B T}{\bar m g},
+  \label{eq:09-expatm}
+\end{equation}
+where $h$ is altitude, $\rho_0$ the density at a reference altitude $h_0$, $H$ the density
+scale height, $k_B$ Boltzmann's constant, $T$ the temperature and $\bar m$ the mean
+molecular mass. The thermosphere is not isothermal below about \SI{200}{km}, and its
+composition changes with height (molecular nitrogen below about \SI{200}{km}, atomic
+oxygen from there to about \SI{600}{km}, then helium and hydrogen), so $H$ grows from
+about \SI{6}{km} at \SI{100}{km} to about \SI{60}{km} at \SI{500}{km} and more than
+\SI{200}{km} near \SI{1000}{km}. A piecewise-exponential table, with $(h_0,\rho_0,H)$
+fitted in bands, captures this. The table Orrery uses is the CIRA-72 piecewise
+exponential given by \citet[table 8-4]{vallado2013fundamentals}, which corresponds to a
+moderate solar activity of $\Ften\approx150$.
+
+\section{The thermosphere and its drivers}\label{sec:09-thermosphere}
+
+\subsection{Solar extreme ultraviolet and the $\Ften$ proxy}
+
+The thermosphere is heated from above by solar extreme-ultraviolet (EUV) radiation, which
+is absorbed above about \SI{100}{km}. When the Sun is active the exospheric temperature
+rises from about \SI{700}{K} to more than \SI{1200}{K}, the scale heights grow, and the
+whole density profile is lifted. EUV cannot be measured from the ground, so models use the
+\SI{10.7}{cm} solar radio flux, $\Ften$, measured daily in Canada since 1947 and quoted in
+solar flux units (\si{sfu}, $\SI{e-22}{W.m^{-2}.Hz^{-1}}$) \citep{tapping2013f107}. It ranges
+from about 65 at a deep solar minimum to above 250 at a strong maximum. Because the
+thermosphere responds to EUV over days and to its average level over months, models use
+two values: the daily flux of the previous day and its 81-day centred mean $\Fbar$
+(three solar rotations). Orrery combines them, following the Jacchia exospheric-temperature
+relation $T_\infty = 379 + 3.24\,\Fbar + 1.3\,(F-\Fbar)$ \citep{jacchia1971revised}, into an
+effective flux
+\begin{equation}
+  \Feff = \Fbar + 0.4\,(F - \Fbar),
+  \label{eq:09-feff}
+\end{equation}
+with $1.3/3.24 \approx 0.4$.
+
+\subsection{Geomagnetic activity: $\Kp$, $\Ap$ and Hpo}
+
+The second driver is energy from the solar wind deposited at high latitudes by currents and
+particle precipitation during geomagnetic storms. This heating starts within hours, spreads
+equatorward as travelling atmospheric disturbances, and can more than double the density at
+\SI{400}{km} for a day or two. Models parametrise it by geomagnetic indices from
+ground magnetometers \citep{matzka2021kp}:
+\begin{itemize}
+  \item $\Kp$, a quasi-logarithmic three-hourly index from 0 to 9 in thirds, published by GFZ
+        Potsdam since 1932;
+  \item $a_p$, the three-hourly equivalent amplitude (a linear scale, in units of about
+        \SI{2}{nT}), and $\Ap$, its daily mean, from 0 to 400;
+  \item Hpo (Hp30 and Hp60), half-hourly and hourly $\Kp$-like indices that, unlike $\Kp$,
+        are not capped at 9 and resolve the fast onset of storms
+        \citep{yamazaki2022hpo}.
+\end{itemize}
+NOAA's G-scale maps $\Kp$ to storm levels: G1 at $\Kp=5$ up to G5 at $\Kp=9$. In daily
+$\Ap$, quiet days are below 10; Orrery counts a ``storm day'' when $\Ap\ge 100$, which over
+the GFZ record since 1932 happens on a few days per year on average, concentrated in the
+declining phase of solar cycles.
+
+\subsection{Empirical density models}
+
+The research and operational models fit decades of satellite drag and accelerometer data to
+a physical skeleton. CIRA-72 and the Jacchia models \citep{jacchia1971revised} are
+diffusive-equilibrium models driven by an exospheric temperature. NRLMSISE-00
+\citep{picone2002nrlmsise} adds mass-spectrometer and incoherent-scatter radar data and
+species-resolved composition; its successor NRLMSIS~2.0 \citep{emmert2021nrlmsis2} extends
+it to a whole-atmosphere model. JB2008 \citep{bowman2008jb2008} replaces $\Ften$ by several
+solar indices better matched to the EUV bands that heat each layer, and drives storm
+heating by the Dst index; it is the model behind the US Space Force's High Accuracy
+Satellite Drag Model. \citet{vallado2014critical} review how these models differ and
+conclude that the inputs (the indices and their forecasts) dominate the error budget
+once a model of this class is chosen: a daily density error of 10 to 15 per cent at quiet
+times, more in storms.
+
+Orrery bundles none of these. NRLMSIS is distributed under a non-commercial licence, and a
+screening tool that runs over 30,000 objects needs something cheap and vectorised. It uses
+the CIRA-72 table with two multiplicative corrections:
+\begin{equation}
+  \rho(h,\Ften,\Ap) = \rho_{72}(h)\,
+     \left(\frac{\max(\Ften,50)}{150}\right)^{k(h)}
+     \exp\!\big[c(h)\,K_{A}\,(\Ap-15)\big],
+  \label{eq:09-orrery-density}
+\end{equation}
+where $\rho_{72}(h)$ is the table density, $k(h)$ a solar exponent interpolated linearly
+from 0 at \SI{120}{km} through 0.8 at \SI{200}{km} and 2 at \SI{400}{km} to 3 at and above
+\SI{800}{km}, $c(h)=\mathrm{clip}\big((h-120)/280,0,1\big)$ ramps the geomagnetic response
+in between \SI{120}{km} and \SI{400}{km}, and $K_A=0.006$ per unit $\Ap$. The exponents
+were chosen so that the ratio of solar-maximum to solar-minimum density matches
+NRLMSISE-00 in shape: about $\times2$--3 at \SI{200}{km}, $\times10$ at \SI{400}{km} and
+$\times30$--50 at \SI{800}{km}. \Cref{fig:09-density} shows the profiles.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch09_density}
+  \caption{Orrery's density model (\cref{eq:09-orrery-density}) at solar minimum, at the
+  table's reference conditions, at solar maximum and in a severe storm. At \SI{500}{km} the
+  solar-cycle ratio is about 18, larger than the storm ratio. Analytic, from
+  \orrery{orrery.\allowbreak{}state.\allowbreak{}drag.\allowbreak{}density}.}
+  \label{fig:09-density}
+\end{figure}
+
+\begin{orrerybox}[: the density model]
+The single atmosphere used by the lifetime forecasts, re-entry windows, the footprint and
+the environment model is \orrery{orrery.\allowbreak{}state.\allowbreak{}drag.\allowbreak{}density}
+(file \texttt{orrery/\allowbreak{}state/\allowbreak{}drag.\allowbreak{}py}). Keeping one model means a lifetime on an object page
+and a re-entry window for the same object cannot disagree about the air.
+\begin{lstlisting}
+SOLAR_EXPONENT = ((120.0, 0.0), (200.0, 0.8), (400.0, 2.0), (800.0, 3.0))
+K_AP = 0.006
+
+def density(h_km, f107=150.0, ap=15.0, table=None):
+    """Mass density (kg/m^3) at altitude h (km); vectorised over h, f107 and ap."""
+    tab = DENSITY_TABLE if table is None else table
+    h = np.maximum(np.asarray(h_km, float), 0.0)
+    idx = np.clip(np.searchsorted(tab[:, 0], h, side="right") - 1, 0, len(tab) - 1)
+    h0, r0, H = np.moveaxis(tab[idx], -1, 0)
+    rho = r0 * np.exp(-(h - h0) / H)
+    c = np.clip((h - 120.0) / 280.0, 0, 1)
+    return rho * (np.maximum(np.asarray(f107, float), 50.0) / 150.0) ** solar_exponent(h) \
+        * np.exp(c * K_AP * (np.asarray(ap, float) - 15.0))
+\end{lstlisting}
+Above the last table row (\SI{1000}{km}) the last scale height, \SI{268}{km}, simply
+continues, so density keeps falling to \SI{2000}{km} instead of freezing at a ceiling.
+\end{orrerybox}
+
+\section{Orbital decay}\label{sec:09-decay}
+
+\subsection{Circular orbits}
+
+\begin{derivation}{decay of a circular orbit}
+The specific orbital energy is $\mathcal{E} = -\GM/(2a)$, with $\GM$ the Earth's
+gravitational parameter and $a$ the semi-major axis. Drag does work at the rate
+$\vect{a}_D\cdot\vect{v}$. Ignoring the co-rotation (or absorbing it into $B$ through
+$F_{\mathrm{rot}}$) and taking $v_r\approx v$,
+\[
+  \frac{\dd\mathcal{E}}{\dd t} = -\tfrac12\rho B v^3 .
+\]
+Differentiating the energy, $\dd\mathcal{E}/\dd t = \GM/(2a^2)\,\dd a/\dd t$, so
+\[
+  \frac{\dd a}{\dd t} = -\frac{\rho B v^3 a^2}{\GM}.
+\]
+For a circular orbit $v^2=\GM/a$, which gives
+\begin{equation}
+  \frac{\dd a}{\dd t} = -B\,\rho\,\sqrt{\GM a}.
+  \label{eq:09-adot}
+\end{equation}
+Over one revolution of period $T=2\pi\sqrt{a^3/\GM}$ the loss is
+\begin{equation}
+  \Delta a_{\mathrm{rev}} = -2\pi B \rho a^2 .
+  \label{eq:09-darev}
+\end{equation}
+The orbit shrinks while the speed \emph{increases} ($v=\sqrt{\GM/a}$): drag removes energy
+but the satellite falls into a faster orbit. This is the satellite drag paradox.
+\end{derivation}
+
+\Cref{eq:09-adot} has a useful corollary. If density falls exponentially with scale height
+$H$, the decay accelerates as the orbit drops, and integrating
+$\dd t = -\dd a/(B\rho\sqrt{\GM a})$ from the current altitude to the ground, with
+$\sqrt{a}$ and $H$ treated as constant, gives
+\begin{equation}
+  t_L \approx \frac{H}{B\rho_0\sqrt{\GM a_0}} = \frac{H}{|\dot a_0|}.
+  \label{eq:09-lifetime}
+\end{equation}
+The remaining lifetime is roughly one scale height divided by the present rate of decay.
+It is a first estimate, not a forecast: $H$ grows with altitude, so the formula is a lower
+bound high up, and the solar cycle changes $\rho$ by factors of ten while the object
+decays.
+
+\begin{workedexample}{a satellite at 400 km}
+Take a circular orbit at $h=\SI{400}{km}$ ($a=\SI{6778}{km}$), $\BC=\SI{100}{kg.m^{-2}}$
+($B=\SI{0.01}{m^2.kg^{-1}}$) and Orrery's density at $\Ften=150$, $\Ap=15$:
+$\rho=\SI{3.73e-12}{kg.m^{-3}}$. Then $\sqrt{\GM a}=\sqrt{\num{3.986e14}\times\num{6.778e6}}
+=\SI{5.20e10}{m^2.s^{-1}}$ and
+\[
+  \dot a = -0.01\times\num{3.73e-12}\times\num{5.20e10} = \SI{-1.94e-3}{m.s^{-1}}
+  \approx \SI{-167}{m\per day}.
+\]
+Per revolution, $\Delta a = -2\pi\times0.01\times\num{3.73e-12}\times(\num{6.778e6})^2
+= \SI{-10.8}{m}$, and at 15.5 revolutions a day this agrees. With the table scale height at
+\SI{400}{km}, $H=\SI{58.5}{km}$, \cref{eq:09-lifetime} gives $t_L\approx 58.5/0.167\approx
+350$ days. Orrery's integration under its solar cycle, starting on 13 November 2026 as the
+cycle declines, gives 1.1 years for the same object (\cref{fig:09-lifetime}): falling solar
+activity slows the decay, which the one-line estimate cannot know.
+\end{workedexample}
+
+\subsection{Eccentric orbits}
+
+For an eccentric orbit drag acts mainly near perigee, where the air is densest. The impulse
+there lowers the apogee while leaving the perigee almost unchanged, so the orbit
+circularises before it decays. The Gauss variational equations for a tangential force
+$-\tfrac12\rho B v^2$, averaged over one revolution by integrating over mean anomaly
+$M$ (with $\dd M = (1-e\cos E)\,\dd E$ for eccentric anomaly $E$), give
+\begin{align}
+  \mean{\dot a} &= -\frac{a^2}{\GM}\,\mean{B\rho F_{\mathrm{rot}}v^3}, \label{eq:09-adot-ecc}\\
+  \mean{\dot e} &= -\mean{B\rho F_{\mathrm{rot}}\,v\,(e+\cos\nu)}, \label{eq:09-edot-ecc}
+\end{align}
+where $e$ is the eccentricity, $\nu$ the true anomaly and $\mean{\cdot}$ the average over
+$M$. These are the orbit-averaged equations of \citet{kinghele1987satellite}, whose
+analytic series in Bessel functions of $ae/H$ were the standard tool before cheap
+quadrature. Orrery evaluates the averages numerically with 24-point Gauss--Legendre
+quadrature over $E$, vectorised over thousands of objects at once.
+
+\subsection{Integrating to re-entry}
+
+\Cref{eq:09-adot-ecc,eq:09-edot-ecc} are integrated forward until the perigee falls below
+\SI{80}{km} or the mean altitude below \SI{100}{km}; from there the remaining flight lasts
+minutes. Orrery has two integrators. For re-entry windows (days to months) it holds the
+solar and geomagnetic conditions constant within each ensemble member and takes second-order
+Runge--Kutta steps of about one per cent of the altitude. For lifetimes (years to centuries)
+it drives the density with a sinusoidal 11-year solar cycle,
+\begin{equation}
+  \Ften(t) = s\left[120 + 60\cos\!\left(\frac{2\pi\,(t-2025.0)}{11}\right)\right],
+  \label{eq:09-cycle}
+\end{equation}
+with $t$ in decimal years and an activity scale $s$, and takes Euler steps of at most half a
+per cent of the perigee height (capped at 30 days, or 180 days above \SI{500}{km}). Where
+Orrery holds NOAA's predicted solar cycle, its median replaces \cref{eq:09-cycle} until the
+last predicted month and blends into the model cycle over the following two years.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch09_lifetime}
+  \caption{Circular-orbit lifetime against altitude for three ballistic coefficients, from
+  13 November 2026 under Orrery's model solar cycle, with the activity band
+  ($\times0.7$ to $\times1.3$) for $\BC=100$. The lifetime grows by two orders of magnitude
+  between \SI{400}{km} and \SI{650}{km}; the steps reflect the phase of the solar cycle in
+  which each orbit spends its last years. Analytic, from
+  \orrery{orrery.\allowbreak{}state.\allowbreak{}drag.\allowbreak{}lifetime\_days\_vec}.}
+  \label{fig:09-lifetime}
+\end{figure}
+
+\Cref{fig:09-lifetime} is the most important picture in this chapter. Read it in three
+ways. First, altitude dominates: at $\BC=100$ the lifetime is about a year at
+\SI{400}{km}, about 20 years at \SI{550}{km} and centuries at \SI{800}{km}. Second, the
+ballistic coefficient matters linearly: a factor of three in $\BC$ is a factor of about
+three in lifetime. Third, the solar cycle introduces structure that no constant-density
+model has: an object that reaches the denser lower layers during a solar maximum dies
+quickly, one that arrives at a minimum lingers.
+
+\section{What the element sets say about drag}\label{sec:09-bstar}
+
+\subsection{$\Bstar$ and the SGP4 atmosphere}
+
+Public orbits come as general-perturbations (GP) element sets for SGP4 (\cref{ch:02}).
+SGP4 does not take a density model; it folds drag into a single fitted parameter
+\citep{hoots1980spacetrack,vallado2006revisiting},
+\begin{equation}
+  \Bstar = \frac{B\,\rho_0}{2},
+  \label{eq:09-bstar}
+\end{equation}
+in units of inverse Earth radii, with a fixed power-law atmosphere above the perigee,
+\begin{equation}
+  \rhoSGP(r) = \rho_0\left(\frac{q_0-s}{r-s}\right)^{4},
+  \label{eq:09-sgp4atm}
+\end{equation}
+where $q_0$ is the Earth radius plus \SI{120}{km}, $s$ the Earth radius plus \SI{78}{km}
+(adjusted for perigees below \SI{156}{km}) and $\rho_0$ the density at $q_0$. Inverting
+\cref{eq:09-bstar} with Orrery's convention,
+\begin{equation}
+  B = \frac{2\Bstar}{\rho_0 R_{\mathrm{ER}}} = 12.741621\,\Bstar
+  \quad\text{(}B\text{ in \si{m^2.kg^{-1}}, }\Bstar\text{ in ER}^{-1}\text{)},
+  \label{eq:09-bstar-conv}
+\end{equation}
+with $R_{\mathrm{ER}}=\SI{6378.135}{km}$, which implies
+$\rho_0 = \SI{2.461e-8}{kg.m^{-3}}$, a reasonable density near \SI{120}{km}.
+
+The element-set fitter adjusts $\Bstar$ until SGP4's decay matches the observed decay. The
+observed decay happened in the real atmosphere, at the solar and geomagnetic conditions of
+the fit span, and $\Bstar$ absorbs everything SGP4's atmosphere gets wrong: radiation
+pressure, unmodelled forces, attitude changes and fit noise. A large $\Bstar$ does not mean
+a large, light object; it may mean the element set was fitted at solar maximum.
+
+\subsection{Counting the Sun twice}
+
+Suppose a lifetime model takes $B=12.74\Bstar$ and then applies its own solar cycle. If
+the element set was fitted at solar maximum, $\Bstar$ is already inflated by the dense air
+of the fit span, and the model inflates the density again. At solar minimum the opposite
+happens. The physical $B$ should be found by matching decay rates in the two atmospheres.
+
+\begin{derivation}{rescaling $\Bstar$ to a physical ballistic coefficient}
+At the fit epoch, SGP4's orbit-averaged decay equals the observed decay. By
+\cref{eq:09-adot-ecc}, the decay is proportional to the orbit average of $B\rho v^3$, so
+\[
+  12.741621\,\Bstar\;\mean{\rhoSGP\,v^3}
+  \;=\; B\;\mean{\rho(\Ften^{\mathrm{fit}},\Ap^{\mathrm{fit}})\,F_{\mathrm{rot}}\,v^3},
+\]
+where the left side has no co-rotation term because SGP4 has none, and the right side uses
+the density model under the conditions at the fit. Solving for $B$,
+\begin{equation}
+  B = 12.741621\,\Bstar\times
+      \frac{\mean{\rhoSGP\,v^3}}{\mean{\rho(\Ften^{\mathrm{fit}},\Ap^{\mathrm{fit}})\,F_{\mathrm{rot}}\,v^3}} .
+  \label{eq:09-rescale}
+\end{equation}
+The ratio removes two errors at once: the solar activity $\Bstar$ absorbed, and the
+altitude-dependent mismatch between the slowly falling power law \cref{eq:09-sgp4atm} and
+the real, exponentially falling thermosphere. At \SI{550}{km} and $\Ften=150$, the
+power law gives $\SI{1.5e-12}{kg.m^{-3}}$ where the exponential model gives
+$\SI{3.2e-13}{kg.m^{-3}}$, a factor of five.
+\end{derivation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch09_bstar_ratio}
+  \caption{Factor by which the naive $12.74\Bstar$ must be multiplied to obtain the
+  physical $B$, as a function of altitude, for element sets fitted at solar minimum, mean
+  and maximum. Near-circular orbit, $i=\ang{53}$. Analytic, from
+  \orrery{orrery.\allowbreak{}state.\allowbreak{}drag.\allowbreak{}bstar\_density\_ratio}.}
+  \label{fig:09-bstar}
+\end{figure}
+
+\Cref{fig:09-bstar} shows the factor. It is about 2 at \SI{400}{km} and 26 at
+\SI{800}{km} for an element set fitted at $\Ften=150$, and 4, 32 and 255 at
+\SIlist{400;550;800}{km} at $\Ften=70$. Using $12.74\Bstar$ directly therefore
+underestimates $B$, and overestimates lifetime, by factors that grow with altitude and are
+largest for element sets fitted at solar minimum.
+
+\begin{workedexample}{one object, three solar conditions}
+An element set for a satellite at \SI{550}{km} ($e=10^{-4}$, $i=\ang{53}$) carries
+$\Bstar=\SI{1.0e-4}{ER^{-1}}$. The naive conversion gives
+$B=\SI{1.27e-3}{m^2.kg^{-1}}$, $\BC=\SI{785}{kg.m^{-2}}$: a dense object. Rescaled with
+\cref{eq:09-rescale}:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$\Ften$ at fit & ratio & $B$ (\si{m^2.kg^{-1}}) & $\BC$ (\si{kg.m^{-2}}) \\
+\midrule
+70  & 32.1 & \num{4.1e-2} & 24 \\
+150 & 5.26 & \num{6.7e-3} & 149 \\
+250 & 1.56 & \num{2.0e-3} & 502 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The same $\Bstar$ means a light flat-panel satellite if it was fitted at solar minimum and a
+compact dense object if it was fitted at maximum. The converse is the test Orrery uses
+(\texttt{tests/\allowbreak{}test\_lifetime\_bc.\allowbreak{}py}): two element sets of one object fitted at
+$\Ften=75$ and 210 differ in $\Bstar$ by more than a factor of three but give the same
+$\BC$ after rescaling.
+\end{workedexample}
+
+\subsection{Fitting the ballistic coefficient from observed decay}
+
+Better than any single $\Bstar$ is the decay itself. A history of element sets gives the
+mean semi-major axis $a_k$ at epochs $t_k$. Because $\dot a$ in
+\cref{eq:09-adot-ecc} is proportional to $B$, the model trajectory for any $B$ is the
+trajectory for $B=1$ with time divided by $B$. Define
+\begin{equation}
+  \tau(a) = \int_{a}^{a_0}\frac{\dd a'}{g(a')},\qquad
+  g(a) = -\mean{\dot a}\big|_{B=1},
+  \label{eq:09-tau}
+\end{equation}
+the time the $B=1$ model takes to fall from the first observed value $a_0$ to $a$, under
+the observed $\Fbar$ and 27-day mean $\Ap$ of the span. Then $\tau(a_k)= B\,(t_k-t_0)$
+for every observation, and the least-squares estimate through the origin is
+\begin{equation}
+  \hat B = \frac{\sum_k \tau(a_k)\,(t_k-t_0)}{\sum_k (t_k-t_0)^2}.
+  \label{eq:09-bfit}
+\end{equation}
+The fit only means something when the history contains drag and nothing else. Orrery
+accepts it when there are at least two element sets spanning at least ten days in the last
+60, no manoeuvre in the span (a stored manoeuvre or station-keeping detection, a rise in
+$a$ of more than \SI{0.2}{km}, a step well above the neighbouring decay rate, or an
+inclination jump above \ang{0.01}), and a measurable decay: a loss in $a$ above
+\SI{0.05}{km} and above three times the scatter about a straight line. Results outside
+$1\le\BC\le\SI{10000}{kg.m^{-2}}$ are rejected.
+
+\begin{orrerybox}[: ballistic coefficients in order of preference]
+\orrery{orrery.\allowbreak{}analytics.\allowbreak{}lifetime.\allowbreak{}ballistic\_coefficient} returns $\BC$ and its source:
+(1) \texttt{fit\_decay}, the fit of \cref{eq:09-bfit} with the shared density model;
+(2) \texttt{mass\_area}, DISCOS mass and area with $C_D=2.2$;
+(3) \texttt{bstar\_rescaled}, \cref{eq:09-rescale} at the conditions of the element-set
+epoch; (4) \texttt{default\_cubesat}, \SI{60}{kg.m^{-2}}. For the whole catalogue,
+\orrery{lifetime.\allowbreak{}fitted\_bc\_map} does the fits in bulk: one query, one vectorised call.
+The rescaling itself is three lines in \texttt{orrery/\allowbreak{}state/\allowbreak{}drag.\allowbreak{}py}:
+\begin{lstlisting}
+def bstar_density_ratio(a_km, e, inc_deg, f107, ap=15.0):
+    a_km, e, inc_deg, f107, ap = np.broadcast_arrays(*(np.asarray(x, float) for x in (a_km, e, inc_deg, f107, ap)))
+    hp = (a_km * (1 - e) - RE)[..., None]
+    num, _ = decay_rates(a_km * 1000.0, e, 1.0, f107, ap, math.pi / 2, rho_fn=lambda h: sgp4_density(h, hp))
+    den, _ = decay_rates(a_km * 1000.0, e, 1.0, f107, ap, np.radians(inc_deg)[..., None])
+    return num / den
+
+def b_from_bstar(bstar, a_km, e, inc_deg, f107, ap=15.0):
+    return BSTAR_TO_B * np.asarray(bstar, float) * bstar_density_ratio(a_km, e, inc_deg, f107, ap)
+\end{lstlisting}
+The numerator integrates SGP4's power law with no co-rotation ($i=\pi/2$); the denominator
+the real model. The SGP4 term was checked against the \texttt{sgp4} library's own secular
+decay to within two per cent for near-circular and moderately eccentric orbits.
+\end{orrerybox}
+
+\begin{holebox}[: what $\Bstar$ is really made of]
+\textbf{What is missing.} $\Bstar$ absorbs every unmodelled force and the fit noise, not
+only drag. Above about \SI{800}{km} drag is so weak that solar radiation pressure and fit
+noise dominate, and a decay fit is rarely possible because the decay over 60 days is below
+the noise. \textbf{Which way it biases.} No fixed direction: negative or implausibly large
+$\Bstar$ values occur, and Orrery falls back to type defaults when the rescaled value is not
+finite and positive. \textbf{How big.} In the author's live snapshot of 13 November 2026, none of
+the 4,908 stored lifetime forecasts used a decay fit (the stored GP history covered too few
+days): 3,443 rested on the rescaled $\Bstar$, 1,150 (written before the fix) on the
+unrescaled $\Bstar$, 308 on the CubeSat default and only 7 on DISCOS mass and area. \textbf{What would fix it.} A longer stored element history (weekly snapshots over
+months), or operator ephemerides, would let the decay fit replace $\Bstar$ for most objects
+below \SI{700}{km}.
+\end{holebox}
+
+\section{Lifetime forecasts and their bands}\label{sec:09-bands}
+
+A single lifetime is a misleading number. Orrery reports a median and a 10--90 per cent
+band from an ensemble over the two things it does not know: the future solar activity and
+the object's ballistic coefficient. Each object gets 25 members: five activity scales
+$s\in\{0.7,0.85,1,1.15,1.3\}$ in \cref{eq:09-cycle} crossed with five $\BC$ multipliers
+$\exp(0.3z)$ for $z\in\{-1.28,-0.52,0,0.52,1.28\}$, the 10, 30, 50, 70 and 90 per cent
+points of a log-normal with $\sigma_{\ln}=0.3$. The percentiles of the 25 lifetimes give the
+band.
+
+For long lifetimes the amplitude of future cycles matters more than the phase. Cycle
+amplitudes vary by a factor of two from one cycle to the next and are not predictable more
+than a cycle ahead. When the median exceeds 25 years Orrery reruns the ensemble with a third
+factor: the cycle scaled about a quiet-Sun floor of \SI{65}{sfu},
+\begin{equation}
+  \Ften' = 65 + (\Ften - 65)\,\alpha,\qquad \alpha\in\{0.5,1,1.5\},
+  \label{eq:09-amplitude}
+\end{equation}
+giving 75 members and a visibly wider band. A lifetime of 60 years with a band from 35 to
+110 years is a more honest statement than ``60 years''.
+
+\begin{orrerybox}[: lifetime forecast and disposal check]
+\orrery{orrery.\allowbreak{}analytics.\allowbreak{}lifetime.\allowbreak{}forecast} returns a \texttt{LifetimeForecast} with
+\texttt{p10\_days}, \texttt{p50\_days}, \texttt{p90\_days}, the re-entry dates, the
+$\BC$ and its source, and the assumptions (activity scales, $\sigma_{\ln}$, cycle
+amplitudes, whether NOAA's predicted cycle was used). Lifetimes are capped at 200 years.
+\orrery{lifetime.\allowbreak{}disposal\_checks} classifies the forecast against a limit $L$ after end of
+mission:
+\begin{lstlisting}
+for L in limits_years:
+    limit = eom + timedelta(days=L * YEAR_D)
+    def within(days):
+        return fc.epoch + timedelta(days=days) <= limit
+    status = "compliant" if within(fc.p90_days) else ("marginal" if within(fc.p50_days) else "non_compliant")
+    out[f"eom_plus_{int(L)}y"] = {"limit": limit.isoformat(), "status": status}
+\end{lstlisting}
+Compliant means even the slow (p90) member re-enters in time; marginal means the median
+does but the slow tail does not. The same physics with a per-object integration is behind
+\texttt{orrery analyze}, the lifetime heat map and the environment tier's compliance
+indicators \orrery{env.\allowbreak{}disposal\_compliance\_25y} and \orrery{\_5y}.
+\end{orrerybox}
+
+\subsection{Disposal rules}
+
+Two limits frame end-of-life in low Earth orbit. The 25-year guideline of the
+Inter-Agency Space Debris Coordination Committee asks that a spacecraft or stage leaving
+operations in the LEO protected region be de-orbited directly or moved to an orbit whose
+remaining lifetime is no more than 25 years, as short as possible, with a probability of
+successful disposal of at least 90 per cent; its 2025 revision states explicitly that 25
+years is a ceiling, not a target \citep{iadc2025guidelines}. The US Federal Communications
+Commission adopted a 5-year rule in 2022 for satellites it licenses or grants market access
+to \citep{fcc2022fiveyear}, and ESA adopted a 5-year standard for its own missions in 2023
+\citep{esa2025ser}.
+\Cref{fig:09-lifetime} shows what the rules mean physically: at
+$\BC=\SI{100}{kg.m^{-2}}$ the 25-year line crosses near \SI{560}{km} and the 5-year line
+near \SI{480}{km}, both depending on the solar cycle.
+
+Orrery measures compliance on the missions that ended in the last ten years in LEO:
+re-entered objects by their decay date, objects still in orbit by whether the median
+remaining lifetime fits within the limit minus the time already elapsed since the end of
+mission. Where no end of mission is catalogued it assumes launch plus eight years for
+payloads (the launch date for rocket bodies). In the live snapshot, 97 per cent of the
+5,228 missions ended in the last ten years met the 25-year rule and 92 per cent the
+5-year rule. ESA's 2026 report finds that between 86 and 99 per cent of payloads under
+\SI{1000}{kg} reaching end of life in the LEO protected region in the last decade are in
+orbits that comply naturally, against 40 to 90 per cent of all payload mass
+\citep{esa2026ser}.
+
+\begin{holebox}[: compliance by natural decay]
+\textbf{What is missing.} The compliance share does not know who acted. Most compliant
+missions were simply low; they would have decayed with or without an operator's decision.
+The share also depends on assumed end-of-mission dates (launch plus eight years) for
+payloads without a catalogued one. \textbf{Which way it biases.} Upwards as a measure of
+operator behaviour, and in either direction as a measure of the environment, because an
+assumed end of mission can be years wrong. \textbf{How big.} In the live snapshot the
+Starlink constellation alone contributes 1,843 of the 5,228 ended missions, all compliant
+by deliberate lowering; the remaining missions are 95 per cent compliant. A country with a
+few satellites at \SI{750}{km} can sit at 50 per cent. \textbf{What would fix it.} Split
+compliance into ``natural'' (initial orbit lifetime under the limit) and ``by action''
+(orbit lowered after end of mission), using the manoeuvre detections of \cref{ch:04}; the
+method card warns against reading high compliance as operator action, but the indicator
+does not yet separate them.
+\end{holebox}
+
+\section{Storms and the Drag Stress Index}\label{sec:09-dsi}
+
+Operators of active satellites care less about lifetime than about stress: how much harder
+they must work to stay on station, how fast a freshly launched batch at low altitude is
+falling, and whether a storm will push a collision-avoidance screening out of date.
+Orrery's Drag Stress Index (DSI) expresses this as a density ratio per \SI{25}{km} shell
+from \SIrange{200}{1000}{km}:
+\begin{align}
+  \DSI_{\mathrm{storm}}(h) &= \frac{\rho(h,\Feff,\Ap^{\mathrm{obs}})}{\rho(h,\Feff,4)},
+     \label{eq:09-dsi-storm}\\
+  \DSI_{\mathrm{solar}}(h) &= \frac{\rho(h,\Feff,4)}{\rho(h,F_{\mathrm{med}},4)},
+     \label{eq:09-dsi-solar}\\
+  \DSI_{\mathrm{total}}(h) &= \DSI_{\mathrm{storm}}(h)\,\DSI_{\mathrm{solar}}(h),
+     \label{eq:09-dsi-total}
+\end{align}
+where $\Ap^{\mathrm{obs}}$ is the mean $a_p$ of the last 24 hours (from $\Kp$), $\Ap=4$
+represents quiet conditions and $F_{\mathrm{med}}$ is the long-run median $\Ften$ (the median
+of stored monthly values when 30 years are held, otherwise \SI{115}{sfu}, the approximate
+median since 1947). The storm index is 1 on a quiet day whatever the solar cycle; the solar
+index carries the cycle. The headline is exposure-weighted over the active population,
+\begin{equation}
+  \overline{\DSI} = \frac{\sum_s N_s\,\DSI(s)}{\sum_s N_s},
+  \label{eq:09-dsi-exposure}
+\end{equation}
+with $N_s$ the residence-weighted number of active satellites in shell $s$ (an eccentric
+orbit is spread over the shells it crosses, \cref{ch:05}).
+
+\begin{orrerybox}[: Drag Stress Index]
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}spaceweather.\allowbreak{}dsi} (file \texttt{orrery/\allowbreak{}risk/\allowbreak{}spaceweather/\allowbreak{}dsi.\allowbreak{}py}):
+\begin{lstlisting}
+SHELL_EDGES = np.arange(200.0, 1000.0 + 1e-9, 25.0)
+AP_QUIET = 4.0
+F107_MEDIAN_DEFAULT = 115.0
+
+def f_eff(f107, f81):
+    f107, f81 = np.asarray(f107, float), np.asarray(f81, float)
+    return f81 + 0.4 * (f107 - f81)
+
+def dsi_storm(h_km, f107_eff, ap):
+    h = np.asarray(h_km, float)
+    return density(h, f107_eff, ap) / density(h, f107_eff, AP_QUIET)
+
+def dsi_solar(h_km, f107_eff, f_median=F107_MEDIAN_DEFAULT):
+    h = np.asarray(h_km, float)
+    return density(h, f107_eff, AP_QUIET) / density(h, f_median, AP_QUIET)
+\end{lstlisting}
+On the live snapshot of 13 November 2026 the space-weather tier read: NOAA G0, $\Kp$
+maximum 1 in 24 hours, $\Fbar=\SI{108}{sfu}$, exposure-weighted $\DSI_{\mathrm{storm}}=0.99$
+and $\DSI_{\mathrm{solar}}=0.88$ (the declining phase of cycle 25 has brought $\Fbar$
+below the long-run median), no active satellites in shells with $\DSI_{\mathrm{total}}\ge3$,
+and one storm day ($\Ap\ge100$) in the previous 365 days. A 45-day fan
+(\orrery{dsi.fan}) propagates NOAA's 45-day $\Ap$ and $\Ften$ forecast with log-normal
+errors that widen with lead time; a 1--10 year outlook (\orrery{dsi.outlook}) runs NOAA's
+predicted cycle and its low and high lines through \cref{eq:09-dsi-solar}.
+\end{orrerybox}
+
+\subsection{Case 1: Starlink, February 2022}
+
+On 3 February 2022 a Falcon~9 placed 49 Starlink satellites in an orbit with a perigee near
+\SI{210}{km}, from which they would normally raise themselves towards \SI{540}{km}. A minor
+to moderate geomagnetic storm began the next day, with daily $\Ap$ of about 32. SpaceX
+reported that GPS data showed drag up to 50 per cent higher than on previous launches, put
+the satellites in a safe mode flying edge-on to the flow to reduce drag, and said up to 40
+of them would re-enter \citep{clark2022starlink}. The space-weather analyses that followed
+characterised the storm as minor to moderate \citep{dang2022starlink,fang2022starlink};
+simulations by \citeauthor{fang2022starlink} indicate that such a storm can raise neutral density by
+roughly 50 to 125 per cent at \SIrange{200}{400}{km}, with the increase arriving in pulses
+that daily-mean indices smooth away.
+
+\begin{workedexample}{how much does the model say a moderate storm matters at 210 km?}
+Take the insertion orbit $210\times\SI{320}{km}$, $i=\ang{53.2}$, $\Ften=130$ and
+$\BC=\SI{50}{kg.m^{-2}}$ (a flat-panel satellite flying edge-on would have a higher
+value; broadside, a lower one). Orrery's re-entry integrator
+(\orrery{drag.\allowbreak{}integrate\_decay}, constant conditions) gives:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Daily $\Ap$ held constant & 4 & 15 & 32 & 60 \\
+\midrule
+Time to re-entry (days) & 7.4 & 7.2 & 7.0 & 6.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The model's storm effect at the insertion perigee is about 5 per cent
+($\DSI_{\mathrm{storm}}(\SI{210}{km},\Ap=32)=1.05$), because $c(h)$ in
+\cref{eq:09-orrery-density} gives almost no geomagnetic response so low down. NRLMSIS~2.1
+daily means give $\times1.14$ at \SI{210}{km}; SpaceX measured up to $\times1.5$. Had the
+model drag been 50 per cent higher, \cref{eq:09-adot} says the time to re-entry would have
+fallen by a third, to about 4.9 days, and the window to raise the orbit with it. The model
+treats the storm as a nuisance; the satellites experienced it as fatal.
+\end{workedexample}
+
+The lesson for analysis is not that the model is useless but that a daily-mean storm
+response is a floor at low altitude. Orrery's indicator \orrery{sw.\allowbreak{}low\_perigee\_new} counts
+objects launched in the last 14 days with perigee below \SI{250}{km} whenever $\Kp\ge5$ or
+G1 is forecast for the next three days. It does not depend on the density model at all.
+
+\subsection{Case 2: the Gannon storm, May 2024}
+
+On 10--11 May 2024 a series of coronal mass ejections produced the strongest geomagnetic
+storm in two decades, with daily $\Ap$ reaching 271 on 11 May. \citet{parker2024gannon}
+tracked the decay of the entire catalogue through the storm from element sets, identified
+the density enhancements from the drag, and found that the ap index was poorly forecast,
+in magnitude and duration, even one day ahead. They also report that thousands of
+satellites, mostly Starlink and nearly half of all active satellites in LEO, manoeuvred at
+once to hold altitude, so that conjunction screenings computed before the storm had to be
+started again from new states.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch09_dsi}
+  \caption{Storm Drag Stress Index from Orrery's density model for the daily $\Ap$ of
+  4 February 2022 and 11 May 2024, against the NRLMSIS~2.1 daily-mean ratios and SpaceX's
+  reported drag increase quoted in Orrery's method card \orrery{sw.dsi\_storm}. The model
+  is too weak at \SI{210}{km} and too strong at \SI{400}{km}; it flattens above
+  \SI{400}{km} by construction.}
+  \label{fig:09-dsi}
+\end{figure}
+
+\Cref{fig:09-dsi} compares the model with the NRLMSIS~2.1 daily means that Orrery's
+research notes computed for that day: $\times2.79$ at \SI{400}{km} and $\times4.32$ at
+\SI{550}{km}. Orrery's model gives $\times4.96$ at both, because $c(h)$ saturates at
+\SI{400}{km}. The exponential in $\Ap$ in \cref{eq:09-orrery-density} grows too fast for
+extreme storms and the altitude dependence is too flat: the real storm response grows with
+altitude because the scale height grows.
+
+\begin{holebox}[: the storm response is a calibrated guess]
+\textbf{What is missing.} Orrery's geomagnetic term is one exponential in daily $\Ap$
+with a fixed altitude ramp. Real storm heating depends on the time history of energy input,
+latitude, local time and composition changes; daily means smear a pulse of a few hours.
+\textbf{Which way it biases.} Too low below about \SI{300}{km} for moderate storms
+(1.05 against 1.14 to 1.5 at \SI{210}{km} in February 2022); too high at
+\SIrange{400}{450}{km} in extreme storms (4.96 against 2.79 at \SI{400}{km} in May
+2024); roughly right near \SI{550}{km}. \textbf{How big.} A factor of up to 1.8 in the
+storm ratio, which is a factor of up to 1.8 in decay rate during the storm.
+\textbf{What would fix it.} Orrery's calibration hook \orrery{dsi.calibrate} compares the
+observed change in mean-motion derivative of non-manoeuvring objects (last 5 days against
+the 30 before) with the model's ratio over the same windows, shell by shell:
+$k_s = (r_{\mathrm{obs}}-1)/(r_{\mathrm{model}}-1)$. It reports
+\texttt{insufficient}, \texttt{no\_signal} (quiet month), \texttt{inconsistent} or a
+median factor clipped to 0.2--5. On the live snapshot it was \texttt{insufficient}: too few
+objects had element sets in both windows. With a stored element history, the calibration
+would fix the altitude profile empirically after every storm; replacing the exponential
+with a licensed NRLMSIS or JB2008 call for the storm term would fix it physically.
+\end{holebox}
+
+\section{What the model cannot say}\label{sec:09-limits}
+
+Three limitations outlast any calibration.
+
+First, solar cycle forecasts. The amplitude of the next cycle is uncertain by tens of per
+cent until it is under way, and lifetimes of decades integrate over several cycles whose
+amplitudes nobody knows. Orrery's response is the $\times0.5$ to $\times1.5$ amplitude
+factor of \cref{eq:09-amplitude}; the band, not the median, is the result.
+
+Second, long-term change. Rising carbon dioxide cools the thermosphere and lowers its
+density at fixed altitude. \citet{brown2021thermosphere}, holding solar activity low
+($\Ften=70$), find densities at \SI{400}{km} already about 17 per cent below their 2000
+level, and about 30 per cent below it by 2100 even on a pathway that limits warming to
+\SI{1.5}{\celsius}, with lifetimes about 30 per cent longer; higher-emission scenarios give
+more. Orrery's table is fixed at 1972; it does not model this trend.
+
+\begin{holebox}[: a 1972 atmosphere for a 2070 environment]
+\textbf{What is missing.} Secular thermospheric cooling from greenhouse gases, and any
+long-term change in the relation between $\Ften$ and EUV. \textbf{Which way it biases.}
+Lifetimes and population forecasts beyond a decade are too short, and debris clears more
+slowly than Orrery assumes; compliance by natural decay is slightly overstated.
+\textbf{How big.} A density decrease of about 30 per cent at \SI{400}{km} by 2100 (at
+solar minimum) is, through \cref{eq:09-lifetime}, a lifetime about 30 per cent longer at
+fixed altitude, small next to the factor of two from the solar
+cycle but systematic in one direction. \textbf{What would fix it.} A multiplicative
+secular trend in \cref{eq:09-orrery-density}, taken from a published projection and
+switchable in the scenario Monte Carlo of \cref{ch:15}.
+\end{holebox}
+
+Third, attitude and shape. $\BC$ is not a constant of an object. A flat-panel satellite
+flying broadside has three to ten times the drag of one flying edge-on; operators use this
+deliberately for differential-drag phasing and for disposal. A tumbling rocket body averages
+its cross-section. Orrery's log-normal $\sigma_{\ln}=0.3$ on $\BC$ covers modest attitude
+variation, not a deliberate change of mode.
+
+\section{Summary}\label{sec:09-summary}
+
+\begin{itemize}
+  \item Drag decay is proportional to $B\rho$; for a circular orbit
+        $\dot a = -B\rho\sqrt{\GM a}$, and the remaining lifetime is roughly a scale height
+        divided by the current decay rate.
+  \item Density at \SI{500}{km} changes by a factor of about 18 over a solar cycle and up
+        to about 3 in a severe storm. $\Ften$ (with its 81-day mean) and $\Ap$, $\Kp$ or
+        Hpo are the drivers that models use.
+  \item $\Bstar$ is a fitted drag term against SGP4's own power-law atmosphere. It absorbs
+        the solar activity of the fit span, so it must be rescaled
+        (\cref{eq:09-rescale}) before a lifetime model applies the solar cycle again; the
+        factor is 2 at \SI{400}{km} and 26 at \SI{800}{km} at mean activity.
+  \item Fitting $\BC$ from an observed decay with the same density model is better still,
+        when the history is long enough and free of manoeuvres.
+  \item Lifetimes are bands, not numbers: Orrery's ensemble crosses activity, $\BC$ and,
+        beyond 25 years, the amplitude of future cycles. Compliance is judged on the p90 and
+        p50 members.
+  \item The Drag Stress Index reports storm and solar-cycle loading per shell, weighted by
+        active satellites. The daily-mean storm response is too weak low down and too strong
+        at \SI{400}{km} in extreme storms; treat it as a calibrated guess.
+\end{itemize}
+
+\begin{exercises}
+  \item Starting from the energy equation, derive \cref{eq:09-darev}. Show that for an
+        exponential atmosphere the number of revolutions remaining is approximately
+        $H/(2\pi B\rho a^2)$ and compute it for the worked example at \SI{400}{km}.
+  \item Using the CIRA-72 values $\rho=\SI{6.967e-13}{kg.m^{-3}}$ at \SI{500}{km} and
+        $H=\SI{63.8}{km}$, estimate the lifetime of a CubeSat with
+        $\BC=\SI{60}{kg.m^{-2}}$ at \SI{500}{km} with \cref{eq:09-lifetime}. Compare with
+        \orrery{drag.\allowbreak{}circular\_lifetime\_years(500, 60, t)} for $t$ in 2026 and in 2030 and
+        explain the difference.
+  \item Show that for a circular orbit the co-rotation factor \cref{eq:09-rot} is
+        $(1-\omega_\oplus\cos i\sqrt{a^3/\GM})^2$ and evaluate it for the ISS
+        ($a=\SI{6798}{km}$, $i=\ang{51.6}$) and a sun-synchronous orbit at \SI{700}{km}.
+  \item ($\star$) Derive \cref{eq:09-edot-ecc} from the Gauss equation for $\dot e$ under a
+        purely tangential force, and show that $\mean{\dot e}<0$ for small $e$, so drag
+        circularises the orbit.
+  \item An element set at \SI{700}{km} ($e=0.001$, $i=\ang{98}$) was fitted when
+        $\Fbar=80$. Its $\Bstar$ is $\SI{2e-5}{ER^{-1}}$. Compute the naive and rescaled
+        $\BC$ with \orrery{orrery.\allowbreak{}state.\allowbreak{}drag.\allowbreak{}b\_from\_bstar} and the 50th percentile
+        lifetime with each. By what factor does the naive value mislead?
+  \item Prove that the estimator \cref{eq:09-bfit} is the least-squares solution of
+        $\tau_k = B\,(t_k-t_0)$ with no intercept. Why does Orrery fit through the origin
+        rather than with a free intercept?
+  \item Coding. With the demo database, list every object for which
+        \orrery{lifetime.\allowbreak{}fitted\_bc\_map} returns a fit and compare its $\BC$ with the
+        \texttt{bstar\_rescaled} value. Plot the ratio against perigee altitude and
+        comment.
+  \item Compute $\DSI_{\mathrm{storm}}$ at \SIlist{300;400;550}{km} for $\Ap=50$, 100 and 200
+        with \orrery{orrery.\allowbreak{}risk.\allowbreak{}spaceweather.\allowbreak{}dsi.\allowbreak{}dsi\_storm}. At what $\Ap$ does the model
+        reach the NRLMSIS ratio of 2.79 at \SI{400}{km}?
+  \item The 5-year rule and the 25-year guideline cross \cref{fig:09-lifetime} at
+        different altitudes for different $\BC$. Derive, from \cref{eq:09-lifetime}, how the
+        compliant altitude shifts when $\BC$ doubles, given a local scale height $H$.
+  \item ($\star$) Critique. An analyst reports that ``the average $\Bstar$ of the catalogue
+        doubled between 2019 and 2024, so objects became lighter''. Explain what else could
+        cause this and how you would test the claim with Orrery.
+  \item ($\star$) Design a calibration of $c(h)$ in \cref{eq:09-orrery-density} using the
+        observed decay of non-manoeuvring objects through the May 2024 storm. What data
+        would you need, what would you fit, and how would you avoid confusing a manoeuvre
+        with a storm?
+\end{exercises}
+
+\begin{furtherreading}
+\citet{vallado2013fundamentals} (chapter 8) is the practical reference for drag, density
+models and lifetime estimation; \citet{kinghele1987satellite} remains the classic on the
+analytic theory of decay. \citet{vallado2014critical} is a frank review of what density
+models get wrong and why the indices dominate. For the models themselves read
+\citet{picone2002nrlmsise}, \citet{emmert2021nrlmsis2} and \citet{bowman2008jb2008}; for the
+indices, \citet{tapping2013f107}, \citet{matzka2021kp} and \citet{yamazaki2022hpo}. The two
+storm cases are best read in \citet{dang2022starlink}, \citet{fang2022starlink} and
+\citet{parker2024gannon}. \citet{hoots1980spacetrack} and \citet{vallado2006revisiting}
+define SGP4's drag term. The IADC guidelines \citep{iadc2025guidelines} and the FCC
+order \citep{fcc2022fiveyear} are short and worth reading in full.
+\end{furtherreading}

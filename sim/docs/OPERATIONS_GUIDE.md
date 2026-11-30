@@ -178,13 +178,13 @@ Across the top of every tab, and worth reading before anything else:
 
 A parameter turns yellow or red on **two independent** sources:
 
-* **Ground limits** (`configs/eosat1/mcs/limits.yaml`, 51 bands) — checked by
+* **Ground limits** (`configs/eosat1/mcs/limits.yaml`, 49 bands) — checked by
   the MCS on every sample. This is the control room's own judgement and it
   covers parameters the spacecraft does not monitor at all.
-* **S12 on-board monitors** (46 definitions) — the spacecraft's judgement.
+* **S12 on-board monitors** (41 definitions) — the spacecraft's judgement.
   These can fire autonomous S19 actions; ground limits cannot.
 
-They are deliberately different sets. 29 limited parameters have no S12
+They are deliberately different sets. 30 limited parameters have no S12
 equivalent — bus current, per-line currents, gyro temperature, GPS PDOP — so
 before ground limits were wired those gave no visual cue on either side.
 `docs/PARAMETER_MAP.md` lists which parameter has which.
@@ -308,7 +308,7 @@ Check:
   - aocs.mode = 4 (NOMINAL)
   - aocs.att_error < 0.5° (attitude good)
   - aocs.total_momentum < 50 Nms (wheels not saturated)
-  - Power: eps.bus_voltage > 30.9V (sufficient power)
+  - Power: eps.bat_soc > 60 % (bus voltage cross-check ≈ 29.8 V)
 Status: OK, proceed
 ```
 
@@ -418,15 +418,15 @@ MCS: Check contact schedule
   Link margin: 8 dB (adequate)
   Downlink capacity: ~3 Mbps
 
-MCS Command: S13 subtype 1 (initiate transfer)
+MCS Command: S13 subtype 128 (initiate transfer)
   transfer_id=1, data_type=image_0042, block_size=4096
 
-MCS Monitoring: S13 subtype 3 (request blocks)
+MCS Monitoring: S13 subtype 130 (request blocks)
   [Automatically downloads 512 blocks × 4KB = 2 MB in ~10 seconds]
   MCS plots download progress bar
   CRC verified per block
 
-MCS Command: S13 subtype 5 (end transfer)
+MCS Command: S13 subtype 132 (end transfer)
   transfer_id=1
   Response: S1.7 (transfer complete)
 ```
@@ -917,7 +917,7 @@ MCS Actions:
 | T+0m | Start imaging | S8 func 28, scene/lines | S5.0600 IMAGING_START |
 | T+30m | Mid-pass check | S3 SID=5 (HK_Payload) | Storage increasing, FPA nominal |
 | T+60m | Stop imaging | (auto from duration) | S5.0601 IMAGING_STOP, S1.7 |
-| T+70m | Download image | S13 init + blocks | S13 subtype 3, 512 blocks |
+| T+70m | Download image | S13 init + blocks | S13 subtype 130, 512 blocks |
 | T+80m | Verify download | S3 SID=5 (HK_Payload) | Storage decreased by 2 MB |
 
 **Expected Power Impact:**
@@ -1034,7 +1034,7 @@ At T+6h:
     Response: S1 reports, diagnostic results in TM
 
   MCS Command 3: Update AOCS control gains
-    S20 subtype 1 (set parameter)
+    S20 subtype 3 (set parameter)
     param_id: attitude_control_gain
     value: 1.2 (increase by 20%)
     Response: S1 reports
@@ -1427,7 +1427,7 @@ S8 func 0:      Set AOCS mode
 S8 func 1:      Desaturate wheels (15-25 sec)
 S8 func 12:     Attitude acquisition (60+ sec, mode-dependent)
 S8 func 47:     Decontamination sequence (5-10 min)
-S13 subtype 3:  Large data transfer (block time: 4KB block, ~10 ms)
+S13 subtype 130:  Large data transfer (block time: 4KB block, ~10 ms)
 ```
 
 ### Most Critical (safety-limiting)
@@ -1436,7 +1436,7 @@ S13 subtype 3:  Large data transfer (block time: 4KB block, ~10 ms)
 S8 func 0:      Mode transition (power, thermal, attitude checks)
 S8 func 25:     Emergency load shedding (cascades to payload, AOCS)
 S8 func 43:     FPA cooler control (thermal runaway if misused)
-S13 subtype 1:  Transfer initiation (blocks other downlink activities)
+S13 subtype 128:  Transfer initiation (blocks other downlink activities)
 ```
 
 ---
@@ -1517,7 +1517,7 @@ The following timeline assumes a Chennai/Sriharikota launch into a southward-des
 | 9 | S3.27 request SID 1 (EPS) | — | bat_soc > 70%, bus_voltage > 30.9V |
 | 10 | S3.27 request SID 4 (OBDH) | — | OBC mode=0 (nominal), reboot_cnt=0 |
 
-**GO/NO-GO:** OBC in application mode, EPS healthy (SoC > 60%, bus > 30.9V).
+**GO/NO-GO:** OBC in application mode, EPS healthy (SoC > 60 %, bus ≈ 29.8 V cross-check).
 **Contingency:** If OBC boot fails — S8.1 func_id=56 (BOOT_INHIBIT, inhibit=0), retry func_id=55. If repeated failure, stay in bootloader and escalate.
 
 #### Pass 3 — EPS Commissioning & Antenna Deploy (Troll, T+03:25)
@@ -1682,9 +1682,9 @@ The following timeline assumes a Chennai/Sriharikota launch into a southward-des
 |------|---------|---------|--------------|
 | 63a | S8.1 TTC_SET_DOWNLINK_MODE (on=1) | 79 | ttc.downlink_mode = 1 — the mode gate on HIGH |
 | 64 | S8.1 TTC_SET_DATA_RATE (rate=1, HIGH) | 65 | ttc.tm_data_rate = 128000 bps, ttc.tm_tier = ttc.tm_tier_cmd = 2. 10 deg is a ground rule (MCS warns below 10 deg); on board HIGH needs antenna deployed, DOWNLINK mode and beacon mode off |
-| 65 | S13.1 Initiate test transfer | — | Transfer session open |
-| 66 | S13.3 Request data blocks | — | Blocks received, CRC OK |
-| 67 | S13.5 End transfer | — | Transfer complete |
+| 65 | S13.128 Initiate test transfer | — | Transfer session open |
+| 66 | S13.130 Request data blocks | — | Blocks received, CRC OK |
+| 67 | S13.132 End transfer | — | Transfer complete |
 
 **GO/NO-GO:** Downlink at full rate, no block errors.
 **Contingency:** If BER high — reduce data rate (func_id=65, rate=0), check link margin. If transfer fails — retry with smaller block size.

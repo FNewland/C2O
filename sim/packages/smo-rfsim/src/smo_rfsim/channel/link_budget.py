@@ -30,8 +30,13 @@ class LinkBudget:
                  atmospheric_loss_db: float = 0.5,
                  implementation_loss_db: float = 2.0,
                  polarization_loss_db: float = 0.3,
-                 coding_gain_db: float = 6.0):
+                 coding_gain_db: float = 6.0,
+                 sc_gain_dbi: float = 0.0):
+        # `eirp_dbw` is the power delivered to the spacecraft antenna port;
+        # `sc_gain_dbi` is the antenna gain added on top (2026-11-28, so the
+        # rfsim and spacecraft budgets use the same split as ttc.yaml).
         self.eirp_dbw = eirp_dbw
+        self.sc_gain_dbi = sc_gain_dbi
         self.frequency_hz = frequency_hz
         self.gs_gt_dbk = gs_gt_dbk
         self.atmospheric_loss_db = atmospheric_loss_db
@@ -97,7 +102,8 @@ class LinkBudget:
 
         # Received C/N0 (carrier to noise density ratio)
         # C/N0 = EIRP - L_total + G/T - k
-        cn0_dbhz = (self.eirp_dbw - total_loss + self.gs_gt_dbk - K_DB)
+        cn0_dbhz = (self.eirp_dbw + self.sc_gain_dbi - total_loss
+                    + self.gs_gt_dbk - K_DB)
 
         # Eb/N0 = C/N0 - 10*log10(Rb)
         if data_rate_bps > 0:
@@ -115,7 +121,7 @@ class LinkBudget:
         delay_s = self.propagation_delay_s(range_km)
 
         return {
-            "eirp_dbw": self.eirp_dbw,
+            "eirp_dbw": self.eirp_dbw + self.sc_gain_dbi,
             "fspl_db": fspl,
             "atmospheric_loss_db": atm_loss,
             "pointing_loss_db": pointing,

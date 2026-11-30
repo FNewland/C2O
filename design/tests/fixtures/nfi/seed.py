@@ -916,7 +916,7 @@ async def _s4_licensing(api: _Api, seed: NfiSeed) -> None:
 async def _s2_margin_hold(api: _Api, seed: NfiSeed) -> None:
     """3.0c: the study holds 20 % system margin on mass and power through PDR (``budgets.yaml``
     ``margin_policy``: "hold 20 % system margin on mass and power through PDR"); the course
-    ladder (15 % at SRR and PDR) is unchanged and quoted next to it."""
+    ladder (10 % at SRR and PDR) is unchanged and quoted next to it."""
     mp = load("budgets")["margin_policy"]
     pct = load("budgets")["mass"]["system_margin_pct"]
     await api.call("PUT", f"/api/studies/{seed.study_id}/margin-policy", {"study_override": {

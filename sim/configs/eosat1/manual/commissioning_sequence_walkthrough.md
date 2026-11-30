@@ -21,7 +21,7 @@ This document walks through every command and telemetry verification from first 
 | **payload** | Imager mode, FPA temp, cooler power, storage, image catalog |
 | **commanding** | TC entry, command history, acceptance/rejection log |
 | **pus** | PUS service interface (S3 HK requests, S8 func perform, S9 time, S20 param get/set) |
-| **ondemand** | On-demand S20.3 parameter reads |
+| **ondemand** | On-demand S20.1 parameter reads |
 
 ---
 
@@ -33,7 +33,7 @@ No spacecraft commands. Configure the ground station.
 
 **Action:** Set pass override parameter to force `in_contact = True`
 
-**TC:** `SET_PARAM(param_id=0x05FF, value=1)` (Service 20, Subtype 1)
+**TC:** `SET_PARAM(param_id=0x05FF, value=1)` (Service 20, Subtype 3)
 
 **MCS screen:** **commanding** tab → send the S20 SET_PARAM → check acceptance in command history. The **overview** tab contact window panel should show "IN CONTACT" once the override takes effect.
 
@@ -47,7 +47,7 @@ The spacecraft is in bootloader (`sw_image = 0`). Only OBC + TTC RX are powered.
 
 **TC:** `CONNECTION_TEST` (Service 17, Subtype 1)
 
-**Purpose:** Verifies the uplink is received. The auto-TX hold-down fires: the engine energises `ttc_tx` for 15 minutes on acceptance of any valid TC.
+**Purpose:** Verifies the uplink is received. The auto-TX hold-down fires: the engine energises `ttc_tx` for 300 s (5 min) on acceptance of any valid TC.
 
 **MCS screen:**
 - **commanding** tab → S1.1 acceptance TM received (green row in command history)
@@ -145,7 +145,7 @@ Now in application mode. All SIDs available. Check everything before powering on
 
 | Parameter | Hex ID | Expected Cold-Boot Value | Check |
 |-----------|--------|--------------------------|-------|
-| `bus_voltage` | 0x0105 | ~32.6 V (follows battery) | ∈ [30.9, 34.0] V |
+| `bus_voltage` | 0x0105 | ~32.6 V (follows battery) | ∈ [28.4, 34.6] V |
 | `bat_voltage` | 0x0100 | ~32.6 V | ∈ [24.0, 33.6] V |
 | `bat_soc` | 0x0101 | ~75% | > 50% |
 | `bat_temp` | 0x0102 | ~15°C | ∈ [0, 35]°C |
@@ -248,7 +248,7 @@ All OFF lines are expected — we haven't powered them on yet.
 
 ### 6.1 Request Current Time {#61-request-current-time}
 
-**TC:** `REQUEST_TIME` (Service 9, Subtype 2)
+**TC:** `REQUEST_TIME` (Service 9, Subtype 129)
 
 **MCS screen: obdh tab** → current OBC Time (CUC) field shows the current onboard clock. Before SET_TIME it will show "0 (not set)". The SC TIME clock in the top status bar will show "NOT SET".
 
@@ -260,9 +260,9 @@ Two options in the **obdh tab → TIME CORRELATION (S9)** panel:
 Click "Sync Time to Ground" button. This sends `SET_TIME(cuc_seconds=<ground_utc>)` where ground UTC respects the MCS sim epoch if configured.
 
 **Option B — Set Arbitrary Time:**
-Enter an ISO 8601 timestamp (e.g., `2026-03-10T12:00:00Z`) in the "Set Arbitrary Time" input field. The CUC equivalent is shown below the input. Click "Set SC Time" to send S9.1.
+Enter an ISO 8601 timestamp (e.g., `2026-03-10T12:00:00Z`) in the "Set Arbitrary Time" input field. The CUC equivalent is shown below the input. Click "Set SC Time" to send S9.128.
 
-**TC:** `SET_TIME(cuc_seconds=<UTC_epoch>)` (Service 9, Subtype 1)
+**TC:** `SET_TIME(cuc_seconds=<UTC_epoch>)` (Service 9, Subtype 128)
 
 **MCS screen:**
 - **commanding** tab → S1.1 acceptance
@@ -351,7 +351,7 @@ To disable a specific wheel: `AOCS_DISABLE_WHEEL(wheel_idx=N)` (S8.1, func_id 2,
 | Parameter | Expected After Step 7.3 |
 |-----------|------------------------|
 | `power_cons` | ~40 W (OBC ~6W + RX ~1.5W + TX ~11W + heaters ~9W + wheels ~12W) |
-| `bus_voltage` | > 30.9 V |
+| `bus_voltage` | > 28.4 V |
 | `bat_soc` | still > 60% |
 | `power_gen` - `power_cons` | positive margin if sunlit |
 
@@ -365,7 +365,7 @@ To disable a specific wheel: `AOCS_DISABLE_WHEEL(wheel_idx=N)` (S8.1, func_id 2,
 
 ### 8.1 Upload TLE / Orbit State Vector {#81-upload-tle--orbit-state-vector}
 
-**Tool:** Use the orbit tools to convert TLE or state vector into S20.1 command format:
+**Tool:** Use the orbit tools to convert TLE or state vector into S20.3 command format:
 
 ```bash
 # TLE mode — propagate to a specific epoch
@@ -378,11 +378,11 @@ python3 tools/orbit_tools.py --sv 6878000 0 0 0 7612 0
 python3 tools/orbit_tools.py --serve  # opens on port 8093
 ```
 
-The tool outputs hex command strings for S20.1 SET_PARAM commands targeting:
+The tool outputs hex command strings for S20.3 SET_PARAM commands targeting:
 - 0x0231–0x0233: GPS ECEF position X/Y/Z (meters)
 - 0x0234–0x0236: GPS ECEF velocity X/Y/Z (m/s)
 
-**TC sequence** (6 × S20.1 SET_PARAM — copy hex strings from orbit_tools output):
+**TC sequence** (6 × S20.3 SET_PARAM — copy hex strings from orbit_tools output):
 
 **MCS screen:**
 - **pus** tab or **ondemand** tab → send the S20 SET_PARAM commands

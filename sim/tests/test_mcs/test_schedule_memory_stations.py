@@ -1,6 +1,6 @@
 """Defects #77-#79 — schedule display, memory map API, station list, time jump.
 
-* `#s11-tbody` was written by nothing: TM(11,18) fell through `_process_tm` and
+* `#s11-tbody` was written by nothing: TM(11,10) fell through `_process_tm` and
   the operator saw an empty table plus one opaque log line.
 * The memory browser carried 11 hard-coded JavaScript regions that disagreed
   with `configs/eosat1/memory/memory_map.yaml` in extent and access rights.
@@ -78,7 +78,7 @@ async def mcs():
 class TestScheduleDisplay:
     async def _ingest(self, srv, raw):
         srv._archive = MagicMock()
-        await srv._process_tm(_pkt(11, 18, raw))
+        await srv._process_tm(_pkt(11, 10, raw))
 
     async def test_schedule_report_is_decoded_and_cached(self):
         srv = _make_server()
@@ -96,7 +96,7 @@ class TestScheduleDisplay:
         await self._ingest(srv, _schedule_bytes([
             (1, 838557417, 1, 8, 1, bytes([0x1C])),     # S8 func 0x1C = 28
             (2, 838557500, 1, 17, 1, b""),              # S17.1 connection test
-            (3, 838557600, 1, 12, 12, b""),             # S12.12 report monitors
+            (3, 838557600, 1, 12, 8, b""),              # S12.8 report monitors
         ]))
         by_id = {e["id"]: e for e in srv._schedule_report["entries"]}
         assert by_id[2]["mnemonic"] == "CONNECTION_TEST"
@@ -143,7 +143,7 @@ class TestScheduleDisplay:
         assert body["entries"][0]["mnemonic"] == "CONNECTION_TEST"
 
     async def test_report_rides_on_the_state_broadcast(self):
-        """So the S11 table survives a tab switch without re-issuing TC(11,17)."""
+        """So the S11 table survives a tab switch without re-issuing TC(11,16)."""
         srv = _make_server()
         await self._ingest(srv, _schedule_bytes([(1, 838557417, 1, 17, 1, b"")]))
         assert srv._schedule_report

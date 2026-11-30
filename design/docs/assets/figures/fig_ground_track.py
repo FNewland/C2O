@@ -54,7 +54,7 @@ breaks = np.where(np.abs(np.diff(lon)) > 180)[0] + 1
 lon_seg = np.insert(lon, breaks, np.nan)
 lat_seg = np.insert(lat, breaks, np.nan)
 
-fig, ax = plt.subplots(figsize=(8.0, 4.2))
+fig, ax = plt.subplots(figsize=(5.3, 3.2))
 for L in range(-180, 181, 30):
     ax.axvline(L, color=COLORS["grey_light"], lw=0.5, zorder=0)
 for L in range(-90, 91, 30):
@@ -65,7 +65,7 @@ ax.axvline(0, color=COLORS["grey"], lw=0.8, zorder=0)
 ax.plot(lon_seg, lat_seg, color=COLORS["accent"], lw=1.6)
 ax.plot(lon[0], lat[0], "o", color=COLORS["accent"], ms=5)
 ax.annotate("start (ascending node)", (lon[0], lat[0]), xytext=(6, -12),
-            textcoords="offset points", fontsize=8, color=COLORS["accent"],
+            textcoords="offset points", fontsize=8.5, color=COLORS["accent"],
             annotation_clip=True)
 
 ax.plot(-75.7, 45.4, "o", color=COLORS["ink"], ms=5)
@@ -79,7 +79,7 @@ ax.set_xticks(range(-180, 181, 60))
 ax.set_yticks(range(-90, 91, 30))
 ax.set_xlabel("Longitude (deg)")
 ax.set_ylabel("Latitude (deg)")
-ax.set_title(f"Ground track — {int(h)} km Sun-synchronous orbit (i = {i_deg}°), 1.5 revolutions")
+ax.set_title(f"Ground track — {int(h)} km Sun-synchronous orbit\n(i = {i_deg}°), 1.5 revolutions", fontsize=10.5)
 ax.grid(False)
 
 save(fig, Path(__file__).stem)

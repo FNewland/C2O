@@ -51,8 +51,8 @@ la séquence suivante :
 | 3    | Mettre la charge utile hors tension             | PLD       |
 | 4    | Délester les charges non essentielles           | EPS       |
 | 5    | Activer les réchauffeurs essentiels (batterie, OBC) | TCS   |
-| 6    | Réduire la cadence TM à 0,1 Hz                  | OBDH      |
-| 7    | Placer la TTC en mode priorité à la réception   | TTC       |
+| 6    | Maintenir la TM en bande S sur l'échelon LOW, 16 kbit/s (safe_tier de `ttc.yaml`) ; HIGH est refusé | TTC |
+| 7    | Garder le récepteur alimenté (la ligne de réception TT&C n'est jamais délestée) | TTC |
 | 8    | Générer le paquet d'événement de mode survie    | OBDH      |
 
 Le mode survie est conçu pour avoir un bilan de puissance positif dans toutes les conditions d'éclairement, ce qui garantit
@@ -68,16 +68,16 @@ que le satellite peut se maintenir indéfiniment jusqu'à l'intervention du sol.
 | EPS-02  | bus_voltage < 27.7 V           | 0x0105 < 27.7  | Passage en mode survie      |
 | EPS-03  | bat_temp > 45 C                | 0x0102 > 45    | Inhiber la charge de la batterie |
 | EPS-04  | bat_temp < 0 C                 | 0x0102 < 0     | Thermostat du réchauffeur de batterie (voir TCS-01) |
-| EPS-05  | Rendement de chaîne < 70 % en éclairement, 30 s | 0x014C / 0x014D (valide tant que le bit de 0x014E est positionné) | Signalement seulement : TM(12,9) + événement S5 0x914C / 0x914D. Le sol décide (CTG-009) |
+| EPS-05  | Rendement de chaîne < 70 % en éclairement, 30 s | 0x014C / 0x014D (valide tant que le bit de 0x014E est positionné) | Signalement seulement : TM(12,12) + événement S5 0x914C / 0x914D. Le sol décide (CTG-009) |
 | EPS-06  | bus_voltage > 34.0 V           | 0x0105 > 34.0  | Dériver l'excédent de puissance (shunt) |
-| EPS-07  | État de charge de la batterie critique (< 10 %) | Événement S5 0x0102 BATTERY_SOC_CRITICAL | Ligne de la charge utile coupée : la règle S19 ea 1001 envoie `EPS_POWER_OFF` (fonction S8 20, ligne 3) |
+| EPS-07  | État de charge de la batterie critique (< 10 %) | Événement S5 0x0102 BATTERY_SOC_CRITICAL | Ligne de la charge utile coupée : la règle S19 ea 1001 envoie `EPS_POWER_OFF` (fonction S8 20, ligne 3) |
 
 **EPS-07 coupe la charge utile.** Jusqu'en novembre 2026, la règle S19 ea 1001
 se déclenchait sur l'événement d'état de charge critique mais envoyait la
-fonction S8 10, c'est-à-dire `AOCS_SLEW_TO` : la règle signalait son
+fonction S8 10, c'est-à-dire `AOCS_SLEW_TO` : la règle signalait son
 déclenchement et la charge utile restait alimentée. Elle envoie désormais
 `EPS_POWER_OFF` avec la ligne 3 (charge utile), la même action que les règles
-ea 3001 et ea 6001 : l'imageur et son détecteur perdent l'alimentation
+ea 3001 et ea 6001 : l'imageur et son détecteur perdent l'alimentation
 ensemble. La remise sous tension de la ligne de la charge utile, une fois la
 batterie rétablie, est une décision du sol (CTG-001).
 
@@ -158,7 +158,7 @@ de la batterie → émetteur arrêté) coupait l'émetteur lorsque la batterie �
 froide. Les règles de surchauffe 3001, 3002, 3003, 4002 et 6002 ne sont
 désormais armées que sur la limite haute (`limit: high` dans
 `s19_rules.yaml`, section 7.1). Le franchissement bas reste signalé au sol par
-TM(12,9) et par un événement S5 (0x9406 pour l'OBC).
+TM(12,12) et par un événement S5 (0x9406 pour l'OBC).
 
 **Sous-température de l'OBC (TCS-03).** La réaction à bord à un OBC froid est
 le thermostat du réchauffeur de l'OBC, actif tant que la ligne EPS 6
@@ -294,7 +294,7 @@ Le nombre de répétitions (`repetition`, 1 par défaut) et la condition de
 validité suivent PUS-C. Tant que la condition de validité est fausse, la
 définition est *non contrôlée* : ni en violation, ni nominale. Les
 surveillances de rendement des panneaux solaires (EPS-05) utilisent ces deux
-champs. Aucun des deux ne figure dans l'enregistrement TM(12,13). Le rapport
+champs. Aucun des deux ne figure dans l'enregistrement TM(12,9). Le rapport
 de transition indique quelle limite a été franchie, basse ou haute.
 
 Lorsqu'un contrôle de surveillance échoue, l'OBC génère un paquet d'événement PUS S5 portant
@@ -308,20 +308,20 @@ l'ID d'événement correspondant. Cet événement est :
 
 | Commande          | Mnémonique        | Sous-type | Description                                              |
 |-------------------|-------------------|---------|------------------------------------------------------------|
-| Activer le service | `MON_ENABLE`     | S12.1   | Activer globalement le contrôle de limites bord            |
-| Désactiver le service | `MON_DISABLE` | S12.2   | Désactiver globalement le contrôle de limites bord         |
-| Activer une définition | `MON_ENABLE_DEF` | S12.3 | Activer UNE définition, désignée par `mon_id`             |
-| Désactiver une définition | `MON_DISABLE_DEF` | S12.4 | Désactiver UNE définition, désignée par `mon_id`     |
-| Ajouter une définition | `MON_ADD_DEF` | S12.6   | `mon_id`, `param_id`, `check_type`, limites basse et haute |
-| Supprimer une définition | `MON_DEL_DEF` | S12.7 | Supprimer UNE définition, désignée par `mon_id`           |
-| Rapport des définitions | `MON_REPORT_DEFS` | S12.12 | Rapporter la table complète des définitions bord → **TM(12,13)** |
+| Activer le service | `MON_ENABLE`     | S12.15   | Activer globalement le contrôle de limites bord            |
+| Désactiver le service | `MON_DISABLE` | S12.16   | Désactiver globalement le contrôle de limites bord         |
+| Activer une définition | `MON_ENABLE_DEF` | S12.1 | Activer UNE définition, désignée par `mon_id`             |
+| Désactiver une définition | `MON_DISABLE_DEF` | S12.2 | Désactiver UNE définition, désignée par `mon_id`     |
+| Ajouter une définition | `MON_ADD_DEF` | S12.5   | `mon_id`, `param_id`, `check_type`, limites basse et haute |
+| Supprimer une définition | `MON_DEL_DEF` | S12.6 | Supprimer UNE définition, désignée par `mon_id`           |
+| Rapport des définitions | `MON_REPORT_DEFS` | S12.8 | Rapporter la table complète des définitions bord → **TM(12,9)** |
 
 Il n'existe pas de S12.15/S12.16 : 12.1 et 12.2 sont les commutateurs du service entier et
 12.3/12.4 ceux de chaque définition. `mon_id` désigne la *définition*, et non
 le paramètre — un paramètre peut porter plusieurs surveillances (un niveau WARNING et un
 niveau ALARM), d'où un identifiant distinct.
 
-**TC(12,12) → TM(12,13)** permet au sol de relire ce que le satellite
+**TC(12,8) → TM(12,9)** permet au sol de relire ce que le satellite
 détient réellement, plutôt que ce que la base de données sol croit avoir chargé. C'est
 ce qu'envoie le bouton « Refresh from Spacecraft » du panneau FDIR du MCS. Le rapport
 se compose de `count(u16)` suivi de `count` enregistrements fixes de 14 octets :
@@ -331,12 +331,12 @@ se compose de `count(u16)` suivi de `count` enregistrements fixes de 14 octets�
 | `mon_id`     | uint16  | Identifiant de la définition |
 | `param_id`   | uint16  | Paramètre surveillé |
 | `check_type` | uint8   | 0 = absolu (valeur dans la bande), 1 = variation (écart depuis le dernier contrôle) |
-| `enabled`    | uint8   | État d'activation de la définition (S12.3 / S12.4) |
+| `enabled`    | uint8   | État d'activation de la définition (S12.1 / S12.2) |
 | `low_limit`  | float32 | Limite basse |
 | `high_limit` | float32 | Limite haute |
 
-Les *transitions* de limites sont signalées séparément, par TM(12,9) (entrée en dépassement de limite) et
-TM(12,10) (retour au nominal).
+Les *transitions* de limites sont signalées séparément, par TM(12,12) (entrée en dépassement de limite) et
+TM(12,12) (retour au nominal).
 
 ## 7. Service PUS 19 — déclenchement événement-action {#7-pus-service-19--event-action-triggering}
 
@@ -367,33 +367,38 @@ TC(19,1) utilise toujours `any`.
 |------------------------|---------|------------------------------------------|
 | Activer un lien événement-action | S19.1 | Activer un lien événement-action donné |
 | Désactiver un lien événement-action | S19.2 | Désactiver un lien événement-action donné |
-| Rapport des liens événement-action | S19.8 | Rapporter toutes les définitions événement-action actives |
+| Rapport des liens événement-action | S19.10 | Rapporter toutes les définitions événement-action actives |
 
 ### 7.3 Exemple type de chaîne FDIR {#73-typical-fdir-chain-example}
 
 ```
-Surveillance S12 : bat_soc < 25%
-  --> Événement S5 : EPS_LOW_SOC_WARNING
-    --> Action S19 : OBC_SET_MODE(SAFE)
-      --> Exécution de la séquence de mode survie
-        --> Événement S5 : SAFE_MODE_ENTERED
+Le SoC de la batterie passe sous 10 %
+  --> S12 « EPS Battery SoC Critical » (ALARM) signalée en TM(12,12)
+  --> Événement S5 : BATTERY_SOC_CRITICAL (0x0102)
+    --> S19 ea 1001 : EPS_POWER_OFF(ligne 3, charge utile)
+    --> S19 ea 1002 : EPS_FPA_COOLER(arrêt)
+    --> S19 ea 1003 : EPS_PAYLOAD_MODE(0)
+      --> le palier 3 de SoC (survie) est déjà en vigueur (§8)
 ```
 
 ## 8. Seuils de délestage progressif {#8-progressive-load-shed-thresholds}
 
-La FDIR de l'EPS met en œuvre une stratégie de délestage par niveaux, fondée sur l'état de charge de la batterie.
-Chaque seuil déclenche une réduction de puissance de plus en plus énergique :
+Deux échelles délestent la charge. Les **paliers de SoC** (table de bord `eps.load_shed.soc_stage_thresholds_pct`,
+actions dans `fdir/fault_propagation.yaml`) :
 
-| Seuil de SoC  | Niveau FDIR | Actions                                              |
-|---------------|------------|-------------------------------------------------------|
-| < 50 %         | Niveau 1   | Inhiber la prise de vue ; réduire la cadence HK à 0,5 Hz |
-| < 35 %         | Niveau 2   | Commander l'AOCS en COARSE_SUN ; délester les charges non essentielles |
-| < 25 %         | Niveau 3   | Passage en mode survie ; seules les charges essentielles restent alimentées |
-| < 15 %         | Niveau 4   | Mode urgence ; OBC + TTC uniquement ; toutes les autres charges coupées |
+| Seuil de SoC  | Palier | Actions                                              |
+|---------------|-------|-------------------------------------------------------|
+| < 30 %        | 1 Économie d'énergie | Charge utile en STANDBY ; ligne du refroidisseur FPA coupée ; rapport cyclique des réchauffeurs divisé par deux |
+| < 20 %        | 2 Charge utile hors service | Ligne de la charge utile coupée ; AOCS en maintien de survie COARSE_SUN ; rapport cyclique des réchauffeurs à 0 |
+| < 10 %        | 3 Survie | Ligne de propulsion coupée aussi et puissance d'émission minimale ; réchauffeur batterie seul |
 
-Chaque niveau comprend toutes les actions des niveaux précédents. Le rétablissement après délestage est une
-activité commandée depuis le sol — la FDIR ne réalimente pas automatiquement les charges lorsque le SoC
-remonte.
+Le **délestage sur tension du bus** (`eps.bus_protection` et `eps.load_shed.levels_v`) ouvre
+les lignes l'une après l'autre à mesure que le bus baisse : charge utile 28,4 V, refroidisseur FPA 27,8 V,
+émetteur 27,2 V, roues 26,5 V, propulsion 26,1 V ; mode survie EPS à 27,7 V.
+Les lignes ouvertes par le délestage sur tension sont réalimentées automatiquement, une par pas,
+dès que le bus repasse au-dessus de 28,9 V (28,4 V + 0,5 V d'hystérésis). Les charges coupées par un palier de
+SoC sont rétablies par le sol (CTG-001, CTG-023). L'échelle sol des fiches : < 28,4 V CTG-001 ; < 27,7 V
+CTG-005 ; EMG-002 seulement à SoC < 10 % ou bus < 26,1 V.
 
 ## 9. Matrice de réaction aux contingences {#9-contingency-response-matrix}
 
@@ -430,12 +435,11 @@ de règles FDIR exige une autorisation explicite du sol et devrait être limité
 | Seuil de tension du mode survie | 27.7 V | Oui      |
 | Limite rouge d'erreur d'attitude | 2 deg | Oui      |
 | Limite rouge de vitesse angulaire | 2 deg/s | Oui   |
-| Délai du chien de garde      | 10 s    | Non        |
+| Délai du chien de garde      | 30 pas (watchdog_period_ticks de `obdh.yaml`) | Non |
 | Délai de perte de commande (TTC-01) | 24 h | Oui    |
-| Seuil du niveau 1 de délestage | 50 %   | Oui        |
-| Seuil du niveau 2 de délestage | 35 %   | Oui        |
-| Seuil du niveau 3 de délestage | 25 %   | Oui        |
-| Seuil du niveau 4 de délestage | 15 %   | Oui        |
+| Seuil du palier 1 de délestage sur SoC | 30 % | Oui   |
+| Seuil du palier 2 de délestage sur SoC | 20 % | Oui   |
+| Seuil du palier 3 de délestage sur SoC | 10 % | Oui   |
 
 ### 10.1 Conditionnement des règles FDIR par la phase {#101-phase-gating-of-fdir-rules}
 
@@ -520,10 +524,10 @@ acquittée, dans un ordre ou dans l'autre. Ce qui ramène une alarme à la norma
 
 - **Limite sol** (`mcs/limits.yaml`) : le paramètre est revenu dans sa bande (avec
   hystérésis), ou une nouvelle bande sur le même paramètre la remplace (du jaune au rouge, du rouge au jaune).
-- **Surveillance S12** : TM(12,10) de retour dans les limites pour la même surveillance, ou la surveillance est désactivée
-  ou supprimée (TM(12,13)). Au début de chaque passage, après une reconnexion TM et après une
+- **Surveillance S12** : TM(12,12) de retour dans les limites pour la même surveillance, ou la surveillance est désactivée
+  ou supprimée (TM(12,9)). Au début de chaque passage, après une reconnexion TM et après une
   discontinuité du temps de mission (rechargement ou redémarrage de l'état de bord), le MCS compare aussi les valeurs
-  temps réel récentes à la bande de la surveillance, car la TM(12,10) peut ne jamais arriver en temps réel (celle émise hors
+  temps réel récentes à la bande de la surveillance, car la TM(12,12) peut ne jamais arriver en temps réel (celle émise hors
   couverture se trouve dans la mémoire de bord).
 - **Événement S5** : un événement n'a pas de condition qui puisse revenir à la normale. Il reste dans la liste jusqu'à ce qu'il
   soit acquitté, et son acquittement le retire. Les événements S5 0x9xxx et 0xAxxx reflètent

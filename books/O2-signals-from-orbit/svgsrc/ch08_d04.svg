@@ -1,0 +1,20 @@
+<svg viewBox="0 20 640 132" role="img" aria-label="Channeliser: input samples at f s are multiplied by a complex exponential at minus f c, low-pass filtered with a cut-off below f s over 2 D, then decimated by D, giving output samples at f s over D.">
+    <defs><marker id="c08a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g stroke="currentColor" fill="none">
+      <path d="M10 66 H98" marker-end="url(#c08a4)"/><path d="M142 66 H198" marker-end="url(#c08a4)"/>
+      <path d="M354 66 H406" marker-end="url(#c08a4)"/><path d="M500 66 H630" marker-end="url(#c08a4)"/>
+      <path d="M120 122 V90" marker-end="url(#c08a4)"/>
+    </g>
+    <circle cx="120" cy="66" r="22" class="fig-acc" fill-opacity=".14"/>
+    <rect x="200" y="40" width="154" height="52" rx="6" class="fig-acc" fill-opacity=".14"/>
+    <rect x="408" y="40" width="92" height="52" rx="6" class="fig-acc" fill-opacity=".14"/>
+    <g font-size="15.5" fill="currentColor" text-anchor="middle">
+      <text x="120" y="71" font-size="19">×</text>
+      <text x="120" y="140">e^(−j2π f_c n / f_s)</text>
+      <text x="277" y="62">low-pass FIR</text><text x="277" y="79" font-size="14.5">cut-off &lt; f_s / (2D)</text>
+      <text x="454" y="62">↓ D</text><text x="454" y="79" font-size="14.5">keep 1 in D</text>
+      <text x="50" y="56">x[n], f_s</text>
+      <text x="170" y="56" font-size="14.5">at 0 Hz</text>
+      <text x="568" y="56">y[m], f_s / D</text>
+    </g>
+  </svg>

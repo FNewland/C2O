@@ -127,3 +127,5 @@ reduction (expected decrease of ~2,500 MB per bad segment)
   index and retry. If persistent, escalate.
 - If stored images cannot be recovered from a newly failed segment: The images are
   lost. Log the lost scene IDs and coordinate with mission planning for re-acquisition.
+
+**NEXT:** NOM-002 (Imaging Session, on the revised plan)

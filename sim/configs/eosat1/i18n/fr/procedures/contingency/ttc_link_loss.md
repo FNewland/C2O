@@ -36,7 +36,7 @@ et le rétablissement de la liaison avant de passer aux opérations autonomes d'
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) — commande en aveugle, aucune télémesure attendue
 **Action:** Attendre 30 s que le transpondeur traite la commande et tente la réacquisition de la liaison descendante
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) en 30 s
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm si la liaison se rétablit
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm si la liaison se rétablit
 **GO/NO-GO:** Si la liaison se rétablit, l'étape 5 (contrôle de santé) s'applique. Sans réponse, l'étape 3 s'applique.
 **BRANCH:** `ttc.link_status == 2` -> GO `STEP-5` | NO-GO `STEP-3` (timeout 30 s)
 
@@ -68,13 +68,13 @@ Il vaut quand même la peine de l'envoyer : si la perte vient de la chaîne d'�
 **LABEL:** `STEP-5`
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27)
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED)
-**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -126 dBm (niveau de signal nominal)
+**Verify:** page TT&C (sol) : `ttc.rssi` (0x0502) > -133 dBm (niveau de signal nominal)
 **Verify:** page TT&C (sol) : `ttc.link_margin` (0x0503) > 3.0 dB
 **Verify:** `ttc.mode` (0x0500) — consigner le transpondeur actif
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
 **TC:** `HK_REQUEST(sid=4)` (Service 3, Subtype 27) — Télémesure de servitude plateforme/OBDH
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) — Télémesure de servitude TT&C
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V — confirmer qu'aucune anomalie EPS n'a causé la perte de liaison
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4V — confirmer qu'aucune anomalie EPS n'a causé la perte de liaison
 **Verify:** `obdh.mode` (0x0300) — confirmer que l'OBC n'est pas passé en mode safe/emergency
 **GO/NO-GO:** Marge de liaison > 3 dB et tous les sous-systèmes nominaux — rétablissement terminé -> GO `STEP-END` | NO-GO `STEP-6`
 
@@ -99,3 +99,5 @@ Il vaut quand même la peine de l'envoyer : si la perte vient de la chaîne d'�
 - [ ] Transpondeur actif identifié et consigné
 - [ ] Cause première documentée (problème sol, panne de transpondeur, attitude ou EPS)
 - [ ] En l'absence de rétablissement : escalade EMG-004 lancée, avec le plan du prochain passage
+
+**PROCÉDURE SUIVANTE :** NOM-001 (Ouverture de passage, puis le plan de passage)

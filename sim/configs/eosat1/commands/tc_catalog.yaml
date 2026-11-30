@@ -1,3 +1,18 @@
+# EOSAT-1 telecommand catalogue.
+#
+# PUS numbering follows ECSS-E-ST-70-41C (15 April 2016) exactly (author ruling,
+# 28 Nov 2026; sim/docs/CHANGES_2026-11_BOOK2_BASELINE.md). Where EOSAT-1 has a
+# capability the standard does not define, it uses a mission-specific subtype
+# in the range the standard reserves for missions (>= 128):
+#   TC[9,128]  SET_TIME          (the standard defines no set-time request)
+#   TC[9,129]  REQUEST_TIME      (one-shot time report, answered by TM[9,2])
+#   TC[13,128] / [13,130] / [13,132] / [13,133]  ground-driven image download
+#              (open / request block / close / report); replies TM[13,129],
+#              TM[13,131], TM[13,134]. The standard's S13 splits one large
+#              packet into parts and has no ground-driven block request.
+#   TC[15,128] DUMP_STORE        (dump a whole packet store and clear it)
+#   TM[11,128] insert acknowledgement (handle for TC[11,5])
+# Wire formats are EOSAT-1's own simplified ones (e.g. one id per request).
 commands:
   # ===== S2 Device Access =====
   # EPS devices (0x0100-0x010F)
@@ -356,8 +371,8 @@ commands:
   # Generic S2 commands for reporting and verification
   - name: S2_REPORT_STATUS
     service: 2
-    subtype: 6
-    description: "Report device on/off status"
+    subtype: 8
+    description: "Acquire the on/off status of one device, answered by TM[2,9]"
     fields:
       - { name: device_id, type: uint16, description: "Device ID to query" }
 
@@ -1993,15 +2008,15 @@ commands:
   # ===== S9 Time Management =====
   - name: SET_TIME
     service: 9
-    subtype: 1
-    description: "Set spacecraft time"
+    subtype: 128
+    description: "Set spacecraft time (mission-specific TC[9,128]; ECSS-E-ST-70-41C has no set-time request)"
     fields:
       - { name: cuc_seconds, type: uint32 }
   - name: REQUEST_TIME
     aliases: [TIME_REPORT_REQUEST]
     service: 9
-    subtype: 2
-    description: "Request time report"
+    subtype: 129
+    description: "Request a one-shot time report, answered by TM[9,2] (mission-specific TC[9,129])"
     fields: []
 
   # ===== S11 Scheduling =====
@@ -2015,46 +2030,46 @@ commands:
       - { name: tc_data, type: bytes, description: "Embedded TC packet" }
   - name: DELETE_SCHEDULED
     service: 11
-    subtype: 7
+    subtype: 5
     description: "Delete scheduled command by ID"
     fields:
       - { name: cmd_id, type: uint16 }
   - name: DISABLE_SCHEDULE
     service: 11
-    subtype: 9
+    subtype: 2
     description: "Disable TC schedule execution"
     fields: []
   - name: DELETE_ALL_SCHEDULED
     service: 11
-    subtype: 11
-    description: "Delete all scheduled commands"
+    subtype: 3
+    description: "Reset the time-based schedule: execution DISABLED and every scheduled command deleted (TC[11,3]); re-enable with ENABLE_SCHEDULE"
     fields: []
     criticality: caution
   - name: ENABLE_SCHEDULE
     service: 11
-    subtype: 13
+    subtype: 1
     description: "Enable TC schedule execution"
     fields: []
   - name: LIST_SCHEDULE
     service: 11
-    subtype: 17
-    description: "Request schedule summary report"
+    subtype: 16
+    description: "Detail-report all scheduled commands, answered by TM[11,10]"
     fields: []
 
   # ===== S12 On-Board Monitoring =====
   - name: MON_ENABLE
     service: 12
-    subtype: 1
+    subtype: 15
     description: "Enable on-board parameter monitoring"
     fields: []
   - name: MON_DISABLE
     service: 12
-    subtype: 2
+    subtype: 16
     description: "Disable on-board parameter monitoring"
     fields: []
   - name: MON_ADD_DEF
     service: 12
-    subtype: 6
+    subtype: 5
     # 13 bytes. The previous entry declared 10 (param_id + two floats) while the
     # handler read 11 (it also reads check_type), so a catalog-shaped command
     # produced garbage limits — {'check_type': 63, 'low': -8.97e-44} (defect #69).
@@ -2069,38 +2084,38 @@ commands:
       - { name: high_limit, type: float32, description: "High limit threshold" }
   - name: MON_DELETE_DEF
     service: 12
-    subtype: 7
+    subtype: 6
     description: "Delete parameter monitoring definition"
     fields:
       - { name: mon_id, type: uint16, description: "Definition ID to delete" }
   - name: MON_ENABLE_DEF
     service: 12
-    subtype: 3
-    description: "Enable ONE monitoring definition (12,1 enables the whole service)"
+    subtype: 1
+    description: "Enable ONE monitoring definition (12,15 enables the whole service)"
     fields:
       - { name: mon_id, type: uint16, description: "Definition ID to enable" }
   - name: MON_DISABLE_DEF
     service: 12
-    subtype: 4
-    description: "Disable ONE monitoring definition (12,2 disables the whole service)"
+    subtype: 2
+    description: "Disable ONE monitoring definition (12,16 disables the whole service)"
     fields:
       - { name: mon_id, type: uint16, description: "Definition ID to disable" }
   - name: MON_REPORT_DEFS
     service: 12
-    subtype: 12
-    description: "Report all monitoring definitions -> TM(12,13)"
+    subtype: 8
+    description: "Report all monitoring definitions -> TM(12,9)"
     fields: []
 
   # ===== S13 Large Data Transfer =====
   - name: S13_CREATE_TRANSFER
     service: 13
-    subtype: 1
+    subtype: 128
     description: >-
       Create a download transfer session for a STORED image product.
 
       2026-08b PL-c: the session is now bound to a real catalogue entry. A
       scene that is not in the payload's image catalogue is REFUSED (S1.8
-      error 0x0003 plus a TM(13,4) NAK) — previously a transfer for scene 9999
+      error 0x0003 plus a TM(13,131) NAK) — previously a transfer for scene 9999
       against an EMPTY catalogue returned transfer_id 1, 4 MB and ACTIVE, so
       the ground could open, run and complete the download of an image that had
       never been taken. Use PAYLOAD_GET_IMAGE_CATALOG (S8 func 32) to see what
@@ -2109,7 +2124,7 @@ commands:
       The session is sized from the product's own COMPRESSED size, so `size_mb`
       is now advisory: it is ignored whenever the scene is catalogued.
 
-      TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last
+      TM(13,129) response: transfer_id(2) + total_blocks(4) + crc32(4). The last
       two fields are appended, so a decoder that reads only the transfer id is
       unaffected; `crc32` is the checksum the instrument computed over the
       product at capture, and the ground should recompute it over the received
@@ -2120,7 +2135,7 @@ commands:
       - { name: size_mb, type: uint16, description: "Advisory only; ignored for a catalogued scene. 0 = configured payload image size (4 MB)" }
   - name: S13_DOWNLOAD_SEGMENT
     service: 13
-    subtype: 3
+    subtype: 130
     description: >-
       Request one 1024-byte segment of image data. The bytes are DERIVED from
       the product (a keyed stream over the catalogue entry's data_seed), so the
@@ -2132,7 +2147,7 @@ commands:
       - { name: segment_num, type: uint16, description: "Segment block number" }
   - name: S13_END_TRANSFER
     service: 13
-    subtype: 5
+    subtype: 132
     description: >-
       Complete transfer session and free resources. 2026-08b PL-c: it now
       really does free them — a session whose blocks were ALL sent deletes the
@@ -2145,7 +2160,7 @@ commands:
       - { name: transfer_id, type: uint16, description: "Transfer session ID" }
   - name: S13_REPORT_STATUS
     service: 13
-    subtype: 9
+    subtype: 133
     description: "Get transfer progress status"
     fields:
       - { name: transfer_id, type: uint16, description: "Transfer session ID" }
@@ -2165,21 +2180,21 @@ commands:
       - { name: store_id, type: uint8 }
   - name: DUMP_STORE
     service: 15
-    subtype: 9
-    description: "Dump contents of onboard TM store"
+    subtype: 128
+    description: "Dump the whole contents of an onboard TM store, then clear it (mission-specific TC[15,128])"
     fields:
       - { name: store_id, type: uint8 }
   - name: DELETE_STORE
     service: 15
     subtype: 11
-    description: "Delete contents of onboard TM store"
+    description: "Delete the contents of an onboard TM store (TC[15,11]; EOSAT-1 deletes the whole store, no time limit)"
     fields:
       - { name: store_id, type: uint8 }
     criticality: caution
   - name: STORE_STATUS
     service: 15
-    subtype: 13
-    description: "Request onboard TM store status"
+    subtype: 12
+    description: "Summary-report the onboard TM stores (fill, counts, flags), answered by TM[15,13]"
     fields: []
 
   # ===== S17 Connection Test =====
@@ -2224,8 +2239,8 @@ commands:
       - { name: "proc_id", type: uint16, description: "Procedure ID (0 = stop ALL running procedures)" }
   - name: "OBCP_STATUS_REPORT"
     service: 18
-    subtype: 6
-    description: "Request OBCP status report — TM(18,7) lists every loaded procedure with run state and current step"
+    subtype: 8
+    description: "Request OBCP status report — TM(18,9) lists every loaded procedure with run state and current step"
     fields: []
 
   # ===== S19 Event-Action =====
@@ -2244,8 +2259,8 @@ commands:
       - { name: action_func_id, type: uint8, description: "S8 function dispatched when the rule fires" }
   - name: EA_REPORT_DEFS
     service: 19
-    subtype: 8
-    description: "Report all event-action definitions -> TM(19,128)"
+    subtype: 10
+    description: "Report all event-action definitions -> TM(19,11)"
     fields: []
   - name: EA_DELETE
     service: 19
@@ -2269,14 +2284,14 @@ commands:
   # ===== S20 Parameter Management =====
   - name: SET_PARAM
     service: 20
-    subtype: 1
+    subtype: 3
     description: "Set parameter value"
     fields:
       - { name: param_id, type: uint16 }
       - { name: value, type: float32 }
   - name: GET_PARAM
     service: 20
-    subtype: 3
+    subtype: 1
     description: "Request parameter value"
     fields:
       - { name: param_id, type: uint16 }
@@ -2364,7 +2379,7 @@ commands:
         * which subsystems tick at all (phases 0-1 tick nothing);
         * telecommand acceptance — at phase <= 3 the OBC is running the
           bootloader and only the bootloader command subset is accepted
-          (S17.1, S9.1, S3 beacon HK, S20.1/3, S8.1 funcs 19/20/52-57/61/
+          (S17.1, S9.128, S3 beacon HK, S20.1/3, S8.1 funcs 19/20/52-57/61/
           66/67/69, and this command);
         * the derived spacecraft mode — sc_mode (and its telemetered copy
           sat.mode 0x0001) is forced to SAFE at any phase < 6, so the console

@@ -30,22 +30,22 @@
   {
    "id": "com-001-eps-power-system-checkout/procedure-steps/step-1-baseline-bus-voltage-measurement",
    "en_hash": "33f0ea040f592f38",
-   "fr_hash": "e2683f49bc868ec9"
+   "fr_hash": "953a63b7dd9f1c7c"
   },
   {
    "id": "com-001-eps-power-system-checkout/procedure-steps/step-2-battery-voltage-and-state-of-charge",
-   "en_hash": "c698a88530f6d0b7",
-   "fr_hash": "82639bf25b4f5494"
+   "en_hash": "e7e083e7113aba83",
+   "fr_hash": "b3a56d2b1946f924"
   },
   {
    "id": "com-001-eps-power-system-checkout/procedure-steps/step-3-solar-array-sunlit-performance",
-   "en_hash": "3a8c11a4b5fdfd50",
-   "fr_hash": "8b2f32baec2bc639"
+   "en_hash": "c1b26764f3d6aad5",
+   "fr_hash": "91c68f3ad823258e"
   },
   {
    "id": "com-001-eps-power-system-checkout/procedure-steps/step-4-eclipse-discharge-monitoring",
-   "en_hash": "193c86e3df16a60c",
-   "fr_hash": "19f3576fb2a535d1"
+   "en_hash": "cccd8318a8ae4be3",
+   "fr_hash": "4323c29550133ddd"
   },
   {
    "id": "com-001-eps-power-system-checkout/procedure-steps/step-5-eclipse-exit-charge-recovery",
@@ -54,18 +54,18 @@
   },
   {
    "id": "com-001-eps-power-system-checkout/procedure-steps/step-6-power-budget-verification",
-   "en_hash": "1216af5e30a37940",
-   "fr_hash": "67a7bb9f0c4e4223"
+   "en_hash": "a7632e931ee1bf5c",
+   "fr_hash": "f33ad2546a4c2d2d"
   },
   {
    "id": "com-001-eps-power-system-checkout/procedure-steps/step-7-bus-voltage-regulation-under-load-transient",
-   "en_hash": "cf692c5c9c8e2336",
-   "fr_hash": "4d486ea934793c6c"
+   "en_hash": "f9fe0edf47e1c7d8",
+   "fr_hash": "a50654ab9aa01abb"
   },
   {
    "id": "com-001-eps-power-system-checkout/off-nominal-handling",
-   "en_hash": "24d5462e38fa85d2",
-   "fr_hash": "da484badc093bfbe"
+   "en_hash": "aa12cb31309e2c97",
+   "fr_hash": "81f56d25318cc5e4"
   },
   {
    "id": "com-001-eps-power-system-checkout/post-conditions",
@@ -78,5 +78,5 @@
    "fr_hash": "17e43cc1a8dd3741"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "94106f9"
 }

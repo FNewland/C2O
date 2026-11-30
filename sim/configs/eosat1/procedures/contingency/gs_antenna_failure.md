@@ -145,10 +145,10 @@ in safe autonomous state.
   commands via the degraded station: `CONNECTION_TEST` (S17.1) and `HK_REQUEST(sid=5)`.
   If no response to multiple blind commands and an alternate station also shows no
   signal, the problem may be spacecraft-side. Follow CTG-003.
-- If alternate station is not available for > 6 hours: Verify the spacecraft
-  autonomous safe mode timer. If the 24-hour no-contact timer will expire before
-  next contact, the spacecraft will enter autonomous safe mode. Plan recovery
-  accordingly.
+- If alternate station is not available for > 6 hours: Note the time of the last
+  accepted telecommand. If 24 h will pass before the next contact, the on-board
+  command-loss rule (S19 ea 4003) will switch the spacecraft to the other
+  transponder (there is no no-contact safe-mode timer). Plan the next pass on that unit.
 - If multiple ground stations are affected simultaneously: Suspect network-level
   issue (NOC failure, frequency interference, solar event). Escalate to network
   operations and Flight Director.

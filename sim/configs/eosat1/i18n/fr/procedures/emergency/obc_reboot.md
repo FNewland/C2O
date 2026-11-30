@@ -107,9 +107,9 @@ toute télécommande applicative figurant plus loin dans cette fiche est rejeté
 **Verify:** `obdh.mode` (0x0300) = 1 (SAFE) sous 10 s --- l'OBC démarre en mode SAFE après un redémarrage
 **Verify:** `obdh.sw_image` (0x0311) = 1 (application) --- exécution depuis l'image applicative, et non depuis le chargeur d'amorçage
 **Verify:** `obdh.reboot_count` (0x030A) = previous_count + 1 --- un seul redémarrage a eu lieu
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — `obdh.last_reboot_cause` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.last_reboot_cause` (0x0316) = 1 (commandé) --- le redémarrage provient de notre commande
-**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 3) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x030B)` (Service 20, Subtype 1) — `obdh.sw_version` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `obdh.sw_version` (0x030B) = version attendue --- logiciel correct chargé
 **Verify:** `obdh.cpu_load` (0x0302) < 50 % --- CPU plus surchargé
 **Verify:** `obdh.mem_errors` (0x031E) = 0 --- erreurs mémoire effacées par le redémarrage
@@ -133,7 +133,7 @@ principale. Faire remonter à l'ingénieur OBDH pour analyse.
 **TC:** `HK_ENABLE(sid=6)` (Service 3, Subtype 5) --- activer le compte rendu périodique TTC
 **Verify:** paquets HK périodiques de tous les SID activés reçus sous 30 s
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- demander les données de servitude EPS
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1 V --- bus d'alimentation nominal
+**Verify:** `eps.bus_voltage` (0x0105) > 28.4 V --- bus d'alimentation nominal
 **Verify:** `eps.bat_soc` (0x0101) > 25 % --- charge suffisante
 **TC:** `HK_REQUEST(sid=2)` (Service 3, Subtype 27) --- demander les données de servitude AOCS
 **Verify:** `aocs.mode` (0x020F) --- consigner le mode AOCS actuel (peut être revenu par défaut à COARSE_SUN ou DETUMBLE)
@@ -163,6 +163,9 @@ principale. Faire remonter à l'ingénieur OBDH pour analyse.
 logicielle et un éventuel chargement de correctif (NOM-006).
 **Action:** Si l'anomalie provenait d'un événement singulier (SEU), consigner le nombre de SEU
 et surveiller toute récurrence.
+**TC:** `SET_TIME(cuc_seconds=T_corrected)` (Service 9, Subtype 128) — régler à nouveau l'horloge : le redémarrage l'a fait repartir de J2000 (ou appliquer NOM-008)
+**TC:** `SYS_SET_MISSION_PHASE(phase=6, flags=0)` (Service 8, Subtype 1, func_id 120) — redéclarer NOMINAL : le démarrage de l'application laisse la phase à 4
+**Verify:** `eps.spacecraft_phase` (0x0129) = 6 en moins de 10 s
 **GO/NO-GO:** OBC en mode NOMINAL. Reprise après redémarrage terminée.
 
 ## Actions de reprise
@@ -194,7 +197,7 @@ et surveiller toute récurrence.
 4. Attendre 90 s et vérifier que `obdh.sw_image` (0x0311) = 1 (application).
 5. En cas de réussite : le banc d'image principal est probablement corrompu. Programmer un rechargement du logiciel
    dans le banc défaillant via NOM-006 lorsque les conditions le permettront.
-6. Si les deux bancs échouent : l'OBC restera sur le chargeur d'amorçage. Les commandes de base sont disponibles,
+6. Si l'image applicative ne démarre pas (l'OBC n'a qu'une image applicative ; il n'y a pas de bancs d'images) : l'OBC restera sur le chargeur d'amorçage. Les commandes de base sont disponibles,
    mais les données de servitude et l'autonomie sont limitées. Faire remonter l'anomalie pour résolution.
 
 ## Conduite à tenir hors nominal
@@ -232,3 +235,5 @@ et surveiller toute récurrence.
 ---
 *AIG --- contenu généré par l'intelligence artificielle*
 *Référence : https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
+
+**PROCÉDURE SUIVANTE :** CTG-002 (Reprise après anomalie SCAO, si le SCAO n'est pas dans son mode ; sinon NOM-009)

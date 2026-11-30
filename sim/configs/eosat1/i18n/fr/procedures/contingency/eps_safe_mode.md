@@ -76,7 +76,7 @@ pas commander le SCAO maintenant ; l'étape 7 le réalimente une fois la batte
 ### Étape 5 — Surveiller la recharge de la batterie pendant la phase éclairée
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) — répéter toutes les 60 s
 **Verify:** `eps.bat_soc` (0x0101) en hausse (au minimum +1 % par 10 minutes au Soleil)
-**Verify:** `eps.bus_voltage` (0x0105) remontant au-dessus de 30.9 V
+**Verify:** `eps.bus_voltage` (0x0105) remontant au-dessus de 28.4V
 **Verify:** `eps.bat_temp` (0x0102) reste entre 0 et 40 °C pendant la charge
 **GO/NO-GO:** SoC en hausse et température batterie nominale — poursuivre la surveillance jusqu'à un SoC > 40 %
 
@@ -85,7 +85,7 @@ pas commander le SCAO maintenant ; l'étape 7 le réalimente une fois la batte
 **TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26)
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) en moins de 10 s
 **Verify:** `eps.bat_soc` (0x0101) reste > 35 % après l'ajout de charge (laisser 60 s de stabilisation)
-**Verify:** `eps.power_cons` (0x0106) augmente d'une valeur cohérente avec la consommation de la charge utile en veille (~8 W)
+**Verify:** `eps.power_cons` (0x0106) augmente d'une valeur cohérente avec la consommation de la charge utile en veille (~2,4 W)
 **GO/NO-GO:** SoC stable au-dessus de 35 % avec la charge utile en veille — continuer
 
 ### Étape 7 — Rétablir le mode SCAO nominal
@@ -104,24 +104,28 @@ d'abord DETUMBLE. NO-GO — il fonctionne déjà : passer en NOMINAL.
 **GO/NO-GO:** Attitude nominale et SoC stable — engager le rétablissement du mode OBC
 
 ### Étape 8 — Ramener l'OBC en mode nominal
-**TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50)
-**Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL) en moins de 10 s
+**TC:** `EPS_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 83) — EPS ramenée en NOMINAL (ajouté d'après la fiche du livre 2)
+**Verify:** `eps.eps_mode` (0x0137) = 0 en moins de 10 s
+**TC:** `OBC_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 50) — seulement si `obdh.mode` ≠ 0
+**Verify:** `obdh.mode` (0x0300) = 0 (NOMINAL) en moins de 10 s
 **Verify:** `eps.bat_soc` (0x0101) > 40 %
-**Verify:** `eps.bus_voltage` (0x0105) > 32.1 V
+**Verify:** `eps.bus_voltage` (0x0105) > 28.8V
 **GO/NO-GO:** Tous les sous-systèmes nominaux et bilan énergétique positif — reprise terminée
 
 ## Conduite à tenir hors nominal
 - Si le SoC descend sous 10 % à n'importe quelle étape : commander `OBC_SET_MODE(mode=2)` (EMERGENCY), appliquer EMG-002
-- Si la température de la batterie dépasse 45 °C pendant la charge : commander `HEATER_BATTERY(on=0)` et réduire le courant de charge par `SET_PARAM(param_id=eps.charge_limit, value=0.5)`
+- Si la température de la batterie dépasse 45 °C pendant la charge : commander `HEATER_BATTERY(on=0)` (func_id 40) et réduire le courant de charge par `EPS_SET_CHARGE_RATE(rate_a=0.5)` (func_id 23)
 - Si la production du générateur solaire reste < 0.2 A pendant toute une phase éclairée : appliquer CTG-009 (Dégradation du générateur solaire)
-- Si la tension du bus descend sous 28.4 V : appliquer immédiatement EMG-002
+- Si la tension du bus descend sous 26.1 V (niveau de mise en sécurité de l'AOCS ; cette fiche est déjà engagée sous 28.4 V et 27.7 V) : appliquer immédiatement EMG-002
 
 ## Postconditions
 - [ ] `eps.bat_soc` (0x0101) > 40 %
-- [ ] `eps.bus_voltage` (0x0105) > 32.1 V
+- [ ] `eps.bus_voltage` (0x0105) > 28.8V
 - [ ] `obdh.mode` (0x0300) = 0 (NOMINAL)
 - [ ] `payload.mode` (0x0600) >= 1 (STANDBY ou supérieur)
 - [ ] Bilan de puissance positif avec une marge > 5 W, confirmé par la dynamique du vol
 
 ## Voie de reprise — réalimentation des charges délestées
 Une fois le bus stabilisé par cette procédure et la cause racine comprise, **tout sous-système dont les lignes d'alimentation ont été coupées lors du délestage doit être remis sous tension dans l'ordre maîtrisé défini par LEOP-007 (Mise sous tension séquentielle)**. Ne **pas** se contenter de réactiver les lignes au cas par cas : LEOP-007 impose le bon enchaînement sous-système→ligne→mode, l'espacement des courants d'appel, le préconditionnement thermique par les réchauffeurs de l'OBC et de la batterie, ainsi que les exemptions set_mode SCAO/charge utile à la barrière d'alimentation à deux niveaux des TC. Référence croisée : `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**PROCÉDURE SUIVANTE :** RETOUR à la fiche interrompue (d'après la fiche du livre 2)

@@ -12,7 +12,7 @@
 #                before   audit status before the Nov 2026 fixes
 #                status   audit status now
 #                where    target ids (shown as "Where in SpaceCDF" links, in this order)
-#                book     sections of the open textbook "Concurrent Spacecraft Design" (docs/oer)
+#                book     sections of the open textbook "Concurrent Spacecraft Design" (../books/D1-concurrent-spacecraft-design)
 #                links    external link ids
 #                gap/fix  what was missing and what was done; reason: why an item stays deferred
 #   decisions  per catalogue decision: where (defaults to its workbook part's where), links.

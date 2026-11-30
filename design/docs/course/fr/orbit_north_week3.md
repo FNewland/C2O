@@ -955,7 +955,7 @@ remarque sur la commande ci-dessous.
 - `OBC_SWITCH_UNIT` (S8 func_id 53) — basculer sur l'OBC redondant.
 - `OBC_BOOT_APP` (S8 func_id 55) — amorcer le logiciel applicatif depuis le
   chargeur d'amorçage.
-- `SET_TIME` (S9.1) — synchroniser l'horloge de bord ;
+- `SET_TIME` (S9.128) — synchroniser l'horloge de bord ;
   `OBC_GPS_TIME_SYNC` (S8 func_id 80) pour la mise à jour à partir du GPS.
 - `EA_ENABLE` / `EA_DISABLE` (S19.4 / S19.5, argument `ea_id`) —
   activer ou inhiber individuellement des règles événement-action. Le simulateur
@@ -963,8 +963,8 @@ remarque sur la commande ci-dessous.
   phase de recette en orbite s'obtient en inhibant les règles nominales tandis que les règles
   LEOP restent activées, puis en les réactivant une par une une fois
   la recette en orbite close. `EA_ADD` (S19.1) et `EA_DELETE` (S19.2)
-  définissent et suppriment des règles ; `EA_REPORT_DEFS` (S19.8) en fait le vidage.
-- `MON_ENABLE_DEF` / `MON_DISABLE_DEF` (S12.3 / S12.4) — les
+  définissent et suppriment des règles ; `EA_REPORT_DEFS` (S19.10) en fait le vidage.
+- `MON_ENABLE_DEF` / `MON_DISABLE_DEF` (S12.1 / S12.2) — les
   surveillances de limites bord, que seul ce poste peut commander.
 
 **Contenu de la passation.** Procédure en cours (numéro d'étape,
@@ -1396,7 +1396,7 @@ Tableau 6.5 — Paramètres de télémesure de la charge utile, avec SID et plag
 - `PAYLOAD_SET_SHUTTER` (S8 func_id 119) avec `position` — une
   commande absolue de l'obturateur ; `PAYLOAD_CYCLE_SHUTTER` (func_id 93)
   le fait fonctionner. `PAYLOAD_CAL_LAMP` (func_id 95) avec `on`.
-- `S13_CREATE_TRANSFER` → `S13_REPORT_STATUS` (S13.1 / S13.9) —
+- `S13_CREATE_TRANSFER` → `S13_REPORT_STATUS` (S13.128 / S13.133) —
   déroulement canonique de la liaison descendante de gros volumes de données ;
   `PAYLOAD_INITIATE_TRANSFER` (S8 func_id 94) prépare une scène.
 - `PAYLOAD_DELETE_IMAGE` (S8 func_id 30) — purger une image déjà transmise au sol.
@@ -1456,7 +1456,7 @@ d'orbite, prédicteur d'AOS/LOS) et le planificateur.
 `aocs.gps_fix` (0x0274), `aocs.gps_pdop` (0x0275) et
 `aocs.gps_num_sats` (0x0276) comme voies de qualité. Ce sont des
 **paramètres à la demande** — ils ne figurent pas dans le balayage périodique de la SID 2 ;
-la FDS les interroge donc avec `GET_PARAM` (S20.3) plutôt que
+la FDS les interroge donc avec `GET_PARAM` (S20.1) plutôt que
 d'attendre la télémesure de servitude. Le propagateur d'orbite du poste de travail
 FDS est réinitialisé à chaque passage à partir de ces valeurs et propagé
 pour prévoir les contacts des 24 h suivantes. Après une poussée, surveillez
@@ -1950,9 +1950,10 @@ grand écran est disponible à `/wide`). Trois postes l'utilisent couramment :
    Les conflits apparaissent en rouge ; les avertissements en jaune.
 5. **Exportateur de plan.** Convertit le plan préparé en fichier de séquence
    d'activités que l'OBC ingère au moyen de la programmation temporelle S11 —
-   `SCHEDULE_TC` est **S11.4**, encadrée par `ENABLE_SCHEDULE` (S11.13),
-   `DISABLE_SCHEDULE` (S11.9), `DELETE_SCHEDULED` (S11.7),
-   `DELETE_ALL_SCHEDULED` (S11.11) et `LIST_SCHEDULE` (S11.17).
+   `SCHEDULE_TC` est **S11.4**, encadrée par `ENABLE_SCHEDULE` (S11.1),
+   `DISABLE_SCHEDULE` (S11.2), `DELETE_SCHEDULED` (S11.5),
+   `DELETE_ALL_SCHEDULED` (S11.3, une réinitialisation : le plan reste aussi
+   désactivé jusqu'à `ENABLE_SCHEDULE`) et `LIST_SCHEDULE` (S11.16).
 
 Le MPS est en lecture seule pour la plupart des postes ; les opérateurs opérations charge utile, FDS
 et segment sol disposent d'un accès en écriture.
@@ -2140,20 +2141,20 @@ Tableau 7.5 — Les services PUS mis en œuvre sur EOSAT-1, avec leurs sous-serv
 | Service | Sous-types TC | Sous-types TM | Rôle | Où vous le rencontrez |
 |---|---|---|---|---|
 | **S1** | — | 1, 2, 3, 4, 5, 7, 8 | Vérification des télécommandes | Chaque TC produit une chaîne S1 |
-| **S2** | 1, 6 | 6 | Accès aux équipements | Marche/arrêt direct d'un équipement nommé — recette en orbite et contingence uniquement |
+| **S2** | 1, 8 | 9 | Accès aux équipements | Marche/arrêt direct d'un équipement nommé — recette en orbite et contingence uniquement |
 | **S3** | 5, 6, 27, 31 | 25 | Données de servitude | `HK_ENABLE` **S3.5**, `HK_DISABLE` S3.6, `HK_REQUEST` **S3.27**, `HK_SET_INTERVAL` S3.31 ; le paquet HK lui-même est TM(3,25) |
 | **S5** | 5, 6 | 1, 2, 3, 4 | Signalement d'événements | `EVENT_ENABLE`/`EVENT_DISABLE` ; le sous-type du rapport **est** la gravité |
 | **S6** | 2, 5, 9 | 6, 10 | Gestion de la mémoire | Lecture/écriture/somme de contrôle de la mémoire de l'OBC (avancé) |
 | **S8** | 1 | — | Gestion des fonctions | Le plus important — invoquer une fonction par son `func_id` |
-| **S9** | 1, 2 | 2 | Gestion du temps | `SET_TIME` S9.1, `REQUEST_TIME` S9.2 |
-| **S11** | 4, 7, 9, 11, 13, 17 | 5, 18 | Commande datée | Plan bord ; `SCHEDULE_TC` est S11.4 |
-| **S12** | 1, 2, 3, 4, 6, 7, 12 | 9, 13 | Surveillance bord | Les 46 définitions de surveillance |
-| **S13** | 1, 3, 5, 9 | 2, 4, 10 | Transfert de gros volumes de données | Séance de liaison descendante d'images scientifiques |
-| **S15** | 1, 2, 9, 11, 13 | 14 | Stockage à bord | Les quatre mémoires de paquets (HK, événements, science, alarmes) |
+| **S9** | 128, 129 | 2 | Gestion du temps | `SET_TIME` S9.128, `REQUEST_TIME` S9.129 |
+| **S11** | 1, 2, 3, 4, 5, 16 | 10, 128 | Commande datée | Plan bord ; `SCHEDULE_TC` est S11.4 |
+| **S12** | 1, 2, 5, 6, 8, 15, 16 | 9, 12 | Surveillance bord | Les 46 définitions de surveillance |
+| **S13** | 128, 130, 132, 133 | 129, 131, 134 | Transfert de gros volumes de données | Séance de liaison descendante d'images scientifiques |
+| **S15** | 1, 2, 11, 12, 128 | 13 | Stockage à bord | Les quatre mémoires de paquets (HK, événements, science, alarmes) |
 | **S17** | 1 | 2 | Test de connexion | Test de santé de la liaison |
-| **S18** | 1, 2, 3, 4, 6 | 7 | Procédures de contrôle bord | Chargement / démarrage / arrêt / rapport des OBCP |
-| **S19** | 1, 2, 4, 5, 8 | 128 | Événement-action | Les 32 règles FDIR autonomes ; `EA_ENABLE` S19.4, `EA_DISABLE` S19.5 |
-| **S20** | 1, 3 | 2 | Gestion des paramètres | `SET_PARAM` S20.1, `GET_PARAM` S20.3 |
+| **S18** | 1, 2, 3, 4, 8 | 9 | Procédures de contrôle bord | Chargement / démarrage / arrêt / rapport des OBCP |
+| **S19** | 1, 2, 4, 5, 10 | 11 | Événement-action | Les 32 règles FDIR autonomes ; `EA_ENABLE` S19.4, `EA_DISABLE` S19.5 |
+| **S20** | 1, 3 | 2 | Gestion des paramètres | `SET_PARAM` S20.3, `GET_PARAM` S20.1 |
 
 Trois pièges PUS méritent d'être mémorisés, car ce sont ceux que
 les éditions précédentes de ce cours présentaient de façon erronée :
@@ -2496,7 +2497,7 @@ ne figurent *pas* dans `tc_catalog.yaml`. Utilisez les solutions de remplacement
 | `PAYLOAD_CALIBRATE` | `PAYLOAD_START_CALIBRATION(mode=0/1/2)` (37) |
 | `SET_PHASE` | Rien. L'alias a été supprimé ; la phase de la mission est déclarée uniquement par la direction de la mission (§7.1) |
 | `SHUTTER_OPEN` / `SHUTTER_CLOSE` | `PAYLOAD_SET_SHUTTER(position=0/1)` (119) — absolue, idempotente |
-| `STORAGE_REQUEST_DOWNLINK` | `S13_CREATE_TRANSFER` (S13.1) puis interroger `S13_REPORT_STATUS` (S13.9) |
+| `STORAGE_REQUEST_DOWNLINK` | `S13_CREATE_TRANSFER` (S13.128) puis interroger `S13_REPORT_STATUS` (S13.133) |
 
 Le catalogue complet, y compris les identifiants hérités d'action rapide (100–107)
 qui pilotent les boutons des vues EPS/TCS du MCS, se trouve dans
@@ -4334,8 +4335,8 @@ Tableau 10.9 — Détail de l'étape 6 de LEOP-001 : synchronisation du temps b
 | Sollicitation du FD | « SPACON, FD — go for time sync. » |
 | Responsable | SPACON |
 | Annonce attendue du responsable | « FD, SPACON — go for SET_TIME. » → exécution → « FD, SPACON — time set, drift 0.18 s. » |
-| Action | `SET_TIME(cuc_seconds=T_corrected)` — service S9, sous-type 1 — avec l'heure UTC sol courante exprimée en secondes CUC. Laisser l'argument **à l'intérieur** des accents graves : une annotation dont l'argument est écrit à l'extérieur est extraite comme un `SET_TIME` sans argument, et la trame transmise contient `cuc_seconds = 0` — une remise à zéro de l'époque, et non une synchronisation. `SET_TIME` ne figure pas sur la liste des TC autorisées en mode amorçage ; cette commande ne fonctionne donc qu'après l'étape 5. |
-| Vérification | Dans les 5 s : acquittement + fin d'exécution. Dans les 10 s : `REQUEST_TIME` (**S9.2** — `TIME_REPORT_REQUEST` n'est qu'un alias ; le nom du catalogue est `REQUEST_TIME`) renvoie TM(9,2) avec `abs(T_obc − T_ground) < 1.0 s`. |
+| Action | `SET_TIME(cuc_seconds=T_corrected)` — service S9, sous-type 128 — avec l'heure UTC sol courante exprimée en secondes CUC. Laisser l'argument **à l'intérieur** des accents graves : une annotation dont l'argument est écrit à l'extérieur est extraite comme un `SET_TIME` sans argument, et la trame transmise contient `cuc_seconds = 0` — une remise à zéro de l'époque, et non une synchronisation. `SET_TIME` ne figure pas sur la liste des TC autorisées en mode amorçage ; cette commande ne fonctionne donc qu'après l'étape 5. |
+| Vérification | Dans les 5 s : acquittement + fin d'exécution. Dans les 10 s : `REQUEST_TIME` (**S9.129** — `TIME_REPORT_REQUEST` n'est qu'un alias ; le nom du catalogue est `REQUEST_TIME`) renvoie TM(9,2) avec `abs(T_obc − T_ground) < 1.0 s`. |
 | Raison d'être de l'étape | L'horloge de l'OBC est restée telle qu'elle était au lancement et peut être décalée de plusieurs dizaines de secondes. Une synchronisation à mieux qu'une seconde est importante car (a) les télécommandes datées S11 s'exécutent selon l'horloge de l'OBC, (b) les horodatages de la télémesure doivent concorder avec le sol pour la corrélation des journaux, (c) l'AOCS utilise le temps pour la propagation d'orbite. |
 | Écart fréquent | Dérive > 1 s après le premier réglage : la latence aller-retour sol-bord (typiquement 200 à 500 ms) n'a pas été compensée. Renvoyer avec une avance de compensation (le FD saura s'il faut l'autoriser ; en général, il suffit de renvoyer la commande 10 s plus tard). |
 
@@ -4621,7 +4622,7 @@ simplement imprécis. Elle comportait trois erreurs, et toutes trois sont
 du type d'erreur à traquer partout ailleurs dans ce manuel :
 
 1. **Elle citait un alias.** La fiche indiquait `TIME_REPORT_REQUEST`. La
-   commande du catalogue est **`REQUEST_TIME`** (S9.2). L'alias est résolu au
+   commande du catalogue est **`REQUEST_TIME`** (S9.129). L'alias est résolu au
    niveau de la transmission, si bien que la commande fonctionne ; mais un opérateur qui cherche
    la mnémonique de la fiche dans le panneau de commande ne la trouve pas.
 2. **Elle demandait un paramètre sans demander la structure qui le
@@ -4638,7 +4639,7 @@ du type d'erreur à traquer partout ailleurs dans ce manuel :
 
 L'étape 2 livrée demande donc trois éléments ensemble :
 
-- `REQUEST_TIME` (S9.2) : la réponse est une TM(9,2), reçue dans les 10 s ;
+- `REQUEST_TIME` (S9.129) : la réponse est une TM(9,2), reçue dans les 10 s ;
   consigner la valeur CUC rapportée comme `T_obc` et l'heure UTC sol au moment
   de la réception comme `T_ground` ;
 - `HK_REQUEST(sid=6)` (S3.27) : télémesure de servitude TT&C, **pour la distance
@@ -4881,7 +4882,7 @@ formel justifié).
   de minutes ; elle tient donc confortablement dans un seul passage de
   7–8 minutes plus les premières minutes du suivant. Confirmer que la
   TM est enregistrée à bord et demander la relecture avec `DUMP_STORE`
-  (S15.9) au prochain AOS pour toute partie de la rampe tombée dans
+  (S15.128) au prochain AOS pour toute partie de la rampe tombée dans
   l'intervalle sans visibilité.
 
 ### Responsable de mission
@@ -6038,23 +6039,23 @@ capture et forment une famille différente.)
 **Étape 4 — Mettre en file pour la transmission au sol**
 
 - Charge utile : « FD, Payload — first-key
-  `S13_CREATE_TRANSFER(scene_id=1)` — Service 13, Subtype 1. »
+  `S13_CREATE_TRANSFER(scene_id=1)` — Service 13, Subtype 128. »
   GO du FD.
-- Vérification : la TM(13,2) renvoie l'identifiant de transfert, le
+- Vérification : la TM(13,129) renvoie l'identifiant de transfert, le
   nombre total de blocs et le **crc32 calculé par l'instrument sur le
   produit au moment de la capture**. Recalculer ce CRC au sol sur les
   blocs reçus : un produit corrompu ne concordera pas, et c'est ainsi
   qu'une image corrompue est diagnostiquée plutôt que devinée.
 - Un transfert portant sur une scène absente du catalogue bord est
-  **refusé** (erreur S1.8 0x0003 plus un NAK TM(13,4)). Utiliser
+  **refusé** (erreur S1.8 0x0003 plus un NAK TM(13,131)). Utiliser
   `PAYLOAD_GET_IMAGE_CATALOG` (S8 func 32) pour voir ce qui se trouve
   réellement à bord.
 
 **Étape 5 — Vérifier la réception au sol**
 
-- Les blocs descendent avec `S13_DOWNLOAD_SEGMENT` (S13.3) et la
-  session est close avec `S13_END_TRANSFER` (S13.5) ; l'avancement est
-  interrogé avec `S13_REPORT_STATUS` (S13.9).
+- Les blocs descendent avec `S13_DOWNLOAD_SEGMENT` (S13.130) et la
+  session est close avec `S13_END_TRANSFER` (S13.132) ; l'avancement est
+  interrogé avec `S13_REPORT_STATUS` (S13.133).
 - (Passage suivant) Segment sol : « FD, Ground Seg — downlink complete,
   4 megabytes received in 262 seconds of channel at the HIGH tier,
   CRC matches the value the instrument reported at capture. »
@@ -6735,7 +6736,7 @@ d'exécution S1.7 correspondant manque depuis plus de 15 s, vérifier :
 4. La plupart des TM manquées peuvent être récupérées en demandant, au
    passage suivant, une **relecture de la TM différée** depuis le
    stockage bord. Il s'agit de **`DUMP_STORE(store_id=1)` — service PUS
-   15, sous-type 9** —, précédé de `STORE_STATUS` (S15.13) pour voir
+   15, sous-type 128** —, précédé de `STORE_STATUS` (S15.12) pour voir
    d'abord ce qui est stocké. Le service 15 est le stockage de la
    télémesure ; le service 13 est le transfert de gros volumes de
    données utilisé pour les *produits image*, un mécanisme entièrement
@@ -7207,7 +7208,7 @@ console.
 | 6 | SPACON : commander l'amorçage de l'application de l'OBC (double validation) | `OBC_BOOT_APP` (S8 func_id 55) | □ | S1.1 en 5 s ; S1.7 après la vérification CRC d'environ 10 s ; `obdh.sw_image` = 1 en 15 s |
 | 7 | SPACON : activer les structures HK de plateforme | `HK_ENABLE(sid=3)`, `HK_ENABLE(sid=4)`, `HK_ENABLE(sid=6)` (S3.5) | □ | L'amorçage réapplique `default_enabled_sids: [1, 11]` ; les SID 2 et 5 attendent LEOP-007 |
 | 8 | TT&C : quitter le mode balise, puis sélectionner le échelon LOW | `TTC_SET_BEACON_MODE(on=0)` (S8 func_id 70) ; `TTC_SET_DATA_RATE(rate=0)` (S8 func_id 65) | □ | `ttc.beacon_mode` (0x0521) = 0 ; 16 kbit/s, `ttc.tm_tier` (0x0539) = 1 ; reconfigurer le démodulateur à 16 kBd |
-| 9 | SPACON : synchroniser le temps bord | `SET_TIME(cuc_seconds=T_corrected)` (S9.1) | □ | L'horloge est à CUC 0 = **J2000** et `obdh.time_ref` (0x0A13) = 0 (NONE) — le chargeur d'amorçage l'a réinitialisée et `OBC_BOOT_APP` ne la restaure pas. Résidu < 1.0 s sur `REQUEST_TIME` (S9.2) ; `time_ref` → 1 (GROUND). La fiche complète est LEOP-006 |
+| 9 | SPACON : synchroniser le temps bord | `SET_TIME(cuc_seconds=T_corrected)` (S9.128) | □ | L'horloge est à CUC 0 = **J2000** et `obdh.time_ref` (0x0A13) = 0 (NONE) — le chargeur d'amorçage l'a réinitialisée et `OBC_BOOT_APP` ne la restaure pas. Résidu < 1.0 s sur `REQUEST_TIME` (S9.129) ; `time_ref` → 1 (GROUND). La fiche complète est LEOP-006 |
 | 10 | SPACON : contrôle de vraisemblance de l'EPS ; consigner la fin ; passer la main à LEOP-002 | `HK_REQUEST(sid=1)` (S3.27) | □ | « LEOP-001 complete » |
 
 </div>
@@ -7269,8 +7270,8 @@ console.
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
 | 1 | FDS : vérifier que la solution de navigation GPS descend | `HK_REQUEST(sid=12)` (S3.27) | □ | `aocs.gps_fix` (0x0274) ≥ 2 ; `aocs.gps_num_sats` (0x0276) ≥ 4 ; consigner `aocs.gps_pdop` (0x0275). La position vaut zéro sous le point de type 2 : attendre le point, ne rien en conclure |
-| 2 | FDS : lire la position | `GET_PARAM(param_id=0x0210)`, `(param_id=0x0211)`, `(param_id=0x0212)` (S20.3) | □ | `aocs.gps_alt` (0x0212) dans la plage de contrôle [495, 540] km |
-| 3 | FDS : lire le vecteur d'état ECEF | `GET_PARAM(param_id=0x0231)` … `(param_id=0x0236)` (S20.3) | □ | Norme de la position 6700–6950 km, norme de la vitesse 7400–7900 m/s ; consigner avec l'horodatage GPS |
+| 2 | FDS : lire la position | `GET_PARAM(param_id=0x0210)`, `(param_id=0x0211)`, `(param_id=0x0212)` (S20.1) | □ | `aocs.gps_alt` (0x0212) dans la plage de contrôle [495, 540] km |
+| 3 | FDS : lire le vecteur d'état ECEF | `GET_PARAM(param_id=0x0231)` … `(param_id=0x0236)` (S20.1) | □ | Norme de la position 6700–6950 km, norme de la vitesse 7400–7900 m/s ; consigner avec l'horodatage GPS |
 | 4 | FDS : comparer à l'orbite prédite par le lanceur | (chaîne de traitement FDS) | □ | i à 0,2° près de 97,39°, e < 0,01, LTAN à 15 min près de 10 h 00 ; période comparée au TLE (15,24 tours/jour, 5669 s) |
 | 5 | FDS : prendre un second point 10 min plus tard | `HK_REQUEST(sid=12)` (S3.27) | □ | `aocs.gps_alt` à 20 km près de l'étape 2 ; point toujours ≥ 2 |
 | 6 | FDS : diffuser le rapport de restitution d'orbite et le TLE affiné aux outils sol | (planificateur, FDS, réseau de stations) | □ | Le TLE affiné met à jour la prédiction des passages au sol. **Rien n'est envoyé au satellite** : il n'existe aucune commande de chargement de l'orbite à bord |
@@ -7357,12 +7358,12 @@ console.
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
 | 1 | SPACON : vérifier l'état de l'OBC et la liaison | `HK_REQUEST(sid=4)` (S3.27) ; `HK_REQUEST(sid=6)` (S3.27) | □ | `obdh.mode` (0x0300) = 0 ou 1 ; marge (0x0503) > 3.0 dB |
-| 2 | SPACON : demander ENSEMBLE le rapport de temps et la distance oblique | `REQUEST_TIME` (S9.2) ; `HK_REQUEST(sid=6)` (S3.27) ; `HK_REQUEST(sid=4)` (S3.27) | □ | `REQUEST_TIME` est la commande du catalogue (`TIME_REPORT_REQUEST` n'en est qu'un alias). `ttc.range_km` (0x0509) se trouve dans le SID 6 — demandez-le, sinon l'OWLT n'arrive jamais |
+| 2 | SPACON : demander ENSEMBLE le rapport de temps et la distance oblique | `REQUEST_TIME` (S9.129) ; `HK_REQUEST(sid=6)` (S3.27) ; `HK_REQUEST(sid=4)` (S3.27) | □ | `REQUEST_TIME` est la commande du catalogue (`TIME_REPORT_REQUEST` n'en est qu'un alias). `ttc.range_km` (0x0509) se trouve dans le SID 6 — demandez-le, sinon l'OWLT n'arrive jamais |
 | 2a | SPACON : lire la référence de temps avant de lire l'horloge | `obdh.time_ref` (0x0A13) ; `obdh.time_since_sync_s` (0x0A14) | □ | 0 NONE / 1 GROUND / 2 GPS / 3 HOLDOVER. Attendu ici : 0 et 4294967295 ; toute autre valeur signifie que quelqu'un a déjà réglé l'horloge — établir qui avant de poursuivre |
 | 3 | SPACON : calculer l'OWLT et la dérive | OWLT_ms = `ttc.range_km` / 299792.458 × 1000 ; delta_t = T_obc − (T_ground − OWLT) | □ | T_obc = `obdh.obc_time` (0x0309) + `obdh.obc_time_fine` (0x0A12)/65536, en secondes CUC depuis J2000. Attendre 3–22 ms d'OWLT — deux ordres de grandeur sous le seuil de 1.0 s. Recouper 0x0309 avec la valeur de TM(9,2) ; elles doivent concorder à l'intervalle de 8 s du SID 4 près |
-| 4 | SPACON : envoyer la correction de temps | `SET_TIME(cuc_seconds=T_corrected)` (S9.1) | □ | L'argument se place À L'INTÉRIEUR des backticks — un `SET_TIME` nu encode cuc_seconds = 0, soit une remise à zéro sur l'époque. Confirmer que T_corrected est rapporté à l'époque **J2000** : un horodatage Unix est trop grand de ~9.46e8 s et il est accepté. L'événement `OBC_TIME_SET` (0x030C) porte le saut signé |
-| 5 | SPACON : vérifier le résidu | `REQUEST_TIME` (S9.2) ; `HK_REQUEST(sid=4)` (S3.27) | □ | Résidu en valeur absolue < 1.0 s ; `obdh.time_ref` (0x0A13) désormais = 1 (GROUND) et `time_since_sync_s` (0x0A14) reparti de 4294967295 ; `obdh.mode` inchangé |
-| 6 | SPACON : valider la marche de l'horloge sur deux rapports | `REQUEST_TIME` (S9.2) | □ | drift_ppm = ((T_obc2 − T_obc1) − (T_gnd2 − T_gnd1))/interval × 1e6 ; accepter < 100 ppm, attendre ~12 ppm. Utiliser l'intervalle le plus long que permet le passage — 12 ppm sur 60 s font 0.7 ms, ce qui n'est pas mesurable. Sans signification si `time_ref` = 2 (GPS) : on mesure alors la boucle d'asservissement, pas l'oscillateur |
+| 4 | SPACON : envoyer la correction de temps | `SET_TIME(cuc_seconds=T_corrected)` (S9.128) | □ | L'argument se place À L'INTÉRIEUR des backticks — un `SET_TIME` nu encode cuc_seconds = 0, soit une remise à zéro sur l'époque. Confirmer que T_corrected est rapporté à l'époque **J2000** : un horodatage Unix est trop grand de ~9.46e8 s et il est accepté. L'événement `OBC_TIME_SET` (0x030C) porte le saut signé |
+| 5 | SPACON : vérifier le résidu | `REQUEST_TIME` (S9.129) ; `HK_REQUEST(sid=4)` (S3.27) | □ | Résidu en valeur absolue < 1.0 s ; `obdh.time_ref` (0x0A13) désormais = 1 (GROUND) et `time_since_sync_s` (0x0A14) reparti de 4294967295 ; `obdh.mode` inchangé |
+| 6 | SPACON : valider la marche de l'horloge sur deux rapports | `REQUEST_TIME` (S9.129) | □ | drift_ppm = ((T_obc2 − T_obc1) − (T_gnd2 − T_gnd1))/interval × 1e6 ; accepter < 100 ppm, attendre ~12 ppm. Utiliser l'intervalle le plus long que permet le passage — 12 ppm sur 60 s font 0.7 ms, ce qui n'est pas mesurable. Sans signification si `time_ref` = 2 (GPS) : on mesure alors la boucle d'asservissement, pas l'oscillateur |
 | 6a | SPACON : activer la HK de navigation GPS, puis asservir l'horloge au GPS dès que le récepteur a un point | `HK_ENABLE(sid=12)` (S3.5) ; `OBC_GPS_TIME_SYNC` (S8 func_id 80) | □ | Le SID 12 n'est pas activé par défaut : sans lui, LEOP-003 travaille à l'aveugle. Synchroniser seulement avec `aocs.gps_fix` (0x0274) ≥ 2 ; `obdh.time_ref` → 2 (GPS) en 15 s. Réglage sol d'abord, GPS ensuite : sur une horloge déjà à 1 s près, le saut GPS est de quelques millisecondes, bien en dessous du saut de 5 s qui force l'AOCS en SAFE_BOOT (CTG-027). Pas encore de point → envoyer la synchronisation au contact suivant |
 | 7 | SPACON : consigner la nouvelle référence de dérive ; GO LEOP-003 | (journal de mission) | □ | « LEOP-006 complete » |
 
@@ -7428,11 +7429,11 @@ console.
 
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
-| 1 | EPS : référence du bus, de la batterie et du SoC | `HK_REQUEST(sid=1)` (S3.27) ; `GET_PARAM(param_id=0x0100)`, `GET_PARAM(param_id=0x0101)` (S20.3) | □ | Bus (0x0105) 28.4–34.0 V — il suit la batterie jusqu'au plafond de 33.4 V ; `eps.bat_voltage` (0x0100) **30.7–33.6 V** à SoC > 70 % — la batterie est une 8S-1P de 100 Wh, 28.8 V nominaux, avec une tension à vide allant de 24.0 V à 0 % à 33.6 V à 100 %. Toute plage de 14.4–16.8 V est une valeur de batterie 4S et ne concerne pas ce satellite |
+| 1 | EPS : référence du bus, de la batterie et du SoC | `HK_REQUEST(sid=1)` (S3.27) ; `GET_PARAM(param_id=0x0100)`, `GET_PARAM(param_id=0x0101)` (S20.1) | □ | Bus (0x0105) 28.4–34.0 V — il suit la batterie jusqu'au plafond de 33.4 V ; `eps.bat_voltage` (0x0100) **30.7–33.6 V** à SoC > 70 % — la batterie est une 8S-1P de 100 Wh, 28.8 V nominaux, avec une tension à vide allant de 24.0 V à 0 % à 33.6 V à 100 %. Toute plage de 14.4–16.8 V est une valeur de batterie 4S et ne concerne pas ce satellite |
 | 2 | EPS : mesurer les performances du générateur au soleil | `HK_REQUEST(sid=1)` (S3.27) | □ | `eps.power_gen` (0x0107) 40–65 W pointé Soleil, ailes déployées |
 | 3 | EPS : suivre une décharge d'éclipse complète | `HK_REQUEST(sid=1)` à l'entrée / à mi-éclipse | □ | Production ≈ 0 W ; SoC en baisse < 1.5 %/min ; bus > 30.9 V |
 | 4 | EPS : suivre la recharge après la sortie d'éclipse | `HK_REQUEST(sid=1)` à la sortie + 5 min | □ | `eps.power_gen` (0x0107) > 35 W dans les 60 s suivant la sortie ; `eps.bat_soc` (0x0101) en hausse |
-| 5 | EPS : vérifier le bilan énergétique moyen sur l'orbite | `GET_PARAM(param_id=0x0108)` (S20.3) | □ | Production moyenne sur l'orbite > consommation moyenne sur l'orbite ; SoC en fin d'éclipse > 50 % |
+| 5 | EPS : vérifier le bilan énergétique moyen sur l'orbite | `GET_PARAM(param_id=0x0108)` (S20.1) | □ | Production moyenne sur l'orbite > consommation moyenne sur l'orbite ; SoC en fin d'éclipse > 50 % |
 | 6 | EPS : régulation du bus sous un transitoire de charge commandé — la ligne du réchauffeur batterie, et non la charge utile | `EPS_POWER_ON(line_index=5)` (S8 func_id 19) ; puis `EPS_POWER_OFF(line_index=5)` (func_id 20) seulement si la ligne était éteinte à l'entrée | □ | Consigner d'abord `eps.pl_htr_bat` (0x0115). Le bus reste à 30.2–34.0 V et revient à 30.9–34.0 V ; ligne revenue à son état d'entrée. La ligne charge utile est OFF jusqu'à COM-009 : une commande de mode de la charge utile ne constitue pas un transitoire |
 | 7 | SPACON : consigner les références pour les opérations nominales | (journal de mission) | □ | « COM-001 complete » |
 
@@ -7459,8 +7460,8 @@ console.
 | 1 | Thermique : lire la référence de toutes les zones, puis pendant la phase éclairée et l'éclipse | `HK_REQUEST(sid=3)` (S3.27) | □ | OBC (0x0406) −10…+50 °C ; batterie (0x0407) +5…+35 °C ; FPA (0x0408) +8…+14 °C non refroidi |
 | 2 | Thermique : exercer le réchauffeur batterie avec sa ligne alimentée | `EPS_POWER_ON(line_index=5)` (S8 func_id 19) ; `HEATER_BATTERY(on=1)` / `(on=0)` (S8 func_id 40) ; `HEATER_AUTO_MODE(circuit=0)` (func_id 45) | □ | `eps.pl_htr_bat` (0x0115) = 1 ; température batterie en hausse ou stable en 180 s ; la ligne reste sur ON, circuit sous thermostat (ON +5 / OFF +10 °C) |
 | 3 | Thermique : exercer le réchauffeur de l'OBC avec sa ligne alimentée | `EPS_POWER_ON(line_index=6)` ; `HEATER_OBC(on=1)` / `(on=0)` (S8 func_id 41) ; `HEATER_AUTO_MODE(circuit=1)` (func_id 45) | □ | `eps.pl_htr_obc` (0x0116) = 1 ; `tcs.temp_obc` stable ou en hausse en 120 s ; la ligne reste sur ON, circuit sous thermostat (ON −10 / OFF −5 °C). La fonction 42 est le réchauffeur du lit catalytique du propulseur et reste intouchée hors préparation de manœuvre |
-| 4 | Thermique : lire les seuils du thermostat autonome de la batterie | `GET_PARAM(param_id=0x0410)`, `GET_PARAM(param_id=0x0411)` (S20.3) | □ | Mise en marche à +5 °C, arrêt à +10 °C ; entre les deux, l'état précédent est conservé |
-| 5 | Thermique : contrôle de l'interface du refroidisseur du FPA (avant activation) | `GET_PARAM(param_id=0x040C)`, `GET_PARAM(param_id=0x0114)` (S20.3) | □ | `tcs.cooler_fpa` = 0 ; `eps.pl_fpa_cooler` = 0 ; consigner la référence du FPA non refroidi pour COM-010 |
+| 4 | Thermique : lire les seuils du thermostat autonome de la batterie | `GET_PARAM(param_id=0x0410)`, `GET_PARAM(param_id=0x0411)` (S20.1) | □ | Mise en marche à +5 °C, arrêt à +10 °C ; entre les deux, l'état précédent est conservé |
+| 5 | Thermique : contrôle de l'interface du refroidisseur du FPA (avant activation) | `GET_PARAM(param_id=0x040C)`, `GET_PARAM(param_id=0x0114)` (S20.1) | □ | `tcs.cooler_fpa` = 0 ; `eps.pl_fpa_cooler` = 0 ; consigner la référence du FPA non refroidi pour COM-010 |
 | 6 | SPACON : rédiger le rapport de référence thermique | (journal de mission) | □ | Consigner les profils de zone et les réponses des réchauffeurs |
 | 7 | SPACON : consigner ; GO COM-004 | (journal de mission) | □ | « COM-002 complete ». COM-004 passe avant COM-003 (décision Q16) |
 
@@ -7497,7 +7498,7 @@ console.
 | 5 | AOCS : consigner le biais avant étalonnage | `HK_REQUEST(sid=2)` (S3.27) | □ | `aocs.gyro_bias_x/y/z` (0x0270–0x0272) et `aocs.gyro_bias_resid` (0x02D2) ; quelques 1e-5 °/s sur une unité saine |
 | 6 | AOCS : lancer l'étalonnage du biais gyroscopique À BORD | `AOCS_GYRO_CALIBRATION(action=0, duration_s=300)` (S8 func_id 13) | □ | `aocs.gyro_cal_state` (0x02C9) = 1 (RUNNING) en 20 s. Les codes de refus `0x0A01`–`0x0A05` sont mémorisés dans 0x02D0 ; le S1.7 arrive à la fin de l'arc. Il n'y a pas d'envoi d'un biais calculé au sol |
 | 7 | AOCS : suivre l'arc de 300 s — ni basculement, ni désaturation, ni changement de mode | `HK_REQUEST(sid=7)` (S3.27) toutes les 30 s | □ | `aocs.gyro_cal_progress` (0x02CA) ≥ 100 en 330 s |
-| 8 | AOCS : vérifier le résultat et consigner le biais | `GET_PARAM(param_id=0x02CB)` … `(param_id=0x02CD)` (S20.3) | □ | `aocs.gyro_cal_state` = 2 (COMPLETE), `aocs.gyro_cal_result` (0x02CF) = 1 ; chaque axe à ±0,5 °/s |
+| 8 | AOCS : vérifier le résultat et consigner le biais | `GET_PARAM(param_id=0x02CB)` … `(param_id=0x02CD)` (S20.1) | □ | `aocs.gyro_cal_state` = 2 (COMPLETE), `aocs.gyro_cal_result` (0x02CF) = 1 ; chaque axe à ±0,5 °/s |
 | 9 | AOCS : confirmer que la compensation a pris effet | `HK_REQUEST(sid=2)`, `HK_REQUEST(sid=7)` (S3.27) | □ | `aocs.gyro_bias_resid` (0x02D2) < 0,005 °/s ; `aocs.gyro_cal_comp_mag` (0x02CE) consigné |
 | 10 | AOCS : contrôle de la détermination sur cinq minutes ; consigner ; GO COM-005 | `HK_REQUEST(sid=7)` (S3.27) toutes les 60 s pendant 5 min | □ | `aocs.knowledge_err_3sig` < 120 arcsec ; `aocs.control_err` (0x02A8) < 1,0°. « COM-003 complete » |
 
@@ -7530,7 +7531,7 @@ console.
 | 3 | AOCS : consigner les vitesses de référence des roues | `HK_REQUEST(sid=2)` (S3.27) | □ | 0x0207–0x020A ; les roues tout juste activées reprennent aussitôt la charge de contrôle, des vitesses non nulles sont donc normales — cette référence sert à tous les contrôles ci-dessous |
 | 4 | AOCS : faire monter chaque roue en vitesse, la faire passer par zéro et revenir | `RW_SET_SPEED_BIAS(wheel_idx=N, bias_rpm=2000.0)`, puis `(bias_rpm=-4000.0)` (S8 func_id 8) | □ | Le biais **s'ajoute à la vitesse courante de la roue**. Référence +1800…+2200 tr/min en 60 s, puis référence −2200…−1800 tr/min en 120 s ; `aocs.att_error` (0x0217) < 5° tout du long |
 | 5 | AOCS : ramener chaque roue à zéro | `AOCS_RW_RAMP_DOWN(wheel_idx=N, target_rpm=0.0)` (S8 func_id 14) | □ | < 100 tr/min en 60 s. Les vitesses 0x0207–0x020A sont en LECTURE SEULE — elles ne peuvent pas être réglées avec `SET_PARAM` |
-| 6 | AOCS : lire les températures des roues | `GET_PARAM(param_id=0x0218)`…`(0x021B)` (S20.3) | □ | −10…+55 °C. 0x028A–0x028D sont les pourcentages de santé des têtes CSS, **pas** des températures de roues |
+| 6 | AOCS : lire les températures des roues | `GET_PARAM(param_id=0x0218)`…`(0x021B)` (S20.1) | □ | −10…+55 °C. 0x028A–0x028D sont les pourcentages de santé des têtes CSS, **pas** des températures de roues |
 | 7 | AOCS : répétition de désaturation sur les magnétocoupleurs | `AOCS_DESATURATE` (S8 func_id 1) | □ | Vitesses tendant vers 0 tr/min ; `aocs.att_error` < 5°. Prévoir honnêtement une fenêtre de déchargement de **20–50 min** (voir CTG-007), et non les cinq à dix qu'une note de répétition pourrait suggérer |
 | 8 | SPACON : rédiger le rapport de recette des roues ; consigner ; GO COM-003 | (journal de mission) | □ | « COM-004 complete » ; postcondition `aocs.wheels_enabled` (0x0260) = 4, AOCS en NOMINAL commandé |
 
@@ -7615,11 +7616,11 @@ console.
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
 | 1 | OBDH : vérifier le mode de l'OBC | `HK_REQUEST(sid=4)` (S3.27) | □ | `obdh.mode` (0x0300) = 0 (NOMINAL). Codage : 0 NOMINAL, 1 SAFE, 2 EMERGENCY |
-| 2 | OBDH : vérifier la charge du processeur | `GET_PARAM(param_id=0x0302)` (S20.3) | □ | `obdh.cpu_load` 10–50 % |
-| 3 | OBDH : vérifier la santé de la mémoire | `GET_PARAM(param_id=0x0303)`, `GET_PARAM(param_id=0x031E)`, `GET_PARAM(param_id=0x0319)` (S20.3) | □ | `obdh.mmm_used` < 70 % ; `obdh.mem_errors` et `obdh.seu_count` relevés comme référence et stables entre deux lectures |
-| 4 | OBDH : vérifier les compteurs de TC et de TM | `GET_PARAM(param_id=0x0304)`, `GET_PARAM(param_id=0x0306)`, `GET_PARAM(param_id=0x0307)` (S20.3) | □ | TC reçues conformes au journal sol ; TC rejetées = 0 ; TM générées en hausse |
+| 2 | OBDH : vérifier la charge du processeur | `GET_PARAM(param_id=0x0302)` (S20.1) | □ | `obdh.cpu_load` 10–50 % |
+| 3 | OBDH : vérifier la santé de la mémoire | `GET_PARAM(param_id=0x0303)`, `GET_PARAM(param_id=0x031E)`, `GET_PARAM(param_id=0x0319)` (S20.1) | □ | `obdh.mmm_used` < 70 % ; `obdh.mem_errors` et `obdh.seu_count` relevés comme référence et stables entre deux lectures |
+| 4 | OBDH : vérifier les compteurs de TC et de TM | `GET_PARAM(param_id=0x0304)`, `GET_PARAM(param_id=0x0306)`, `GET_PARAM(param_id=0x0307)` (S20.1) | □ | TC reçues conformes au journal sol ; TC rejetées = 0 ; TM générées en hausse |
 | 5 | OBDH : vérifier la génération autonome de HK | `GET_PARAM(param_id=0x0307)` avant et après un intervalle | □ | `obdh.tm_pkt_count` a augmenté |
-| 6 | OBDH : vérifier le chien de garde et la dernière cause de réinitialisation | `OBC_DIAGNOSTIC` (S8 func_id 61) ; `GET_PARAM(param_id=0x0316)` (S20.3) | □ | Réponse du diagnostic : chien de garde armé ; `obdh.last_reboot_cause` = 0 (aucune) |
+| 6 | OBDH : vérifier le chien de garde et la dernière cause de réinitialisation | `OBC_DIAGNOSTIC` (S8 func_id 61) ; `GET_PARAM(param_id=0x0316)` (S20.1) | □ | Réponse du diagnostic : chien de garde armé ; `obdh.last_reboot_cause` = 0 (aucune) |
 | 7 | OBDH : excursion de mode NOMINAL → SAFE → NOMINAL | `OBC_SET_MODE(mode=1)`, puis `OBC_SET_MODE(mode=0)` (S8 func_id 50) | □ | `obdh.mode` = 1 en 15 s, puis 0 en 15 s. La fiche ne doit pas se terminer en SAFE |
 | 8 | SPACON : consigner la référence de l'OBDH ; consigner ; GO COM-008 | (journal de mission) | □ | « COM-007 complete » |
 
@@ -7637,17 +7638,17 @@ console.
 
 **Issues défavorables possibles / écarts :**
 
-- TM(12,13) ou TM(19,128) vide, ou définitions manquantes → recharger depuis la base de données d'exploitation (`MON_ADD_DEF` / `EA_ADD` selon l'enregistrement de la base) et redemander le rapport
+- TM(12,9) ou TM(19,11) vide, ou définitions manquantes → recharger depuis la base de données d'exploitation (`MON_ADD_DEF` / `EA_ADD` selon l'enregistrement de la base) et redemander le rapport
 - `eps.load_shed_stage` ne se verrouille pas à l'étape 4, ou l'étage 0 réalimente une ligne → régression du traitement du délestage ; la consigner, escalader, et ne pas passer à la recette de la charge utile
 - `fdir.level` (0x0700) ≠ 0 à l'étape 3 ou 5 → lire le journal FDIR et supprimer la cause sous-jacente ; ne jamais désactiver la règle pour valider la fiche
 
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
-| 1 | SPACON : activer et inventorier le service de surveillance S12 | `MON_ENABLE` (S12.1) ; `MON_REPORT_DEFS` (S12.12) | □ | TM(12,13) en 10 s : `count`, puis un enregistrement par définition (`mon_id`, `param_id`, `check_type`, `enabled`, limites). Comparer à la base de données d'exploitation : toutes les définitions livrées présentes, aucune inattendue |
-| 2 | SPACON : inventorier la table événement-action S19 | `EA_REPORT_DEFS` (S19.8) | □ | TM(19,128) en 10 s. La chaîne de gestion du moment cinétique (surveillance S12 sur `aocs.h_env_frac` 0x02BA → ea_id 2001 → fonction S8 1) et la chaîne de mise en sécurité en surchauffe du TCS (ea 3003) présentes et activées |
-| 3 | SPACON : lire la télémesure de synthèse FDIR | `GET_PARAM(param_id=0x0700)`, `GET_PARAM(param_id=0x0701)` (S20.3) | □ | `fdir.level` = 0 et `fdir.active_alarms` = 0 : une référence propre pour l'essai fonctionnel |
+| 1 | SPACON : activer et inventorier le service de surveillance S12 | `MON_ENABLE` (S12.15) ; `MON_REPORT_DEFS` (S12.8) | □ | TM(12,9) en 10 s : `count`, puis un enregistrement par définition (`mon_id`, `param_id`, `check_type`, `enabled`, limites). Comparer à la base de données d'exploitation : toutes les définitions livrées présentes, aucune inattendue |
+| 2 | SPACON : inventorier la table événement-action S19 | `EA_REPORT_DEFS` (S19.10) | □ | TM(19,11) en 10 s. La chaîne de gestion du moment cinétique (surveillance S12 sur `aocs.h_env_frac` 0x02BA → ea_id 2001 → fonction S8 1) et la chaîne de mise en sécurité en surchauffe du TCS (ea 3003) présentes et activées |
+| 3 | SPACON : lire la télémesure de synthèse FDIR | `GET_PARAM(param_id=0x0700)`, `GET_PARAM(param_id=0x0701)` (S20.1) | □ | `fdir.level` = 0 et `fdir.active_alarms` = 0 : une référence propre pour l'essai fonctionnel |
 | 4 | EPS : essai fonctionnel du verrouillage de délestage commandé | `EPS_EMERGENCY_LOAD_SHED(stage=1)`, puis `(stage=0)` (S8 func_id 25) | □ | Consigner d'abord les indicateurs de ligne. Étage 1 : `eps.load_shed_stage` = 1 en 5 s (il se VERROUILLE), événement `LOAD_SHED_STAGE_1` (0x0106), `eps.pl_payload` (0x0113) = 0. Étage 0 : verrouillage revenu à 0, et aucune ligne réalimentée. Ne jamais commander l'étage 2 ou 3 ici : l'étage 3 coupe `ttc_tx` et fait tomber cette liaison descendante |
-| 5 | SPACON : confirmer l'absence d'état de protection résiduel ; consigner ; GO du FD pour COM-009 | `GET_PARAM(param_id=0x0700)` (S20.3) ; `HK_REQUEST(sid=1)`, `HK_REQUEST(sid=4)` (S3.27) | □ | `fdir.level` = 0 ; `eps.load_shed_stage` = 0 ; `obdh.mode` = 0 (NOMINAL) — cette fiche ne fait aucune excursion de mode de l'OBC. « COM-008 complete » |
+| 5 | SPACON : confirmer l'absence d'état de protection résiduel ; consigner ; GO du FD pour COM-009 | `GET_PARAM(param_id=0x0700)` (S20.1) ; `HK_REQUEST(sid=1)`, `HK_REQUEST(sid=4)` (S3.27) | □ | `fdir.level` = 0 ; `eps.load_shed_stage` = 0 ; `obdh.mode` = 0 (NOMINAL) — cette fiche ne fait aucune excursion de mode de l'OBC. « COM-008 complete » |
 
 </div>
 
@@ -7679,7 +7680,7 @@ console.
 | 2 | Charge utile : confirmer que la charge utile est OFF | `HK_REQUEST(sid=5)` (S3.27) | □ | `payload.mode` (0x0600) = 0 |
 | 3 | EPS : alimenter la ligne charge utile | `EPS_POWER_ON(line_index=3)` (S8 func_id 19) | □ | `eps.pl_payload` (0x0113) = 1 |
 | 4 | Charge utile : commander STANDBY | `PAYLOAD_SET_MODE(mode=1)` (S8 func_id 26) | □ | `payload.mode` = 1 en 60 s, et TOUJOURS 1 après 60 s supplémentaires |
-| 5 | EPS : vérifier la hausse de consommation | `GET_PARAM(param_id=0x0106)` (S20.3) — `eps.power_cons` | □ | +2–3 W ; bus (0x0105) > 30.9 V |
+| 5 | EPS : vérifier la hausse de consommation | `GET_PARAM(param_id=0x0106)` (S20.1) — `eps.power_cons` | □ | +2–3 W ; bus (0x0105) > 30.9 V |
 | 6 | Charge utile : vérifier la santé de l'imageur et le stockage | `payload.imager_status` (0x0611) ; `payload.store_used` (0x0604) ; `payload.product_count` (0x0648) | □ | Aucun bit de défaut ; stockage occupé à ~20 % (livré avec des données d'archive de démonstration) ; nombre de produits 0 |
 | 7 | SPACON : attendre ≥ 30 s la stabilisation du transitoire ; consigner ; GO COM-010 | (journal de mission) | □ | « COM-009 complete » |
 
@@ -7719,11 +7720,11 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 |:----:|:-------|:----------|:--------|:------|
 | 1 | Thermique : consigner l'état avant activation | `HK_REQUEST(sid=3)`, `HK_REQUEST(sid=5)` (S3.27) | □ | `payload.fpa_temp` (0x0601) +8…+14 °C ; `payload.mode` = 1 |
 | 2 | Thermique : activer le refroidisseur du FPA | `FPA_COOLER(on=1)` (S8 func_id 43) | □ | `tcs.cooler_fpa` (0x040C) = 1 ET `eps.pl_fpa_cooler` (0x0114) = 1 — la fonction 43 garantit aussi l'alimentation de la ligne |
-| 3 | EPS : vérifier la consommation du refroidisseur | `GET_PARAM(param_id=0x0106)` (S20.3) | □ | +14–16 W ; bus > 30.9 V |
-| 4 | Thermique : surveiller la mise en froid | `GET_PARAM(param_id=0x0601)` (S20.3) à T+2 / T+5 min | □ | < +4 °C à T+2 (≈ 4 °C/min au début) ; < −8 °C à T+5 |
+| 3 | EPS : vérifier la consommation du refroidisseur | `GET_PARAM(param_id=0x0106)` (S20.1) | □ | +14–16 W ; bus > 30.9 V |
+| 4 | Thermique : surveiller la mise en froid | `GET_PARAM(param_id=0x0601)` (S20.1) à T+2 / T+5 min | □ | < +4 °C à T+2 (≈ 4 °C/min au début) ; < −8 °C à T+5 |
 | 5 | Thermique : confirmer que la consigne est atteinte | `GET_PARAM(param_id=0x0601)` à T+10 / T+15 min | □ | −16.0…−14.0 °C ; `payload.fpa_setpoint` (0x0631) = −15.0 |
 | 6 | Thermique : confirmer la disponibilité et la marge | `payload.fpa_ready` (0x0610) = 1 ; `payload.cooler_margin_k` (0x064B) > 0 | □ | La disponibilité suit la consigne ACTIVE, pas une valeur fixe |
-| 7 | Thermique : attendre 30 min et contrôler la stabilité, y compris pendant l'éclipse | `GET_PARAM(param_id=0x0601)` (S20.3) | □ | −16.5…−14.5 °C, < 1.0 °C crête à crête |
+| 7 | Thermique : attendre 30 min et contrôler la stabilité, y compris pendant l'éclipse | `GET_PARAM(param_id=0x0601)` (S20.1) | □ | −16.5…−14.5 °C, < 1.0 °C crête à crête |
 | 8 | SPACON : consigner ; GO COM-011 | (journal de mission) | □ | « COM-010 complete » |
 
 **Remarque.** Pour commander une autre consigne, utiliser `PAYLOAD_COOLER_SETPOINT(setpoint=-15)` (S8 func_id 36). L'argument est un uint16 en **centikelvins** — −15.00 °C se code 25815 = 0x64D7 — et une valeur hors de [−20, 0] °C est rejetée avec l'erreur S1.8 `0x0003`.
@@ -7786,10 +7787,10 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
 | 1 | AOCS : passer en FINE_POINT par sa condition d'entrée | `AOCS_FINE_READY_CHECK` (S8 func_id 89) ; `AOCS_SET_MODE(mode=5)` (S8 func_id 0) | □ | `aocs.mode` = 5 en 30 s ; `aocs.total_pointing_err_3sig` (0x02AA) < 0.05° en 300 s ; `aocs.att_error` (0x0217) < 0.1° |
-| 2 | Charge utile : vérifier la température du FPA et la disponibilité | `GET_PARAM(param_id=0x0601)` (S20.3) ; `HK_REQUEST(sid=5)` (S3.27) | □ | `payload.fpa_temp` −16.5…−14.5 °C ; `payload.mode` (0x0600) = 1 ; consigner `payload.image_count` (0x0605) et `payload.mem_used_mb` (0x060B) comme références |
+| 2 | Charge utile : vérifier la température du FPA et la disponibilité | `GET_PARAM(param_id=0x0601)` (S20.1) ; `HK_REQUEST(sid=5)` (S3.27) | □ | `payload.fpa_temp` −16.5…−14.5 °C ; `payload.mode` (0x0600) = 1 ; consigner `payload.image_count` (0x0605) et `payload.mem_used_mb` (0x060B) comme références |
 | 3 | Charge utile : commander IMAGING | `PAYLOAD_SET_MODE(mode=2)` (S8 func_id 26) | □ | `payload.mode` = 2 en 30 s |
 | 4 | Charge utile : déclencher l'acquisition | `PAYLOAD_CAPTURE(scene_id=1, lines=2048)` (S8 func_id 28) | □ | `payload.last_scene_id` (0x060C) = 1 en 30 s ; `payload.image_count` incrémenté. La géolocalisation est horodatée à bord, ce n'est pas un argument |
-| 5 | Charge utile : confirmer que le produit est stocké | `GET_PARAM(param_id=0x0604)`, `GET_PARAM(param_id=0x060B)` (S20.3) | □ | `payload.store_used` en hausse ; `payload.mem_used_mb` en hausse de 1.0–4.0 MB par rapport à la référence de l'étape 2 (4 MB brut, 1.0–2.7 MB compressé) |
+| 5 | Charge utile : confirmer que le produit est stocké | `GET_PARAM(param_id=0x0604)`, `GET_PARAM(param_id=0x060B)` (S20.1) | □ | `payload.store_used` en hausse ; `payload.mem_used_mb` en hausse de 1.0–4.0 MB par rapport à la référence de l'étape 2 (4 MB brut, 1.0–2.7 MB compressé) |
 | 6 | Charge utile : revenir en STANDBY | `PAYLOAD_SET_MODE(mode=1)` (S8 func_id 26) | □ | `payload.mode` = 1 en 15 s ; le mode STANDBY arrête le refroidisseur (`tcs.cooler_fpa` (0x040C) = 0) |
 | 7 | TT&C + charge utile : transmettre le produit par S13 | `TTC_SET_DOWNLINK_MODE(on=1)` ; `TTC_SET_DATA_RATE(rate=1)` ; `S13_CREATE_TRANSFER(scene_id=1, size_mb=0)` ; `S13_END_TRANSFER(transfer_id=T)` ; puis `TTC_SET_DATA_RATE(rate=0)`, `TTC_SET_DOWNLINK_MODE(on=0)` | □ | `ttc.tm_data_rate` (0x0506) = 128000 bit/s ; `payload.transfer_active` (0x062D) = 1, `payload.transfer_progress` (0x062E) en hausse, puis 0x062D = 0 ; CRC-32 au sol ; retour à 16000 bit/s |
 | 8 | AOCS : quitter FINE_POINT ; le FD déclare la première lumière | `AOCS_SET_MODE(mode=4)` (S8 func_id 0) | □ | `aocs.mode` = 4 en 30 s ; charge utile en STANDBY, FPA toujours dans sa plage. « COM-012 complete » |
@@ -7845,8 +7846,8 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 > —, et elle peut donc être pilotée depuis l'onglet Procédures du MCS.) L'OBC
 > fait tourner une horloge indépendante qui démarre à CUC 0 = **J2000** et
 > dérive librement d'environ **12 ppm** (≈ 1 s/jour). NOM-008 demande un SID 4 de HK
-> récent *et* un `REQUEST_TIME` (S9.2) explicite au lieu de lire
-> l'écran, corrige avec `SET_TIME(cuc_seconds=…)` (S9.1) jusqu'à un
+> récent *et* un `REQUEST_TIME` (S9.129) explicite au lieu de lire
+> l'écran, corrige avec `SET_TIME(cuc_seconds=…)` (S9.128) jusqu'à un
 > seuil plus serré de 0.1 s, contre 1.0 s pour LEOP-006, et consigne
 > `obdh.time_ref` (0x0A13) et `obdh.time_since_sync_s` (0x0A14) avant et
 > après. L'asservissement GPS (`OBC_GPS_TIME_SYNC`, S8 fonction 80) est
@@ -7941,10 +7942,10 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 1 | TT&C : confirmer la qualité de la liaison | `HK_REQUEST(sid=6)` (S3.27) | □ | `ttc.link_status` (0x0501) = 2 ; marge (0x0503) > 3.0 dB |
 | 2 | Charge utile : lire le catalogue de bord | `PAYLOAD_GET_IMAGE_CATALOG` (S8 func_id 32) | □ | Sélectionner les identifiants de scène ; `payload.mode` (0x0600) = 1 |
 | 3 | TT&C : passer la liaison en HIGH | `TTC_SET_DOWNLINK_MODE(on=1)` (func_id 79) ; `TTC_SET_DATA_RATE(rate=1)` (func_id 65) | □ | `ttc.tm_data_rate` (0x0506) = 128000 bit/s ; `ttc.tm_tier` (0x0539) = 2 |
-| 4 | Charge utile : ouvrir le transfert | `S13_CREATE_TRANSFER(scene_id=N, size_mb=0)` (S13.1) | □ | `payload.transfer_active` (0x062D) = 1 ; nombre de blocs et CRC-32 consignés |
-| 5 | Charge utile : parcourir les segments, surveiller la progression | `S13_DOWNLOAD_SEGMENT(transfer_id=T, segment_num=K)` (S13.3) ; `S13_REPORT_STATUS(transfer_id=T)` (S13.9) | □ | `payload.transfer_progress` (0x062E) en hausse ; verrouillage maintenu ; marge > 2.0 dB |
+| 4 | Charge utile : ouvrir le transfert | `S13_CREATE_TRANSFER(scene_id=N, size_mb=0)` (S13.128) | □ | `payload.transfer_active` (0x062D) = 1 ; nombre de blocs et CRC-32 consignés |
+| 5 | Charge utile : parcourir les segments, surveiller la progression | `S13_DOWNLOAD_SEGMENT(transfer_id=T, segment_num=K)` (S13.130) ; `S13_REPORT_STATUS(transfer_id=T)` (S13.133) | □ | `payload.transfer_progress` (0x062E) en hausse ; verrouillage maintenu ; marge > 2.0 dB |
 | 6 | Segment sol : vérifier la réception et le CRC-32 du produit | (outil sol) | □ | Taux d'erreur trame < 1e-6 ; CHECKSUM OK |
-| 7 | TT&C : clore le transfert et libérer HIGH | `S13_END_TRANSFER(transfer_id=T)` (S13.5) ; `TTC_SET_DATA_RATE(rate=0)` ; `TTC_SET_DOWNLINK_MODE(on=0)` | □ | Retour à 16000 bit/s ; `ttc.downlink_mode` (0x053C) = 0 |
+| 7 | TT&C : clore le transfert et libérer HIGH | `S13_END_TRANSFER(transfer_id=T)` (S13.132) ; `TTC_SET_DATA_RATE(rate=0)` ; `TTC_SET_DOWNLINK_MODE(on=0)` | □ | Retour à 16000 bit/s ; `ttc.downlink_mode` (0x053C) = 0 |
 | 8 | SPACON : consigner ; clore le vidage du passage | (journal de mission) | □ | « NOM-003 complete » |
 
 </div>
@@ -7971,7 +7972,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 2 | Propulsion : activer les données de servitude PROP et contrôler la santé | `HK_ENABLE(sid=9)` (S3.5) | □ | `prop.state` (0x0B00) = 0 (SAFED) ; `prop.tank_pressure` (0x0B01) dans la plage |
 | 3 | FD : examiner et autoriser le vecteur et le passage d'exécution | (GO du FD) | □ | Consigné |
 | 4 | SPACON : dater la séquence de poussée | `SCHEDULE_TC(exec_time_cuc=T, tc_data=TC)` (S11.4) ×3 | □ | `PROP_SET_BURN` à T−5 min, `PROP_ARM` à T−2 min, `PROP_EXECUTE` à T−0 |
-| 5 | SPACON : relire le plan bord | `LIST_SCHEDULE` (S11.17) | □ | Trois commandes aux instants CUC prévus |
+| 5 | SPACON : relire le plan bord | `LIST_SCHEDULE` (S11.16) | □ | Trois commandes aux instants CUC prévus |
 | 6 | FDS : présenter le décalage de passage prévu | (outil FDS) | □ | Une poussée oblige à réajuster les éléments orbitaux : 1 m/s donne Δa ≈ +1.800 km et −33.5 s à +24 h, si bien que les passages et les éclipses se déplacent réellement |
 | 7 | SPACON : programmer le créneau de débriefing du résultat de NOM-013 | (journal de mission) | □ | « NOM-004 complete (plan only) » |
 
@@ -7996,16 +7997,16 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
 | 1 | OBDH : bilan de santé avant envoi | `HK_REQUEST(sid=4)`, `HK_REQUEST(sid=1)` (S3.27) | □ | `obdh.mem_errors` (0x031E) = 0 ; `obdh.heap_usage` (0x031D) < 60 % |
-| 2 | OBDH : suspendre la programmation bord et les charges non critiques | `DISABLE_SCHEDULE` (S11.9) ; `PAYLOAD_SET_MODE(mode=0)` (S8 func_id 26) | □ | `payload.mode` (0x0600) = 0 |
+| 2 | OBDH : suspendre la programmation bord et les charges non critiques | `DISABLE_SCHEDULE` (S11.2) ; `PAYLOAD_SET_MODE(mode=0)` (S8 func_id 26) | □ | `payload.mode` (0x0600) = 0 |
 | 3 | OBDH : envoyer les segments | `MEM_LOAD(memory_id=1, address=ADDR, data=BLOCK)` (S6.2) | □ | Chaque segment acquitté en 10 s |
 | 4 | OBDH : vérifier par somme de contrôle | `MEM_CHECK(memory_id=1, address=ADDR, length=LEN)` (S6.9) | □ | Concordance bit à bit |
 | 5 | OBDH : configurer la source d'amorçage | `OBC_BOOT_APP` (S8 func_id 55) | □ | `obdh.sw_image` (0x0311) toujours à 1 — pas encore de redémarrage intempestif |
 | 6 | OBDH : redémarrage maîtrisé et confirmation de la nouvelle image | `OBC_REBOOT` (S8 func_id 52) | □ | Répond en 90 s ; `obdh.sw_version` (0x030B) conforme à l'attendu ; `obdh.last_reboot_cause` (0x0316) = 4 (commandé) |
-| 7 | SPACON : **resynchroniser l'horloge** avant de rétablir la programmation | `SET_TIME(cuc_seconds=T_corrected)` (S9.1) selon NOM-008 | □ | Le chargeur d'amorçage a ramené l'horloge à **J2000** : `obdh.time_ref` (0x0A13) = 0 (NONE), `obdh.time_since_sync_s` (0x0A14) = 4294967295, `obdh.obc_time` (0x0309) revenu près de 0. L'amorçage de l'application ne la restaure pas |
-| 8 | SPACON : rétablir la programmation ; surveiller la première orbite | `ENABLE_SCHEDULE` (S11.13) | □ | Ne pas oublier que l'amorçage réapplique `default_enabled_sids: [1, 11]` — renvoyer `HK_ENABLE` pour les autres |
+| 7 | SPACON : **resynchroniser l'horloge** avant de rétablir la programmation | `SET_TIME(cuc_seconds=T_corrected)` (S9.128) selon NOM-008 | □ | Le chargeur d'amorçage a ramené l'horloge à **J2000** : `obdh.time_ref` (0x0A13) = 0 (NONE), `obdh.time_since_sync_s` (0x0A14) = 4294967295, `obdh.obc_time` (0x0309) revenu près de 0. L'amorçage de l'application ne la restaure pas |
+| 8 | SPACON : rétablir la programmation ; surveiller la première orbite | `ENABLE_SCHEDULE` (S11.1) | □ | Ne pas oublier que l'amorçage réapplique `default_enabled_sids: [1, 11]` — renvoyer `HK_ENABLE` pour les autres |
 | 9 | SPACON : consigner | (journal de mission) | □ | « NOM-006 complete » |
 
-**Remarque — le plan bord se déclenche sur le temps BORD.** Toute étiquette S11 envoyée avant le redémarrage a été calculée par rapport à l'horloge d'avant le redémarrage. Réactiver la programmation (étape 8) avant que l'horloge soit rétablie (étape 7) laisse l'OBC avec des étiquettes situées des décennies dans son propre futur, qui ne se déclenchent tout simplement jamais. Synchroniser d'abord, puis réarmer, puis relire avec `LIST_SCHEDULE` (S11.17).
+**Remarque — le plan bord se déclenche sur le temps BORD.** Toute étiquette S11 envoyée avant le redémarrage a été calculée par rapport à l'horloge d'avant le redémarrage. Réactiver la programmation (étape 8) avant que l'horloge soit rétablie (étape 7) laisse l'OBC avec des étiquettes situées des décennies dans son propre futur, qui ne se déclenchent tout simplement jamais. Synchroniser d'abord, puis réarmer, puis relire avec `LIST_SCHEDULE` (S11.16).
 
 </div>
 
@@ -8027,7 +8028,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
-| 1 | AOCS : évaluer l'état du moment cinétique | `GET_PARAM(param_id=0x029B)` (S20.3) — `aocs.h_body_nms` | □ | **C'est le moment cinétique du satellite, et non la vitesse des roues, qu'un déchargement magnétique évacue.** Recouper avec les roues (0x0207–0x020A) et l'enveloppe `aocs.h_env_frac` (0x02BA) |
+| 1 | AOCS : évaluer l'état du moment cinétique | `GET_PARAM(param_id=0x029B)` (S20.1) — `aocs.h_body_nms` | □ | **C'est le moment cinétique du satellite, et non la vitesse des roues, qu'un déchargement magnétique évacue.** Recouper avec les roues (0x0207–0x020A) et l'enveloppe `aocs.h_env_frac` (0x02BA) |
 | 2 | AOCS : relevé d'attitude avant désaturation | `HK_REQUEST(sid=2)` (S3.27) | □ | Erreur < 1.0° ; vitesses angulaires < 0.05 °/s |
 | 3 | AOCS : planifier la fenêtre | (outil FDS / AOCS) | □ | Éviter les fenêtres de prise de vue — la prise de vue active automatiquement l'inhibition de désaturation |
 | 4 | AOCS : commander le déchargement | `AOCS_DESATURATE` (S8 func_id 1) | □ | `aocs.mode` (0x020F) = 7 (DESAT) en 10 s |
@@ -8176,15 +8177,15 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 **Issues défavorables possibles / écarts :**
 
 - Envoi rejeté → vérifier le niveau d'autorisation et réessayer ; une `SCHEDULE_TC` rejetée laisse intact le plan précédent
-- La relecture diffère de la copie sol → HOLD ; supprimer les entrées divergentes avec `DELETE_SCHEDULED` (S11.7) avant l'exécution de la prochaine activité programmée
+- La relecture diffère de la copie sol → HOLD ; supprimer les entrées divergentes avec `DELETE_SCHEDULED` (S11.5) avant l'exécution de la prochaine activité programmée
 - Le plan couvre une fenêtre pendant laquelle du matériel est désormais dégradé → replanifier hors ligne avant de réessayer
 
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
 | 1 | FDS : produire le plan sur 24 h ; revue sol | (revue FDS / FD) | □ | Plan examiné au regard de la configuration actuelle du satellite |
 | 2 | SPACON : envoyer les commandes datées | `SCHEDULE_TC(exec_time_cuc=T, tc_data=TC)` (S11.4), une par activité | □ | Toutes les TC acquittées |
-| 3 | SPACON : relire le plan bord | `LIST_SCHEDULE` (S11.17) | □ | Comparaison entrée par entrée avec la copie sol |
-| 4 | SPACON : supprimer les entrées périmées | `DELETE_SCHEDULED` (S11.7) / `DELETE_ALL_SCHEDULED` (S11.11) | □ | Uniquement avec le GO du FD |
+| 3 | SPACON : relire le plan bord | `LIST_SCHEDULE` (S11.16) | □ | Comparaison entrée par entrée avec la copie sol |
+| 4 | SPACON : supprimer les entrées périmées | `DELETE_SCHEDULED` (S11.5) / `DELETE_ALL_SCHEDULED` (S11.3) | □ | Uniquement avec le GO du FD. `DELETE_ALL_SCHEDULED` désactive aussi le plan : le faire suivre de `ENABLE_SCHEDULE` (S11.1) une fois le plan rechargé |
 | 5 | SPACON : consigner le nouveau plan actif | (journal de mission) | □ | « Pass plan upload complete » |
 
 </div>
@@ -8241,7 +8242,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 1 | FD sortant : énoncer la configuration du satellite (mode, SoC, télémesure clé) | `HK_REQUEST(sid=1…6)` (S3.27), puis boucle vocale | □ | Une ligne |
 | 2 | FD sortant : anomalies ouvertes / FDIR acquittées | (revue des fiches) | □ | Chaque point par son identifiant |
 | 3 | FD sortant : travaux ouverts / procédures en cours | (journal de mission) | □ | P. ex. « NOM-007 desat scheduled next eclipse » |
-| 4 | FD sortant : résumé du plan du prochain passage | `LIST_SCHEDULE` (S11.17) ; (FDS) | □ | Heure d'AOS, activités clés |
+| 4 | FD sortant : résumé du plan du prochain passage | `LIST_SCHEDULE` (S11.16) ; (FDS) | □ | Heure d'AOS, activités clés |
 | 5 | FD entrant : collationnement de l'état, des anomalies, du plan | (boucle vocale) | □ | Mot pour mot |
 | 6 | Les deux FD : transfert de l'autorité sur la boucle | (annonce formelle) | □ | « NOM-012 complete » |
 
@@ -8523,7 +8524,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 1 | EPS : quantifier le déficit par rapport à la prévision | `HK_REQUEST(sid=1)` (S3.27) | □ | 0x0103 / 0x0104 comparés à la prévision ; `eps.power_gen` 0x0107 |
 | 2 | EPS : comparer le rapport A/B sur trois échantillons espacés de 30 s | (lire SID 1) | □ | Rapport nominal 0.9–1.1 ; écart d'un seul côté = défaillance locale |
 | 3 | AOCS : écarter l'attitude comme cause | `HK_REQUEST(sid=2)` (S3.27) | □ | `aocs.mode` (0x020F) = 4 (NOMINAL) ou 3 (COARSE_SUN) ; `att_error` < 2° |
-| 4 | EPS : vérifier l'état de déploiement des ailes | `GET_PARAM(param_id=0x0144)` (S20.3) | □ | `eps.wing_status` : bit0 +Y, bit1 −Y — également transmis dans SID 1 |
+| 4 | EPS : vérifier l'état de déploiement des ailes | `GET_PARAM(param_id=0x0144)` (S20.1) | □ | `eps.wing_status` : bit0 +Y, bit1 −Y — également transmis dans SID 1 |
 | 5 | EPS : consigner le courant de chaque aile sur une orbite complète | (lire SID 8) | □ | `eps.sa_wing_py_current` 0x0146, `sa_wing_my_current` 0x0147 (SID 8, cadence de 8 s) |
 | 6 | EPS : délester si nécessaire pour respecter le bilan dégradé | `PAYLOAD_SET_MODE(mode=1)` puis `(mode=0)` ; `HEATER_THRUSTER(on=0)` (func_id 42) | □ | Viser une réserve ≥ 3 W |
 | 7 | EPS / FDS : refaire le bilan de puissance pour les prochaines 24 h | (outil FDS) | □ | Comparaison quotidienne des tendances pendant 7 jours |
@@ -8561,7 +8562,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 3 | SPACON : vérifier l'image OBC ; démarrer l'application si l'OBC est dans le chargeur d'amorçage | `obdh.sw_image` (0x0311) ; `OBC_BOOT_APP` (S8 func_id 55) | □ | S1.1 + S1.7 en moins de 15 s ; 0x0311 → 1 |
 | 4 | SPACON : réactiver les structures de servitude | `HK_ENABLE(sid=2…6)` (S3.5) | □ | Le démarrage réapplique `default_enabled_sids` = [1, 11] — les SID 2 à 6 ne reviennent **pas** d'eux-mêmes |
 | 5 | SPACON : confirmer l'identité de la table FDIR | (panneau FDIR) | □ | Nominale ou LEOP uniquement |
-| 6 | SPACON : réappliquer les réglages perdus (consignes des réchauffeurs, forçages FDIR) et **resynchroniser l'horloge** | `SET_TIME(cuc_seconds=T_corrected)` (S9.1) | □ | Le chargeur d'amorçage a ramené l'horloge à **J2000** : s'attendre à `obdh.time_ref` (0x0A13) = 0 (NONE) et `obdh.time_since_sync_s` (0x0A14) = 4294967295. Exécuter la séquence LEOP-006 / NOM-008 ; un redémarrage implique toujours une resynchronisation |
+| 6 | SPACON : réappliquer les réglages perdus (consignes des réchauffeurs, forçages FDIR) et **resynchroniser l'horloge** | `SET_TIME(cuc_seconds=T_corrected)` (S9.128) | □ | Le chargeur d'amorçage a ramené l'horloge à **J2000** : s'attendre à `obdh.time_ref` (0x0A13) = 0 (NONE) et `obdh.time_since_sync_s` (0x0A14) = 4294967295. Exécuter la séquence LEOP-006 / NOM-008 ; un redémarrage implique toujours une resynchronisation |
 | 7 | SPACON : réarmer les commandes datées — **après** avoir corrigé l'horloge | (S11) | □ | NOM-008 Synchronisation de l'horloge. Le planning bord se déclenche sur le temps bord : des commandes datées réarmées sur une horloge à J2000 ne s'exécutent jamais |
 | 8 | SPACON : rétablir l'OBC en NOMINAL s'il est revenu en SAFE | `OBC_SET_MODE(mode=0)` (S8 func_id 50) | □ | `obdh.mode` (0x0300) = 0 ; charge CPU < 70 % |
 | 9 | SPACON : ouvrir une fiche ; GO du FD pour la reprise | (journal de mission) | □ | « CTG-010 closed » |
@@ -8861,7 +8862,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 5 | TT&C : sélectionner l'échelon des opérations de routine | `TTC_SET_DATA_RATE(rate=0)` (S8 func_id 65) | □ | LOW = 16 kbit/s ; le démodulateur de balise ne s'y verrouille pas |
 | 6 | OBDH : réactiver les structures de servitude | `HK_ENABLE(sid=2…6)` (S3.5) | □ | Le démarrage réapplique `default_enabled_sids` = [1, 11] |
 | 7 | OBDH : confirmer la transmission des SID 1 à 6 | (lire les SID) | □ | 1 EPS, 2 AOCS, 3 TCS, 4 OBDH, 5 charge utile, 6 TT&C |
-| 8 | OBDH : resynchroniser l'horloge | `SET_TIME(cuc_seconds=T_corrected)` (S9.1) | □ | Le chargeur d'amorçage a ramené l'horloge à **J2000** et le démarrage de l'application ne l'a pas restaurée : `obdh.time_ref` (0x0A13) = 0 (NONE), `obdh.time_since_sync_s` (0x0A14) = 4294967295, et les paquets sont datés de l'an 2000 tant que cette étape n'est pas faite. Il s'agit d'un OBC non synchronisé, et non d'un bogue d'époque |
+| 8 | OBDH : resynchroniser l'horloge | `SET_TIME(cuc_seconds=T_corrected)` (S9.128) | □ | Le chargeur d'amorçage a ramené l'horloge à **J2000** et le démarrage de l'application ne l'a pas restaurée : `obdh.time_ref` (0x0A13) = 0 (NONE), `obdh.time_since_sync_s` (0x0A14) = 4294967295, et les paquets sont datés de l'an 2000 tant que cette étape n'est pas faite. Il s'agit d'un OBC non synchronisé, et non d'un bogue d'époque |
 | 9 | SPACON : ouvrir une fiche ; informer le FD de la cause première | (journal de mission) | □ | « CTG-021 closed » |
 
 </div>
@@ -9069,7 +9070,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 
 **Remarque :** les paramètres GPS appartiennent à l'**AOCS (SID 2)**, et non à l'OBDH. Il n'existe pas d'espace de noms `gps.*` dans `parameters.yaml`, et l'indicateur de qualité est le PDOP, et non le HDOP. L'horloge de bord elle-même se lit dans `obdh.obc_time` (0x0309) complété par `obdh.obc_time_fine` (0x0A12) dans SID 4, avec `obdh.time_ref` (0x0A13) à côté.
 
-**Un réglage par le sol et une synchronisation GPS sont deux opérations différentes.** `SET_TIME` (S9.1) laisse `time_ref` = 1 (GROUND), et l'horloge continue de dériver à sa valeur tirée d'environ 12 ppm. `OBC_GPS_TIME_SYNC` verrouille le mode **asservi** : `time_ref` = 2 (GPS) et, tant que le point est maintenu, l'horloge est ramenée sur le temps vrai à chaque pas et n'accumule aucune dérive. La perte du point la fait passer à 3 (**HOLDOVER**) et émet `OBC_TIME_REF_LOST` (0x030E) — l'horloge n'est pas encore fausse, elle a simplement cessé d'être corrigée, et la dérive reprend à partir de sa valeur courante. Le retour du point rétablit l'asservissement de manière autonome et émet `OBC_TIME_SYNC` (0x030D), qui porte le saut. Aucune de ces deux commandes n'est disponible dans le chargeur d'amorçage.
+**Un réglage par le sol et une synchronisation GPS sont deux opérations différentes.** `SET_TIME` (S9.128) laisse `time_ref` = 1 (GROUND), et l'horloge continue de dériver à sa valeur tirée d'environ 12 ppm. `OBC_GPS_TIME_SYNC` verrouille le mode **asservi** : `time_ref` = 2 (GPS) et, tant que le point est maintenu, l'horloge est ramenée sur le temps vrai à chaque pas et n'accumule aucune dérive. La perte du point la fait passer à 3 (**HOLDOVER**) et émet `OBC_TIME_REF_LOST` (0x030E) — l'horloge n'est pas encore fausse, elle a simplement cessé d'être corrigée, et la dérive reprend à partir de sa valeur courante. Le retour du point rétablit l'asservissement de manière autonome et émet `OBC_TIME_SYNC` (0x030D), qui porte le saut. Aucune de ces deux commandes n'est disponible dans le chargeur d'amorçage.
 
 | Étape | Action | TC / code | Confirmation | Remarques |
 |:----:|:-------|:----------|:--------|:------|
@@ -9142,7 +9143,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 3 | AOCS : rallumer toute unité éteinte (seulement si 0x02D1 ≠ 7) | `S2_AOCS_GYROSCOPE_0(device_id=518, state=1)`, `S2_AOCS_GYROSCOPE_1(device_id=519, state=1)`, `S2_AOCS_GYROSCOPE_2(device_id=520, state=1)` (S2.1) | □ | Idempotent. `aocs.gyro_units_mask` = 7 et `aocs.gyro_units_on` = 3 en 20 s ; un étalonnage avec une voie morte est refusé avec `0x0A02` |
 | 4 | AOCS : lancer l'étalonnage bord du biais | `AOCS_GYRO_CALIBRATION(action=0, duration_s=300)` (S8 func_id 13) | □ | Tenir NOMINAL (mode 4, ou 8 en éclipse), vitesses à 0,10 °/s près. `aocs.gyro_cal_state` (0x02C9) = 1 en 20 s ; codes de refus `0x0A01`–`0x0A05` dans `aocs.gyro_cal_reject` (0x02D0) ; le S1.7 arrive à la fin de l'arc |
 | 5 | AOCS : suivre l'arc d'étalonnage | `HK_REQUEST(sid=7)` (S3.27) toutes les 30 s | □ | `aocs.gyro_cal_progress` (0x02CA) ≥ 100 en 330 s. Un abandon (`AOCS_GYRO_CAL_ABORT`, 0x0212) n'applique rien : corriger la cause et relancer l'étape 4 |
-| 6 | AOCS : vérifier le résultat et consigner le biais | `GET_PARAM(param_id=0x02CB)` … `(param_id=0x02CD)` (S20.3) | □ | `aocs.gyro_cal_state` = 2, `aocs.gyro_cal_result` (0x02CF) = 1 ; chaque axe à ±0,5 °/s. Au-delà, ne pas accepter le résultat : étape 7 |
+| 6 | AOCS : vérifier le résultat et consigner le biais | `GET_PARAM(param_id=0x02CB)` … `(param_id=0x02CD)` (S20.1) | □ | `aocs.gyro_cal_state` = 2, `aocs.gyro_cal_result` (0x02CF) = 1 ; chaque axe à ±0,5 °/s. Au-delà, ne pas accepter le résultat : étape 7 |
 | 7 | AOCS : isoler une voie irrécupérable (seulement si l'étape 6 a échoué) | `S2_AOCS_GYROSCOPE_0(device_id=518, state=0)` (X représenté ; 519 Y, 520 Z) ; `AOCS_EST_RESET(mode=1)` (S8 func_id 91) | □ | Seulement pour un biais supérieur à 0,5 °/s après un étalonnage de 900 s, ou deux abandons de suite avec `0x0A06`. Le bit fautif s'efface dans 0x02D1 ; bit 0 de `aocs.est_source` toujours positionné en 60 s. Cet axe ne dépend plus que du senseur stellaire jusqu'à la fin de la mission |
 | 8 | AOCS : confirmer la reprise ; déposer le rapport d'anomalie | `HK_REQUEST(sid=2)`, `HK_REQUEST(sid=7)` (S3.27) | □ | `aocs.gyro_bias_resid` (0x02D2) < 0,005 °/s ; `aocs.gyro_cal_comp_mag` (0x02CE) consigné ; `aocs.knowledge_err_3sig` (0x02A7) < 120 arcsec et `aocs.control_err` (0x02A8) < 1,0° en 300 s. Si une voie a été isolée, vérifier `aocs.fine_ready` (0x02C5) avant la prochaine séance de prise de vue. « CTG-029 closed » |
 
@@ -9270,7 +9271,7 @@ beaucoup plus bas, et cette fiche adopte l'enveloppe de vol.)*
 | 4 | OBDH : commander le redémarrage | `OBC_REBOOT` (S8 func_id 52) | □ | La fonction 42 est `HEATER_THRUSTER` — commander 42 ici basculerait le réchauffeur du lit catalytique et laisserait l'OBC en fonctionnement |
 | 5 | SPACON : démarrer l'image applicative | `OBC_BOOT_APP` (S8 func_id 55) | □ | `obdh.sw_image` (0x0311) = 1. Le démarrage de l'application ne restaure **pas** l'horloge |
 | 6 | OBDH : si l'OBC ne se rétablit pas, basculer d'unité (double validation) | `OBC_SWITCH_UNIT` (S8 func_id 53) | □ | Confirmer que `obdh.active_obc` (0x030C) a changé |
-| 7 | SPACON : après le rétablissement, exécuter la remise en ordre complète CTG-010 | selon CTG-010 | □ | Comprend `HK_ENABLE` pour les SID 2 à 6, la sortie du mode balise et une **resynchronisation de l'horloge** : le redémarrage a ramené l'OBC à J2000 avec `obdh.time_ref` (0x0A13) = 0 (NONE) ; ne réarmer donc aucune commande datée tant que `SET_TIME` (S9.1) n'a pas été accepté |
+| 7 | SPACON : après le rétablissement, exécuter la remise en ordre complète CTG-010 | selon CTG-010 | □ | Comprend `HK_ENABLE` pour les SID 2 à 6, la sortie du mode balise et une **resynchronisation de l'horloge** : le redémarrage a ramené l'OBC à J2000 avec `obdh.time_ref` (0x0A13) = 0 (NONE) ; ne réarmer donc aucune commande datée tant que `SET_TIME` (S9.128) n'a pas été accepté |
 | 8 | FD : informer le responsable de mission | (point de situation) | □ | « EMG-003 closing » |
 
 </div>

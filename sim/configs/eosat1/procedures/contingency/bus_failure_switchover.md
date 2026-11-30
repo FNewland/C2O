@@ -136,3 +136,5 @@ Any failure of the remaining bus is mission-critical.
 - If bus switchover causes continuous OBC reboots: OBC may be detecting bus errors on
   both buses. Command `OBC_BOOT_INHIBIT(inhibit=1)` (func_id 56) to stay in bootloader
   and prevent auto-reboot. Investigate from bootloader.
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

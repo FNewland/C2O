@@ -9,8 +9,8 @@
   },
   {
    "id": "nom-002-imaging-session",
-   "en_hash": "246c2c31817902ec",
-   "fr_hash": "88ef70173edb6352"
+   "en_hash": "de91a16fb1b4161c",
+   "fr_hash": "6385f0bed4ef21bc"
   },
   {
    "id": "nom-002-imaging-session/purpose",
@@ -19,8 +19,8 @@
   },
   {
    "id": "nom-002-imaging-session/prerequisites",
-   "en_hash": "d7638d44e6484664",
-   "fr_hash": "157950f85ae4df5d"
+   "en_hash": "4af7b32b8a528426",
+   "fr_hash": "5fe514a1500849b0"
   },
   {
    "id": "nom-002-imaging-session/procedure-steps",
@@ -28,19 +28,19 @@
    "fr_hash": "a4f67ad0422702cd"
   },
   {
-   "id": "nom-002-imaging-session/procedure-steps/step-1-verify-fine-pointing-performance",
-   "en_hash": "24d3b09089f33d64",
-   "fr_hash": "92bef09010331511"
+   "id": "nom-002-imaging-session/procedure-steps/step-1-prepare-the-focal-plane-fpa-cooler-on",
+   "en_hash": "5700bb5607950b45",
+   "fr_hash": "4e8cd05ef491c1b0"
   },
   {
-   "id": "nom-002-imaging-session/procedure-steps/step-2-prepare-the-focal-plane-fpa-cooler-on",
-   "en_hash": "fde6fe217c18f9e6",
-   "fr_hash": "974757c2759515c8"
+   "id": "nom-002-imaging-session/procedure-steps/step-2-verify-storage-capacity",
+   "en_hash": "bd7be3209e979722",
+   "fr_hash": "2471cf5172bc12c9"
   },
   {
-   "id": "nom-002-imaging-session/procedure-steps/step-3-verify-storage-capacity",
-   "en_hash": "f19549403593b05c",
-   "fr_hash": "6b436cae417b9ce9"
+   "id": "nom-002-imaging-session/procedure-steps/step-3-verify-fine-pointing-performance",
+   "en_hash": "a3175e0d014f1e5f",
+   "fr_hash": "94ac03a0ac0b48c5"
   },
   {
    "id": "nom-002-imaging-session/procedure-steps/step-4-command-imaging-mode",
@@ -74,9 +74,9 @@
   },
   {
    "id": "nom-002-imaging-session/post-conditions",
-   "en_hash": "37ec9f536258a4dc",
-   "fr_hash": "fd71d3e57314a847"
+   "en_hash": "c4e5d97d18fcd51e",
+   "fr_hash": "6437f9ad65343aae"
   }
  ],
- "en_commit": "b41c0a9"
+ "en_commit": "94106f9"
 }

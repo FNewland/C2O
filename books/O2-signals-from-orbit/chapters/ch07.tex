@@ -1,0 +1,408 @@
+\chapter{Antennas and the ground station}\label{page:ch07}
+\begin{lede}\cref{page:ch06} treated the ground station as two numbers, a gain and a noise temperature. This chapter opens the box, explains where those numbers come from, and runs the same link budget again with real hardware.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Relate gain, effective aperture, beamwidth and pointing loss for dipoles, omnis, Yagis and dishes.
+\item Explain Faraday rotation and polarisation mismatch, and choose a polarisation for VHF/UHF LEO reception.
+\item Estimate how antenna temperature changes with elevation for a fixed and a tracking antenna.
+\item Calculate the G/T penalty of feedline loss ahead of the LNA with the Friis cascade, and recommend where the LNA goes.
+\item Describe a ground station's architecture (antenna, rotator, LNA, filters, SDR, computer, scheduler, network such as SatNOGS).
+\item Re-run the \cref{page:ch06} downlink budget with a chosen antenna and front end, and say at which elevations it closes.
+\end{itemize}
+\end{keybox}
+
+In \cref{page:ch06} the ground station entered the link budget as a figure of merit, G/T, and we took it on trust, as satellite engineers usually do when the antenna team hands the link team a number. But the number hides most of the decisions you make when you build a station: which antenna, which polarisation, whether to track, how long a cable, where the amplifier goes. Each of those decisions moves G/T by several decibels, and a few decibels decide whether a 9600-baud beacon decodes or not.
+
+We follow the signal inwards: the antenna (\S\S\ref{sec:ch07-7.1}--\ref{sec:ch07-7.5}), the noise it collects (\S\ref{sec:ch07-7.6}), the cable and amplifier behind it (\S\S\ref{sec:ch07-7.7}--\ref{sec:ch07-7.8}), and the station as a system (\S\ref{sec:ch07-7.9}). \S\ref{sec:ch07-7.10} puts the pieces back together and re-runs the budget. The running example is a real station in Cambridge, Ontario: an M2 EB-432 eggbeater antenna with its reflector, 35\,m of LMR-240-UF coaxial cable, a Nooelec LaNA low-noise amplifier at the receiver end (there is no mains power at the antenna), and an RTL-SDR on an old laptop.
+
+\section{What an antenna does}\label{sec:ch07-7.1}
+
+An antenna converts a wave travelling in space into a voltage on a cable, and back. The same antenna has the same properties when it transmits and when it receives. This is \phantomsection\label{ch07:t-reciprocity}\term{reciprocity}, and it means we can describe a receiving antenna by how it would radiate.
+
+The \phantomsection\label{ch07:t-radiation-pattern}\term{radiation pattern} says how strongly the antenna radiates (or receives) in each direction. The reference is the \term{isotropic antenna}: an imaginary antenna that radiates equally in all directions. The \phantomsection\label{ch07:t-directivity}\term{directivity} $D$ is the pattern's peak divided by its average over all directions. The \term{gain} $G$ is the directivity multiplied by the antenna's efficiency (the fraction of power that is not lost as heat in the antenna itself). Gains are quoted in \phantomsection\label{ch07:t-dbi}\term{dBi}, decibels relative to isotropic. Two variants are common: dBd, relative to a half-wave dipole (a dipole has 2.15\,dBi, so $\text{dBd} = \text{dBi} - 2.15$), and dBic, gain for a circularly polarised wave (\S\ref{sec:ch07-7.4}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch07_d01}
+\caption{A directional pattern drawn in polar form, in decibels relative to its peak. The half-power beamwidth is the angle between the −3\,dB directions. Side and back lobes are the power the main lobe did not capture.}\label{fig:ch07-1}
+\end{figure}
+
+\begin{keybox}{In short}
+A passive antenna cannot add energy. Gain in one direction is power taken from the others, so high gain always comes with a narrow beam.
+\end{keybox}
+
+\section{Gain, effective aperture and beamwidth}\label{sec:ch07-7.2}
+
+For reception it helps to think of the antenna as a collecting area. Its \term{effective aperture} $A_e$ is the area that, multiplied by the incoming power flux density, gives the power the antenna delivers. Aperture and gain are tied by the wavelength:
+
+\begin{equation}
+A_e = \frac{G\lambda^2}{4\pi}
+\label{eq:ch07-aperture}
+\end{equation}
+\eqwhere{where $A_e$ is in m$^2$, $G$ is linear (not dB) and $\lambda$ is the wavelength in metres. For a dish of diameter $D$, $A_e = \eta\,\pi D^2/4$, so $G = \eta\,(\pi D/\lambda)^2$, with aperture efficiency $\eta \approx 0.55$--$0.7$.}
+
+Gain and beamwidth trade one for one. For a directional antenna with half-power beamwidths $\theta_E$ and $\theta_H$ in degrees (in the two main planes), a good rule of thumb (Kraus) is
+
+\begin{equation}
+G \approx \frac{41\,000}{\theta_E\,\theta_H}
+\label{eq:ch07-kraus}
+\end{equation}
+\eqwhere{and for a dish the beamwidth is about $\theta \approx 70\,\lambda/D$ degrees.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_gain_beamwidth.png}
+\caption{Left: the gain–beamwidth rule for a symmetric beam. A 12\,dBi Yagi has a beam about 51° wide; a 34\,dBi dish about 4°. Right: dish gain with $\eta = 0.55$. At a fixed diameter, gain grows as $f^2$, which is why S- and X-band stations use dishes and VHF/UHF stations do not. Source: \emph{scripts/ch01-09/ch07\_gain\_beamwidth.py}.}\label{fig:ch07-2}
+\end{figure}
+
+\begin{workedbox}{Worked example 7.1: How much area does an omni collect, and how hard is a dish to point?}
+\begin{steps}
+\item The eggbeater at 437.25\,MHz: $\lambda = c/f = 299.79/437.25 = 0.686$\,m. Its overhead gain is "5.5\,dBic typical" (manufacturer), so $G = 10^{0.55} = 3.55$.
+\item $A_e = 3.55\times0.686^2/(4\pi) = 3.55\times0.471/12.57 = \mathbf{0.133}$\,\textbf{m}$^\mathbf{2}$, a square about 36\,cm on a side.
+\item A 3\,m dish at S-band (2.25\,GHz, $\lambda = 0.133$\,m) with $\eta = 0.55$: $A_e = 0.55\times\pi\times3^2/4 = 3.89$\,m$^2$. $G = 4\pi A_e/\lambda^2 = 4\pi\times3.89/0.0178 = 2750$, or \textbf{34.4\,dBi}.
+\item Its beamwidth is about $70\times0.133/3 = \mathbf{3.1^\circ}$. A LEO satellite at 600\,km crosses the zenith at roughly 0.7° per second (7.56\,km/s $\div$ 600\,km). The dish must be steered continuously to a fraction of a degree, so it needs a rotator driven by an orbit prediction.
+\item The comparison: the dish collects 29 times the area (14.7\,dB) of the eggbeater, but the eggbeater needs no pointing at all. At UHF the extra gain of a dish is rarely worth its size: the same 3\,m dish at 437\,MHz has only 20.2\,dBi and a 16° beam.
+\end{steps}
+\end{workedbox}
+
+\section{Antennas for low Earth orbit}\label{sec:ch07-7.3}
+
+A LEO cubesat crosses the sky in about 12–13 minutes on an overhead pass (\cref{page:ch04}). The antenna must either see most of the sky without moving, or be pointed at the satellite as it moves. That is the central trade-off: coverage against gain. Figure~\ref{fig:ch07-3} shows the common choices, each with a sketch of its pattern in the vertical plane (elevation from one horizon, through the zenith, to the other).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch07_d02}
+\caption{Antennas you will meet on VHF/UHF and S/X-band stations, with idealised elevation-pattern sketches (orange, horizon to horizon, −20\,dB at the centre). The first six need no tracking; the crossed Yagi and the dish must be pointed. Shapes are illustrations computed from simple formulas, not measurements.}\label{fig:ch07-3}
+\end{figure}
+
+\begingroup\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.85\hsize}X>{\raggedright\arraybackslash\hsize=0.8\hsize}X>{\raggedright\arraybackslash\hsize=1.0\hsize}X>{\raggedright\arraybackslash\hsize=1.35\hsize}X@{}}
+\toprule \sfoth{antenna} & \sfoth{polarisation} & \sfoth{typical gain} & \sfoth{use and notes} \\
+\midrule
+dipole / V-dipole & linear & $\sim$2\,dBi & cheapest; the V-dipole is the standard 137\,MHz weather-satellite antenna; suffers polarisation fading (\S\ref{sec:ch07-7.4}) \\
+\sforowrule
+ground plane / whip & vertical linear & 0–2\,dBi & portable; its null points straight up, so it hears an overhead satellite worst at closest approach \\
+\sforowrule
+quadrifilar helix (QFH) & circular & 0–3\,dBic & near-hemispherical; level rises steadily through a pass; needs careful construction \\
+\sforowrule
+turnstile (crossed dipoles, 90° phased) & circular overhead, linear at horizon & 3–5\,dBic overhead & simple; weak near the horizon unless the reflector spacing is tuned \\
+\sforowrule
+eggbeater (two phased loops) + reflector & RHCP overhead & "5.5\,dBic typical" (M2 EB-432); an independent range test of a 432\,MHz eggbeater found 1–2\,dBi at zenith & the example station; the EB-432 covers 400–470\,MHz only \\
+\sforowrule
+Lindenblad (four tilted dipoles) & circular & 0–3\,dBic & strongest at low elevation, where a pass spends most of its time \\
+\sforowrule
+Yagi / crossed Yagi & linear / circular & 7–15\,dBi & highest gain per cost; needs a rotator or a hand \\
+\sforowrule
+dish with feed & either, set by the feed & 20–45\,dBi & S- and X-band downlinks; needs accurate tracking \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Figure~\ref{fig:ch07-4} draws the same patterns in decibels on polar axes. The details differ, but the shapes fall into three families: strongest overhead (turnstile, eggbeater, QFH), strongest low (monopole, Lindenblad), and a pointed beam (Yagi, dish).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_patterns.png}
+\caption{Idealised elevation patterns. Rings are at −10, 0 and +10\,dBi. Source: \emph{scripts/ch01-09/ch07\_patterns.py}.}\label{fig:ch07-4}
+\end{figure}
+
+A pattern only matters in combination with the geometry. \cref{page:ch04} showed that slant range grows from 600\,km overhead to 1\,932\,km at 10° elevation for a 600\,km orbit, so free-space path loss at 437\,MHz grows from 140.8\,dB to 151.0\,dB. Figure~\ref{fig:ch07-5} adds each antenna's gain towards the satellite to the path loss. A monopole is useless overhead. An overhead-favouring omni loses 13\,dB between the zenith and 10° elevation, because its gain falls just as the path loss rises. A tracked Yagi holds its gain and loses only the path-loss difference.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_pass_antennas.png}
+\caption{What each antenna delivers through a pass: gain towards the satellite minus path loss, relative to a 0\,dBi antenna at the zenith (600\,km orbit, 437.25\,MHz, idealised patterns of Figure~\ref{fig:ch07-4}). Source: \emph{scripts/ch01-09/ch07\_pass\_antennas.py}.}\label{fig:ch07-5}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+Check that the antenna covers the band. The EB-432 is rated for 400–470\,MHz: right for 401\,MHz and 437\,MHz satellites, far outside its band at 145.9\,MHz. Write the antenna into every recording's metadata (\cref{page:ch08}), so that a weak result can be traced to its hardware later. \hyperref[appD:funcube-antenna]{Appendix D} describes a pass whose antenna was not written down, and which therefore cannot be ruled out as a cause of its weak result.
+\end{pitfallbox}
+
+\section{Polarisation in practice, and Faraday rotation}\label{sec:ch07-7.4}
+
+\cref{page:ch01} defined polarisation as the direction of the wave's electric field. A \phantomsection\label{ch07:t-linear-polarisation}\term{linearly polarised} wave swings along a fixed line; a \phantomsection\label{ch07:t-circular-polarisation}\term{circularly polarised} wave rotates once per cycle, right-handed (RHCP) or left-handed (LHCP). Handedness conventions differ between engineering (IEEE: viewed from behind the transmitter, looking in the direction of travel) and optics, so check which a datasheet uses. A real "circular" antenna is elliptical; its \term{axial ratio}, the ratio of the ellipse's axes, is 0\,dB for perfect circular polarisation.
+
+Receiving a wave with an antenna of a different polarisation costs power (Figure~\ref{fig:ch07-6}):
+
+\begin{itemize}
+\item linear wave, linear antenna misaligned by $\psi$: $\text{loss} = -20\log_{10}(\cos\psi)$. That is 0\,dB aligned, 3\,dB at 45°, and in theory infinite at 90°;
+\item linear wave, circular antenna: 3\,dB, always, whatever the angle;
+\item circular to circular, same sense: about 0\,dB; opposite sense: in theory infinite, in practice 15–25\,dB, because real antennas have imperfect axial ratio.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch07_d03}
+\caption{Polarisation mismatch. A circular ground antenna pays a fixed 3\,dB against a linear satellite but never suffers a deep fade; two linear antennas can fade completely when they are crossed.}\label{fig:ch07-6}
+\end{figure}
+
+Most cubesats radiate linearly, from a tape-measure monopole or dipole, and tumble or spin. Even a perfectly aligned linear ground antenna would see the polarisation angle change. On top of that, the ionosphere rotates the plane of a linear wave. This is \term{Faraday rotation}: the Earth's magnetic field makes the ionosphere's free electrons treat the two circular components of the wave slightly differently, so their sum, a linear wave, turns as it travels. ITU-R Recommendation P.531 gives its size:
+
+\begin{equation}
+\Omega = 2.36\times10^{-14}\,\frac{B_\mathrm{av}\,N_T}{f^2} \quad \text{radians}
+\label{eq:ch07-faraday}
+\end{equation}
+\eqwhere{where $B_\mathrm{av}$ is the Earth's magnetic field along the path (tesla, about 50\,µT), $N_T$ the slant total electron content (electrons per m$^2$; $10^{16}$\,m$^{-2}$ is one TEC unit, TECU), and $f$ the frequency in GHz.}
+
+\begin{workedbox}{Worked example 7.2: How far does the polarisation turn?}
+\begin{steps}
+\item A quiet night: $N_T = 10^{17}$\,m$^{-2}$ (10\,TECU), $B_\mathrm{av} = 50\times10^{-6}$\,T. The constant part is $2.36\times10^{-14}\times5\times10^{-5}\times10^{17} = 0.118$\,rad$\cdot$GHz$^2$.
+\item At 437.25\,MHz: $\Omega = 0.118/0.43725^2 = 0.618$\,rad $=$ \textbf{35°}. At 401.025\,MHz: \textbf{42°}.
+\item At 145.935\,MHz: $0.118/0.1459^2 = 5.54$\,rad $=$ \textbf{317°}, almost a full turn.
+\item At 2.25\,GHz (S-band): 1.3°. Faraday rotation is a VHF/UHF problem, which is one reason S- and X-band links can use linear polarisation with little worry.
+\item A busy ionosphere, $10^{18}$\,m$^{-2}$: ten times more, 354° at 437\,MHz and about 3\,175° (almost nine turns) at 145.9\,MHz (Figure~\ref{fig:ch07-7}). The electron content changes along the pass as the path cuts through different parts of the ionosphere, so the angle keeps changing.
+\item Conclusion: a linear ground antenna will see deep, unpredictable fades whenever the rotated field crosses it at 90°. Use circular polarisation on the ground and accept the fixed 3\,dB.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_faraday.png}
+\caption{Faraday rotation against frequency for a quiet and a busy ionosphere, ITU-R P.531-15 eq.~2 with $B = 50$\,µT. Source: \emph{scripts/ch01-09/ch07\_faraday.py}.}\label{fig:ch07-7}
+\end{figure}
+
+\begin{keybox}{In short}
+Linear-to-circular mismatch costs a fixed 3\,dB. Linear-to-linear can cost nothing or everything, and Faraday rotation and satellite tumbling decide which, moment by moment. For a marginal link those fades are what lose frames, so a circular ground antenna is the safe choice at VHF and UHF.
+\end{keybox}
+
+\section{Tracking and pointing loss}\label{sec:ch07-7.5}
+
+A directional antenna must follow the satellite. A \phantomsection\label{ch07:t-rotator}\term{rotator} turns it in azimuth (compass direction) and elevation; a computer drives the rotator from an orbit prediction (\cref{page:ch04}), using programs such as Gpredict. Two practical limits matter:
+
+\begin{itemize}
+\item \textbf{Pointing error.} Mechanical backlash, wind, an imperfect orbit prediction and a mis-set north reference all leave the beam slightly off the satellite.
+\item \textbf{The keyhole.} Near the zenith an azimuth/elevation rotator must swing almost 180° in azimuth within seconds as the satellite passes overhead. A rotator that cannot keep up loses the satellite at exactly the moment the link is strongest. Some rotators "flip": they tilt elevation past 90° to avoid the swing.
+\end{itemize}
+
+For a beam close to Gaussian in shape, the gain lost to a pointing error $\theta_e$ is approximately
+
+\begin{equation}
+L_\mathrm{point} \approx 12\left(\frac{\theta_e}{\theta_\mathrm{3dB}}\right)^{\!2} \quad \text{dB}
+\label{eq:ch07-pointing}
+\end{equation}
+\eqwhere{which gives 3\,dB when the error is half the beamwidth. It is an approximation for small errors.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_pointing.png}
+\caption{Pointing loss for Gaussian beams. A hand-held 45° Yagi forgives a 10° error (0.6\,dB); a 10° beam loses 1.1\,dB at only 3°. Source: \emph{scripts/ch01-09/ch07\_pointing.py}.}\label{fig:ch07-8}
+\end{figure}
+
+This sets the order in which a beginner should build. A fixed circular omni costs nothing to point and catches every pass, and it is the right first antenna for opportunistic reception. A 45° Yagi can be pointed by hand: Daniel Estévez's public 436\,MHz Vega-C recordings were made with a hand-aimed 7-element Yagi. Narrow beams need a rotator and a good orbit prediction.
+
+\section{Antenna temperature and elevation}\label{sec:ch07-7.6}
+
+\cref{page:ch05} introduced the \term{antenna temperature} $T_A$: the noise power the antenna delivers, expressed as the temperature of a resistor that would deliver the same power. It is not the physical temperature of the antenna. It is a weighted average of the brightness of everything the pattern sees. At UHF the sky is cold: galactic noise at 437\,MHz is about 39\,K on the ITU-R P.372 median curve, and the atmosphere adds a few kelvin overhead and more at low elevation. The ground is warm, about 290\,K, and it fills whatever part of the pattern points below the horizon.
+
+A fixed omni always sees roughly half sky and half ground, so its $T_A$ does not change during a pass. A tracking antenna does: overhead its main lobe sees only cold sky, while near the horizon half of its main lobe sees warm ground. Figure~\ref{fig:ch07-9} shows a simple model of this.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_tant_elev.png}
+\caption{Antenna temperature against elevation in an illustrative model: galactic 39\,K (P.372 curve E), an assumed 0.04\,dB zenith atmospheric loss, ground at 290\,K, and 10\,\% of the power in side and back lobes. A 45° beam rises from 54\,K overhead to 132\,K at 10°. No man-made noise is included. Source: \emph{scripts/ch01-09/ch07\_tant\_elev.py}.}\label{fig:ch07-9}
+\end{figure}
+
+Real sites are noisier than this model. Man-made noise from power lines, switching supplies and electronics arrives mostly from near the horizon. ITU-R P.372 gives medians for city, residential and rural sites, but its formula is only valid up to 250\,MHz, and real measurements at UHF vary widely: one careful measurement with a 7-element Yagi in a city found antenna temperatures of 3\,000–10\,000\,K at 436\,MHz, against roughly 300\,K expected at a quiet site (Estévez, see Further reading). In the rest of this chapter we assume $T_A = 300$\,K for a quiet suburban omni, and we show what changes in a city.
+
+\begin{pitfallbox}{Pitfall}
+"Sky noise is the same at all frequencies." It is not. Galactic noise falls roughly as $f^{-2.3}$: about 480\,K at 145.9\,MHz but 39\,K at 437\,MHz on the same P.372 curve. At VHF the sky alone is louder than any decent receiver, so a better LNA buys little. At UHF a good LNA matters, but only if the site is quiet.
+\end{pitfallbox}
+
+\section{Feedline loss, the LNA and the G/T penalty}\label{sec:ch07-7.7}
+
+The coaxial cable between antenna and receiver loses power, and it loses more at higher frequency, roughly as $\sqrt{f}$. Times Microwave publishes a formula for LMR-240-UF, the example station's cable: $A = 0.290501\sqrt{F} + 0.000396\,F$ dB per 100\,ft, with $F$ in MHz. Figure~\ref{fig:ch07-10} applies it to 35\,m.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_cable.png}
+\caption{The example station's feedline: 35\,m of LMR-240-UF loses 4.1\,dB at 145.9\,MHz and 7.2\,dB at 437.3\,MHz. At 290\,K that loss is also 455\,K and 1\,223\,K of added noise. Connectors add roughly 0.1–0.3\,dB per pair. Source: datasheet formula, \emph{scripts/ch01-09/ch07\_cable.py}.}\label{fig:ch07-10}
+\end{figure}
+
+A cable does two things. It attenuates the signal, and, like any lossy component at physical temperature $T_p$, it adds noise. A passive loss $L$ (linear, $L > 1$) has gain $1/L$ and noise temperature $(L - 1)\,T_p$. \cref{page:ch05}'s Friis formula then gives the noise temperature of a chain of stages, referred to its input:
+
+\begin{equation}
+T_\mathrm{rx} = T_1 + \frac{T_2}{G_1} + \frac{T_3}{G_1 G_2} + \cdots
+\label{eq:ch07-friis}
+\end{equation}
+\eqwhere{where $T_k$ and $G_k$ are each stage's noise temperature and linear gain, in signal order. Convert noise figure with $T = 290\left(10^{\mathrm{NF}/10} - 1\right)$\,K.}
+
+The formula says that the first stage matters most, and that every later stage is divided by all the gain in front of it. A lossy first stage has a gain below one, so it \emph{multiplies} the noise of everything behind it.
+
+\begin{workedbox}{Worked example 7.3: The example station: LNA at the receiver end or at the antenna?}
+\begin{steps}
+\item \textbf{Assumptions, stated.} Frequency 437.25\,MHz. Cable: 7.17\,dB, so $L = 5.217$ and $T_\mathrm{cable} = (5.217 - 1)\times290 = 1223$\,K. LNA (Nooelec LaNA): noise figure 0.9\,dB and gain 20\,dB, which are the datasheet's values at 1\,GHz because it does not tabulate 437\,MHz; $T_\mathrm{LNA} = 290\times(10^{0.09} - 1) = 67$\,K. RTL-SDR: noise figure \textbf{assumed} 7\,dB ($T = 1163$\,K), based on a whole-receiver measurement of a similar tuner family (Rowe); measure your own dongle. Connectors are ignored.
+\item \textbf{No LNA} (antenna → cable → SDR): $T_\mathrm{rx} = 1223 + 5.217\times1163 = 1223 + 6070 = \mathbf{7293}$\,\textbf{K}, noise figure $10\log_{10}(1 + 7293/290) = \mathbf{14.2}$\,\textbf{dB}.
+\item \textbf{LNA at the receiver end} (antenna → cable → LNA → SDR), the station today: $T_\mathrm{rx} = 1223 + 5.217\times67 + 5.217\times1163/100 = 1223 + 348 + 61 = \mathbf{1632}$\,\textbf{K}, noise figure \textbf{8.2\,dB}.
+\item \textbf{LNA at the antenna} (antenna → LNA → cable → SDR): $T_\mathrm{rx} = 67 + 1223/100 + 5.217\times1163/100 = 67 + 12 + 61 = \mathbf{140}$\,\textbf{K}, noise figure \textbf{1.7\,dB}.
+\item The system temperature adds the antenna temperature. With $T_A = 300$\,K: 1\,932\,K against 440\,K, a factor of 4.4, or \textbf{6.4\,dB} of G/T. In a city with $T_A = 3\,000$\,K the same move is worth only 1.7\,dB (table below), because the sky and the neighbourhood already dominate.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_friis.png}
+\caption{Worked example~7.3 as a Friis cascade: where each kelvin comes from. With the LNA after the cable, the cable's 1\,223\,K is untouched by the LNA's gain. Source: \emph{scripts/ch01-09/ch07\_friis.py}; the calculator of Lab~7, \emph{lab07\_friis.py}, is not yet published.}\label{fig:ch07-11}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash\hsize=1.500\hsize}X>{\raggedleft\arraybackslash\hsize=0.667\hsize}X>{\raggedleft\arraybackslash\hsize=0.833\hsize}X>{\raggedleft\arraybackslash\hsize=1.000\hsize}X@{}}
+\toprule \sfoth{antenna temperature} & \sfoth{$\boldsymbol{T_\mathrm{sys}}$\textbf{, LNA at SDR}} & \sfoth{$\boldsymbol{T_\mathrm{sys}}$\textbf{, LNA at antenna}} & \sfoth{G/T gained by moving it} \\
+\midrule
+100\,K (very quiet) & 1\,732\,K & 240\,K & 8.6\,dB \\
+\sforowrule
+300\,K (quiet site) & 1\,932\,K & 440\,K & 6.4\,dB \\
+\sforowrule
+1\,000\,K & 2\,632\,K & 1\,140\,K & 3.6\,dB \\
+\sforowrule
+3\,000\,K (city) & 4\,632\,K & 3\,140\,K & 1.7\,dB \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{pitfallbox}{Pitfall}
+"A lossy cable before the LNA only costs a bit of signal." It costs much more: it adds noise directly, and no amplifier after it can win that back. The first lossy element sets the floor. An LNA after a long cable improves the station only by hiding the SDR's own noise.
+\end{pitfallbox}
+
+Moving the LNA needs power at the antenna. A \phantomsection\label{ch07:t-bias-tee}\term{bias-tee} sends DC up the coaxial cable itself, alongside the RF. The RTL-SDR Blog V3 has a switchable 4.5\,V bias-tee rated for 180 mA, and the LaNA accepts 3.3–5\,V through its output port at about 50–85 mA (Nooelec's store page gives 50–80 mA; an earlier datasheet gives 85 mA typical). A HackRF's antenna-port supply (3.0–3.3\,V, up to 50 mA) is probably not enough for that LNA at either figure. Never switch a bias-tee into an antenna that is a DC short: many loops and folded dipoles are.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch07_d04}
+\caption{The front end to aim for: LNA at the antenna, powered through the coax, with a band-pass filter ahead of it only when a strong out-of-band signal would otherwise overload it. A filter in front adds its loss straight to the noise figure.}\label{fig:ch07-12}
+\end{figure}
+
+\begin{trybox}{Try it · Lab 7}
+Run the Friis calculator for the example station and then for your own cable, LNA and SDR: \hyperref[lab07:step-2]{Lab 7, step 2: audit the example station}. Then sweep the cable length and watch the two placements diverge: \hyperref[lab07:step-4]{Lab 7, step 4}.
+\end{trybox}
+
+\section{Filters, overload and intermodulation}\label{sec:ch07-7.8}
+
+A satellite band is never alone. Near any town the neighbouring bands are loud: FM broadcast at 88–108\,MHz (tens of kilowatts), VHF land-mobile and paging from 148\,MHz up (including NOAA Weather Radio at 162.40–162.55\,MHz, close to the 2\,m amateur band), UHF television from 470\,MHz, and cellular above 600\,MHz. The 400.15–406\,MHz meteorological-aids band, where some cubesats transmit near 401\,MHz, is shared with weather balloons' radiosondes.
+
+An SDR with an 8-bit converter digitises everything its front end passes, with about 50\,dB between its smallest and largest step (\cref{page:ch08}). A strong out-of-band signal sets the gain; the weak satellite then uses only a few of the 256 levels. Worse, every amplifier is slightly non-linear. Driven by two strong carriers at $f_1$ and $f_2$, it produces \phantomsection\label{ch07:t-intermodulation}\term{intermodulation} products, new signals at $2f_1 - f_2$, $2f_2 - f_1$ and similar combinations. These third-order products sit close to the carriers that made them, so they can land in your band even when the carriers do not.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_intermod.png}
+\caption{Two strong carriers through a non-linear amplifier (a cubic model, simulated). The third-order products grow three times faster than the wanted signals: 1\,dB less input power buys 3\,dB less intermodulation. Source: \emph{scripts/ch01-09/ch07\_intermod.py}.}\label{fig:ch07-13}
+\end{figure}
+
+That 3-to-1 slope is why the remedies work. In order:
+
+\begin{enumerate}
+\item a \textbf{band-pass filter} (SAW or cavity) for the band you want. Put it ahead of the LNA only if the interferer is strong enough to compress the LNA; otherwise put it after, so its insertion loss does not add to the noise figure;
+\item a \textbf{band-stop filter} for the known offender, such as the FM broadcast band;
+\item \textbf{less RF gain}, so the strong signals stay in the linear range;
+\item a \textbf{better converter}, with more bits (\cref{page:ch08}).
+\end{enumerate}
+
+\section{Ground-station architecture}\label{sec:ch07-7.9}
+
+Figure~\ref{fig:ch07-14} puts the parts together. Three paths run through a station: the RF path from antenna to samples, a control path that points the antenna and tunes the radio, and a data path that turns samples into frames and shares them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch07_d05}
+\caption{A ground station as three paths: RF (solid), control (dashed) and data to a network. A fixed omni has no rotator, but still needs the predictor to know when to record and how to correct for Doppler.}\label{fig:ch07-14}
+\end{figure}
+
+The pieces you have not met yet:
+
+\begin{itemize}
+\item the \textbf{predictor and scheduler}: software (Gpredict, or a station client) that computes passes from orbital elements (\cref{page:ch04}), starts recordings, drives the rotator, and retunes the radio as the Doppler shift changes (planning and scheduling passes, and the procedures at acquisition and loss of signal, are covered in \emph{Mission Operations});
+\item the \textbf{recorder}: writes the samples and the metadata that describe them (\cref{page:ch08}). It must keep up with the sample stream, or the file loses time without warning;
+\item the \textbf{decoder}: everything in Parts III and IV of this book;
+\item a \textbf{network}. \phantomsection\label{ch07:t-satnogs}\term{SatNOGS}, run by the Libre Space Foundation, links hundreds of volunteer stations. Anyone can schedule an observation on a station that is free; the station records the pass and uploads a waterfall, an audio file and any decoded frames, and a shared database lists satellites and their transmitters. For a learner it is a library of real recordings, and a way to compare your own station with others on the same pass.
+\end{itemize}
+
+\section{The link budget, re-run with real hardware}\label{sec:ch07-7.10}
+
+We can now replace \cref{page:ch06}'s given G/T with numbers built from parts. The satellite side is unchanged: the 1\,W, 437\,MHz cubesat in a 600\,km circular orbit. Its inputs are stated in the worked example. Three ground stations are compared:
+
+\begin{itemize}
+\item \textbf{A}, the example station today: eggbeater, 35\,m of cable, LNA at the receiver end;
+\item \textbf{B}, the same with the LNA moved to the antenna;
+\item \textbf{C}, a tracked crossed Yagi of 12\,dBic with 1\,dB allowed for pointing, LNA at the antenna.
+\end{itemize}
+
+\begin{workedbox}{Worked example 7.4: Where does the 9600 bit/s downlink close?}
+\begin{steps}
+\item \textbf{Satellite and path (assumptions).} $P_t = 1$\,W = 0\,dBW; satellite antenna 0\,dBi (a monopole, varying with attitude); satellite losses 1\,dB; polarisation loss 3\,dB (linear satellite, circular ground antenna, \S\ref{sec:ch07-7.4}); atmospheric and ionospheric loss 0.5\,dB. Free-space loss from \S\ref{sec:ch07-7.3}: 140.8\,dB at 90°, 145.9\,dB at 30°, 151.0\,dB at 10° elevation.
+\item \textbf{Power arriving, for a 0\,dBi antenna:} $C_\mathrm{iso} = 0 + 0 - 1 - 3 - 0.5 - L_\mathrm{fs} = -145.3$, $-150.4$ and $-155.5$\,dBW at 90°, 30° and 10°.
+\item \textbf{Ground antenna gain towards the satellite.} Eggbeater: 5.5\,dBic at 90° (the manufacturer's overhead value; an independent measurement found less, so this is optimistic), 3.0\,dBic at 30° and 0\,dBic at 10° (assumed). Crossed Yagi: $12 - 1 = 11$\,dBic at every elevation.
+\item \textbf{System temperature.} $T_A = 300$\,K for all three (for the Yagi this is pessimistic overhead; see Figure~\ref{fig:ch07-9}). Adding Worked example~7.3: station A 1\,932\,K, stations B and C 440\,K.
+\item \textbf{G/T and} $\boldsymbol{C/N_0} = C_\mathrm{iso} + G - 10\log_{10}T_\mathrm{sys} + 228.6$\,dB-Hz:
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.0\hsize}X>{\raggedleft\arraybackslash\hsize=1.2\hsize}X>{\raggedleft\arraybackslash\hsize=0.9\hsize}X>{\raggedleft\arraybackslash\hsize=0.9\hsize}X@{}}
+\toprule \sfoth{station} & \sfoth{G/T at 90° / 30° / 10° (dB/K)} & \sfoth{$\boldsymbol{C/N_0}$ \textbf{(dB-Hz)}} & \sfoth{$\boldsymbol{E_b/N_0}$ \textbf{at 9600\,bit/s (dB)}} \\
+\midrule
+A: eggbeater, LNA at SDR & −27.4 / −29.9 / −32.9 & 55.9 / 48.3 / 40.3 & 16.1 / 8.5 / 0.4 \\
+\sforowrule
+B: eggbeater, LNA at antenna & −20.9 / −23.4 / −26.4 & 62.3 / 54.8 / 46.7 & 22.5 / 15.0 / 6.9 \\
+\sforowrule
+C: crossed Yagi, LNA at antenna & −15.4 / −15.4 / −15.4 & 67.8 / 62.8 / 57.7 & 28.0 / 23.0 / 17.9 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\item \textbf{What is needed.} \cref{page:ch09} shows that an uncoded, coherently demodulated GMSK signal needs $E_b/N_0 \approx 10.1$\,dB for a bit error rate of $10^{-5}$, so $C/N_0 \geq 10.1 + 10\log_{10}9600 = 49.9$\,dB-Hz. Station A closes only above about \textbf{37°} elevation; station B above about \textbf{17°}; station C over the whole pass (Figure~\ref{fig:ch07-15}).
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch07_budget_rerun.png}
+\caption{Worked example~7.4: the same satellite through three real stations. The kinks at 30° come from the assumed eggbeater gain values. The dashed line is the $C/N_0$ an ideal coherent GMSK receiver needs for 9600\,bit/s at a bit error rate of $10^{-5}$. Source: \emph{scripts/ch01-09/ch07\_budget\_rerun.py}.}\label{fig:ch07-15}
+\end{figure}
+
+The rerun changes three things about what you would build:
+
+\begin{enumerate}
+\item \textbf{The link closes overhead and fails near the horizon.} A fixed omni station hears most of its frames from the top third of the pass. A budget computed only at the zenith overstates how many frames you will get.
+\item \textbf{Moving the LNA is worth about 6\,dB at a quiet site}, almost as much as replacing the omni with a tracked Yagi. In a city it is worth much less, and only a directional antenna, which rejects the noisy horizon, helps.
+\item \textbf{The budget assumes a perfect receiver.} Real receivers lose a few decibels in carrier recovery, timing and bit decisions (Chapters 11–14). That \phantomsection\label{ch07:t-implementation-loss}\term{implementation loss} costs as much as the whole LNA upgrade, and \cref{page:ch17} shows how to measure it.
+\end{enumerate}
+
+\begin{keybox}{How would you measure it?}
+Every number in Worked example~7.4 is either a datasheet value or an assumption. Two simple measurements replace them with facts. A \term{Y-factor} measurement switches a calibrated noise source on and off at the LNA input and gives $T_\mathrm{rx}$. A \term{Sun-noise} measurement points the antenna at the quiet Sun and at cold sky and gives G/T directly. Lab 7 works through both (\hyperref[lab07:step-6]{Lab~7, step~6}). It also shows that the Sun is a weak source for an omni: about +24\,K at 50 solar flux units, a 0.2\,dB rise for station B.
+\end{keybox}
+
+\section{Summary}
+
+\begin{itemize}
+\item An antenna's gain is directivity times efficiency. Gain is narrowness: $G \approx 41\,000/(\theta_E\theta_H)$, and the effective aperture is $A_e = G\lambda^2/4\pi$.
+\item LEO stations choose between fixed omnis (QFH, turnstile, eggbeater, Lindenblad) that catch every pass, and pointed Yagis or dishes that recover the 10\,dB the horizon costs.
+\item Linear-to-circular mismatch costs a fixed 3\,dB; linear-to-linear can fade completely. Faraday rotation turns a linear wave about 35° at 437\,MHz and 317° at 146\,MHz on a quiet night, and only about 1° at S-band.
+\item Pointing loss $\approx 12\,(\theta_e/\theta_\mathrm{3dB})^2$\,dB. Antenna temperature is what the pattern sees: a tracking antenna warms as it points at the ground; a fixed omni does not change.
+\item A lossy cable before the LNA adds noise that no later amplifier can remove. For the example station, moving the LNA to the antenna takes the noise figure from 8.2\,dB to 1.7\,dB and gains 6.4\,dB of G/T at a quiet site.
+\item Strong neighbours cause overload and intermodulation; third-order products grow 3\,dB per dB, so filters and less gain help.
+\item Re-run with real hardware, the 1\,W 437\,MHz downlink at 9600\,bit/s closes above about 37° for the example station, above about 17° with the LNA moved, and over the whole pass with a tracked Yagi.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item A 7-element Yagi has 10\,dBi of gain at 437\,MHz. Estimate its effective aperture and its half-power beamwidth (assume a symmetric beam).
+\item A linear satellite antenna and a linear ground Yagi are misaligned by 60°. What is the polarisation loss? What would a circular ground antenna lose instead? Why is the circular antenna's loss the better design number even though it is larger at 0°?
+\item Compute the Faraday rotation at 401.025\,MHz for 30\,TECU. Is a linear ground antenna a good idea for a satellite at that frequency?
+\item Use the LMR-240-UF formula to find the loss of 35\,m of cable at 145.935\,MHz, and the receiver noise temperature with the LNA at the receiver end and at the antenna (use the values of Worked example~7.3). Why does the move matter less at VHF than at UHF? (Hint: \S\ref{sec:ch07-7.6}.)
+\item A 25° beam is pointed by hand with an error of 8°. What is the pointing loss? How does the answer change for a 12° beam?
+\item Conceptual: a friend proposes adding a second 20\,dB amplifier after the LaNA in station A "to get more signal". Use the Friis formula to explain what this does to $C/N_0$, and what it might do to overload.
+\item Re-run Worked example~7.4 for station B in a city ($T_A = 3\,000$\,K). Above which elevation does it close? Would a crossed Yagi help, and why?
+\item Conceptual: why does a fixed omni's antenna temperature not depend on where the satellite is, while a Yagi's does? Which of the two would you expect to show a rising noise floor at the start and end of a pass in a recording?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://www.arrl.org/arrl-antenna-book}{ARRL, \emph{The ARRL Antenna Book}} — building QFH, turnstile and Yagi antennas, and feedline practice.
+\item \href{https://www.wiley.com/en-us/Antenna+Theory\%3A+Analysis+and+Design\%2C+4th+Edition-p-9781118642061}{C. A. Balanis, \emph{Antenna Theory: Analysis and Design}, 4th ed.} — directivity, aperture, polarisation loss factor (Balanis, Chapter~2).
+\item \href{https://www.itu.int/rec/R-REC-P.531/en}{ITU-R P.531} — ionospheric effects, including the Faraday rotation formula used here.
+\item \href{https://www.itu.int/rec/R-REC-P.372/en}{ITU-R P.372} — radio noise: galactic, atmospheric and man-made noise levels.
+\item \href{https://web.archive.org/web/20250514074920/http://www.rowetel.com/wordpress/?p=5867}{D. Rowe, SDR noise-figure measurements} — whole-receiver noise figures of Airspy and HackRF with and without an LNA.
+\item \href{https://destevez.net/2022/07/trying-to-observe-the-vega-c-meo-cubesats/}{D. Estévez, "Trying to observe the Vega-C MEO cubesats"} — a careful antenna-temperature measurement at 436\,MHz in a city.
+\item \href{https://www.rtl-sdr.com/rtl-sdr-blog-v-3-dongles-user-guide/}{RTL-SDR Blog V3 user guide} — bias-tee, TCXO and safe settings.
+\item \href{https://wiki.satnogs.org/Main\_Page}{SatNOGS wiki} — building and running a networked station.
+\item \href{https://oz9aec.dk/gpredict/}{Gpredict} — pass prediction, rotator and radio control.
+\end{itemize}

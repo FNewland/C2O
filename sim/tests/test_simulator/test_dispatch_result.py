@@ -56,7 +56,7 @@ def test_failure_travels_back_with_the_packets(engine):
 def test_exec_start_failure_is_a_distinct_kind(engine):
     # S12 enable of an undefined monitor -> the dispatcher downlinks its own
     # S1.4 rather than letting the engine send an S1.8.
-    res = engine._dispatcher.dispatch(12, 3, struct.pack('>H', 0xBEEF), None)
+    res = engine._dispatcher.dispatch(12, 1, struct.pack('>H', 0xBEEF), None)
     assert res.failure_kind == "exec_start"
     assert res.error_code == 0x0007
 
@@ -152,7 +152,7 @@ class _Hdr:
 
 
 def test_exec_start_failure_carries_the_sequence_count(engine):
-    res = engine._dispatcher.dispatch(12, 3, struct.pack('>H', 0xBEEF),
+    res = engine._dispatcher.dispatch(12, 1, struct.pack('>H', 0xBEEF),
                                       _Hdr(4242))
     parsed = _s14(res)
     assert parsed is not None, "no S1.4 emitted"

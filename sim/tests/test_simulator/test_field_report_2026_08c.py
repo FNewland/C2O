@@ -67,20 +67,20 @@ def _of(packets, service, subtype):
 
 class TestS13Acceptance:
     def test_s13_create_is_not_refused_at_acceptance(self, engine):
-        """TC(13,1) must reach the handler: no S1.2, and the handler answers
-        (TM(13,2) session or TM(13,4) NAK for an uncatalogued scene)."""
-        pkts = _send_raw(engine, 13, 1, bytes([0x00, 0x07, 0x00, 0x00]))
-        assert not _of(pkts, 1, 2), "S13.1 was refused at acceptance again"
-        assert _of(pkts, 13, 2) or _of(pkts, 13, 4), \
+        """TC(13,128) must reach the handler: no S1.2, and the handler answers
+        (TM(13,129) session or TM(13,131) NAK for an uncatalogued scene)."""
+        pkts = _send_raw(engine, 13, 128, bytes([0x00, 0x07, 0x00, 0x00]))
+        assert not _of(pkts, 1, 2), "S13.128 was refused at acceptance again"
+        assert _of(pkts, 13, 129) or _of(pkts, 13, 131), \
             "the S13 handler produced no reply at all"
 
     def test_s13_subtypes_are_known(self, engine):
-        for sub in (1, 3, 5, 9):
+        for sub in (128, 130, 132, 133):   # PUS-C renumbering 2026-11-28
             ok, code = engine._check_tc_acceptance(13, sub, b"\x00\x00\x00\x00")
             assert ok, f"S13.{sub} refused at acceptance (0x{code:04X})"
 
     def test_s13_tm_subtypes_are_not_commandable(self, engine):
-        ok, code = engine._check_tc_acceptance(13, 2, b"")
+        ok, code = engine._check_tc_acceptance(13, 129, b"")
         assert not ok and code == 0x0002
 
 
@@ -270,9 +270,9 @@ class TestNewTelemetry:
             assert lat == 0.0 and alt == 0.0
 
     def test_s13_session_drives_payload_transfer_tm(self, engine):
-        """Item 10: S13.1 against a catalogued product raises
+        """Item 10: S13.128 against a catalogued product raises
         payload.transfer_active (0x062D) and 0x062E drains at the active TM
-        rate; S13.5 clears the flag — the NOM-003 verifies."""
+        rate; S13.132 clears the flag — the NOM-003 verifies."""
         import struct
         pl = engine.subsystems["payload"]
         # Plant a catalogued product directly (the capture chain is exercised
@@ -291,7 +291,7 @@ class TestNewTelemetry:
         d.dispatch(8, 1, bytes([70, 0]), None)   # beacon mode off
         for _ in range(5):
             engine._tick_once(1.0)
-        res = d.dispatch(13, 1, struct.pack(">HH", 42, 0), None)
+        res = d.dispatch(13, 128, struct.pack(">HH", 42, 0), None)
         assert res.error is None, res.error
         engine._tick_once(1.0)
         assert int(engine.params[0x062D]) == 1, "0x062D did not raise"
@@ -299,9 +299,9 @@ class TestNewTelemetry:
         for _ in range(10):
             engine._tick_once(1.0)
         assert engine.params[0x062E] > p0, "0x062E is not draining"
-        d.dispatch(13, 5, struct.pack(">H", 1), None)
+        d.dispatch(13, 132, struct.pack(">H", 1), None)
         engine._tick_once(1.0)
-        assert int(engine.params[0x062D]) == 0, "S13.5 did not clear 0x062D"
+        assert int(engine.params[0x062D]) == 0, "S13.132 did not clear 0x062D"
 
     def test_prop_line_status_and_current_follow_the_switch(self, engine):
         d = engine._dispatcher

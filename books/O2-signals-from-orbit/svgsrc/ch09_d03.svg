@@ -1,0 +1,45 @@
+<svg viewBox="0 0 640 284" role="img" aria-label="Decision flow for choosing a satellite downlink modulation. First: is the amplifier saturated? Yes leads to constant-envelope: GMSK, FSK, OQPSK family. No allows linear modulations. Second: is the link power-limited? Yes: binary or quaternary plus coding, or wide FSK and chirps. No: higher-order PSK, APSK. Third: can the receiver track phase under Doppler? Yes: coherent detection. No: non-coherent FSK or differential detection, accept a few dB.">
+<defs><marker id="c09a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="5" y="6" width="200" height="86" rx="6" fill="none" stroke="currentColor"/>
+<text x="105" y="27" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">1. Amplifier</text>
+<text x="105" y="45" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">saturated?</text>
+<text x="105" y="63" font-size="14.5" text-anchor="middle" fill="currentColor">(nearly always</text>
+<text x="105" y="81" font-size="14.5" text-anchor="middle" fill="currentColor">on a cubesat)</text>
+<line x1="105" y1="92" x2="105" y2="116" stroke="currentColor" marker-end="url(#c09a2)"/>
+<rect x="5" y="118" width="200" height="160" rx="6" class="fig-acc" fill-opacity=".12" stroke="currentColor"/>
+<text x="105" y="140" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">yes: constant</text>
+<text x="105" y="158" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">envelope</text>
+<text x="105" y="176" font-size="14.5" text-anchor="middle" fill="currentColor">GMSK, FSK, MSK,</text>
+<text x="105" y="194" font-size="14.5" text-anchor="middle" fill="currentColor">OQPSK / SOQPSK</text>
+<text x="105" y="222" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">no: linear allowed</text>
+<text x="105" y="240" font-size="14.5" text-anchor="middle" fill="currentColor">PSK, QAM, APSK</text>
+<text x="105" y="258" font-size="14.5" text-anchor="middle" fill="currentColor">with back-off</text>
+<rect x="220" y="6" width="200" height="86" rx="6" fill="none" stroke="currentColor"/>
+<text x="320" y="27" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">2. Power-</text>
+<text x="320" y="45" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">limited?</text>
+<text x="320" y="63" font-size="14.5" text-anchor="middle" fill="currentColor">(C/N0 small</text>
+<text x="320" y="81" font-size="14.5" text-anchor="middle" fill="currentColor">for the rate)</text>
+<line x1="320" y1="92" x2="320" y2="116" stroke="currentColor" marker-end="url(#c09a2)"/>
+<rect x="220" y="118" width="200" height="160" rx="6" class="fig-acc" fill-opacity=".12" stroke="currentColor"/>
+<text x="320" y="140" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">yes: stay low on</text>
+<text x="320" y="158" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">Fig. 9.2</text>
+<text x="320" y="176" font-size="14.5" text-anchor="middle" fill="currentColor">binary/quaternary</text>
+<text x="320" y="194" font-size="14.5" text-anchor="middle" fill="currentColor">+ coding, or wide</text>
+<text x="320" y="212" font-size="14.5" text-anchor="middle" fill="currentColor">FSK, chirps</text>
+<text x="320" y="240" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">no: climb the plane</text>
+<text x="320" y="258" font-size="14.5" text-anchor="middle" fill="currentColor">8PSK, 16/32APSK</text>
+<rect x="435" y="6" width="200" height="86" rx="6" fill="none" stroke="currentColor"/>
+<text x="535" y="45" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">3. Can the receiver</text>
+<text x="535" y="63" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">track phase?</text>
+<line x1="535" y1="92" x2="535" y2="116" stroke="currentColor" marker-end="url(#c09a2)"/>
+<rect x="435" y="118" width="200" height="160" rx="6" class="fig-acc" fill-opacity=".12" stroke="currentColor"/>
+<text x="535" y="140" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">yes: coherent</text>
+<text x="535" y="158" font-size="14.5" text-anchor="middle" fill="currentColor">best curves; needs</text>
+<text x="535" y="176" font-size="14.5" text-anchor="middle" fill="currentColor">carrier and phase</text>
+<text x="535" y="194" font-size="14.5" text-anchor="middle" fill="currentColor">recovery (Ch 11–12)</text>
+<text x="535" y="222" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">no: non-coherent</text>
+<text x="535" y="240" font-size="14.5" text-anchor="middle" fill="currentColor">FSK or differential;</text>
+<text x="535" y="258" font-size="14.5" text-anchor="middle" fill="currentColor">−1 to −6 dB</text>
+<line x1="205" y1="49" x2="214" y2="49" stroke="currentColor" marker-end="url(#c09a2)"/>
+<line x1="420" y1="49" x2="429" y2="49" stroke="currentColor" marker-end="url(#c09a2)"/>
+</svg>

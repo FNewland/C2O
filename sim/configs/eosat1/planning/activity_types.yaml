@@ -291,11 +291,11 @@ activity_types:
           value: 128000
           timeout_s: 30
       - service: 15
-        subtype: 9
+        subtype: 128
         store_id: 3
         description: "S15_DUMP_SCIENCE_STORE"
       # 2026-08d PLAN-2: THE DUMP HAS TO STAY AT HIGH WHILE IT RUNS.
-      # TC(15,9) only STARTS the dump; the engine paces the release of the
+      # TC(15,128) only STARTS the dump; the engine paces the release of the
       # stored packets at the ACTIVE TM rate (engine._tick_dump_emission
       # reads _current_tm_rate_bps every tick). The sequence used to leave
       # DOWNLINK mode on the very next step, ~1 s later — which demotes the
@@ -343,7 +343,7 @@ activity_types:
     # 2+3+330+2 = 337 s of explicit dwell.
     timing:
       sequence_min_duration_s: 337
-      lead_time_s: 5          # DOWNLINK mode + HIGH before TC(15,9)
+      lead_time_s: 5          # DOWNLINK mode + HIGH before TC(15,128)
       restore_time_s: 2
       # The dump window itself, i.e. how long the ladder is held at HIGH.
       dump_dwell_s: 330

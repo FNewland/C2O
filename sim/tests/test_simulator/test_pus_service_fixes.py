@@ -3,13 +3,13 @@
 Each class here pins one previously-broken on-board behaviour:
 
 * #69 S12 — definitions keyed by definition id (no silently-lost WARNING tier),
-  TM(12,9)/(12,10) check transitions, per-definition enable/disable, delta checks
-* #70 S19 — TC(19,8) report actually returns records; ground-added rules can
+  TM(12,12) check transitions, per-definition enable/disable, delta checks
+* #70 S19 — TC(19,10) report actually returns records; ground-added rules can
   reference a real event; triggers carry a namespace so nothing dual-fires
 * #71 S6  — config-declared memory map, sparse patch store, RO/unmapped
   rejection, dump/check consistency, bound regions tracking the live model
-* #72 S11 — TM(11,18) carries the identity of the deferred command
-* #73 S15 — TM(15,14) carries name / fill% / overflow / wrap
+* #72 S11 — TM(11,10) carries the identity of the deferred command
+* #73 S15 — TM(15,13) carries name / fill% / overflow / wrap
 * #74     — the commanded TM rate is authoritative and paces real-time TM
 * #75     — HK SID default enable state is config-driven; the bootloader
   beacon HK cannot be disabled
@@ -132,14 +132,14 @@ class TestS12TransitionReports:
         """Install a monitor on battery SoC that the current value violates."""
         engine._dispatcher._s12_definitions.clear()
         engine._dispatcher.dispatch(
-            12, 6, struct.pack('>HHBff', 0x9001, 0x0101, 0, low, high))
+            12, 5, struct.pack('>HHBff', 0x9001, 0x0101, 0, low, high))
         engine.params[0x0101] = 50.0
 
     def test_entering_a_limit_emits_tm_12_9(self, engine):
         """A check transition must reach the ground as real S12 telemetry.
 
         Previously S12 only ever produced a synthetic 0x9xxx S5 event, which
-        the MCS alarm journal files under "unknown" — the ground's S12.9/12.10
+        the MCS alarm journal files under "unknown" — the ground's TM(12,12)
         parser was dead code.
         """
         self._violating_monitor(engine)
@@ -147,8 +147,8 @@ class TestS12TransitionReports:
             engine.tm_queue.get_nowait()
 
         engine._tick_s12_monitoring()
-        reports = _tm_of(engine, 12, 9)
-        assert reports, "no TM(12,9) emitted on entering a limit"
+        reports = _tm_of(engine, 12, 12)
+        assert reports, "no TM(12,12) emitted on entering a limit"
 
         data = reports[0].data_field
         param_id, value, mon_id, check_type, severity, low, high = \
@@ -167,8 +167,8 @@ class TestS12TransitionReports:
 
         engine.params[0x0101] = 97.0        # back inside the band
         engine._tick_s12_monitoring()
-        reports = _tm_of(engine, 12, 10)
-        assert reports, "no TM(12,10) emitted on returning to nominal"
+        reports = _tm_of(engine, 12, 12)
+        assert reports, "no TM(12,12) emitted on returning to nominal"
         param_id = struct.unpack('>H', reports[0].data_field[:2])[0]
         assert param_id == 0x0101
 
@@ -178,8 +178,8 @@ class TestS12TransitionReports:
         while not engine.tm_queue.empty():
             engine.tm_queue.get_nowait()
         engine._tick_s12_monitoring()
-        assert not _tm_of(engine, 12, 9), (
-            "TM(12,9) re-emitted while the parameter stayed in violation")
+        assert not _tm_of(engine, 12, 12), (
+            "TM(12,12) re-emitted while the parameter stayed in violation")
 
 
 class TestS12PerDefinitionControl:
@@ -187,29 +187,29 @@ class TestS12PerDefinitionControl:
     def test_disable_and_enable_one_definition(self, engine):
         d = engine._dispatcher
         d._s12_definitions.clear()
-        d.dispatch(12, 6, struct.pack('>HHBff', 0x9001, 0x0101, 0, 95.0, 100.0))
-        d.dispatch(12, 6, struct.pack('>HHBff', 0x9002, 0x0101, 0, 90.0, 100.0))
+        d.dispatch(12, 5, struct.pack('>HHBff', 0x9001, 0x0101, 0, 95.0, 100.0))
+        d.dispatch(12, 5, struct.pack('>HHBff', 0x9002, 0x0101, 0, 90.0, 100.0))
         engine.params[0x0101] = 50.0
         assert len(d.check_monitoring()) == 2
 
-        d.dispatch(12, 4, struct.pack('>H', 0x9001))     # disable one
+        d.dispatch(12, 2, struct.pack('>H', 0x9001))     # disable one
         violated = {v['mon_id'] for v in d.check_monitoring()}
         assert violated == {0x9002}
         assert d._s12_definitions[0x9001]['enabled'] is False
 
-        d.dispatch(12, 3, struct.pack('>H', 0x9001))     # enable it again
+        d.dispatch(12, 1, struct.pack('>H', 0x9001))     # enable it again
         assert {v['mon_id'] for v in d.check_monitoring()} == {0x9001, 0x9002}
 
     def test_enable_disable_of_unknown_definition_is_rejected(self, engine):
-        responses = engine._dispatcher.dispatch(12, 4, struct.pack('>H', 0xBEEF))
+        responses = engine._dispatcher.dispatch(12, 2, struct.pack('>H', 0xBEEF))
         assert _fail_codes(responses) == [0x0007]
 
     def test_global_disable_still_wins(self, engine):
         d = engine._dispatcher
         d._s12_definitions.clear()
-        d.dispatch(12, 6, struct.pack('>HHBff', 0x9001, 0x0101, 0, 95.0, 100.0))
+        d.dispatch(12, 5, struct.pack('>HHBff', 0x9001, 0x0101, 0, 95.0, 100.0))
         engine.params[0x0101] = 50.0
-        d.dispatch(12, 2, b'')
+        d.dispatch(12, 16, b'')
         assert d.check_monitoring() == []
 
 
@@ -219,7 +219,7 @@ class TestS12DeltaCheck:
         d = engine._dispatcher
         d._s12_definitions.clear()
         # check_type 1 = delta
-        d.dispatch(12, 6, struct.pack('>HHBff', 0x9010, 0x0101, 1, low, high))
+        d.dispatch(12, 5, struct.pack('>HHBff', 0x9010, 0x0101, 1, low, high))
         return d
 
     def test_first_sample_has_no_baseline(self, engine):
@@ -250,11 +250,11 @@ class TestS12DefinitionReport:
 
     def test_report_carries_mon_id_param_id_and_enable_state(self, engine):
         d = engine._dispatcher
-        responses = d.dispatch(12, 12, b'')
+        responses = d.dispatch(12, 8, b'')
         # "Report all" is segmented on the CCSDS grouping flags (2026-08-21):
         # 41 monitors come down as several packets. Reassemble them.
         assert len(responses) >= 1
-        data = report_body(responses, 12, 13)
+        data = report_body(responses, 12, 9)
         count = struct.unpack('>H', data[:2])[0]
         assert count == len(d._s12_definitions)
         # 14-byte records: mon_id, param_id, check_type, enabled, low, high
@@ -273,18 +273,18 @@ class TestS12DefinitionReport:
 class TestS19Report:
 
     def test_report_returns_real_content(self, engine):
-        """TC(19,8) used to return nothing at all with the shipped rules.
+        """TC(19,10) used to return nothing at all with the shipped rules.
 
         The record packed event_type as a uint8; every shipped rule has a
         >= 0x0100 trigger, so struct.error was raised and swallowed.
         """
-        responses = engine._dispatcher.dispatch(19, 8, b'')
-        assert len(responses) == 1, "TC(19,8) returned no report"
+        responses = engine._dispatcher.dispatch(19, 10, b'')
+        assert len(responses) == 1, "TC(19,10) returned no report"
 
         data = decommutate_packet(responses[0]).data_field
         count = struct.unpack('>H', data[:2])[0]
         assert count == 30      # 1004/1005 deleted 2026-11-03 (degradation reported only)
-        assert len(data) == 2 + 7 * count, "TM(19,128) record is not 7 bytes"
+        assert len(data) == 2 + 7 * count, "TM(19,11) record is not 7 bytes"
 
         rules = {}
         for i in range(count):
@@ -309,7 +309,7 @@ class TestS19Report:
     def test_report_tracks_disable(self, engine):
         d = engine._dispatcher
         d.dispatch(19, 5, struct.pack('>H', 2001))
-        data = decommutate_packet(d.dispatch(19, 8, b'')[0]).data_field
+        data = decommutate_packet(d.dispatch(19, 10, b'')[0]).data_field
         count = struct.unpack('>H', data[:2])[0]
         state = {}
         for i in range(count):
@@ -572,7 +572,7 @@ class TestS11ScheduleReport:
 
     def test_report_carries_command_identity(self, engine):
         self._schedule(engine, 900000, 0x1A)
-        responses = engine._dispatcher.dispatch(11, 17, b'')
+        responses = engine._dispatcher.dispatch(11, 16, b'')
         data = decommutate_packet(responses[0]).data_field
 
         count, enabled, next_id = struct.unpack('>HBH', data[:5])
@@ -593,7 +593,7 @@ class TestS11ScheduleReport:
         self._schedule(engine, 900200, 0x1C)
         self._schedule(engine, 900100, 0x1A)
         data = decommutate_packet(
-            engine._dispatcher.dispatch(11, 17, b'')[0]).data_field
+            engine._dispatcher.dispatch(11, 16, b'')[0]).data_field
         off, times = 5, []
         for _ in range(struct.unpack('>H', data[:2])[0]):
             _id, t, _apid, _s, _st, _dl, n = struct.unpack('>HIHBBBB',
@@ -612,7 +612,7 @@ class TestS11ScheduleReport:
 
     def test_report_survives_a_malformed_embedded_packet(self, engine):
         engine._dispatcher.dispatch(11, 4, struct.pack('>I', 500) + b'\xAA\xBB')
-        responses = engine._dispatcher.dispatch(11, 17, b'')
+        responses = engine._dispatcher.dispatch(11, 16, b'')
         assert len(responses) == 1
 
 
@@ -640,7 +640,7 @@ class TestS15StoreStatus:
         return stores
 
     def test_status_report_carries_every_field(self, engine):
-        responses = engine._dispatcher.dispatch(15, 13, b'')
+        responses = engine._dispatcher.dispatch(15, 12, b'')
         assert len(responses) == 1
         stores = self._parse(decommutate_packet(responses[0]).data_field)
 
@@ -658,7 +658,7 @@ class TestS15StoreStatus:
         for _ in range(100):
             storage.store_packet(5, b'\x00' * 20)
         stores = self._parse(
-            decommutate_packet(engine._dispatcher.dispatch(15, 13, b'')[0]).data_field)
+            decommutate_packet(engine._dispatcher.dispatch(15, 12, b'')[0]).data_field)
         event_store = next(s for s in stores if s['id'] == 2)
         assert event_store['count'] == 100
         assert event_store['fill_pct'] == pytest.approx(5.0, abs=0.2)
@@ -913,11 +913,14 @@ class TestBeaconHKCannotBeDisabledInBootloader:
         assert engine._hk_enabled[BOOTLOADER_BEACON_SID] is True, (
             "the beacon HK was silenced in the bootloader")
 
-    def test_legacy_subtype_4_is_rejected_too(self, engine):
+    def test_legacy_subtype_4_no_longer_disables_anything(self, engine):
+        """TC(3,4) was a pre-PUS-C alias for HK disable. The 2026-11 PUS-C
+        renumbering removed the alias, so it cannot silence the beacon."""
         engine.subsystems["obdh"]._state.sw_image = 0
-        responses = engine._dispatcher.dispatch(
+        engine._hk_enabled[BOOTLOADER_BEACON_SID] = True
+        engine._dispatcher.dispatch(
             3, 4, struct.pack('>H', BOOTLOADER_BEACON_SID))
-        assert _fail_codes(responses) == [0x0005]
+        assert engine._hk_enabled[BOOTLOADER_BEACON_SID] is True
 
     def test_disable_is_allowed_in_the_application(self, engine):
         engine.subsystems["obdh"]._state.sw_image = 1

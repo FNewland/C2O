@@ -1,0 +1,23 @@
+<svg viewBox="0 0 640 226" role="img" aria-label="Downlink chain. Transmitter power P_t, minus satellite losses, plus satellite antenna gain G_t, gives EIRP. Free-space path loss and other losses along the path. At the station, antenna gain G_r and system noise temperature T_sys, combined as G over T. The output is C over N0.">
+      <defs><marker id="c06a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect x="10" y="58" width="108" height="52" rx="5" class="fig-sig" fill-opacity=".15" stroke="currentColor"/>
+      <text x="64" y="80" font-size="15.5" text-anchor="middle" fill="currentColor">transmitter</text><text x="64" y="100" font-size="15.5" text-anchor="middle" fill="currentColor">P_t</text>
+      <line x1="118" y1="84" x2="142" y2="84" stroke="currentColor" marker-end="url(#c06a)"/>
+      <path d="M144 66 l24 18 l-24 18 z" class="fig-sig" fill-opacity=".3" stroke="currentColor"/>
+      <text x="150" y="132" font-size="15" fill="currentColor" text-anchor="middle">− L_sat + G_t</text>
+      <rect x="10" y="146" width="220" height="30" rx="4" class="fig-sig" fill-opacity=".1"/>
+      <text x="120" y="166" font-size="15.5" text-anchor="middle" fill="currentColor">EIRP = P_t − L_sat + G_t</text>
+      <path d="M176 84 C250 30 340 30 414 84" fill="none" class="fig-sig" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#c06a)"/>
+      <text x="295" y="30" font-size="15.5" text-anchor="middle" fill="currentColor">− FSPL(d, f)</text>
+      <text x="300" y="104" font-size="15" text-anchor="middle" fill="currentColor">− L_pol − L_point − L_atm</text>
+      <path d="M419.7 99.8 L422.3 100.1 L424.8 100.3 L427.2 100.3 L429.4 100.1 L431.5 99.8 L433.4 99.4 L435.3 98.8 L437.0 98.0 L438.6 97.1 L440.0 96.0 L441.3 94.8 L442.5 93.4 L443.6 91.8 L444.5 90.1 L445.3 88.3 L445.9 86.3 L446.5 84.1 L446.9 81.8 L447.1 79.3 L447.3 76.7" fill="none" class="fig-acc" stroke-width="2.2"/><line x1="419.7" y1="99.8" x2="434.9" y2="89.9" class="fig-acc" stroke-width="0.9"/><line x1="447.3" y1="76.7" x2="434.9" y2="89.9" class="fig-acc" stroke-width="0.9"/><circle cx="434.9" cy="89.9" r="2" class="fig-acc"/><line x1="440" y1="96" x2="440" y2="108" class="fig-acc" stroke-width="2"/><line x1="432" y1="108" x2="448" y2="108" class="fig-acc" stroke-width="2"/>
+      <text x="436" y="132" font-size="15" text-anchor="middle" fill="currentColor">+ G_r</text>
+      <line x1="450" y1="84" x2="470" y2="84" stroke="currentColor" marker-end="url(#c06a)"/>
+      <rect x="472" y="58" width="88" height="52" rx="5" class="fig-acc" fill-opacity=".15" stroke="currentColor"/>
+      <text x="516" y="80" font-size="15.5" text-anchor="middle" fill="currentColor">receiver</text><text x="516" y="100" font-size="15.5" text-anchor="middle" fill="currentColor">T_sys</text>
+      <line x1="560" y1="84" x2="578" y2="84" stroke="currentColor" marker-end="url(#c06a)"/>
+      <text x="582" y="90" font-size="16" fill="currentColor" font-weight="700">C/N0</text>
+      <rect x="400" y="146" width="232" height="30" rx="4" class="fig-acc" fill-opacity=".1"/>
+      <text x="516" y="166" font-size="15.5" text-anchor="middle" fill="currentColor">G/T = G_r − 10·log10 T_sys</text>
+      <text x="10" y="210" font-size="15" fill="currentColor">C/N0 [dB-Hz] = EIRP − FSPL − L_pol − L_point − L_atm + G/T + 228.6</text>
+    </svg>

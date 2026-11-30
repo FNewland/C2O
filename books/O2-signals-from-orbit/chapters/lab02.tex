@@ -1,0 +1,150 @@
+\section{Lab~2: Recognise modulations on a waterfall}\label{page:lab02}
+\begin{lede}Name the modulation of five real satellite signals by eye, then confirm with three quick measurements that need no demodulator: instantaneous frequency, the squared spectrum and the I/Q plot.\end{lede}
+
+\subsection{Goal}
+
+\cref{page:ch02} described what each modulation looks like. This lab tests that on real signals: the three station recordings and two SatNOGS audio recordings. You will learn to tell FSK from PSK, a burst beacon from a continuous one, and an RF signal from an audio one, and you will check each quick test against a noise-only control so that you know what ``nothing'' looks like.
+
+\subsection{You need}
+
+\begin{itemize}
+\item The three station recordings, \code{tmicrosat2\_chan100k.cf32}, \code{canvas\_chan100k.cf32} and \code{funcube\_chan20k.cf32}, and their pre-computed waterfalls \code{waterfalls/*.npz} (\hyperref[appB:station-recordings]{Appendix~B: station recordings}).
+\item Two SatNOGS observations (public): AO-73/FUNcube-1 observation 15117141 and CANVAS observation 15108081 (\hyperref[appB:satnogs]{Appendix~B: SatNOGS}).
+\item Python 3 with numpy and matplotlib; \code{ffmpeg} to convert the SatNOGS \code{.ogg} audio.
+\end{itemize}
+
+\begin{workedbox}{Steps: Five signals, three tests}
+\begin{steps}
+\item \phantomsection\label{lab02:step-1}\textbf{Three waterfalls, three modulations.} Each \code{.npz} file holds a ready-made waterfall of a whole pass: \code{Zdb} (rows $\times$ FFT bins, in dB), \code{f} (Hz) and \code{t\_wf} (s).
+
+\begin{codeblock}
+import numpy as np, matplotlib.pyplot as plt
+fig, ax = plt.subplots(1, 3, figsize=(12, 4))
+for a, name, span in zip(ax, ['tmicrosat_wf', 'canvas_wf', 'funcube_wf'], [30, 30, 6]):
+    d = np.load(f'waterfalls/{name}.npz')
+    Z = d['Zdb'].astype(float)
+    a.imshow(Z, aspect='auto', origin='upper', cmap='viridis',   # time runs down
+             extent=[d['f'][0]/1e3, d['f'][-1]/1e3, d['t_wf'][-1], d['t_wf'][0]],
+             vmin=np.percentile(Z, 20), vmax=np.percentile(Z, 99.7))
+    a.set_xlim(-span, span); a.set_title(name)
+plt.show()
+\end{codeblock}
+
+Before reading on, write down for each one: continuous or bursty? how wide, compared with the others? Then compare with \cref{page:ch02}, Figure~\ref{fig:ch02-16}. Two are about 10~kHz wide and come in bursts (T-MicroSat-2 in groups, CANVAS one burst every 9.16~s); one is about 2~kHz wide and continuous (FUNcube-1). From the table in \S\ref{sec:ch02-2.8} alone, ``≈10~kHz bursts'' suggests 9600-baud G3RUH or AFSK on FM; ``≈2~kHz continuous'' suggests 1200-baud PSK. The next steps check those guesses.
+\item \phantomsection\label{lab02:step-2}\textbf{Two SatNOGS recordings: audio, not RF.} SatNOGS stations publish each pass as 48~kHz audio. What that audio contains depends on the mode the station ran. Download and convert both:
+
+\begin{codeblock}
+curl -o ao73.ogg https://network-satnogs.freetls.fastly.net/media/data_obs/2026/10/4/6/15117141/satnogs_15117141_2026-10-04T06-08-51.ogg
+curl -o canvas.ogg https://network-satnogs.freetls.fastly.net/media/data_obs/2026/10/2/16/15108081/satnogs_15108081_2026-10-02T16-02-59.ogg
+ffmpeg -i ao73.ogg   -f f32le -ac 1 -ar 48000 ao73.f32       # 311.7 s
+ffmpeg -i canvas.ogg -f f32le -ac 1 -ar 48000 canvas.f32     # 347.5 s
+\end{codeblock}
+
+Then average the AO-73 audio spectrum over a minute, and draw a spectrogram of 20~s of the CANVAS audio (the code is in \code{lab02\_figs.py}, not yet published with the book's sources; it is the same FFT recipe as Lab~1). Figure~\ref{fig:lab02-1} shows the result.
+
+\begin{itemize}
+\item \textbf{AO-73}: a hump between about 11 and 13~kHz (the code reports its centre at 11.9~kHz), standing a few dB above the noise. This station recorded the BPSK signal as audio with the carrier shifted to about 12~kHz. It is the same kind of signal as the FUNcube-1 station recording, frequency-shifted into the audio band.
+\item \textbf{CANVAS}: this audio is the output of an FM discriminator, the ``frequency meter'' of \cref{page:ch02}. When a burst arrives, the noise across the upper audio band suddenly drops (dark horizontal stripes): that is FM \phantomsection\label{lab02:t-quieting}\term{quieting}, the discriminator locking onto a signal instead of measuring noise. The data waveform itself sits in the lower few kilohertz.
+\end{itemize}
+\item \phantomsection\label{lab02:step-3}\textbf{Test 1: instantaneous frequency.} An FSK signal switches between frequencies; measure the frequency sample by sample. Take one T-MicroSat-2 burst, move its carrier (about +2.16~kHz here) to 0~Hz, low-pass it, and take the phase difference between successive samples:
+
+\begin{codeblock}
+fs = 100_000
+x = np.memmap('tmicrosat2_chan100k.cf32', dtype=np.complex64, mode='r')
+z = x[int(42.92*fs):int(42.98*fs)].astype(complex)
+z *= np.exp(-2j*np.pi*2160*np.arange(len(z))/fs)          # carrier to 0 Hz
+h = np.sinc(2*6000/fs*(np.arange(101)-50)) * np.hamming(101); h /= h.sum()
+z = np.convolve(z, h, 'same')                               # 6 kHz low-pass
+f_inst = np.angle(z[1:] * np.conj(z[:-1])) * fs / (2*np.pi)  # Hz
+f_inst = np.convolve(f_inst, np.ones(5)/5, 'same')          # smooth over half a symbol
+plt.hist(f_inst/1e3, bins=24, range=(-6, 6)); plt.xlabel('kHz'); plt.show()
+\end{codeblock}
+
+You should see two peaks, near −2~kHz and +1.5 to +2~kHz, with a dip between them (\cref{page:ch02}, Figure~\ref{fig:ch02-17}): two frequencies, so binary FSK. The slight asymmetry is the few hundred hertz of carrier offset left after the rough correction. Do the same on 60~ms of noise (start at 60.0~s) and the histogram is one broad, flat hump.
+\item \phantomsection\label{lab02:step-4}\textbf{Test 2: square the signal.} Squaring a signal doubles its phase. For BPSK, whose phase is 0° or 180°, doubling gives 0° or 360°: the modulation vanishes and a pure tone appears at twice the carrier frequency. For MSK-type FSK with $h = 0.5$, squaring gives a signal with $h = 1$, which has two strong lines one symbol rate apart. One line or two is a fingerprint you can read without demodulating.
+
+\begin{codeblock}
+def squared_spectrum(z, fs, n):
+    z2 = z.astype(complex)**2
+    k = len(z2) // n
+    P = (np.abs(np.fft.fftshift(np.fft.fft(z2[:k*n].reshape(k, n)*np.hanning(n), axis=1), axes=1))**2).mean(0)
+    return np.fft.fftshift(np.fft.fftfreq(n, 1/fs)), P
+
+y = np.memmap('funcube_chan20k.cf32', dtype=np.complex64, mode='r')
+f, P = squared_spectrum(y[110*20000:111*20000], 20e3, 1024)        # FUNcube-1, 1 s
+print(f[np.argmax(P)], 10*np.log10(P.max()/np.median(P)))        # 644.5 Hz, 11.3 dB
+f, P = squared_spectrum(x[4291700:4300300], 100e3, 4096)            # T-MicroSat-2 burst
+print(f[np.argmax(P)], 10*np.log10(P.max()/np.median(P)))        # 8886.7 Hz, 20.9 dB
+\end{codeblock}
+
+FUNcube-1 gives one line, at 644.5~Hz: BPSK, with its carrier at half that, +322~Hz, at this moment of the pass. T-MicroSat-2 gives two lines, at −708~Hz and +8887~Hz, 9595~Hz apart: a symbol rate of about 9600~Bd (to within the 24~Hz bin width), and a carrier at a quarter of their sum, about +2045~Hz. Figure~\ref{fig:lab02-2} shows both.
+
+\textbf{Now the control.} Run the identical code on stretches with no signal: FUNcube-1 at 5–6~s (before the satellite rises) gives a largest ``line'' only 4.1~dB above the median; T-MicroSat-2 at 60.0~s gives 7.9~dB. The real lines stand at 11.3 and 20.9~dB. The FUNcube-1 line is only about 7~dB clear of chance in this recording; at other moments in the pass it is weaker still. A single tall bin is not proof. A line that sits where the waterfall says the carrier is, and moves with it from second to second, is.
+\item \phantomsection\label{lab02:step-5}\textbf{Test 3: the I/Q plot.} Plot the complex samples of the burst (after step~3's carrier removal and low-pass) as points in the I/Q plane:
+
+\begin{codeblock}
+s = np.sqrt(np.mean(np.abs(z)**2))
+plt.plot(z.real/s, z.imag/s, '.', ms=1, alpha=.3); plt.axis('equal'); plt.show()
+print(np.mean(np.abs(z)/s), np.std(np.abs(z)/s))        # about 0.97 and 0.23
+\end{codeblock}
+
+The points form a ring (Figure~\ref{fig:lab02-3}): the amplitude stays nearly constant while the phase wanders all the way round. That is a constant-envelope signal, as \cref{page:ch02} says FSK and GMSK are. Noise alone is a blob centred on zero. A filtered BPSK signal at good SNR would look different again: its points spread along a line through the origin, because its phase takes only two values and its amplitude passes through zero between symbols.
+
+The FUNcube-1 recording is too weak to show that line. With the carrier and phase removed as well as this lab's simple tools allow, the points are a round blob; the squared-spectrum line of step~4 is a more sensitive test. \cref{page:ch11,page:ch12} build the carrier and timing loops needed to see a weak BPSK constellation.
+\item \phantomsection\label{lab02:step-6}\textbf{Put it together.} Fill in a table for the five signals: bursty or continuous, width, test 1 (levels), test 2 (lines), test 3 (shape), and your verdict. The answers this book reached:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.599\hsize}X>{\raggedright\arraybackslash\hsize=0.789\hsize}X>{\raggedright\arraybackslash\hsize=1.497\hsize}X>{\raggedright\arraybackslash\hsize=1.116\hsize}X@{}}
+\toprule \sfoth{signal} & \sfoth{waterfall} & \sfoth{quick tests} & \sfoth{verdict} \\
+\midrule
+T-MicroSat-2 (IQ) & bursts ≈ 10~kHz & 2 frequency levels; 2 squared lines 9595~Hz apart; ring & 9600~Bd binary FSK, $h \approx 0.5$ (GMSK, G3RUH) \\
+\sforowrule
+CANVAS (IQ) & bursts ≈ 10~kHz, every 9.16~s & same as T-MicroSat-2 (try it) & 9600~Bd GMSK \\
+\sforowrule
+FUNcube-1 (IQ) & continuous ≈ 2~kHz & 1 squared line, weak & BPSK, 1200~Bd class \\
+\sforowrule
+AO-73 (SatNOGS audio) & hump at ≈ 12~kHz audio & — & BPSK shifted into audio \\
+\sforowrule
+CANVAS (SatNOGS audio) & FM quieting during bursts & — & FM discriminator output of 9600~Bd FSK \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab02_satnogs_audio.png}
+\caption{Step 2. Top: AO-73 audio averaged over 60~s near the top of the pass, against 10~s just after rise; the BPSK signal is the hump near 12~kHz. Bottom: 20~s of CANVAS audio (time runs down); each burst quiets the discriminator noise above about 11~kHz. Data: SatNOGS Network observations 15117141 (station JH4XSY-pi) and 15108081 (station PE0SAT-21), CC~BY-SA~4.0; figure CC~BY-SA~4.0. Source: \emph{scripts/labs-recordings/lab02\_satnogs\_audio.py}.}\label{fig:lab02-1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab02_squaring.png}
+\caption{Step 4. Squaring BPSK leaves one line at twice the carrier (left). Squaring MSK-like FSK leaves two lines one symbol rate apart (right). Source: station recordings; \emph{scripts/labs-recordings/lab02\_squaring.py}.}\label{fig:lab02-2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab02_iq_glimpse.png}
+\caption{Step 5. A GMSK burst traces a circle in the I/Q plane, the mark of a constant envelope; noise alone is a blob at the origin. Both are scaled by the burst's RMS amplitude. Source: \emph{scripts/labs-recordings/lab02\_iq\_glimpse.py}.}\label{fig:lab02-3}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{Test 1 shows one hump, not two.} The carrier offset is wrong (the two peaks are then shifted and merge with noise), or the window is outside the burst. Find the carrier from the burst's spectrum first (Lab~1, step~4), and check the burst's start time.
+\item \textbf{Test 2 shows a line somewhere odd.} On noise, the tallest bin is somewhere random. Compare its height with a noise-only control, and check that the line moves with the waterfall's Doppler from one second to the next.
+\item \textbf{The ring in test 3 is smeared into a disc.} The low-pass filter is too wide (more noise) or the carrier offset is large enough to push part of the signal outside the filter.
+\item \textbf{AO-73 audio shows nothing near 1.5~kHz.} Expected: in this observation the signal is at about 12~kHz. \cref{page:ch08} explains why a recording's frequency axis depends on how the station tuned it.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Repeat tests 1–3 on a CANVAS burst (bursts every 9.16~s; find one with Lab~1, step~3). Do you get the same symbol rate?
+\item Run test 2 on FUNcube-1 every second from 60 to 230~s. Plot the line's frequency against time: you have measured the Doppler curve that \cref{page:ch04} predicts and \cref{page:ch11} measures properly. Mark the seconds where the line is no taller than the noise control.
+\item Decode the SatNOGS AO-73 audio with gr-satellites: \code{gr\_satellites AO-73 --wavfile ao73\_sn.wav --samp\_rate 48e3 --f\_offset 12000 --hexdump} (convert with \code{ffmpeg -i ao73.ogg -ac 1 -ar 48000 ao73\_sn.wav}). With the 12~kHz offset this gave 30 frames when tried for this book; with the default offset, none. Looking at the spectrum first was the whole difference.
+\end{itemize}

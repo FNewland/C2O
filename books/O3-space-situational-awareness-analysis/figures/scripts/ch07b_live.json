@@ -1,0 +1,309 @@
+{
+ "as_of": "2026-11-15T15:12:30.952082+00:00",
+ "collision_rate": 1.600097376339942,
+ "crash_days": 8.952760612768904,
+ "pair_classes": {
+  "total": 41.123557001230274,
+  "cooperative": 37.97954244676763,
+  "non_cooperative": 2.817929506080186,
+  "uncontrolled": 0.32608504838245694,
+  "share": {
+   "cooperative": 0.9235471154800985,
+   "non_cooperative": 0.06852348657476014,
+   "uncontrolled": 0.007929397945141312
+  }
+ },
+ "nominal": {
+  "rate_involving_manoeuvrable": 40.79747195284783,
+  "residual_per_year": 1.2740123279574849,
+  "eps_effective": 0.031227727282463483
+ },
+ "storm": {
+  "days": 3.0,
+  "regimes": [
+   "LEO"
+  ],
+  "residual_per_year": 1.45006141138826,
+  "excess_collisions": 0.0014459883649344976,
+  "eps_effective": 0.03554292317583271
+ },
+ "ground_outage": [
+  {
+   "hours": 1,
+   "expected_collisions": 0.0
+  },
+  {
+   "hours": 3,
+   "expected_collisions": 5.215939166460037e-08
+  },
+  {
+   "hours": 6,
+   "expected_collisions": 0.013163576973473149
+  },
+  {
+   "hours": 12,
+   "expected_collisions": 0.04021461689478941
+  },
+  {
+   "hours": 24,
+   "expected_collisions": 0.09431928441688434
+  },
+  {
+   "hours": 48,
+   "expected_collisions": 0.20252861946107417
+  },
+  {
+   "hours": 72,
+   "expected_collisions": 0.310737954505264
+  },
+  {
+   "hours": 168,
+   "expected_collisions": 0.7435752946820234
+  }
+ ],
+ "largest_operator": {
+  "operator": "SPXS",
+  "rate_share": 0.9358258015512444,
+  "curve": [
+   {
+    "hours": 1,
+    "expected_collisions": 0.0
+   },
+   {
+    "hours": 3,
+    "expected_collisions": 0.0
+   },
+   {
+    "hours": 6,
+    "expected_collisions": 0.012362809204949926
+   },
+   {
+    "hours": 12,
+    "expected_collisions": 0.03771116449912657
+   },
+   {
+    "hours": 24,
+    "expected_collisions": 0.0884078750874799
+   },
+   {
+    "hours": 48,
+    "expected_collisions": 0.18980129626418651
+   },
+   {
+    "hours": 72,
+    "expected_collisions": 0.2911947174408931
+   },
+   {
+    "hours": 168,
+    "expected_collisions": 0.6967684021477195
+   }
+  ]
+ },
+ "profiles": {
+  "autonomous_constellation": {
+   "label": "Autonomous constellation (onboard avoidance, continuous contact)",
+   "satellites": 11187,
+   "rate_share": 0.9929935870819202,
+   "avoid": 0.9916,
+   "avoid_storm": 0.9907,
+   "p_late": 0.0,
+   "p_late_storm": 0.001,
+   "margin_h": {
+    "p5": 28.1,
+    "p50": 44.21,
+    "p95": 60.71
+   },
+   "margin_storm_h": {
+    "p5": 3.01,
+    "p50": 8.47,
+    "p95": 15.6
+   },
+   "terms_h": {
+    "warning": 47.93,
+    "decision": 0.41,
+    "wait": 0.08,
+    "lead": 3.07
+   },
+   "required_km": 4.45,
+   "relative_to_typical": 1.0,
+   "terms_storm_h": {
+    "warning": 13.58,
+    "decision": 0.69,
+    "wait": 0.08,
+    "lead": 4.28
+   },
+   "required_storm_km": 10.0
+  },
+  "commercial_leo": {
+   "label": "Commercial or civil LEO mission (polar station network)",
+   "satellites": 115,
+   "rate_share": 0.0024256076805133095,
+   "avoid": 0.9856,
+   "avoid_storm": 0.0416,
+   "p_late": 0.006,
+   "p_late_storm": 0.958,
+   "margin_h": {
+    "p5": 12.15,
+    "p50": 31.8,
+    "p95": 49.33
+   },
+   "margin_storm_h": {
+    "p5": -35.69,
+    "p50": -14.28,
+    "p95": -0.42
+   },
+   "terms_h": {
+    "warning": 47.93,
+    "decision": 8.55,
+    "wait": 0.77,
+    "lead": 5.55
+   },
+   "required_km": 4.45,
+   "relative_to_typical": 1.0,
+   "terms_storm_h": {
+    "warning": 13.58,
+    "decision": 14.55,
+    "wait": 0.79,
+    "lead": 11.24
+   },
+   "required_storm_km": 10.0
+  },
+  "geo_operator": {
+   "label": "GEO operator (always in view)",
+   "satellites": 565,
+   "rate_share": 4.812552015093266e-07,
+   "avoid": 0.9916,
+   "avoid_storm": 0.3605,
+   "p_late": 0.0,
+   "p_late_storm": 0.6365,
+   "margin_h": {
+    "p5": 22.15,
+    "p50": 38.71,
+    "p95": 55.49
+   },
+   "margin_storm_h": {
+    "p5": -12.29,
+    "p50": -2.0,
+    "p95": 7.28
+   },
+   "terms_h": {
+    "warning": 47.93,
+    "decision": 6.55,
+    "wait": 0.01,
+    "lead": 2.13
+   },
+   "required_km": 4.45,
+   "relative_to_typical": 1.0,
+   "terms_storm_h": {
+    "warning": 13.58,
+    "decision": 11.15,
+    "wait": 0.01,
+    "lead": 4.05
+   },
+   "required_storm_km": 10.0
+  },
+  "government_navigation": {
+   "label": "Navigation, crewed or government programme",
+   "satellites": 164,
+   "rate_share": 1.561517513144146e-05,
+   "avoid": 0.9916,
+   "avoid_storm": 0.3421,
+   "p_late": 0.0,
+   "p_late_storm": 0.655,
+   "margin_h": {
+    "p5": 21.92,
+    "p50": 38.44,
+    "p95": 55.23
+   },
+   "margin_storm_h": {
+    "p5": -12.64,
+    "p50": -2.32,
+    "p95": 7.03
+   },
+   "terms_h": {
+    "warning": 47.93,
+    "decision": 6.55,
+    "wait": 0.28,
+    "lead": 2.13
+   },
+   "required_km": 4.45,
+   "relative_to_typical": 1.0,
+   "terms_storm_h": {
+    "warning": 13.58,
+    "decision": 11.15,
+    "wait": 0.28,
+    "lead": 4.05
+   },
+   "required_storm_km": 10.0
+  },
+  "relay_constellation": {
+   "label": "Large constellation with global gateways",
+   "satellites": 1458,
+   "rate_share": 0.0044293283983545826,
+   "avoid": 0.9916,
+   "avoid_storm": 0.5612,
+   "p_late": 0.0,
+   "p_late_storm": 0.434,
+   "margin_h": {
+    "p5": 23.37,
+    "p50": 39.46,
+    "p95": 56.1
+   },
+   "margin_storm_h": {
+    "p5": -6.93,
+    "p50": 0.92,
+    "p95": 9.0
+   },
+   "terms_h": {
+    "warning": 47.93,
+    "decision": 4.28,
+    "wait": 0.33,
+    "lead": 3.5
+   },
+   "required_km": 4.45,
+   "relative_to_typical": 1.0,
+   "terms_storm_h": {
+    "warning": 13.58,
+    "decision": 7.28,
+    "wait": 0.34,
+    "lead": 4.91
+   },
+   "required_storm_km": 10.0
+  },
+  "small_team": {
+   "label": "University or amateur mission (one ground station)",
+   "satellites": 6,
+   "rate_share": 0.00013538040887879792,
+   "avoid": 0.6522,
+   "avoid_storm": 0.0,
+   "p_late": 0.3423,
+   "p_late_storm": 1.0,
+   "margin_h": {
+    "p5": -16.98,
+    "p50": 5.84,
+    "p95": 27.51
+   },
+   "margin_storm_h": {
+    "p5": -82.39,
+    "p50": -48.72,
+    "p95": -24.01
+   },
+   "terms_h": {
+    "warning": 47.93,
+    "decision": 26.2,
+    "wait": 5.08,
+    "lead": 9.88
+   },
+   "required_km": 6.85,
+   "relative_to_typical": 0.6617,
+   "terms_storm_h": {
+    "warning": 13.58,
+    "decision": 44.62,
+    "wait": 5.11,
+    "lead": 11.85
+   },
+   "required_storm_km": 10.0
+  }
+ },
+ "label": "Orrery live snapshot (aggregates only)"
+}

@@ -6,6 +6,8 @@
 # orbit_north_outcomes.yaml (A1-A9); rubric wording from mse_clo_rubrics.yaml. Weeks follow the
 # 12-week calendar (design/docs/orbit_north/syllabus_12week_en.md). `videos` and `handouts` are
 # course item ids; manifest.py turns them into links to the activity in the reader's language.
+# `reading` points to the open textbooks: Book 1 Concurrent Spacecraft Design, Book 2 Spacecraft
+# Mission Operations (chapter and section numbers checked against books/O1-spacecraft-mission-operations/chapters/).
 # Edit freely: manifest.py rebuilds the pages from this file.
 
 ai_declaration:
@@ -109,6 +111,9 @@ assessments:
       - {en: "Take the quiz on Brightspace before the end of week 9.", fr: "Faites le quiz dans Brightspace avant la fin de la semaine 9."}
     videos: [V-CON-05, V-CON-06, V-PLN-01, V-OPS-01, V-OPS-03, V-CON-04, V-OPS-02]
     handouts: [W3DOCS-tools, W3DOCS-training]
+    reading:
+      en: "Book 2, Spacecraft Mission Operations: chapters 3 to 7 (packets and services, the operations centre, voice loops, the mission control system, procedures), then the cards your position leads in chapters 14 to 18."
+      fr: "Livre 2, Exploitation des missions spatiales : chapitres 3 à 7 (paquets et services, centre d'opérations, boucles vocales, système de contrôle de mission, procédures), puis les fiches dont votre poste est responsable aux chapitres 14 à 18."
   A6:
     week: "10–11"
     who: {en: Team, fr: Équipe}
@@ -125,6 +130,9 @@ assessments:
       - {en: "Download the logbooks and the console log at the end of the shift and upload them to Brightspace.", fr: "Téléchargez les carnets de bord et le journal de console à la fin du quart et déposez-les dans Brightspace."}
     videos: [V-OPS-04, V-OPS-05, V-OPS-06, V-OPS-07, V-OPS-08, V-OPS-09, V-OPS-12, V-OPS-13, V-OPS-10, V-OPS-11]
     handouts: [W3DOCS-sim]
+    reading:
+      en: "Book 2, Spacecraft Mission Operations: chapter 8 (planning and the pass plan), §11.5–11.6 (the operations log and anomaly tickets) and chapter 17 (handling anomalies)."
+      fr: "Livre 2, Exploitation des missions spatiales : chapitre 8 (planification et plan de passage), §11.5 à 11.6 (journal d'exploitation et fiches d'anomalie) et chapitre 17 (traitement des anomalies)."
   A7:
     week: "10–11 (report due week 12)"
     who: {en: "Team, with an individual part", fr: "Équipe, avec une part individuelle"}
@@ -141,6 +149,9 @@ assessments:
       - {en: "Present it to the operators in week 12.", fr: "Présentez-le aux opérateurs en semaine 12."}
     videos: [V-OPS-03, V-OPS-10, V-OPS-11]
     handouts: [W3DOCS-sim]
+    reading:
+      en: "Book 2, Spacecraft Mission Operations: §13.4 (simulation campaigns; §13.4.5 on debriefs and turning findings into changes) and §5.4–5.6 (loop discipline, polls and anomaly call-outs, to judge what you hear)."
+      fr: "Livre 2, Exploitation des missions spatiales : §13.4 (campagnes de simulation ; §13.4.5 sur le débriefing et la transformation des constats en changements) et §5.4 à 5.6 (discipline de boucle, scrutins et annonces d'anomalie, pour juger ce que vous entendez)."
   A8:
     week: 12
     who: {en: Team, fr: Équipe}
@@ -155,6 +166,9 @@ assessments:
       - {en: "Check your verification matrix against what you actually saw in the simulations.", fr: "Confrontez votre matrice de vérification à ce que vous avez réellement observé en simulation."}
       - {en: "Build and give the review in week 12.", fr: "Construisez la revue et présentez-la en semaine 12."}
     videos: [V-SCDF-15, V-SCDF-24]
+    reading:
+      en: "Book 2, Spacecraft Mission Operations: chapter 1 (from design to operations), especially §1.4 (operability: what operations needs from design) and §1.6 (from EOSat-3U to EOSAT-1)."
+      fr: "Livre 2, Exploitation des missions spatiales : chapitre 1 (de la conception à l'exploitation), en particulier §1.4 (l'opérabilité : ce que l'exploitation attend de la conception) et §1.6 (d'EOSat-3U à EOSAT-1)."
   A9:
     week: "1 week after week 12"
     who: {en: Individual, fr: Individuel}

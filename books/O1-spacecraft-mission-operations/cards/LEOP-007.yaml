@@ -1,0 +1,347 @@
+# LEOP-007 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/leop/sequential_power_on.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: LEOP-007
+family: LEOP
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Sequential Power-On
+  fr: Mise sous tension séquentielle
+phase:
+  en: LEOP
+  fr: LEOP
+lead: eps_tcs
+support:
+- aocs
+- ttc
+- fdir_systems
+go_authority: flight_director
+duration:
+  en: 1 pass (≈ 8 min)
+  fr: 1 passage (≈ 8 min)
+revision:
+  id: '3.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c flow redesign. LEOP powers ONLY what LEOP needs: heaters as needed, the AOCS suite (magnetometer,
+      magnetorquers, GPS) and DETUMBLE. The payload line and the FPA cooler are commissioning loads and have moved
+      to COM-009 / COM-010; the reaction wheels stay DISABLED until COM-004; the COARSE_SUN transition is AUTOMATIC
+      and is observed in LEOP-005, not commanded here; the phase-5 declaration has moved to LEOP-003, the last LEOP
+      card.
+    fr: >-
+      refonte du déroulement 2026-08c. La LEOP n'alimente QUE ce dont la LEOP a besoin : les réchauffeurs si nécessaire,
+      l'ensemble AOCS (magnétomètre, magnétocoupleurs, GPS) et le mode DETUMBLE. La ligne charge utile et le refroidisseur
+      du FPA sont des charges de mise en service et ont été déplacés dans COM-009 / COM-010 ; les roues de réaction
+      restent DÉSACTIVÉES jusqu'à COM-004 ; la transition vers COARSE_SUN est AUTOMATIQUE et s'observe dans LEOP-005,
+      elle n'est pas commandée ici ; la déclaration de phase 5 a été déplacée dans LEOP-003, la dernière fiche LEOP.
+objective:
+  en: Power only the loads the rest of LEOP needs, in dependency order, and command DETUMBLE.
+  fr: >-
+    Alimenter uniquement les charges nécessaires à la suite de la LEOP, dans l'ordre des dépendances, et commander
+    DETUMBLE.
+trigger: null
+entry_state:
+  en: LEOP-004 end state. Wings deployed; all switchable lines off except `ttc_tx`; AOCS off.
+  fr: >-
+    État final de LEOP-004. Panneaux déployés ; toutes les lignes commutables coupées sauf `ttc_tx` ; AOCS éteint.
+preconditions:
+- en: LEOP-001, -002 and -004 complete
+  fr: LEOP-001, -002 et -004 terminées
+- en: Pass in progress (steps 1–6 fit one contact)
+  fr: Passage en cours (étapes 1 à 6 en un contact)
+- en: '`eps.bat_soc` > 60 % (bus ≥ 29.8 V cross-check)'
+  fr: '`eps.bat_soc` > 60 % (bus ≥ 29,8 V en recoupement)'
+telemetry:
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 29.8 V at start (cross-check)
+    fr: ≥ 29,8 V au départ (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 60 % (governs); hold < 50 %'
+    fr: '> 60 % (critère) ; attente < 50 %'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.pl_aocs_wheels
+  label:
+    en: Power line AOCS wheels
+    fr: Ligne d'alimentation roues AOCS
+  expected:
+    en: 0 → 1
+    fr: 0 → 1
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 0 (OFF) → 2 (DETUMBLE)
+    fr: 0 (OFF) → 2 (DETUMBLE)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.mag_field_total
+  label:
+    en: Measured field magnitude
+    fr: Module du champ mesuré
+  expected:
+    en: 5 000–70 000 nT
+    fr: 5 000–70 000 nT
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.rate_roll
+  label:
+    en: Body rates (roll shown)
+    fr: Vitesses angulaires (roulis)
+  expected:
+    en: falling within 60 s
+    fr: en baisse sous 60 s
+  watch_for: null
+  red_line: < -2 or > 2 °/s
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: '`eps.bus_voltage` < 28.4 V (shed level): switch off the last line powered; go to CTG-001.'
+    fr: >-
+      ABANDON : `eps.bus_voltage` < 28,4 V (seuil de délestage) : couper la dernière ligne alimentée ; passer à
+      CTG-001.
+  goto:
+  - CTG-001
+- kind: HOLD
+  text:
+    en: '`eps.bat_soc` < 50 %: switch off the last line; resume when > 60 %.'
+    fr: 'ATTENTE : `eps.bat_soc` < 50 % : couper la dernière ligne ; reprendre au-dessus de 60 %.'
+  goto: []
+- kind: IF
+  text:
+    en: 'Rates rise in DETUMBLE: command AOCS OFF (mode 0); go to CTG-002.'
+    fr: 'SI : les vitesses augmentent en DETUMBLE : commander l''AOCS sur OFF (mode 0) ; passer à CTG-002.'
+  goto:
+  - CTG-002
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Verify the EPS baseline
+    fr: Vérifier l'état de référence de l'EPS
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.bat_soc` > 60 %; bus ≥ 29.8 V'
+    fr: '`eps.bat_soc` > 60 % ; bus ≥ 29,8 V'
+  - en: '`eps.power_gen` > 20 W in sunlight'
+    fr: '`eps.power_gen` > 20 W au soleil'
+- n: '2'
+  title:
+    en: Heater lines, only if needed
+    fr: Lignes de réchauffeurs, seulement si nécessaire
+  who: eps_tcs
+  action:
+  - en: 'Battery heater only if `tcs.temp_battery` < +5 °C:'
+    fr: 'Réchauffeur batterie seulement si `tcs.temp_battery` < +5 °C :'
+  caution:
+  - en: OBC heater only if `tcs.temp_obc` < −10 °C. Log which lines you power.
+    fr: Réchauffeur OBC seulement si `tcs.temp_obc` < −10 °C. Consigner les lignes alimentées.
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=5 (htr_bat)
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=6 (htr_obc)
+  expected:
+  - en: '`eps.pl_htr_bat` / `eps.pl_htr_obc` = 1 if sent'
+    fr: '`eps.pl_htr_bat` / `eps.pl_htr_obc` = 1 si envoyé'
+- n: '3'
+  title:
+    en: Power the AOCS suite; enable its HK
+    fr: Alimenter l'ensemble AOCS ; activer ses HK
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=7 (aocs_wheels)
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: AOCS HK
+    args_fr: HK AOCS
+  expected:
+  - en: '`eps.pl_aocs_wheels` = 1 (≤ 5 s)'
+    fr: '`eps.pl_aocs_wheels` = 1 (≤ 5 s)'
+  - en: AOCS HK every 4 s
+    fr: HK AOCS toutes les 4 s
+- n: '4'
+  title:
+    en: Enable magnetometer, magnetorquers, GPS
+    fr: Activer magnétomètre, magnétocoupleurs, GPS
+  who: aocs
+  tc:
+  - pus: TC[2,1]
+    name: S2_AOCS_MAGNETOMETER
+    args: state=1
+  - pus: TC[8,1]
+    name: MTQ_ENABLE
+    args: enable=1
+  - pus: TC[2,1]
+    name: S2_AOCS_GPS_RECEIVER
+    args: state=1
+  expected:
+  - en: '`aocs.mtq_enabled` = 1 (≤ 10 s)'
+    fr: '`aocs.mtq_enabled` = 1 (≤ 10 s)'
+  go:
+    en: Both DETUMBLE legs ready; GPS acquiring
+    fr: Les deux branches de DETUMBLE prêtes ; GPS en acquisition
+- n: '5'
+  title:
+    en: Command DETUMBLE
+    fr: Commander DETUMBLE
+  who: aocs
+  tc:
+  - pus: TC[8,1]
+    name: AOCS_SET_MODE
+    args: mode=2 (DETUMBLE)
+  expected:
+  - en: '`aocs.mode` = 2; `aocs.mag_enabled` = 1 (≤ 10 s)'
+    fr: '`aocs.mode` = 2 ; `aocs.mag_enabled` = 1 (≤ 10 s)'
+  - en: '`aocs.mag_field_total` 5 000–70 000 nT'
+    fr: '`aocs.mag_field_total` 5 000–70 000 nT'
+  - en: Body rates falling ≤ 60 s
+    fr: Vitesses angulaires en baisse ≤ 60 s
+  if_not:
+    en: 'Refused: repeat step 3 or 4, then retry'
+    fr: 'Refusée : reprendre l''étape 3 ou 4, puis réessayer'
+- n: '6'
+  title:
+    en: Confirm the end power state
+    fr: Confirmer l'état d'alimentation final
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.wheels_enabled
+  expected:
+  - en: '`eps.pl_payload`, `eps.pl_fpa_cooler`, `eps.pl_prop` = 0'
+    fr: '`eps.pl_payload`, `eps.pl_fpa_cooler`, `eps.pl_prop` = 0'
+  - en: '`aocs.wheels_enabled` = 0'
+    fr: '`aocs.wheels_enabled` = 0'
+  - en: SoC steady or rising
+    fr: État de charge stable ou en hausse
+  go:
+    en: Only LEOP loads on; margin positive
+    fr: Seules les charges LEOP alimentées ; marge positive
+end_state:
+- en: Heater lines as logged in step 2
+  fr: Lignes de réchauffeurs comme consigné à l'étape 2
+- en: AOCS suite on, AOCS HK on; DETUMBLE on magnetometer and magnetorquers; GPS acquiring
+  fr: >-
+    Ensemble AOCS alimenté, HK AOCS actives ; DETUMBLE sur magnétomètre et magnétocoupleurs ; GPS en acquisition
+- en: Wheels disabled; payload, cooler and propulsion lines off
+  fr: Roues désactivées ; lignes charge utile, refroidisseur et propulsion coupées
+next_card:
+  id: LEOP-005
+  title:
+    en: Sun Acquisition
+    fr: Acquisition du Soleil
+  note: null
+signoff:
+  lead: eps_tcs
+  third: pass
+notes:
+- en: >-
+    [What this card does NOT power (and who does)] [table] Note the `aocs_wheels` EPS line (7) is the supply for
+    the WHOLE AOCS suite --- sensors, magnetorquers, GPS and wheel drive electronics alike --- so it must be energised
+    here; powering it does NOT enable the wheels (`aocs.wheels_enabled` 0x0260 stays 0 until COM-004, by design:
+    a power-line switch can never silently hand attitude authority back to the control loop).
+  fr: null
+- en: >-
+    Post-conditions: LEOP power state established exactly per the table above / DETUMBLE active with live magnetometer
+    telemetry / Power margin positive / LEOP log records which heater lines were energised DETUMBLE -> COARSE_SUN
+    handover; nothing to command)
+  fr: null
+- en: >-
+    C1 cut, background: That is: heater lines if (and only if) their zones need heat; the AOCS suite line; the magnetometer,
+    magnetorquers and GPS receiver devices; and the commanded transition to DETUMBLE. Everything else stays dark
+    and belongs to the commissioning card that uses it.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **SoC drops below 40%:** STOP, shed the last powered line (`EPS_POWER_OFF`), wait for charge
+    recovery > 60%, resume.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`AOCS_SET_MODE(mode=2)` refused with 0x0004:** the `aocs_wheels` line write did not take.
+    Re-issue `EPS_POWER_ON(line_index=7)`, verify `eps.pl_aocs_wheels`, retry.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Refused with 0x0A20 (no magnetometer):** the service 2 device command in Step 4 did not
+    take or the unit has failed. Re-issue `S2_AOCS_MAGNETOMETER(device_id=521, state=1)`; if it still refuses, this
+    is a hardware anomaly — there is no redundant magnetometer.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Refused with 0x0A21 (no magnetorquers):** re-issue `MTQ_ENABLE(enable=1)` and check per-rod
+    device states ( devices).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Body rates do not decrease in DETUMBLE:** verify `aocs.mag_enabled` = 1 and `aocs.mag_field_total`
+    plausible (a zeroed field means the magnetometer is off/failed). If rates increase, command `AOCS_SET_MODE(mode=0)`
+    (OFF) and investigate.
+  fr: null
+position_roles:
+  flight_director: Coordinate power-on sequence, GO/NO-GO decisions
+  eps_tcs: Command power lines, monitor power budget
+  aocs: Enable MAG/MTQ/GPS, command DETUMBLE
+  ttc: Monitor link quality throughout
+  fdir_systems: Monitor OBDH health, configure alarms
+source:
+  en: sim/configs/eosat1/procedures/leop/sequential_power_on.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/leop/sequential_power_on.md
+  baseline: 4a59821
+  index_name: Sequential Power-On
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (6 steps, 11 TCs, 311 words on the do side)
+  stats:
+    steps: 6
+    tc: 11
+    branches: 0
+    tlm_rows: 6
+    do_words: 311
+    brief_words: 264
+  flags:
+  - 'section-unmapped: ''What this card does NOT power (and who does)'' kept in notes'
+  - 'code-ref: `simulation.yaml`'
+  - 'hex-left: 0x0A20'
+  - 'hex-left: 0x0A21'
+  - 'hex-left: 0x0004'
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'tlm-derived: 6 of 21 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 7

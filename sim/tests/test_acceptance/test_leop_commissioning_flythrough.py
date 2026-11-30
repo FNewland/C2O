@@ -327,7 +327,7 @@ class TestLeopCommissioningFlyThrough:
         # Path A — ground SET_TIME, the immediate LEOP action.
         fly.verify(0x0A13, lambda v: int(v) == 0, "time_ref NONE before sync")
         true_cuc = int(datetime_to_cuc_seconds(eng._sim_time))
-        fly.send(9, 1, struct.pack(">I", true_cuc), label="SET_TIME")
+        fly.send(9, 128, struct.pack(">I", true_cuc), label="SET_TIME")
         fly.run(3)
         fly.verify(0x0A13, lambda v: int(v) == 1, "time_ref = GROUND")
         assert abs((fly.p(0x0309) or 0)
@@ -376,8 +376,8 @@ class TestLeopCommissioningFlyThrough:
     # ── COM-001: EPS checkout ───────────────────────────────────────
     def test_com_001_eps_checkout(self, fly):
         fly.hk_request(1)
-        fly.send(20, 3, struct.pack(">H", 0x0100), label="GET_PARAM bat_v")
-        fly.send(20, 3, struct.pack(">H", 0x0101), label="GET_PARAM soc")
+        fly.send(20, 1, struct.pack(">H", 0x0100), label="GET_PARAM bat_v")
+        fly.send(20, 1, struct.pack(">H", 0x0101), label="GET_PARAM soc")
         fly.verify(0x0105, lambda v: 30.2 <= v <= 34.0, "bus voltage")
         fly.verify(0x0101, lambda v: v > 60.0, "battery SoC")
         fly.verify(0x0107, lambda v: v > 30.0, "generation, wings + sun")
@@ -558,14 +558,14 @@ class TestLeopCommissioningFlyThrough:
     # ── COM-008: FDIR / protection functions ────────────────────────
     def test_com_008_protection_functions(self, fly):
         # S12 monitoring + S19 event-action inventory over the wire.
-        fly.send(12, 1, label="MON_ENABLE")
-        pk = fly.send(12, 12, label="MON_REPORT_DEFS")
-        assert any(p.secondary.service == 12 and p.secondary.subtype == 13
-                   for p in pk), "no TM(12,13) definition report"
-        pk = fly.send(19, 8, label="EA_REPORT_DEFS")
-        assert any(p.secondary.service == 19 and p.secondary.subtype == 128
-                   for p in pk), "no TM(19,128) event-action report"
-        fly.send(20, 3, struct.pack(">H", 0x0700), label="GET_PARAM fdir.level")
+        fly.send(12, 15, label="MON_ENABLE")
+        pk = fly.send(12, 8, label="MON_REPORT_DEFS")
+        assert any(p.secondary.service == 12 and p.secondary.subtype == 9
+                   for p in pk), "no TM(12,9) definition report"
+        pk = fly.send(19, 10, label="EA_REPORT_DEFS")
+        assert any(p.secondary.service == 19 and p.secondary.subtype == 11
+                   for p in pk), "no TM(19,11) event-action report"
+        fly.send(20, 1, struct.pack(">H", 0x0700), label="GET_PARAM fdir.level")
         fly.verify(0x0700, lambda v: int(v) == 0, "FDIR quiescent")
 
         # Commanded load-shed stages LATCH (2026-08c): stage 1 sheds the
@@ -646,18 +646,18 @@ class TestLeopCommissioningFlyThrough:
         fly.s8(79, 1, label="TTC_SET_DOWNLINK_MODE on")
         fly.s8(65, 1, label="TTC_SET_DATA_RATE HIGH")
         fly.run(2)
-        pk = fly.send(13, 1, struct.pack(">HH", 1, 0),
+        pk = fly.send(13, 128, struct.pack(">HH", 1, 0),
                       label="S13_CREATE_TRANSFER scene 1")
         rep = [p for p in pk if p.secondary.service == 13
-               and p.secondary.subtype == 2]
-        assert rep, "no TM(13,2) transfer-open report"
+               and p.secondary.subtype == 129]
+        assert rep, "no TM(13,129) transfer-open report"
         fly.run(2)
         fly.verify(0x062D, lambda v: int(v) == 1, "payload.transfer_active")
         p0 = fly.p(0x062E) or 0.0
         fly.run(15)
         assert (fly.p(0x062E) or 0.0) > p0, "0x062E not draining"
-        fly.send(13, 9, struct.pack(">H", 1), label="S13_REPORT_STATUS")
-        fly.send(13, 5, struct.pack(">H", 1), label="S13_END_TRANSFER")
+        fly.send(13, 133, struct.pack(">H", 1), label="S13_REPORT_STATUS")
+        fly.send(13, 132, struct.pack(">H", 1), label="S13_END_TRANSFER")
         fly.run(2)
         fly.verify(0x062D, lambda v: int(v) == 0, "transfer closed")
 

@@ -31,7 +31,7 @@ gmst_deg = 280.46061837 + 360.98564736629*(jd - 2451545.0)
 ```
 
 ### 3. TelecommandEncoder
-Generates SET_PARAM (S20.1) hex commands.
+Generates SET_PARAM (S20.3) hex commands.
 
 **Key methods**:
 - `float32_to_bytes(value)`: IEEE 754 float32 big-endian encoding

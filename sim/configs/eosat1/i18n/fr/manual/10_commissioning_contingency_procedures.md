@@ -163,7 +163,7 @@ Pendant la recette en orbite, consulter ce document dès qu'un comportement inat
 ### Défaillance : tension de la batterie sous le seuil minimal {#failure-battery-voltage-below-minimum-threshold}
 
 **Symptômes :**
-- Télémesure de tension de la batterie < 29.6 V (ou minimum défini)
+- Télémesure de tension de la batterie < 28.4 V (ou minimum défini)
 - Tension en baisse d'une balise à l'autre
 - Le délestage EPS est peut-être actif
 - Température de la batterie nominale
@@ -196,7 +196,7 @@ Pendant la recette en orbite, consulter ce document dès qu'un comportement inat
 - Pics transitoires ou écart durable observés
 - Corrélation avec les événements de commutation de charges
 
-**Procédure :** [CTG-022](../procedures/contingency/bus_failure_isolation.md) (bus_failure_isolation.md) ou [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
+**Procédure :** [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
 
 **Reprise :** envoyer une commande d'isolement pour identifier le chemin de distribution de puissance défaillant. Si le bus principal tombe en panne, transférer les charges sur le bus secondaire (CTG-017). Si les deux bus sont affectés, soupçonner un défaut de la batterie ou du régulateur — passer à CTG-013 ou contacter le directeur de vol. Ne revenir aux opérations normales qu'après 10 minutes de tension stable.
 
@@ -251,7 +251,7 @@ Pendant la recette en orbite, consulter ce document dès qu'un comportement inat
 ### Défaillance : commande de réglage du temps rejetée {#failure-time-set-command-rejected}
 
 **Symptômes :**
-- Commande S9.1 (`SET_TIME`) rejetée ou non acquittée
+- Commande S9.128 (`SET_TIME`) rejetée ou non acquittée
 - Valeur du temps dans l'OBC non mise à jour
 - L'OBC est peut-être dans un mode inadapté aux commandes de temps
 - Erreur de décalage temporel signalée dans la réponse
@@ -344,7 +344,7 @@ Pendant la recette en orbite, consulter ce document dès qu'un comportement inat
 
 **Procédure :** [CTG-002](../procedures/contingency/aocs_anomaly.md) (aocs_anomaly.md)
 
-**Reprise :** vérifier que l'AOCS est alimenté, que l'OBC est opérationnel et que les données des capteurs d'attitude sont valides. Contrôler la télémesure de santé des roues de réaction à la recherche de défauts mécaniques. Renouveler la commande d'amortissement après un bref délai. Si l'AOCS ne répond toujours pas, confirmer que le senseur stellaire et le gyromètre sont alimentés. Passer à CTG-026 si une roue de réaction est soupçonnée d'être bloquée.
+**Reprise :** vérifier que l'AOCS est alimenté, que l'OBC est opérationnel et que les données des capteurs d'attitude sont valides. Contrôler la télémesure de santé des roues de réaction à la recherche de défauts mécaniques. Renouveler la commande d'amortissement après un bref délai. Si l'AOCS ne répond toujours pas, confirmer que le senseur stellaire et le gyromètre sont alimentés. Passer à CTG-007 si une roue de réaction est soupçonnée d'être bloquée (CTG-026 y est fusionnée).
 
 ---
 
@@ -356,7 +356,7 @@ Pendant la recette en orbite, consulter ce document dès qu'un comportement inat
 - Vibrations mécaniques ou bruit de frottement détectés sur le satellite
 - Couple produit par la roue sensiblement réduit
 
-**Procédure :** [CTG-026](../procedures/contingency/aocs_actuator_stuck_recovery.md) (aocs_actuator_stuck_recovery.md) ou [CTG-007](../procedures/contingency/reaction_wheel_anomaly.md) (reaction_wheel_anomaly.md)
+**Procédure :** [CTG-007](../procedures/contingency/reaction_wheel_anomaly.md) (reaction_wheel_anomaly.md)
 
 **Reprise :** si la roue est bloquée, ne pas forcer — confirmer le défaut dans la télémesure. L'AOCS peut continuer avec 2 roues sur 3 ; isoler la roue défaillante et utiliser les roues redondantes pour le contrôle d'attitude. Envoyer une commande d'impulsion mécanique (brève accélération inverse) pour libérer la roue si cela ne présente pas de danger. Si la roue reste bloquée, la documenter pour analyse après mission et continuer avec les actionneurs disponibles.
 
@@ -564,7 +564,7 @@ Pendant la recette en orbite, consulter ce document dès qu'un comportement inat
 - Bus redondant non activé
 - Distribution de puissance inchangée
 
-**Procédure :** [CTG-022](../procedures/contingency/bus_failure_isolation.md) (bus_failure_isolation.md) ou [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
+**Procédure :** [CTG-017](../procedures/contingency/bus_failure_switchover.md) (bus_failure_switchover.md)
 
 **Reprise :** vérifier que le matériel de basculement de l'EPS fonctionne. Rechercher des conditions de tension empêchant la commutation (un forçage manuel du seuil peut être nécessaire). Confirmer que le bus secondaire est sain avant de renouveler la tentative. Si la commande de basculement échoue encore, soupçonner un défaut du micrologiciel de l'EPS ou du matériel de commutation. Faire remonter au directeur de vol et poursuivre les essais de redondance restants sur les autres systèmes.
 

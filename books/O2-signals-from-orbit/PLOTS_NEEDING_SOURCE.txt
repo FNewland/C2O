@@ -1,0 +1,55 @@
+Signals from Orbit — plots with no published script (edition 2, revision 4, series pass, 28 Nov 2026)
+
+In the series pass 184 of the book's 208 plots were rebuilt by scripts now kept in scripts/ (see
+scripts/README.txt); each of those captions names its script. The 24 plots below were not rebuilt. Their print
+copies are the revision-3 images, tinted onto the page colour; their text prints at about 4.5-6 pt, below the
+series minimum of 7 pt, and they are not in the series figure style (Montserrat, series palette).
+
+Why they were not rebuilt: the original scripts named in their captions were never kept with the book's sources,
+and a rebuild from the recordings could not reproduce every number the text quotes from the figure (the book's
+rule is that a rebuilt figure must reproduce every quoted number, so the measured originals were kept), or the
+figure is a held measured result (ch08_tms_spectrum, ch14_gmsk_demods, ch16_ber_curves, ch17_noise_floor).
+
+To finish: write the script, check that it reproduces every number quoted in the caption and the text, save the
+PNG at figsize=(4.43, h) in with tools/sfo_series_style.py, put it in fig_src/, run
+    python3 tools/tint_png.py fig_src/<name>.png fig/<name>.png
+and change the caption's source line to the new script.
+
+plot                       label        file       script named in the caption (marked "not yet published")
+appD_tms_h                 fig:appD-2   appD.tex   scripts/appD-E/appD_tms_h.py
+appE_ws5_ber               fig:appE-12  appE.tex   (none named)
+appE_ws5_blind_accuracy    fig:appE-11  appE.tex   (none named)
+appE_ws5_doppler           fig:appE-10  appE.tex   (none named)
+appE_ws5_spectra           fig:appE-9   appE.tex   (none named)
+ch01_real_bandwidth        fig:ch01-9   ch01.tex   the station recordings; scripts/ch01_figs.py
+ch04_flyby_fit             fig:ch04-14  ch04.tex   scripts/ch04_figs.py
+ch04_tle_age               fig:ch04-6   ch04.tex   scripts/ch04_figs.py
+ch06_measured_vs_budget    fig:ch06-10  ch06.tex   scripts/ch06_figs.py
+ch08_tms_spectrum          fig:ch08-10  ch08.tex   scripts/ch08_figs.py
+ch11_doppler_pass          fig:ch11-9   ch11.tex   scripts/ch11_carrier.py
+ch12_line_real             fig:ch12-3   ch12.tex   scripts/ch12_timing.py
+ch13_accuracy_vs_snr       fig:ch13-11  ch13.tex   scripts/ch13_figs.py
+ch13_confusion             fig:ch13-9   ch13.tex   scripts/ch13_figs.py
+ch13_feature_scatter       fig:ch13-7   ch13.tex   scripts/ch13_figs.py
+ch13_pitfalls              fig:ch13-14  ch13.tex   scripts/ch13_figs.py
+ch14_gmsk_demods           fig:ch14-14  ch14.tex   scripts/ch14_figs.py
+ch14_mc_detectors          fig:ch14-12  ch14.tex   scripts/ch14_figs.py
+ch16_ber_curves            fig:ch16-8   ch16.tex   scripts/ch16_codes.py
+ch17_matched_pairs         fig:ch17-8   ch17.tex   scripts/ch17_measure.py
+ch17_noise_floor           fig:ch17-14  ch17.tex   scripts/ch17_measure.py
+ch17_trials_needed         fig:ch17-5   ch17.tex   scripts/ch17_threshold_fit.py
+lab16_sync                 fig:lab16-1  lab16.tex  scripts/lab16_ax25.py
+lab17_thresholds           fig:lab17-1  lab17.tex  scripts/lab17_ccsds.py
+Scripts that the text (not a caption) tells the reader to run, which do not exist in scripts/ (the text now says
+"not yet published with the book's sources" at the first mention of each):
+  ch11.tex  scripts/ch11_carrier.py (exercise)          ch15.tex  scripts/ch13_15/common.py (two places)
+  ch16.tex  scripts/ch16_frames.py, scripts/ch16_codes.py (checks quoted in the text)
+  ch17.tex  scripts/ch17_threshold_fit.py (exercise)    ch04.tex / lab04.tex  scripts/ch04-06/canvas_timescale.py,
+            scripts/ch04-06/tle_aug.py
+  lab02 scripts/lab02_figs.py   lab03 scripts/lab03_figs.py   lab04 scripts/lab04_predict.py
+  lab05 scripts/lab05_noise.py  lab13 scripts/lab13_classify.py   lab14 scripts/lab14_burst_to_bits.py
+  lab15 scripts/lab15_descramble.py   lab16 its scripts/ folder (lab16_ax25.py etc.)   lab17 lab17_ccsds.py etc.
+  lab07 lab07_friis.py   lab09 lab09_choose.py
+  appE  scripts/appD-E/make_demo_dataset.py (and the checker JSON behind Figure E.14; that figure is redrawn
+        from digitised values)
+Labs 6, 10, 11 and 12 now point to the verbatim lab scripts in scripts/labs-recordings/.

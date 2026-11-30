@@ -23,7 +23,7 @@ operational awareness is fully transferred to the incoming shift team.
 |---|---|---|
 | obdh.mode | 0x0300 | 0 (NOMINAL) or current mode |
 | eps.bat_soc | 0x0101 | Current value (record) |
-| eps.bus_voltage | 0x0105 | > 32.1 V nominal |
+| eps.bus_voltage | 0x0105 | > 28.8 V nominal |
 | eps.power_gen | 0x0107 | Current value |
 | eps.power_cons | 0x0106 | Current value |
 | eps.eclipse_flag | 0x0108 | Current sun/eclipse state |
@@ -104,7 +104,7 @@ ranging session), brief incoming TT&C operator on required actions.
 **GO/NO-GO:** Contact schedule reviewed and understood — proceed.
 
 ### Step 4: Verify Stored Commands and Schedule
-**TC:** `LIST_SCHEDULE` (Service 11, Subtype 17) — Request onboard schedule summary
+**TC:** `LIST_SCHEDULE` (Service 11, Subtype 16) — Request onboard schedule summary
 **Verify:** Review all time-tagged commands in the schedule:
 - Confirm all scheduled commands are still valid and intended
 - Verify execution times against updated orbit prediction
@@ -147,3 +147,5 @@ relevant position operator to update.
 - If telemetry is unavailable (no link): Handover proceeds based on last known
   telemetry state. Incoming FD is briefed on the gap and expected next contact. All
   last-known values are clearly identified as stale.
+
+**NEXT:** NOM-001 (Pass Startup)

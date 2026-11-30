@@ -113,7 +113,7 @@ OFF --> STANDBY --> IMAGING --> STANDBY --> OFF
 ```
 
 - **De OFF à STANDBY** : sur commande sol via `PAYLOAD_SET_MODE` (mode=1). Le refroidisseur du FPA
-  reste ARRÊTÉ : depuis le 2026-11-03, le mode STANDBY ne le fait pas fonctionner (et `PAYLOAD_SET_MODE` (mode=1)
+  reste ARRÊTÉ : depuis le 2026-11-03, le mode STANDBY ne le fait pas fonctionner (et `PAYLOAD_SET_MODE` (mode=1)
   l'arrête). Le détecteur non refroidi se stabilise vers +10 °C.
 - **Préparation de la prise de vue (STANDBY, refroidisseur en marche)** : `FPA_COOLER` (on=1, fonction S8 43) au moins
   10 minutes avant la fenêtre de prise de vue. Depuis l'équilibre non refroidi de +10 °C,
@@ -220,8 +220,8 @@ en violation, et rien ne déclenche d'alarme.
 |-------------------|----------|---------------|--------------------------------------|
 | PAYLOAD_SET_MODE  | S8,S1    | mode (0/1/2/3) | Régler le mode de fonctionnement de la charge utile |
 | HK_REQUEST        | S3,S27   | sid=6         | Demander le paquet de servitude de la charge utile |
-| GET_PARAM         | S20,S3   | param_id      | Lire un paramètre individuel de la charge utile |
-| SET_PARAM         | S20,S1   | param_id, val | Modifier un paramètre de configuration de la charge utile |
+| GET_PARAM         | S20,S1   | param_id      | Lire un paramètre individuel de la charge utile |
+| SET_PARAM         | S20,S3   | param_id, val | Modifier un paramètre de configuration de la charge utile |
 
 ### 7.1 Séquence de prise de vue type {#71-typical-imaging-sequence}
 

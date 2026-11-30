@@ -4,7 +4,7 @@
 proves every declared parameter is reachable and every HK member is produced.
 This is the missing direction — a value the models publish into
 ``engine.params`` that the catalogue never names.  Such a parameter is
-*undownlinkable*: no HK structure can carry it, S20.3 refuses the id, the MCS
+*undownlinkable*: no HK structure can carry it, S20.1 refuses the id, the MCS
 has no name, unit or limit for it, and nothing fails, so the gap is invisible.
 
 That is exactly how `0x0424` / `0x0425` (the FPA cooler floor and margin, the

@@ -18,7 +18,7 @@ ties:
 sources:
   - design/tests/test_api/diagram_seed.py (the EOSAT-1-like study)
   - design/configs/margin_policy.yaml (textbook Table 8.3 ladder: 20 / 15 / 10 %)
-  - design/docs/oer/chapters/08_architecture_interfaces_budgets.md (§ 8.4.2, Table 8.3)
+  - books/D1-concurrent-spacecraft-design/chapters/08_architecture_interfaces_budgets.md (§ 8.4.2, Table 8.3)
 
 setup:
   - python: {call: "video/c2ovideo/helpers.py:seed_spacecdf_eosat", app: spacecdf, save: study}

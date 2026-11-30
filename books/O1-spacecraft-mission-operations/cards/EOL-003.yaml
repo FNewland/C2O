@@ -1,0 +1,211 @@
+# EOL-003 — new card written by drafting agent D5 (Nov 2026) for Book 2 Chapter 19. Ground-only card: it sends no
+# telecommand (like the advisory CTG-020). The obligations come from public Canadian and international sources, verified
+# 28-29 Nov 2026 (review/D5.md): ISED SMSE-009-26 and the N2 conditions of licence; Remote Sensing Space Systems
+# Regulations SOR/2007-66; Registration Convention Art. IV(3). Schema: cards/SCHEMA.md. generated: false.
+schema: ops-card/1
+id: EOL-003
+family: EOL
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Disposal Reporting and Close-Out
+  fr: Rapports de retrait et clôture
+phase:
+  en: End of life (after the last emission)
+  fr: Fin de vie (après la dernière émission)
+lead: flight_director
+support:
+- aocs
+- propulsion
+- fdir_systems
+go_authority: flight_director
+duration:
+  en: 60 days for the final report; tracking until re-entry
+  fr: 60 jours pour le rapport final ; suivi jusqu'à la rentrée
+revision:
+  id: '0.1'
+  date: '2026-11-29'
+  note:
+    en: New card (Book 2 draft, agent D5). Ground actions only.
+    fr: Nouvelle fiche (brouillon du livre 2, agent D5). Actions au sol uniquement.
+objective:
+  en: Report the disposal to every authority that licensed or registered EOSAT-1, close the archive and follow the orbit to re-entry.
+  fr: >-
+    Rendre compte du retrait à chaque autorité qui a autorisé ou immatriculé EOSAT-1, clore l'archive et suivre
+    l'orbite jusqu'à la rentrée.
+trigger: null
+entry_state:
+  en: 'EOL-002 end state: spacecraft silent, loss of signal confirmed at two passes.'
+  fr: 'État final d''EOL-002 : satellite silencieux, perte du signal confirmée à deux passages.'
+preconditions:
+- en: EOL-002 complete; time of last emission logged
+  fr: EOL-002 achevée ; heure de la dernière émission consignée
+- en: 'NOM-014 disposal data to hand: orbit, delta-V used, residual propellant and tank pressure'
+  fr: 'Données de retrait de NOM-014 disponibles : orbite, delta-V consommé, propergol et pression résiduels'
+- en: 'EOL-001 and EOL-002 records to hand: final state of charge, wheels, lines, event-actions'
+  fr: 'Relevés d''EOL-001 et d''EOL-002 disponibles : état de charge final, roues, lignes, actions sur événement'
+telemetry: []
+background:
+  en: >-
+    The 60-day clock starts at decommissioning. The removal notice is sent years later, after re-entry, so the
+    tracking duty must have a named owner after the team disbands.
+  fr: >-
+    Le délai de 60 jours court à partir de la mise hors service. L'avis de retrait est envoyé des années plus tard,
+    après la rentrée : l'obligation de suivi doit donc avoir un responsable nommé après la dissolution de l'équipe.
+abort:
+- kind: IF
+  text:
+    en: Any station reports a carrier from EOSAT-1 — log it, inform the FD, include it in the final report; do not command.
+    fr: Une station signale une porteuse d'EOSAT-1 — la consigner, informer le DV, l'inclure dans le rapport final ; ne pas commander.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Record the end of operations
+    fr: Consigner la fin des opérations
+  who: flight_director
+  action:
+  - en: Log the decommissioning date and the time of the last emission; start the 60-day clock.
+    fr: Consigner la date de mise hors service et l'heure de la dernière émission ; lancer le délai de 60 jours.
+  expected:
+  - en: Log entry signed; deadline for Step 4 set
+    fr: Entrée de journal signée ; échéance de l'étape 4 fixée
+- n: '2'
+  title:
+    en: Final orbit and lifetime
+    fr: Orbite finale et durée de vie
+  who: aocs
+  action:
+  - en: >-
+      Flight dynamics fits the last orbit (GPS before silence) and predicts the residual lifetime at mean solar activity
+      and at solar minimum, stating the method.
+    fr: >-
+      La dynamique du vol ajuste la dernière orbite (GPS avant le silence) et prévoit la durée de vie résiduelle à
+      activité solaire moyenne et au minimum solaire, en précisant la méthode.
+  expected:
+  - en: Residual lifetime < 5 years at solar minimum, or the shortfall stated
+    fr: Durée de vie résiduelle < 5 ans au minimum solaire, ou l'écart déclaré
+- n: '3'
+  title:
+    en: Notify the space situational awareness provider
+    fr: Informer le fournisseur de surveillance de l'espace
+  who: flight_director
+  action:
+  - en: Operations ended; no manoeuvre capability; last orbit; contact point for the remaining years.
+    fr: Fin des opérations ; aucune capacité de manœuvre ; dernière orbite ; contact pour les années restantes.
+  expected:
+  - en: Acknowledgement received
+    fr: Accusé de réception reçu
+- n: '4'
+  title:
+    en: Final debris-mitigation report to ISED
+    fr: Rapport final de réduction des débris à ISDE
+  who: flight_director
+  action:
+  - en: >-
+      Disposal manoeuvres, propellant residue, passivation state (battery, wheels, pressurant), end of emissions,
+      predicted re-entry, any residual risk.
+    fr: >-
+      Manœuvres de retrait, reliquat de propergol, état de passivation (batterie, roues, pressurisant), fin des
+      émissions, rentrée prévue, tout risque résiduel.
+  expected:
+  - en: Submitted within 60 calendar days of decommissioning; reference logged
+    fr: Soumis dans les 60 jours civils suivant la mise hors service ; référence consignée
+- n: '5'
+  title:
+    en: Remote-sensing licence and registry
+    fr: Licence de télédétection et immatriculation
+  who: flight_director
+  action:
+  - en: >-
+      Confirm the remote-sensing authority holds the notice of discontinued operation; send the registry office the
+      status change for the national register.
+    fr: >-
+      Confirmer que l'autorité de télédétection détient l'avis de cessation d'exploitation ; transmettre au bureau
+      d'immatriculation le changement de statut pour le registre national.
+  expected:
+  - en: Both confirmations logged
+    fr: Les deux confirmations consignées
+- n: '6'
+  title:
+    en: Close the archive
+    fr: Clore l'archive
+  who: fdir_systems
+  action:
+  - en: Telemetry archive, operations log, cards with redlines, anomaly records and the disposal report to the mission archive.
+    fr: >-
+      Archive de télémesure, journal des opérations, fiches annotées, dossiers d'anomalies et rapport de retrait vers
+      l'archive de mission.
+  expected:
+  - en: Archive closed and checksummed; owner named
+    fr: Archive close et contrôlée par somme de contrôle ; responsable nommé
+- n: '7'
+  title:
+    en: Track to re-entry
+    fr: Suivre jusqu'à la rentrée
+  who: flight_director
+  action:
+  - en: >-
+      Name an owner. Review the decay prediction at least yearly. After re-entry, notify ISED of the removal and give
+      the registry office the date for the UN register.
+    fr: >-
+      Nommer un responsable. Revoir la prévision de décroissance au moins une fois par an. Après la rentrée, notifier
+      le retrait à ISDE et transmettre la date au bureau d'immatriculation pour le registre de l'ONU.
+  expected:
+  - en: Removal notice sent; card closed
+    fr: Avis de retrait envoyé ; fiche close
+end_state:
+- en: Final report filed with ISED; SSA provider, licensing and registry authorities informed
+  fr: Rapport final déposé auprès d'ISDE ; fournisseur de surveillance, autorités de licence et d'immatriculation informés
+- en: Archive closed; tracking owner named until re-entry
+  fr: Archive close ; responsable du suivi nommé jusqu'à la rentrée
+next_card:
+  id: null
+  title: null
+  note:
+    en: Last card of the EOSAT-1 set
+    fr: Dernière fiche du jeu EOSAT-1
+signoff:
+  lead: flight_director
+  third: pass
+notes:
+- en: >-
+    Sources (see Chapter 19 §19.4 and review/D5.md). ISED N2 conditions of licence §19.3 (notice at least 6 months
+    before decommissioning; final debris-mitigation report no later than 60 calendar days after decommissioning) and
+    §15 (notify ISED of the removal); ISED SMSE-009-26 D4-D5 (SSA service for the operational life), D10 (de-orbit no
+    later than five years after end of operational life). Remote Sensing Space Systems Regulations SOR/2007-66 s.12(f)
+    (notify the Minister without delay of a decision to discontinue operation) and s.23(2) (report within 21 days if a
+    satellite becomes inoperable). Registration Convention Art. IV(3) (State of registry notifies the UN Secretary-General
+    of objects no longer in Earth orbit).
+  fr: null
+- en: >-
+    The 'Pass / station' sign-off field is used for the date of each step; this card spans weeks to years.
+  fr: null
+position_roles:
+  flight_director: Owns every notification and the close-out
+  aocs: Flight dynamics specialist (support duty at the Flight Dynamics console) produces the final orbit and lifetime
+  propulsion: Supplies the propellant and pressurant figures for the report
+  fdir_systems: Closes the archive
+source:
+  en: none (new card, Book 2 Chapter 19); ground actions only
+  fr: aucune (nouvelle fiche, livre 2, chapitre 19) ; actions au sol uniquement
+  baseline: 9392b2c
+  index_name: null
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: 7 ground steps, no TC; written for the book by D5
+  stats:
+    steps: 7
+    tc: 0
+    branches: 0
+    tlm_rows: 0
+  flags:
+  - 'ground-only: no telecommand, like CTG-020'
+  - 'regulatory content: re-verify ISED pages before publication (last checked 28-29 Nov 2026)'
+  incoming_refs: 0

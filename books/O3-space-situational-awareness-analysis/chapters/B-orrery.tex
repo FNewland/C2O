@@ -1,0 +1,336 @@
+% Appendix B: Orrery reference (writer W4)
+\sloppy
+\chapter{Orrery reference}\label{ch:B}
+
+This appendix is a practical reference to Orrery for readers who want to reproduce the book's
+results or extend the tool: how to install it, run it on synthetic and on real data, what its data
+model and assessment contract look like, which API endpoints serve what, how to build the snapshot
+report used for the live figures, and how to add a new indicator, worked through end to end. It
+describes the repository as of 13 November 2026; the README and \texttt{docs/USER\_GUIDE.md} in the
+repository are the living versions.
+
+\section{Installing}\label{sec:B-install}
+
+Orrery needs Python 3.11 or later and, for the web front end, Node.js. From a clone of the
+repository:
+\begin{lstlisting}[language=bash]
+python -m venv .venv && . .venv/bin/activate
+pip install -e '.[dev]'                  # Python package, CLI "orrery", test tools
+cd web && npm install && cd ..           # web front end (optional)
+pytest                                   # offline test suite
+\end{lstlisting}
+Optional extras are \texttt{[optical]} (Gaia DR3 star matching for the ground image chain) and
+\texttt{[e2e]} (headless browser checks of every view).
+
+\subsection{The demo dataset}
+Every chapter's exercises can be done on a synthetic dataset that needs no network:
+\begin{lstlisting}[language=bash]
+scripts/demo.sh            # init-db, demo-data (5000 objects), ingest --offline, analyze, serve :8000
+cd web && VITE_MOCK=0 npm run dev        # http://127.0.0.1:5173
+\end{lstlisting}
+or by hand, with a database of your own:
+\begin{lstlisting}[language=bash]
+export ORRERY_DB_URL=sqlite:////tmp/book.db
+orrery init-db
+orrery demo-data --objects 5000 --seed 1
+orrery ingest --offline       # recorded fixtures in the exact upstream formats, stored as *_demo
+orrery analyze                # analytics, then every assessor with history backfill
+orrery serve                  # API on http://127.0.0.1:8000
+\end{lstlisting}
+\orrery{analyze} takes a few minutes for 5,000 objects (conjunction screening dominates). The demo
+data are synthetic and marked so everywhere: every source name ends in \texttt{\_demo}, objects are
+named \texttt{DEMO \ldots} with catalogue numbers from 700000, provenance labels say ``(demo
+data)'', and the web shows a \emph{Demo data} badge. Recorded fixtures ingested with
+\texttt{--offline} are also stored under \texttt{<source>\_demo}, so nothing in a demo database is
+ever presented as a real source. Figures in this book made from it are labelled ``Orrery demo data
+(synthetic)''.
+
+\section{Running on real data}\label{sec:B-live}
+
+One script pulls every source, analyses the data, starts the API and web app and keeps them fresh:
+\begin{lstlisting}[language=bash]
+scripts/live.sh              # first run 10-15 minutes; Ctrl-C stops it
+scripts/live.sh --serve      # open the app on the data you already have
+scripts/live.sh --refresh    # pull and analyse once, no app (for cron)
+\end{lstlisting}
+Credentials go in \texttt{\textasciitilde/.orrery-secrets} (outside the repository, mode 600):
+\texttt{SPACETRACK\_USER} and \texttt{SPACETRACK\_PASSWORD} for a free Space-Track account
+(strongly recommended), and optionally \texttt{DISCOS\_TOKEN} for ESA DISCOS masses and sizes.
+Sources that need something you have not supplied are skipped and named. The database is
+\texttt{data/live.db}; \texttt{REFRESH\_HOURS} (default 3) sets how often the running app re-pulls.
+
+Each run prints one line per source: \emph{ok}, \emph{skipped}, \emph{failed} or \emph{halted}.
+Orrery is deliberately polite to its sources (\cref{ch:03}): it respects published rate limits,
+caches, keeps request history and back-off state in the database (table \texttt{system\_state}) so
+that a restart cannot burst a source, and \emph{halts} a source on an unexpected response so it is
+never hammered. \orrery{orrery refresh --retry} tries halted sources again. Cursors and
+download-once markers advance only after a run's records are stored, so a failed request is
+repeated next time rather than lost.
+
+Adapters built from documentation but not yet checked against the live service carry
+\texttt{format\_verified = False} and run only when enabled: \texttt{scripts/live.sh} enables them
+by default (\texttt{ORRERY\_ENABLE\_UNVERIFIED=1}); to run only some, set
+\texttt{ORRERY\_ENABLE\_UNVERIFIED=0} and list them in \texttt{ORRERY\_ENABLE\_SOURCES}.
+
+For a public deployment, read each source's terms first (\cref{sec:16-ethics}). Setting
+\texttt{ORRERY\_PUBLIC\_EXCLUDE\_SOURCES=spacetrack\_gp,spacetrack\_cdm,spacetrack\_tip} keeps
+Space-Track records out of every public endpoint (they are still used internally), and licensed
+records (\texttt{access} other than \texttt{public}) are never returned by any public endpoint.
+
+\subsection{The live snapshot used in this book}
+Figures labelled ``Orrery live snapshot, 13 Nov 2026'' were made from a database built by
+\texttt{scripts/live.sh} on that day and analysed with \orrery{orrery assess}. Figure scripts read a
+\emph{copy} of it (Orrery writes caches into the database it reads), show aggregates only, never
+republish Space-Track element sets, and fall back to frozen aggregate values stored beside the
+script when the database is absent, so that \texttt{make figures} is deterministic.
+
+\section{Data model}\label{sec:B-data}
+
+Orrery stores everything in one relational database (SQLite by default, any SQLAlchemy URL in
+\texttt{ORRERY\_DB\_URL}). The tables and their Pydantic models
+(\orrery{orrery/store/schema.py}, \orrery{orrery/core/models.py}) are in \cref{tab:B-tables}.
+Every record carries a \texttt{source} (demo sources end in \texttt{\_demo}; values Orrery computes
+use \texttt{orrery}; curated reference facts use \texttt{curated} or \texttt{curated\_systems}) and an
+\texttt{access} level; public reads go through \orrery{store.repo.load}, which filters both.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Orrery's main tables.}
+\label{tab:B-tables}
+\begin{tabularx}{\textwidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\normalfont Table & Contents \\
+\midrule
+objects & One row per catalogued object (SpaceObject): designators, names, type, owner, operator, launch and decay dates, status, RCS, mass and area, field provenance \\
+orbit\_states & Element sets and state vectors (OMM mean elements or Cartesian) with epoch and source; \texttt{latest\_orbit\_states} points to the newest per object, source and access \\
+conjunctions & Close approaches from Orrery's screening, SOCRATES and CDMs, with $\Pc$, maximum $\Pc$, dilution flags and hard-body radius mode \\
+reentry\_predictions & Re-entry windows from TIP messages, lifetime and drag models \\
+launches & Launch Library 2 entries with status and NET \\
+index\_values & Time series of scalar indices: space weather (Kp, Ap, Hp30, F10.7, NOAA scales), mission and orbit health, lifetimes \\
+tracking\_observations, light\_curves & Angles and photometry from Orrery's ground image chain and other observers \\
+health\_observations & Evidence about mission health (beacons, status codes) \\
+indicator\_points & Tidy indicator histories: indicator, subject, time, value, lower, upper, source, components (including the basis) \\
+incidents & Incident register with objects, sources, class, OSI, verification, licence layer \\
+service\_status, notices & Per-member status of critical systems (e.g.\ GNSS PRN health) and operator notices (NANU, NAGU, OSPO) \\
+mission\_records & Mission metadata from OSCAR, GCAT, CEOS and curated lists \\
+assessments & Cached Assessment JSON per \texttt{<tier>/<subject>}, plus chart payloads and the forecast and replay caches \\
+source\_status, source\_arrivals, system\_state & Per-source health, the data clock, cursors and back-off state \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The pipeline and the command line}\label{sec:B-cli}
+
+Data move in three stages: \emph{ingest} adapters write records; \emph{analytics}
+(\orrery{orrery analyze}) compute per-object products (registry merge, mission types, manoeuvres,
+launches, re-entries, conjunctions, health, lifetimes, spectrum, footprint, groups); and the
+\emph{risk assessors} (\orrery{orrery assess}) turn them into indicator histories and cached
+Assessments. The runner (\orrery{orrery/risk/runner.py}) discovers every module
+\texttt{orrery/risk/<domain>/assess*.py} that defines \texttt{assess}, and runs them in order of
+their \texttt{ORDER}: 10--29 environment domains, 30 environment overall, 40--59 infrastructure
+systems, 60 infrastructure overall, 70--89 asset groups, 90 assets overall, 95 incidents, 96
+forecast and replay caches. Each later assessor reads earlier results from the cache. After all of
+them the runner builds the landing-page overview.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Orrery commands.}
+\label{tab:B-cli}
+\begin{tabularx}{\textwidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\normalfont Command & What it does \\
+\midrule
+init-db & Create or upgrade the database schema \\
+demo-data [--objects N --seed S] & Write the synthetic demo dataset \\
+ingest [--source S] [--offline] & Run adapters (offline: recorded fixtures, stored as demo) \\
+refresh [--only ...] [--retry] & Pull every enabled live source, then analyse \\
+analyze [--no-backfill] & Analytics, then all assessors with history backfill \\
+assess [--backfill --since Y] [--only D] & Assessors only; \texttt{--only} reruns one domain \\
+serve [--port P] & Start the API \\
+scheduler & Run the source scheduler continuously \\
+protect ID ... & Add objects Orrery screens itself against the catalogue \\
+calibrate-errors & Refit the GP error model against SupGP pairs (\cref{ch:04}) \\
+task-plan, task-draft & Plan observations on free robotic telescopes \\
+optical-simulate, optical-process & Synthetic frames; the ground image chain on FITS frames \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The assessment contract}\label{sec:B-contract}
+
+Every subject in every tier (the environment and its domains, each critical system, each country,
+sector, operator, constellation and object) is described by one shape, the \texttt{Assessment}
+(\orrery{orrery/risk/contracts.py}, mirrored in \texttt{web/src/api/assessment.ts}), and the web
+app renders any Assessment with one page template. Its fields answer the six questions of the book's
+framing:
+\begin{description}
+  \item[\texttt{subject}, \texttt{as\_of}] what is assessed and when;
+  \item[\texttt{status}] score 0--10 (higher is worse), 90\,\% interval, band, word, one-sentence
+        summary, optional rank interval and changes over 7, 30 and 365 days (\cref{ch:13});
+  \item[\texttt{dimensions}] hazard, exposure, vulnerability and lack of coping capacity, each
+        with a score, interval, indicators and drivers;
+  \item[\texttt{indicators}] each with value, interval, score and score interval, reference
+        (goalposts with their source), change, Theil--Sen trend with labelled change points
+        (\cref{ch:14}), history, forecast, data age and note;
+  \item[\texttt{drivers}, \texttt{change}] the main contributors in plain words, and a waterfall
+        explaining the latest change;
+  \item[\texttt{forecast}] method, horizon, scenarios with fans, skill statement, ``not included''
+        list (\cref{ch:15});
+  \item[\texttt{vulnerable\_points}, \texttt{incidents}, \texttt{breakdowns}] weakest shells,
+        objects, nodes or members; the incident summary with an exposure-normalised rate; shares by
+        country, sector or operator with HHI and Shapley method flags (\cref{ch:12});
+  \item[\texttt{children}, \texttt{extras}, \texttt{provenance}] sub-subjects, tier-specific chart
+        payloads, and sources with licences and data ages, method cards, caveats and the demo flag
+        (\cref{ch:16}).
+\end{description}
+Builders in \orrery{orrery/risk/core/assessment.py} (\texttt{indicator}, \texttt{dimension},
+\texttt{status\_from\_dimensions}, \texttt{top\_drivers}, \texttt{provenance}) compute these the same
+way in every tier. Every indicator is registered (\orrery{orrery/risk/registry.py}) and has a method
+card \texttt{docs/methods/<id>.md} with front matter (\texttt{title}, \texttt{tier},
+\texttt{summary}, \texttt{unit}, \texttt{sources}) and sections ``What it shows'', ``How it is
+computed'', ``Reference values'', ``Data sources'', ``Caveats'' and ``A misreading to avoid''; the
+repository holds about 130 cards.
+
+\section{The API}\label{sec:B-api}
+
+All endpoints are \texttt{GET}, return public records only, answer 404 for unknown subjects and bound
+their query parameters. \Cref{tab:B-api} lists the main groups; the interactive schema is served by
+the running API at \texttt{/docs}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Main API endpoints.}
+\label{tab:B-api}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\ttfamily}p{0.45\textwidth} X@{}}
+\toprule
+\normalfont Endpoint & Serves \\
+\midrule
+/api/overview & The three tiers, what changed this week, recent incidents \\
+/api/assess/\allowbreak\{tier\}[/\allowbreak\{subject\}] & Cached or on-demand Assessments \\
+/api/indicators/\allowbreak\{id\} & An indicator's history for a subject \\
+/api/methods[/\allowbreak\{id\}] & Method cards \\
+/api/incidents[/\allowbreak\{id\}],\allowbreak  /api/incidents/analysis & Incident register; rates, F--N, causes, breakdowns, swim lanes \\
+/api/environment/\allowbreak\{shells,\allowbreak history,\allowbreak forecast,\allowbreak  critical-objects,\allowbreak collision-rates\} & Orbits charts \\
+/api/spaceweather/\allowbreak\{now,\allowbreak history,\allowbreak drag-stress\} & Space weather and the Drag Stress Index \\
+/api/atmosphere/load,\allowbreak  /api/ground/\allowbreak\{reentries,\allowbreak exposure\} & Atmospheric loading; re-entry ground and air risk \\
+/api/infrastructure/\allowbreak\{systems,\allowbreak graph,\allowbreak stress-tests\} & Critical systems, dependency graph, stress tests \\
+/api/assets/\allowbreak\{groups,\allowbreak profiles,\allowbreak flows\},\allowbreak  /api/assets/object/\allowbreak\{id\}/risk & Group league tables, archetypes, flows; one object's risk \\
+/api/forecast/horizon/\allowbreak\{24h,\allowbreak 7d,\allowbreak 1y,\allowbreak 10y\},\allowbreak  /api/forecast/boundaries & Forecast horizons and critical boundaries \\
+/api/replay/\allowbreak\{timeline,\allowbreak sky,\allowbreak chapters,\allowbreak compare\} & The space-age replay \\
+/api/objects[/\allowbreak\{id\}],\allowbreak  /api/conjunctions,\allowbreak  /api/reentries,\allowbreak  /api/launches,\allowbreak  /api/sources & Explore views and data sources \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The snapshot report}\label{sec:B-report}
+
+\texttt{scripts/build\_report.py} writes everything Orrery shows at one moment into a single
+self-contained HTML file and a PDF: the overview, the three tiers and every subject in them, the
+incident analysis, the explore views and every method card, with sources numbered and cited and the
+core equations typeset in an appendix. It reads the same API the web app uses, in process, so every
+number is the one the app shows:
+\begin{lstlisting}[language=bash]
+python scripts/build_report.py --db data/live.db --out reports/           # HTML + PDF
+python scripts/build_report.py --db data/live.db --out reports/ --no-pdf
+\end{lstlisting}
+Charts are embedded vector graphics and nothing is fetched from the internet, so the report works
+offline; the PDF is printed from the HTML with a headless browser. Run it on a copy of the
+database, because the API writes caches.
+
+\section{Extending Orrery: a new indicator}\label{sec:B-extend}
+
+As a worked example we add an indicator, \emph{rocket bodies in orbit}, scored against its 2014
+value, as a small environment domain with its own Assessment. Four pieces are needed: the
+registration, the assessor module (with an optional backfill), a method card and tests.
+
+\subsection{The assessor}
+Create \texttt{orrery/risk/teaching/\_\_init\_\_.py} (empty) and
+\texttt{orrery/risk/teaching/assess\_rocket\_bodies.py}. The runner discovers it by name; its
+\texttt{ORDER} of 25 places it among the environment domains, before the environment overall.
+\begin{lstlisting}
+ORDER = 25                                   # environment domains run at 10-29
+RB = register(IndicatorDef(
+    id="env.rocket_bodies", name="Rocket bodies in orbit", unit="objects",
+    tier="environment", subject_kind="environment", direction="higher_worse",
+    reference=Reference(label="Good = 2014 count; critical = 2x"),
+    description="Catalogued rocket bodies launched and not yet decayed.",
+    sources=("celestrak_satcat",)))
+
+def count_at(objs, t):
+    return sum(1 for o in objs if o.object_type == m.ObjectType.rocket_body
+               and o.launch_date and o.launch_date.replace(tzinfo=UTC) <= t
+               and (o.decay_date is None or o.decay_date.replace(tzinfo=UTC) > t))
+
+def backfill(engine, since, now):
+    objs = repo.load(engine, m.SpaceObject)
+    pts = [m.IndicatorPoint(indicator=RB.id, subject_kind="environment",
+                            subject="rocket-bodies", time=datetime(y, 7, 1, tzinfo=UTC),
+                            value=float(count_at(objs, datetime(y, 7, 1, tzinfo=UTC))),
+                            source="orrery")
+           for y in range(max(since.year, 1958), now.year + 1)
+           if datetime(y, 7, 1, tzinfo=UTC) <= now]
+    return store.save_points(engine, pts)
+\end{lstlisting}
+The \texttt{assess} function scores today's value against goalposts computed from the data (the
+2014 count as good, twice it as bad), builds the indicator with its history and trend, one hazard
+dimension, the status and the provenance, and returns one Assessment:
+\begin{lstlisting}
+def assess(engine, now):
+    objs = repo.load(engine, m.SpaceObject)
+    value = float(count_at(objs, now))
+    good = float(count_at(objs, datetime(2014, 7, 1, tzinfo=UTC))) or 1.0
+    ref = Reference(good=good, bad=2 * good,
+                    label=f"Good = 2014 count ({good:,.0f}); critical = 2x")
+    pts = A.points_from_indicator_points(
+        store.series(engine, RB.id, "environment", "rocket-bodies"))
+    ind = A.indicator(RB, pts, now, value=value, score=A.score_value(value, ref))
+    ind = ind.model_copy(update={"reference": ref})
+    dim = A.dimension("hazard", "Hazard", {RB.id: ind.score})
+    prov = A.provenance([("celestrak_satcat", "CelesTrak SATCAT",
+                          "https://celestrak.org/satcat/", "free; attribution")],
+                        methods=["method.goalpost", RB.id],
+                        caveats=["Public US catalogue only."],
+                        demo=repo.demo_mode(engine), now=now)
+    return [c.Assessment(
+        subject=c.Subject(tier="environment", kind="domain", id="rocket-bodies",
+                          name="Rocket bodies", parent="overall"),
+        as_of=now, status=A.status_from_dimensions([dim]),
+        dimensions=[dim], indicators=[ind], provenance=prov)]
+\end{lstlisting}
+The imports are \texttt{datetime} and \texttt{timezone} (with \texttt{UTC = timezone.utc}),
+\texttt{orrery.core.models as m}, \texttt{orrery.risk.contracts as c} and its \texttt{Reference},
+\texttt{orrery.risk.store}, \texttt{orrery.risk.core.assessment as A}, \texttt{IndicatorDef} and
+\texttt{register} from \texttt{orrery.risk.registry}, and \texttt{orrery.store.repo}. On the demo
+database of this book (\texttt{orrery demo-data}, seed 1) the module, run on 13 November 2026, finds
+407 rocket bodies in orbit against 338 in mid-2014, a score of 2.04 (\emph{Watch}), a rising
+Theil--Sen trend, and labels its only source ``CelesTrak SATCAT (demo data)'' because the database
+is in demo mode.
+
+\subsection{The method card and the tests}
+Add \texttt{docs/methods/env.rocket\_bodies.md} with the front matter and the six sections; the
+test suite fails for any registered indicator without a card. Then add
+\texttt{tests/test\_teaching.py} with at least: a known-answer test of \texttt{count\_at} on three
+hand-made objects; a test that \texttt{assess} returns an Assessment that validates against the
+contract on a demo database; a test that the score is 0 at the 2014 count and 10 at twice it; and an
+API test that \url{/api/assess/environment/rocket-bodies} answers 200 on demo data and 404 for an
+unknown subject. Run \texttt{python -m pytest -q tests/test\_teaching.py}, then the full suite.
+
+\subsection{Seeing it}
+\texttt{orrery assess --only teaching} runs the new assessor alone; the generic endpoint serves it
+and the web app renders it with the standard Assessment page, at
+\texttt{/environment/rocket-bodies}. To make it count towards the environment tier, the environment
+overall assessor's domain list (\orrery{environment/assess\_overall.DOMAINS}) would need the new
+domain, which is a design decision (should rocket bodies be a domain, or an indicator inside the
+orbits domain's hazard dimension?) rather than a coding one.
+
+\section{Reproducing the book's figures}\label{sec:B-figures}
+
+Each figure has one script in \texttt{book/figures/scripts/chNN\_<name>.py} writing a PDF to
+\texttt{book/figures/generated/}. From the \texttt{book} folder, \texttt{make figures} runs them all
+and \texttt{make} builds the book. Scripts for \cref{ch:13,ch:14,ch:15,ch:16} that use the live snapshot read the database named by
+\texttt{W4\_DB} (default a copy at \texttt{/tmp/w4live.db}) and otherwise fall back to the frozen
+aggregates stored beside them (\texttt{chNN\_<name>\_data.json} or values in the script), so the
+figures are reproducible without access to Space-Track.

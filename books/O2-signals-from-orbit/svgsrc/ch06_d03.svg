@@ -1,0 +1,25 @@
+<svg viewBox="0 0 640 318" role="img" aria-label="Link budget staircase at 90 degrees elevation, in dBW: transmit power 0, satellite losses minus 1, satellite antenna 0, path loss minus 140.8, polarisation minus 3, atmosphere minus 0.5, station antenna plus 5.5, giving received power minus 139.8 dBW.">
+<g font-size="15" fill="currentColor" text-anchor="middle">
+<rect x="8" y="58.0" width="62" height="6.0" class="fig-sig"/>
+<text x="39.0" y="33">P_t</text><text x="39.0" y="51">0 dBW</text>
+<rect x="76" y="58.0" width="62" height="2.0" class="fig-noise" fill-opacity=".6"/>
+<text x="107.0" y="33">L_sat</text><text x="107.0" y="51">−1 dB</text>
+<rect x="144" y="59.4" width="62" height="5.0" class="fig-sig" fill-opacity=".7"/>
+<text x="175.0" y="34">G_t</text><text x="175.0" y="52">0 dBi</text>
+<rect x="212" y="59.4" width="84" height="197.1" class="fig-noise" fill-opacity=".35"/>
+<text x="306" y="150" text-anchor="start">free-space</text>
+<text x="306" y="169" text-anchor="start">path loss</text>
+<text x="306" y="188" text-anchor="start">−140.8 dB</text>
+<rect x="302" y="256.5" width="62" height="4.2" class="fig-noise" fill-opacity=".6"/>
+<text x="333.0" y="232">L_pol</text><text x="333.0" y="250">−3 dB</text>
+<rect x="370" y="260.7" width="62" height="2.0" class="fig-noise" fill-opacity=".6"/>
+<text x="401.0" y="236">L_atm</text><text x="401.0" y="254">−0.5 dB</text>
+<rect x="438" y="253.7" width="78" height="7.7" class="fig-acc" fill-opacity=".7"/>
+<text x="477.0" y="229">G_r</text><text x="477.0" y="247">+5.5 dBic</text>
+<rect x="522" y="253.7" width="98" height="6.0" class="fig-sig"/>
+<text x="571.0" y="229">C =</text><text x="571.0" y="247">−139.8 dBW</text>
+</g>
+<line x1="4" y1="58.0" x2="636" y2="58.0" stroke="currentColor" stroke-dasharray="2 4" stroke-opacity=".5"/>
+<line x1="4" y1="259.7" x2="636" y2="259.7" stroke="currentColor" stroke-dasharray="2 4" stroke-opacity=".5"/>
+<text x="8" y="290" font-size="15" fill="currentColor">Bar heights are to scale in dB. 1 W at 437.25 MHz from 600 km</text>
+<text x="8" y="309" font-size="15" fill="currentColor">overhead, into a 5.5 dBic omni.</text></svg>

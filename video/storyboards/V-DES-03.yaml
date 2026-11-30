@@ -18,7 +18,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/04_mission_needs_conops.md (§ 4.1, 4.3, 4.5, 4.6, 4.8)
+  - books/D1-concurrent-spacecraft-design/chapters/04_mission_needs_conops.md (§ 4.1, 4.3, 4.5, 4.6, 4.8)
 
 setup:
   - goto: {app: viz, path: "/video/explainers/needs.html?lang={lang}", settle: 1.5}

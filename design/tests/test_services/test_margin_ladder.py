@@ -1,6 +1,5 @@
-"""System margin ladder: the course textbook's Table 8.3 (ECSS-E-HB-10-02A §5.2), Franz's
-ruling 2026-11-06: 20 % in Phase 0/A (MDR, PRR), 15 % in Phase B (SRR, PDR), 10 % at CDR
-(end of Phase C), for system mass and power, with the margin convention stated."""
+"""System margin ladder: the textbook's Table 8.4 (Franz's rulings 2026-11-06 and 2026-11-28):
+20 % in Phase 0/A (MDR, PRR), 10 % in Phase B (SRR, PDR), 5 % at CDR (end of Phase C), for system mass and power, with the margin convention stated."""
 from __future__ import annotations
 
 import pytest
@@ -9,10 +8,10 @@ from spacecdf_server.services import margin_policy as mp
 from spacecdf_server.services import rule_config as rc
 from spacecdf_server.services.gate_evaluator import evaluate_gate
 
-# Textbook Table 8.3, system level by phase
-TABLE = {"mdr": 20, "prr": 20, "srr": 15, "pdr": 15, "cdr": 10}
+# Textbook Table 8.4, system level by phase
+TABLE = {"mdr": 20, "prr": 20, "srr": 10, "pdr": 10, "cdr": 5}
 PHASE = {"mdr": "0/A", "prr": "0/A", "srr": "B", "pdr": "B", "cdr": "C"}
-BY_PHASE = {"0/A": 20, "B": 15, "C": 10, "D": 5}
+BY_PHASE = {"0/A": 20, "B": 10, "C": 5, "D": 0}
 
 
 def test_config_is_valid():
@@ -62,9 +61,9 @@ def test_budgets_use_the_gate_step(gate):
     assert f"system ({TABLE[gate]} %)" in msg
 
 
-@pytest.mark.parametrize("gate,pct", [("MDR", 20), ("PRR", 20), ("SRR", 15), ("PDR", 15)])
+@pytest.mark.parametrize("gate,pct", [("MDR", 20), ("PRR", 20), ("SRR", 10), ("PDR", 10)])
 def test_gate_budget_criteria_use_the_gate_step(gate, pct):
-    """dry 5 kg at 6 kg target: × 1.2 = 6.0 kg passes at PRR; × 1.15 passes at SRR/PDR."""
+    """dry 5 kg at 6 kg target: × 1.2 = 6.0 kg passes at PRR; × 1.10 passes at SRR/PDR."""
     params = {"mass.dry_mass_kg": 5.0, "power.total_sunlight_w": 10.0, "power.sa_power_eol_w": 30.0}
     cid = {"PRR": "PRR-EC-05", "SRR": "SRR-EC-06", "PDR": "PDR-EC-03"}.get(gate)
     if cid is None:

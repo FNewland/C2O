@@ -127,3 +127,5 @@ réduction (baisse attendue d'environ 2 500 Mo par segment défectueux)
   et réessayer. Si le problème persiste, faire remonter l'anomalie.
 - Si les images stockées ne peuvent pas être récupérées dans un segment nouvellement défaillant : les images sont
   perdues. Consigner les identifiants des scènes perdues et se coordonner avec la planification de mission pour une nouvelle acquisition.
+
+**PROCÉDURE SUIVANTE :** NOM-002 (Séance de prise de vue, selon le plan révisé)

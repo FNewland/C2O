@@ -1,0 +1,559 @@
+% Chapter 08 - Fragmentation and debris evolution (writer W2)
+\chapter{Fragmentation and debris evolution}\label{ch:08}
+
+Collisions and explosions are rare, but each one can add hundreds or thousands of
+catalogued fragments that stay in orbit for decades to centuries. The long-term health of
+low Earth orbit is therefore a question about feedback: do fragments make new collisions
+faster than drag removes them? This chapter gives the tools to ask it. It starts with the
+NASA standard breakup model, which says how many fragments of what size, area-to-mass ratio
+and velocity a breakup makes. It then shows how breakups are detected in public data and
+how easily a detector is fooled. Most of the chapter builds a source-sink shell model of
+the kind Orrery uses for its twenty-year scenarios, derives each term, runs it on the
+November 2026 catalogue with Monte Carlo uncertainty, tests it against a hindcast, and
+closes with Kessler's critical density, the threshold beyond which debris grows on its own.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Compute fragment numbers from the NASA standard breakup model for explosions and for
+        catastrophic and non-catastrophic collisions, and describe its area-to-mass and
+        $\Delta v$ distributions.
+  \item Explain how fragmentations are detected from catalogue growth and critique the
+        false positives that partial ingests create.
+  \item Derive the drag residence time of a shell and the species equations of a
+        source-sink model, and implement one time step.
+  \item Interpret Monte Carlo scenario fans, distinguishing scenarios from predictions, and
+        critique a model's calibration and hindcast skill.
+  \item Derive a critical number of intact objects for runaway fragment growth and estimate
+        it for a LEO shell.
+\end{itemize}
+\end{outcomes}
+
+\section{The NASA standard breakup model}\label{sec:08-sbm}
+
+When an object breaks up, the fragments that matter to the environment are described by
+four distributions: how many there are above a size, how much area they have per unit mass
+(which sets their drag lifetime), how fast they leave the parent (which sets the cloud's
+spread), and in what directions. The NASA standard breakup model (SBM), introduced with the
+EVOLVE~4.0 environment model, gives empirical fits to all four from ground tests and
+on-orbit events \citep{johnson2001nasa}; \citet{krisko2011proper} clarifies how to
+implement it. Size is measured by the \emph{characteristic length} $L_c$, the mean of a
+fragment's three orthogonal dimensions.
+
+\subsection{How many fragments}
+
+For an \textbf{explosion}, the cumulative number of fragments larger than $L_c$ (in metres)
+is
+\begin{equation}
+  N(>L_c) = 6\,S\,L_c^{-1.6},
+  \label{eq:08-expl}
+\end{equation}
+where $S$ is a dimensionless scaling factor of order one that depends on the kind of
+parent ($S=1$ for a typical rocket body). For a \textbf{collision},
+\begin{equation}
+  N(>L_c) = 0.1\,M^{0.75}\,L_c^{-1.71},
+  \label{eq:08-coll}
+\end{equation}
+where $M$ (kg) depends on whether the collision is catastrophic in the sense of
+\cref{eq:06-40jg}. For a catastrophic collision $M=m_t+m_p$, the total mass of the two
+bodies. For a non-catastrophic collision $M=m_pv_\mathrm{rel}^2$, with $m_p$ in kilograms
+and $v_\mathrm{rel}$ in kilometres per second: only the projectile and a cratered part of
+the target fragment, and the number scales with the impact energy.
+
+\begin{workedexample}{fragment counts at the catalogue limit}
+At $L_c=\SI{0.1}{m}$, $L_c^{-1.71}=51.3$ and $L_c^{-1.6}=39.8$. A rocket-body explosion
+($S=1$) makes $6\times39.8=239$ fragments above \SI{10}{cm}. A catastrophic collision
+between two \SI{1000}{kg} satellites ($M=\SI{2000}{kg}$, $M^{0.75}=299$) makes
+$0.1\times299\times51.3=1530$; between an intact SL-16 stage (about \SI{9}{t}) and a
+\SI{1}{t} derelict, $M^{0.75}=1000$ and about \num{5100}. A \SI{0.2}{kg} fragment that hits a
+V2 Mini at \SI{10}{km/s} carries $\tfrac12\times0.2\times10^8/\SI{8e5}{g}=\SI{12.5}{J/g}$,
+below the \SI{40}{J/g} threshold, so the collision is non-catastrophic with
+$M=0.2\times10^2=20$ and makes $0.1\times20^{0.75}\times51.3=49$ fragments above \SI{10}{cm}.
+\Cref{fig:08-sbm} shows the full size distributions.
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch08_sbm}
+  \caption{Cumulative number of fragments larger than $L_c$ from the NASA standard
+  breakup model, \cref{eq:08-expl,eq:08-coll}, computed with
+  \orrery{orbits\_model.sbm\_collision\_fragments} and
+  \orrery{sbm\_explosion\_fragments}. Analytic.}
+  \label{fig:08-sbm}
+\end{figure}
+
+Two cautions apply. The power laws do not know about mass conservation: summed over all
+sizes, the fragments of \cref{eq:08-coll} can outweigh the parents unless the largest
+fragments are adjusted, and implementations differ in how they do it
+\citep{krisko2011proper}. And the exponents were fitted to a handful of on-orbit events and
+laboratory tests at modest speeds; the model is a convention that makes studies comparable,
+not a law.
+
+\subsection{Area-to-mass and velocity}
+
+Each fragment's average cross-section follows from its size,
+\begin{equation}
+  A = 0.556945\,L_c^{2.0047077} \quad (L_c\geq\SI{1.67}{mm}),
+  \label{eq:08-area}
+\end{equation}
+with $A$ in square metres; a \SI{10}{cm} fragment has $A\approx\SI{0.0055}{m^2}$. Its mass
+is $m=A/(A/m)$, with the area-to-mass ratio drawn from a distribution in
+$\chi=\log_{10}(A/m)$ that depends on $\lambda_c=\log_{10}L_c$: a single normal
+distribution for small fragments ($L_c<\SI{8}{cm}$), a mixture of two normals for large ones
+($L_c>\SI{11}{cm}$) with different parameters for spacecraft and rocket-body parents, and a
+random choice between the two in the gap \citep{johnson2001nasa}. Typical catalogued
+fragments have $A/m$ of a few hundredths to a few tenths of a square metre per kilogram,
+so a \SI{10}{cm} fragment weighs of order \SIrange{0.05}{0.2}{kg}; Orrery uses
+\SI{0.2}{kg} as the default fragment mass.
+
+The ejection speed $\Delta v$ (in metres per second) is log-normal, with a mean that rises
+with area-to-mass ratio:
+\begin{equation}
+  \log_{10}\Delta v \sim \mathcal{N}(\mu,0.4^2), \qquad
+  \mu = \begin{cases} 0.2\,\chi+1.85 & \text{explosions},\\ 0.9\,\chi+2.9 & \text{collisions}. \end{cases}
+  \label{eq:08-dv}
+\end{equation}
+A collision fragment with $A/m=\SI{0.1}{m^2/kg}$ ($\chi=-1$) has a median $\Delta v$ of
+\SI{100}{m/s}; at \SI{1}{m^2/kg}, about \SI{800}{m/s}. A $\Delta v$ of \SI{100}{m/s}
+changes the semi-major axis by up to $2a\Delta v/v\approx\SI{190}{km}$ at \SI{800}{km}
+(\cref{eq:07-dvt}), which is why one breakup spreads over several shells. Directions are
+usually taken as isotropic.
+
+\begin{orrerybox}[: breakup physics]
+The fragment counts and the catastrophic test are plain functions in
+\texttt{orrery/risk/environment/orbits\_model.py}:
+\begin{lstlisting}
+def sbm_collision_fragments(m_total_kg, lc_m=0.1, *, catastrophic=True,
+                            m_projectile_kg=None, v_kms=None):
+    if catastrophic:
+        M = np.asarray(m_total_kg, float)
+    else:
+        M = np.asarray(m_projectile_kg, float) * np.asarray(v_kms, float) ** 2
+    return 0.1 * np.power(np.maximum(M, 0.0), 0.75) * lc_m ** -1.71
+
+def sbm_explosion_fragments(lc_m=0.1, s=1.0):
+    return 6.0 * s * lc_m ** -1.6
+
+def is_catastrophic(m_target_kg, m_projectile_kg, v_kms):
+    """Specific energy above 40 J/g: 0.5 m_p v^2 / m_t (J/g) > 40."""
+    e = (0.5 * np.asarray(m_projectile_kg, float) * (np.asarray(v_kms, float) * 1e3) ** 2
+         / (np.asarray(m_target_kg, float) * 1e3))
+    return e > 40.0
+\end{lstlisting}
+\orrery{pair\_physics} applies them to the \emph{distributions} of masses in the catalogue:
+for each species pair and shell it draws \num{4000} random pairs, calls the heavier body the
+target, tests \SI{40}{J/g} at the shell's mean crossing speed, and averages the fragments
+made and the bodies removed per collision. Orrery does not generate individual fragments
+with $A/m$ and $\Delta v$; its source-sink model spreads fragments over neighbouring shells
+instead (\cref{sec:08-ssm}).
+\end{orrerybox}
+
+\section{Detecting breakups in public data}\label{sec:08-detect}
+
+A fragmentation shows up in the public catalogue as new objects that share the
+international designator of an old launch (\texttt{YYYY-NNN}) and appear within days of each
+other, long after that launch. NASA's history of fragmentations
+\citep{anzmeador2018history} and ESA's annual report \citep{esa2026ser} list the
+confirmed events; ESA counts an average of about ten non-deliberate fragmentations a year
+over the last two decades.
+
+\begin{orrerybox}[: breakup detectors]
+Orrery has two detectors. \orrery{manoeuvre.detect\_breakups} flags a launch when at least
+three of its objects are first seen within five days of each other, more than 30 days
+after launch, and stores an \texttt{orbit\_event} labelled \texttt{breakup}. The incident
+detector (\cref{ch:14}) is stricter: at least three new \emph{debris} objects within 30 days,
+more than seven days after launch; objects first seen within three days of the start of
+the stored history count as already catalogued; and a person must confirm a detected
+incident before it becomes a curated record. A possible collision needs two clouds of
+different launches within a day whose median altitudes agree within \SI{50}{km} and
+inclinations within \ang{1}, or a cloud whose parent had a stored conjunction under
+\SI{1}{km} near the estimated time.
+\end{orrerybox}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch08_breakups}
+  \caption{``Breakups'' flagged by the new-pieces detector on the snapshot, by day of first
+  appearance in Orrery's store (left) and by launch decade of the designator (right).
+  Nearly all are artefacts of a catalogue ingest that filled in old objects in the week
+  before 13 November 2026. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:08-breakups}
+\end{figure}
+
+\begin{holebox}[: partial ingests look like breakups]
+\textbf{What is missing.} A record of when the \emph{catalogue} first listed an object, as
+opposed to when Orrery's store first saw it.
+\textbf{Which way it biases.} When a store's coverage grows (a new source is added, or a
+full-catalogue download completes after a partial one), every old object that appears for
+the first time looks new. The new-pieces detector then flags every launch with three or
+more such objects.
+\textbf{How big.} On the snapshot the detector holds \num{1794} ``breakups'', \num{1792} of them
+first seen between 7 and 12 November 2026 and spread over every launch decade back to the
+1950s (\cref{fig:08-breakups}). The real number of fragmentations in a typical week is zero
+or one. The incident detector's ``start of stored history'' guard does not catch this case,
+because the store began in April 2026 and the coverage jump came seven months later.
+\textbf{What would fix it.} Use the catalogue's own first-listing date (or the object's
+catalogue number relative to the highest number at the last ingest), suppress detection for
+a window after any jump in coverage, and require the fragments to be debris near the
+parent's orbit.
+\end{holebox}
+
+Real detections also lag. Catalogue entries follow a breakup by days to weeks, and the
+first count is far below the final one: the Fengyun-1C anti-satellite test of 2007 and the
+Iridium~33--Cosmos~2251 collision of 2009 each added fragments to the catalogue for years
+\citep{pardini2009assessment,pardini2011physical}. An indicator built on detected events
+should therefore be revised as the catalogue fills in, and the most recent months always
+read low.
+
+\section{Source-sink shell models}\label{sec:08-ssm}
+
+Simulating every object over decades, as NASA's LEGEND does \citep{liou2004legend}, needs
+propagation of tens of thousands of orbits and Monte Carlo sampling of collisions. A
+\emph{source-sink} model trades resolution for speed: it tracks only the number of objects
+of a few species in each altitude shell, with sources (launches, fragments) and sinks
+(drag, disposal, collisions) as rate terms. The approach goes back to
+\citet{talent1992analytic} and \citet{rossi1994collisional}; the MIT Orbital Capacity
+Assessment Tool (MOCAT) source-sink models are a recent version
+\citep{dambrosio2023novel,lifson2023mocat}, whose species names Orrery follows.
+
+\subsection{Drag residence}
+
+In a near-circular orbit, drag lowers the semi-major axis at the rate
+\begin{equation}
+  \frac{\dd a}{\dd t} = -\rho\,\frac{C_DA}{m}\sqrt{\GM a} = -\frac{\rho}{\BC}\sqrt{\GM a},
+  \label{eq:08-dadt}
+\end{equation}
+where $\rho$ is the atmospheric density and $\BC=m/(C_DA)$ the ballistic coefficient
+\citep{kinghele1987satellite}; \cref{ch:09} derives it. An object therefore crosses a
+shell of width $\Delta h$ in the \emph{residence time}
+\begin{equation}
+  \tau_k = \frac{\Delta h}{|\dd a/\dd t|} = \frac{\Delta h\,\BC}{\rho(h_k)\sqrt{\GM(\Rearth+h_k)}},
+  \label{eq:08-tau}
+\end{equation}
+and the outflow from shell $k$ to shell $k-1$ is $n_k/\tau_k$ per unit time.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch08_residence}
+  \caption{Residence time in each \SI{50}{km} shell, \cref{eq:08-tau}, for ballistic
+  coefficients of 10 (fragments), 60 (payloads) and \SI{100}{kg/m^2} (derelicts) at low and
+  high solar activity, from \orrery{orbits\_model.residence\_years}. Analytic.}
+  \label{fig:08-residence}
+\end{figure}
+
+\begin{workedexample}{how long a shell holds its debris}
+With Orrery's density model at $\Ften=120$, a fragment with $\BC=\SI{10}{kg/m^2}$ spends
+about a year in the \SIrange{500}{550}{km} shell, 20 years in \SIrange{700}{750}{km} and
+130 years in \SIrange{900}{950}{km}; a derelict with $\BC=\SI{100}{kg/m^2}$ spends ten times
+longer in each (\cref{fig:08-residence}). The steep rise between 500 and \SI{900}{km} is why
+the same breakup is a nuisance at \SI{500}{km} and a century-long legacy at \SI{900}{km}.
+The factor-of-ten swing between solar minimum and maximum dominates below \SI{600}{km}.
+\end{workedexample}
+
+\subsection{The species equations}
+
+Orrery's model has $K=36$ shells of \SI{50}{km} from 200 to \SI{2000}{km} and four
+species per shell: S (active, manoeuvrable), Su (active, non-manoeuvrable), D (derelicts:
+ended payloads and rocket bodies) and N (debris). In shell $k$,
+\begin{align}
+  \dot S_k &= \lambda_{S,k} - \frac{S_k}{T_S} - \mathcal{C}_{S,k}, \label{eq:08-S}\\
+  \dot{Su}_k &= \lambda_{Su,k} - \frac{Su_k}{T_{Su}} - \frac{Su_k}{\tau_{Su,k}} + \frac{Su_{k+1}}{\tau_{Su,k+1}} - \mathcal{C}_{Su,k}, \label{eq:08-Su}\\
+  \dot D_k &= (1-P_S)\frac{S_k}{T_S} + (1-P_{Su})\frac{Su_k}{T_{Su}} + \lambda_{D,k} - \frac{D_k}{\tau_{D,k}} + \frac{D_{k+1}}{\tau_{D,k+1}} - \mathcal{C}_{D,k} - \eta D_k, \label{eq:08-D}\\
+  \dot N_k &= -\frac{N_k}{\tau_{N,k}} + \frac{N_{k+1}}{\tau_{N,k+1}} + \sum_{k'}W_{k'k}\,\Phi_{k'} . \label{eq:08-N}
+\end{align}
+Here $\lambda$ are deployment rates; $T_S,T_{Su}$ operational lifetimes; $P_S,P_{Su}$ the
+post-mission disposal success (the share removed promptly at end of life; the rest become
+derelicts); $\tau$ the drag residence times of \cref{eq:08-tau}; $\eta$ the explosion
+rate per derelict; $\mathcal{C}$ the losses to collisions; $\Phi_{k'}$ the fragments made
+in shell $k'$ by collisions and explosions; and $W$ a matrix that spreads them over
+neighbouring shells. Active manoeuvrable satellites are station-kept, so they have no drag
+term.
+
+Collisions between species $i$ and $j$ in shell $k$ occur at the particle-in-a-box rate of
+\cref{eq:06-pib}, $c_{ijk}n_{ik}n_{jk}$ with
+$c_{ijk}=\sigma_{ij}v_k/V_k$ (halved for $i=j$), and pairs involving S are multiplied by the
+avoidance residual $\epsilon$ (\cref{ch:07}). Each pair type has a catastrophic share
+$f_{ij}$ from \orrery{pair\_physics}: a catastrophic collision removes both bodies and makes
+$0.1(m_t+m_p)^{0.75}L_c^{-1.71}$ fragments; a non-catastrophic one removes only the
+projectile and makes $0.1(m_pv^2)^{0.75}L_c^{-1.71}$. Explosions make $6L_c^{-1.6}$.
+Fragments are spread over $k-2,\dots,k+2$ with weights 0.1, 0.2, 0.4, 0.2, 0.1, folded
+back at the edges, a crude stand-in for the $\Delta v$ distribution of \cref{eq:08-dv}.
+
+\begin{orrerybox}[: one time step]
+\orrery{orbits\_model.simulate} integrates \cref{eq:08-S,eq:08-Su,eq:08-D,eq:08-N} with
+forward Euler steps of 0.1 years for all Monte Carlo members at once. The drag outflow uses
+the exact exponential share leaving in a step, so it stays stable when $\tau$ is shorter
+than the step. The collision part of a step is
+\begin{lstlisting}
+C = cm * n[:, :, None, :] * n[:, None, :, :]          # (M, 4, 4, K) collisions/yr
+rate_year += C.sum(axis=(1, 2)) * dt
+cat_year += (C * cat_frac).sum(axis=(1, 2, 3)) * dt
+lost += (C * loss_i).sum(axis=2) + (C * loss_j).sum(axis=1)
+frag += (C * pair_frag).sum(axis=(1, 2)) * fragm[:, None]
+expl = expl_r[:, None] * n[:, 2]
+lost[:, 2] += expl
+cap = np.where(lost * dt > n, n / np.maximum(lost * dt, 1e-300), 1.0)
+if (cap < 1).any():
+    lost *= cap                                          # never remove more than exists
+frag += expl * p.explosion_frag * fragm[:, None]
+flow -= lost
+flow[:, 3] += frag @ W                                   # spread over +-2 shells
+\end{lstlisting}
+(\texttt{orrery/risk/environment/orbits\_model.py}). \texttt{loss\_i} and \texttt{loss\_j}
+are the expected bodies of each species removed per collision (both if catastrophic, the
+lighter otherwise), and accumulators record launches, disposals, re-entries, collision
+losses and fragments so that tests can check conservation.
+\end{orrerybox}
+
+\subsection{Initial state and inputs from the catalogue}
+
+\orrery{orbits\_data.build\_shell\_model} fills the model from the catalogue: counts per
+shell and species (by mean altitude), species-mean areas and masses, deployment rates from
+objects launched in the last three years that are still in orbit, mean relative speeds from
+the flux table, and the catastrophic shares from the mass distributions. Ballistic
+coefficients are 60 (S, Su), 100 (D) and \SI{10}{kg/m^2} (N), labelled provisional;
+operational lifetimes 5 years (S) and 8 years (Su); disposal success 90~\% (S) and 15~\%
+(Su), the defaults of ESA's environment report, unless Orrery holds an operator's own
+disposal record; explosions $\eta=\num{2e-4}$ per derelict per year. F10.7 follows NOAA's
+predicted solar cycle where stored.
+
+\begin{workedexample}{the 2026 starting point}
+On 13 November 2026 the LEO model starts with \num{12746} S, \num{3321} Su, \num{2718} D and
+\num{9870} N objects between 200 and \SI{2000}{km} (\num{28655} in total). Species-mean areas
+are \SI{23.1}{m^2} (S), \SI{3.0}{m^2} (Su), \SI{6.0}{m^2} (D) and \SI{0.08}{m^2} (N); mean
+masses \SI{636}{kg}, \SI{460}{kg}, \SI{1056}{kg} and \SI{2.1}{kg}. Recent deployment rates
+are \num{2754} S and 703 Su per year, with 45 rocket bodies a year left in LEO. The
+catastrophic shares are above 98~\% for intact pairs, 0.14 for S--N (debris rarely
+destroys a heavy constellation satellite), 0.41 for D--N and 0.54 for Su--N; 96~\% of the
+year-0 collision rate is catastrophic.
+\end{workedexample}
+
+\section{Scenarios, Monte Carlo and calibration}\label{sec:08-scenarios}
+
+A source-sink model does not predict the future; it says what follows from a set of
+choices. Orrery runs four \emph{scenarios}:
+\begin{description}
+  \item[Business as usual] launch rates of the last three years continue; disposal and
+        explosions as today.
+  \item[Constellation build-out] business as usual plus announced or filed constellations
+        deployed to their shells (on the snapshot: Starlink Gen2, Kuiper, Qianfan and
+        Guowang), each scaled by a realisation factor of 20--60~\%.
+  \item[Strong mitigation] disposal 97--99.5~\% for every payload, rocket bodies left in
+        orbit cut by 90~\%, explosions halved.
+  \item[Breakup shock] business as usual plus \num{1000} fragments at \SI{550}{km} at the
+        start.
+\end{description}
+Within each scenario 120 Monte Carlo members sample parameter uncertainty: launch rate
+($\times$ lognormal, $\sigma_{\ln}=0.2$), ballistic coefficients ($0.3$), explosion rate
+($0.5$), fragment numbers ($0.3$), the avoidance residual (log-uniform over the operators'
+range), disposal success, and the solar cycle from low to high. Since November 2026 each
+member also samples \emph{structural} switches: the \SI{40}{J/g} test switched off in 20~\%
+of members (every collision catastrophic), calibration to the latitude-resolved or the
+shell-average rate (50/50), a cross-section multiplier ($\sigma_{\ln}=0.35$), and raw rather
+than density-rescaled $\Bstar$ ballistic coefficients in half the members. Structural
+switches put model-form uncertainty into the fan alongside parameter uncertainty.
+
+\paragraph{Calibration.} The shell model's species-mean areas and altitude-only shells do not
+reproduce the catalogue flux table exactly. Orrery scales its collision coefficients so
+that the year-0 rate equals the flux table's (all collisions, avoidance applied), and lets
+the factor act inside the dynamics so that fragments follow the calibrated rate. On the
+snapshot the uncalibrated model gives \num{2.43} collisions per year against the flux
+table's \num{1.60}: the factor is 0.66 (0.70 against the shell-average rate).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch08_forecast}
+  \caption{Twenty-year source-sink scenarios: median and 5--95~\% band of LEO objects
+  larger than about \SI{10}{cm} (left) and collisions per year with avoidance applied
+  (right), 120 members each. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:08-forecast}
+\end{figure}
+
+\begin{workedexample}{the 2026 fans}
+\Cref{fig:08-forecast} shows the result. Under business as usual the median LEO population
+grows from \num{28655} to about \num{55000} by 2046 and the collision rate from about 1.1 to
+3.8 per year. Build-out reaches about \num{65000} objects and 4.7 collisions per year;
+strong mitigation levels off near \num{38000} objects and 1.75 per year; the breakup shock
+ends near \num{58000} and 4.9 per year. The \SI{40}{J/g} switch moves business as usual by
+about 7~\% in rate (4.0 with the test, 3.7 without) and 11~\% in population (\num{53000}
+against \num{59000}): treating every collision as catastrophic makes more fragments but
+also removes more targets. All four fans are dominated by the launch assumption: the
+mitigation scenario is lower mainly because fewer derelicts accumulate, not because fewer
+satellites are launched.
+\end{workedexample}
+
+\paragraph{Hindcast.} A model that cannot reproduce the past should not be trusted with the
+future. Orrery runs business as usual from a survivor reconstruction of 1 January 2015, with
+the deployment rates of 2012--14, and compares the LEO total today with the catalogue. On
+the snapshot it predicts \num{12975} objects against \num{28655} catalogued: a ratio of
+0.45. The model misses most of the growth because deployment changed in kind (mega-
+constellations), which a repeat-launch assumption cannot foresee. That is a statement of
+skill, and it belongs next to every fan: the scenarios explore choices, and the largest
+uncertainty is the choices themselves.
+
+\begin{holebox}[: what the shell model leaves out]
+\textbf{What is missing.} Inclination (shells are altitude only; latitude enters only
+through calibration), the spread of areas and masses within a species, stage-family
+explosion rates (one rate for all derelicts), fragment orbits (a fixed $\pm2$-shell
+spread instead of the $\Delta v$ distribution), and randomness of breakups (the model is
+expected-value).
+\textbf{Which way it biases.} Expected-value dynamics smooth away the rare large breakups
+that drive the real environment's step changes; species means misstate the catastrophic
+share for unusual pairs (an SL-16 against a CubeSat); the fixed spread understates the
+reach of high-$A/m$ fragments.
+\textbf{How big.} Unknown in detail; the hindcast ratio of 0.45 bounds the skill of the
+whole forecast, and the structural switches move end-of-horizon rates by 5--15~\%.
+\textbf{What would fix it.} Inclination bins with the latitude factors of \cref{ch:05}, a
+stochastic breakup term, and comparison with Monte Carlo models such as LEGEND or MOCAT-MC.
+\end{holebox}
+
+\begin{holebox}[: ballistic coefficients from \texorpdfstring{$\Bstar$}{B*}]
+\textbf{What is missing.} Physical ballistic coefficients. SGP4's $\Bstar$ absorbs every
+density error at the time of fitting, so it is not a property of the object
+(\cref{ch:09}).
+\textbf{Which way it biases.} On the snapshot the median ratio of $\BC$ from raw $\Bstar$ to
+the rescaled $\BC$ Orrery uses is 21 for derelicts with drag-derived values. Orrery bounds
+the structural switch to a factor of two, because the shell model's species $\BC$ values are
+not $\Bstar$-derived; the unbounded value is reported.
+\textbf{How big.} A factor of two in $\BC$ is a factor of two in residence time
+(\cref{eq:08-tau}), which matters most for fragments between 500 and \SI{800}{km}.
+\textbf{What would fix it.} Ballistic coefficients fitted to observed decay
+(\orrery{lifetime.fitted\_bc\_map}), and fragment $A/m$ distributions from the breakup model.
+\end{holebox}
+
+\section{Critical density and runaway}\label{sec:08-critical}
+
+Can debris grow without new launches? \citet{kessler1978collision} argued that it could,
+and \citet{kessler1991collisional} defined the \emph{critical density}: the spatial density
+at which fragments from collisions are produced faster than drag removes them. A simple
+model shows where the threshold comes from.
+
+\begin{derivation}{a critical number of intact objects}
+Consider one shell of volume $V$ with $N_I$ intact objects (constant: no launches, no
+decay of intacts) and $N_F$ fragments with residence time $\tau$. Each intact object meets
+fragments at the rate $N_F\sigma v/V$; a fraction $f$ of those encounters is catastrophic
+(the fragment is heavy enough, \cref{eq:06-40jg}) and makes $\nu$ new fragments that stay
+in the shell. Intact-on-intact collisions make fragments at the rate $\alpha N_I^2$. Then
+\begin{equation}
+  \dot N_F = \alpha N_I^2 + \left(\beta N_I - \frac1\tau\right)N_F,
+  \qquad \beta = \frac{f\,\nu\,\sigma v}{V} .
+  \label{eq:08-critical}
+\end{equation}
+If $\beta N_I\tau<1$ the fragment population approaches the equilibrium
+$N_F^\ast=\alpha N_I^2/(1/\tau-\beta N_I)$: the shell is \emph{unstable} in Kessler's sense
+(fragments grow to a higher level, set by the intacts) but bounded. If $\beta N_I\tau>1$,
+$N_F$ grows exponentially even without launches: \emph{runaway}. The critical number of
+intact objects is
+\begin{equation}
+  N_I^\ast = \frac{1}{\beta\tau} = \frac{V}{f\,\nu\,\sigma v\,\tau} .
+  \label{eq:08-nstar}
+\end{equation}
+The intacts are themselves destroyed by the collisions, so in reality runaway also consumes
+its fuel; \citet{kessler2001critical} treat that case and distinguish the two thresholds.
+\end{derivation}
+
+\begin{workedexample}{the shell at \SI{800}{km}}
+Take a \SI{50}{km} shell at \SI{800}{km}: $V=4\pi(\SI{7178}{km})^2\times\SI{50}{km}
+=\SI{3.2e10}{km^3}$. Intact objects of \SI{10}{m^2} against fragments of \SI{0.05}{m^2}:
+$\sigma=(\sqrt{10}+\sqrt{0.05})^2=\SI{11.5}{m^2}=\SI{1.15e-5}{km^2}$;
+$v=\SI{10}{km/s}=\SI{3.16e8}{km/yr}$; $\nu=1000$ fragments per catastrophic breakup that stay
+in the shell; and fragment residence $\tau\approx50$ years (\cref{fig:08-residence}).
+Then $\beta/f = 1.15\times10^{-5}\times3.16\times10^8\times1000/3.2\times10^{10}
+=\SI{1.1e-4}{yr^{-1}}$ per intact object, and $N_I^\ast=1/(1.1\times10^{-4}f\times50)=180/f$.
+If 30~\% of catalogued fragments are heavy enough to break up a typical derelict, $N_I^\ast$
+is about 600. The real shells near 800--\SI{1000}{km} hold several hundred derelicts each,
+so they are close to or above this threshold. \citet{kessler2010kessler} put the runaway
+threshold at about 400 intact objects and found the regions near 900 and \SI{1400}{km}
+above it.
+\end{workedexample}
+
+The published studies agree on the qualitative picture. \citet{kessler2001critical} found
+the band from 800 to \SI{970}{km} above the runaway threshold with 1999 data;
+\citet{liou2006risks} and \citet{liou2008instability} showed with LEGEND that, even with no
+launches after 2005, collisions would keep the LEO population roughly constant for about
+fifty years and then increase it, with most catastrophic collisions between 900 and
+\SI{1000}{km}; \citet{lewis2020understanding} discusses why such conclusions depend on
+assumptions about future launches and disposal. Orrery does not compute a critical density
+as an indicator. Its source-sink model contains the same feedback, and the scenario fans
+show its consequence: what happens to the fragment population once launches and disposal
+are fixed.
+
+\begin{holebox}[: critical density in a crowded, manoeuvring shell]
+\textbf{What is missing.} Avoidance and short residence times. The classical argument
+assumes intact objects that cannot dodge; most intact objects below \SI{600}{km} today are
+manoeuvrable satellites with residence times of a few years.
+\textbf{Which way it biases.} Applied naively to the Starlink shells, \cref{eq:08-nstar}
+would declare them far above critical; with $\epsilon\approx0.01$ and fragment lifetimes of
+a year or two, they are not. Conversely, an outage of avoidance (\cref{sec:07-crash}) makes
+them briefly behave as if they were.
+\textbf{How big.} A factor of $1/\epsilon$ in $\beta$ for manoeuvrable targets.
+\textbf{What would fix it.} Write $\beta$ with the avoidance residual and the correlated
+outage risk, and evaluate stability per shell and per species, as source-sink capacity
+studies do \citep{dambrosio2023novel}.
+\end{holebox}
+
+\section{Summary}\label{sec:08-summary}
+
+The NASA standard breakup model gives fragment numbers as power laws in size, with the
+\SI{40}{J/g} test choosing between total mass and projectile energy for collisions, and
+log-normal area-to-mass and ejection-speed distributions. In public data a breakup appears
+as new pieces of an old launch, late and incomplete; and any jump in a store's coverage
+can masquerade as hundreds of breakups. A source-sink model tracks species counts per shell
+with launches, disposal, drag residence, collisions and explosions; residence times rise
+steeply between 500 and \SI{900}{km}, which sets where debris lingers. Orrery's scenarios on
+the 2026 catalogue roughly double the LEO population in twenty years under business as
+usual and stabilise it under strong mitigation, but the hindcast misses more than half of
+the last decade's growth, a reminder that the launch assumptions dominate. Kessler's
+critical density compares fragment production with removal; with simple numbers the
+derelict shells near \SI{800}{km} sit close to the threshold, as the literature has said
+since the 1990s.
+
+\begin{exercises}
+  \item Compute the number of fragments larger than \SI{1}{cm}, \SI{10}{cm} and \SI{1}{m}
+        from a catastrophic collision with $M=\SI{1500}{kg}$ and from a rocket-body
+        explosion with $S=1$.
+  \item A \SI{2}{kg} fragment hits a \SI{1400}{kg} SL-8 stage at \SI{9}{km/s}. Is the
+        collision catastrophic? How many fragments above \SI{10}{cm} does the SBM predict?
+  \item Using \cref{eq:08-area}, find the area of fragments with $L_c=\SI{1}{cm}$ and
+        \SI{10}{cm}. For $A/m=\SI{0.05}{m^2/kg}$, what are their masses?
+  \item Derive \cref{eq:08-tau} from \cref{eq:08-dadt}. If $\rho$ falls by a factor of
+        $e$ every \SI{60}{km}, how does $\tau$ scale between two shells \SI{100}{km} apart?
+  \item Write the steady-state solution of \cref{eq:08-N} for a single shell with constant
+        fragment production $\Phi$ and no inflow from above. How long does it take to reach
+        90~\% of it at \SI{550}{km} and at \SI{850}{km} for $\BC=\SI{10}{kg/m^2}$?
+  \item Show that the explicit Euler step $n_{t+\Delta t}=n_t(1-\Delta t/\tau)$ becomes
+        unstable for $\Delta t>2\tau$, and that Orrery's exponential outflow
+        $n_t(1-e^{-\Delta t/\tau})$ does not.
+  \item (Coding.) Use \orrery{orbits\_data.build\_shell\_model} to build the
+        shell model of the demo database. Then run
+        \orrery{orbits\_model.simulate} with the business-as-usual parameters, with and
+        without collisions. How much of the
+        twenty-year growth do collisions cause?
+  \item (Coding.) Rerun the forecast with \texttt{structural=False} and compare the width of
+        the fans. Which switch contributes most?
+  \item Using \cref{eq:08-nstar}, compute $N_I^\ast$ for a shell at \SI{950}{km}
+        ($\tau\approx150$ years for fragments) with the other numbers of the worked
+        example. Compare with the number of derelicts Orrery holds there.
+  \item ($\star$) Add intact losses $-\gamma N_IN_F$ to the model of
+        \cref{eq:08-critical} and find the fixed points. Under what condition does runaway
+        exhaust the intact population?
+  \item (Critique.) A press release says a model ``predicts'' a given number of objects in
+        2046. Using the hindcast, explain what should be said instead.
+  \item (Critique.) Propose a test that would have stopped the 1,794 false breakups of
+        \cref{fig:08-breakups} without missing a real fragmentation of an old rocket body.
+\end{exercises}
+
+\begin{furtherreading}
+The breakup model is \citet{johnson2001nasa}, with implementation notes in
+\citet{krisko2011proper}; NASA's history of fragmentations \citep{anzmeador2018history}
+catalogues the events it was fitted to. \citet{pardini2009assessment,pardini2011physical}
+follow the Fengyun-1C and Iridium--Cosmos clouds over time, and
+\citet{rossi2016analysis} compare fragmentation consequences across models.
+\citet{talent1992analytic} and \citet{rossi1994collisional} are early source-sink models;
+\citet{dambrosio2023novel} and \citet{lifson2023mocat} describe MOCAT, whose structure
+Orrery's model follows; \citet{liou2004legend} describe LEGEND, the full Monte Carlo
+alternative. On stability and runaway, read \citet{kessler1978collision},
+\citet{kessler1991collisional}, \citet{kessler2001critical} and \citet{kessler2010kessler}
+in order, then \citet{liou2008instability} and \citet{lewis2020understanding}. ESA's
+annual report \citep{esa2026ser} gives current fragmentation statistics and long-term
+projections.
+\end{furtherreading}

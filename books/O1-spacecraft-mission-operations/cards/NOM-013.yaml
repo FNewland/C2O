@@ -1,0 +1,305 @@
+# NOM-013 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/orbit_manoeuvre_execution.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-013
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Orbit Maintenance Manoeuvre Execution
+  fr: Exécution d'une manœuvre de maintien d'orbite
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: propulsion
+support:
+- aocs
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: T−25 min to post-burn pass
+  fr: De T−25 min au passage après poussée
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: >-
+    Preheat, arm and fire the planned burn under live monitoring, then safe the system and determine the new orbit.
+  fr: >-
+    Préchauffer, armer et exécuter la poussée prévue sous surveillance, puis mettre le système en sécurité et restituer
+    la nouvelle orbite.
+trigger: null
+entry_state:
+  en: NOM-004 end state. Burn authorised; time-tagged sequence loaded or manual execution authorised.
+  fr: État final de NOM-004. Poussée autorisée ; séquence datée chargée ou exécution manuelle autorisée.
+preconditions:
+- en: NOM-004 complete
+  fr: NOM-004 terminée
+- en: '`aocs.mode` 4, 5 or 9 (9 for retrograde); `aocs.att_error` < 2°'
+  fr: '`aocs.mode` 4, 5 ou 9 (9 en rétrograde) ; `aocs.att_error` < 2°'
+- en: '`eps.bat_soc` > 45 %; sunlit (no eclipse burn)'
+  fr: '`eps.bat_soc` > 45 % ; au soleil (pas de poussée en éclipse)'
+- en: Propulsion HK enabled
+  fr: HK propulsion activées
+telemetry:
+- parameter: tcs.temp_thruster
+  label:
+    en: Catbed temperature
+    fr: Température du lit catalytique
+  expected:
+    en: ≥ 180 °C to arm
+    fr: ≥ 180 °C pour armer
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: prop.state
+  label:
+    en: Propulsion state
+    fr: État propulsion
+  expected:
+    en: 0 → 1 (ARMED) → 2 (FIRING) → 0
+    fr: 0 → 1 (ARMED) → 2 (FIRING) → 0
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: prop.thrust_est
+  label:
+    en: Thrust estimate
+    fr: Poussée estimée
+  expected:
+    en: ≈ 330 mN (BOL)
+    fr: ≈ 330 mN (début de vie)
+  watch_for: null
+  red_line: < 50 or > 450 mN
+  derived: false
+- parameter: aocs.att_error
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 0.5° before; abort > 1°
+    fr: < 0,5° avant ; abandon > 1°
+  watch_for: null
+  red_line: < -2 or > 2 °
+  derived: false
+- parameter: aocs.total_momentum
+  label:
+    en: Total system angular momentum
+    fr: Moment cinétique total du système
+  expected:
+    en: < 0.018 N·m·s after
+    fr: < 0,018 N·m·s après
+  watch_for: null
+  red_line: '> 0.03 Nms'
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: >-
+      Attitude error > 1° and growing, thrust < 60 % of prediction, pressure falling faster than blowdown, or any
+      AOCS mode drop: `PROP_ABORT` now (standing authority); then CTG-002.
+    fr: >-
+      ABANDON : erreur d'attitude > 1° et croissante, poussée < 60 % de la prévision, pression en chute plus rapide
+      que la décompression, ou rétrogradation AOCS : `PROP_ABORT` immédiatement (autorité permanente) ; puis CTG-002.
+  goto:
+  - CTG-002
+- kind: IF
+  text:
+    en: 'Burn does not start: read `prop.arm_inhibit_mask`; see CTG-028.'
+    fr: 'SI : la poussée ne démarre pas : lire `prop.arm_inhibit_mask` ; voir CTG-028.'
+  goto:
+  - CTG-028
+- kind: IF
+  text:
+    en: >-
+      Under-performance > 5 %: finish the post-burn OD; re-plan a trim burn (NOM-004); never extend the burn.
+    fr: >-
+      SI : sous-performance > 5 % : terminer la restitution ; replanifier une correction (NOM-004) ; ne jamais prolonger
+      la poussée.
+  goto:
+  - NOM-004
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Power and preheat (T−25 min)
+    fr: Alimentation et préchauffage (T−25 min)
+  who: eps_tcs
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=8 (prop)
+  - pus: TC[8,1]
+    name: HEATER_THRUSTER
+    args: on=1
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: tcs.temp_thruster
+  expected:
+  - en: '`eps.pl_prop` = 1; catbed rising (≈ 18–20 min, 4 Wh to 180 °C)'
+    fr: '`eps.pl_prop` = 1 ; lit en chauffe (≈ 18–20 min, 4 Wh jusqu''à 180 °C)'
+- n: '2'
+  title:
+    en: Burn attitude
+    fr: Attitude de poussée
+  who: aocs
+  expected:
+  - en: Mode 4 (prograde) or 9 with 180° yaw (retrograde)
+    fr: Mode 4 (prograde) ou 9 avec lacet de 180° (rétrograde)
+  - en: '`aocs.att_error` < 0.5°, stable'
+    fr: '`aocs.att_error` < 0,5°, stable'
+- n: '3'
+  title:
+    en: Load the burn
+    fr: Charger la poussée
+  who: propulsion
+  tc:
+  - pus: TC[8,1]
+    name: PROP_SET_BURN
+    args: dv_m_s=DV, direction, mode
+    args_fr: dv_m_s=DV, sens, mode
+    criticality: critical
+  expected:
+  - en: '`prop.burn_dv_cmd` = plan; `prop.burn_time_cmd` within 10 % of FDYN'
+    fr: '`prop.burn_dv_cmd` = plan ; `prop.burn_time_cmd` à 10 % près de FDYN'
+  if_not:
+    en: Stop; resolve tank-state disagreement
+    fr: Arrêter ; résoudre le désaccord sur l'état du réservoir
+- row: hold
+  text:
+    en: FD gives GO to arm.
+    fr: Le DV donne le GO d'armement.
+- n: '4'
+  title:
+    en: Arm (within 300 s of the load)
+    fr: Armer (sous 300 s après le chargement)
+  who: propulsion
+  tc:
+  - pus: TC[8,1]
+    name: PROP_ARM
+    args: arm_code=<arm key>
+    args_fr: arm_code=<clé d'armement>
+    criticality: critical
+  expected:
+  - en: Catbed ≥ 180 °C; `prop.arm_inhibit_mask` = 0
+    fr: Lit ≥ 180 °C ; `prop.arm_inhibit_mask` = 0
+  - en: '`prop.state` = 1; armed event'
+    fr: '`prop.state` = 1 ; événement d''armement'
+  if_not:
+    en: Read the inhibit mask before any retry
+    fr: Lire le masque d'inhibition avant toute nouvelle tentative
+- n: '5'
+  title:
+    en: Execute and monitor
+    fr: Exécuter et surveiller
+  who: propulsion
+  tc:
+  - pus: TC[8,1]
+    name: PROP_EXECUTE
+    criticality: critical
+  expected:
+  - en: '`prop.state` = 2; burn-start event'
+    fr: '`prop.state` = 2 ; événement de début de poussée'
+  - en: Thrust ≈ 330 mN; elapsed vs commanded time; error < 1°
+    fr: Poussée ≈ 330 mN ; temps écoulé / commandé ; erreur < 1°
+  if_not:
+    en: 'Abort criteria met: `PROP_ABORT`'
+    fr: 'Critères d''abandon atteints : `PROP_ABORT`'
+- n: '6'
+  title:
+    en: Post-burn orbit determination
+    fr: Restitution d'orbite après poussée
+  who: aocs
+  expected:
+  - en: Achieved Δv within 2 % of commanded
+    fr: Δv obtenu à 2 % près du commandé
+  - en: SMA moved ≈ 1.80 km per m/s; next AOS shift ≈ 34 s/day per m/s
+    fr: Demi-grand axe déplacé ≈ 1,80 km par m/s ; décalage d'AOS ≈ 34 s/jour par m/s
+- n: '7'
+  title:
+    en: Safe and close out
+    fr: Mettre en sécurité et clore
+  who: propulsion
+  tc:
+  - pus: TC[8,1]
+    name: PROP_DISARM
+  - pus: TC[8,1]
+    name: HEATER_THRUSTER
+    args: on=0
+  - pus: TC[8,1]
+    name: EPS_POWER_OFF
+    args: line_index=8 (prop)
+  expected:
+  - en: '`prop.state` = 0; `eps.pl_prop` = 0'
+    fr: '`prop.state` = 0 ; `eps.pl_prop` = 0'
+  - en: '`aocs.total_momentum` < 0.018 N·m·s, else NOM-007'
+    fr: '`aocs.total_momentum` < 0,018 N·m·s, sinon NOM-007'
+end_state:
+- en: Propulsion SAFED, heater and line off; Δv budget log updated
+  fr: Propulsion SAFED, réchauffeur et ligne coupés ; bilan de Δv mis à jour
+- en: New orbit published; contact predictions updated
+  fr: Nouvelle orbite publiée ; prévisions de contact mises à jour
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: propulsion
+  third: pass
+notes:
+- en: >-
+    Note (book reconciliation): the facilitator book numbers this card NOM-005. Sim NOM-005 is the shipped HK Configuration
+    procedure, so the execution card is NOM-013 here; the book carries an editor's note.
+  fr: >-
+    Remarque (concordance avec le livre) : le guide de l'animateur numérote cette fiche NOM-005. Dans le simulateur,
+    NOM-005 est la procédure livrée de configuration HK ; la fiche d'exécution est donc ici NOM-013 ; le guide comporte
+    une note de la rédaction.
+- en: >-
+    C1 cut, background: Typically flown over a ground station for direct observation; the burn itself is 8-260 s
+    depending on dV and tank pressure (0.85 m/s about 32 s at beginning of life).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Burn does not start** → check `prop.arm_inhibit_mask` and the EPS prop line; a shed line
+    disarms the system by design.
+  fr: null
+position_roles:
+  flight_director: GO/NO-GO at arm, standing abort authority delegated
+  aocs: Hold burn attitude, monitor att_error, post-burn momentum
+  propulsion: Preheat, arm, execute, monitor thrust, post-burn OD
+  eps_tcs: Switch the propulsion power line on and off (Steps 1, 7)
+source:
+  en: sim/configs/eosat1/procedures/nominal/orbit_manoeuvre_execution.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/orbit_manoeuvre_execution.md
+  baseline: 4a59821
+  index_name: Orbit Maintenance Manoeuvre Execution
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (7 steps, 12 TCs, 325 words on the do side)
+  stats:
+    steps: 7
+    tc: 12
+    branches: 0
+    tlm_rows: 6
+    do_words: 325
+    brief_words: 167
+  flags:
+  - 'quote-to-notes: Purpose'
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'hex-left: 0xA5C3'
+  - >-
+    label-unmapped: 'Monitor (continuous, whole burn)' in Step 4 --- Execute and Monitor (kept as a note)
+  - 'hex-left: 0x0811'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 14 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 2

@@ -10,7 +10,7 @@ reads the line state first and sheds from the ground only what on-board FDIR has
 not already switched off; restoration re-powers each line before its mode command.
 Revision 1.2 --- 2026-11-07 (ruling: shedding must visibly slow the fall). The on-board
 shedder is tiered at this card's own levels, and the restore limits now agree with the
-battery curve (29.0 V is about 52 % charge; the old 32.1 V was about 85 %, never "40 %").
+battery curve (28.8 V is 50 % charge, the card rule: SoC decides and the bus is the cross-check; the old 32.1 V was about 85 %, never "40 %").
 
 ## Objective
 Respond to an undervoltage condition on the main power bus by completing, from the
@@ -118,7 +118,7 @@ timeout is what the prose called "wait 30 s and re-check": it gives the bus two
 
 **LABEL:** `STEP-3-SHED`
 **TC:** `FPA_COOLER(on=0)` (Service 8, Subtype 1, func_id 43) — Disable FPA cooler
-**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 3) — `tcs.cooler_fpa`: SID 3 is periodic only every 60 s, so fetch the value this check reads
+**TC:** `GET_PARAM(param_id=0x040C)` (Service 20, Subtype 1) — `tcs.cooler_fpa`: SID 3 is periodic only every 60 s, so fetch the value this check reads
 **TC:** `HK_REQUEST(sid=3)` (Service 3, Subtype 27) — TCS housekeeping
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 (OFF) within 5 s
 **Verify:** `eps.power_cons` (0x0106) decreases by ~15 W
@@ -190,38 +190,38 @@ where shedding the payload alone recovered the bus.
 **Verify:** `eps.power_gen` (0x0107) > 0 W when in sunlight
 **Verify:** `eps.bat_current` (0x0109) — positive (charging) in sunlight
 **Action:** Continue monitoring until:
-- `eps.bus_voltage` > 29.0 V
+- `eps.bus_voltage` > 28.8 V
 - `eps.bat_soc` > 50%
 **Note:** Recovery may take multiple orbits depending on depth of discharge and
-available solar array power. The two limits agree: 29.0 V is about 52 % charge on this
+available solar array power. The two limits agree: 28.8 V is 50 % charge on this
 battery (24.0 V empty, 33.6 V full). The spacecraft's own auto-restore brings shed lines
 back at 28.9 V (the shed level + 0.5 V), so some lines may already be on when you get here.
-**GO/NO-GO:** Bus voltage > 29.0 V and SoC > 50% — proceed to restore loads.
+**GO/NO-GO:** Bus voltage > 28.8 V and SoC > 50% — proceed to restore loads.
 
 ### Step 7: Restore Loads in Reverse Priority Order
 **Note:** Re-enable loads one at a time, waiting 5 min between each to verify stability.
 Restore only what was shed (on board or by this card), and always re-power the LINE
 before the unit's mode command: with the line open every mode command is refused S1.8.
-**TC:** `EPS_POWER_ON(line_index=7)` (Service 8, Subtype 1, func_id 19) — 1. AOCS wheels line, if `eps.pl_aocs_wheels` (0x0117) = 0
+**TC:** `EPS_POWER_ON(line_index=7)` (Service 8, Subtype 1, func_id 19) — 1. AOCS wheels line once SoC > 25%, if `eps.pl_aocs_wheels` (0x0117) = 0
 **Verify:** `eps.pl_aocs_wheels` (0x0117) = 1 within 5 s
 **TC:** `AOCS_SET_MODE(mode=2)` (Service 8, Subtype 1, func_id 0) — DETUMBLE, only if `aocs.mode` (0x020F) = 0: the AOCS collapsed to OFF when its line opened and does not restart by itself; it hands itself to COARSE_SUN once the rates are low
 **GO/NO-GO:** Bus stable for 5 min with the AOCS wheels restored — restore the next load
 **TC:** `EPS_POWER_ON(line_index=2)` (Service 8, Subtype 1, func_id 19) — the `ttc_tx` line first, if `eps.pl_ttc_tx` (0x0112) = 0: with the line open, `TTC_PA_ON` is refused S1.8 "power line 'ttc_tx' is OFF" (on-board FDIR opens it in a deep shed)
-**TC:** `TTC_PA_ON` (Service 8, Subtype 1, func_id 66) — 2. TX transmitter: verify `ttc.pa_on` (0x0516) = 1
+**TC:** `TTC_PA_ON` (Service 8, Subtype 1, func_id 66) — 2. TX transmitter once SoC > 35%: verify `ttc.pa_on` (0x0516) = 1
 **GO/NO-GO:** Bus stable for 5 min with the transmitter restored — restore the next load
-**TC:** `EPS_POWER_ON(line_index=4)` (Service 8, Subtype 1, func_id 19) — the `fpa_cooler` line first, if `eps.pl_fpa_cooler` (0x0114) = 0
-**Note:** 3. FPA cooler: leave it OFF. Since 2026-11-03 it runs only to prepare for imaging
-(NOM-002 Step 2), and the payload STANDBY command below (4.) would switch it off again.
+**TC:** `EPS_POWER_ON(line_index=4)` (Service 8, Subtype 1, func_id 19) — 3. the `fpa_cooler` line once SoC > 45%, if `eps.pl_fpa_cooler` (0x0114) = 0
+**Note:** The FPA cooler itself stays OFF. Since 2026-11-03 it runs only to prepare for imaging
+(NOM-002 Step 1), and the payload STANDBY command below (4.) would switch it off again.
 **GO/NO-GO:** Bus stable for 5 min with the FPA cooler line restored — restore the next load
 **TC:** `EPS_POWER_ON(line_index=3)` (Service 8, Subtype 1, func_id 19) — the `payload` line first, if `eps.pl_payload` (0x0113) = 0: the mode command is otherwise refused S1.8 "power line 'payload' is OFF"
-**TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) — 4. Payload to STANDBY: verify `payload.mode` = 1
+**TC:** `PAYLOAD_SET_MODE(mode=1)` (Service 8, Subtype 1, func_id 26) — 4. Payload to STANDBY once SoC > 60%: verify `payload.mode` = 1
 **Verify:** After each load addition, confirm `eps.bus_voltage` (0x0105) remains > 28.4 V
 (the shed level) and `eps.bat_soc` (0x0101) remains > 46%.
 **GO/NO-GO:** All loads restored and power budget positive — procedure complete.
 
 ## Verification Criteria
 - [ ] `eps.uv_flag` (0x010E) = 0 (cleared)
-- [ ] `eps.bus_voltage` (0x0105) > 29.0 V
+- [ ] `eps.bus_voltage` (0x0105) > 28.8 V
 - [ ] `eps.bat_soc` (0x0101) > 50%
 - [ ] All subsystems restored to nominal operating modes
 - [ ] Power budget is positive (generation > consumption) with margin
@@ -246,3 +246,5 @@ before the unit's mode command: with the line open every mode command is refused
 
 ## Recovery Path — Re-Powering Shed Loads
 After this procedure has stabilised the bus and the root cause is understood, **any subsystems whose power lines were de-energised during load shed must be brought back up in the controlled order defined by LEOP-007 (Sequential Power-On)**. Do **not** simply re-enable lines ad-hoc: LEOP-007 enforces the correct subsystem→line→mode sequencing, the inrush spacing, the thermal pre-conditioning of the OBC/battery heaters, and the AOCS/payload set_mode exemptions to the two-stage TC power gate. Cross-reference: `configs/eosat1/procedures/leop/sequential_power_on.md` (PROC-LEOP-007).
+
+**NEXT:** RETURN to the interrupted card (from the Book 2 card)

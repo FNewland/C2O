@@ -49,8 +49,8 @@ autour de la consigne nominale de -15 C — sous 300 s
 satellite pouvait être commandé à atteindre : le contrôle ne pouvait jamais réussir. Vérifier
 `fpa_ready` plutôt qu'un nombre mémorisé — la disponibilité suit la consigne
 ACTIVE, et reste donc correcte si la campagne se déroule à −20 °C.
-**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 3) — `payload.mem_used_mb`
-**TC:** `GET_PARAM(param_id=0x060A)` (Service 20, Subtype 3) — `payload.mem_total_mb`
+**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 1) — `payload.mem_used_mb`
+**TC:** `GET_PARAM(param_id=0x060A)` (Service 20, Subtype 1) — `payload.mem_total_mb`
 **Verify:** `mem_total_mb - mem_used_mb` > 1000 MB sous 10 s. (0x0605 est
 `payload.image_count`, et non l'espace de stockage libre.)
 **GO/NO-GO:** Charge utile et stockage prêts pour la séquence d'étalonnage
@@ -58,7 +58,7 @@ ACTIVE, et reste donc correcte si la campagne se déroule à −20 °C.
 ### Étape 2 — Fermer l'obturateur pour l'acquisition d'images d'obscurité
 **TC:** `PAYLOAD_SET_SHUTTER(position=0)` (Service 8, Subtype 1, func_id 119) — CLOSED
 **Octets émis :** `77 00`
-**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 3) — `payload.shutter_pos`
+**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 1) — `payload.shutter_pos`
 **Verify:** `payload.shutter_pos == 0` (0x063C, timeout 10 s) — CLOSED
 **Note:** La func 119 est nouvelle depuis la phase 4 et c'est une commande de position ABSOLUE. Cette
 étape utilisait `PAYLOAD_CYCLE_SHUTTER(cycles=1)` en parlant de « cycler jusqu'à CLOSED »,
@@ -94,7 +94,7 @@ au lieu de s'arrêter prématurément
 étalonnage n'a rien produit : 1 détecteur non alimenté, 2 obturateur déplacé, 3 état de la lampe
 modifié, 4 FPA sorti de sa bande de régulation, 5 abandon par l'opérateur. Sans lui, l'opérateur
 voit une barre d'avancement arrêtée, sans aucune explication.
-**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 3) — `payload.dark_frame_cnt` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 1) — `payload.dark_frame_cnt` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `payload.dark_frame_cnt` (0x0642) — images d'obscurité acquises, valeur non nulle
 **GO/NO-GO:** Jeu d'images d'obscurité acquis avec `cal_abort_reason` = 0
 
@@ -106,9 +106,9 @@ effectue les deux en une seule commande, le séquenceur de bord pilotant l'optiq
 changement de phase.
 **TC:** `PAYLOAD_SET_SHUTTER(position=1)` (Service 8, Subtype 1, func_id 119) — OPEN
 **TC:** `PAYLOAD_CAL_LAMP(on=1)` (Service 8, Subtype 1, func_id 95) — lampe interne allumée
-**TC:** `GET_PARAM(param_id=0x0615)` (Service 20, Subtype 3) — `payload.cal_lamp_on`
+**TC:** `GET_PARAM(param_id=0x0615)` (Service 20, Subtype 1) — `payload.cal_lamp_on`
 **Verify:** `payload.cal_lamp_on == 1` (0x0615, timeout 10 s)
-**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 3) — `payload.shutter_pos` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 1) — `payload.shutter_pos` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `payload.shutter_pos == 1` (0x063C, timeout 10 s) — OPEN
 **TC:** `PAYLOAD_START_CALIBRATION(mode=1)` (Service 8, Subtype 1, func_id 37) — phase FLAT
 **Octets émis :** `25 01`
@@ -121,7 +121,7 @@ changement de phase.
 **GO/NO-GO:** `cal_valid_mask` = 0x0F — l'instrument est entièrement étalonné
 
 ### Étape 4 — Vérifier la qualité des données d'obscurité
-**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 3) — images d'obscurité acquises
+**TC:** `GET_PARAM(param_id=0x0642)` (Service 20, Subtype 1) — images d'obscurité acquises
 **Verify:** au sol, à partir des images d'obscurité transmises : signal d'obscurité moyen < 100 DN (échelle 12 bits, 0-4095)
 **Verify:** au sol, à partir des mêmes images : écart type du signal d'obscurité < 10 DN
 **Action:** Une moyenne faible indique un courant d'obscurité minimal à la consigne de −15 °C. Un écart type faible indique une réponse uniforme du FPA. Consigner les valeurs comme référence.
@@ -136,7 +136,7 @@ attendre une nouvelle mise en froid.
 **Octets émis :** `77 01`
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27) — données de servitude de la charge utile
 **Verify:** `payload.mode == 1` (0x0600, timeout 15 s) — STANDBY
-**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 3) — `payload.shutter_pos` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x063C)` (Service 20, Subtype 1) — `payload.shutter_pos` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `payload.shutter_pos == 1` (0x063C, timeout 10 s) — OPEN
 **GO/NO-GO:** Obturateur ouvert, charge utile en STANDBY
 
@@ -155,7 +155,7 @@ attendre une nouvelle mise en froid.
 **Verify:** `payload.mode == 2` (0x0600, timeout 30 s) — IMAGING
 **TC:** `PAYLOAD_CAPTURE(scene_id=0, lines=2048)` (Service 8, Subtype 1, func_id 28) — déclencher l'acquisition au survol du site  
 **Octets émis :** `1C 00 00 08 00` (scene_id 0 = attribution automatique à bord ; la géolocalisation est apposée à bord)
-**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 3) — `payload.last_scene_id` s'incrémente sous 30 s
+**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 1) — `payload.last_scene_id` s'incrémente sous 30 s
 **Action:** Consigner l'horodatage de l'image, la position du satellite (GPS), l'angle solaire et la géométrie de visée pour l'analyse radiométrique.
 **GO/NO-GO:** Image du site d'étalonnage acquise
 
@@ -187,10 +187,10 @@ mode opérationnel à pointage nadir est le 4. La fiche appelait le mode 3 « 
 **GO/NO-GO:** Charge utile et AOCS ramenés dans leur configuration standard
 
 ### Étape 10 — Vérifier le stockage des données et programmer le vidage
-**TC:** `GET_PARAM(param_id=0x0647)` (Service 20, Subtype 3) — `payload.product_mb`
+**TC:** `GET_PARAM(param_id=0x0647)` (Service 20, Subtype 1) — `payload.product_mb`
 **Action:** Confirmer que toutes les données d'étalonnage sont stockées (10 images d'obscurité + 3 images d'étalonnage).
 **Verify:** Occupation du stockage cohérente avec ~13 images sous 10s
-**TC:** `GET_PARAM(param_id=0x0648)` (Service 20, Subtype 3) — `payload.product_count`
+**TC:** `GET_PARAM(param_id=0x0648)` (Service 20, Subtype 1) — `payload.product_count`
 **Action:** Programmer le vidage complet des données lors du prochain passage station sol disponible. L'ingénieur étalonnage effectuera une analyse en différé comprenant :
 - l'élaboration de la carte du courant d'obscurité à partir de la moyenne des images d'obscurité ;
 - la caractérisation du bruit spatial fixe ;

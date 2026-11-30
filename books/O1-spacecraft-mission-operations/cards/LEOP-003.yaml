@@ -1,0 +1,328 @@
+# LEOP-003 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/leop/initial_orbit_determination.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: LEOP-003
+family: LEOP
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Initial Orbit Determination
+  fr: Restitution d'orbite initiale
+phase:
+  en: LEOP
+  fr: LEOP
+lead: aocs
+support:
+- ttc
+go_authority: flight_director
+duration:
+  en: 1–2 passes
+  fr: 1 à 2 passages
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c flow redesign. This is now the LAST LEOP card: it runs AFTER the GPS receiver has been powered (LEOP-007),
+      the clock synced (LEOP-006) and GPS navigation HK enabled, verifies the PVT solution on the parameters the
+      spacecraft actually downlinks ( — the old card read as lat/lon/alt, which are now the ECEF state), and ends
+      LEOP with the phase-5 declaration.
+    fr: >-
+      refonte du déroulement 2026-08c. C'est désormais la DERNIÈRE fiche LEOP : elle s'exécute APRÈS la mise sous
+      tension du récepteur GPS (LEOP-007), la synchronisation de l'horloge (LEOP-006) et l'activation du HK navigation
+      GPS, vérifie la solution PVT sur les paramètres que le satellite transmet réellement au sol ( — l'ancienne
+      fiche lisait comme latitude/longitude/altitude, qui sont désormais l'état ECEF), et clôt la LEOP par la déclaration
+      de la phase 5.
+objective:
+  en: >-
+    Verify the GPS orbit against the launch prediction, distribute it, and close LEOP by declaring mission phase
+    5.
+  fr: >-
+    Vérifier l'orbite GPS par rapport à la prévision de lancement, la diffuser et clore la LEOP en déclarant la
+    phase de mission 5.
+trigger: null
+entry_state:
+  en: LEOP-006 end state. COARSE_SUN; clock referenced; `aocs.gps_fix` ≥ 2; GPS navigation HK every 8 s.
+  fr: >-
+    État final de LEOP-006. COARSE_SUN ; horloge référencée ; `aocs.gps_fix` ≥ 2 ; HK navigation GPS toutes les
+    8 s.
+preconditions:
+- en: LEOP-001, -002, -004, -007, -005, -006 complete
+  fr: LEOP-001, -002, -004, -007, -005, -006 terminées
+- en: '`obdh.time_ref` ≠ 0'
+  fr: '`obdh.time_ref` ≠ 0'
+- en: Scheduled pass, two-way link
+  fr: Passage programmé, liaison bidirectionnelle
+- en: FDYN ready with the launch TLE
+  fr: FDYN prête avec le TLE de lancement
+telemetry:
+- parameter: aocs.gps_fix
+  label:
+    en: GPS fix
+    fr: Point GPS
+  expected:
+    en: ≥ 2 (3D)
+    fr: ≥ 2 (3D)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.gps_num_sats
+  label:
+    en: GPS satellites tracked
+    fr: Satellites GPS suivis
+  expected:
+    en: ≥ 4
+    fr: ≥ 4
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.gps_pdop
+  label:
+    en: GPS position dilution of precision
+    fr: Dilution de précision en position
+  expected:
+    en: record
+    fr: à consigner
+  watch_for: null
+  red_line: '> 6'
+  derived: false
+- parameter: aocs.gps_alt
+  label:
+    en: GPS altitude
+    fr: Altitude GPS
+  expected:
+    en: 495–540 km
+    fr: 495–540 km
+  watch_for: null
+  red_line: < 400 or > 550 km
+  derived: false
+- parameter: eps.spacecraft_phase
+  label:
+    en: Mission phase
+    fr: Phase de mission
+  expected:
+    en: 4 → 5
+    fr: 4 → 5
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: HOLD
+  text:
+    en: >-
+      `aocs.gps_fix` < 2: confirm the receiver is on; wait out the cold start (15 min). No fix after 30 min: use
+      ground range and Doppler; FD may still declare phase 5.
+    fr: >-
+      ATTENTE : `aocs.gps_fix` < 2 : confirmer que le récepteur est allumé ; attendre la fin du démarrage à froid
+      (15 min). Pas de point après 30 min : utiliser distance et Doppler sol ; le DV peut quand même déclarer la
+      phase 5.
+  goto: []
+- kind: IF
+  text:
+    en: 'No GPS navigation HK: re-issue its `HK_ENABLE` (LEOP-006 step 7).'
+    fr: 'SI : pas de HK navigation GPS : renvoyer son `HK_ENABLE` (LEOP-006, étape 7).'
+  goto:
+  - LEOP-006
+- kind: HOLD
+  text:
+    en: >-
+      Altitude outside 400–550 km with a good fix, or inclination > 0.2° from 97.39°: insertion anomaly; FDYN assesses
+      before phase 5.
+    fr: >-
+      ATTENTE : altitude hors de 400–550 km avec un bon point, ou inclinaison à plus de 0,2° de 97,39° : anomalie
+      d'injection ; FDYN évalue avant la phase 5.
+  goto: []
+- kind: IF
+  text:
+    en: 'Phase command refused: OBC back in the bootloader; repeat LEOP-001 step 5 and LEOP-006.'
+    fr: >-
+      SI : commande de phase refusée : OBC revenu dans le chargeur ; reprendre LEOP-001, étape 5, et LEOP-006.
+  goto:
+  - LEOP-001
+  - LEOP-006
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Check the navigation solution
+    fr: Vérifier la solution de navigation
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: GPS navigation HK
+    args_fr: HK navigation GPS
+  expected:
+  - en: '`aocs.gps_fix` ≥ 2; `aocs.gps_num_sats` ≥ 4'
+    fr: '`aocs.gps_fix` ≥ 2 ; `aocs.gps_num_sats` ≥ 4'
+  - en: Record `aocs.gps_pdop`
+    fr: Consigner `aocs.gps_pdop`
+  if_not:
+    en: Zero position = no fix yet; wait
+    fr: Position nulle = pas encore de point ; attendre
+- n: '2'
+  title:
+    en: Read the position fix
+    fr: Lire le point de position
+  who: aocs
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.gps_lat
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.gps_lon
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.gps_alt
+  expected:
+  - en: '`aocs.gps_alt` 495–540 km'
+    fr: '`aocs.gps_alt` 495–540 km'
+  if_not:
+    en: Check PDOP; take a second fix; tell FDYN
+    fr: Vérifier le PDOP ; prendre un second point ; informer FDYN
+- n: '3'
+  title:
+    en: Read the ECEF state vector
+    fr: Lire le vecteur d'état ECEF
+  who: aocs
+  action:
+  - en: Same for y and z; record with the GPS time-stamp.
+    fr: Idem pour y et z ; consigner avec l'horodatage GPS.
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.gps_ecef_x
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.gps_vel_x
+  expected:
+  - en: '|r| 6 700–6 950 km'
+    fr: '|r| 6 700–6 950 km'
+  - en: '|v| 7 400–7 900 m/s'
+    fr: '|v| 7 400–7 900 m/s'
+- n: '4'
+  title:
+    en: Compare with the predicted orbit
+    fr: Comparer à l'orbite prévue
+  who: aocs
+  action:
+  - en: FDYN computes the elements.
+    fr: FDYN calcule les éléments.
+  expected:
+  - en: Inclination 97.39° ± 0.2°; e < 0.01
+    fr: Inclinaison 97,39° ± 0,2° ; e < 0,01
+  - en: LTAN within 15 min of 10:00
+    fr: HLNA à moins de 15 min de 10:00
+- n: '5'
+  title:
+    en: Check a second fix (10 min later)
+    fr: Contrôler un second point (10 min plus tard)
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: GPS navigation HK
+    args_fr: HK navigation GPS
+  expected:
+  - en: '`aocs.gps_alt` within 20 km of step 2'
+    fr: '`aocs.gps_alt` à moins de 20 km de l''étape 2'
+- n: '6'
+  title:
+    en: Distribute the orbit report
+    fr: Diffuser le rapport d'orbite
+  who: aocs
+  action:
+  - en: Refined TLE to the station network.
+    fr: TLE affiné vers le réseau de stations.
+  expected: []
+- row: hold
+  text:
+    en: FD polls every position for GO to end LEOP.
+    fr: 'Le DV interroge chaque position : GO pour clore la LEOP.'
+- n: '7'
+  title:
+    en: Declare mission phase 5
+    fr: Déclarer la phase de mission 5
+  who: flight_director
+  caution:
+  - en: Read the argument back before sending. Sent here only.
+    fr: Relire l'argument avant l'envoi. Envoyée ici seulement.
+  tc:
+  - pus: TC[8,1]
+    name: SYS_SET_MISSION_PHASE
+    args: phase=5, flags=0
+    criticality: critical
+  expected:
+  - en: '`eps.spacecraft_phase` = 5 (≤ 5 s)'
+    fr: '`eps.spacecraft_phase` = 5 (≤ 5 s)'
+  - en: Phase-change event, 4 → 5
+    fr: Événement de changement de phase, 4 → 5
+  go:
+    en: LEOP over
+    fr: LEOP terminée
+end_state:
+- en: Mission phase 5 (COMMISSIONING); spacecraft mode still SAFE until phase 6
+  fr: Phase de mission 5 (MISE EN SERVICE) ; mode satellite toujours SAFE jusqu'à la phase 6
+- en: COARSE_SUN hold; wheels disabled; payload dark; GPS and its HK left on
+  fr: Maintien COARSE_SUN ; roues désactivées ; charge utile éteinte ; GPS et ses HK laissés actifs
+next_card:
+  id: COM-001
+  title:
+    en: EPS Power System Checkout
+    fr: Vérification de l'EPS
+  note: null
+signoff:
+  lead: aocs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: GPS PVT verified on the downlinked SID 12 channels / State vector recorded and delivered to
+    Flight Dynamics / Orbit Determination Report + refined TLE distributed / Phase 5 declared (event 0x0055 logged)
+    --- LEOP complete commissioning order is COM-001 ... COM-013 as indexed, with COM-004 (wheel enable, commanded
+    NOMINAL) BEFORE COM-003 (sensor calibration), per author ruling Q16.
+  fr: null
+- en: >-
+    C1 cut, background: Nothing on board advances the phase past 4; the declaration is this card's flight telecommand,
+    sent once, here, and nowhere else.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the altitude is outside even the [400, 550] km anomaly band: verify PDOP first. With
+    a good fix this is an insertion anomaly — alert Flight Dynamics and assess a correction manoeuvre before declaring
+    phase 5.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If inclination differs from 97.39° by more than 0.2°: flag to Flight Dynamics; sun-synchronous
+    precession and mission lifetime are affected.
+  fr: null
+position_roles:
+  flight_director: Approve orbit solution, declare phase 5
+  aocs: Process GPS PVT, update onboard ephemeris
+  ttc: Provide range/Doppler data
+source:
+  en: sim/configs/eosat1/procedures/leop/initial_orbit_determination.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/leop/initial_orbit_determination.md
+  baseline: 4a59821
+  index_name: Initial Orbit Determination
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (7 steps, 12 TCs, 305 words on the do side)
+  stats:
+    steps: 7
+    tc: 12
+    branches: 0
+    tlm_rows: 6
+    do_words: 305
+    brief_words: 307
+  flags:
+  - 'hex-left: 0x0C01'
+  - 'hex-left: 0x0C03'
+  - 'hex-left: 0x0C04'
+  - 'tlm-derived: 6 of 7 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 1

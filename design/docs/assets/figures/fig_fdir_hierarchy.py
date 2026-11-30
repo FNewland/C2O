@@ -9,13 +9,6 @@ from matplotlib.patches import Polygon, FancyArrowPatch
 from oer_style import apply_style, COLORS, save
 
 apply_style()
-fig = plt.figure(figsize=(7.0, 4.6))
-ax = fig.add_axes([0, 0, 1, 1])
-ax.set_xlim(0, 100)
-ax.set_ylim(0, 100)
-ax.set_axis_off()
-ax.grid(False)
-
 levels = [  # bottom → top
     ("Level 0", "Hardware", "built-in watchdog", "component reset", "milliseconds",
      "processor watchdog timer", COLORS["accent_6"]),
@@ -29,51 +22,65 @@ levels = [  # bottom → top
      "anomaly investigation and patch", COLORS["accent_4"]),
 ]
 
-# pyramid geometry: apex at (xc, ytop), base half-width hw0 at ybot
-xc, ybot, ytop = 30, 8, 90
-hw_bot, hw_top = 24, 5
+# pyramid geometry (data units = inches, sized for the 4.42 in print column;
+# level names 9 pt, all other text 8.5 pt)
+FS = 8.5
+W = 5.3
+xc, ybot, ytop = 1.17, 0.42, 4.35
+hw_bot, hw_top = 0.76, 0.36
+H = ytop + 0.36
+fig = plt.figure(figsize=(W, H))
+ax = fig.add_axes([0, 0, 1, 1])
+ax.set_xlim(0, W)
+ax.set_ylim(0, H)
+ax.set_axis_off()
+ax.grid(False)
+
 n = len(levels)
 hts = (ytop - ybot) / n
+xa = 2.52                    # text column
+dy = 0.135                   # line pitch of the four text lines
 for i, (lvl, name, det, resp, lat, ex, c) in enumerate(levels):
     y0, y1 = ybot + i * hts, ybot + (i + 1) * hts
     w0 = hw_bot - (hw_bot - hw_top) * (i / n)
     w1 = hw_bot - (hw_bot - hw_top) * ((i + 1) / n)
     ax.add_patch(Polygon([(xc - w0, y0), (xc + w0, y0), (xc + w1, y1), (xc - w1, y1)], closed=True,
                          facecolor=c, edgecolor="white", lw=1.5, zorder=3, alpha=0.95))
-    ax.text(xc, (y0 + y1) / 2 + 2.2, lvl, ha="center", va="center", fontsize=9, fontweight="bold",
+    ym = (y0 + y1) / 2
+    ax.text(xc, ym + 0.09, lvl, ha="center", va="center", fontsize=9, fontweight="bold",
             color="white", zorder=4)
-    ax.text(xc, (y0 + y1) / 2 - 2.2, name, ha="center", va="center", fontsize=9, color="white", zorder=4)
-    # annotation row to the right
-    xa = 64
-    ax.plot([xc + w1 + 0.5, xa - 1.5], [(y0 + y1) / 2, (y0 + y1) / 2], color=c, lw=0.8, ls=":", zorder=2)
-    ax.text(xa, (y0 + y1) / 2 + 4.8, f"Detection: {det}", fontsize=8, va="center", ha="left", color=COLORS["ink"])
-    ax.text(xa, (y0 + y1) / 2 + 1.6, f"Response: {resp}", fontsize=8, va="center", ha="left", color=COLORS["ink"])
-    ax.text(xa, (y0 + y1) / 2 - 1.6, f"Latency: {lat}", fontsize=8, va="center", ha="left", color=c,
+    ax.text(xc, ym - 0.1, name, ha="center", va="center", fontsize=9, color="white", zorder=4)
+    # annotation block to the right
+    ax.plot([xc + (w0 + w1) / 2 + 0.03, xa - 0.06], [ym, ym], color=c, lw=0.8, ls=":", zorder=2)
+    ax.text(xa, ym + 1.5 * dy, f"Detection: {det}", fontsize=FS, va="center", ha="left", color=COLORS["ink"])
+    ax.text(xa, ym + 0.5 * dy, f"Response: {resp}", fontsize=FS, va="center", ha="left", color=COLORS["ink"])
+    ax.text(xa, ym - 0.5 * dy, f"Latency: {lat}", fontsize=FS, va="center", ha="left", color=c,
             fontweight="bold")
-    ax.text(xa, (y0 + y1) / 2 - 4.8, f"e.g. {ex}", fontsize=8, va="center", ha="left",
+    ax.text(xa, ym - 1.5 * dy, f"e.g. {ex}", fontsize=FS, va="center", ha="left",
             color=COLORS["grey"], style="italic")
 
 # column header
-ax.text(64, 96.5, "What each layer does", fontsize=9, fontweight="bold", va="center")
-ax.text(xc, 96.5, "FDIR layer", fontsize=9, fontweight="bold", va="center", ha="center")
+ax.text(xa, H - 0.04, "What each layer does", fontsize=9, fontweight="bold", va="top")
+ax.text(xc, H - 0.04, "FDIR layer", fontsize=9, fontweight="bold", va="top", ha="center")
 
 # escalation arrow (left, upward)
-xe = 1.5
-ax.add_patch(FancyArrowPatch((xe + 1.5, ybot + 2), (xe + 1.5, ytop - 2),
-                             arrowstyle="-|>", mutation_scale=14, color=COLORS["accent_2"], lw=2.0,
+xe = 0.27
+ax.add_patch(FancyArrowPatch((xe, ybot + 0.05), (xe, ytop - 0.05),
+                             arrowstyle="-|>", mutation_scale=12, color=COLORS["accent_2"], lw=1.8,
                              zorder=2, shrinkA=0, shrinkB=0))
-ax.text(xe + 0.7, (ybot + ytop) / 2, "escalate if the fault is not cleared", rotation=90,
-        ha="right", va="center", fontsize=8.5, color=COLORS["accent_2"], fontweight="bold")
+ax.text(xe - 0.06, (ybot + ytop) / 2, "escalate if the fault is not cleared", rotation=90,
+        ha="right", va="center", fontsize=FS, color=COLORS["accent_2"], fontweight="bold")
 
 # ground-override arrow (right of pyramid, downward)
-xo = xc + hw_bot + 2.0
-ax.add_patch(FancyArrowPatch((xo, ytop - 2), (xo, ybot + 2), arrowstyle="-|>", mutation_scale=14,
-                             color=COLORS["accent_4"], lw=2.0, zorder=2, shrinkA=0, shrinkB=0,
+xo = xc + hw_bot + 0.08
+ax.add_patch(FancyArrowPatch((xo, ytop - 0.05), (xo, ybot + 0.05), arrowstyle="-|>", mutation_scale=12,
+                             color=COLORS["accent_4"], lw=1.8, zorder=2, shrinkA=0, shrinkB=0,
                              linestyle="--"))
-ax.text(xo + 1.2, (ybot + ytop) / 2, "ground override: every autonomous action is\nvisible in telemetry and reversible by command",
-        rotation=90, ha="left", va="center", fontsize=8, color=COLORS["accent_4"], linespacing=1.15)
+ax.text(xo + 0.05, (ybot + ytop) / 2, "ground override: every autonomous action is\nvisible in telemetry and reversible by command",
+        rotation=90, ha="left", va="center", fontsize=FS, color=COLORS["accent_4"], linespacing=1.1,
+        zorder=5, bbox=dict(boxstyle="square,pad=0.1", facecolor="white", edgecolor="none"))
 
-ax.text(xc, 3, "faults enter at the lowest layer that can detect them; the ground is the top level",
-        ha="center", va="center", fontsize=8, style="italic", color=COLORS["grey"])
+ax.text(0.02, 0.02, "faults enter at the lowest layer that can detect them;\nthe ground is the top level",
+        ha="left", va="bottom", fontsize=FS, style="italic", color=COLORS["grey"], linespacing=1.1)
 
-save(fig, Path(__file__).stem)
+save(fig, Path(__file__).stem, pad=0.05)

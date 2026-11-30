@@ -1,0 +1,297 @@
+# LEOP-002 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/leop/initial_health_check.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: LEOP-002
+family: LEOP
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Initial Health Check
+  fr: Bilan de santé initial
+phase:
+  en: LEOP
+  fr: LEOP
+lead: eps_tcs
+support:
+- fdir_systems
+go_authority: flight_director
+duration:
+  en: 1 pass
+  fr: 1 passage
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c flow redesign (entry/exit states; AOCS and payload are DARK at this point and are no longer "verified";
+      wheel checks moved to COM-004 where the wheels are actually enabled)
+    fr: >-
+      refonte du déroulement 2026-08c (états d'entrée et de sortie ; l'AOCS et la charge utile sont ÉTEINTS à ce
+      stade et ne sont plus « vérifiés » ; les contrôles des roues sont déplacés dans COM-004, où les roues sont
+      effectivement activées)
+objective:
+  en: >-
+    Assess the health of the powered subsystems (EPS, TCS, OBDH, TT&C) and confirm that everything else is still
+    dark.
+  fr: >-
+    Évaluer la santé des sous-systèmes alimentés (EPS, TCS, OBDH, TT&C) et confirmer que tout le reste est encore
+    éteint.
+trigger: null
+entry_state:
+  en: LEOP-001 end state. This card observes only; it changes nothing.
+  fr: État final de LEOP-001. Cette fiche ne fait qu'observer ; elle ne modifie rien.
+preconditions:
+- en: LEOP-001 complete; OBC in the application image
+  fr: LEOP-001 terminée ; OBC sur l'image applicative
+- en: Two-way link, link margin > 3 dB
+  fr: Liaison bidirectionnelle, marge > 3 dB
+- en: At least 8 min left in the pass
+  fr: Au moins 8 min restantes dans le passage
+- en: MCS archiving active
+  fr: Archivage MCS actif
+telemetry:
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.8 V (cross-check)
+    fr: ≥ 28,8 V (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 50 % (governs)'
+    fr: '> 50 % (critère)'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.power_gen
+  label:
+    en: Power generation
+    fr: Puissance produite
+  expected:
+    en: '> 0 W in sunlight'
+    fr: '> 0 W au soleil'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: tcs.temp_battery
+  label:
+    en: null
+    fr: null
+  expected:
+    en: 0 to +35 °C
+    fr: 0 à +35 °C
+  watch_for: null
+  red_line: < 0 or > 45 °C
+  derived: false
+- parameter: tcs.temp_obc
+  label:
+    en: null
+    fr: null
+  expected:
+    en: −10 to +50 °C
+    fr: −10 à +50 °C
+  watch_for: null
+  red_line: < -20 or > 70 °C
+  derived: false
+- parameter: obdh.cpu_load
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 70 %
+    fr: < 70 %
+  watch_for: null
+  red_line: '> 98 %'
+  derived: false
+- parameter: ttc.link_status
+  label:
+    en: null
+    fr: null
+  expected:
+    en: 2 (locked)
+    fr: 2 (verrouillée)
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: '`eps.bat_soc` < 50 %: defer non-essential work; go straight to LEOP-004.'
+    fr: >-
+      SI : `eps.bat_soc` < 50 % : reporter les opérations non essentielles ; passer directement à LEOP-004.
+  goto:
+  - LEOP-004
+- kind: IF
+  text:
+    en: '`tcs.temp_battery` < 0 °C: go to LEOP-007 step 2 (battery heater) now.'
+    fr: 'SI : `tcs.temp_battery` < 0 °C : passer tout de suite à LEOP-007, étape 2 (réchauffeur batterie).'
+  goto:
+  - LEOP-007
+- kind: HOLD
+  text:
+    en: 'Any line flag in step 2 reads 1: log an anomaly and ask FD before going on.'
+    fr: >-
+      ATTENTE : un indicateur de ligne de l'étape 2 vaut 1 : ouvrir une anomalie et consulter le DV avant de poursuivre.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Request EPS housekeeping
+    fr: Demander les données de servitude EPS
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.bat_soc` > 50 %; bus ≥ 28.8 V'
+    fr: '`eps.bat_soc` > 50 % ; bus ≥ 28,8 V'
+  - en: '`eps.power_gen` > 0 W (0 W in eclipse)'
+    fr: '`eps.power_gen` > 0 W (0 W en éclipse)'
+- n: '2'
+  title:
+    en: Confirm unpowered lines are dark
+    fr: Confirmer que les lignes non alimentées sont éteintes
+  who: eps_tcs
+  expected:
+  - en: '`eps.pl_aocs_wheels`, `eps.pl_payload` = 0'
+    fr: '`eps.pl_aocs_wheels`, `eps.pl_payload` = 0'
+  - en: '`eps.pl_fpa_cooler`, `eps.pl_prop` = 0'
+    fr: '`eps.pl_fpa_cooler`, `eps.pl_prop` = 0'
+  go:
+    en: Power state matches the LEOP plan
+    fr: État d'alimentation conforme au plan LEOP
+- n: '3'
+  title:
+    en: Request thermal housekeeping
+    fr: Demander les données de servitude thermiques
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TCS HK
+    args_fr: HK TCS
+  expected:
+  - en: '`tcs.temp_battery` 0 to +35 °C'
+    fr: '`tcs.temp_battery` 0 à +35 °C'
+  - en: '`tcs.temp_obc` −10 to +50 °C'
+    fr: '`tcs.temp_obc` −10 à +50 °C'
+  go:
+    en: All zones within survival limits
+    fr: Toutes les zones dans les limites de survie
+- n: '4'
+  title:
+    en: Request platform housekeeping
+    fr: Demander les données de servitude plateforme
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: '`obdh.mode` = 0 or 1'
+    fr: '`obdh.mode` = 0 ou 1'
+  - en: '`obdh.cpu_load` < 70 %'
+    fr: '`obdh.cpu_load` < 70 %'
+- n: '5'
+  title:
+    en: Request TT&C housekeeping
+    fr: Demander les données de servitude TT&C
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  expected:
+  - en: '`ttc.link_status` = 2'
+    fr: '`ttc.link_status` = 2'
+  - en: '`ttc.link_margin` > 3 dB'
+    fr: '`ttc.link_margin` > 3 dB'
+- n: '6'
+  title:
+    en: Report the health baseline
+    fr: Rendre compte de la référence de santé
+  who: eps_tcs
+  action:
+  - en: Archive the values as the mission baseline; report to FD.
+    fr: Archiver les valeurs comme référence de la mission ; rendre compte au DV.
+  expected: []
+  go:
+    en: All powered subsystems nominal
+    fr: Tous les sous-systèmes alimentés nominaux
+end_state:
+- en: Unchanged from the entry state; baseline archived
+  fr: Inchangé par rapport à l'état d'entrée ; référence archivée
+next_card:
+  id: LEOP-004
+  title:
+    en: Solar Array Verification
+    fr: Vérification du générateur solaire
+  note: null
+signoff:
+  lead: eps_tcs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: HK SIDs 1, 3, 4, 6 received and archived as the mission baseline / EPS, TCS, OBDH, TT&C confirmed
+    nominal / AOCS / payload / cooler / prop lines positively confirmed OFF / Health Assessment Report distributed
+    to mission team
+  fr: null
+- en: >-
+    C1 cut, background: Establish baseline telemetry values for the mission. This card does not power anything on
+    and does not command any mode: it observes.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `obdh.cpu_load` > 80%: Check for anomalous task scheduling. An OBC excursion to SAFE
+    (`OBC_SET_MODE(mode=1)`) requires Flight Director approval; restore NOMINAL with `OBC_SET_MODE(mode=0)` afterwards.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If any enabled HK SID fails to respond: Retry request twice. If still no response, check
+    TM link quality. Log as anomaly for investigation.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If any of the Step 2 line flags reads 1: something was energised out of sequence. Identify
+    who commanded it, log the anomaly, and power the line back off (`EPS_POWER_OFF`) unless a later card has already
+    legitimately claimed it.
+  fr: null
+position_roles:
+  flight_director: Coordinate checkout sequence
+  eps_tcs: Verify power and thermal status
+  fdir_systems: Verify OBDH and HK configuration
+source:
+  en: sim/configs/eosat1/procedures/leop/initial_health_check.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/leop/initial_health_check.md
+  baseline: 4a59821
+  index_name: Initial Health Check
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (6 steps, 4 TCs, 238 words on the do side)
+  stats:
+    steps: 6
+    tc: 4
+    branches: 0
+    tlm_rows: 6
+    do_words: 238
+    brief_words: 227
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'ui-ref: page (ground)'
+  - 'tlm-derived: 6 of 17 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 3

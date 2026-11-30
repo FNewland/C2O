@@ -1,0 +1,678 @@
+% Chapter 13: Composite indicators and uncertainty (writer W4)
+\providecommand{\score}{s}
+\providecommand{\good}{g}
+\providecommand{\bad}{b}
+\providecommand{\dimscore}{D}
+\providecommand{\composite}{S}
+\providecommand{\clip}{\operatorname{clip}}
+
+\sloppy
+\chapter{Composite indicators and uncertainty}\label{ch:13}
+
+Decision makers do not read flux tables. They ask whether the orbital environment is getting
+worse, which constellation is most exposed and whether a country's satellites are more at risk
+than last year. Answering in one word (\emph{Healthy}, \emph{Strained}, \emph{Severe}) requires
+turning dozens of measurements with different units into one ordinal scale, and every step of
+that turn is a choice: which reference makes a value ``good'', how indicators are weighted, how
+dimensions are combined, and how a bad dimension is stopped from being averaged away. Done
+carelessly, a composite indicator manufactures certainty and hides the one number that matters.
+Done well, it is a transparent summary whose sensitivity to its own choices is measured and
+shown. This chapter derives the machinery Orrery uses (goalpost normalisation, INFORM-style
+aggregation with a min-override, bands and words), shows how measurement, structural and
+modelling-choice uncertainty are carried into the score, and explains which errors cancel when
+everything is expressed relative to a reference year and which do not.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Derive linear and logarithmic goalpost scores and compute the score of an indicator
+        from its value and its stated references.
+  \item Derive the properties of arithmetic, geometric and min-override aggregation, and
+        compute a composite status from dimension scores.
+  \item Compute a score interval from a structural (model) uncertainty on the value, and a
+        weight-sensitivity interval from a Dirichlet Monte Carlo.
+  \item Explain which multiplicative model errors cancel in a score measured against a
+        model-computed reference year, and which do not.
+  \item Interpret rank intervals and critique a league table that reports ranks without them.
+  \item Critique the communication of a composite score: words, shapes, intervals, proxies and
+        what is not included.
+\end{itemize}
+\end{outcomes}
+
+\section{Why composite indicators, and why they are dangerous}\label{sec:13-why}
+
+A composite indicator is a function that maps a vector of indicator values
+$\vect{x} = (x_1,\dots,x_m)$ for one subject (the orbital environment, a constellation, a
+country's fleet) to a single number $\composite$ on a common scale. The OECD/JRC handbook
+\citep{nardo2008handbook} lists ten steps from theoretical framework to presentation; the steps
+that carry the most judgement are normalisation, weighting and aggregation, and the step most
+often skipped is the uncertainty and sensitivity analysis \citep{saisana2005uncertainty}.
+
+The danger is well known. A composite can be tuned, often unconsciously, to tell the story its
+author wanted, which is why \citet{saltelli2007composite} described composites as sitting
+``between analysis and advocacy''. The protections are procedural rather than mathematical:
+state every choice, use references that do not move with the sample, never let a severe
+component be averaged into a benign total, show the components next to the total, and measure
+how much the answer depends on the choices. Orrery is built around those protections, and this
+chapter is about each of them.
+
+Orrery's convention (\orrery{orrery/risk/contracts.py}) is that every subject in every tier has
+a status score $\composite\in[0,10]$ where \emph{higher means worse}, five bands with words and
+shapes, and up to four dimensions taken from the European Commission's INFORM risk index
+\citep{marin2017inform}: hazard, exposure, vulnerability and lack of coping capacity
+(\cref{ch:01} introduced the framing). Throughout, $\score$ denotes the 0--10 score of one
+indicator, $\dimscore_k$ the score of dimension $k$ and $\composite$ the composite status.
+
+\section{Indicators and references}\label{sec:13-indicators}
+
+An indicator in Orrery is a registered definition (\orrery{IndicatorDef} in
+\orrery{orrery/risk/registry.py}) with an identifier, a unit, a direction
+(\emph{higher\_worse} or \emph{higher\_better}), a reference and a method card. The reference
+(\orrery{contracts.Reference}) carries two goalposts: $\good$, the value treated as healthy
+(score 0), and $\bad$, the value treated as critical (score 10), with an optional named
+threshold and a label that states where the goalposts come from.
+
+Three kinds of reference appear.
+\begin{description}
+  \item[Physical or policy references.] Disposal compliance is scored against the IADC
+        benchmark of 90\,\% (good) and 40\,\% (bad) for the 25-year rule; the casualty
+        expectation of one re-entry against the $10^{-4}$ limit of NASA-STD-8719.14
+        (\cref{ch:10}).
+  \item[Historical references.] Most hazard and exposure indicators of the orbital
+        environment are scored against Orrery's own reconstruction of the 2014 environment,
+        the year to which ESA anchored its space environment health index
+        \citep{esa2025healthindex}: good is the 2014 value and bad is ten times it. The CRASH
+        clock \citep{thiele2025crash} uses 2018 as good and a thirtyfold shorter clock as bad.
+  \item[Self-referenced percentiles.] Where no defensible absolute reference exists (daily
+        conjunction alerts), the score is the percentile of today's value in the indicator's
+        own history. This answers ``is today unusual?'', not ``is today dangerous?''.
+\end{description}
+The historical references are deliberately in the spirit of planetary boundaries
+\citep{rockstrom2009safe}: a stated reference state, a stated danger level and a scale between
+them, rather than a ranking of subjects against each other.
+
+\section{Goalpost normalisation}\label{sec:13-goalposts}
+
+\subsection{Linear goalposts}
+Let $x$ be the value of an indicator and $\good\neq\bad$ its goalposts. The linear goalpost
+score is
+\begin{equation}
+  \score(x) = 10\,\clip\!\left(\frac{x-\good}{\bad-\good},\,0,\,1\right),
+  \label{eq:13-goalpost}
+\end{equation}
+where $\clip(u,0,1)=\min(\max(u,0),1)$. The formula does not care about the order of the
+goalposts: for a \emph{higher\_better} indicator such as the CRASH clock, $\good>\bad$ and the
+denominator is negative, so larger values give lower scores. That is why one function,
+\orrery{normalise.goalpost}, serves both directions.
+
+Two properties matter. First, the score of a subject depends only on its own value and the
+stated references, not on the other subjects. Min--max normalisation,
+$(x-\min_j x_j)/(\max_j x_j-\min_j x_j)$, does not have this property: a single new extreme
+anywhere rescales everyone, so a country's score can change because another country launched
+a constellation. Second, the clipping means a value beyond $\bad$ carries no more information
+in the score; the raw value has to be shown next to it.
+
+\subsection{Logarithmic goalposts}
+Many SSA quantities are positive and span orders of magnitude: collision rates, fluxes,
+fragment counts, casualty expectations. A linear scale between $\good=0.2$ and $\bad=2$
+collisions per year spends half its range on values from 1.1 to 2, while an analyst cares as
+much about a doubling from 0.2 to 0.4 as from 1 to 2. Applying \cref{eq:13-goalpost} to
+$\log x$ gives
+\begin{equation}
+  \score(x) = 10\,\clip\!\left(\frac{\log(x/\good)}{\log(\bad/\good)},\,0,\,1\right),
+  \qquad x,\good,\bad>0,
+  \label{eq:13-loggoalpost}
+\end{equation}
+in which equal ratios give equal score steps. With $\bad=10\,\good$, as Orrery uses for the
+collision rate, the criticality sum and the environmental index proxy,
+\cref{eq:13-loggoalpost} reduces to $\score = 10\log_{10}(x/\good)$ on $[\good,10\good]$:
+every doubling of the value adds $10\log_{10}2\approx 3.0$ points.
+
+Orrery chooses the log form automatically when both goalposts are positive and differ by a
+factor of 100 or more (\orrery{assessment.LOG\_RATIO}), and otherwise when the indicator's
+reference says \texttt{log=True}. The automatic rule is a convenience, not a principle: the
+collision-rate goalposts differ by only a factor of 10, so the log form is set explicitly.
+
+\begin{workedexample}{scoring the collision rate and the CRASH clock}
+On the live snapshot of 13 November 2026 Orrery's expected collision rate among catalogued
+objects is $x=1.599$ per year (\cref{ch:06}). Its goalposts are the 2014 reconstruction,
+$\good=0.199$ per year, and $\bad=10\good=1.991$ per year. The log score is
+\[
+  \score = 10\,\frac{\log_{10}(1.599/0.199)}{\log_{10}10} = 10\log_{10}8.03 = 9.05 .
+\]
+A linear scale would give $10\,(1.599-0.199)/(1.991-0.199)=7.81$: the choice of scale alone
+moves the indicator by 1.2 points, more than half a band.
+
+The CRASH clock is $8.95$ days. Its goalposts are $\good=19\,752$ days (Orrery's 2018
+reconstruction) and $\bad=\good/30=658$ days. Because $8.95<658$, the clipped score is 10.
+The clock would have to fall to zero or rise twentyfold before its score moved; the score is
+saturated and only the raw value carries information (\cref{fig:13-goalposts}).
+\end{workedexample}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_goalposts}
+  \caption{Goalpost scoring of two Orrery indicators with the goalposts in use on 13 November
+  2026. (a) Collision rate: logarithmic (solid) and linear (dashed) goalposts between the 2014
+  value and ten times it give scores of 9.0 and 7.8 for today's 1.60 per year. (b) CRASH clock
+  (higher is better): every value shorter than the bad goalpost scores 10, so today's 9.0 days
+  and 600 days are indistinguishable on the score. Analytic curves; goalposts from the Orrery
+  live snapshot, 13 Nov 2026.}
+  \label{fig:13-goalposts}
+\end{figure}
+
+\subsection{Return-period bands}
+For hazards with a long record and no physical threshold, the NOAA space weather scales tie
+each level to how often it occurs. Orrery's \orrery{bands.return\_period\_bands} does the same
+for any series: level 1 below the historical median, then levels 2--5 at the 50th, 80th, 95th
+and 99th percentiles. This is goalpost normalisation with goalposts set by the indicator's own
+climatology, and it inherits the same weakness as the self-referenced percentile: a series
+that drifts upwards slowly redefines ``normal'' as it goes.
+
+\section{Aggregation}\label{sec:13-aggregation}
+
+\subsection{Within a dimension: the arithmetic mean}
+The indicators of one dimension are combined by a weighted arithmetic mean,
+\begin{equation}
+  \dimscore_k = \frac{\sum_{i\in k} w_i \score_i}{\sum_{i\in k} w_i},
+  \label{eq:13-dimmean}
+\end{equation}
+with equal weights unless a method card says otherwise (\orrery{aggregate.dimension\_mean}).
+The arithmetic mean is fully compensatory: a point lost on one indicator can be bought back
+by a point gained on another. Within a dimension that is what we want, because the indicators
+are alternative views of the same thing (four views of how hazardous the orbits are).
+
+The tempting alternative, a geometric mean, is wrong here, and the reason is specific to the
+``higher is worse'' convention. A geometric mean is dominated by its \emph{smallest} element.
+When the scale measures badness, the smallest element is the most benign indicator: a
+space-weather dimension that held ``Kp is 0 today'' and ``seven storm days this year'' would be
+pulled almost to zero by the first. Orrery's first version did exactly this; the integration
+review replaced it (ARCHITECTURE\_V2, section 8).
+
+\subsection{Across dimensions: the geometric mean}
+INFORM combines its three components multiplicatively, $\text{Risk}=(H\!E\cdot V\cdot C)^{1/3}$
+\citep{marin2017inform}, on the argument that risk needs all of hazard, exposure, vulnerability
+and lack of coping: no exposure, no risk. Orrery keeps that form across dimensions,
+\begin{equation}
+  \composite_{\mathrm{geo}} = \exp\!\left(\frac{\sum_k u_k \ln \max(\dimscore_k, f)}{\sum_k u_k}\right),
+  \label{eq:13-geo}
+\end{equation}
+with dimension weights $u_k$ (equal by default) and a floor $f=1$ (\orrery{GEOM\_FLOOR}). The
+floor is a deliberate departure from INFORM: without it a single dimension at zero would make
+the composite zero whatever the others say, which for a fleet with excellent disposal records
+(lack of coping $\approx0$) would hide a severe hazard.
+
+\begin{derivation}{elasticity and partial compensation of the geometric mean}
+Differentiate the logarithm of \cref{eq:13-geo} with equal weights over $n$ dimensions, all
+above the floor:
+\[
+  \frac{\partial \ln \composite_{\mathrm{geo}}}{\partial \ln \dimscore_k} = \frac{1}{n}.
+\]
+Every dimension has the same \emph{elasticity}: a 10\,\% rise in any dimension raises the
+composite by $10/n$\,\%. In absolute terms,
+\[
+  \frac{\partial \composite_{\mathrm{geo}}}{\partial \dimscore_k} = \frac{\composite_{\mathrm{geo}}}{n\,\dimscore_k},
+\]
+so a point added to a \emph{low} dimension moves the composite more than a point added to a
+high one. Compensation is therefore partial: to offset a one-point fall in a dimension at 8, a
+dimension at 2 needs to rise by only a quarter of a point, while the arithmetic mean would need
+a full point. This is the formal sense in which the geometric mean ``rewards balance''
+\citep{nardo2008handbook,greco2019methodological}. It is also why it cannot be trusted to
+flag a single extreme dimension: with $n=4$ and three dimensions at 2, a fourth dimension
+going from 6 to 10 raises the composite from 2.63 to 2.99, less than half a point.
+\end{derivation}
+
+\subsection{The min-override}
+To stop a severe dimension being averaged away, Orrery applies a floor tied to the worst
+dimension (\orrery{aggregate.combine\_dimensions}):
+\begin{equation}
+  \composite = \begin{cases}
+    \max\!\left(\composite_{\mathrm{geo}},\ \dimscore_{\max}-\delta\right) & \text{if } \dimscore_{\max}\ge \theta,\\
+    \composite_{\mathrm{geo}} & \text{otherwise,}
+  \end{cases}
+  \label{eq:13-override}
+\end{equation}
+with $\dimscore_{\max}=\max_k\dimscore_k$, threshold $\theta=6$ (the lower edge of
+\emph{Severe}, \orrery{OVERRIDE\_AT}) and drop $\delta=2$. Because the band edges are 2 points
+apart, a Severe dimension ($6\le\dimscore_{\max}<8$) guarantees a composite of at least 4
+(Strained), and a Critical one ($\dimscore_{\max}\ge8$) at least 6 (Severe). The same rule
+rolls systems up into the infrastructure tier and domains up into the environment tier.
+
+The assets tier uses a variant (\orrery{groups.inform\_override}): only the physical
+dimensions (hazard and exposure) trigger \cref{eq:13-override}; a Severe vulnerability or lack
+of coping only holds the composite at Watch (2.0) or worse and is named in the summary. The
+argument is that vulnerability and coping describe how a group \emph{would} cope with harm, not
+a threat it faces now. Whether that asymmetry is right is a fair question for discussion
+(\cref{ex:13-assets-override}).
+
+\Cref{fig:13-aggregation} compares the four rules as one dimension varies. The arithmetic mean
+is a straight line; the unfloored geometric mean collapses to zero whenever another dimension is
+zero; the floored geometric mean rises slowly; the min-override introduces a step at
+$\dimscore_1=6$ and then follows $\dimscore_1-2$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_aggregation}
+  \caption{Composite score as one dimension $D_1$ varies, for four aggregation rules. (a) The
+  other three dimensions at 2. (b) One other dimension at 5 and two at 0; the unfloored
+  geometric mean (INFORM form) is zero everywhere and lies on the axis. Band words on the right.
+  Analytic, using the formulas of \orrery{orrery/risk/core/aggregate.py}.}
+  \label{fig:13-aggregation}
+\end{figure}
+
+\begin{workedexample}{the orbits domain and the environment tier on 13 November 2026}
+The orbits-and-debris domain has four dimensions. Hazard is the mean of four indicator scores,
+collision rate 9.05, criticality 2.47, environmental index proxy 8.73 and objects in orbit 3.14,
+so $\dimscore_H=(9.05+2.47+8.73+3.14)/4=5.85$. Exposure (CRASH clock, actives in high-flux
+cells, active satellites) is 10.0; vulnerability (non-manoeuvrable share 1.80, derelict mass
+4.08) is 2.94; lack of coping (two disposal-compliance indicators, both better than the IADC
+benchmark) is 0.0, floored to 1. The floored geometric mean is
+\[
+  \composite_{\mathrm{geo}} = (5.85\times10.0\times2.94\times1)^{1/4} = 171.8^{1/4} = 3.62 ,
+\]
+\emph{Watch}. But exposure is 10, so \cref{eq:13-override} gives $\composite=10-2=8.0$:
+\emph{Critical}. The status is set entirely by the override.
+
+One level up, the environment tier combines the four domain statuses: orbits 8.0, space weather
+1.0, upper atmosphere 4.99 and ground 5.22. The geometric mean is
+$(8.0\times1.0\times4.99\times5.22)^{1/4}=3.80$, again lifted by the override to $8.0-2=6.0$,
+\emph{Severe}. A quiet Sun and a strained atmosphere do not soften a critical orbital
+environment, which is the intent; but the tier score is now a function of one indicator group
+(exposure in the orbits domain), which the reader must be told.
+\end{workedexample}
+
+\section{Bands, words and shapes}\label{sec:13-bands}
+
+The composite is reported as a band: 1 Healthy ($\composite<2$), 2 Watch ($2\le\composite<4$),
+3 Strained, 4 Severe and 5 Critical ($\composite\ge8$), each with a word and a shape (circle,
+triangle, square, diamond, octagon) so that status is never carried by colour alone
+(\orrery{contracts.band\_for}). Fixed cut-offs on the 0--10 scale mean a band is a statement
+about the value against the goalposts, not a rank within the sample.
+
+Scores are ordinal. A score of 8 is not ``twice as bad'' as 4, and the difference between 2 and
+3 need not equal that between 7 and 8. \citet{ebert2004meaningful} show formally which
+aggregation rules give meaningful comparisons under which measurement scales: the geometric mean
+is meaningful for ratio-scale indicators, the arithmetic mean for interval scales with common
+units. Goalpost scores are neither; they are a monotone recoding that makes the comparison
+\emph{conventional}. That is acceptable as long as the convention is stated, applied identically
+to every subject, and tested for sensitivity.
+
+\section{Carrying uncertainty into the score}\label{sec:13-uncertainty}
+
+Orrery reports ``4.6 (90\,\% 3.9--5.3)'' rather than ``4.6''. Three different uncertainties
+feed such an interval, and they must not be confused.
+\begin{enumerate}
+  \item \emph{Measurement uncertainty} of the indicator value: Poisson intervals on counts,
+        covariance-derived intervals on rates, the raw-versus-corrected range of a
+        reconstruction. Stored on each point as \texttt{lower} and \texttt{upper}.
+  \item \emph{Structural (model) uncertainty}: the value would be different under other
+        defensible models (cross-sections, latitude structure, catastrophic fraction,
+        avoidance residual). Not measured from data at all.
+  \item \emph{Modelling-choice uncertainty} of the composite: other reasonable weights,
+        normalisations, aggregation rules or indicator sets.
+\end{enumerate}
+
+\subsection{Structural uncertainty as a lognormal factor}\label{sec:13-structural}
+The table \orrery{MODEL\_SIGMA} in \orrery{orrery/risk/core/model\_uncertainty.py} assigns a
+judgement-based one-sigma structural uncertainty to each model-dependent indicator, with the
+reason. For positive quantities the error is multiplicative: the true value is taken to be
+$x\,e^{\varepsilon}$ with $\varepsilon\sim N(0,\sigma^2)$, so the 90\,\% bounds are
+\begin{equation}
+  \left[x\,e^{-z\sigma},\ x\,e^{z\sigma}\right],\qquad z=1.645 .
+  \label{eq:13-lnbounds}
+\end{equation}
+A value of $\sigma=0.7$ is roughly ``a factor of two either way at one sigma''. When the value
+also has a measured interval $[x_\ell,x_u]$, the two are combined in quadrature on the log
+scale: the lower half-width is $\sqrt{\ln^2(x/x_\ell)+z^2\sigma^2}$.
+
+\begin{derivation}{structural sigma to score interval under log goalposts}
+Under \cref{eq:13-loggoalpost} with $\bad=r\good$, an unclipped score is
+$\score=10\ln(x/\good)/\ln r$. Substituting the bounds of \cref{eq:13-lnbounds},
+\[
+  \score(x e^{\pm z\sigma}) = \score(x) \pm \frac{10\,z\,\sigma}{\ln r}.
+\]
+The score interval is symmetric, of half-width $10z\sigma/\ln r$, independent of the value, and
+then clipped to $[0,10]$. For the collision rate, $\sigma=0.5$ and $r=10$ give a half-width of
+$10\times1.645\times0.5/2.303=3.57$ points: the 9.05 of the worked example becomes
+``9.0 (90\,\% 5.5--10)''. A structural factor of $e^{0.5}\approx1.65$ at one sigma therefore
+spans almost two bands. Under linear goalposts the half-width is instead proportional to the
+value, $10\,x\sinh(z\sigma)/(\bad-\good)$ approximately, so large values get wide intervals.
+\end{derivation}
+
+Orrery computes the score interval by pushing the value bounds through the indicator's own
+score function (\orrery{assessment.indicator}), so clipping and percentile scoring are handled
+correctly. The module docstring states the most important simplification: structural errors
+are treated as \emph{independent between indicators}. They are not. The cross-section of a
+Starlink V2 Mini bus moves the collision rate, the CRASH clock and the environmental index
+together, so the hazard and exposure dimensions should widen together, not partly cancel.
+
+\subsection{Weight sensitivity within a dimension}
+Within a dimension, \orrery{assessment.dimension} redraws the weights from a symmetric
+Dirichlet distribution, $\vect{w}\sim\mathrm{Dir}(c\,\vect{1}_n)$ with concentration $c=20$, and
+draws each indicator's score from a normal distribution whose 90\,\% range is the indicator's
+score interval. The 5th and 95th percentiles of 200 draws give the dimension interval.
+
+\begin{derivation}{how much the Dirichlet weights vary}
+For $\vect{w}\sim\mathrm{Dir}(\alpha_1,\dots,\alpha_n)$ with $\alpha_0=\sum_i\alpha_i$,
+\[
+  \E[w_i]=\frac{\alpha_i}{\alpha_0},\qquad
+  \Var[w_i]=\frac{\alpha_i(\alpha_0-\alpha_i)}{\alpha_0^2(\alpha_0+1)} .
+\]
+With $\alpha_i=c$ for all $i$, $\E[w_i]=1/n$ and
+$\Var[w_i]=(n-1)/\left(n^2(nc+1)\right)$, so the coefficient of variation is
+\[
+  \frac{\sqrt{\Var[w_i]}}{\E[w_i]} = \sqrt{\frac{n-1}{nc+1}} .
+\]
+For $c=20$ and $n=4$ indicators this is $\sqrt{3/81}=0.19$: weights typically within about
+$\pm20\,\%$ of equal at one sigma, $\pm30\,\%$ at 90\,\%. The concentration is the knob that
+says how sure we are that equal weights are right; it is a setting, documented on the method
+card \orrery{method.monte\_carlo\_sensitivity}, not an estimate.
+\end{derivation}
+
+\subsection{Modelling-choice sensitivity and rank intervals}\label{sec:13-mc}
+Step 8 of the JRC guide \citep{nardo2008handbook,saisana2005uncertainty} recomputes the
+composite under random combinations of the modelling choices and reports the distribution of
+scores and ranks. Orrery's \orrery{aggregate.monte\_carlo\_composite} draws, for each of $N$
+replicates: the normalisation (goalposts, or $z$-scores mapped linearly so that $z=-2.5$ scores
+0 and $z=+2.5$ scores 10), the weights ($\mathrm{Dir}(20\cdot\vect{1})$), the aggregation
+(arithmetic or geometric, each with probability one half) and, with probability one half, the
+omission of one randomly chosen indicator. In every replicate all subjects are ranked (rank 1
+is worst), and the 5th and 95th percentiles of each subject's ranks give its rank interval.
+
+The assets tier uses this to give every league table a rank interval. \Cref{fig:13-rank}
+shows the twenty countries (catalogue owner codes) that Orrery ranked most at risk on the live
+snapshot. Two lessons stand out. Small fleets have wide, high intervals because one or two
+satellites in a crowded shell dominate their indicators; the second-ranked owner has seven
+objects in orbit. And the United States, ranked first on its reported score, has a rank interval
+from 1 to 24: whether it is ``most at risk'' depends entirely on the modelling choices.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_rank_intervals}
+  \caption{Risk faced by the 20 highest-scoring catalogue owners. Left: reported score
+  (diamonds, including the min-override) and the 5--95\,\% range of the composite over 400
+  Monte Carlo draws of normalisation, weights, aggregation and indicator set (bars). Right: the
+  5--95\,\% rank interval and the median rank. $n$ is the number of catalogued objects in orbit.
+  Orrery live snapshot, 13 Nov 2026 (assets tier league table).}
+  \label{fig:13-rank}
+\end{figure}
+
+\begin{holebox}[: the sensitivity interval can exclude the reported score]
+Look again at \cref{fig:13-rank}: for most owners the reported score lies \emph{above} the
+5--95\,\% Monte Carlo range. The United States has a reported score of 7.57 and a Monte Carlo
+range of 3.3--6.9. The reason is in the code. \orrery{monte\_carlo\_composite} aggregates the
+indicator matrix directly and never applies the min-override of \cref{eq:13-override}, while
+the reported score does (exposure is 9.57, so the override sets $9.57-2=7.57$). The interval
+therefore answers a different question from the score it decorates. The bias is large (up to
+four points) and always downwards, because the override can only raise a score. The fix is to
+apply the same dimension structure and override inside each replicate, or to report the
+interval as the sensitivity of the \emph{un-overridden} composite and say so. Until then, read
+the rank intervals as ``how robust is the ordering of the averaged dimensions'', not as an
+interval on the published status.
+\end{holebox}
+
+\subsection{From dimension intervals to a status interval}
+The status interval is built by \orrery{status\_from\_dimensions}: the composite is recomputed
+once with every dimension at the lower end of its interval and once with every dimension at its
+upper end. This is a bounding calculation, not a probability statement, and it assumes all
+dimensions move together (which overstates the width when they are independent, and is right
+when a common structural error drives them).
+
+\begin{holebox}[: the min-override collapses intervals]
+When the override binds, the status is $\dimscore_{\max}-2$ and its interval is the interval of
+the single worst dimension, shifted. If that dimension is clipped at 10, as exposure in the
+orbits domain is (every exposure indicator is beyond its bad goalpost), its interval is
+$[10,10]$ and the status interval collapses: the live orbits domain is reported as
+``8.0 (90\,\% 8.0--8.0)'', and the environment tier as ``6.0 (6.0--6.0)''. The zero width is an
+artefact of saturation, not certainty: the CRASH clock could be off by a factor of two in either
+direction (its structural $\sigma$ is 0.5) without moving the score. Clipping removes the very
+information the interval is meant to carry. Two remedies: widen the bad goalposts so the
+present lies inside them (the CRASH clock's bad goalpost of 658 days is already 70 times longer
+than today's clock), or report the interval of the unclipped value alongside the score.
+\end{holebox}
+
+\section{Ratios to a reference year: what cancels}\label{sec:13-ratios}
+
+Orrery's historical references are not measured; they are \emph{computed} by running today's
+model on a reconstruction of the 2014 catalogue. This has a useful consequence that is easy to
+miss.
+
+\begin{derivation}{invariance of log-goalpost scores to common multiplicative errors}
+Let the model's estimate of an indicator be $\hat x(t)=k(t)\,x(t)$, where $x(t)$ is the true
+value and $k(t)$ a multiplicative model error (wrong cross-sections, a wrong catastrophic
+fraction). The good goalpost is the model's estimate for the reference year,
+$\good=\hat x(t_0)=k(t_0)x(t_0)$, and $\bad=r\good$. From \cref{eq:13-loggoalpost}, for an
+unclipped score,
+\[
+  \score = \frac{10}{\ln r}\ln\frac{\hat x(t)}{\hat x(t_0)}
+         = \frac{10}{\ln r}\left[\ln\frac{x(t)}{x(t_0)} + \ln\frac{k(t)}{k(t_0)}\right].
+\]
+If the error is common to both years, $k(t)=k(t_0)$, the second term vanishes and the score is
+exact whatever the size of $k$. Only the \emph{change} in the model error between the reference
+year and now biases the score, by $10\log_r\!\left(k(t)/k(t_0)\right)$ points.
+\end{derivation}
+
+This is the main argument for model-computed historical goalposts: a factor-of-three
+uncertainty in the absolute collision rate, which no public-data analysis can remove, does not
+enter the score at all. It also shows what does enter. Errors that change with the composition
+of the population do not cancel:
+\begin{itemize}
+  \item \emph{Cross-sections by bus type.} The critical review of November 2026 found that a
+        default 2\,\si{\metre\squared} payload area understated Starlink V2 Mini buses by
+        about a factor of 15. Such buses barely existed in 2014, so $k$ fell with time and
+        the score was biased low. The bus table (\cref{ch:06}) removes most of that drift.
+  \item \emph{Latitude structure.} Shell averaging misstates pair rates by inclination family
+        (\cref{ch:05}): it understates SSO-versus-$82.5^\circ$ pairs by about 2.6 and
+        overstates $53^\circ$-versus-$53^\circ$ pairs by about a quarter (the latitude-resolved rate is 0.79 of the shell average). The inclination mix
+        changed after 2019, so this error changed too.
+  \item \emph{Catalogue coverage of the reconstruction.} The 2014 environment is reconstructed
+        from objects still catalogued today, at today's orbits (\cref{ch:05}). Objects that
+        have since re-entered are missing.
+\end{itemize}
+The last point deserves a number. If a fraction $c$ of the objects in orbit in a past year is
+still catalogued, and the missing objects were distributed like the survivors, each species
+count is understated by $c$ and every pair rate, which goes as $n_in_j$, by $c^2$. Orrery stores
+the raw value $\hat x$ as the lower bound, the corrected value $\hat x/c^2$ as the upper bound,
+and their geometric mean $\hat x/c$ as the point (\orrery{assess\_orbits.\_corrected}). For 2014
+the stored coverage is $c=0.605$, so the band is a factor $c^{-2}=2.7$ wide, and the good
+goalpost itself carries an uncertainty of $\pm\ln(1/c)=\pm0.50$ in log units. Through the
+derivation above that is $\pm2.2$ score points at the extremes of the band
+(\cref{ex:13-coverage}); the structural interval of the indicator does not include it because it
+applies $\sigma$ to the current value only.
+
+\Cref{fig:13-refratio} shows the collision-rate history relative to its own 2014 reference. The
+curve is flat to 2018 and rises more than threefold by 2025; the last point, on the current
+catalogue rather than a survivor reconstruction, lies at eight times the reference. Orrery's
+rule is that a series never mixes bases (ARCHITECTURE\_V2, section 8): the current point is on
+the chart because it is today's value, but the jump from 2025 to now (a factor of 2.3 in
+sixteen months) is partly a change of basis, from survivors at today's orbits to the full
+catalogue at its own orbits, and must not be read as growth.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_reference_ratio}
+  \caption{Orrery's expected catalogued collision rate divided by its 2014 value (the good
+  goalpost). Circles: survivor reconstruction (geometric mean of the raw and
+  coverage-corrected values) on 1 July of each year; band: raw (low) to coverage-corrected
+  (high). Square: the current catalogue on 13 November 2026, a different basis. Dotted lines:
+  the good and bad goalposts. Orrery live snapshot, 13 Nov 2026 (yearly aggregates).}
+  \label{fig:13-refratio}
+\end{figure}
+
+\begin{orrerybox}[: normalisation, aggregation and structural intervals]
+The three functions at the centre of this chapter are short. Goalpost normalisation
+(\orrery{orrery/risk/core/normalise.py}):
+\begin{lstlisting}
+def goalpost(x, good: float, bad: float, log: bool = False) -> np.ndarray:
+    x = np.asarray(x, dtype=float)
+    g, b = float(good), float(bad)
+    if log:
+        x = np.log10(np.maximum(x, LOG_FLOOR))
+        g, b = np.log10(max(g, LOG_FLOOR)), np.log10(max(b, LOG_FLOOR))
+    if b == g:
+        raise ValueError("goalposts must differ")
+    with np.errstate(invalid="ignore"):
+        return np.clip((x - g) / (b - g), 0.0, 1.0)
+\end{lstlisting}
+The min-override inside \orrery{combine\_dimensions}
+(\orrery{orrery/risk/core/aggregate.py}):
+\begin{lstlisting}
+    if method == "geometric":
+        score = geometric_mean(vals, w)          # floor GEOM_FLOOR = 1.0
+    ...
+    if min_override:
+        i = int(np.argmax(vals))
+        top = vals[i]
+        if top >= override_threshold and score < top - override_drop:
+            score = top - override_drop
+            rule = (f"min-override: {keys[i]} is {top:.1f}/10, so the composite is held at "
+                    f"{score:.1f} or above")
+\end{lstlisting}
+and the structural bounds of \cref{eq:13-lnbounds}
+(\orrery{orrery/risk/core/model\_uncertainty.py}):
+\begin{lstlisting}
+    sig, mode, _ = s
+    if mode == "ln":
+        f = math.exp(z * sig)
+        if interval and lo > 0 and hi > 0:
+            m_lo, m_hi = math.log(value / lo), math.log(hi / value)
+            return (value * math.exp(-math.hypot(m_lo, z * sig)),
+                    value * math.exp(math.hypot(m_hi, z * sig)))
+        return (value / f, value * f)
+\end{lstlisting}
+The override returns its rule as a plain sentence, which the assessor puts into the status
+summary, so the reader is told when one dimension set the status. On the live snapshot of
+13 November 2026 the three tiers read: environment \emph{Severe} 6.0 (orbits Critical 8.0,
+held up by exposure), critical infrastructure \emph{Severe} 6.0 (NavIC and SBAS are Critical, so
+$8-2$), and assets \emph{Severe} 7.07 (exposure 9.07, so $9.07-2$). All three are
+set by the override. To reproduce them, run \orrery{orrery assess} on a copy of the snapshot
+and read \url{/api/assess/environment/orbits}; the \texttt{dimensions} block holds the
+numbers of the worked example.
+\end{orrerybox}
+
+\begin{holebox}[: one indicator group sets all three tiers]
+That all three tier statuses on the live snapshot are set by an override driven by
+\emph{exposure} is worth pausing on. Exposure in the orbits domain is three indicators (CRASH
+clock, active satellites, active satellites in high-flux cells), all of which are counts or
+rates of the active fleet and all of which are beyond their bad goalposts because the active
+fleet is ten times its 2014 size. Exposure in the assets tier is driven by the same fleet. The
+composite has, in effect, become a measure of how many active satellites there are, scored
+against 2014. That is not wrong (exposure has grown tenfold), but it means the headline cannot
+respond to anything else until the fleet shrinks or the goalposts move. A reader who sees
+``Severe'' every week learns nothing from it. Remedies: goalposts for exposure indicators set
+from capacity studies rather than a past year, a per-capita formulation (risk per active
+satellite) alongside the absolute one, and a display that shows the un-overridden composite as
+well as the overridden status.
+\end{holebox}
+
+\section{Communicating scores honestly}\label{sec:13-communicating}
+
+A composite is a communication device, and the evidence on communicating uncertainty is
+reasonably clear \citep{spiegelhalter2011visualizing,vanderbles2019communicating}: state
+numerical ranges rather than verbal qualifiers alone, say where the uncertainty comes from, and
+expect that honest ranges do not, on average, reduce trust in the source. For SSA composites
+this translates into a short list of rules, most of which Orrery's pages follow.
+\begin{enumerate}
+  \item \emph{Word, shape and number together.} ``Severe (diamond) 6.0'' rather than a red
+        tile. Colour alone fails for colour-blind readers and in print.
+  \item \emph{Components next to the total.} The dimension bars and the indicator cards are
+        on the same page as the status; a medium composite is not ``medium everywhere''.
+  \item \emph{Say when a rule set the status.} The min-override sentence is part of the summary.
+  \item \emph{Intervals with their meaning.} A score interval is about modelling choices and
+        model structure, not sampling error. ``Under other reasonable choices the score would
+        lie in this range 90\,\% of the time'' is the honest gloss.
+  \item \emph{Rank intervals for every league table.} Never print a rank alone.
+  \item \emph{Label proxies and quote references.} Orrery's environmental index is a proxy of
+        ESA's index \citep{letizia2019debris}, labelled as such everywhere. ESA's own health
+        index (level 4 in 2025 against a sustainability threshold of 1
+        \citep{esa2025healthindex}) is quoted with its citation, never redrawn on Orrery's
+        scale.
+  \item \emph{Name what is not included.} Objects smaller than about 10\,cm, non-catalogued
+        military objects, future solar cycles beyond the prediction, deliberate events.
+  \item \emph{Do not do arithmetic on scores.} A change from 4 to 6 is a change of band, not
+        ``50\,\% worse''. Change chips quote the change of the underlying value with its unit.
+\end{enumerate}
+
+\begin{holebox}[: correlated indicators double-count]
+INFORM-style frameworks assume the indicators of a dimension are alternative measurements of one
+latent quantity. Orrery's hazard dimension averages the collision rate, the criticality sum and
+the environmental index proxy, all three of which are functions of the same flux table and the
+same masses; and the CRASH clock in the exposure dimension is a sub-sum of the collision rate.
+Correlated indicators get implicit extra weight (three votes for flux, one for the object
+count), and the Dirichlet interval treats them as independent, so it is too narrow. A principal
+component analysis of the indicator histories (\cref{ch:12} applies the same tool to groups)
+would show how many independent signals there are; the honest fix is either to drop
+near-duplicates or to weight each indicator by the inverse of its loading on a shared
+component, as the OECD/JRC handbook suggests \citep{nardo2008handbook}.
+\end{holebox}
+
+\section{Summary}\label{sec:13-summary}
+
+A composite indicator is a chain of choices, and each link can be derived, implemented and
+tested. Goalpost normalisation (\cref{eq:13-goalpost,eq:13-loggoalpost}) scores a value against
+stated references so that a subject's score does not depend on its peers; log goalposts make
+equal ratios equal steps, and clipping throws away information beyond the bad goalpost.
+Arithmetic means combine indicators within a dimension, a floored geometric mean combines
+dimensions (each with elasticity $1/n$), and the min-override (\cref{eq:13-override}) stops a
+Severe dimension being averaged into green, at the cost of making the status a function of the
+worst dimension alone. Three kinds of uncertainty feed a score interval: measurement,
+structural (a lognormal factor that maps to a fixed score half-width $10z\sigma/\ln r$ under log
+goalposts) and modelling choice (Dirichlet weights, alternative normalisations and aggregations,
+dropped indicators, rank intervals). When the reference year is computed with the same model,
+common multiplicative model errors cancel exactly in log-goalpost scores; errors that change
+with the population's composition, and the coverage of the reconstruction, do not. On real
+data, the live snapshot shows both the strengths of the framework (a critical orbital
+environment is not hidden by a quiet Sun) and its weaknesses (an override driven by a saturated
+exposure dimension sets all three tiers and collapses their intervals).
+
+\begin{exercises}
+\item Show that \cref{eq:13-goalpost} gives the same score whether an indicator is coded
+  ``higher is better'' with goalposts $(\good,\bad)$ or ``higher is worse'' after the
+  transformation $x\to-x$, $\good\to-\good$, $\bad\to-\bad$.
+\item The disposal compliance indicator has goalposts $\good=0.9$, $\bad=0.4$. Compute the score
+  for a compliance of 0.75, and the score interval if the structural uncertainty is
+  $\sigma=0.05$ in absolute mode ($z=1.645$).
+\item A shell's collision rate rises from $3.1\times10^{-3}$ to $7.4\times10^{-3}$ per year. With
+  log goalposts $\good=2\times10^{-3}$ and $\bad=2\times10^{-2}$, compute both scores and the
+  change in score. How many doublings is that, and how many points per doubling?
+\item ($\star$) Derive the condition on $\dimscore_1$ under which the floored geometric mean of
+  $(\dimscore_1, 2, 2, 2)$ exceeds the arithmetic mean of the same four numbers. Explain the
+  result using the elasticity derivation.
+\item Compute the orbits-domain composite of the worked example if exposure were 7.0 instead of
+  10.0, with and without the min-override. Which band does each give?
+\item\label{ex:13-assets-override} Critique the assets tier's asymmetric override, in which a
+  Severe vulnerability only holds the status at Watch. Construct a group (a single
+  non-manoeuvrable satellite in a crowded shell, no spares) for which you think the rule gives a
+  misleading status, and propose a change.
+\item For a symmetric Dirichlet with $n=3$ indicators, find the concentration $c$ that gives a
+  coefficient of variation of the weights of 10\,\%. What does increasing $c$ say about the
+  analyst's beliefs?
+\item\label{ex:13-coverage} ($\star$) The 2014 reconstruction has coverage $c=0.605$. Using the
+  invariance derivation, compute the range of today's collision-rate score if the true 2014 rate
+  lies anywhere between the raw and the coverage-corrected values. Compare it with the structural
+  score interval Orrery reports, and say which is larger.
+\item Coding: run \orrery{aggregate.monte\_carlo\_composite} on a matrix of your own (five
+  subjects, four indicators) twice, once on the raw matrix and once after applying the
+  min-override in each replicate (write a small wrapper). Compare the rank intervals.
+\item Coding: using \orrery{assessment.score\_value}, reproduce the scores of every indicator of
+  the live orbits domain from the \texttt{value} and \texttt{reference} fields returned by
+  \url{/api/assess/environment/orbits}. Which indicators are clipped?
+\item ($\star$) Propose goalposts for the CRASH clock that are not tied to a past year, using a
+  physical argument (for example, the time an operator needs to recover command of a fleet after
+  a storm). Discuss what your choice would do to the environment tier on the live snapshot.
+\item Critique: a ministry wants a single ``national space sustainability score'' ranking
+  countries. Using this chapter, write five sentences on what the score can and cannot support,
+  and what must be published with it.
+\end{exercises}
+
+\begin{furtherreading}
+The OECD/JRC handbook \citep{nardo2008handbook} is the practical reference for every step of a
+composite, and \citet{saisana2005uncertainty} the standard account of uncertainty and
+sensitivity analysis for composites; \citet{greco2019methodological} review weighting,
+aggregation and robustness choices since then. \citet{saltelli2007composite} is a short,
+sharp essay on why composites are contested. \citet{ebert2004meaningful} explain, with social
+choice theory, which aggregation rules give meaningful comparisons for which measurement scales.
+The INFORM methodology \citep{marin2017inform} is the template for Orrery's dimensions. For the
+SSA-specific composites, read ESA's debris index work \citep{letizia2019debris} and the CRASH
+clock paper \citep{thiele2025crash}. On communicating the result, \citet{spiegelhalter2011visualizing}
+and \citet{vanderbles2019communicating} are both short and directly applicable.
+\end{furtherreading}

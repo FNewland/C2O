@@ -20,7 +20,7 @@ station verification through blind commanding and autonomous recovery assessment
 with decision gates at 12h, 24h (the on-board command-loss timer) and 48h elapsed time since last contact.
 
 ## Prerequisites
-- [ ] Confirmed loss of telemetry for >= 2 consecutive pass windows (~3 hours)
+- [ ] Confirmed loss of telemetry for >= 2 consecutive pass windows (about 1 h at the 33-min median gap between contacts)
 - [ ] Ground station network status page reviewed for planned outages
 - [ ] Current Two-Line Element set available (propagated < 24h ago)
 - [ ] Blind command stack prepared and validated in simulator
@@ -57,7 +57,7 @@ with decision gates at 12h, 24h (the on-board command-loss timer) and 48h elapse
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- transmitted blind on each pass.
 **Sequence:** Schedule uplink attempts on every visible pass (min elevation 5 deg) across
 Iqaluit and Troll in priority order based on maximum elevation.
-**Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 30s of AOS, and on the TT&C page (ground) `ttc.rssi` (0x0502) > -128 dBm.
+**Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 30s of AOS, and on the TT&C page (ground) `ttc.rssi` (0x0502) > -133 dBm.
 **GO/NO-GO:** If telemetry received on any station, exit emergency and transition to EMG-001 assessment. If no response after full ground station rotation, proceed to Step 3. -> GO `STEP-END` | NO-GO `STEP-3`
 
 ### Step 3 --- Blind Command on Primary Transponder
@@ -155,7 +155,9 @@ power-positive conditions resume (sunlit orbit phase with favourable beta angle)
 **LABEL:** `STEP-END`
 - [ ] Two-way communication re-established on at least one transponder
 - [ ] `ttc.mode` (0x0500) confirmed in NOMINAL or SAFE
-- [ ] `ttc.link_status` (0x0501) = 2 (LOCKED) with stable `ttc.rssi` (0x0502) > -120 dBm
+- [ ] `ttc.link_status` (0x0501) = 2 (LOCKED) with stable `ttc.rssi` (0x0502) > -133 dBm
 - [ ] Full housekeeping dump (all SIDs 1--6) received and reviewed
 - [ ] Root cause of communication loss identified or investigation initiated
 - [ ] Transition to EMG-001 for staged recovery if spacecraft was in autonomous safe mode
+
+**NEXT:** EMG-001 (Emergency Safe Mode assessment)

@@ -1,0 +1,23 @@
+<svg viewBox="0 0 640 250" role="img" aria-label="Three cases of polarisation mismatch. Linear wave on a linear antenna at angle psi: loss minus 20 log cos psi, a deep fade at 90 degrees. Linear wave on a circular antenna: a constant 3 dB. Circular wave on a circular antenna of the same sense: about 0 dB.">
+    <defs><marker id="c07p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <marker id="c07pa" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" class="fig-acc"/></marker>
+    <marker id="c07ps" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" class="fig-sig"/></marker></defs>
+    <g fill="none" stroke="currentColor">
+      <circle cx="105" cy="80" r="50" stroke-opacity=".3"/><circle cx="320" cy="80" r="50" stroke-opacity=".3"/><circle cx="535" cy="80" r="50" stroke-opacity=".3"/>
+    </g>
+    <line x1="105" y1="30" x2="105" y2="130" class="fig-sig" stroke-width="3" fill="none"/>
+    <line x1="70" y1="45" x2="140" y2="115" class="fig-acc" stroke-width="3" fill="none"/>
+    <path d="M105 52 A28 28 0 0 0 85.2 60.2" fill="none" stroke="currentColor"/>
+    <text x="88.6" y="44" font-size="15" fill="currentColor" text-anchor="start">ψ</text>
+    <line x1="320" y1="30" x2="320" y2="130" class="fig-sig" stroke-width="3" fill="none"/>
+    <path d="M360 60 A45 45 0 1 1 322 35" class="fig-acc" fill="none" stroke-width="3"/><path d="M326.3 35.2L315.2 40.1L315.8 29.3z" class="fig-acc" stroke="none"/>
+    <path d="M575 60 A45 45 0 1 1 537 35" class="fig-sig" fill="none" stroke-width="3"/><path d="M541.3 35.2L530.2 40.1L530.8 29.3z" class="fig-sig" stroke="none"/>
+    <path d="M565 70 A33 33 0 1 1 537 47" class="fig-acc" fill="none" stroke-width="3"/><path d="M541.3 47.5L530.0 51.7L531.1 40.9z" class="fig-acc" stroke="none"/>
+    <g font-size="15.5" fill="currentColor" text-anchor="middle">
+      <text x="34.7" y="158" text-anchor="start">linear → linear at ψ</text><text x="40.9" y="177" text-anchor="start">−20·log10(cos ψ):</text><text x="105" y="196">0 dB … ∞ at 90°</text>
+      <text x="320" y="158">linear → circular</text><text x="320" y="177">3 dB at any angle</text>
+      <text x="535" y="158">circular → circular,</text><text x="535" y="177">same sense: ≈ 0 dB</text>
+    </g>
+    <text x="8" y="224" font-size="14.5" fill="currentColor">Orange: the incoming field. Blue: what the ground antenna responds to.</text>
+    <text x="8" y="243" font-size="14.5" fill="currentColor">Arcs: a field rotating once per cycle; the arrowhead shows its sense.</text>
+  </svg>

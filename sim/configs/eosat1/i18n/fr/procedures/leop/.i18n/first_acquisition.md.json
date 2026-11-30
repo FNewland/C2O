@@ -39,8 +39,8 @@
   },
   {
    "id": "leop-001-first-acquisition-of-signal-obc-boot/procedure-steps/step-3-verify-carrier-lock-and-link-quality",
-   "en_hash": "97d292d2a611ab18",
-   "fr_hash": "e2b831a3a22a873b"
+   "en_hash": "1e60901bee8aa699",
+   "fr_hash": "400d401c784ff841"
   },
   {
    "id": "leop-001-first-acquisition-of-signal-obc-boot/procedure-steps/step-4-confirm-obc-is-in-bootloader",
@@ -59,13 +59,13 @@
   },
   {
    "id": "leop-001-first-acquisition-of-signal-obc-boot/procedure-steps/step-6-note-the-unset-clock-do-not-sync-here",
-   "en_hash": "f654374a85380550",
-   "fr_hash": "e9bc0cdcfcab70a2"
+   "en_hash": "6ba0b665e1a6aedd",
+   "fr_hash": "3c2e0e6e5b617a86"
   },
   {
    "id": "leop-001-first-acquisition-of-signal-obc-boot/procedure-steps/step-7-request-eps-housekeeping-power-sanity-check",
-   "en_hash": "8cf366a9aa647d3c",
-   "fr_hash": "615251c96fbd2f6f"
+   "en_hash": "f404fb5ce89e5cf0",
+   "fr_hash": "aae8ddb55566264f"
   },
   {
    "id": "leop-001-first-acquisition-of-signal-obc-boot/procedure-steps/step-8-log-and-report",
@@ -79,8 +79,8 @@
   },
   {
    "id": "leop-001-first-acquisition-of-signal-obc-boot/exit-state",
-   "en_hash": "4814bbdda257d0f8",
-   "fr_hash": "9d28f5a2b1a4b4ea"
+   "en_hash": "3d05405418a46ed7",
+   "fr_hash": "9acd9a7758555066"
   },
   {
    "id": "leop-001-first-acquisition-of-signal-obc-boot/post-conditions",
@@ -88,5 +88,5 @@
    "fr_hash": "255f3c828e6e48a7"
   }
  ],
- "en_commit": "8d8aca0"
+ "en_commit": "2373ae0"
 }

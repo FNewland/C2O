@@ -29,13 +29,13 @@
   },
   {
    "id": "nom-006-software-upload/procedure-steps/step-1-pre-upload-health-assessment",
-   "en_hash": "5c36590afde82601",
-   "fr_hash": "d0a1ba0d71de4fbd"
+   "en_hash": "aad307e78ae2917e",
+   "fr_hash": "9a2dc2c350fc8b23"
   },
   {
    "id": "nom-006-software-upload/procedure-steps/step-2-halt-non-critical-onboard-tasks",
-   "en_hash": "59d9b9a203890464",
-   "fr_hash": "8b766de0c910106a"
+   "en_hash": "66a88e9f8a5da1e1",
+   "fr_hash": "1ca539661523d6b9"
   },
   {
    "id": "nom-006-software-upload/procedure-steps/step-3-initiate-memory-load-session",
@@ -59,13 +59,13 @@
   },
   {
    "id": "nom-006-software-upload/procedure-steps/step-7-confirm-boot-into-new-software",
-   "en_hash": "c3352a33c7c77a53",
-   "fr_hash": "2e391f0a2288971b"
+   "en_hash": "f645d6e8683807f5",
+   "fr_hash": "10df5d92b6dc039d"
   },
   {
    "id": "nom-006-software-upload/procedure-steps/step-8-post-upload-verification-and-restore-operations",
-   "en_hash": "c3c20c437190ebf0",
-   "fr_hash": "6181e1771d7fab6a"
+   "en_hash": "fa7f13b67d6ff68f",
+   "fr_hash": "658b476119a8f2c1"
   },
   {
    "id": "nom-006-software-upload/recovery-actions",
@@ -94,9 +94,9 @@
   },
   {
    "id": "nom-006-software-upload/post-conditions",
-   "en_hash": "de5aab2d3d681edf",
-   "fr_hash": "0ec595143ec96d73"
+   "en_hash": "c20429538ece312e",
+   "fr_hash": "afbac8adb70f6310"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

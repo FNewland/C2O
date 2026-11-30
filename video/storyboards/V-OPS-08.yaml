@@ -99,13 +99,13 @@ steps:
     title: {en: "Step 4: set the clock", fr: "Étape 4 : régler l’horloge"}
     say:
       en: >-
-        The operator then sends the time update, S9 subtype one, set time. The Sync time to
+        The operator then sends the time update, S9 subtype one twenty-eight, set time. The Sync time to
         ground button calculates the on-board time code from the ground clock at the moment the
         command is sent, because a time entered earlier would already be out of date. The code
         sent counts from the mission epoch. A Unix timestamp, which counts from nineteen
         seventy, would place the spacecraft clock decades out.
       fr: >-
-        L’opérateur envoie ensuite la mise à l’heure, S9 sous-type un, réglage de l’heure. Le
+        L’opérateur envoie ensuite la mise à l’heure, S9 sous-type cent vingt-huit, réglage de l’heure. Le
         bouton Synchro sur le sol calcule le code temporel de bord à partir de l’horloge sol au
         moment de l’envoi, car une heure saisie plus tôt serait déjà périmée. Le code envoyé
         compte depuis l’époque de la mission. Un horodatage Unix, qui compte depuis mille neuf

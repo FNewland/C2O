@@ -1,0 +1,227 @@
+# NOM-012 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/shift_handover.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-012
+family: NOM
+severity: null
+format: quick
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Shift Handover
+  fr: Passation de consignes
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: flight_director
+support: []
+go_authority: flight_director
+duration:
+  en: 15–20 min
+  fr: 15 à 20 min
+revision: null
+objective:
+  en: >-
+    Hand the console from the outgoing to the incoming Flight Director with full awareness of state, alarms, contacts
+    and stored commands.
+  fr: >-
+    Transmettre la console du directeur de vol sortant au directeur de vol entrant avec une connaissance complète
+    de l'état, des alarmes, des contacts et des commandes enregistrées.
+trigger: null
+entry_state:
+  en: End of shift; incoming team on console.
+  fr: Fin de vacation ; équipe entrante en console.
+preconditions:
+- en: Incoming FD and team at consoles
+  fr: DV entrant et équipe en console
+- en: Position summaries ready; pass log current
+  fr: Synthèses des positions prêtes ; journal de passage à jour
+telemetry:
+- parameter: obdh.mode
+  label:
+    en: OBC mode
+    fr: Mode OBC
+  expected:
+    en: '0'
+    fr: '0'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: record
+    fr: à consigner
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: record
+    fr: à consigner
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.tm_data_rate
+  label:
+    en: Active TM information rate
+    fr: Débit d'information TM actif
+  expected:
+    en: 16000 (LOW)
+    fr: 16000 (LOW)
+  watch_for: null
+  red_line: < 900 or > 130000 bps
+  derived: false
+- parameter: obdh.tc_rej_count
+  label:
+    en: TCs rejected
+    fr: TC rejetées
+  expected:
+    en: vs shift start
+    fr: / début de vacation
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: HOLD
+  text:
+    en: >-
+      Anomaly or critical alarm during handover: outgoing FD keeps authority and leads the response; resume when
+      stable.
+    fr: >-
+      ATTENTE : anomalie ou alarme critique pendant la passation : le DV sortant garde l'autorité et dirige la réponse
+      ; reprendre une fois la situation stable.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: HK sweep; position briefs
+    fr: Balayage HK ; points des positions
+  who: flight_director
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: all six reports
+    args_fr: les six rapports
+  expected: []
+- n: '2'
+  title:
+    en: Alarms, rejected TCs, FDIR actions
+    fr: Alarmes, TC rejetées, actions FDIR
+  who: flight_director
+  expected: []
+- n: '3'
+  title:
+    en: Next 12 h of contacts
+    fr: Contacts des 12 h à venir
+  who: flight_director
+  expected: []
+- n: '4'
+  title:
+    en: Verify the on-board schedule
+    fr: Vérifier le programme de bord
+  who: flight_director
+  tc:
+  - pus: TC[11,16]
+    name: LIST_SCHEDULE
+  expected: []
+- n: '5'
+  title:
+    en: Formal handover; both FDs sign
+    fr: Passation formelle ; les deux DV signent
+  who: flight_director
+  expected: []
+end_state:
+- en: Incoming FD has the console; handover logged and signed
+  fr: Le DV entrant a la console ; passation consignée et signée
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: flight_director
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: This procedure ensures all subsystem states are reviewed, pending alarms are acknowledged
+    or dispositioned, upcoming ground station contacts and scheduled commands are verified, and operational awareness
+    is fully transferred to the incoming shift team.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If an anomaly is detected during the handover HK sweep: Pause handover. Outgoing FD retains
+    authority and leads the anomaly response. Handover resumes once the anomaly is dispositioned or stable.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If a critical alarm triggers during handover: Outgoing FD retains authority until the alarm
+    is resolved or the situation is stable enough to transfer. Both FDs may coordinate during this period.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If telemetry is unavailable (no link): Handover proceeds based on last known telemetry
+    state. Incoming FD is briefed on the gap and expected next contact. All last-known values are clearly identified
+    as stale.
+  fr: null
+position_roles:
+  flight_director: Conduct handover briefing and log
+source:
+  en: sim/configs/eosat1/procedures/nominal/shift_handover.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/shift_handover.md
+  baseline: 4a59821
+  index_name: Shift Handover
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: quick
+  why: shift handover (plan §8.2 names handover as a quick card)
+  stats:
+    steps: 5
+    tc: 8
+    branches: 0
+    tlm_rows: 19
+    do_words: 434
+    brief_words: 186
+  flags:
+  - 'no-revision: no Revision field'
+  - 'code-ref: `hk_structures.yaml`'
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  incoming_refs: 0
+quick:
+  trigger:
+    en: Shift change. Incoming FD and team on console; pass log current.
+    fr: Changement de vacation. DV entrant et équipe en console ; journal de passage à jour.
+  make_safe:
+    en: >-
+      Anomaly or critical alarm active: outgoing FD keeps authority until stable. No link: brief last-known values,
+      marked stale.
+    fr: >-
+      Anomalie ou alarme critique active : le DV sortant garde l'autorité jusqu'à stabilisation. Pas de liaison
+      : dernières valeurs, signalées périmées.
+  diagnose:
+    en: >-
+      `HK_REQUEST` (all six); each position briefs (TT&C: LOW, DOWNLINK off). Alarms, rejected TCs, FDIR actions;
+      next 12 h of contacts.
+    fr: >-
+      `HK_REQUEST` (les six) ; chaque position fait le point (TT&C : LOW, DOWNLINK désactivé). Alarmes, TC rejetées,
+      actions FDIR ; contacts des 12 h à venir.
+  recover:
+    en: >-
+      `LIST_SCHEDULE` (TC[11,16]): time tags valid for the latest orbit. Outgoing FD states highlights and open
+      actions; incoming FD acknowledges.
+    fr: >-
+      `LIST_SCHEDULE` (TC[11,16]) : heures valides pour la dernière orbite. Le DV sortant énonce faits marquants
+      et actions ouvertes ; le DV entrant en accuse réception.
+  end_state:
+    en: Incoming FD has the console; handover time and both signatures in the pass log. Next card NOM-001.
+    fr: >-
+      Le DV entrant a la console ; heure de passation et deux signatures au journal de passage. Fiche suivante NOM-001.
+  generated: false

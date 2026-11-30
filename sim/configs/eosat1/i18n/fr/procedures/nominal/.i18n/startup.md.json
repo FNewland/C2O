@@ -34,18 +34,18 @@
   },
   {
    "id": "nom-001-pass-startup/procedure-steps/step-2-verify-eps-health",
-   "en_hash": "2a5ac9744ca53fc1",
-   "fr_hash": "ce0159d21175200a"
+   "en_hash": "27ec725bfac498c8",
+   "fr_hash": "3d8abbd363ef176b"
   },
   {
    "id": "nom-001-pass-startup/procedure-steps/step-3-verify-aocs-pointing",
    "en_hash": "f835b93107ecb47e",
-   "fr_hash": "946fc27f3ebf6714"
+   "fr_hash": "f97542b14e03d55a"
   },
   {
    "id": "nom-001-pass-startup/procedure-steps/step-4-establish-ttc-link",
-   "en_hash": "0b44b09ea85870bb",
-   "fr_hash": "6b1c00c6d6c1fea2"
+   "en_hash": "e917b26ef4f9c75b",
+   "fr_hash": "8e2637692b258e1c"
   },
   {
    "id": "nom-001-pass-startup/procedure-steps/step-5-full-housekeeping-collection",
@@ -54,24 +54,24 @@
   },
   {
    "id": "nom-001-pass-startup/procedure-steps/step-6-payload-preparation-if-imaging-or-downlink-planned",
-   "en_hash": "77dcbcf98c66d926",
-   "fr_hash": "58a4897561d8082f"
+   "en_hash": "78e2b2e3e9093c4c",
+   "fr_hash": "a93c30d9dda09959"
   },
   {
    "id": "nom-001-pass-startup/procedure-steps/step-7-pass-readiness-declaration",
-   "en_hash": "c07b6e64a6821d31",
-   "fr_hash": "5a385224db40cbce"
+   "en_hash": "99915074c0f85b69",
+   "fr_hash": "c9982296107f11fd"
   },
   {
    "id": "nom-001-pass-startup/off-nominal-handling",
-   "en_hash": "5a468162f96b42ad",
-   "fr_hash": "a351613d3ed05a0c"
+   "en_hash": "defec0010a049bcb",
+   "fr_hash": "35d5415d2d33e088"
   },
   {
    "id": "nom-001-pass-startup/post-conditions",
-   "en_hash": "a4af561ea331d9e4",
-   "fr_hash": "4d6271f1c5d7d847"
+   "en_hash": "5a4f73020e2d4eec",
+   "fr_hash": "81f98a8039a9527e"
   }
  ],
- "en_commit": "b010e1a"
+ "en_commit": "c14c476"
 }

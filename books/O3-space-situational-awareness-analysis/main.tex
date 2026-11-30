@@ -1,0 +1,70 @@
+\documentclass[10pt,twoside,openany]{book}
+\input{preamble}
+\booktitle{Space Situational Awareness Analysis}
+\booksubtitle{Health and risk of the orbital environment, critical space infrastructure and space assets from public data}
+\author{Franz Newland and Gurpreet Singh}
+\date{January 2027}
+\input{series_generated}   % ISBNs and "In this series", from books/series.yaml (run build.py)
+\imprint{%
+\textbf{\upshape Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)}
+
+You are free to share and adapt this work for any purpose, including commercially, provided you give
+appropriate credit, provide a link to the licence and indicate if changes were made. Full licence text:
+\url{https://creativecommons.org/licenses/by/4.0/}.
+
+This textbook is an open educational resource, written alongside Orrery, an open space domain awareness
+tool built on public data (\texttt{github.com/FNewland/orrery}). Every number in it can be traced to a script
+in the book's \texttt{figures/scripts} folder and to the public sources named in \cref{ch:03}. Figures that use
+Space-Track data show aggregates only, under the terms of the Space-Track user agreement.
+
+Written by Franz Newland and Gurpreet Singh with the assistance of generative AI (Anthropic's Claude), which
+is a tool and not an author; what it did is set out in About this book at the end of the volume.
+
+Set in Crimson Text and Montserrat (SIL Open Font Licence).
+
+\noindent\begin{minipage}[t]{0.13\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{assets/aia_logo.png}\end{minipage}\hfill
+\begin{minipage}[t]{0.83\linewidth}\vspace{0pt}\fontsize{8.6bp}{12bp}\selectfont AIA (AI-aided) logo: ``Logos for transparent use
+of artificial intelligence'' \textcopyright{} 2023 by Martine Peters, licensed under CC BY-NC-SA 4.0; the logo is governed by
+its own licence, separate from the licence of this book.\end{minipage}
+
+{\upshape\color{black}\emph{Space Situational Awareness Analysis}\\\ifbleed\seriesisbnprint\else\seriesisbnebook\fi}
+
+Published by Franz Newland \textperiodcentered{} Edition 1 \textperiodcentered{} January 2027}
+\begin{document}
+\frontmatter
+\ifbleed\else\coverpage{cover/series_front_en.png}\fi
+\maketitle
+\seriespagecontent
+\tableofcontents
+\input{chapters/00-preface}
+\mainmatter
+\part{Foundations}
+\input{chapters/01-introduction}
+\input{chapters/02-orbits}
+\input{chapters/03-data}
+\input{chapters/04-od-uncertainty}
+\part{The orbital environment}
+\input{chapters/05-population}
+\input{chapters/06-collision}
+\input{chapters/07-avoidance}
+\input{chapters/07b-separation}
+\input{chapters/08-fragmentation}
+\input{chapters/09-drag}
+\input{chapters/10-reentry}
+\part{Infrastructure and assets}
+\input{chapters/11-infrastructure}
+\input{chapters/12-assets}
+\part{Indicators, change and the future}
+\input{chapters/13-indicators}
+\input{chapters/14-change-incidents}
+\input{chapters/15-forecasting}
+\input{chapters/16-holes-practice}
+\appendix
+\input{chapters/A-notation}
+\input{chapters/B-orrery}
+\backmatter
+\bibliographystyle{plainnat}
+\bibliography{refs/book}
+\input{chapters/Z-about}
+\ifbleed\else\coverpage{cover/series_back_en.png}\fi
+\end{document}

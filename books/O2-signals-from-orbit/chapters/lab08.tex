@@ -1,0 +1,173 @@
+\section{Lab 8: Open and explore an IQ recording}\label{page:lab08}
+\begin{lede}Map a raw IQ file into memory, make its spectrum and waterfall, find its beacons, watch a real spur alias when you decimate carelessly, channelise one beacon properly, and give the file the metadata it was born without.\end{lede}
+
+\subsection{Goal}
+
+You will work through \cref{page:ch08} on a different satellite from the chapter's: the CANVAS cubesat, a 9600-baud GMSK AX.25 beacon on 437.25\,MHz. By the end you will have measured the file's length, its noise floor and a steady spur, counted its beacons and noticed that they arrive every 9.1\,s rather than every 10\,s, predicted and then observed where the spur aliases, turned one beacon into an FM-discriminator trace whose bits you can see, and written a valid SigMF metadata file for the recording.
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{The CANVAS recording}, \code{canvas\_chan100k.cf32} (181\,MB): complex float32 at 100\,kS/s, 0\,Hz = 437.25\,MHz. See \hyperref[appB:station-recordings]{Appendix B: station recordings}.
+\item \textbf{Python 3} with numpy and matplotlib (\hyperref[appB:python]{Appendix B: Python setup}), and for step 6 the \code{sigmf} package (\code{pip install sigmf}; version 1.13.0 was used here).
+\item \textbf{The script} \code{lab08\_explore.py}, which runs all six steps in about 5\,s. Set \code{SATLINK\_DATA} to the folder holding the recording.
+\item Optional: \href{https://github.com/miek/inspectrum}{inspectrum}, an interactive viewer for raw IQ files. It was not installed on the machine used to prepare this lab, so its step is untested here.
+\end{itemize}
+
+\begin{workedbox}{Steps: Six looks at one file}
+\begin{steps}
+\item \phantomsection\label{lab08:step-1}\textbf{Map the file and check its size.} A \code{.cf32} file has no header: just float32 I, float32 Q, repeated. Its length in samples is bytes ÷ 8.
+
+\begin{codeblock}
+import os, numpy as np
+fs = 100_000
+path = os.path.join(os.environ.get("SATLINK_DATA", "."), "canvas_chan100k.cf32")
+x = np.memmap(path, dtype=np.complex64, mode="r")
+print(os.path.getsize(path), x.size, x.size / fs)
+\end{codeblock}
+
+\begin{codeblock}
+step 1: 181193936 bytes / 8 = 22649242 samples = 226.49 s at 100000 S/s
+        first samples: [ 0.+0.j  0.-0.j -0.-0.j]
+        rms 0.0836, max |I| 0.346, max |Q| 0.285 (first 1e6 samples)
+\end{codeblock}
+
+226.5\,s of recording. The first samples print as zero at this precision, but they are not exactly zero: they are of order $10^{-6}$, against an rms of 0.08. Whatever the cause, the start of a file can be unrepresentative of the rest. A float file cannot reveal clipping by its values alone, because it was converted from the dongle's 8-bit samples after the fact; in the original 8-bit recording you would look for samples at the extremes of the range (\cref{page:ch08} \S\ref{sec:ch08-8.5}).
+\item \phantomsection\label{lab08:step-2}\textbf{Average spectrum.} Cut the file into 1024-sample blocks, window, FFT, and average the power of all of them, a chunk at a time (the same loop as Worked example~8.3). Then look for lines that stand above the floor outside the region where the satellite can be:
+
+\begin{codeblock}
+step 2: 22118 FFTs averaged; bin width 97.7 Hz; strongest line outside |f|<30 kHz: -43359 Hz, 17.5 dB above the floor
+\end{codeblock}
+
+A steady line at about −43.4\,kHz, 17.5\,dB above the floor. It is there for the whole pass and does not move with the Doppler shift, so it is not the satellite. It is a spur from the receiving hardware. Keep it: it is the test signal for step 4.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab08_spectrum.png}
+\captionof{figure}{Step 2: the average spectrum of the whole CANVAS file. Source: \code{lab08\_explore.py}.}\label{fig:lab08-1}
+\end{center}
+\item \phantomsection\label{lab08:step-3}\textbf{Waterfall and bursts.} Average 10 FFT rows at a time (102\,ms per row) and draw the waterfall (Figure~\ref{fig:lab08-2}). Then find the beacons with a crude threshold on the in-band power, smoothed over 9 rows:
+
+\begin{codeblock}
+sm = np.convolve(rowpow, np.ones(9) / 9, "same")      # rowpow: mean power in |f| < 20 kHz per row
+z = 10 * np.log10(sm / np.median(sm))
+on = np.r_[0, (z > 3).astype(int), 0]
+st, en = np.flatnonzero(np.diff(on) == 1), np.flatnonzero(np.diff(on) == -1)
+\end{codeblock}
+
+\begin{codeblock}
+step 3: 16 bursts above 3 dB; starts (s): 41.4 50.5 59.6 68.7 77.9 87.1 96.3 105.4 114.5 123.5 132.7 141.9 151.1 160.4 169.5 188.1
+        gaps between starts (s): 9.04 9.12 9.13 9.14 9.26 9.18 9.08 9.06 9.06 9.18 9.21 9.24 9.26 9.14 18.54
+        strongest burst: 105.40-105.73 s (peak 12.0 dB)
+\end{codeblock}
+
+Look at the gaps. The beacons come every 9.04–9.26\,s (one 18.5\,s gap is a missed beacon). CANVAS's own frames say it sends a beacon every 10\,s. Either the satellite's clock runs 9\,\% fast, or the recording is missing time. \cref{page:ch08} \S\ref{sec:ch08-8.12} and \hyperref[appD:canvas-time]{Appendix D} show that it is the recording: it lost 8.45\,\% of real time. You have just found the first clue with a dozen lines of code.
+\item \phantomsection\label{lab08:step-4}\textbf{Aliasing on a real spur.} Take 2\,s without a burst and decimate by 4 to 25\,kS/s, once after a low-pass filter (129-tap windowed sinc, cut-off 10\,kHz) and once without. Predict first: the spur at $f = -43\,359$\,Hz should wrap to $\bigl((f + 12\,500) \bmod 25\,000\bigr) - 12\,500$.
+
+\begin{codeblock}
+step 4: spur at -43359 Hz; after ÷4 without a filter it should appear at +6641 Hz
+        measured: strongest line in the unfiltered output at +6665 Hz
+\end{codeblock}
+
+The prediction and the measurement agree to within one FFT bin (24\,Hz at this rate). Without the filter, a spur from far outside the new band now sits at +6.7\,kHz, right where a Doppler-shifted beacon could be (Figure~\ref{fig:lab08-3}).
+\item \phantomsection\label{lab08:step-5}\textbf{Channelise one beacon.} Take the strongest burst found in step 3, find its power-weighted centre frequency, mix it to 0\,Hz, filter, and decimate by 4. Then apply the simplest FM demodulator, the phase difference between successive samples:
+
+\begin{codeblock}
+bb = np.convolve(burst * np.exp(-2j * np.pi * fc * n / fs), h, "same")[::4]
+fs2 = fs / 4
+inst = np.angle(bb[1:] * np.conj(bb[:-1])) * fs2 / (2 * np.pi)     # instantaneous frequency, Hz
+\end{codeblock}
+
+\begin{codeblock}
+step 5: burst centre -2441 Hz; 10948 samples at 25000 S/s after decimation; discriminator rms 4100 Hz
+\end{codeblock}
+
+Plot 20\,ms of \code{inst} (Figure~\ref{fig:lab08-4}, right). The trace swings between about ±2.4\,kHz, a quarter of 9600: for GMSK with $h = 0.5$ the peak deviation is $R_b/4$. Runs of equal bits reach the full deviation; isolated bits do not, which is the Gaussian filter's intersymbol interference (\cref{page:ch09} \S\ref{sec:ch09-9.6}).
+\item \phantomsection\label{lab08:step-6}\textbf{Write SigMF metadata.} A raw file carries none of the facts you just relied on. Write them down next to it, with an annotation for the beacon you found:
+
+\begin{codeblock}
+meta = {"global": {"core:datatype": "cf32_le", "core:sample_rate": fs, "core:version": "1.0.0", ...},
+        "captures": [{"core:sample_start": 0, "core:frequency": 437.25e6}],
+        "annotations": [{"core:sample_start": int(t0 * fs), "core:sample_count": int((t1 - t0) * fs), ...}]}
+json.dump(meta, open("canvas_chan100k.sigmf-meta", "w"), indent=2)
+from sigmf import SigMFFile
+SigMFFile(metadata=meta).validate()
+\end{codeblock}
+
+\begin{codeblock}
+step 6: wrote canvas_chan100k.sigmf-meta
+        sigmf 1.13.0: metadata validates
+\end{codeblock}
+
+\begin{codeblock}
+{
+  "global": {
+    "core:datatype": "cf32_le",
+    "core:sample_rate": 100000,
+    "core:version": "1.0.0",
+    "core:description": "CANVAS 9600 Bd GMSK AX.25 pass, channelised to 100 kS/s; 0 Hz = 437.25 MHz",
+    "core:hw": "RTL-SDR (station in Cambridge, Ontario)",
+    "core:recorder": "rtl_sdr, then channelised offline"
+  },
+  "captures": [
+    {
+      "core:sample_start": 0,
+      "core:frequency": 437250000.0
+    }
+  ],
+  "annotations": [
+    {
+      "core:sample_start": 10539520,
+      "core:sample_count": 33791,
+      "core:freq_lower_edge": 437241558.9148703,
+      "core:freq_upper_edge": 437253558.9148703,
+      "core:label": "strongest beacon (found in step 3)"
+    }
+  ]
+}
+\end{codeblock}
+
+Add \code{"core:datetime"} (the UTC start time) from your own notes; it was not recorded with this file, which is exactly the problem SigMF solves. If you rename the data file to \code{canvas\_chan100k.sigmf-data}, SigMF-aware tools will open the pair.
+
+\emph{Optional, untested here:} open the recording in inspectrum with \code{inspectrum -r 100000 canvas\_chan100k.cf32}, find the beacon at 105.4\,s, and measure its length and width with the cursors.
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab08_waterfall.png}
+\caption{Step 3: the waterfall. Each short dash is one beacon; together they trace the Doppler curve of \cref{page:ch04}. The vertical line at −43\,kHz is the spur. Time runs down. Source: \emph{scripts/labs-recordings/lab08\_waterfall.py}, \emph{lab08\_explore.py}.}\label{fig:lab08-2}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab08_alias.png}
+\caption{Step 4: decimating by 4 with and without the anti-alias filter. The spur from −43.4\,kHz lands at +6.6–6.7\,kHz when the filter is skipped (predicted +6641\,Hz, measured +6665\,Hz). Source: \emph{scripts/labs-recordings/lab08\_alias.py}, \emph{lab08\_explore.py}.}\label{fig:lab08-3}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab08_burst.png}
+\caption{Step 5: one CANVAS beacon after mixing, filtering and decimating, and 20\,ms of its instantaneous frequency. Source: \emph{scripts/labs-recordings/lab08\_burst.py}, \emph{lab08\_explore.py}.}\label{fig:lab08-4}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{The duration is twice (or half) what you expect.} You read the file with the wrong type: \code{float32} gives twice as many values as \code{complex64}; \code{complex128} gives half.
+\item \textbf{The spectrum is mirrored.} Some tools write Q before I. Swap them (\code{x.imag + 1j*x.real}) or conjugate, and check that the Doppler slope goes the right way: an approaching satellite starts high (\cref{page:ch04}).
+\item \textbf{Memory runs out.} Do not call \code{np.array(x)} on the whole memmap. Work in chunks, as the script does.
+\item \textbf{The burst count differs from 16.} The 3\,dB threshold and the 9-row smoothing are crude; weak beacons near the start and end of the pass come and go with small changes. \cref{page:ch10} builds a proper detector and asks how often it fires on noise.
+\item \textbf{No alias in step 4.} Check that you decimated the \emph{unfiltered} mixed signal and that you used complex samples; for a real signal the folding rule differs (Figure~\ref{fig:ch08-4}).
+\item \textbf{\code{sigmf} refuses the metadata.} Check key names (they include the \code{core:} prefix) and that numbers are numbers, not strings.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Repeat step 3 with T-MicroSat-2 (\code{tmicrosat2\_chan100k.cf32}), which sends groups of 20 beacons 0.5\,s apart once a minute. Are the groups 60\,s apart in the file? (\cref{page:ch08} \S\ref{sec:ch08-8.12} quotes 0.87\,\% lost for this recording.)
+\item Track the spur's phase in 2\,ms blocks, as in Figure~\ref{fig:ch08-16}, and look for steps. Then read \hyperref[appD:canvas-spur]{Appendix D's caution} about why a spur generated inside the receiver is weaker evidence than a beacon schedule.
+\item Channelise to 12.5\,kS/s instead of 25\,kS/s. What happens to a 9600-baud GMSK signal whose 99\,\% bandwidth is about 9\,kHz (\cref{page:ch09} \S\ref{sec:ch09-9.5})?
+\item Convert the file to 8-bit integers (\code{cs8}) with a scale factor of your choice, convert back, and measure the SNR you lost. Which scale factor loses least? (\cref{page:ch08} \S\ref{sec:ch08-8.5}.)
+\end{itemize}

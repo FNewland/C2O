@@ -14,7 +14,7 @@ the Flight Director authorises execution.
 
 EOSAT-1's propulsion is a minimal 1U green-monopropellant module sized for
 debris avoidance, limited orbit maintenance and the end-of-life disposal burn
-(66.9 m/s total). Natural decay from this orbit takes about 14 years at solar
+(70.7 m/s ideal at BOL Isp, 63.0 m/s at EOL Isp). Natural decay from this orbit takes about 14 years at solar
 minimum, so 34.3 m/s is reserved for the disposal burn (NOM-014): keep
 `prop.dv_remaining` (0x0B0C) at or above 38 m/s after any routine burn. Every
 burn spends the collision-avoidance and disposal reserves — the dV budget is a
@@ -37,9 +37,9 @@ safety budget, not a fuel gauge.
 ### Step 1 --- FDS Manoeuvre Design
 **Evaluate:** For a conjunction warning: required along-track miss distance at
 TCA, lead time, and the resulting dV (a 500 m along-track miss at >= 3 orbits
-lead needs ~15 mm/s; 0.05 m/s carries 3x margin). For drag make-up: SMA decay
+lead needs ~9.8 mm/s, 14.7 mm/s at 2 orbits; 0.05 m/s carries about 5x margin). For drag make-up: SMA decay
 since the last burn (trend `prop.sma_km` 0x0B1A) and the dV to restore the
-reference SMA (da = 2a*dv/v: 1.79 km per 1.0 m/s).
+reference SMA (da = 2a*dv/v: 1.80 km per 1.0 m/s).
 **Note:** Retrograde burns (out-manoeuvre reversal, over-boost trim) require a
 180-degree yaw to an INERTIAL hold — coordinate with the AOCS Engineer.
 **Record:** dv (m/s), direction (prograde/retrograde), burn epoch (CUC),
@@ -70,7 +70,7 @@ conflicts). Confirm power: preheat + burn inside daylight.
 **Note:** PROP_ARM must land within 300 s of PROP_SET_BURN (the arm window)
 and after the catbed preheat completes — schedule HEATER_THRUSTER ON at
 T-25 min via the same S11 sequence or execute NOM-013 manually in-pass.
-**TC:** `LIST_SCHEDULE` (Service 11, Subtype 17) --- request the schedule summary
+**TC:** `LIST_SCHEDULE` (Service 11, Subtype 16) --- request the schedule summary
 **Verify:** The summary lists the three commands at the planned CUC times.
 
 ### Step 5 --- Handover to Execution
@@ -85,3 +85,5 @@ determination are NOM-013 (Orbit Maintenance Manoeuvre Execution).
 - **dv_remaining below plan + reserve** -> FD decision: accept reserve
   erosion only for a genuine conjunction threat, never for routine drag
   make-up.
+
+**NEXT:** NOM-013 (Orbit Maintenance Manoeuvre Execution)

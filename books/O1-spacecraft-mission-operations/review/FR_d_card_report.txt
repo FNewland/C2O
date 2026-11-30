@@ -1,0 +1,66 @@
+COM-001: starts p.14 (verso), steps p.15
+COM-002: starts p.18 (verso), steps p.19
+COM-004: starts p.22 (verso), steps p.23  [tight steps]
+COM-003: starts p.26 (verso), steps p.27  [console notes dropped]
+COM-005: starts p.30 (verso), steps p.31  [console notes dropped]
+COM-006: starts p.34 (verso), steps p.35  [console notes dropped; tight steps]
+COM-007: starts p.38 (verso), steps p.39
+COM-008: starts p.42 (verso), steps p.43
+COM-009: starts p.46 (verso), steps p.47
+COM-010: starts p.50 (verso), steps p.51
+COM-012: starts p.54 (verso), steps p.55
+COM-011: starts p.58 (verso), steps p.59  [console notes dropped]
+COM-013: starts p.62 (verso), steps p.63  [console notes dropped]
+NOM-001: starts p.98 (verso), steps p.99
+NOM-002: starts p.102 (verso), steps p.103
+NOM-003: starts p.106 (verso), steps p.107  [tight steps]
+NOM-004: starts p.110 (verso), steps p.111
+NOM-005: starts p.114 (verso), steps p.115
+NOM-006: starts p.118 (verso), steps p.119  [tight steps]
+NOM-007: starts p.122 (verso), steps p.123  [console notes dropped]
+NOM-008: starts p.126 (verso), steps p.127
+NOM-009: starts p.130 (verso), steps p.131
+NOM-010: starts p.134 (verso), steps p.135  [console notes dropped]
+NOM-011: starts p.138 (verso), steps p.139
+NOM-012: quick card on p.141; content 3.60 in of 3.62 in
+NOM-013: starts p.144 (verso), steps p.145
+CTG-001: starts p.214 (verso), steps p.215  [tight steps]
+CTG-005: starts p.216 (verso), steps p.217  [tight steps]
+CTG-009: starts p.218 (verso), steps p.219  [console notes dropped]
+CTG-004: quick card on p.220; content 3.09 in of 3.62 in
+CTG-012: quick card on p.220; content 3.17 in of 3.81 in
+CTG-013: quick card on p.221; content 3.01 in of 3.62 in
+CTG-023: quick card on p.221; content 2.93 in of 3.81 in
+CTG-024: quick card on p.222; content 2.86 in of 3.62 in
+CTG-002: starts p.224 (verso), steps p.225
+CTG-007: starts p.226 (verso), steps p.227  [tight steps]
+CTG-008: starts p.228 (verso), steps p.229  [console notes dropped]
+CTG-027: starts p.230 (verso), steps p.231
+CTG-025: quick card on p.232; content 2.75 in of 3.62 in
+CTG-029: quick card on p.232; content 2.59 in of 3.81 in
+CTG-019: starts p.236 (verso), steps p.237
+CTG-003: starts p.238 (verso), steps p.239
+CTG-014: quick card on p.240; content 2.44 in of 3.62 in
+CTG-020: quick card on p.240; content 2.91 in of 3.81 in
+CTG-010: starts p.244 (verso), steps p.245  [console notes dropped]
+CTG-021: starts p.246 (verso), steps p.247  [console notes dropped]
+CTG-011: starts p.248 (verso), steps p.249  [console notes dropped; tight steps]
+CTG-016: quick card on p.250; content 2.44 in of 3.62 in
+CTG-017: quick card on p.250; content 2.75 in of 3.81 in
+CTG-030: quick card on p.251; content 2.44 in of 3.62 in
+CTG-006: quick card on p.253; content 2.59 in of 3.62 in
+CTG-015: quick card on p.253; content 2.59 in of 3.81 in
+CTG-028: quick card on p.254; content 2.86 in of 3.62 in
+CTG-018: quick card on p.256; content 1.93 in of 3.62 in
+CTG-022: quick card on p.256; content 1.93 in of 3.81 in
+CTG-026: quick card on p.257; content 1.93 in of 3.62 in
+EMG-001: starts p.266 (verso), steps p.267  [tight brief]
+EMG-002: starts p.268 (verso), steps p.269  [tight steps]
+EMG-003: starts p.270 (verso), steps p.271  [console notes dropped]
+EMG-004: starts p.272 (verso), steps p.273
+EMG-005: starts p.274 (verso), steps p.275
+EMG-006: starts p.276 (verso), steps p.277
+NOM-014: starts p.298 (verso), steps p.299  [tight steps]
+EOL-001: starts p.300 (verso), steps p.301
+EOL-002: starts p.302 (verso), steps p.303
+EOL-003: starts p.304 (verso), steps p.305

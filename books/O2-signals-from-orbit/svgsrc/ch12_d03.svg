@@ -1,0 +1,24 @@
+<svg viewBox="0 0 400 170" role="img" aria-label="Timing loop: input samples go to an interpolator that outputs the strobe and midpoint at fractional positions; a timing error detector computes e; a loop filter with proportional and integral paths smooths it; a controller advances the strobe position by the nominal samples per symbol plus the correction, and tells the interpolator where to sample next.">
+      <defs><marker id="c12c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <text x="4" y="62" font-size="10" fill="currentColor">r[n]</text>
+      <path d="M26 58 L46 58" stroke="currentColor" fill="none" marker-end="url(#c12c)"/>
+      <rect x="48" y="38" width="92" height="40" rx="5" class="fig-soft" stroke="currentColor"/>
+      <text x="94" y="54" font-size="10" text-anchor="middle" fill="currentColor">interpolator</text>
+      <text x="94" y="69" font-size="9.5" text-anchor="middle" fill="currentColor">y at n + μ</text>
+      <path d="M140 58 L170 58" stroke="currentColor" fill="none" marker-end="url(#c12c)"/>
+      <rect x="172" y="38" width="88" height="40" rx="5" class="fig-soft" stroke="currentColor"/>
+      <text x="216" y="54" font-size="10" text-anchor="middle" fill="currentColor">TED</text>
+      <text x="216" y="69" font-size="9.5" text-anchor="middle" fill="currentColor">Gardner: e[k]</text>
+      <path d="M260 58 L284 58" stroke="currentColor" fill="none" marker-end="url(#c12c)"/>
+      <rect x="286" y="36" width="96" height="44" rx="5" class="fig-acc" fill-opacity=".14"/>
+      <text x="334" y="54" font-size="10" text-anchor="middle" fill="currentColor">loop filter</text>
+      <text x="307.4" y="70" font-size="9.5" fill="currentColor" text-anchor="start">k₁·e + k₂·Σe</text>
+      <path d="M334 80 L334 132 L262 132" stroke="currentColor" fill="none" marker-end="url(#c12c)"/>
+      <rect x="146" y="112" width="114" height="40" rx="5" class="fig-soft" stroke="currentColor"/>
+      <text x="203" y="128" font-size="10" text-anchor="middle" fill="currentColor">controller</text>
+      <text x="203" y="143" font-size="9.5" text-anchor="middle" fill="currentColor">pos += sps + filter</text>
+      <path d="M146 132 L94 132 L94 80" stroke="currentColor" fill="none" marker-end="url(#c12c)"/>
+      <text x="100" y="148" font-size="9.5" fill="currentColor">n, μ</text>
+      <path d="M156 58 L156 20 L396 20" stroke="currentColor" fill="none" marker-end="url(#c12c)"/>
+      <text x="394" y="14" font-size="9.5" text-anchor="end" fill="currentColor">strobes to the demodulator</text>
+    </svg>

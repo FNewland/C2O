@@ -49,18 +49,18 @@
   },
   {
    "id": "ctg-010-obdh-watchdog-recovery/procedure-steps/step-4-verify-data-integrity-and-onboard-storage",
-   "en_hash": "bde872aa7aa4da93",
-   "fr_hash": "2b6d5f343d2aa072"
+   "en_hash": "afad45c587d412dd",
+   "fr_hash": "85b78b44f1f62520"
   },
   {
    "id": "ctg-010-obdh-watchdog-recovery/procedure-steps/step-5-assess-root-cause-indicators",
-   "en_hash": "54b9e7bb833cee46",
-   "fr_hash": "ef424125db32c0b8"
+   "en_hash": "af071f0d904f5ad9",
+   "fr_hash": "997e38b9a83cba08"
   },
   {
    "id": "ctg-010-obdh-watchdog-recovery/procedure-steps/step-6-restore-nominal-mode-if-obc-in-safe",
-   "en_hash": "349728aa378c1e73",
-   "fr_hash": "6312314eba90ec6b"
+   "en_hash": "89da6c19f69261aa",
+   "fr_hash": "e8ae6df4a98d80db"
   },
   {
    "id": "ctg-010-obdh-watchdog-recovery/off-nominal-handling",
@@ -69,9 +69,9 @@
   },
   {
    "id": "ctg-010-obdh-watchdog-recovery/post-conditions",
-   "en_hash": "98403135f87309fa",
-   "fr_hash": "ece3a39741367ed6"
+   "en_hash": "666d103a2e2646a5",
+   "fr_hash": "07fe724f0d328d0c"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

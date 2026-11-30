@@ -69,8 +69,8 @@
   },
   {
    "id": "eosat-1-attitude-and-orbit-control-system-aocs/6-commands",
-   "en_hash": "f55db822ea5580ed",
-   "fr_hash": "1feb711ad6a22ad0"
+   "en_hash": "a16c98b9806045ae",
+   "fr_hash": "a1ab0df8df89d281"
   },
   {
    "id": "eosat-1-attitude-and-orbit-control-system-aocs/6-commands/61-desaturation-procedure",
@@ -88,5 +88,5 @@
    "fr_hash": "4518a9fc9f471c99"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "94106f9"
 }

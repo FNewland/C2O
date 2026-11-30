@@ -14,18 +14,18 @@
   },
   {
    "id": "emg-002-total-power-failure/purpose",
-   "en_hash": "5179c4a764cdf0db",
-   "fr_hash": "d887ddbe916f527c"
+   "en_hash": "e7b29260dd6d8695",
+   "fr_hash": "12b98745d3dadd21"
   },
   {
    "id": "emg-002-total-power-failure/prerequisites",
-   "en_hash": "f9af12d98814e3d4",
-   "fr_hash": "9f80ad9e2df4b232"
+   "en_hash": "cba317d13024ad85",
+   "fr_hash": "fec48071980a7196"
   },
   {
    "id": "emg-002-total-power-failure/power-budget-minimum-survival-configuration",
-   "en_hash": "fb3f7933eb291933",
-   "fr_hash": "fce8bba66aa14b0e"
+   "en_hash": "27dafc2cecbfee0e",
+   "fr_hash": "947b360c7265278c"
   },
   {
    "id": "emg-002-total-power-failure/procedure-steps",
@@ -54,13 +54,13 @@
   },
   {
    "id": "emg-002-total-power-failure/procedure-steps/step-5-monitor-power-recovery-first-sunlit-phase",
-   "en_hash": "f2232170773203b1",
-   "fr_hash": "f1dfac89e3503fee"
+   "en_hash": "42fc37a99d84c352",
+   "fr_hash": "7e9abb235b242730"
   },
   {
    "id": "emg-002-total-power-failure/procedure-steps/step-6-eclipse-monitoring-critical",
-   "en_hash": "ee3a567089c2e135",
-   "fr_hash": "fdb08966302788fe"
+   "en_hash": "75389265dc4ac82d",
+   "fr_hash": "80b71b04be3dbe71"
   },
   {
    "id": "emg-002-total-power-failure/procedure-steps/step-7-sustained-recovery-monitoring-orbits-2-5",
@@ -84,14 +84,14 @@
   },
   {
    "id": "emg-002-total-power-failure/post-conditions",
-   "en_hash": "2b8e2ea51367e377",
-   "fr_hash": "d9caa0b8f616aa7e"
+   "en_hash": "774ae67a944f8998",
+   "fr_hash": "257b0e056388db1a"
   },
   {
    "id": "emg-002-total-power-failure/recovery-path-re-powering-shed-loads",
-   "en_hash": "ff3d6989d5306388",
-   "fr_hash": "3fcce16901d10e1e"
+   "en_hash": "be0383ce78749144",
+   "fr_hash": "ce6289110847ad3e"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

@@ -53,12 +53,12 @@ class TestS12MonitoringDefinitions:
     """Test S12 monitoring definition management."""
 
     def test_add_monitoring_definition(self):
-        """S12.6 should add a monitoring definition."""
+        """S12.5 should add a monitoring definition."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         # Format: param_id(2) + check_type(1) + low_limit(4) + high_limit(4)
         data = struct.pack('>HBff', 0x0101, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         assert 0x0101 in d._s12_definitions
         defn = d._s12_definitions[0x0101]
         assert defn['param_id'] == 0x0101
@@ -67,32 +67,32 @@ class TestS12MonitoringDefinitions:
         assert defn['enabled'] is True
 
     def test_delete_monitoring_definition(self):
-        """S12.7 should delete a monitoring definition."""
+        """S12.6 should delete a monitoring definition."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         # Add first
         data = struct.pack('>HBff', 0x0101, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         assert 0x0101 in d._s12_definitions
         # Delete
         del_data = struct.pack('>H', 0x0101)
-        d.dispatch(12, 7, del_data, None)
+        d.dispatch(12, 6, del_data, None)
         assert 0x0101 not in d._s12_definitions
 
     def test_enable_monitoring(self):
-        """S12.1 should enable monitoring globally."""
+        """S12.15 should enable monitoring globally."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         d._s12_enabled = False
-        d.dispatch(12, 1, b'', None)
+        d.dispatch(12, 15, b'', None)
         assert d._s12_enabled is True
 
     def test_disable_monitoring(self):
-        """S12.2 should disable monitoring globally."""
+        """S12.16 should disable monitoring globally."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         d._s12_enabled = True
-        d.dispatch(12, 2, b'', None)
+        d.dispatch(12, 16, b'', None)
         assert d._s12_enabled is False
 
 
@@ -104,7 +104,7 @@ class TestS12MonitoringChecks:
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         data = struct.pack('>HBff', 0x0101, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         engine.params[0x0101] = 50.0  # Within limits
         violations = d.check_monitoring()
         assert len(violations) == 0
@@ -114,7 +114,7 @@ class TestS12MonitoringChecks:
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         data = struct.pack('>HBff', 0x0101, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         engine.params[0x0101] = 10.0  # Below low limit
         violations = d.check_monitoring()
         assert len(violations) == 1
@@ -126,7 +126,7 @@ class TestS12MonitoringChecks:
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         data = struct.pack('>HBff', 0x0101, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         engine.params[0x0101] = 95.0  # Above high limit
         violations = d.check_monitoring()
         assert len(violations) == 1
@@ -137,7 +137,7 @@ class TestS12MonitoringChecks:
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         data = struct.pack('>HBff', 0x0101, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         engine.params[0x0101] = 10.0  # Would violate
         d._s12_enabled = False
         violations = d.check_monitoring()
@@ -148,7 +148,7 @@ class TestS12MonitoringChecks:
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         data = struct.pack('>HBff', 0x0101, 0, 20.0, 80.0)
-        d.dispatch(12, 6, data, None)
+        d.dispatch(12, 5, data, None)
         # Don't set the param -> engine.params[0x0101] doesn't exist
         violations = d.check_monitoring()
         assert len(violations) == 0
@@ -158,8 +158,8 @@ class TestS12MonitoringChecks:
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         # Add two definitions
-        d.dispatch(12, 6, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
-        d.dispatch(12, 6, struct.pack('>HBff', 0x0302, 0, 0.0, 90.0), None)
+        d.dispatch(12, 5, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
+        d.dispatch(12, 5, struct.pack('>HBff', 0x0302, 0, 0.0, 90.0), None)
         engine.params[0x0101] = 10.0  # Violation
         engine.params[0x0302] = 50.0  # Within limits
         violations = d.check_monitoring()
@@ -170,8 +170,8 @@ class TestS12MonitoringChecks:
         """Both params violating should produce two violations."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
-        d.dispatch(12, 6, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
-        d.dispatch(12, 6, struct.pack('>HBff', 0x0302, 0, 0.0, 90.0), None)
+        d.dispatch(12, 5, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
+        d.dispatch(12, 5, struct.pack('>HBff', 0x0302, 0, 0.0, 90.0), None)
         engine.params[0x0101] = 10.0  # Below low
         engine.params[0x0302] = 95.0  # Above high
         violations = d.check_monitoring()
@@ -181,7 +181,7 @@ class TestS12MonitoringChecks:
         """Violation dict should include low_limit and high_limit."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
-        d.dispatch(12, 6, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
+        d.dispatch(12, 5, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
         engine.params[0x0101] = 5.0
         violations = d.check_monitoring()
         assert violations[0]['low_limit'] == pytest.approx(20.0)
@@ -192,12 +192,12 @@ class TestS12Report:
     """Test S12 monitoring report generation."""
 
     def test_s12_report_subtype_12(self):
-        """S12.12 should report all monitoring definitions."""
+        """S12.8 should report all monitoring definitions."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
-        d.dispatch(12, 6, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
-        d.dispatch(12, 6, struct.pack('>HBff', 0x0302, 0, 10.0, 90.0), None)
-        responses = d.dispatch(12, 12, b'', None)
+        d.dispatch(12, 5, struct.pack('>HBff', 0x0101, 0, 20.0, 80.0), None)
+        d.dispatch(12, 5, struct.pack('>HBff', 0x0302, 0, 10.0, 90.0), None)
+        responses = d.dispatch(12, 8, b'', None)
         assert len(responses) == 1
         engine.tm_builder._pack_tm.assert_called()
 
@@ -325,18 +325,18 @@ class TestS19Report:
     """Test S19 event-action report generation."""
 
     def test_s19_report_subtype_8(self):
-        """S19.8 should report all event-action definitions."""
+        """S19.10 should report all event-action definitions."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
         d.dispatch(19, 1, struct.pack('>HBB', 1, 3, 42), None)
         d.dispatch(19, 1, struct.pack('>HBB', 2, 4, 10), None)
-        responses = d.dispatch(19, 8, b'', None)
+        responses = d.dispatch(19, 10, b'', None)
         assert len(responses) == 1
         engine.tm_builder._pack_tm.assert_called()
 
     def test_s19_report_empty(self):
-        """S19.8 with no definitions should still return a report."""
+        """S19.10 with no definitions should still return a report."""
         engine = make_mock_engine()
         d = ServiceDispatcher(engine)
-        responses = d.dispatch(19, 8, b'', None)
+        responses = d.dispatch(19, 10, b'', None)
         assert len(responses) == 1

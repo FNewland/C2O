@@ -1,0 +1,390 @@
+# LEOP-001 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/leop/first_acquisition.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+# Edited by agent E1 (2026-11-28): first-beacon deviation from CDS Rev 14.1 stated (ruling 2)
+schema: ops-card/1
+id: LEOP-001
+family: LEOP
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: First Acquisition of Signal & OBC Boot
+  fr: Première acquisition du signal et amorçage de l'OBC
+phase:
+  en: LEOP
+  fr: LEOP
+lead: ttc
+support:
+- fdir_systems
+go_authority: flight_director
+duration:
+  en: 1 pass
+  fr: 1 passage
+revision:
+  id: '3.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c flow redesign (entry/exit states, contact only in predicted passes, time sync moved to LEOP-006, SAFE-tier
+      naming)
+    fr: >-
+      refonte du déroulement 2026-08c (états d'entrée et de sortie, contact uniquement pendant les passages prédits, synchronisation
+      temporelle déplacée dans LEOP-006, nommage du palier SAFE)
+objective:
+  en: >-
+    Establish the first two-way link, boot the OBC into the application image and move the downlink to the LOW rung.
+  fr: >-
+    Établir la première liaison bidirectionnelle, amorcer l'OBC sur l'image applicative et faire passer la liaison descendante
+    sur le palier LOW.
+trigger: null
+entry_state:
+  en: >-
+    Cold boot after the 30 min separation timer. First UHF beacon ≈ 31 min after separation; first Iqaluit AOS ≈ 45 min.
+    OBC in the bootloader; only `obc` and `ttc_rx` on; S-band transmitter off; clock unset. The 31 min beacon deviates from
+    the CubeSat Design Specification Rev 14.1 (no RF before 45 min): a real mission must meet the rule or hold a waiver.
+  fr: >-
+    Démarrage à froid après la minuterie de séparation de 30 min. Première balise UHF ≈ 31 min après la séparation ; première
+    AOS à Iqaluit ≈ 45 min. OBC dans le chargeur ; seules `obc` et `ttc_rx` alimentées ; émetteur bande S coupé ; horloge
+    non réglée. La balise à 31 min s'écarte de la CubeSat Design Specification rév. 14.1 (aucune émission avant 45 min)
+    : une mission réelle doit respecter la règle ou obtenir une dérogation.
+preconditions:
+- en: Separation confirmed by the launch provider
+  fr: Séparation confirmée par le fournisseur de lancement
+- en: Scheduled pass; AOS/LOS predicted from the launch TLE
+  fr: Passage programmé ; AOS/LOS prédits à partir du TLE de lancement
+- en: Iqaluit set for the SAFE rung (1 kbit/s BPSK), wide Doppler window
+  fr: Iqaluit réglée sur le palier SAFE (1 kbit/s BPSK), fenêtre Doppler large
+- en: MCS database loaded; all consoles staffed
+  fr: Base de données MCS chargée ; toutes les consoles armées
+telemetry:
+- parameter: obdh.sw_image
+  label:
+    en: Running image
+    fr: Image en cours d'exécution
+  expected:
+    en: 0 (bootloader) → 1 (application)
+    fr: 0 (chargeur) → 1 (application)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.beacon_mode
+  label:
+    en: Beacon mode active
+    fr: Mode balise actif
+  expected:
+    en: 1 → 0
+    fr: 1 → 0
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.tm_data_rate
+  label:
+    en: Active TM information rate
+    fr: Débit d'information TM actif
+  expected:
+    en: 1000 → 16000 bit/s
+    fr: 1000 → 16000 bit/s
+  watch_for: null
+  red_line: < 900 or > 130000 bps
+  derived: false
+- parameter: ttc.link_status
+  label:
+    en: null
+    fr: null
+  expected:
+    en: 2 (locked)
+    fr: 2 (verrouillée)
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.link_margin
+  label:
+    en: Link margin
+    fr: Marge de liaison
+  expected:
+    en: '> 3 dB'
+    fr: '> 3 dB'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.8 V (cross-check)
+    fr: ≥ 28,8 V (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: >-
+      No TM[1,1] to the connection test: retry once and check station pointing; otherwise try Troll on its next pass.
+    fr: >-
+      SI : pas de TM[1,1] au test de connexion : réessayer une fois et vérifier le pointage de la station ; sinon tenter
+      Troll au passage suivant.
+  goto: []
+- kind: ABORT
+  text:
+    en: >-
+      Application boot fails (`obdh.boot_state` = 3, or TM[1,8] to `OBC_BOOT_APP`): stop commanding and go to CTG-021.
+    fr: >-
+      ABANDON : échec de l'amorçage applicatif (`obdh.boot_state` = 3, ou TM[1,8] sur `OBC_BOOT_APP`) : cesser de commander
+      et passer à CTG-021.
+  goto:
+  - CTG-021
+- kind: IF
+  text:
+    en: '`eps.bus_voltage` < 28.4 V: no further loads; go to CTG-001.'
+    fr: 'SI : `eps.bus_voltage` < 28,4 V : aucune charge supplémentaire ; passer à CTG-001.'
+  goto:
+  - CTG-001
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Configure the station for the pass
+    fr: Configurer la station pour le passage
+  who: ttc
+  action:
+  - en: Point Iqaluit at the predicted AOS; auto-track on; SAFE demodulator.
+    fr: Pointer Iqaluit sur l'AOS prédite ; poursuite automatique ; démodulateur SAFE.
+  expected:
+  - en: Station ready at predicted AOS
+    fr: Station prête à l'AOS prédite
+  go:
+    en: Pass window open
+    fr: Fenêtre de passage ouverte
+- n: '2'
+  title:
+    en: Send the first uplink
+    fr: Envoyer la première télécommande
+  who: ttc
+  caution:
+  - en: Each accepted TC holds the transmitter on for 5 min; keep commanding.
+    fr: Chaque TC acceptée maintient l'émetteur 5 min ; continuer à commander.
+  tc:
+  - pus: TC[17,1]
+    name: CONNECTION_TEST
+  expected:
+  - en: TM[1,1] and TM[17,2] ≤ 10 s
+    fr: TM[1,1] et TM[17,2] ≤ 10 s
+  - en: Beacon HK frames arrive ≤ 30 s
+    fr: Trames HK balise reçues ≤ 30 s
+  go:
+    en: Two-way link
+    fr: Liaison bidirectionnelle
+- n: '3'
+  title:
+    en: Check carrier lock
+    fr: Vérifier le verrouillage de la porteuse
+  who: ttc
+  action:
+  - en: Record the Doppler offset for FDYN.
+    fr: Consigner l'écart Doppler pour FDYN.
+  expected:
+  - en: Beacon frames decode continuously
+    fr: Trames balise décodées en continu
+  - en: '`ttc.link_margin` > 3 dB'
+    fr: '`ttc.link_margin` > 3 dB'
+  if_not:
+    en: Repoint; repeat step 2
+    fr: Repointer ; reprendre l'étape 2
+- n: '4'
+  title:
+    en: Confirm the bootloader
+    fr: Confirmer le chargeur d'amorçage
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: beacon HK
+    args_fr: HK balise
+  expected:
+  - en: '`obdh.sw_image` = 0'
+    fr: '`obdh.sw_image` = 0'
+- n: '5'
+  title:
+    en: Boot the application image
+    fr: Amorcer l'image applicative
+  who: fdir_systems
+  caution:
+  - en: Send nothing else until TM[1,7] arrives.
+    fr: N'envoyer rien d'autre avant la réception de TM[1,7].
+  tc:
+  - pus: TC[8,1]
+    name: OBC_BOOT_APP
+    criticality: critical
+  expected:
+  - en: TM[1,7] ≤ 15 s
+    fr: TM[1,7] ≤ 15 s
+  - en: '`obdh.sw_image` = 1'
+    fr: '`obdh.sw_image` = 1'
+  if_not:
+    en: '`obdh.boot_state` = 3: CTG-021'
+    fr: '`obdh.boot_state` = 3 : CTG-021'
+- n: '6'
+  title:
+    en: Enable platform housekeeping
+    fr: Activer les données de servitude plateforme
+  who: fdir_systems
+  tc:
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: TCS HK
+    args_fr: HK TCS
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: platform HK
+    args_fr: HK plateforme
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: TT&C HK
+    args_fr: HK TT&C
+  expected:
+  - en: The three reports arrive (TCS HK every 60 s)
+    fr: Les trois rapports arrivent (HK TCS toutes les 60 s)
+  - en: '`obdh.boot_state` = 2'
+    fr: '`obdh.boot_state` = 2'
+- n: '7'
+  title:
+    en: Clear beacon mode; select LOW
+    fr: Désactiver le mode balise ; choisir LOW
+  who: ttc
+  action:
+  - en: Reconfigure the demodulator to 16 kBd.
+    fr: Reconfigurer le démodulateur à 16 kBd.
+  tc:
+  - pus: TC[8,1]
+    name: TTC_SET_BEACON_MODE
+    args: on=0
+  - pus: TC[8,1]
+    name: TTC_SET_DATA_RATE
+    args: rate=0 (LOW)
+  expected:
+  - en: '`ttc.beacon_mode` = 0'
+    fr: '`ttc.beacon_mode` = 0'
+  - en: '`ttc.tm_data_rate` = 16000; `ttc.link_status` = 2'
+    fr: '`ttc.tm_data_rate` = 16000 ; `ttc.link_status` = 2'
+  if_not:
+    en: 'Rate refused: beacon mode still set; repeat'
+    fr: 'Débit refusé : mode balise encore actif ; recommencer'
+- n: '8'
+  title:
+    en: Power sanity check
+    fr: Contrôle de cohérence de l'alimentation
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.bat_soc` > 50 %; bus ≥ 28.8 V'
+    fr: '`eps.bat_soc` > 50 % ; bus ≥ 28,8 V'
+  - en: '`eps.pl_ttc_tx` = 1'
+    fr: '`eps.pl_ttc_tx` = 1'
+- n: '9'
+  title:
+    en: Log the clock state and report
+    fr: Consigner l'état de l'horloge et rendre compte
+  who: flight_director
+  action:
+  - en: Log `obdh.time_ref` = 0 (unset is correct; LEOP-006 sets it). Log AOS, first TC and boot times.
+    fr: >-
+      Consigner `obdh.time_ref` = 0 (normal ; LEOP-006 la règle). Consigner les heures d'AOS, de première TC et d'amorçage.
+  expected: []
+  go:
+    en: Clear to LEOP-002
+    fr: Feu vert pour LEOP-002
+end_state:
+- en: Two-way link; OBC in the application image; mission phase 4 (LEOP)
+  fr: Liaison bidirectionnelle ; OBC sur l'image applicative ; phase de mission 4 (LEOP)
+- en: Beacon mode off; downlink on LOW; EPS, TCS, platform, TT&C and beacon HK enabled
+  fr: >-
+    Mode balise désactivé ; liaison descendante sur LOW ; HK EPS, TCS, plateforme, TT&C et balise activés
+- en: Clock unset; all other lines still off
+  fr: Horloge non réglée ; toutes les autres lignes toujours coupées
+next_card:
+  id: LEOP-002
+  title:
+    en: Initial Health Check
+    fr: Bilan de santé initial
+  note: null
+signoff:
+  lead: ttc
+  third: pass
+notes:
+- en: 'Post-conditions: First Acquisition Report distributed / Exit state above verified'
+  fr: null
+- en: >-
+    C1 cut, background: At cold boot the spacecraft is dark on the downlink: only the receiver (`ttc_rx`) and OBC (`obc`)
+    lines are energised. The transmitter (`ttc_tx`), all heaters, AOCS wheels, payload and FPA cooler lines are OFF, and
+    the OBC is running the bootloader image. This procedure is what turns the spacecraft from a one-way listener into a
+    fully bidirectional, application-running platform.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **No TM[1,1] returned to CONNECTION_TEST:** the platform's auto-TX hold-down only fires on accepted
+    TCs, so if TM[1,1] never arrives, either the uplink is not getting through (check the pass geometry and ground-station
+    pointing) or the receiver is unhealthy. Retry once. If still nothing, repoint and try Troll on its next scheduled pass.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`obdh.sw_image` does not transition after OBC_BOOT_APP:** the boot-app countdown is 10 s. Read
+    `obdh.boot_state` first: 1 = still VERIFYING (wait for the TM[1,7]), 3 = FAILED, the application CRC is failing — there
+    will also be an TM[1,8] against the boot-app telecommand and event BOOT_FAILURE. On a FAILED boot, escalate to the OBDH
+    engineer and consider `OBC_BOOT_INHIBIT(0)` then `OBC_REBOOT`.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **EPS HK not emitting after boot_app, or TCS HK, platform HK and TT&C HK still absent after the
+    `HK_ENABLE`s in Step 5:** verify `obdh.sw_image` actually went to 1. If yes, remember that application boot re-applies
+    `default_enabled_sids: [1, 11]` and disables everything else, so any SID commanded on before the boot is switched back
+    off. Re-issue `HK_ENABLE(sid=N)` for each missing SID after the boot.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **`TTC_SET_DATA_RATE` answered with TM[1,8] error 0x0007 after the application booted:** beacon
+    mode is still latched — Step 5a was skipped or its `TTC_SET_BEACON_MODE(on=0)` was not accepted. Read the TM[1,8] failure
+    notice: it names the gate verbatim ("TM rate is forced to the SAFE tier in beacon mode (LOW refused)"), and the same
+    text appears as service 5 event COMMAND_REJECTED` in the event log and the FDIR journal. Re-issue Step 5a. The application
+    boot deliberately does not clear beacon mode.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: **Auto-TX hold-down expires before procedure complete:** any subsequent accepted TC re-arms the
+    timer to 5 minutes, so this should not happen while you keep commanding (an HK request every minute is enough). If the
+    operator goes 5 minutes without commanding, the link will drop — re-issue any TC to re-energise.
+  fr: null
+position_roles:
+  flight_director: Authorize pass start, GO/NO-GO decisions
+  ttc: Configure ground station, monitor RF acquisition
+  fdir_systems: Issue OBC_BOOT_APP, verify sw_image transition
+source:
+  en: sim/configs/eosat1/procedures/leop/first_acquisition.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/leop/first_acquisition.md
+  baseline: 4a59821
+  index_name: First Acquisition of Signal & OBC Boot
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (9 steps, 9 TCs, 830 words on the do side)
+  stats:
+    steps: 9
+    tc: 9
+    branches: 0
+    tlm_rows: 6
+    do_words: 830
+    brief_words: 580
+  flags:
+  - 'ui-ref: top bar'
+  - 'ui-ref: barre supérieure'
+  - 'ui-ref: page (ground)'
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'code-ref: `simulation.yaml`'
+  - 'hex-left: 0x0A15'
+  - 'hex-left: 0x0007'
+  - 'tlm-derived: 6 of 13 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 6

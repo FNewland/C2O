@@ -2,7 +2,7 @@
 **Subsystem:** Payload / AOCS
 **Phase:** COMMISSIONING
 **Revision:** 2.0 --- 2026-08c: the image-transfer step now flies the REAL
-Service-13 chain (S13.1 create -> 0x062D raises -> 0x062E drains -> S13.5
+Service-13 chain (S13.128 create -> 0x062D raises -> 0x062E drains -> S13.132
 end), which works over the wire since the 2026-08c simulator fixes ---
 `PAYLOAD_INITIATE_TRANSFER` (func 94) remains the on-board spool command but
 the ground-facing downlink of a product is S13. Mode codes and FPA bands
@@ -46,7 +46,7 @@ bitmask reads 0 (mode 5 is otherwise refused with TM(1,8))
 **GO/NO-GO:** FINE_POINT achieved — pointing accuracy meets imaging requirement
 
 ### Step 2 — Verify FPA Temperature Before Imaging
-**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 3) — FPA temperature
+**TC:** `GET_PARAM(param_id=0x0601)` (Service 20, Subtype 1) — FPA temperature
 **Verify:** `payload.fpa_temp` (0x0601) in range [-16.5C, -14.5C] within 10s —
 the -15C setpoint band (`payload.fpa_ready` 0x0610 = 1 is the same statement)
 **GO/NO-GO:** FPA at operational temperature
@@ -54,11 +54,11 @@ the -15C setpoint band (`payload.fpa_ready` 0x0610 = 1 is the same statement)
 ### Step 3 — Verify Payload Ready for Imaging
 **TC:** `HK_REQUEST(sid=5)` (Service 3, Subtype 27)
 **Verify:** `payload.mode` (0x0600) = 1 (STANDBY) within 10s
-**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 3) — `payload.store_used` (store fill, %)
-**Verify:** `payload.store_used` (0x0604) < 97 % (at least 500 MB of the 20 GB store free for the test image) within 10s
-**TC:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 3) — `payload.image_count`
+**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 1) — `payload.store_used` (store fill, %)
+**Verify:** `payload.store_used` (0x0604) < 97 % (at least 600 MB of the 20 GB store free for the test image) within 10s
+**TC:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 1) — `payload.image_count`
 **Verify:** Record `payload.image_count` (0x0605) as the pre-capture baseline within 10s
-**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 3) — `payload.mem_used_mb` (total used payload memory, MB)
+**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 1) — `payload.mem_used_mb` (total used payload memory, MB)
 **Verify:** Record `payload.mem_used_mb` (0x060B) as the pre-capture baseline within 10s
 **GO/NO-GO:** Payload ready to transition to IMAGING
 
@@ -72,15 +72,15 @@ the -15C setpoint band (`payload.fpa_ready` 0x0610 = 1 is the same statement)
 **TC:** `PAYLOAD_CAPTURE(scene_id=1, lines=2048)` (Service 8, Subtype 1, func_id 28) — trigger the first-light acquisition  
 **Wire:** `1C 00 01 08 00` (ground-assigned product id 1; geolocation is stamped on board from the ephemeris at shutter open)
 **Action:** Payload captures one full-frame multispectral image. Integration time is automatic based on scene radiance estimate. Expected data volume: one image is 4 MB raw and is stored as 1.0-2.7 MB after on-board compression.
-**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 3) — `payload.last_scene_id` = 1 within 30 s
-**Verify:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 3) — `payload.image_count` incremented to 1 within 10 s
+**Verify:** `GET_PARAM(param_id=0x060C)` (Service 20, Subtype 1) — `payload.last_scene_id` = 1 within 30 s
+**Verify:** `GET_PARAM(param_id=0x0605)` (Service 20, Subtype 1) — `payload.image_count` incremented to 1 within 10 s
 **GO/NO-GO:** First image captured successfully
 
 ### Step 6 — Verify Image Data Written to Storage
-**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 3) — `payload.store_used` (store fill, %)
+**TC:** `GET_PARAM(param_id=0x0604)` (Service 20, Subtype 1) — `payload.store_used` (store fill, %)
 **Action:** Compare with pre-capture storage. Difference should correspond to image data volume.
 **Verify:** `payload.store_used` (0x0604) increased (image stored) within 10s
-**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 3) — `payload.mem_used_mb` (total used payload memory, MB)
+**TC:** `GET_PARAM(param_id=0x060B)` (Service 20, Subtype 1) — `payload.mem_used_mb` (total used payload memory, MB)
 **Verify:** The change in `payload.mem_used_mb` (0x060B) since the Step 3 baseline is 1.0-4.0 MB within 10s --- one stored image (1.0-2.7 MB compressed, at most the 4 MB raw frame). 0x060B is the TOTAL used memory, so only the difference measures the new product
 **GO/NO-GO:** Image data stored on mass memory
 
@@ -99,23 +99,23 @@ on-board gate.
 **TC:** `TTC_SET_DOWNLINK_MODE(on=1)` (Service 8, Subtype 1, func_id 79)
 **TC:** `TTC_SET_DATA_RATE(rate=1)` (Service 8, Subtype 1, func_id 65) — HIGH
 **Verify:** `ttc.tm_data_rate` (0x0506) = 128000 bps within 10 s
-**TC:** `S13_CREATE_TRANSFER(scene_id=1, size_mb=0)` (Service 13, Subtype 1) — open the transfer against the catalogued first-light product
-**Verify:** TM(13,2) transfer-open report received within 10 s — record the
+**TC:** `S13_CREATE_TRANSFER(scene_id=1, size_mb=0)` (Service 13, Subtype 128) — open the transfer against the catalogued first-light product
+**Verify:** TM(13,129) transfer-open report received within 10 s — record the
 transfer id, `total_blocks` and the CRC-32 (the ground checks the reassembled
 product against it)
 **Verify:** `payload.transfer_active` (0x062D) = 1 within 15 s
 **Verify:** `payload.transfer_progress` (0x062E) increasing over successive
 SID 5 samples — the transfer drains at the ACTIVE information rate and stalls
 if the link drops
-**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 9) — status mid-dump
-**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 5) — close the session
+**TC:** `S13_REPORT_STATUS(transfer_id=T)` (Service 13, Subtype 133) — status mid-dump
+**TC:** `S13_END_TRANSFER(transfer_id=T)` (Service 13, Subtype 132) — close the session
 **Verify:** `payload.transfer_active` (0x062D) = 0 within 15 s
 **Note:** Closing a FULLY-dumped session deletes the product on board and
 returns its storage; a partial session leaves it for the next pass.
 **TC:** `TTC_SET_DATA_RATE(rate=0)` (Service 8, Subtype 1, func_id 65) — back to LOW
 **TC:** `TTC_SET_DOWNLINK_MODE(on=0)` (Service 8, Subtype 1, func_id 79) — release the gate
 **Verify:** `ttc.tm_data_rate` (0x0506) = 16000 bps and `ttc.downlink_mode` (0x053C) = 0
-**Action:** CRC-32 the reassembled product on the ground against the TM(13,2)
+**Action:** CRC-32 the reassembled product on the ground against the TM(13,129)
 value; payload team assesses geometry, band presence, dead pixels, content.
 **GO/NO-GO:** Product downlinked over S13, checksum OK, HIGH released
 

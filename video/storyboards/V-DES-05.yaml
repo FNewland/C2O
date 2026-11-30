@@ -21,7 +21,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/07_orbit_and_environment.md (§ 7.1–7.4, 7.6)
+  - books/D1-concurrent-spacecraft-design/chapters/07_orbit_and_environment.md (§ 7.1–7.4, 7.6)
   - sim/configs/eosat1/orbit.yaml
 
 setup:

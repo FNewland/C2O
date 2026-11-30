@@ -1,0 +1,271 @@
+# EOL-002 — new card written by drafting agent D5 (Nov 2026) for Book 2 Chapter 19. No simulator procedure exists yet:
+# the steps use only telecommands in sim/configs/eosat1/commands/tc_catalog.yaml at baseline 9392b2c.
+# generated: false — the converter must not overwrite it.
+# Edited by agent E1 (2026-11-28): NOM-014 split accepted (ruling 13)
+schema: ops-card/1
+id: EOL-002
+family: EOL
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Final Transmitter Shut-Down
+  fr: Arrêt définitif des émetteurs
+phase:
+  en: End of life
+  fr: Fin de vie
+lead: ttc
+support:
+- fdir_systems
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: 1 pass + 2 listening passes
+  fr: 1 passage + 2 passages d'écoute
+revision:
+  id: '0.1'
+  date: '2026-11-29'
+  note:
+    en: >-
+      New card (Book 2 draft, agent D5). Orders the shut-down so that each step except the last can still be verified, using
+      the UHF beacon after the S-band is silent.
+    fr: >-
+      Nouvelle fiche (brouillon du livre 2, agent D5). Ordonne l'arrêt pour que chaque étape, sauf la dernière, reste vérifiable,
+      grâce à la balise UHF une fois la bande S silencieuse.
+objective:
+  en: End every emission from EOSAT-1 for good, verifying each step until the last command.
+  fr: >-
+    Mettre fin définitivement à toute émission d'EOSAT-1, en vérifiant chaque étape jusqu'à la dernière commande.
+trigger: null
+entry_state:
+  en: >-
+    EOL-001 end state: automation and the radio event-actions disabled; payload, cooler and wheels off; battery charge path
+    open, state of charge falling.
+  fr: >-
+    État final d'EOL-001 : automatisation et actions sur événement radio désactivées ; charge utile, refroidisseur et roues
+    coupés ; voie de charge de la batterie ouverte, état de charge en baisse.
+preconditions:
+- en: EOL-001 complete in this pass or the previous one; `eps.actual_charge_current_a` = 0
+  fr: EOL-001 achevée pendant ce passage ou le précédent ; `eps.actual_charge_current_a` = 0
+- en: '`eps.bat_soc` > 40 % (above the 27.2 V transmitter shed level)'
+  fr: '`eps.bat_soc` > 40 % (au-dessus du seuil de délestage de l''émetteur à 27,2 V)'
+- en: A UHF beacon receiver in view for this pass; S-band and UHF booked for the next two passes
+  fr: >-
+    Un récepteur de balise UHF en visibilité pour ce passage ; bande S et UHF réservées pour les deux passages suivants
+- en: FD and Mission Manager agree that nothing is sent after Step 4
+  fr: Le DV et le responsable de mission conviennent que rien n'est envoyé après l'étape 4
+telemetry:
+- parameter: ttc.pa_on
+  label:
+    en: S-band PA status (also in the beacon report)
+    fr: État de l'amplificateur bande S (aussi dans le rapport balise)
+  expected:
+    en: 1, then 0 after Step 2
+    fr: 1, puis 0 après l'étape 2
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: ttc.beacon_tx_on
+  label:
+    en: UHF beacon transmitter commanded on
+    fr: Émetteur de balise UHF commandé en marche
+  expected:
+    en: 1 until Step 4
+    fr: 1 jusqu'à l'étape 4
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge (also in the beacon report)
+    fr: État de charge batterie (aussi dans le rapport balise)
+  expected:
+    en: '> 40 %, falling'
+    fr: '> 40 %, en baisse'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+background:
+  en: >-
+    The S-band goes first because the beacon can still report on it: the beacon carries the power-amplifier state and the
+    battery charge every 30 s. The beacon goes last because nothing can be verified after it.
+  fr: >-
+    La bande S est coupée en premier car la balise peut encore en rendre compte : elle transmet l'état de l'amplificateur
+    et la charge de la batterie toutes les 30 s. La balise est coupée en dernier car plus rien n'est vérifiable ensuite.
+abort:
+- kind: ABORT
+  text:
+    en: >-
+      Any of Steps 1–3 not verified — do not send Step 4; the beacon is the only way left to see the spacecraft.
+    fr: >-
+      Une des étapes 1 à 3 non vérifiée — ne pas envoyer l'étape 4 ; la balise est le seul moyen restant de voir le satellite.
+  goto: []
+- kind: HOLD
+  text:
+    en: No beacon receiver in view — stop after Step 1; resume at a pass with one.
+    fr: >-
+      Aucun récepteur de balise en visibilité — s'arrêter après l'étape 1 ; reprendre à un passage qui en a un.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Final record
+    fr: Relevé final
+  who: ttc
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: TT&C HK
+    args_fr: HK TT&C
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: Platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: All three reports received and archived; values logged for the disposal report
+    fr: Les trois rapports reçus et archivés ; valeurs consignées pour le rapport de retrait
+  go:
+    en: FD GO for shut-down
+    fr: GO du DV pour l'arrêt
+- n: '2'
+  title:
+    en: S-band power amplifier off
+    fr: Amplificateur bande S coupé
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: TTC_PA_OFF
+    args: null
+    text:
+      en: S-band downlink stops
+      fr: la liaison descendante bande S s'arrête
+    criticality: caution
+  expected:
+  - en: S-band carrier lost at the station within 10 s
+    fr: Porteuse bande S perdue à la station sous 10 s
+  - en: Next beacon report (≤ 30 s) — `ttc.pa_on` = 0
+    fr: Rapport balise suivant (≤ 30 s) — `ttc.pa_on` = 0
+  if_not:
+    en: Repeat once; if the carrier persists, HOLD and investigate before Step 3.
+    fr: Répéter une fois ; si la porteuse persiste, ATTENTE et analyse avant l'étape 3.
+- n: '3'
+  title:
+    en: S-band transmitter off
+    fr: Émetteur bande S coupé
+  who: ttc
+  tc:
+  - pus: TC[8,1]
+    name: EPS_TRANSPONDER_TX
+    args: on=0
+    text:
+      en: second, independent inhibit
+      fr: seconde inhibition, indépendante
+  expected:
+  - en: No S-band carrier for the rest of the pass; time sent logged
+    fr: Aucune porteuse bande S pendant le reste du passage ; heure d'envoi consignée
+  - en: Beacon still received; `ttc.pa_on` = 0
+    fr: Balise toujours reçue ; `ttc.pa_on` = 0
+- n: '4'
+  title:
+    en: UHF beacon off — last command
+    fr: Balise UHF coupée — dernière commande
+  who: fdir_systems
+  tc:
+  - pus: TC[8,1]
+    name: TTC_BEACON_TX_OFF
+    args: null
+    text:
+      en: the last emission ends
+      fr: la dernière émission s'arrête
+    criticality: critical
+  expected:
+  - en: No beacon packet within 60 s (two beacon periods)
+    fr: Aucun paquet balise sous 60 s (deux périodes de balise)
+  caution:
+  - en: Nothing is sent to EOSAT-1 after this step.
+    fr: Plus rien n'est envoyé à EOSAT-1 après cette étape.
+  go:
+    en: FD declares the spacecraft silent; log the time (UTC)
+    fr: Le DV déclare le satellite silencieux ; consigner l'heure (UTC)
+- n: '5'
+  title:
+    en: Listening passes
+    fr: Passages d'écoute
+  who: ttc
+  action:
+  - en: Listen on S-band and UHF at the next two scheduled passes. Send nothing.
+    fr: Écouter en bande S et en UHF aux deux passages programmés suivants. Ne rien envoyer.
+  expected:
+  - en: No carrier on either band at both passes
+    fr: Aucune porteuse sur l'une ou l'autre bande aux deux passages
+  if_not:
+    en: Do not command; log the reception; FD and Mission Manager decide; report it in EOL-003.
+    fr: >-
+      Ne pas commander ; consigner la réception ; le DV et le responsable de mission décident ; le signaler dans EOL-003.
+  go:
+    en: Loss of signal confirmed — go EOL-003
+    fr: Perte du signal confirmée — passer à EOL-003
+end_state:
+- en: S-band power amplifier and transmitter off; UHF beacon off
+  fr: Amplificateur et émetteur bande S coupés ; balise UHF coupée
+- en: Loss of signal confirmed at two passes; no command sent after Step 4
+  fr: Perte du signal confirmée à deux passages ; aucune commande envoyée après l'étape 4
+- en: Final housekeeping and time of last emission recorded
+  fr: Servitude finale et heure de la dernière émission consignées
+next_card:
+  id: EOL-003
+  title:
+    en: Disposal Reporting and Close-Out
+    fr: Rapports de retrait et clôture
+  note:
+    en: Ground only
+    fr: Au sol uniquement
+signoff:
+  lead: ttc
+  third: pass
+notes:
+- en: >-
+    Why this order. Any accepted telecommand energises the S-band transmitter line for 300 s (simulation.yaml ttc.auto_tx_hold_s),
+    but the downlink also needs the power amplifier on; with the amplifier off (Step 2) the hold cannot re-key the S-band.
+    The beacon report (HK every 30 s, telemetry/hk_structures.yaml) carries ttc.pa_on and eps.bat_soc, so Steps 2 and 3
+    are verified on the UHF downlink. TTC_BEACON_TX_OFF belongs to the FDIR / Systems console (Chapter 4 Table 4.2).
+  fr: null
+- en: >-
+    Residual risk, to be stated in the disposal report: the receiver and the OBC lines are non-switchable and stay powered
+    until the battery is exhausted, so a stray accepted command could still act on board. IARU guidance asks that a transmitter
+    not be re-enabled by a power reset; whether a real EOSAT-1 could restart its beacon after a brown-out is a design question
+    (author question in review/D5.md).
+  fr: null
+- en: 'E1 (2026-11-28): ruling 13 accepted the split; NOM-014 no longer carries RF silence.'
+  fr: null
+position_roles:
+  flight_director: GO for the shut-down; declares the spacecraft silent; owns the no-command rule
+  ttc: Final record; S-band amplifier and transmitter off; listening passes
+  fdir_systems: UHF beacon off (last command)
+  eps_tcs: Watches state of charge on the beacon report
+source:
+  en: none (new card, Book 2 Chapter 19); commands from sim/configs/eosat1/commands/tc_catalog.yaml
+  fr: aucune (nouvelle fiche, livre 2, chapitre 19)
+  baseline: 9392b2c
+  index_name: null
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: 5 steps, 6 TCs; written for the book by D5
+  stats:
+    steps: 5
+    tc: 6
+    branches: 0
+    tlm_rows: 3
+  flags:
+  - >-
+    no-sim-procedure: card exists only in the book; a matching simulator procedure should be added (author question)
+  incoming_refs: 0

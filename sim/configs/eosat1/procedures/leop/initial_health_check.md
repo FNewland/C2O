@@ -26,7 +26,7 @@ not power anything on and does not command any mode: it observes.
 
 ### Step 1 --- Request Full EPS Housekeeping
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27)
-**Verify:** `eps.bus_voltage` (0x0105) in range [29.6V, 34.6V] within 10s
+**Verify:** `eps.bus_voltage` (0x0105) in range [28.4V, 34.6V] within 10s
 **Verify:** `eps.bat_voltage` (0x0100) reported within 10s
 **Verify:** `eps.bat_soc` (0x0101) > 50% within 10s
 **Verify:** `eps.power_gen` (0x0107) > 0W (confirms at least partial illumination) within 10s — only in sunlight: with `eps.eclipse_flag` (0x0108) = 1, 0 W is expected (the default separation lands this card in the first eclipse); record it and re-check after eclipse exit
@@ -70,7 +70,7 @@ EMERGENCY, and `obdh.mode` (0x0300) reads back the same encoding.
 ### Step 5 --- Request TT&C Housekeeping
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27)
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 10s
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm within 10s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm within 10s
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB within 10s
 **GO/NO-GO:** TT&C link nominal with adequate margin
 

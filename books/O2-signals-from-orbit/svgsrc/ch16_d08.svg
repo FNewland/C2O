@@ -1,0 +1,34 @@
+<svg viewBox="0 0 460 218" role="img" aria-label="Chase decoding with a trial ledger: soft channel bits, choose p least reliable, 2 to the p flip patterns, each runs the descramble NRZI destuff chain and the FCS check; every check is charged one in 65536 to the ledger, which stops escalation when the budget is reached">
+<defs><marker id="c16x0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="11" text-anchor="middle" fill="currentColor">
+<rect x="4" y="6" width="132" height="46" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="70.0" y="26.0">soft channel</text>
+<text x="70.0" y="40.0">bits of a span</text>
+<rect x="158" y="6" width="132" height="46" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="224.0" y="26.0">pick p least</text>
+<text x="224.0" y="40.0">reliable bits</text>
+<rect x="312" y="6" width="144" height="46" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="342.2" y="26.0" text-anchor="start">2<tspan dy="-4.6" font-size="10.3">p</tspan><tspan dy="4.6"> flip patterns</tspan></text>
+<text x="384.0" y="40.0">(p = 8: 256)</text>
+<rect x="312" y="80" width="144" height="58" rx="6" class="fig-acc" fill-opacity=".12"/>
+<text x="384.0" y="99.0">descramble → NRZI</text>
+<text x="384.0" y="113.0">→ destuff →</text>
+<text x="384.0" y="127.0">FCS check</text>
+<rect x="312" y="166" width="144" height="46" rx="6" class="fig-sig" fill-opacity=".12"/>
+<text x="384.0" y="186.0">frame if FCS</text>
+<text x="384.0" y="200.0">+ AX.25 pass</text>
+<rect x="4" y="80" width="280" height="58" rx="6" class="fig-soft" stroke="currentColor"/>
+<text x="144.0" y="99.0" font-weight="700">trial ledger</text>
+<text x="144.0" y="113.0">E[false] += 1/65 536 per FCS call</text>
+<text x="144.0" y="127.0">escalate only while E[false] ≤ budget</text>
+</g><g stroke="currentColor" fill="none">
+<path d="M136 29 H156 M290 29 H310" marker-end="url(#c16x0)"/>
+<path d="M384 52 V78" marker-end="url(#c16x0)"/><path d="M384 138 V164" marker-end="url(#c16x0)"/>
+<path d="M312 109 H286" marker-end="url(#c16x0)"/>
+<path d="M224 80 V54" marker-end="url(#c16x0)" stroke-dasharray="4 3"/>
+</g>
+<text x="230" y="70" font-size="10.5" fill="currentColor">budget left? raise p</text>
+<text x="4" y="170" font-size="10.5" fill="currentColor">Flips are applied to channel bits: one</text>
+<text x="4" y="185" font-size="10.5" fill="currentColor">channel error becomes several data</text>
+<text x="4" y="200" font-size="10.5" fill="currentColor">errors after descrambling (Chapter 15).</text>
+</svg>

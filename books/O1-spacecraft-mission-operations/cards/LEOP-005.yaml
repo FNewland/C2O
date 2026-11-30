@@ -1,0 +1,293 @@
+# LEOP-005 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/leop/sun_acquisition.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: LEOP-005
+family: LEOP
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Sun Acquisition
+  fr: Acquisition du Soleil
+phase:
+  en: LEOP
+  fr: LEOP
+lead: aocs
+support: []
+go_authority: flight_director
+duration:
+  en: 1–3 passes
+  fr: 1 à 3 passages
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c flow redesign. The DETUMBLE → COARSE_SUN transition is AUTOMATIC: this card OBSERVES it and verifies
+      the sun hold; it commands no mode change. Reaction-wheel checks are gone — the wheels are disabled until COM-004
+      and COARSE_SUN flies on magnetorquers.
+    fr: >-
+      refonte du déroulement 2026-08c. La transition DETUMBLE → COARSE_SUN est AUTOMATIQUE : cette fiche l'OBSERVE
+      et vérifie le maintien solaire ; elle ne commande aucun changement de mode. Les contrôles des roues de réaction
+      sont supprimés — les roues sont désactivées jusqu'à COM-004 et COARSE_SUN fonctionne sur les magnétocoupleurs.
+objective:
+  en: Watch DETUMBLE damp the body rates and hand over by itself to a power-positive COARSE_SUN hold.
+  fr: >-
+    Suivre l'amortissement des vitesses en DETUMBLE et le passage automatique à un maintien COARSE_SUN à bilan électrique
+    positif.
+trigger: null
+entry_state:
+  en: LEOP-007 end state. This card commands no mode; the handover is automatic.
+  fr: État final de LEOP-007. Cette fiche ne commande aucun mode ; le passage est automatique.
+preconditions:
+- en: 'LEOP-007 complete: `aocs.mode` = 2, magnetometer and magnetorquers on'
+  fr: 'LEOP-007 terminée : `aocs.mode` = 2, magnétomètre et magnétocoupleurs actifs'
+- en: '`eps.bat_soc` > 40 %'
+  fr: '`eps.bat_soc` > 40 %'
+- en: AOCS HK on the downlink
+  fr: HK AOCS sur la liaison descendante
+telemetry:
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 2 → 3 (COARSE_SUN), automatic
+    fr: 2 → 3 (COARSE_SUN), automatique
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.rate_roll
+  label:
+    en: Roll rate
+    fr: Vitesse roulis
+  expected:
+    en: < 0.5 °/s
+    fr: < 0,5 °/s
+  watch_for: null
+  red_line: < -2 or > 2 °/s
+  derived: false
+- parameter: aocs.rate_pitch
+  label:
+    en: Pitch rate
+    fr: Vitesse tangage
+  expected:
+    en: < 0.5 °/s
+    fr: < 0,5 °/s
+  watch_for: null
+  red_line: < -2 or > 2 °/s
+  derived: false
+- parameter: aocs.rate_yaw
+  label:
+    en: Yaw rate
+    fr: Vitesse lacet
+  expected:
+    en: < 0.5 °/s
+    fr: < 0,5 °/s
+  watch_for: null
+  red_line: < -2 or > 2 °/s
+  derived: false
+- parameter: aocs.att_error
+  label:
+    en: Sun-pointing error
+    fr: Erreur de pointage solaire
+  expected:
+    en: < 15° in COARSE_SUN
+    fr: < 15° en COARSE_SUN
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.power_gen
+  label:
+    en: Power generation
+    fr: Puissance produite
+  expected:
+    en: '> 40 W sun-pointed'
+    fr: '> 40 W pointé Soleil'
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: >-
+      Rates not falling after 15 min: check `aocs.mag_enabled` and `aocs.mtq_enabled`; if either is 0, repeat LEOP-007
+      steps 4–5; else CTG-002.
+    fr: >-
+      ABANDON : vitesses sans baisse après 15 min : vérifier `aocs.mag_enabled` et `aocs.mtq_enabled` ; si l'un
+      vaut 0, reprendre LEOP-007, étapes 4–5 ; sinon CTG-002.
+  goto:
+  - LEOP-007
+  - CTG-002
+- kind: IF
+  text:
+    en: 'No handover 30 min after rates < 0.5 °/s: do not command mode 3; escalate to CTG-002.'
+    fr: >-
+      SI : pas de passage 30 min après vitesses < 0,5 °/s : ne pas commander le mode 3 ; escalader vers CTG-002.
+  goto:
+  - CTG-002
+- kind: IF
+  text:
+    en: '< 40 W sun-pointed in sunlight: check the wings (LEOP-004); acceptable while SoC > 40 %.'
+    fr: >-
+      SI : < 40 W pointé Soleil, au soleil : vérifier les panneaux (LEOP-004) ; acceptable tant que l'état de charge
+      > 40 %.
+  goto:
+  - LEOP-004
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Record the initial body rates
+    fr: Consigner les vitesses angulaires initiales
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  expected:
+  - en: '`aocs.mode` = 2'
+    fr: '`aocs.mode` = 2'
+  - en: Three rates recorded (0.5–5 °/s typical)
+    fr: Trois vitesses consignées (0,5–5 °/s typiques)
+- n: '2'
+  title:
+    en: Monitor rate damping (command nothing)
+    fr: Suivre l'amortissement (ne rien commander)
+  who: aocs
+  action:
+  - en: Repeat every 5 min.
+    fr: Répéter toutes les 5 min.
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  expected:
+  - en: All three rates falling
+    fr: Les trois vitesses en baisse
+  - en: '`aocs.mag_field_total` not zero'
+    fr: '`aocs.mag_field_total` non nul'
+- n: '3'
+  title:
+    en: Observe the automatic COARSE_SUN handover
+    fr: Observer le passage automatique en COARSE_SUN
+  who: aocs
+  caution:
+  - en: Do not command mode 3.
+    fr: Ne pas commander le mode 3.
+  expected:
+  - en: Rates < 0.5 °/s for 30 s, then `aocs.mode` = 3
+    fr: Vitesses < 0,5 °/s pendant 30 s, puis `aocs.mode` = 3
+  - en: Mode-change event logged
+    fr: Événement de changement de mode consigné
+- n: '4'
+  title:
+    en: Verify the sun hold
+    fr: Vérifier le maintien solaire
+  who: aocs
+  action:
+  - en: Request AOCS HK every 60 s for 5 min.
+    fr: Demander les HK AOCS toutes les 60 s pendant 5 min.
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.css_sun_confidence
+  expected:
+  - en: '`aocs.att_error` < 15° ≤ 600 s'
+    fr: '`aocs.att_error` < 15° ≤ 600 s'
+  - en: '`aocs.css_sun_confidence` > 0.5'
+    fr: '`aocs.css_sun_confidence` > 0,5'
+  - en: Rates < 0.5 °/s (slow hunting is normal)
+    fr: Vitesses < 0,5 °/s (oscillation lente normale)
+- n: '5'
+  title:
+    en: Verify power in the hold
+    fr: Vérifier la puissance pendant le maintien
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.power_gen` > 40 W (wait for sunlight if in eclipse)'
+    fr: '`eps.power_gen` > 40 W (attendre le soleil si en éclipse)'
+  - en: SoC steady or rising
+    fr: État de charge stable ou en hausse
+- n: '6'
+  title:
+    en: Log the final AOCS state
+    fr: Consigner l'état final de l'AOCS
+  who: aocs
+  action:
+  - en: Rates, sun error, CSS confidence, generation; report to FD.
+    fr: Vitesses, erreur solaire, confiance CSS, production ; rendre compte au DV.
+  expected: []
+  go:
+    en: Stable sun hold
+    fr: Maintien solaire stable
+end_state:
+- en: AOCS in COARSE_SUN (the LEOP parking hold); wheels disabled; star trackers and gyros off
+  fr: >-
+    AOCS en COARSE_SUN (maintien de stationnement LEOP) ; roues désactivées ; viseurs d'étoiles et gyromètres éteints
+- en: Power-positive
+  fr: Bilan électrique positif
+next_card:
+  id: LEOP-006
+  title:
+    en: Time Synchronisation
+    fr: Synchronisation temporelle
+  note: null
+signoff:
+  lead: aocs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: Rate damping profile recorded (baseline to < 0.5 deg/s) / Automatic DETUMBLE -> COARSE_SUN
+    handover observed (not commanded) / Sun hold verified: att_error < 15 deg, CSS confidence > 0.5 / Positive power
+    balance confirmed / Sun Acquisition Report distributed once the receiver powered in LEOP-007 holds a fix)
+  fr: null
+- en: >-
+    C1 cut, background: COARSE_SUN is where LEOP legitimately parks: with no star tracker powered yet, the automatic
+    promotion out of COARSE_SUN cannot trigger (it requires ST tracking), so the spacecraft holds the sun-safe attitude
+    until commissioning brings the trackers up (COM-003).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the automatic COARSE_SUN handover does not occur within 30 min of rates < 0.5 deg/s:
+    the sustain condition may be breaking (a rate axis oscillating around 0.5). Watch the per-axis rates; if one
+    axis will not settle, suspect a magnetorquer polarity or magnetometer axis fault and escalate. Do not force
+    the mode by command — a COARSE_SUN entered above the rate threshold will not hold.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If attitude error not converging in COARSE_SUN: verify `aocs.css_sun_confidence`. Low confidence
+    in eclipse is expected — the CSS cannot see the sun; wait for the sunlit arc and re-verify.
+  fr: null
+position_roles:
+  flight_director: Authorize continued autonomy observation
+  aocs: Observe automatic detumble->sun-hold handover, monitor rates
+source:
+  en: sim/configs/eosat1/procedures/leop/sun_acquisition.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/leop/sun_acquisition.md
+  baseline: 4a59821
+  index_name: Sun Acquisition
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (6 steps, 5 TCs, 279 words on the do side)
+  stats:
+    steps: 6
+    tc: 5
+    branches: 0
+    tlm_rows: 6
+    do_words: 279
+    brief_words: 308
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'tlm-derived: 6 of 9 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 3

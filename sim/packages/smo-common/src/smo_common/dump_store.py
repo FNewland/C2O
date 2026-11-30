@@ -6,7 +6,7 @@ served over HTTP.
 
 Background
 ----------
-When the operator commands an S15.9 "start dump", the simulator paces the
+When the operator commands an S15.128 "start dump", the simulator paces the
 stored packets down the (simulated) RF link *and* archives the complete raw
 dump to a file — the ground segment's tape of everything the spacecraft
 played back, including whatever the link dropped. Those files are the only
@@ -369,7 +369,7 @@ def summarise_dump(path: Path, config_dir: Any = None) -> dict[str, Any]:
         last_cuc = cuc if last_cuc is None else max(last_cuc, cuc)
 
         # ── S12: on-board monitoring, decoded rather than merely counted ──
-        if sec.service == 12 and sec.subtype in (9, 10):
+        if sec.service == 12 and sec.subtype == 12:
             tr = decode_s12_transition(pkt.data_field, sec.subtype)
             if tr is None:
                 s12_undecodable += 1
@@ -383,7 +383,7 @@ def summarise_dump(path: Path, config_dir: Any = None) -> dict[str, Any]:
             if tr.get("severity") is not None:
                 tr["severity_name"] = s12_severity_name(tr["severity"])
             s12_transitions.append(tr)
-        elif sec.service == 12 and sec.subtype == 13:
+        elif sec.service == 12 and sec.subtype == 9:
             for d in decode_s12_definitions(pkt.data_field):
                 d["cuc"] = cuc
                 d["utc"] = _cuc_to_utc(cuc)
@@ -415,9 +415,9 @@ def summarise_dump(path: Path, config_dir: Any = None) -> dict[str, Any]:
             {"service": s, "subtype": st, "count": n}
             for (s, st), n in sorted(counts.items())
         ],
-        # TM(12,9)/(12,10) check transitions, oldest first, fully decoded.
+        # TM(12,12) check transitions, oldest first, fully decoded.
         "s12_transitions": s12_transitions,
-        # TM(12,13) monitoring definition tables, flattened.
+        # TM(12,9) monitoring definition tables, flattened.
         "s12_definitions": s12_definitions,
         "s12_summary": {
             "transitions": len(s12_transitions),
@@ -703,7 +703,7 @@ function renderS12(d) {
       <td>${x.enabled ? "ENABLED" : '<span class="dim">disabled</span>'}</td>
       <td class="num">${num(x.low_limit)}</td>
       <td class="num">${num(x.high_limit)}</td></tr>`).join("");
-    html += '<h2 class="sec">S12 DEFINITION TABLE (TM 12,13)</h2>' +
+    html += '<h2 class="sec">S12 DEFINITION TABLE (TM 12,9)</h2>' +
       `<table><tr><th>MON</th><th>PARAMETER</th><th>CHECK</th><th>STATE</th>
        <th>LOW</th><th>HIGH</th></tr>${rows}</table>`;
   }

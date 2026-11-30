@@ -49,12 +49,12 @@ class TestOrbitTools:
             pytest.skip(f"sgp4 parse failed: {e}")
 
     def test_gt_orb_002_state_vector_to_hex(self, orbit_module):
-        """State vector → S20.1 hex commands format."""
+        """State vector → S20.3 hex commands format."""
         # Typical LEO state vector (ECEF)
         x, y, z = 6878000.0, 0.0, 0.0  # meters
         vx, vy, vz = 0.0, 7600.0, 0.0  # m/s
 
-        # Generate S20.1 commands manually
+        # Generate S20.3 commands manually
         param_ids = [0x0231, 0x0232, 0x0233, 0x0234, 0x0235, 0x0236]
         values = [x, y, z, vx, vy, vz]
         commands = []

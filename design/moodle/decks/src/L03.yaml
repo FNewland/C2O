@@ -1,4 +1,5 @@
 slot: {en: "Week 1 · Day 2", fr: "Semaine 1 · Jour 2"}
+slot_term: {en: "Week 2 · Lecture and seminar", fr: "Semaine 2 · cours et séminaire"}
 title: {en: "From need to concept: architecture, ConOps and the Mission Concept Review", fr: "Du besoin au concept : architecture, ConOps et revue de concept de mission"}
 subtitle: {en: "Problem statements, stakeholders, trade studies, a first concept of operations, and what to bring to the MCR", fr: "Énoncés de problème, parties prenantes, études de compromis, un premier concept d'opérations, et quoi apporter à la MCR"}
 slides:
@@ -82,7 +83,9 @@ slides:
   - ["10–15", {en: "High", fr: "Élevé"}, {en: "Mitigate, with an owner and a date", fr: "Atténuer, avec un responsable et une échéance"}]
   - ["16–25", {en: "Critical", fr: "Critique"}, {en: "Avoid: change the design or the plan", fr: "Éviter : changer la conception ou le plan"}]
 - kind: bullets
-  k: {en: "Informal MCR, end of today", fr: "MCR informelle, en fin de journée"}
+  k:
+    term: {en: "Informal MCR, end of the studio", fr: "MCR informelle, en fin d'atelier"}
+    intensive: {en: "Informal MCR, end of today", fr: "MCR informelle, en fin de journée"}
   h: {en: "What to bring", fr: "Quoi apporter"}
   items:
   - {en: "Problem statement and stakeholder table", fr: "Énoncé du problème et tableau des parties prenantes"}
@@ -94,5 +97,6 @@ slides:
   h: {en: "Today", fr: "Aujourd'hui"}
   items:
   - {en: "Watch: From need to concept of operations; Risk register and FMECA in SpaceCDF; Review gates in SpaceCDF", fr: "À regarder : Du besoin au concept d’opérations ; Registre des risques et AMDEC dans SpaceCDF ; Les jalons de revue dans SpaceCDF"}
-  - {en: "Morning: alternatives trade and ConOps in the CDF", fr: "Matin : étude des options et ConOps dans la CDF"}
-  - {en: "Afternoon: refine, open the risk register, hold the MCR", fr: "Après-midi : affiner, ouvrir le registre des risques, tenir la MCR"}
+  - term: {en: "Studio: alternatives trade and ConOps in the CDF; open the risk register; the MCR in the last hour", fr: "Atelier : étude des options et ConOps dans la CDF ; ouverture du registre des risques ; la MCR pendant la dernière heure"}
+    intensive: {en: "Morning: alternatives trade and ConOps in the CDF", fr: "Matin : étude des options et ConOps dans la CDF"}
+  - {layout: intensive, en: "Afternoon: refine, open the risk register, hold the MCR", fr: "Après-midi : affiner, ouvrir le registre des risques, tenir la MCR"}

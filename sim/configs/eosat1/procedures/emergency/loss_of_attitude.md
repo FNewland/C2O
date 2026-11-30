@@ -9,7 +9,7 @@ Recovery procedure for EOSAT-1 when the spacecraft is tumbling with angular rate
 2 deg/s on any axis. This procedure commands a controlled detumble sequence, sheds non-essential
 loads to preserve power during potential unfavourable sun geometry, and restores safe sun-pointing
 attitude. Critical constraint: attitude must be stabilised before battery depletion during eclipse
-passes (~36 min max eclipse, minimum survival SoC = 10%).
+passes (~35 min max eclipse, minimum survival SoC = 10%).
 
 ## Prerequisites
 - [ ] Telemetry confirms `aocs.rate_roll` (0x0204), `aocs.rate_pitch` (0x0205), or `aocs.rate_yaw` (0x0206) > 2.0 deg/s
@@ -24,7 +24,7 @@ passes (~36 min max eclipse, minimum survival SoC = 10%).
 **TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 26) --- payload OFF.
 **TC:** `HEATER_OBC(on=0)` (Service 8, Subtype 1, func_id 41) --- OBC heater OFF (the only non-critical heater load; the battery heater stays on its thermostat).
 **Verify:** `payload.mode` (0x0600) = OFF within 5s.
-**Verify:** `eps.power_cons` (0x0106) decreases by >= 15W within 10s.
+**Verify:** `eps.power_cons` (0x0106) decreases by up to 9.5 W within 10s (payload 5.5 W + OBC heater 4 W).
 **Rationale:** Reduce power consumption to extend battery endurance during tumble when solar array
 output may be severely degraded due to unfavourable orientation.
 **GO/NO-GO:** Power consumption < 60W confirmed before proceeding.
@@ -40,8 +40,8 @@ expect rates to begin decreasing within 2--3 minutes.
 ### Step 3 --- Assess Reaction Wheel Status
 **Monitor:** `aocs.rw1_speed` (0x0207), `aocs.rw2_speed` (0x0208), `aocs.rw3_speed` (0x0209),
 `aocs.rw4_speed` (0x020A).
-**Verify:** At least 3 of 4 wheels responding and speeds within operational limits (< 6000 RPM).
-**Action:** If any wheel reports speed > 6000 RPM or not responding, note wheel ID for later
+**Verify:** At least 3 of 4 wheels responding and speeds within operational limits (< 5000 RPM, the S12 limit; red 5500 RPM).
+**Action:** If any wheel reports speed > 5500 RPM or not responding, note wheel ID for later
 investigation. Detumble mode uses magnetorquers only and does not require wheels.
 **GO/NO-GO:** Magnetorquer-based detumble confirmed active regardless of wheel status.
 
@@ -90,7 +90,7 @@ continue detumble for one additional orbit before proceeding.
 | Condition | Threshold | Action |
 |---|---|---|
 | Battery SoC during tumble | < 15% | Execute EMG-002 in parallel |
-| Eclipse entry while rates > 1 deg/s | ~36 min to depletion | Priority: reduce rate before eclipse |
+| Eclipse entry while rates > 1 deg/s | ~35 min to depletion | Priority: reduce rate before eclipse |
 | Detumble not converging (rates constant after 2 orbits) | ~190 min | Investigate magnetorquer failure, consider wheel-based backup |
 | Sun acquisition timeout | > 20 min at att_error > 10 deg | Re-command COARSE_SUN, check sun sensor data |
 
@@ -109,3 +109,5 @@ continue detumble for one additional orbit before proceeding.
 - [ ] Reaction wheel status assessed --- minimum 3 of 4 operational
 - [ ] Root cause of attitude loss under investigation
 - [ ] Transition to EMG-001 for staged recovery to nominal operations
+
+**NEXT:** EMG-001 (Emergency Safe Mode, staged recovery)

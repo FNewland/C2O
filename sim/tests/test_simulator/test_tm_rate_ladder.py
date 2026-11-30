@@ -706,26 +706,30 @@ class TestLinkBudget:
     def test_researched_margins_at_5deg_and_zenith(self):
         """Reproduce the research report's arithmetic (sections B.2-B.7).
 
-        Spot values, Iqaluit (G/T 20.0, de-rated 1.5 dB below 10 deg):
-          C/N0 at 5 deg  = 13.0 - 165.07 - 2.87 - 0.3 - 2.0 + 18.5 + 228.6
-                         = 89.86 dB-Hz
-          HIGH margin    = 89.86 - 10log10(128000) - (9.6 - 6.0) = 35.2 dB
-          C/N0 at zenith = 13.0 - 152.36 - 0.5 - 0.3 - 2.0 + 20.0 + 228.6
-                         = 106.44 dB-Hz
-          HIGH margin    = 106.44 - 51.07 - 3.6 = 51.8 dB
+        Spot values, Iqaluit (G/T 20.0, de-rated 1.5 dB below 10 deg).
+        EIRP is 6 dBW (3 dBW at the antenna port + 3 dBi patch) since the
+        2026-11-28 correction; the research report's 13 dBW figures are 7 dB
+        higher throughout:
+          C/N0 at 5 deg  = 6.0 - 165.07 - 2.87 - 0.3 - 2.0 + 18.5 + 228.6
+                         = 82.86 dB-Hz
+          HIGH margin    = 82.86 - 10log10(128000) - (9.6 - 6.0) = 28.2 dB
+          C/N0 at zenith = 6.0 - 152.36 - 0.5 - 0.3 - 2.0 + 20.0 + 228.6
+                         = 99.44 dB-Hz
+          HIGH margin    = 99.44 - 51.07 - 3.6 = 44.8 dB
         """
         m = _model()
         tier = m.tier_index("HIGH")
         five = m.link_margin_for(tier, _slant_range_km(5.0), 5.0, gs_gt_db=20.0)
-        assert five["c_n0_dbhz"] == pytest.approx(89.86, abs=0.05)
-        assert five["margin_db"] == pytest.approx(35.2, abs=0.1)
+        assert five["c_n0_dbhz"] == pytest.approx(82.86, abs=0.05)
+        assert five["margin_db"] == pytest.approx(28.2, abs=0.1)
         zen = m.link_margin_for(tier, _slant_range_km(90.0), 90.0, gs_gt_db=20.0)
-        assert zen["c_n0_dbhz"] == pytest.approx(106.44, abs=0.05)
-        assert zen["margin_db"] == pytest.approx(51.8, abs=0.1)
-        # Troll (G/T 18.5) at zenith: report table B.3 gives 104.94 dB-Hz.
+        assert zen["c_n0_dbhz"] == pytest.approx(99.44, abs=0.05)
+        assert zen["margin_db"] == pytest.approx(44.8, abs=0.1)
+        # Troll (G/T 18.5) at zenith: report table B.3 gives 104.94 dB-Hz at
+        # 13 dBW EIRP, so 97.94 dB-Hz at 6 dBW.
         troll = m.link_margin_for(tier, _slant_range_km(90.0), 90.0,
                                   gs_gt_db=18.5)
-        assert troll["c_n0_dbhz"] == pytest.approx(104.94, abs=0.05)
+        assert troll["c_n0_dbhz"] == pytest.approx(97.94, abs=0.05)
 
     def test_each_tier_step_costs_9_to_12_dB(self):
         """1 / 16 / 128 kbps = +12.04 dB then +9.03 dB of rate.
@@ -761,7 +765,7 @@ class TestLinkBudget:
         m = _model()
         lb = m.link_margin_for(m.tier_index("HIGH"), _slant_range_km(10.0),
                                10.0, gs_gt_db=18.5)
-        assert lb["margin_db"] == pytest.approx(38.0, abs=0.1)
+        assert lb["margin_db"] == pytest.approx(31.0, abs=0.1)
 
     def test_one_image_costs_a_meaningful_fraction_of_a_pass(self):
         """The teaching constraint the ladder has to preserve.

@@ -1,0 +1,58 @@
+<svg viewBox="0 0 460 300" role="img" aria-label="Two concatenated chains. CCSDS: 223 data bytes, RS(255,223), interleave depth I, randomiser, attach sync marker, convolutional code K=7 rate one half, BPSK. AO-40 FEC as used by FUNcube: 256 bytes, two interleaved RS(160,128), CCSDS scrambler, convolutional code with tail, 80 by 65 interleaver with distributed 65-bit sync, 5200 symbols, DBPSK 1200 baud">
+<defs><marker id="c16c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text x="4" y="13" font-size="11.5" font-weight="700" fill="currentColor">CCSDS concatenated (131.0-B)</text>
+<rect x="4" y="20" width="98" height="46" rx="5" fill="none" stroke="currentColor"/>
+<text x="53.0" y="40.5" font-size="10.5" text-anchor="middle" fill="currentColor">223 data</text>
+<text x="53.0" y="53.5" font-size="10.5" text-anchor="middle" fill="currentColor">bytes</text>
+<rect x="120" y="20" width="98" height="46" rx="5" class="fig-sig" fill-opacity=".12"/>
+<text x="169.0" y="40.5" font-size="10.5" text-anchor="middle" fill="currentColor">RS(255,223)</text>
+<text x="169.0" y="53.5" font-size="10.5" text-anchor="middle" fill="currentColor">outer</text>
+<rect x="236" y="20" width="98" height="46" rx="5" class="fig-soft" stroke="currentColor"/>
+<text x="285.0" y="40.5" font-size="10.5" text-anchor="middle" fill="currentColor">interleave</text>
+<text x="285.0" y="53.5" font-size="10.5" text-anchor="middle" fill="currentColor">depth I</text>
+<rect x="352" y="20" width="98" height="46" rx="5" class="fig-soft" stroke="currentColor"/>
+<text x="401.0" y="40.5" font-size="10.5" text-anchor="middle" fill="currentColor">randomise</text>
+<text x="401.0" y="53.5" font-size="10.5" text-anchor="middle" fill="currentColor">(CCSDS PN)</text>
+<line x1="102" y1="43.0" x2="119" y2="43.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<line x1="218" y1="43.0" x2="235" y2="43.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<line x1="334" y1="43.0" x2="351" y2="43.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<rect x="4" y="86" width="98" height="46" rx="5" class="fig-soft" stroke="currentColor"/>
+<text x="53.0" y="106.5" font-size="10.5" text-anchor="middle" fill="currentColor">attach ASM</text>
+<text x="53.0" y="119.5" font-size="10.5" text-anchor="middle" fill="currentColor">1ACFFC1D</text>
+<rect x="120" y="86" width="98" height="46" rx="5" class="fig-sig" fill-opacity=".12"/>
+<text x="169.0" y="106.5" font-size="10.5" text-anchor="middle" fill="currentColor">conv K=7</text>
+<text x="169.0" y="119.5" font-size="10.5" text-anchor="middle" fill="currentColor">r 1/2, inner</text>
+<rect x="236" y="86" width="98" height="46" rx="5" fill="none" stroke="currentColor"/>
+<text x="285.0" y="113.0" font-size="10.5" text-anchor="middle" fill="currentColor">BPSK</text>
+<line x1="102" y1="109.0" x2="119" y2="109.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<line x1="218" y1="109.0" x2="235" y2="109.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<path d="M401.0 66 V76.0 H53.0 V85" fill="none" stroke="currentColor" marker-end="url(#c16c0)"/>
+<text x="4" y="161" font-size="11.5" font-weight="700" fill="currentColor">AO-40 FEC (FUNcube-1 / AO-73, Nayif-1, JY1-Sat)</text>
+<rect x="4" y="168" width="98" height="46" rx="5" fill="none" stroke="currentColor"/>
+<text x="53.0" y="188.5" font-size="10.5" text-anchor="middle" fill="currentColor">256-byte</text>
+<text x="53.0" y="201.5" font-size="10.5" text-anchor="middle" fill="currentColor">frame</text>
+<rect x="120" y="168" width="98" height="46" rx="5" class="fig-sig" fill-opacity=".12"/>
+<text x="169.0" y="182.0" font-size="10.5" text-anchor="middle" fill="currentColor">2 × RS(160,128)</text>
+<text x="169.0" y="195.0" font-size="10.5" text-anchor="middle" fill="currentColor">interleaved</text>
+<text x="169.0" y="208.0" font-size="10.5" text-anchor="middle" fill="currentColor">→ 320 bytes</text>
+<rect x="236" y="168" width="98" height="46" rx="5" class="fig-soft" stroke="currentColor"/>
+<text x="285.0" y="188.5" font-size="10.5" text-anchor="middle" fill="currentColor">CCSDS</text>
+<text x="285.0" y="201.5" font-size="10.5" text-anchor="middle" fill="currentColor">scrambler</text>
+<rect x="352" y="168" width="98" height="46" rx="5" class="fig-sig" fill-opacity=".12"/>
+<text x="401.0" y="182.0" font-size="10.5" text-anchor="middle" fill="currentColor">conv K=7</text>
+<text x="401.0" y="195.0" font-size="10.5" text-anchor="middle" fill="currentColor">r 1/2 + tail</text>
+<text x="401.0" y="208.0" font-size="10.5" text-anchor="middle" fill="currentColor">→ 5132 sym</text>
+<line x1="102" y1="191.0" x2="119" y2="191.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<line x1="218" y1="191.0" x2="235" y2="191.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<line x1="334" y1="191.0" x2="351" y2="191.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<rect x="4" y="234" width="150" height="46" rx="5" class="fig-soft" stroke="currentColor"/>
+<text x="79.0" y="248.0" font-size="10.5" text-anchor="middle" fill="currentColor">80 × 65 interleaver</text>
+<text x="79.0" y="261.0" font-size="10.5" text-anchor="middle" fill="currentColor">+ 65-bit sync (1 in 80)</text>
+<text x="79.0" y="274.0" font-size="10.5" text-anchor="middle" fill="currentColor">+ 3 spare symbols</text>
+<rect x="172" y="234" width="150" height="46" rx="5" fill="none" stroke="currentColor"/>
+<text x="247.0" y="254.5" font-size="10.5" text-anchor="middle" fill="currentColor">5200 symbols, DBPSK</text>
+<text x="247.0" y="267.5" font-size="10.5" text-anchor="middle" fill="currentColor">1200 Bd: 4.33 s</text>
+<line x1="154" y1="257.0" x2="171" y2="257.0" stroke="currentColor" marker-end="url(#c16c0)"/>
+<path d="M401.0 214 V224.0 H79.0 V233" fill="none" stroke="currentColor" marker-end="url(#c16c0)"/>
+<text x="456" y="296" font-size="10.5" text-anchor="end" fill="currentColor">orange: the two codes</text>
+</svg>

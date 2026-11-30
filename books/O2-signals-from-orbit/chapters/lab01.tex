@@ -1,0 +1,146 @@
+\section{Lab~1: See a satellite band}\label{page:lab01}
+\begin{lede}Open a real recording of a satellite pass, draw its waterfall, cut out one burst and measure how wide it is. Then look at someone else's pass on the SatNOGS network.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have drawn a waterfall straight from an IQ file with a dozen lines of numpy, found one 87~ms burst in it, and measured its bandwidth three ways. You will also have seen why a bandwidth number means little without its definition and its noise floor (\cref{page:ch01}, \S\ref{sec:ch01-1.5}).
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{The T-MicroSat-2 recording}, \code{tmicrosat2\_chan100k.cf32} (241~MB): complex float32 samples at 100~kS/s, 0~Hz = 401.025~MHz. See \hyperref[appB:station-recordings]{Appendix~B: station recordings}.
+\item \textbf{Python 3} with numpy and matplotlib (\hyperref[appB:python]{Appendix~B: Python setup}).
+\item \textbf{For step~5}: a web browser, or \code{curl}, to reach the SatNOGS Network (\hyperref[appB:satnogs]{Appendix~B: SatNOGS}).
+\item Optional: \href{https://github.com/miek/inspectrum}{inspectrum}, which opens \code{.cf32} files directly and lets you drag measurement cursors.
+\end{itemize}
+
+\begin{workedbox}{Steps: From a file of numbers to a measured bandwidth}
+\begin{steps}
+\item \phantomsection\label{lab01:step-1}\textbf{Open the file without loading it.} A \code{.cf32} file is just pairs of 32-bit floats, I then Q, with no header. numpy can map it into memory as complex numbers, so a 241~MB file costs almost nothing to open.
+
+\begin{codeblock}
+import numpy as np
+fs = 100_000
+x = np.memmap('tmicrosat2_chan100k.cf32', dtype=np.complex64, mode='r')
+print(len(x) / fs, 'seconds')      # 301.13792 seconds
+\end{codeblock}
+
+Check the arithmetic: 240\,910\,336 bytes / 8 bytes per sample / 100\,000 samples per second $=$ 301.1~s, a five-minute pass. If you get twice that, you read the file as \code{float32} instead of \code{complex64}.
+\item \phantomsection\label{lab01:step-2}\textbf{Draw a waterfall.} Cut the file into blocks of 1024 samples, window each one, take its FFT, and stack the power spectra as rows. Here, 11~s from 35~s onwards:
+
+\begin{codeblock}
+import matplotlib.pyplot as plt
+t0, t1, nfft = 35.0, 46.0, 1024
+seg = np.asarray(x[int(t0*fs):int(t1*fs)])
+rows = len(seg) // nfft
+blocks = seg[:rows*nfft].reshape(rows, nfft) * np.hanning(nfft)
+S = np.abs(np.fft.fftshift(np.fft.fft(blocks, axis=1), axes=1))**2
+S = S[:rows//2*2].reshape(-1, 2, nfft).mean(1)       # average pairs of rows
+Sdb = 10*np.log10(S)
+f = np.fft.fftshift(np.fft.fftfreq(nfft, 1/fs))
+plt.imshow(Sdb, aspect='auto', origin='upper', cmap='viridis',   # time runs down
+           extent=[f[0]/1e3, f[-1]/1e3, t1, t0],
+           vmin=np.median(Sdb)-3, vmax=np.median(Sdb)+15)
+plt.xlabel('offset from 401.025 MHz (kHz)'); plt.ylabel('time (s)'); plt.show()
+\end{codeblock}
+
+Look for: short horizontal dashes, about 10~kHz wide, a little above 0~Hz, repeating every half second. Each dash is one burst. The dark bands at the far left and right are the edges of the filter used when the file was channelised from the original 1~MS/s capture, not part of the signal.
+
+Each FFT is 1024 samples = 10.24~ms long, so its bins are $f_s/N = 97.7$~Hz apart. Try \code{nfft = 256}: finer in time, coarser in frequency. \cref{page:ch08} explains the trade.
+\item \phantomsection\label{lab01:step-3}\textbf{Find one burst in time.} Average the power in 1~ms blocks across a short stretch and compare it with the median, which is the noise level because the bursts fill only a small part of the time:
+
+\begin{codeblock}
+seg = np.asarray(x[int(42.8*fs):int(43.1*fs)])
+p = (np.abs(seg)**2).reshape(-1, 100).mean(axis=1)   # 1 ms blocks
+pdb = 10*np.log10(p / np.median(p))
+on = np.flatnonzero(pdb > 1.5)
+print('burst from %.3f to %.3f s' % (42.8 + on[0]/1000, 42.8 + (on[-1]+1)/1000))
+# burst from 42.917 to 43.004 s
+\end{codeblock}
+
+The burst raises the power in the whole 100~kHz channel by only about 3~dB, because the signal occupies a tenth of the channel and the rest is noise. It lasts about 87~ms. At 9600 symbols per second that is about 830 symbols.
+\item \phantomsection\label{lab01:step-4}\textbf{Measure its bandwidth three ways.} Average 256-point spectra across the burst, do the same over two seconds of noise (60–62~s, between burst groups), and subtract the noise so that only the signal's power remains:
+
+\begin{codeblock}
+def psd(z, n=256):
+    k = len(z) // n
+    w = z[:k*n].reshape(k, n) * np.hanning(n)
+    return (np.abs(np.fft.fftshift(np.fft.fft(w, axis=1), axes=1))**2).mean(0)
+fb = np.fft.fftshift(np.fft.fftfreq(256, 1/fs))
+Pb = psd(np.asarray(x[int(42.917*fs):int(43.003*fs)]).astype(complex))
+Pn = psd(np.asarray(x[int(60*fs):int(62*fs)]).astype(complex))
+Ps = np.convolve(np.clip(Pb - Pn, 1e-30, None), np.ones(3)/3, 'same')
+k = np.argmax(Ps)
+for level in (3, 10):                  # width where Ps is within `level` dB of the peak
+    above = Ps > Ps[k] * 10**(-level/10)
+    a = b = k
+    while above[a-1]: a -= 1
+    while above[b+1]: b += 1
+    print(f'-{level} dB width: {(fb[b]-fb[a])/1e3:.1f} kHz')
+m = np.abs(fb - fb[k]) < 15000         # 99 % power width
+c = np.cumsum(np.clip(Pb - Pn, 0, None)[m]); c /= c[-1]
+print('99 %% width: %.1f kHz' % ((fb[m][np.searchsorted(c, .995)] - fb[m][np.searchsorted(c, .005)])/1e3))
+\end{codeblock}
+
+The run used for this book printed −3~dB width 3.1~kHz, −10~dB width 8.2~kHz, and 99\,\% width 16.8~kHz. Three definitions, three answers, all from the same 86~ms of signal.
+
+The 99\,\% figure deserves suspicion. The burst is only about 15~dB above the noise in each 391~Hz bin, and subtracting one noise estimate from another leaves random residuals across the whole ±15~kHz window; the 99\,\% rule counts them as signal. Averaging twelve bursts from the same group (\cref{page:ch01}, Figure~\ref{fig:ch01-9}) brings the 99\,\% width down to 10.4~kHz, which is the better number. When you report a bandwidth, report the definition, the averaging and how the noise was handled.
+\item \phantomsection\label{lab01:step-5}\textbf{Look at someone else's pass.} The SatNOGS Network is a worldwide set of volunteer ground stations that record passes and publish a waterfall, the audio and any decoded frames for each one. Open observation 15108081 in a browser:
+
+\begin{codeblock}
+https://network.satnogs.org/observations/15108081/
+\end{codeblock}
+
+or fetch its record from the API and pull out the waterfall image:
+
+\begin{codeblock}
+curl -s "https://network.satnogs.org/api/observations/15108081/?format=json" \
+  | python3 -c "import json,sys; o=json.load(sys.stdin); \
+print(o['station_name'], o['start'], o['transmitter_mode'], o['transmitter_baud']); \
+print(o['waterfall'])"
+# PE0SAT-21 2026-10-02T16:02:59Z GMSK 9600.0
+# https://s3.eu-central-1.wasabisys.com/satnogs-network/.../waterfall_15108081_2026-10-02T16-02-59.png
+\end{codeblock}
+
+This is CANVAS, the same satellite as one of this book's own recordings, received by a station in the Netherlands with the satellite passing straight overhead (maximum elevation 90°). Compare its waterfall with Figure~\ref{fig:ch02-16}:
+
+\begin{itemize}
+\item The CANVAS bursts stay in the centre of the SatNOGS waterfall from start to end. SatNOGS stations tune along the predicted Doppler curve while recording, so the satellite stays put; in this book's recordings the tuning was fixed, and the bursts slide.
+\item Other satellites in the same band appear as faint S-shaped curves crossing the picture. Their Doppler is not being corrected, so they show the shape \cref{page:ch04} predicts.
+\item The SatNOGS waterfall shows about ±24~kHz around the centre, about half the ±50~kHz span of step~2.
+\end{itemize}
+\item \phantomsection\label{lab01:step-6}\textbf{With your own receiver (optional, not run here).} If you have an RTL-SDR and a UHF antenna, record a pass yourself with \code{rtl\_sdr} at 1~MS/s, then repeat steps~1–4 on your own file. This could not be done in the environment used to write the book, which has no radio hardware. \cref{page:ch08} and Lab~8 cover converting the RTL-SDR's 8-bit unsigned samples to \code{cf32} and channelising them.
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab01_waterfall.png}
+\caption{The waterfall from step~2: 35–46~s of the T-MicroSat-2 pass, 1024-point Hann FFTs, two averaged per row (20.5~ms). Each short dash is one 9600-baud burst. Source: \emph{scripts/labs-recordings/lab01\_waterfall.py}.}\label{fig:lab01-1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab01_burst_bw.png}
+\caption{Step 4: one 86~ms burst against the noise floor, with the −3~dB (3.1~kHz) and −10~dB (8.2~kHz) widths of the noise-subtracted spectrum marked. Source: \emph{scripts/labs-recordings/lab01\_burst\_bw.py}.}\label{fig:lab01-2}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{The waterfall is all one colour.} The colour scale is set by \code{vmin}/\code{vmax}. Set them relative to the median, as above; the default min/max scaling is dominated by a few extreme bins.
+\item \textbf{The duration is 602~s, or the picture is garbage.} You read the file with the wrong data type. It must be \code{complex64} (two float32 per sample).
+\item \textbf{The spectrum is mirrored.} If you computed a real FFT (\code{rfft}) of the I channel alone, you lost the sign of frequency (\cref{page:ch01}, Figure~\ref{fig:ch01-7}). Use the complex FFT.
+\item \textbf{No burst found in step~3.} Lower the threshold to 1~dB, or widen the window; and check that the time window lies inside a burst group (Figure~\ref{fig:lab01-1}).
+\item \textbf{The 99\,\% width is huge.} That is the noise residual described in step~4. Average more bursts, or narrow the window, and say what you did.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Draw the waterfall of the whole 301~s pass with \code{nfft = 1024} and 20 rows averaged. Mark where the burst frequency passes the middle of its range, about $-6$~kHz in this file rather than 0~Hz, because the satellite's and the receiver's oscillators together are about 6.1~kHz low (Lab~4, Lab~11); \cref{page:ch04} predicts that this is the moment of closest approach.
+\item Repeat step~4 for the CANVAS recording (\code{canvas\_chan100k.cf32}; bursts are about 270~ms long, every 9.16~s) and for FUNcube-1 (\code{funcube\_chan20k.cf32} at 20~kS/s). Which is widest? Does the ratio of bandwidth to symbol rate agree with \cref{page:ch02}?
+\item Open the same file in inspectrum and measure the burst length and width with its cursors. Do you agree with your numpy numbers to within one FFT bin?
+\end{itemize}

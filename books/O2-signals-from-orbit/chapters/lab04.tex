@@ -1,0 +1,178 @@
+\section{Lab~4: Predict a pass and its Doppler}\label{page:lab04}
+\begin{lede}Turn a two-line element set into pass times, a sky track and a Doppler curve, then lay that curve over a real recording and see how well orbital mechanics predicts the signal.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have predicted every pass of a satellite over a station for one day, computed the Doppler curve of one pass at 401.025~MHz, and fitted it to the recorded waterfall of that pass with only two free numbers. You will also see why the TLE's epoch matters, and why a recording without a start time hides a stale TLE (\cref{page:ch04}, \S\ref{sec:ch04-4.4} and \S\ref{sec:ch04-4.8}).
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{Python 3} with numpy, scipy and matplotlib (\hyperref[appB:python]{Appendix~B: Python setup}), and \textbf{Skyfield}: \code{pip install skyfield} (tested here with Skyfield 1.55, which also installs \code{sgp4} and \code{jplephem}).
+\item \sloppy\textbf{The precomputed waterfall} of the 401.025~MHz recording, \code{waterfalls/\allowbreak tmicrosat\_wf.npz} (3~MB), from the same release as the recordings (\hyperref[appB:station-recordings]{Appendix~B: station recordings}). It holds a $1401 \times 1024$ waterfall in dB and, for every 5.12~ms row, the frequency and level of the strongest bin.
+\item \textbf{Internet access} to the SatNOGS Network API and CelesTrak (\hyperref[appB:satnogs]{Appendix~B: SatNOGS}). Both answered plain HTTPS requests without an account when this lab was written.
+\item Optional: \href{https://oz9aec.dk/gpredict/}{Gpredict}, a desktop pass predictor. It was not run for this lab (no display here), but it reads the same TLEs and shows the same passes.
+\end{itemize}
+
+The complete script is \code{lab04\_predict.py} (not yet published with the book's sources). Every output below is from running it.
+
+\begin{workedbox}{Steps: From orbital elements to a Doppler curve on a waterfall}
+\begin{steps}
+\item \phantomsection\label{lab04:step-1}\textbf{Get a current TLE and look at it.} CelesTrak serves the latest element set for any NORAD catalogue number. T-MicroSat-2 is 68433:
+
+\begin{codeblock}
+curl -s "https://celestrak.org/NORAD/elements/gp.php?CATNR=68433&FORMAT=TLE"
+\end{codeblock}
+
+\begin{codeblock}
+T.MICROSAT-2
+1 68433U 26067T   26277.89093162  .00003925  00000+0  19483-3 0  9993
+2 68433  97.4700 234.7214 0007083  51.4103 308.7765 15.18257310 28579
+\end{codeblock}
+
+Read the epoch (2026, day 277.89: 4 October, 21:23 UTC) and the mean motion (15.18 rev/day). Figure~\ref{fig:ch04-5} labels every field. This TLE is fine for predicting tonight's passes. It is \emph{not} the right one for a pass recorded on 4 August, two months earlier.
+\item \phantomsection\label{lab04:step-2}\textbf{Get a TLE from the right epoch.} CelesTrak keeps only the latest set. The SatNOGS Network stores, with every observation, the TLE that the station used. So list the observations of the satellite on the day you need, and take the TLE from one of them:
+
+\begin{codeblock}
+curl -s "https://network.satnogs.org/api/observations/?format=json&norad_cat_id=68433&start=2026-08-01T00:00:00Z&end=2026-08-05T00:00:00Z"
+\end{codeblock}
+
+This returned four observations; the ones on 4 August carry a TLE with epoch 26215.86 (3 August, 20:43 UTC), about 12 hours before the recorded pass. In Python:
+
+\begin{codeblock}
+import json, urllib.request
+url = "https://network.satnogs.org/api/observations/14697169/?format=json"
+obs = json.load(urllib.request.urlopen(url, timeout=30))
+l1, l2 = obs["tle1"], obs["tle2"]
+\end{codeblock}
+
+\begin{codeblock}
+1 68433U 26067T   26215.86354985  .00004214  00000-0  21159-3 0  9991
+2 68433  97.4598 173.5270 0003654 249.6347 110.4494 15.17825338 19169
+\end{codeblock}
+
+Use the filter name \code{norad\_cat\_id}. A similar-looking \code{satellite\_\_norad\_cat\_id} is ignored without an error by the observations endpoint and returns unrelated satellites.
+\item \phantomsection\label{lab04:step-3}\textbf{Predict the passes over the station.} Skyfield builds an SGP4 satellite from the two lines and finds rise, culmination and set events above a chosen elevation:
+
+\begin{codeblock}
+from skyfield.api import load, EarthSatellite, wgs84
+ts = load.timescale()
+sat = EarthSatellite(l1, l2, "T-MicroSat-2", ts)
+station = wgs84.latlon(43.3601, -80.3127, elevation_m=265)   # Cambridge, Ontario
+times, events = sat.find_events(station, ts.utc(2026, 8, 4), ts.utc(2026, 8, 5),
+                                altitude_degrees=0.0)
+for ti, ev in zip(times, events):
+    alt, az, dist = (sat - station).at(ti).altaz()
+    print(ti.utc_strftime("%Y-%m-%d %H:%M:%S"), ("rise", "culminate", "set")[ev],
+          "el %5.1f  az %5.1f  range %6.0f km" % (alt.degrees, az.degrees, dist.km))
+\end{codeblock}
+
+\begin{codeblock}
+2026-08-04 06:46:08 rise el   0.0  az  50.7  range   2635 km
+2026-08-04 06:49:22 culminate el   3.7  az  84.8  range   2245 km
+2026-08-04 06:52:34 set el  -0.0  az 118.9  range   2618 km
+2026-08-04 08:18:12 rise el   0.0  az  14.4  range   2640 km
+2026-08-04 08:24:04 culminate el  67.7  az 101.2  range    558 km
+2026-08-04 08:29:52 set el  -0.0  az 187.8  range   2610 km
+2026-08-04 09:53:01 rise el   0.0  az 348.3  range   2640 km
+2026-08-04 09:57:29 culminate el   9.9  az 298.0  range   1752 km
+...                                                  (three more passes in the evening: 1.4°, 34.7°, 16.4°)
+\end{codeblock}
+
+Look for: the 08:18–08:30 pass, rising in the north-north-east, peaking at 67.7° to the east and setting in the south. That is the pass in the recording. Note the ranges: about 2640~km at rise and set and 558~km at culmination, as \S\ref{sec:ch04-4.5} predicts for a 518~km orbit.
+\item \phantomsection\label{lab04:step-4}\textbf{Compute the Doppler curve.} Ask Skyfield for the range rate along the line of sight, every half second, and apply $f_D = -f\dot r/c$ (\cref{eq:ch04-doppler}):
+
+\begin{codeblock}
+import numpy as np
+C, F_DOWN = 299792458.0, 401.025e6
+tw = ts.utc(2026, 8, 4, 8, 15, np.arange(0, 900, 0.5))
+topo = (sat - station).at(tw)
+alt, az, dist = topo.altaz()
+range_rate = topo.frame_latlon_and_rates(station)[5].m_per_s
+doppler = -F_DOWN * range_rate / C
+i_tca = np.argmin(dist.km)
+t_pred = (np.arange(len(doppler)) - i_tca) * 0.5      # s from closest approach
+print(tw[i_tca].utc_strftime("%H:%M:%S"), np.gradient(doppler, 0.5)[i_tca])
+\end{codeblock}
+
+\begin{codeblock}
+closest approach 08:24:04 UTC, max el 67.7 deg, range 558 km,
+Doppler +9442..-9466 Hz, rate at TCA -130.4 Hz/s
+\end{codeblock}
+
+Check the sign: before closest approach the satellite approaches, $\dot r < 0$, and the Doppler is positive. The rate at closest approach, −130.4~Hz/s, is the slope that \cref{page:ch04} fitted to the recording ($-131.31 \pm 0.82$~Hz/s in the project's characterisation).
+\item \phantomsection\label{lab04:step-5}\textbf{Extract the measured track from the waterfall file.} The \code{.npz} holds, for each 5.12~ms row, the strongest bin's frequency (\code{fpk}) and its level above the noise (\code{zdb}). Keep strong rows, group them into bursts, and average the peak frequencies in each burst. Averaging matters: a GMSK burst has two spectral humps about 4.8~kHz apart and the strongest bin jumps between them, so a single row's peak is off by about ±2.4~kHz, while the mean over a burst sits near the centre.
+
+\begin{codeblock}
+wf = np.load("waterfalls/tmicrosat_wf.npz")
+strong = wf["zdb"] > 15                                  # 15 dB above the noise
+t_row, f_row = wf["t"][strong], wf["fpk"][strong]
+burst = np.r_[0, np.cumsum(np.diff(t_row) > 0.2)]       # a 0.2 s gap starts a new burst
+tm = np.array([t_row[burst == k].mean() for k in range(burst.max() + 1)])
+fm = np.array([f_row[burst == k].mean() for k in range(burst.max() + 1)])
+nrow = np.bincount(burst)
+tm, fm = tm[nrow >= 5], fm[nrow >= 5]
+\end{codeblock}
+
+\begin{codeblock}
+strong rows: 3328, bursts with >= 5 rows: 93
+\end{codeblock}
+\item \phantomsection\label{lab04:step-6}\textbf{Line the prediction up with the recording.} The file has no timestamp, and both oscillators are off by some ppm. So fit only two numbers: a time shift (where closest approach falls in the file) and a constant frequency offset. The shape of the curve comes entirely from SGP4.
+
+\begin{codeblock}
+from scipy.optimize import least_squares
+def model(p, t):
+    dt, foff = p
+    return foff + np.interp(t - dt, t_pred, doppler)
+r = least_squares(lambda p: model(p, tm) - fm, [150, -5000], loss="soft_l1", f_scale=500)
+for _ in range(2):                                       # reject outliers, refit
+    res = fm - model(r.x, tm)
+    keep = np.abs(res) < 3.5 * 1.4826 * np.median(np.abs(res))
+    r = least_squares(lambda p: model(p, tm[keep]) - fm[keep], r.x, loss="soft_l1", f_scale=500)
+\end{codeblock}
+
+\begin{codeblock}
+fit: closest approach at 153.99 s into the file, frequency offset -6093 Hz (-15.19 ppm);
+     rms 235 Hz on 92 of 93 bursts
+implied recording start: 08:21:30 UTC
+\end{codeblock}
+
+Compare with \cref{page:ch04}'s four-parameter flyby fit to burst centroids: $t_0 = 153.19$~s, $f_\text{off} = -5983$~Hz, 134~Hz rms. Two free numbers plus orbital mechanics do almost as well as four free numbers, and better than any polynomial (1139~Hz rms for a quadratic).
+\item \phantomsection\label{lab04:step-7}\textbf{See what a stale TLE does.} Repeat steps~4 and 6 with the October TLE of step~1. The prediction moves: closest approach at 08:22:27 instead of 08:24:04, maximum elevation 64.6° instead of 67.7°, rate at closest approach −126.8~Hz/s. Then the fit:
+
+\begin{codeblock}
+fit with the October TLE: closest approach at 154.06 s, offset -6086 Hz, rms 250 Hz
+implied recording start: 08:19:53 UTC
+\end{codeblock}
+
+The residual barely changes (250 against 235~Hz), because the shift parameter absorbs the timing error. Only the implied start time moves, by 97~s. If you had written down when the recording started, you would see that one TLE puts closest approach where the file says it is and the other does not. This recording's start time was noted only to the minute, so the file cannot tell you which TLE is right; the TLE's epoch can.
+\end{steps}
+\end{workedbox}
+
+\needspace{0.5\textheight}\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab04_overlay.png}
+\caption{The SGP4 Doppler curve for 4 August 2026, from a TLE of the right epoch, laid over the recorded waterfall after fitting only a time shift and a frequency offset. Residual 235~Hz rms over 92 bursts. Source: tmicrosat\_wf.npz, \emph{scripts/labs-recordings/lab04\_overlay.py}.}\label{fig:lab04-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{No pass at the expected time.} Check that your times are UTC, not local, and that the station's longitude is negative for the western hemisphere. Then check the TLE's epoch: a TLE months away from the date can be minutes off (Figure~\ref{fig:ch04-6}).
+\item \textbf{The predicted curve is upside down.} The sign is $f_D = -f\dot r/c$, with $\dot r$ positive when receding. An approaching satellite is received high.
+\item \textbf{The fit converges to nonsense.} Start the time shift near where the bursts cross the middle of their frequency range (about 150~s here). With a soft-L1 loss the fit tolerates a few outliers but not a starting point on the wrong side of the S.
+\item \textbf{Residuals of ±2~kHz.} You fitted single-row peaks instead of burst means: the peak hops between the two GMSK humps.
+\item \textbf{\code{frame\_latlon\_and\_rates} not found.} Older Skyfield versions lack it; upgrade, or differentiate the range numerically. \code{-F\_DOWN * np.gradient(dist.m, 0.5) / C} matched the range-rate curve to within 0.05~Hz here.
+\item \textbf{SatNOGS returns an empty list.} No station observed the satellite in that window. Widen the window by a day; a TLE a day or two old is still good to a few km (Figure~\ref{fig:ch04-6}).
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Do the same for the 437.25~MHz recording (NORAD 68635, recorded on 2 August 2026, TLE from observation 14666368), and add a third free number, a time-scale factor. That recording lost about 8.45\,\% of real time, so the scale should come out near $1/(1 - 0.0845) = 1.092$. With the burst centroids of Worked example~4.4 it gives 1.090 ± 0.007 (\emph{canvas\_timescale.py}, not yet published); with this lab's waterfall-peak track there are only 19 usable bursts and the estimate is much noisier (1.14 here). Better measurements make better clocks.
+\item Pick a SatNOGS observation of a satellite you can hear, download its waterfall image (\code{waterfall} field in the JSON), and compare the residual drift with the TLE age. SatNOGS stations pre-correct the Doppler with the TLE, so a good TLE leaves a straight vertical line.
+\item Use Gpredict with the same TLE and compare its pass list with step~3.
+\item Plot the predicted Doppler rate at closest approach for every pass of a day against the pass's maximum elevation, and compare with the table in \S\ref{sec:ch04-4.7}.
+\end{itemize}

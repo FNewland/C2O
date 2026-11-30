@@ -19,7 +19,7 @@ des stations sol à la commande en aveugle, puis à l'évaluation de la reprise 
 avec des jalons de décision à 12 h, 24 h (le temporisateur de perte de commande de bord) et 48 h écoulées depuis le dernier contact.
 
 ## Prérequis
-- [ ] Perte de télémesure confirmée pendant >= 2 fenêtres de passage consécutives (~3 heures)
+- [ ] Perte de télémesure confirmée pendant >= 2 fenêtres de passage consécutives (environ 1 h avec l'écart médian de 33 min entre contacts)
 - [ ] Page d'état du réseau de stations sol consultée pour les interruptions planifiées
 - [ ] Jeu d'éléments à deux lignes (TLE) à jour disponible (propagé il y a < 24 h)
 - [ ] Pile de commandes en aveugle préparée et validée sur simulateur
@@ -55,7 +55,7 @@ avec des jalons de décision à 12 h, 24 h (le temporisateur de perte de command
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27) --- émise en aveugle à chaque passage.
 **Séquence :** Programmer des tentatives en liaison montante à chaque passage visible (élévation minimale 5 deg) sur
 Iqaluit et Troll, par ordre de priorité selon l'élévation maximale.
-**Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) dans les 30 s qui suivent l'AOS, et sur la page TT&C (sol) `ttc.rssi` (0x0502) > -128 dBm.
+**Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) dans les 30 s qui suivent l'AOS, et sur la page TT&C (sol) `ttc.rssi` (0x0502) > -133 dBm.
 **GO/NO-GO:** Si une télémesure est reçue sur une station quelconque, sortir de l'urgence et effectuer l'évaluation selon EMG-001. Sans réponse après une rotation complète des stations sol, la commande en aveugle sur le transpondeur principal (étape 3) s'applique. -> GO `STEP-END` | NO-GO `STEP-3`
 
 ### Étape 3 --- Commande en aveugle sur le transpondeur principal
@@ -151,7 +151,9 @@ des conditions de bilan de puissance positif reviendront (phase orbitale éclair
 **LABEL:** `STEP-END`
 - [ ] Communication bidirectionnelle rétablie sur au moins un transpondeur
 - [ ] `ttc.mode` (0x0500) confirmé en NOMINAL ou SAFE
-- [ ] `ttc.link_status` (0x0501) = 2 (LOCKED) avec un `ttc.rssi` (0x0502) stable > -120 dBm
+- [ ] `ttc.link_status` (0x0501) = 2 (LOCKED) avec un `ttc.rssi` (0x0502) stable > -133 dBm
 - [ ] Vidage complet des données de servitude (tous les SID 1--6) reçu et examiné
 - [ ] Cause racine de la perte de communication identifiée ou analyse lancée
 - [ ] Transition vers EMG-001 pour le rétablissement par étapes si le satellite était en mode survie autonome
+
+**PROCÉDURE SUIVANTE :** EMG-001 (Évaluation en mode survie d'urgence)

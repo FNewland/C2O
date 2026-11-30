@@ -1,4 +1,5 @@
 slot: {en: "Week 3 · Day 2", fr: "Semaine 3 · Jour 2"}
+slot_term: {en: "Week 9 · Operations training 2", fr: "Semaine 9 · formation à l'exploitation 2"}
 title: {en: "The control room: positions, the voice loop and anomaly response", fr: "La salle de contrôle : postes, boucle vocale et réponse aux anomalies"}
 subtitle: {en: "Who does what, how the room talks, and what to do in the first minutes of something unexpected", fr: "Qui fait quoi, comment la salle communique, et que faire dans les premières minutes d'un imprévu"}
 slides:
@@ -9,66 +10,67 @@ slides:
   - {en: "Sit your position and say what it owns and what it never does", fr: "Tenir votre poste et dire ce qui lui revient et ce qu'il ne fait jamais"}
   - {en: "Make and answer callouts on the voice loop, including GO, NO-GO and HOLD", fr: "Faire et recevoir des annonces sur la boucle vocale, y compris GO, NO-GO et HOLD"}
   - {en: "Apply the five-step anomaly framework", fr: "Appliquer la démarche en cinq étapes face à une anomalie"}
-  - {en: "Tell an FDIR severity from a recovery escalation level", fr: "Distinguer une gravité FDIR d'un niveau d'escalade de rétablissement"}
+  - {en: "Tell an anomaly severity from an on-board escalation level", fr: "Distinguer la gravité d'une anomalie d'un niveau d'escalade à bord"}
   - {en: "Hand over a shift cleanly", fr: "Passer un quart proprement"}
 - kind: table
-  k: {en: "Positions", fr: "Postes"}
-  h: {en: "Nine seats, one authority", fr: "Neuf places, une seule autorité"}
-  header: [{en: "Position", fr: "Poste"}, {en: "Mandate", fr: "Mandat"}]
+  k: {en: "Positions · Book 2 Tables 4.2 and 4.2a", fr: "Postes · livre 2, tableaux 4.2 et 4.2a"}
+  h: {en: "Seven consoles, one authority", fr: "Sept consoles, une seule autorité"}
+  header: [{en: "Console", fr: "Console"}, {en: "Card", fr: "Fiche"}, {en: "On the loop", fr: "Sur la boucle"}, {en: "Owns", fr: "Responsabilité"}]
   rows:
-  - [{en: "Flight Director (FD)", fr: "Directeur de vol (FD)"}, {en: "Sole authority on the loop; grants every GO; does not command", fr: "Seule autorité sur la boucle ; donne chaque GO ; ne commande pas"}]
-  - ["SPACON", {en: "Drives procedure execution; watches FDIR; assesses anomalies", fr: "Conduit l'exécution des procédures ; surveille la FDIR ; évalue les anomalies"}]
-  - [{en: "AOCS · EPS · Thermal", fr: "SCAO · EPS · Thermique"}, {en: "Attitude; battery, arrays and power lines; heaters and zones", fr: "Attitude ; batterie, panneaux et lignes d'alimentation ; réchauffeurs et zones"}]
-  - [{en: "TT&C · Payload", fr: "TT&C · Charge utile"}, {en: "The radio link; the imager, its storage and the downlink queue", fr: "La liaison radio ; l'imageur, sa mémoire et la file de vidage"}]
-  - [{en: "Flight dynamics", fr: "Dynamique du vol"}, {en: "Orbit determination, pass prediction, manoeuvres", fr: "Détermination d'orbite, prévision des passages, manœuvres"}]
-  - [{en: "Ground segment · Mission manager", fr: "Segment sol · Gestionnaire de mission"}, {en: "Antenna and baseband; the customer and mission-level decisions", fr: "Antenne et bande de base ; le client et les décisions au niveau de la mission"}]
+  - [{en: "Flight Director", fr: "Direction de vol"}, {en: "FD", fr: "DV"}, {en: "“Flight”", fr: "« Flight »"}, {en: "The decision: every GO/NO-GO, contingency declaration, phase gates; commands nothing routine", fr: "La décision : chaque GO/NO-GO, la déclaration de contingence, les passages de phase ; ne commande rien de routinier"}]
+  - [{en: "FDIR / Systems", fr: "FDIR / Systèmes"}, "SYS", {en: "“Systems”", fr: "« Systems »"}, {en: "SPACON: runs the cards and the log; OBC, on-board time, FDIR rules, UHF beacon", fr: "SPACON : déroule les fiches et tient le journal ; OBC, heure de bord, règles FDIR, balise UHF"}]
+  - [{en: "Power & Thermal", fr: "Puissance et thermique"}, "EPS/TCS", {en: "“Power” · “Thermal”", fr: "« Power » · « Thermal »"}, {en: "Battery, arrays, power lines and the load-shed ladder; heaters and zones", fr: "Batterie, panneaux, lignes d'alimentation et échelle de délestage ; réchauffeurs et zones"}]
+  - [{en: "Flight Dynamics (AOCS)", fr: "Dynamique du vol (SCAO)"}, {en: "FDYN", fr: "DYN"}, {en: "“AOCS”", fr: "« AOCS »"}, {en: "Attitude modes, pointing, wheels and momentum, GPS; computes the manoeuvre", fr: "Modes d'attitude, pointage, roues et moment cinétique, GPS ; calcule la manœuvre"}]
+  - ["TT&C", "TT&C", {en: "“T-T-and-C”", fr: "« T-T-and-C »"}, {en: "The spacecraft side of the link: transponders, amplifier, rate ladder, dumps", fr: "Le côté satellite de la liaison : transpondeurs, amplificateur, échelle de débits, vidages"}]
+  - [{en: "Payload Operations", fr: "Opérations charge utile"}, {en: "PAY", fr: "CU"}, {en: "“Payload”", fr: "« Payload »"}, {en: "The imager, its cooler, image store and calibration", fr: "L'imageur, son refroidisseur, sa mémoire d'images et son étalonnage"}]
+  - [{en: "Propulsion", fr: "Propulsion"}, "PROP", {en: "“Prop”", fr: "« Prop »"}, {en: "Arms and fires the thruster; the delta-V budget and the disposal reserve", fr: "Arme et commande le propulseur ; le budget de delta-V et la réserve de désorbitation"}]
 - kind: bullets
-  k: {en: "On the MCS", fr: "Dans le MCS"}
-  h: {en: "Nine people, seven consoles", fr: "Neuf personnes, sept consoles"}
+  k: {en: "Book 2 Table 4.3", fr: "Livre 2, tableau 4.3"}
+  h: {en: "Eleven roles on seven consoles", fr: "Onze rôles sur sept consoles"}
   items:
-  - {en: "EPS and Thermal share the Power & Thermal console, seated side by side", fr: "EPS et Thermique partagent la console Énergie et thermique, assis côte à côte"}
-  - {en: "AOCS and flight dynamics both work from the Flight Dynamics console", fr: "SCAO et dynamique du vol travaillent tous deux depuis la console Dynamique du vol"}
-  - {en: "Only the Propulsion position can command a burn; the flight dynamics operator usually doubles as Propulsion", fr: "Seul le poste Propulsion peut commander une poussée ; l'opérateur de dynamique du vol double habituellement comme Propulsion"}
-  - {en: "Ground segment and mission manager have no MCS console", fr: "Le segment sol et le gestionnaire de mission n'ont pas de console MCS"}
+  - {en: "One primary role per console: FD, SPACON, power, AOCS, TT&C, payload, propulsion", fr: "Un rôle principal par console : DV, SPACON, énergie, SCAO, TT&C, charge utile, propulsion"}
+  - {en: "The thermal engineer shares Power & Thermal with the power engineer, side by side", fr: "L'ingénieur thermique partage la console Puissance et thermique avec l'ingénieur énergie, côte à côte"}
+  - {en: "The flight dynamics specialist (“Orbit”) makes orbit and manoeuvre products and joins the FDYN console for burns and LEOP; commands nothing", fr: "Le spécialiste de dynamique du vol (« Orbit ») produit l'orbite et les manœuvres et rejoint la console DYN pour les poussées et la LEOP ; ne commande rien"}
+  - {en: "Ground segment engineer (“Ground”) and Mission Manager (“Mission”) hold no MCS console", fr: "L'ingénieur segment sol (« Ground ») et le responsable de mission (« Mission ») n'ont pas de console MCS"}
+  - {en: "FD always means Flight Director: the attitude console is FDYN on cards and “AOCS” on the loop", fr: "DV désigne toujours la direction de vol : la console d'attitude est DYN sur les fiches et « AOCS » sur la boucle"}
 - kind: formulas
-  k: {en: "The voice loop", fr: "La boucle vocale"}
+  k: {en: "The voice loop · Book 2 §5.3", fr: "La boucle vocale · livre 2, §5.3"}
   h: {en: "Addressee first, then speaker, then message", fr: "D'abord le destinataire, puis l'émetteur, puis le message"}
   items:
-  - {f: {en: "AOCS, FD — pointing report.", fr: "SCAO, FD — rapport de pointage."}, d: {en: "Who you want, who you are, what you want", fr: "Qui vous voulez, qui vous êtes, ce que vous voulez"}}
-  - {f: {en: "FD, AOCS — pointing 0.28°, nominal.", fr: "FD, SCAO — pointage 0,28°, nominal."}, d: {en: "The answer: a value with its unit, then a verdict", fr: "La réponse : une valeur avec son unité, puis un verdict"}}
-  - {f: {en: "FD, EPS — GO. / NO-GO, reason. / HOLD, reason.", fr: "FD, EPS — GO. / NO-GO, raison. / HOLD, raison."}, d: {en: "Answering a GO poll: honest, short, with the reason", fr: "Répondre à une demande de GO : honnête, bref, avec la raison"}}
-  - {f: {en: "FD, TT&C — anomaly, link margin, 2 dB, falling.", fr: "FD, TT&C — anomalie, marge de liaison, 2 dB, en baisse."}, d: {en: "Anomaly callout: parameter, value, trend; then wait for FD", fr: "Annonce d'anomalie : paramètre, valeur, tendance ; puis attendre le FD"}}
+  - {f: {en: "AOCS, Flight — pointing report.", fr: "AOCS, Flight — rapport de pointage."}, d: {en: "Who you want, who you are, what you want", fr: "Qui vous voulez, qui vous êtes, ce que vous voulez"}}
+  - {f: {en: "Flight, AOCS — pointing 0.28°, nominal.", fr: "Flight, AOCS — pointage 0,28°, nominal."}, d: {en: "The answer: a value with its unit, then a verdict", fr: "La réponse : une valeur avec son unité, puis un verdict"}}
+  - {f: {en: "Flight, Power — GO. / NO-GO, reason. / HOLD, reason.", fr: "Flight, Power — GO. / NO-GO, raison. / HOLD, raison."}, d: {en: "Answering a GO poll: honest, short, with the reason", fr: "Répondre à une demande de GO : honnête, bref, avec la raison"}}
+  - {f: {en: "Flight, T-T-and-C — anomaly, link margin, 2 dB, falling.", fr: "Flight, T-T-and-C — anomalie, marge de liaison, 2 dB, en baisse."}, d: {en: "Anomaly call-out: parameter, value, trend; then wait for Flight", fr: "Annonce d'anomalie : paramètre, valeur, tendance ; puis attendre Flight"}}
 - kind: statement
   k: {en: "Target", fr: "Objectif"}
   text: {en: "From the first telemetry change to your callout: under 15 seconds.", fr: "Du premier changement de télémesure à votre annonce : moins de 15 secondes."}
-  sub: {en: "You do not need to understand it to call it. You need to see it, say it, and wait for direction.", fr: "Pas besoin de comprendre pour annoncer. Il faut le voir, le dire et attendre les directives."}
+  sub: {en: "You do not need to understand it to call it. You need to see it, say it, and wait for Flight.", fr: "Pas besoin de comprendre pour annoncer. Il faut le voir, le dire et attendre Flight."}
 - kind: steps
-  k: {en: "Anomaly response", fr: "Réponse aux anomalies"}
-  h: {en: "First, do no harm", fr: "D'abord, ne pas nuire"}
+  k: {en: "Anomaly response · Book 2 §17.2", fr: "Réponse aux anomalies · livre 2, §17.2"}
+  h: {en: "Make safe before you know why; recover only after", fr: "Mettre en sécurité avant de savoir pourquoi ; rétablir seulement après"}
   items:
-  - {en: "**Recognise and confirm**: is it real? Cross-check another sensor, the frame count, the trend", fr: "**Reconnaître et confirmer** : est-ce réel ? Recouper avec un autre capteur, le compteur de trames, la tendance"}
-  - {en: "**Preserve the spacecraft**: power, thermal, attitude; stop commanding into a fault", fr: "**Préserver le satellite** : énergie, thermique, attitude ; cesser de commander dans une panne"}
-  - {en: "**Isolate the cause**: what did we do last, and what did the spacecraft do on its own?", fr: "**Isoler la cause** : qu'avons-nous fait en dernier, et qu'a fait le satellite de lui-même ?"}
-  - {en: "**Decide**: recover now, defer, or escalate to safe mode (FD only)", fr: "**Décider** : rétablir maintenant, différer, ou passer en mode survie (FD seulement)"}
-  - {en: "**Communicate and log**, in parallel with all of the above; open the ticket now, not after the pass", fr: "**Communiquer et consigner**, en parallèle de tout le reste ; ouvrir la fiche maintenant, pas après le passage"}
+  - {en: "**Detect**: is it real? Cross-check related parameters and the trend; call it out; the FD gives it a severity and the log entry is opened now", fr: "**Détecter** : est-ce réel ? Recouper les paramètres liés et la tendance ; l'annoncer ; le DV lui donne une gravité et l'entrée du journal est ouverte maintenant"}
+  - {en: "**Make safe**: first find out what the spacecraft has already done; then work the matching card, with the FD's GO", fr: "**Mettre en sécurité** : d'abord savoir ce que le satellite a déjà fait ; puis dérouler la fiche correspondante, avec le GO du DV"}
+  - {en: "**Diagnose**: rebuild the timeline, rule out the ground, one hypothesis at a time", fr: "**Diagnostiquer** : reconstituer la chronologie, écarter le sol, une hypothèse à la fois"}
+  - {en: "**Recover**: remove the cause, restore step by step, each step verified", fr: "**Rétablir** : supprimer la cause, rétablir pas à pas, chaque pas vérifié"}
+  - {en: "**Close out**: anomaly report; every lesson becomes a tracked change", fr: "**Clore** : rapport d'anomalie ; chaque leçon devient un changement suivi"}
 - kind: split
-  k: {en: "Two numbers", fr: "Deux nombres"}
+  k: {en: "Two numbers · Book 2 §17.1.3 and §17.3", fr: "Deux nombres · livre 2, §17.1.3 et §17.3"}
   h: {en: "Severity is not escalation level", fr: "La gravité n'est pas le niveau d'escalade"}
   left:
-    t: {en: "FDIR severity (0–4): how bad", fr: "Gravité FDIR (0 à 4) : à quel point c'est grave"}
+    t: {en: "Anomaly severity: the ground's judgement of consequences", fr: "Gravité de l'anomalie : le jugement du sol sur les conséquences"}
     items:
-    - {en: "0 informational: note it on the loop", fr: "0 information : le signaler sur la boucle"}
-    - {en: "1 caution: discuss in the debrief", fr: "1 attention : en discuter au débriefing"}
-    - {en: "2 warning: run the recovery procedure", fr: "2 avertissement : exécuter la procédure de rétablissement"}
-    - {en: "3 severe: recovery procedure and a ticket", fr: "3 grave : procédure de rétablissement et fiche"}
-    - {en: "4 critical: safe-mode candidate; confirm, brief the mission manager", fr: "4 critique : candidat au mode survie ; confirmer, informer le gestionnaire de mission"}
+    - {en: "Green: informational; ticket and trend review", fr: "Vert : information ; fiche d'anomalie et revue des tendances"}
+    - {en: "Yellow: a degraded function; contingency card this pass or next", fr: "Jaune : une fonction dégradée ; fiche de contingence à ce passage ou au suivant"}
+    - {en: "Orange: safe mode or lost redundancy; card now, Mission Manager informed", fr: "Orange : mode survie ou redondance perdue ; fiche maintenant, responsable de mission informé"}
+    - {en: "Red: survival in question; emergency card, FD direct", fr: "Rouge : survie en jeu ; fiche d'urgence, DV en direct"}
   right:
-    t: {en: "Recovery escalation (1–3): how hard the spacecraft has tried", fr: "Escalade de rétablissement (1 à 3) : ce que le satellite a déjà tenté"}
+    t: {en: "On-board escalation: how hard the spacecraft has tried", fr: "Escalade à bord : ce que le satellite a déjà tenté"}
     items:
-    - {en: "Each domain has three recovery levels, for example EPS load-shed stages 1, 2, 3", fr: "Chaque domaine a trois niveaux de rétablissement, par exemple les étages de délestage EPS 1, 2, 3"}
-    - {en: "30 s before level 2, 60 s before level 3; level 3 is final", fr: "30 s avant le niveau 2, 60 s avant le niveau 3 ; le niveau 3 est le dernier"}
-    - {en: "A severity 4 can sit at level 1; a severity 2 can reach level 3", fr: "Une gravité 4 peut rester au niveau 1 ; une gravité 2 peut atteindre le niveau 3"}
-    - {en: "Say which number you mean, every time", fr: "Dites de quel nombre vous parlez, à chaque fois"}
+    - {en: "Power ladder: lines shed one by one as the bus falls, then safe modes, then survival", fr: "Échelle d'énergie : lignes délestées une à une quand le bus baisse, puis modes survie, puis survie"}
+    - {en: "Fault cascades: level 1, level 2 after 30 s, level 3 (final) after a further 60 s", fr: "Cascades de pannes : niveau 1, niveau 2 après 30 s, niveau 3 (dernier) 60 s plus tard"}
+    - {en: "FDIR alert level in housekeeping: 0 nominal to 3 critical", fr: "Niveau d'alerte FDIR en télémesure : de 0 nominal à 3 critique"}
+    - {en: "Say the name with the number: “severity orange”, “FDIR alert level two”", fr: "Dites le nom avec le nombre : « gravité orange », « niveau d'alerte FDIR deux »"}
 - kind: bullets
   k: {en: "Shift handover", fr: "Passation de quart"}
   h: {en: "What the next shift must hear", fr: "Ce que le quart suivant doit entendre"}
@@ -84,3 +86,4 @@ slides:
   - {en: "Watch: Alarm to anomaly ticket; On-board fault detection, isolation and recovery; LEOP-001: first contact and OBC boot", fr: "À regarder : De l’alarme à la fiche d’anomalie ; Détection, isolation et reprise des pannes à bord ; LEOP-001 : premier contact et démarrage de l’OBC"}
   - {en: "Voice-loop drills; procedure walkthroughs; flight-dynamics workshop; two dry runs", fr: "Exercices de boucle vocale ; parcours de procédures ; atelier de dynamique du vol ; deux répétitions"}
   - {en: "Operations training quiz", fr: "Questionnaire de formation à l'exploitation"}
+  - {en: "Read: Book 2 Ch 4 and 5; Ch 13 §13.3–13.4; Ch 17 §17.1–17.3", fr: "À lire : livre 2, chap. 4 et 5 ; chap. 13, §13.3 à 13.4 ; chap. 17, §17.1 à 17.3"}

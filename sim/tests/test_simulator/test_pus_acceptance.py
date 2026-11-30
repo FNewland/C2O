@@ -27,24 +27,25 @@ def _make_engine():
 # Known services that accept TCs (S1 is TM-only, not included)
 KNOWN_SERVICES = {2, 3, 5, 6, 8, 9, 11, 12, 15, 17, 19, 20}
 
+# ECSS-E-ST-70-41C numbering (2026-11 renumbering); >= 128 are EOSAT-1
+# mission-specific subtypes.
 VALID_SUBTYPES = {
-    2: {1, 5, 6},
-    3: {1, 2, 3, 4, 5, 6, 27, 31},
-    5: {5, 6, 7, 8},
+    2: {1, 8},
+    3: {1, 3, 5, 6, 27, 31},
+    5: {5, 6, 128, 129},
     6: {2, 5, 9},
     8: {1},
-    9: {1, 2},
-    11: {4, 7, 9, 11, 13, 17},
-    # 3/4 (per-definition enable/disable) and 12 (report definitions) are
+    9: {128, 129},
+    11: {1, 2, 3, 4, 5, 16},
+    # 1/2 (per-definition enable/disable) and 8 (report definitions) are
     # implemented by ServiceDispatcher._handle_s12 and catalogued as
-    # MON_ENABLE_DEF / MON_DISABLE_DEF / MON_REPORT_DEFS. They used to be
-    # missing from the acceptance whitelist, so TC(12,12) — the one the MCS
-    # "Refresh from Spacecraft" button sends — came back "S12.12 is not an
-    # implemented subtype".
-    12: {1, 2, 3, 4, 6, 7, 12},
-    15: {1, 2, 9, 11, 13},
+    # MON_ENABLE_DEF / MON_DISABLE_DEF / MON_REPORT_DEFS. The report request
+    # was once missing from the acceptance whitelist, so the MCS "Refresh from
+    # Spacecraft" button came back "not an implemented subtype".
+    12: {1, 2, 5, 6, 8, 15, 16},
+    15: {1, 2, 11, 12, 128},
     17: {1},
-    19: {1, 2, 4, 5, 8},
+    19: {1, 2, 4, 5, 10},
     20: {1, 3},
 }
 
@@ -232,7 +233,7 @@ class TestInvalidServiceRejected:
     # NOTE: service 18 (OBCP) was moved out of this list when on-board
     # scripting was implemented (defect #48) — it is now a known service.
     # 13 removed 2026-08c item 9: S13 large-data transfer is a real,
-    # implemented service (13,1/3/5/9) and must pass acceptance.
+    # implemented service (13,128/130/132/133) and must pass acceptance.
     @pytest.mark.parametrize("service", [0, 4, 7, 10, 14, 16, 99, 255])
     def test_invalid_service_rejected(self, service):
         """Services outside the known set should be rejected."""
@@ -253,15 +254,19 @@ class TestInvalidSubtypeRejected:
         (3, 10),
         (5, 1),
         (6, 1),
+        (9, 1),     # ECSS "set time-report rate": not implemented on EOSAT-1
         (9, 99),
-        (11, 1),
-        # (12, 3) used to be here: MON_ENABLE_DEF is implemented and
-        # catalogued, so refusing it was the defect, not the contract. 12.5 is
-        # genuinely unimplemented.
-        (12, 5),
+        (11, 7),    # ECSS time-shift: not implemented
+        (11, 17),   # the pre-2026-11 EOSAT-1 LIST_SCHEDULE subtype
+        (12, 3),    # ECSS "change maximum transition-reporting delay"
+        (12, 12),   # the pre-2026-11 EOSAT-1 report subtype (TM 12,12 is TM)
+        (13, 1),    # ECSS S13 downlink parts are TM; EOSAT-1 uses 128+
         (15, 3),
+        (15, 9),    # ECSS by-time-range retrieval: not implemented
         (17, 2),
+        (18, 6),    # ECSS resume: not implemented
         (19, 3),
+        (19, 8),    # ECSS enable the event-action function: not implemented
         (20, 2),
     ])
     def test_invalid_subtype_rejected(self, service, subtype):
@@ -299,17 +304,17 @@ class TestEachNewServiceAccepted:
 class TestEdgeCases:
     """Edge-case tests for _check_tc_acceptance."""
 
-    def test_s9_subtype_1_accepted(self):
-        """S9.1 (time update) should be accepted."""
+    def test_s9_subtype_128_accepted(self):
+        """S9.128 (mission-specific set time) should be accepted."""
         engine = _make_engine()
-        accepted, code = engine._check_tc_acceptance(9, 1, b'')
+        accepted, code = engine._check_tc_acceptance(9, 128, b'')
         assert accepted
         assert code == 0
 
-    def test_s9_subtype_2_accepted(self):
-        """S9.2 (time report request) should be accepted."""
+    def test_s9_subtype_129_accepted(self):
+        """S9.129 (mission-specific time report request) should be accepted."""
         engine = _make_engine()
-        accepted, code = engine._check_tc_acceptance(9, 2, b'')
+        accepted, code = engine._check_tc_acceptance(9, 129, b'')
         assert accepted
         assert code == 0
 
@@ -335,16 +340,16 @@ class TestEdgeCases:
         assert code == 0
 
     def test_s20_set_param_accepted(self):
-        """S20.1 (set parameter) should be accepted."""
+        """S20.3 (set parameter) should be accepted."""
         engine = _make_engine()
-        accepted, code = engine._check_tc_acceptance(20, 1, b'')
+        accepted, code = engine._check_tc_acceptance(20, 3, b'')
         assert accepted
         assert code == 0
 
     def test_s20_get_param_accepted(self):
-        """S20.3 (get parameter) should be accepted."""
+        """S20.1 (get parameter) should be accepted."""
         engine = _make_engine()
-        accepted, code = engine._check_tc_acceptance(20, 3, b'')
+        accepted, code = engine._check_tc_acceptance(20, 1, b'')
         assert accepted
         assert code == 0
 

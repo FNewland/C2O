@@ -43,9 +43,9 @@ at the centre of the Earth".
 **GO/NO-GO:** Fix quality sufficient for orbit determination
 
 ### Step 2 --- Read the Position Fix
-**TC:** `GET_PARAM(param_id=0x0210)` (Service 20, Subtype 3) --- `aocs.gps_lat` (deg)
-**TC:** `GET_PARAM(param_id=0x0211)` (Service 20, Subtype 3) --- `aocs.gps_lon` (deg)
-**TC:** `GET_PARAM(param_id=0x0212)` (Service 20, Subtype 3) --- `aocs.gps_alt` (km)
+**TC:** `GET_PARAM(param_id=0x0210)` (Service 20, Subtype 1) --- `aocs.gps_lat` (deg)
+**TC:** `GET_PARAM(param_id=0x0211)` (Service 20, Subtype 1) --- `aocs.gps_lon` (deg)
+**TC:** `GET_PARAM(param_id=0x0212)` (Service 20, Subtype 1) --- `aocs.gps_alt` (km)
 **Verify:** `aocs.gps_lat` (0x0210) in range [-90, +90] within 10s
 **Verify:** `aocs.gps_lon` (0x0211) in range [-180, +180] within 10s
 **Verify:** `aocs.gps_alt` (0x0212) in range [495 km, 540 km] within 10s --- the CHECK band
@@ -61,12 +61,12 @@ take a second fix and report it to Flight Dynamics.
 **GO/NO-GO:** Position fix valid and altitude in the 495-540 km check band
 
 ### Step 3 --- Read the ECEF State Vector
-**TC:** `GET_PARAM(param_id=0x0231)` (Service 20, Subtype 3) --- ECEF X (m)
-**TC:** `GET_PARAM(param_id=0x0232)` (Service 20, Subtype 3) --- ECEF Y (m)
-**TC:** `GET_PARAM(param_id=0x0233)` (Service 20, Subtype 3) --- ECEF Z (m)
-**TC:** `GET_PARAM(param_id=0x0234)` (Service 20, Subtype 3) --- ECEF velocity X (m/s)
-**TC:** `GET_PARAM(param_id=0x0235)` (Service 20, Subtype 3) --- ECEF velocity Y (m/s)
-**TC:** `GET_PARAM(param_id=0x0236)` (Service 20, Subtype 3) --- ECEF velocity Z (m/s)
+**TC:** `GET_PARAM(param_id=0x0231)` (Service 20, Subtype 1) --- ECEF X (m)
+**TC:** `GET_PARAM(param_id=0x0232)` (Service 20, Subtype 1) --- ECEF Y (m)
+**TC:** `GET_PARAM(param_id=0x0233)` (Service 20, Subtype 1) --- ECEF Z (m)
+**TC:** `GET_PARAM(param_id=0x0234)` (Service 20, Subtype 1) --- ECEF velocity X (m/s)
+**TC:** `GET_PARAM(param_id=0x0235)` (Service 20, Subtype 1) --- ECEF velocity Y (m/s)
+**TC:** `GET_PARAM(param_id=0x0236)` (Service 20, Subtype 1) --- ECEF velocity Z (m/s)
 **Verify:** Position magnitude sqrt(X^2+Y^2+Z^2) in range [6700 km, 6950 km]
 **Verify:** Velocity magnitude in range [7400 m/s, 7900 m/s] --- circular-orbit
 speed at the measured altitude (sqrt(mu/a), mu = 398600.4418 km^3/s^2)

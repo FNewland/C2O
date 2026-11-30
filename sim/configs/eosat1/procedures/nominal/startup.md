@@ -28,9 +28,9 @@ every scheduled ground contact.
 ### Step 2 --- Verify EPS Health
 **TC:** `HK_REQUEST(sid=1)` (Service 3, Subtype 27) --- request EPS housekeeping
 **Verify:** `eps.bat_soc` (0x0101) > 50 % within 10 s
-**Verify:** `eps.bus_voltage` (0x0105) > 30.9 V within 10 s
+**Verify:** `eps.bus_voltage` (0x0105) > 28.8 V within 10 s
 **Verify:** `eps.power_gen` (0x0107) > `eps.power_cons` (0x0106) (positive power margin)
-**GO/NO-GO:** If SoC < 50 % or bus voltage < 30.9 V, execute CTG-005 EPS Safe Mode
+**GO/NO-GO:** If SoC < 50 % or bus voltage < 28.8 V, execute CTG-005 EPS Safe Mode
 procedure. Do NOT proceed with payload operations.
 
 ### Step 3 --- Verify AOCS Pointing
@@ -46,9 +46,9 @@ allow up to 400 s re-convergence after a disturbance (Phase C: real settling,
 evaluate. Consider executing NOM-007 momentum management before continuing.
 
 ### Step 4 --- Establish TTC Link
-**TC:** `TTC_SWITCH_PRIMARY` (Service 8, Subtype 1) --- activate primary transponder
+**Note:** No transponder switch at a routine pass: keep the selected unit (the Book 2 card dropped the switch at every pass).
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 15 s
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm within 15 s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm within 15 s
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB within 15 s
 **GO/NO-GO:** If link not established within 15 s, command `TTC_SWITCH_REDUNDANT`
 and repeat verification. If redundant also fails, declare TTC anomaly.
@@ -69,13 +69,13 @@ and repeat verification. If redundant also fails, declare TTC anomaly.
 **Verify:** `tcs.cooler_fpa` (0x040C) = 0 --- STANDBY does not run the FPA cooler (2026-11-03)
 **Verify:** `payload.store_used` (0x0604) < 90 % (sufficient storage)
 **Note:** Do NOT proceed to IMAGING until FPA temp < -10 C (see NOM-002). The cooler is
-switched on as the imaging preparation, NOM-002 Step 2, at least 10 min before the window.
+switched on as the imaging preparation, NOM-002 Step 1, at least 10 min before the window.
 
 ### Step 7 --- Pass Readiness Declaration
 **GO/NO-GO Gate --- Flight Director Poll:**
-- EPS: SoC > 50 %, bus voltage > 30.9 V, positive power margin --- GO / NO-GO
+- EPS: SoC > 50 %, bus voltage > 28.8 V, positive power margin --- GO / NO-GO
 - AOCS: NOMINAL, att_error < 1 deg, roll and yaw rates < 0.05 deg/s, pitch rate at the orbit rate (0.043 to 0.083 deg/s, Step 3) --- GO / NO-GO
-- TTC: Link UP, RSSI > -126 dBm, margin > 3 dB (Step 2) --- GO / NO-GO
+- TTC: Link UP, RSSI > -133 dBm, margin > 3 dB (Step 2) --- GO / NO-GO
 - TCS: All temps within nominal limits --- GO / NO-GO
 - OBDH: NOMINAL, CPU < 80 % --- GO / NO-GO
 - Payload: STANDBY (if required), storage < 90 % --- GO / NO-GO
@@ -85,7 +85,7 @@ execute the relevant off-nominal procedure before continuing.
 
 ## Off-Nominal Handling
 - If `eps.bat_soc` < 30 %: Immediately execute CTG-005 EPS Safe Mode Recovery.
-- If `aocs.mode` = 2 (SAFE): Execute CTG-002 AOCS Anomaly Recovery.
+- If `aocs.mode` = 2 (DETUMBLE) or 3 (COARSE_SUN, the sun-safe hold): Execute CTG-002 AOCS Anomaly Recovery.
 - If TTC primary and redundant both fail: Declare loss of comm; wait for next pass.
 - If `obdh.cpu_load` > 90 %: Investigate runaway process; consider OBC reset.
 - If any HK packet not received: Re-request once; if still missing, flag subsystem.
@@ -96,3 +96,5 @@ execute the relevant off-nominal procedure before continuing.
 - [ ] Full housekeeping set collected and archived
 - [ ] Payload in STANDBY (if operations planned)
 - [ ] Flight Director has declared pass GO
+
+**NEXT:** NOM-002 (Imaging Session)

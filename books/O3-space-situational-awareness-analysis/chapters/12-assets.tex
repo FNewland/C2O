@@ -1,0 +1,651 @@
+% Chapter 12 - Assets, attribution and concentration (writer W3)
+\providecommand{\HHI}{\mathrm{HHI}}
+\providecommand{\Ploss}{P_{\mathrm{loss}}}
+\providecommand{\Fsmall}{F_{\mathrm{s}}}
+
+\chapter{Assets, attribution and concentration}\label{ch:12}
+
+The third tier of the book's framing is the one most readers start from: my satellites, my
+country's satellites, my operator's constellation. Two questions follow at once and they are
+different questions. How much risk do these assets face? And how much risk do they cause
+for everyone else? A constellation can face little risk because it manoeuvres well while
+causing much, because it is large and sits where everyone else is; a country can face little
+and cause much because its legacy rocket bodies will outlive everything it now operates. This
+chapter shows how Orrery groups public catalogue objects into countries, sectors, operators
+and constellations, how it measures risk faced and risk caused, how it shares a pairwise
+collision rate fairly among groups with the Shapley value, how it measures concentration, and
+how it presents comparisons without pretending that a rank is more precise than it is.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Define country, sector, operator and constellation groups from public data and
+        explain how the choice changes every result.
+  \item Distinguish risk faced from risk caused, and compute a probability of mission loss
+        that includes untracked 1--10 cm debris.
+  \item Derive the Shapley value of a pairwise collision-rate game and show that it reduces
+        to half the sum of each group's objects' collision rates.
+  \item Compute the HHI and equivalent number of a group's spread across shells, and read a
+        Pareto breakdown.
+  \item Interpret a PCA biplot and Ward archetypes, and critique a league table using rank
+        intervals from a Monte Carlo sensitivity analysis.
+\end{itemize}
+\end{outcomes}
+
+\section{Groups}\label{sec:12-groups}
+
+Every analysis in this chapter is a sum or an average over a group, so the definition of the
+group comes first. Orrery uses five dimensions.
+
+\begin{description}
+  \item[Country] The owner in the US satellite catalogue (SATCAT), which records the launching
+        state or international organisation, else the operator's country. Debris and rocket
+        bodies are included, so a country's group carries its legacy.
+  \item[Sector] Civil, military and security, commercial, academic, amateur, from GCAT payload
+        records where they exist, else documented rules on names and operators; rocket bodies
+        and debris inherit the most common sector of payloads from the same launch. What
+        cannot be attributed stays ``not attributed'', which is a data gap, not a sector.
+  \item[Mission type] Communications, navigation, Earth observation and so on, for payloads.
+  \item[Operator] Payloads whose operator matches.
+  \item[Constellation] Payloads matched by name rule or mission record (Starlink, OneWeb,
+        Kuiper, Qianfan, Guowang, Iridium and others).
+\end{description}
+For mission, operator and constellation groups, the debris legacy is the rocket bodies and
+debris that share an international designator (launch year and number) with a member payload.
+
+The choice is not neutral. ``Country'' in the SATCAT means the launching state, which is the
+liable state under the Liability Convention but not always the operator: a satellite built and
+operated in one country and launched on another's rocket may be listed under either. ESA,
+Intelsat and Eutelsat appear as owners of their own. Debris from an anti-satellite test is
+attributed to the testing state; debris from a collision is attributed to the owners of both
+parents. Orrery records which route attributed each object, and every group page reports the
+share attributed by each route.
+
+\begin{workedexample}{one constellation, four answers}
+Ask ``what share of the expected collisions does Starlink cause?'' of the live snapshot, and the
+dimension chosen answers before the physics does. As a constellation (payloads matched by
+name), 76.5 per cent. Its launching state, the United States, 82.4 per cent, because the
+country group adds every other American satellite, rocket body and fragment. Its sector,
+commercial, 84.1 per cent, because it adds every commercial operator of every country. Its
+operator code in the catalogue covers the same satellites as the constellation, but other
+operators' entries are split across many small codes, so operator HHIs look less concentrated
+than constellation HHIs. None of these is wrong. A report should name the dimension in the
+sentence, not only in a footnote.
+\end{workedexample}
+
+\section{Risk faced}\label{sec:12-faced}
+
+\subsection{Catastrophic collision with catalogued objects}
+
+For an object $i$, the collision rate with catalogued objects follows from the kinetic-gas
+flux of \cref{ch:05,ch:06}:
+\begin{equation}
+  \lambda_i = \sum_{b} f_{i,b} \sum_{\text{families } j} n_{j,b}\,\bar v_{ij,b}\,\sigma_{ij},
+  \label{eq:12-lambda}
+\end{equation}
+where $f_{i,b}$ is the fraction of time object $i$ spends in altitude band $b$, $n_{j,b}$ the
+spatial density of family $j$ in that band, $\bar v_{ij,b}$ the mean relative speed and
+$\sigma_{ij}$ the combined cross-section. The probability of at least one collision in a year,
+if nobody manoeuvred, is $P_1 = 1-\exp(-\lambda_i\times\SI{1}{yr})$. A group's indicator is the
+mean of $P_1$ over its active satellites, and its worst member.
+
+\subsection{Mission loss, including what cannot be tracked}
+
+$P_1$ is the risk the catalogue throws at a satellite. It is not the risk the operator
+carries. Manoeuvrable satellites avoid most catalogued encounters (\cref{ch:07}); and the
+catalogue holds only objects larger than about \SI{10}{cm}, while an impact by a
+\SIrange{1}{10}{cm} fragment, which cannot be tracked or avoided, can end a mission. ESA
+estimates about 54,000 objects larger than \SI{10}{cm} and about 1.2 million between
+\SI{1}{cm} and \SI{10}{cm} \citep{esa2026ser}. Orrery's probability of mission loss combines
+both:
+\begin{equation}
+  \Ploss = 1 - \exp\!\big[-\big(\varepsilon_{\mathrm{op}}\,\lambda_i + \Fsmall\,A_i\big)\times\SI{1}{yr}\big],
+  \label{eq:12-ploss}
+\end{equation}
+where $\varepsilon_{\mathrm{op}}$ is the share of catalogued collisions the operator fails to
+avoid (from Orrery's conjunction record, else the fallbacks of \cref{ch:07}: 0.01 for Starlink
+at a $\Pc$ threshold of $3\times10^{-7}$, 0.2 for others at $10^{-4}$, and 1 for a satellite
+without evidence of manoeuvring), $\Fsmall$ the flux of \SIrange{1}{10}{cm} debris
+(impacts per \si{\metre\squared} per year) and $A_i$ the satellite's average cross-section.
+
+\begin{derivation}{scaling the catalogue to small debris}
+If the cumulative number of objects larger than diameter $d$ follows a power law
+$N(>d)\propto d^{-b}$ between \SI{1}{cm} and \SI{10}{cm}, the two ESA counts fix the exponent:
+\[
+  \frac{N(>\SI{1}{cm})}{N(>\SI{10}{cm})} = 10^{b}
+  \;\Rightarrow\;
+  b = \log_{10}\frac{1.2\times10^{6}+5.4\times10^{4}}{5.4\times10^{4}} = 1.366 ,
+\]
+and the ratio of \SIrange{1}{10}{cm} objects to those above \SI{10}{cm} is
+$r = 1.2\times10^{6}/5.4\times10^{4} = 22.2$. If the small fragments shared the catalogue's
+spatial distribution, their flux would be $r$ times the catalogued flux at every altitude.
+They do not quite: fragment clouds and sodium-potassium coolant droplets from old Soviet
+reactors concentrate between \SI{700}{km} and \SI{1000}{km}, and small debris decays faster
+low down. Orrery multiplies by an altitude adjustment (0.4 below \SI{400}{km}, 1.6 at
+\SIrange{700}{1000}{km}) renormalised so that the overall ratio stays 22.2:
+\begin{equation}
+  \Fsmall(h) = r\,\mathrm{adj}(h)\,F_{\mathrm{cat}}(h),
+  \label{eq:12-fsmall}
+\end{equation}
+with $F_{\mathrm{cat}}(h)$ the catalogued flux on a target at altitude $h$. This is a scaling of
+the catalogue, not ESA's MASTER or NASA's ORDEM model, and Orrery carries a factor of two
+either way on it.
+\end{derivation}
+
+\begin{workedexample}{a broadband satellite at 480 km}
+A Starlink V2 Mini has an average projected area of about \SI{30}{m^2} in Orrery's bus table.
+At \SI{480}{km} the reference small-debris profile gives
+$\Fsmall=\SI{6.3e-5}{m^{-2}.yr^{-1}}$, so $\Fsmall A=\SI{1.9e-3}{yr^{-1}}$. Its catastrophic
+collision rate with catalogued objects is of order $\lambda=\SI{7e-3}{yr^{-1}}$ (the live
+snapshot's mean $P_1$ for Starlink was \num{7.0e-3}), and with Starlink's avoidance residual
+$\varepsilon=0.01$ the catalogued term is $\SI{7e-5}{yr^{-1}}$. Then
+$\Ploss = 1-\exp(-0.00197)\approx\num{2.0e-3}$, about one in 500 per year, dominated by the
+small debris. The live snapshot, whose small-debris profile is shaped by the run-time flux
+table rather than the reference profile, gives a group mean of \num{5.7e-4} (range
+\num{4.2e-4} to \num{8.7e-4}). Either way, the risk the operator carries is set by what it
+cannot see, not by what it can avoid. Every \SIrange{1}{10}{cm} hit is counted as mission
+ending, which makes this term an upper bound: many hits on arrays or structure are survivable.
+\end{workedexample}
+
+\begin{holebox}[: small debris from a scaled catalogue]
+\textbf{What is missing.} A real small-debris population: MASTER and ORDEM model sources
+(fragmentations, solid-rocket-motor slag, NaK droplets, paint flakes) with their own altitude,
+inclination and size distributions. Orrery borrows the catalogue's shape, adjusts it crudely by
+altitude, ignores inclination, and has nothing above \SI{2000}{km}. \textbf{Which way it
+biases.} Uncertain in direction by altitude: too low where unseen fragment clouds sit, too high
+where the catalogue is crowded by large active constellations whose small-debris environment is
+cleaner. Counting every hit as fatal biases $\Ploss$ upwards. \textbf{How big.} A factor of two
+either way by Orrery's own band, plausibly more at the edges of LEO; for a large satellite this
+term dominates $\Ploss$. \textbf{What would fix it.} Fluxes from MASTER or ORDEM for reference
+orbits, tabulated by altitude and inclination and shipped with their licence; and a
+vulnerability model (which hits on which surfaces end a mission) from the operator's design
+data.
+\end{holebox}
+
+\section{Risk caused and its attribution}\label{sec:12-caused}
+
+\subsection{The attribution problem}
+
+The expected number of catastrophic collisions per year among catalogued objects is
+\begin{equation}
+  C = \tfrac12\sum_i \lambda_i = \sum_{i<j} c_{ij},
+  \label{eq:12-C}
+\end{equation}
+where $c_{ij}$ is the collision rate of the pair $(i,j)$ and $\lambda_i=\sum_{j\neq i}c_{ij}$.
+How much of $C$ belongs to a country? Counting a country's objects' $\lambda_i$ double-counts
+every pair between two countries; counting only pairs entirely within the country ignores
+almost everything. The question is a cooperative game, and the Shapley value is its standard
+fair division \citep{shapley1953value}.
+
+\subsection{The Shapley value}
+
+Let the players be groups $g=1,\ldots,G$ and let $v(S)$, for a coalition $S$ of groups, be the
+expected collisions among the objects of the groups in $S$ (pairs with both objects in $S$).
+The Shapley value of group $g$ is its marginal contribution averaged over all orders in which
+the groups could be added:
+\begin{equation}
+  \phi_g = \sum_{S\subseteq \{1..G\}\setminus\{g\}}
+           \frac{|S|!\,(G-|S|-1)!}{G!}\,\big[v(S\cup\{g\}) - v(S)\big].
+  \label{eq:12-shapley}
+\end{equation}
+It is the unique division that is efficient ($\sum_g\phi_g = v(\text{all})-v(\emptyset)$),
+symmetric (interchangeable groups get the same), additive over games, and gives nothing to a
+group that contributes nothing. \citet{shorrocks2013decomposition} shows how the same idea
+unifies decompositions of inequality and poverty measures.
+
+\begin{derivation}{Shapley shares of a pairwise game}
+The game is a sum over pairs, $v(S)=\sum_{i<j} c_{ij}\,\mathbb{1}[g(i)\in S]\,\mathbb{1}[g(j)\in S]$,
+with $g(i)$ the group of object $i$. By additivity, the Shapley value of the sum is the sum of
+the Shapley values of the pair games. A pair within one group $g$ is a game in which only $g$
+matters: its value $c_{ij}$ goes entirely to $g$. A pair across groups $g$ and $h$ is a
+unanimity game of $g$ and $h$: its value appears only when both are present, and by symmetry
+it is split equally, $c_{ij}/2$ each. Hence
+\[
+  \phi_g = \sum_{\substack{i<j\\ g(i)=g(j)=g}} c_{ij}
+         + \tfrac12\sum_{\substack{i,j\\ g(i)=g,\ g(j)\neq g}} c_{ij}
+         = \tfrac12\sum_{i\in g}\lambda_i ,
+\]
+because $\tfrac12\sum_{i\in g}\lambda_i$ counts each within-group pair twice at one half and
+each cross pair once at one half. The share of group $g$ is
+\begin{equation}
+  s_g = \frac{\phi_g}{C} = \frac{\sum_{i\in g}\lambda_i}{\sum_i\lambda_i}.
+  \label{eq:12-share}
+\end{equation}
+No enumeration of $2^G$ coalitions is needed, and the shares add to one exactly.
+\end{derivation}
+
+The exact result holds because the collision rate is pairwise. For non-additive totals, such
+as a composite indicator or a scenario model's 50-year debris count, Orrery evaluates
+\cref{eq:12-shapley} exactly for up to ten players and by Monte Carlo over random orderings
+(each run also in reverse to reduce variance) beyond that
+(\orrery{orrery.\allowbreak{}risk.\allowbreak{}core.\allowbreak{}decompose.\allowbreak{}shapley\_exact}, \orrery{shapley\_mc}).
+
+\subsection{With collision avoidance}
+
+Risk caused should count the collisions that will actually happen. If a pair involves a
+manoeuvrable active satellite, it counts only the share $\varepsilon$ the operator fails to
+avoid. Orrery folds this into each object's rate before attribution:
+\begin{equation}
+  \lambda_i^{\mathrm{av}} =
+  \begin{cases}
+    \varepsilon_i\,\lambda_i & \text{if $i$ is manoeuvrable,}\\[2pt]
+    \lambda_i - (1-\bar\varepsilon)\,\lambda_{i}^{(M)} & \text{otherwise,}
+  \end{cases}
+  \label{eq:12-avoid}
+\end{equation}
+where $\lambda_i^{(M)}$ is the part of a non-manoeuvrable object's rate that comes from
+encounters with manoeuvrable satellites and $\bar\varepsilon$ the mean residual of those
+satellites. Then $\tfrac12\sum_i\lambda_i^{\mathrm{av}}$ equals the environment tier's expected
+collisions with avoidance, and \cref{eq:12-share} with $\lambda^{\mathrm{av}}$ gives the risk
+caused.
+
+\begin{orrerybox}[: Shapley shares and the risk-caused breakdown]
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}assets.\allowbreak{}population.\allowbreak{}rates\_with\_avoidance}
+(file \texttt{orrery/\allowbreak{}risk/\allowbreak{}assets/\allowbreak{}population.\allowbreak{}py}):
+\begin{lstlisting}
+def rates_with_avoidance(pairs, table, manoeuvrable, at, eps=None):
+    lam_s, p_s = fx.collision_rates(pairs, table)
+    lam_av = lam_s.copy()
+    ms = np.asarray(manoeuvrable, bool)
+    if ms.any():
+        e = np.broadcast_to(np.asarray(EPS_AVOID if eps is None else eps, float), ms.shape)
+        e = np.where(np.isfinite(e), e, EPS_AVOID)
+        e_cp = float(np.mean(e[ms]))
+        sub = _sub_table(table, [pairs[k] for k in np.flatnonzero(ms)], at)
+        lam_from_s, _ = fx.collision_rates(pairs, sub, exclude_self=False)
+        lam_av = np.where(ms, e * lam_s, np.maximum(lam_s - (1.0 - e_cp) * np.nan_to_num(lam_from_s), 0.0))
+    return lam_s, p_s, lam_av
+\end{lstlisting}
+\texttt{lam\_s} is the encounter rate and \texttt{p\_s} the no-avoidance $P_1$ (risk faced);
+\texttt{lam\_av} feeds the Shapley shares (risk caused). On the live snapshot the expected
+collisions among catalogued objects with avoidance were about two per year. The United States
+group caused 82 per cent of them (1.7 per year), China 6.8 per cent and Russia 5.3 per cent;
+the three together 94 per cent. The Starlink constellation alone accounted for 77 per cent. The
+breakdown bars in the assessment payload show $\sum_{i\in g}\lambda_i^{\mathrm{av}}$, twice
+$\phi_g$; the shares are unaffected.
+\end{orrerybox}
+
+\subsection{Debris-generating potential}
+
+A collision rate says how often; it does not say how bad. Orrery's criticality of an object is
+its debris-generating potential,
+\begin{equation}
+  \Gamma_i = \lambda_i \times N_{\mathrm{frag}}(m_i) \times \min(L_i, \SI{100}{yr}),
+  \qquad N_{\mathrm{frag}}(m)=0.1\,m^{0.75}\,L_c^{-1.71},
+  \label{eq:12-criticality}
+\end{equation}
+the expected rate of collisions times the NASA standard break-up model's count of fragments
+larger than $L_c=\SI{0.1}{m}$ for a catastrophic collision of mass $m$ in kilograms
+\citep{johnson2001breakup}, times how long those fragments persist ($L_i$, the object's own
+remaining lifetime from \cref{ch:09}, as a proxy). Its units are fragment-years per year. It is
+attributed to the object that would break up, so a group's Shapley share is simply its own
+sum. Measures of this kind rank derelicts for removal: \citet{mcknight2021identifying} combined
+several such criteria to identify the 50 statistically most concerning derelict objects in
+LEO, dominated by large rocket bodies.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{ch12_shares}
+  \caption{Share of catalogued objects in orbit, Shapley share of the collision rate (with
+  avoidance) and share of debris-generating potential, for the eight countries with most
+  objects. Risk caused follows active satellites in crowded shells; potential harm follows
+  heavy, long-lived derelicts. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:12-shares}
+\end{figure}
+
+\Cref{fig:12-shares} puts the three side by side. The United States owns half the objects in
+orbit and causes most of the expected collisions, because its operators fly most of the active
+satellites in the crowded shells. Russia owns 18 per cent of the objects, causes 5 per cent of
+the collisions but holds 32 per cent of the debris-generating potential: heavy rocket bodies
+and dead satellites high enough to persist for a century. Which number is ``the'' contribution
+depends on the question; reporting one without the others misleads.
+
+\begin{holebox}[: attribution by launching state, at today's orbits]
+\textbf{What is missing.} Who operates, who profits, who decided: the SATCAT owner is the
+launching state or organisation, and joint, commercial and rideshare missions are attributed by
+one rule. Histories are survivor reconstructions: past years are computed from objects still
+catalogued today, at their \emph{current} orbits, with re-entered objects missing.
+\textbf{Which way it biases.} Countries whose operators launch abroad or under another flag
+are understated; historical shares are biased towards objects that survived, so towards high
+orbits and recent years. \textbf{How big.} Years where less than half of the objects then in
+orbit have a current orbit are dropped; before about 2000 the reconstruction covers a minority
+of what was there. \textbf{What would fix it.} Operator and country of operator from GCAT's
+organisation tables as an alternative dimension, shown beside the launching state; stored
+weekly catalogue snapshots for history (\cref{ch:14}).
+\end{holebox}
+
+\subsection{Faced and caused are different axes}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch12_faced_caused}
+  \caption{Risk faced (mean no-avoidance probability of catastrophic collision per active
+  satellite) against risk caused (Shapley share of the expected collision rate with avoidance)
+  for every country with a non-zero share. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:12-faced-caused}
+\end{figure}
+
+\Cref{fig:12-faced-caused} plots the two for every country. They are correlated, because
+satellites in crowded shells both face and cause encounters, but the spread is three orders
+of magnitude in share at a given probability. Small fleets in busy shells (Switzerland's
+few satellites, for instance) face a high mean probability and cause almost nothing; Russia's
+large fleet in sparse high shells faces little ($P_1=\num{1.8e-4}$) and causes 5 per cent;
+the United States sits top right on both axes. The two axes answer different policy
+questions: risk faced is what an operator insures and designs against; risk caused is what a
+regulator or a fee scheme would address.
+
+\section{Vulnerability of assets}\label{sec:12-vulnerability}
+
+Exposure says how hard the environment pushes; vulnerability says how much the asset gives
+way. Orrery has two asset-level vulnerability indicators, both built from public data.
+
+\subsection{Storm sensitivity}
+
+A satellite is sensitive to a storm if extra drag could bring it down early or out of its
+slot: low perigee, low ballistic coefficient and no propulsion. Orrery scores it from 0 to 10,
+\begin{equation}
+  S_{\mathrm{storm}} = 10\times\frac{g_{\mathrm{lin}}(h_p;\,600,300) + g_{\log}(\BC;\,200,20)}{2}
+  \times\begin{cases}\tfrac12 & \text{propulsion evidence}\\ 1 & \text{otherwise,}\end{cases}
+  \label{eq:12-storm}
+\end{equation}
+where $g(x;\,a,b)$ is a goalpost function rising linearly (or in $\log x$) from 0 at $x=a$ to
+1 at $x=b$ and clipped (\cref{ch:13}), $h_p$ the perigee altitude in kilometres and $\BC$ the
+ballistic coefficient of \cref{ch:09}. A satellite is counted as storm-sensitive when it is
+active, below \SI{450}{km} perigee and has no propulsion evidence. Propulsion evidence is a
+detected manoeuvre or station-keeping episode (\cref{ch:04}), a holding-station orbit flag, or
+GCAT's manoeuvrable flag; its absence is not proof of no propulsion. On the live snapshot 2.7
+per cent of active satellites were storm-sensitive and 25 per cent showed no propulsion
+evidence; for the Russian group the latter was 93 per cent, a reminder that many older military
+and communications satellites in high LEO neither manoeuvre visibly nor need to.
+
+\subsection{Incidents per satellite-year}
+
+Past incidents (fragmentations, collisions, failures, anomalies; \cref{ch:14}) normalised by
+exposure give an empirical rate:
+\begin{equation}
+  \hat r_g = \frac{K_g}{\sum_{i\in g} T_i},
+  \label{eq:12-incident-rate}
+\end{equation}
+with $K_g$ the number of incidents attributed to group $g$ in the last ten years and $T_i$ the
+satellite-years each member spent in orbit in that window. With $K$ events, an approximate 95
+per cent interval for a Poisson rate is $(K\pm1.96\sqrt K)/\sum T$, adequate for $K$ above about
+20; for small $K$ use the exact chi-squared interval.
+
+\begin{workedexample}{three national rates}
+On the live snapshot: the United States group had 173 incidents over 51,380 satellite-years,
+$\hat r=3.4$ per thousand satellite-years (95 per cent: 2.9 to 3.9); Russia 54 over 15,633,
+$3.5$ (2.5 to 4.4); China 141 over 6,859, $20.6$ (17.2 to 24.0). China's rate is six times the
+others' and its interval does not overlap theirs. Before reading it as worse operation, check
+what was counted: the incident record includes fragmentation events of upper stages, which
+are counted against the launching state, alongside failures and anomalies of operating
+satellites. A rate that mixes legacy break-ups with today's
+operations answers a question nobody asked; split it by event class and decade before
+comparing.
+\end{workedexample}
+
+\section{Concentration}\label{sec:12-concentration}
+
+\subsection{Across shells, operators and countries}
+
+The Herfindahl--Hirschman index of \cref{ch:11} applies to any share. For a group spread over
+altitude shells with shares $s_k$ of its active satellites,
+$\HHI = \sum_k(100\,s_k)^2$ and the equivalent number $10\,000/\HHI$ reads as ``as
+concentrated as this many equal shells''. Concentration in few shells means the group's
+exposure is correlated: one fragmentation or one storm affects much of it. On the live
+snapshot the United States group's actives had $\HHI=3048$, as concentrated as 3.3 equal
+shells, and the Starlink constellation 3943 (2.5 shells); Russia's were spread like 15.3 equal
+shells and China's like 17.4.
+
+Applied to contributions rather than holdings, the HHI measures the concentration of risk
+caused. With a US share of 0.82 of the collision rate, the country HHI is at least
+$82^2\approx6800$: as concentrated as fewer than 1.5 equal countries. Orrery reports the top
+three countries' share instead (94 per cent) because it is easier to read, and shows Pareto
+breakdowns: the top contributors as named bars and the rest as one ``all others'' bar with
+its count.
+
+\begin{workedexample}{a sector Pareto breakdown}
+The live snapshot's sector breakdown of $\sum_{i\in g}\lambda^{\mathrm{av}}_i$ (per year, twice
+the Shapley value) was: commercial 3.420, not attributed 0.309, military and security 0.212,
+amateur 0.071, civil 0.055, academic 0.0001; total 4.067. The shares are 84.1, 7.6, 5.2, 1.7,
+1.4 and 0.002 per cent, and the sector HHI is
+$84.1^2+7.6^2+5.2^2+1.7^2+1.4^2\approx7160$, as concentrated as 1.4 equal sectors. The second
+bar is the instructive one: objects Orrery could not attribute to a sector carry more of the
+collision rate than all military and security satellites together. Before reading the military
+share as small, an analyst must ask what is hiding in ``not attributed'' (mostly debris whose
+parent launch carried no attributed payload) and report the attribution coverage with the
+breakdown.
+\end{workedexample}
+
+\subsection{What concentration does and does not mean}
+
+Concentration of risk caused is a governance fact: decisions by one operator move most of the
+expected collisions in low Earth orbit. It is not a verdict. A concentrated environment can be
+safer than a fragmented one if the dominant operator avoids well and disposes reliably; it is
+more fragile to that operator's failure or change of policy. Economists have argued that
+because each operator's satellites impose collision risk on others, prices on orbital use
+would raise the value of the whole industry \citep{rao2020orbital}; any such scheme needs an
+attribution rule, and Shapley shares are one defensible candidate.
+
+\section{Profiles and archetypes}\label{sec:12-profiles}
+
+Comparing 60 countries on eight indicators at once calls for a map. Orrery builds a profile for
+each country (and operator) with at least five objects in orbit: active satellites, share in
+LEO, debris legacy, collision-rate contribution, disposal compliance, storm-sensitive share,
+incidents per satellite-year and two-year growth. Counts and the rate contribution are
+transformed by $\log_{10}(1+x)$ to tame their heavy tails, missing values are imputed with the
+column mean (and listed), and every column is standardised to mean zero and unit variance.
+
+\subsection{Principal components}
+
+Principal component analysis finds orthogonal directions that capture most of the variance of
+the standardised matrix $\mat{Z}$ ($n$ subjects by $p$ indicators) \citep{jolliffe2002pca}.
+From the singular value decomposition $\mat{Z}=\mat{U}\mat{\Sigma}\mat{V}^{\top}$, the scores
+are $\mat{U}\mat{\Sigma}$, the loadings $\mat{V}$, and component $q$ explains
+$\sigma_q^2/\sum_r\sigma_r^2$ of the variance. A biplot \citep{gabriel1971biplot} draws the
+subjects at their first two scores and the indicators as arrows from their loadings. Orrery
+names each axis after its largest positive and negative loadings in plain words, and shows the
+map only when the first two components explain at least 60 per cent of the variance;
+otherwise a table is clearer than a misleading picture.
+
+\subsection{Ward's archetypes}
+
+Ward's hierarchical clustering merges, at each step, the two clusters whose union increases
+the total within-cluster sum of squares least \citep{ward1963hierarchical}. Cutting the tree
+at $k$ clusters gives groups of similar profiles. Orrery uses $k=\mathrm{clip}(\mathrm{round}(n/3),2,5)$,
+names each group from its centroid z-scores (``high collision-rate contribution $\cdot$ high
+actives''), and applies domain rules where a group clearly matches a known type
+(``mega-constellation operator'', ``legacy debris holder'', ``emerging fleet'').
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch12_pca}
+  \caption{Countries on the first two principal components of eight standardised indicators,
+  marked by Ward archetype. The two components explain only 48 per cent of the variance, so
+  Orrery itself withholds this map; it is drawn here to show why. Orrery live snapshot,
+  13 Nov 2026.}
+  \label{fig:12-pca}
+\end{figure}
+
+\begin{workedexample}{reading the country profile}
+On the live snapshot PC1 explained 31 per cent and PC2 17 per cent: 48 per cent together,
+below Orrery's 60 per cent threshold, so the biplot was not shown (\cref{fig:12-pca}). PC1 reads
+``more actives $\cdot$ more debris legacy'': size. Ward's five groups were: 41 countries close
+to the average; 13 with high incidents per satellite-year and many actives (Russia, China,
+France, Japan, India, ESA, Italy, South Korea and others); the United States alone, with a
+collision-rate z-score of 7.6; five ``small established fleets'' with very low disposal
+compliance (z of $-3.1$); and two ``emerging fleets'' with growth z-scores near 4.8. The
+United States is so far from everyone that it dominates the variance and is a cluster of its
+own; the rest of the map is compressed near the origin. Two lessons: with one dominant subject,
+standardised profiles describe the dominant subject and little else, and the archetype names
+(``high incidents'') describe a centroid that individual members may not share.
+\end{workedexample}
+
+\section{Life-cycle flows}\label{sec:12-flows}
+
+A last descriptive view follows objects from cradle to grave. Orrery's flow diagram (a Sankey
+chart) links the launch state (top five and ``other'') to the orbit regime (LEO, MEO, GEO,
+HEO or not recorded) and then to the end-of-life outcome of payloads and rocket bodies:
+fragmented (parent of a recorded fragmentation, anti-satellite test or collision), controlled
+re-entry, uncontrolled re-entry, graveyard (perigee more than \SI{200}{km} above
+geostationary altitude), or still in orbit, active or derelict. Debris is excluded because it
+is a product of life cycles, not a life cycle. Every object is counted once on each side of the
+middle column, so the flows into each regime equal the flows out, which Orrery tests.
+
+The diagram makes one point no table does: for most launching states the largest single
+outcome of everything ever sent to LEO is ``uncontrolled re-entry'', and for GEO it is ``still
+in orbit, derelict''. Its weakness is the classification of the past: whether an old re-entry
+was controlled is known from GCAT's disposal attribute when recorded and is otherwise counted
+as uncontrolled, which overstates uncontrolled outcomes for early crewed and cargo vehicles.
+
+\section{League tables and rank intervals}\label{sec:12-league}
+
+\subsection{Why ranks need intervals}
+
+Decision makers ask for league tables. A rank is the most fragile summary a composite
+indicator produces: small changes in normalisation, weights or aggregation reorder subjects
+whose scores are close. \citet{goldstein1996league} showed for hospital and school tables that
+most institutions cannot be separated once uncertainty is accounted for, and recommended
+intervals on ranks. \citet{saisana2005uncertainty} made the same case for composite indicators:
+propagate the modelling choices by Monte Carlo and report the distribution of each subject's
+rank.
+
+Orrery's assets tier scores each group on hazard (mission-loss probability), exposure
+(catastrophic-collision probability, share in high-flux cells, close approaches per active),
+vulnerability (storm-sensitive share, share without propulsion evidence) and coping, with the
+INFORM aggregation of \cref{ch:13}. For the league table it draws 400 alternative composites,
+each with a random normalisation, random weights, a random aggregation rule and one indicator
+dropped, recomputes every group's rank, and reports the 5--95 per cent interval.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ch12_rank_intervals}
+  \caption{The top 20 countries by assets-tier composite risk faced, with the 5--95 per cent
+  rank interval from 400 Monte Carlo draws over normalisation, weights, aggregation and
+  indicator set. Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:12-ranks}
+\end{figure}
+
+\Cref{fig:12-ranks} is the honest version of the league table. The United States ranks first
+as published, but its interval runs from 1 to 24. Ukraine, second, has an interval of 1 to 7;
+the ``TBD'' owner group, sixth, 1 to 6. Countries with few satellites in crowded shells move
+by ten or twenty places between draws. A reader can say that a dozen countries are among the
+most exposed; she cannot say which is first.
+
+\begin{orrerybox}[: rank intervals]
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}assets.\allowbreak{}groups.\allowbreak{}rank\_intervals} uses
+\orrery{orrery.\allowbreak{}risk.\allowbreak{}core.\allowbreak{}aggregate.\allowbreak{}monte\_carlo\_composite} over the risk-faced indicators of
+all peers in the same dimension (goalposts from the indicator registry), and returns for each
+group the median rank and the 5th and 95th percentiles; rank 1 is most at risk. The league
+payload (\texttt{assets\_data}, \texttt{groups:country}) carries
+\texttt{rank}, \texttt{rank\_lo}, \texttt{rank\_hi}, \texttt{score\_lo} and
+\texttt{score\_hi} for each row.
+\end{orrerybox}
+
+\begin{holebox}[: a published score outside its own interval]
+\textbf{What is missing.} The Monte Carlo draws vary normalisation, weights, aggregation and
+indicator set, but the published score also applies INFORM's min-override (a dimension at 6 or
+more holds the composite up), which the draws do not. \textbf{Which way it biases.} For groups
+held up by the override, the score interval sits below the published score: the United States
+scored 7.57 with an interval of 3.3 to 6.9 on the live snapshot. Rank intervals of such groups
+are too wide towards lower ranks. \textbf{How big.} Up to several score points for the
+groups with one extreme dimension, which are exactly the ones a reader looks at first.
+\textbf{What would fix it.} Apply the override inside each Monte Carlo draw (and draw the
+override threshold itself as one of the structural choices), so that the interval and the
+published score describe the same model.
+\end{holebox}
+
+\section{Looking ahead for a group}\label{sec:12-ahead}
+
+Two forecasts complete a group's page. The first is deployment: for constellations with an
+announced size and date, Orrery draws the path from today's count to the announcement times a
+realisation factor, because announced constellations have historically been built late and
+partly. On the live snapshot Starlink had 11,188 satellites in orbit against an announced
+19,000 by 2031. The second is re-entries: the expected number of the group's objects that will
+re-enter next year, from a negative-binomial count model of past re-entries with the number of
+objects in orbit as an offset, or, for constellations, from the screening lifetime of each
+object (\cref{ch:09}).
+
+\begin{holebox}[: screening lifetimes for satellites that hold their orbits]
+\textbf{What is missing.} The screening lifetime of an active satellite assumes it stops
+manoeuvring today. For a station-keeping constellation that is false until the operator decides
+to retire each satellite. \textbf{Which way it biases.} Upwards, strongly, for constellations
+in low shells. \textbf{How big.} On the live snapshot the lifetime model forecast 4,442 Starlink
+re-entries in 2026 against 670 observed in 2025, a factor of more than six; the count model used
+for countries, which learns from past re-entries, gave plausible numbers (576 for the United
+States in 2026 against 1,029 observed in 2025). \textbf{What would fix it.} For active
+manoeuvrable satellites, forecast re-entries from a retirement model (age at disposal from the
+constellation's own history, with a Weibull fitted as in \cref{ch:11}), and apply the drag
+lifetime only from the assumed end of mission. Orrery now does a simpler version: manoeuvrable
+active satellites re-enter at the disposal rate observed for their constellation (else one in
+five years), and the atmosphere tier skips natural-decay dates for station-kept satellites. The
+Starlink forecast for 2026 falls from 4,442 to 788.
+\end{holebox}
+
+\section{Summary}\label{sec:12-summary}
+
+\begin{itemize}
+  \item Groups (country, sector, mission, operator, constellation) are definitions, and the
+        definition changes the answer; launching state is not operator.
+  \item Risk faced is the no-avoidance catastrophic probability $P_1$; the risk an operator
+        carries is $\Ploss$, which adds untracked \SIrange{1}{10}{cm} debris and credits
+        avoidance. For large LEO satellites the small debris dominates.
+  \item The Shapley value of a pairwise collision game is half the sum of the group's objects'
+        rates; shares are $\sum_{i\in g}\lambda_i/\sum_i\lambda_i$, exact and additive. With
+        avoidance, rates are reduced before attribution.
+  \item Collision rate, debris-generating potential and object count rank countries
+        differently; show all three.
+  \item HHI and equivalent numbers summarise concentration across shells or contributors;
+        concentration is a governance fact, not a verdict.
+  \item PCA maps and Ward archetypes are descriptive and fail when one subject dominates;
+        league tables need rank intervals, and the intervals must use the same model as the
+        published score.
+\end{itemize}
+
+\begin{exercises}
+  \item Three groups own objects with pairwise rates $c_{AB}=4$, $c_{AC}=2$, $c_{BC}=0$ and
+        within-group rates $c_{AA}=1$, $c_{BB}=0$, $c_{CC}=3$ (per $10^{-3}$ per year).
+        Compute the Shapley values by \cref{eq:12-shapley} over all six orderings and check
+        them against $\tfrac12\sum_{i\in g}\lambda_i$.
+  \item Show that the Shapley value of a unanimity game on a coalition $T$ gives $v/|T|$ to
+        each member of $T$, and use this to generalise the derivation of
+        \cref{sec:12-caused} to a game over triples.
+  \item ($\star$) A scenario model's 50-year debris count is not pairwise. Explain why
+        $\tfrac12\sum\lambda_i$ no longer gives its Shapley value, and estimate how many
+        orderings \orrery{shapley\_mc} needs for a standard error below one per cent of the
+        largest share with 15 players.
+  \item Using \cref{eq:12-fsmall}, compute $\Fsmall A$ for a \SI{1}{m^2} CubeSat and a
+        \SI{30}{m^2} broadband satellite at \SI{550}{km} with the reference profile
+        (\orrery{small\_debris.\allowbreak{}small\_debris\_flux(550)}). Which term of \cref{eq:12-ploss}
+        dominates for each if $\varepsilon=0.2$ and $\lambda=10^{-3}$ per year?
+  \item Derive the exponent $b$ in the small-debris derivation from the ESA 2025 figure of
+        ``over 50,000 objects larger than \SI{10}{cm}'' instead of 54,000. How sensitive is
+        $r$?
+  \item Compute the HHI and equivalent number for a constellation whose actives sit 60 per
+        cent in one shell and 20 per cent in each of two others. How much would moving 1,000
+        of 10,000 satellites from the first shell to a new one reduce the HHI?
+  \item Coding. With the demo database, run \texttt{orrery analyze} and compare each country's
+        share of objects, of collision rate and of debris-generating potential. Which country
+        has the largest ratio of potential to objects, and why?
+  \item Coding. Recompute the country PCA with the United States removed. How much variance
+        do PC1 and PC2 now explain, and do the archetypes change?
+  \item ($\star$) Critique: ``Country X causes 82 per cent of collision risk in LEO and should
+        pay 82 per cent of the cost of debris removal.'' Discuss attribution by launching
+        state, risk caused versus potential harm, avoidance credit, and the difference
+        between a fair share of an expectation and responsibility for an outcome.
+  \item Read \citet{goldstein1996league} and list three practices from hospital league tables
+        that Orrery's asset league follows and one it does not.
+  \item ($\star$) Design a change to the Monte Carlo in \orrery{rank\_intervals} that applies
+        the min-override in every draw. Predict the effect on the United States' score interval
+        and rank interval, then test the prediction on the demo data.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{shapley1953value} is short and readable; \citet{shorrocks2013decomposition} is the
+best guide to using Shapley values for decompositions in practice. For principal components and
+biplots read \citet{jolliffe2002pca} and \citet{gabriel1971biplot}; for clustering,
+\citet{ward1963hierarchical}. The OECD/JRC handbook \citep{oecd2008handbook} covers profiling,
+clustering and uncertainty for composite indicators; \citet{saisana2005uncertainty} and
+\citet{goldstein1996league} are the essential reading on why ranks need intervals.
+\citet{mcknight2021identifying} shows how ranking criteria for derelicts are built and argued,
+and \citet{rao2020orbital} is the economic case for pricing the risk that each operator imposes
+on others.
+\end{furtherreading}

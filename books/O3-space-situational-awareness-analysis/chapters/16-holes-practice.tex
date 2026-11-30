@@ -1,0 +1,492 @@
+% Chapter 16: Holes, honesty and practice (writer W4)
+\sloppy
+\chapter{Holes, honesty and practice}\label{ch:16}
+
+Every chapter of this book has ended with what the data and the model cannot say. This last
+chapter gathers those holes into one catalogue, because an analyst who briefs a decision maker
+needs them all in view at once: which way each one biases a result, roughly how much, and what
+would close it. It then turns to the three practical disciplines that separate public SSA
+analysis from opinion: validation (hindcasts and cross-checks against independent published
+figures, done honestly when the figures disagree), communication of risk to people who must act
+on it, and the licensing and ethics of working with data that other organisations collect and
+that concerns other states' assets. It closes with open research problems, most of which a
+graduate student could start on with Orrery and a term.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Explain, for each major hole in public SSA data and models, the direction and rough size
+        of the bias it introduces and what would fix it.
+  \item Compute and interpret hindcast skill measures, and critique a cross-check between
+        quantities with different definitions.
+  \item Interpret the gap between the public catalogue and modelled populations, and compute the
+        share of a satellite's risk that comes from objects no catalogue holds.
+  \item Draft a risk brief for a decision maker that states numbers, ranges, sources and what is
+        not included.
+  \item Explain the licence terms that govern Orrery's sources and critique the ethics of
+        publishing attributions and rankings of states and operators.
+\end{itemize}
+\end{outcomes}
+
+\section{A catalogue of holes}\label{sec:16-holes}
+
+\Cref{tab:16-holes} lists the holes met in this book. Each row names what is missing, which way
+the omission pushes the results, how big the effect is when we can say, and the remedy. Three
+patterns run through the table.
+
+First, almost every hole biases risk \emph{low}. The public catalogue misses small, classified and
+not-yet-catalogued objects; survivor reconstructions miss objects that have re-entered; incident
+records miss events nobody reported. The exceptions (treating every collision as catastrophic,
+treating unknown actives as non-manoeuvrable for vulnerability, counting maximum $\Pc$ as $\Pc$)
+were mostly removed in the 2026 review of Orrery's models or are now reported separately.
+
+Second, the largest holes are \emph{structural}, not statistical. No amount of data from the
+same sources narrows them; only a different kind of data (sensors for smaller objects, operator
+ephemerides, masses from owners) or a different model does.
+
+Third, several holes interact with time and so do not cancel in ratios to a reference year
+(\cref{sec:13-ratios}): coverage of past reconstructions, the bus mix of the active fleet, the
+inclination mix of new shells, and the catalogue's own size threshold.
+
+\begin{table}[p]
+\centering
+\small
+\caption{A catalogue of holes in public-data SSA analysis. ``Low'' means the hole makes the
+reported risk lower than the truth. Chapter of first treatment in brackets.}
+\label{tab:16-holes}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Hole & What is missing or wrong & Bias & Size and fix \\
+\midrule
+Size threshold (\ref{ch:03}) & Objects below about 10\,cm in LEO, about 1\,m in GEO & Low & 1.5 million objects of 1--10\,cm vs 47,000 catalogued; use MASTER/ORDEM fluxes for mission loss \\
+Uncatalogued and classified objects (\ref{ch:03}) & Military payloads withheld from the public catalogue; analyst objects & Low & Several thousand; cross-check with other catalogues \\
+GP accuracy, no covariance (\ref{ch:04}) & Public element sets carry no covariance; errors grow along-track by km per day & Either & $\Pc$ dilution; calibrate error models against SupGP or operator ephemerides \\
+Status staleness (\ref{ch:03}) & Operational status codes lag failures by months & Low for vulnerability & Infer from manoeuvre evidence with expiry \\
+Manoeuvrability (\ref{ch:07}) & Inferred from names, regime and detected manoeuvres & Either & Operator declarations; 90-day expiry of evidence \\
+Sizes and masses (\ref{ch:06}) & Areas and masses from defaults when DISCOS is absent & Low before bus table & Factor 15 for some buses; bus table, owner data \\
+Latitude structure (\ref{ch:05}) & Shell averaging ignores where orbits crowd & Either & 0.6--2.6 by pair type; latitude-resolved kernel \\
+Survivor reconstruction (\ref{ch:05}) & Re-entered objects missing from past years & Low (past) & Coverage 0.55--0.9; coverage correction, archived element sets \\
+Debris dating (\ref{ch:14}) & Fragments carry the parent's launch date & Misplaces in time & Up to 16 years; date by first appearance \\
+Cataloguing lag (\ref{ch:08}) & Fragments catalogued weeks to years after a breakup & Low (recent) & First count well below final; wait or model \\
+Solar activity (\ref{ch:09}) & Future cycles unknown beyond about one cycle & Either & Factor 2 in density; scenarios, wider bands beyond 25 years \\
+B* in lifetimes (\ref{ch:09}) & B* absorbs the density model's errors at fit time & Either & Refit ballistic coefficients from observed decay \\
+Casualty area (\ref{ch:10}) & One casualty area for all demise classes; designed-for-demise disputed & Either & Factor several; demise classes with ranges \\
+Population grids (\ref{ch:10}) & Static gridded population, no time of day & Either & Small for expectations; matters for single events \\
+Service status (\ref{ch:11}) & Most systems judged on orbit data only & Low for outages & Broadcast health, operator notices \\
+Incident record (\ref{ch:14}) & Curated selection plus detectors since Orrery began & Low & Unknown; fragmentation histories, cross-check with NASA records \\
+Deliberate events (\ref{ch:14}) & ASAT tests are decisions, not draws from a rate & Mixed into tails & Treat as scenarios \\
+Scenario realism (\ref{ch:15}) & Repeat-launch assumptions miss regime changes & Low (growth) & Hindcast ratio 0.45; announced deployments \\
+Licences (\ref{ch:03}) & Some data cannot be republished & Limits what can be shown & Aggregates only; label layers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What the catalogue does not see}
+The size threshold is the largest hole, and it is worth quantifying.
+\Cref{fig:16-holes}(a) sets Orrery's public catalogue on the live snapshot (36,599 objects in orbit)
+against ESA's figures of November 2026 \citep{esa2026bythenumbers}: about 47,390 objects regularly
+tracked and catalogued by all networks, and, from the MASTER-8 model, 68,450 objects larger than
+10\,cm, 1.5 million between 1 and 10\,cm and 230 million between 1\,mm and 1\,cm. The public US
+catalogue holds about three quarters of what all networks track and about half of the modelled
+population above 10\,cm. Below 10\,cm it holds nothing.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch16_holes}
+  \caption{(a) Objects in Earth orbit: Orrery's public catalogue in orbit and ESA's tracked count
+  (solid) against ESA's modelled population by size (hatched). Log scale. (b) Orrery's hindcast of
+  the LEO catalogue: the business-as-usual model started from the survivor-reconstructed 2015
+  population predicts 12,975 objects in 2026 against 28,655 catalogued. Sources: ESA Space Debris
+  Office, ``Space debris by the numbers'', updated 2 November 2026 (MASTER-8, reference population
+  02/2026) \citep{esa2026bythenumbers}; Orrery live snapshot, 13 Nov 2026.}
+  \label{fig:16-holes}
+\end{figure}
+
+\begin{workedexample}{how much of a satellite's risk is invisible?}
+A satellite with a cross-section of $A=10\,\si{\metre\squared}$ at 550\,km sees, from the public
+catalogue, a flux of catalogued objects $F_{\mathrm{cat}}\approx2\times10^{-5}$ per square metre per
+year, so an expected $\lambda_{\mathrm{cat}}=F_{\mathrm{cat}}A=2\times10^{-4}$ catalogued impacts per
+year before avoidance. If the operator avoids all but 1\,\% of them, the residual is
+$2\times10^{-6}$ per year. Objects of 1--10\,cm cannot be avoided, because nobody tracks them.
+Scaling the catalogued flux by the ratio of modelled populations (1.5 million to about 68,000, a
+factor of 22, assuming similar spatial distributions, which is approximate), the 1--10\,cm flux is
+about $4.4\times10^{-4}$ per square metre per year, and the expected impacts
+$4.4\times10^{-3}$ per year. Even if only one in ten such impacts ends the mission, the
+mission-loss rate from untracked debris, $4.4\times10^{-4}$ per year, is two hundred times the
+residual catalogued rate. This is why Orrery reports the probability of mission loss (residual
+catalogued risk plus small-debris flux times area, \cref{ch:12}) separately from the probability of
+a catastrophic collision with a catalogued object, and why every collision rate in the book carries
+the label ``public US catalogue, objects $\ge$ about 10\,cm''.
+\end{workedexample}
+
+\begin{holebox}[: what is withheld is not missing at random]
+The public catalogue omits objects whose owners do not want them public, and analyst objects
+(tracked but not identified). These are not a random sample: they are concentrated among military
+payloads, in particular orbits, with particular manoeuvre behaviour. An analysis that scales the
+public catalogue up to a modelled total assumes the missing objects look like the visible ones,
+which is false for exactly the subset most relevant to security questions. Collision rates in the
+shells such payloads use are biased low by an unknown amount; conjunction screening against them is
+impossible from public data. The only remedies are other catalogues (commercial radar and optical
+networks, amateur observers' element sets) with their own licences, and explicit statements that
+the analysis does not cover these objects.
+\end{holebox}
+
+\section{Validation}\label{sec:16-validation}
+
+A model of the orbital environment cannot be validated in the way a structural model can, by
+loading a specimen to failure. There is one environment, its future has not happened, and its
+past is recorded by the same catalogue the model is built from. Validation is therefore a set of
+weaker checks, each answering a narrower question.
+
+\subsection{Hindcasts}
+A hindcast starts the model at a past date, with only the information available then, and compares
+its prediction with what happened. Orrery's orbits assessor runs one automatically: the
+business-as-usual scenario started from the survivor-reconstructed LEO population of 2015 (11,247
+objects), with the deployment rates of 2012--2014. It predicts 12,975 catalogued LEO objects in
+2026; the catalogue holds 28,655 (\cref{fig:16-holes}(b)), a ratio of 0.45.
+
+Three measures summarise a hindcast. The \emph{ratio} $\hat y/y$ (0.45) or its logarithm
+($\ln0.45=-0.80$) measures bias. The \emph{coverage} of the forecast intervals, the share of
+hindcast outcomes inside the stated 90\,\% bands over many start years and quantities, measures
+whether the bands are honest: a model whose 90\,\% bands contain the outcome half the time is
+overconfident. And a \emph{skill score} against a naive reference, such as
+\begin{equation}
+  \mathrm{SS} = 1 - \frac{\left|\ln(\hat y/y)\right|}{\left|\ln(y_{\mathrm{naive}}/y)\right|},
+  \label{eq:16-skill}
+\end{equation}
+asks whether the model beats a forecast of ``no change'' ($y_{\mathrm{naive}}=y_{2015}$). For the
+Orrery hindcast, $\ln(11{,}247/28{,}655)=-0.94$ and $\mathrm{SS}=1-0.80/0.94=0.15$: the physical
+model is barely better than assuming nothing changes.
+
+The lesson is not that the model is wrong; it is that the model answered a question nobody asked.
+Its physics (drag, collisions, explosions) is fine over a decade; its \emph{inputs} assumed the
+2012--2014 launch rate would continue, and the constellation era doubled the population. The
+dominant uncertainty in a decade-scale forecast of the catalogue is human behaviour, which is why
+Orrery's forecasts are scenarios (\cref{ch:15}), and why the hindcast statement is printed under
+every forecast it makes.
+
+\begin{holebox}[: hindcasts on survivor reconstructions flatter the model]
+Orrery's hindcast starts from objects still catalogued today, so the 2015 starting population
+already excludes objects that re-entered between 2015 and 2026. A model run from the true 2015
+population would carry those objects, and remove them by drag; the reconstruction removes them by
+omission. For catalogue counts the two biases partly cancel; for collision rates they do not,
+because the missing objects were preferentially in low, fast-decaying shells. A proper hindcast
+needs the element sets as published at the start date (Space-Track and CelesTrak archives) and a
+frozen copy of the model's inputs as they were known then. Orrery stores only what it has ingested
+since it was installed; building a reference archive of historical catalogues for hindcasting is
+one of the open problems of \cref{sec:16-open}.
+\end{holebox}
+
+\subsection{Cross-checks against published figures}
+The second check compares Orrery's numbers with independent published ones. Three examples show
+that a cross-check is informative only when the definitions match, and that a disagreement is
+often more instructive than an agreement.
+
+\begin{description}
+  \item[Tracked objects.] Orrery's public catalogue holds 36,599 objects in orbit; ESA counts about
+        47,390 tracked and catalogued \citep{esa2026bythenumbers}. The difference (23\,\%) is the
+        withheld and analyst objects and the catalogues of other networks. The figures measure
+        different things and agree once that is said.
+  \item[The CRASH clock.] \citet{thiele2025crash} give 164 days in 2018 and 5.5 days in June 2025.
+        Orrery's clock on the current catalogue is 9.0 days; its survivor reconstruction gives
+        26.5 days on 1 July 2025 and 19,752 days on 1 July 2018. The 2025 values are within a
+        factor of five; the 2018 values differ by a factor of 120, and the ratio 2018/2025 is 30 in
+        the paper but 750 in Orrery. The definitions differ (Orrery uses physical cross-sections
+        of catalogued objects and its own manoeuvrability evidence, the paper its own close-approach
+        counting; Orrery's method card says ``compare trends, not the numbers''), and the
+        survivor reconstruction of 2018 lacks the satellites that re-entered since. Orrery's 2018
+        goalpost for the CRASH clock is therefore probably far too long, which is one reason its
+        score is saturated (\cref{sec:13-uncertainty}).
+  \item[Disposal compliance.] ESA reports that about 90\,\% of rocket bodies in LEO meet the
+        25-year re-entry standard and about 80\,\% the 5-year one \citep{esa2025ser}. Orrery's
+        indicators give 95\,\% and 90\,\% on the live snapshot. The populations differ: ESA's figures
+        are for rocket bodies, Orrery's for payloads and stages whose missions ended in the last ten
+        years and that reached LEO, and Orrery judges ``meets the rule'' from a remaining-lifetime
+        model whose ballistic coefficients carry the B* problem of \cref{ch:09}. Aligning the
+        populations (rocket bodies only, the same years) is the first step of any reconciliation; the
+        second is to check the lifetime model against objects that have already re-entered, for which
+        the outcome is known.
+  \item[Environment index.] ESA's health index stood at level 4 in 2025 against a sustainability
+        threshold of 1, and the 2014 environment was about three times the threshold
+        \citep{esa2025healthindex}, so ESA's index rose by about a third between 2014 and 2025.
+        Orrery's proxy rose by a factor of 3.1 over the same years on its survivor reconstruction
+        (and stands at 7.5 times its 2014 value on the current catalogue). ESA's index propagates
+        each object's consequences over 200 years and credits compliance with mitigation
+        guidelines; Orrery's proxy is a static product of collision probability and breakup
+        consequence. The disagreement says that the static proxy over-weights the growth of
+        well-behaved, short-lived constellation satellites. It is a reason to label the proxy as
+        such, not to tune it until it matches.
+\end{description}
+
+\begin{holebox}[: agreement with a published figure is not validation]
+Cross-checks are tempting to over-read in both directions. Two estimates built from the same
+public catalogue with similar methods will agree, and their agreement says nothing about the
+catalogue's holes. Conversely, a factor-of-ten disagreement between Orrery's CRASH clock and the
+paper's says nothing about which is right until the definitions are aligned. The disciplined
+practice is to state, for every cross-check, what is shared between the two estimates (data,
+model, assumptions), what differs, and therefore what the comparison can and cannot test. A
+cross-check against a figure that used the same data is a check of arithmetic, which is useful,
+but it is not a check of the world.
+\end{holebox}
+
+\subsection{Calibration of forecast intervals}
+A forecast with intervals is \emph{calibrated} if outcomes fall inside its $q$-intervals a fraction
+$q$ of the time. For an ensemble forecast with predictive distribution $\hat F_k$ for outcome $y_k$,
+the probability integral transform
+\begin{equation}
+  u_k = \hat F_k(y_k)
+  \label{eq:16-pit}
+\end{equation}
+is uniform on $[0,1]$ when the forecasts are calibrated: 90\,\% of the $u_k$ lie between 0.05 and
+0.95, half between 0.25 and 0.75. A histogram of $u_k$ diagnoses the failure: a U shape means the
+intervals are too narrow (overconfident), a hump too wide, a slope a bias. The derivation is one line:
+if $y_k\sim F_k$ and $\hat F_k=F_k$ is continuous, $\Pr(u_k\le x)=\Pr(y_k\le F_k^{-1}(x))=x$.
+
+\begin{workedexample}{one hindcast outcome on the PIT scale}
+Orrery's business-as-usual hindcast from 2015 gives a median of 12,975 LEO objects in 2026. Suppose,
+generously, that its 90\,\% band had run from 10,000 to 17,000. The outcome, 28,655, lies far above the
+95th percentile: $u\approx1$. One such outcome proves little, but a set of hindcasts from 2005, 2010
+and 2015 for the catalogue, the collision rate and the re-entered mass, all landing at $u\approx1$,
+would show that the bands describe parameter uncertainty within a scenario and not the uncertainty
+of the future, which is the distinction \cref{ch:15} draws between scenarios and predictions.
+\end{workedexample}
+
+\subsection{Internal checks}
+The third kind of validation is internal: known-answer tests, conservation checks and invariances.
+Orrery's test suite checks, among other things, that the latitude-resolved flux kernel reproduces
+the ratios of \cref{ch:05} (0.79 for $53^\circ\times53^\circ$, about 2.6 for SSO against
+$82.5^\circ$), that the source--sink simulator conserves objects (launched minus removed equals
+the change in population, through the accumulators of \orrery{orbits\_model.simulate}), that PELT
+flags a false change point in fewer than 5\,\% of pure-noise series, and that waterfalls sum
+exactly. Internal checks catch errors of implementation; they cannot catch errors of conception.
+
+\section{Communicating risk to decision makers}\label{sec:16-communicating}
+
+A risk analysis is finished when someone who must decide has understood it, not when the numbers
+are right. Twenty years of risk-communication research \citep{fischhoff1995risk} and the later
+evidence on uncertainty \citep{spiegelhalter2017risk,vanderbles2019communicating} give consistent
+advice: get the numbers right, tell people what they mean, show that you have done what you
+recommend, and treat the audience as partners who can handle ranges. For SSA this becomes a short
+discipline.
+
+\begin{enumerate}
+  \item \emph{Start with the decision.} ``Should we raise the orbit of this mission?'' needs the
+        probability of mission loss over its lifetime under each option, not the environment
+        index.
+  \item \emph{Use frequencies and natural units.} ``About once every 23 years (14 to 67)'' is
+        understood; ``a recurrence rate of 0.044 per year'' is not. ``1 in 1,529'' for a casualty
+        expectation; ``9 days'' for the CRASH clock with the sentence that defines it.
+  \item \emph{Give ranges, and say what they are.} Distinguish ``other reasonable modelling
+        choices would give 3.9--5.3'' (a score interval) from ``90\,\% of simulated futures''
+        (a fan) and from ``a scenario we chose'' (a line).
+  \item \emph{Separate the hazard from its likelihood and its consequence.} A 1,000-fragment
+        breakup at 550\,km is a consequence; its probability next year is a separate number;
+        the shells it would affect a third.
+  \item \emph{Name the sources and the holes.} Every number in a brief carries its source and
+        date; every brief carries a ``not included'' list.
+  \item \emph{Do not do arithmetic the audience cannot check.} Prefer ``doubled'' to ``+0.79 on
+        the score''.
+\end{enumerate}
+
+\begin{workedexample}{a one-paragraph brief}
+\emph{Question:} Is the risk to our satellites at 550\,km growing? \emph{Answer:} Yes. The
+expected rate of collisions among catalogued objects roughly doubled in the year to November
+2026 (812 to 1,599 per thousand years, Orrery analysis of the public US catalogue), and 450--500\,km
+contributed 90\,\% of the increase, mostly through new constellation satellites. Your satellites'
+probability of a catastrophic collision with a catalogued object this year, after your avoidance
+manoeuvres, is about 2 in a million each; the probability of losing a mission to untracked
+1--10\,cm debris is roughly 100 to 200 times larger and cannot be reduced by manoeuvres. These
+estimates rest on public data, are uncertain by a factor of two to three, and do not include
+classified objects or deliberate attacks. \emph{Recommended action:} shielding review for the next
+build; no change of altitude justified by this analysis alone.
+\end{workedexample}
+
+\section{Licensing and ethics of public SSA}\label{sec:16-ethics}
+
+\subsection{Licences}
+Public data are not unencumbered data. Orrery's sources fall into four groups, and each sets limits
+on what an analyst may publish.
+\begin{description}
+  \item[Space-Track.] The US catalogue and its element sets, conjunction messages and decay
+        predictions are available after accepting a user agreement \citep{spacetrack2026agreement}
+        that restricts redistribution. Orrery uses Space-Track data for aggregates only; its
+        public view can exclude Space-Track sources entirely
+        (\texttt{ORRERY\_PUBLIC\_EXCLUDE\_SOURCES}), and this book shows only aggregates.
+  \item[Attribution licences.] GCAT \citep{mcdowell2026gcat} and the GFZ geomagnetic indices are
+        CC BY 4.0: reuse is free with attribution, which Orrery puts wherever they are used.
+  \item[Non-commercial licences.] The Secure World Foundation ASAT data and the SILSO sunspot
+        numbers are CC BY-NC 4.0. Orrery keeps them in a separate licence layer
+        (\texttt{ccbync}), labels every payload built from them and never mixes them silently
+        into a product that might be sold.
+  \item[Cited, not reproduced.] Reference values from ESA and NASA (the health index, the
+        MASTER-8 populations) are quoted with citations, never redrawn on Orrery's scales as if
+        they were Orrery's.
+\end{description}
+
+\subsection{Ethics}
+Licences say what may be published; ethics asks what should be. Public SSA analysis raises at least
+four questions.
+\begin{enumerate}
+  \item \emph{Attribution and blame.} A Shapley share of the collision rate (\cref{ch:12}) is an
+        attribution of risk to a state or operator. Published in a league table, it reads as
+        blame. The analysis must say what the share measures (contribution to a modelled rate
+        among catalogued objects, given today's assumptions), show its interval, and avoid
+        language that implies intent where none is evidenced.
+  \item \emph{False accusations.} An automatic fragmentation detection names a parent object and
+        hence an owner. A false positive (\cref{sec:14-detectors}) published as fact can damage a
+        reputation or a diplomatic position. Detected incidents stay provisional and unverified
+        until a person confirms them against independent evidence.
+  \item \emph{Dual use.} Conjunction screening, manoeuvre detection and pass predictions of
+        military satellites are SSA, and they are also targeting information. Publishing
+        aggregates and environment-level results is low-risk; publishing precise predictions for
+        specific security-relevant objects deserves thought, even when the inputs are public.
+  \item \emph{Equity of exposure.} Re-entry risk falls on populations under the ground tracks,
+        mostly in countries that launch little \citep{byers2022unnecessary}; aviation exposure
+        is concentrated in busy airspace \citep{wright2025airspace}. Orrery's risk-transfer view
+        (risk borne versus objects launched, \cref{ch:10}) exists to make that visible.
+\end{enumerate}
+
+\begin{orrerybox}[: provenance, licences and the demo wall]
+Every Assessment carries a provenance block built by \orrery{assessment.provenance}
+(\orrery{orrery/risk/core/assessment.py}): sources with licence and data age, method cards,
+caveats and a demo flag. On demo data every source is relabelled centrally, whatever the caller
+passed, so a synthetic page can never be presented as real:
+\begin{lstlisting}
+    if demo:   # on demo data every data source is synthetic: say so
+        keep = {"orrery", "curated", "curated_systems"}
+        refs = [r if (r.key in keep or r.key.endswith("_demo")) else
+                r.model_copy(update={"key": f"{r.key}_demo",
+                    "label": r.label if "demo" in r.label.lower()
+                             else f"{r.label} (demo data)"})
+                for r in refs]
+\end{lstlisting}
+Licensed records (\texttt{access} other than \texttt{public}) are filtered out of every public read
+in \orrery{store.repo.load}, and only internal code may pass \texttt{public\_only=False}. Incident
+payloads that use CC BY-NC rows carry a \texttt{licences} list (\orrery{analysis.licences\_for})
+with the terms and the attribution the page must display. Demo databases name every source with a
+\texttt{\_demo} suffix, number objects from 700000 and show a \emph{Demo data} badge; the web app's
+built-in sample data (numbers from 900000) appears only in an explicit mock mode. On the live
+snapshot of 13 November 2026, the orbits assessment lists seven sources, from the CelesTrak SATCAT
+(free, with attribution) to ``ESA Space Environment Report (reference values quoted only)''.
+\end{orrerybox}
+
+\section{A checklist for public SSA analysis}\label{sec:16-checklist}
+
+The chapters of this book can be condensed into a checklist to run before any result leaves the
+analyst's desk.
+\begin{enumerate}
+  \item \emph{Population.} Which catalogue, which size threshold, which date? Are withheld and
+        analyst objects included? Is any past population a survivor reconstruction, and with what
+        coverage? (\cref{ch:03,ch:05})
+  \item \emph{Orbits.} Mean or osculating elements, which propagator, how old are the element sets,
+        what is the position uncertainty at the time of interest? (\cref{ch:02,ch:04})
+  \item \emph{Sizes, masses, manoeuvrability.} Where does each come from (owner data, DISCOS, bus
+        table, defaults)? How sensitive is the result to a factor of two in each?
+        (\cref{ch:06,ch:07})
+  \item \emph{Probabilities.} Is every $\Pc$ a covariance-based estimate or an upper bound? Is
+        dilution flagged? Which hard-body radius convention? (\cref{ch:06})
+  \item \emph{Drag and lifetimes.} Which density model and solar-cycle prediction? Are ballistic
+        coefficients fitted from decay or taken from B*? (\cref{ch:09})
+  \item \emph{Composites.} Are the goalposts stated and sourced? Did an override set the status? Do
+        the intervals contain the reported score? (\cref{ch:13})
+  \item \emph{Change.} Could a convention, a new sensor or a partial ingest have produced the
+        change? Is the trend test corrected for autocorrelation? (\cref{ch:14})
+  \item \emph{Forecasts.} Scenario or prediction? What is not included? What does the hindcast say?
+        Does the model reproduce the observed record? (\cref{ch:15})
+  \item \emph{Sources and licences.} Is every number sourced and dated? May it be republished? Is
+        demo or synthetic data clearly marked? (\cref{ch:03}, \cref{sec:16-ethics})
+  \item \emph{Words.} Does the summary say what the number means, how sure we are and what to do?
+        (\cref{sec:16-communicating})
+\end{enumerate}
+Orrery automates parts of this list (provenance, demo labels, basis labels on every reconstructed
+point, Pc kinds, override sentences, ``not included'' lists), which is the main reason to build
+analyses on a tool rather than in one-off scripts: the checks are applied every time.
+
+\section{Open research problems}\label{sec:16-open}
+
+The holes of \cref{tab:16-holes} point to research that public-data SSA needs. Each of the
+following is a plausible thesis topic, and each can start from Orrery.
+\begin{enumerate}
+  \item \emph{A historical catalogue archive for hindcasting.} Reconstruct the catalogue as
+        published on each date since about 2000 from archived element sets, so that hindcasts
+        and reference years do not rely on survivors.
+  \item \emph{Public covariance realism.} Calibrate GP error models per regime and object class
+        against SupGP and operator ephemerides, and test whether calibrated covariances make
+        public $\Pc$ estimates useful for counting high-risk events (\cref{ch:04,ch:06}).
+  \item \emph{Small-debris risk from public data.} Combine published MASTER/ORDEM flux tables
+        with catalogue-derived spatial structure to give per-shell, per-inclination 1--10\,cm
+        fluxes with honest uncertainty.
+  \item \emph{Manoeuvrability and avoidance from public data.} Estimate per-operator avoidance
+        residuals from element-set histories and conjunction records, and quantify their
+        uncertainty (\cref{ch:07}).
+  \item \emph{Correlated structural uncertainty.} Replace the independent structural sigmas of
+        \cref{ch:13} with a joint model in which shared inputs (cross-sections, masses) move
+        indicators together.
+  \item \emph{Deliberate-event scenarios.} Build defensible scenario sets for ASAT tests and
+        other deliberate fragmentations, separate from accidental rates (\cref{ch:14,ch:15}).
+  \item \emph{Capacity-based goalposts.} Derive goalposts for exposure indicators from
+        environmental capacity studies rather than past years.
+  \item \emph{Atmospheric loading.} Narrow the factor-of-several uncertainty in alumina and black
+        carbon from re-entries and launches (\cref{ch:10}), and connect it to stratospheric
+        chemistry.
+  \item \emph{Communication experiments.} Test with real decision makers which presentations of
+        scores, fans and scenarios lead to better decisions.
+\end{enumerate}
+
+\section{Summary}\label{sec:16-summary}
+
+Public-data SSA analysis has many holes, and nearly all of them make risk look smaller than it is:
+objects too small, too secret or too recently created to be catalogued; past populations rebuilt
+from survivors; incident records that are selections. The largest are structural and can be closed
+only by new kinds of data. Validation is necessarily weak: hindcasts test the model against a past
+reconstructed from the same catalogue (Orrery's decade hindcast missed half the growth, a skill of
+0.15 against no change), cross-checks test it against figures with different definitions (Orrery's
+CRASH clock and environment proxy disagree with the published values in instructive ways), and
+internal checks test the code. Honest communication starts from the decision, uses frequencies and
+ranges, names sources and omissions, and avoids arithmetic on scores. Licences limit what may be
+republished, and ethics asks more: attributions read as blame, false detections can accuse, and
+risk falls unevenly. The open problems are many, and most can be started with public data and a
+term's work.
+
+\begin{exercises}
+\item For each row of \cref{tab:16-holes}, state whether the hole would bias the \emph{trend} of
+  the expected collision rate from 2014 to 2026, its \emph{level}, or both. Justify three of your
+  answers with the invariance derivation of \cref{sec:13-ratios}.
+\item Using the ESA figures in \cref{fig:16-holes}(a), estimate the number of objects larger than
+  10\,cm that no catalogue holds. State your assumption about the overlap of catalogues.
+\item Repeat the worked example on invisible risk for a satellite at 800\,km where you take the
+  catalogued flux to be $5\times10^{-5}$ per square metre per year and no avoidance. What share of
+  the mission-loss rate comes from untracked debris?
+\item Compute the skill score of \cref{eq:16-skill} for a hindcast that predicted 20,000 objects,
+  and for one that predicted 40,000, against an outcome of 28,655 and a naive forecast of 11,247.
+  Comment on the symmetry of the score.
+\item ($\star$) Design a hindcast experiment for Orrery's collision-rate fan that measures the
+  coverage of its 90\,\% bands. What archive would you need, how many start years, and how would
+  you avoid using information that was not available at the start date?
+\item Explain why Orrery's 2018 CRASH-clock goalpost is likely to be too long, and estimate the
+  direction of the effect on the exposure score if it were replaced by the paper's 164 days.
+\item Write a one-paragraph brief in the style of the worked example for a national space agency
+  asking whether to support a debris-removal mission for a specific derelict rocket body. Use
+  \orrery{/api/environment/critical-objects} for the facts and list what is not included.
+\item Critique a news headline that reads ``Country X responsible for 80\,\% of space collision
+  risk'', using what you know about Shapley shares, catalogue holes and rank intervals.
+\item A colleague wants to publish a website showing live predicted positions of every
+  catalogued satellite, built from Space-Track data. List the licence and ethical questions, and
+  propose a design that respects them.
+\item Coding: with the demo database, confirm that every source label returned by
+  \url{/api/assess/environment/orbits} is marked as demo data, and that no record with
+  \texttt{access} other than \texttt{public} is returned by \url{/api/objects}.
+\item ($\star$) Choose one open research problem from \cref{sec:16-open} and write a one-page
+  research plan: question, data, method, validation, and how you would know you had failed.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{oltrogge2019technical} survey the technical limits of SSA and space traffic management,
+many of which are holes in this chapter's sense. \citet{liou2006risks} is the classic short paper
+on why the debris population can grow without new launches, and \citet{boley2021satellite} broaden
+the risk picture to the atmosphere and the ground. On uneven exposure, read
+\citet{byers2022unnecessary} for casualties and \citet{wright2025airspace} for aviation. For
+communication, \citet{fischhoff1995risk} is a twenty-year retrospective in eight pages and
+\citet{spiegelhalter2017risk} a thorough review. ESA's statistics page \citep{esa2026bythenumbers}
+and annual environment reports \citep{esa2025ser} are the reference figures every public-data
+analysis should check itself against, with the definitions in hand.
+\end{furtherreading}

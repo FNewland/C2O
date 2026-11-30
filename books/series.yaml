@@ -1,0 +1,84 @@
+# The open space book series: one register for every volume.
+# Read by books/kit/series.py for the "In this series" page, the credits-page ISBNs, the
+# cover wraps (strand number on the spine) and the barcodes. Edit here, then rebuild.
+#
+# Numbering: a strand letter and a number within the strand (see books/README.md).
+# accent: cover accent; mark (optional): badge and spine-block colour, default accent.
+# Status: forthcoming = ISBNs issued; in-production = written, ISBNs pending; planned.
+
+publisher: {en: "Published by Franz Newland", fr: "Publié par Franz Newland"}
+series_name: {en: "Open space book series", fr: "Collection ouverte de manuels spatiaux"}
+
+strands:
+  D: {en: "Design and systems", fr: "Conception et systèmes"}
+  S: {en: "Spacecraft subsystems", fr: "Sous-systèmes"}
+  P: {en: "Payloads", fr: "Charges utiles"}
+  V: {en: "Verification and launch", fr: "Vérification et lancement"}
+  O: {en: "Operations", fr: "Exploitation"}
+  L: {en: "Law and sustainability", fr: "Droit et durabilité"}
+
+volumes:
+  - id: D1
+    folder: D1-concurrent-spacecraft-design
+    status: forthcoming
+    date: {en: "January 2027", fr: "janvier 2027"}
+    authors: ["Franz Newland"]
+    accent: "#c55a11"
+    languages: [en, fr]
+    title: {en: "Concurrent Spacecraft Design", fr: "Conception concourante d’engins spatiaux"}
+    subtitle: {en: "An Open Textbook on Mission Design and Concurrent Engineering",
+               fr: "Un manuel ouvert sur la conception de missions et l’ingénierie concourante"}
+    about: {en: "How a team takes a small space mission from a one-line need to a design that passes review, with every subsystem sized together. In English and French.",
+            fr: "Comment une équipe mène une petite mission spatiale d’un besoin exprimé en une ligne à une conception qui franchit la revue, en dimensionnant tous les sous-systèmes ensemble. En anglais et en français."}
+    isbn:
+      en: {print: "978-1-0697553-2-2", ebook: "978-1-0697553-3-9"}
+      fr: {print: "978-1-0697553-4-6", ebook: "978-1-0697553-5-3"}
+    pdf: {en: Concurrent_Spacecraft_Design_OER, fr: Concurrent_Spacecraft_Design_OER_FR}
+
+  - id: O1
+    folder: O1-spacecraft-mission-operations
+    status: in-production
+    date: {en: "January 2027", fr: "janvier 2027"}
+    authors: ["Franz Newland"]
+    accent: "#1b7f6b"
+    languages: [en, fr]
+    title: {en: "Spacecraft Mission Operations", fr: "Exploitation des missions spatiales"}
+    subtitle: {en: "An Open Textbook on Flying a Small Satellite",
+               fr: "Un manuel ouvert sur l’exploitation d’un petit satellite"}
+    about: {en: "How a small satellite is flown: the mission operations centre and its tools, procedures and ops cards, launch and commissioning, routine operations, anomalies, contingencies and end of life. In English and French.",
+            fr: "Comment on exploite un petit satellite : le centre de contrôle et ses outils, les procédures et les fiches, le lancement et la mise en service, l’exploitation courante, les anomalies, les contingences et la fin de vie. En anglais et en français."}
+    isbn:              # waiting for the new ISBN prefix
+      en: {print: null, ebook: null}
+      fr: {print: null, ebook: null}
+    pdf: {en: Spacecraft_Mission_Operations, fr: Spacecraft_Mission_Operations_FR}
+
+  - id: O2
+    folder: O2-signals-from-orbit
+    status: forthcoming
+    date: {en: "January 2027"}
+    authors: ["Franz Newland"]
+    accent: "#5fd0e0"       # cover accent (on the dark waterfall)
+    mark: "#1f8fa3"         # series badge and spine block (white number)
+    languages: [en]
+    title: {en: "Signals from Orbit"}
+    subtitle: {en: "A beginner’s textbook on RF signal processing for satellite ground stations"}
+    about: {en: "The RF chain in depth, from the wave leaving the satellite to checked frames on the ground: antennas, propagation, link budgets, modulation and coding, receivers and SDR, Doppler, framing and multi-station combining, with real recordings throughout.",
+            fr: "La chaîne RF en profondeur, de l’onde qui quitte le satellite aux trames vérifiées au sol : antennes, propagation, bilans de liaison, modulation et codage, récepteurs et radio logicielle, Doppler, tramage et combinaison multistation, avec de vrais enregistrements. En anglais."}
+    isbn:
+      en: {print: "978-1-0697553-6-0", ebook: "978-1-0697553-7-7"}
+    pdf: {en: Signals_from_Orbit}
+
+  - id: O3
+    folder: O3-space-situational-awareness-analysis
+    status: forthcoming
+    date: {en: "January 2027"}
+    authors: ["Franz Newland", "Gurpreet Singh"]
+    accent: "#1f6feb"
+    languages: [en]
+    title: {en: "Space Situational Awareness Analysis"}
+    subtitle: {en: "Health and risk of the orbital environment, critical space infrastructure and space assets from public data"}
+    about: {en: "How to analyse the health and risk of the orbital environment from public data: catalogues and their uncertainty, population, collision and avoidance, fragmentation, drag and re-entry, infrastructure and assets, indicators and forecasting, with the open Orrery tool.",
+            fr: "Comment analyser la santé et les risques de l’environnement orbital à partir de données publiques : catalogues et incertitude, population, collisions et évitement, fragmentations, traînée et rentrée, infrastructures et biens spatiaux, indicateurs et prévision, avec l’outil ouvert Orrery. En anglais."}
+    isbn:
+      en: {print: "978-1-0697553-8-4", ebook: "978-1-0697553-9-1"}
+    pdf: {en: Space_Situational_Awareness_Analysis}

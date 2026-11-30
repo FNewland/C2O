@@ -1,0 +1,327 @@
+\chapter{The satlink-rx receiver}\label{page:appC}
+\begin{lede}A blind research receiver for satellite recordings that reports every result next to a noise-only control. This appendix explains what it does, how to run it, how to read what it prints, and where it falls short.\end{lede}
+
+\section{What it is}\label{sec:appC-C.1}\label{appC:what}
+
+satlink-rx was written alongside this book, by its author, to test the ideas of Parts III and IV on real recordings. You give it a recording and its sample rate. Nothing else is required: it finds the bursts, tracks the Doppler shift, estimates the symbol rate and the modulation, demodulates, synchronises, decodes and checks each frame. Each piece of side information you can give it, such as the symbol rate or the modulation, is a separate option, so the cost of not knowing it can be measured. A receiver that works like this is called \term{blind}.
+
+Its defining habit is the \term{control arm}. After decoding the signal, it runs the identical chain, with the same number of hypotheses, over stretches of the same recording where there is no signal, and prints both results side by side. A passing CRC is necessary but not sufficient. What decides whether you have a result is the number of frames from the signal compared with the number from the control and with what chance predicts. That is the method of \hyperref[page:ch10]{Chapter~10} and \hyperref[page:ch17]{Chapter~17}, built into the tool. It is research code, written in Python, needs only numpy for the tools you would run at a ground station, and is MIT-licensed. The repository is currently private; a copy is available from the author on request (\hyperref[appB:satlink-rx]{Appendix~B.3}).
+
+The package holds two toolchains:
+
+\begin{itemize}
+\item The \textbf{lab toolchain} simulates a pass with a record of every frame in it, decodes recordings blind, scores the result against that record, and compares receivers with theoretical bounds: \code{satlink-sim}, \code{satlink-rx}, \code{satlink-rx2}, \code{satlink-ccsds}, \code{satlink-real}, \code{satlink-awgn}, \code{satlink-bench}, \code{satlink-bounds}. Two drivers sit on top: \code{satlink-auto} inspects a file and runs a ladder of these tools from fast to thorough, and \code{satlink-combine} soft-combines one pass heard by several SatNOGS stations.
+\item The \textbf{field toolchain} is what you run on a fresh capture on a laptop: \code{satlink-chan} (channelise), \code{satlink-look} (survey), \code{satlink-g3ruh} (G3RUH/AX.25 bursts), \code{satlink-funcube} (AO-40 FEC), \code{satlink-fskaudio} (FSK audio through any catalogued framing), \code{satlink-integrity} (is time missing from the recording?) and \code{satlink-selftest}.
+\end{itemize}
+
+\phantomsection\label{appC:versions}\textbf{Which version is which.} The code moves faster than the book. As of 21 October 2026 the repository's \code{main} branch holds version 3.3. The station-noise fix of version 3.4 (\S\ref{sec:appC-C.7}) is on the branch \code{v3.4-station-cfar}; \code{satlink-fskaudio}, the junk-frame filter of the SatNOGS benchmark and \code{satlink-combine --header-aided} are on \code{posthoc-\allowbreak{}actions-\allowbreak{}20261021}, built on 3.4. The version 3.5 FUNcube decoder and the CCSDS/PUS packet extractor used in \hyperref[appD:oct2026]{Appendix~D, \S\ref{sec:appD-D.10}} exist so far only as local copies and are not in the repository. Commands below say which version they need.
+
+\section{Architecture, mapped onto the book}\label{sec:appC-C.2}\label{appC:architecture}
+
+Figure~\ref{fig:appC-1} shows the stages a recording passes through and the chapter that explains each one. The order is the order of Part III and Part IV. The control arm on the right repeats the whole column on noise.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/appC_d01}
+\caption{The stages of satlink-rx and the chapters that explain them. The blind receiver (\code{satlink-rx}) runs all seven; the G3RUH driver (\code{satlink-g3ruh}) fixes stage 3 to a short list of baud rates and pulse shapes, and its stage 6 is HDLC flag search and the AX.25 frame check. Every candidate that reaches stage 6 is kept or rejected by its CRC, not by a soft score. The numbering follows the book; the tool's own printed stage numbers differ slightly.}\label{fig:appC-1}
+\end{figure}
+
+Two details of the design follow from the chapters. First, the receiver ranks competing hypotheses (rate, modulation, carrier seed, timing phase) by whether the resulting frame passes its check. That makes a blind choice verifiable, but every extra hypothesis is one more chance for a random pass, so the tool counts its trials and prints the chance expectation (\hyperref[page:ch16]{Chapter~16}, \hyperref[page:ch17]{Chapter~17}). Second, the field tools import only numpy. A mismatched scipy can fail at import time, and at a ground station that would mean losing a pass.
+
+\section{Install}\label{sec:appC-C.3}\label{appC:install}
+
+From a checkout, in a Python 3.9+ virtual environment (run here with Python 3.13):
+
+\begin{codeblock}
+python3 -m venv ~/venv-satlink && . ~/venv-satlink/bin/activate
+pip install '.[full]'          # the normal install: numpy + scipy + matplotlib
+satlink-rx --help
+\end{codeblock}
+
+Other forms: \code{pip install .} installs the numpy-only core (field tools, receivers, simulator); \code{pip install -e '.[dev]'} adds pytest for working on the code. \code{satlink-bounds} and mono-WAV input need scipy. The field tools also run as plain scripts from a checkout with nothing installed, which is how Lab~3 uses them:
+
+\begin{codeblock}
+python3 satlink/field/decode_g3ruh.py tms_30s.cf32 --fs 100000 --baud 9600 --control
+\end{codeblock}
+
+Check the install with the built-in self-tests. They run the real field chain on real flight data (an AO-73 frame) and on synthetic captures, and end with \code{4/\allowbreak{}4 self-tests passed} (about 20~s):
+
+\begin{codeblock}
+satlink-selftest
+\end{codeblock}
+
+\section{The main commands}\label{sec:appC-C.4}\label{appC:commands}
+
+Every command takes \code{--help}, and every one that produces a result takes \code{--json-out FILE}. The JSON is the stable, machine-readable output; the printed text is for people and may change. The flags below were checked against \code{--help} on the current code.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.82\hsize}X>{\raggedright\arraybackslash\hsize=1.25\hsize}X>{\raggedright\arraybackslash\hsize=0.6\hsize}X>{\raggedright\arraybackslash\hsize=1.33\hsize}X l@{}}
+\toprule \sfoth{command} & \sfoth{what it does} & \sfoth{input} & \sfoth{flags you will use} & \sfoth{chapters} \\
+\midrule
+\endhead
+\code{satlink-\allowbreak{}rx} & the blind receiver: detect, track, rate and modulation, demodulate (BPSK, QPSK, OQPSK, GMSK, GFSK), Viterbi, Reed–Solomon, CRC & .cf32, .sigmf-data, .wav & \code{--fs}, \code{--truth}, \code{--assume-baud}, \code{--assume-mod}, \code{--assume-continuous} & 10–16 \\
+\sforowrule
+\code{satlink-\allowbreak{}rx2} & a scheduler over the same receivers: a FAST path for strong bursts, a DEEP search for weak ones (Chase, list-Viterbi), a SWEEP tier over carrier offsets and filter widths (3.2), and a whole-pass AO-40 step (3.5), all with a budget on false frames; \code{--families all --framings all} is fully blind & .cf32 & \code{--profile \{blind,g3ruh\}}, \code{--tier}, \code{--control}, \code{--families}, \code{--framings}, \code{--false-budget} & 10–17 \\
+\sforowrule
+\code{satlink-\allowbreak{}g3ruh} & G3RUH / NRZI / HDLC / AX.25 burst beacons, with the control arm and the prior-knowledge ladder; a coherent CPM trellis demodulator (3.2) and SatNOGS audio input & channelised .cf32, .ogg/.wav with \code{--audio} & \code{--fs}, \code{--baud}, \code{--bt}, \code{--control}, \code{--carrier \{poly,\allowbreak{}perburst,\allowbreak{}zero,\allowbreak{}flyby,\allowbreak{}…\}}, \code{--chase 8}, \code{--demod \{v1,cpm,both\}}, \code{--audio} & 11, 14–16 \\
+\sforowrule
+\code{satlink-\allowbreak{}funcube} & FUNcube-1 / AO-73 and other AO-40 FEC satellites: carrier track, timing, differential and (3.5) coherent detection, distributed sync search, measured symbol rate adopted automatically (3.5) & .cf32 & \code{--sample-rate}, \code{--offset-hz \{Hz,auto\}}, \code{--search-hz}, \code{--demod \{both,diff,coh\}}, \code{--no-auto-rate}, \code{--selftest} & 11, 12, 16 \\
+\sforowrule
+\code{satlink-\allowbreak{}real} & the receiver for real 48~kHz audio: SSB (BPSK), FM-discriminator (FSK) or AFSK; CCSDS, AX.25, AX5043 and U482C framings & .wav & \code{--sat} (16 presets, e.g.\ BY70-1, FMN-1, CAPE-3, AU03), \code{--mode \{bpsk,fsk,afsk\}}, \code{--framing}, \code{--baud}, \code{--fc}, \code{--control} & 12, 14, 16 \\
+\sforowrule
+\code{satlink-\allowbreak{}ccsds} & CCSDS telemetry, convolutional + Reed–Solomon, end to end, scored against a truth file & .cf32 & \code{--truth}, \code{--samp-rate}, \code{--baud} & 16, 17 \\
+\sforowrule
+\code{satlink-\allowbreak{}sim} & simulate a pass with a truth record: Doppler, fading, a noise process fitted to a real channel, an interfering carrier & — & \code{--out}, \code{--cn0}, \code{--mod}, \code{--channel}, \code{--seed} & 4–6, 17 \\
+\sforowrule
+\code{satlink-\allowbreak{}awgn} & add complex white noise to a clean recording at a stated $E_s/N_0$ & .cf32 + truth & \code{--truth-in}, \code{--truth-out}, \code{--esn0}, \code{--seed} & 5, 17 \\
+\sforowrule
+\code{satlink-\allowbreak{}bench} & threshold sweeps: frame success against signal level, with a noise-only control & simulated or the CCSDS test signal & \code{--waveform \{s,g\}}, \code{--levels}, \code{--seeds}, \code{--noise-only} & 17 \\
+\sforowrule
+\code{satlink-\allowbreak{}bounds} & estimation bounds (Cramér–Rao and relatives) and coding bounds (Shannon, finite-blocklength) & — & \code{--config}, \code{--n}, \code{--k}, \code{--esn0}, \code{--n-symbols} & 11, 16 \\
+\sforowrule
+\code{satlink-\allowbreak{}integrity} & is real time missing from a recording, how much, and where & .cf32, .cs16, .cu8 & \code{--fs}, \code{--decode SAT}, \code{--frames}, \code{--fm-station}, \code{--wall-seconds} & 8 \\
+\sforowrule
+\code{satlink-\allowbreak{}auto} & inspect a file, pick a route from what is known (audio or IQ, the satellite's catalogued framing), run a ladder of tools from fast to thorough, stop when the pass is explained & any of the above & \code{--norad}, \code{--fs}, \code{--fc-hz}, \code{--all}, \code{--dry-run} & 10–17 \\
+\sforowrule
+\code{satlink-\allowbreak{}fskaudio} & FSK audio through any catalogued sync-word framing (GEOSCAN, USP, AX100, …), with a time-reversed control (\code{posthoc-\allowbreak{}actions-\allowbreak{}20261021}) & .ogg, .wav & \code{--norad}, \code{--framing}, \code{--baud}, \code{--control} & 12, 15, 16 \\
+\sforowrule
+\code{satlink-\allowbreak{}combine} & soft-combine one pass from several SatNOGS stations' audio; optional header-aided framing & SatNOGS observation ids & \code{--chase}, \code{--callsigns}, \code{--header-aided}, \code{--header HEX} & 14, 16, 17 \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+Two smaller field tools come first in any real session: \code{satlink-chan} mixes, filters and decimates a wideband capture (\code{--fs 1000000 --shift 60000 --dec 10} made the station files of \hyperref[appB:format]{Appendix~B}), and \code{satlink-look} surveys a channelised file before you decode anything: bursts, their carrier and level, the Doppler fit, and the quiet stretches available for a control.
+
+\subsection{Simulate a pass and decode it blind}\label{appC:sim-rx}
+
+The quickest way to see the whole chain work, with no download at all (run here; about 2~s):
+
+\begin{codeblock}
+satlink-sim --out pass.cf32 --cn0 48 --duration 12 --seed 7
+satlink-rx  pass.cf32 --fs 76800 --truth pass.truth.json
+\end{codeblock}
+
+\begin{codeblock}
+stage 1 DETECT  : 4 runs, max z 63.3, 2 bins excised at 3075, 3150 Hz
+stage 2 TRACK   : drift -66.9 Hz/s over -610 Hz, residual 1509.4 Hz, moving=True
+stage 3 DECHIRP : applied
+stage 4 RATE    : 9600.0 Hz -> 9600.0 baud, CPM   (line 18.1 dB, 4 bursts)
+                  LOCKED 9600 baud BPSK / CPM (confirmed by frame CRC)
+stage 6 DECODE  : 4 frames recovered
+                  scored against truth: 4/4 correct
+stage 7 PACKETS : 2 ECSS/PUS packets, all CRC-valid
+\end{codeblock}
+
+The simulator printed $C/N_0$ 48.0~dB-Hz, $E_s/N_0$ 8.2~dB at 9600~baud. "4/4 correct" means the four frames returned are the four the simulator put in, checked against the truth file, not merely four frames that pass a CRC.
+
+\subsection{Decode a real G3RUH beacon, with its control}\label{appC:g3ruh}
+
+This is the command of Lab~3, step 2, on 30~s of the T-MicroSat-2 pass (run here; 8~s). The full report is read line by line in \S\ref{sec:appC-C.5}.
+
+\begin{codeblock}
+satlink-g3ruh tms_30s.cf32 --fs 100000 --baud 9600 --control --json-out tms30.json
+\end{codeblock}
+
+On the whole pass, the tuned settings of Lab~16 (\code{--carrier poly --bt 2.0 --chase 8}) return 39 frames with a legal AX.25 address and 0 from the control. Those are the settings of the labs, not the receiver's best: on the same pass \code{--demod cpm --chase 8 --cpm-chase-units pair --cpm-da tms --cpm-da-modes sync,aided} returns 78 real frames (control: 0 FCS-valid, 0 legal), and \code{satlink-rx2 --profile g3ruh --control} returns 59 (versions 3.3 and 3.2; \hyperref[appD:tms-count]{Appendix~D}).
+
+\subsection{Decode public satellite audio}\label{appC:real}
+
+\begin{codeblock}
+satlink-real by701.wav --sat BY70-1
+\end{codeblock}
+
+\begin{codeblock}
+mode            : bpsk  (--sat BY70-1)
+carrier         : 11506.55 Hz (estimated)
+symbol rate     : 9600.517 baud (estimated)
+framing         : RS(146,114) conventional basis, conv CCSDS, differential=True
+frames          : 27 recovered
+\end{codeblock}
+
+(Run here. \code{by701.wav} is from the gr-satellites corpus, \hyperref[appB:gr-recordings]{Appendix~B.2}; the carrier and symbol rate were estimated blind.)
+
+\subsection{Look for AO-40 FEC frames}\label{appC:funcube}
+
+\begin{codeblock}
+satlink-funcube funcube_chan20k.cf32 --sample-rate 20000 --inter-rate 20000 \
+    --offset-hz 0 --seed none --search-hz 2500 --json fc.json
+\end{codeblock}
+
+On the August FUNcube-1 pass it measures the carrier track and a symbol clock at 1203.5~Hz, then finds no sync word better than 12 errors in 65 bits, which chance alone produces about 0.77 times in its 5.5 million trials, and ends \code{VERDICT: NO\_AO40\_SYNC} (run here; 12~s). It also suggests re-running at the measured rate with \code{--baud 1203.51}. A negative result, stated with its chance expectation, is a result.
+
+On a clean pass recorded on 18 October 2026 the same version found nothing at the nominal 1200~Bd and 8 frames when told the measured rate (1201.82~Bd). Version 3.5 adopts the measured rate by itself, adds a coherent detector beside the differential one, re-demodulates each failed block on its own, and predicts the frame slots from the 5~s cadence. It recovered 26 frames, all passing Reed–Solomon, against gr-satellites' 14 (all 14 among the 26), and 24 fully blind with \code{--offset-hz auto} and no side-car file (\hyperref[appD:funcube-oct]{Appendix~D}):
+
+\begin{codeblock}
+satlink-funcube PASS_rx64k.cf32 --sample-rate 64000 --offset-hz auto --json out.json   # version 3.5
+\end{codeblock}
+
+\subsection{Add noise, sweep, compare with a bound}\label{appC:awgn-bench}
+
+\begin{codeblock}
+satlink-awgn examples/data/pus_master.cf32 rung.cf32 \
+    --truth-in examples/data/pus_master.truth.json --truth-out rung.truth.json \
+    --esn0 -1.5 --seed 4242
+satlink-ccsds rung.cf32 --truth rung.truth.json
+satlink-bench --waveform g --master examples/data/pus_master.cf32 \
+    --levels 0,-0.5,-1,-1.5,-2,-2.5 --seeds 4242,7,11 --json-out g.json
+satlink-bounds --config G
+\end{codeblock}
+
+\code{satlink-awgn} uses the book's definition: $E_s$ is the mean sample power times the samples per symbol, and $N_0$ is the complex noise variance per sample (\hyperref[page:ch17]{Chapter~17}). \code{satlink-bench} runs the ladder and fits the 50~\% frame threshold; its help text gives −1.669~dB as the reference value for this waveform, which Lab~17 re-measures as −1.67~dB. \code{satlink-bounds --config G} prints the finite-blocklength limit for the same code ($n = 4080$, $k = 1784$): $E_s/N_0 = -3.700$~dB at 50~\% frame error (run here).
+
+\subsection{Decode catalogued framings from SatNOGS audio}\label{appC:fskaudio}
+
+For an FSK satellite whose framing is not AX.25, give the NORAD number and let the catalogue choose the framing (branch \code{posthoc-\allowbreak{}actions-\allowbreak{}20261021}):
+
+\begin{codeblock}
+satlink-fskaudio 14750571.ogg --norad 64881 --control
+\end{codeblock}
+
+\begin{codeblock}
+cc11xx_fixed_pn9 (74 B, 9600 Bd, refined 9590.40): 7 frames, 2427 evaluations,
+    E[false] 0.0370  | reversed control: 0 frames (E 0.0334)
+\end{codeblock}
+
+This satellite (GEOSCAN framing: a 32-bit sync word, fixed 74-byte frames, PN9 whitening, a CC11xx CRC) was in a frozen benchmark where the tool had missed every frame, because the audio route could only try AX.25. In this re-run, done after the benchmark (post hoc; its frozen numbers are unchanged), all seven frames match the station's own byte for byte. \code{satlink-auto} now sends such files here first. It tries 3 symbol rates around the measured one, 3 filter widths, 3 timing block lengths and both polarities, and books every check in the ledger; on a 13-minute observation that takes about 7 minutes.
+
+\subsection{Combine several stations}\label{appC:combine}
+
+\begin{codeblock}
+satlink-combine @canvas_20260930.txt --json-out comb.json            # observation ids, one per line
+satlink-combine @canvas_20260930.txt --header-aided --json-out comb.json
+\end{codeblock}
+
+The combiner fetches each station's archived audio, calibrates their clocks against frames they share, aligns each burst across stations and adds the soft values with per-block weights (maximal-ratio combining, \hyperref[page:ch14]{Chapter~14, \S\ref{sec:ch14-14.10}}). It reports only frames that no station decoded by any route, beside two controls: the wrong time offset and the wrong burst. On three passes it found 9 such frames on the development pass (CANVAS, 1 October) and 6 and 1 on two held-out passes (CANVAS, 30 September; FRAMSAT-1), with 0, 0 and 0 false frames from the wrong-time control.
+
+\code{--header-aided} adds one more search: when the satellite repeats a long constant header (CANVAS's 16-byte AX.25 address and control bytes), the header is located in the combined stream even if the opening flag is lost, forced to its known value, and the frame check decides. The header carries no evidence of its own, so every check is booked at 16 bits. Added after those runs, it found one more real CANVAS frame on the 30 September pass (post hoc). With a 7-byte header it ran at chance and produced two false frames, so the tool refuses headers shorter than 16 bytes.
+
+\subsection{Check a recording for lost time}\label{appC:integrity}
+
+\begin{codeblock}
+satlink-integrity canvas_chan100k.cf32 --fs 1e5 --decode canvas
+\end{codeblock}
+
+\begin{codeblock}
+[frame_clock] loses 8.45 +- 0.28 %
+  CANVAS (NORAD 68635), CANVAS-0>LASP-0 beacon: 6 of 6 frames used (6 inliers) over 109.9 s
+\end{codeblock}
+
+It decodes the time stamps in six CANVAS beacons and compares the spacecraft clock with the recording's sample count (run here; 4~s). For a capture of your own, the wall-clock and FM-pilot methods (\code{--wall-seconds}, \code{--fm-station}) need no satellite at all.
+
+\section{How to read its report}\label{sec:appC-C.5}\label{appC:report}
+
+Here is the end of the report from \hyperref[appC:g3ruh]{\S\ref*{sec:appC-C.4}}, exactly as printed:
+
+\begin{codeblock}
+SIGNAL
+  signal       5431 candidates, 5027 distinct,      6 FCS-valid,     1 unique   (chance expects 0.08 — 78x chance)
+    TRON 2-0>TRONGS-0       82 B  LEGAL  baud 9600   BT 1.0  a8a49e9c8ea6e0a8a49e9c4064e103f0b3110133f6050151...
+  -> 1 unique FCS-valid, 1 with a legal AX.25 address field
+
+CONTROL — same chain, same hypothesis count, quiet stretches (rule: away)
+  21 control segments placed, 0 unplaceable (21 signal segments)
+  control      5459 candidates, 5248 distinct,      0 FCS-valid,     0 unique   (chance expects 0.08 — CONSISTENT WITH CHANCE)
+  control: 0 unique FCS-valid, 0 legal-address
+
+LEDGER  signal: 5027 distinct trials, E[false FCS] = 0.077, E[false FCS+legal address] = 1.79e-08
+        control: 5248 distinct trials, E[false FCS] = 0.080
+\end{codeblock}
+
+\begin{workedbox}{Worked example C.1: Is this one frame real?}
+\begin{steps}
+\item \textbf{Candidates.} For each of the 21 bursts the decoder tried several pulse shapes, timing phases and bit conventions, and every byte string between two HDLC flags became a \phantomsection\label{appC:t-candidate-frame}\term{candidate} frame: 5431 in all, of which 5027 were different from each other. Only the distinct ones are separate tests of the check.
+\item \textbf{Chance expectation.} The AX.25 frame check is a 16-bit CRC, so a random byte string passes it with probability $1/65\,536$. The expected number of false passes is \phantomsection\label{appC:t-e-false}\term{E[false]} $= 5027/65\,536 = 0.077$. The ledger prints exactly this.
+\item \textbf{What was found.} Six candidates passed, and they were all the same frame decoded by different hypotheses: 1 unique frame. Six passes against 0.077 expected is the "78$\times$ chance" in the first line.
+\item \textbf{Structure.} The frame also has a \phantomsection\label{appC:t-legal-ax-25-address-field}\term{legal AX.25 address field}: callsigns of upper-case letters and digits, correctly shifted, with the end-of-address bit in the right place. Random bytes that pass the CRC almost never look like that; the ledger puts the chance of both at $1.79\times10^{-8}$.
+\item \textbf{Control.} The same chain over 21 noise-only stretches, with a similar number of distinct trials (5248), found no frame that passes the check. The expected number was 0.080, so zero is consistent with chance, as it should be.
+\item \textbf{Verdict.} One verified frame: it passes its CRC, has legal structure, is far above the chance expectation, and the control arm shows the machinery does not make such frames from noise. This is a result.
+\end{steps}
+\end{workedbox}
+
+Three warnings the report can print, and what they mean:
+
+\begin{itemize}
+\item \textbf{CONTROL ARM EMPTY.} No quiet stretch far enough from the bursts could be found (the default rule wants 1~s clear of any burst). Nothing about chance has been measured, so nothing can be claimed. Lab~16, step 6 shows this on a 5~s slice and fixes it with \code{--control-away}.
+\item \textbf{Fewer control segments than signal segments.} The control is weaker than the signal arm; the tool prints the fraction it achieved. Compare per trial, not raw counts.
+\item \textbf{A control result above chance.} The chain is producing frames from noise. Every frame on the signal side is then suspect until the cause is found.
+\end{itemize}
+
+\begin{workedbox}{Worked example C.2: When a frame that passes its check is not evidence}
+\begin{steps}
+\item Suppose a deep search over a weak pass tries 15 000 distinct candidates against a 16-bit CRC. $\mathrm{E}[\text{false}] = 15\,000/65\,536 = 0.23$.
+\item It finds one frame that passes, with no further structure to check, and the control arm could not be placed.
+\item With 0.23 false frames expected, the probability of at least one is $1 - e^{-0.23} \approx 0.21$ (Poisson). One in five runs on pure noise would look like this, and there is no control to say otherwise. This is not evidence of a signal. The project met this case on a HackRF recording of COSMOS 2499: one "verified" frame at $\mathrm{E}[\text{false}] = 0.23$, with an empty control arm.
+\end{steps}
+\end{workedbox}
+
+\section{Which labs use which command}\label{sec:appC-C.6}\label{appC:labs}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.534\hsize}X>{\raggedright\arraybackslash\hsize=1.233\hsize}X>{\raggedright\arraybackslash\hsize=1.233\hsize}X@{}}
+\toprule \sfoth{lab} & \sfoth{satlink-rx command} & \sfoth{what for} \\
+\midrule
+\hyperref[page:lab03]{Lab~3} & \code{satlink/\allowbreak{}field/\allowbreak{}decode\_g3ruh.py} (= \code{satlink-g3ruh}), with \code{--control} & decode one AX.25 frame to dissect it \\
+\sforowrule
+\hyperref[page:lab14]{Lab~14}, step 6 & \code{satlink/\allowbreak{}field/\allowbreak{}decode\_g3ruh.py} & a second opinion on one burst, beside gr-satellites \\
+\sforowrule
+\hyperref[page:lab16]{Lab~16} & \code{satlink-g3ruh} (with \code{--control}, \code{--carrier}, \code{--chase 8}), \code{satlink-ccsds} & whole-pass decode against gr-satellites; CCSDS frames from the test signal \\
+\sforowrule
+\hyperref[page:lab17]{Lab~17} & \code{satlink-awgn}, \code{satlink-ccsds}, \code{satlink-g3ruh} & thresholds with confidence intervals, a noise-only control, a noisy real pass \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Labs~1–13 and 15 use only numpy, scipy and matplotlib, so that you build each stage yourself before you meet it inside a tool. Lab~10 ends by pointing here as the receiver that does all of it blind.
+
+\section{Limitations}\label{sec:appC-C.7}\label{appC:limits}
+
+The honest summary of its validation is: a few real satellite passes, fourteen public recordings, and a simulator the receiver was partly written against. Know these before you rely on it.
+
+\begin{itemize}
+\item \textbf{Coverage is narrow.} Version 3.0 had no AFSK path and no path for BPSK with G3RUH-scrambled AX.25, and lost four public recordings (IL01, FMN-1, CAPE-3, AU03) to gr-satellites. Since version 3.1 \code{satlink-real} decodes all four, the same frame as gr-satellites each, with 0 frames from both of its control arms. Its hand-checked catalogue still covers 16 satellites, against about 400 in gr-satellites (409 listed by version 5.9.0, \hyperref[appB:gr-satellites]{Appendix~B.3}).
+\item \textbf{The fully blind mode is weaker than the tuned ones.} \code{satlink-rx2 --families all --framings all} recovered frames on 5 of 12 public recordings in version 3.0 and on 9 of 12 in version 3.2 (18 frames, 0 from the noise-only twins); it still finds nothing on the three CCSDS recordings, which the tuned \code{satlink-real} decodes.
+\item \textbf{The symbol-timing loop covers only one input path} (FSK audio in \code{satlink-real}). On the others, give the symbol rate accurately or let the tool estimate it; a nominal rate from a database can be far enough off to lose every frame. AO-73's real symbol clock, for example, is about 1202~Bd, not 1200.
+\item \textbf{Two of the three August station passes do not decode.} CANVAS returns no frame that passes its check (the recording lost 8.45~\% of its time, so every frame is missing data; an earlier estimate of several dB of receiver loss on it was measured on that damaged input and has been withdrawn); FUNcube-1 returns nothing. Both are reported as nulls in \hyperref[appD:canvas]{Appendix~D}. Clean passes recorded in October decode both satellites (40 CANVAS frames; 26 FUNcube-1 frames with version 3.5), which points at the August recordings rather than the receiver. The October set was not chosen in advance, and parts of versions 3.4 and 3.5 were developed on it.
+\item \textbf{The modulation-family detectors fire on station noise.} On five passes recorded in Ottawa in October 2026, with no satellite visible on the predicted Doppler track, the BPSK G3RUH detector of versions 3.1–3.3 fired in 198 of 352 six-second windows: steady interference lines squared into false ``carriers'', and power-supply ripple at 1200, 2400, 9500 and 19000~Hz posed as symbol clocks. That night's three ``verified'' frames were all 19000-baud hypotheses with no AX.25 callsign, at 0.29–0.55 chance frames per pass: false CRC passes. Version 3.4 sets the detector's thresholds for the number of bins searched and masks the station's own lines; it fired in 2 of the 352 windows, at a cost of about 1.5~dB of detection sensitivity in simulation. The 4-FSK proposer still fires on station noise; the CRC rejects what it proposes.
+\item \textbf{The simulator flatters the receiver.} Thresholds measured on its own simulated waveforms use the Doppler model, pulse shape and noise the receiver was written against. Quote numbers measured on the standards-conformant CCSDS test signal or on real recordings instead.
+\item \textbf{LDPC options are a different link, not a better receiver.} \code{satlink-ccsds --code C} and \code{--code E} gain about 0.5 and 1.2~dB, but gr-satellites decodes none of their frames even with no noise, because its deframer cannot parse an LDPC codeblock; and \code{E} deviates from the standard's puncturing.
+\item \textbf{Morse and S-NET are not in the package yet.} The Morse beacon readings and the S-NET deframer of \hyperref[appD:oct2026]{Appendix~D, \S\ref{sec:appD-D.10}} were analysis scripts.
+\item \textbf{The repository is private}, and its software and dataset DOIs are placeholders until they are archived. Results in this book that depend on it can be checked only with a copy from the author.
+\end{itemize}
+
+\section{How good are the open tools?}\label{sec:appC-C.8}\label{appC:sota}
+
+A fair question before trusting any receiver, this one included, is how it compares with the best tools available. The honest answer is that the open tools publish almost no sensitivity numbers, so most comparisons have to be measured by you, on the same files, in the way \hyperref[page:ch17]{Chapter~17, \S\ref{sec:ch17-17.6}} describes. Table~\ref{tab:appC-sota} collects what is published, as checked on 21 October 2026.
+
+\needspace{0.3\textheight}\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.75\hsize}X>{\raggedright\arraybackslash\hsize=1.25\hsize}X>{\raggedright\arraybackslash\hsize=1.0\hsize}X@{}}
+\caption{What the open and commercial tools publish about their performance (checked 21 October 2026). Numbers measured by this project are marked as such.}\label{tab:appC-sota}\\
+\toprule \sfoth{tool (version)} & \sfoth{what is published} & \sfoth{what this project measured} \\
+\midrule
+\endfirsthead
+\toprule \sfoth{tool (version)} & \sfoth{what is published} & \sfoth{what this project measured} \\
+\midrule
+\endhead
+gr-satellites (5.9.0, Dec 2025) & no sensitivity, BER or frame-error curves. A NumPy-2 bug in its S-NET decoder is fixed on \code{main} (June 2026) but not in any release & recall 0.736 against the station frames of 78 held-out SatNOGS observations, where satlink-rx had 0.923; 83 of 103 BPSK frames, where satlink-rx 3.3 had 94; −0.23~dB (version 5.5.0) against −1.67~dB at 50~\% frame error on a CCSDS test signal (\hyperref[appD:satnogs]{Appendix~D}) \\
+\sforowrule
+SatDump (1.2.2 stable, Nov 2024; 2.0 in development) & weather-satellite pipelines (Meteor LRPT, NOAA, MetOp, FengYun, GOES and more); no generic AX.25 cubesat pipeline; no sensitivity published & not compared \\
+\sforowrule
+SatNOGS (client 2.1.4, gr-satnogs 3.1.0.1, flowgraphs 2.7) & stores 48~kHz Vorbis audio, decoded frames and waterfalls for every observation; 168 frame decoders in \code{satnogs-decoders}; no sensitivity published & the station decoder is the answer key of the benchmark; its CW observations carry no decoded text, and some marked ``bad'' hold readable beacons (\S\ref{sec:appD-D.10}) \\
+\sforowrule
+Dire Wolf (1.8.1, Nov 2025) & packets decoded from the WA8LMF test CD: 1011 (track 1) and 1004 (track 2) for version 1.2 with nine decoders, 1021 and 1022 with single-bit repair; UZ7HO SoundModem 0.97b 1027 and 1022 & on two noisy corpus files, satlink-rx's AFSK path reached its 50~\% point 4.5~dB and 0.7~dB below Dire Wolf's (the second within the error bars) \\
+\sforowrule
+AX5043 transceiver (onsemi datasheet) & sensitivity at BER $10^{-3}$, 10~kbit/s, no FEC: −117~dBm (FSK, $h = 0.66$), −120~dBm (PSK) & not compared (no conducted-RF test yet) \\
+\sforowrule
+Safran Cortex CRT (commercial TT\&C modem) & BER degradation below 0.5~dB typical; acquisition below $E_s/N_0 = -2$~dB & satlink-rx's CCSDS chain: 0.14~dB of loss outside the code, against the finite-blocklength limit (\hyperref[appD:ledger]{\S\ref{sec:appD-D.6}}) \\
+\sforowrule
+RML24 classifiers (Sci.\ Data, 2026) & ResNet-18: 68~\% averaged over SNR on 22 classes, 66.2~\% on the 21 released; the best later 22-class result found is 72.8~\% (FCAN, 2026) & satlink-rx's closed-form statistical classifier (no neural network; trained on separate rows): 62.4~\% on the 21 classes, ahead above +12~dB (0.993 at +18~dB), 3–8 points behind below +10~dB (\hyperref[page:appE]{Appendix~E}) \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+The table supports three cautions. First, a decode count from an open tool is a measurement of that tool \emph{with those settings} on that file; gr-satellites' generic decoders are not its per-satellite ones, and a tuned run can do better. Second, a commercial modem's ``loss below 0.5~dB'' is quoted against its own reference curve, usually with the signal's parameters given, which is a different question from a blind receiver's. Third, hardware sensitivity in dBm and a software threshold in dB are only comparable after a conducted-RF test with a calibrated signal generator; until someone runs one, say so.
+
+\begin{keybox}{In short}
+Treat satlink-rx as a worked example of a careful receiver, not as an authority. When it and gr-satellites disagree, the answer is in the samples, the controls and the chance expectation, which is exactly what the book teaches you to check.
+\end{keybox}

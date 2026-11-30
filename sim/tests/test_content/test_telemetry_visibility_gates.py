@@ -11,7 +11,7 @@ Raised 2026-08-20:
 `telemetry/parameters.yaml` now classifies every parameter:
 
 * ``real`` — genuine spacecraft telemetry: downlinked in an HK structure, or
-  readable with TC(20,3).
+  readable with TC(20,1).
 * ``instructor`` — simulation ground truth. The magnitude of an injected
   fault, a model coefficient, a "true" value the spacecraft has no sensor
   for. The archetype is ``aocs.fidelity_mode`` (0x02C6), a numerical

@@ -26,9 +26,9 @@ docs:
 
   # OER "Concurrent Spacecraft Design" — FR built with build_oer.py --lang fr
   - group: oer
-    en_glob: docs/oer/chapters/*.md
-    en_root: docs/oer/chapters
-    fr_root: docs/oer/fr/chapters
+    en_glob: ../books/D1-concurrent-spacecraft-design/chapters/*.md
+    en_root: ../books/D1-concurrent-spacecraft-design/chapters
+    fr_root: ../books/D1-concurrent-spacecraft-design/fr/chapters
 
   # ORBIT NORTH week-3 pack
   - group: week3

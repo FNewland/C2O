@@ -1,9 +1,9 @@
 ---
-title: "Week 3 — Training Day 2: Mission Operations Training"
-subtitle: "ORBIT NORTH · Tue 18 August 2026 · uOttawa Cyberrange"
+title: "Training Day 2: Mission Operations Training"
+subtitle: "ORBIT NORTH · Operations training 2 (Week 9 studio) · uOttawa Cyberrange"
 course-codes: "GNG 3100 · SYS 5186"
-term: "Summer 2026"
-version: "v1 — 2026-05-05"
+term: "Winter 2027"
+version: "v2 — 2026-11-29"
 language: en
 brand: uottawa-horizon
 publisher: "Faculty of Engineering · School of Engineering Design and Teaching Innovation (SEDTI)"
@@ -32,37 +32,42 @@ dry-runs use the **Nominal Post-Commissioning** breakpoint (BP-1).
 
 ## 1. Voice-loop discipline
 
-Textbook Part 2, §§9.1–9.2, is the session text and the reference
-card: the addressing pattern ("FD, AOCS — go for star-tracker
-enable": the station called, then the caller, then the message),
-the GO/NO-GO call-and-response, the hot-mike rule (push-to-talk;
-only the FD goes hot-mike, and announces it), loop discipline, and
-the rule that the FD authorises while the owning position commands.
-Run the three drills of §9.2: addressing, GO/NO-GO with a hold, and
-an anomaly callout.
+The open textbook *Spacecraft Mission Operations* (Book 2), §5.2–5.3
+(loops, call signs, the addressing pattern, call types) and §5.5
+(GO/NO-GO polls and holds), is the session text and the reference
+card: the addressing pattern ("Flight, AOCS — request GO for
+star-tracker enable": the station called, then the caller, then the
+message), the GO/NO-GO call-and-response, push-to-talk (an open "hot"
+microphone only for a speaker who needs both hands, announced when
+switched on and off), loop discipline (§5.4), and the rule that the
+FD authorises while the owning position commands. Use Book 2 call
+signs on the loop: "Flight" for the Flight Director, "AOCS" for the
+attitude console, "Power", "Systems", "T-T-and-C", "Payload", "Prop"
+(Table 5.2). Run three drills: addressing, GO/NO-GO with a hold, and
+an anomaly call-out (§5.6).
 
-The callouts stay in English for every crew. The French edition of
-the textbook gives the meaning of each callout in French in the
-same table (§9.2, *Callout vocabulary*), which serves as the EN/FR
-glossary.
+The callouts stay in English for every crew. Table 5.3 of Book 2 is
+printed with the same number in the French edition, which serves as
+the EN/FR glossary.
 
 ### 1.1 Standard callouts
 
-The callout table is textbook Part 2, §9.2, *Callout vocabulary*:
-15 callouts with meaning and expected response, from "Comm check
-1-2-3" to "Loop discipline", including "Standby plus 30", "AOS in
-N" and "Pass closed". Print it as the voice card.
+The call table is Book 2 Table 5.3 (§5.3.3, *Call types*): fourteen
+call types with an example and the expected response, from "Report"
+to "Loop discipline", including "Standby thirty", "AOS in two",
+"Mark" and "Hold, hold, hold". Print it as the voice card.
 
 ### 1.2 GO/NO-GO protocol
 
 Before any command that changes the spacecraft's state, the FD
-polls the positions concerned ("AOCS, EPS, FDIR — go for
-ST1_POWER?"). Each answers in poll order: *Go*, *No-go, [reason]*
-or *Hold, [reason]*. The FD decides and declares it on the loop:
-"Go for ST1_POWER" or "Hold on ST1_POWER, [reason]". The owning
+polls the positions concerned ("AOCS, Power, Systems, Flight —
+GO/NO-GO for ST1_POWER"). Each answers in poll order: *Go*, *No-go,
+[reason]* or *Hold, [reason]*. The FD decides and declares it on the
+loop: "Go for ST1_POWER" or "Hold on ST1_POWER, [reason]". The owning
 position commands only on that explicit GO. Staging the command
 (first key) before the GO is fine; uplinking before it is a
-violation. Source: textbook Part 2, §9.2, *GO / NO-GO protocol*.
+violation. Source: Book 2 §5.5 (Table 5.5 is an example poll) and
+§4.4 (the GO/NO-GO matrix).
 
 ---
 
@@ -70,20 +75,18 @@ violation. Source: textbook Part 2, §9.2, *GO / NO-GO protocol*.
 
 ### 2.1 NOM-001 Pass Startup
 
-Textbook Part 2, §9.3, walks NOM-001 step by step against the MCS:
-the pre-checklist calculations, the checklist, the post-conditions,
-the common deviations, and which cards the MCS can run by itself.
-Use it as the session text, with `procedures/nominal/startup.md`
-open on the PRC page so students see each step become a line in
-the panel.
+Book 2 §16.4.1 (pass start-up, NOM-001), with Table 5.4 (each
+position's pass-readiness GO condition) and §16.3 (the operator
+calculations before a pass), is the session text. Use it with
+`procedures/nominal/startup.md` open on the PRC page so students see
+each step become a line in the panel (Book 2 Appendix C, §C.7).
 
 ### 2.2 CTG-003 TTC Link Loss Recovery
 
-Textbook Part 2, §9.4, is the walk-through: the escalation-ladder
-figure (check the ground station is tracking, blind-command the
-primary transponder, switch to the redundant one, retry the
-primary, verify, escalate to EMG-004), the read-and-do checklist,
-why it is structured that way, and what operators often miss. The
+Book 2 §18.5 prints the CTG-003 card, and §10.5 (ground or
+spacecraft?) gives the method behind it: check the ground station is
+tracking, blind-command the primary transponder, switch to the
+redundant one, retry the primary, verify, escalate to EMG-004. The
 loop to emphasise is detect (`ttc.link_status`, 0x0501, leaves 2)
 → assess (ground or space?) → recover (least intrusive rung
 first).
@@ -92,7 +95,9 @@ first).
 
 ## 3. Shift handover practice (NOM-012)
 
-Textbook Part 2, §9.5, gives the NOM-012 template and the drill.
+Book 2 §5.8 (shift handover; Table 5.8 is the Flight Director's
+handover brief) and §16.4.12 (NOM-012) give the template; this is
+the drill.
 Each team performs two handovers: the outgoing FD briefs the
 incoming FD on spacecraft posture, open anomalies, work in progress
 and the next pass plan; the incoming FD reads it back verbatim; then
@@ -112,8 +117,9 @@ one. Target: under 6 minutes.
 > of Iqaluit AOS times; pass duration against maximum elevation
 > (9.3 min overhead at 513 km with the 5° mask, 7.5 min on average);
 > where eclipse starts, how long it lasts (33.2–35.2 min over the
-> year), and its power and thermal consequences. Textbook Part 2,
-> §9.6 and §§13.2–13.3, already have the arithmetic.
+> year), and its power and thermal consequences. Book 2 §9.3 (pass
+> and eclipse prediction) and §16.3.2 (pass timing) already have the
+> arithmetic.
 
 ---
 

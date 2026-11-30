@@ -24,8 +24,8 @@
   },
   {
    "id": "nom-010-eclipse-transition/required-telemetry",
-   "en_hash": "39d01d24d82cfa66",
-   "fr_hash": "8a2ceb1afb5e4fa3"
+   "en_hash": "b1e4a34d78a1242a",
+   "fr_hash": "3bce4677a313b84a"
   },
   {
    "id": "nom-010-eclipse-transition/required-commands",
@@ -39,8 +39,8 @@
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-1-verify-battery-state-of-charge",
-   "en_hash": "13082b625794835d",
-   "fr_hash": "4ae9f202c1ce977a"
+   "en_hash": "ce3bb1ef458cf02f",
+   "fr_hash": "e896b123e0b67910"
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-2-verify-and-adjust-heater-setpoints-for-eclipse",
@@ -49,44 +49,44 @@
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-3-disable-fpa-cooler-to-conserve-power",
-   "en_hash": "5357fdfc6a7f5170",
-   "fr_hash": "62ffa865af5ad5ed"
+   "en_hash": "fad28a5dae945add",
+   "fr_hash": "ec98defcb489f826"
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-4-verify-aocs-eclipse-mode-transition",
-   "en_hash": "8c079dfd789624b3",
-   "fr_hash": "bc29fe5de01894c8"
+   "en_hash": "8190f2bcb4f16f17",
+   "fr_hash": "ce22bdae1de480cf"
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-5-monitor-bus-voltage-during-eclipse-entry",
-   "en_hash": "a72b103107aead43",
-   "fr_hash": "07b815dcea16317e"
+   "en_hash": "d4a7cfcdb61bc1f1",
+   "fr_hash": "84c2360a6ce971f1"
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-6-monitor-thermal-conditions-during-eclipse",
-   "en_hash": "6f80ae72a1da232a",
-   "fr_hash": "eb3217f89aca3328"
+   "en_hash": "1595aada99faea83",
+   "fr_hash": "d20ded01bc138b58"
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-7-verify-power-generation-resumes-after-eclipse-exit",
-   "en_hash": "9b408c1b68e3bc37",
-   "fr_hash": "8b74cd489275b84a"
+   "en_hash": "bc5fe1c8d52d9d42",
+   "fr_hash": "9bd95e3a94d20815"
   },
   {
    "id": "nom-010-eclipse-transition/procedure-steps/step-8-restore-nominal-configuration",
-   "en_hash": "37deff718ffb5ed4",
-   "fr_hash": "763c2927bd9125fd"
+   "en_hash": "e929042f28e57051",
+   "fr_hash": "17dbb0e9b04b9651"
   },
   {
    "id": "nom-010-eclipse-transition/verification-criteria",
-   "en_hash": "634aa9b88328cea1",
-   "fr_hash": "6f4856f2257f36d3"
+   "en_hash": "c7b386bf78fbb93d",
+   "fr_hash": "13fa1bde6847d8db"
   },
   {
    "id": "nom-010-eclipse-transition/contingency",
-   "en_hash": "4b4b7ea2a3987946",
-   "fr_hash": "ec530ed360f40eea"
+   "en_hash": "f283cbb5e714de5c",
+   "fr_hash": "79104bc1674bea87"
   }
  ],
- "en_commit": "f614a01"
+ "en_commit": "94106f9"
 }

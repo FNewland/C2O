@@ -1,4 +1,5 @@
 slot: {en: "Week 3 · Day 1", fr: "Semaine 3 · Jour 1"}
+slot_term: {en: "Week 8 · Operations training 1", fr: "Semaine 8 · formation à l'exploitation 1"}
 title: {en: "From design to operations: the ground segment and the mission control system", fr: "De la conception à l'exploitation : le segment sol et le système de contrôle de mission"}
 subtitle: {en: "EOSAT-1, mission phases, passes, packets and services, and how a telecommand lives and dies", fr: "EOSAT-1, phases de mission, passages, paquets et services, et la vie d'une télécommande"}
 slides:
@@ -66,7 +67,9 @@ slides:
   - {en: "**Executed**: TM(1,7). The function ran to completion; a failure is TM(1,8)", fr: "**Exécutée** : TM(1,7). La fonction s'est déroulée jusqu'au bout ; un échec donne TM(1,8)"}
   - {en: "**Verified in telemetry**: the parameter you meant to change has changed. Only now is it done", fr: "**Vérifiée en télémesure** : le paramètre visé a bien changé. Ce n'est qu'alors que c'est terminé"}
 - kind: cards
-  k: {en: "Your tools this week", fr: "Vos outils cette semaine"}
+  k:
+    term: {en: "Your tools in the operations weeks", fr: "Vos outils pendant les semaines d'exploitation"}
+    intensive: {en: "Your tools this week", fr: "Vos outils cette semaine"}
   h: {en: "Three web applications", fr: "Trois applications web"}
   cards:
   - {t: {en: "Mission control system", fr: "Système de contrôle de mission"}, d: {en: "One console per position: telemetry mosaic, commanding, procedures, FDIR panel", fr: "Une console par poste : mosaïque de télémesure, commande, procédures, panneau FDIR"}}
@@ -77,3 +80,4 @@ slides:
   items:
   - {en: "Watch: Packets, services and housekeeping; A telecommand's life; Plan a pass in the mission planner; NOM-001: working through a procedure card", fr: "À regarder : Paquets, services et données de servitude ; La vie d’une télécommande ; Planifier un passage dans le planificateur de mission ; NOM-001 : dérouler une fiche de procédure"}
   - {en: "Hands-on: MCS round-robin across positions; pass-plan team exercise", fr: "Pratique : tour des postes du MCS ; exercice d'équipe de planification de passage"}
+  - {en: "Read: Book 2 Ch 1–3, 6 and 8; App C (flying the cards on the simulator)", fr: "À lire : livre 2, chap. 1 à 3, 6 et 8 ; annexe C (exécuter les fiches sur le simulateur)"}

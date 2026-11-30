@@ -1,0 +1,62 @@
+% Back matter in the open space book series order: licence, acknowledgement of generative AI, colophon.
+\backmatter
+\chapter*{Licence}\addcontentsline{toc}{chapter}{Licence}\markboth{Licence}{}\label{page:backmatter-licence}
+
+\emph{Signals from Orbit: A beginner's textbook on RF signal processing for satellite ground stations}, by Franz Newland, is licensed under the Creative Commons Attribution 4.0 International Licence (CC~BY~4.0).
+
+\textbf{Attribution.} When reusing or adapting this work, please attribute it as:
+
+\begin{quote}
+\emph{Signals from Orbit}, Franz Newland, CC~BY~4.0.
+\end{quote}
+
+The summary that follows is adapted, with UK spelling, from the Creative Commons deed for CC~BY~4.0 (creativecommons.org, itself licensed CC~BY~4.0). It is a human-readable summary of some key terms and is not a substitute for the licence.
+
+\textbf{You are free to:}
+\begin{itemize}
+\item \textbf{Share}: copy and redistribute the material in any medium or format for any purpose, even commercially;
+\item \textbf{Adapt}: remix, transform and build upon the material for any purpose, even commercially.
+\end{itemize}
+The licensor cannot revoke these freedoms as long as you follow the licence terms.
+
+\textbf{Under the following terms:}
+\begin{itemize}
+\item \textbf{Attribution}: you must give appropriate credit, provide a link to the licence, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+\item \textbf{No additional restrictions}: you may not apply legal terms or technological measures that legally restrict others from doing anything the licence permits.
+\end{itemize}
+
+You do not have to comply with the licence for elements of the material in the public domain or where your use is permitted by an applicable exception or limitation. No warranties are given. The licence may not give you all of the permissions necessary for your intended use; for example, other rights such as publicity, privacy or moral rights may limit how you use the material. The full licence text is at \url{https://creativecommons.org/licenses/by/4.0/legalcode.en}.
+
+\textbf{Third-party material.} The CC~BY~4.0 licence above covers the author's own text, figures and code. The items below come from or use other people's material and keep their own terms; the caption of each figure gives the source again.
+\begin{itemize}
+\item \textbf{Share-alike figures (CC~BY-SA~4.0).} Figures~\ref{fig:appD-16}, \ref{fig:lab02-1} and \ref{fig:lab05-2} are built from SatNOGS Network observations (Libre Space Foundation and the volunteer station operators; data CC~BY-SA~4.0): observations 15117141 (station JH4XSY-pi) and 15108081 (station PE0SAT-21), and, for Figure~\ref{fig:appD-16}, the 114 observations of the audio benchmark in Appendix~D, listed with their stations in \emph{analysis/\allowbreak{}satnogs\_audio/\allowbreak{}results/\allowbreak{}bench\_rows.json} in the satlink-rx repository. These three figures are licensed CC~BY-SA~4.0, not CC~BY~4.0: if you adapt one of them, share your adaptation under CC~BY-SA~4.0.
+\item \textbf{Data under CC~BY~4.0.} Figures~\ref{fig:appE-3} to~\ref{fig:appE-8} use the RML24 dataset and paper: Y.~Zhang et al., ``Cognitive Radio for Satellite TT\&C System: A General Dataset Using Software-defined Radio'', \emph{Scientific Data}, 2026, doi:10.1038/s41597-026-07182-7; data doi:10.5281/zenodo.17800058 (CC~BY~4.0). Appendix~B points to D.~Estévez's Vega-C recordings, doi:10.5281/zenodo.6907821 (CC~BY~4.0); no figure is built from them.
+\item \textbf{Public domain.} The public-recording table in Section~\ref{sec:appD-D.4} and Figure~\ref{fig:appD-14} use recordings from D.~Estévez's gr-satellites recording corpus, github.com/daniestevez/satellite-recordings, dedicated to the public domain (Unlicense).
+\item \textbf{Facts, models and standards, credited but not licensed.} Orbital elements (TLEs) from CelesTrak and from SatNOGS observation records (Figures~\ref{fig:ch04-4}, \ref{fig:ch04-5}, \ref{fig:ch04-6}, \ref{fig:ch04-10}, \ref{fig:ch11-11}, \ref{fig:lab04-1}, \ref{fig:lab06-1} and~\ref{fig:lab11-1}); curves computed from the equations of ITU-R Recommendations P.372 and P.531; frame formats, codes and sequences drawn from CCSDS Recommended Standards (131.0-B, 132.0-B, 133.0-B); a cable-attenuation formula from the manufacturer's datasheet; one antenna-noise value published by D.~Estévez; and published performance figures quoted in tables with their sources. These are reproduced as facts with their sources named; their originators' own documents keep their own terms.
+\item \textbf{Logo and fonts.} The AIA logo on the credits page is ``Logos for transparent use of artificial intelligence'' © 2023 Martine Peters, CC~BY-NC-SA~4.0; it is not covered by this book's licence and may not be reused commercially. Crimson Text and Montserrat are used under the SIL Open Font License 1.1.
+\end{itemize}
+% PENDING before release:
+% - Student work: Appendix E (Section E.3, Figures \ref{fig:appE-9} to \ref{fig:appE-13}) and Appendix D (Section D.8)
+%   describe and test a student's dataset and flowgraph. Before release, get the student's written permission (the work is
+%   described anonymously); then add one line here, e.g.
+%   "Appendix E, Section E.3, and Appendix D, Section D.8, discuss a student project, with the student's permission."
+
+\chapter*{Acknowledgement of generative AI}\addcontentsline{toc}{chapter}{Acknowledgement of generative AI}\markboth{Acknowledgement of generative AI}{}\label{page:backmatter-ai}
+
+This book was written by Franz Newland with the assistance of generative AI, specifically Anthropic's Claude models, used through Claude and Claude Code in 2026. The AI is a tool, not an author: it holds no authorship or copyright, it is not listed as a contributor in the book or in its ISBN records, and the author directed its work, checked its output and is responsible for every claim, number, figure and citation in the book.
+
+\begin{itemize}
+\item \textbf{What the author did.} The author chose the subject, the audience and the order of topics; set the requirements (real signals, honest controls, many diagrams, no tool-specific chapters); supplied the satellite recordings made on his own ground station; and directed every revision and ruled on every change.
+\item \textbf{What the AI did.} It drafted the text, the worked examples and exercises, the diagrams and the plotting code, and converted the web edition to LaTeX. Numbers in plots and worked examples were produced by running that code on the recordings or on simulations, not typed from memory. Results of the satlink-rx project are quoted from that project's own records.
+\item \textbf{Checking.} In October 2026 the whole book was checked section by section, again by the AI, for errors in physics, equations, arithmetic, figures and references. That check is not a substitute for independent expert review.
+\item \textbf{Revision 3} (21 October 2026) brought the tool appendices and case studies up to the project's results of 17–21 October 2026 and added three sections (Morse beacons in Chapter~\ref{page:ch10}, combining repeated transmissions in Chapter~\ref{page:ch14}, archived recordings in Chapter~\ref{page:ch17}). The AI checked every changed number against the project's records and the published sources cited.
+\item \textbf{Revision 4} (November 2026) brought the book into the house style of the open space book series: the 6.14 × 9.21~in page, Crimson Text and Montserrat, the series' tables, captions, running heads and front and back matter, a new cover, and 15~pt leading to keep the print edition within the printer's page limit. All 109 diagrams were redrawn in the series style and checked one by one for correctness (antenna and dish orientation, polarisation arrows, labels) and for overlapping text; Figure~1.1 was redesigned to show more clearly that the electric and magnetic fields are in phase. Most plots were regenerated by Python scripts published with the sources, and the caption of each names its script; where a rebuilt plot could not reproduce a number quoted in the text, the original measured figure was kept and the script was not adopted, and a few simulated figures changed their numbers by small amounts, which the text now matches. Twenty-four plots still have no published script and are listed with the sources. Errors found on the way were corrected, among them several numbers in Appendix~D and in the labs. The text was checked for originality against its sources, every reference and link was checked, and third-party material was given the credit and licence terms set out on the Licence page. As before, the AI did the checking and the author ruled on each change.
+\end{itemize}
+
+Attribution follows the transparent-use-of-AI labels of Peters (2023). The label that applies to this book is \textbf{AIA (artificial intelligence aided)}: the book was written by its human author with the help of AI tools, which he directed and whose output he checked; it is neither AIG (artificial intelligence generated) content nor NAI (no artificial intelligence) work. The AIA logo is reproduced on the credits page with the attribution ``Logos for transparent use of artificial intelligence © 2023 by Martine Peters is licensed under CC BY-NC-SA 4.0'' (Peters, M., \emph{Logos for Transparent Use of Artificial Intelligence}, Université du Québec en Outaouais, 2023, \url{https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/}). The logo is used under its own licence terms, which differ from the licence of this book.
+
+As with any textbook, and more so with one drafted with an AI, errors may remain. Treat any number you will rely on the way this book teaches you to treat a measurement: check it against its source. Readers who adapt this book are encouraged to keep the same practice: say where generative AI was used and how.
+
+\chapter*{Colophon}\addcontentsline{toc}{chapter}{Colophon}\markboth{Colophon}{}\label{page:backmatter-colophon}
+
+The book is written in LaTeX, one file per chapter, and typeset with XeLaTeX. Its page follows the open space book series: 6.14 × 9.21~in, in the house style of \emph{Because we need you: Learning advocacy for educational change} (2025), shared with \emph{Concurrent Spacecraft Design}. Body text and caption text are set in Crimson Text, and headings, caption labels, figures and diagrams in Montserrat, both under the SIL Open Font License and bundled with the sources; in mathematics the letters are set in Palatino and most symbols in Computer Modern, and code is set in DejaVu Sans Mono. Most plotted figures are generated by Python scripts kept with the sources (those that are not are listed there), from the author's recordings, from simulations, or from the third-party data listed on the Licence page; the diagrams are SVG drawings converted to PDF by a script kept with the sources. The cover is generated by a script from a simulated waterfall of a low-Earth-orbit pass.

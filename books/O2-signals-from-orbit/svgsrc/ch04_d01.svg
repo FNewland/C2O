@@ -1,0 +1,25 @@
+<svg viewBox="0 0 640 276" role="img" aria-label="A circular orbit. Earth at the centre, radius R_E. The satellite at radius a equals R_E plus h. Gravity points to the centre; the velocity v is tangent to the orbit. Gravity supplies the centripetal force m v squared over a.">
+<defs><marker id="c04a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="c04as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fig-sig"/></marker></defs>
+<circle cx="150" cy="142" r="72" class="fig-acc" fill-opacity=".12" stroke="currentColor"/>
+<circle cx="150" cy="142" r="112" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+<line x1="150" y1="142" x2="222" y2="142" stroke="currentColor" stroke-opacity=".6"/>
+<line x1="150" y1="142" x2="235.8" y2="70.0" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 3"/>
+<line x1="235.8" y1="70.0" x2="197.5" y2="102.1" class="fig-sig" stroke-width="1.8" fill="none" marker-end="url(#c04as)"/>
+<line x1="235.8" y1="70.0" x2="288.5" y2="132.8" stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#c04a)"/>
+<rect x="228.8" y="65.0" width="14" height="10" class="fig-sig"/>
+<text x="170" y="162" font-size="15" fill="currentColor">R<tspan dy="4" font-size="14.4">E</tspan><tspan dy="-4">​</tspan></text>
+<text x="10" y="30" font-size="15" fill="currentColor">a = R<tspan dy="4" font-size="14.4">E</tspan><tspan dy="-4">​</tspan> + h</text>
+<text x="247.8" y="62.0" font-size="15" fill="currentColor">satellite</text>
+<text x="294.5" y="140.8" font-size="15" fill="currentColor">velocity v</text>
+<text x="294.5" y="158.8" font-size="15" fill="currentColor">(tangent)</text>
+<text x="205.8" y="66.0" font-size="15" class="fig-sig" stroke="none" text-anchor="end">gravity</text>
+<text x="100" y="182" font-size="15" fill="currentColor">Earth</text>
+<text x="10" y="268" font-size="15" fill="currentColor">orbit, radius a</text>
+<g font-size="15" fill="currentColor">
+<text x="380" y="150">gravity = centripetal force</text>
+<text x="380" y="178">G M m / a²  =  m v² / a</text>
+<text x="380" y="206">⇒  v = √(μ / a)</text>
+<text x="380" y="234">⇒  T = 2π a / v</text>
+</g>
+</svg>

@@ -747,7 +747,7 @@ async def test_s15_dump_reaches_gsg_and_mcs(e2e):
         for p in e2e.sim_tap.pkts[:20]:
             storage.store_packet_direct(sid, p)
     before = set(os.listdir(e2e.sim_dumps))
-    code, body = await e2e.pus(15, 9, data_hex=f"{sid:02X}", name="TM_DUMP")
+    code, body = await e2e.pus(15, 128, data_hex=f"{sid:02X}", name="TM_DUMP")
     assert code == 200 and body["status"] == "sent", body
     await wait_for(lambda: set(os.listdir(e2e.sim_dumps)) - before, timeout=10,
                    msg="sim archived the dump")

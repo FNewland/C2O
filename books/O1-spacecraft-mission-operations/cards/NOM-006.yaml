@@ -1,0 +1,336 @@
+# NOM-006 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/software_upload.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-006
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Software Upload
+  fr: Chargement de logiciel
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: fdir_systems
+support:
+- payload_ops
+go_authority: flight_director
+duration:
+  en: 1–2 passes, margin > 6 dB
+  fr: 1 à 2 passages, marge > 6 dB
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: Upload a software image to OBC memory, verify it by checksum, and boot it under FD control.
+  fr: >-
+    Charger une image logicielle dans la mémoire de l'OBC, la vérifier par somme de contrôle et l'amorcer sous le
+    contrôle du DV.
+trigger: null
+entry_state:
+  en: >-
+    Routine operations; OBC NOMINAL; no imaging. The image and its CRC-32 are checked and archived on the ground.
+  fr: >-
+    Exploitation courante ; OBC NOMINAL ; pas de prise de vue. L'image et son CRC-32 sont vérifiés et archivés au
+    sol.
+preconditions:
+- en: '`ttc.link_margin` > 6 dB; no eclipse in the window'
+  fr: '`ttc.link_margin` > 6 dB ; pas d''éclipse dans la fenêtre'
+- en: '`obdh.mode` = 0; `payload.mode` ≠ 2'
+  fr: '`obdh.mode` = 0 ; `payload.mode` ≠ 2'
+- en: Record `obdh.active_obc` and `obdh.sw_version`
+  fr: Consigner `obdh.active_obc` et `obdh.sw_version`
+- en: '`eps.bat_soc` > 60 %'
+  fr: '`eps.bat_soc` > 60 %'
+- en: FD authorisation signed in the log
+  fr: Autorisation du DV signée au journal
+telemetry:
+- parameter: obdh.cpu_load
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 50 %; pause > 70 %
+    fr: < 50 % ; pause > 70 %
+  watch_for: null
+  red_line: '> 98 %'
+  derived: false
+- parameter: obdh.mem_errors
+  label:
+    en: Memory errors
+    fr: Erreurs mémoire
+  expected:
+    en: no rise from baseline
+    fr: aucune hausse / référence
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.mmm_used
+  label:
+    en: null
+    fr: null
+  expected:
+    en: < 70 %
+    fr: < 70 %
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.heap_usage
+  label:
+    en: Heap memory usage
+    fr: Utilisation de la mémoire du tas
+  expected:
+    en: < 60 %
+    fr: < 60 %
+  watch_for: null
+  red_line: '> 95 %'
+  derived: false
+- parameter: obdh.sw_image
+  label:
+    en: Running image
+    fr: Image en cours
+  expected:
+    en: 1 → 0 (reboot) → 1
+    fr: 1 → 0 (redémarrage) → 1
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 60 % (governs); abort < 50 %'
+    fr: '> 60 % (critère) ; abandon < 50 %'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: 'Checksum mismatch: do not boot; investigate; restart from step 3 when the cause is fixed.'
+    fr: >-
+      ABANDON : sommes de contrôle discordantes : ne pas amorcer ; analyser ; reprendre à l'étape 3 une fois la
+      cause corrigée.
+  goto: []
+- kind: ABORT
+  text:
+    en: >-
+      OBC stays in the bootloader or silent > 120 s after the boot: re-upload the archived image (steps 3–5) and
+      boot it; else CTG-021.
+    fr: >-
+      ABANDON : OBC bloqué dans le chargeur ou muet > 120 s après l'amorçage : recharger l'image archivée (étapes
+      3 à 5) et l'amorcer ; sinon CTG-021.
+  goto:
+  - CTG-021
+- kind: IF
+  text:
+    en: >-
+      Link lost, SoC < 50 % or unplanned reboot: upload void; old software still runs; resume from the last good
+      block next pass.
+    fr: >-
+      SI : liaison perdue, état de charge < 50 % ou redémarrage imprévu : chargement nul ; l'ancien logiciel tourne
+      ; reprendre au dernier bloc valide au passage suivant.
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Pre-upload health check
+    fr: Contrôle de santé avant chargement
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: CPU < 50 %; memory < 70 %; heap < 60 %; record `obdh.mem_errors`
+    fr: CPU < 50 % ; mémoire < 70 % ; tas < 60 % ; consigner `obdh.mem_errors`
+  - en: '`eps.bat_soc` > 60 % (bus ≥ 29.8 V)'
+    fr: '`eps.bat_soc` > 60 % (bus ≥ 29,8 V)'
+- n: '2'
+  title:
+    en: Suspend schedule; payload off
+    fr: Suspendre le programme ; charge utile éteinte
+  who: payload_ops
+  tc:
+  - pus: TC[11,2]
+    name: DISABLE_SCHEDULE
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=0 (OFF)
+  expected:
+  - en: Accepted ≤ 5 s; `payload.mode` = 0 (≤ 10 s)
+    fr: Acceptées ≤ 5 s ; `payload.mode` = 0 (≤ 10 s)
+- row: hold
+  text:
+    en: FD gives GO to upload.
+    fr: Le DV donne le GO de chargement.
+- n: '3'
+  title:
+    en: Upload the blocks (256 bytes each)
+    fr: Charger les blocs (256 octets chacun)
+  who: fdir_systems
+  tc:
+  - pus: TC[6,2]
+    name: MEM_LOAD
+    args: memory_id=1, address=ADDR, data=BLOCK
+  expected:
+  - en: Each block acknowledged ≤ 10 s; log every 10 %
+    fr: Chaque bloc acquitté ≤ 10 s ; consigner tous les 10 %
+  - en: CPU < 70 %; margin > 3 dB; HK store < 90 %
+    fr: CPU < 70 % ; marge > 3 dB ; stockage HK < 90 %
+  if_not:
+    en: No ack in 30 s; resend once, then hold
+    fr: Pas d'acquit en 30 s ; renvoyer une fois, puis attente
+- n: '4'
+  title:
+    en: Verify the checksum
+    fr: Vérifier la somme de contrôle
+  who: fdir_systems
+  tc:
+  - pus: TC[6,9]
+    name: MEM_CHECK
+    args: memory_id=1, address=ADDR, length=LEN
+  expected:
+  - en: Report ≤ 15 s; CRC-32 equals the ground value
+    fr: Rapport ≤ 15 s ; CRC-32 égal à la valeur sol
+- row: hold
+  text:
+    en: FD gives GO to reboot.
+    fr: Le DV donne le GO de redémarrage.
+- n: '5'
+  title:
+    en: Reboot and boot the new image
+    fr: Redémarrer et amorcer la nouvelle image
+  who: fdir_systems
+  caution:
+  - en: Send `OBC_BOOT_APP` only once in the bootloader; wait for its TM[1,7].
+    fr: N'envoyer `OBC_BOOT_APP` qu'une fois dans le chargeur ; attendre sa TM[1,7].
+  tc:
+  - pus: TC[8,1]
+    name: OBC_REBOOT
+    criticality: critical
+  - pus: TC[8,1]
+    name: OBC_BOOT_APP
+    criticality: critical
+  expected:
+  - en: '`obdh.sw_image` = 0 on beacon HK ≤ 90 s, then 1 ≤ 45 s after the boot'
+    fr: '`obdh.sw_image` = 0 en HK balise ≤ 90 s, puis 1 ≤ 45 s après l''amorçage'
+- n: '6'
+  title:
+    en: Restore OBC state and reports
+    fr: Rétablir l'état OBC et les rapports
+  who: fdir_systems
+  tc:
+  - pus: TC[8,1]
+    name: OBC_SET_MODE
+    args: mode=0 (NOMINAL)
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: each report the pass uses
+    args_fr: chaque rapport utilisé
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: obdh.last_reboot_cause
+  expected:
+  - en: '`obdh.mode` = 0; reboot cause = 1 (commanded); same OBC unit'
+    fr: '`obdh.mode` = 0 ; cause = 1 (commandé) ; même unité OBC'
+- n: '7'
+  title:
+    en: Re-declare phase 6; resume schedule
+    fr: Redéclarer la phase 6 ; reprendre le programme
+  who: flight_director
+  tc:
+  - pus: TC[8,1]
+    name: SYS_SET_MISSION_PHASE
+    args: phase=6, flags=0
+    criticality: critical
+  - pus: TC[11,1]
+    name: ENABLE_SCHEDULE
+  expected:
+  - en: '`eps.spacecraft_phase` = 6; CPU < 50 %; `obdh.mem_errors` = baseline'
+    fr: '`eps.spacecraft_phase` = 6 ; CPU < 50 % ; `obdh.mem_errors` = référence'
+  go:
+    en: Upload complete; log versions and CRC
+    fr: Chargement terminé ; consigner versions et CRC
+end_state:
+- en: New image running; OBC NOMINAL; phase 6; schedule enabled
+  fr: Nouvelle image en service ; OBC NOMINAL ; phase 6 ; programme activé
+- en: Clock reset by the reboot; resync next
+  fr: Horloge remise à zéro par le redémarrage ; resynchroniser ensuite
+next_card:
+  id: NOM-008
+  title:
+    en: Clock Synchronisation
+    fr: Synchronisation de l'horloge
+  note: null
+signoff:
+  lead: fdir_systems
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: This is a high-risk procedure requiring Flight Director authorisation and step-by-step execution
+    with explicit GO/NO-GO gates. A failed upload or corrupted image could render the OBC inoperable, so multiple
+    integrity checks are performed. The procedure supports both partial patches (applied to the running image) and
+    full application image replacements (loaded over the application image and booted with `OBC_BOOT_APP`). The
+    OBC has one application image and no boot-bank selection: the previous image is not retained on board, and reverting
+    means re-uploading it.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `obdh.cpu_load` exceeds 70 % during upload: Pause segment transmission for 30 s to allow
+    OBC to process buffered data. Resume at reduced rate (one segment per 2 s).
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If single segment re-transmission fails twice: Abort upload, erase target region, and re-attempt
+    during a subsequent pass with better link conditions.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `eps.bat_soc` drops below 50 % during upload: Abort upload cleanly and restore onboard
+    scheduling. The existing software is unaffected.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If OBC reboots unexpectedly during upload (`obdh.reboot_count` increments): The upload
+    is void. Wait for OBC to stabilise, verify it is running the previous software, and re-attempt only after root
+    cause analysis of the reboot.
+  fr: null
+position_roles:
+  flight_director: Authorize upload, GO/NO-GO at each stage
+  fdir_systems: Execute memory load and verify
+  payload_ops: Put the payload in a safe mode before the upload (Step 2)
+source:
+  en: sim/configs/eosat1/procedures/nominal/software_upload.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/software_upload.md
+  baseline: 4a59821
+  index_name: Software Upload
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (11 steps, 16 TCs, 727 words on the do side)
+  stats:
+    steps: 11
+    tc: 16
+    branches: 0
+    tlm_rows: 6
+    do_words: 727
+    brief_words: 313
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'code-ref: `tc_catalog.yaml`'
+  - 'background-long: 88 words (spec ≤ 80)'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 6 of 14 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 0

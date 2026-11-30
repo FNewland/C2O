@@ -1,0 +1,146 @@
+\section{Lab 6: Build a link budget and check it against a pass}\label{page:lab06}
+\begin{lede}Write a downlink budget as a few lines of Python, measure the $C/N_0$ of every burst in two recorded passes, and put the prediction and the measurement on the same axes.\end{lede}
+
+\subsection{Goal}
+
+By the end of this lab you will have a budget you can change one line at a time, a $C/N_0$ for every burst of two real passes, an elevation for every burst from SGP4, and a comparison that shows where the budget's assumptions hold and where they do not (\cref{page:ch06}, \S\ref{sec:ch06-6.9} and \S\ref{sec:ch06-6.10}).
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{Two recordings}: \code{tmicrosat2\_chan100k.cf32} (401.025\,MHz) and \code{canvas\_chan100k.cf32} (437.25\,MHz), both complex float32 at 100\,kS/s with 0\,Hz at the nominal downlink (\hyperref[appB:station-recordings]{Appendix B: station recordings}).
+\item \textbf{Python 3} with numpy, scipy, matplotlib and Skyfield (\hyperref[appB:python]{Appendix B: Python setup}; Lab 4 installs Skyfield).
+\item The noise-floor method of \hyperref[lab05:step-3]{Lab 5, step 3}, and the TLE-from-SatNOGS trick of \hyperref[lab04:step-2]{Lab 4, step 2}.
+\end{itemize}
+
+The scripts are \code{scripts/\allowbreak{}labs-recordings/\allowbreak{}lab06\_link\_budget.py} and \code{scripts/\allowbreak{}labs-recordings/\allowbreak{}lab06\_check.py}; the second ran in 7\,s here. Every output below is from running them.
+
+\begin{workedbox}{Steps: From a budget on paper to a budget tested on two passes}
+\begin{steps}
+\item \phantomsection\label{lab06:step-1}\textbf{Write the budget as named lines.} One entry per term of \S\ref{sec:ch06-6.6}, so that every assumption is visible and can be changed. The ground antenna's gain against elevation is the assumed omni pattern of \S\ref{sec:ch06-6.5}.
+
+\begin{codeblock}
+import numpy as np
+C = 299792458.0
+K_DB = 10*np.log10(1.380649e-23)          # -228.6 dBW/K/Hz
+RE = 6371e3
+
+def slant_range(el_deg, h):
+    e = np.radians(el_deg)
+    return np.sqrt((RE + h)**2 - (RE*np.cos(e))**2) - RE*np.sin(e)
+
+def budget(el_deg, f=437.25e6, h=600e3, Pt_W=1.0, Gt=0.0, L_sat=1.0, L_pol=3.0,
+           L_atm=0.5, L_point=0.0, Gr=None, Tsys=1932.0, Rb=9600.0, ebn0_req=13.35):
+    if Gr is None:
+        Gr = np.interp(el_deg, [0, 10, 30, 90], [-2.0, 0.0, 3.0, 5.5])
+    d = slant_range(el_deg, h)
+    C_dbw = (10*np.log10(Pt_W) + Gt - L_sat - 20*np.log10(4*np.pi*d*f/C)
+             - L_pol - L_atm - L_point + Gr)
+    cn0 = C_dbw - K_DB - 10*np.log10(Tsys)
+    ebn0 = cn0 - 10*np.log10(Rb)
+    return dict(C=C_dbw, GT=Gr - 10*np.log10(Tsys), cn0=cn0, ebn0=ebn0,
+                margin=ebn0 - ebn0_req, d=d)
+\end{codeblock}
+
+The script's version also prints the table line by line (\code{python3 lab06\_\allowbreak link\_\allowbreak budget.py}):
+
+\begin{codeblock}
+elevation 90 deg:
+  transmit power                         +0.0 dBW
+  satellite antenna gain                 +0.0 dBi
+  satellite losses                       -1.0 dB
+  free-space path loss (600 km)        -140.8 dB
+  polarisation loss                      -3.0 dB
+  atmospheric + ionospheric loss         -0.5 dB
+  pointing loss                          +0.0 dB
+  ground antenna gain                    +5.5 dBi
+  received carrier power C             -139.8 dBW
+  station G/T (T_sys 1932 K)            -27.4 dB/K
+  C/N0 = C - k - 10log T_sys            +55.9 dB-Hz
+  Eb/N0 at 9600 bit/s                   +16.1 dB
+  margin over 13.35 dB                   +2.7 dB
+\end{codeblock}
+
+These are the numbers of Worked example~6.1. At 30° the same script gives 48.3\,dB-Hz and a margin of −4.8\,dB; at 10°, 40.3\,dB-Hz and −12.9\,dB.
+\item \phantomsection\label{lab06:step-2}\textbf{Change one line at a time.} Each question is one argument:
+
+\begin{codeblock}
+budget(90, Tsys=440)          # LNA moved to the antenna
+budget(30, Rb=1200)           # slower data rate
+budget(60, f=401.025e6)       # the 401 MHz satellite at 60 degrees
+\end{codeblock}
+
+\begin{codeblock}
+440K 90:   C/N0 62.3 dB-Hz, G/T -20.9 dB/K, margin +9.2 dB
+1200 30:   C/N0 48.3 dB-Hz, Eb/N0 17.6 dB, margin +4.2 dB
+401MHz 60: C/N0 54.3 dB-Hz, margin +1.1 dB
+\end{codeblock}
+
+Moving the LNA is worth 6.4\,dB; dropping from 9600 to 1200\,bit/s is worth 9.0\,dB. \cref{page:ch09} turns this into a design choice.
+\item \phantomsection\label{lab06:step-3}\textbf{Measure the} $\boldsymbol{C/N_0}$ \textbf{of every burst.} Build the density-scaled waterfall and the per-bin $N_0$ exactly as in \hyperref[page:lab05]{Lab~5}. For each burst, subtract $N_0$ from its rows, find the burst's carrier as a power-weighted centroid, integrate the excess density over ±6\,kHz around it to get $C$, and divide by $N_0$ in the same band:
+
+\begin{codeblock}
+for a, b in zip(st, en):                          # burst start and end rows
+    S = F[a:b] - N0                               # excess density, rows x bins
+    ...                                           # centroid fc, as in Chapter 4
+    band = np.abs(f - fc) < 6e3
+    Crow = S[:, band].sum(1) * fs / N             # carrier power in each row
+    core = Crow > 0.5 * Crow.max()                # the rows inside the burst proper
+    CN0.append(10*np.log10(Crow[core].mean() / N0[band].mean()))
+\end{codeblock}
+
+Note that the ratio needs no calibration: $C$ and $N_0$ are both in the file's units, and the units cancel. Note also the order: average the linear powers over the burst, then take the logarithm (\S\ref{sec:ch06-6.11}).
+\item \phantomsection\label{lab06:step-4}\textbf{Keep only real bursts.} A 1\,dB detector also fires on noise and on the edges of other things. Fit the flyby model of \S\ref{sec:ch04-4.8} to the burst carriers and keep only detections whose carrier lies within 1\,kHz of the fitted curve. A real burst from the satellite must follow its Doppler curve; a false alarm almost never does.
+
+\begin{codeblock}
+401.025 MHz pass: 95 bursts on the Doppler curve (of 95 detections)
+437.25 MHz pass:  21 bursts on the Doppler curve (of 33 detections)
+\end{codeblock}
+\item \phantomsection\label{lab06:step-5}\textbf{Give every burst an elevation.} Predict the pass with SGP4 and a TLE of the right epoch (\hyperref[page:lab04]{Lab~4}). Line up the predicted closest approach with the flyby fit's $t_0$, and convert file time to real time. For the 437\,MHz recording that last step matters: it lost 8.45\,\% of real time, so one second of file is 1.0923\,s of real time (\S\ref{sec:ch04-4.9}).
+
+\begin{codeblock}
+alt, az, dist = (sat - station).at(tw).altaz()
+i0 = np.argmin(dist.km)
+tgrid = (np.arange(len(dist.km)) - i0) * 0.5          # real s from closest approach
+el = np.interp((T - t0) * lost, tgrid, alt.degrees)    # lost = 1/0.99134 or 1.0923
+pred = budget(el, f=f_down)["cn0"]
+\end{codeblock}
+\item \phantomsection\label{lab06:step-6}\textbf{Compare.}
+
+\begin{codeblock}
+401.025 MHz pass (T-MicroSat-2): 95 bursts; median C/N0 49.2 dB-Hz; budget median 51.6;
+  measured - budget: median -1.5 dB, spread (10-90 %) -5.5..0.7 dB; elevations 24-68 deg
+437.25 MHz pass (CANVAS): 21 bursts; median C/N0 51.3 dB-Hz; budget median 49.1;
+  measured - budget: median +2.7 dB, spread (10-90 %) -4.8..5.8 dB; elevations 20-39 deg
+\end{codeblock}
+
+The medians match the project's characterisation (49.1 and 51.3\,dB-Hz, CHARACTERISE.md) to 0.1\,dB. The budget, with no tuning, lands within 3\,dB of both.
+\item \phantomsection\label{lab06:step-7}\textbf{Read the shape, not just the median.} Plot measured $C/N_0$ against elevation with the budget curve (Figure~\ref{fig:lab06-1}). For the 401\,MHz pass the bursts follow the budget at 25° but sit about 5\,dB under it at 68°: the measurement is flatter than the budget. The budget's steepest assumption is the ground antenna's rise from 3\,dBic at 30° to 5.5\,dBic at the zenith, and the satellite's antenna pattern is not in the budget at all. A pass that peaks higher, or a second station with a different antenna, would help to separate the two (\cref{page:ch06}, exercise 7).
+\end{steps}
+\end{workedbox}
+
+\needspace{0.5\textheight}\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab06_cn0_vs_elevation.png}
+\caption{Measured burst $C/N_0$ against elevation (blue), with the budget of step 1 (gold: 1\,W, 0\,dBi, $T_\mathrm{sys}$ 1932\,K). Elevations from SGP4 with TLEs from SatNOGS observation records, aligned at the Doppler-fitted closest approach and corrected for lost recording time. Source: \emph{scripts/labs-recordings/lab06\_cn0\_vs\_elevation.py}.}\label{fig:lab06-1}
+\end{figure}
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{The median} $\boldsymbol{C/N_0}$ \textbf{is 10\,dB low.} Bursts that are not bursts are diluting it: noise detections, edges, other signals. Apply step 4. On the 437\,MHz file, keeping all 37 raw detections of a 0.03\,s minimum length gave a median of 41.8\,dB-Hz instead of 51.3.
+\item \textbf{The median is a few dB high.} Your band is too narrow to hold the whole signal, or your $N_0$ is too low because the signal-free rows include the filter's roll-off. Integrate $C$ over at least the signal's 99\,\% bandwidth and use $N_0$ at the same frequencies.
+\item \textbf{Elevations look wrong.} Check the TLE epoch and UTC (\hyperref[page:lab04]{Lab~4}). Without the lost-time correction, the 437\,MHz bursts at the ends of the pass are assigned elevations from up to 10\,s too close to closest approach.
+\item \textbf{The budget is 10\,dB off.} Look for a dB error first: dBm against dBW (30\,dB), $10\log$ against $20\log$, a gain entered in dBd instead of dBi (2.15\,dB), or the sign of a loss.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Treat the satellite's EIRP as unknown and estimate it: the median of (measured − budget) is the correction to $P_t + G_t - L_\mathrm{sat}$. What EIRP does each pass imply, and how much does it change between the low and the high bursts?
+\item Measure the $C/N_0$ of the 146\,MHz BPSK beacon (\code{funcube\_chan20k.cf32}, 20\,kS/s). It is continuous, so use 0.5\,s blocks, take $N_0$ from the signal-free bins at $|f| = 7.5$--$9.5$\,kHz, and average $C$ and $N_0$ linearly. The project's median is 30.3\,dB-Hz.
+\item Replace the assumed antenna pattern with $G_r = 1.5$\,dBi at all elevations (the independent zenith measurement of \S\ref{sec:ch06-6.5}) and re-plot. Which pass does it fit better?
+\item Run the budget for your own station and a satellite you plan to record. After the pass, measure its bursts and repeat steps 6 and 7.
+\end{itemize}

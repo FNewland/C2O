@@ -1,0 +1,648 @@
+% Chapter 15: Forecasting and critical boundaries (writer W4)
+% Orrery's Forecast (orrery/risk/forecast/) and Replay (orrery/risk/replay/) were built while this
+% chapter was drafted (13 Nov 2026). Numbers are from a run of that code on a copy of the live
+% snapshot.
+\sloppy
+\providecommand{\Tcross}{T_{\times}}
+
+\chapter{Forecasting and critical boundaries}\label{ch:15}
+
+Analysts are asked about the future at every horizon. Will anything re-enter over a populated
+area tomorrow? Is a geomagnetic storm coming this week? How many collisions should we expect next
+year? What will the low Earth orbit population be in a decade? And, further out, when might the
+environment cross a line that matters: a collision every year, a shell where debris breeds faster
+than drag removes it, a navigation system short of satellites? Each question needs a different
+method, and each method has a horizon beyond which it has no skill. This chapter separates
+predictions from scenarios, derives the statistical and probabilistic tools Orrery uses to forecast
+(damped trends, count models, Poisson expectations with uncertain rates), and then develops
+boundary-crossing analysis: turning an ensemble of simulated futures into the probability that a
+threshold is crossed within a given time and a distribution of crossing years. It ends by looking
+backwards: Orrery's replay of 65 years of the space age, which is a reconstruction with exactly
+the same kinds of holes as a forecast.
+
+\begin{outcomes}
+\begin{itemize}
+  \item Explain the difference between a prediction and a scenario, and critique a forecast that
+        averages scenarios.
+  \item Derive the damped-trend forecast function and its long-horizon limit, and compute a
+        forecast from fitted parameters.
+  \item Compute the probability of at least one event in a year from an uncertain rate, and
+        explain why rate uncertainty lowers it.
+  \item Derive crossing-year statistics from Monte Carlo members, including censoring at the
+        horizon, and interpret Orrery's boundary timeline.
+  \item Derive a simplified critical-density condition for a collisional cascade in one shell, and
+        critique a public-data runaway criterion.
+  \item Critique a reconstruction of the past (Orrery's replay) for the same biases as a forecast.
+\end{itemize}
+\end{outcomes}
+
+\section{Horizons, predictions and scenarios}\label{sec:15-horizons}
+
+Orrery's forecast view answers five questions, each at its own horizon
+(\orrery{orrery/risk/forecast/horizons.py}).
+\begin{description}
+  \item[Next 24 hours and next week.] Re-entries whose prediction window overlaps the horizon, with
+        casualty expectation (\cref{ch:10}); the NOAA three-day geomagnetic forecast and its effect
+        on drag through the Drag Stress Index (\cref{ch:09}); conjunctions with time of closest
+        approach in the window, with $\Pc$ and maximum $\Pc$ kept apart (\cref{ch:06}); launches;
+        active operator notices. These are \emph{nowcasts}: the physics is known and the
+        uncertainty comes from the inputs (a re-entry window, a covariance).
+  \item[Next year.] Expected collisions and fragmentation events with their probabilities,
+        re-entered mass, the solar-cycle path, disposal compliance, infrastructure margins and
+        constellation deployments. These are short-range \emph{predictions}: the system will not
+        change much in a year, so its recent behaviour is informative.
+  \item[Next decade.] Scenario fans for the LEO population, the collision rate and the CRASH
+        clock; infrastructure capacity at five and ten years; atmospheric loading. Here human
+        choices dominate and the answer must be given as \emph{scenarios}.
+  \item[Boundaries.] When, under each scenario, a named threshold might be crossed within 50
+        years.
+\end{description}
+
+The distinction between predictions and scenarios is the most important idea in this chapter. A
+\emph{prediction} is a probability statement about what will happen, and can be scored against the
+outcome. A \emph{scenario} is a coherent, stated set of choices (``launch rates stay at the level
+of the last three years''; ``every operator meets the 5-year rule''), and the forecast within it is
+conditional on those choices. Scenarios are not assigned probabilities, because the choices are
+decisions still to be made. Averaging scenarios therefore produces a number that describes no
+possible future, and Orrery never does it: each scenario is drawn as its own line with its own fan
+(\cref{fig:15-scenarios}), and every forecast carries a ``not included'' list.
+
+Within a scenario the fan is a genuine uncertainty statement. Orrery's environment fans
+(\cref{ch:08}) vary, member by member, the parameters within the scenario's choices (launch
+multiplier, ballistic coefficients, explosion rate, fragment multiplier, avoidance residual,
+disposal success, solar activity) and the structural switches of the model (catastrophic test on
+or off, latitude-resolved or shell-average calibration, a cross-section multiplier, raw or rescaled
+B*). Each member is one internally consistent future; the 50\,\% and 90\,\% bands are the spread of
+members.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch15_scenarios}
+  \caption{Orrery's four environment scenarios over 20 years: top, expected collisions per year
+  among catalogued objects with avoidance (log scale); bottom, catalogued LEO objects. Line: median
+  of the Monte Carlo members; dark band 50\,\%, light band 90\,\%. Scenarios are choices and are
+  not averaged. Orrery live snapshot, 13 Nov 2026 (orbits assessment forecast).}
+  \label{fig:15-scenarios}
+\end{figure}
+
+\section{Nowcasts: what falls in the next day or week}\label{sec:15-nowcast}
+
+The short horizons need no trend model: the objects that might re-enter, the conjunctions that
+might occur and the storms that might arrive are already known, each with an uncertainty window. The
+forecast's job is to turn each window into a probability that the event falls inside the horizon,
+and to add the probabilities up honestly.
+
+\begin{derivation}{probability that a re-entry falls within the horizon}
+A re-entry prediction gives a nominal time $t_{50}$ and a window $[t_{10},t_{90}]$ (\cref{ch:10}).
+Model the time to re-entry from now, $T-t_0$, as lognormal (the drag uncertainty is multiplicative):
+$\ln(T-t_0)\sim N(\ln d_{50},\sigma^2)$ with $d_q=t_q-t_0$. The 10th and 90th percentiles of a normal
+lie $1.2816$ standard deviations either side of the median, so
+\[
+  \sigma = \frac{\ln d_{90}-\ln d_{10}}{2\times1.2816} = \frac{\ln d_{90}-\ln d_{10}}{2.563},
+\]
+and the probability of re-entry before the end of the horizon $t_1$ is
+\[
+  p = \Phi\!\left(\frac{\ln(t_1-t_0)-\ln d_{50}}{\sigma}\right).
+\]
+For $n$ objects the expected number of re-entries in the horizon is $\sum_k p_k$, the expected
+re-entering mass $\sum_k p_k m_k$, and the expected casualties $\sum_k p_k E_{c,k}$ over
+uncontrolled objects only. These sums are exact for expectations whatever the dependence between
+objects; probabilities of ``at least one'' would need independence.
+\end{derivation}
+
+\begin{workedexample}{a rocket body in the 24-hour window}
+A rocket body has a nominal re-entry 30 hours from now with a 10--90\,\% window from 20 to 44 hours.
+Then $\sigma=(\ln44-\ln20)/2.563=0.308$ and for a 24-hour horizon
+$p=\Phi\left((\ln24-\ln30)/0.308\right)=\Phi(-0.73)=0.23$. If its casualty expectation is
+$6.5\times10^{-4}$ (about the largest on the live snapshot, a 1-in-1,529 object), it contributes
+$1.5\times10^{-4}$ to the day's expected casualties. Orrery's 24-hour view lists the object with its
+window, $p$ and $E_c$, and flags it because its own $E_c$ exceeds $10^{-4}$, whatever its $p$.
+\end{workedexample}
+
+The same discipline governs the other short-horizon sections. Geomagnetic outlooks come from the NOAA
+three-day forecast, and the week view says plainly that days four to seven have no NOAA forecast.
+Conjunction lists keep a covariance-based $\Pc$ apart from a maximum possible $\Pc$, which is an upper
+bound and never a probability (\cref{ch:06}). A section with no data says why, rather than showing an
+empty list that reads as ``nothing expected''.
+
+\subsection{Scoring short-range forecasts}
+Short-range probabilities can be scored. For a yes/no event forecast with probability $p_k$ and outcome
+$o_k\in\{0,1\}$, the Brier score $\frac1K\sum_k(p_k-o_k)^2$ rewards both calibration and sharpness; a
+re-entry forecast that says $p=0.24$ for objects that come down a quarter of the time is calibrated.
+For interval forecasts the simplest check is coverage: over many forecasts, the share of outcomes
+inside the stated 90\,\% windows should be close to 0.9. Both require an archive of what was
+forecast at the time, which Orrery keeps for re-entry predictions (stored with their computation
+time) but not yet for its own horizon payloads (\cref{sec:16-validation}).
+
+\section{Statistical forecasts}\label{sec:15-statistical}
+
+Where there is no physical model, or as a benchmark for one, Orrery forecasts a series from its own
+history.
+
+\subsection{The damped trend}
+Holt's linear method carries forward a level $\ell_t$ and a trend $b_t$. In error-correction form,
+with one-step error $e_t=y_t-(\ell_{t-1}+\phi b_{t-1})$,
+\begin{equation}
+  \ell_t = \ell_{t-1}+\phi b_{t-1}+\alpha e_t,\qquad b_t=\phi b_{t-1}+\beta^{*}e_t ,
+  \label{eq:15-holt}
+\end{equation}
+with smoothing parameters $0\le\beta^{*}\le\alpha\le1$ and a damping factor $\phi$
+\citep{gardner1985forecasting,hyndman2021forecasting}. Orrery fits $\alpha$, $\beta^{*}$ and
+$\phi\in[0.8,0.98]$ by minimising the sum of squared one-step errors
+(\orrery{forecast.damped\_trend\_forecast}).
+
+\begin{derivation}{the damped-trend forecast function}
+With no further errors, \cref{eq:15-holt} gives $b_{t+j}=\phi^j b_t$ and
+$\ell_{t+h}=\ell_t+\sum_{j=1}^{h}\phi^j b_t$. The $h$-step forecast is therefore
+\[
+  \hat y_{t+h\mid t} = \ell_t + \left(\phi+\phi^2+\dots+\phi^h\right) b_t
+  = \ell_t + \frac{\phi(1-\phi^h)}{1-\phi}\,b_t .
+\]
+As $h\to\infty$ the forecast tends to $\ell_t+\phi b_t/(1-\phi)$: the trend is extrapolated but
+fades, and the forecast flattens to a finite level. With $\phi=1$ the method is Holt's linear
+trend, which extrapolates for ever; with $\phi=0.98$ the long-run increment is
+$0.98/0.02=49$ times the current yearly trend. Damping is a hedge against the over-extrapolation
+that makes undamped trends the worst performers in forecasting competitions.
+\end{derivation}
+
+The fan comes from a residual bootstrap: 500 future paths are simulated by drawing past one-step
+errors at random and feeding them through \cref{eq:15-holt}; the 5th, 25th, 50th, 75th and 95th
+percentiles of the paths at each step give the bands (\orrery{forecast.fan\_points}).
+
+\begin{workedexample}{a damped trend for the catalogue}
+Fitting \cref{eq:15-holt} to Orrery's yearly count of catalogued objects in orbit on 1 July,
+2000--2026 (live snapshot), gives $\alpha=0.77$, $\beta^{*}=0.94$ and $\phi=0.98$, the upper limit:
+the series has accelerated, so the fit wants as little damping as allowed. The ten-year forecast
+for 2036 is 62,700 objects (90\,\% 50,500--77,900). Orrery's physical model under business as
+usual gives about 41,000 objects in LEO (90\,\% 34,000--59,000) for the same year, plus about 8,000
+outside LEO held at today's count. The statistical forecast extrapolates the constellation surge of
+2020--2026; the physical model assumes launch rates of the last three years continue and lets drag
+remove what is launched low. Neither is ``right'': they answer different questions, and the
+difference between them (a factor of 1.3) is a measure of how much the decade depends on whether
+the surge continues.
+\end{workedexample}
+
+\subsection{Counts}
+Event counts (fragmentations, outages) are forecast with the count models of \cref{ch:14}. For the
+next-year fragmentation forecast Orrery uses the last ten full years of its record: with yearly
+counts $n_1,\dots,n_T$ and dispersion $\phi\ge1$, the yearly rate is drawn from a gamma
+distribution with shape $(\sum n_t+\tfrac12)/\phi$ and scale $\phi/T$ (a Jeffreys posterior
+widened for overdispersion), and counts are drawn from a Poisson with each rate
+(\orrery{horizons.fragmentations\_section}).
+
+\begin{holebox}[: a forecast can only be as complete as its record]
+On the live snapshot this gives about 0.75 fragmentation events in the next year (90\,\% 0--2),
+from a record of seven fragmentations between 2016 and 2025. ESA counts more than 660 break-ups,
+explosions, collisions or fragmenting anomalies since 1961 \citep{esa2026bythenumbers}, about ten a
+year. Orrery's curated record holds the notable events, and its detector has seen only the period
+since Orrery began storing element sets, so the forecast is low by roughly an order of magnitude.
+The method is sound; the input is a selection. The remedy is to fit the rate to a complete record
+(NASA's fragmentation history \citep{anzmeador2018history} and its updates) and to forecast the
+\emph{recorded} rate only when the question is about what Orrery will record.
+\end{holebox}
+
+\section{Poisson expectations over a year}\label{sec:15-poisson}
+
+``What is the chance of at least one catalogued collision next year?'' Suppose collisions occur as
+a Poisson process with rate $\lambda$ per year. The number in a year is
+$N\sim\mathrm{Poisson}(\lambda)$, and
+\begin{equation}
+  \Pr(N\ge1) = 1-e^{-\lambda} .
+  \label{eq:15-atleastone}
+\end{equation}
+For small $\lambda$ this is approximately $\lambda$; at $\lambda=1$ it is 0.63, not 1. The rate is
+itself uncertain, and the honest forecast is a mixture.
+
+\begin{derivation}{rate uncertainty lowers the chance of at least one event}
+Let the rate $\Lambda$ be random with mean $\mu$. Then
+\[
+  \Pr(N\ge1) = \E\left[1-e^{-\Lambda}\right] \le 1-e^{-\E[\Lambda]} = 1-e^{-\mu},
+\]
+by Jensen's inequality, because $x\mapsto1-e^{-x}$ is concave. Uncertainty about the rate, at a
+fixed mean, \emph{lowers} the probability of at least one event and \emph{raises} the probability
+of many: the mixture is more dispersed than a Poisson (its variance is $\mu+\Var\Lambda$). For a
+gamma-distributed rate with shape $k$ and mean $\mu$, the mixture is negative binomial and
+$\Pr(N\ge1)=1-(1+\mu/k)^{-k}$, which tends to $1-e^{-\mu}$ as $k\to\infty$.
+\end{derivation}
+
+\Cref{fig:15-poisson} shows the effect for lognormal rate uncertainty. Orrery's next-year collision
+forecast draws the rate from the first year of the business-as-usual Monte Carlo members, then
+counts (\orrery{common.poisson\_mixture}). On the live snapshot the expected number of collisions
+among catalogued objects (with avoidance) is 1.56 and the probability of at least one is 0.71; a
+fixed rate of 1.56 would give 0.79. The 90\,\% range of the count is 0 to 5.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch15_poisson}
+  \caption{Probability of at least one event in a year against the expected number, for a known
+  rate (solid) and for lognormal rates with the same mean and $\sigma=0.5$ and $1.0$. The dotted line
+  marks the residual catastrophic collision rate Orrery projects for the first model year on the
+  live snapshot. Analytic.}
+  \label{fig:15-poisson}
+\end{figure}
+
+\begin{holebox}[: the model expects collisions the record does not show]
+A forecast that cannot be checked against outcomes is not a prediction, but one part of this one
+can. Orrery's survivor reconstruction of the expected collision rate among catalogued objects
+(\cref{fig:13-refratio}) sums to about 3.2 expected collisions over the eleven years 2015--2025:
+2.2 from the survivors themselves and 0.95 from the coverage correction for objects that have since
+decayed. Of the raw 2.2, about 1.1 is fragments striking intact objects, most of which no one would
+see, and 1.15 is intact-on-intact, 0.77 of it Starlink in 2023--2025. Counting only collisions the
+record could have shown, Orrery's hindcast expects 1.7 (1.2 catastrophic) against one observed
+(Yunhai 1-02 struck by a fragment in 2021) and no catastrophic one. Under a Poisson model,
+$\Pr(N\le1\mid1.7)=0.48$ and $\Pr(N=0\mid1.2)=0.30$: consistent with the record, but a record of
+one event cannot rule out a model high by a factor of two or three. Candidates for such a bias are the cross-sections (bus areas
+larger than the real average projected area), the avoidance residual (operators avoid more than the
+assumed 1\,\% of risk), and the treatment of every collision of a manoeuvrable satellite as possible.
+The forecast's next-year catastrophic rate of about 1.2 per year (\cref{fig:15-poisson}) should be
+read with this calibration check beside it, and its 90\,\% range should be widened until it
+contains the past.
+\end{holebox}
+
+\section{The decade view}\label{sec:15-decade}
+
+The ten-year horizon assembles the scenario runs into three panels: the environment, critical
+infrastructure and the atmosphere (\orrery{horizons.build\_horizon} with \texttt{h="10y"}). On the
+live snapshot, under business as usual, catalogued LEO objects grow from 28,660 to a median of 41,450
+in 2036 (90\,\% 33,590--58,980), and to 50,700 under constellation build-out; strong mitigation holds
+the median near 35,000. The expected collision rate among catalogued objects (with avoidance) ends
+the decade at a median of 2.3 per year under business as usual (90\,\% 0.9--8.6) and 1.7 under strong
+mitigation: mitigation bends the curve, but the active fleet that it does not remove keeps the rate
+above today's. Re-entered catalogued mass rises from 640 to a median of about 900 tonnes a year, and
+the alumina estimate from 85 to 123 tonnes a year; under strong mitigation alumina is lower in 2036 (98 tonnes),
+mainly because the scenario leaves 90\,\% fewer rocket bodies in orbit to re-enter later. Faster
+disposal of satellites moves re-entries earlier rather than removing them: mitigation changes
+\emph{where} mass ends up (the atmosphere, sooner) as much as how much there is, a trade-off the
+debris and atmosphere communities weigh differently.
+
+\begin{holebox}[: a survival model with no replacements in sight]
+The decade infrastructure panel reports that 6 of 12 systems are more likely than not to be below
+their required numbers in ten years \emph{with} replenishment at recent launch rates, including GPS
+(median 29\,\% below its requirement, $p=0.97$) and GLONASS (54\,\% below). An earlier version said
+7 of 12, with Galileo 100\,\% below, because members without launch dates were given no age and the
+replenishment rate was read as zero; ages are now imputed and replenishment counted from the
+catalogue (GPS 1.0, Galileo 2.0, GLONASS 1.4, BeiDou 3.7 a year), and Galileo falls to $p=0.15$. The
+GPS result is still implausible. No member of the constellation has a catalogued launch date, so
+its ages are borrowed from the youngest 32 GPS satellites in orbit (median 12.4 years), and its
+lifetime is a registry default (Weibull shape 2.5, scale 1.4 times a 12-year design life) because
+fewer than three failures have been observed; real GPS satellites routinely outlive their design
+lives by a factor of two. A survival forecast must be checked against the system's own
+history (how many satellites did the model say would fail in the last ten years, and how many did?)
+before it is shown, and a system with an implausible replenishment record should be reported as
+``not modelled''.
+\end{holebox}
+
+\section{Critical boundaries}\label{sec:15-boundaries}
+
+\subsection{From thresholds to crossing years}
+A boundary is a named threshold on a metric with a direction: ``the CRASH clock falls below one
+week''; ``the expected number of re-entry casualties per year exceeds 0.01''. Orrery keeps them
+in a registry (\orrery{orrery/data/boundaries.json}), each with an identifier, a plain-words reason,
+the metric, threshold and direction, a cited source for the threshold (flagged approximate where the
+threshold is Orrery's own), and the model that projects it. The idea of a stated boundary and a
+distance to it is that of planetary boundaries \citep{rockstrom2009safe}; the question here is
+\emph{when}.
+
+Let a forecast ensemble have $M$ members, and let $x_m(t)$ be member $m$'s value of the metric in
+year $t=t_0,t_0+1,\dots,t_0+H$. The first crossing time of member $m$ is
+\begin{equation}
+  \Tcross^{(m)} = \min\{t\ge t_0 : x_m(t)\ \text{is beyond the threshold}\},
+  \label{eq:15-firstcross}
+\end{equation}
+with $\Tcross^{(m)}=\infty$ if the member never crosses within the horizon $H$. The probability of
+crossing within $y$ years is the share of members that have crossed,
+\begin{equation}
+  p(y) = \frac{1}{M}\sum_{m=1}^{M}\mathbf{1}\!\left[\Tcross^{(m)}\le t_0+y\right],
+  \label{eq:15-pby}
+\end{equation}
+which is the empirical distribution function of the crossing time, evaluated at $y=1,5,10,20,50$.
+
+\begin{derivation}{crossing-year quantiles with censoring}
+The members that never cross are \emph{right-censored} at the horizon: we know only that their
+crossing time exceeds $t_0+H$. Sorting all $M$ crossing times with the censored ones as $+\infty$,
+the $q$-quantile is the order statistic of rank $\lfloor q(M-1)+\tfrac12\rfloor$. This is valid
+because a quantile only needs the order of the values, and every censored member is known to come
+after every crossing one. The quantile is a finite year when fewer than a fraction $1-q$ of members
+are censored; otherwise it is ``beyond the horizon''. Thus the median crossing year exists only if
+$p(H)\ge\tfrac12$, and the 95th percentile only if $p(H)\ge0.95$. Reporting a mean crossing year
+would be wrong: it needs the censored values. Orrery reports the median and the 5--95\,\% range, with
+any percentile beyond the horizon given as ``not within the horizon''
+(\orrery{boundaries.crossing\_stats}).
+\end{derivation}
+
+A boundary's status follows from today's value and the ensemble: \emph{crossed} if today's value is
+already beyond the threshold (with the first date the stored history shows it beyond);
+\emph{projected} if any scenario has $p(50)\ge0.05$; \emph{not within horizon} otherwise; and
+\emph{not modelled} when the model or its inputs are missing.
+
+\subsection{How the metrics are projected}
+Orrery does not build a new model for the boundaries. It reruns the orbits source--sink Monte Carlo
+of \cref{ch:08} for 50 years instead of 20, keeping all 100 members of each scenario, and anchors
+each metric to today's value from the cached assessments, moving it by the member's modelled
+\emph{relative} change (\orrery{boundaries.environment\_run}, \orrery{boundaries.metric\_values}).
+For example, the CRASH clock of member $m$ in year $t$ is
+\begin{equation}
+  T_{\mathrm{CRASH}}^{(m)}(t) = \frac{365.25}{\dot C_{\mathrm{now}}\,L_m\,S_m(t)/S_m(t_0)}\ \text{days},
+  \label{eq:15-crash}
+\end{equation}
+where $\dot C_{\mathrm{now}}$ is today's no-avoidance rate of collisions involving manoeuvrable
+satellites from the catalogue, $S_m(t)$ the member's modelled no-avoidance rate of such pairs and
+$L_m$ its structural level factor (cross-section multiplier and calibration choice). Anchoring makes
+the boundary analysis consistent with what Orrery reports today, and, as in \cref{sec:13-ratios},
+cancels any model error common to now and later. Navigation boundaries use a different model:
+each core GNSS system's healthy satellites die at Weibull times conditional on their ages
+(\cref{ch:11}), and replacements arrive as a Poisson process at the system's launch rate of the last
+ten years, with 95\,\% launch success, in 400 members (\orrery{boundaries.gnss\_counts}). Members without a
+catalogued launch date are given the ages of the system's youngest catalogued satellites in orbit.
+
+\subsection{The runaway boundary and Kessler's critical density}
+The most-cited boundary in debris science is the collisional cascade \citep{kessler1978collision}:
+a shell in which collisions make fragments faster than drag removes them, so that the debris
+population grows even if launches stop. \citet{kessler1991collisional} expressed it as a critical
+spatial density of intact objects.
+
+\begin{derivation}{a simplified critical density for one shell}
+Consider one shell of volume $V$ holding $n$ intact objects (fixed, no launches) and $N$ fragments.
+Let $\sigma$ be the collision cross-section of an intact object with a fragment, $\bar v$ the mean
+relative speed, $N_f$ the number of catalogued fragments made per collision and $\tau$ the mean drag
+residence time of fragments in the shell. Fragment--intact collisions occur at rate
+$n N\sigma\bar v/V$ (intact--intact collisions add a constant source and do not change the
+argument). Then
+\[
+  \frac{\dd N}{\dd t} = \left(\frac{N_f\, n\,\sigma\bar v}{V}-\frac{1}{\tau}\right)N + \text{(source from intact pairs)} .
+\]
+The fragment population grows without bound when the bracket is positive, i.e. when the spatial
+density of intact objects exceeds
+\[
+  \left(\frac{n}{V}\right)_{\mathrm{crit}} = \frac{1}{N_f\,\sigma\,\bar v\,\tau} .
+\]
+Below it, $N$ settles at a finite equilibrium set by the intact-pair source; above it, each fragment
+on average causes more than one fragment-making collision before it decays, which is the definition
+of a cascade.
+\end{derivation}
+
+\begin{workedexample}{critical number of intact objects in a shell at 550 km}
+Take a shell 50\,km thick at 550\,km: $V=4\pi(6928\,\mathrm{km})^2\times50\,\mathrm{km}=3.0\times10^{10}$\,km$^3$.
+Intact objects of about 500\,kg colliding catastrophically with similar objects make
+$N_f=0.1\,M^{0.75}L_c^{-1.71}\approx 900$ fragments larger than 10\,cm ($M=1000$\,kg, $L_c=0.1$\,m,
+\cref{ch:08}); a fragment hitting an intact object is less energetic, so take $N_f=300$. With
+$\sigma=10\,\si{\metre\squared}=10^{-5}$\,km$^2$, $\bar v=10$\,km/s $=3.2\times10^{8}$\,km per year and
+$\tau=5$ years,
+\[
+  \left(\frac{n}{V}\right)_{\mathrm{crit}} = \frac{1}{300\times10^{-5}\times3.2\times10^{8}\times5}
+  = 2.1\times10^{-7}\ \text{km}^{-3},
+\]
+or about 6,300 intact objects in the shell. The answer moves in proportion to each factor: halve
+$\tau$ (solar maximum) and the critical number doubles; count only non-manoeuvrable objects (active
+satellites avoid catalogued fragments) and the relevant $n$ falls. The estimate is a screening
+number, not a verdict.
+\end{workedexample}
+
+Orrery's runaway boundary implements a per-shell screening version: for each 50\,km shell and model
+year, the ratio of fragments added by collisions to debris removed by drag, worst shell reported,
+shells making less than one fragment a year ignored (\orrery{boundaries.runaway\_ratio}).
+
+\begin{holebox}[: a runaway criterion that is easy to cross]
+Orrery evaluates the criterion as its definition requires, in a run with launches stopped today;
+the ratio with launches continuing is kept only as a diagnostic. On the live snapshot the boundary
+is still \emph{crossed}, with a worst-shell ratio of 53 in the first model year and the ratio above
+one in more than half of the members in the 450--600\,km shells and in nearly all of them from 850 to
+1,550\,km, in every scenario including strong mitigation. The high shells are no surprise:
+\citet{kessler2010kessler} and \citet{liou2006risks} concluded that the 900--1,000\,km region was already
+unstable, and drag removes almost nothing there, so any collision source beats it. The 450--600\,km
+result is less credible. Without launches, the active satellites in those shells stay in the model
+until their disposal, and their mutual collisions, which operators largely avoid, count as a source;
+the screening ratio also compares gross fragment production with drag outflow in one year, not the
+self-sustaining fragment--fragment term. A faithful test is the dominant eigenvalue of the
+fragment--fragment and fragment--derelict part of the collision matrix against drag. Read the result
+as ``collisions would outpace drag in these shells'', not as a cascade.
+\end{holebox}
+
+\subsection{The boundaries on the live snapshot}
+\Cref{tab:15-boundaries} and \cref{fig:15-boundaries} summarise Orrery's eleven boundaries on the
+live snapshot of 13 November 2026.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Orrery's critical boundaries on the live snapshot of 13 November 2026: today's value,
+threshold, status and, for projected boundaries, the business-as-usual probability of crossing
+within 10 and 50 years and the median crossing year. Thresholds marked $^{a}$ are Orrery's own,
+informed by the cited work.}
+\label{tab:15-boundaries}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}p{1.5cm} r r r@{}}
+\toprule
+Boundary & Now & Threshold & Status & $p(10)$ & $p(50)$ & Median \\
+\midrule
+CRASH clock below 1 day$^{a}$ & 9.0 d & 1 d & projected & 0.00 & 0.07 & -- \\
+CRASH clock below 1 week$^{a}$ & 9.0 d & 7 d & projected & 0.76 & 0.87 & 2029 \\
+Catastrophic collisions $\ge1$/yr$^{a}$ & 1.16 & 1 & crossed (model) & -- & -- & -- \\
+Runaway in a LEO shell$^{a}$ & 53 & 1 & crossed (see hole box) & -- & -- & -- \\
+Catalogued objects $>100{,}000^{a}$ & 36,599 & 100,000 & projected & 0.01 & 0.87 & 2063 \\
+Environment index proxy $>2\times2014^{a}$ & 57.1 & 15.3 & crossed (2019) & -- & -- & -- \\
+Core GNSS below required & 1.00 & 1 & projected & 1.00 & 1.00 & 2027 \\
+Alumina $>10\,\%$ of meteoric$^{a}$ & 85\,t & 5.6\,t & crossed (1991) & -- & -- & -- \\
+Alumina equal to meteoric$^{a}$ & 85\,t & 56\,t & crossed (1991) & -- & -- & -- \\
+Casualties $>0.01$ per year$^{a}$ & 0.035 & 0.01 & crossed (2000) & -- & -- & -- \\
+$P(\text{casualty})>10\,\%$ per year$^{a}$ & 0.035 & 0.105 & projected & 0.54 & 0.98 & 2036 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch15_boundaries}
+  \caption{When might critical boundaries be crossed? For each boundary and scenario, the median
+  crossing year (marker) and its 5--95\,\% range over 100 Monte Carlo members of a 50-year run
+  (whisker; an arrow means the 95th percentile is beyond 2076). Boundaries already beyond their
+  threshold today are marked ``crossed'' with the first year Orrery's history shows it. Orrery live
+  snapshot, 13 Nov 2026 (forecast boundaries).}
+  \label{fig:15-boundaries}
+\end{figure}
+
+Read with their caveats, the boundaries say four things.
+\begin{itemize}
+  \item \emph{The CRASH clock.} At 9.0 days on Orrery's catalogue basis, the clock falls below one
+        week within a year in 38\,\% of business-as-usual members and within ten years in 76\,\%;
+        under strong mitigation the chance by 2076 is still 73\,\%, because mitigation removes
+        derelicts and debris while the active fleet that drives the clock remains. Below one day
+        it barely falls in this model (7\,\% of business-as-usual members by 2076, none under strong
+        mitigation), enough for the status rule to call it projected. The thresholds are
+        Orrery's, applied to the metric of \citet{thiele2025crash}, whose own basis gives 5.5 days
+        for June 2025 (\cref{ch:16} compares the two).
+  \item \emph{A hundred thousand catalogued objects.} Not within 20 years in any scenario
+        ($p(20)\le0.21$); median 2063 under business as usual, 2062 under build-out, effectively
+        never under strong mitigation ($p(50)=0.05$). The 5\,\% crossing year under business as
+        usual is 2041.
+  \item \emph{Re-entry harm.} The aggregate casualty expectation of uncontrolled re-entries is about
+        0.035 a year, above Orrery's threshold of 0.01, about a 1\,\% chance a year of someone being
+        hurt and the rate implied by \citet{byers2022unnecessary}. An earlier version compared the
+        sum with the single-re-entry limit of $10^{-4}$ \citep{nasastd871914c}, which a year of
+        hundreds of re-entries exceeds by construction. A 10\,\% chance per year of a casualty
+        ($E_c=0.105$, the Poisson equivalent) is projected for about 2036 under business as usual and never under strong mitigation, a direct
+        measure of what disposal rules buy \citep{byers2022unnecessary}.
+  \item \emph{Alumina.} Orrery's estimate of alumina from re-entries, 85 tonnes a year, already
+        exceeds the natural meteoric baseline of about 56 tonnes a year implied by
+        \citet{ferreira2024ozone}. The threshold is only as good as that baseline: estimates of the
+        total meteoric influx span a wide range (about $43\pm14$ tonnes of dust a day
+        \citep{carrillo2016sources}), and the aluminium share and its oxidation add a factor of
+        several. Both alumina boundaries are labelled approximate for that reason.
+\end{itemize}
+
+\begin{holebox}[: a navigation boundary set by the requirement, not the orbit]
+The GNSS boundary is projected to be crossed within a year in 93\,\% of members, with a median of
+2027, under replenishment and without it. An earlier version reached the same answer through a data
+gap: replenishment rates were read as zero for GLONASS and Galileo, and members without launch dates
+started with no age. With both repaired (Galileo's chance of falling short within ten years drops to
+0.32, BeiDou's is 0.12) the result now rests on GLONASS alone: it has exactly 24 healthy members
+against a requirement of 24, so the first failure in any member crosses, and the default Weibull
+lifetime (scale 9.8 years) meets imputed ages with a median of 8.2 years. Two inputs decide the
+answer and neither is orbital: a requirement that counts operational spares separately from the
+core constellation, and lifetimes fitted to the system's own history rather than a registry default.
+Until both exist, the honest status for GLONASS is ``at its requirement'', not ``certain to fall
+below''.
+\end{holebox}
+
+\begin{orrerybox}[: crossing statistics and the forecast API]
+The first-crossing computation of \cref{eq:15-firstcross} is vectorised over members
+(\orrery{orrery/risk/forecast/boundaries.py}):
+\begin{lstlisting}
+def first_crossing(values, threshold, direction):
+    v = np.asarray(values, float)
+    with np.errstate(invalid="ignore"):
+        hit = (v > threshold) if direction == "above" else (v < threshold)
+    hit &= np.isfinite(v)
+    any_ = hit.any(axis=1)
+    idx = np.argmax(hit, axis=1).astype(float)
+    idx[~any_] = np.inf
+    return idx
+\end{lstlisting}
+and the Poisson mixture behind every ``chance of at least one''
+(\orrery{orrery/risk/forecast/common.py}):
+\begin{lstlisting}
+    lam = np.maximum(lam, 0.0)
+    rng = np.random.default_rng(seed)
+    draws = rng.poisson(rng.choice(lam, n_draws))
+    return {"expected": float(lam.mean()),
+            "p_at_least_one": float(np.mean(1.0 - np.exp(-lam))),
+            "lo90": int(np.percentile(draws, 5)), "hi90": int(np.percentile(draws, 95))}
+\end{lstlisting}
+The API serves \url{/api/forecast/horizon/24h}, \url{/api/forecast/horizon/7d},
+\url{/api/forecast/horizon/1y}, \url{/api/forecast/horizon/10y} and
+\url{/api/forecast/boundaries}. Each horizon is a list of sections (re-entries, space weather,
+drag, conjunctions, launches, notices; collisions, fragmentations, solar cycle, disposal,
+infrastructure, deployments; environment, atmosphere), each with a plain summary, typed items,
+sources and caveats, and a section with no data says so rather than showing zeros. The 50-year
+boundary run (about a minute on the live snapshot) is computed during \orrery{orrery assess} and
+cached.
+\end{orrerybox}
+
+\section{Replaying 65 years}\label{sec:15-replay}
+
+Forecasting the future and reconstructing the past share a structure: both start from today's data
+and a model, and both must say what they cannot know. Orrery's replay (\orrery{orrery/risk/replay/})
+covers 4 October 1957 to the present. It reconstructs, for any date $t$, every catalogued object in
+orbit (launched before $t$, not decayed by $t$), classified as active payload, inactive payload,
+rocket body or debris, with counts by regime and owner, launches and re-entries per period, the
+history of Orrery's own scores where they exist, the incident record as events on the time axis, and
+24 curated story chapters from Sputnik to the crowded catalogue of 2025, each with cited sources.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ch15_replay}
+  \caption{The space age replayed: catalogued objects in orbit at the end of each year by class
+  (top) and launches with at least one catalogued object and catalogued re-entries per year
+  (bottom). Survivor-and-history reconstruction from catalogue launch and decay dates; 2026 is to
+  13 November. Orrery live snapshot, 13 Nov 2026 (replay timeline).}
+  \label{fig:15-replay}
+\end{figure}
+
+\Cref{fig:15-replay} shows the result on the live snapshot: 35,334 catalogued objects in orbit
+today, of which 17,565 are active payloads, against fewer than a thousand active payloads in any
+year before 2010. The replay is honest about its basis on every payload
+(\orrery{timeline.provenance}), and its caveats are the reconstruction holes of earlier chapters.
+\begin{itemize}
+  \item \emph{Orbits are today's.} An object's position on the ``sky at $t$'' map is its current
+        catalogued orbit (or the catalogue's perigee, apogee and inclination for decayed objects),
+        so a GEO satellite later moved to a graveyard orbit is drawn in the graveyard in 1990.
+  \item \emph{Debris is dated by its parent.} The debris band in \cref{fig:15-replay} jumps in 1999
+        and shows no step in 2007, because the Fengyun-1C fragments carry the 1999 launch date of
+        their parent (\cref{ch:14}). A replay that moves fragments to their first catalogue
+        appearance would show the 2007 test where it happened.
+  \item \emph{Missing objects.} Objects never catalogued, or catalogued without a launch date, are
+        absent from every count; failed launches leave no catalogued object and are not counted as
+        launches.
+  \item \emph{Scores before the assessment existed.} Orrery has no assessment of the environment
+        before its first stored value. The score strips say ``no assessment before'' that date
+        rather than inventing one, and the collision-rate and CRASH-clock histories carry their
+        basis (survivor reconstruction or current catalogue) point by point.
+\end{itemize}
+The replay's two-date comparison makes the scale of change concrete: in mid-1985, the year of the
+Solwind ASAT test, Orrery's reconstruction holds 10,861 catalogued objects, 749 of them active
+payloads, against 35,334 and 17,565 today.
+
+\section{Summary}\label{sec:15-summary}
+
+Forecasts are only useful when the question fixes the horizon and the horizon fixes the method:
+nowcasts with known physics for a day or a week, short-range predictions for a year, scenarios with
+their own fans for a decade, and boundary-crossing statistics beyond. Scenarios are choices and are
+never averaged. Damped trends extrapolate a series' momentum but let it fade (forecast increment
+$\phi(1-\phi^h)b/(1-\phi)$); count forecasts mix a Poisson over an uncertain rate, which by Jensen's
+inequality lowers the chance of at least one event at a fixed mean. Boundary analysis turns an
+ensemble into first-crossing times, probabilities of crossing by year and censored crossing-year
+quantiles; on the live snapshot it projects the CRASH clock below a week within a few years, a
+hundred thousand catalogued objects not before about 2042, and a 10\,\% yearly chance of a re-entry
+casualty by about 2035 without stronger disposal rules. It also shows how boundary analysis inherits
+every hole of its inputs: a runaway criterion evaluated with launches continuing, a navigation
+boundary crossed by missing launch dates, and a collision model that expects more collisions than
+the record shows. The replay of 65 years has the same structure and the same discipline: state the
+basis, label the reconstruction, and do not let a convention look like an event.
+
+\begin{exercises}
+\item A colleague averages the four environment scenarios of \cref{fig:15-scenarios} into a single
+  ``expected'' collision rate for 2036. Write three sentences explaining why this number has no
+  meaning, and propose what to report instead.
+\item Show that the damped-trend forecast increment over $h$ steps is $\phi(1-\phi^h)b/(1-\phi)$ and
+  find its limit. For $\phi=0.9$ and $b=1000$ objects per year, how many years until the forecast
+  has realised 90\,\% of its long-run increment?
+\item Using the parameters of the damped-trend worked example ($\phi=0.98$), compute the ratio of the
+  long-run increment to the current yearly trend. Comment on what this says about the fit.
+\item The expected number of catastrophic collisions next year is 1.2. Compute $\Pr(N\ge1)$ for a
+  known rate, and for a gamma-distributed rate with the same mean and shape $k=2$.
+\item ($\star$) Show that rate uncertainty \emph{raises} the probability of many events: for a mean of
+  1.2 per year, compare $\Pr(N\ge4)$ for a known rate and for a gamma-distributed rate with shape
+  $k=2$. Explain why the two effects (fewer years with any event, more years with many) belong
+  together.
+\item In an ensemble of 100 members, 62 cross a boundary within the 50-year horizon, the 5th
+  percentile crossing is in year 3 and the median in year 31. Which of the median, the 5--95\,\%
+  range and the mean can be reported, and why?
+\item Recompute the critical-density worked example for a shell at 800\,km with $\tau=50$ years.
+  How many intact objects is the critical number, and how does it compare with the number of
+  derelicts you would expect there?
+\item ($\star$) Design a no-launch runaway test for Orrery's source--sink model: specify the
+  initial state, the run, the quantity compared with 1 and how you would report shells. Explain why
+  it is closer to Kessler's criterion than the current ratio.
+\item Coding: call \url{/api/forecast/boundaries} on a demo database and plot, for one boundary,
+  $p(y)$ against $y$ for each scenario from the \texttt{p\_by} fields.
+\item Coding: with \orrery{forecast.damped\_trend\_forecast}, forecast Orrery's monthly count of
+  active satellites ten years ahead with $\phi$ fixed at 0.8, 0.9 and 0.98. Compare the 2036 medians.
+\item Using the replay, compare the catalogued population in mid-2006 and mid-2008. Explain why the
+  Fengyun-1C test does not appear as a step, and what the replay would need to show it.
+\item Critique the alumina boundaries: list the factors that set the threshold and the current
+  value, give the direction and rough size of the uncertainty of each, and decide whether
+  ``crossed in 1991'' is a defensible statement.
+\end{exercises}
+
+\begin{furtherreading}
+\citet{hyndman2021forecasting} is a free, practical text on forecasting with exponential smoothing
+and the evaluation of forecasts, and \citet{gardner1985forecasting} the origin of the damped trend.
+On debris cascades, read \citet{kessler1978collision} and \citet{kessler1991collisional} for the
+critical-density argument and \citet{liou2006risks} for the first simulation showing growth with no
+new launches. \citet{rockstrom2009safe} is the template for thinking in boundaries.
+\citet{thiele2025crash} introduce the CRASH clock, \citet{byers2022unnecessary} the casualty
+argument behind the re-entry boundaries, and \citet{ferreira2024ozone} and
+\citet{carrillo2016sources} the alumina and meteoric-input numbers. NOAA's solar-cycle prediction
+\citep{noaa2026solarcycle} drives the drag in every Orrery forecast; the catalogue history behind
+the replay is McDowell's GCAT \citep{mcdowell2026gcat}.
+\end{furtherreading}

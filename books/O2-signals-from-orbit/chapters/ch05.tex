@@ -1,0 +1,338 @@
+\chapter{Noise in the space-to-ground channel}\label{page:ch05}
+\begin{lede}Where the noise beside a satellite signal comes from, how to put a number on it, and how to measure it in a real recording.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Explain thermal noise ($kTB$), the noise power spectral density $N_0$, and why noise power grows with bandwidth.
+\item Convert between noise figure and noise temperature, and calculate a receiver's noise temperature from feedline loss, LNA and receiver with the Friis cascade.
+\item Estimate the antenna temperature from galactic, atmospheric, ground, solar and man-made noise at a given frequency, and say which source dominates at VHF and at UHF.
+\item Describe how interference and the ionosphere and troposphere impair a space-to-ground link, and at which frequencies each matters.
+\item Measure $N_0$ in a recording from a signal-free window, and test whether that noise is white, Gaussian and stable.
+\end{itemize}
+\end{keybox}
+
+A 1\,W transmitter 600\,km overhead delivers about $10^{-14}$\,W to a small ground antenna (\cref{page:ch06} works out the number). The power is small because it has spread over a sphere 600\,km in radius, not because the satellite is weak. Whether $10^{-14}$\,W is enough depends entirely on how much noise sits beside it. This chapter counts that noise: the thermal noise of every warm object, the noise the receiver adds, the radio glow of the sky, the clutter of human electronics, and the effects of the atmosphere along the path. It ends by measuring the noise in a real recording, which is the only way to know what your station actually has.
+
+\section{Thermal noise: \texorpdfstring{$kTB$}{kTB}}\label{sec:ch05-5.1}
+
+Any conductor above absolute zero produces a random voltage, because its electrons are in thermal motion. This is \phantomsection\label{ch05:t-thermal-noise}\term{thermal noise} (also called Johnson–Nyquist noise). The power that a resistor at temperature $T$ can deliver to a matched load, in a bandwidth $B$, is
+
+\begin{equation}
+N = kTB
+\label{eq:ch05-ktb}
+\end{equation}
+\eqwhere{where $k = 1.380649\times10^{-23}$\,J/K is Boltzmann's constant, $T$ the temperature in kelvin and $B$ the bandwidth in hertz. The result does not depend on the resistance. At the reference temperature $T_0 = 290$\,K: $kT_0 = 4.00\times10^{-21}$\,W/Hz $= -204.0$\,dBW/Hz $= -174.0$\,dBm/Hz.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch05_d01}
+\caption{Thermal noise. A warm resistor delivers $kTB$ watts to a matched load through a bandwidth $B$, whatever its resistance. Every lossy object in a receiving system, from a cable to the ground under the antenna, is such a source.}\label{fig:ch05-1}
+\end{figure}
+
+Remember one number: −174\,dBm/Hz. The thermal noise in a bandwidth $B$ is $-174 + 10\log_{10}B$\,dBm at 290\,K, plus whatever the receiver adds (\S\ref{sec:ch05-5.4}). Ten times the bandwidth means ten times the noise (Figure~\ref{fig:ch05-2}), so a narrowband receiver, which lets in less noise along with the signal, is more sensitive.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_noise_vs_bandwidth.png}
+\caption{Thermal noise power grows 10\,dB for every tenfold increase in bandwidth. With an ideal receiver there is −134.2\,dBm of noise in 9.6\,kHz and −124.0\,dBm in 100\,kHz; a receiver noise figure (\S\ref{sec:ch05-5.4}) adds its value in dB on top. Source: computed, \emph{scripts/ch01-09/ch05\_noise\_vs\_bandwidth.py}.}\label{fig:ch05-2}
+\end{figure}
+
+\section{Noise as a signal: PSD, \texorpdfstring{$N_0$}{N0} and AWGN}\label{sec:ch05-5.2}
+
+Noise has no waveform you can predict, but it has statistics you can. Its \term{power spectral density} (PSD) says how much power it carries per hertz at each frequency. Thermal noise has the same PSD at every frequency of interest, so it is called \phantomsection\label{ch05:t-white-noise}\term{white}. Its PSD is written \phantomsection\label{ch05:t-n0}\term{$\boldsymbol{N_0}$}, in watts per hertz; $N_0 = kT$ for a source at temperature $T$. Its sample values follow a Gaussian (normal) distribution. And it simply adds to the signal. Together these make \phantomsection\label{ch05:t-additive-white-gaussian-noise}\term{additive white Gaussian noise} (AWGN), the noise model behind every performance curve in this book.
+
+In a complex baseband recording (\cref{page:ch08}), AWGN means that I and Q each carry independent Gaussian noise of equal power. If the recording has sample rate $f_s$ and the noise density is $N_0$ across the whole recorded band, the total noise power per complex sample is $N_0 f_s$, and each of I and Q carries half of it.
+
+\begin{equation}
+\mathrm{E}\,|n|^2 = N_0 f_s, \qquad \operatorname{var}(I) = \operatorname{var}(Q) = \frac{N_0 f_s}{2}
+\label{eq:ch05-iq-noise}
+\end{equation}
+\eqwhere{The "$N_0/2$ per real dimension" you will meet in textbooks is this halving. It is a statement about how the power is split between I and Q (or between positive and negative frequencies of a real signal), not about a different noise level.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_white_noise.png}
+\caption{Simulated AWGN as a recording would hold it. The samples look random (left), their values are Gaussian (middle), and their spectrum is flat at $N_0$ (right). The total power per sample is $N_0 f_s$ (measured $1.0007\times$ the expected value in 400\,000 samples). Source: simulated, \emph{scripts/ch01-09/ch05\_white\_noise.py}.}\label{fig:ch05-3}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+"Noise is the same at every frequency" is true of thermal noise inside a receiver. It is not true of the noise arriving at the antenna, which depends strongly on frequency (\S\ref{sec:ch05-5.6}). And it is not quite true of a recorded file either, because the receiver's filters shape the noise near the band edges (\S\ref{sec:ch05-5.9}). White is a model; check it.
+\end{pitfallbox}
+
+\section{Noise bandwidth}\label{sec:ch05-5.3}
+
+Real filters do not have brick-wall edges, so "the bandwidth B" in kTB needs a definition. The \phantomsection\label{ch05:t-noise-bandwidth}\term{noise bandwidth} (equivalent noise bandwidth, ENBW) of a filter is the width of an ideal rectangular filter, with the same peak gain, that passes the same noise power. It is the area under the power response $|H(f)|^2$ divided by its peak value.
+
+\begin{equation}
+B_N = \frac{1}{|H|^2_{\max}} \int |H(f)|^2 \, df
+\label{eq:ch05-enbw}
+\end{equation}
+\eqwhere{For a 2nd-order Butterworth low-pass filter, $B_N = 1.11\times$ the 3\,dB bandwidth. For one bin of an FFT with a Hann window, $B_N = 1.50$ bins; with no window (rectangular), 1.00 bin.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_enbw.png}
+\caption{Noise bandwidth. Left: a filter's noise bandwidth is the width of the rectangle with the same area under $|H(f)|^2$. Right: an FFT bin is a filter too; a Hann window widens it to 1.50 bins of noise bandwidth. Source: computed, \emph{scripts/ch01-09/ch05\_enbw.py}.}\label{fig:ch05-4}
+\end{figure}
+
+\begin{workedbox}{Worked example 5.1: How much noise is in one FFT bin?}
+\begin{steps}
+\item A recording at $f_s = 100$\,kS/s is analysed with $N = 1024$-point FFTs and a Hann window. The bin spacing is $f_s/N = 97.66$\,Hz.
+\item The noise bandwidth of one bin is $1.50\times97.66 = 146.5$\,Hz, not 97.66\,Hz.
+\item For an ideal receiver at 290\,K the noise in one bin is $-174 + 10\log_{10}146.5 = -174 + 21.7 = -152.3$\,dBm. Using the bin spacing instead would give −154.1\,dBm, 1.8\,dB too low.
+\item The practical fix: scale each FFT's $|X[k]|^2$ by $1/(f_s\sum w^2)$, where $w$ is the window. That turns bin power into density (power per hertz) directly, with the noise bandwidth already accounted for. This book's scripts and labs do that, so the mean of a noise-only bin is $N_0$.
+\end{steps}
+\end{workedbox}
+
+\section{Noise figure, noise temperature and the Friis cascade}\label{sec:ch05-5.4}
+
+Every amplifier, mixer and cable adds noise of its own. Two equivalent numbers describe how much.
+
+\begin{itemize}
+\item The \phantomsection\label{ch05:t-noise-temperature}\term{noise temperature} $T_e$ is the temperature a resistor at the input would need to make the same extra noise. An LNA with $T_e = 67$\,K adds as much noise as a 67\,K resistor at its input. Noise temperature is not physical temperature: a room-temperature amplifier can have $T_e = 35$\,K.
+\item The \phantomsection\label{ch05:t-noise-figure}\term{noise figure} (NF) is how much worse the signal-to-noise ratio gets in passing through the device, in dB, when the input noise is that of a 290\,K source. Its linear form is the \phantomsection\label{ch05:t-noise-factor}\term{noise factor} $F = 10^{\mathrm{NF}/10}$.
+\end{itemize}
+
+\begin{equation}
+\mathrm{NF} = 10\log_{10}\!\left(1 + \frac{T_e}{290}\right), \qquad T_e = 290\left(10^{\mathrm{NF}/10} - 1\right)
+\label{eq:ch05-nf-te}
+\end{equation}
+\eqwhere{For example, 0.9\,dB $\leftrightarrow$ 67\,K (a good LNA); 1.7\,dB $\leftrightarrow$ 140\,K; 7\,dB $\leftrightarrow$ 1163\,K (a typical whole SDR receiver, assumed); 14.2\,dB $\leftrightarrow$ 7300\,K.}
+
+A passive loss, such as a cable, is a special case. A cable with loss $L$ (as a power ratio, $L > 1$) at physical temperature $T_p$ has gain $1/L$ and noise temperature $(L - 1)\,T_p$. At 290\,K its noise figure equals its loss in dB. Seven decibels of cable in front of a receiver is seven decibels of noise figure.
+
+When stages are chained, each stage's noise is divided by the gain in front of it, because it is compared with a signal that has already been amplified. This is \phantomsection\label{ch05:t-friis-s-formula}\term{Friis's formula} for cascaded noise:
+
+\begin{equation}
+T_\mathrm{rx} = T_1 + \frac{T_2}{G_1} + \frac{T_3}{G_1 G_2} + \cdots
+\label{eq:ch05-friis}
+\end{equation}
+\eqwhere{where $T_i$ and $G_i$ are the noise temperature and linear gain of stage $i$, counted from the antenna. The first stage dominates if its gain is large; a lossy first stage ($G_1 < 1$) multiplies the noise of everything after it.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch05_d02}
+\caption{One station's three possible arrangements at 437\,MHz. The same parts in a different order change the receiver noise temperature by a factor of fifty. The temperatures are referred to the antenna terminals.}\label{fig:ch05-5}
+\end{figure}
+
+\begin{workedbox}{Worked example 5.2: Friis for a station with a long cable}
+\begin{steps}
+\item \textbf{Cable.} The datasheet formula for LMR-240-UF is $A = 0.2905\sqrt{F} + 0.000396\,F$ dB per 100\,ft ($F$ in MHz). At 437.25\,MHz: 6.25\,dB per 100\,ft, so 35\,m (114.8\,ft) loses 7.17\,dB. $L = 10^{0.717} = 5.22$; noise temperature $(5.22 - 1)\times290 = 1223$\,K.
+\item \textbf{LNA:} NF 0.9\,dB $\rightarrow$ $T = 67$\,K, gain 20\,dB $\rightarrow$ $G = 100$. \textbf{SDR:} NF 7\,dB $\rightarrow$ $T = 1163$\,K.
+\item \textbf{No LNA.} $T_\mathrm{rx} = 1223 + 5.22\times1163 = 7293$\,K; $\mathrm{NF} = 10\log_{10}(1 + 7293/290) = 14.2$\,dB.
+\item \textbf{LNA at the receiver end.} The cable comes first, so its gain of 1/5.22 multiplies the noise of everything after it: $T_\mathrm{rx} = 1223 + 5.22\times67 + 5.22\times1163/100 = 1223 + 350 + 61 = 1632$\,K; NF 8.2\,dB. The cable alone is three quarters of it.
+\item \textbf{LNA at the antenna.} $T_\mathrm{rx} = 67 + 1223/100 + 5.22\times1163/100 = 67 + 12 + 61 = 140$\,K; NF 1.7\,dB.
+\item \textbf{Lesson.} An LNA after a long cable cannot win back the cable's loss: the first lossy element sets the floor. An independent whole-receiver measurement (D. Rowe, at 435\,MHz) found 1.7\,dB with a 1 dB-NF, 20\,dB LNA directly in front of an Airspy R2, the same number.
+\end{steps}
+\end{workedbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_friis.png}
+\caption{Left: who contributes the receiver noise in each arrangement of Figure~\ref{fig:ch05-5}. Right: what moving the LNA to the antenna is worth, against the antenna's own noise temperature (\S\ref{sec:ch05-5.5}). At a quiet site (300\,K) it gains 6.4\,dB; at a noisy one (3000\,K), only 1.7\,dB. Source: computed, \emph{scripts/ch01-09/ch05\_friis.py}.}\label{fig:ch05-6}
+\end{figure}
+
+\cref{page:ch07} returns to this with real hardware: where to put the LNA, how to power it through the coax, and what a filter in front of it costs.
+
+\section{Antenna temperature and system noise temperature}\label{sec:ch05-5.5}
+
+The antenna also delivers noise of its own, collected from everything it can see: the sky, the ground, the Sun and the town around it. Its \phantomsection\label{ch05:t-antenna-temperature}\term{antenna temperature} $T_\mathrm{ant}$ is the temperature of a resistor that would deliver the same noise power. It is a weighted average of the brightness temperatures of everything in the antenna's pattern, weighted by the pattern's gain in each direction. The noise of the whole receiving system, referred to the antenna terminals, is the \phantomsection\label{ch05:t-system-noise-temperature}\term{system noise temperature}:
+
+\begin{equation}
+T_\mathrm{sys} = T_\mathrm{ant} + T_\mathrm{rx}, \qquad N_0 = k\,T_\mathrm{sys}
+\label{eq:ch05-tsys}
+\end{equation}
+\eqwhere{where $T_\mathrm{rx}$ is the receiver's cascade noise temperature from \S\ref{sec:ch05-5.4}. \cref{page:ch06} uses $T_\mathrm{sys}$ in the link budget through the station's figure of merit, G/T.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch05_d03}
+\caption{Where the noise comes from. The antenna temperature collects the sky (galaxy and cosmic background), the Sun if it is in the beam, emission from the absorbing atmosphere, the warm ground through the sidelobes, and man-made noise. Interference is not noise in the thermal sense, but it competes with the signal in the same way. The receiver adds $T_\mathrm{rx}$.}\label{fig:ch05-7}
+\end{figure}
+
+\section{Sky, ground and the Sun}\label{sec:ch05-5.6}
+
+\subsection{Galactic noise dominates at VHF}
+
+The sky is not cold at radio frequencies. Electrons spiralling in the galaxy's magnetic field emit \phantomsection\label{ch05:t-synchrotron-radiation}\term{synchrotron radiation}, whose brightness falls steeply with frequency. At 145\,MHz the galactic background is several hundred kelvin, more than a good LNA adds; at 437\,MHz it is a few tens of kelvin; above about 1\,GHz it falls toward the 2.7\,K of the cosmic microwave background. It also varies across the sky: ITU-R Recommendation P.372 gives about ±2\,dB of variation, and 3\,dB less toward the galactic pole.
+
+P.372 describes external noise as a median external noise figure $F_a = c - d\log_{10} f_\mathrm{MHz}$\,dB, with $T_a = 290\times10^{F_a/10}$\,K. Its constants (Table 1) give:
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.279\hsize}X>{\raggedleft\arraybackslash\hsize=0.465\hsize}X>{\raggedleft\arraybackslash\hsize=0.465\hsize}X>{\raggedleft\arraybackslash\hsize=1.163\hsize}X>{\raggedleft\arraybackslash\hsize=1.628\hsize}X@{}}
+\toprule \sfoth{environment (P.372)} & \sfoth{$\boldsymbol{c}$} & \sfoth{$\boldsymbol{d}$} & \sfoth{$\boldsymbol{T_a}$ \textbf{at 145.9\,MHz}} & \sfoth{$\boldsymbol{T_a}$ \textbf{at 437\,MHz (extrapolated)}} \\
+\midrule
+city & 76.8 & 27.7 & ≈ 14\,000\,K & ≈ 670\,K \\
+\sforowrule
+residential & 72.5 & 27.7 & ≈ 5\,200\,K & ≈ 250\,K \\
+\sforowrule
+rural & 67.2 & 27.7 & ≈ 1\,540\,K & ≈ 74\,K \\
+\sforowrule
+quiet rural & 53.6 & 28.6 & ≈ 43\,K & ≈ 2\,K \\
+\sforowrule
+galactic & 52.0 & 23.0 & ≈ 480\,K & ≈ 39\,K \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_sky_noise.png}
+\caption{External noise against frequency, from the ITU-R P.372 median models (solid up to the formula's 250\,MHz limit, dashed beyond it). The black bar is a measurement in a city at 436\,MHz (D. Estévez): 3000–10\,000\,K, far above the extrapolated city median. Source: computed from P.372-17 Table 1, \emph{scripts/ch01-09/ch05\_sky\_noise.py}.}\label{fig:ch05-8}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+The P.372 man-made noise formula is defined only from 0.3 to 250\,MHz. Its values at 437\,MHz are extrapolations, and they are medians measured decades ago with a short vertical monopole. A real station can be far noisier: Daniel Estévez, calibrating a station with a 7-element Yagi in a city, measured antenna temperatures of 3000–10\,000\,K at 436\,MHz, and estimated about 300\,K for a quiet site, dominated by ground noise in the sidelobes. NTIA Report TR-02-390 gives measured man-made noise above 250\,MHz. Use the model for orientation; measure your own site.
+\end{pitfallbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_tsys_by_band.png}
+\caption{System noise temperature with a good receiver (LNA at the antenna: 101\,K at 145.9\,MHz, 140\,K at 437\,MHz, Worked example~5.2) and the P.372 median antenna temperatures. At VHF the antenna's noise is 83–99\,\% of the total, so a better LNA hardly helps. At UHF the receiver is 17–79\,\% of it, so receiver quality matters, but only at a quiet site. Source: computed, \emph{scripts/ch01-09/ch05\_tsys\_by\_band.py}.}\label{fig:ch05-9}
+\end{figure}
+
+\subsection{The ground and the atmosphere}
+
+Any part of the antenna pattern that looks at the ground sees a body at about 290\,K. A fixed omnidirectional antenna puts a good fraction of its pattern there, which is why a quiet-site UHF omni measures a few hundred kelvin rather than tens. This \phantomsection\label{ch05:t-ground-spill}\term{ground spill} is also why a reflector under an omni, or a directional antenna pointed up, can lower $T_\mathrm{ant}$.
+
+The atmosphere matters through a general rule: anything that absorbs also emits. A layer with loss $A$\,dB at physical temperature $T_m$ attenuates the signal by $A$ and adds noise $T = T_m\left(1 - 10^{-A/10}\right)$. Below about 10\,GHz, oxygen and water vapour absorb only a few hundredths of a decibel at the zenith, so the clear sky adds only a few kelvin there, more toward the horizon where the path through the air is longer (ITU-R P.676 gives the details). At VHF and UHF this is negligible next to galactic and ground noise.
+
+\begin{workedbox}{Worked example 5.3: What does rain add at Ku band?}
+\begin{steps}
+\item A 12\,GHz downlink passes through rain that attenuates it by $A = 0.5$\,dB. Take the rain's mean physical temperature as $T_m = 275$\,K.
+\item Transmission factor $10^{-0.05} = 0.891$. Added sky noise: $275\times(1 - 0.891) = 30$\,K.
+\item For a dish whose clear-sky $T_\mathrm{sys}$ is 150\,K, the noise rises to 180\,K: +0.8\,dB. The signal falls by 0.5\,dB. So the $C/N_0$ drops by 1.3\,dB, more than the attenuation alone suggests.
+\item At 437\,MHz the same rain attenuates by a tiny fraction of a decibel and adds well under 1\,K, against hundreds of kelvin of galactic and ground noise. Rain is a Ku/Ka-band problem, not a VHF/UHF one (ITU-R P.618 and P.837 model it).
+\end{steps}
+\end{workedbox}
+
+\subsection{The Sun}
+
+The Sun is the brightest radio source in the sky. At metre wavelengths its outer atmosphere, the corona, has a brightness temperature of roughly $10^6$\,K even when quiet, and solar radio bursts can be much brighter. But it is small: about half a degree across. What reaches the antenna is diluted by the ratio of the Sun's solid angle to the antenna's beam.
+
+\begin{workedbox}{Worked example 5.4: The quiet Sun in an omni and in a Yagi}
+\begin{steps}
+\item Solid angle of a disc of radius 0.25°: $\Omega_\mathrm{sun} = \pi\times(0.25\times\pi/180)^2 = 6.0\times10^{-5}$\,sr. Take its brightness temperature as $T_\mathrm{sun} \approx 10^6$\,K.
+\item An antenna of gain $G$ collects $T_\mathrm{sun}\,\Omega_\mathrm{sun}\,G/4\pi$ when it points at the Sun.
+\item Omni, $G = 3$ (4.8\,dBi): $10^6\times6.0\times10^{-5}\times3/12.57 \approx 14$\,K. A small addition to hundreds of kelvin.
+\item Yagi, $G = 16$ (12\,dBi), pointed at the Sun: $\approx 76$\,K. Noticeable, and it is why a satellite passing close to the Sun can fade into a raised noise floor. A large dish at a higher frequency, with a beam not much wider than the Sun, sees far more: that is what makes the Sun useful as a calibration source (\cref{page:ch17}).
+\end{steps}
+\end{workedbox}
+
+\section{Man-made noise and interference}\label{sec:ch05-5.7}
+
+\phantomsection\label{ch05:t-man-made-noise}\term{Man-made noise} is the broadband radio clutter of human activity: switching power supplies, LED drivers, motors, ignition systems, arcing power lines, computers. P.372's environment categories (city, residential, rural) are medians of it. Unlike thermal noise it is often \phantomsection\label{ch05:t-impulsive-noise}\term{impulsive}, arriving as short, strong pulses, and it is rarely Gaussian. A few pulses can pull a mean-power estimate up while leaving most of the time quiet, so a median is a more robust estimate of the underlying floor.
+
+\phantomsection\label{ch05:t-interference}\term{Interference} is different: it is somebody else's signal. Near any town the bands around satellite frequencies are loud (Figure~\ref{fig:ch05-10}). It does not usually fall on top of the satellite's channel, but a strong signal anywhere the front end can see can overload the LNA or the SDR's 8-bit ADC and generate intermodulation products that do (\cref{page:ch07} and \cref{page:ch08}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch05_d04}
+\caption{Neighbours of three satellite downlinks (orange) in North America, roughly to scale within each strip. Grey bands carry strong terrestrial transmitters; blue are amateur allocations (darker: the satellite segments 145.8–146 and 435–438\,MHz). FM broadcast stations radiate tens of kilowatts 36–56\,MHz below the 2\,m band. VHF paging sits at 152–159\,MHz. The 401.025\,MHz downlink shares the meteorological-aids band with radiosondes.}\label{fig:ch05-10}
+\end{figure}
+
+Interference can also come from inside the receiver. Figure~\ref{fig:ch05-11} shows the signal-free part of a 437\,MHz recording. A steady line sits 43.3\,kHz below the satellite's nominal frequency, 17.5\,dB above the noise floor in 98\,Hz bins. It is present with or without the satellite, so it is not the satellite. A 10.5-second FFT shows that it is not a pure tone either: it is smeared over about 20\,Hz, which is what a clock-derived spur looks like when its phase jumps. Lines like this are common in cheap SDRs and computers. Learn to recognise them so that a detector does not report them as signals (\cref{page:ch10}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_spur.png}
+\caption{A tone that is not the satellite, in the signal-free rows of the 437\,MHz recording (canvas\_chan100k.cf32). Left: 98\,Hz bins. Right: a 10.5\,s FFT (0.095\,Hz bins, smoothed to 1\,Hz) around −43\,343\,Hz; the line is about 22\,Hz wide at 10\,dB below its peak. Source: \emph{scripts/chapters-recordings/ch05\_spur.py}.}\label{fig:ch05-11}
+\end{figure}
+
+\section{The propagation path: ionosphere and troposphere}\label{sec:ch05-5.8}
+
+\S\ref{sec:ch01-1.8} introduced the \term{ionosphere}, the layer of free electrons between about 60 and 1000\,km. A space-to-ground signal crosses all of it. Its effects scale with the \term{total electron content} (TEC) along the path, measured in TEC units (1\,TECU $= 10^{16}$ electrons per m$^2$), and fall steeply with frequency, so they matter most at VHF and UHF.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch05_d05}
+\caption{Effects along the path. The ionosphere rotates the plane of a linearly polarised wave (Faraday rotation) and, where it is patchy, makes the received power and phase flicker (scintillation). The troposphere absorbs a little at all frequencies and a lot in rain at Ku and Ka band.}\label{fig:ch05-12}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Faraday rotation.} The Earth's magnetic field makes the ionosphere rotate the plane of a linearly polarised wave by an angle proportional to $\mathrm{TEC}/f^2$ (ITU-R P.531). On a quiet night (10\,TECU) that is about 35° at 437\,MHz, 42° at 401\,MHz and 317° at 146\,MHz; with 100\,TECU, 354° at 437\,MHz and nearly nine turns at 146\,MHz. A linear satellite antenna and a linear ground antenna can therefore fade deeply and unpredictably during a pass. \cref{page:ch07} explains why circular polarisation on the ground avoids this at a fixed 3\,dB cost.
+\item \textbf{Scintillation.} Patchy electron density makes the signal flicker in amplitude and phase over seconds, like starlight twinkling. It is strongest near the geomagnetic equator after sunset and at high latitudes, it weakens with frequency (roughly as $f^{-1.5}$ for its amplitude index, per P.531), and it can produce fades of several dB at VHF/UHF. To a receiver it looks like fading: a reason to keep link margin.
+\item \textbf{Group delay.} The ionosphere adds a delay of $40.3\,\mathrm{TEC}/(c f^2)$: about 70\,ns (21\,m of range) for 10\,TECU at 437\,MHz. That is negligible for reception, but it matters for ranging and navigation.
+\item \textbf{Absorption.} Gases absorb slightly at all frequencies, and rain strongly above about 10\,GHz (Worked example~5.3). At 145 and 437\,MHz both are a fraction of a decibel; link budgets usually allow 0.5\,dB or so for everything atmospheric (\cref{page:ch06}).
+\end{itemize}
+
+\section{Measuring a noise floor}\label{sec:ch05-5.9}
+
+None of the numbers above tells you what your station actually has. A recording does. The quantity you need is $N_0$, and you can measure it in the file's own units without any calibration, because every later measurement ($C/N_0$ in \cref{page:ch06}, detection thresholds in \cref{page:ch10}) is a ratio against it.
+
+\begin{enumerate}
+\item Make a density-scaled waterfall of the recording: Hann-windowed FFTs with $|X[k]|^2/(f_s\sum w^2)$, as in Worked example~5.1.
+\item Find a \phantomsection\label{ch05:t-signal-free-window}\term{signal-free window}: rows where nothing rises above the floor, kept at a distance from any burst so that filter tails do not leak in.
+\item Average those rows bin by bin. The result, $N_0(f)$, is the noise floor in file units per hertz. Keep it per bin, because filters tilt it near the band edges.
+\item Check it. Is it flat where you will use it? Gaussian? Stable over time?
+\end{enumerate}
+
+Figure~\ref{fig:ch05-13} does this for the 401\,MHz recording of \cref{page:ch04}. Of 301\,s, 229.9\,s are signal-free. Over the central ±40\,kHz the noise floor is flat to within 1.1\,dB and $N_0 = 4.9\times10^{-8}$ file units per hertz. The project's own characterisation, over its "usable channel", reports a peak-to-peak tilt of 1.99\,dB for this file, 2.28\,dB for the 437\,MHz file and 7.36\,dB for the 146\,MHz file (CHARACTERISE.md): the 20\,kS/s file's anti-alias filter rolls off across most of its band, so assuming a flat floor there would be a mistake.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch05_real_noise.png}
+\caption{The noise of real recordings. (a) The noise floor is flat only in the middle of the channel. (b) In the 401\,MHz recording, I samples from 230\,s of signal-free rows follow a Gaussian into the far tails. (c) Neighbouring samples are correlated (0.15 at lag 1) because the channel filter shapes the band edges: white within the passband, not at the sample level. (d) The floor wanders more than pure noise would (3.0\,\% against 1.5\,\% for 0.1\,s blocks) and steps down by about 0.27\,dB late in the pass. Source: the three station recordings, \emph{scripts/chapters-recordings/ch05\_real\_noise.py}.}\label{fig:ch05-13}
+\end{figure}
+
+\subsection{Is it Gaussian?}
+
+A simple test is the \phantomsection\label{ch05:t-excess-kurtosis}\term{excess kurtosis}, a measure of how heavy the tails of a distribution are. It is 0 for a Gaussian, positive for impulsive noise and negative for a distribution with lighter tails, such as a sinusoid. Its standard error for $n$ independent samples is about $\sqrt{24/n}$. In the 401\,MHz recording, 23 million signal-free samples give 0.0024 for I and 0.0006 for Q (standard error 0.0010), a skew of −0.001 and an I–Q correlation of 0.0002: as Gaussian, balanced and uncorrelated as this test can tell. The 437\,MHz recording gives −0.021 (standard error 0.0012), clearly non-Gaussian. Removing the tone of Figure~\ref{fig:ch05-11} brings it to −0.008. A deterministic line in the band is enough to make the noise measurably sub-Gaussian.
+
+\subsection{Is it stable?}
+
+Panel (d) of Figure~\ref{fig:ch05-13} is a control. A simulated white-noise recording, put through the same 0.1\,s block estimator, scatters by 1.5\,\%; the real floor scatters by 3.0\,\%, and it steps down by about 0.27\,dB after 250\,s. Something in the receiving chain changed by a fraction of a decibel late in the pass. That is small, but it is larger than the statistical spread, and it would bias any measurement that assumed one $N_0$ for the whole file. Measure the floor near the signal you are measuring, in time and in frequency.
+
+\begin{keybox}{In short}
+Measure $N_0$ from a signal-free window in the same file, bin by bin, near the signal in time. Then test the model you are about to rely on: flatness, Gaussianity and stability. The comparison with a simulated white-noise control tells you whether a wobble is statistics or hardware.
+\end{keybox}
+
+\begin{trybox}{Try it · Lab 5}
+Find the signal-free rows of the 401\,MHz recording, measure $N_0$ per bin, and check that the sample power equals the integral of $N_0(f)$: \hyperref[lab05:step-3]{Lab 5, step 3: measure $N_0$}. Then test whiteness and Gaussianity: \hyperref[lab05:step-4]{Lab 5, step 4}.
+\end{trybox}
+
+\begin{trybox}{Try it · Lab 5}
+Download the SatNOGS audio of a 9600-baud pass and see why its "noise floor" behaves the opposite way to the IQ recording's: \hyperref[lab05:step-7]{Lab 5, step 7: noise in FM audio}.
+\end{trybox}
+
+\section{How would you measure it?}\label{sec:ch05-5.10}
+
+The file gives $N_0$ in arbitrary units, which is all a signal-to-noise ratio needs. To know $T_\mathrm{sys}$ in kelvin you need a reference of known temperature. Two classic methods are the \phantomsection\label{ch05:t-y-factor}\term{Y-factor} (compare the noise with the antenna replaced by a hot and a cold load, or pointed at the cold sky and at the warm ground) and the \phantomsection\label{ch05:t-sun-noise-measurement}\term{Sun-noise} method (point at the Sun, whose flux is published daily, and measure the rise). \cref{page:ch17} uses both. A simpler check needs no reference: record the noise floor with the antenna connected and with it replaced by a 50\,Ω load. If they are the same, the receiver's own noise dominates; if the antenna is louder, the sky or the site does.
+
+\section{Summary}
+
+\begin{itemize}
+\item Thermal noise is $kTB$: $-174$\,dBm/Hz at 290\,K, plus $10\log_{10}B$. Its PSD $N_0 = kT$ is flat and its samples are Gaussian: AWGN. In a complex recording, I and Q each carry half the noise power, $N_0 f_s/2$.
+\item Use the noise bandwidth, not the nominal bandwidth: $1.11\times$ the 3\,dB width for a 2nd-order Butterworth filter, 1.5 bins for a Hann-windowed FFT bin.
+\item $T_e = 290\left(10^{\mathrm{NF}/10} - 1\right)$. Friis: the first stage dominates; a lossy first stage multiplies everything after it. One station's 35\,m cable before its LNA makes 1632\,K (NF 8.2\,dB); the LNA at the antenna would make 140\,K (1.7\,dB).
+\item $T_\mathrm{sys} = T_\mathrm{ant} + T_\mathrm{rx}$. Galactic and man-made noise fall steeply with frequency: at 145\,MHz the antenna's noise dominates any decent receiver; at 437\,MHz the receiver matters at a quiet site. P.372's man-made model stops at 250\,MHz, and real city sites can be far noisier.
+\item The ground adds $\sim$290\,K through the sidelobes; the quiet Sun adds tens of kelvin to a small antenna pointed at it; rain matters only at Ku/Ka band.
+\item The ionosphere rotates linear polarisation (35° at 437\,MHz, 317° at 146\,MHz for 10\,TECU) and causes scintillation; both matter most at VHF/UHF.
+\item Measure $N_0$ per bin from signal-free rows of the same file. A real 401\,MHz recording was Gaussian to within 0.002 in excess kurtosis, white within its passband, but its floor wandered by 0.27\,dB during the pass.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item What is the thermal noise power, in dBm, in a 1200\,Hz bandwidth at 290\,K? In a 20\,kHz bandwidth for a receiver with NF 3\,dB?
+\item Convert NF = 0.5, 2 and 10\,dB to noise temperatures, and $T_e = 35$\,K and 500\,K to noise figures.
+\item Repeat Worked example~5.2 at 145.935\,MHz, where the 35\,m cable loses 4.10\,dB. Then add a residential antenna temperature from the P.372 table. How much does moving the LNA to the antenna now improve $C/N_0$?
+\item A recording at 250\,kS/s is analysed with 4096-point FFTs and a Hann window. What is the bin spacing, and the noise bandwidth of one bin? By how many dB would a calculation that used the bin spacing under-estimate the noise in a bin?
+\item Explain why a lossy cable before an LNA "adds noise" and not only "loses signal". Use the idea that anything that absorbs also emits.
+\item The excess kurtosis of $10^6$ noise samples is measured as +0.05. Is that consistent with Gaussian noise? Name two physical causes that would make it positive and one that would make it negative.
+\item Compute the Faraday rotation at 145.935\,MHz and 437.25\,MHz for 30\,TECU, taking $B_\mathrm{av} = 50\,\mu$T and $\Omega = 2.36\times10^{-14}\,B_\mathrm{av} N_T/f_\mathrm{GHz}^2$ radians (ITU-R P.531). Is a linear ground antenna a good idea at either frequency?
+\item Panel (d) of Figure~\ref{fig:ch05-13} shows a 0.27\,dB step in the noise floor. If you measured $N_0$ only in the first 200\,s and then measured a burst's power at 280\,s, how large an error would you make in that burst's $C/N_0$, and in which direction?
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://pysdr.org/content/noise.html}{PySDR: Noise and Random Variables}: a short practical introduction to noise in IQ samples.
+\item \href{https://www.itu.int/rec/R-REC-P.372/en}{ITU-R P.372, Radio noise}: the galactic and man-made noise models of \S\ref{sec:ch05-5.6} and their caveats.
+\item \href{https://www.itu.int/rec/R-REC-P.531/en}{ITU-R P.531}: ionospheric effects on Earth–space paths, including Faraday rotation and scintillation.
+\item \href{https://www.itu.int/rec/R-REC-P.618/en}{ITU-R P.618} and \href{https://www.itu.int/rec/R-REC-P.676/en}{P.676}: rain and gaseous attenuation on Earth–space paths.
+\item \href{https://destevez.net/2022/07/trying-to-observe-the-vega-c-meo-cubesats/}{D. Estévez, "Trying to observe the Vega-C MEO cubesats"}: a careful antenna-noise measurement at 436\,MHz in a city.
+\item \href{https://its.ntia.gov/publications/download/TR-02-390.pdf}{NTIA TR-02-390, Man-made noise power measurements at VHF and UHF frequencies}: measured man-made noise above the P.372 formula's range.
+\item \href{https://web.archive.org/web/20250514074920/http://www.rowetel.com/wordpress/?p=5867}{D. Rowe, "Measuring SDR noise figure in real time"}: measured noise figures of SDRs at 435\,MHz with and without an LNA.
+\item B. Sklar and F. Harris, \emph{Digital Communications}, 3rd ed., Pearson, 2020: the most readable treatment of system noise temperature.
+\end{itemize}

@@ -5,7 +5,7 @@ and verifies that:
 1. Each TC is accepted (S1.1) or correctly rejected
 2. TM responses contain expected parameter values
 3. HK packets (S3.25/S3.27) carry the right parameters
-4. Parameters are visible via at least one downlink path (HK SID, S20.3, S5 event)
+4. Parameters are visible via at least one downlink path (HK SID, S20.1, S5 event)
 
 This test uses the same TC/TM infrastructure as test_tc_power_gate.py.
 """
@@ -130,12 +130,12 @@ class TestPhase0:
     def test_set_pass_override(self):
         """Phase 0.1: SET_PARAM(0x05FF, 1) should be accepted in bootloader."""
         eng = _make_engine(phase=3)
-        # S20.1 SET_PARAM: param_id=0x05FF, value=1.0
+        # S20.3 SET_PARAM: param_id=0x05FF, value=1.0
         data = struct.pack(">Hf", 0x05FF, 1.0)
-        pkts = _send_tc(eng, 20, 1, data)
+        pkts = _send_tc(eng, 20, 3, data)
         svcs = _svc_subtypes(pkts)
-        assert (1, 1) in svcs, f"S20.1 SET_PARAM(0x05FF) should be accepted in bootloader, got {svcs}"
-        assert (1, 7) in svcs, f"S20.1 should complete with S1.7, got {svcs}"
+        assert (1, 1) in svcs, f"S20.3 SET_PARAM(0x05FF) should be accepted in bootloader, got {svcs}"
+        assert (1, 7) in svcs, f"S20.3 should complete with S1.7, got {svcs}"
         assert eng.params.get(0x05FF) == 1.0, "Pass override param should be 1.0"
 
 
@@ -247,15 +247,15 @@ class TestPhase2:
         assert (3, 25) in svcs, "SID 6 should include antenna_deployed"
 
     def test_antenna_sensor_visible_via_s20_get(self):
-        """Phase 2.1: antenna_deployment_sensor (0x0536) can be read via S20.3."""
+        """Phase 2.1: antenna_deployment_sensor (0x0536) can be read via S20.1."""
         eng = _make_engine(phase=3)
         _run_ticks(eng, 5)
         _send_tc(eng, 8, 1, bytes([69]))
         _run_ticks(eng, 2)
-        # S20.3 GET_PARAM for 0x0536
-        pkts = _send_tc(eng, 20, 3, struct.pack(">H", 0x0536))
+        # S20.1 GET_PARAM for 0x0536
+        pkts = _send_tc(eng, 20, 1, struct.pack(">H", 0x0536))
         svcs = _svc_subtypes(pkts)
-        assert (1, 1) in svcs, f"S20.3 GET_PARAM(0x0536) should be accepted, got {svcs}"
+        assert (1, 1) in svcs, f"S20.1 GET_PARAM(0x0536) should be accepted, got {svcs}"
 
 
 # ===================================================================
@@ -467,19 +467,19 @@ class TestPhase6:
         return eng
 
     def test_time_report_request(self):
-        """Phase 6.1: S9.2 TIME_REPORT should return S9.2 response."""
+        """Phase 6.1: S9.129 TIME_REPORT request should return a TM(9,2) response."""
         eng = self._make_booted_engine()
-        pkts = _send_tc(eng, 9, 2, b"")
+        pkts = _send_tc(eng, 9, 129, b"")
         svcs = _svc_subtypes(pkts)
-        assert (1, 1) in svcs, f"S9.2 should be accepted, got {svcs}"
+        assert (1, 1) in svcs, f"S9.129 should be accepted, got {svcs}"
 
     def test_set_time(self):
-        """Phase 6.2: S9.1 SET_TIME should be accepted."""
+        """Phase 6.2: S9.128 SET_TIME should be accepted."""
         eng = self._make_booted_engine()
         cuc = 1712700000  # arbitrary CUC
-        pkts = _send_tc(eng, 9, 1, struct.pack(">I", cuc))
+        pkts = _send_tc(eng, 9, 128, struct.pack(">I", cuc))
         svcs = _svc_subtypes(pkts)
-        assert (1, 1) in svcs, f"S9.1 SET_TIME should be accepted, got {svcs}"
+        assert (1, 1) in svcs, f"S9.128 SET_TIME should be accepted, got {svcs}"
 
 
 # ===================================================================
@@ -614,9 +614,9 @@ class TestPhase8:
         eng = self._make_booted_engine()
         _send_tc(eng, 8, 1, bytes([19, 7]))
         _run_ticks(eng, 3)
-        pkts = _send_tc(eng, 20, 1, struct.pack(">Hf", 0x0240, 1712700000.0))
+        pkts = _send_tc(eng, 20, 3, struct.pack(">Hf", 0x0240, 1712700000.0))
         svcs = _svc_subtypes(pkts)
-        assert (1, 2) in svcs, f"S20.1 on read-only TM should be refused, got {svcs}"
+        assert (1, 2) in svcs, f"S20.3 on read-only TM should be refused, got {svcs}"
 
 
 # ===================================================================
@@ -968,7 +968,7 @@ class TestEngineIntegrity:
         param_ids = [entry[0] if isinstance(entry, tuple) else entry.get('param_id', 0)
                      for entry in sid5_struct]
         if 0x0608 not in param_ids:
-            # Should at least be readable via S20.3
+            # Should at least be readable via S20.1
             _run_ticks(eng, 3)
             assert 0x0608 in eng.params, \
                 f"data_rate 0x0608 not in SID 5 and not in params — invisible to ops team"
@@ -990,11 +990,11 @@ class TestEngineIntegrity:
         _send_tc(eng, 8, 1, bytes([19, 7]))  # Power AOCS
         _run_ticks(eng, 5)
         # GPS enable via SET_PARAM(0x0230, 1) per walkthrough
-        _send_tc(eng, 20, 1, struct.pack(">Hf", 0x0230, 1.0))
+        _send_tc(eng, 20, 3, struct.pack(">Hf", 0x0230, 1.0))
         _run_ticks(eng, 10)
         # Check GPS params exist in engine params
         # 0x0232 = gps_num_sats, 0x0235 = altitude — but these might not exist
-        # They at least need to be readable via S20.3
+        # They at least need to be readable via S20.1
         gps_sats = eng.params.get(0x0232, None)
         gps_alt = eng.params.get(0x0235, None)
         # These may or may not exist depending on AOCS model — log for visibility

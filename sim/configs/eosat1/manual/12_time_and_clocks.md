@@ -33,7 +33,7 @@ tracks your desk clock instead of ground time, that is a fault — report it.
 | Clock | Owner | Definition | Behaviour |
 |---|---|---|---|
 | **GROUND TIME** | ground segment time reference | absolute UTC. Anchored to the mission epoch in `orbit.yaml` `t0_epoch`. | Disciplined to an external reference (GPS/NTP). The single source of truth for *when things happen* on the ground. |
-| **ONBOARD TIME** | spacecraft OBDH | the OBC clock, in CUC seconds since the mission epoch. Starts at **CUC 0 = 2000-01-01T12:00:00 UTC (J2000)** on first start-up and after every bootloader reset. | Free-runs with oscillator drift; can be stepped by ground command (S9,1) or disciplined by GPS (S8 func 80). |
+| **ONBOARD TIME** | spacecraft OBDH | the OBC clock, in CUC seconds since the mission epoch. Starts at **CUC 0 = 2000-01-01T12:00:00 UTC (J2000)** on first start-up and after every bootloader reset. | Free-runs with oscillator drift; can be stepped by ground command (S9,128) or disciplined by GPS (S8 func 80). |
 | **MET** | derived, on the ground | `ground_time - t0_epoch`, in seconds. | Computed **once** and distributed; the MCS and Planner read that value rather than each recomputing it from its own idea of the epoch. |
 
 Rules that follow:
@@ -96,7 +96,7 @@ reference. Read it before you read the clock.
 | Value | Name | Meaning | Drifts? |
 |---|---|---|---|
 | 0 | `NONE` | never set since the last bootloader reset. Free-running from CUC 0 — it thinks it is 1 January 2000. | yes |
-| 1 | `GROUND` | last set by ground command (S9,1 `SET_TIME`). | yes |
+| 1 | `GROUND` | last set by ground command (S9,128 `SET_TIME`). | yes |
 | 2 | `GPS` | GPS-disciplined and the fix is good. Held to true time every tick. | **no** |
 | 3 | `HOLDOVER` | was GPS-disciplined, the fix has been lost. Free-running from wherever it was. | yes |
 
@@ -162,7 +162,7 @@ healthy ~12 ppm clock. The same 3 seconds ten minutes after a sync is not.
 
 A ground set and a GPS sync are **not** the same operation:
 
-| | ground `SET_TIME` (S9,1) | `OBC_GPS_TIME_SYNC` (S8 func 80) |
+| | ground `SET_TIME` (S9,128) | `OBC_GPS_TIME_SYNC` (S8 func 80) |
 |---|---|---|
 | source of truth | your ground clock, corrected for light time and processing delay | the spacecraft's own GPS receiver |
 | resulting `time_ref` | `GROUND` | `GPS` (then `HOLDOVER` if the fix drops) |
@@ -181,7 +181,7 @@ the event log.
 
 | Event | ID | Raised by |
 |---|---|---|
-| `OBC_TIME_SET` | `0x030C` | S9,1 ground set. Text of the form `OBC clock set by ground (S9,1): jump +12.345s, time_ref=GROUND` |
+| `OBC_TIME_SET` | `0x030C` | S9,128 ground set. Text of the form `OBC clock set by ground (S9,128): jump +12.345s, time_ref=GROUND` |
 | `OBC_TIME_SYNC` | `0x030D` | GPS sync — commanded, or automatic on re-acquisition after holdover |
 | `OBC_TIME_REF_LOST` | `0x030E` | GPS fix lost while disciplined; `time_ref` -> HOLDOVER, drift resumes |
 
@@ -280,7 +280,7 @@ internal elapsed-time accumulator.
 * **Restart caveat.** The ground time source is resolved when the MCS/Planner
   starts. Changing it requires restarting the affected service.
 * Ground configuration never alters spacecraft time: onboard time is only ever
-  changed by telecommand (S9,1) or by GPS discipline.
+  changed by telecommand (S9,128) or by GPS discipline.
 * Nothing outside the spacecraft's OBDH writes onboard time, and only the
   ground time reference owns ground time.
 

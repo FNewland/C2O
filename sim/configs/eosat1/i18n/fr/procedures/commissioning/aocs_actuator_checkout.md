@@ -46,7 +46,7 @@ magnétocoupleurs.
 **TC:** `AOCS_ENABLE_WHEEL(wheel_idx=1)` (Service 8, Subtype 1, func_id 3)
 **TC:** `AOCS_ENABLE_WHEEL(wheel_idx=2)` (Service 8, Subtype 1, func_id 3)
 **TC:** `AOCS_ENABLE_WHEEL(wheel_idx=3)` (Service 8, Subtype 1, func_id 3)
-**TC:** `GET_PARAM(param_id=0x0260)` (Service 20, Subtype 3) — `aocs.wheels_enabled` (à la demande : aucun SID HK ne le transporte)
+**TC:** `GET_PARAM(param_id=0x0260)` (Service 20, Subtype 1) — `aocs.wheels_enabled` (à la demande : aucun SID HK ne le transporte)
 **Verify:** `aocs.wheels_enabled` (0x0260) == 4 sous 10s
 **Verify:** `aocs.rw1_enabled` (0x0254) == 1 sous 10s
 **Verify:** `aocs.rw2_enabled` (0x0255) == 1 sous 10s
@@ -64,7 +64,7 @@ senseur dans l'estimateur. Cette commande mémorise aussi `aocs.commanded_mode`
 **Verify:** `aocs.mode` (0x020F) dans {4, 8} sous 300s --- 8 (ECLIPSE) est le
 passage de relais côté ombre du même état commandé
 **Verify:** `aocs.commanded_mode` (0x0297) = 4 sous 10s
-**Verify:** `aocs.att_error` (0x0217) < 5.0 deg sous 900s --- le basculement du maintien solaire vers le nadir doit être terminé AVANT l'étape 3 : les contrôles de mise en rotation jugent une perturbation de 5 deg, et le basculement lui-même peut partir de n'importe quel angle jusqu'à 180 deg : le maintien solaire pointe +X vers le Soleil, l'erreur de départ est donc la géométrie Soleil-nadir du moment (121 deg lors d'un passage ensoleillé au-dessus d'Iqaluit)
+**Verify:** `aocs.att_error` (0x0217) < 5.0 deg sous 900s --- le basculement du maintien solaire vers le nadir doit être terminé AVANT l'étape 3 : les contrôles de mise en rotation jugent une perturbation de 5 deg, et le basculement lui-même peut partir de n'importe quel angle jusqu'à 180 deg : le maintien solaire pointe +X vers le Soleil, l'erreur de départ est donc la géométrie Soleil-nadir du moment (121 deg lors d'un passage ensoleillé au-dessus d'Iqaluit)
 **GO/NO-GO:** AOCS en NOMINAL sur les roues
 
 ### Étape 2 — Consigner les vitesses de référence des roues
@@ -122,12 +122,12 @@ passage de relais côté ombre du même état commandé
 **GO/NO-GO:** Régulation de vitesse de RW4 vérifiée dans les deux sens
 
 ### Étape 7 — Contrôler les températures des roues
-**TC:** `GET_PARAM(param_id=0x0218)` (Service 20, Subtype 3) — `aocs.rw1_temp`
-**TC:** `GET_PARAM(param_id=0x0219)` (Service 20, Subtype 3) — `aocs.rw2_temp`
-**TC:** `GET_PARAM(param_id=0x021A)` (Service 20, Subtype 3) — `aocs.rw3_temp`
-**TC:** `GET_PARAM(param_id=0x021B)` (Service 20, Subtype 3) — `aocs.rw4_temp`
-**Verify:** Toutes les températures des roues dans la plage [-10C, +55C] sous 10s
-**Note:** 0x028A-0x028D ne sont pas des températures de roue ; seules 0x0218-0x021B le sont.
+**TC:** `GET_PARAM(param_id=0x0218)` (Service 20, Subtype 1) — `aocs.rw1_temp`
+**TC:** `GET_PARAM(param_id=0x0219)` (Service 20, Subtype 1) — `aocs.rw2_temp`
+**TC:** `GET_PARAM(param_id=0x021A)` (Service 20, Subtype 1) — `aocs.rw3_temp`
+**TC:** `GET_PARAM(param_id=0x021B)` (Service 20, Subtype 1) — `aocs.rw4_temp`
+**Verify:** Toutes les températures des roues dans la plage [0C, +55C] sous 10s (sous 0C, c'est la limite jaune du MCS)
+**Note:** 0x028A-0x028D ne sont pas des températures de roue ; seules 0x0218-0x021B le sont.
 **Action:** Les températures après essai peuvent être légèrement élevées. Les consigner pour le suivi de tendance.
 **GO/NO-GO:** Toutes les températures des roues dans les limites opérationnelles
 

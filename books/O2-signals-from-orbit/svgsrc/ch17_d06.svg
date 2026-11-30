@@ -1,0 +1,17 @@
+<svg viewBox="0 0 440 206" role="img" aria-label="Two overlapping circles: receiver A recovered 39 frames, receiver B 13; 12 are in both, 27 only in A and 1 only in B">
+<circle cx="140" cy="112" r="88" class="fig-acc" fill-opacity=".12"/>
+<circle cx="240" cy="112" r="60" class="fig-sig" fill-opacity=".12"/>
+<g font-size="12" text-anchor="middle" fill="currentColor">
+<text x="110" y="110" font-weight="700">27</text><text x="110" y="126" font-size="11">only A</text>
+<text x="204" y="110" font-weight="700">12</text><text x="204" y="126" font-size="11">both</text>
+<text x="266" y="110" font-weight="700">1</text><text x="266" y="126" font-size="11">only B</text>
+<text x="120" y="16" font-size="11">receiver A: 39 frames</text>
+</g>
+<text x="240" y="40" font-size="11" fill="currentColor">receiver B: 13 frames</text>
+<g font-size="10.5" fill="currentColor">
+<text x="310" y="140">same transmission if</text>
+<text x="310" y="154">the shorter hex string</text>
+<text x="310" y="168">lies inside the longer</text>
+<text x="310" y="194">union of the two: 40</text>
+</g>
+</svg>

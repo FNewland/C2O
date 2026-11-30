@@ -1,0 +1,343 @@
+# COM-009 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/payload_power_on.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-009
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: Payload Power On
+  fr: Mise sous tension de la charge utile
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: payload_ops
+support:
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: 1 pass (≥ 15 min)
+  fr: 1 passage (≥ 15 min)
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c: the payload EPS line is now THIS card's to energise — LEOP-007 no longer touches it (owner finding:
+      LEOP powered everything including the payload). Entry/exit states declared.
+    fr: >-
+      2026-08c : c'est désormais CETTE fiche qui alimente la ligne EPS de la charge utile — LEOP-007 n'y touche
+      plus (constat du propriétaire : la LEOP alimentait tout, y compris la charge utile). États d'entrée et de
+      sortie déclarés.
+objective:
+  en: >-
+    Power the imager for the first time in orbit, take it to STANDBY and baseline its health and power draw.
+  fr: >-
+    Mettre l'imageur sous tension pour la première fois en orbite, le placer en STANDBY et établir la référence
+    de sa santé et de sa consommation.
+trigger: null
+entry_state:
+  en: >-
+    COM-008 end state. Platform commissioned; payload line off since separation; cooler line off; downlink LOW.
+  fr: >-
+    État final de COM-008. Plateforme mise en service ; ligne charge utile coupée depuis la séparation ; ligne refroidisseur
+    coupée ; liaison descendante LOW.
+preconditions:
+- en: COM-001 to COM-008 complete; OBC NOMINAL
+  fr: COM-001 à COM-008 terminées ; OBC NOMINAL
+- en: '`aocs.mode` 4 (8 in eclipse)'
+  fr: '`aocs.mode` 4 (8 en éclipse)'
+- en: '`eps.bat_soc` > 75 %; `eps.power_gen` > 40 W'
+  fr: '`eps.bat_soc` > 75 % ; `eps.power_gen` > 40 W'
+- en: Link margin > 6 dB; payload team on console
+  fr: Marge > 6 dB ; équipe charge utile en console
+telemetry:
+- parameter: eps.bat_soc
+  label:
+    en: Battery state of charge
+    fr: État de charge batterie
+  expected:
+    en: '> 75 % (governs)'
+    fr: '> 75 % (critère)'
+  watch_for: null
+  red_line: < 15 %
+  derived: false
+- parameter: eps.bus_voltage
+  label:
+    en: Bus voltage
+    fr: Tension bus
+  expected:
+    en: ≥ 28.4 V under load (cross-check)
+    fr: ≥ 28,4 V en charge (recoupement)
+  watch_for: null
+  red_line: < 27.7 or > 34.6 V
+  derived: false
+- parameter: eps.pl_payload
+  label:
+    en: Power line Payload
+    fr: Ligne d'alimentation charge utile
+  expected:
+    en: 0 → 1
+    fr: 0 → 1
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.mode
+  label:
+    en: Payload mode
+    fr: Mode charge utile
+  expected:
+    en: 0 → 1 (STANDBY), held
+    fr: 0 → 1 (STANDBY), maintenu
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.imager_status
+  label:
+    en: Imager status word
+    fr: Mot d'état de l'imageur
+  expected:
+    en: no fault bits
+    fr: aucun bit de défaut
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: payload.fpa_temp
+  label:
+    en: null
+    fr: null
+  expected:
+    en: uncooled ≈ −5 to +7 °C
+    fr: non refroidi ≈ −5 à +7 °C
+  watch_for: null
+  red_line: < -26 or > 17 °C
+  derived: false
+background: null
+abort:
+- kind: ABORT
+  text:
+    en: >-
+      Bus < 28.4 V or SoC < 60 % at power-on: payload OFF (`PAYLOAD_SET_MODE`, mode 0); wait for charge; see CTG-001.
+    fr: >-
+      ABANDON : bus < 28,4 V ou état de charge < 60 % à la mise sous tension : charge utile sur OFF (`PAYLOAD_SET_MODE`,
+      mode 0) ; attendre la recharge ; voir CTG-001.
+  goto:
+  - CTG-001
+- kind: ABORT
+  text:
+    en: 'Fault bits in the imager status word: payload OFF; no cooler activation; go to CTG-006.'
+    fr: >-
+      ABANDON : bits de défaut dans le mot d'état de l'imageur : charge utile sur OFF ; pas d'activation du refroidisseur
+      ; passer à CTG-006.
+  goto:
+  - CTG-006
+- kind: IF
+  text:
+    en: 'STANDBY draw > 5 W: watch 5 min; if rising, payload OFF.'
+    fr: 'SI : consommation en STANDBY > 5 W : surveiller 5 min ; si elle augmente, charge utile sur OFF.'
+  goto: []
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: EPS baseline before power-on
+    fr: Référence EPS avant mise sous tension
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  expected:
+  - en: '`eps.bat_soc` > 75 %; `eps.power_gen` > 40 W'
+    fr: '`eps.bat_soc` > 75 % ; `eps.power_gen` > 40 W'
+  - en: Record `eps.power_cons`
+    fr: Consigner `eps.power_cons`
+- n: '2'
+  title:
+    en: Confirm payload off
+    fr: Confirmer la charge utile éteinte
+  who: payload_ops
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: payload HK
+    args_fr: HK charge utile
+  expected:
+  - en: '`payload.mode` = 0'
+    fr: '`payload.mode` = 0'
+- n: '3'
+  title:
+    en: Power the payload line
+    fr: Alimenter la ligne de la charge utile
+  who: eps_tcs
+  caution:
+  - en: Line first, then the mode command.
+    fr: D'abord la ligne, ensuite la commande de mode.
+  tc:
+  - pus: TC[8,1]
+    name: EPS_POWER_ON
+    args: line_index=3 (payload)
+    args_fr: line_index=3 (charge utile)
+  expected:
+  - en: '`eps.pl_payload` = 1 (≤ 10 s)'
+    fr: '`eps.pl_payload` = 1 (≤ 10 s)'
+- n: '4'
+  title:
+    en: Command STANDBY; enable payload HK
+    fr: Commander STANDBY ; activer les HK charge utile
+  who: payload_ops
+  tc:
+  - pus: TC[8,1]
+    name: PAYLOAD_SET_MODE
+    args: mode=1 (STANDBY)
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: payload HK
+    args_fr: HK charge utile
+  expected:
+  - en: '`payload.mode` = 1 (≤ 60 s) (boot ≈ 45 s)'
+    fr: '`payload.mode` = 1 (≤ 60 s) (démarrage ≈ 45 s)'
+  - en: Still 1 after another 60 s
+    fr: Toujours 1 après 60 s de plus
+  if_not:
+    en: 'Reverts to 0: line not powered; repeat step 3'
+    fr: 'Revient à 0 : ligne non alimentée ; reprendre l''étape 3'
+- n: '5'
+  title:
+    en: Check the power draw
+    fr: Contrôler la consommation
+  who: eps_tcs
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: eps.power_cons
+  expected:
+  - en: Load up 2–3 W; bus ≥ 28.4 V
+    fr: Charge en hausse de 2 à 3 W ; bus ≥ 28,4 V
+- n: '6'
+  title:
+    en: Check imager health
+    fr: Contrôler la santé de l'imageur
+  who: payload_ops
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.imager_status
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.imager_temp
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.fpa_temp
+  expected:
+  - en: No fault bits; imager temperature in band
+    fr: Aucun bit de défaut ; température imageur dans la plage
+  - en: Record FPA temperature for COM-010
+    fr: Consigner la température FPA pour COM-010
+- n: '7'
+  title:
+    en: Check the data store
+    fr: Contrôler la mémoire de données
+  who: payload_ops
+  tc:
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.store_used
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: payload.product_count
+  expected:
+  - en: Store ≈ 20 % (empty baseline); `payload.product_count` = 0
+    fr: Mémoire ≈ 20 % (référence à vide) ; `payload.product_count` = 0
+- n: '8'
+  title:
+    en: Hold STANDBY 10 min for thermal settling
+    fr: Maintenir STANDBY 10 min pour la stabilisation
+  who: payload_ops
+  action:
+  - en: TCS HK and payload HK at T+5 and T+10 min.
+    fr: HK TCS et HK charge utile à T+5 et T+10 min.
+  expected:
+  - en: '`payload.mode` = 1; OBC and FPA temperatures steady'
+    fr: '`payload.mode` = 1 ; températures OBC et FPA stables'
+  go:
+    en: Payload in STANDBY; ready for COM-010
+    fr: Charge utile en STANDBY ; prête pour COM-010
+end_state:
+- en: Payload line on; payload in STANDBY; payload HK enabled
+  fr: Ligne charge utile alimentée ; charge utile en STANDBY ; HK charge utile activées
+- en: Cooler not yet commanded; no AOCS, OBC or TT&C change
+  fr: Refroidisseur pas encore commandé ; aucune modification AOCS, OBC ou TT&C
+next_card:
+  id: COM-010
+  title:
+    en: FPA Cooler Activation
+    fr: Activation du refroidisseur du FPA
+  note: null
+signoff:
+  lead: payload_ops
+  third: pass
+notes:
+- en: >-
+    Post-conditions: Payload in STANDBY mode (mode 1) / Payload line energised — `eps.pl_payload` (0x0113) = 1 /
+    Payload power draw within expected range (2-3 W in STANDBY) / `payload.imager_status` (0x0611) shows no fault
+    bits / FPA temperature at ambient baseline recorded / Data interface operational, storage available / Bus voltage
+    stable under payload load / Payload Power-On Report distributed
+  fr: null
+- en: >-
+    C1 cut, background: Transition the payload from OFF to STANDBY mode. Verify payload electronics initialization,
+    telemetry generation, and confirm the power draw is within the EPS budget. Establish the baseline payload state
+    required for subsequent cooler activation and imaging.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `payload.mode` does not transition to STANDBY within 90 s: Retry `PAYLOAD_SET_MODE(mode=1)`
+    once. If still no transition, check the payload power line via `GET_PARAM(eps.pl_payload)` — `eps.pl_payload`.
+    (`payload.fpa_ready` is `payload.fpa_ready`, not a power-bus flag.) If `eps.pl_payload` is 0, the payload line
+    is not energised — that is Step 3's `EPS_POWER_ON(line_index=3)`, and a mode command without it reverts on the
+    next tick. If power ON but payload unresponsive, power off via `PAYLOAD_SET_MODE(mode=0)` and escalate.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If bus voltage drops below 30.9 V on payload power-on: Immediately power off payload via
+    `PAYLOAD_SET_MODE(mode=0)`. Check battery SOC. If SOC < 60%, wait for higher charge state. If bus regulation
+    issue, investigate EPS before retry.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If the imager status word shows a fault: record it via `GET_PARAM(payload.imager_status)`.
+    Power off payload via `PAYLOAD_SET_MODE(mode=0)`. Do not proceed to cooler activation. Escalate to payload engineer
+    with the imager status word.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If payload power draw > 5 W in STANDBY (against a about 2.4 W budget): Unexpected current
+    draw may indicate electronics fault. Monitor for 5 minutes. If trending upward, power off payload. If stable
+    at higher-than-expected level, consult payload manufacturer specifications.
+  fr: null
+position_roles:
+  flight_director: Authorize payload activation
+  payload_ops: Power on imager, verify telemetry
+  eps_tcs: Monitor power budget impact
+source:
+  en: sim/configs/eosat1/procedures/commissioning/payload_power_on.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/payload_power_on.md
+  baseline: 4a59821
+  index_name: Payload Power On
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (9 steps, 19 TCs, 282 words on the do side)
+  stats:
+    steps: 9
+    tc: 19
+    branches: 0
+    tlm_rows: 6
+    do_words: 282
+    brief_words: 394
+  flags:
+  - 'code-ref: `configs/eosat1/aocs/aocs_mode_codes.yaml`'
+  - 'code-ref: `telemetry/parameters.yaml`'
+  - 'tlm-derived: 6 of 11 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 3

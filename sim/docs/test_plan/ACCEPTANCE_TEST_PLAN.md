@@ -196,8 +196,8 @@ Each test sends one S8.1 command, verifies S1.1 acceptance ACK, and checks the e
 
 | Test ID | Subtype | Test | Expected |
 |---------|---------|------|----------|
-| PUS-S11-001 | 4 | Schedule TC at T+60 | S11.5 ACK with cmd_id |
-| PUS-S11-002 | 17 | List scheduled commands | S11.18 with schedule |
+| PUS-S11-001 | 4 | Schedule TC at T+60 | S11.128 ACK with cmd_id |
+| PUS-S11-002 | 17 | List scheduled commands | S11.10 with schedule |
 | PUS-S11-003 | 7 | Delete scheduled command | S1.7 ACK |
 | PUS-S11-004 | 9 | Disable scheduler | Scheduled TCs not executed |
 | PUS-S11-005 | 13 | Enable scheduler | Scheduled TCs execute |
@@ -221,7 +221,7 @@ Each test sends one S8.1 command, verifies S1.1 acceptance ACK, and checks the e
 | PUS-S15-002 | 2 | Disable store 0 | Recording stops |
 | PUS-S15-003 | 9 | Dump store 0 | Paced TM packets |
 | PUS-S15-004 | 11 | Delete store 0 | Store cleared |
-| PUS-S15-005 | 13 | Status report | S15.14 with capacity |
+| PUS-S15-005 | 13 | Status report | S15.13 with capacity |
 
 ### 5.8 S17, S19, S20
 
@@ -397,7 +397,7 @@ Each test loads and executes a procedure via the MCS API, verifying completion.
 
 | Test ID | Test | Verification |
 |---------|------|-------------|
-| GT-ORB-001 | TLE → TC hex conversion | 6 S20.1 commands with valid param IDs |
+| GT-ORB-001 | TLE → TC hex conversion | 6 S20.3 commands with valid param IDs |
 | GT-ORB-002 | State vector → TC hex | Same output format |
 | GT-ORB-003 | Orbital elements computed | a, e, i, RAAN match TLE |
 
@@ -448,7 +448,7 @@ Each procedure maps to the commands and failures it exercises:
 
 | Procedure | Commands Used | Failures Tested |
 |-----------|--------------|-----------------|
-| LEOP-001 | S17.1, S8.1(55), S9.1, S3.27 | — |
+| LEOP-001 | S17.1, S8.1(55), S9.128, S3.27 | — |
 | LEOP-007 | S8.1(19×5), S8.1(0) | — |
 | CTG-001 | S8.1(25), S8.1(20) | undervoltage |
 | CTG-007 | S8.1(2), S8.1(1) | rw_seizure |

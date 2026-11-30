@@ -12,7 +12,7 @@ Rules (the same ones ``services/margin_policy.py`` applies; this module reuses i
   - ``cbe_kg``: nominal (current best estimate);
   - ``with_maturity_kg``: plus each unit's maturity margin (A/B 5 %, C 10 %, D 20 %);
   - ``with_system_margin_kg``: ``with_maturity_kg × (1 + system margin)``, the system margin of the
-    gate (MDR/PRR 20 %, SRR/PDR 15 %, CDR 10 %; ``configs/margin_policy.yaml``);
+    gate (MDR/PRR 20 %, SRR/PDR 10 %, CDR 5 %; ``configs/margin_policy.yaml``);
   - ``harness_kg`` / ``total_dry_kg``: the full margin-policy figure (harness 5 % of the
     maturity mass, then the system margin), i.e. what MP-MASS-01 compares with the limit;
   - ``ladder``: ``with_system_margin_kg`` at every gate of the ladder.
@@ -27,7 +27,7 @@ Rules (the same ones ``services/margin_policy.py`` applies; this module reuses i
   gate (``study.margin_policy.study_override`` = ``{percent, through_gate, resources, rationale}``,
   wave 3). ``system_margin_source`` says which (``ladder`` | ``study_hold``) and
   ``ladder_percent`` keeps the ladder's own value, so a view can say "20 % (study hold; ladder
-  15 %)". ``ladder`` always lists the ladder values.
+  10 %)". ``ladder`` always lists the ladder values.
 * **Form factor**: ``rule_inputs.form_factor`` (structure KB part > ``structure.form_factor_u`` >
   element ``performance.form_factor``). ``form_factor_source`` says which; when nothing in the
   design states it, the legacy mass-based guess on the *correct* nominal mass is given with

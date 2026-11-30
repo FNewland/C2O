@@ -29,8 +29,8 @@
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/2-architecture/22-dedicated-pdm-command-channel",
-   "en_hash": "54e7dfd49bbcb87e",
-   "fr_hash": "1df9b3962acaaa7d"
+   "en_hash": "4302f4def2ac6161",
+   "fr_hash": "0210adeeda207be6"
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/2-architecture/23-antenna-system--burn-wire-deployment",
@@ -59,8 +59,8 @@
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/3-link-budget-summary/32-downlink-spacecraft-to-ground",
-   "en_hash": "bde7e607b6ca9ec3",
-   "fr_hash": "68332667a4729216"
+   "en_hash": "9af78bebdd240158",
+   "fr_hash": "87b0a3173f5f5bba"
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/4-telemetry-parameters",
@@ -84,13 +84,13 @@
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/5-ground-station-contacts/53-per-station-link-budget",
-   "en_hash": "60c611970c7b377c",
-   "fr_hash": "97959f6d15cb34f4"
+   "en_hash": "7703762f00c3d355",
+   "fr_hash": "fcf51c0cd34a8433"
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/6-commands",
-   "en_hash": "8aa3543bba12c9ea",
-   "fr_hash": "afe25f7e4ed004e9"
+   "en_hash": "5ac2634b5e7be967",
+   "fr_hash": "4d7c7c19c8c4e48b"
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/6-commands/61-transponder-switchover-procedure",
@@ -104,9 +104,9 @@
   },
   {
    "id": "eosat-1-telemetry-tracking-and-command-ttc/8-failure-modes",
-   "en_hash": "578f8f33ce70d963",
-   "fr_hash": "9830d42f9f7bb047"
+   "en_hash": "9397e9796bb47445",
+   "fr_hash": "89dbc70a925fdd49"
   }
  ],
- "en_commit": "094c1d3"
+ "en_commit": "94106f9"
 }

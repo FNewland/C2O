@@ -257,7 +257,7 @@ class PayloadState:
     transfer_progress: float = 0.0  # 0-100%
 
     # ── Image data path (2026-08b PL-c) ──
-    # Every stored product carries a `data_seed`; the bytes S13.3 serves are
+    # Every stored product carries a `data_seed`; the bytes S13.130 serves are
     # DERIVED from it (see `image_block`), so the ground can checksum what it
     # received without the simulator holding megabytes of pixels in RAM. The
     # counter is part of the dataclass so it survives a breakpoint — a restored
@@ -478,7 +478,7 @@ class PayloadBasicModel(SubsystemModel):
     # ── Image products: bytes without megabytes (2026-08b PL-c) ──────────
     #
     # "Where do the image packets go?" — before this, nowhere: `capture` built
-    # a metadata dict and no bytes existed anywhere, so S13.3 answered every
+    # a metadata dict and no bytes existed anywhere, so S13.130 answered every
     # segment request with `bytes([(segment_num + i) % 256 ...])`, a ramp whose
     # own source comment admitted it was fake. The ground could not checksum a
     # downlink, and a CORRUPT product looked byte-for-byte identical to a good
@@ -489,7 +489,7 @@ class PayloadBasicModel(SubsystemModel):
     # `data_seed` and its bytes are DERIVED from it: block N is a keyed BLAKE2b
     # stream over (seed, block index). That is deterministic (the same block
     # requested twice is identical, across restarts and breakpoint restores),
-    # O(1) in memory, and seekable — S13.3 can serve block 900 without
+    # O(1) in memory, and seekable — S13.130 can serve block 900 without
     # generating blocks 0-899.
     BLOCK_BYTES = 1024
 
@@ -562,13 +562,13 @@ class PayloadBasicModel(SubsystemModel):
         return img["checksum"]
 
     def release_image(self, scene_id: int) -> dict:
-        """Delete a product and give its storage back (S13.5 completion).
+        """Delete a product and give its storage back (S13.132 completion).
 
-        The old S13.5 popped a dictionary out of the dispatcher and freed
+        The old S13.132 popped a dictionary out of the dispatcher and freed
         nothing: `mem_used_mb` was measured unchanged after ending a transfer,
         so a spacecraft could downlink its entire store and still report it
         full. Downlinking is not deleting on a real spacecraft either — but
-        S13.5 is "complete transfer session AND FREE RESOURCES" in this
+        S13.132 is "complete transfer session AND FREE RESOURCES" in this
         mission's own catalogue, so it is the delete point.
         """
         s = self._state
@@ -1636,7 +1636,7 @@ class PayloadBasicModel(SubsystemModel):
                 # wheels without re-deriving it from the AOCS history.
                 "fine_degraded": bool(s.aocs_fine_degraded_seen)
                     if s.aocs_seen else None,
-                # 2026-08b PL-c: the product's byte identity. The bytes S13.3
+                # 2026-08b PL-c: the product's byte identity. The bytes S13.130
                 # serves are derived from this seed (see `image_block`), so a
                 # downlink can be checksummed against `checksum`.
                 "data_seed": s.next_data_seed,
@@ -1746,7 +1746,7 @@ class PayloadBasicModel(SubsystemModel):
             return {"success": False, "message": "Invalid segment index"}
 
         elif command == "release_image":
-            # S13.5 completion path (2026-08b PL-c).
+            # S13.132 completion path (2026-08b PL-c).
             return self.release_image(int(cmd.get("scene_id", 0)))
 
         elif command == "get_image_catalog":

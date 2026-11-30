@@ -1,0 +1,96 @@
+<svg viewBox="0 0 460 262" role="img" aria-label="G3RUH scrambler and descrambler. Top, scrambler: the input is XORed with taps 12 and 17 of a 17-bit shift register that holds past outputs; the output is fed back into the register. Bottom, descrambler: the received bits enter a 17-bit shift register; the output is the received bit XOR taps 12 and 17; there is no feedback.">
+<defs><marker id="c15a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="11" fill="currentColor">
+<text x="2" y="14" font-size="12" font-weight="700">scrambler (transmit): feedback</text>
+<text x="2" y="44">d[n]</text>
+<line x1="30" y1="40" x2="51" y2="40" stroke="currentColor" marker-end="url(#c15a2)"/>
+<circle cx="62" cy="40" r="9" fill="none" stroke="currentColor"/><line x1="53" y1="40" x2="71" y2="40" stroke="currentColor"/><line x1="62" y1="31" x2="62" y2="49" stroke="currentColor"/>
+<line x1="71" y1="40" x2="420" y2="40" stroke="currentColor" marker-end="url(#c15a2)"/><text x="425" y="44">s[n]</text>
+<circle cx="86" cy="40" r="1.8" fill="currentColor"/>
+<path d="M86 40 L86 66 L98 66" fill="none" stroke="currentColor" marker-end="url(#c15a2)"/>
+<rect x="100" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="110" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">1</text>
+<rect x="120" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="130" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">2</text>
+<rect x="140" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="150" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">3</text>
+<rect x="160" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="170" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">4</text>
+<rect x="180" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="190" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">5</text>
+<rect x="200" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="210" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">6</text>
+<rect x="220" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="230" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">7</text>
+<rect x="240" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="250" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">8</text>
+<rect x="260" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="270" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">9</text>
+<rect x="280" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="290" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">10</text>
+<rect x="300" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="310" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">11</text>
+<rect x="320" y="56" width="20" height="20" class="fig-sig" fill-opacity=".45"/>
+<text x="330" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">12</text>
+<rect x="340" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="350" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">13</text>
+<rect x="360" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="370" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">14</text>
+<rect x="380" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="390" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">15</text>
+<rect x="400" y="56" width="20" height="20" class="fig-sig" fill-opacity=".1"/>
+<text x="410" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">16</text>
+<rect x="420" y="56" width="20" height="20" class="fig-sig" fill-opacity=".45"/>
+<text x="430" y="70" text-anchor="middle" font-size="10.5" fill="currentColor">17</text>
+<line x1="330" y1="76" x2="330" y2="89" stroke="currentColor" marker-end="url(#c15a2)"/>
+<path d="M430 76 L430 98 L341 98" fill="none" stroke="currentColor" marker-end="url(#c15a2)"/>
+<circle cx="330" cy="98" r="9" fill="none" stroke="currentColor"/><line x1="321" y1="98" x2="339" y2="98" stroke="currentColor"/><line x1="330" y1="89" x2="330" y2="107" stroke="currentColor"/>
+<path d="M321 98 L62 98 L62 51" fill="none" class="fig-acc" stroke-width="1.5" marker-end="url(#c15a2)"/>
+<text x="100" y="116">register holds past outputs s[n−1] … s[n−17]</text>
+<text x="2" y="146" font-size="12" font-weight="700">descrambler (receive): feed-forward, forgets errors after 17 bits</text>
+<text x="2" y="198">r[n]</text>
+<line x1="30" y1="194" x2="51" y2="194" stroke="currentColor" marker-end="url(#c15a2)"/>
+<circle cx="62" cy="194" r="9" fill="none" stroke="currentColor"/><line x1="53" y1="194" x2="71" y2="194" stroke="currentColor"/><line x1="62" y1="185" x2="62" y2="203" stroke="currentColor"/>
+<circle cx="40" cy="194" r="1.8" fill="currentColor"/>
+<path d="M40 194 L40 220 L98 220" fill="none" stroke="currentColor" marker-end="url(#c15a2)"/>
+<line x1="71" y1="194" x2="112" y2="194" stroke="currentColor" marker-end="url(#c15a2)"/><text x="116" y="198">d[n]</text><text x="119.75" y="195" text-anchor="middle">ˆ</text>
+<rect x="100" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="110" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">1</text>
+<rect x="120" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="130" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">2</text>
+<rect x="140" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="150" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">3</text>
+<rect x="160" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="170" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">4</text>
+<rect x="180" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="190" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">5</text>
+<rect x="200" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="210" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">6</text>
+<rect x="220" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="230" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">7</text>
+<rect x="240" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="250" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">8</text>
+<rect x="260" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="270" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">9</text>
+<rect x="280" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="290" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">10</text>
+<rect x="300" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="310" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">11</text>
+<rect x="320" y="210" width="20" height="20" class="fig-acc" fill-opacity=".45"/>
+<text x="330" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">12</text>
+<rect x="340" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="350" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">13</text>
+<rect x="360" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="370" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">14</text>
+<rect x="380" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="390" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">15</text>
+<rect x="400" y="210" width="20" height="20" class="fig-acc" fill-opacity=".1"/>
+<text x="410" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">16</text>
+<rect x="420" y="210" width="20" height="20" class="fig-acc" fill-opacity=".45"/>
+<text x="430" y="224" text-anchor="middle" font-size="10.5" fill="currentColor">17</text>
+<line x1="330" y1="210" x2="330" y2="181" stroke="currentColor" marker-end="url(#c15a2)"/>
+<path d="M430 210 L430 170 L341 170" fill="none" stroke="currentColor" marker-end="url(#c15a2)"/>
+<circle cx="330" cy="170" r="9" fill="none" stroke="currentColor"/><line x1="321" y1="170" x2="339" y2="170" stroke="currentColor"/><line x1="330" y1="161" x2="330" y2="179" stroke="currentColor"/>
+<path d="M321 170 L62 170 L62 183" fill="none" stroke="currentColor" marker-end="url(#c15a2)"/>
+<text x="100" y="246">register holds past received bits r[n−1] … r[n−17]</text>
+</g></svg>

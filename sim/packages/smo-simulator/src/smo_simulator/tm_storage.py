@@ -210,7 +210,7 @@ class OnboardTMStorage:
         return self.store_packet_direct(4, pkt, timestamp)
 
     def start_dump(self, store_id: int) -> list[bytes]:
-        """Return all stored packets for a store (S15.9)."""
+        """Return all stored packets for a store (S15.128)."""
         store = self._stores.get(store_id)
         if store is None:
             return []

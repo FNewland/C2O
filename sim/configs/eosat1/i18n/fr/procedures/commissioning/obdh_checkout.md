@@ -35,15 +35,15 @@ de continuer.
 **GO/NO-GO:** OBC répondant en NOMINAL
 
 ### Étape 2 — Contrôler la charge du processeur
-**TC:** `GET_PARAM(param_id=0x0302)` (Service 20, Subtype 3) — charge du processeur
+**TC:** `GET_PARAM(param_id=0x0302)` (Service 20, Subtype 1) — charge du processeur
 **Verify:** `obdh.cpu_load` (0x0302) dans la plage [10 %, 50 %] sous 10s
 **Action:** Consigner la charge processeur de référence. La charge nominale au repos est d'environ 15-25 %. Des valeurs plus élevées indiquent l'exécution de tâches de fond.
 **GO/NO-GO:** Charge processeur dans la plage acceptable
 
 ### Étape 3 — Vérifier l'état de la mémoire
-**TC:** `GET_PARAM(param_id=0x0303)` (Service 20, Subtype 3) — utilisation de la mémoire de masse (`obdh.mmm_used`)
-**TC:** `GET_PARAM(param_id=0x031E)` (Service 20, Subtype 3) — nombre d'erreurs mémoire, corrigibles + non corrigibles (`obdh.mem_errors`)
-**TC:** `GET_PARAM(param_id=0x0319)` (Service 20, Subtype 3) — compteur d'événements singuliers (`obdh.seu_count`)
+**TC:** `GET_PARAM(param_id=0x0303)` (Service 20, Subtype 1) — utilisation de la mémoire de masse (`obdh.mmm_used`)
+**TC:** `GET_PARAM(param_id=0x031E)` (Service 20, Subtype 1) — nombre d'erreurs mémoire, corrigibles + non corrigibles (`obdh.mem_errors`)
+**TC:** `GET_PARAM(param_id=0x0319)` (Service 20, Subtype 1) — compteur d'événements singuliers (`obdh.seu_count`)
 **Verify:** Utilisation de la mémoire de masse < 70 % sous 10s
 **Verify:** `obdh.mem_errors` (0x031E) rapporté sous 10s --- consigner comme référence
 **Verify:** `obdh.seu_count` (0x0319) rapporté sous 10s --- consigner comme référence
@@ -51,9 +51,9 @@ de continuer.
 **GO/NO-GO:** Compteurs d'erreurs mémoire et de SEU consignés comme référence, sans progression entre deux lectures
 
 ### Étape 4 — Contrôler les compteurs de paquets TC/TM
-**TC:** `GET_PARAM(param_id=0x0304)` (Service 20, Subtype 3) — compteur de TC reçues (`obdh.tc_rx_count`)
-**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 3) — compteur de TC rejetées (`obdh.tc_rej_count`)
-**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 3) — compteur de TM générées (`obdh.tm_pkt_count`)
+**TC:** `GET_PARAM(param_id=0x0304)` (Service 20, Subtype 1) — compteur de TC reçues (`obdh.tc_rx_count`)
+**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 1) — compteur de TC rejetées (`obdh.tc_rej_count`)
+**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 1) — compteur de TM générées (`obdh.tm_pkt_count`)
 **Verify:** Compteur de TC reçues > 0 (doit correspondre au journal sol) sous 10s
 **Verify:** Compteur de TC rejetées = 0 (aucune commande invalide envoyée) sous 10s
 **Verify:** Compteur de TM générées > 0 et en progression sous 10s
@@ -70,9 +70,9 @@ rien).
 
 ### Étape 6 — Vérifier la génération autonome des HK
 **Action:** En mode NOMINAL, l'OBC doit générer de façon autonome des paquets HK périodiques. Attendre 60 secondes et vérifier la progression du compteur de TM sans demande du sol.
-**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 3) — compteur de TM avant (`obdh.tm_pkt_count`)
+**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 1) — compteur de TM avant (`obdh.tm_pkt_count`)
 **Action:** Attendre 60 secondes. N'envoyer aucune TC.
-**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 3) — compteur de TM après (`obdh.tm_pkt_count`)
+**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 1) — compteur de TM après (`obdh.tm_pkt_count`)
 **Note:** 0x0307 est le compteur de paquets TM. 0x0312 est le taux de remplissage du stockage HK S15
 (`obdh.hktm_buf_fill`), qui ne dit rien de la génération de TM.
 **Verify:** Le compteur de TM a progressé (HK autonomes actives) sous 10s
@@ -80,7 +80,7 @@ rien).
 
 ### Étape 7 — Vérifier le chien de garde
 **TC:** `OBC_DIAGNOSTIC` (Service 8, Subtype 1, func_id 61) — rapport de santé de l'OBC
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — cause du dernier redémarrage (`obdh.last_reboot_cause`)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — cause du dernier redémarrage (`obdh.last_reboot_cause`)
 **Verify:** octet 5 de la réponse OBC_DIAGNOSTIC = 1 (chien de garde armé) sous 10s --- la réponse
 contient le mode (octet 0), la charge processeur (octets 1-4) et l'état du chien de garde (octet 5).
 L'état du chien de garde ne figure que dans cette réponse ; ce n'est pas un paramètre de télémesure (0x0305 est

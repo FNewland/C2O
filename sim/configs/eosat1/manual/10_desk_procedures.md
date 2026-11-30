@@ -9,7 +9,7 @@ operator positions and defines GO/NO-GO call requirements for each.
 |------------------|--------------------|-------------------------|-------------------|
 | flight_director  | Flight Director    | All (oversight)         | All               |
 | eps_tcs          | Power & Thermal    | EPS, TCS                | 16-25, 40-49, 81-82 |
-| aocs             | Flight Dynamics    | AOCS                    | 0-15              |
+| aocs             | Flight Dynamics (FDYN) | AOCS                    | 0-15              |
 | ttc              | TT&C               | TTC                     | 63-78             |
 | payload_ops      | Payload Operations | Payload                 | 26-39             |
 | fdir_systems     | FDIR / Systems     | OBDH, FDIR, cross-system| 50-62, 80         |
@@ -60,7 +60,7 @@ GO/NO-GO gate.  They do not execute individual steps unless marked below.
 
 ---
 
-### aocs — Flight Dynamics {#aocs--flight-dynamics}
+### aocs — Flight Dynamics (FDYN) {#aocs--flight-dynamics}
 
 | Proc ID   | Title                        | Lead | Support     | FD GO/NO-GO |
 |-----------|------------------------------|------|-------------|-------------|
@@ -208,14 +208,14 @@ before their equipment is shed, and FD authorises each level.
 
 ---
 
-### aocs — Flight Dynamics Contingencies {#aocs--flight-dynamics-contingencies}
+### aocs — Flight Dynamics (FDYN) Contingencies {#aocs--flight-dynamics-contingencies}
 
 | Proc ID       | Title                            | Lead | Support      | FD GO/NO-GO | Time-Critical |
 |---------------|----------------------------------|------|--------------|-------------|---------------|
 | CTG-002       | AOCS Anomaly Recovery            | aocs | eps_tcs      | YES — if 2+ wheels failed | YES — attitude degrading |
 | CTG-007       | RW Bearing/Speed Anomaly         | aocs | eps_tcs      | YES — before wheel disable | YES — attitude risk |
 | CTG-025       | AOCS Sensor Cascade Failure      | aocs | payload_ops  | YES — fallback mode decision | YES — sensor switching |
-| CTG-026       | Reaction Wheel Stuck Recovery    | aocs | fdir_systems | YES — before recovery attempt | No (2-orbit assessment) |
+| CTG-007       | Reaction Wheel Anomaly (absorbs retired CTG-026) | aocs | fdir_systems | YES — before recovery attempt | No (2-orbit assessment) |
 | CTG-008 | Star Tracker Failure         | aocs | payload_ops  | YES — if COARSE_SUN entered | YES — ST2 boot 60s |
 
 **Key coordination pattern:** aocs leads all attitude contingencies. If pointing
@@ -276,7 +276,7 @@ Memory failures may require mission replanning if capacity is significantly redu
 | CTG-017 | CAN Bus Failure Switchover   | fdir_systems | all desks | YES — before bus switchover | YES — 10s HK gap |
 | CTG-011 | OBC Redundancy Switchover    | fdir_systems | all desks | YES — CRITICAL: zero redundancy after | YES — 60s TM gap |
 | CTG-021 | OBC Bootloader Recovery     | fdir_systems | eps_tcs | YES — before image reload | YES — multi-contact |
-| CTG-022 | CAN Bus Isolation            | fdir_systems | all desks | YES — before bus switchover | YES — 10s HK gap |
+| CTG-017 | Bus Failure Switchover (absorbs retired CTG-022) | fdir_systems | all desks | YES — before bus switchover | YES — 10s HK gap |
 | CTG-027  | GPS Time Sync & AOCS Recovery    | fdir_systems | aocs | YES — if time jump > 5s | YES — AOCS may reset |
 
 **Key coordination pattern:** fdir_systems leads all OBDH contingencies. OBC and
@@ -347,9 +347,9 @@ procedure execution:
 
 | From Contingency | Escalation Trigger | Emergency Procedure |
 |------------------|--------------------|---------------------|
-| CTG-023 (Load Shed) | SoC < 10% or bus < 28.4V | EMG-002 Total Power Failure |
+| CTG-023 (Load Shed) | SoC < 10% or bus < 26.1V | EMG-002 Total Power Failure |
 | CTG-003 (Link Loss) | 2 consecutive failed passes | EMG-004 Loss of Communication |
-| CTG-002 (AOCS Anomaly) | 3+ wheel failure or rate > 5 deg/s | EMG-005 Loss of Attitude |
+| CTG-002 (AOCS Anomaly) | Any rate > 2 deg/s (or still > 2 deg/s 300 s after DETUMBLE) | EMG-005 Loss of Attitude |
 | CTG-004 (Thermal) | Red limit breach (any zone) | EMG-006 Thermal Runaway |
 | CTG-010 (OBC Watchdog) | 3+ resets in 1 orbit | EMG-003 OBC Reboot (evaluate switchover) |
 | CTG-011 (Switchover) | OBC-B also fails | EMG-003 OBC Reboot |

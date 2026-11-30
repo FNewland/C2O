@@ -8,7 +8,7 @@ Columns:
 | Column | Meaning |
 |---|---|
 | **HK SID** | Housekeeping structures that carry this parameter in routine telemetry. Blank means it is never downlinked routinely. |
-| **S20** | `on_demand: true` — readable with `GET_PARAM` (S20.3 in this suite; see `docs/PUS_SERVICE_REFERENCE.md`). |
+| **S20** | `on_demand: true` — readable with `GET_PARAM` (S20.1 in this suite; see `docs/PUS_SERVICE_REFERENCE.md`). |
 | **Ground limits** | Yellow/red bands from `mcs/limits.yaml`, checked by the MCS on every sample. |
 | **S12** | On-board monitors from `monitoring/s12_definitions.yaml`. These fire autonomously and can drive S19 event-actions. |
 | **Stub** | The catalogue declares the parameter but no model computes it, so an S20 read returns 0.0. Declared, not discovered. |

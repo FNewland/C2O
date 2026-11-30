@@ -1,0 +1,22 @@
+<svg viewBox="0 0 460 172" role="img" aria-label="Layers: channel symbols carry a stream of bits; the bits are cut into frames by a sync word or flag; each frame has a header, a payload and a check; the payload holds packets, which hold telemetry fields">
+<g font-size="11" fill="currentColor">
+<text x="2" y="24">channel</text>
+<text x="2" y="68">frame</text>
+<text x="2" y="112">packet</text>
+<text x="2" y="156">fields</text>
+</g>
+<rect x="60" y="6" width="396" height="26" class="fig-noise" fill-opacity=".18" stroke="none"/>
+<text x="258" y="23" font-size="10.5" text-anchor="middle" fill="currentColor">…symbols → bits (chapters 12–15)…</text>
+<g font-size="10.5" text-anchor="middle" fill="currentColor">
+<rect x="60" y="50" width="68" height="28" class="fig-acc" fill-opacity=".18"/><text x="94" y="68">sync / flag</text>
+<rect x="128" y="50" width="56" height="28" fill="none" stroke="currentColor"/><text x="156" y="68">header</text>
+<rect x="184" y="50" width="208" height="28" class="fig-soft" stroke="currentColor"/><text x="288" y="68">payload</text>
+<rect x="392" y="50" width="64" height="28" class="fig-sig" fill-opacity=".14"/><text x="424" y="68">CRC / FCS</text>
+<rect x="184" y="94" width="56" height="28" fill="none" stroke="currentColor"/><text x="212" y="112">pkt hdr</text>
+<rect x="240" y="94" width="152" height="28" class="fig-soft" stroke="currentColor"/><text x="316" y="112">packet data</text>
+<rect x="240" y="138" width="50" height="28" fill="none" stroke="currentColor"/><text x="265" y="156">time</text>
+<rect x="290" y="138" width="50" height="28" fill="none" stroke="currentColor"/><text x="315" y="156">volts</text>
+<rect x="340" y="138" width="52" height="28" fill="none" stroke="currentColor"/><text x="366" y="156">temps</text>
+</g>
+<path fill="none" d="M184 78 L184 94 M392 78 L392 94 M240 122 L240 138 M392 122 L392 138" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3"/>
+</svg>

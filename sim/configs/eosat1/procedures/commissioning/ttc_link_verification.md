@@ -24,7 +24,7 @@ This card is where the mission's link-budget baselines are *established*, so the
 it verifies against must be the ones the flight model actually produces. They were
 re-measured with `python tools/link_budget_ladder.py`, which drives the same
 `TTCBasicModel.link_margin_for` the simulator flies, against the shipped
-`subsystems/ttc.yaml` (EIRP 10 dBW + 3 dBi, atm 0.5 / pol 0.3 / impl 2.0 dB, G/T
+`subsystems/ttc.yaml` (3.0 dBW at the antenna port + 3 dBi patch = EIRP 6 dBW, corrected 2026-11-28; atm 0.5 / pol 0.3 / impl 2.0 dB, G/T
 de-rated -1.5 dB below 10 deg and -0.5 dB below 30 deg, 9.6 dB uncoded requirement less
 the tier's coding gain).
 
@@ -32,13 +32,13 @@ the tier's coding gain).
 
 | Station | G/T | SAFE @5 deg | LOW @5 deg | HIGH @5 deg | SAFE @30 deg | LOW @30 deg | HIGH @30 deg | SAFE @90 deg | LOW @90 deg | HIGH @90 deg |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Svalbard | 21.5 | 59.3 | 47.2 | 36.7 | 70.6 | 58.5 | 48.0 | 75.8 | 63.8 | 53.3 |
-| Inuvik | 22.0 | 59.8 | 47.7 | 37.2 | 71.1 | 59.0 | 48.5 | 76.3 | 64.3 | 53.8 |
-| Iqaluit | 20.0 | 57.8 | 45.7 | 35.2 | 69.1 | 57.0 | 46.5 | 74.3 | 62.3 | 51.8 |
-| O'Higgins | 20.0 | 57.8 | 45.7 | 35.2 | 69.1 | 57.0 | 46.5 | 74.3 | 62.3 | 51.8 |
-| Troll | 18.5 | 56.3 | 44.2 | 33.7 | 67.6 | 55.5 | 45.0 | 72.8 | 60.8 | 50.3 |
+| Svalbard | 21.5 | 52.3 | 40.2 | 29.7 | 63.6 | 51.5 | 41.0 | 68.8 | 56.8 | 46.3 |
+| Inuvik | 22.0 | 52.8 | 40.7 | 30.2 | 64.1 | 52.0 | 41.5 | 69.3 | 57.3 | 46.8 |
+| Iqaluit | 20.0 | 50.8 | 38.7 | 28.2 | 62.1 | 50.0 | 39.5 | 67.3 | 55.3 | 44.8 |
+| O'Higgins | 20.0 | 50.8 | 38.7 | 28.2 | 62.1 | 50.0 | 39.5 | 67.3 | 55.3 | 44.8 |
+| Troll | 18.5 | 49.3 | 37.2 | 26.7 | 60.6 | 48.5 | 38.0 | 65.8 | 53.8 | 43.3 |
 
-**Worst case in the whole matrix: HIGH at Troll, 5 deg = 33.7 dB.** Every rung closes
+**Worst case in the whole matrix: HIGH at Troll, 5 deg = 26.7 dB.** Every rung closes
 with tens of dB at every station and every geometry — this link is not power-limited.
 Two consequences for this card:
 
@@ -46,7 +46,7 @@ Two consequences for this card:
   anywhere near them means something is wrong with the model, the attitude or the ground
   station — not that the geometry is marginal.
 * The **10 deg gate on the HIGH tier is a policy gate, not a margin gate.** HIGH closes
-  with 33.7 dB at 5 deg. It is withheld below 10 deg because bulk downlink is a planned,
+  with 26.7 dB at 5 deg. It is withheld below 10 deg because bulk downlink is a planned,
   earned activity, and because tracking, Doppler rate and multipath at low elevation make
   a 64 kBd QPSK dump a poor bet — not because the link fails.
 
@@ -56,7 +56,7 @@ The rungs are separated by exactly what the budget says: SAFE to LOW is -12.04 d
 indicates a modelling error, not a link problem.
 
 ## Prerequisites
-- [ ] COM-001 through COM-003 completed
+- [ ] COM-001 to COM-005 completed (this card flies after COM-005)
 - [ ] OBC in NOMINAL mode
 - [ ] Spacecraft attitude stable in COARSE_SUN (`aocs.mode` 0x020F = 3) or
       NOMINAL (4). Mode codes are defined in
@@ -105,7 +105,7 @@ cleared above) with `ttc.beacon_tx_on` (0x0526, the UHF transmitter).
 ### Step 1 — Baseline Primary Transponder Performance
 **TC:** `HK_REQUEST(sid=6)` (Service 3, Subtype 27)
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 10s
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm within 10s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm within 10s
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 6.0 dB within 10s
 **Action:** Record values at current elevation angle. Note ground station and antenna configuration.
 **GO/NO-GO:** Primary transponder link nominal
@@ -114,7 +114,7 @@ cleared above) with `ttc.beacon_tx_on` (0x0526, the UHF transmitter).
 **Action:** During the ground station pass, read the ground receiver values on the TT&C page at low (10 deg), medium (30 deg) and high (60+ deg) elevation to characterise link performance.
 **Note:** RSSI and link margin are measured by the ground station receiver, not by the spacecraft, so no HK request is needed: they are on the TT&C page throughout the pass, labelled "ground".
 **Note:** At ~10 deg elevation:
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm (low elevation) within 10s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm (low elevation) within 10s
 **Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB (minimum at low elevation) within 10s
 **Note:** At ~30 deg elevation:
 **Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -118 dBm (medium elevation) within 10s
@@ -128,14 +128,14 @@ each rung. This is the measurement that establishes the mission baselines in the
 above.
 **TC:** `TTC_SET_DATA_RATE(rate=0)` (Service 8, Subtype 1, func_id 65) — LOW, 16 kbps
 **Verify:** `ttc.tm_data_rate` (0x0506) = 16000 bps and `ttc.tm_tier` (0x0539) = 1
-**Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) — record; expect 55-59 dB at 30 deg
+**Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) — record; expect 48-52 dB at 30 deg
 **TC:** `TTC_SET_DOWNLINK_MODE(on=1)` (Service 8, Subtype 1, func_id 79)
 **Verify:** `ttc.downlink_mode` (0x053C) = 1
 **TC:** `TTC_SET_DATA_RATE(rate=1)` (Service 8, Subtype 1, func_id 65) — HIGH, 128 kbps
 **Verify:** `ttc.tm_data_rate` (0x0506) = 128000 bps and `ttc.tm_tier` (0x0539) = 2
 **Verify:** `ttc.tm_symbol_rate` (0x053B) = 64000 Bd (the QPSK step is visible on the
 ground station spectrum analyser: same information rate, half the occupied bandwidth)
-**Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) — record; expect 45-48 dB at 30 deg
+**Verify:** TT&C page (ground): `ttc.link_margin` (0x0503) — record; expect 38-41 dB at 30 deg
 **Action:** Compute the step: margin(LOW) - margin(HIGH). It must be 10.5 +/- 0.5 dB.
 **TC:** `TTC_SET_DATA_RATE(rate=0)` (Service 8, Subtype 1, func_id 65) — drop back to LOW
 **TC:** `TTC_SET_DOWNLINK_MODE(on=0)` (Service 8, Subtype 1, func_id 79) — release DOWNLINK mode
@@ -176,7 +176,7 @@ Budget Report.
 time-tagged scheduling; the transponder select is S8 function-perform func 64.
 **Action:** Wait for redundant transponder to lock. Ground station may need brief reacquisition.
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 60s
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm within 60s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm within 60s
 **GO/NO-GO:** Redundant transponder operational and locked
 
 ### Step 4 — Redundant Transponder Performance Check
@@ -190,22 +190,22 @@ time-tagged scheduling; the transponder select is S8 function-perform func 64.
 **TC:** `TTC_SWITCH_PRIMARY` (Service 8, Subtype 1, func_id 63)
 **Note:** Annotated `Service 11, Subtype 1` until 2026-08b — see Step 3.
 **Verify:** `ttc.link_status` (0x0501) = 2 (LOCKED) within 60s
-**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -126 dBm within 10s
+**Verify:** TT&C page (ground): `ttc.rssi` (0x0502) > -133 dBm within 10s
 **GO/NO-GO:** Primary transponder restored and locked
 
 ### Step 6 — Command Throughput Test
-**TC:** `GET_PARAM(param_id=0x0105)` (Service 20, Subtype 3) — Send a burst of commands in sequence to verify TC processing rate and TM response time.
-**TC:** `GET_PARAM(param_id=0x0105)` through `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 3) — 6 rapid requests
+**TC:** `GET_PARAM(param_id=0x0105)` (Service 20, Subtype 1) — Send a burst of commands in sequence to verify TC processing rate and TM response time.
+**TC:** `GET_PARAM(param_id=0x0105)` through `GET_PARAM(param_id=0x010A)` (Service 20, Subtype 1) — 6 rapid requests
 **Verify:** All 6 responses received within 30s
-**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 3) — `obdh.tc_rej_count`
+**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 1) — `obdh.tc_rej_count`
 **Verify:** `obdh.tc_rej_count` (0x0306) unchanged across the burst. (This read
 0x0311, which is `obdh.sw_image` — the running image, not a rejection counter.)
 **GO/NO-GO:** Command throughput nominal
 
 ### Step 7 — Multi-Station Verification (deferred passes)
 **Action:** Schedule identical link checks (Steps 1-2) during passes over remaining ground stations. Record RSSI and link margin from each.
-- Iqaluit (63.7N): primary northern polar station — expect 2-4 passes/day
-- Troll (72.0S): southern polar coverage — expect 2-4 passes/day
+- Iqaluit (63.7N): primary northern polar station — expect about 9 passes/day
+- Troll (72.0S): southern polar coverage — expect about 11 passes/day
 **Verify:** Link margin > 3 dB at 10 deg elevation from each station
 **GO/NO-GO:** All ground stations verified (may span multiple orbits)
 

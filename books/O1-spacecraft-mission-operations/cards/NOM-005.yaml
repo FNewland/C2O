@@ -1,0 +1,249 @@
+# NOM-005 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/nominal/hk_configuration.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: NOM-005
+family: NOM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: HK Configuration
+  fr: Configuration HK
+phase:
+  en: Routine operations
+  fr: Exploitation courante
+lead: fdir_systems
+support: []
+go_authority: flight_director
+duration:
+  en: 1 pass
+  fr: 1 passage
+revision:
+  id: '1.0'
+  date: null
+  note:
+    en: null
+    fr: null
+objective:
+  en: Set the housekeeping report intervals and the enabled reports for the current phase of operations.
+  fr: >-
+    Régler les intervalles des rapports de servitude et les rapports activés selon la phase d'exploitation en cours.
+trigger: null
+entry_state:
+  en: Routine operations; OBC NOMINAL. Only EPS and beacon HK survive an application boot.
+  fr: >-
+    Exploitation courante ; OBC NOMINAL. Seules les HK EPS et balise subsistent après un amorçage applicatif.
+preconditions:
+- en: '`obdh.mode` = 0; `ttc.link_status` = 2; margin > 3 dB'
+  fr: '`obdh.mode` = 0 ; `ttc.link_status` = 2 ; marge > 3 dB'
+- en: Current configuration in the operations log
+  fr: Configuration actuelle consignée au journal d'exploitation
+- en: No on-board autonomy depends on the current intervals
+  fr: Aucune autonomie de bord ne dépend des intervalles actuels
+telemetry:
+- parameter: obdh.hktm_buf_fill
+  label:
+    en: HK store fill
+    fr: Remplissage du stockage HK
+  expected:
+    en: < 50 %, stable; act at 80 %
+    fr: < 50 %, stable ; agir à 80 %
+  watch_for: null
+  red_line: '> 95 %'
+  derived: false
+- parameter: obdh.tm_pkt_count
+  label:
+    en: TM packets generated
+    fr: Paquets TM générés
+  expected:
+    en: rising at the expected rate
+    fr: en hausse au rythme attendu
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.mode
+  label:
+    en: OBC mode
+    fr: Mode OBC
+  expected:
+    en: '0'
+    fr: '0'
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: IF
+  text:
+    en: 'Interval refused: check 1–3600 s and that the report exists; resend.'
+    fr: 'SI : intervalle refusé : vérifier 1–3600 s et l''existence du rapport ; renvoyer.'
+  goto: []
+- kind: ABORT
+  text:
+    en: '`obdh.hktm_buf_fill` > 80 %: cut rates or disable non-critical reports now.'
+    fr: >-
+      ABANDON : `obdh.hktm_buf_fill` > 80 % : réduire les cadences ou désactiver tout de suite les rapports non
+      critiques.
+  goto: []
+- kind: IF
+  text:
+    en: 'Reports missing after enable: check `obdh.mode`; SAFE inhibits HK; see CTG-010.'
+    fr: 'SI : rapports absents après activation : vérifier `obdh.mode` ; SAFE inhibe les HK ; voir CTG-010.'
+  goto:
+  - CTG-010
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: Read the current configuration
+    fr: Lire la configuration actuelle
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS, AOCS, TCS, platform, payload, TT&C HK (one each)
+    args_fr: HK EPS, AOCS, TCS, plateforme, charge utile, TT&C (une chacune)
+  expected:
+  - en: Six reports ≤ 15 s; intervals recorded
+    fr: Six rapports ≤ 15 s ; intervalles consignés
+- n: '2'
+  title:
+    en: Set the intervals for the profile
+    fr: Régler les intervalles du profil
+  who: fdir_systems
+  action:
+  - en: 'Contact: EPS 1, AOCS 4, TCS 10, platform 5, payload 5, TT&C 2 s.'
+    fr: 'Contact : EPS 1, AOCS 4, TCS 10, plateforme 5, charge utile 5, TT&C 2 s.'
+  - en: 'Standby: 10, 30, 60, 30, 60, 10 s. Eclipse: 5, 10, 30, 10, off, 5 s.'
+    fr: 'Veille : 10, 30, 60, 30, 60, 10 s. Éclipse : 5, 10, 30, 10, arrêt, 5 s.'
+  tc:
+  - pus: TC[3,31]
+    name: HK_SET_INTERVAL
+    args: report, interval_s=N
+    args_fr: rapport, interval_s=N
+  expected:
+  - en: Each accepted ≤ 5 s (whole seconds, ≥ 1 s)
+    fr: Chacune acceptée ≤ 5 s (secondes entières, ≥ 1 s)
+- n: '3'
+  title:
+    en: Enable the core reports
+    fr: Activer les rapports de base
+  who: fdir_systems
+  tc:
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: EPS, AOCS, platform, TT&C HK
+    args_fr: HK EPS, AOCS, plateforme, TT&C
+  expected:
+  - en: Each accepted ≤ 5 s
+    fr: Chacune acceptée ≤ 5 s
+- n: '4'
+  title:
+    en: Optional reports for the plan
+    fr: Rapports optionnels selon le plan
+  who: fdir_systems
+  tc:
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: payload HK (imaging planned)
+    args_fr: HK charge utile (prise de vue prévue)
+  - pus: TC[3,6]
+    name: HK_DISABLE
+    args: payload HK (no payload work)
+    args_fr: HK charge utile (pas d'activité)
+  - pus: TC[3,5]
+    name: HK_ENABLE
+    args: TCS HK (thermal concern)
+    args_fr: HK TCS (souci thermique)
+  expected:
+  - en: '`obdh.hktm_buf_fill` < 50 %'
+    fr: '`obdh.hktm_buf_fill` < 50 %'
+- n: '5'
+  title:
+    en: Verify the configuration (60 s)
+    fr: Vérifier la configuration (60 s)
+  who: fdir_systems
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  expected:
+  - en: Each report at its interval ± 1 s; values plausible, not stale
+    fr: Chaque rapport à son intervalle ± 1 s ; valeurs plausibles, non figées
+  - en: '`obdh.hktm_buf_fill` stable or falling'
+    fr: '`obdh.hktm_buf_fill` stable ou en baisse'
+  go:
+    en: Configuration logged with time and reason
+    fr: Configuration consignée avec heure et motif
+end_state:
+- en: Intervals at the chosen profile; required reports enabled; store fill < 50 %
+  fr: Intervalles au profil choisi ; rapports requis activés ; stockage < 50 %
+- en: Re-apply after every application boot (not persistent)
+  fr: À réappliquer après chaque amorçage applicatif (non persistant)
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: fdir_systems
+  third: pass
+notes:
+- en: >-
+    C1 cut, background: Adjust HK reporting rates based on operational needs: high-rate reporting during ground
+    station contacts for real-time monitoring, and low-rate reporting during eclipse or standby periods to conserve
+    onboard buffer space and power. This procedure also enables or disables specific Structure IDs (SIDs) to tailor
+    the telemetry stream to the subsystems of interest for the current operations timeline.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If HK_SET_INTERVAL command rejected: Verify interval value is within valid range (1--3600 s).
+    Check that the SID exists in the onboard HK structure definition. Re-send with corrected value.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If HK packets not arriving after ENABLE: Check `obdh.mode` is still NOMINAL. The HK service
+    may be inhibited if OBC is in SAFE mode. Verify the SID was not inadvertently disabled by another operator.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `obdh.hktm_buf_fill` > 80 %: The new configuration is generating more data than the
+    downlink can handle. Reduce rates or disable non-critical SIDs immediately to prevent buffer overflow and data
+    loss.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If stale data in HK packets (values not changing): The parameter source subsystem may be
+    off or unresponsive. Check subsystem mode and power status. Do not confuse a stable parameter with a stale one
+    — verify with a one-shot request.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If configuration reverts after OBC reboot: HK configuration is not persisted and there
+    is no save-configuration command in the catalogue. Re-apply this procedure after each application boot.
+  fr: null
+position_roles:
+  fdir_systems: Adjust HK reporting rates and SID configuration
+source:
+  en: sim/configs/eosat1/procedures/nominal/hk_configuration.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/nominal/hk_configuration.md
+  baseline: 4a59821
+  index_name: HK Configuration
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (6 steps, 22 TCs, 301 words on the do side)
+  stats:
+    steps: 6
+    tc: 22
+    branches: 0
+    tlm_rows: 2
+    do_words: 301
+    brief_words: 284
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'code-ref: `telemetry/hk_structures.yaml`'
+  - 'code-ref: `hk_structures.yaml`'
+  - 'next-missing: no NEXT line (spec: Next card box is mandatory)'
+  - 'tlm-derived: 2 of 2 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 0

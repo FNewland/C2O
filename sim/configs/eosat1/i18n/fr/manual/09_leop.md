@@ -119,7 +119,7 @@ Une fois l'antenne déployée :
 1. La ligne commutable TX du PDM (SW-1) est activée.
 2. L'émetteur et l'amplificateur de puissance se mettent sous tension.
 3. L'OBC commence à émettre des paquets balise (**SID 11**) sur le **palier SAFE** de l'échelle des débits TM (anciennement BEACON, renommé en 2026-08c — « balise » désigne désormais toujours l'émetteur UHF à antenne fouet) — 1 kbit/s, 1 kBd, BPSK avec conv(7,1/2)+RS, ~3,1 kHz de bande occupée — en provenance de l'**APID du chargeur d'amorçage (0x002)**. C'est le SEUL paquet HK émis en mode chargeur d'amorçage — les SID 1–6 restent muets jusqu'à l'amorçage de l'application. Aucun stockage de TM, aucun contrôle d'attitude et aucune opération de charge utile ne sont possibles en mode chargeur d'amorçage. SAFE est un échelon de survie, pas un débit d'exploitation : à 1 kbit/s, il transporte le SID 11 avec une marge de plus de 100 fois, mais ne peut absolument pas transporter le flux périodique de servitude à 1557 bit/s.
-4. La minuterie de coupure automatique du TX de 15 minutes démarre, mais elle est réarmée à chaque émission de balise.
+4. Le maintien automatique de l'émetteur (300 s, paramètre de bord `ttc.auto_tx_hold_s`) garde la ligne de l'émetteur alimentée et est réarmé par chaque télécommande acceptée.
 
 Le satellite est alors prêt pour l'acquisition sol.
 
@@ -147,7 +147,7 @@ Le paquet balise (SID 11) contient des informations de santé minimales mais ess
 | Paramètre       | Valeur attendue        | Préoccupant si                    |
 |-----------------|------------------------|-----------------------------------|
 | sw_image        | 0 (chargeur d'amorçage) | Toute autre valeur                |
-| bat_voltage     | 30.9-33.4 V                | < 29.6 V (batterie faible)          |
+| bat_voltage     | 28.8-33.6 V                | < 28.4 V (batterie faible)          |
 | bat_soc         | > 60 %                 | < 40 % (consommation inattendue)  |
 | obc_temp        | 10-40 °C               | Hors plage (problème thermique)   |
 | uptime          | ~1800 s et plus (30 min et plus) | < 1800 s (réinitialisation récente) |
@@ -158,7 +158,7 @@ Le paquet balise (SID 11) contient des informations de santé minimales mais ess
 1. Acquérir le signal de la balise à l'AOS. Vérifier le verrouillage de la porteuse sur le récepteur sol.
 2. Décoder le paquet balise (SID 11). Consigner toutes les valeurs des paramètres.
 3. Vérifier la santé du satellite d'après les paramètres de la balise (voir le tableau ci-dessus).
-4. Ne pas encore envoyer `SET_TIME` : S9.1 est acceptée sous chargeur d'amorçage, mais échoue à l'exécution.
+4. Ne pas encore envoyer `SET_TIME` : S9.128 est acceptée sous chargeur d'amorçage, mais échoue à l'exécution.
 5. Relever l'écart d'horodatage de la balise ; l'horloge est réglée après `OBC_BOOT_APP` (LEOP-006).
 
 **Point de contrôle GO/NO-GO 2 : bilan de santé au premier contact**
@@ -185,9 +185,9 @@ Seules les commandes suivantes sont acceptées :
 | Commande             | Usage pendant la LEOP                             |
 |----------------------|---------------------------------------------------|
 | OBC_BOOT_APP (S8.1 fonction 55) | Amorcer le logiciel applicatif          |
-| SET_TIME (S9.1)      | Acceptée, mais échoue à l'exécution tant que l'application ne tourne pas — régler l'heure après OBC_BOOT_APP (LEOP-006) |
+| SET_TIME (S9.128)      | Acceptée, mais échoue à l'exécution tant que l'application ne tourne pas — régler l'heure après OBC_BOOT_APP (LEOP-006) |
 | HK_REQUEST (SID 11)  | Demander un paquet balise immédiat (au lieu d'attendre 30 s) |
-| OBC_REBOOT, OBC_SWITCH_UNIT, OBC_SELECT_BUS, OBC_BOOT_INHIBIT, OBC_CLEAR_REBOOT_CNT, OBC_DIAGNOSTIC (fonctions 52–54, 56, 57, 61) ; S17.1 ; S20.1/S20.3 | Maintenance du chargeur d'amorçage, test de connexion, lecture/écriture de paramètres |
+| OBC_REBOOT, OBC_SWITCH_UNIT, OBC_SELECT_BUS, OBC_BOOT_INHIBIT, OBC_CLEAR_REBOOT_CNT, OBC_DIAGNOSTIC (fonctions 52–54, 56, 57, 61) ; S17.1 ; S20.3/S20.1 | Maintenance du chargeur d'amorçage, test de connexion, lecture/écriture de paramètres |
 | EPS_POWER_ON / EPS_POWER_OFF (19/20), TTC_PA_ON / TTC_PA_OFF (66/67), TTC_DEPLOY_ANTENNA (69), SYS_SET_MISSION_PHASE (120) | Lignes d'alimentation, émetteur, antenne et phase de mission pour le premier contact |
 
 Toutes les autres commandes sont rejetées à l'acceptation avec le code d'échec 0x0006. Ne pas tenter de commander les sous-systèmes dans le chargeur d'amorçage.
@@ -213,7 +213,7 @@ Une fois le logiciel applicatif en marche, vérifier :
 | Charge CPU                     | cpu_load (0x0302)| < 50 % (stabilisation après amorçage) |
 | Génération des HK              | tm_pkt_count     | S'incrémente à 1 Hz         |
 | Santé de la batterie           | bat_soc (0x0101) | > 50 %                      |
-| Tension du bus                 | bus_voltage      | 30.9-33.4 V                     |
+| Tension du bus                 | bus_voltage      | 28.8-34.0 V                     |
 | Traitement des TC              | tc_exec_count    | S'incrémente normalement    |
 
 ### 6.3 Reprise après un amorçage échoué {#63-recovery-from-failed-boot}

@@ -16,7 +16,7 @@ apps:
 fresh_stack: viz
 ties: {}
 sources:
-  - design/docs/oer/chapters/05_requirements.md (§ 5.2–5.5)
+  - books/D1-concurrent-spacecraft-design/chapters/05_requirements.md (§ 5.2–5.5)
 
 setup:
   - goto: {app: viz, path: "/video/explainers/requirements.html?lang={lang}", settle: 1.5}

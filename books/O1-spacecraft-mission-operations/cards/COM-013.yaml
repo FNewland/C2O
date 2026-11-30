@@ -1,0 +1,300 @@
+# COM-013 — edited by card agent C1 (Nov 2026) from the converter output of sim/configs/eosat1/procedures/commissioning/adcs_commissioning.md
+# baseline 4a59821. Schema: cards/SCHEMA.md. generated: false — the converter will not overwrite it.
+schema: ops-card/1
+id: COM-013
+family: COM
+severity: null
+format: spread
+status: active
+spacecraft: EOSAT-1
+series_volume: 2
+title:
+  en: ADCS Commissioning Closure & NOMINAL Declaration
+  fr: Clôture de la mise en service du SCAO et déclaration NOMINAL
+phase:
+  en: Commissioning
+  fr: Mise en service
+lead: aocs
+support:
+- eps_tcs
+go_authority: flight_director
+duration:
+  en: 1 pass + 1 orbit hold
+  fr: 1 passage + maintien d'une orbite
+revision:
+  id: '2.0'
+  date: 2026-08c
+  note:
+    en: >-
+      2026-08c dedupe. Revision 1.0 re-ran work owned by other cards (magnetometer checks = LEOP-007/COM-003, star
+      trackers and gyro calibration = COM-003, wheel and magnetorquer sign checks = COM-004, detumble and mode transitions
+      = LEOP-005/COM-005) and referenced hardware that is not fitted: there is ONE magnetometer (the dual-unit TM
+      block and the MAG_SELECT command are retired — is REFUSED on board). This revision is the CLOSURE card: it
+      assumes every prior card's exit state, reads back the consolidated end state without re-testing anything,
+      and makes the one declaration that ends commissioning.
+    fr: >-
+      dédoublonnage 2026-08c. La révision 1.0 refaisait des travaux relevant d'autres fiches (contrôles du magnétomètre
+      = LEOP-007/COM-003, senseurs stellaires et étalonnage des gyromètres = COM-003, contrôles de signe des roues
+      et des magnétocoupleurs = COM-004, amortissement et transitions de modes = LEOP-005/COM-005) et faisait référence
+      à du matériel non installé : il n'y a qu'UN magnétomètre (le bloc de TM à deux unités et la commande MAG_SELECT
+      sont retirés — la est REFUSÉE à bord). Cette révision est la fiche de CLÔTURE : elle suppose acquis l'état
+      de sortie de chaque fiche précédente, relit l'état final consolidé sans rien réessayer, et effectue la seule
+      déclaration qui met fin à la mise en service.
+objective:
+  en: >-
+    Re-verify the consolidated end state of commissioning, poll all positions and declare mission phase 6 (NOMINAL).
+  fr: >-
+    Revérifier l'état final consolidé de la mise en service, interroger toutes les positions et déclarer la phase
+    de mission 6 (NOMINAL).
+trigger: null
+entry_state:
+  en: COM-011 end state. Readback only; the phase declaration is the one command.
+  fr: État final de COM-011. Relecture seulement ; la déclaration de phase est l'unique commande.
+preconditions:
+- en: COM-001 to COM-012 complete, end states verified
+  fr: COM-001 à COM-012 terminées, états finaux vérifiés
+- en: '`eps.bat_soc` > 60 %'
+  fr: '`eps.bat_soc` > 60 %'
+- en: Scheduled pass, two-way link
+  fr: Passage programmé, liaison bidirectionnelle
+- en: FD briefing held; pre-transition checklist reviewed
+  fr: Briefing du DV tenu ; liste de contrôle de transition revue
+telemetry:
+- parameter: aocs.mode
+  label:
+    en: AOCS mode
+    fr: Mode AOCS
+  expected:
+    en: 4, 5 or 8
+    fr: 4, 5 ou 8
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: aocs.commanded_mode
+  label:
+    en: Commanded mode
+    fr: Mode commandé
+  expected:
+    en: '4'
+    fr: '4'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: obdh.mode
+  label:
+    en: OBC mode
+    fr: Mode OBC
+  expected:
+    en: '0'
+    fr: '0'
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: eps.spacecraft_phase
+  label:
+    en: Mission phase
+    fr: Phase de mission
+  expected:
+    en: 5 → 6
+    fr: 5 → 6
+  watch_for: null
+  red_line: null
+  derived: false
+- parameter: sat.mode
+  label:
+    en: Spacecraft mode (derived)
+    fr: Mode satellite (dérivé)
+  expected:
+    en: 1 (NOMINAL) after phase 6
+    fr: 1 (NOMINAL) après la phase 6
+  watch_for: null
+  red_line: null
+  derived: false
+background: null
+abort:
+- kind: HOLD
+  text:
+    en: >-
+      Any readback in steps 1–3 fails: do not declare phase 6; return to the owning card and restore its end state.
+    fr: >-
+      ATTENTE : une relecture des étapes 1 à 3 échoue : ne pas déclarer la phase 6 ; revenir à la fiche concernée
+      et rétablir son état final.
+  goto: []
+- kind: IF
+  text:
+    en: 'Phase command refused: OBC rebooted to the bootloader; repeat LEOP-001 step 5 and LEOP-006.'
+    fr: >-
+      SI : commande de phase refusée : l'OBC a redémarré dans le chargeur ; reprendre LEOP-001, étape 5, et LEOP-006.
+  goto:
+  - LEOP-001
+  - LEOP-006
+- kind: IF
+  text:
+    en: >-
+      `sat.mode` not 1, or AOCS demotes in the hold: an FDIR rule has latched; read the FDIR journal; see CTG-002.
+    fr: >-
+      SI : `sat.mode` différent de 1, ou rétrogradation de l'AOCS pendant le maintien : une règle FDIR s'est verrouillée
+      ; lire le journal FDIR ; voir CTG-002.
+  goto:
+  - CTG-002
+off_nominal: []
+steps:
+- n: '1'
+  title:
+    en: AOCS end-state readback
+    fr: Relecture de l'état final AOCS
+  who: aocs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: AOCS HK
+    args_fr: HK AOCS
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: aocs.wheels_enabled
+  expected:
+  - en: Mode 4, 5 or 8; commanded 4; `aocs.mode_demoted` = 0
+    fr: Mode 4, 5 ou 8 ; commandé 4 ; `aocs.mode_demoted` = 0
+  - en: '`aocs.wheels_enabled` = 4; `aocs.gyro_units_mask` = 7; ST1 tracking ≥ 5 stars'
+    fr: '`aocs.wheels_enabled` = 4 ; `aocs.gyro_units_mask` = 7 ; ST1 en poursuite ≥ 5 étoiles'
+  - en: '`aocs.mag_enabled` = 1; `aocs.att_error` < 1°'
+    fr: '`aocs.mag_enabled` = 1 ; `aocs.att_error` < 1°'
+- n: '2'
+  title:
+    en: Platform end-state readback
+    fr: Relecture de l'état final plateforme
+  who: eps_tcs
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: EPS HK
+    args_fr: HK EPS
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: platform HK
+    args_fr: HK plateforme
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: ttc.downlink_mode
+  expected:
+  - en: '`obdh.mode` = 0; `obdh.time_ref` ≠ 0; `eps.load_shed_stage` = 0'
+    fr: '`obdh.mode` = 0 ; `obdh.time_ref` ≠ 0 ; `eps.load_shed_stage` = 0'
+  - en: LOW (`ttc.tm_data_rate` = 16000); `ttc.downlink_mode` = 0
+    fr: LOW (`ttc.tm_data_rate` = 16000) ; `ttc.downlink_mode` = 0
+  - en: '`eps.pl_htr_bat` = `eps.pl_htr_obc` = 1; `eps.bat_soc` > 60 %'
+    fr: '`eps.pl_htr_bat` = `eps.pl_htr_obc` = 1 ; `eps.bat_soc` > 60 %'
+- n: '3'
+  title:
+    en: Payload end-state readback
+    fr: Relecture de l'état final charge utile
+  who: payload_ops
+  tc:
+  - pus: TC[3,27]
+    name: HK_REQUEST
+    args: payload HK
+    args_fr: HK charge utile
+  expected:
+  - en: '`payload.mode` = 1; `payload.fpa_ready` = 0 (cooler off); `payload.transfer_active` = 0'
+    fr: '`payload.mode` = 1 ; `payload.fpa_ready` = 0 (refroidisseur arrêté) ; `payload.transfer_active` = 0'
+- row: hold
+  text:
+    en: 'FD polls every position against the pre-transition checklist: GO for NOMINAL.'
+    fr: 'Le DV interroge chaque position selon la liste de transition : GO pour NOMINAL.'
+- n: '4'
+  title:
+    en: Declare mission phase 6
+    fr: Déclarer la phase de mission 6
+  who: flight_director
+  caution:
+  - en: Read the argument back before sending. Arms FDIR and the propulsion interlock.
+    fr: Relire l'argument avant l'envoi. Arme la FDIR et le verrou de propulsion.
+  tc:
+  - pus: TC[8,1]
+    name: SYS_SET_MISSION_PHASE
+    args: phase=6, flags=0
+    criticality: critical
+  - pus: TC[20,1]
+    name: GET_PARAM
+    args: sat.mode
+  expected:
+  - en: '`eps.spacecraft_phase` = 6 (≤ 5 s); phase event 5 → 6'
+    fr: '`eps.spacecraft_phase` = 6 (≤ 5 s) ; événement de phase 5 → 6'
+  - en: '`sat.mode` = 1 (≤ 10 s)'
+    fr: '`sat.mode` = 1 (≤ 10 s)'
+- n: '5'
+  title:
+    en: Hold one eclipse cycle; hand over
+    fr: Maintenir un cycle d'éclipse ; passer la main
+  who: flight_director
+  expected:
+  - en: '`sat.mode` = 1 and AOCS in 4, 5 or 8 throughout (archive)'
+    fr: '`sat.mode` = 1 et AOCS en 4, 5 ou 8 en permanence (archive)'
+  go:
+    en: Commissioning closed
+    fr: Mise en service close
+end_state:
+- en: Phase 6; `sat.mode` = 1; FDIR fully armed
+  fr: Phase 6 ; `sat.mode` = 1 ; FDIR entièrement armée
+- en: NOMINAL; payload STANDBY, cooler off; LOW; OBC NOMINAL; nothing left latched or open
+  fr: >-
+    NOMINAL ; charge utile en STANDBY, refroidisseur arrêté ; LOW ; OBC NOMINAL ; rien de verrouillé ni d'ouvert
+next_card:
+  id: NOM-001
+  title:
+    en: Pass Startup
+    fr: Ouverture de passage
+  note: null
+signoff:
+  lead: aocs
+  third: pass
+notes:
+- en: >-
+    Post-conditions: Every commissioning card's exit state re-verified in consolidation / Phase 6 declared (event
+    0x0055 logged), `sat.mode` = 1 / NOMINAL held through a full eclipse cycle / Commissioning Closure Report distributed
+  fr: null
+- en: >-
+    C1 cut, background: Nothing on board advances the phase for you; the declaration is this card's telecommand
+    and no other card carries it.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If any Step 1-3 readback fails: do NOT declare phase 6. Return to the owning card's off-nominal
+    section (the verify lines above name it) and re-establish its exit state first.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If `sat.mode` does not derive 1 after the declaration: an FDIR contingency is latched —
+    read the FDIR journal, clear the cause, and the derived mode recovers by itself. There is no TC that sets sat.mode
+    directly.
+  fr: null
+- en: >-
+    C1 cut, off-nominal: If AOCS demotes during the Step 5 hold: the now-armed `aocs.att_error` FDIR rule commands
+    COARSE_SUN on a real excursion; the auto-resume ladder applies. Investigate the excursion before re-declaring
+    anything.
+  fr: null
+position_roles:
+  flight_director: Run the closure poll, declare mission phase 6
+  aocs: Consolidated AOCS end-state readback
+  eps_tcs: Consolidated platform end-state readback
+source:
+  en: sim/configs/eosat1/procedures/commissioning/adcs_commissioning.md
+  fr: sim/configs/eosat1/i18n/fr/procedures/commissioning/adcs_commissioning.md
+  baseline: 4a59821
+  index_name: ADCS Commissioning Closure & NOMINAL Declaration
+illustrative_limits: false
+generated: false
+review:
+  recommended_format: spread
+  why: full step table (5 steps, 8 TCs, 339 words on the do side)
+  stats:
+    steps: 5
+    tc: 8
+    branches: 0
+    tlm_rows: 6
+    do_words: 339
+    brief_words: 233
+  flags:
+  - 'sid-word: the word SID (no number) left in the text: reword as housekeeping report'
+  - 'hex-left: 0x0C01'
+  - 'hex-left: 0x0C03'
+  - 'hex-left: 0x0C04'
+  - 'tlm-derived: 6 of 24 parameters named in the Verify lines (no Required Telemetry table)'
+  incoming_refs: 1

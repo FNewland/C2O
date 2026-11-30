@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SpaceSystem xmlns="http://www.omg.org/spec/XTCE/20180204" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="EOSAT-1">
-  <Header version="1.0+ff779fb5a87c" classification="Unclassified — Simulation"/>
+  <Header version="1.0+fec7240fb8e6" classification="Unclassified — Simulation"/>
   <SpaceSystem name="CCSDS">
     <LongDescription>CCSDS Space Packet Protocol header definitions</LongDescription>
     <TelemetryMetaData>
@@ -4517,13 +4517,13 @@
           <LongDescription>Running image (0=bootloader, 1=application)</LongDescription>
         </Parameter>
         <Parameter name="obdh_hktm_buf_fill" parameterTypeRef="obdh_hktm_buf_fill_Type">
-          <LongDescription>S15 store 1 (HK_Store) fill — same value as TM(15,14) for store 1</LongDescription>
+          <LongDescription>S15 store 1 (HK_Store) fill — same value as TM(15,13) for store 1</LongDescription>
         </Parameter>
         <Parameter name="obdh_event_buf_fill" parameterTypeRef="obdh_event_buf_fill_Type">
-          <LongDescription>S15 store 2 (Event_Store) fill — same value as TM(15,14) for store 2</LongDescription>
+          <LongDescription>S15 store 2 (Event_Store) fill — same value as TM(15,13) for store 2</LongDescription>
         </Parameter>
         <Parameter name="obdh_alarm_buf_fill" parameterTypeRef="obdh_alarm_buf_fill_Type">
-          <LongDescription>S15 store 4 (Alarm_Store) fill — same value as TM(15,14) for store 4</LongDescription>
+          <LongDescription>S15 store 4 (Alarm_Store) fill — same value as TM(15,13) for store 4</LongDescription>
         </Parameter>
         <Parameter name="obdh_last_reboot_cause" parameterTypeRef="obdh_last_reboot_cause_Type">
           <LongDescription>Last reboot cause (0=none,1=commanded,2=watchdog,3=memory,4=switchover)</LongDescription>
@@ -8057,7 +8057,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="S2_REPORT_STATUS">
-          <LongDescription>Report device on/off status</LongDescription>
+          <LongDescription>Acquire the on/off status of one device, answered by TM[2,9]</LongDescription>
           <ArgumentList>
             <Argument name="device_id" argumentTypeRef="uint16_ArgType">
               <LongDescription>Device ID to query</LongDescription>
@@ -8346,7 +8346,7 @@ Idempotent: commanding CLOSED twice leaves it CLOSED. Refused (0x0007) when the 
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="SET_TIME">
-          <LongDescription>Set spacecraft time</LongDescription>
+          <LongDescription>Set spacecraft time (mission-specific TC[9,128]; ECSS-E-ST-70-41C has no set-time request)</LongDescription>
           <ArgumentList>
             <Argument name="cuc_seconds" argumentTypeRef="uint32_ArgType"/>
           </ArgumentList>
@@ -8357,7 +8357,7 @@ Idempotent: commanding CLOSED twice leaves it CLOSED. Refused (0x0007) when the 
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="REQUEST_TIME">
-          <LongDescription>Request time report</LongDescription>
+          <LongDescription>Request a one-shot time report, answered by TM[9,2] (mission-specific TC[9,129])</LongDescription>
           <CommandContainer name="REQUEST_TIME_Container">
             <EntryList/>
           </CommandContainer>
@@ -8397,7 +8397,7 @@ Idempotent: commanding CLOSED twice leaves it CLOSED. Refused (0x0007) when the 
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="DELETE_ALL_SCHEDULED">
-          <LongDescription>Delete all scheduled commands</LongDescription>
+          <LongDescription>Reset the time-based schedule: execution DISABLED and every scheduled command deleted (TC[11,3]); re-enable with ENABLE_SCHEDULE</LongDescription>
           <DefaultSignificance consequenceLevel="caution"/>
           <CommandContainer name="DELETE_ALL_SCHEDULED_Container">
             <EntryList/>
@@ -8410,7 +8410,7 @@ Idempotent: commanding CLOSED twice leaves it CLOSED. Refused (0x0007) when the 
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="LIST_SCHEDULE">
-          <LongDescription>Request schedule summary report</LongDescription>
+          <LongDescription>Detail-report all scheduled commands, answered by TM[11,10]</LongDescription>
           <CommandContainer name="LIST_SCHEDULE_Container">
             <EntryList/>
           </CommandContainer>
@@ -8470,7 +8470,7 @@ Idempotent: commanding CLOSED twice leaves it CLOSED. Refused (0x0007) when the 
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="MON_ENABLE_DEF">
-          <LongDescription>Enable ONE monitoring definition (12,1 enables the whole service)</LongDescription>
+          <LongDescription>Enable ONE monitoring definition (12,15 enables the whole service)</LongDescription>
           <ArgumentList>
             <Argument name="mon_id" argumentTypeRef="uint16_ArgType">
               <LongDescription>Definition ID to enable</LongDescription>
@@ -8483,7 +8483,7 @@ Idempotent: commanding CLOSED twice leaves it CLOSED. Refused (0x0007) when the 
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="MON_DISABLE_DEF">
-          <LongDescription>Disable ONE monitoring definition (12,2 disables the whole service)</LongDescription>
+          <LongDescription>Disable ONE monitoring definition (12,16 disables the whole service)</LongDescription>
           <ArgumentList>
             <Argument name="mon_id" argumentTypeRef="uint16_ArgType">
               <LongDescription>Definition ID to disable</LongDescription>
@@ -8496,16 +8496,16 @@ Idempotent: commanding CLOSED twice leaves it CLOSED. Refused (0x0007) when the 
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="MON_REPORT_DEFS">
-          <LongDescription>Report all monitoring definitions -&gt; TM(12,13)</LongDescription>
+          <LongDescription>Report all monitoring definitions -&gt; TM(12,9)</LongDescription>
           <CommandContainer name="MON_REPORT_DEFS_Container">
             <EntryList/>
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="S13_CREATE_TRANSFER">
           <LongDescription>Create a download transfer session for a STORED image product.
-2026-08b PL-c: the session is now bound to a real catalogue entry. A scene that is not in the payload's image catalogue is REFUSED (S1.8 error 0x0003 plus a TM(13,4) NAK) — previously a transfer for scene 9999 against an EMPTY catalogue returned transfer_id 1, 4 MB and ACTIVE, so the ground could open, run and complete the download of an image that had never been taken. Use PAYLOAD_GET_IMAGE_CATALOG (S8 func 32) to see what is actually on board.
+2026-08b PL-c: the session is now bound to a real catalogue entry. A scene that is not in the payload's image catalogue is REFUSED (S1.8 error 0x0003 plus a TM(13,131) NAK) — previously a transfer for scene 9999 against an EMPTY catalogue returned transfer_id 1, 4 MB and ACTIVE, so the ground could open, run and complete the download of an image that had never been taken. Use PAYLOAD_GET_IMAGE_CATALOG (S8 func 32) to see what is actually on board.
 The session is sized from the product's own COMPRESSED size, so `size_mb` is now advisory: it is ignored whenever the scene is catalogued.
-TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fields are appended, so a decoder that reads only the transfer id is unaffected; `crc32` is the checksum the instrument computed over the product at capture, and the ground should recompute it over the received blocks — a CORRUPT product (catalogue status 2) will not match, which is how a corrupted image is now diagnosable.</LongDescription>
+TM(13,129) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fields are appended, so a decoder that reads only the transfer id is unaffected; `crc32` is the checksum the instrument computed over the product at capture, and the ground should recompute it over the received blocks — a CORRUPT product (catalogue status 2) will not match, which is how a corrupted image is now diagnosable.</LongDescription>
           <ArgumentList>
             <Argument name="scene_id" argumentTypeRef="uint16_ArgType">
               <LongDescription>Scene ID to download (must be in the payload image catalogue)</LongDescription>
@@ -8589,7 +8589,7 @@ TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fie
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="DUMP_STORE">
-          <LongDescription>Dump contents of onboard TM store</LongDescription>
+          <LongDescription>Dump the whole contents of an onboard TM store, then clear it (mission-specific TC[15,128])</LongDescription>
           <ArgumentList>
             <Argument name="store_id" argumentTypeRef="uint8_ArgType"/>
           </ArgumentList>
@@ -8600,7 +8600,7 @@ TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fie
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="DELETE_STORE">
-          <LongDescription>Delete contents of onboard TM store</LongDescription>
+          <LongDescription>Delete the contents of an onboard TM store (TC[15,11]; EOSAT-1 deletes the whole store, no time limit)</LongDescription>
           <DefaultSignificance consequenceLevel="caution"/>
           <ArgumentList>
             <Argument name="store_id" argumentTypeRef="uint8_ArgType"/>
@@ -8612,7 +8612,7 @@ TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fie
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="STORE_STATUS">
-          <LongDescription>Request onboard TM store status</LongDescription>
+          <LongDescription>Summary-report the onboard TM stores (fill, counts, flags), answered by TM[15,13]</LongDescription>
           <CommandContainer name="STORE_STATUS_Container">
             <EntryList/>
           </CommandContainer>
@@ -8682,7 +8682,7 @@ TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fie
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="OBCP_STATUS_REPORT">
-          <LongDescription>Request OBCP status report — TM(18,7) lists every loaded procedure with run state and current step</LongDescription>
+          <LongDescription>Request OBCP status report — TM(18,9) lists every loaded procedure with run state and current step</LongDescription>
           <CommandContainer name="OBCP_STATUS_REPORT_Container">
             <EntryList/>
           </CommandContainer>
@@ -8713,7 +8713,7 @@ TM(13,2) response: transfer_id(2) + total_blocks(4) + crc32(4). The last two fie
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="EA_REPORT_DEFS">
-          <LongDescription>Report all event-action definitions -&gt; TM(19,128)</LongDescription>
+          <LongDescription>Report all event-action definitions -&gt; TM(19,11)</LongDescription>
           <CommandContainer name="EA_REPORT_DEFS_Container">
             <EntryList/>
           </CommandContainer>
@@ -8783,7 +8783,7 @@ WHAT THE PHASE ACTUALLY GATES — the phase is not a label, it is a live interlo
   * which subsystems tick at all (phases 0-1 tick nothing);
   * telecommand acceptance — at phase &lt;= 3 the OBC is running the
     bootloader and only the bootloader command subset is accepted
-    (S17.1, S9.1, S3 beacon HK, S20.1/3, S8.1 funcs 19/20/52-57/61/
+    (S17.1, S9.128, S3 beacon HK, S20.1/3, S8.1 funcs 19/20/52-57/61/
     66/67/69, and this command);
   * the derived spacecraft mode — sc_mode (and its telemetered copy
     sat.mode 0x0001) is forced to SAFE at any phase &lt; 6, so the console

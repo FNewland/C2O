@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 236" role="img" aria-label="A transmitter at the centre of a sphere of radius d. Its power spreads over the area 4 pi d squared. A small patch on the sphere represents the receiving antenna's effective aperture, lambda squared over 4 pi for an isotropic antenna. The fraction collected is the ratio of the two areas, which is the inverse of the free-space path loss.">
+      <circle cx="110" cy="108" r="90" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+      <ellipse cx="110" cy="108" rx="90" ry="26" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+      <circle cx="110" cy="108" r="6" class="fig-sig"/>
+      <line x1="110" y1="108" x2="174" y2="44" stroke="currentColor"/>
+      <text x="118" y="76" font-size="16" fill="currentColor">d</text>
+      <rect x="189" y="94" width="14" height="28" class="fig-acc" fill-opacity=".5" stroke="currentColor"/>
+      <text x="212" y="104" font-size="15.5" fill="currentColor">aperture A_e</text>
+      <text x="212" y="124" font-size="15" fill="currentColor">(λ²/4π if</text>
+      <text x="212" y="142" font-size="15" fill="currentColor">isotropic)</text>
+      <text x="110" y="226" font-size="15.5" fill="currentColor" text-anchor="middle">sphere area 4πd²</text>
+      <g font-size="16" fill="currentColor">
+        <text x="378" y="36">fraction collected</text>
+        <text x="378" y="62">= A_e / (4πd²)</text>
+        <text x="378" y="88">= (λ²/4π) / (4πd²)</text>
+        <text x="378" y="114">= (λ / 4πd)²</text>
+        <text x="378" y="146" font-weight="700">= 1 / FSPL</text>
+        <text x="378" y="190" font-size="15">The λ² comes from the antenna,</text>
+        <text x="378" y="209" font-size="15">not from the space between.</text>
+      </g>
+    </svg>

@@ -1,0 +1,151 @@
+\section{Lab~11: Measure the Doppler curve of a pass}\label{page:lab11}
+\begin{lede}Estimate the carrier of every burst in a real pass, fit the flyby model, read off the satellite's speed, range and Doppler rate, and compare the measured curve with the orbit prediction you made in Lab~4.\end{lede}
+
+\subsection{Goal}
+
+Chapter~4 predicted the S-shaped Doppler curve of a pass, and Lab~4 overlaid an SGP4 prediction on a waterfall. In this lab you measure that curve properly, one carrier per burst, with the $x^2$ line-pair estimator of Chapter~11 (\S\ref{sec:ch11-11.5}). You will see the measurement land within a few hertz of a smooth model, recover the recording's start time from the orbit, and find out how well a TLE predicts a real pass.
+
+\subsection{You need}
+
+\begin{itemize}
+\item \textbf{The T-MicroSat-2 recording} \code{tmicrosat2\_chan100k.cf32} (\hyperref[appB:station-recordings]{Appendix B: station recordings}) and \textbf{\code{bursts.npy}}, the burst list from \hyperref[lab10:step-5]{Lab 10, step 5}.
+\item \textbf{Python 3} with numpy, scipy, matplotlib and \href{https://rhodesmill.org/skyfield/}{Skyfield} (\code{pip install skyfield}; \hyperref[appB:python]{Appendix B: Python setup}). Skyfield downloads nothing for this lab: SGP4 needs only the TLE.
+\item The TLE that Lab~4 used: the one SatNOGS attached to an observation of this satellite on 4 August 2026, epoch 3 August 20:43 UTC. It is pasted into step 4.
+\item The whole lab as one file: \code{scripts/\allowbreak{}labs-recordings/\allowbreak{}lab11\_doppler\_lab.py}, run from the folder that holds \code{bursts.npy} from Lab~10 (it reads the recording from \code{data/\allowbreak{}recordings}, or from the folder named in the environment variable \code{SATLINK\_REC\_DIR}). It takes a few seconds.
+\end{itemize}
+
+\begin{workedbox}{Steps: From bursts to a satellite's speed and range}
+\begin{steps}
+\item \phantomsection\label{lab11:step-1}\textbf{Load the bursts.} Lab~10 found 107 strong events. Leave out the 8.9~s transmission near closest approach: its carrier drifts by over a kilohertz while it lasts, so one carrier per burst would mean nothing.
+
+\begin{codeblock}
+import numpy as np
+fs = 100_000
+x = np.memmap('tmicrosat2_chan100k.cf32', dtype=np.complex64, mode='r')
+bursts = np.load('bursts.npy')                       # from Lab 10, step 5
+# leave out the long transmission
+bursts = bursts[(bursts[:, 1] - bursts[:, 0]) < 1.0]
+print(len(bursts), 'bursts')
+\end{codeblock}
+
+It prints \code{106 bursts}.
+\item \phantomsection\label{lab11:step-2}\textbf{Estimate one carrier per burst.} Square the burst, find the pair of $x^2$ lines 9600~Hz apart, and take half their midpoint (Chapter~11, worked example~11.1). The search covers ±40~kHz of $2f_c$, so ±20~kHz of carrier, enough for the whole pass. A parabola through the score refines the peak below one 0.38~Hz bin.
+
+\begin{codeblock}
+def carrier_x2(seg, rs=9600):
+    n = 1 << 18
+    X2 = np.abs(np.fft.fft(seg**2, n))**2
+    df = fs / n; h = int(round(rs/2/df))
+    k = np.arange(int(-40000/df), int(40000/df))           # candidate 2fc
+    s = np.log(np.sqrt(X2[(k-h) % n] * X2[(k+h) % n]))  # both lines must be there
+    j = int(np.clip(s.argmax(), 1, len(s) - 2))
+    # parabola through the peak
+    d = 0.5 * (s[j-1] - s[j+1]) / (s[j-1] - 2*s[j] + s[j+1])
+    return (k[j] + d) * df / 2
+
+T = bursts.mean(axis=1)                                      # burst centres, s
+F = np.array([carrier_x2(np.asarray(x[int(a*fs):int(b*fs)], complex))
+              for a, b in bursts])
+i = np.argmin(abs(T - 103.9))
+print('burst at %.2f s: carrier %.1f Hz' % (T[i], F[i]))
+\end{codeblock}
+
+It prints \code{burst at 103.91 s: carrier -684.6 Hz}, the burst of worked example~11.1. (The burst windows here are padded by a frame on each side, so the value differs from the chapter's −684.7~Hz by a tenth of a hertz.) Plot \code{F} against \code{T}: you should see the S-curve of Chapter~4, made of five clusters of dots.
+\item \phantomsection\label{lab11:step-3}\textbf{Fit the flyby model.} Fit the four-parameter flyby curve of Chapter~4 (\S\ref{sec:ch04-4.8}) with a robust loss, drop the few estimates more than 100~Hz off, and refit.
+
+\begin{codeblock}
+from scipy.optimize import least_squares
+def flyby(p, t):
+    foff, A, B, t0 = p
+    u = B * (t - t0)
+    return foff - A * u / np.sqrt(1 + u*u)
+
+fit = least_squares(lambda p: flyby(p, T) - F, [-6000, 9800, 0.013, 150],
+                    loss='soft_l1', f_scale=50)
+good = np.abs(flyby(fit.x, T) - F) < 100            # drop the few wild estimates
+fit = least_squares(lambda p: flyby(p, T[good]) - F[good], fit.x)
+foff, A, B, t0 = fit.x
+r = flyby(fit.x, T[good]) - F[good]
+v = A * 299792.458 / 401.025e6                               # km/s
+print('%d of %d bursts used; rms residual %.1f Hz'
+      % (good.sum(), len(T), np.sqrt(np.mean(r**2))))
+print('f_off %.0f Hz (%.2f ppm), A %.0f Hz, t0 %.2f s'
+      % (foff, foff / 401.025, A, t0))
+print('Doppler rate at t0 %.1f Hz/s; v %.2f km/s; closest range %.0f km'
+      % (-A*B, v, v / B))
+\end{codeblock}
+
+It prints:
+
+\begin{codeblock}
+104 of 106 bursts used; rms residual 6.1 Hz
+f_off -6087 Hz (-15.18 ppm), A 9855 Hz, t0 153.24 s
+Doppler rate at t0 -130.8 Hz/s; v 7.37 km/s; closest range 555 km
+\end{codeblock}
+
+Read each number physically. $f_{\mathrm{off}}$ is the carrier at closest approach, where the Doppler is zero, so −15.18~ppm is the sum of the satellite's and the receiver's oscillator errors. $A$ is half the Doppler swing. The Doppler rate at closest approach is $-AB$. The straight-line flyby gives an effective speed of 7.37~km/s and a closest range of 555~km. Compare the residual, 6.1~Hz (Chapter~11 quotes 6.2~Hz from a slightly different selection of 101 bursts), with the 134~Hz that Chapter~4's waterfall centroids gave for the same model (\S\ref{sec:ch04-4.8}): the estimator, not the model, was the limit.
+\item \phantomsection\label{lab11:step-4}\textbf{Compare with the orbit prediction.} Predict the pass with SGP4, as in \hyperref[lab04:step-6]{Lab 4, step 6}. The channelised file does not record its start time, so fit two numbers: the start time and the fixed frequency offset. Everything else, the shape, the swing and the rate, comes from the orbit.
+
+\begin{codeblock}
+from skyfield.api import EarthSatellite, load, wgs84
+ts = load.timescale()
+sat = EarthSatellite(
+    '1 68433U 26067T   26215.86354985  .00004214  00000-0  21159-3 0  9991',
+    '2 68433  97.4598 173.5270 0003654 249.6347 110.4494 15.17825338 19169',
+    'TMS', ts)
+station = wgs84.latlon(43.3601, -80.3127, elevation_m=265)
+tq = np.arange(0, 900, 0.5)                     # s after 08:15:00 UTC, 4 Aug 2026
+topo = (sat - station).at(ts.utc(2026, 8, 4, 8, 15, tq))
+dop = -401.025e6 * topo.frame_latlon_and_rates(station)[5].km_per_s / 299792.458
+el, _, dist = topo.altaz()
+k = dist.km.argmin()
+print('SGP4: closest approach %.1f s after 08:15:00, max el %.1f deg, '
+      'range %.0f km, rate %.1f Hz/s'
+      % (tq[k], el.degrees.max(), dist.km.min(), np.gradient(dop, tq)[k]))
+# p = [offset Hz, file start in s after 08:15]
+pred = lambda p, t: p[0] + np.interp(t + p[1], tq, dop)
+al = least_squares(lambda p: pred(p, T[good]) - F[good], [foff, tq[k] - t0])
+rs = pred(al.x, T[good]) - F[good]
+print('file starts %.1f s after 08:15:00 UTC; offset %.0f Hz; rms %.1f Hz'
+      % (al.x[1], al.x[0], np.sqrt(np.mean(rs**2))))
+\end{codeblock}
+
+It prints:
+
+\begin{codeblock}
+SGP4: closest approach 544.0 s after 08:15:00, max el 67.7 deg, range 558 km, rate -130.4 Hz/s
+file starts 390.8 s after 08:15:00 UTC; offset -6085 Hz; rms 18.0 Hz
+\end{codeblock}
+
+SGP4 puts closest approach at 08:24:04 UTC, at 67.7° elevation and 558~km. The fit places the file's first sample at 08:21:30.8 UTC, and so closest approach 153.2~s into the file, exactly where the flyby fit put it. The predicted Doppler rate at closest approach, −130.4~Hz/s, is within 0.3\,\% of the measured −130.8~Hz/s, and the closest range within 3~km. The prediction's residual, 18~Hz rms, is three times the flyby fit's, but it uses only two fitted numbers against four.
+\end{steps}
+\end{workedbox}
+
+\subsection{What you should see}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/lab11_doppler.png}
+\caption{The Doppler curve of the T-MicroSat-2 pass, measured burst by burst, with the flyby fit and the SGP4 prediction (start time and offset fitted). Bottom: model minus measurement. Source: \emph{scripts/labs-recordings/lab11\_doppler.py}.}\label{fig:lab11-1}
+\end{figure}
+
+Look at the structure in the residuals. Inside each cluster they drift smoothly by 10–20~Hz: that is model error, not noise, because the estimator's own error at these signal levels is about 0.1~Hz (Chapter~11, worked example~11.2). The flyby model is a straight line at constant speed; the orbit is curved, and the Earth turns under it. SGP4 knows both but carries the TLE's own error, which shows as a slow trend across the pass.
+
+\subsection{If it doesn't work}
+
+\begin{itemize}
+\item \textbf{The last two clusters are scattered across the band.} The carrier search does not reach −15~kHz. Check that it covers ±40~kHz of $2f_c$.
+\item \textbf{A handful of points sit kilohertz off the curve.} Those are weak bursts where the $x^2$ lines are below threshold (Chapter~11, \S\ref{sec:ch11-11.3}). The robust first fit and the 100~Hz cut remove them; do not fit without that step.
+\item \textbf{The fit does not converge, or gives a negative $A$.} The starting values matter for a four-parameter nonlinear fit. Start $t_0$ near the middle of the pass and $B$ near $v/d \approx 7.5/550 \approx 0.014~\text{s}^{-1}$.
+\item \textbf{The SGP4 curve is shifted by about a minute.} You used a newer TLE. A TLE propagated two months back is mostly a timing error: Chapter~11 (\S\ref{sec:ch11-11.7}) finds a 76~s along-track error for the 4 October elements. Use the TLE from the day of the pass.
+\item \textbf{Times are off by hours.} Skyfield's \code{ts.utc} takes UTC; the station's local time is UTC−4 in August.
+\end{itemize}
+
+\subsection{Going further}
+
+\begin{itemize}
+\item Estimate the Doppler rate inside single bursts: split each burst into halves, estimate both carriers, and divide the difference by the time between the half centres. Compare with the slope of the fitted curve. How long must a burst be for this to work?
+\item Dechirp the 8.9~s transmission near closest approach with the fitted curve (Chapter~11, \S\ref{sec:ch11-11.8}) and look at its spectrum. It is wider than the beacon bursts: what can you say about it without decoding it?
+\item Fit the start time and offset with the TLE fetched on 5 October instead, and compare the fitted start time with step 4. The difference is the TLE's along-track error at this epoch.
+\item Use the fitted curve as a prior and re-run the carrier search of step 2 with a ±100~Hz window. How many of the weak bursts that failed in step 3 now give sensible carriers?
+\end{itemize}

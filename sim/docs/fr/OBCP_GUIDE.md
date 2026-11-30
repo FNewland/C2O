@@ -70,9 +70,9 @@ côté sol (utilisé par les tests) ; `parse_load_blob` le décode à bord.
 | **18,2** | `OBCP_DELETE` | `proc_id(2)` | Supprimer une procédure (en l'interrompant si elle s'exécute). |
 | **18,3** | `OBCP_START` | `proc_id(2)` `[+ param(1)]` | Activer. La première étape se déclenche une fois écoulé son propre `delay_s` (`delay_s: 0` → pas suivant). |
 | **18,4** | `OBCP_STOP` | `proc_id(2)` | Interrompre une procédure en cours d'exécution. **`proc_id = 0` les arrête toutes.** |
-| **18,6** | `OBCP_STATUS_REPORT` | — | Demander l'état → **TM(18,7)**. |
+| **18,6** | `OBCP_STATUS_REPORT` | — | Demander l'état → **TM(18,9)**. |
 
-Structure de la **TM(18,7)** :
+Structure de la **TM(18,9)** :
 
 ```
 count       uint8
@@ -157,7 +157,7 @@ Indices des lignes d'alimentation pour les fonctions S8 19/20 (`power_line_on` /
 
 Déroulement type dans l'interface de commande du MCS :
 
-1. **`OBCP_STATUS_REPORT`** (sans champ) — la réponse TM(18,7) liste chaque procédure
+1. **`OBCP_STATUS_REPORT`** (sans champ) — la réponse TM(18,9) liste chaque procédure
    chargée avec son état d'exécution, ce qui confirme la présence des procédures 1–3 chargées à l'amorçage.
 2. **`OBCP_START`** avec `proc_id = 1`, `param = 0` — lance la préparation du passage.
    Attendre S1.1/S1.3/S1.7 pour la TC S18 elle-même, puis un événement `OBCP_STARTED`,

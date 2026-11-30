@@ -40,8 +40,12 @@ CLASSIC_PAGES = {
     # its renderMarkdown() now turns the attribute block into the heading's id
     # (not shown) and renders in-document `[text](#id)` links. Proof:
     # tests/test_mcs/test_manual_heading_anchors.py.
+    # Re-pinned 2026-11-28: author ruling (AUTHOR_DECISIONS.md) to align the
+    # EOSAT-1 PUS service/subtype numbers with ECSS-E-ST-70-41C; the classic
+    # page's sendPusCmd() calls and the FD -> FDYN label had to change.
+    # See docs/CHANGES_2026-11_BOOK2_BASELINE.md.
     "packages/smo-mcs/src/smo_mcs/static/index.html":
-        "aaffd294001d6d355dcf6825898e83195e039e040222f321cb39ca0b2166dc1b",
+        "999066e1709b18b6ddff9c0b3e516b276cd12288998dcdf505ccef8f2343e59e",
     "packages/smo-planner/src/smo_planner/static/index.html":
         "775196c579e52c4dffa04d082d02d13ad554e1d441b51e2ab3928f8c5fcf3b77",
     # rfsim radio page frozen 2026-08-18 (channel-model split: operator page

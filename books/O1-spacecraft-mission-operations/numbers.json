@@ -1,0 +1,1253 @@
+{
+ "meta": {
+  "commit": "2373ae0b05295d9d7286e9eaace005d939622346",
+  "commit_short": "2373ae0",
+  "branch": "oer-book-design",
+  "dirty": "",
+  "when": "2026-11-29 05:42 UTC"
+ },
+ "rows": [
+  {
+   "group": "Orbit",
+   "name": "TLE mean motion",
+   "value": 15.24,
+   "unit": "rev/day",
+   "source": "orbit.yaml",
+   "key": "tle_line2[52:63]",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "Inclination (TLE)",
+   "value": 97.39,
+   "unit": "deg",
+   "source": "orbit.yaml",
+   "key": "tle_line2[8:16]",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "Inclination (declared)",
+   "value": 97.39,
+   "unit": "deg",
+   "source": "orbit.yaml",
+   "key": "inclination_deg",
+   "note": "also mission.yaml orbit.inclination_deg = 97.39"
+  },
+  {
+   "group": "Orbit",
+   "name": "Eccentricity (TLE)",
+   "value": 0.00012,
+   "unit": "",
+   "source": "orbit.yaml",
+   "key": "tle_line2[26:33]",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "RAAN at epoch",
+   "value": 120.0,
+   "unit": "deg",
+   "source": "orbit.yaml",
+   "key": "tle_line2[17:25]",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "Mean geodetic altitude",
+   "value": 513.0,
+   "unit": "km",
+   "source": "orbit.yaml",
+   "key": "altitude_km",
+   "note": "propagated from the TLE, range 503-530 km (config comment); mission.yaml orbit.altitude_km agrees"
+  },
+  {
+   "group": "Orbit",
+   "name": "Orbital period",
+   "value": 94.49,
+   "unit": "min",
+   "source": "derived",
+   "key": "1440 / mean motion",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "Orbits per day",
+   "value": 15.24,
+   "unit": "",
+   "source": "derived",
+   "key": "= mean motion",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "Semi-major axis (Kepler, from n)",
+   "value": 6871.9,
+   "unit": "km",
+   "source": "derived",
+   "key": "(mu/n^2)^(1/3)",
+   "note": "config comment quotes the SGP4/Brouwer value 6868.9 km; altitude above the equatorial radius 493.8 km is NOT the mean geodetic altitude (Earth is oblate; the orbit is polar)"
+  },
+  {
+   "group": "Orbit",
+   "name": "T-0 / TLE epoch",
+   "value": "2026-08-20T12:00:00Z",
+   "unit": "UTC",
+   "source": "orbit.yaml",
+   "key": "t0_epoch",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "LTAN at epoch",
+   "value": "10:01",
+   "unit": "local solar time",
+   "source": "derived",
+   "key": "12 h + (RAAN - RA_sun(t0)) / 15",
+   "note": "RA_sun = 149.69 deg; config comment says ~10:00"
+  },
+  {
+   "group": "Orbit",
+   "name": "Solar beta angle over a year",
+   "value": "-31.2 to -20.8",
+   "unit": "deg",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "Eclipse fraction over a year",
+   "value": "0.351 to 0.372",
+   "unit": "",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": ""
+  },
+  {
+   "group": "Orbit",
+   "name": "Eclipse duration, min",
+   "value": 33.2,
+   "unit": "min",
+   "source": "derived",
+   "key": "eclipse fraction x period",
+   "note": "no eclipse-free season: |beta| never exceeds the SSO shadow limit"
+  },
+  {
+   "group": "Orbit",
+   "name": "Eclipse duration, max",
+   "value": 35.2,
+   "unit": "min",
+   "source": "derived",
+   "key": "eclipse fraction x period",
+   "note": ""
+  },
+  {
+   "group": "Ground stations",
+   "name": "Iqaluit",
+   "value": "+63.747, -68.518",
+   "unit": "lat, lon deg",
+   "source": "orbit.yaml",
+   "key": "ground_stations[0]",
+   "note": "mask 5.0 deg; dish 9.0 m, G/T 20.0 dB/K (planning/ground_stations.yaml)"
+  },
+  {
+   "group": "Ground stations",
+   "name": "Troll",
+   "value": "-72.012, +2.535",
+   "unit": "lat, lon deg",
+   "source": "orbit.yaml",
+   "key": "ground_stations[1]",
+   "note": "mask 5.0 deg; dish 7.3 m, G/T 18.5 dB/K (planning/ground_stations.yaml)"
+  },
+  {
+   "group": "Ground stations",
+   "name": "Svalbard",
+   "value": "+78.230, +15.398",
+   "unit": "lat, lon deg",
+   "source": "orbit.yaml",
+   "key": "ground_stations[2]",
+   "note": "mask 5.0 deg; dish 11.3 m, G/T 21.5 dB/K (planning/ground_stations.yaml)"
+  },
+  {
+   "group": "Ground stations",
+   "name": "Inuvik",
+   "value": "+68.320, -133.549",
+   "unit": "lat, lon deg",
+   "source": "orbit.yaml",
+   "key": "ground_stations[3]",
+   "note": "mask 5.0 deg; dish 13.0 m, G/T 22.0 dB/K (planning/ground_stations.yaml)"
+  },
+  {
+   "group": "Ground stations",
+   "name": "O'Higgins",
+   "value": "-63.321, -57.901",
+   "unit": "lat, lon deg",
+   "source": "orbit.yaml",
+   "key": "ground_stations[4]",
+   "note": "mask 5.0 deg; dish 9.0 m, G/T 20.0 dB/K (planning/ground_stations.yaml)"
+  },
+  {
+   "group": "Ground stations",
+   "name": "Number of stations",
+   "value": 5,
+   "unit": "",
+   "source": "orbit.yaml",
+   "key": "len(ground_stations)",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "Contact duty (all stations)",
+   "value": 26.8,
+   "unit": "% of time",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "S-band TX duty incl. auto-TX hold",
+   "value": 33.2,
+   "unit": "% of time",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "auto-TX hold 300 s per accepted TC"
+  },
+  {
+   "group": "Contacts",
+   "name": "Passes, all stations",
+   "value": 103,
+   "unit": "per 48 h",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "Passes per day, all stations",
+   "value": 51.5,
+   "unit": "/day",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "Pass duration, mean",
+   "value": 7.5,
+   "unit": "min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "Pass duration, max",
+   "value": 9.5,
+   "unit": "min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "Pass duration, min",
+   "value": 1.8,
+   "unit": "min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "Passes with max elevation >= 10 deg",
+   "value": 42.5,
+   "unit": "/day",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "HIGH rung is ground policy above 10 deg (subsystems/ttc.yaml tm_rate_tiers[2].min_elevation_deg)"
+  },
+  {
+   "group": "Contacts",
+   "name": "Inuvik: passes / mean duration",
+   "value": "10.5 / 7.4",
+   "unit": "per day / min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "median max elevation 18.8 deg"
+  },
+  {
+   "group": "Contacts",
+   "name": "Iqaluit: passes / mean duration",
+   "value": "9.0 / 6.7",
+   "unit": "per day / min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "median max elevation 18.6 deg"
+  },
+  {
+   "group": "Contacts",
+   "name": "O'Higgins: passes / mean duration",
+   "value": "8.0 / 7.5",
+   "unit": "per day / min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "median max elevation 19.8 deg"
+  },
+  {
+   "group": "Contacts",
+   "name": "Svalbard: passes / mean duration",
+   "value": "13.0 / 7.8",
+   "unit": "per day / min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "median max elevation 38.9 deg"
+  },
+  {
+   "group": "Contacts",
+   "name": "Troll: passes / mean duration",
+   "value": "11.0 / 7.8",
+   "unit": "per day / min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "median max elevation 23.2 deg"
+  },
+  {
+   "group": "Contacts",
+   "name": "Gap between contacts, median",
+   "value": 33.3,
+   "unit": "min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": ""
+  },
+  {
+   "group": "Contacts",
+   "name": "Gap between contacts, max",
+   "value": 79.3,
+   "unit": "min",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "config comment (orbit.yaml): 103 passes, median gap 33 min, max 79 min"
+  },
+  {
+   "group": "Contacts",
+   "name": "Passes per 48 h, Iqaluit + Troll only",
+   "value": 40,
+   "unit": "per 48 h",
+   "source": "derived",
+   "key": "smo_common OrbitPropagator.contact_windows, 48 h from t0, 10 s step",
+   "note": "the two-station LEOP/commissioning network named in the procedures"
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Dry mass (incl. propulsion dry)",
+   "value": 12.0,
+   "unit": "kg",
+   "source": "subsystems/prop.yaml",
+   "key": "sc_dry_mass_kg",
+   "note": "aocs.yaml mass_properties.mass_kg = 12.0"
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Propellant at BOL",
+   "value": 0.4,
+   "unit": "kg",
+   "source": "subsystems/prop.yaml",
+   "key": "propellant_mass_kg",
+   "note": ""
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Wet mass at BOL",
+   "value": 12.4,
+   "unit": "kg",
+   "source": "derived",
+   "key": "dry + propellant",
+   "note": ""
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Thrust (BOL)",
+   "value": 0.33,
+   "unit": "N",
+   "source": "subsystems/prop.yaml",
+   "key": "thrust_bol_n",
+   "note": ""
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Isp BOL / EOL",
+   "value": "220.0 / 196.0",
+   "unit": "s",
+   "source": "subsystems/prop.yaml",
+   "key": "isp_bol_s, isp_eol_s",
+   "note": ""
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Total delta-V capacity (BOL Isp)",
+   "value": 70.7,
+   "unit": "m/s",
+   "source": "derived",
+   "key": "Isp g0 ln(m_wet/m_dry)",
+   "note": "ideal rocket equation; no residuals or margins"
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Total delta-V capacity (EOL Isp)",
+   "value": 63.0,
+   "unit": "m/s",
+   "source": "derived",
+   "key": "Isp g0 ln(m_wet/m_dry)",
+   "note": "ideal rocket equation; no residuals or margins"
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Battery capacity",
+   "value": 100.0,
+   "unit": "Wh",
+   "source": "subsystems/eps.yaml",
+   "key": "battery.capacity_wh",
+   "note": ""
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Battery nominal voltage",
+   "value": 28.8,
+   "unit": "V",
+   "source": "subsystems/eps.yaml",
+   "key": "battery.voltage_nom",
+   "note": ""
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Battery open-circuit voltage 0 % / 100 %",
+   "value": "24.0 / 33.6",
+   "unit": "V",
+   "source": "subsystems/eps.yaml",
+   "key": "battery.soc_0_v, battery.soc_100_v",
+   "note": ""
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Bus level: Under-voltage flag / shed begins",
+   "value": 28.4,
+   "unit": "V",
+   "source": "simulation.yaml",
+   "key": "eps.bus_protection.uv_v",
+   "note": "= 45.8 % SoC on the linear OCV curve (derived)"
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Bus level: EPS safe mode",
+   "value": 27.7,
+   "unit": "V",
+   "source": "simulation.yaml",
+   "key": "eps.bus_protection.eps_safe_v",
+   "note": "= 38.5 % SoC on the linear OCV curve (derived)"
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Bus level: AOCS safe mode",
+   "value": 26.1,
+   "unit": "V",
+   "source": "simulation.yaml",
+   "key": "eps.bus_protection.aocs_safe_v",
+   "note": "= 21.9 % SoC on the linear OCV curve (derived)"
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Bus level: Under-voltage cascade",
+   "value": 25.9,
+   "unit": "V",
+   "source": "simulation.yaml",
+   "key": "eps.bus_protection.cascade_v",
+   "note": "= 19.8 % SoC on the linear OCV curve (derived)"
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Bus level: Over-voltage flag",
+   "value": 34.0,
+   "unit": "V",
+   "source": "simulation.yaml",
+   "key": "eps.bus_protection.ov_v",
+   "note": "= 104.2 % SoC on the linear OCV curve (derived)"
+  },
+  {
+   "group": "Battery and bus",
+   "name": "On-board load-shed order",
+   "value": "payload > fpa_cooler > ttc_tx > aocs_wheels > prop",
+   "unit": "",
+   "source": "simulation.yaml",
+   "key": "eps.load_shed.order",
+   "note": ""
+  },
+  {
+   "group": "Battery and bus",
+   "name": "On-board load-shed levels",
+   "value": "payload 28.4, fpa_cooler 27.8, ttc_tx 27.2, aocs_wheels 26.5, prop 26.1",
+   "unit": "V",
+   "source": "simulation.yaml",
+   "key": "eps.load_shed.levels_v",
+   "note": ""
+  },
+  {
+   "group": "Battery and bus",
+   "name": "Bus voltage cap",
+   "value": 33.4,
+   "unit": "V",
+   "source": "code constant",
+   "key": "eps_basic.BUS_CAP_V",
+   "note": "quoted in simulation.yaml and mcs/limits.yaml comments; not a config key"
+  },
+  {
+   "group": "Unit powers",
+   "name": "OBC",
+   "value": 6.0,
+   "unit": "W",
+   "source": "subsystems/eps.yaml",
+   "key": "obc_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "S-band receiver",
+   "value": 1.5,
+   "unit": "W",
+   "source": "subsystems/eps.yaml",
+   "key": "transponder_rx_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "S-band transmitter, LOW/SAFE",
+   "value": 5.0,
+   "unit": "W",
+   "source": "subsystems/eps.yaml",
+   "key": "transponder_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "S-band transmitter, HIGH",
+   "value": 11.0,
+   "unit": "W",
+   "source": "subsystems/eps.yaml",
+   "key": "transponder_hi_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "Payload imaging",
+   "value": 5.5,
+   "unit": "W",
+   "source": "subsystems/eps.yaml",
+   "key": "payload_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "Payload standby",
+   "value": 2.4,
+   "unit": "W",
+   "source": "subsystems/eps.yaml",
+   "key": "payload_standby_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "FPA cooler",
+   "value": 15.0,
+   "unit": "W",
+   "source": "subsystems/eps.yaml",
+   "key": "fpa_cooler_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "Heater: battery",
+   "value": 8.0,
+   "unit": "W",
+   "source": "subsystems/tcs.yaml",
+   "key": "heaters[0].power_w",
+   "note": "thermostat on 5.0 / off 10.0 degC"
+  },
+  {
+   "group": "Unit powers",
+   "name": "Heater: obc",
+   "value": 4.0,
+   "unit": "W",
+   "source": "subsystems/tcs.yaml",
+   "key": "heaters[1].power_w",
+   "note": "thermostat on -10.0 / off -5.0 degC"
+  },
+  {
+   "group": "Unit powers",
+   "name": "Heater: thruster",
+   "value": 12.0,
+   "unit": "W",
+   "source": "subsystems/tcs.yaml",
+   "key": "heaters[2].power_w",
+   "note": "thermostat on 190.0 / off 230.0 degC"
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in OFF",
+   "value": 1.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.OFF.power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in SAFE_BOOT",
+   "value": 2.5,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.SAFE_BOOT.power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in DETUMBLE",
+   "value": 4.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.DETUMBLE.power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in COARSE_SUN",
+   "value": 4.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.COARSE_SUN.power_w",
+   "note": "pointing 1-sigma 1.5 deg"
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in NOMINAL",
+   "value": 9.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.NOMINAL.power_w",
+   "note": "pointing 1-sigma 0.02 deg"
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in FINE_POINT",
+   "value": 15.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.FINE_POINT.power_w",
+   "note": "pointing 1-sigma 0.007 deg"
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in SLEW",
+   "value": 12.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.SLEW.power_w",
+   "note": "pointing 1-sigma 0.1 deg"
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in DESAT",
+   "value": 6.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.DESAT.power_w",
+   "note": "pointing 1-sigma 0.05 deg"
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in ECLIPSE",
+   "value": 7.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.ECLIPSE.power_w",
+   "note": "pointing 1-sigma 0.05 deg"
+  },
+  {
+   "group": "Unit powers",
+   "name": "AOCS suite in INERTIAL",
+   "value": 9.0,
+   "unit": "W",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.modes.INERTIAL.power_w",
+   "note": "pointing 1-sigma 0.02 deg"
+  },
+  {
+   "group": "Unit powers",
+   "name": "UHF beacon transmitter (DC)",
+   "value": 1.8,
+   "unit": "W",
+   "source": "subsystems/ttc.yaml",
+   "key": "beacon.dc_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "Propulsion valve",
+   "value": 2.0,
+   "unit": "W",
+   "source": "subsystems/prop.yaml",
+   "key": "valve_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "Solar cell area, body + wings",
+   "value": 0.438,
+   "unit": "m^2",
+   "source": "subsystems/eps.yaml",
+   "key": "solar_panels.*_area_m2 (sum)",
+   "note": "wings 0.24 m^2; SADA on body Y"
+  },
+  {
+   "group": "Power profiles",
+   "name": "quiescent \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
+   "value": "gen 45.1 / load 19.8 / margin +25.3",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 88.0 %, margin ratio 2.27, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "nominal \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
+   "value": "gen 45.1 / load 22.9 / margin +22.2",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 86.9 %, margin ratio 1.97, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "nominal_imaging \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
+   "value": "gen 45.1 / load 26.5 / margin +18.6",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 86.8 %, margin ratio 1.70, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "imaging_continuous \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
+   "value": "gen 45.1 / load 46.1 / margin -1.0",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 40.0 %, margin ratio 0.98, load-shed events 12"
+  },
+  {
+   "group": "Power profiles",
+   "name": "manoeuvre \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
+   "value": "gen 45.1 / load 25.8 / margin +19.2",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 86.3 %, margin ratio 1.75, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "worst \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
+   "value": "gen 45.1 / load 46.4 / margin -1.4",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 35.4 %, margin ratio 0.97, load-shed events 38"
+  },
+  {
+   "group": "Power profiles",
+   "name": "quiescent \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
+   "value": "gen 47.0 / load 19.9 / margin +27.1",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 86.7 %, margin ratio 2.36, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "nominal \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
+   "value": "gen 47.0 / load 22.9 / margin +24.1",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 85.3 %, margin ratio 2.05, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "nominal_imaging \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
+   "value": "gen 47.0 / load 26.4 / margin +20.6",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 85.2 %, margin ratio 1.78, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "imaging_continuous \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
+   "value": "gen 47.0 / load 46.6 / margin +0.4",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 54.6 %, margin ratio 1.01, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "manoeuvre \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
+   "value": "gen 47.0 / load 25.8 / margin +21.2",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 85.3 %, margin ratio 1.82, load-shed events 0"
+  },
+  {
+   "group": "Power profiles",
+   "name": "worst \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
+   "value": "gen 47.0 / load 47.6 / margin -0.6",
+   "unit": "W orbit-average",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "min SoC 37.4 %, margin ratio 0.99, load-shed events 37"
+  },
+  {
+   "group": "Power profiles",
+   "name": "Sustainable imaging duty \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
+   "value": 77.9,
+   "unit": "% (at 1.10 margin)",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "break-even 95.5 %"
+  },
+  {
+   "group": "Power profiles",
+   "name": "Sustainable imaging duty \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
+   "value": 83.7,
+   "unit": "% (at 1.10 margin)",
+   "source": "derived",
+   "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
+   "note": "break-even 100.0 %"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "SAFE rung",
+   "value": 1000,
+   "unit": "bit/s",
+   "source": "subsystems/ttc.yaml",
+   "key": "tm_rate_tiers[0].bps",
+   "note": "BPSK, CONV_RS; bootloader / beacon mode only"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "LOW rung",
+   "value": 16000,
+   "unit": "bit/s",
+   "source": "subsystems/ttc.yaml",
+   "key": "tm_rate_tiers[1].bps",
+   "note": "BPSK, CONV_RS"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "HIGH rung",
+   "value": 128000,
+   "unit": "bit/s",
+   "source": "subsystems/ttc.yaml",
+   "key": "tm_rate_tiers[2].bps",
+   "note": "QPSK, RS; needs antenna deployed and DOWNLINK mode; ground policy >= 10.0 deg"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "Default / safe-mode / beacon-mode rung",
+   "value": "LOW / LOW / SAFE",
+   "unit": "",
+   "source": "subsystems/ttc.yaml",
+   "key": "default_tier, safe_tier, beacon_tier",
+   "note": ""
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "TC uplink rate",
+   "value": 4000,
+   "unit": "bit/s",
+   "source": "subsystems/ttc.yaml",
+   "key": "tc_uplink_rate_bps",
+   "note": ""
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "S-band uplink / downlink",
+   "value": "2025.0 / 2200.0",
+   "unit": "MHz",
+   "source": "subsystems/ttc.yaml",
+   "key": "ul_freq_mhz, dl_freq_mhz",
+   "note": ""
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "UHF beacon",
+   "value": "437.5 MHz, 1000 bit/s, 1.0 W RF",
+   "unit": "",
+   "source": "subsystems/ttc.yaml",
+   "key": "beacon.dl_freq_mhz, beacon.bps, beacon.rf_power_w",
+   "note": ""
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "S-band EIRP (NOMINAL PA power)",
+   "value": 6.0,
+   "unit": "dBW",
+   "source": "subsystems/ttc.yaml",
+   "key": "eirp_dbw + sc_gain_dbi",
+   "note": "3.0 dBW at the antenna port + 3.0 dBi patch; reference PA power 2.0 W"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "Downlink margin at 30 deg, LOW rung, five stations",
+   "value": "47.5 to 51.0",
+   "unit": "dB",
+   "source": "derived",
+   "key": "sim/tools/link_budget_ladder.py (TTCBasicModel.link_margin_for), 513 km",
+   "note": ""
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "Downlink margin at 30 deg, HIGH rung, five stations",
+   "value": "36.9 to 40.4",
+   "unit": "dB",
+   "source": "derived",
+   "key": "sim/tools/link_budget_ladder.py (TTCBasicModel.link_margin_for), 513 km",
+   "note": ""
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "Downlink margin, worst case (5 deg)",
+   "value": 26.0,
+   "unit": "dB",
+   "source": "derived",
+   "key": "sim/tools/link_budget_ladder.py (TTCBasicModel.link_margin_for), 513 km",
+   "note": "HIGH at Troll"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "Image size",
+   "value": 4.0,
+   "unit": "MB",
+   "source": "subsystems/payload.yaml",
+   "key": "image_size_mb",
+   "note": "ttc.yaml comment treats it as 4 MiB"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "Time to dump one image at HIGH",
+   "value": 262.1,
+   "unit": "s",
+   "source": "derived",
+   "key": "image_size_mb x 2^20 x 8 / HIGH bps",
+   "note": "excludes framing and coding overhead"
+  },
+  {
+   "group": "TM rate ladder and link",
+   "name": "Payload mass memory",
+   "value": 20000.0,
+   "unit": "MB",
+   "source": "subsystems/payload.yaml",
+   "key": "total_storage_mb",
+   "note": ""
+  },
+  {
+   "group": "Housekeeping",
+   "name": "HK structures defined",
+   "value": 11,
+   "unit": "",
+   "source": "telemetry/hk_structures.yaml",
+   "key": "structures",
+   "note": "EPS every 1.0 s; EPS Power Management every 8.0 s; AOCS every 4.0 s; TCS every 60.0 s; Platform every 8.0 s; Payload every 8.0 s; TTC every 8.0 s; AOCS_DETERMINATION every 4.0 s; PROP every 8.0 s; Beacon every 30.0 s; GPS_NAV every 8.0 s"
+  },
+  {
+   "group": "Housekeeping",
+   "name": "Reports enabled at application boot",
+   "value": "EPS, Beacon",
+   "unit": "",
+   "source": "simulation.yaml",
+   "key": "default_enabled_sids",
+   "note": ""
+  },
+  {
+   "group": "AOCS",
+   "name": "Reaction wheels",
+   "value": 4,
+   "unit": "",
+   "source": "subsystems/aocs.yaml",
+   "key": "num_wheels",
+   "note": ""
+  },
+  {
+   "group": "AOCS",
+   "name": "Wheel speed limit",
+   "value": 5500,
+   "unit": "rpm",
+   "source": "subsystems/aocs.yaml",
+   "key": "reaction_wheels.max_speed_rpm",
+   "note": ""
+  },
+  {
+   "group": "AOCS",
+   "name": "Wheel bias speed",
+   "value": 1200,
+   "unit": "rpm",
+   "source": "subsystems/aocs.yaml",
+   "key": "reaction_wheels.nominal_speed_rpm",
+   "note": ""
+  },
+  {
+   "group": "AOCS",
+   "name": "DETUMBLE exit rate",
+   "value": 0.5,
+   "unit": "deg/s",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.transitions.detumble_exit_rate_dps",
+   "note": "held 30.0 s"
+  },
+  {
+   "group": "AOCS",
+   "name": "COARSE_SUN exit Sun error",
+   "value": 15.0,
+   "unit": "deg",
+   "source": "subsystems/aocs.yaml",
+   "key": "control.transitions.coarse_sun_error_deg",
+   "note": "held 60.0 s"
+  },
+  {
+   "group": "AOCS",
+   "name": "AOCS mode codes",
+   "value": "0 OFF, 1 SAFE_BOOT, 2 DETUMBLE, 3 COARSE_SUN, 4 NOMINAL, 5 FINE_POINT, 6 SLEW, 7 DESAT, 8 ECLIPSE, 9 INERTIAL",
+   "unit": "",
+   "source": "aocs/aocs_mode_codes.yaml",
+   "key": "modes",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "eps.bat_voltage (Battery voltage)",
+   "value": "yellow 25.9..33.8; red 24.6..34.3",
+   "unit": "V",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param eps.bat_voltage]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "eps.bat_soc (Battery state of charge)",
+   "value": "yellow 25.0..100.0; red 15.0..100.0",
+   "unit": "%",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param eps.bat_soc]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "eps.bat_temp (Battery temperature)",
+   "value": "yellow 2.0..40.0; red 0.0..45.0",
+   "unit": "C",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param eps.bat_temp]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "eps.bus_voltage (Bus voltage)",
+   "value": "yellow 28.4..34.0; red 27.7..34.6",
+   "unit": "V",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param eps.bus_voltage]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "eps.bat_dod (Battery depth of discharge)",
+   "value": "yellow 0.0..60.0; red 0.0..80.0",
+   "unit": "%",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param eps.bat_dod]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "aocs.att_error",
+   "value": "yellow -1.0..1.0; red -2.0..2.0",
+   "unit": "deg",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param aocs.att_error]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "aocs.rw1_temp",
+   "value": "yellow 0.0..60.0; red -5.0..70.0",
+   "unit": "C",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param aocs.rw1_temp]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "aocs.rw1_speed (Reaction wheel 1 speed)",
+   "value": "yellow -5000..5000; red -5500..5500",
+   "unit": "RPM",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param aocs.rw1_speed]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "obdh.cpu_load",
+   "value": "yellow 0.0..85.0; red 0.0..98.0",
+   "unit": "%",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param obdh.cpu_load]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "tcs.temp_battery",
+   "value": "yellow 2.0..40.0; red 0.0..45.0",
+   "unit": "C",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param tcs.temp_battery]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "tcs.temp_obc",
+   "value": "yellow -10.0..60.0; red -20.0..70.0",
+   "unit": "C",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param tcs.temp_obc]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "tcs.temp_fpa",
+   "value": "yellow -22.0..14.0; red -25.5..17.5",
+   "unit": "C",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param tcs.temp_fpa]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "ttc.pa_temp (Power amplifier temperature)",
+   "value": "yellow 0.0..55.0; red -10.0..65.0",
+   "unit": "C",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param ttc.pa_temp]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "payload.fpa_temp",
+   "value": "yellow -22.5..13.5; red -26.0..17.0",
+   "unit": "C",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param payload.fpa_temp]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "prop.tank_pressure (Tank/feed pressure (blowdown 22.00 -> 9.33 bar))",
+   "value": "yellow 6.0..24.0; red 4.0..26.0",
+   "unit": "bar",
+   "source": "mcs/limits.yaml",
+   "key": "limits[param prop.tank_pressure]",
+   "note": ""
+  },
+  {
+   "group": "Key limits (MCS)",
+   "name": "Limit entries defined",
+   "value": 49,
+   "unit": "",
+   "source": "mcs/limits.yaml",
+   "key": "limits",
+   "note": ""
+  },
+  {
+   "group": "Procedures",
+   "name": "LEOP procedures",
+   "value": "7 (7 active)",
+   "unit": "",
+   "source": "procedures/procedure_index.yaml",
+   "key": "procedures[id=LEOP-*]",
+   "note": ""
+  },
+  {
+   "group": "Procedures",
+   "name": "COM procedures",
+   "value": "13 (13 active)",
+   "unit": "",
+   "source": "procedures/procedure_index.yaml",
+   "key": "procedures[id=COM-*]",
+   "note": ""
+  },
+  {
+   "group": "Procedures",
+   "name": "NOM procedures",
+   "value": "14 (14 active)",
+   "unit": "",
+   "source": "procedures/procedure_index.yaml",
+   "key": "procedures[id=NOM-*]",
+   "note": ""
+  },
+  {
+   "group": "Procedures",
+   "name": "EOL procedures",
+   "value": "3 (3 active)",
+   "unit": "",
+   "source": "procedures/procedure_index.yaml",
+   "key": "procedures[id=EOL-*]",
+   "note": ""
+  },
+  {
+   "group": "Procedures",
+   "name": "CTG procedures",
+   "value": "30 (27 active)",
+   "unit": "",
+   "source": "procedures/procedure_index.yaml",
+   "key": "procedures[id=CTG-*]",
+   "note": ""
+  },
+  {
+   "group": "Procedures",
+   "name": "EMG procedures",
+   "value": "6 (6 active)",
+   "unit": "",
+   "source": "procedures/procedure_index.yaml",
+   "key": "procedures[id=EMG-*]",
+   "note": ""
+  },
+  {
+   "group": "Procedures",
+   "name": "Total procedures",
+   "value": 73,
+   "unit": "",
+   "source": "procedures/procedure_index.yaml",
+   "key": "procedures",
+   "note": ""
+  },
+  {
+   "group": "Positions",
+   "name": "Console positions",
+   "value": 7,
+   "unit": "",
+   "source": "mcs/positions.yaml",
+   "key": "positions",
+   "note": "Flight Director; Power & Thermal; Flight Dynamics (FDYN); TT&C; Payload Operations; FDIR / Systems; Propulsion"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+<svg viewBox="0 0 640 240" role="img" aria-label="Half-wavelength bars drawn to the same scale: 1.03 metres at 145.9 megahertz, 0.34 metres at 437 megahertz, 6.8 centimetres at 2.2 gigahertz and 1.8 centimetres at 8.2 gigahertz.">
+<text x="8" y="35" font-size="15" fill="currentColor">145.9 MHz</text>
+<rect x="112" y="22" width="493.1" height="16" rx="3" class="fig-sig" fill-opacity=".8"/>
+<text x="605.1" y="58" font-size="15" fill="currentColor" text-anchor="end">λ/2 = 1.03 m</text>
+<text x="8" y="83" font-size="15" fill="currentColor">437.25 MHz</text>
+<rect x="112" y="70" width="164.6" height="16" rx="3" class="fig-sig" fill-opacity=".8"/>
+<text x="286.6" y="83" font-size="15" fill="currentColor">λ/2 = 34 cm</text>
+<text x="8" y="131" font-size="15" fill="currentColor">2.2 GHz</text>
+<rect x="112" y="118" width="32.7" height="16" rx="3" class="fig-sig" fill-opacity=".8"/>
+<text x="154.7" y="131" font-size="15" fill="currentColor">λ/2 = 6.8 cm</text>
+<text x="8" y="179" font-size="15" fill="currentColor">8.2 GHz</text>
+<rect x="112" y="166" width="8.8" height="16" rx="2" class="fig-sig" fill-opacity=".8"/>
+<text x="130.8" y="179" font-size="15" fill="currentColor">λ/2 = 1.8 cm</text>
+<line x1="112" y1="226" x2="602" y2="226" stroke="currentColor"/>
+<line x1="112" y1="222" x2="112" y2="230" stroke="currentColor"/>
+<line x1="352.0" y1="222" x2="352.0" y2="230" stroke="currentColor"/>
+<text x="352.0" y="218" font-size="15" fill="currentColor" text-anchor="middle">0.5 m</text>
+<line x1="592" y1="222" x2="592" y2="230" stroke="currentColor"/>
+<text x="592" y="218" font-size="15" fill="currentColor" text-anchor="middle">1 m</text>
+</svg>

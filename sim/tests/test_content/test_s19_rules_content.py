@@ -96,12 +96,9 @@ RULE_INTENT = {
 KNOWN_MISROUTED = {
     # 1001 (func 10 = AOCS_SLEW_TO) corrected 2026-11-03 to EPS_POWER_OFF(3),
     # the payload line, by Franz's ruling; the intent check now enforces it.
-    1002: ("aocs", "check_momentum"),       # func 11 is AOCS_CHECK_MOMENTUM, not FPA cooler
-    1003: ("aocs", "rw_ramp_down"),         # func 14 is AOCS_RW_RAMP_DOWN, not power line off
-    # 1004/1005 (func 10 again) were corrected 2026-11-03 to EPS_POWER_OFF(3)
-    # and then deleted the same day (no autonomous action on degradation).
-    5001: ("tcs", "heater"),                # func 42 is a TCS heater circuit, not OBC reboot
-    5002: ("tcs", "set_setpoint"),          # func 44 is TCS heater setpoint, not CAN bus switch
+    # 1002, 1003, 5001, 5002 (and 6003, found by the appendix generator) were
+    # corrected 2026-11-28 by the author's ruling before the Book 2 baseline
+    # freeze; nothing is pinned any more.
 }
 
 # Rules whose *trigger id* does not mean what the rule's description says.
@@ -114,8 +111,6 @@ KNOWN_MISROUTED = {
 KNOWN_TRIGGER_DRIFT = {
     1001: "0x0102 is BATTERY_SOC_CRITICAL; description says bus undervoltage "
           "(that would be 0x0103/0x0104)",
-    1002: "0x0100 is EPS_MODE_CHANGE; description says SoC critical",
-    1003: "0x0100 is EPS_MODE_CHANGE; description says SoC critical",
     2004: "0x0202 is RW_BEARING_DEGRADED; description says attitude error high",
 }
 
@@ -278,13 +273,6 @@ def test_rule_action_matches_declared_intent(ea_id):
         f"drives {sorted(subsystems)} ({routed})")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="13 shipped S19 rules dispatch an S8 func that does not match their "
-           "description (defect #37 class, see KNOWN_MISROUTED). Reported to "
-           "Flight Ops for FDIR review; this xfail flips to a pass — and must "
-           "then be deleted — once the rules are remapped.",
-)
 def test_no_rule_is_misrouted():
     """Summary gate on the outstanding FDIR review item."""
     offenders = []
@@ -473,3 +461,45 @@ def test_no_rule_trigger_contradicts_its_description():
     assert not offenders, (
         "S19 rules whose trigger id does not mean what their description says:\n  "
         + "\n  ".join(str(o) for o in offenders))
+
+
+# ── 2026-11-28: the five formerly misrouted rules, end to end ────────
+# Each fires through ServiceDispatcher._s19_dispatch with the rule's own
+# action_data and must reach exactly the command its description names.
+_FIXED_RULES = {
+    # ea_id: (subsystem, command, {key: value} the command must carry)
+    1002: ("eps", "set_fpa_cooler", {"on": False}),
+    1003: ("eps", "set_payload_mode", {"mode": 0}),
+    5001: ("obdh", "diagnostic", {}),
+    5002: ("obdh", "obc_select_bus", {"bus": 1}),
+    6003: ("payload", "get_image_catalog", {}),
+}
+
+
+def _fire_rule(ea_id):
+    rule = RULES[ea_id]
+    dispatcher, subs = _mock_dispatcher()
+    dispatcher._s19_dispatch(ea_id, rule["action_func_id"],
+                             bytes(rule.get("action_data", b"")))
+    calls = []
+    for name, model in subs.items():
+        for call in model.handle_command.call_args_list:
+            cmd = call.args[0] if call.args else call.kwargs.get("cmd", {})
+            calls.append((name, cmd))
+    return calls
+
+
+@pytest.mark.parametrize("ea_id", sorted(_FIXED_RULES))
+def test_formerly_misrouted_rule_dispatches_its_described_action(ea_id):
+    sub, command, want = _FIXED_RULES[ea_id]
+    calls = _fire_rule(ea_id)
+    hits = [c for s, c in calls if s == sub and c.get("command") == command]
+    assert hits, f"rule {ea_id} did not reach {sub}.{command}: {calls}"
+    for k, v in want.items():
+        assert hits[0].get(k) == v, f"rule {ea_id}: {k}={hits[0].get(k)!r}, want {v!r}"
+
+
+@pytest.mark.parametrize("ea_id", [1002, 1003])
+def test_soc_critical_rules_trigger_on_battery_soc_critical(ea_id):
+    assert RULES[ea_id]["trigger_kind"] == TRIGGER_KIND_EVENT
+    assert RULES[ea_id]["event_type"] == 0x0102

@@ -1,0 +1,391 @@
+\chapter{Electromagnetic waves}\label{page:ch01}
+\begin{lede}What a radio wave is, how to describe it with a turning arrow, how to read its spectrum, and how to do the decibel arithmetic that every later chapter depends on.\end{lede}
+
+\begin{keybox}{After this chapter you can}
+\begin{itemize}
+\item Calculate the wavelength, a half-wave dipole length and the free-space phase for any satellite band, and convert between W, dBW and dBm.
+\item Represent a sinusoid as a phasor $A e^{j(2\pi f t+\varphi)}$ and sketch its spectrum, including the negative-frequency line of a real signal.
+\item Distinguish linear, circular (RHCP/LHCP) and elliptical polarisation, and predict the mismatch loss between two polarisations.
+\item Identify the bands and amateur-satellite allocations a small ground station listens to, and explain why frequency drives antenna size and loss.
+\item Add, subtract and average powers correctly in decibels.
+\end{itemize}
+\end{keybox}
+
+A satellite in low Earth orbit talks to the ground with a few watts of radio. By the time that signal reaches an antenna in a back garden, a thousand kilometres away, it has spread so thin that the power collected is around a hundred-thousandth of a billionth of a watt. Everything in this book is about getting information out of signals like that. This first chapter sets out the physics of the carrier itself: what a radio wave is, how it spreads, how it is polarised, and the two pieces of notation used on every later page, which are phasors and decibels.
+
+The three real signals used in this book were all recorded on an inexpensive RTL-SDR receiver in Cambridge, Ontario. They are a 9600-baud GMSK beacon from \textbf{T-MicroSat-2} at 401.025~MHz, a 9600-baud GMSK beacon from \textbf{CANVAS} at 437.25~MHz, and a 1200-baud BPSK beacon from \textbf{FUNcube-1} at 145.935~MHz. In each file, 0~Hz is the satellite's nominal downlink frequency. \cref{page:ch02} shows what they look like; this chapter uses them to measure bandwidth.
+
+\section{What a radio wave is}\label{sec:ch01-1.1}
+
+Push electrons back and forth along a wire, and they set up an \phantomsection\label{ch01:t-electric-field}\term{electric field} \textbf{E} (measured in volts per metre) and a \phantomsection\label{ch01:t-magnetic-field}\term{magnetic field} \textbf{H} (amperes per metre) around it. A changing electric field creates a magnetic field, and a changing magnetic field creates an electric field. Far from the wire, the two keep regenerating each other and travel away on their own. That travelling disturbance is an \phantomsection\label{ch01:t-electromagnetic-wave}\term{electromagnetic wave}. Radio, light and X-rays are all the same thing at different frequencies.
+
+Three facts about a radio wave in free space matter for this book:
+
+\begin{itemize}
+\item \textbf{E and H are at right angles to each other and to the direction of travel.} The wave is \phantomsection\label{ch01:t-transverse}\term{transverse}. The direction in which \textbf{E} points is called the wave's polarisation (\S\ref{sec:ch01-1.6}).
+\item \textbf{It travels at the speed of light}, $c = 299\,792\,458$~m/s, which is close to $3\times10^{8}$~m/s. A signal from a satellite 1000~km away arrives 3.3~ms after it left.
+\item \textbf{The ratio $\mathbf{E}/\mathbf{H}$ is fixed} at about 377~Ω, the \phantomsection\label{ch01:t-impedance-of-free-space}\term{impedance of free space}. Knowing one field gives the other, so engineers usually talk only about \textbf{E}, or about the power the wave carries.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d01}
+\caption{A plane electromagnetic wave. The electric field \textbf{E} (orange) and the magnetic field \textbf{H} (blue) oscillate at right angles to each other and to the direction of travel. The drawing is in perspective: \textbf{H} swings toward and away from you, and the thin rungs join each point on the axis to both fields, showing that \textbf{E} and \textbf{H} cross zero and peak together. The distance between two crests is the wavelength $\lambda$. Here \textbf{E} is vertical, so the wave is vertically polarised.}\label{fig:ch01-1}
+\end{figure}
+
+\subsection{Frequency and wavelength}
+
+At a fixed point, the field goes through $f$ complete cycles each second. That is the \phantomsection\label{ch01:t-frequency}\term{frequency}, measured in hertz (Hz). In one cycle the wave moves forward one \phantomsection\label{ch01:t-wavelength}\term{wavelength} $\lambda$. Because it moves at $c$:
+
+\begin{equation}
+  \lambda = \frac{c}{f}
+  \label{eq:ch01-wavelength}
+\end{equation}
+where $\lambda$ is in metres, $c = 299\,792\,458$~m/s and $f$ is in hertz. At 437.25~MHz, $\lambda = 0.686$~m.
+
+The wave also has a \phantomsection\label{ch01:t-phase}\term{phase}: where in its cycle it is. Over a distance $d$ the phase turns through $2\pi d/\lambda$ radians. A satellite 1000~km away at 437~MHz is about 1.46 million wavelengths from you, and because that distance changes by several kilometres every second, the phase you receive keeps sliding. That sliding phase is the Doppler shift of \cref{page:ch04}.
+
+\subsection{Near field and far field}
+
+Close to an antenna, the fields include stored energy that sloshes back and forth without leaving. This is the \phantomsection\label{ch01:t-reactive-near-field}\term{reactive near field}, within about $\lambda/2\pi$ of the antenna. Further out, in the \phantomsection\label{ch01:t-far-field}\term{far field}, the wave has settled into the simple travelling shape of Figure~\ref{fig:ch01-1} and its strength falls off as 1/distance. For an antenna of largest size $D$, the far field starts at about $2D^2/\lambda$, the \phantomsection\label{ch01:t-fraunhofer-distance}\term{Fraunhofer distance}. For a 2~m Yagi at 437~MHz that is about 12~m; for a 3~m dish at 8.2~GHz it is about 490~m. A satellite hundreds of kilometres away is always in the far field. This matters when you measure antennas (\cref{page:ch07}), not when you receive satellites.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d02}
+\caption{The regions around an antenna (not to scale). Link calculations assume the far field, where the wave is a plane wave and its power density falls with the square of distance.}\label{fig:ch01-2}
+\end{figure}
+
+\section{Spreading out: the inverse-square law}\label{sec:ch01-1.2}
+
+Picture a transmitter that radiates $P$ watts equally in all directions. Such an ideal antenna is called an \phantomsection\label{ch01:t-isotropic-antenna}\term{isotropic} antenna. No real antenna is isotropic, but it is the reference against which all others are measured. At distance $d$ the power is spread evenly over a sphere of area $4\pi d^2$, so the \phantomsection\label{ch01:t-power-flux-density}\term{power flux density} is:
+
+\begin{equation}
+  S = \frac{P}{4\pi d^2} \qquad [\text{W/m}^2]
+  \label{eq:ch01-flux}
+\end{equation}
+Double the distance and the same power covers four times the area, so $S$ drops to a quarter (−6~dB). Nothing is absorbed. The power is only spread more thinly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d03}
+\caption{The inverse-square law. The power inside a fixed cone does not change with distance, but the area it covers grows as $d^2$, so the power per square metre falls as $1/d^2$.}\label{fig:ch01-3}
+\end{figure}
+
+An antenna collects the power falling on its \phantomsection\label{ch01:t-effective-aperture}\term{effective aperture} $A_e$. For an isotropic antenna, $A_e = \lambda^2/4\pi$, which at 437~MHz is 0.037~m², a little over half a sheet of A4 paper. Combine the two and you get the power that passes between two isotropic antennas. Its reciprocal, written in decibels, is the \phantomsection\label{ch01:t-free-space-path-loss}\term{free-space path loss}:
+
+\begin{align}
+  \text{FSPL} &= \left(\frac{4\pi d}{\lambda}\right)^{2} \label{eq:ch01-fspl}\\
+  \text{FSPL}\ [\text{dB}] &= 20\log_{10}\!\left(\frac{4\pi d}{\lambda}\right) \label{eq:ch01-fspl-db}
+\end{align}
+where $d$ and $\lambda$ are in metres. At 437.25~MHz and 1000~km: $20\log_{10}(4\pi\times10^{6}/0.6856) = 145.3$~dB.
+
+The name is slightly misleading. Free space absorbs nothing. The ``loss'' grows with frequency only because the isotropic reference antenna's aperture, $\lambda^2/4\pi$, shrinks with frequency. A dish of fixed size gains the factor back, as \cref{page:ch07} shows. Figure~\ref{fig:ch01-4} plots FSPL for four bands over the range of distances a 500~km orbit produces. The horizon is about 2570~km away, so the same satellite is about 14~dB weaker at the horizon than overhead.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch01_fspl.png}
+\caption{Free-space path loss between isotropic antennas, from overhead (500~km) to the horizon (about 2570~km) for a satellite in a 500~km orbit. Each tripling of frequency adds 9.5~dB. Source: \emph{scripts/ch01-09/ch01\_fspl.py}.}\label{fig:ch01-4}
+\end{figure}
+
+\subsection{Why frequency drives antenna size}
+
+A simple resonant antenna, the \phantomsection\label{ch01:t-half-wave-dipole}\term{half-wave dipole}, is two wires end to end with a total length of about $\lambda/2$. Its size therefore scales with wavelength. At VHF, a dipole is about a metre long. At X band it is shorter than your finger. Figure~\ref{fig:ch01-5} draws the half-wavelengths of the four bands in Figure~\ref{fig:ch01-4} to the same scale. This is the main reason amateur satellites use VHF and UHF. The antennas are easy to build, and a wide beam does not need to be pointed precisely. The price is that a small antenna at low frequency collects little gain, the band is narrow and crowded, and the ionosphere disturbs the wave (\S\ref{sec:ch01-1.8}). Higher bands give room for higher data rates, and a dish of a given size gives far more gain, but it must be pointed accurately.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d04}
+\caption{Half a wavelength in four satellite bands, to scale. A half-wave dipole is about this long (a few per cent shorter in practice). Antenna size follows wavelength, which is why VHF/UHF antennas are easy to build at home and X-band antennas are dishes.}\label{fig:ch01-5}
+\end{figure}
+
+\begin{workedbox}{Worked example~1.1: Wavelengths and dipole lengths for three satellites}
+\begin{steps}
+\item \textbf{FUNcube-1, 145.935~MHz.} $\lambda = 299\,792\,458 / 145\,935\,000 = 2.054$~m. Half of that is 1.027~m. A practical wire dipole is cut about 5\,\% short to allow for the wire's thickness and end effects, so $0.95 \times 1.027 \approx 0.98$~m tip to tip. A quarter-wave ground-plane vertical would be 0.51~m tall.
+\item \textbf{T-MicroSat-2, 401.025~MHz.} $\lambda = 299\,792\,458 / 401\,025\,000 = 0.748$~m. Half-wave: 0.374~m, cut to about 0.355~m. Quarter-wave: 0.187~m.
+\item \textbf{CANVAS, 437.25~MHz.} $\lambda = 0.686$~m. Half-wave: 0.343~m, cut to about 0.326~m. Quarter-wave: 0.171~m.
+\item \textbf{Check the scaling.} $437.25 / 145.935 = 3.0$, and $2.054 / 0.686 = 3.0$. Triple the frequency and the antenna is a third of the size. In free-space path loss the same factor of 3 costs $20\log_{10}3 = 9.5$~dB between isotropic antennas.
+\item \textbf{A trap.} The 401 and 437~MHz satellites are close enough that one UHF antenna serves both, but a 145.9~MHz antenna is far too long for either. An antenna is not a wideband device: it works well only near the frequency for which its elements resonate.
+\end{steps}
+\end{workedbox}
+
+\begin{pitfallbox}{Misconception}
+``A bigger antenna is better because it is the right size for the wavelength.'' Size matched to $\lambda$ makes an element \emph{resonate}. Gain comes from collecting area, and that needs many wavelengths of aperture (a dish, or a Yagi with many elements). A single dipole at any frequency has the same gain, 2.15~dBi (\S\ref{sec:ch01-1.9}).
+\end{pitfallbox}
+
+\section{Phasors: the turning arrow}\label{sec:ch01-1.3}
+
+A radio wave at one point in space is a sinusoid in time:
+
+\begin{equation}
+  s(t) = A\cos(2\pi f t + \varphi)
+  \label{eq:ch01-sinusoid}
+\end{equation}
+where $A$ is the amplitude, $f$ the frequency in Hz and $\varphi$ the starting phase in radians. This book uses hertz throughout, never radians per second, and writes $2\pi f$ wherever an angle is needed.
+
+Trigonometry with cosines quickly gets messy. A cleaner picture is an arrow of length $A$ that turns anticlockwise $f$ times per second, starting at angle $\varphi$. This turning arrow is a \phantomsection\label{ch01:t-phasor}\term{phasor}. The cosine is the arrow's shadow on the horizontal axis. The shadow on the vertical axis is the sine. Figure~\ref{fig:ch01-6} shows both shadows being traced out.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d05}
+\caption{A phasor. The orange arrow has length $A$ and angle $\theta = 2\pi f t + \varphi$. Its shadow on the horizontal axis is $A\cos\theta$; its shadow on the vertical axis is $A\sin\theta$. \cref{page:ch08} calls these two shadows I (in-phase) and Q (quadrature); a software radio records exactly this pair.}\label{fig:ch01-6}
+\end{figure}
+
+Mathematicians write the turning arrow as a complex number with Euler's formula:
+
+\begin{equation}
+  A e^{j(2\pi f t + \varphi)} = A\cos(2\pi f t + \varphi) + jA\sin(2\pi f t + \varphi)
+  \label{eq:ch01-euler}
+\end{equation}
+where $j = \sqrt{-1}$ (engineers use $j$, because $i$ is current). The real part is the cosine; the imaginary part is the sine.
+
+This notation earns its keep in three ways. \textbf{Multiplying} two phasors multiplies their lengths and adds their angles, so a phase shift is a multiplication by $e^{j\varphi}$ and a frequency shift is a multiplication by $e^{j2\pi\Delta f\,t}$. Every receiver in Part III moves signals around in frequency this way. \textbf{Adding} two signals at the same frequency is adding two arrows nose to tail, which makes interference and fading easy to picture. And the real cosine is the sum of two arrows turning in opposite directions:
+
+\begin{equation}
+  \cos(2\pi f t) = \tfrac{1}{2}e^{j2\pi f t} + \tfrac{1}{2}e^{-j2\pi f t}
+  \label{eq:ch01-cos-two-phasors}
+\end{equation}
+
+One arrow turns anticlockwise at $+f$; the other turns clockwise at $-f$. Their vertical shadows cancel and their horizontal shadows add, so every real signal has a spectrum that is mirror-symmetric about 0~Hz. A complex signal (with both I and Q) can have energy at $+f$ alone.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch01_phasor_spectrum.png}
+\caption{A real cosine (top) has two spectral lines, at +5~Hz and −5~Hz, each with half the amplitude. A complex exponential (bottom) has one line at +5~Hz. Computed with a 1000-point FFT at 100 samples per second. Source: \emph{scripts/ch01-09/ch01\_phasor\_spectrum.py}.}\label{fig:ch01-7}
+\end{figure}
+
+\begin{keybox}{In short}
+A sinusoid is a turning arrow. Its frequency is how fast the arrow turns, and the sign of the frequency is the direction of turning. Negative frequencies are real: they are clockwise arrows. A recording that keeps both I and Q can tell them apart; a recording of one real voltage cannot.
+\end{keybox}
+
+\begin{trybox}{Try it · Lab~1}
+Load the T-MicroSat-2 recording as complex numbers and look at both sides of its spectrum. The satellite sits on the positive side early in the pass and moves to the negative side later: \hyperref[lab01:step-2]{Lab~1, step~2: draw a waterfall from the IQ file}.
+\end{trybox}
+
+\section{The frequency axis and the spectrum}\label{sec:ch01-1.4}
+
+Any signal you can record can be built from sinusoids of different frequencies, amplitudes and phases. The \phantomsection\label{ch01:t-spectrum}\term{spectrum} says how much of each frequency is present. A pure tone is a single line. A signal that changes (because it carries information) spreads over a range of frequencies. The \phantomsection\label{ch01:t-power-spectral-density}\term{power spectral density} (PSD) is the power per hertz at each frequency; you will measure it with the FFT in \cref{page:ch08}. For now, two habits of reading matter.
+
+\begin{itemize}
+\item \textbf{The horizontal axis is frequency, usually as an offset.} In this book's recordings, 0~Hz means the satellite's nominal frequency, such as 437.25~MHz. ``+2~kHz'' means 437.252~MHz.
+\item \textbf{The vertical axis is power in decibels} (\S\ref{sec:ch01-1.9}), because the range of powers is huge. A signal 20~dB above the noise looks only modestly taller, yet it is 100 times stronger.
+\end{itemize}
+
+A \phantomsection\label{ch01:t-waterfall}\term{waterfall} (or spectrogram) stacks many spectra in time, one row per short block, with colour for power. You will meet hundreds of them. The vertical axis is time; the horizontal axis is frequency; brightness is power. \cref{page:ch02} opens with the waterfalls of the three recordings.
+
+\section{Bandwidth}\label{sec:ch01-1.5}
+
+\phantomsection\label{ch01:t-bandwidth}\term{Bandwidth} is the width of the frequency range a signal occupies. It sounds simple, but real spectra have no sharp edges, so there are several definitions. Always say which one you mean.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d06}
+\caption{Three common bandwidth definitions on one spectrum, here the exact power spectrum of MSK in decibels: the $-3$~dB width is $0.59R_s$, the 99\,\% width $1.18R_s$ and the null-to-null width $1.5R_s$. The 99\,\% (occupied) bandwidth is the one regulators use; the −3~dB width is easy to read off a plot; the null-to-null width is natural for PSK main lobes.}\label{fig:ch01-8}
+\end{figure}
+
+Figure~\ref{fig:ch01-9} measures two real signals. The T-MicroSat-2 spectrum averages twelve bursts and removes the noise floor; 99\,\% of the signal's power sits in 10.4~kHz, a little more than the 9600 symbols per second it carries. The FUNcube-1 beacon is much weaker in this recording, so the 99\,\% figure would be dominated by noise; its width 10~dB below the peak is about 1.6~kHz for 1200 symbols per second. In both cases, the bandwidth is roughly proportional to the symbol rate. \cref{page:ch02} explains why, and \cref{page:ch09} makes it quantitative.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch01_real_bandwidth.png}
+\caption{Bandwidth of two real downlinks. Left: 12 T-MicroSat-2 bursts between 35 and 46~s, averaged; 99\,\% of the noise-subtracted power lies in 10.4~kHz. Right: FUNcube-1, 6~s at 140~s; the width 10~dB below the noise-subtracted peak is 1.62~kHz. Source: the station recordings; \emph{ch01\_figs.py} (script not yet published).}\label{fig:ch01-9}
+\end{figure}
+
+\begin{pitfallbox}{Measure honestly}
+A bandwidth measured on a weak signal includes noise. Subtract a noise-only spectrum taken from a quiet part of the same file, and state the definition, the averaging and the noise floor. Measured on a single 86~ms burst instead of twelve, the ``99\,\%'' width of T-MicroSat-2 comes out at 16.8~kHz, because residual noise spreads the tails (Lab~1, step~4).
+\end{pitfallbox}
+
+\begin{trybox}{Try it · Lab~1}
+Measure the bandwidth of one burst three ways and see how much the answer depends on the definition and the noise: \hyperref[lab01:step-4]{Lab~1, step~4: measure the bandwidth of a burst}.
+\end{trybox}
+
+\section{Polarisation}\label{sec:ch01-1.6}
+
+The \phantomsection\label{ch01:t-polarisation}\term{polarisation} of a wave is the shape the tip of the \textbf{E} vector traces in a plane at right angles to the direction of travel, as the wave passes.
+
+\begin{itemize}
+\item \textbf{Linear polarisation:} \textbf{E} swings back and forth along one line (vertical, horizontal or at an angle). A dipole radiates linear polarisation along its wires.
+\item \textbf{Circular polarisation:} \textbf{E} keeps a constant length and rotates once per cycle. It is made by two equal linear waves at right angles, a quarter-cycle (90°) apart in phase. Crossed dipoles fed 90° apart (a turnstile) or a helix make it.
+\item \textbf{Elliptical polarisation:} the general case, in between. The \phantomsection\label{ch01:t-axial-ratio}\term{axial ratio} is the ratio of the ellipse's long axis to its short axis: 1 (0~dB) for circular, infinite for linear.
+\end{itemize}
+
+A circular wave rotates either one way or the other. In the IEEE convention used in radio engineering, a wave is \phantomsection\label{ch01:t-right-hand-circular-polarisation}\term{right-hand circularly polarised} (RHCP) if \textbf{E} rotates clockwise when viewed from behind, looking in the direction the wave travels (point your right thumb along the direction of travel and your fingers curl the way \textbf{E} turns). Left-hand (LHCP) is the opposite. Optics textbooks traditionally use the opposite viewpoint, so check which convention a datasheet uses.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d07}
+\caption{Polarisation is the path traced by the tip of the electric field. Circular polarisation is not a wave travelling in a spiral: the wave still travels in a straight line; only the direction of \textbf{E} rotates.}\label{fig:ch01-10}
+\end{figure}
+
+\subsection{Polarisation mismatch}
+
+A receiving antenna picks up only the component of the incoming field that matches its own polarisation. For two linear polarisations misaligned by an angle $\theta$, the received power falls by $\cos^2\theta$. At 90° the ideal loss is total, though real antennas leak enough that you see a deep null of 20–30~dB rather than nothing. A linear antenna receiving a circular wave (or the other way round) loses exactly half the power, 3~dB, at any angle. A circular antenna receiving the opposite hand loses, ideally, everything.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch01_pol_loss.png}
+\caption{Polarisation mismatch loss, $-10\log_{10}(\cos^2\theta)$, for a linear antenna and a linear wave misaligned by $\theta$, and the constant 3~dB for circular against linear. Source: \emph{scripts/ch01-09/ch01\_pol\_loss.py}.}\label{fig:ch01-11}
+\end{figure}
+
+For a satellite this matters because a small spacecraft tumbles, and because the ionosphere rotates the polarisation of a linear wave on its way down (\S\ref{sec:ch01-1.8}). A ground station with a linear antenna will see the signal fade in and out as the angle drifts through 90°. A circular antenna gives up a fixed 3~dB against a linear satellite antenna but never sees those deep nulls. \cref{page:ch07} returns to this choice.
+
+\section{The radio spectrum and the bands satellites use}\label{sec:ch01-1.7}
+
+The radio spectrum is shared. The International Telecommunication Union's \phantomsection\label{ch01:t-radio-regulations}\term{Radio Regulations} (ITU RR) divide it into allocations, which say which services may use which band and in which direction. National regulators then license use within those allocations. The \phantomsection\label{ch01:t-amateur-satellite-service}\term{amateur-satellite service} has its own allocations, and the International Amateur Radio Union (IARU) coordinates frequencies for amateur and university satellites so that they do not interfere with each other.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d08}
+\caption{The bands this book touches, on a logarithmic frequency axis. ITU names (VHF, UHF, SHF) are decades; the letter bands (L, S, C, X, Ku, K, Ka) are the IEEE radar-band names used in the satellite industry. Blue bars mark the amateur-satellite allocations most small satellites use. T-MicroSat-2 transmits at 401.025~MHz, outside the amateur bands.}\label{fig:ch01-12}
+\end{figure}
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.95\hsize}X>{\raggedright\arraybackslash\hsize=1.42\hsize}X>{\raggedleft\arraybackslash\hsize=0.3\hsize}X>{\raggedright\arraybackslash\hsize=1.33\hsize}X@{}}
+\toprule \sfoth{band} & \sfoth{typical space use} & \sfoth{$\boldsymbol{\lambda}$} & \sfoth{notes} \\
+\midrule
+VHF 145.8–146.0~MHz & amateur-satellite downlinks (FUNcube-1 at 145.935~MHz), voice repeaters & 2.05~m & simple antennas; strong ionospheric effects; man-made noise \\
+\sforowrule
+UHF 435–438~MHz & amateur-satellite telemetry (CANVAS at 437.25~MHz), most CubeSat beacons & 0.69~m & the busiest small-satellite band; Yagis and turnstiles \\
+\sforowrule
+UHF 400.15–403~MHz & space operation and meteorological services (T-MicroSat-2 at 401.025~MHz) & 0.75~m & non-amateur; same antennas as 435~MHz \\
+\sforowrule
+S 2.0–2.3~GHz & tracking, telemetry and command (TT\&C), science downlinks; 2.4~GHz amateur-satellite & 0.14~m & small dishes or patch arrays \\
+\sforowrule
+X 8.0–8.5~GHz & Earth-observation and deep-space data downlinks; 10.45~GHz amateur-satellite & 3.7~cm & dishes with accurate tracking; high data rates \\
+\sforowrule
+Ku, Ka (12–40~GHz) & geostationary broadcast and broadband, new LEO constellations & ≤ 2.5~cm & rain fade matters (\cref{page:ch06}) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The frequency a satellite uses shapes the whole ground station. At VHF and UHF, the antennas are small and cheap, the beams are wide, and a pass can be tracked with a hand-turned Yagi; but the bands are narrow, crowded and noisy, and the ionosphere twists the signal. At S and X band there is room for megabits per second, rain and pointing matter, and the station needs a motorised dish. The frequency lists on the AMSAT and IARU sites, and the SatNOGS database, are where you look up what a given satellite uses.
+
+\section{A first look at the ionosphere}\label{sec:ch01-1.8}
+
+Between about 60 and 1000~km altitude, sunlight ionises the thin upper atmosphere and leaves free electrons. This \phantomsection\label{ch01:t-ionosphere}\term{ionosphere} bends, delays and twists radio waves, and its effects fall steeply with frequency, roughly as $1/f^2$. The total number of electrons along the path, the \phantomsection\label{ch01:t-total-electron-content}\term{total electron content} (TEC), is what matters. It changes with time of day, season and the solar cycle.
+
+The effect that a small ground station notices first is \phantomsection\label{ch01:t-faraday-rotation}\term{Faraday rotation}. In the Earth's magnetic field, a linearly polarised wave rotates its plane of polarisation as it crosses the ionosphere. ITU-R Recommendation P.531 gives the size: about 108° at 1~GHz for a TEC of $10^{18}$ electrons per square metre, scaling as $1/f^2$. At 437~MHz that is about 565°, more than a full turn and a half; at 145.9~MHz, over 5000°. Because the TEC changes during a pass, the rotation drifts, and a linear antenna sees slow fades as the angle passes through 90° (Figure~\ref{fig:ch01-11}). A circular wave is unaffected by Faraday rotation, which is one reason circular polarisation is popular.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch01_faraday.png}
+\caption{One-way Faraday rotation for a total electron content of $10^{18}$~m⁻², scaled as $1/f^2$ from the ITU-R P.531 value of 108° at 1~GHz. At VHF and UHF the rotation is many full turns and unpredictable in detail; at X band it is negligible. Source: \emph{scripts/ch01-09/ch01\_faraday.py}.}\label{fig:ch01-13}
+\end{figure}
+
+The ionosphere also adds group delay, refracts low-elevation paths and causes \phantomsection\label{ch01:t-scintillation}\term{scintillation}, rapid twinkling of signal strength, especially near the equator and the poles. \cref{page:ch05} treats it as a noise and fading source, and \cref{page:ch07} shows how antennas cope with it.
+
+\section{Decibels}\label{sec:ch01-1.9}
+
+Satellite links involve powers that range over about fifteen orders of magnitude, from watts at the transmitter to around $10^{-15}$~W at the receiver. Multiplying chains of gains and losses is error-prone. The \phantomsection\label{ch01:t-decibel}\term{decibel} turns ratios into numbers you add:
+
+\begin{align}
+  \text{ratio [dB]} &= 10\log_{10}\frac{P_2}{P_1} && \text{for powers} \label{eq:ch01-db-power}\\
+  \text{ratio [dB]} &= 20\log_{10}\frac{V_2}{V_1} && \text{for amplitudes (voltage, field strength)} \label{eq:ch01-db-amplitude}
+\end{align}
+The two agree because power is proportional to amplitude squared. $\times2$ in power is +3.01~dB; $\times10$ is +10~dB; $\times2$ in amplitude is +6.02~dB.
+
+A decibel is a ratio. To express an absolute power, give a reference:
+
+\begingroup\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=0.3\hsize}X>{\raggedright\arraybackslash\hsize=1.1\hsize}X>{\raggedright\arraybackslash\hsize=1.6\hsize}X@{}}
+\toprule \sfoth{unit} & \sfoth{reference} & \sfoth{examples} \\
+\midrule
+dBW & 1~W & 1~W = 0~dBW; 10~W = 10~dBW \\
+\sforowrule
+dBm & 1~mW & 1~W = 30~dBm; 1~pW = −90~dBm. dBm = dBW + 30 \\
+\sforowrule
+dBi & gain over an isotropic antenna & half-wave dipole 2.15~dBi; 2~m Yagi at 437~MHz about 12–14~dBi \\
+\sforowrule
+dBd & gain over a half-wave dipole & dBi = dBd + 2.15 \\
+\sforowrule
+dB-Hz & 1~Hz (for ratios per hertz such as $C/N_0$) & used from \cref{page:ch06} on \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The rules are short:
+
+\begin{itemize}
+\item \textbf{Gains and losses add.} A power in dBm plus a gain in dB gives a power in dBm. Minus a loss in dB, likewise.
+\item \textbf{Two absolute powers do not add in dB.} −100~dBm + −100~dBm is not −200~dBm. Convert to watts, add, convert back: two equal powers make 3~dB more, −97~dBm.
+\item \textbf{A ratio of two powers is a subtraction.} Signal −110~dBm, noise −125~dBm: the signal-to-noise ratio is 15~dB.
+\item \textbf{dB only exists for positive quantities.} There is no decibel value for zero power or for a negative voltage.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{svg/ch01_d09}
+\caption{A downlink as a chain of decibels, for a 1~W, 437.25~MHz transmitter 1000~km away (Worked example~1.2). Each box adds or subtracts; the running total under each arrow is the power at that point.}\label{fig:ch01-14}
+\end{figure}
+
+\begin{workedbox}{Worked example~1.2: A power chain in decibels}
+\begin{steps}
+\item \textbf{Transmitter.} 1~W $= 10\log_{10}(1000\ \text{mW} / 1\ \text{mW}) = 30$~dBm $= 0$~dBW.
+\item \textbf{EIRP.} The cable to the satellite's antenna loses 1~dB, and the antenna has 0~dBi of gain towards the ground station (a monopole on a tumbling CubeSat is close to isotropic on average). The \phantomsection\label{ch01:t-effective-isotropic-radiated-power}\term{effective isotropic radiated power} is $30 - 1 + 0 = 29$~dBm. \cref{page:ch06} uses EIRP as one number.
+\item \textbf{Path loss.} At 437.25~MHz, $\lambda = 0.6856$~m. At 1000~km, $\text{FSPL} = 20\log_{10}(4\pi \times 1\,000\,000 / 0.6856) = 20\log_{10}(1.833 \times 10^{7}) = 145.3$~dB. The power on an isotropic antenna is $29 - 145.3 = -116.3$~dBm.
+\item \textbf{Receive antenna and feedline.} A 12~dBi Yagi brings it to −104.3~dBm; 2~dB of feedline loss leaves −106.3~dBm at the receiver.
+\item \textbf{Back to watts.} $-106.3$~dBm $= 10^{-10.63}$~mW $= 2.3 \times 10^{-14}$~W. Done by multiplication, this would have been $1 \times 0.794 \times 1 \times 2.98 \times 10^{-15} \times 15.85 \times 0.631$: the same answer to within rounding, with more chances to slip.
+\item \textbf{Is that a lot?} Thermal noise in a 10~kHz bandwidth at room temperature is about −134~dBm (\cref{page:ch05}). This signal is about 28~dB above it before the receiver adds its own noise. \cref{page:ch05,page:ch06} turn that comparison into a full link budget.
+\end{steps}
+\end{workedbox}
+
+\begin{workedbox}{Worked example~1.3: Adding powers that are given in dBm}
+\begin{steps}
+\item A satellite signal arrives at −100~dBm and an interfering signal in the same band at −103~dBm. What is the total power?
+\item Convert: $-100$~dBm $= 10^{-10}$~mW $= 1.000 \times 10^{-10}$~mW. $-103$~dBm $= 10^{-10.3}$~mW $= 0.501 \times 10^{-10}$~mW.
+\item Add in linear units: $1.501 \times 10^{-10}$~mW.
+\item Convert back: $10\log_{10}(1.501 \times 10^{-10}) = -98.2$~dBm. The total is 1.8~dB above the stronger signal, not −203~dBm.
+\item Rule of thumb: equal powers add to +3~dB; a second signal 10~dB weaker adds only 0.4~dB.
+\end{steps}
+\end{workedbox}
+
+\subsection{Never average in decibels}
+
+The commonest decibel mistake in measurement is to average numbers that are already in dB. The mean of 0~dB and 10~dB is not 5~dB: in power, the mean of 1 and 10 is 5.5, which is 7.4~dB. For a fading signal the error is systematic. When the power follows an exponential distribution, as it does for a signal made of many scattered paths, the mean of the dB values is 2.5~dB below the dB value of the mean power, however many readings you take. Average powers in linear units; convert to dB at the end.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{fig/ch01_db_average.png}
+\caption{Left: 400 readings of a fading signal whose true mean power is 0~dB. Averaging the dB values gives −2.59~dB; the correct average gives −0.10~dB. Right: two readings, 0 and 10~dB. Source: \emph{scripts/ch01-09/ch01\_db\_average.py} (simulated, seed 1).}\label{fig:ch01-15}
+\end{figure}
+
+\begin{pitfallbox}{Pitfall}
+Averaging signal-to-noise estimates in dB across a pass makes a link look worse than it is, and if the estimator returns a large negative ``dB'' number for blocks with no signal, one empty block can drag the average down by tens of dB. Average in linear units and say how empty blocks were handled. \hyperref[appD:funcube-units]{Appendix~D} tells how exactly this made one of this project's own recordings (FUNcube-1) look too weak to decode: averaged in dB, it was reported about 3.5~dB short of the decoder floor; averaged in linear units, it clears the floor for 15.5~s.
+\end{pitfallbox}
+
+\section{How would you measure it?}\label{sec:ch01-1.10}
+
+Every quantity in this chapter can be checked on a real recording. Wavelength is a tape measure on a working antenna. Polarisation shows up as fading when you rotate a linear antenna. Bandwidth comes straight from an averaged spectrum, provided you subtract the noise. Decibel arithmetic is checked by computing the same chain in watts. Lab~1 does the bandwidth measurement and puts a recorded pass on screen; later labs build on that file.
+
+\section{Summary}
+
+\begin{itemize}
+\item A radio wave is a travelling pair of electric and magnetic fields, at right angles, moving at $c$. Wavelength $\lambda = c/f$: 2.05~m at 145.9~MHz, 0.69~m at 437~MHz.
+\item In the far field, power density falls as $1/d^2$. Free-space path loss, $20\log_{10}(4\pi d/\lambda)$, is about 145~dB at 1000~km and 437~MHz, and rises 14~dB from overhead to horizon for a 500~km orbit.
+\item A sinusoid is a turning arrow, a phasor $A e^{j(2\pi f t+\varphi)}$. A real cosine is two arrows turning in opposite directions, so a real signal's spectrum has lines at $\pm f$; a complex (I/Q) signal can occupy $+f$ alone.
+\item Bandwidth has several definitions (−3~dB, null-to-null, 99\,\%). Measure it on a noise-subtracted, averaged spectrum and say which definition you used. The measured 99\,\% bandwidth of T-MicroSat-2's 9600~Bd signal is 10.4~kHz.
+\item Polarisation may be linear, circular (RHCP/LHCP) or elliptical. Linear-to-linear mismatch is $\cos^2\theta$; linear-to-circular is 3~dB. Faraday rotation in the ionosphere scales as $1/f^2$ and is many turns at VHF/UHF.
+\item Decibels turn chains of gains into sums. Absolute powers in dBm do not add; never average in dB.
+\end{itemize}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item Compute $\lambda$, $\lambda/2$ and $\lambda/4$ for 2.25~GHz and 8.25~GHz. Which would you rather build as a wire dipole?
+\item A satellite in a 600~km orbit is overhead, then at the horizon (slant range about 2830~km). By how many dB does the free-space path loss change? Does the answer depend on frequency?
+\item Write $\cos(2\pi\cdot 3t) + 0.5\cos(2\pi\cdot 7t)$ as a sum of complex exponentials. Sketch its two-sided spectrum. Then sketch the spectrum of $e^{j2\pi\cdot 3t} + 0.5\,e^{-j2\pi\cdot 7t}$.
+\item Multiply the phasor $e^{j2\pi\cdot 1000t}$ by $e^{-j2\pi\cdot 1200t}$. What is the frequency of the result, and which way does its arrow turn?
+\item A linear receiving antenna is misaligned by 70° from a linear wave. What is the mismatch loss? What would the loss be with a circularly polarised receiving antenna instead?
+\item Convert to dBm: 5~W, 250~mW, $3 \times 10^{-15}$~W. Convert to watts: 37~dBm, −120~dBm, −3~dBW.
+\item Three noise sources give −110, −110 and −113~dBm. What is the total? Two students average five $E_s/N_0$ readings of 2, 8, 10, 3 and −15~dB. One averages the dB values; the other averages in linear units. What does each report, and which is right?
+\item Conceptual: a friend says ``circularly polarised waves spiral through space, so they travel further''. Write two sentences correcting this.
+\end{enumerate}
+
+\section{Further reading}
+
+\begin{itemize}
+\item \href{https://pysdr.org/}{M. Lichtman, PySDR} — free, Python-based; its early chapters cover the frequency domain and complex numbers in the same spirit as this chapter.
+\item \href{https://www.itu.int/pub/R-REG-RR}{ITU Radio Regulations} — the allocation tables behind Figure~\ref{fig:ch01-12}.
+\item \href{https://www.iaru.org/reference/satellites/}{IARU satellite frequency coordination} — how amateur and university satellites get their frequencies.
+\item \href{https://www.itu.int/dms\_pubrec/itu-r/rec/p/R-REC-P.531-15-202308-S!!PDF-E.pdf}{ITU-R P.531-15, Ionospheric propagation data for satellite networks and systems} — Faraday rotation and scintillation, with formulas and magnitudes.
+\item \href{https://www.wiley.com/en-us/Antenna+Theory\%3A+Analysis+and+Design\%2C+4th+Edition-p-9781118642061}{C. A. Balanis, Antenna Theory} — the standard reference for fields, far-field distance and polarisation.
+\item \href{https://www.ne.jp/asahi/hamradio/je9pel/satslist.htm}{JE9PEL satellite frequency list} — the community list of amateur-satellite frequencies and modes.
+\end{itemize}

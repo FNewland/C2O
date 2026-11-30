@@ -35,15 +35,15 @@ proceeding.
 **GO/NO-GO:** OBC responding in NOMINAL
 
 ### Step 2 — Check CPU Utilization
-**TC:** `GET_PARAM(param_id=0x0302)` (Service 20, Subtype 3) — CPU load
+**TC:** `GET_PARAM(param_id=0x0302)` (Service 20, Subtype 1) — CPU load
 **Verify:** `obdh.cpu_load` (0x0302) in range [10%, 50%] within 10s
 **Action:** Record baseline CPU load. Nominal idle load is approximately 15-25%. Higher values indicate background tasks running.
 **GO/NO-GO:** CPU load within acceptable range
 
 ### Step 3 — Verify Memory Status
-**TC:** `GET_PARAM(param_id=0x0303)` (Service 20, Subtype 3) — mass-memory usage (`obdh.mmm_used`)
-**TC:** `GET_PARAM(param_id=0x031E)` (Service 20, Subtype 3) — memory error count, correctable + uncorrectable (`obdh.mem_errors`)
-**TC:** `GET_PARAM(param_id=0x0319)` (Service 20, Subtype 3) — single-event upset counter (`obdh.seu_count`)
+**TC:** `GET_PARAM(param_id=0x0303)` (Service 20, Subtype 1) — mass-memory usage (`obdh.mmm_used`)
+**TC:** `GET_PARAM(param_id=0x031E)` (Service 20, Subtype 1) — memory error count, correctable + uncorrectable (`obdh.mem_errors`)
+**TC:** `GET_PARAM(param_id=0x0319)` (Service 20, Subtype 1) — single-event upset counter (`obdh.seu_count`)
 **Verify:** Mass-memory usage < 70% within 10s
 **Verify:** `obdh.mem_errors` (0x031E) reported within 10s --- record as the baseline
 **Verify:** `obdh.seu_count` (0x0319) reported within 10s --- record as the baseline
@@ -51,9 +51,9 @@ proceeding.
 **GO/NO-GO:** Memory error and SEU counters baselined and not incrementing between reads
 
 ### Step 4 — Check TC/TM Packet Counters
-**TC:** `GET_PARAM(param_id=0x0304)` (Service 20, Subtype 3) — TC received counter (`obdh.tc_rx_count`)
-**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 3) — TC rejected counter (`obdh.tc_rej_count`)
-**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 3) — TM generated counter (`obdh.tm_pkt_count`)
+**TC:** `GET_PARAM(param_id=0x0304)` (Service 20, Subtype 1) — TC received counter (`obdh.tc_rx_count`)
+**TC:** `GET_PARAM(param_id=0x0306)` (Service 20, Subtype 1) — TC rejected counter (`obdh.tc_rej_count`)
+**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 1) — TM generated counter (`obdh.tm_pkt_count`)
 **Verify:** TC received counter > 0 (should match ground log) within 10s
 **Verify:** TC rejected counter = 0 (no invalid commands sent) within 10s
 **Verify:** TM generated counter > 0 and incrementing within 10s
@@ -70,9 +70,9 @@ nothing).
 
 ### Step 6 — Verify Autonomous HK Generation
 **Action:** In NOMINAL mode, OBC should generate periodic HK packets autonomously. Wait 60 seconds and verify TM counter increment without ground request.
-**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 3) — TM counter before (`obdh.tm_pkt_count`)
+**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 1) — TM counter before (`obdh.tm_pkt_count`)
 **Action:** Wait 60 seconds. Do not send any TCs.
-**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 3) — TM counter after (`obdh.tm_pkt_count`)
+**TC:** `GET_PARAM(param_id=0x0307)` (Service 20, Subtype 1) — TM counter after (`obdh.tm_pkt_count`)
 **Note:** 0x0307 is the TM packet counter. 0x0312 is the S15 HK store fill
 (`obdh.hktm_buf_fill`), which says nothing about TM generation.
 **Verify:** TM counter has incremented (autonomous HK active) within 10s
@@ -80,7 +80,7 @@ nothing).
 
 ### Step 7 — Verify Watchdog Timer
 **TC:** `OBC_DIAGNOSTIC` (Service 8, Subtype 1, func_id 61) — OBC health report
-**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 3) — last reboot cause (`obdh.last_reboot_cause`)
+**TC:** `GET_PARAM(param_id=0x0316)` (Service 20, Subtype 1) — last reboot cause (`obdh.last_reboot_cause`)
 **Verify:** OBC_DIAGNOSTIC reply byte 5 = 1 (watchdog armed) within 10s --- the reply
 carries mode (byte 0), CPU load (bytes 1-4) and the watchdog state (byte 5). The
 watchdog state is in this reply only; it is not a telemetry parameter (0x0305 is

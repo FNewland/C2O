@@ -1,0 +1,26 @@
+<svg viewBox="0 0 640 220" role="img" aria-label="Making a waterfall. A row of samples is cut into blocks of N. Each block is multiplied by a window, transformed by an FFT, and converted to power in decibels. The power spectra become successive rows of an image with frequency across and time down.">
+    <defs><marker id="c08a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <rect x="10" y="30" width="64" height="24" class="fig-acc" fill-opacity=".15" stroke="currentColor"/><rect x="74" y="30" width="64" height="24" class="fig-acc" fill-opacity=".3" stroke="currentColor"/>
+    <rect x="138" y="30" width="64" height="24" class="fig-acc" fill-opacity=".15" stroke="currentColor"/><rect x="202" y="30" width="64" height="24" class="fig-acc" fill-opacity=".3" stroke="currentColor"/>
+    <rect x="266" y="30" width="34" height="24" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+    <path d="M82 110 Q106 70 130 110" class="fig-sig" fill-opacity=".35" stroke-width="2"/>
+    <rect x="154" y="86" width="56" height="34" rx="5" fill="none" stroke="currentColor"/>
+    <rect x="232" y="82" width="104" height="42" rx="5" fill="none" stroke="currentColor"/>
+    <g stroke="currentColor" fill="none">
+      <path d="M106 54 V70" marker-end="url(#c08a3)"/><path d="M132 103 H152" marker-end="url(#c08a3)"/>
+      <path d="M210 103 H230" marker-end="url(#c08a3)"/><path d="M336 103 H376" marker-end="url(#c08a3)"/>
+    </g>
+    <rect x="380" y="30" width="250" height="160" fill="none" stroke="currentColor"/>
+    <rect x="380" y="30" width="250" height="20" class="fig-noise" fill-opacity=".25"/><rect x="380" y="50" width="250" height="20" class="fig-noise" fill-opacity=".18"/>
+    <rect x="380" y="70" width="250" height="20" class="fig-noise" fill-opacity=".25"/><rect x="380" y="90" width="250" height="20" class="fig-noise" fill-opacity=".2"/>
+    <rect x="500" y="50" width="36" height="40" class="fig-sig" fill-opacity=".55"/>
+    <rect x="488" y="130" width="36" height="40" class="fig-sig" fill-opacity=".55"/>
+    <g font-size="15.5" fill="currentColor" text-anchor="middle">
+      <text x="150" y="22">samples, cut into blocks of N</text>
+      <text x="106" y="134">× window</text>
+      <text x="182" y="108.5">FFT</text>
+      <text x="284" y="99" font-size="14.5">|X[k]|², then</text><text x="284" y="116" font-size="14.5">10·log10</text>
+      <text x="505" y="210">frequency →</text>
+      <text x="505" y="22">one row per block, time ↓</text>
+    </g>
+  </svg>
