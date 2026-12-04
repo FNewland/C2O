@@ -1,0 +1,10 @@
+schema: c2o.data_manifest/1
+files:
+- file: ecss_m_st_40c_r1_abcl.yaml
+  sha256: 5108ab7ade8429ad80e5c0afbc603450fbf6de2370c625c85def0e8b283a714d
+  licence: facts cited from the standard (ECSS documents are free to download; clause
+    content paraphrased, not reproduced)
+- file: ecss_q_st_20c_r2_eidp.yaml
+  sha256: 681e66a72c61d9527ec97a125cba4c70b16bb02f66980374e2ae389e86d7dfa6
+  licence: facts cited from the standard (ECSS documents are free to download; clause
+    content paraphrased, not reproduced)

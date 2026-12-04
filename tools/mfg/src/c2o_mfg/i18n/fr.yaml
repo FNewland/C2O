@@ -1,0 +1,118 @@
+mfg.checks: Vérifications
+mfg.pass: conforme
+mfg.fail: ÉCHEC
+mfg.numbers_written: "Lignes NUMBERS écrites dans {path}"
+mfg.file_written: "fichier écrit dans {path}"
+mfg.table.bom_summary: Synthèse de la nomenclature par ensemble de niveau 1
+mfg.table.cidl: Liste des données des articles de configuration (CIDL)
+mfg.table.cost_lines: Lignes de coût
+mfg.table.cost_summary: Synthèse des coûts
+mfg.table.schedule: Réseau d'activités
+mfg.table.procurement: Plan d'approvisionnement
+mfg.table.traveller: Fiche suiveuse
+mfg.table.abcl: Liste de configuration telle que construite (ABCL)
+mfg.table.discrepancies: Écarts entre la configuration conçue et la configuration construite
+mfg.table.eidp: Index du dossier de données de l'article livré (EIDP)
+mfg.table.integration: État des articles pour l'AIT
+mfg.table.evidence: Preuves de vérification pour se_trace
+mfg.col.pn: Réf. pièce
+mfg.col.ci: Article de configuration
+mfg.col.name: Désignation
+mfg.col.qty: Qté
+mfg.col.mass_kg: Masse (kg)
+mfg.col.cost: "Coût ({currency})"
+mfg.col.items: Articles
+mfg.col.rev: Indice
+mfg.col.level: Niveau
+mfg.col.line: Ligne
+mfg.col.wbs: OT
+mfg.col.dist: Loi de probabilité
+mfg.col.point: Estimation ponctuelle
+mfg.col.mean: Moyenne
+mfg.col.sd: Écart type
+mfg.col.var_share: Part de la variance
+mfg.col.quantity: Grandeur
+mfg.col.monte_carlo: Monte-Carlo
+mfg.col.moments: Moments (approx. normale)
+mfg.col.id: ID
+mfg.col.activity: Activité
+mfg.col.d: Durée
+mfg.col.es: Début au plus tôt
+mfg.col.ef: Fin au plus tôt
+mfg.col.tf: Marge totale
+mfg.col.critical: Critique
+mfg.col.start: Début
+mfg.col.finish: Fin
+mfg.col.lead_p50: Délai d'approvisionnement P50
+mfg.col.lead_conf: "Délai d'approvisionnement P{p}"
+mfg.col.need: Requis pour
+mfg.col.need_date: Date de besoin
+mfg.col.order_by: Commander avant le
+mfg.col.status: État
+mfg.col.float_d: Marge (j)
+mfg.col.flags: Signalements
+mfg.col.n: Étape
+mfg.col.operation: Opération
+mfg.col.station: Poste de travail
+mfg.col.time_h: Durée (h)
+mfg.col.inspection: Inspection
+mfg.col.criteria: Critères
+mfg.col.operator: Opérateur
+mfg.col.inspector: Inspecteur
+mfg.col.result: Résultat
+mfg.col.serial: N° de série
+mfg.col.lot: Lot
+mfg.col.ncr: RNC
+mfg.col.rfw: Dérogation
+mfg.col.kind: Type
+mfg.col.text: Description
+mfg.col.refs: Références
+mfg.col.covered: Couvert
+mfg.col.eidp_item: Élément de l'EIDP
+mfg.col.ref: Référence
+mfg.col.ready: Prêt
+mfg.col.reasons: Motifs
+mfg.col.requirement: Exigence
+mfg.col.note: Remarque
+mfg.eidp.delivery_review_minutes: Procès-verbal de la revue de livraison
+mfg.eidp.acceptance_certificate: Certificat d'acceptation du client (s'il ne figure pas au procès-verbal)
+mfg.eidp.cover_page: Page de garde
+mfg.eidp.table_of_contents: Table des matières
+mfg.eidp.change_record: Registre des modifications
+mfg.eidp.certificate_of_conformity: Certificat de conformité
+mfg.eidp.ncr_list: Liste des RNC et copies des RNC majeurs
+mfg.eidp.abcl: Liste de configuration telle que construite
+mfg.eidp.rfd_rfw_status: Synthèse et état des demandes d'écart et de dérogation
+mfg.eidp.logbook: Journal de bord
+mfg.eidp.product_definition: Documents de définition du produit pour l'intégration, les essais et l'exploitation au niveau supérieur
+mfg.eidp.handling_procedures: Procédures d'emballage, de manutention, de stockage, de transport, de sécurité et de propreté
+mfg.eidp.test_reports: Rapports d'essai, ou leur liste et leur emplacement
+mfg.eidp.gse_list: Équipements de soutien au sol livrés et leurs EIDP
+mfg.eidp.lower_tier_eidps: EIDP ou journaux de bord des unités des fournisseurs de rang inférieur
+mfg.eidp.loose_items: Articles en vrac et non installés
+mfg.eidp.other_data: Autres données utiles (par exemple certificat de propreté)
+mfg.eidp.mip_reports: Rapports des points d'inspection obligatoires
+mfg.status.generated: produit
+mfg.status.supplied: fourni
+mfg.status.missing: manquant
+mfg.yes: "oui"
+mfg.no: "non"
+mfg.col.no: "N°"
+mfg.gen.ncr_list: "produit : {n} RNC ({open} ouverts)"
+mfg.gen.abcl: "produit : {rows} lignes, {disc} écarts"
+mfg.gen.rfw: "produit : {n} dérogations ({approved} approuvées)"
+mfg.gen.mip: "produit : {n} PIO dans {t} fiches suiveuses"
+mfg.check.structure: Structure de la nomenclature
+mfg.check.mass_routes: les deux calculs de masse concordent (arborescence et liste à plat)
+mfg.check.mass_allocation: masse dans l'allocation
+mfg.check.budget: "P{p} dans le budget"
+mfg.check.cpm_paths: la durée CPM est égale au plus long chemin énuméré
+mfg.check.duration: durée dans la limite
+mfg.check.finish_before: "fin avant {m}"
+mfg.check.need_dates: chaque article arrive avant sa date de besoin
+mfg.check.ait_finish: "l'AIT se termine avant {m}"
+mfg.check.inspection: règles d'inspection (pas d'autocontrôle, aucun point d'arrêt franchi)
+mfg.check.discrepancies: chaque écart est couvert par un RNC ou une dérogation approuvée
+mfg.check.measured_mass: la masse mesurée concorde avec le bilan tel que construit
+mfg.check.ci_ready: articles de configuration prêts pour l'intégration
+mfg.check.abcl_covered: écarts de l'ABCL couverts

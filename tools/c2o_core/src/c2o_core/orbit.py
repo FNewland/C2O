@@ -131,6 +131,56 @@ def julian_date(t: datetime) -> float:
     return 2451545.0 + (t - j2000).total_seconds() / 86400.0
 
 
+def gmst(t: datetime | float) -> float:
+    """Greenwich mean sidereal time, rad in [0, 2 pi).
+
+    ``t`` is a UTC datetime or a Julian date (UT1; UTC is used for UT1, an error
+    under 0.9 s of rotation, 0.004 deg). IAU 1982 polynomial in degrees
+    (Vallado, *Fundamentals of Astrodynamics*, eq. 3-45), the form used by the
+    EOSAT-1 simulator, books/S4 and ``tools/adcsbud``.
+    """
+    jd = t if isinstance(t, (int, float)) else julian_date(t)
+    d = float(jd) - 2451545.0
+    T = d / 36525.0
+    g = (280.46061837 + 360.98564736629 * d + 0.000387933 * T * T - T ** 3 / 38710000.0) % 360.0
+    return math.radians(g)
+
+
+def rot3(angle_rad: float) -> np.ndarray:
+    """Passive (frame) rotation about axis 3: ``rot3(gmst(t)) @ r_eci`` is ECEF."""
+    c, s = math.cos(angle_rad), math.sin(angle_rad)
+    return np.array([[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]])
+
+
+def eci_to_ecef(r_eci, t: datetime | float) -> np.ndarray:
+    """Rotate a vector from ECI (TEME / mean of date, polar motion ignored) to ECEF by GMST."""
+    return rot3(gmst(t)) @ np.asarray(r_eci, dtype=float)
+
+
+def ecef_to_eci(r_ecef, t: datetime | float) -> np.ndarray:
+    return rot3(gmst(t)).T @ np.asarray(r_ecef, dtype=float)
+
+
+def decimal_year(t: datetime) -> float:
+    """Decimal year of a UTC datetime (for IGRF secular variation)."""
+    t = _utc(t)
+    y0 = datetime(t.year, 1, 1, tzinfo=timezone.utc)
+    y1 = datetime(t.year + 1, 1, 1, tzinfo=timezone.utc)
+    return t.year + (t - y0).total_seconds() / (y1 - y0).total_seconds()
+
+
+def magnetic_field_eci(r_eci, t: datetime, model: str = "igrf", nmax: int = 13) -> np.ndarray:
+    """Geomagnetic field vector in ECI at ``r_eci`` (m) and UTC ``t``, T.
+
+    ``model``: ``"igrf"`` (IGRF-14 to degree ``nmax``), ``"igrf_dipole"`` or
+    ``"dipole"`` (axial); see :mod:`c2o_core.geomag`.
+    """
+    from . import geomag  # local import: geomag reads a shipped table
+    R = rot3(gmst(t))
+    b = geomag.field_ecef(R @ np.asarray(r_eci, dtype=float), decimal_year(t), model, nmax)
+    return R.T @ b
+
+
 def sun_ecliptic(t: datetime) -> tuple[float, float, float]:
     """(apparent ecliptic longitude rad, mean obliquity rad, distance m) by the USNO formula."""
     d = julian_date(t) - 2451545.0

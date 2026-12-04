@@ -1,0 +1,76 @@
+schema: c2o.eosat1_extensions/1
+# Launch-interface values EOSAT-1's configs do not define, as used by
+# books/V2-launch-interfaces-procurement (EOSAT1_EXTENSIONS.md, NUMBERS.md, Ch. 4, 10).
+# The loader labels them [EXTENSION]. Nothing here changes a configured value.
+volume: V2
+extensions:
+  - key: v2.s1e10.cg_wet_x
+    value: 0.0
+    unit: mm
+    reason: "Wet CG, body X, stowed (S1 extension E-10 as used in V2 Ch. 4 Table 4.1)"
+    source: "books/V2 chapters/04 Table 4.1; analysis/ch04_dispenser_fit.py cg = (0.0, -5.1, 0.4) mm"
+  - key: v2.s1e10.cg_wet_y
+    value: -5.1
+    unit: mm
+    reason: "Wet CG, body Y (S1 E-10)"
+    source: "books/V2 chapters/04 Table 4.1"
+  - key: v2.s1e10.cg_wet_z
+    value: 0.4
+    unit: mm
+    reason: "Wet CG, body Z (S1 E-10)"
+    source: "books/V2 chapters/04 Table 4.1"
+  - key: v2.s1e10.propellant_cg_z
+    value: 52.0
+    unit: mm
+    reason: "Propellant centroid on the Z axis (S1 E-10 layout), for the dry CG"
+    source: "books/V2 analysis/ch04_dispenser_fit.py (propellant at z = +52 mm)"
+  - key: v2.s1e10.wing_stack_centroid_y
+    value: 123.0
+    unit: mm
+    reason: "Stowed wing stack centroid distance from the XZ centre plane (S1 E-10)"
+    source: "books/V2 chapters/04 Table 4.1"
+  - key: v2.s1e10.wing_stack_thickness
+    value: 10.0
+    unit: mm
+    reason: "Stowed wing stack thickness on each +-Y face (S1 E-10)"
+    source: "books/V2 chapters/04 Table 4.1"
+  - key: v2.a5.ejection_velocity
+    value: 1.5
+    unit: m/s
+    reason: "[ASSUMPTION A5] dispenser ejection velocity, inside the EXOpod Fig. 15 band 1.2-2.4 m/s"
+    source: "books/V2 EOSAT1_EXTENSIONS.md X6; NUMBERS.md A5"
+  - key: v2.x6.detumble_sweep_rate
+    value: 14.0
+    unit: deg/s
+    reason: "Initial tumble the aocs.yaml B-dot sweep was run from (comment, not a config key); envelops the 10 deg/s dispenser case"
+    source: "books/V2 EOSAT1_EXTENSIONS.md X6; sim/configs/eosat1/subsystems/aocs.yaml bdot sweep comment"
+  - key: v2.leop.power_stabilize
+    value: 30.0
+    unit: s
+    reason: "POWER_STABILIZE step after the separation timer (manual/09_leop.md section 3.1)"
+    source: "books/V2 analysis/ch10_inhibits.py D_STAB"
+  - key: v2.leop.antenna_deploy
+    value: 60.0
+    unit: s
+    reason: "ANTENNA_DEPLOY step (manual/09_leop.md section 3.1)"
+    source: "books/V2 analysis/ch10_inhibits.py D_ANT"
+  - key: v2.leop.beacon_start
+    value: 10.0
+    unit: s
+    reason: "BEACON_START step before the first emission (manual/09_leop.md section 3.1)"
+    source: "books/V2 analysis/ch10_inhibits.py D_BEACON"
+  - key: v2.x8.tx_timer
+    value: 2700.0
+    unit: s
+    reason: "X8 proposed transmitter-enable timer (author to rule)"
+    source: "books/V2 EOSAT1_EXTENSIONS.md X8"
+  - key: v2.x8b.deploy_timer
+    value: 1860.0
+    unit: s
+    reason: "X8b proposed deployables timer with tolerance margin (author to rule)"
+    source: "books/V2 EOSAT1_EXTENSIONS.md X8b"
+  - key: v2.x8b.tx_timer
+    value: 2760.0
+    unit: s
+    reason: "X8b proposed transmitter-enable timer with tolerance margin (author to rule)"
+    source: "books/V2 EOSAT1_EXTENSIONS.md X8b"

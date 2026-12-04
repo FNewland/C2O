@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-web"
+version = "0.1.0"
+description = "C2O engineering tools on the web: one page per installed tool (case editor generated from the case schema, EOSAT-1 examples, runs in a confined child process, checks, figures and NUMBERS rows), for tools.<domain> on c2o.live."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["aiohttp>=3.9", "pyyaml"]
+
+[project.optional-dependencies]
+iap = ["PyJWT[crypto]>=2.8"]
+test = ["pytest", "pytest-asyncio", "PyJWT[crypto]>=2.8"]
+
+[project.scripts]
+c2o-web = "c2o_web.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_web = ["i18n/*.yaml", "static/*.js", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore:It is recommended to use web.AppKey", "ignore:It is recommended to use web.RequestKey"]

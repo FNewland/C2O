@@ -1,0 +1,4 @@
+schema: c2o.webfake.square/1
+title: A small square
+x: 3
+limit: 100

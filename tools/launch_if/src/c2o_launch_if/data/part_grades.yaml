@@ -1,0 +1,16 @@
+schema: c2o.launch_if.part_grades/1
+id: part-grades
+title: EEE part and unit quality grades used on procurement sheets
+note: >
+  An ordered list (rank 1 = lowest assurance). The sheet uses it to sort and to check an item
+  against a minimum grade the case asks for. The documents named here define the grades; their
+  clauses were not re-read for this file, so every row has status C (to confirm before a volume
+  cites the definition). Export classification is NOT a grade: the sheet leaves that field for
+  volume L1 (TOOL_MAP T19).
+grades:
+  commercial:  {rank: 1, description: "Commercial off-the-shelf (COTS), manufacturer's standard flow, no screening", reference: "manufacturer data sheet", status: C}
+  industrial:  {rank: 2, description: "Industrial temperature range, manufacturer's standard flow", reference: "manufacturer data sheet", status: C}
+  automotive:  {rank: 3, description: "Automotive qualified (AEC-Q100 integrated circuits, AEC-Q101 discretes, AEC-Q200 passives)", reference: "Automotive Electronics Council, AEC-Q100 / Q101 / Q200", status: C}
+  military:    {rank: 4, description: "Military grade (for example MIL-PRF-38535 class Q, MIL-PRF-19500 JANTX)", reference: "MIL-PRF-38535; MIL-PRF-19500", status: C}
+  space:       {rank: 5, description: "Space grade (for example MIL-PRF-38535 class V, ESCC qualified, NASA EEE-INST-002 level 1)", reference: "MIL-PRF-38535; ESCC 9000 series; NASA EEE-INST-002", status: C}
+  unit-heritage: {rank: 3, description: "A unit (not a part) bought with flight heritage and an acceptance test report from its supplier", reference: "supplier datasheet and heritage list", status: C}

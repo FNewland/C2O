@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: d2-cost-p50
+title: EOSAT-1 cost Monte Carlo P50 from the PFM BOM + WBS lines (200 000 draws, seed 20261201), kCAD
+method: c2o_mfg.benchfns:case_value
+inputs: {case: examples/eosat1/eosat1_cost.yaml, key: percentiles.P50}
+expected: 2126
+tolerance: {abs: 0.5}
+citation: "consistency with books/D2 NUMBERS 4.5 (P50 2 126 kCAD) and analysis/baseline_results.json H4 p50 2126.04"
+date_checked: 2026-12-04
+status: consistency

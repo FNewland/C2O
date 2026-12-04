@@ -1,0 +1,11 @@
+# Build context = the repository root (see Dockerfile). Only these enter the image.
+*
+!tools/
+!sim/configs/eosat1/
+!books/O1-*/numbers.json
+!design/docs/assets/fonts/
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+tools/*/tests/
+tools/*/build/

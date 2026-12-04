@@ -1,0 +1,31 @@
+schema: c2o.benchmark/1
+id: v2-ch04-tipoff
+title: EOSAT-1 unguided tip-off bound, 12.40 kg, 1.5 m/s, 5.1 mm, I_xx 0.180 kg m2 (deg/s)
+method: c2o_launch_if.benchfns:tipoff_bound_deg_s
+inputs:
+  mass: 12.4
+  velocity: 1.5
+  offset:
+  - 0.0
+  - -0.0051
+  - 0.0
+  inertia:
+  - - 0.18
+    - 0
+    - 0
+  - - 0
+    - 0.15
+    - 0
+  - - 0
+    - 0
+    - 0.06
+output_unit: ''
+expected: 30.2
+tolerance:
+  abs: 0.05
+citation: consistency with books/V2-launch-interfaces-procurement analysis/ch04_dispenser_fit.py tip.unguided_bound (30.2
+  deg/s, diagonal inertia)
+url: ''
+date_checked: '2026-12-04'
+status: consistency
+note: regression; no published case found, so the tip-off method stays an engineering estimate

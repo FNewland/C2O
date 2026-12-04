@@ -299,7 +299,7 @@ Deferred: 3 (reason in the Fix column).
 | step 1 | SPACON: Verify OBC status: HK_REQUEST(sid=4) (S3.27) | screen | MCS › OBD › obdh.mode (0x0300); MCS › OBD › obdh.cpu_load (0x0302); MCS › OBD › obdh.uptime (0x0308) |  |  |
 | step 2 | EPS: Verify EPS health: HK_REQUEST(sid=1) | screen | MCS › EPS › eps.bat_soc (0x0101); MCS › EPS › eps.bus_voltage (0x0105); MCS › EPS › eps.power_gen (0x0107); MCS › EPS › eps.power_cons (0x0106) |  |  |
 | step 3 | AOCS: Verify AOCS pointing: HK_REQUEST(sid=2) | screen | MCS › AOC › aocs.mode (0x020F); MCS › AOC › aocs.att_error (0x0217); MCS › AOC › aocs.rate_roll (0x0204); MCS › AOC › aocs.rate_yaw (0x0206) |  |  |
-| step 4 | TT&C: Establish the link: TTC_SWITCH_PRIMARY (S8.1) | screen | MCS › TTC › ttc.link_status (0x0501); MCS › TTC › ttc.rssi (0x0502); MCS › TTC › ttc.link_margin (0x0503) |  |  |
+| step 4 | TT&C: Establish the link; no transponder switch at a routine pass (keep the selected unit) | screen | MCS › TTC › ttc.link_status (0x0501); MCS › TTC › ttc.rssi (0x0502); MCS › TTC › ttc.link_margin (0x0503) |  |  |
 | step 5 | SPACON: Full housekeeping collection: HK_REQUEST (S3.27) of SIDs 1 EPS, 2 AOCS, 3 TCS, 4 OBDH, 5 Payload, 6… | screen | MCS › PUS › S3 HK (Observed column); MCS › FDR › Alarm / anomaly journal |  |  |
 | step 6 | Payload: Payload preparation, only if imaging or a downlink is planned: PAYLOAD_SET_MODE(mode=1) STANDBY (S… | screen | MCS › PLD › payload.mode (0x0600); MCS › TCS › tcs.cooler_fpa (0x040C); MCS › PLD › payload.store_used (0x0604) |  |  |
 | step 7 | FD: Pass readiness declaration: poll each position GO / NO-GO | screen | MCS › bottom drawer › GO/NO-GO; Manual 10 › GO/NO-GO call matrix |  |  |
@@ -404,10 +404,10 @@ Deferred: 3 (reason in the Fix column).
 | # | Question | Answerable? | Where | Gap | Fix |
 |---|---|---|---|---|---|
 | step 1 | Verify OBC status and the link: HK_REQUEST(sid=4), HK_REQUEST(sid=6) (S3.27) | screen | MCS › OBD › obdh.mode (0x0300); MCS › OBD › obdh.cpu_load (0x0302); MCS › TTC › ttc.link_margin (0x0503) |  |  |
-| step 2 | Read the clock, its reference and the slant range: REQUEST_TIME (S9.2), HK_REQUEST(sid=6), HK_REQUEST(sid=4) | screen (was not at all) | MCS › PUS › S9 TIME (time correlation); MCS › PUS › S9 TIME › One-way light time; MCS › TTC › Ground station network; MCS › OBD › obdh.obc_time (0x0309); MCS › OBD › obdh.obc_time_fine (0x0A12); MCS › OBD › obdh.time_ref (0x0A13) | The row computed OWLT from ttc.range_km (0x0509), which no HK SID carries and the console does not show. | PUS page, S9 TIME: one-way light time from the ground's own geometry; TT&C page, Ground station network: range and OWLT. Printed row and LEOP-006 card reworded. |
+| step 2 | Read the clock, its reference and the slant range: REQUEST_TIME (S9.129), HK_REQUEST(sid=6), HK_REQUEST(sid=4) | screen (was not at all) | MCS › PUS › S9 TIME (time correlation); MCS › PUS › S9 TIME › One-way light time; MCS › TTC › Ground station network; MCS › OBD › obdh.obc_time (0x0309); MCS › OBD › obdh.obc_time_fine (0x0A12); MCS › OBD › obdh.time_ref (0x0A13) | The row computed OWLT from ttc.range_km (0x0509), which no HK SID carries and the console does not show. | PUS page, S9 TIME: one-way light time from the ground's own geometry; TT&C page, Ground station network: range and OWLT. Printed row and LEOP-006 card reworded. |
 | step 3 | Calculate the time delta: Δt = T_obc − (T_ground − OWLT) | screen (was not at all) | MCS › PUS › S9 TIME (time correlation); Manual 12 Time › §9 Reading the correlation on the console | The delta needed OWLT, which no screen gave. | PUS page, S9 TIME: Δt = T_obc − (T_ground − OWLT). |
-| step 4 | Send the time update: SET_TIME(cuc_seconds=T_corrected) (S9.1), with T_corrected = T_ground at send + OWLT … | screen | MCS › PUS › S9 TIME (time correlation); MCS › bottom drawer › Command history |  |  |
-| step 5 | Verify the time accuracy: REQUEST_TIME (S9.2), HK_REQUEST(sid=4) | screen | MCS › PUS › S9 TIME (time correlation); MCS › OBD › obdh.time_ref (0x0A13); MCS › OBD › obdh.mode (0x0300) |  |  |
+| step 4 | Send the time update: SET_TIME(cuc_seconds=T_corrected) (S9.128), with T_corrected = T_ground at send + OWL… | screen | MCS › PUS › S9 TIME (time correlation); MCS › bottom drawer › Command history |  |  |
+| step 5 | Verify the time accuracy: REQUEST_TIME (S9.129), HK_REQUEST(sid=4) | screen | MCS › PUS › S9 TIME (time correlation); MCS › OBD › obdh.time_ref (0x0A13); MCS › OBD › obdh.mode (0x0300) |  |  |
 | step 6 | Validate the clock rate: a second time report (S9.2) and SID 4 sample after a known ground interval | screen | MCS › PUS › S9 TIME (time correlation); Manual 12 Time › §5 Drift model |  |  |
 | step 6a | Path B, GPS time discipline, once the receiver has a fix: HK_ENABLE(sid=12) (S3.5), then OBC_GPS_TIME_SYNC … | screen | MCS › AOC › aocs.gps_fix (0x0274); MCS › OBD › obdh.time_ref (0x0A13); MCS › OBD › obdh.time_since_sync_s (0x0A14); MCS › bottom drawer › Command history |  |  |
 | step 7 | Confirm time-stamping and log: HK_REQUEST(sid=4) | screen | MCS › OBD › obdh.uptime (0x0308); MCS › OBD › obdh.active_obc (0x030C); MCS › OBD › obdh.time_ref (0x0A13); MCS › bottom drawer › Events |  |  |
@@ -434,7 +434,7 @@ Deferred: 3 (reason in the Fix column).
 | step 3 | EPS / AOCS: Energise the AOCS suite line and enable its HK: EPS_POWER_ON(line_index=7) (func 19), then HK_E… | screen | MCS › EPS › eps.pl_aocs_wheels (0x0117) |  |  |
 | step 4 | AOCS: Both DETUMBLE legs first, and the GPS receiver: S2_AOCS_MAGNETOMETER(device_id=521, state=1), MTQ_ENA… | screen | MCS › AOC › aocs.mtq_enabled (0x025E); MCS › bottom drawer › Command history |  |  |
 | step 5 | AOCS: Command DETUMBLE: AOCS_SET_MODE(mode=2) (S8.1 func_id 0) — mode 2 = DETUMBLE | screen | MCS › AOC › aocs.mode (0x020F); MCS › AOC › aocs.mag_enabled (0x025C); MCS › AOC › aocs.mag_field_total (0x0277); MCS › AOC › aocs.rate_roll (0x0204); MCS › bottom drawer › Command history |  |  |
-| step 6 | EPS: Confirm the exit power state: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0260) (S20.3) | screen | MCS › AOC › aocs.wheels_enabled (0x0260); MCS › EPS › eps.pl_payload (0x0113); MCS › EPS › eps.pl_fpa_cooler (0x0114); MCS › EPS › eps.pl_prop (0x014A) |  |  |
+| step 6 | EPS: Confirm the exit power state: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0260) (S20.1) | screen | MCS › AOC › aocs.wheels_enabled (0x0260); MCS › EPS › eps.pl_payload (0x0113); MCS › EPS › eps.pl_fpa_cooler (0x0114); MCS › EPS › eps.pl_prop (0x014A) |  |  |
 | q7 | Phase (0x0129) | screen | MCS › EPS › eps.spacecraft_phase (0x0129) |  |  |
 | q8 | Wheels enabled (aocs.wheels_enabled 0x0260) | screen | MCS › AOC › aocs.wheels_enabled (0x0260) |  |  |
 | q9 | SoC | screen | MCS › EPS › eps.bat_soc (0x0101); MCS › TCS › tcs.temp_battery (0x0407) |  |  |
@@ -446,7 +446,7 @@ Deferred: 3 (reason in the Fix column).
 | step 1 | Record the initial body rates: HK_REQUEST(sid=2) (S3.27) | screen | MCS › AOC › aocs.mode (0x020F); MCS › AOC › aocs.rate_roll (0x0204); MCS › AOC › aocs.rate_pitch (0x0205); MCS › AOC › aocs.rate_yaw (0x0206) |  |  |
 | step 2 | Monitor rate damping — command nothing: HK_REQUEST(sid=2) again at T+5 min | screen | MCS › AOC › aocs.mag_field_total (0x0277) |  |  |
 | step 3 | Observe the automatic transition to COARSE_SUN: body rates below 0.5°/s for 30 s → the AOCS hands itself ov… | screen | MCS › AOC › aocs.mode (0x020F); MCS › bottom drawer › Events |  |  |
-| step 4 | Verify the sun hold: HK_REQUEST(sid=2) every 60 s for 5 min, GET_PARAM(param_id=0x0215) (S20.3) | screen | MCS › AOC › aocs.css_sun_confidence (0x0215); MCS › AOC › aocs.att_error (0x0217); MCS › AOC › aocs.rate_roll (0x0204); MCS › AOC › aocs.rate_pitch (0x0205) |  |  |
+| step 4 | Verify the sun hold: HK_REQUEST(sid=2) every 60 s for 5 min, GET_PARAM(param_id=0x0215) (S20.1) | screen | MCS › AOC › aocs.css_sun_confidence (0x0215); MCS › AOC › aocs.att_error (0x0217); MCS › AOC › aocs.rate_roll (0x0204); MCS › AOC › aocs.rate_pitch (0x0205) |  |  |
 | step 5 | Verify power generation in the hold: HK_REQUEST(sid=1) | screen | MCS › EPS › eps.power_gen (0x0107); MCS › EPS › eps.eclipse_flag (0x0108); MCS › EPS › eps.bat_soc (0x0101) |  |  |
 | step 6 | Log the final AOCS state: rates, attitude error, CSS confidence, power. The spacecraft stays in COARSE_SUN:… | screen | MCS › AOC page; MCS › EPS › Power flow |  |  |
 
@@ -560,7 +560,7 @@ Deferred: 3 (reason in the Fix column).
 | # | Question | Answerable? | Where | Gap | Fix |
 |---|---|---|---|---|---|
 | step 1 | Baseline bus voltage — HK_REQUEST(sid=1) (S3.27) | screen | MCS › EPS › eps.bus_voltage (0x0105) |  |  |
-| step 2 | Battery V & SoC — GET_PARAM(param_id=0x0100), GET_PARAM(param_id=0x0101) (S20.3) | screen | MCS › EPS › eps.bat_voltage (0x0100); MCS › EPS › eps.bat_soc (0x0101) |  |  |
+| step 2 | Battery V & SoC — GET_PARAM(param_id=0x0100), GET_PARAM(param_id=0x0101) (S20.1) | screen | MCS › EPS › eps.bat_voltage (0x0100); MCS › EPS › eps.bat_soc (0x0101) |  |  |
 | step 3 | Solar array sunlit performance — HK_REQUEST(sid=1), sunlit and sun-pointed | screen | MCS › EPS › eps.power_gen (0x0107) |  |  |
 | step 4 | Eclipse discharge — HK_REQUEST(sid=1) at entry and at mid-eclipse | screen | MCS › EPS › eps.power_gen (0x0107); MCS › EPS › eps.bat_soc (0x0101); MCS › EPS › eps.bus_voltage (0x0105); MCS › EPS › Projections › Next eclipse |  |  |
 | step 5 | Eclipse-exit charge recovery — HK_REQUEST(sid=1) at exit + 5 min | screen | MCS › EPS › eps.power_gen (0x0107); MCS › EPS › eps.bat_soc (0x0101); MCS › EPS › Projections › Next eclipse |  |  |
@@ -577,7 +577,7 @@ Deferred: 3 (reason in the Fix column).
 | step 3 | Eclipse profile — HK_REQUEST(sid=3) at entry, mid-eclipse and exit | screen | MCS › TRD (trends); MCS › EPS › Projections › Next eclipse; MCS › TCS › tcs.temp_obc (0x0406); MCS › TCS › tcs.temp_battery (0x0407) |  |  |
 | step 4 | Battery heater circuit, line first: record eps.pl_htr_bat (0x0115); EPS_POWER_ON(line_index=5) (S8.1 func 1… | screen | MCS › EPS › eps.pl_htr_bat (0x0115); MCS › TCS › tcs.temp_battery (0x0407) |  |  |
 | step 5 | OBC heater circuit, line first: record eps.pl_htr_obc (0x0116); EPS_POWER_ON(line_index=6); HEATER_OBC(on=1… | screen | MCS › EPS › eps.pl_htr_obc (0x0116); MCS › TCS › tcs.temp_obc (0x0406) |  |  |
-| step 6 | Read the heater thermostat thresholds — GET_PARAM(param_id=0x0330), GET_PARAM(param_id=0x0331) (S20.3) | screen | MCS › TCS › tcs.setpoint_bat (0x0330); MCS › TCS › tcs.setpoint_obc (0x0331) |  |  |
+| step 6 | Read the heater thermostat thresholds — GET_PARAM(param_id=0x0330), GET_PARAM(param_id=0x0331) (S20.1) | screen | MCS › TCS › tcs.setpoint_bat (0x0330); MCS › TCS › tcs.setpoint_obc (0x0331) |  |  |
 | step 7 | FPA cooler interface before activation — GET_PARAM(param_id=0x040C), GET_PARAM(param_id=0x0114) | screen | MCS › TCS › tcs.cooler_fpa (0x040C); MCS › EPS › eps.pl_fpa_cooler (0x0114); MCS › TCS › tcs.temp_fpa (0x0408) |  |  |
 | step 8 | Compile the thermal baseline report: minimum, maximum and mean of each zone over one orbit, against the the… | screen | MCS › TRD (trends); Manual 03 TCS › §4 Temperature zones | Trends plots each zone over a chosen window; minimum, maximum and mean are read off the plot or the CSV export. | Linked to Trends (24 h window, EXPORT CSV). |
 | q9 | GO COM-005 | n/a |  |  |  |
@@ -607,7 +607,7 @@ Deferred: 3 (reason in the Fix column).
 | step 3 | Switch to the redundant transponder: TTC_SWITCH_REDUNDANT (func 64) | screen | MCS › TTC › ttc.link_status (0x0501); MCS › TTC › ttc.rssi (0x0502); MCS › TTC › ttc.mode (0x0500) |  |  |
 | step 4 | Redundant transponder performance: HK_REQUEST(sid=6) | screen | MCS › TTC › ttc.link_margin (0x0503) |  |  |
 | step 5 | Restore the primary: TTC_SWITCH_PRIMARY (func 63) | screen | MCS › TTC › ttc.link_status (0x0501); MCS › TTC › ttc.rssi (0x0502); MCS › TTC › ttc.mode (0x0500) |  |  |
-| step 6 | Command throughput: six rapid GET_PARAM(param_id=0x0105) … GET_PARAM(param_id=0x010A) (S20.3), then GET_PAR… | screen | MCS › EPS › eps.bus_voltage (0x0105); MCS › EPS › eps.bat_capacity_wh (0x010A); MCS › OBD › obdh.tc_rej_count (0x0306) |  |  |
+| step 6 | Command throughput: six rapid GET_PARAM(param_id=0x0105) … GET_PARAM(param_id=0x010A) (S20.1), then GET_PAR… | screen | MCS › EPS › eps.bus_voltage (0x0105); MCS › EPS › eps.bat_capacity_wh (0x010A); MCS › OBD › obdh.tc_rej_count (0x0306) |  |  |
 | step 7 | Multi-station verification on later passes: repeat steps 1–2 over each station of the network | screen | MCS › TTC › Ground station network; MCS › TTC › ttc.link_margin (0x0503); Planner › Next contacts |  |  |
 | step 8 | Compile the link budget report: margin against elevation and against rate tier for each station, compared w… | screen | MCS › TTC › Predicted vs measured link; Manual 05 TTC › §5.3 Per-station link budget; Link budget (Wikipedia) |  |  |
 | step 9 | Safe the link: TTC_SET_DATA_RATE(rate=0), TTC_SET_DOWNLINK_MODE(on=0), TTC_SWITCH_PRIMARY, HK_REQUEST(sid=6) | screen | MCS › TTC › ttc.tm_tier (0x0539); MCS › TTC › ttc.tm_tier_cmd (0x053A); MCS › TTC › ttc.downlink_mode (0x053C); MCS › TTC › ttc.beacon_mode (0x0521) |  |  |
@@ -617,7 +617,7 @@ Deferred: 3 (reason in the Fix column).
 | # | Question | Answerable? | Where | Gap | Fix |
 |---|---|---|---|---|---|
 | step 1 | Verify the OBC mode: HK_REQUEST(sid=4) (S3.27) | screen | MCS › OBD › obdh.mode (0x0300) |  |  |
-| step 2 | CPU utilisation: GET_PARAM(param_id=0x0302) (S20.3) | screen | MCS › OBD › obdh.cpu_load (0x0302) |  |  |
+| step 2 | CPU utilisation: GET_PARAM(param_id=0x0302) (S20.1) | screen | MCS › OBD › obdh.cpu_load (0x0302) |  |  |
 | step 3 | Memory status: GET_PARAM(param_id=0x0303) (obdh.mmm_used), GET_PARAM(param_id=0x031E) (obdh.mem_errors), GE… | screen | MCS › OBD › obdh.mmm_used (0x0303); MCS › OBD › obdh.mem_errors (0x031E); MCS › OBD › obdh.seu_count (0x0319) |  |  |
 | step 4 | TC/TM packet counters: GET_PARAM(param_id=0x0304), GET_PARAM(param_id=0x0306), GET_PARAM(param_id=0x0307) | screen | MCS › OBD › obdh.tc_rx_count (0x0304); MCS › OBD › obdh.tc_rej_count (0x0306); MCS › OBD › obdh.tm_pkt_count (0x0307) |  |  |
 | step 5 | Confirm NOMINAL-mode services — no mode command: commanding the mode you are in proves nothing | screen | MCS › OBD › obdh.mode (0x0300); MCS › OBD › obdh.cpu_load (0x0302) |  |  |
@@ -630,9 +630,9 @@ Deferred: 3 (reason in the Fix column).
 
 | # | Question | Answerable? | Where | Gap | Fix |
 |---|---|---|---|---|---|
-| step 1 | Enable and inventory S12 monitoring: MON_ENABLE (S12.1), MON_REPORT_DEFS (S12.12) | screen | MCS › FDR › On-board monitoring (S12); MCS › PUS › S12 MONITOR; ECSS-E-ST-70-41C — Packet Utilization Standard (PDF) |  |  |
-| step 2 | Inventory the S19 event-action table: EA_REPORT_DEFS (S19.8) | screen | MCS › AOC › aocs.h_env_frac (0x02BA); MCS › bottom drawer › Events |  |  |
-| step 3 | FDIR summary telemetry: GET_PARAM(param_id=0x0700), GET_PARAM(param_id=0x0701) (S20.3) | screen | MCS › FDR › fdir.level (0x0700); MCS › FDR › fdir.active_alarms (0x0701) |  |  |
+| step 1 | Enable and inventory S12 monitoring: MON_ENABLE (S12.15), MON_REPORT_DEFS (S12.8) | screen | MCS › FDR › On-board monitoring (S12); MCS › PUS › S12 MONITOR; ECSS-E-ST-70-41C — Packet Utilization Standard (PDF) |  |  |
+| step 2 | Inventory the S19 event-action table: EA_REPORT_DEFS (S19.10) | screen | MCS › AOC › aocs.h_env_frac (0x02BA); MCS › bottom drawer › Events |  |  |
+| step 3 | FDIR summary telemetry: GET_PARAM(param_id=0x0700), GET_PARAM(param_id=0x0701) (S20.1) | screen | MCS › FDR › fdir.level (0x0700); MCS › FDR › fdir.active_alarms (0x0701) |  |  |
 | step 4 | Functional test of the commanded load-shed latch: record eps.pl_payload (0x0113), eps.pl_fpa_cooler (0x0114… | screen | MCS › EPS › eps.pl_payload (0x0113); MCS › EPS › eps.pl_fpa_cooler (0x0114); MCS › EPS › eps.pl_ttc_tx (0x0112); MCS › EPS › eps.load_shed_stage (0x0134); MCS › bottom drawer › Events |  |  |
 | step 5 | Confirm no residual protection state: GET_PARAM(param_id=0x0700), HK_REQUEST(sid=1), HK_REQUEST(sid=4) | screen | MCS › FDR › fdir.level (0x0700); MCS › OBD › obdh.mode (0x0300); MCS › EPS › eps.load_shed_stage (0x0134) |  |  |
 
@@ -643,7 +643,7 @@ Deferred: 3 (reason in the Fix column).
 | step 1 | Pre-power-on EPS baseline: HK_REQUEST(sid=1) (S3.27) | screen | MCS › EPS › eps.bus_voltage (0x0105); MCS › EPS › eps.bat_soc (0x0101); MCS › EPS › eps.power_gen (0x0107) |  |  |
 | step 2 | Verify the payload is OFF: HK_REQUEST(sid=5) | screen | MCS › PLD › payload.mode (0x0600) |  |  |
 | step 3 | Energise the line, then STANDBY: EPS_POWER_ON(line_index=3) (S8.1 func_id 19), HK_REQUEST(sid=1), PAYLOAD_S… | screen | MCS › EPS › eps.pl_payload (0x0113); MCS › PLD › payload.mode (0x0600) |  |  |
-| step 4 | Payload power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.3) | screen | MCS › EPS › eps.power_cons (0x0106); MCS › EPS › eps.bus_voltage (0x0105) |  |  |
+| step 4 | Payload power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.1) | screen | MCS › EPS › eps.power_cons (0x0106); MCS › EPS › eps.bus_voltage (0x0105) |  |  |
 | step 5 | Electronics health: HK_REQUEST(sid=5), GET_PARAM(param_id=0x0611), GET_PARAM(param_id=0x0603) | screen | MCS › PLD › payload.imager_status (0x0611); MCS › PLD › payload.imager_temp (0x0603) |  |  |
 | step 6 | FPA temperature before the cooler: GET_PARAM(param_id=0x0601) | screen | MCS › PLD › payload.fpa_temp (0x0601) |  |  |
 | step 7 | Data interface: GET_PARAM(param_id=0x0604), GET_PARAM(param_id=0x0648), GET_PARAM(param_id=0x0647) | screen | MCS › PLD › payload.store_used (0x0604); MCS › PLD › payload.product_count (0x0648); MCS › PLD › payload.product_mb (0x0647) |  |  |
@@ -657,7 +657,7 @@ Deferred: 3 (reason in the Fix column).
 |---|---|---|---|---|---|
 | step 1 | Record the pre-activation state, cooler OFF (cool-down T = 0): HK_REQUEST(sid=3), HK_REQUEST(sid=6), HK_REQ… | screen | MCS › PLD › payload.fpa_temp (0x0601); MCS › TCS › tcs.temp_fpa (0x0408); MCS › PLD › payload.mode (0x0600) |  |  |
 | step 2 | Enable the cooler: FPA_COOLER(on=1) (S8.1 func_id 43), then GET_PARAM(param_id=0x040C), GET_PARAM(param_id=… | screen | MCS › TCS › tcs.cooler_fpa (0x040C); MCS › EPS › eps.pl_fpa_cooler (0x0114) |  |  |
-| step 3 | Cooler power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.3) | screen | MCS › EPS › eps.power_cons (0x0106); MCS › EPS › eps.bus_voltage (0x0105) |  |  |
+| step 3 | Cooler power draw: HK_REQUEST(sid=1), GET_PARAM(param_id=0x0106) (S20.1) | screen | MCS › EPS › eps.power_cons (0x0106); MCS › EPS › eps.bus_voltage (0x0105) |  |  |
 | step 4 | First 5 minutes: GET_PARAM(param_id=0x0601) at T+2 and T+5 min (every minute on WB-5.6-FPA) | screen | MCS › PLD › payload.fpa_temp (0x0601) |  |  |
 | step 5 | Settling: GET_PARAM(param_id=0x0601) at T+10 and T+15 min | screen | MCS › PLD › payload.fpa_temp (0x0601) |  |  |
 | step 6 | Operational temperature: GET_PARAM(param_id=0x0601), GET_PARAM(param_id=0x0610), GET_PARAM(param_id=0x0631)… | screen | MCS › PLD › payload.fpa_temp (0x0601); MCS › PLD › payload.fpa_ready (0x0610); MCS › PLD › payload.fpa_setpoint (0x0631); MCS › PLD › payload.cooler_floor_c (0x064A) |  |  |
@@ -696,7 +696,7 @@ Deferred: 3 (reason in the Fix column).
 | # | Question | Answerable? | Where | Gap | Fix |
 |---|---|---|---|---|---|
 | step 1 | AOCS to FINE_POINT: AOCS_FINE_READY_CHECK (func 89) — the mask must read 0, or mode 5 is refused TM(1,8) — … | screen | MCS › AOC › aocs.mode (0x020F); MCS › AOC › aocs.total_pointing_err_3sig (0x02AA); MCS › AOC › aocs.att_error (0x0217); MCS › AOC › aocs.rate_pitch (0x0205); MCS › bottom drawer › Command history |  |  |
-| step 2 | FPA temperature: GET_PARAM(param_id=0x0601) (S20.3) | screen | MCS › PLD › payload.fpa_temp (0x0601); MCS › PLD › payload.fpa_ready (0x0610) |  |  |
+| step 2 | FPA temperature: GET_PARAM(param_id=0x0601) (S20.1) | screen | MCS › PLD › payload.fpa_temp (0x0601); MCS › PLD › payload.fpa_ready (0x0610) |  |  |
 | step 3 | Payload ready, baselines: HK_REQUEST(sid=5), GET_PARAM(param_id=0x0604), GET_PARAM(param_id=0x0605), GET_PA… | screen | MCS › PLD › payload.store_used (0x0604); MCS › PLD › payload.image_count (0x0605); MCS › PLD › payload.mem_used_mb (0x060B); MCS › PLD › payload.mode (0x0600) |  |  |
 | step 4 | IMAGING: PAYLOAD_SET_MODE(mode=2) (func 26) | screen | MCS › PLD › payload.mode (0x0600) |  |  |
 | step 5 | First capture: PAYLOAD_CAPTURE(scene_id=1, lines=2048) (S8.1 func 28) | screen | MCS › PLD › payload.last_scene_id (0x060C); MCS › PLD › payload.image_count (0x0605) |  |  |
@@ -861,7 +861,7 @@ Deferred: 3 (reason in the Fix column).
 | step 1b | Only if obdh.sw_image (0x0311) = 0 (bootloader): OBC_BOOT_APP (S8.1 func 55) — before any HK_ENABLE or OBC_… | screen | MCS › OBD › obdh.sw_image (0x0311); MCS › bottom drawer › Command history |  |  |
 | step 2 | Post-reboot state: HK_REQUEST(sid=4) | screen | MCS › OBD › obdh.mode (0x0300); MCS › OBD › obdh.cpu_load (0x0302) |  |  |
 | step 3 | All housekeeping: HK_REQUEST (S3.27) of SIDs 1, 2, 3, 4, 5, 6 | screen | MCS › PUS › S3 HK (Observed column) |  |  |
-| step 4 | Time and data integrity: HK_REQUEST(sid=2) for aocs.gps_fix, SET_TIME(cuc_seconds=T_corrected) (S9.1), OBC_… | screen | MCS › OBD › obdh.time_ref (0x0A13); MCS › AOC › aocs.gps_fix (0x0274) |  |  |
+| step 4 | Time and data integrity: HK_REQUEST(sid=2) for aocs.gps_fix, SET_TIME(cuc_seconds=T_corrected) (S9.128), OB… | screen | MCS › OBD › obdh.time_ref (0x0A13); MCS › AOC › aocs.gps_fix (0x0274) |  |  |
 | step 5 | Root-cause indicators: HK_REQUEST(sid=1); review the obdh.cpu_load (0x0302) trend and the EPS data before t… | screen | MCS › OBD › obdh.cpu_load (0x0302); MCS › EPS › eps.bus_voltage (0x0105) |  |  |
 | step 6 | Restore NOMINAL if the OBC is in SAFE: OBC_SET_MODE(mode=0) (S8.1 func 50) | screen | MCS › OBD › obdh.mode (0x0300); MCS › AOC › aocs.mode (0x020F); MCS › OBD › obdh.cpu_load (0x0302) |  |  |
 

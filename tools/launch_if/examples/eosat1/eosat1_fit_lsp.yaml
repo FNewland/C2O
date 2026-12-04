@@ -1,0 +1,17 @@
+schema: c2o.launch_if.fit/1
+title: EOSAT-1 against NASA LSP-REQ-317.01 Rev. B (a CubeSat Launch Initiative route, books/V2 Ch. 1 and 6)
+note: >
+  Exits 1 on purpose: LSP-REQ-317.01 6.2.5 prohibits propulsion and 6.2.4 pressure vessels, and
+  6.2.10 asks for no RF before 45 min. The slot is the CDS 6U for the mass and CG rows.
+dispenser: cds-14.1
+slot: 6U
+rules_from: [lsp-317, cds-14.1]
+spacecraft:
+  name: EOSAT-1
+  mass:
+    - {eosat1: prop.sc_dry_mass_kg}
+    - {eosat1: prop.propellant_mass_kg}
+  propulsion: true
+  pressure_vessel: true
+  timers: {case: eosat1_timeline.yaml, design: X8}
+  inhibits: {case: eosat1_inhibits.yaml, path: rf_corrected}

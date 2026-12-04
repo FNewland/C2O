@@ -1,0 +1,24 @@
+schema: c2o.mfg.traveller/1
+id: TRV-1140-PFM-001
+title: EOSAT-1 PFM separation-switch board traveller
+source: >
+  Board assembly flow for a small through-hole/SMT board under ECSS-Q-ST-70-61C (printed circuit board assembly) with
+  inspection points at board delivery (D4 Ch. 1 QA list: 'mandatory inspection points at board delivery'). Steps,
+  times and records are teaching data [ASSUMPTION].
+item: {pn: EO1-1140, rev: A, serial: EO1-1140-PFM-001, ci: "1140", model: PFM, name: Separation-switch and RBF board}
+workmanship: [ECSS-Q-ST-70-61C, ECSS-Q-ST-70-08C]
+steps:
+  - {n: 10, op: "Kit parts against the board BOM (C1 not fitted)", station: stores, time: "0.5 h", inspection: KIP,
+     criteria: "Parts match the BOM and DCL; C1 DNP", record: {operator: J. Singh, inspector: S. Gagnon, date: 2025-10-20, result: pass}}
+  - {n: 20, op: "Bare-board incoming inspection", station: inspection, time: "0.5 h", inspection: MIP,
+     criteria: "Coupon report accepted; no delamination; dimensions", record: {operator: J. Singh, inspector: S. Gagnon, date: 2025-10-20, result: pass}}
+  - {n: 30, op: "Solder SMT and through-hole parts", station: soldering bench, time: "2 h", inspection: none,
+     criteria: "Per the assembly drawing", record: {operator: J. Singh, date: 2025-10-21, result: done}}
+  - {n: 40, op: "Solder-joint inspection", station: inspection, time: "1 h", inspection: MIP,
+     criteria: "Every joint to the workmanship standard at 4-10x", record: {operator: J. Singh, inspector: S. Gagnon, date: 2025-10-22, result: pass}}
+  - {n: 50, op: "Switch actuation and continuity test (SW1-SW3, RBF)", station: test bench, time: "1 h", inspection: KIP,
+     criteria: "Each switch opens its line when released; RBF opens all three; contact resistance < 50 mOhm", record: {operator: J. Singh, inspector: L. Roy, date: 2025-10-23, result: pass}}
+  - {n: 60, op: "Conformal coat and cure", station: coating booth, time: "24 h", inspection: none,
+     criteria: "Coating thickness per the drawing; switch actuators masked", record: {operator: J. Singh, date: 2025-10-24, result: done}}
+  - {n: 70, op: "Final inspection and serialisation", station: cleanroom, time: "0.5 h", inspection: MIP,
+     criteria: "Board matches the as-built list; serial marked; traveller complete", record: {operator: J. Singh, inspector: M. Bouchard (PA), date: 2025-10-27, result: pass}}

@@ -1,0 +1,211 @@
+# Interface de c2o-web, en français. Chaque clé de en.yaml doit figurer ici (les tests le vérifient).
+site.name: Outils d'ingénierie C2O
+nav.skip: Aller au contenu principal
+nav.label: Site
+nav.all_tools: Tous les outils
+nav.switch_lang: Français
+nav.admin: Utilisation (personnel enseignant)
+nav.crumbs: Vous êtes ici
+who.signed_in: Connecté en tant que
+who.local: ce navigateur
+footer.text: "Outils d'ingénierie C2O, licence MIT. Vos cas sont privés : le personnel enseignant ne voit que des totaux. Téléchargez tout ce que vous voulez garder."
+
+index.title: Outils d'ingénierie
+index.lead: "Des outils qui mènent un satellite de la conception préliminaire à l'exploitation, en passant par l'analyse détaillée, la fabrication et les essais. Chaque outil exécute votre fichier de cas et en montre les vérifications, les valeurs et les figures."
+index.privacy: "Vos cas restent dans votre espace de travail {days} jours après votre dernière modification, et les résultats de chaque exécution {hours} heures. Vous seul y avez accès. Téléchargez ce que vous voulez garder."
+index.chain: De la conception à l'exploitation
+index.spacecdf: "Conception préliminaire et budgets de phase 0/A. Ses valeurs sont le point de départ des outils ci-dessous."
+index.not_installed: pas encore installé
+index.planned: "Prévu ici :"
+index.ops: Contrôle de mission
+index.ops_blurb: Les outils d'exploitation pilotent le satellite que ces outils ont aidé à concevoir.
+index.none: "Aucun outil d'ingénierie n'est encore installé sur ce serveur."
+
+tool.feeds: "Ses résultats alimentent :"
+tool.fed_by: "Il utilise les résultats de :"
+tool.case_type: "Cas {kind}"
+tool.no_examples: Pas encore d'exemple EOSAT-1 pour ce type de cas.
+tool.no_types: Cet outil ne déclare aucun type de cas.
+tool.noscript: "L'éditeur de cas et les résultats demandent JavaScript. Vous pouvez toujours télécharger l'outil et l'exécuter sur votre ordinateur."
+tool.start: Partir d'un exemple EOSAT-1
+tool.start_help: "Exécutez un exemple tel quel (en lecture seule) ou modifiez-en une copie dans votre espace de travail. Les exemples viennent du dossier d'exemples de l'outil."
+tool.mine: Mes cas
+tool.no_cases: Vous n'avez encore aucun cas enregistré pour cet outil.
+tool.loading: Chargement…
+
+btn.run: Exécuter
+btn.edit_copy: Modifier une copie
+btn.new_case: "Nouveau cas {kind} vierge"
+btn.edit: Modifier
+btn.delete: Supprimer
+btn.download: Télécharger
+btn.download_case: Télécharger le cas (YAML)
+btn.download_zip: Télécharger le cas et les résultats (ZIP)
+btn.show: Afficher
+
+cases.name: Fichier de cas
+cases.changed: Dernière modification
+cases.actions: Actions
+cases.confirm_delete: "Supprimer {name} ? Cette action est définitive."
+cases.deleted: "{name} supprimé."
+
+ed.title: Éditeur de cas
+ed.from_example: "Vous modifiez une copie de l'exemple {name}. L'enregistrement place la copie dans votre espace de travail ; l'exemple lui-même ne change pas."
+ed.from_case: "Vous modifiez {name}, de votre espace de travail."
+ed.new: Un nouveau cas. Remplissez les champs, puis enregistrez.
+ed.name: Nom du fichier de cas
+ed.name_hint: "Lettres, chiffres, - et _ seulement, terminé par .yaml. Enregistrer sous un nom existant remplace ce fichier."
+ed.view: Vue de l'éditeur
+ed.form: Formulaire
+ed.yaml: YAML
+ed.yaml_label: Fichier de cas (YAML)
+ed.yaml_hint: "Enregistrer depuis cette vue conserve vos commentaires. Les grandeurs prennent une unité, par exemple « 513 km »."
+ed.form_hint: "Les champs sont produits à partir du fichier de cas et des clés que ce type de cas accepte. Enregistrer depuis le formulaire réécrit le YAML sans les commentaires."
+ed.problems: "À corriger avant l'exécution :"
+ed.line: "(ligne {n})"
+ed.cannot_form: "Le formulaire ne peut pas afficher ce fichier :"
+ed.check: Vérifier
+ed.check_ok: Aucun problème trouvé.
+ed.save: Enregistrer
+ed.save_run: Enregistrer et exécuter
+ed.saved: "Enregistré sous {name}."
+ed.close: Fermer l'éditeur
+ed.discard: Des modifications ne sont pas enregistrées. Fermer l'éditeur quand même ?
+
+form.unit_of: "unité de {key}"
+form.unit: unité
+form.not_number: "Entrez un nombre, par exemple 12.5 ou -3e-4 (point décimal)."
+form.eosat1_ref: "Clé de la configuration EOSAT-1"
+form.eosat1_hint: "La valeur est lue dans la configuration EOSAT-1 au moment de l'exécution (lecture seule)."
+form.use_own: Utiliser plutôt ma propre valeur
+form.remove: Retirer
+form.add_item: Ajouter un élément à
+form.add_field: Ajouter un champ
+form.add_field_hint: "Clés acceptées par ce type de cas que votre cas n'utilise pas encore."
+form.add_field_none: "Votre cas utilise déjà toutes les clés connues de ce type de cas ; choisissez « autre clé » pour en saisir une."
+form.other_key: autre clé…
+form.key_name: nom de la clé
+form.add: Ajouter
+
+runs.none: Aucune exécution pour l'instant. Exécutez un exemple ou l'un de vos cas.
+runs.caption: "Mes exécutions de cet outil ({n}, les plus récentes d'abord)"
+runs.started: Début
+runs.case: Cas
+runs.outcome: Résultat
+runs.actions: Actions
+runs.example: exemple
+runs.queue: "Serveur : {running} exécutions en cours sur {slots}, {waiting} en attente."
+
+run.queued: En attente
+run.running: En cours
+run.timeout: Arrêtée, trop longue
+run.failed: Erreur
+run.not_passed: Non conforme
+run.passed: Conforme
+run.unknown: Inconnu
+run.started: "Exécution de {name} lancée."
+run.finished: "Exécution de {name} terminée : {outcome}."
+
+res.title: Résultats
+res.heading: "Résultat de {name}"
+res.timeout: "L'exécution a dépassé la limite de temps et a été arrêtée. Essayez un cas plus court (moins d'orbites, un pas plus grand)."
+res.error: "L'outil s'est arrêté sur une erreur avant la fin. Le message ci-dessous en donne la raison ; il s'agit le plus souvent d'une erreur dans le fichier de cas."
+res.failed: "{f} vérifications sur {n} ne sont pas satisfaites."
+res.passed: "Les {n} vérifications sont satisfaites."
+res.passed_nochecks: Le cas s'est exécuté. Il ne comporte aucune vérification conforme/non conforme.
+res.denied: "Le cas a demandé un fichier hors de son propre dossier, ce qui n'est pas permis. Nommez des fichiers situés dans le même dossier que le cas."
+res.seconds: "Durée d'exécution : {s} s."
+res.checks: Vérifications
+res.check: Vérification
+res.result: Résultat
+res.detail: Détail
+res.pass: Conforme
+res.fail: Non conforme
+res.view: Graphique
+res.figures: Figures produites par l'outil
+res.figure_alt: "Figure {name} tracée par l'outil. Le graphique et les tableaux de cette page donnent les mêmes valeurs sous forme de texte."
+res.numbers: Valeurs (lignes de NUMBERS.md)
+res.numbers_hint: "Chaque ligne consigne une valeur, son unité, la version de l'outil, une empreinte des entrées et une vérification indépendante."
+res.full: Résultat complet (le rapport de l'outil)
+res.files: Autres fichiers
+res.log: Sortie d'erreur
+res.table: Tableau de résultats
+res.zip_readme: "Outil d'ingénierie C2O {tool}, exécution {run}. case/ contient le fichier de cas tel qu'exécuté ; results/ contient ce que l'outil a écrit : le résultat en Markdown, les lignes de NUMBERS.md, les figures et web_result.json (vérifications et valeurs)."
+
+chart.desc: "Graphique linéaire à {n} séries ({names}). Axe horizontal {x} de {x0} à {x1} ; axe vertical {y} de {y0} à {y1}. Le tableau de données ci-dessous donne les valeurs."
+chart.legend: Légende
+chart.band: Plages ombrées
+chart.bands_list: "(hachurées : {list})"
+chart.data_table: Tableau de données
+chart.sampled: "Un point sur {step} affiché, sur {n}."
+
+view.thermnet.title: Températures des nœuds sur une orbite
+view.testlevels.psd_title: Niveaux d'essai en vibrations aléatoires (densité spectrale d'accélération)
+view.testlevels.srs_title: Spectres de réponse au choc
+view.powerbal.soc_title: État de charge de la batterie
+view.powerbal.dod_title: "État de charge après la plus longue éclipse de chaque jour, à partir d'une batterie pleine (100 % moins la profondeur de décharge)"
+view.powerbal.gen_title: Production moyenne par orbite au fil de l'année
+view.adcsbud.title: Moment cinétique à stocker dans les roues, par source de perturbation
+view.axis.time_min: temps (min)
+view.axis.temp_c: température (°C)
+view.axis.freq_hz: fréquence (Hz)
+view.axis.asd: "DSA (g²/Hz)"
+view.axis.srs: "SRC (g)"
+view.axis.soc_pct: état de charge (%)
+view.axis.day: jour de l'année
+view.axis.power_w: puissance (W)
+view.axis.orbits: temps (orbites)
+view.axis.momentum_mnms: moment cinétique (mN·m·s)
+view.eclipse: Éclipse
+
+admin.title: Utilisation des outils
+admin.only: Cette page est réservée au personnel enseignant.
+admin.privacy: "Des totaux seulement. Personne, pas même le personnel enseignant, ne peut lire ici les cas ou résultats d'une autre personne ; les étudiants les téléchargent pour les remettre."
+admin.workspaces: Espaces de travail
+admin.active: Actifs dans les dernières 24 heures
+admin.cases: Fichiers de cas
+admin.runs: Exécutions conservées
+admin.last24: dans les dernières 24 heures
+admin.disk: Espace disque utilisé
+admin.queue: File d'exécution maintenant
+admin.queue_state: "{running} en cours sur {slots}, {waiting} en attente (limite {queue}) ; {started_total} lancées depuis le démarrage du serveur"
+admin.limits: Limites par exécution
+admin.limits_text: "{t} s, {m} Mo de mémoire, {c} exécutions à la fois"
+admin.by_tool: Par outil
+admin.tool: Outil
+
+auth.title: Connexion requise
+auth.no_token: "Cette page n'est accessible qu'au travers de la connexion C2O. Ouvrez-la depuis https://c2o.live."
+auth.bad_token: Votre connexion n'a pas pu être vérifiée. Rechargez la page ; si le problème persiste, déconnectez-vous puis reconnectez-vous.
+auth.bad_identity: Votre connexion n'a pas fourni de nom de compte utilisable.
+auth.audience_unset: "Le serveur n'est pas encore configuré pour vérifier les connexions (C2O_WEB_IAP_AUDIENCES est vide). Un administrateur doit relancer deploy/gcp/setup.sh, puis rafraîchir la VM sol."
+auth.no_jwt: "Il manque PyJWT au serveur pour vérifier les connexions (installez c2o-web[iap])."
+
+err.case_name: "Les noms de cas utilisent des lettres, des chiffres, - et _ et se terminent par .yaml (par exemple mon_orbite.yaml)."
+err.tool: Cet outil n'existe pas sur ce serveur.
+err.run_id: Cette exécution n'existe pas.
+err.quota: "Votre espace de travail est plein ({mb} Mo). Supprimez d'abord d'anciens cas ou exécutions."
+err.case_too_big: "Un fichier de cas ne peut dépasser {kb} ko."
+err.too_many_cases: "Au plus {n} fichiers de cas par outil."
+err.no_example: Cet exemple n'existe pas.
+err.one_at_a_time: Une de vos exécutions est déjà en cours. Attendez qu'elle se termine.
+err.queue_full: "Le serveur est occupé : trop d'exécutions sont en attente. Réessayez dans une minute."
+err.case_refused: Le cas ne peut pas être exécuté tel quel.
+err.yaml: Le fichier n'est pas du YAML valide.
+err.not_mapping: "Un fichier de cas est une suite de lignes clé : valeur."
+err.no_schema: "Le cas doit avoir une ligne schema, par exemple schema: c2o.thermnet.orbit/1."
+err.path: "Les noms de fichiers d'un cas doivent rester dans le dossier du cas : pas de chemin commençant par /, ~ ou une lettre de lecteur, et pas de .. dans un chemin."
+err.unknown_schema: Cet outil n'a pas de type de cas avec ce schéma.
+err.unknown_key: Ce type de cas n'accepte pas cette clé.
+err.json: La requête n'a pas été comprise.
+err.csrf: La requête a été refusée (elle ne venait pas des pages de ce site).
+err.not_found: Introuvable.
+err.run_busy: Cette exécution est encore en cours.
+err.http: "Erreur du serveur"
+
+meta.phase: Phase de la mission
+meta.element: Élément de l'arborescence produit
+meta.baseline: Référence de configuration
+meta.seeded_from: Valeur reprise de
+meta.not_enforced: "Le contexte de mission et les valeurs reprises du cas sont consignés tels quels ; ils ne sont pas encore vérifiés par rapport à une référence approuvée."
+index.skipped: "Ces outils sont dans le dépôt mais n'ont pas pu être installés sur ce serveur : {names}."

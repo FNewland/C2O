@@ -137,7 +137,8 @@ def test_run_external(tmp_path):
 
 # --- data -----------------------------------------------------------------------
 def test_data_tables(monkeypatch):
-    assert data.verify_all() == {"eclipse_cylindrical_beta0": True}
+    res = data.verify_all()   # igrf14 added 2026-12-04
+    assert res["eclipse_cylindrical_beta0"] is True and all(res.values())
     t = data.table("eclipse_cylindrical_beta0")
     assert t.shape == (15, 3) and data.columns("eclipse_cylindrical_beta0")[0] == "alt_km"
     from c2o_core import orbit

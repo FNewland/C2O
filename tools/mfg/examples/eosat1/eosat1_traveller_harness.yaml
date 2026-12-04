@@ -1,0 +1,42 @@
+schema: c2o.mfg.traveller/1
+id: TRV-1190-PFM-001
+title: EOSAT-1 PFM main harness traveller
+source: >
+  Steps and criteria: D4 Table 13.5 (inspection checklist for the EOSAT-1 protoflight PDM harness; steps assembled
+  from ECSS-Q-ST-70-26C Rev.1, NASA-STD-8739.4A and DUGAN-NEPP); rule PA-05 (D4 Ch. 16): crimps inspected before
+  insertion by a certified inspector who is not the operator. Times and records are teaching data [ASSUMPTION].
+item: {pn: EO1-1190, rev: A, serial: EO1-1190-PFM-001, ci: "1190", model: PFM, name: Main harness}
+workmanship: [ECSS-Q-ST-70-26C Rev.1, NASA-STD-8739.4A]
+prepared_by: AIT lead
+approved_by: PA manager
+steps:
+  - {n: 10, op: "Materials receipt against the wiring list, DML and DCL", station: stores, time: "1 h", inspection: KIP,
+     criteria: "Wire type, size and batch match the wiring list and the DML; connectors and contacts match the DCL; certificates of conformity present",
+     evidence: "Receipt record, CoC", record: {operator: A. Tremblay, inspector: S. Gagnon, date: 2025-10-01, result: pass}}
+  - {n: 20, op: "Crimp tool readiness", station: harness bench, time: "0.25 h", inspection: KIP,
+     criteria: "Crimp tool identity, seal intact, calibration in date, go/no-go check passed this shift", evidence: "Tool logbook",
+     record: {operator: A. Tremblay, inspector: S. Gagnon, date: 2025-10-02, result: pass}}
+  - {n: 30, op: "Set-up samples, four per crimp configuration", station: harness bench, time: "1 h", inspection: MIP,
+     criteria: "Three pulled, each >= 75 % of intrinsic wire strength (24 AWG typical 60 N); fourth retained", evidence: "Project logbook, retained sample",
+     record: {operator: A. Tremblay, inspector: S. Gagnon, date: 2025-10-02, result: pass, measured: "71 / 69 / 72 N"}}
+  - {n: 40, op: "Cut and strip 84 wires to the wiring list", station: harness bench, time: "4 h", inspection: none,
+     criteria: "No nicked, cut or scraped strands; insulation clearance within limits for the size", evidence: "Visual at 4-10x",
+     record: {operator: A. Tremblay, date: 2025-10-03, result: done}}
+  - {n: 50, op: "Crimp 168 contacts; inspect each crimp before insertion", station: harness bench, time: "8 h", inspection: MIP,
+     criteria: "Wire visible in inspection hole; no strands outside barrel; barrel not cracked; insulation clearance correct", evidence: "Traveller stamp (inspector not operator)",
+     record: {operator: A. Tremblay, inspector: S. Gagnon, date: 2025-10-06, result: pass}}
+  - {n: 60, op: "Insert contacts in 20 connectors", station: harness bench, time: "3 h", inspection: KIP,
+     criteria: "Contact seated and retained (retention test); correct cavity per wiring list", evidence: "Traveller stamp",
+     record: {operator: A. Tremblay, inspector: S. Gagnon, date: 2025-10-07, result: pass}}
+  - {n: 70, op: "Bundle on the formboard", station: formboard, time: "6 h", inspection: KIP,
+     criteria: "Route and length per formboard drawing; bend radii; tie spacing; no insulation damage; identification legible", evidence: "Traveller stamp",
+     record: {operator: L. Roy, inspector: S. Gagnon, date: 2025-10-09, result: pass}}
+  - {n: 80, op: "Electrical test", station: test bench, time: "4 h", inspection: MIP,
+     criteria: "Continuity of every line; isolation between lines and to structure; insulation resistance and dielectric withstanding voltage at the specification's levels", evidence: "Test report TR-1190-001",
+     record: {operator: L. Roy, inspector: S. Gagnon, date: 2025-10-10, result: pass}}
+  - {n: 90, op: "Clean and bake out", station: oven, time: "26 h", inspection: none,
+     criteria: "Harness cleaned; connectors and potting baked out per the DPL", evidence: "Process record",
+     record: {operator: L. Roy, date: 2025-10-14, result: done}}
+  - {n: 100, op: "Final inspection", station: cleanroom, time: "1 h", inspection: MIP,
+     criteria: "Harness matches the as-built list; all nonconformances dispositioned; traveller complete", evidence: "EIDP entry",
+     record: {operator: L. Roy, inspector: M. Bouchard (PA), date: 2025-10-15, result: pass, ncr: NCR-PFM-007}}

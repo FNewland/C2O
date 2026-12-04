@@ -1,0 +1,165 @@
+schema: c2o.mfg.schedule/1
+title: EOSAT-1 AIT campaign (V1 Table 4.3), laid back from the acceptance review
+source: 'Activities and working-day durations: books/V1-assembly-integration-test/analysis/ch04_ait_schedule.py (Table 4.3,
+  [ASSUMPTION: durations], run 2026-12-01). Milestones: D2 X-07 (back-planned from orbit.yaml t0_epoch 2026-08-20); SHIP =
+  T0 - 60 d (V2 X7, ship to integrator L-60 d). Schedule margin 20 % (V1 C4.14).'
+unit: working days
+milestones:
+  KO_phaseB: '2024-01-08'
+  SRR: '2024-03-18'
+  PDR: '2024-07-15'
+  CDR: '2025-03-17'
+  QR: '2026-01-19'
+  AR: '2026-05-11'
+  ORR: '2026-06-22'
+  FRR: '2026-07-27'
+  LRR: '2026-08-18'
+  T0: '2026-08-20'
+  SHIP: '2026-06-21'
+anchor: AR
+margin_pct: 20
+calendar:
+  workdays:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  holidays:
+  - '2025-12-25'
+  - '2025-12-26'
+  - '2026-01-01'
+  - '2026-04-03'
+  - '2026-05-18'
+  note: 'Canadian statutory holidays in the window that fall on weekdays [ASSUMPTION: list to be completed by the project]'
+activities:
+- id: A01
+  name: Receive units, incoming inspection
+  d: 5
+  pred: []
+  resource: cleanroom
+- id: A02
+  name: FlatSat integration, EGSE validation
+  d: 15
+  pred: []
+  resource: lab
+- id: A03
+  name: Flight software load, procedure validation on FlatSat and simulator
+  d: 10
+  pred:
+  - A02
+  resource: lab
+- id: A04
+  name: Structure and harness assembly, harness checks
+  d: 5
+  pred:
+  - A01
+  resource: cleanroom
+- id: A05
+  name: 'Power core: battery, EPS/PDU, OBC; safe-to-mate'
+  d: 4
+  pred:
+  - A04
+  resource: cleanroom
+- id: A06
+  name: 'Avionics and RF: radios, AOCS units'
+  d: 6
+  pred:
+  - A05
+  - A03
+  resource: cleanroom
+- id: A07
+  name: Payload and propulsion module
+  d: 5
+  pred:
+  - A06
+  resource: cleanroom
+- id: A08
+  name: Closure, wings stowed, initial CPT
+  d: 5
+  pred:
+  - A07
+  resource: cleanroom
+- id: A09
+  name: Initial deployment tests and re-stow
+  d: 3
+  pred:
+  - A08
+  resource: cleanroom
+- id: A10
+  name: Mass properties and magnetic dipole
+  d: 3
+  pred:
+  - A09
+  resource: cleanroom
+- id: A11
+  name: Transport to vibration facility
+  d: 2
+  pred:
+  - A10
+  resource: transport
+- id: A12
+  name: Random vibration, signature sweeps, 3 axes
+  d: 5
+  pred:
+  - A11
+  resource: shaker
+- id: A13
+  name: Post-vibration inspection and reduced functional test
+  d: 3
+  pred:
+  - A12
+  resource: cleanroom
+- id: A14
+  name: Transport to TVAC facility
+  d: 2
+  pred:
+  - A13
+  resource: transport
+- id: A15
+  name: Bake-out, thermal balance, 4 TVAC cycles
+  d: 7
+  pred:
+  - A14
+  resource: TVAC
+- id: A16
+  name: Post-TVAC CPT
+  d: 3
+  pred:
+  - A15
+  resource: cleanroom
+- id: A17
+  name: RF self-compatibility and RF compatibility
+  d: 4
+  pred:
+  - A16
+  resource: RF room
+- id: A18
+  name: Final deployment test, burn-wire refurbishment
+  d: 3
+  pred:
+  - A16
+  resource: cleanroom
+- id: A19
+  name: System validation test with the operations team
+  d: 5
+  pred:
+  - A17
+  - A03
+  resource: cleanroom
+- id: A20
+  name: Final CPT, inhibit check, final mass
+  d: 3
+  pred:
+  - A18
+  - A19
+  resource: cleanroom
+- id: A21
+  name: Pre-shipment review, packing
+  d: 4
+  pred:
+  - A20
+  resource: cleanroom
+checks:
+  max_duration: 85
+  finish_before: SHIP

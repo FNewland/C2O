@@ -1,0 +1,29 @@
+schema: c2o.mfg.bom/1
+title: D1 worked example 13.3.4, 6U CubeSat BOM summary (eight subsystem lines)
+source: >
+  books/D1-concurrent-spacecraft-design/chapters/13_equipment_and_bom.md §13.3.4 table (masses in g, power, cost in
+  kCAD, illustrative); total 2620 g and 273.7 kCAD. One line per subsystem as printed.
+top: D1-6U
+model: example
+currency: kCAD
+part_list:
+  - {pn: D1-6U, name: 6U CubeSat (D1 example), kind: assembly}
+  - {pn: D1-STR, name: "Structure: rails, panels, fasteners", kind: buy, mass: "350 gram", cost: 12.6, lead: "8 wk"}
+  - {pn: D1-EPS, name: "EPS: solar array, battery, board", kind: buy, mass: "420 gram", cost: 28.4, lead: "12 wk"}
+  - {pn: D1-OBC, name: "OBC: flight computer and storage", kind: buy, mass: "80 gram", cost: 15.8, lead: "8 wk"}
+  - {pn: D1-AOCS, name: "AOCS: star tracker, magnetorquers, reaction wheels", kind: buy, mass: "550 gram", cost: 71.0, lead: "16 wk"}
+  - {pn: D1-TTC, name: "TTC: S-band transceiver and patch", kind: buy, mass: "180 gram", cost: 34.7, lead: "12 wk"}
+  - {pn: D1-TCS, name: "Thermal: MLI and heaters", kind: buy, mass: "60 gram", cost: 4.7, lead: "6 wk"}
+  - {pn: D1-PL, name: "Payload: multispectral imager", kind: buy, mass: "800 gram", cost: 102.6, lead: "16 wk"}
+  - {pn: D1-HAR, name: "Harness: cables, connectors", kind: buy, mass: "180 gram", cost: 3.9, lead: "6 wk"}
+structure:
+  D1-6U:
+    - {pn: D1-STR}
+    - {pn: D1-EPS}
+    - {pn: D1-OBC}
+    - {pn: D1-AOCS}
+    - {pn: D1-TTC}
+    - {pn: D1-TCS}
+    - {pn: D1-PL}
+    - {pn: D1-HAR}
+allocation: {mass: "12000 gram", source: "D1 §13.3.4 allocation (6U)"}

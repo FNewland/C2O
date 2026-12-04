@@ -1,0 +1,4 @@
+schema: c2o.webfake.square/1
+title: A big square that fails its check
+x: 30
+limit: 100

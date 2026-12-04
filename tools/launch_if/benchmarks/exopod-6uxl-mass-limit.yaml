@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: exopod-6uxl-mass-limit
+title: 'EXOpod Nova Table 1: 6UXL maximum mass (kg)'
+method: c2o_launch_if.benchfns:limit
+inputs:
+  dispenser: exopod-nova
+  slot: 6UXL
+output_unit: ''
+expected: 16.0
+tolerance:
+  abs: 1.0e-09
+citation: Exolaunch GmbH, EXOpod Nova User Manual, Rev. 1.2, June 2024
+url: https://exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+date_checked: '2026-12-04'
+status: V

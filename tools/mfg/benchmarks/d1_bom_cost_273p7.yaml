@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: d1-bom-cost-273p7
+title: D1 §13.3.4 6U BOM summary, total cost (kCAD, illustrative)
+method: c2o_mfg.benchfns:case_value
+inputs: {case: benchmarks/cases/d1_6u_bom_summary.yaml, key: cost_point}
+expected: 273.7
+tolerance: {abs: 0.05}
+citation: "books/D1-concurrent-spacecraft-design chapter 13 §13.3.4 worked example table, total 273.7 kCAD (open, CC BY 4.0)"
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,649 @@
+schema: c2o.mfg.harness/1
+title: EOSAT-1 PFM main harness (power distribution, data, heaters, thermistors, separation switches)
+source: '[ASSUMPTION] wire list and lengths are engineering estimates for the 6U layout (geometry.yaml bus 100 x 226 x 366
+  mm); C2O T25 example'
+prefix: EO1-1190
+service_loop: 0.1
+wire_types:
+  W22:
+    pn: EO1-1190-W22
+    name: Wire 22 AWG, ETFE, silver-plated copper
+    mass_per_m: 5.6 gram
+    lead:
+      dist: pert
+      o: 2 wk
+      m: 4 wk
+      p: 8 wk
+    source: '[ASSUMPTION] engineering estimate of mass per metre, replace with the wire datasheet'
+  W24:
+    pn: EO1-1190-W24
+    name: Wire 24 AWG, ETFE, silver-plated copper
+    mass_per_m: 3.7 gram
+    lead:
+      dist: pert
+      o: 2 wk
+      m: 4 wk
+      p: 8 wk
+    source: '[ASSUMPTION] engineering estimate'
+  W26:
+    pn: EO1-1190-W26
+    name: Wire 26 AWG, ETFE, silver-plated copper
+    mass_per_m: 2.4 gram
+    lead:
+      dist: pert
+      o: 2 wk
+      m: 4 wk
+      p: 8 wk
+    source: '[ASSUMPTION] engineering estimate'
+wires:
+- id: PWR-BAT-01
+  type: W24
+  from: J-BAT
+  to: J-PCDU-1
+  length: 0.18 m
+- id: PWR-BAT-02
+  type: W24
+  from: J-BAT
+  to: J-PCDU-1
+  length: 0.18 m
+- id: PWR-BAT-03
+  type: W24
+  from: J-BAT
+  to: J-PCDU-1
+  length: 0.18 m
+- id: PWR-BAT-04
+  type: W24
+  from: J-BAT
+  to: J-PCDU-1
+  length: 0.18 m
+- id: PWR-OBC-01
+  type: W24
+  from: J-PCDU-2
+  to: J-OBC-1
+  length: 0.1 m
+- id: PWR-OBC-02
+  type: W24
+  from: J-PCDU-2
+  to: J-OBC-1
+  length: 0.1 m
+- id: PWR-OBC-03
+  type: W24
+  from: J-PCDU-2
+  to: J-OBC-1
+  length: 0.1 m
+- id: PWR-OBC-04
+  type: W24
+  from: J-PCDU-2
+  to: J-OBC-1
+  length: 0.1 m
+- id: PWR-TTC-01
+  type: W24
+  from: J-PCDU-2
+  to: J-TTC-1
+  length: 0.22 m
+- id: PWR-TTC-02
+  type: W24
+  from: J-PCDU-2
+  to: J-TTC-1
+  length: 0.22 m
+- id: PWR-TTC-03
+  type: W24
+  from: J-PCDU-2
+  to: J-TTC-1
+  length: 0.22 m
+- id: PWR-TTC-04
+  type: W24
+  from: J-PCDU-2
+  to: J-TTC-1
+  length: 0.22 m
+- id: PWR-AOCS-01
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-AOCS-02
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-AOCS-03
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-AOCS-04
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-AOCS-05
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-AOCS-06
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-AOCS-07
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-AOCS-08
+  type: W24
+  from: J-PCDU-3
+  to: J-AOCS-1
+  length: 0.26 m
+- id: PWR-PL-01
+  type: W22
+  from: J-PCDU-3
+  to: J-PL-1
+  length: 0.3 m
+- id: PWR-PL-02
+  type: W22
+  from: J-PCDU-3
+  to: J-PL-1
+  length: 0.3 m
+- id: PWR-PL-03
+  type: W22
+  from: J-PCDU-3
+  to: J-PL-1
+  length: 0.3 m
+- id: PWR-PL-04
+  type: W22
+  from: J-PCDU-3
+  to: J-PL-1
+  length: 0.3 m
+- id: PWR-PROP-01
+  type: W22
+  from: J-PCDU-4
+  to: J-PROP-1
+  length: 0.34 m
+- id: PWR-PROP-02
+  type: W22
+  from: J-PCDU-4
+  to: J-PROP-1
+  length: 0.34 m
+- id: PWR-PROP-03
+  type: W22
+  from: J-PCDU-4
+  to: J-PROP-1
+  length: 0.34 m
+- id: PWR-PROP-04
+  type: W22
+  from: J-PCDU-4
+  to: J-PROP-1
+  length: 0.34 m
+- id: PWR-PROP-05
+  type: W22
+  from: J-PCDU-4
+  to: J-PROP-1
+  length: 0.34 m
+- id: PWR-PROP-06
+  type: W22
+  from: J-PCDU-4
+  to: J-PROP-1
+  length: 0.34 m
+- id: PWR-WING-01
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: PWR-WING-02
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: PWR-WING-03
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: PWR-WING-04
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: PWR-WING-05
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: PWR-WING-06
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: PWR-WING-07
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: PWR-WING-08
+  type: W24
+  from: J-PCDU-4
+  to: J-WING
+  length: 0.28 m
+- id: SEP-01
+  type: W24
+  from: J-SWB-2
+  to: J-PCDU-5
+  length: 0.2 m
+- id: SEP-02
+  type: W24
+  from: J-SWB-2
+  to: J-PCDU-5
+  length: 0.2 m
+- id: SEP-03
+  type: W24
+  from: J-SWB-2
+  to: J-PCDU-5
+  length: 0.2 m
+- id: SEP-04
+  type: W24
+  from: J-SWB-2
+  to: J-PCDU-5
+  length: 0.2 m
+- id: SEP-05
+  type: W24
+  from: J-SWB-2
+  to: J-PCDU-5
+  length: 0.2 m
+- id: SEP-06
+  type: W24
+  from: J-SWB-2
+  to: J-PCDU-5
+  length: 0.2 m
+- id: DAT-AOCS-01
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-AOCS-02
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-AOCS-03
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-AOCS-04
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-AOCS-05
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-AOCS-06
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-AOCS-07
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-AOCS-08
+  type: W26
+  from: J-OBC-2
+  to: J-AOCS-2
+  length: 0.24 m
+- id: DAT-TTC-01
+  type: W26
+  from: J-OBC-2
+  to: J-TTC-2
+  length: 0.2 m
+- id: DAT-TTC-02
+  type: W26
+  from: J-OBC-2
+  to: J-TTC-2
+  length: 0.2 m
+- id: DAT-TTC-03
+  type: W26
+  from: J-OBC-2
+  to: J-TTC-2
+  length: 0.2 m
+- id: DAT-TTC-04
+  type: W26
+  from: J-OBC-2
+  to: J-TTC-2
+  length: 0.2 m
+- id: DAT-TTC-05
+  type: W26
+  from: J-OBC-2
+  to: J-TTC-2
+  length: 0.2 m
+- id: DAT-TTC-06
+  type: W26
+  from: J-OBC-2
+  to: J-TTC-2
+  length: 0.2 m
+- id: DAT-PL-01
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: DAT-PL-02
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: DAT-PL-03
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: DAT-PL-04
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: DAT-PL-05
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: DAT-PL-06
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: DAT-PL-07
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: DAT-PL-08
+  type: W26
+  from: J-OBC-3
+  to: J-PL-2
+  length: 0.28 m
+- id: HTR-01
+  type: W26
+  from: J-PCDU-5
+  to: J-HTR
+  length: 0.4 m
+- id: HTR-02
+  type: W26
+  from: J-PCDU-5
+  to: J-HTR
+  length: 0.4 m
+- id: HTR-03
+  type: W26
+  from: J-PCDU-5
+  to: J-HTR
+  length: 0.4 m
+- id: HTR-04
+  type: W26
+  from: J-PCDU-5
+  to: J-HTR
+  length: 0.4 m
+- id: HTR-05
+  type: W26
+  from: J-PCDU-5
+  to: J-HTR
+  length: 0.4 m
+- id: HTR-06
+  type: W26
+  from: J-PCDU-5
+  to: J-HTR
+  length: 0.4 m
+- id: TH-01
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-02
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-03
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-04
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-05
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-06
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-07
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-08
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-09
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-10
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-11
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+- id: TH-12
+  type: W26
+  from: J-OBC-3
+  to: J-TH
+  length: 0.45 m
+connectors:
+- ref: J-BAT
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PCDU-1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PCDU-2
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PCDU-3
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PCDU-4
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PCDU-5
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-OBC-1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-OBC-2
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-OBC-3
+  pn: EO1-1190-MDM25
+  name: Micro-D 25-way plug with backshell
+  mass: 8.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-TTC-1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-TTC-2
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-AOCS-1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-AOCS-2
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PL-1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PL-2
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-PROP-1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-WING
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-SWB-2
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-HTR
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: J-TH
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+contacts:
+- pn: EO1-1190-CT24
+  name: Crimp contact, size 24-28 AWG
+  qty: 168
+  mass: 0.05 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 6 wk
+    p: 12 wk

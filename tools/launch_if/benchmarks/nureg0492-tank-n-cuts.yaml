@@ -1,0 +1,37 @@
+schema: c2o.benchmark/1
+id: nureg0492-tank-n-cuts
+title: 'NUREG-0492 pressure tank example: number of minimal cut sets'
+method: c2o_launch_if.benchfns:n_min_cut_sets
+inputs:
+  top: E1
+  gates:
+    E1:
+      or:
+      - T
+      - E2
+    E2:
+      or:
+      - K2
+      - E3
+    E3:
+      and:
+      - S
+      - E4
+    E4:
+      or:
+      - S1
+      - E5
+    E5:
+      or:
+      - K1
+      - R
+output_unit: ''
+expected: 5
+tolerance:
+  abs: 0
+citation: 'Vesely, W. E., Goldberg, F. F., Roberts, N. H., Haasl, D. F., Fault Tree Handbook, NUREG-0492, US Nuclear Regulatory
+  Commission, January 1981, Ch. VIII p. VIII-12 (pressure tank example: five minimal cut sets, two singles and three doubles)'
+url: https://www.nrc.gov/docs/ML1007/ML100780465.pdf
+date_checked: '2026-12-04'
+status: V
+note: E1 = T + K2 + S.S1 + S.K1 + S.R

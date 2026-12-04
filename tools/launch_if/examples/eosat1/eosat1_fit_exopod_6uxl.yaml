@@ -1,0 +1,52 @@
+schema: c2o.launch_if.fit/1
+title: EOSAT-1 in an EXOpod Nova 6UXL slot under CDS Rev. 14.1 rules (books/V2 X1, Ch. 2, 4, 5, 10, App. A)
+note: >
+  Exits 1 on purpose: the configured first RF at 31.67 min is 13.33 min short of CDS 2.4.5
+  (V2 H4, finding V2-DR-16). The RF path is the X2 refinement (V2-DR-12); see eosat1_inhibits.yaml
+  for X2 as written (inhibit count 1).
+extensions: [v2_extensions.yaml]
+dispenser: exopod-nova
+slot: 6UXL
+rules_from: [cds-14.1, exopod-nova]
+mass_table:
+  - {dispenser: cds-14.1, slot: 6U}
+  - {dispenser: exopod-nova, slot: 6U}
+  - {dispenser: exopod-nova, slot: 6UXL}
+  - {dispenser: jssod, slot: W6U}
+  - {dispenser: jssod, slot: 6U}
+spacecraft:
+  name: EOSAT-1
+  mass:
+    - {eosat1: prop.sc_dry_mass_kg}
+    - {eosat1: prop.propellant_mass_kg}
+  envelope: {eosat1: geometry.bus.size_m}
+  envelope_schematic: true           # geometry.yaml describes itself as schematic (226 mm is rounded)
+  axis_map: {x: y, y: x, z: z}
+  cg:
+    - {eosat1: v2.s1e10.cg_wet_x}
+    - {eosat1: v2.s1e10.cg_wet_y}
+    - {eosat1: v2.s1e10.cg_wet_z}
+  stowed:
+    - {name: "wing +Y", face: +y, centroid: {eosat1: v2.s1e10.wing_stack_centroid_y}, thickness: {eosat1: v2.s1e10.wing_stack_thickness}}
+    - {name: "wing -Y", face: -y, centroid: {eosat1: v2.s1e10.wing_stack_centroid_y}, thickness: {eosat1: v2.s1e10.wing_stack_thickness}}
+  timers: {case: eosat1_timeline.yaml, design: configured}
+  inhibits: {case: eosat1_inhibits.yaml, path: rf_corrected}
+  propulsion_inhibits: {case: eosat1_inhibits.yaml, path: prop_activation}
+  propulsion: true
+  pressure_vessel: true
+  deployment_switches: 3            # X2
+  rbf: true                         # X2
+  battery_protection: TBC           # BPX pack protection to be confirmed from the datasheet
+  outgassing: {tml_pct: TBC, cvcm_pct: TBC}
+  detumble_design_rate: {eosat1: v2.x6.detumble_sweep_rate}
+  ejection_velocity: {eosat1: v2.a5.ejection_velocity}
+test_levels:
+  environment: ../../../testlevels/examples/eosat1/spx_rpug_v11_environment.yaml
+  standard: gevs
+  models: [protoflight]
+  workmanship_floor: true
+  expected_grms: 8.19               # V2 Ch. 5 ICD row "Random vibration, protoflight" (series baseline)
+  tolerance_grms: 0.005
+manual_lines:
+  - {clause: "RPUG 3.3.4", requirement: "No propulsive manoeuvre before 7 days", value: "prop.yaml interlocks.min_phase 6; NOMINAL at T+48-72 h", method: "I, A", verdict: open, note: "flight rule or interlock needed (V2-DR-02, OC-01)"}
+  - {clause: "RPUG Table 5-7", requirement: "Pressure vessel if > 20 000 J or MEOP > 6.9 barD", value: "MEOP 24.86 bar abs (V2 H2c)", method: "A", verdict: info, note: "full pressure-vessel process applies (V2 Ch. 9)"}

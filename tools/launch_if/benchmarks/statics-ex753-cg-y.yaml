@@ -1,0 +1,30 @@
+schema: c2o.benchmark/1
+id: statics-ex753-cg-y
+title: 'Engineering Statics Example 7.5.3: composite centre of mass, y (ft)'
+method: c2o_launch_if.benchfns:composite_cg_axis
+inputs:
+  parts:
+  - - 27000
+    - - -3
+      - 2
+      - 4.5
+  - - -6283
+    - - -3
+      - 2
+      - 6
+  - - 5916
+    - - -4
+      - 4.67
+      - 1
+  axis: 1
+output_unit: ''
+expected: 2.59
+tolerance:
+  abs: 0.005
+citation: 'Baker, D. W., Haynes, W., Engineering Statics: Open and Interactive, Section 7.5 Example 7.5.3 (3D centre of mass:
+  concrete block with a drilled hole and a steel wedge), centre of mass (-3.22, 2.59, 3.37) ft'
+url: https://engineeringstatics.org/composite-parts.html
+date_checked: '2026-12-04'
+status: V
+note: Printed weights (lb) and part centroids (ft); the hole enters with a negative weight; tolerance = rounding of the printed
+  answer

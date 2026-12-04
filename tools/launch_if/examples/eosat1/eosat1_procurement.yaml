@@ -1,0 +1,85 @@
+schema: c2o.launch_if.procurement/1
+title: EOSAT-1 flight-unit procurement sheet (illustrative; books/V2 Ch. 6 and 12, X7)
+note: >
+  ILLUSTRATIVE. Unit names and masses come from the EOSAT-1 configs (reference parts named in
+  eps.yaml, aocs.yaml, ttc.yaml, payload.yaml; masses from tcs.yaml network nodes). Every lead time,
+  need-by date, grade and the as-of date are [ASSUMPTION] values for the worked example, to be
+  replaced by quotes. With these assumptions the sheet exits 1: the propulsion module and the imager
+  would already be late at L-540 d. Need-by dates are set back from the X7 campaign (ship to integrator L-60 d)
+  with an assumed integration start at L-270 d. Export classification is left for volume L1.
+as_of: "L-540 d"          # [ASSUMPTION] sheet made about 18 months before launch
+margin: "4 week"          # [ASSUMPTION] schedule margin between delivery and need
+warn: "30 d"
+currency: USD
+items:
+  - id: EPS-BAT
+    name: Battery pack, GomSpace NanoPower BPX 8S1P 100 Wh (eps.yaml reference part)
+    subsystem: EPS
+    qty: 1
+    unit_mass: "0.5 kg"                     # tcs.yaml battery node comment (BPX 0.5 kg)
+    lead_time: "16 week"                    # [ASSUMPTION]
+    grade: unit-heritage
+    need: "L-270 d"
+  - id: EPS-WING
+    name: Deployable solar wing, Endurosat 6U double-deployable (eps.yaml reference part)
+    subsystem: EPS
+    qty: 2
+    unit_mass: {eosat1: "subsystems/tcs.yaml:network.nodes[7].mass_kg"}
+    lead_time: "20 week"                    # [ASSUMPTION]
+    grade: unit-heritage
+    need: "L-270 d"
+  - id: TTC-SBAND
+    name: S-band transceiver and patch antenna, Endurosat (eps.yaml / ttc.yaml reference part)
+    subsystem: TT&C
+    qty: 1
+    unit_mass: {eosat1: "subsystems/tcs.yaml:network.nodes[11].mass_kg"}
+    lead_time: "14 week"                    # [ASSUMPTION]
+    grade: unit-heritage
+    need: "L-300 d"
+  - id: PL-IMAGER
+    name: Multispectral imager, Simera Sense TriScape100 (payload.yaml reference part)
+    subsystem: Payload
+    qty: 1
+    unit_mass: {eosat1: "subsystems/tcs.yaml:network.nodes[12].mass_kg"}
+    lead_time: "36 week"                    # [ASSUMPTION]
+    grade: unit-heritage
+    need: "L-300 d"
+  - id: AOCS-SUITE
+    name: AOCS suite (4 wheels, star trackers of the Blue Canyon NST class, IMU, MTQ electronics)
+    subsystem: AOCS
+    qty: 1
+    unit_mass: {eosat1: "subsystems/tcs.yaml:network.nodes[13].mass_kg"}
+    lead_time: "30 week"                    # [ASSUMPTION]
+    grade: unit-heritage
+    need: "L-300 d"
+  - id: PROP-MOD
+    name: 1U green-monopropellant blowdown module, LMP-103S (prop.yaml), dry
+    subsystem: Propulsion
+    qty: 1
+    unit_mass: "1.15 kg"                    # prop.yaml / tcs.yaml comment: propulsion dry mass
+    lead_time: "52 week"                    # [ASSUMPTION]
+    grade: unit-heritage
+    need: "L-300 d"
+  - id: OBC
+    name: On-board computer and avionics stack
+    subsystem: OBDH
+    qty: 1
+    unit_mass: {eosat1: "subsystems/tcs.yaml:network.nodes[9].mass_kg"}
+    lead_time: "12 week"                    # [ASSUMPTION]
+    grade: unit-heritage
+    need: "L-330 d"
+  - id: SEP-SW
+    name: Separation switch, snap-action, rail-foot mounted (X2 SW-A, SW-B, SW-C)
+    subsystem: Structure / EPS
+    qty: 3
+    lead_time: "10 week"                    # [ASSUMPTION]
+    grade: automotive
+    min_grade: automotive                   # [ASSUMPTION] project rule for inhibit devices
+    need: "L-360 d"
+  - id: RBF-CONN
+    name: Remove-before-flight connector and pin (X2)
+    subsystem: EPS
+    qty: 1
+    lead_time: "8 week"                     # [ASSUMPTION]
+    grade: industrial
+    need: "L-360 d"

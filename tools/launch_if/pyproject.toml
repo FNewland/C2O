@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-launch-if"
+version = "0.1.0"
+description = "C2O tool T19: launch interface compliance (dispenser fit, mass properties, inhibits, timers, ICD register) and procurement sheets for volume V2."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+levels = ["c2o-testlevels"]
+
+[project.scripts]
+c2o-launch_if = "c2o_launch_if.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_launch_if = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

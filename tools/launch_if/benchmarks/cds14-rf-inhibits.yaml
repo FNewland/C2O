@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: cds14-rf-inhibits
+title: 'CDS Rev. 14.1 2.3.7: independent RF inhibits'
+method: c2o_launch_if.benchfns:limit
+inputs:
+  dispenser: cds-14.1
+  key: rf_inhibits_min
+output_unit: ''
+expected: 3
+tolerance:
+  abs: 0
+citation: The CubeSat Program, Cal Poly SLO, CubeSat Design Specification Rev. 14.1, CP-CDS-R14.1, February 2022
+url: https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf
+date_checked: '2026-12-04'
+status: V

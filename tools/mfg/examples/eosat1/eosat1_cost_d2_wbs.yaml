@@ -1,0 +1,26 @@
+schema: c2o.mfg.cost/1
+title: EOSAT-1 cost baseline, D2 X-06 WBS lines (route 1)
+currency: kCAD
+source: >
+  books/D2-space-systems-engineering/analysis/d2_extensions.yaml bottom_up (kCAD 2025, all [ASSUMPTION],
+  proposed 2026-12-01). sigma is the standard deviation as a fraction of the estimate; the lognormal lines
+  have their median at the estimate. Seed and draws as D2 (mc_seed 20261201, mc_draws 200000).
+draws: 200000
+seed: 20261201
+percentiles: [50, 70, 80]
+lines:
+  - {name: structure,  wbs: hardware, est: 20,  dist: normal,     sigma: 0.10, basis: assumed}
+  - {name: eps,        wbs: hardware, est: 110, dist: normal,     sigma: 0.10, basis: assumed}
+  - {name: obdh,       wbs: hardware, est: 38,  dist: normal,     sigma: 0.10, basis: assumed}
+  - {name: aocs,       wbs: hardware, est: 185, dist: normal,     sigma: 0.10, basis: assumed}
+  - {name: ttc,        wbs: hardware, est: 71,  dist: normal,     sigma: 0.10, basis: assumed}
+  - {name: thermal,    wbs: hardware, est: 8,   dist: normal,     sigma: 0.10, basis: assumed}
+  - {name: harness,    wbs: hardware, est: 12,  dist: normal,     sigma: 0.10, basis: assumed}
+  - {name: payload,    wbs: hardware, est: 300, dist: lognormal,  sigma: 0.30, basis: assumed}
+  - {name: propulsion, wbs: hardware, est: 200, dist: lognormal,  sigma: 0.30, basis: assumed}
+  - {name: software,   wbs: "2.x software", est: 76,  dist: triangular, sigma: 0.40, basis: assumed}
+  - {name: ait,        wbs: "2.x AIT", est: 113, dist: lognormal,  sigma: 0.25, basis: assumed}
+  - {name: pm_se_ma,   wbs: "1 management", est: 123, dist: normal,     sigma: 0.15, basis: assumed}
+  - {name: launch,     wbs: "3 launch", est: 615, dist: normal,     sigma: 0.15, basis: assumed}
+  - {name: ground,     wbs: "4 ground", est: 47,  dist: normal,     sigma: 0.15, basis: assumed}
+  - {name: operations, wbs: "5 operations", est: 190, dist: uniform,    sigma: 0.25, basis: assumed}

@@ -1,0 +1,20 @@
+schema: c2o.mfg.cost/1
+title: EOSAT-1 cost roll-up from the PFM BOM plus non-hardware WBS lines (route 2)
+currency: kCAD
+source: >
+  Hardware lines from eosat1_bom_pfm.yaml (costs carried on the level-2 assemblies, D2 X-06); the other lines as
+  D2 X-06. Same seed and order as eosat1_cost_d2_wbs.yaml, so both routes must give the same percentiles.
+bom: eosat1_bom_pfm.yaml
+draws: 200000
+seed: 20261201
+percentiles: [50, 70, 80]
+lines:
+  - {name: software,   wbs: "2.x software", est: 76,  dist: triangular, sigma: 0.40, basis: assumed}
+  - {name: ait,        wbs: "2.x AIT", est: 113, dist: lognormal,  sigma: 0.25, basis: assumed}
+  - {name: pm_se_ma,   wbs: "1 management", est: 123, dist: normal,     sigma: 0.15, basis: assumed}
+  - {name: launch,     wbs: "3 launch", est: 615, dist: normal,     sigma: 0.15, basis: assumed}
+  - {name: ground,     wbs: "4 ground", est: 47,  dist: normal,     sigma: 0.15, basis: assumed}
+  - {name: operations, wbs: "5 operations", est: 190, dist: uniform,    sigma: 0.25, basis: assumed}
+checks:
+  budget: 2408          # D2 NUMBERS 10.11: proposed PDR reserve level P80 + EMV, kCAD
+  at: P80

@@ -1,0 +1,41 @@
+schema: c2o.mfg.handover/1
+id: HO-EO1-PFM-AR
+title: EOSAT-1 PFM hand-over from manufacture to AIT close-out and the acceptance review
+source: >
+  EIDP contents: ECSS-Q-ST-20C Rev.2 Annex B as listed in D4 §15.6.2. Evidence feeds T1 se_trace
+  (schema c2o.se_trace.evidence/1); integration status feeds T16 ait_kit as-run headers. Document references are
+  teaching data [ASSUMPTION].
+asbuilt: eosat1_asbuilt_pfm.yaml
+travellers: [eosat1_traveller_harness.yaml, eosat1_traveller_switch_board.yaml]
+date: 2026-05-04
+documents:
+  cover_page: EIDP-EO1-PFM cover
+  table_of_contents: EIDP-EO1-PFM contents
+  change_record: EIDP-EO1-PFM change record
+  certificate_of_conformity: CoC-EO1-PFM-001
+  logbook: LOG-EO1-PFM (337 powered hours, V1 C8.16)
+  product_definition: EOSAT-1 user manual (sim/configs/eosat1/manual) and FSW 1.0.0
+  handling_procedures: V1 Ch. 6 handling, storage and transport procedures
+  test_reports: V1 Ch. 9-13 test reports (ait_kit TRPT series)
+  lower_tier_eidps: supplier EIDPs of EO1-1210, 1230, 1310, 1410, 1420, 1510, 1710, 1810
+  loose_items: RBF pin (flown removed), separation-switch covers
+evidence:
+  - id: EV-MFG-0001
+    requirement: SR-MASS-001
+    from: mass
+    limit: {max: "11.60 kg"}
+    document: "PFM weighing 2026-04-08; dry mass against 12.00 kg allocation less 0.400 kg propellant"
+    produced_by: AIT lead
+    checked_by: PA manager
+  - id: EV-MFG-0002
+    requirement: SR-RED-001
+    from: abcl
+    document: "ABCL eosat1-AR: cold-redundant OBC pair, two S-band transceivers and power path installed; PCA"
+    produced_by: configuration manager
+    checked_by: PA manager
+  - id: EV-MFG-0003
+    requirement: PA-05
+    from: "traveller:TRV-1190-PFM-001"
+    document: "Harness traveller: crimps inspected before insertion by an inspector who is not the operator"
+    produced_by: AIT lead
+    checked_by: PA manager

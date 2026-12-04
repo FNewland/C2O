@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: d2-cost-sigma-moments
+title: EOSAT-1 cost standard deviation by the method of moments, kCAD
+method: c2o_mfg.benchfns:case_value
+inputs: {case: examples/eosat1/eosat1_cost_d2_wbs.yaml, key: sd_moments}
+expected: 158
+tolerance: {abs: 0.5}
+citation: "consistency with books/D2 NUMBERS 4.5 check column (moment method: mean 2 132, sigma 158)"
+date_checked: 2026-12-04
+status: consistency

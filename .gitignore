@@ -32,3 +32,8 @@ books/*/cover/_panels_*.pdf
 # Code repos nested here on disk but kept as their own GitHub repos
 /orrery/
 /satlink-rx/
+
+# large scratch outputs from book analyses
+books/*/analysis/out/fe_work/
+*.whl
+books/O1-spacecraft-mission-operations/review/prose_2026-11/

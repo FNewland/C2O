@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: cds14-6u-mass-limit
+title: 'CDS Rev. 14.1 Table 1: 6U mass limit (kg)'
+method: c2o_launch_if.benchfns:limit
+inputs:
+  dispenser: cds-14.1
+  slot: 6U
+output_unit: ''
+expected: 12.0
+tolerance:
+  abs: 1.0e-09
+citation: The CubeSat Program, Cal Poly SLO, CubeSat Design Specification Rev. 14.1, CP-CDS-R14.1, February 2022
+url: https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf
+date_checked: '2026-12-04'
+status: V
+note: Data row cds_rev14_1.yaml slots.6U.mass_max_kg

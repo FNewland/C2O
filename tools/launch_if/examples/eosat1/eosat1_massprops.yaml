@@ -1,0 +1,33 @@
+schema: c2o.launch_if.massprops/1
+title: EOSAT-1 mass properties at the dispenser interface (books/V2 Ch. 4, analysis/ch04_dispenser_fit.py)
+extensions: [v2_extensions.yaml]
+mass:
+  - {eosat1: prop.sc_dry_mass_kg}
+  - {eosat1: prop.propellant_mass_kg}
+cg:
+  - {eosat1: v2.s1e10.cg_wet_x}
+  - {eosat1: v2.s1e10.cg_wet_y}
+  - {eosat1: v2.s1e10.cg_wet_z}
+remove:
+  - name: propellant
+    mass: {eosat1: prop.propellant_mass_kg}
+    position: ["0 mm", "0 mm", {eosat1: v2.s1e10.propellant_cg_z}]
+moves:
+  - name: battery moved 30 mm in -Y (Problem 4.2)
+    mass: "0.60 kg"            # [ASSUMPTION] battery mass used in V2 Problem 4.2
+    displacement: "30 mm"
+    axis: -y
+inertia: {eosat1: aocs.mass_properties.inertia_kgm2}
+envelope: {eosat1: geometry.bus.size_m}
+box_inertia_mass: {eosat1: aocs.mass_properties.mass_kg}
+cg_box:
+  dispenser: exopod-nova
+  slot: 6UXL
+  axis_map: {x: y, y: x, z: z}    # EOSAT-1 X (100 mm) lies along the EXOpod rail height Y
+ejection:
+  velocity: {eosat1: v2.a5.ejection_velocity}
+  rate_limit: "10 deg/s"            # EXOpod Nova 2.5 tip-off expectation (X6)
+  wheel_axis_capacity: "0.037 N m s"  # aocs.yaml comment, per X/Y axis of the wheel pyramid
+  offsets:
+    - {name: "5 mm offset in Y (Problem 4.3)", offset: "5 mm", axis: y}
+    - {name: "5 mm offset in X (Problem 4.3)", offset: "5 mm", axis: x}

@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: wikipedia-pert-critical-time
+title: PERT example network A-G, critical path a-c-e-g, critical time (work days)
+method: c2o_mfg.benchfns:case_value
+inputs: {case: benchmarks/cases/wikipedia_pert_example.yaml, key: duration}
+expected: 19.51
+tolerance: {abs: 0.02}
+citation: "Wikipedia, 'Program evaluation and review technique', section Example: 'The critical path is aceg and the critical time is 19.51 work days.'"
+url: https://en.wikipedia.org/wiki/Program_evaluation_and_review_technique
+date_checked: 2026-12-04
+status: V
+note: "The tool gives 19.50 (4 + 3 x 31/6); the article sums te values rounded to two decimals (4.00 + 5.17 + 5.17 + 5.17 = 19.51)."

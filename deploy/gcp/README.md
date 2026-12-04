@@ -24,6 +24,7 @@ browser ─HTTPS──► │ managed cert · TLS 1.2+ · Cloud Armor rate limit
                   │  sim.c2o.live           ─ IAP (instructors only)     ─► ground VM :8080 GSG proxy     │
 laptop agent ─WSS►│  link.c2o.live/link     ─ IAP OFF (HMAC secret)      ─► ground VM :9100 GSG /link     │
                   │  tm. orbit. radio. docs ─ IAP (students+instructors) ─► ground VM :8092-8095 tools    │
+                  │  tools.c2o.live         ─ IAP (students+instructors) ─► ground VM :8100 eng. tools    │
                   │  scenarios. adcs.       ─ IAP (instructors only)     ─► sim VM :8096-8097 tools       │
                   └──────────────────────────────────────────────────────────────────────────────────────────┘
 VPC c2o-vpc 10.20.0.0/24 (Toronto) · no external IPs on VMs · outbound via Cloud NAT · admin SSH via IAP
@@ -34,7 +35,7 @@ VPC c2o-vpc 10.20.0.0/24 (Toronto) · no external IPs on VMs · outbound via Clo
 
 **Who can reach what.** IAP admits only `@c2o.live` accounts, because the Google-managed OAuth client
 serves internal users only. Students and instructors reach the welcome page (`c2o.live`), ops, plan,
-design and the tool pages (tm, orbit, radio, docs); only instructors reach sim, scenarios and adcs. The
+design and the tool pages (tm, orbit, radio, docs, tools); only instructors reach sim, scenarios and adcs. The
 welcome page lists the instructor screens to everyone, labelled "instructors only"; a student who
 follows one gets IAP's "You don't have access". The
 `/link` path is the one way in without IAP: the agent proves the link session secret (HMAC upgrade header,
@@ -296,8 +297,8 @@ At <https://account.squarespace.com/domains> → **c2o.live → DNS**, first **d
 on these names that point elsewhere. Look for the A, AAAA and CNAME records on `@`, `ops`, `plan`, `sim`
 and `link`. A domain moved from Google Domains or set up by Squarespace may carry preset records
 (*Squarespace Defaults*, parked-page A records, a `www` CNAME). `www` itself may stay. Also turn off any
-domain forwarding on the bare domain. Then **Add record** for each name below (thirteen in all; the
-last eight are the tool pages, the wall display and SpaceCDF):
+domain forwarding on the bare domain. Then **Add record** for each name below (fourteen in all; the
+last nine are the tool pages, the wall display, SpaceCDF and the engineering tools):
 
 | Name (host) | Type | Data | TTL |
 |---|---|---|---|
@@ -306,7 +307,7 @@ last eight are the tool pages, the wall display and SpaceCDF):
 | `plan` | A | *LB IP* | same |
 | `sim` | A | *LB IP* | same |
 | `link` | A | *LB IP* | same |
-| `tm`, `orbit`, `radio`, `docs`, `wall`, `design` | A | *LB IP* | same (one record each) |
+| `tm`, `orbit`, `radio`, `docs`, `wall`, `design`, `tools` | A | *LB IP* | same (one record each) |
 | `scenarios`, `adcs` | A | *LB IP* | same (one record each) |
 
 Keep the TTL the same on all of them; Squarespace asks for that on its Google-hosted DNS. Do **not** add
@@ -320,7 +321,7 @@ address rather than the LB IP: see [Voice loops](#voice-loops). `setup.sh` print
 Check from Cloud Shell; every name must print the LB IP:
 
 ```bash
-for h in c2o.live ops plan sim link tm orbit radio docs design scenarios adcs; do
+for h in c2o.live ops plan sim link tm orbit radio docs design tools scenarios adcs; do
   case $h in *.*) n=$h ;; *) n=$h.c2o.live ;; esac; echo "$n $(dig +short "$n" A)"; done
 ```
 
@@ -389,6 +390,7 @@ sudo google_metadata_script_runner startup
 | https://radio.c2o.live | Radio view (RF bridge) | students + instructors | ground VM :8094 |
 | https://docs.c2o.live | Documentation | students + instructors | ground VM :8095 |
 | https://design.c2o.live | SpaceCDF design tool | students + instructors | ground VM :8000 |
+| https://tools.c2o.live | Engineering tools, one page per tool ([below](#engineering-tools-toolsc2olive)) | students + instructors | ground VM :8100 |
 | https://scenarios.c2o.live | Scenario generator | instructors | sim VM :8096 |
 | https://adcs.c2o.live | ADCS failure viewer | instructors | sim VM :8097 |
 
@@ -400,6 +402,44 @@ sudo google_metadata_script_runner startup
   `gcloud compute ssh c2o-sim-vm --zone=northamerica-northeast2-a --tunnel-through-iap --command='sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh refresh'`.
 - **scenarios** and **adcs** run next to the simulator, so they are down when the sim VM is stopped
   (`start.sh --sim=laptop`). On the laptop they are at http://localhost:8096 and :8097.
+
+### Engineering tools (tools.c2o.live)
+
+The C2O engineering tools (`tools/`, MIT: thermnet, powerbal, testlevels, …) are on the web at
+**https://tools.c2o.live**, behind the same sign-in, for students and instructors. Design:
+`docs/plan_2026-12/TOOLS_WEB.md`. It is `tools/c2o_web`, the compose service `tools` on port
+**:8100** of the ground VM, in its own image (`tools/c2o_web/Dockerfile`, built from the repository
+root; it pip-installs every `tools/*/`, so a new tool appears after `c2o update` without any change
+here) and its own network namespace (a case run cannot reach the MCS).
+
+| Address | What |
+|---|---|
+| `https://tools.c2o.live/` | Every installed tool, in the design-to-operations chain |
+| `https://tools.c2o.live/<tool>` | One tool (`<tool>` = the name after `c2o-`: `thermnet`, `se_trace`, …): EOSAT-1 examples, my cases, the editor, results |
+| `https://tools.c2o.live/admin` | Instructors: usage counts (never anyone's case text) |
+| `https://tools.c2o.live/healthz` | The load balancer's health check |
+
+- **Sign-in.** The server verifies IAP's signed header (`C2O_WEB_AUTH=iap` in `ground.env`)
+  against the `tools` backend only: `setup.sh` writes the metadata `c2o-iap-audience-tools`,
+  `vm-bootstrap.sh` turns it into `C2O_WEB_IAP_AUDIENCES`. After updating to this version, rerun
+  `setup.sh` once, then `vm-bootstrap.sh refresh` on the ground VM; until then every page says the
+  sign-in cannot be verified. Instructors are `SMO_INSTRUCTORS` (`VOICE_INSTRUCTORS` in `c2o.env`).
+- **Private workspaces.** Each person's cases and runs are kept in the volume `tools-workspace`,
+  in a folder named by a hash of their account. Only the owner reads them; students download a ZIP
+  (case and results) to hand in. The server deletes a workspace **7 days** after its owner's last
+  change (`C2O_WEB_RETENTION_H`, default 168), each run's results after **48 h**
+  (`C2O_WEB_RUN_RETENTION_H`) and any file after 30 days (`C2O_WEB_MAX_AGE_H`), at start-up and
+  hourly. `c2o data list` shows the volume's size; to empty it at the end of term, stop the
+  service and remove the volume (`docker compose … rm -sf tools && docker volume rm smo_tools-workspace`
+  on the ground VM). Disk snapshots contain it while they exist.
+- **Runs.** Each run is a child process with a time limit (`C2O_WEB_RUN_TIMEOUT_S`, 120 s), a memory
+  limit (`C2O_WEB_RUN_MEM_MB`, 1536 in the cloud template), no network, no other processes, and no
+  file access outside its own folder, the tools' own files and the EOSAT-1 configuration. At most
+  `C2O_WEB_CONCURRENCY` (2) run at once, 20 wait, one per person.
+- **Check:** as a student, open `https://tools.c2o.live/thermnet`, **Run** an example, see the checks
+  and the temperature chart; open the same address in a private window as another student: the
+  first student's runs are not listed. `curl -sI https://tools.c2o.live` without sign-in gives the
+  IAP redirect, like every other screen.
 
 ## 9. The laptop as the simulator (10 min the first time)
 
@@ -817,6 +857,22 @@ REDESIGN_DECISIONS #4 and #6). The MCS manual explains the screens (`sim/docs/OP
   name; a command sent from a desk they do not hold is refused; the instructor sees them on
   `https://sim.<domain>` → *Crew*.
 
+## Data residency (Canada)
+
+Everything C2O keeps is in Toronto (`REGION`, `northamerica-northeast2`): the VMs and their disks, disk
+snapshots (`--storage-location`), and the secrets (user-managed replication in `REGION`). `setup.sh` also:
+
+- routes the project's logs to a bucket `c2o-logs` in `REGION` (30-day retention). Google's default
+  `_Default` bucket is "global"; logs written before the change expire there on their own. The
+  `_Required` bucket (admin audit logs) is created by Google as global and cannot be moved.
+- sets the resource-locations policy on the project to `in:canada-locations`, so nothing new can be
+  created outside Canada. Global resources (the load balancer, its address and certificates) are not
+  affected. Setting it needs the Organization Policy Administrator role; `setup.sh` prints the command
+  if your account lacks it.
+
+The load balancer is Google's global front end: visitors connect at Google's nearest edge, which
+forwards to the Toronto VMs; it stores nothing.
+
 ## Draft books for review
 
 The first drafts of the open space book series (the 17 volumes with `status: draft` in
@@ -895,8 +951,8 @@ it is idle or saturated (`gcloud compute instances set-machine-type`, VM stopped
    billing link and Cloud Identity remain.
    *Or*, if the project holds nothing else: `gcloud projects delete c2o-live-prod`. Google keeps it
    recoverable for 30 days, and billing stops at once.
-3. Delete the A records at Squarespace (twelve, including the tool pages and SpaceCDF, plus `voice` and
-   `voice-turn`).
+3. Delete the A records at Squarespace (fourteen, including the tool pages, SpaceCDF and the
+   engineering tools, plus `voice` and `voice-turn`).
 4. Cloud Identity Free costs nothing, so keep it for next term. To close it, delete the users, then
    remove the subscription in the Admin console under *Billing*.
 

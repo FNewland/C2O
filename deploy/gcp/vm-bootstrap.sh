@@ -203,6 +203,9 @@ write_env() {
         # verifies X-Goog-IAP-JWT-Assertion (setup.sh writes the metadata).
         # Empty = every command is refused until setup.sh has been rerun.
         echo "SMO_IAP_AUDIENCES=$(printf '%s' "$(attr c2o-iap-audiences)" | tr -cd 'A-Za-z0-9/ _-')"
+        # Engineering tools (tools/c2o_web, tools.<domain>): verify the IAP signed
+        # header against the tools backend only (setup.sh writes the metadata).
+        echo "C2O_WEB_IAP_AUDIENCES=$(printf '%s' "$(attr c2o-iap-audience-tools)" | tr -cd 'A-Za-z0-9/ _-')"
     } > "$tmp"
     if [ "$ROLE" = ground ] && [ -z "$(attr c2o-iap-audiences)" ]; then
         say "WARNING: no c2o-iap-audiences metadata: rerun deploy/gcp/setup.sh, then 'vm-bootstrap.sh refresh'."

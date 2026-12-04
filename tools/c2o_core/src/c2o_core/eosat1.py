@@ -106,7 +106,20 @@ _SUFFIX_UNITS: dict[str, tuple[str, str]] = {
     "_kg_m3": ("kg/m3", "kg/m3"), "_kgm3": ("kg/m3", "kg/m3"),
     "_pct": ("%", ""), "_ppm": ("ppm", ""),
     "_years": ("yr", "s"),
+    # added 2026-12-04 (tool builders' reports). Compound suffixes are checked
+    # before their tails because the table is matched longest first.
+    "_per_c": ("1/K", "1/K"), "_per_k": ("1/K", "1/K"),        # was read as a temperature
+    "_j_per_c": ("J/K", "J/K"), "_j_per_k": ("J/K", "J/K"), "_w_per_k": ("W/K", "W/K"),
+    "_per_s": ("1/s", "1/s"),                                  # was read as seconds
+    "_rpm": ("rpm", "rad/s"), "_arcsec": ("arcsec", "rad"), "_dps": ("deg/s", "rad/s"),
+    "_dps_per_k": ("deg/s/K", "rad/s/K"),
+    "_nm": ("N m", "N m"), "_nms": ("N m s", "N m s"),         # torque / momentum, not nanometres
+    "_w_m2": ("W/m2", "W/m2"),                                 # was labelled as an area
+    "_ut": ("uT", "T"), "_nt": ("nT", "T"),
 }
+# A suffix that only matches the denominator of a "<x>_per_<y>" key (for example
+# ``thermal_runaway_rate_deg_per_min``) would mislabel the value: such keys are
+# returned as written unless a compound entry above covers them.
 # decibel names stay as written (TOOL_MAP principle 5)
 _DB_SUFFIXES = ("_db", "_dbw", "_dbi", "_dbm", "_db_k", "_dbhz")
 # known exceptions where a suffix would mislead
@@ -125,6 +138,8 @@ def suffix_unit(key: str) -> tuple[str, str] | None:
         return None
     for suf in sorted(_SUFFIX_UNITS, key=len, reverse=True):
         if leaf.endswith(suf):
+            if not suf.startswith("_per_") and leaf[:-len(suf)].endswith("_per"):
+                return None          # only the denominator matched: do not guess
             return _SUFFIX_UNITS[suf]
     return None
 
@@ -236,6 +251,13 @@ class OrbitSpec:
     ltan_h: float | None
     stations: tuple[Station, ...]
     sources: dict = field(default_factory=dict, compare=False, repr=False)
+    #: orbit.yaml ``earth_radius_km`` (the simulator's spherical mean radius), m
+    earth_radius_m: float | None = None
+
+    @property
+    def period_s(self) -> float:
+        """Orbital period from the TLE mean motion, s (86400 / n)."""
+        return 86400.0 / self.mean_motion_rev_day
 
 
 @dataclass(frozen=True)
@@ -261,6 +283,30 @@ class PropSpec:
 
 
 @dataclass(frozen=True)
+class BatterySpec:
+    """Typed view of ``eps.yaml battery`` (SI; efficiencies and SoC as fractions)."""
+    type: str
+    capacity_j: float
+    voltage_nom_v: float
+    soc_100_v: float
+    soc_0_v: float
+    internal_r_ohm: float
+    charge_efficiency: float
+    discharge_efficiency: float
+    cv_taper_start: float            # SoC fraction where the CV taper starts (0.90)
+    sources: dict = field(default_factory=dict, compare=False, repr=False)
+
+    @property
+    def capacity_wh(self) -> float:
+        return self.capacity_j / 3600.0
+
+    @property
+    def capacity_ah(self) -> float:
+        """Capacity at the nominal voltage, Ah."""
+        return self.capacity_wh / self.voltage_nom_v
+
+
+@dataclass(frozen=True)
 class EpsSpec:
     battery_capacity_j: float
     battery_voltage_nom_v: float
@@ -269,6 +315,7 @@ class EpsSpec:
     panel_areas_m2: dict
     loads_w: dict
     sources: dict = field(default_factory=dict, compare=False, repr=False)
+    battery: BatterySpec | None = None
 
 
 @dataclass(frozen=True)
@@ -279,6 +326,52 @@ class ThermalNode:
 
 
 @dataclass(frozen=True)
+class Coating:
+    fraction: float
+    alpha: float
+    epsilon: float
+
+
+@dataclass(frozen=True)
+class ThermalSurface:
+    """One external surface of ``tcs.yaml network.surfaces`` with its coatings.
+
+    ``alpha`` / ``epsilon`` are the area-weighted values over ``coatings``
+    (a surface given with a single ``alpha``/``epsilon`` has one coating of
+    fraction 1). ``normal`` is None for a wing face (its normal follows the SADA).
+    """
+    node: str
+    area_m2: float
+    coatings: tuple[Coating, ...]
+    normal: tuple[float, float, float] | None = None
+    array_face: str | None = None
+    wing: str | None = None
+    side: str | None = None
+
+    @property
+    def alpha(self) -> float:
+        return sum(c.fraction * c.alpha for c in self.coatings)
+
+    @property
+    def epsilon(self) -> float:
+        return sum(c.fraction * c.epsilon for c in self.coatings)
+
+    @property
+    def fraction_sum(self) -> float:
+        return sum(c.fraction for c in self.coatings)
+
+
+@dataclass(frozen=True)
+class HeaterSpec:
+    """A thermostat heater from ``tcs.yaml heaters`` placed on its network node."""
+    name: str
+    node: str | None       # from network.heater_nodes; None if the heater has no node
+    power_w: float
+    on_k: float
+    off_k: float
+
+
+@dataclass(frozen=True)
 class ThermalNetworkSpec:
     nodes: tuple[ThermalNode, ...]
     surfaces: tuple[dict, ...]
@@ -286,6 +379,10 @@ class ThermalNetworkSpec:
     radiative: tuple[dict, ...]
     heaters: dict
     sources: dict = field(default_factory=dict, compare=False, repr=False)
+    #: typed surfaces with coatings (same order as ``surfaces``)
+    surface_specs: tuple[ThermalSurface, ...] = ()
+    #: thermostat heaters with power and set points in K
+    heater_specs: tuple[HeaterSpec, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -393,6 +490,33 @@ class Eosat1Config:
             self._files[rel] = (obj, git_blob_sha(data))
             self._duplicates[rel] = dups
         return self._files[rel]
+
+    def file_sha(self, rel: str) -> str:
+        """Git blob SHA-1 of a config file (as ``git hash-object``), e.g. ``"orbit.yaml"``."""
+        return self._file(rel)[1]
+
+    def provenance(self, ref: str) -> Provenance:
+        """Provenance of ``"file.yaml:key.path"`` without converting the value."""
+        rel, _, keypath = ref.partition(":")
+        obj, sha = self._file(rel)
+        if keypath:
+            _walk(obj, keypath, rel)
+        return Provenance(rel, keypath, sha)
+
+    def get_data_volume(self, ref: str, binary: bool = True) -> Value:
+        """A ``*_mb`` data-size key as bits, with the megabyte convention made explicit.
+
+        :meth:`get` converts ``_mb`` as decimal megabytes (1 MB = 8e6 bit), its
+        behaviour since 0.1.0, which other tools rely on. The simulator, D2 and O1
+        treat image and storage sizes as MiB (1 MiB = 8 x 2^20 bit); ``binary=True``
+        (the default here) applies that. ``raw_unit`` says which was used.
+        """
+        val = self.get(ref)
+        if val.raw_unit != "MB" or not isinstance(val.raw, (int, float)):
+            raise ConfigKeyError(f"{ref}: not a numeric *_mb key")
+        unit = "MiB" if binary else "MB"
+        return Value(v=_u.convert(val.raw, unit), unit="bit", raw=val.raw, raw_unit=unit,
+                     source=val.source, tag=val.tag)
 
     def raw(self, ref: str) -> Any:
         """The raw object at ``"file.yaml:key.path"`` (no unit conversion)."""
@@ -528,13 +652,17 @@ class Eosat1Config:
         srcs["mean_motion_rev_day"] = Provenance("orbit.yaml", "tle_line2[52:63]",
                                                  srcs["tle2"].blob_sha)
         srcs["inc_tle_deg"] = inc_tle
+        re_m = None
+        if "earth_radius_km" in o:
+            re_val = self.get("orbit.yaml:earth_radius_km")
+            re_m, srcs["earth_radius_m"] = float(re_val.v), re_val.source
         return OrbitSpec(
             tle1=t1, tle2=t2, epoch=epoch,
             alt_mean_m=float(self.get(refs["alt_mean_m"]).v),
             inc_rad=float(self.get(refs["inc_rad"]).v),
             raan_rad=math.radians(raan), ecc=ecc, mean_motion_rev_day=n,
             ltan_h=ltan_from_raan(math.radians(raan), epoch),
-            stations=stations, sources=srcs)
+            stations=stations, sources=srcs, earth_radius_m=re_m)
 
     @property
     def mass_properties(self) -> MassProps:
@@ -580,7 +708,22 @@ class Eosat1Config:
                        battery_voltage_nom_v=float(self.get(refs["battery_voltage_nom_v"]).v),
                        cell_efficiency=float(self.get(refs["cell_efficiency"]).v),
                        array_losses=dict(e["array_losses"]), panel_areas_m2=panels,
-                       loads_w=loads, sources=self._sources(refs))
+                       loads_w=loads, sources=self._sources(refs), battery=self._battery())
+
+    def _battery(self) -> BatterySpec:
+        f = "subsystems/eps.yaml:battery."
+        refs = {"capacity_j": f + "capacity_wh", "voltage_nom_v": f + "voltage_nom",
+                "soc_100_v": f + "soc_100_v", "soc_0_v": f + "soc_0_v",
+                "internal_r_ohm": f + "internal_r_ohm",
+                "charge_efficiency": f + "charge_efficiency",
+                "discharge_efficiency": f + "discharge_efficiency",
+                "cv_taper_start": f + "cv_taper_start_soc_pct"}
+        b = self.raw("subsystems/eps.yaml:battery")
+        g = {k: float(self.get(r).v) for k, r in refs.items() if r.rsplit(".", 1)[1] in b}
+        g.setdefault("discharge_efficiency", 1.0)
+        g.setdefault("cv_taper_start", 1.0)
+        return BatterySpec(type=str(b.get("type", "")), sources=self._sources(
+            {k: r for k, r in refs.items() if r.rsplit(".", 1)[1] in b}), **g)
 
     @property
     def tcs_network(self) -> ThermalNetworkSpec:
@@ -591,12 +734,31 @@ class Eosat1Config:
                  else float(n["mass_kg"]) * float(n["cp_j_per_kg_k"]))
             nodes.append(ThermalNode(n["name"], c, float(n["initial_c"]) + 273.15))
         _, sha = self._file("subsystems/tcs.yaml")
+        surfs = []
+        for s in net.get("surfaces", []) or []:
+            if "coatings" in s:
+                coats = tuple(Coating(float(c["fraction"]), float(c["alpha"]), float(c["epsilon"]))
+                              for c in s["coatings"])
+            else:
+                coats = (Coating(1.0, float(s["alpha"]), float(s["epsilon"])),)
+            normal = tuple(float(x) for x in s["normal"]) if "normal" in s else None
+            surfs.append(ThermalSurface(node=s["node"], area_m2=float(s["area_m2"]),
+                                        coatings=coats, normal=normal,
+                                        array_face=s.get("array_face"), wing=s.get("wing"),
+                                        side=s.get("side")))
+        hn = dict(net.get("heater_nodes", {}) or {})
+        heaters = tuple(
+            HeaterSpec(name=h["name"], node=hn.get(h["name"]), power_w=float(h["power_w"]),
+                       on_k=float(h["on_temp_c"]) + 273.15, off_k=float(h["off_temp_c"]) + 273.15)
+            for h in (self.raw("subsystems/tcs.yaml").get("heaters") or []))
         return ThermalNetworkSpec(
             nodes=tuple(nodes), surfaces=tuple(net.get("surfaces", [])),
             conductors=tuple(net.get("conductors", [])),
             radiative=tuple(net.get("radiative", []) or []),
-            heaters=dict(net.get("heater_nodes", {}) or {}),
-            sources={"network": Provenance("subsystems/tcs.yaml", "network", sha)})
+            heaters=hn,
+            sources={"network": Provenance("subsystems/tcs.yaml", "network", sha),
+                     "heaters": Provenance("subsystems/tcs.yaml", "heaters", sha)},
+            surface_specs=tuple(surfs), heater_specs=heaters)
 
     @property
     def geometry(self) -> Geometry:
@@ -698,7 +860,8 @@ def _si_unit_name(unit: str) -> str:
     dim = _u.dimension_of(unit)
     return {"length": "m", "mass": "kg", "time": "s", "angle": "rad", "temperature": "K",
             "power": "W", "energy": "J", "area": "m2", "frequency": "Hz", "pressure": "Pa",
-            "force": "N", "velocity": "m/s", "dimensionless": ""}.get(dim, unit)
+            "force": "N", "velocity": "m/s", "dimensionless": ""}.get(
+                dim, _u.SI_UNIT.get(dim, unit))
 
 
 def _tle_epoch(line1: str) -> datetime:

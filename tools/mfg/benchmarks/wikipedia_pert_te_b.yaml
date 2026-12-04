@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: wikipedia-pert-te-b
+title: PERT expected time te = (o + 4m + p)/6, activity B (3, 5, 9)
+method: c2o_mfg.dist:pert_te
+inputs: {o: 3, m: 5, p: 9}
+expected: 5.33
+tolerance: {abs: 0.005}
+citation: "Wikipedia, 'Program evaluation and review technique', section Example, activity B (te 5.33)"
+url: https://en.wikipedia.org/wiki/Program_evaluation_and_review_technique
+date_checked: 2026-12-04
+status: V
+note: "Exact 32/6 = 5.3333; the article prints two decimals."

@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: v1-ait-duration-85
+title: EOSAT-1 AIT campaign, V1 Table 4.3 network, CPM duration (working days)
+method: c2o_mfg.benchfns:case_value
+inputs: {case: examples/eosat1/eosat1_ait_schedule.yaml, key: duration}
+expected: 85
+tolerance: {abs: 1.0e-9}
+citation: "consistency with books/V1 NUMBERS C4.9 (85 working days, enumerated longest path 85 d) and ch04_ait_schedule.py"
+date_checked: 2026-12-04
+status: consistency

@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
 """portal.py: the C2O welcome page (port 8090).
 
-https://c2o.live (the apex) shows this page: a short list of every C2O
-screen, grouped by what the user is about to do (operate, design, analyse,
-instruct), each with its address and a live status checked on the server,
-plus a mission strip (simulator link, spacecraft mode, next pass) and the
+https://c2o.live (the apex) shows this page. C2O is "from Concept to
+Orbit": the page follows a mission through its lifecycle (Design ->
+Detailed design -> Build -> Test -> Launch -> Operate -> Review) and lists
+each stage's tools as cards with a one-line purpose, an icon and a live
+status checked on the server: SpaceCDF, the engineering tools of the tools
+host (``https://tools.<domain>/<tool>``, shown "coming soon" while that host
+or that tool is not up), the operations screens, then the course videos,
+the drafts for review and the instructor screens. Above them: a mission
+strip (simulator link, spacecraft mode, next pass) for instructors and the
 signed-in account. It is a launcher, not a console: it reads, never commands.
+The stage and tool lists live in portal_catalog.py, the icons and the hero
+picture in portal_icons.py; docs/plan_2026-12/portal_redesign/ has the design
+notes and screenshots.
 
 Addresses
   * cloud (``SMO_PORTAL_DOMAIN=c2o.live``): ``https://<name>.c2o.live``;
   * local (no domain): ``http://<the host this page was opened on>:<port>``,
     the ports of ``sim/start.sh`` (MCS 9090, planner 9091, instructor 8080,
-    tools 8092-8097, SpaceCDF 8000 or the 5173 dev server).
+    tools 8092-8097, SpaceCDF 8000 or the 5173 dev server, engineering
+    tools host 8100).
 
 Status probes (server side, short timeouts, cached ``CACHE_S``; the page
 renders at once and polls ``/api/status``). Where a probe goes:
@@ -91,10 +100,19 @@ def T(s: str) -> str:
 
 # ── The screens ───────────────────────────────────────────────────────
 
+from portal_catalog import (
+    ENG_TOOL_KEYS,
+    SERVICE_ICONS,
+    STAGE_CONTEXT,
+    STAGES,
+    tools_for,
+)
+
+
 @dataclass(frozen=True)
 class Service:
     key: str            # also the cloud host label: <key>.<domain>
-    section: str        # operate | design | analyse | instructor
+    section: str        # a lifecycle stage (portal_catalog.STAGES) or "instructor"
     name: str
     purpose: str
     ports: tuple[int, ...]   # local ports, first is preferred
@@ -110,17 +128,21 @@ SERVICES: tuple[Service, ...] = (
     Service("design", "design", T("SpaceCDF"),
             T("Design a CubeSat mission as a team: requirements, budgets and trades."),
             (8000, 5173)),
-    Service("tm", "analyse", T("Delayed telemetry"),
-            T("Decode and plot the housekeeping dumped during a pass."), (8092,)),
-    Service("orbit", "analyse", T("Orbit tools"),
-            T("Turn a TLE or state vector into the orbit-update telecommands."), (8093,)),
-    Service("radio", "analyse", T("Radio view"),
+    #: The engineering tools host (tools/, built separately): one probe for
+    #: all of ENG_TOOLS, each at https://tools.<domain>/<tool>.
+    Service("tools", "detailed", T("Engineering tools"),
+            T("The home of the detailed design, build, test and review tools."), (8100,)),
+    Service("radio", "operate", T("Radio view"),
             T("Follow the RF link: carrier, bit and frame lock, error rates."), (8094,)),
-    Service("docs", "analyse", T("Documentation"),
-            T("Mission manual, procedures and command reference."), (8095,)),
+    Service("tm", "operate", T("Delayed telemetry"),
+            T("Decode and plot the housekeeping dumped during a pass."), (8092,)),
+    Service("orbit", "operate", T("Orbit tools"),
+            T("Turn a TLE or state vector into the orbit-update telecommands."), (8093,)),
     Service("wall", "operate", T("Wall display"),
-            T("The planner's wall screen, read-only and open without sign-in, for room screens and VR headsets."),  # noqa: E501
+            T("The planner's wall screen, read-only and open without sign-in, for room screens and VR headsets."),
             (8099,)),
+    Service("docs", "operate", T("Documentation"),
+            T("Mission manual, procedures and command reference."), (8095,)),
     Service("sim", "instructor", T("Instructor console"),
             T("Run the simulator: scenarios, failures, time and speed."), (8080,),
             instructors_only=True),
@@ -132,11 +154,12 @@ SERVICES: tuple[Service, ...] = (
             where="sim", instructors_only=True),
 )
 
-SECTIONS: tuple[tuple[str, str, str], ...] = (
-    ("design", T("Design"), T("Build the mission")),
-    ("operate", T("Operate"), T("Fly the spacecraft")),
-    ("analyse", T("Analyse"), T("Review passes, prepare the next")),
-    ("instructor", T("Instructor"), T("Instructors only")),
+#: (key, title, subtitle) of every block on the page, in page order: the
+#: seven lifecycle stages, then learning material, then the instructor screens.
+SECTIONS: tuple[tuple[str, str, str], ...] = tuple(
+    (s.key, s.title, s.sub) for s in STAGES) + (
+    ("learn", T("Learn"), T("Videos and books that go with the tools")),
+    ("instructor", T("Instructor screens"), T("Instructors only")),
 )
 
 
@@ -198,6 +221,12 @@ class Config:
         if ":" in host and not host.startswith("["):
             host = f"[{host}]"                     # IPv6 literal
         return f"http://{host}:{port or self.local_ports(svc)[0]}/"
+
+    def tool_link(self, tool: str, request_host: str | None, port: int | None = None) -> str:
+        """An engineering tool on the tools host: ``https://tools.<domain>/<tool>``,
+        locally ``http://<host>:8100/<tool>``."""
+        hub = next(s for s in SERVICES if s.key == "tools")
+        return self.link(hub, request_host, port).rstrip("/") + "/" + tool
 
 
 def display_address(url: str) -> str:
@@ -288,6 +317,10 @@ class Prober:
     async def _collect(self) -> dict:
         svc_results = await asyncio.gather(*(self._service(s) for s in SERVICES))
         services = {s.key: r for s, r in zip(SERVICES, svc_results)}
+        if services["tools"]["state"] == "up":
+            avail = await self._tools_index()
+            if avail is not None:
+                services["tools"] = {**services["tools"], "available": avail}
         link, mode, nxt = await asyncio.gather(self._link(), self._mode(), self._pass())
         # The instructor console goes through the GSG: with no simulator on
         # the link it cannot open, whatever its port says.
@@ -298,6 +331,26 @@ class Prober:
             "checked_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "services": services, "link": link, "mode": mode, "pass": nxt,
         }
+
+    async def _tools_index(self) -> list[str] | None:
+        """Which engineering tools the tools host serves, if it says so at
+        ``/api/tools`` (a JSON list of names, or ``{"tools": [...]}``, where a
+        name may also be ``{"key"|"name": ...}``). None: the host gives no
+        list, and the page treats every tool as available."""
+        host, port = self._first("tools")
+        state, _, body = await self.http(host, port, "/api/tools")
+        if state != "up":
+            return None
+        items = body.get("tools") if isinstance(body, dict) else body
+        if not isinstance(items, list):
+            return None
+        names = set()
+        for it in items:
+            if isinstance(it, dict):
+                it = it.get("key") or it.get("name")
+            if isinstance(it, str) and it in ENG_TOOL_KEYS:
+                names.add(it)
+        return sorted(names)
 
     def _first(self, key: str) -> tuple[str, int]:
         svc = next(s for s in SERVICES if s.key == key)
@@ -374,13 +427,22 @@ def pass_from_schedule(d: dict) -> dict | None:
 
 PAGE_CSS = """
 /* ── portal (tools/portal.py) ── tokens only ───────────────────────── */
-.pt-main{ max-width:1320px; padding:var(--sp-5) var(--sp-5) var(--sp-6); }
-.pt-intro{ color:var(--tx2); max-width:68ch; margin-bottom:var(--sp-5); }
-.pt-intro b{ color:var(--tx); font-weight:600; }
+/* Stage colours: the categorical tokens (graphics only, >= 3:1 on every
+   surface in both themes; tests/test_common/test_portal.py checks them with
+   tools/check_contrast.py). Text never takes a stage colour. */
+.st-design{ --st:var(--cat-2); } .st-detailed{ --st:var(--cat-1); }
+.st-build{ --st:var(--cat-4); } .st-test{ --st:var(--cat-3); }
+.st-launch{ --st:var(--cat-6); } .st-operate{ --st:var(--cat-7); }
+.st-review{ --st:var(--cat-5); } .st-learn{ --st:var(--cat-8); }
+.st-instructor{ --st:var(--tx3); }
 
-/* Mission strip: one line of readouts under the title bar, hairlines only. */
+.pt-main{ max-width:1240px; margin:0 auto; padding:var(--sp-5) var(--sp-5) var(--sp-6); }
+.pt-ic{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
+
+/* Mission strip (instructors): one line of readouts, hairlines only. */
 .pt-band{ background:var(--s1); border-bottom:1px solid var(--line); }
-.pt-strip{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:1320px; }
+.pt-strip{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:1240px; margin:0 auto; }
 .pt-cell{ padding:var(--sp-3) var(--sp-5); min-width:0; border-right:1px solid var(--line); }
 .pt-cell:last-child{ border-right:0; }
 .pt-cell dt{ font-size:var(--fs-label); color:var(--tx3); margin-bottom:2px; }
@@ -394,68 +456,166 @@ PAGE_CSS = """
 .pt-cell .quiet{ color:var(--tx2); }
 .pt-cell svg{ width:11px; height:11px; align-self:center; flex:0 0 auto; }
 
-/* The launcher: one card per stage, in course order, each with clear
-   buttons. Students see where to go; status only shows when a screen
-   cannot be used right now (the button greys out and says why). */
-.pt-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-4);
-  align-items:start;
-  margin-bottom:var(--sp-5); }
-.pt-card{ display:flex; flex-direction:column; gap:var(--sp-3); padding:var(--sp-4);
-  background:var(--s1); border:1px solid var(--line); border-radius:var(--radius); min-width:0; }
-.pt-card>header{ display:flex; align-items:baseline; gap:var(--sp-3); }
-.pt-step{ font-family:var(--mono); font-size:var(--fs-label); color:var(--tx3);
-  border:1px solid var(--line-2); border-radius:999px; min-width:1.7em; height:1.7em;
-  display:inline-grid; place-items:center; flex:0 0 auto; }
-.pt-card h2{ font-size:var(--fs-h2, 1.15rem); font-weight:600; color:var(--tx); }
-.pt-card header p{ font-size:var(--fs-label); color:var(--tx3); }
-.pt-list{ list-style:none; display:flex; flex-direction:column; gap:var(--sp-2); }
-.pt-btn{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
-  column-gap:var(--sp-3); row-gap:2px; padding:var(--sp-3); min-height:56px;
-  border:1px solid var(--line-2); border-radius:var(--radius-sm); background:var(--s2);
+/* Hero: what C2O is, three ways in, and a picture of the lifecycle as an
+   orbit (decorative: the list below carries the order). */
+.pt-hero{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:var(--sp-5);
+  align-items:center; padding:var(--sp-3) 0 var(--sp-6); border-bottom:1px solid var(--line);
+  margin-bottom:var(--sp-6); }
+.pt-eyebrow{ display:flex; align-items:center; flex-wrap:wrap; gap:var(--sp-2);
+  font-size:var(--fs-label); color:var(--tx2); margin-bottom:var(--sp-3); }
+.pt-c2o{ font-family:var(--mono); font-weight:500; letter-spacing:.08em; color:var(--val);
+  border:1px solid var(--line-2); border-radius:var(--radius); padding:1px 6px; }
+/* The one display size on any C2O screen: this page's hero heading. */
+.pt-hero-h{ font-size:calc(var(--fs-title) * 1.5); line-height:1.15; font-weight:600;
+  letter-spacing:-.015em; color:var(--val); max-width:20ch; margin-bottom:var(--sp-3); }
+.pt-hero-p{ font-size:var(--fs-value); color:var(--tx2); max-width:60ch; margin-bottom:var(--sp-3); }
+.pt-hero-p b,.pt-hero-p .num{ color:var(--tx); font-weight:600; }
+.pt-where{ font-size:var(--fs-label); color:var(--tx3); max-width:60ch; }
+.pt-where .num{ color:var(--tx2); }
+.pt-actions{ list-style:none; display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4); }
+.pt-act{ display:inline-flex; align-items:center; gap:var(--sp-2); min-height:40px;
+  padding:0 var(--sp-4); border:1px solid var(--line-2); border-radius:var(--radius);
+  color:var(--tx); text-decoration:none; font-weight:500; background:var(--s1);
+  transition:border-color var(--motion) var(--ease), background-color var(--motion) var(--ease); }
+.pt-act .pt-ic{ width:18px; height:18px; color:var(--tx2); }
+.pt-act:hover{ border-color:var(--accent); background:var(--s2); }
+.pt-act.is-primary{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.pt-act.is-primary .pt-ic{ color:var(--on-accent); }
+.pt-act.is-primary:hover{ filter:brightness(1.08); }
+.pt-hero-art{ display:flex; justify-content:center; }
+.pt-hero-pic{ width:100%; max-width:440px; height:auto; overflow:visible; }
+.pt-hero-stars circle{ fill:var(--tx3); opacity:.7; }
+.pt-hero-earth{ fill:var(--s2); stroke:var(--line-2); stroke-width:1.5; }
+.pt-hero-lat{ fill:none; stroke:var(--line-2); stroke-width:1; }
+.pt-hero-orbit{ fill:none; stroke:var(--tx3); stroke-width:1.2; stroke-dasharray:3 5; }
+.pt-hero-sat rect{ fill:var(--s1); stroke:var(--val); stroke-width:1.4; }
+.pt-hero-sat path{ fill:none; stroke:var(--val); stroke-width:1.4; stroke-linecap:round; }
+.pt-hero-dot{ fill:var(--st); stroke:var(--bg); stroke-width:2.5; }
+.pt-hero-num{ font-family:var(--mono); font-size:10px; font-weight:500; text-anchor:middle;
+  fill:var(--bg); }
+
+/* Section headings (lifecycle, learn, instructor). */
+.pt-sec-h{ font-size:var(--fs-title); font-weight:600; color:var(--tx); letter-spacing:-.01em; }
+.pt-sec-sub{ font-size:var(--fs-body); color:var(--tx2); max-width:70ch; margin:var(--sp-1) 0 var(--sp-4); }
+
+/* The lifecycle at a glance: an ordered list of stage links; the arrows
+   between them are decorative (aria-hidden). */
+.pt-flow-wrap{ margin-bottom:var(--sp-6); }
+.pt-flow{ list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2) 0; }
+.pt-flow>li{ display:flex; align-items:center; }
+.pt-flow a{ display:inline-flex; align-items:center; gap:var(--sp-2); min-height:44px;
+  padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-2); background:var(--s1);
+  border:1px solid var(--line-2); border-bottom:3px solid var(--st); border-radius:var(--radius-lg);
+  color:var(--tx); text-decoration:none; font-weight:500;
+  transition:background-color var(--motion) var(--ease), border-color var(--motion) var(--ease); }
+.pt-flow a:hover{ background:var(--s2); border-color:var(--st); }
+.pt-flow a .pt-ic{ color:var(--st); width:20px; height:20px; }
+.pt-flow-n{ font-family:var(--mono); font-size:var(--fs-label); color:var(--tx2); min-width:1.6em;
+  height:1.6em; display:inline-grid; place-items:center; border:1px solid var(--line-2);
+  border-radius:999px; }
+.pt-flow .pt-sep{ width:28px; height:16px; color:var(--tx3); margin:0 var(--sp-1); flex:0 0 auto;
+  fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.pt-loop{ display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3);
+  font-size:var(--fs-label); color:var(--tx2); }
+.pt-loop .pt-ic{ width:18px; height:18px; color:var(--tx3); }
+.pt-also{ margin-top:var(--sp-2); font-size:var(--fs-label); color:var(--tx3); }
+.pt-also a{ margin-left:var(--sp-2); }
+
+/* The stages: an ordered list; each stage has a numbered node on a rail
+   that runs down to the next stage (rail and node are decorative). */
+.pt-stages{ list-style:none; }
+.pt-stage{ position:relative; padding:0 0 var(--sp-6) 60px; }
+.pt-stage::before{ content:""; position:absolute; left:19px; top:44px; bottom:4px; width:2px;
+  border-radius:1px; background:var(--st); opacity:.55; }
+.pt-stage:last-child::before{ bottom:var(--sp-6); }
+.pt-node{ position:absolute; left:0; top:0; width:40px; height:40px; display:grid; place-items:center;
+  border:2px solid var(--st); border-radius:999px; background:var(--bg); color:var(--st); }
+.pt-node .pt-ic{ width:20px; height:20px; }
+.pt-stage-h{ display:flex; align-items:baseline; flex-wrap:wrap; gap:var(--sp-1) var(--sp-3);
+  min-height:40px; padding-top:6px; }
+.pt-stage-h h2{ font-size:var(--fs-title); font-weight:600; color:var(--tx); letter-spacing:-.01em; }
+.pt-stage-n{ font-family:var(--mono); font-size:var(--fs-label); color:var(--tx3); }
+.pt-stage-sub{ font-size:var(--fs-label); color:var(--tx3); }
+.pt-goal{ font-size:var(--fs-body); color:var(--tx2); max-width:72ch; margin:var(--sp-1) 0 var(--sp-4); }
+.pt-handoff{ display:flex; align-items:flex-start; gap:var(--sp-2); margin-top:var(--sp-3);
+  font-size:var(--fs-label); color:var(--tx2); max-width:72ch; }
+.pt-handoff .pt-ic{ width:16px; height:16px; color:var(--st); margin-top:1px; }
+
+/* Tool cards. The whole card is the link; when a screen cannot be used the
+   card loses its href (no longer a link) and says why. */
+.pt-grid{ list-style:none; display:grid; gap:var(--sp-3);
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, 272px), 1fr)); }
+.pt-grid>li{ display:flex; min-width:0; }
+.pt-tile{ position:relative; flex:1 1 auto; min-width:0; display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"ic tx go" "ic st st";
+  column-gap:var(--sp-3); row-gap:var(--sp-2); align-items:start; padding:var(--sp-3);
+  background:var(--s1); border:1px solid var(--line); border-radius:var(--radius-lg);
   color:inherit; text-decoration:none;
-  transition:background-color var(--motion,140ms), border-color var(--motion,140ms); }
-.pt-btn.is-primary{ background:var(--accent); border-color:var(--accent); }
-.pt-btn.is-primary .pt-name, .pt-btn.is-primary .pt-purpose,
-.pt-btn.is-primary .pt-go, .pt-btn.is-primary .pt-up,
-.pt-btn.is-primary .pt-up .g{ color:var(--on-accent, #fff); }
-.pt-btn:hover{ border-color:var(--accent); }
-.pt-btn.is-primary:hover{ filter:brightness(1.08); }
-.pt-btn:focus-visible{ outline:2px solid var(--focus, var(--accent)); outline-offset:2px; }
-.pt-name{ font-size:var(--fs-value); font-weight:600; color:var(--val); grid-column:1; }
-.pt-purpose{ font-size:var(--fs-label); color:var(--tx2); grid-column:1; }
-.pt-go{ grid-column:2; grid-row:1 / span 2; color:var(--tx2); font-size:1.1rem; }
-.pt-state{ grid-column:1 / -1; font-size:var(--fs-label); color:var(--tx3); }
+  transition:border-color var(--motion) var(--ease), background-color var(--motion) var(--ease),
+             transform var(--motion) var(--ease); }
+a.pt-tile[href]:hover{ border-color:var(--st); background:var(--s2); }
+@media (prefers-reduced-motion:no-preference){
+  a.pt-tile[href]:hover{ transform:translateY(-1px); }
+}
+.pt-tile-ic{ grid-area:ic; width:40px; height:40px; display:grid; place-items:center;
+  border-radius:var(--radius-lg); color:var(--st); background:var(--s2);
+  border:1px solid var(--line-2); }
+.pt-tile-tx{ grid-area:tx; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.pt-name{ font-size:var(--fs-value); font-weight:600; color:var(--val); overflow-wrap:anywhere; }
+.pt-purpose{ font-size:var(--fs-body); color:var(--tx2); overflow-wrap:break-word; }
+.pt-go{ grid-area:go; color:var(--tx3); align-self:center; }
+.pt-go .pt-ic{ width:18px; height:18px; }
+a.pt-tile[href]:hover .pt-go{ color:var(--st); }
+.pt-tile:focus-visible{ border-color:var(--accent); }
+.pt-state{ grid-area:st; font-size:var(--fs-label); color:var(--tx2); }
 .pt-state:empty{ display:none; }
 .pt-up{ display:inline-flex; align-items:center; gap:6px; font-size:var(--fs-label); color:var(--tx2); }
 .pt-up .g{ color:var(--ok); display:inline-flex; }
 .pt-up svg{ width:10px; height:10px; }
-.pt-state .why{ margin-left:var(--sp-2); }
-/* Not usable right now (or not for this viewer): greyed, not clickable. */
-.pt-btn.is-down, .pt-btn[aria-disabled="true"]{ background:transparent; border-style:dashed;
-  cursor:not-allowed; pointer-events:none; }
-.pt-btn.is-down .pt-name, .pt-btn[aria-disabled="true"] .pt-name{ color:var(--tx3); font-weight:500; }
-.pt-btn.is-down .pt-purpose, .pt-btn[aria-disabled="true"] .pt-purpose,
-.pt-btn.is-down .pt-go{ color:var(--tx3); }
-.pt-cards.has-4{ grid-template-columns:repeat(4,minmax(0,1fr)); }
-.pt-card.is-locked{ grid-column:1 / -1; background:transparent; border-style:dashed;
-  flex-direction:row; align-items:baseline; gap:var(--sp-4); padding:var(--sp-3) var(--sp-4); }
-.pt-card.is-locked h2{ color:var(--tx3); }
-.pt-lock{ font-size:var(--fs-label); color:var(--tx3); }
-.pt-more{ margin-top:var(--sp-5); }
-.pt-more>summary{ cursor:pointer; color:var(--tx2); font-size:var(--fs-label); }
+.pt-soon{ display:inline-flex; align-items:center; gap:6px; min-height:20px; padding:0 var(--sp-2);
+  border:1px dashed var(--line-2); border-radius:999px; color:var(--tx2); font-size:var(--fs-label); }
+.pt-tag{ display:inline-flex; align-items:center; gap:4px; font-size:var(--fs-label); color:var(--tx2); }
+.pt-tag .pt-ic{ width:14px; height:14px; }
+/* The one main way into a stage (SpaceCDF, mission control). */
+.pt-tile.is-primary{ background:var(--accent-wash); border-color:var(--accent); }
+a.pt-tile.is-primary[href]:hover{ background:var(--accent-wash); border-color:var(--accent); }
+.pt-tile.is-primary .pt-tile-ic{ background:var(--s1); }
+/* Not usable now (down, or a tool that is not on the tools host yet). */
+.pt-tile:not([href]){ border-style:dashed; cursor:default; }
+.pt-tile:not([href]) .pt-go{ display:none; }
+.pt-tile.is-down .pt-tile-ic{ color:var(--tx3); }
+.pt-tile.is-down .pt-name,.pt-tile.is-down .pt-purpose{ color:var(--tx3); }
+.pt-tile.is-down{ background:transparent; }
+.pt-tile.is-primary:not([href]){ background:transparent; border-color:var(--line-2); }
 
-.pt-foot{ font-size:var(--fs-label); color:var(--tx3); max-width:80ch; }
-.pt-foot .num{ color:var(--tx2); }
+/* Learn and instructor blocks. */
+.pt-block{ position:relative; padding:var(--sp-5) 0 var(--sp-5); border-top:1px solid var(--line); }
+.pt-block-h{ display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-1); }
+.pt-block-h .pt-ic{ color:var(--st); }
+.pt-lock{ display:flex; align-items:center; gap:var(--sp-3); padding:var(--sp-3) var(--sp-4);
+  border:1px dashed var(--line-2); border-radius:var(--radius-lg); color:var(--tx2);
+  font-size:var(--fs-body); max-width:80ch; }
+.pt-lock .pt-ic{ color:var(--tx3); }
+.pt-lock h2{ font-size:var(--fs-value); font-weight:600; color:var(--tx2); white-space:nowrap; }
+
+.pt-foot{ font-size:var(--fs-label); color:var(--tx3); max-width:80ch; margin-top:var(--sp-4); }
 .pt-user{ font-size:var(--fs-label); color:var(--tx2); white-space:nowrap; }
 .pt-user b{ font-weight:500; color:var(--tx); font-family:var(--mono); }
 .pt-user a{ margin-left:var(--sp-3); }
 
-@media (max-width:1100px){
-  .pt-cards, .pt-cards.has-4{ grid-template-columns:1fr 1fr; }
+/* In-page jumps land below the sticky title bar. */
+[id^="stage-"],#learn,#instructor{ scroll-margin-top:72px; }
+
+@media (max-width:960px){
+  .pt-hero{ grid-template-columns:1fr; }
+  .pt-hero-art{ order:-1; }
+  .pt-hero-pic{ max-width:360px; }
 }
 @media (max-width:720px){
   .pt-main{ padding:var(--sp-4) var(--sp-4) var(--sp-5); }
-  .pt-cards, .pt-cards.has-4{ grid-template-columns:1fr; }
+  .pt-hero{ padding-top:var(--sp-2); margin-bottom:var(--sp-5); }
+  .pt-hero-h{ font-size:calc(var(--fs-title) * 1.2); }
+  .pt-hero-pic{ max-width:280px; }
   .pt-strip{ grid-template-columns:1fr; }
   .pt-cell{ border-right:0; border-bottom:1px solid var(--line); padding:var(--sp-2) var(--sp-4);
     display:flex; justify-content:space-between; gap:var(--sp-3); align-items:baseline; }
@@ -463,6 +623,18 @@ PAGE_CSS = """
   .pt-cell dt{ margin:0; flex:0 0 auto; }
   .pt-cell dd{ justify-content:flex-end; text-align:right; }
   .pt-user{ white-space:normal; }
+  .pt-stage{ padding-left:44px; }
+  .pt-stage::before{ left:15px; top:36px; }
+  .pt-node{ width:32px; height:32px; }
+  .pt-node .pt-ic{ width:16px; height:16px; }
+  .pt-stage-h{ min-height:32px; padding-top:2px; }
+  .pt-flow .pt-sep{ width:16px; margin:0 2px; }
+  .pt-lock{ flex-wrap:wrap; }
+}
+@media (max-width:420px){
+  .pt-actions{ flex-direction:column; }
+  .pt-actions>li{ display:flex; }
+  .pt-act{ flex:1 1 auto; justify-content:center; }
 }
 """
 
@@ -473,26 +645,52 @@ document.documentElement.setAttribute("data-default-theme",m?"light":"dark");}ca
 </script>"""
 
 
-#: Strings from SERVICES/SECTIONS are marked with T() above; written through
-#: this name, their data-i18n spans are not read as catalog keys themselves.
+#: Strings from SERVICES/STAGES/ENG_TOOLS are marked with T(); written
+#: through this name, their data-i18n spans are not read as catalog keys
+#: themselves (tests/test_common/test_tool_pages.py).
 _DYN_I18N = "data-i18n"
+#: Stage titles: the catalogue key is "<title>_stage".
+_STAGE_I18N = f'data-i18n data-i18n-context="{STAGE_CONTEXT}"'
 
 
-def _status_cell(svc: Service) -> str:
+def _status_cell(attr: str, key: str) -> str:
     # Empty until the first probe: a student sees nothing unless the screen
     # can't be used right now; an instructor also sees "available".
-    return f'<span class="pt-state" id="st-{svc.key}" data-key="{svc.key}"></span>'
+    return f'<span class="pt-state" {attr}="{key}"></span>'
 
 
-def _row(svc: Service, url: str, *, primary: bool = False) -> str:
-    # The button is the link; no address or port (SCREEN_REVIEW §1).
+def _tile(*, tid: str, href: str, icon: str, name: str, purpose: str, status: str = "",
+          primary: bool = False, extra_cls: str = "", data: str = "", tag: str = "") -> str:
+    """One card. The whole card is the link (SCREEN_REVIEW §1: no address
+    line, no port). ``status`` is the live status slot, ``tag`` a fixed note
+    (for example "Instructors only")."""
+    from portal_icons import use
     e = html.escape
-    cls = "pt-btn is-primary" if primary else "pt-btn"
-    return (f'<li><a class="{cls}" id="row-{svc.key}" href="{e(url)}">'
-            f'<span class="pt-name" {_DYN_I18N}>{e(svc.name)}</span>'
-            f'<span class="pt-purpose" {_DYN_I18N}>{e(svc.purpose)}</span>'
-            f'<span class="pt-go" aria-hidden="true">→</span>'
-            f'{_status_cell(svc)}</a></li>')
+    cls = "pt-tile" + (" is-primary" if primary else "") + (f" {extra_cls}" if extra_cls else "")
+    return (f'<li><a class="{cls}" id="{e(tid)}" href="{e(href)}" data-href="{e(href)}"{data}>'
+            f'<span class="pt-tile-ic">{use(icon)}</span>'
+            f'<span class="pt-tile-tx"><span class="pt-name" {_DYN_I18N}>{e(name)}</span>'
+            f'<span class="pt-purpose" {_DYN_I18N}>{e(purpose)}</span>{tag}</span>'
+            f'<span class="pt-go">{use("arrow")}</span>'
+            f'{status}</a></li>')
+
+
+def _service_tile(svc: Service, url: str, *, primary: bool = False) -> str:
+    tag = ""
+    if svc.instructors_only:
+        from portal_icons import use
+        tag = (f'<span class="pt-tag">{use("lock")}'
+               '<span data-i18n>Instructors only</span></span>')
+    return _tile(tid=f"row-{svc.key}", href=url, icon=SERVICE_ICONS.get(svc.key, "tools"),
+                 name=svc.name, purpose=svc.purpose, primary=primary,
+                 status=_status_cell("data-key", svc.key),
+                 data=f' data-key="{html.escape(svc.key)}"', tag=tag)
+
+
+def _tool_tile(tool, url: str) -> str:
+    return _tile(tid=f"tool-{tool.key}", href=url, icon=tool.icon, name=tool.name,
+                 purpose=tool.purpose, status=_status_cell("data-tool", tool.key),
+                 data=f' data-tool="{html.escape(tool.key)}"')
 
 
 def visible_services(instructor: bool) -> tuple[Service, ...]:
@@ -501,42 +699,107 @@ def visible_services(instructor: bool) -> tuple[Service, ...]:
     return tuple(s for s in SERVICES if instructor or not s.instructors_only)
 
 
+def _flow_nav() -> str:
+    """The lifecycle at a glance: an ordered list of in-page links."""
+    from portal_icons import use
+    e = html.escape
+    sep = ('<svg class="pt-sep" aria-hidden="true" focusable="false" viewBox="0 0 28 16">'
+           '<path d="M2 8h22M19 3l5 5-5 5"/></svg>')
+    items = []
+    for n, st in enumerate(STAGES, 1):
+        items.append(
+            f'<li class="st-{st.key}"><a href="#stage-{st.key}">'
+            f'<span class="pt-flow-n" aria-hidden="true">{n}</span>{use(st.icon)}'
+            f'<span {_STAGE_I18N}>{e(st.title)}</span></a>'
+            + (sep if n < len(STAGES) else "") + '</li>')
+    return (
+        '<nav class="pt-flow-wrap" aria-labelledby="h-flow">'
+        '<h2 class="pt-sec-h" id="h-flow" data-i18n>Mission lifecycle</h2>'
+        '<p class="pt-sec-sub" data-i18n>From the first concept to a spacecraft in orbit, and back '
+        'to the next concept. Choose a stage to go to its tools.</p>'
+        f'<ol class="pt-flow">{"".join(items)}</ol>'
+        f'<p class="pt-loop">{use("loopback")}<span data-i18n>Review feeds the next mission '
+        'concept, and the cycle starts again.</span></p>'
+        '</nav>')
+
+
 def build_page(cfg: Config, *, request_host: str | None, user: str | None,
                lang: str = "en", instructor: bool = True) -> str:
+    import draft_library
     import tool_frame
+    from portal_icons import hero_picture, sprite, use
     e = html.escape
-    sections = []
     shown = visible_services(instructor)
-    step = 0
-    for key, title, sub in SECTIONS:
-        svcs = [s for s in shown if s.section == key]
-        if not svcs:
-            if key == "instructor":
-                # Greyed for a student: they see where instructor tools sit,
-                # not what they are or where they live.
-                sections.append(
-                    f'<section class="pt-card is-locked" aria-labelledby="h-{key}">'
-                    f'<header><span class="pt-step" aria-hidden="true">·</span>'
-                    f'<h2 id="h-{key}" {_DYN_I18N}>{e(title)}</h2></header>'
-                    '<p class="pt-lock" data-i18n>For the instructor running the session. Ask them if you need something changed in the simulation.</p></section>')
-            continue
-        step += 1
-        rows = "".join(_row(s, cfg.link(s, request_host), primary=(n == 0))
-                       for n, s in enumerate(svcs))
-        mark = str(step) if key != "instructor" else "·"
-        sections.append(
-            f'<section class="pt-card" aria-labelledby="h-{key}">'
-            f'<header><span class="pt-step" aria-hidden="true">{mark}</span>'
-            f'<h2 id="h-{key}" {_DYN_I18N}>{e(title)}</h2>'
-            f'<p {_DYN_I18N}>{e(sub)}</p></header>'
-            f'<ul class="pt-list">{rows}</ul></section>')
+    by_key = {s.key: s for s in shown}
+
+    # ── the seven lifecycle stages
+    stages = []
+    for n, st in enumerate(STAGES, 1):
+        tiles = []
+        for s in shown:
+            if s.section == st.key:
+                tiles.append(_service_tile(s, cfg.link(s, request_host),
+                                           primary=s.key in ("design", "ops")))
+        for tool in tools_for(st.key):
+            tiles.append(_tool_tile(tool, cfg.tool_link(tool.key, request_host)))
+        stages.append(
+            f'<li class="pt-stage st-{st.key}" id="stage-{st.key}">'
+            f'<section aria-labelledby="h-{st.key}">'
+            f'<span class="pt-node" aria-hidden="true">{use(st.icon)}</span>'
+            f'<header class="pt-stage-h"><span class="pt-stage-n" aria-hidden="true">{n:02d}</span>'
+            f'<h2 id="h-{st.key}" {_STAGE_I18N}>{e(st.title)}</h2>'
+            f'<p class="pt-stage-sub" {_DYN_I18N}>{e(st.sub)}</p></header>'
+            f'<p class="pt-goal" {_DYN_I18N}>{e(st.goal)}</p>'
+            f'<ul class="pt-grid">{"".join(tiles)}</ul>'
+            f'<p class="pt-handoff">{use("arrow" if n < len(STAGES) else "loopback")}'
+            f'<span {_DYN_I18N}>{e(st.handoff)}</span></p>'
+            '</section></li>')
+
+    # ── learning material: videos for everyone, drafts for instructors and
+    #    the named reviewers (SMO_DRAFT_REVIEWERS) only
+    may_review = instructor or (user or "").lower() in draft_library.reviewers()
+    learn_tiles = [_tile(tid="row-videos", href="/videos", icon="play",
+                         name=T("Course videos"),
+                         purpose=T("Short walkthroughs of each tool, with questions for your workbook."))]
+    if may_review:
+        learn_tiles.append(_tile(
+            tid="row-drafts", href="/drafts", icon="drafts", name=T("Drafts for review"),
+            purpose=T("First drafts of the open textbooks, for the author and reviewers.")))
+    learn = (
+        '<section class="pt-block st-learn" id="learn" aria-labelledby="h-learn">'
+        f'<div class="pt-block-h">{use("book")}'
+        '<h2 class="pt-sec-h" id="h-learn" data-i18n>Learn</h2></div>'
+        '<p class="pt-sec-sub" data-i18n>Videos and books that go with the tools</p>'
+        f'<ul class="pt-grid">{"".join(learn_tiles)}</ul></section>')
+
+    # ── instructor screens: listed for instructors; a student sees only that
+    #    they exist (SCREEN_REVIEW #17), not what they are or where they live
+    instr = [s for s in shown if s.section == "instructor"]
+    if instr:
+        instr_html = (
+            '<section class="pt-block st-instructor" id="instructor" aria-labelledby="h-instructor">'
+            f'<div class="pt-block-h">{use("lock")}'
+            '<h2 class="pt-sec-h" id="h-instructor" data-i18n>Instructor screens</h2></div>'
+            '<p class="pt-sec-sub" data-i18n>Instructors only. Run the simulator and prepare '
+            'the training scenarios.</p>'
+            '<ul class="pt-grid">'
+            + "".join(_service_tile(s, cfg.link(s, request_host)) for s in instr)
+            + '</ul></section>')
+    else:
+        instr_html = (
+            '<section class="pt-block st-instructor" id="instructor" aria-labelledby="h-instructor">'
+            f'<div class="pt-lock is-locked">{use("lock")}'
+            '<h2 id="h-instructor" data-i18n>Instructor screens</h2>'
+            '<p data-i18n>For the instructor running the session. Ask them if you need something '
+            'changed in the simulation.</p></div></section>')
+
     if user:
         who = (f'<span class="pt-user"><span data-i18n>Signed in as</span> <b>{e(user)}</b>'
                '<a href="/?gcp-iap-mode=CLEAR_LOGIN_COOKIE" data-i18n>Sign out</a></span>')
     else:
         who = ""
     bar = tool_frame.bar('<span data-i18n>Welcome to C2O</span>',
-                         meta_html='<span data-i18n>EOSAT-1 mission operations training</span>',
+                         meta_html='<span data-i18n>Spacecraft design and operations training</span>',
                          logbook="portal")
     # The account sits in the bar's status slot (server-rendered, not live).
     bar = bar.replace('aria-live="polite"></span>', f'aria-live="polite">{who}</span>', 1)
@@ -550,14 +813,31 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
         '<div class="pt-cell"><dt data-i18n>Next pass</dt>'
         '<dd id="m-pass"><span class="quiet" data-i18n>Checking…</span></dd></div>'
         '</dl></section>')
-    where = (f'<span data-i18n>Each screen has its own address under</span> '
-             f'<b class="num">{e(cfg.domain)}</b><span data-i18n>; sign in once with your C2O account.</span>'
+    where = (f'<p class="pt-where"><span data-i18n>Each screen has its own address under</span> '
+             f'<b class="num">{e(cfg.domain)}</b><span data-i18n>; sign in once with your C2O account.</span></p>'
              if cfg.domain else '')
-    boot = json.dumps({"domain": cfg.domain, "instructor": bool(instructor)}).replace("</", "<\\/")
-    import draft_library
-    drafts = ('<p class="pt-intro"><a href="/drafts" data-i18n>Drafts for review</a> <span data-i18n>— first drafts '
-              'of the book series, for the author and reviewers.</span></p>\n'
-              if instructor or (user or "").lower() in draft_library.reviewers() else "")
+    hero = (
+        '<section class="pt-hero" aria-labelledby="h-hero">'
+        '<div class="pt-hero-text">'
+        '<p class="pt-eyebrow"><span class="pt-c2o">C2O</span>'
+        '<span data-i18n>from Concept to Orbit</span></p>'
+        '<h2 class="pt-hero-h" id="h-hero" data-i18n>Take a CubeSat mission from concept to orbit</h2>'
+        '<p class="pt-hero-p" data-i18n>Design the mission as a team, analyse it in detail, build and '
+        'test it, launch it, then fly it from a training mission control. Every tool on this page '
+        'works on the same spacecraft, EOSAT-1.</p>'
+        f'{where}'
+        '<ul class="pt-actions">'
+        f'<li><a class="pt-act is-primary" href="#stage-design">{use("concept")}'
+        '<span data-i18n>Start with the concept</span></a></li>'
+        f'<li><a class="pt-act" href="#stage-operate">{use("ops")}'
+        '<span data-i18n>Fly EOSAT-1</span></a></li>'
+        f'<li><a class="pt-act" href="/videos">{use("play")}'
+        '<span data-i18n>Course videos</span></a></li>'
+        '</ul></div>'
+        f'<div class="pt-hero-art">{hero_picture(tuple(s.key for s in STAGES))}</div>'
+        '</section>')
+    boot = json.dumps({"domain": cfg.domain, "instructor": bool(instructor),
+                       "has_tools": "tools" in by_key}).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="{e(lang)}"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -565,13 +845,16 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
 {_PREFERS}
 {tool_frame.head(extra_css=PAGE_CSS)}
 </head><body>
+{sprite()}
 <a class="ds-skip" href="#content" data-i18n>Skip to content</a>
 {bar}
 {strip if instructor else ""}
 <main id="content" class="pt-main">
-<p class="pt-intro"><span data-i18n>Where do you want to go? Design the mission, fly it, then review what happened.</span> {where}</p>
-<p class="pt-intro"><a href="/videos" data-i18n>Course videos</a> <span data-i18n>— short walkthroughs of each tool, with questions for your workbook.</span></p>
-{drafts}<div class="pt-cards{" has-4" if instructor else ""}">{"".join(sections)}</div>
+{hero}
+{_flow_nav()}
+<ol class="pt-stages" aria-labelledby="h-flow">{"".join(stages)}</ol>
+{learn}
+{instr_html}
 <p class="pt-foot" id="foot"></p>
 </main>
 <script id="pt-boot" type="application/json">{boot}</script>
@@ -595,12 +878,11 @@ function dur(s) {
   if (m < 60) return T("{{n}} min", { n: m });
   return T("{{h}} h {{m}} min", { h: Math.floor(m / 60), m: m % 60 });
 }
-function chip(kind, label, g) {
-  return `<span class="ds-chip ${kind}">${g ? glyph(g) : ""}<span>${esc(label)}</span></span>`;
-}
 const BOOT = JSON.parse((document.getElementById("pt-boot") || {}).textContent || "{}");
+const SOON = () => `<span class="pt-soon">${esc(T("Coming soon"))}</span>`;
 function serviceCell(key, r) {
   if (!r) return "";
+  if (key === "tools" && r.state === "down") return SOON();
   if (r.state === "up") {
     // Calm when nominal: students see nothing, instructors a quiet tick.
     return BOOT.instructor ? `<span class="pt-up"><span class="g">${glyph("ack")}</span>${esc(T("Available"))}</span>` : "";
@@ -610,6 +892,27 @@ function serviceCell(key, r) {
     return `<span class="pt-up">${glyph("stale")}<span>${esc(why)}</span></span>`;
   }
   return `<span class="pt-up">${glyph("off")}<span>${esc(T("Not available right now"))}</span></span>`;
+}
+// An engineering tool follows the tools host: "soon" until the host is up
+// and (when the host lists its tools at /api/tools) until it lists this one.
+function toolState(tool, hub) {
+  if (!hub || hub.state === "down") return "soon";
+  if (hub.state === "starting") return "starting";
+  if (Array.isArray(hub.available) && !hub.available.includes(tool)) return "soon";
+  return "up";
+}
+function toolCell(st) {
+  if (st === "soon") return SOON();
+  if (st === "starting") return `<span class="pt-up">${glyph("stale")}<span>${esc(T("Starting up, try again in a minute"))}</span></span>`;
+  return "";
+}
+// A card that cannot be used now is not a link: no href, so it is neither
+// clickable nor in the tab order, and its status text says why.
+function setUsable(a, usable, down) {
+  if (!a) return;
+  if (usable) { if (!a.hasAttribute("href")) a.setAttribute("href", a.dataset.href); }
+  else a.removeAttribute("href");
+  a.classList.toggle("is-down", !!down);
 }
 function linkCell(l) {
   const s = (l || {}).state;
@@ -642,14 +945,15 @@ function paint() {
   const sv = d.services || {};
   document.querySelectorAll(".pt-state[data-key]").forEach((el) => {
     const r = sv[el.dataset.key];
-    el.innerHTML = last ? serviceCell(el.dataset.key, r) : serviceCell(el.dataset.key, null);
-    const row = el.closest(".pt-btn");
-    if (row) {
-      const down = !!r && r.state === "down";
-      row.classList.toggle("is-down", down);
-      if (down) { row.setAttribute("aria-disabled", "true"); row.setAttribute("tabindex", "-1"); }
-      else { row.removeAttribute("aria-disabled"); row.removeAttribute("tabindex"); }
-    }
+    el.innerHTML = last ? serviceCell(el.dataset.key, r) : "";
+    const down = !!last && !!r && r.state === "down";
+    setUsable(el.closest(".pt-tile"), !down, down && el.dataset.key !== "tools");
+  });
+  document.querySelectorAll(".pt-state[data-tool]").forEach((el) => {
+    if (!last) { el.innerHTML = ""; return; }
+    const st = toolState(el.dataset.tool, sv.tools);
+    el.innerHTML = toolCell(st);
+    setUsable(el.closest(".pt-tile"), st !== "soon", false);
   });
   if (last && $("m-link")) {
     $("m-link").innerHTML = linkCell(d.link);
@@ -665,9 +969,10 @@ function paint() {
   // A local SpaceCDF may answer on the dev port instead of 8000.
   if (!BOOT.domain && sv.design && sv.design.port) {
     const a = $("row-design");
-    if (a) {
-      const u = new URL(a.href); u.port = String(sv.design.port);
-      a.href = u.toString();
+    if (a && a.dataset.href) {
+      const u = new URL(a.dataset.href); u.port = String(sv.design.port);
+      a.dataset.href = u.toString();
+      if (a.hasAttribute("href")) a.href = a.dataset.href;
     }
   }
 }

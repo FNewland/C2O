@@ -114,6 +114,91 @@ _add("current", ("mA",), 1e-3)
 _add("charge", ("Ah",), 3600.0)
 _add("resistance", ("ohm", "Ohm", "Ω"), 1.0)
 
+# --- added 2026-12-04 at the request of the first seven tool builders -------------
+# Thermal (thermnet, powerbal, struct)
+_add("heat_capacity", ("J/K", "J/degC"), 1.0)
+_add("heat_capacity", ("kJ/K",), 1e3)
+_add("thermal_conductivity", ("W/m/K", "W/(m K)", "W/(m*K)", "W/m K", "W/mK"), 1.0)
+_add("per_temperature", ("1/K", "/K", "K^-1", "1/degC"), 1.0)  # CTE, power temperature coefficient
+_add("per_temperature", ("ppm/K", "ppm/degC"), 1e-6)
+_add("temperature_rate", ("K/s",), 1.0)
+_add("temperature_rate", ("K/min", "degC/min"), 1.0 / 60.0)
+_add("temperature_rate", ("K/h", "degC/h"), 1.0 / 3600.0)
+_add("density", ("g/cm3", "g/cm^3"), 1e3)
+_add("areal_density", ("kg/m2", "kg/m^2"), 1.0)
+_add("areal_density", ("g/m2", "g/m^2"), 1e-3)
+_add("areal_density", ("g/cm2", "g/cm^2"), 10.0)
+_add("linear_density", ("kg/m",), 1.0)
+_add("linear_density", ("g/m",), 1e-3)
+# Structures (struct, testlevels)
+_add("pressure", ("GPa",), 1e9)
+_add("force", ("kN",), 1e3)
+_add("force", ("uN", "µN"), 1e-6)
+_add("stiffness", ("N/m",), 1.0)
+_add("stiffness", ("kN/m",), 1e3)
+_add("stiffness", ("N/mm",), 1e3)
+_add("stiffness", ("kN/mm",), 1e6)
+_add("flexural_rigidity", ("N m^2", "N m2", "N*m2", "N*m^2", "Nm2", "Nm^2"), 1.0)
+_add("second_moment", ("m4", "m^4"), 1.0)
+_add("second_moment", ("cm4", "cm^4"), 1e-8)
+_add("second_moment", ("mm4", "mm^4"), 1e-12)
+# AOCS (adcsbud)
+_add("angular_rate", ("rpm",), 2.0 * math.pi / 60.0)
+_add("angular_rate", ("arcsec/s",), math.pi / 180.0 / 3600.0)
+_add("angular_rate_per_temperature", ("rad/s/K",), 1.0)
+_add("angular_rate_per_temperature", ("deg/s/K",), math.pi / 180.0)
+_add("magnetic_field", ("T",), 1.0)
+_add("magnetic_field", ("mT",), 1e-3)
+_add("magnetic_field", ("uT", "µT"), 1e-6)
+_add("magnetic_field", ("nT",), 1e-9)
+_add("torque", ("uN m", "uN*m", "uNm", "µN m", "µN*m", "µNm"), 1e-6)
+_add("rate", ("1/s", "/s", "s^-1"), 1.0)  # gains, decay constants (not Hz)
+# Data volume: binary multiples, alongside the decimal MB / GB above
+_add("data", ("KiB",), 8.0 * 1024)
+_add("data", ("MiB",), 8.0 * 1024 ** 2)
+_add("data", ("GiB",), 8.0 * 1024 ** 3)
+_add("data", ("kB",), 8e3)
+_add("irradiance", ("W/cm2", "W/cm^2"), 1e4)
+
+#: Dimension names other tools already use, mapped to the names above.
+DIM_ALIASES: dict[str, str] = {
+    "expansion": "per_temperature",
+    "temperature_coefficient": "per_temperature",
+    "cte": "per_temperature",
+    "magnetic_flux_density": "magnetic_field",
+    "thermal_capacitance": "heat_capacity",
+    "capacitance_thermal": "heat_capacity",
+    "conductivity": "thermal_conductivity",
+    "inverse_time": "rate",
+    "gain_rate": "rate",
+    "mass_per_area": "areal_density",
+    "mass_per_length": "linear_density",
+    "area_moment": "second_moment",
+    "second_moment_of_area": "second_moment",
+}
+
+
+def canonical_dim(dim: str) -> str:
+    """The dimension name used inside this module (resolves :data:`DIM_ALIASES`)."""
+    return DIM_ALIASES.get(dim, dim)
+
+
+#: SI unit name of each dimension (what :func:`parse` returns a float in).
+SI_UNIT: dict[str, str] = {
+    "dimensionless": "", "length": "m", "mass": "kg", "time": "s", "angle": "rad",
+    "temperature": "K", "temperature_difference": "K", "power": "W", "energy": "J",
+    "area": "m2", "volume": "m3", "frequency": "Hz", "pressure": "Pa", "velocity": "m/s",
+    "acceleration": "m/s2", "force": "N", "torque": "N m", "angular_momentum": "N m s",
+    "angular_rate": "rad/s", "data_rate": "bps", "data": "bit", "magnetic_dipole": "A m2",
+    "inertia": "kg m2", "specific_heat": "J/kg/K", "conductance": "W/K",
+    "irradiance": "W/m2", "density": "kg/m3", "voltage": "V", "current": "A",
+    "charge": "C", "resistance": "ohm", "heat_capacity": "J/K",
+    "thermal_conductivity": "W/m/K", "per_temperature": "1/K", "temperature_rate": "K/s",
+    "areal_density": "kg/m2", "linear_density": "kg/m", "stiffness": "N/m",
+    "flexural_rigidity": "N m^2", "second_moment": "m4", "magnetic_field": "T",
+    "rate": "1/s", "angular_rate_per_temperature": "rad/s/K",
+}
+
 # display-only units (accepted by to(), refused by parse())
 _DISPLAY_ONLY: dict[str, tuple[str, float]] = {"g": ("acceleration", g0)}
 _REFUSED = {"g", "grms", "gn", "G"}
@@ -136,7 +221,16 @@ def dimension_of(unit: str) -> str:
 
 
 def known_units(dim: str | None = None) -> list[str]:
+    dim = canonical_dim(dim) if dim else dim
     return sorted(u for u, (d, _, _) in _UNITS.items() if dim is None or d == dim)
+
+
+def si_unit(dim: str) -> str:
+    """SI unit name of a dimension (``"magnetic_field"`` -> ``"T"``)."""
+    try:
+        return SI_UNIT[canonical_dim(dim)]
+    except KeyError:
+        raise UnitError(f"unknown dimension {dim!r}") from None
 
 
 def convert(value: float, unit: str) -> float:
@@ -156,8 +250,12 @@ def parse(text: str | float | int, dim: str) -> float:
     """Parse ``"513 km"`` (or a bare SI number) into an SI float of dimension ``dim``.
 
     A bare int/float is taken as already SI. A string without a unit is accepted
-    only for ``dim == "dimensionless"``.
+    only for ``dim == "dimensionless"``. ``dim`` may be an alias from
+    :data:`DIM_ALIASES` (``"expansion"`` means ``"per_temperature"``). For
+    ``dim="temperature_difference"`` a kelvin value is accepted (``"10 K"``);
+    ``"10 degC"`` is refused because degC is an offset unit.
     """
+    dim = canonical_dim(dim)
     if isinstance(text, bool):
         raise UnitError("boolean is not a quantity")
     if isinstance(text, (int, float)):

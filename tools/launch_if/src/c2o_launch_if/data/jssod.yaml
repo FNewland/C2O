@@ -1,0 +1,17 @@
+schema: c2o.launch_if.dispenser/1
+id: jssod
+title: JEM Small Satellite Orbital Deployer (J-SSOD)
+document: "JAXA Human Spaceflight Technology Directorate, J-SSOD web page (specifications table)"
+url: https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/
+licence: "Public web page; values cited"
+checked: "2026-12-04 (WebFetch by the T19 build; also books/V2 SOURCES [JSSOD], 2026-12-01)"
+axes: "J-SSOD frame: H along the deployment direction"
+slots:
+  6U:
+    mass_per_u_max_kg: {value: 1.33, u: 6, clause: "Specifications (1.33 kg or less per 1U)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 600.0}, clause: "Specifications (1U-6U: 10 cm x 10 cm, 6U height 60 cm)", status: V}
+  W6U:
+    mass_max_kg: {value: 6.8, clause: "Specifications (W6U 6.8 kg or less)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 200.0, z: 300.0}, clause: "Specifications (W6U 10 cm (W) x 20 cm (D) x 30 cm (H))", status: V}
+rules:
+  release_inclination_deg: {value: 51.6, clause: "Specifications (release orbit inclination)", status: V}

@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: jssod-w6u-mass-limit
+title: 'J-SSOD specifications: W6U maximum mass (kg)'
+method: c2o_launch_if.benchfns:limit
+inputs:
+  dispenser: jssod
+  slot: W6U
+output_unit: ''
+expected: 6.8
+tolerance:
+  abs: 1.0e-09
+citation: JAXA Human Spaceflight Technology Directorate, JEM Small Satellite Orbital Deployer (J-SSOD) web page, specifications
+  table
+url: https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/
+date_checked: '2026-12-04'
+status: V

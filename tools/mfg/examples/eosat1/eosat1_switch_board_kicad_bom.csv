@@ -1,0 +1,6 @@
+"Refs","Value","Footprint","Qty","DNP","MPN","Manufacturer","Mass"
+"C1","100n","Capacitor_SMD:C_0603_1608Metric","1","DNP","","",""
+"J1","RBF_header","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","1","","EO1-RBF-HDR4","[ASSUMPTION] generic","2.0 gram"
+"J2","MicroD_9_receptacle","EO1_Footprints:MicroD_9_PCB","1","","EO1-MDR9-PCB","[ASSUMPTION] generic","5.0 gram"
+"R1-R3","10k","Resistor_SMD:R_0603_1608Metric","3","","RCP0603W10K0GEA","[ASSUMPTION] generic thin-film","0.01 gram"
+"SW1-SW3","SnapAction_SPDT","EO1_Footprints:SW_SnapAction_Subminiature","3","","EO1-SW-SNAP-SPDT","[ASSUMPTION] generic subminiature","1.2 gram"

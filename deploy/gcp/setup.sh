@@ -62,6 +62,44 @@ gcloud services enable compute.googleapis.com iap.googleapis.com secretmanager.g
 # cloudbilling/serviceusage: so calls billed to this project (quota project) work.
 # admin.googleapis.com: the Admin SDK, for `c2o users` (accounts and groups).
 
+# ── 1b. Data stays in Canada ────────────────────────────────────────────
+# The VMs, disks, snapshots and secrets are already created in $REGION. Two
+# defaults are not: Cloud Logging keeps a project's logs in a "global" bucket
+# (load-balancer and IAP request logs include signed-in email addresses), and
+# nothing stops a later resource being created outside Canada. So: route the
+# project's logs to a bucket in $REGION, and set the resource-locations policy
+# on this project to Canadian locations only. Global resources (the load
+# balancer, its address and certificates) are not affected by that policy.
+log "Data residency: logs in $REGION, new resources in Canadian locations only"
+gcloud services enable orgpolicy.googleapis.com >/dev/null
+LOG_BUCKET="$PREFIX-logs"
+if ! gcloud logging buckets describe "$LOG_BUCKET" --location="$REGION" >/dev/null 2>&1; then
+    gcloud logging buckets create "$LOG_BUCKET" --location="$REGION" --retention-days=30 \
+        --description="C2O logs, kept in $REGION" >/dev/null
+fi
+log_dest="logging.googleapis.com/projects/$PROJECT/locations/$REGION/buckets/$LOG_BUCKET"
+if [ "$(gcloud logging sinks describe _Default --format='value(destination)' 2>/dev/null)" != "$log_dest" ]; then
+    gcloud logging sinks update _Default "$log_dest" >/dev/null
+    info "new logs go to $LOG_BUCKET ($REGION); older logs in the global _Default bucket expire on their own (30 days)"
+fi
+loc_policy="$(mktemp)"
+cat >"$loc_policy" <<EOF_POLICY
+name: projects/$PROJECT/policies/gcp.resourceLocations
+spec:
+  rules:
+  - values:
+      allowedValues:
+      - in:canada-locations
+EOF_POLICY
+if gcloud org-policies set-policy "$loc_policy" >/dev/null 2>&1; then
+    info "resource locations limited to Canada (in:canada-locations) on project $PROJECT"
+else
+    warn "could not set the resource-locations policy: your account needs the Organization Policy Administrator role."
+    warn "  As admin@$DOMAIN: gcloud organizations add-iam-policy-binding \$(gcloud organizations list --format='value(name)' | head -1 | cut -d/ -f2) --member=user:admin@$DOMAIN --role=roles/orgpolicy.policyAdmin"
+    warn "  then rerun setup.sh. Everything else carries on."
+fi
+rm -f "$loc_policy"
+
 # ── 2. Network, NAT, firewall ───────────────────────────────────────────
 log "Network"
 if ! exists compute networks describe "$NET"; then
@@ -94,8 +132,8 @@ fw() {
 log "Firewall (nothing else reaches the VMs: the VPC denies all other ingress)"
 # Google front ends and health checkers -> the published ground ports
 # (MCS, planner, instructor proxy, link, welcome page 8090, tool viewers
-# 8092-8095, SpaceCDF 8000).
-fw "$FW_LB" tcp:8080,tcp:8090,tcp:9090,tcp:9091,tcp:9100,tcp:8092-8095,tcp:8098,tcp:8099,tcp:8000 "$TAG_GROUND" \
+# 8092-8095, SpaceCDF 8000, engineering tools 8100).
+fw "$FW_LB" tcp:8080,tcp:8090,tcp:9090,tcp:9091,tcp:9100,tcp:8092-8095,tcp:8098,tcp:8099,tcp:8000,tcp:8100 "$TAG_GROUND" \
     --source-ranges=130.211.0.0/22,35.191.0.0/16
 # ... and -> the instructor tools next to the cloud simulator.
 if [ "$CREATE_SIM_VM" = yes ]; then
@@ -329,7 +367,9 @@ hc "$HC_SIM"  8080 /healthz
 hc "$HC_LINK" 9100 /healthz
 hc "$HC_PORTAL" 8090 /healthz
 hc "$HC_VR" 8098 /vr/healthz
-tool_hc() { hc "$PREFIX-hc-$1" "$3" /; }
+# The engineering tools' front-end answers / only to a signed-in person (its
+# workspace pages); its health check is /healthz.
+tool_hc() { local path=/; [ "$1" = tools ] && path=/healthz; hc "$PREFIX-hc-$1" "$3" "$path"; }
 tools_each tool_hc
 
 log "Cloud Armor policy $ARMOR"
@@ -451,6 +491,14 @@ done
 gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" \
     --metadata="c2o-iap-audiences=$iap_aud" >/dev/null
 info "ground VM metadata c2o-iap-audiences set (applied by vm-bootstrap.sh refresh or the next boot)"
+# The engineering tools (tools.$DOMAIN, tools/c2o_web) verify the same signed
+# header against their own backend service only: a token minted for another
+# screen is refused there, and the MCS does not accept the tools' audience.
+bid="$(gcloud compute backend-services describe "$PREFIX-be-tools" --global --format='value(id)')"
+[[ "$bid" =~ ^[0-9]+$ ]] || die "backend service $PREFIX-be-tools has no numeric id ('$bid')"
+gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" \
+    --metadata="c2o-iap-audience-tools=/projects/$project_number/global/backendServices/$bid" >/dev/null
+info "ground VM metadata c2o-iap-audience-tools set"
 
 # ── 6. Load balancer front end ──────────────────────────────────────────
 log "URL map (host rules; only link.$DOMAIN/link reaches the IAP-off back end)"

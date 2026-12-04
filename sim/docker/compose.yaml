@@ -435,6 +435,45 @@ services:
     ports:
       - "${SMO_PUBLISH_ADDR:-127.0.0.1}:8000:8000"
 
+  # Engineering tools (tools/c2o_web): one page per installed tool at
+  # https://tools.<domain>/<tool> on GCP (IAP, students + instructors), or
+  # http://localhost:8100 on a laptop. Its own image, built from the repository
+  # root with tools/c2o_web/Dockerfile, which pip-installs every tools/*/ (MIT;
+  # nothing from sim/ is in it, the EOSAT-1 configs are copied in as read-only
+  # input). Its own network namespace: a case run cannot reach the MCS or the
+  # GSG on 127.0.0.1. Per-person case workspaces live in the tools-workspace
+  # volume and are purged by the server (C2O_WEB_RETENTION_H, default 7 days
+  # after the owner's last change; run results after 48 h). Each run is a
+  # child process with time, memory and file limits (docs/plan_2026-12/TOOLS_WEB.md).
+  # C2O_WEB_AUTH: iap on GCP (deploy/gcp/env/ground.env.example), local otherwise.
+  # (The simulator's VR bridge also uses 8100-8109, inside the sim container only;
+  # nothing publishes those, so there is no clash.)
+  tools:
+    <<: *ground-env
+    image: c2o-tools-web:${SMO_CONFIG_HASH:-dev}
+    build:
+      context: ../..
+      dockerfile: tools/c2o_web/Dockerfile
+    profiles: [ground, local-demo]
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 4g
+    pids_limit: 256
+    environment:
+      C2O_WEB_DATA: /data
+    volumes:
+      - tools-workspace:/data
+    ports:
+      - "${SMO_PUBLISH_ADDR:-127.0.0.1}:8100:8100"     # engineering tools (tools.<domain>)
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "python", "-c", "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8100/healthz', timeout=4); sys.exit(0)"]
+
   # Voice loops on a laptop (profile "voice"): LiveKit in dev mode, loopback
   # only. The MCS mints tokens for it with SMO_VOICE=dev (ground.env, or the
   # environment of sim/start.sh); the browser connects to ws://localhost:7880.
@@ -470,3 +509,4 @@ volumes:
   ground-workspace:    # reports, rfsim pass roll-ups, participant logbooks (logbook/)
   ground-dumps:        # dumps received by the GSG; read by MCS /dumps and the viewer
   ground-archive:      # MCS SQLite TM archive (SMO_TM_ARCHIVE)
+  tools-workspace:     # engineering tools: per-person case workspaces and runs (purged by c2o-web)

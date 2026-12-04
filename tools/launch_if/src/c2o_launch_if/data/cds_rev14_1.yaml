@@ -1,0 +1,38 @@
+schema: c2o.launch_if.dispenser/1
+id: cds-14.1
+title: CubeSat Design Specification (1U-12U)
+document: "The CubeSat Program, Cal Poly SLO, CubeSat Design Specification Rev. 14.1, CP-CDS-R14.1, February 2022"
+url: https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf
+licence: "Free download; values cited with their clause, tables not reproduced"
+checked: "2026-12-04 (WebFetch of the PDF by the T19 build; also books/V2 SOURCES [CDS14], 2026-12-01)"
+axes: "CDS frame: Z along the rails (deployment direction); for 6U and 12U, X is the 226.3 mm side"
+# status: V = read in the document on the date above; C = to confirm before a volume cites it.
+# The code holds no limits: every number a check uses comes from a row of this file.
+slots:
+  6U:
+    mass_max_kg: {value: 12.00, clause: "2.2.10, Table 1", status: V}
+    cg_box_mm: {value: {x: 45.0, y: 20.0, z: 70.0}, clause: "Table 2 (6U: X +-4.5 cm, Y +-2 cm, Z +-7 cm from the geometric centre)", status: V}
+    envelope_mm: {value: {x: 226.3, y: 100.0, z: 366.0}, clause: "Appendix B 6U drawing, as read for SpaceCDF cubesat_standards.py (F1, Nov 2026); drawing dimensions not readable in the text extraction of 2026-12-04", status: C}
+    protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3 (no protrusion beyond 6.5 mm normal to the plane of the rails)", status: V}
+  12U:
+    mass_max_kg: {value: 24.00, clause: "2.2.10, Table 1", status: V}
+    protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
+  3U:
+    mass_max_kg: {value: 6.00, clause: "2.2.10, Table 1", status: V}
+    protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
+  1U:
+    mass_max_kg: {value: 2.00, clause: "2.2.10, Table 1", status: V}
+    protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
+rules:
+  rail_min_width_mm: {value: 8.5, clause: "2.2.5 (rail width from the rail edge to the first protrusion on each face)", status: V}
+  rail_end_contact_mm: {value: 6.5, clause: "2.2.8 (minimum 6.5 mm x 6.5 mm rail-end contact area)", status: V}
+  deployment_switches_min: {value: 1, clause: "2.3.2 (at least one deployment switch, actuated while integrated)", status: V}
+  rbf_required: {value: true, clause: "2.3.5 (RBF pin cutting all power)", status: V}
+  battery_protection_required: {value: true, clause: "2.3.6 (battery circuit protection for charge and discharge)", status: V}
+  rf_inhibits_min: {value: 3, clause: "2.3.7 (at least three independent RF inhibits)", status: V}
+  timer_counts_as_inhibit: {value: false, clause: "2.3.7, as read by books/V2 SOURCES [CDS14] (a timer is not an inhibit)", status: C}
+  propulsion_inhibits_min: {value: 3, clause: "2.1.4 (at least 3 inhibits to activation)", status: V}
+  deploy_delay_min_s: {value: 1800, clause: "2.4.4 (deployables wait at least 30 min after the deployment switches are activated)", status: V}
+  rf_delay_min_s: {value: 2700, clause: "2.4.5 (no signal earlier than 45 min after on-orbit deployment)", status: V}
+  tml_max_pct: {value: 1.0, clause: "2.1.7.1 (TML <= 1.0 %)", status: V}
+  cvcm_max_pct: {value: 0.1, clause: "2.1.7.2 (CVCM <= 0.1 %)", status: V}

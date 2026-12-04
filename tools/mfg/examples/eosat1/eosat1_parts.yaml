@@ -1,0 +1,252 @@
+schema: c2o.mfg.parts/1
+title: EOSAT-1 item master (protoflight model)
+currency: kCAD
+source: >
+  Part numbers EO1-<CI>-<nnn> follow the D2 X-08a product tree (1000 system, 1100 structure ... 1800 payload).
+  Masses: sim/configs/eosat1 (tcs.yaml thermal nodes, read through c2o_core.eosat1) where the configuration
+  gives them; comment values of tcs.yaml / aocs.yaml marked "estimated". Costs: D2 X-06 bottom-up lines
+  (kCAD 2025, all [ASSUMPTION], no vendor quote) carried on the level-2 assemblies so that the BOM
+  reproduces D2's cost baseline. Lead times: engineering estimates inside the ranges of D1 §13.1.2
+  (COTS 4-16 weeks, heritage 8-24 weeks, modified 12-36 weeks). Heritage categories: V1 X01 (EXTENSIONS_ch01);
+  TRL at CDR: D2 X-05. Export classification (eccn) is left for L1.
+parts:
+  # ---------------------------------------------------------------- system
+  - pn: EO1-1000
+    name: EOSAT-1 space segment
+    kind: assembly
+    ci: "1000"
+    mass: {eosat1: "subsystems/prop.yaml:sc_dry_mass_kg"}      # roll-up check: dry mass 12.0 kg
+    source: D2 X-08a; prop.yaml sc_dry_mass_kg
+  # ---------------------------------------------------------------- 1100 structure
+  - pn: EO1-1100
+    serialised: false
+    name: Structure and mechanisms
+    kind: assembly
+    ci: "1100"
+    cost: {est: 20, dist: normal, sigma: 0.10}
+    basis: assumed
+    source: "D2 X-06 bottom-up 'structure' (D1 3U ISIS structure 12.6 x 1.6 for 6U)"
+  - pn: EO1-1110-001
+    name: 6U primary structure (frame, rails, decks, brackets)
+    kind: buy
+    ci: "1110"
+    rev: A
+    mass: "2985.1628 gram"
+    supplier: "[ASSUMPTION] commercial 6U structure"
+    lead: {dist: pert, o: "6 wk", m: "8 wk", p: "12 wk"}
+    heritage: B
+    trl: 9
+    basis: estimated
+    source: >
+      tcs.yaml structure node 3.2 kg ("frame, rails, mounting decks, brackets, harness") less the itemised
+      harness EO1-1190 (195.2072 g) and separation-switch board EO1-1140 (19.630 g); edit together
+  - pn: EO1-1120
+    serialised: false
+    name: Body panel set
+    kind: assembly
+    ci: "1120"
+    source: D2 X-08a 1120; eps.yaml solar_panels
+  - {pn: EO1-1120-PX, name: "Body panel +X (wall, PCB, cells)", kind: make, rev: A, mass: {eosat1: "subsystems/tcs.yaml:network.nodes.panel_px.mass_kg"}, lead: {dist: pert, o: "12 wk", m: "16 wk", p: "26 wk"}, heritage: B, trl: 8, supplier: "project build on commercial cells", serialised: true}
+  - {pn: EO1-1120-MX, name: "Body panel -X (wall, PCB, cells)", kind: make, rev: A, mass: {eosat1: "subsystems/tcs.yaml:network.nodes.panel_mx.mass_kg"}, lead: {dist: pert, o: "12 wk", m: "16 wk", p: "26 wk"}, heritage: B, trl: 8, supplier: "project build on commercial cells", serialised: true}
+  - {pn: EO1-1120-PY, name: "Body panel +Y (wall, PCB, cells)", kind: make, rev: A, mass: {eosat1: "subsystems/tcs.yaml:network.nodes.panel_py.mass_kg"}, lead: {dist: pert, o: "12 wk", m: "16 wk", p: "26 wk"}, heritage: B, trl: 8, supplier: "project build on commercial cells", serialised: true}
+  - {pn: EO1-1120-MY, name: "Body panel -Y (wall, PCB, cells)", kind: make, rev: A, mass: {eosat1: "subsystems/tcs.yaml:network.nodes.panel_my.mass_kg"}, lead: {dist: pert, o: "12 wk", m: "16 wk", p: "26 wk"}, heritage: B, trl: 8, supplier: "project build on commercial cells", serialised: true}
+  - {pn: EO1-1120-PZ, name: "Body panel +Z (wall, PCB, cells)", kind: make, rev: A, mass: {eosat1: "subsystems/tcs.yaml:network.nodes.panel_pz.mass_kg"}, lead: {dist: pert, o: "12 wk", m: "16 wk", p: "26 wk"}, heritage: B, trl: 8, supplier: "project build on commercial cells", serialised: true}
+  - {pn: EO1-1120-MZ, name: "Body panel -Z (radiator and imager aperture)", kind: make, rev: A, mass: {eosat1: "subsystems/tcs.yaml:network.nodes.panel_mz.mass_kg"}, lead: {dist: pert, o: "8 wk", m: "12 wk", p: "18 wk"}, heritage: B, trl: 8, supplier: "project build", serialised: true}
+  - pn: EO1-1140
+    name: Separation-switch and RBF board (SW-A, SW-B, SW-C of V2 X2)
+    kind: assembly
+    ci: "1140"
+    rev: A
+    serialised: true
+    source: V2 X2 / X2a; board BOM imported from KiCad (eosat1_switch_board_kicad_bom.csv)
+  - pn: EO1-1140-PCB
+    name: Separation-switch board, bare PCB (FR-4, 4 layers)
+    kind: make
+    rev: A
+    mass: "9.0 gram"
+    lead: {dist: pert, o: "2 wk", m: "3 wk", p: "5 wk"}
+    supplier: "[ASSUMPTION] PCB fabricator"
+    basis: assumed
+  # ---------------------------------------------------------------- 1190 harness (D2 X-06 carries it as its own cost line)
+  - pn: EO1-1190
+    name: Main harness
+    kind: assembly
+    ci: "1190"
+    rev: A
+    serialised: true
+    cost: {est: 12, dist: normal, sigma: 0.10}
+    basis: assumed
+    source: "D2 X-06 'harness' (D1 harness 7.9 x 1.5); wire list eosat1_harness.yaml; D4 Table 13.5 traveller"
+  # ---------------------------------------------------------------- 1200 EPS
+  - pn: EO1-1200
+    serialised: false
+    name: Electrical power subsystem
+    kind: assembly
+    ci: "1200"
+    cost: {est: 110, dist: normal, sigma: 0.10}
+    basis: assumed
+    source: "D2 X-06 'eps' (D1 3U EPS 55.2 x 2: 6U wings + SADA + BPX battery)"
+  - pn: EO1-1210-001
+    name: Deployable solar wing, 6U double-deployable, with HDRM and SADA interface
+    kind: buy
+    ci: "1210"
+    rev: A
+    mass: {eosat1: "subsystems/tcs.yaml:network.nodes.wing_py.mass_kg"}
+    supplier: EnduroSat
+    lead: {dist: pert, o: "8 wk", m: "12 wk", p: "20 wk"}
+    heritage: B
+    trl: 9
+    source: tcs.yaml wing_py / wing_my (Endurosat 6U double-deployable, 1.07 kg each)
+  - pn: EO1-1230-001
+    name: Battery pack 100 Wh 8S1P (BPX class) with Al bracket
+    kind: buy
+    ci: "1230"
+    rev: A
+    mass: "0.6 kg"
+    supplier: GomSpace
+    lead: {dist: pert, o: "8 wk", m: "12 wk", p: "20 wk"}
+    heritage: B
+    trl: 9
+    basis: estimated
+    source: tcs.yaml battery node comment (BPX 0.5 kg + 0.1 kg bracket); eps.yaml battery
+  # ---------------------------------------------------------------- 1300 OBDH
+  - pn: EO1-1300
+    serialised: false
+    name: Data handling subsystem
+    kind: assembly
+    ci: "1300"
+    cost: {est: 38, dist: normal, sigma: 0.10}
+    basis: assumed
+    source: "D2 X-06 'obdh' (D1 OBC 18.9 x 2, cold-redundant)"
+  - pn: EO1-1310-001
+    name: Avionics stack (OBC pair, PCDU boards, stack hardware)
+    kind: buy
+    ci: "1310"
+    rev: A
+    mass: {eosat1: "subsystems/tcs.yaml:network.nodes.obc.mass_kg"}
+    supplier: "[ASSUMPTION] commercial OBC boards"
+    lead: {dist: pert, o: "8 wk", m: "12 wk", p: "20 wk"}
+    heritage: C
+    trl: 9
+    note: The PCDU (D2 X-08a CI 1240) is delivered inside this stack (V1 Table 1.3 row 'OBC pair, PDU/EPS electronics').
+  - pn: EO1-1330-001
+    name: Flight software (CSCI)
+    kind: software
+    ci: "1330"
+    rev: "1.0.0"
+    mass: "0 kg"
+    supplier: project
+    source: D2 X-08a 1330
+  # ---------------------------------------------------------------- 1400 AOCS
+  - pn: EO1-1400
+    serialised: false
+    name: AOCS suite
+    kind: assembly
+    ci: "1400"
+    mass: {eosat1: "subsystems/tcs.yaml:network.nodes.aocs.mass_kg"}     # roll-up check
+    mass_added: "0.160 kg"
+    cost: {est: 185, dist: normal, sigma: 0.10}
+    basis: assumed
+    source: >
+      D2 X-06 'aocs' (D1 AOCS 145.2 + second star tracker + GPS); mass_added is the part of the tcs.yaml aocs
+      node (0.9 kg) not itemised in the configuration: 0.9 - 4 x 0.185 kg wheels
+  - {pn: EO1-1410-001, name: "Reaction wheel, RW-0.03 class", kind: buy, ci: "1410", rev: A, mass: "185 gram", supplier: "Rocket Lab (Sinclair Interplanetary) RW-0.03 class", lead: {dist: pert, o: "12 wk", m: "16 wk", p: "26 wk"}, heritage: B, trl: 9, basis: estimated, source: aocs.yaml reaction_wheels comment (~185 g)}
+  - {pn: EO1-1420-001, name: "Star tracker, NST class", kind: buy, ci: "1420", rev: A, supplier: "Blue Canyon NST class", lead: {dist: pert, o: "16 wk", m: "20 wk", p: "30 wk"}, heritage: B, trl: 9, source: aocs.yaml star_tracker; geometry.yaml trackers, note: "mass inside the AOCS node remainder (mass_added of EO1-1400)"}
+  - {pn: EO1-1430-001, name: Gyro / IMU, kind: buy, ci: "1430", rev: A, supplier: "[ASSUMPTION] commercial MEMS IMU", lead: {dist: pert, o: "8 wk", m: "12 wk", p: "20 wk"}, heritage: B, trl: 8, source: aocs.yaml gyro, note: "mass inside the AOCS node remainder"}
+  - {pn: EO1-1450-001, name: "Magnetorquer rod, NCTR-M016 class", kind: buy, ci: "1450", rev: A, supplier: "NewSpace Systems NCTR-M016 class", lead: {dist: pert, o: "6 wk", m: "10 wk", p: "16 wk"}, heritage: B, trl: 9, source: aocs.yaml magnetorquers, note: "mass inside the AOCS node remainder"}
+  - {pn: EO1-1470-001, name: Coarse Sun sensor, kind: buy, ci: "1470", rev: A, supplier: "[ASSUMPTION] commercial CSS", lead: {dist: pert, o: "4 wk", m: "8 wk", p: "12 wk"}, heritage: B, trl: 9, source: aocs.yaml (CSS rate), note: "mass inside the AOCS node remainder"}
+  # ---------------------------------------------------------------- 1500 TT&C
+  - pn: EO1-1500
+    serialised: false
+    name: TT&C subsystem
+    kind: assembly
+    ci: "1500"
+    cost: {est: 71, dist: normal, sigma: 0.10}
+    basis: assumed
+    source: "D2 X-06 'ttc' (D1 TT&C 39.5 x 1.8: redundant S-band + UHF beacon)"
+  - pn: EO1-1510-001
+    name: S-band transceiver pair with two patch antennas
+    kind: buy
+    ci: "1510"
+    rev: A
+    mass: {eosat1: "subsystems/tcs.yaml:network.nodes.ttc.mass_kg"}
+    supplier: EnduroSat
+    lead: {dist: pert, o: "10 wk", m: "14 wk", p: "24 wk"}
+    heritage: B
+    trl: 9
+  - pn: EO1-1530-001
+    name: UHF beacon with tape-spring dipole
+    kind: buy
+    ci: "1530"
+    rev: A
+    supplier: "[ASSUMPTION] commercial amateur-band beacon"
+    lead: {dist: pert, o: "6 wk", m: "10 wk", p: "16 wk"}
+    heritage: B
+    trl: 9
+    note: mass carried in the unallocated line EO1-1990 (D2 X-01)
+  # ---------------------------------------------------------------- 1600 TCS
+  - pn: EO1-1600
+    serialised: false
+    name: Thermal control hardware
+    kind: assembly
+    ci: "1600"
+    cost: {est: 8, dist: normal, sigma: 0.10}
+    basis: assumed
+    source: "D2 X-06 'thermal' (D1 thermal 4.7 + TEC cooler drive)"
+  - {pn: EO1-1610-001, name: "Polyimide film heater (battery, OBC, thruster)", kind: buy, rev: A, supplier: "[ASSUMPTION] commercial", lead: {dist: pert, o: "4 wk", m: "6 wk", p: "10 wk"}, note: "mass inside the structure and unit nodes"}
+  - {pn: EO1-1620-001, name: "White radiator coating (Z-93 class), kit", kind: material, rev: A, uom: kit, lead: {dist: pert, o: "4 wk", m: "8 wk", p: "14 wk"}, note: "mass inside panel_mz"}
+  # ---------------------------------------------------------------- 1700 propulsion, 1800 payload
+  - pn: EO1-1700
+    serialised: false
+    name: Propulsion subsystem
+    kind: assembly
+    ci: "1700"
+    cost: {est: 200, dist: lognormal, sigma: 0.30}
+    basis: assumed
+    source: "D2 X-06 'propulsion' (1U green-monopropellant module, no D1 analogue)"
+  - pn: EO1-1710-001
+    name: 1U green-monopropellant module (LMP-103S/ADN class), dry, modified mounting
+    kind: modify
+    ci: "1710"
+    rev: A
+    mass: "1.15 kg"
+    supplier: "[ASSUMPTION] commercial 1U module"
+    lead: {dist: pert, o: "20 wk", m: "30 wk", p: "40 wk"}
+    heritage: C
+    trl: 7
+    basis: estimated
+    source: tcs.yaml prop node comment (1.15 kg dry); prop.yaml; propellant 0.400 kg is loaded at the launch site and is not in the dry BOM
+  - pn: EO1-1800
+    serialised: false
+    name: Payload
+    kind: assembly
+    ci: "1800"
+    cost: {est: 300, dist: lognormal, sigma: 0.30}
+    basis: assumed
+    source: "D2 X-06 'payload' (custom pushbroom + cooled FPA, NRE dominated)"
+  - pn: EO1-1810-001
+    name: Imager, 8192-px pushbroom (TriScape100 envelope, custom optics), with FPA cooler
+    kind: modify
+    ci: "1810"
+    rev: A
+    mass: {eosat1: "subsystems/tcs.yaml:network.nodes.payload.mass_kg"}
+    supplier: "Simera Sense (envelope); custom optics and focal plane"
+    lead: {dist: pert, o: "20 wk", m: "30 wk", p: "40 wk"}
+    heritage: C
+    trl: 6
+  # ---------------------------------------------------------------- 1990 unallocated mass
+  - pn: EO1-1990
+    name: Unallocated dry mass (UHF beacon and antenna, GPS, magnetometer, thruster bed, fasteners, balance mass)
+    kind: allowance
+    mass: "0.77 kg"
+    basis: assumed
+    source: "[EXTENSION D2 X-01] 12.0 kg dry mass less the tcs.yaml nodes (11.23 kg)"
+  # ---------------------------------------------------------------- substitute recorded in the as-built
+  - pn: EO1-1190-MDM9A
+    name: Micro-D 9-way plug with backshell, variant A
+    kind: buy
+    rev: A
+    mass: "4.6 gram"
+    lead: {dist: pert, o: "4 wk", m: "8 wk", p: "16 wk"}
+    basis: assumed
+    note: installed at J-SWB-2 under NCR-PFM-007 / RFW-PFM-002; not in the design BOM

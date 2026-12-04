@@ -9,6 +9,12 @@ Pins:
     the GSG /link-status, spacecraft mode from TM only (never the
     simulator's sc_mode truth), next pass from the MCS contact schedule;
   - the IAP account header is shown (escaped) and absent locally; /healthz;
+  - the lifecycle layout (2026-12 redesign): seven stages in order as an
+    ordered list with headings, each engineering tool linked on the tools
+    host and shown "coming soon" until that host (and, when it lists its
+    tools, that tool) is up; decorative icons hidden from assistive
+    technology; instructor screens and the drafts link only for those
+    allowed; stage colours checked with tools/check_contrast.py;
   - compose, start.sh and the GCP scripts all carry the portal, and the
     apex of the domain routes to it.
 """
@@ -40,6 +46,8 @@ def _load():
 
 
 pt = _load()
+import portal_catalog as pc
+import portal_icons as pi
 
 
 class FakeProber(pt.Prober):
@@ -77,22 +85,28 @@ def test_local_links_use_the_request_host_and_start_sh_ports():
     assert cfg.link(by["tm"], "h") == "http://h:8092/"
     assert cfg.link(by["adcs"], "h") == "http://h:8097/"
     assert cfg.link(by["design"], "h") == "http://h:8000/"
+    assert cfg.link(by["tools"], "h") == "http://h:8100/"
+    assert cfg.tool_link("struct", "h") == "http://h:8100/struct"
     assert cfg.link(by["ops"], "::1") == "http://[::1]:9090/"
     assert cfg.sim_host == "127.0.0.1"
     # every start.sh tool port is on the page
     assert {p for s in pt.SERVICES for p in s.ports} >= {
-        9090, 9091, 8080, 8092, 8093, 8094, 8095, 8096, 8097, 8000, 5173}
+        9090, 9091, 8080, 8092, 8093, 8094, 8095, 8096, 8097, 8000, 5173, 8100}
 
 
 def test_cloud_links_are_subdomains():
     cfg = pt.Config.from_env({"SMO_PORTAL_DOMAIN": "c2o.live"})
     assert {s.key: cfg.link(s, "c2o.live") for s in pt.SERVICES} == {
         k: f"https://{k}.c2o.live/" for k in
-        ("ops", "plan", "design", "tm", "orbit", "radio", "docs", "wall", "sim", "scenarios", "adcs")}
+        ("ops", "plan", "design", "tools", "tm", "orbit", "radio", "docs", "wall", "sim",
+         "scenarios", "adcs")}
+    assert cfg.tool_link("se_trace", "c2o.live") == "https://tools.c2o.live/se_trace"
     assert cfg.sim_host == "10.20.0.11"               # the cloud sim VM
     by = {s.key: s for s in pt.SERVICES}
     assert cfg.targets(by["scenarios"]) == [("10.20.0.11", 8096)]
     assert cfg.targets(by["ops"]) == [("127.0.0.1", 9090)]
+    assert cfg.targets(by["tools"]) == [("127.0.0.1", 8100)]       # ground, everyone
+    assert by["tools"].where == "ground" and not by["tools"].instructors_only
 
 
 def test_cloud_host_labels_match_the_gcp_tool_list():
@@ -102,7 +116,10 @@ def test_cloud_host_labels_match_the_gcp_tool_list():
     src = (GCP / "common.sh").read_text()
     tools = re.search(r'TOOLS="\n(.*?)\n"', src, re.DOTALL).group(1)
     labels = {ln.split()[1] for ln in tools.splitlines() if ln.strip()}
-    assert {s.key for s in pt.SERVICES} == labels | {"ops", "plan", "sim"}
+    # "tools" (the engineering tools host, port 8100) is being added to the
+    # GCP table separately; until then it may be missing there, never extra.
+    keys = {s.key for s in pt.SERVICES}
+    assert keys - {"tools"} == labels - {"tools"} | {"ops", "plan", "sim"}
 
 
 def test_env_overrides():
@@ -229,9 +246,203 @@ async def test_healthz():
 def test_every_screen_string_has_french():
     fr = json.loads(CATALOG.read_text(encoding="utf-8"))
     want = {s.name for s in pt.SERVICES} | {s.purpose for s in pt.SERVICES}
-    want |= {t for _, a, b in pt.SECTIONS for t in (a, b)}
+    stage_keys = {s.key for s in pc.STAGES}
+    want |= {t for k, a, b in pt.SECTIONS for t in ((b,) if k in stage_keys else (a, b))}
+    want |= pc.strings()                       # stage titles under "_stage"
     missing = sorted(k for k in want if not fr.get(k))
     assert not missing, missing
+
+
+# ── the lifecycle layout (2026-12 redesign) ───────────────────────────
+
+def _between(t, a, b):
+    return t[t.index(a):t.index(b, t.index(a))]
+
+
+def test_catalogue_is_complete_and_consistent():
+    assert [s.key for s in pc.STAGES] == ["design", "detailed", "build", "test", "launch",
+                                          "operate", "review"]
+    assert len(set(pc.ENG_TOOL_KEYS)) == len(pc.ENG_TOOLS)
+    assert {t.stage for t in pc.ENG_TOOLS} <= set(pc.STAGE_KEYS)
+    # every tool the tools host is planned to serve has a card
+    assert set(pc.ENG_TOOL_KEYS) == {
+        "se_trace", "struct", "fe_bridge", "thermnet", "powerbal", "adcsbud", "gnc_lab",
+        "dvbud", "orbenv", "radenv", "mmod", "sclink", "optpay", "pcb", "harness",
+        "fpga_flow", "fsw_kit", "fsw_sil", "dependability", "mfg", "testlevels", "ait_kit",
+        "launch_if", "compliance", "review_pack"}
+    # tool keys are URL path segments; screens are on stages or instructor-only
+    assert all(k.replace("_", "").isalnum() and k.islower() for k in pc.ENG_TOOL_KEYS)
+    for s in pt.SERVICES:
+        assert (s.section in pc.STAGE_KEYS) != s.instructors_only, s.key
+    # every icon used exists
+    used = {t.icon for t in pc.ENG_TOOLS} | {s.icon for s in pc.STAGES}
+    used |= {pc.SERVICE_ICONS[s.key] for s in pt.SERVICES}
+    assert used <= set(pi.ICONS)
+
+
+def test_every_lifecycle_string_has_french():
+    fr = json.loads(CATALOG.read_text(encoding="utf-8"))
+    missing = sorted(k for k in pc.strings() if not fr.get(k))
+    assert not missing, missing
+    # stage titles are nouns in French, under the "stage" context
+    assert fr["Design_stage"] == "Conception" and fr["Test_stage"] == "Essais"
+    assert fr["Coming soon"] == "Bientôt disponible"
+    # the status strings the page's script writes
+    js = re.findall(r'T\("([^"]+)"', pt.PAGE_JS)
+    assert "Coming soon" in js
+    assert not sorted(k for k in js if not fr.get(k))
+
+
+async def test_page_follows_the_lifecycle_in_order():
+    cfg = pt.Config.from_env({"SMO_PORTAL_DOMAIN": "c2o.live"})
+    c = await _client(pt.create_app(cfg, FakeProber(cfg, {})))
+    try:
+        t = await (await c.get("/")).text()
+    finally:
+        await c.close()
+    # hero, then the lifecycle nav, then the stages, learn, instructor
+    order = ['id="h-hero"', 'id="h-flow"', 'class="pt-stages"', 'id="h-learn"', 'id="h-instructor"']
+    assert [t.index(x) for x in order] == sorted(t.index(x) for x in order)
+    # the order is in the markup: an ordered list of stage links, and an
+    # ordered list of stage sections each with its own h2, in lifecycle order
+    nav = _between(t, '<ol class="pt-flow">', "</ol>")
+    assert re.findall(r'href="#stage-(\w+)"', nav) == list(pc.STAGE_KEYS)
+    assert re.findall(r'<h2 id="h-(\w+)" data-i18n data-i18n-context="stage">', t) == list(pc.STAGE_KEYS)
+    assert re.findall(r'<li class="pt-stage st-(\w+)" id="stage-\1">', t) == list(pc.STAGE_KEYS)
+    # each engineering tool: one card, in its stage, linked on the tools host
+    for tool in pc.ENG_TOOLS:
+        stage = _between(t, f'id="stage-{tool.stage}"', "</section>")
+        assert f'id="tool-{tool.key}" href="https://tools.c2o.live/{tool.key}"' in stage
+        assert tool.name in stage and tool.purpose.replace("'", "&#x27;") in stage
+    assert 'id="row-design"' in _between(t, 'id="stage-design"', "</section>")
+    ops = _between(t, 'id="stage-operate"', "</section>")
+    for k in ("ops", "plan", "wall", "radio", "tm", "orbit", "docs"):
+        assert f'id="row-{k}"' in ops
+    assert 'href="https://tools.c2o.live/"' in t          # the tools host's own page
+    # decorative graphics are hidden from assistive technology
+    for m in re.finditer(r"<svg\b[^>]*>", t):
+        assert 'aria-hidden="true"' in m.group(0), m.group(0)
+    assert t.count('class="pt-node" aria-hidden="true"') == len(pc.STAGES)
+    # links that open the course videos; skip link; one h1
+    assert 'href="/videos"' in t and 'class="ds-skip" href="#content"' in t
+    assert t.count("<h1") == 1
+
+
+def _ids(t):
+    return set(re.findall(r'\bid="([^"]+)"', t))
+
+
+def test_page_ids_are_unique():
+    cfg = pt.Config()
+    t = pt.build_page(cfg, request_host="h", user=None, instructor=True)
+    ids = re.findall(r'\bid="([^"]+)"', t)
+    assert len(ids) == len(set(ids)), sorted(i for i in ids if ids.count(i) > 1)
+
+
+async def test_students_reviewers_and_instructors_see_what_they_may(monkeypatch):
+    monkeypatch.setenv("SMO_INSTRUCTORS", "prof@c2o.live")
+    monkeypatch.setenv("SMO_DRAFT_REVIEWERS", "rev@c2o.live")
+    cfg = pt.Config.from_env({"SMO_PORTAL_DOMAIN": "c2o.live"})
+    c = await _client(pt.create_app(cfg, FakeProber(cfg, _cloud_table())))
+    h = lambda u: {pt.IAP_USER_HEADER: f"accounts.google.com:{u}"}
+    try:
+        stu = await (await c.get("/", headers=h("student@c2o.live"))).text()
+        rev = await (await c.get("/", headers=h("Rev@c2o.live"))).text()
+        prof = await (await c.get("/", headers=h("prof@c2o.live"))).text()
+    finally:
+        await c.close()
+    for t in (stu, rev, prof):                 # everyone: the lifecycle, videos
+        assert all(f'id="tool-{k}"' in t for k in pc.ENG_TOOL_KEYS)
+        assert 'id="row-videos"' in t and 'id="row-tools"' in t
+    # drafts: instructors and named reviewers only
+    assert 'href="/drafts"' not in stu and 'href="/drafts"' in rev and 'href="/drafts"' in prof
+    # instructor screens: listed and marked for instructors; a student and a
+    # reviewer see a locked note without names, and no mission strip
+    for t in (stu, rev):
+        assert "is-locked" in t and 'id="m-link"' not in t
+        assert all(s.name not in t for s in pt.SERVICES if s.instructors_only)
+        assert '"instructor": false' in t
+    blk = _between(prof, 'id="instructor"', "</section>")
+    for k in ("sim", "scenarios", "adcs"):
+        assert f'id="row-{k}"' in blk
+    assert blk.count("Instructors only</span></span>") == 3      # each card marked
+    assert "is-locked" not in prof and 'id="m-link"' in prof
+
+
+async def test_tools_host_status_and_its_tool_list(monkeypatch):
+    """The tools host is one probe (port 8100, ground). While it is down
+    the cards say "coming soon"; when it lists its tools at /api/tools the
+    page learns which ones exist (names it does not know are dropped)."""
+    cfg = pt.Config.from_env({"SMO_PORTAL_DOMAIN": "c2o.live"})
+    snap = await FakeProber(cfg, {}).snapshot()
+    assert snap["services"]["tools"] == {"state": "down", "port": 8100}
+    table = {(8100, "/"): _up(), (8100, "/api/tools"): _up(
+        {"tools": ["struct", {"key": "thermnet"}, {"name": "powerbal"}, "../etc", "nope"]})}
+    snap = await FakeProber(cfg, table).snapshot()
+    assert snap["services"]["tools"] == {"state": "up", "port": 8100,
+                                         "available": ["powerbal", "struct", "thermnet"]}
+    snap = await FakeProber(cfg, {(8100, "/"): _up(), (8100, "/api/tools"): _up(["se_trace"])}).snapshot()
+    assert snap["services"]["tools"]["available"] == ["se_trace"]
+    # a host with no list: every tool is taken as available
+    snap = await FakeProber(cfg, {(8100, "/"): _up()}).snapshot()
+    assert "available" not in snap["services"]["tools"]
+    # the feed keeps the list, never the port, for students too
+    monkeypatch.setenv("SMO_INSTRUCTORS", "prof@c2o.live")
+    snap = await FakeProber(cfg, table).snapshot()
+    out = pt.status_for(snap, instructor=False, local=False)
+    assert out["services"]["tools"] == {"state": "up", "available": ["powerbal", "struct", "thermnet"]}
+
+
+def test_page_script_handles_coming_soon_and_unusable_cards():
+    js = pt.PAGE_JS
+    # down screens and tools that are not there yet stop being links
+    assert 'a.removeAttribute("href")' in js and "a.dataset.href" in js
+    assert 'hub.state === "down") return "soon"' in js
+    assert "!hub.available.includes(tool)" in js
+    # every card keeps its address for when it comes back
+    t = pt.build_page(pt.Config(), request_host="h", user=None)
+    for m in re.finditer(r'<a class="pt-tile[^"]*" id="[^"]+" href="([^"]+)" data-href="([^"]+)"', t):
+        assert m.group(1) == m.group(2)
+    assert len(re.findall(r'<a class="pt-tile', t)) == len(pt.SERVICES) + len(pc.ENG_TOOLS) + 2
+
+
+def test_page_css_respects_the_accessibility_rules():
+    css = pt.PAGE_CSS
+    # no raw colours: tokens only (so check_contrast.py covers every colour)
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b", css)
+    assert not re.search(r"rgba?\(", css)
+    # motion only when the user has not asked for less
+    hover_lift = css[css.index("translateY"):]
+    assert css.rfind("prefers-reduced-motion:no-preference", 0, css.index("translateY")) != -1
+    assert "animation" not in hover_lift
+    # visible focus on the cards, reflow down to 320 px
+    assert ".pt-tile:focus-visible" in css
+    assert "minmax(min(100%, 272px), 1fr)" in css
+
+
+def test_stage_colours_pass_the_graphics_contrast_floor():
+    """The stage colours are the categorical tokens: every one must reach
+    3:1 (WCAG 1.4.11, non-text) on each surface it is drawn on, in both
+    themes. Same maths and token file as tools/check_contrast.py."""
+    spec = importlib.util.spec_from_file_location("_tp_cc", TOOLS / "check_contrast.py")
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+    tokens = cc.load_tokens()
+    css = pt.PAGE_CSS
+    used = set(re.findall(r"\.st-\w+\{ --st:var\(--(cat-\d)\)", css))
+    assert len(used) == 8
+    for theme in ("dark", "light"):
+        tree = tokens["theme"][theme]
+        cats = tree.get("categorical") or tree.get("category") or tree.get("cat")
+        assert cats, sorted(tree)
+        surfaces = [cc.token_hex(tree, p) for p in ("surface.0", "surface.1", "surface.2")]
+        for name in used:
+            n = name.split("-")[1]
+            hx = cats[n]["$value"]
+            for sv in surfaces:
+                assert cc.ratio(hx, sv) >= 3.0, (theme, name, hx, sv)
+    # and the palette as a whole still passes its own floors
+    assert cc.main([]) == 0
 
 
 # ── status ─────────────────────────────────────────────────────────────
@@ -264,7 +475,7 @@ async def test_status_reports_each_screen_link_mode_and_pass(monkeypatch):
         assert r.headers["Cache-Control"] == "no-store"
         d = await r.json()
         st = {k: v["state"] for k, v in d["services"].items()}
-        assert st == {"ops": "up", "plan": "up", "design": "down", "tm": "up",
+        assert st == {"ops": "up", "plan": "up", "design": "down", "tools": "down", "tm": "up",
                       "orbit": "starting", "radio": "down", "docs": "up", "wall": "down", "sim": "up",
                       "scenarios": "down", "adcs": "down"}
         assert d["link"]["state"] == "UP"

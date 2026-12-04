@@ -1,0 +1,18 @@
+schema: c2o.launch_if.fit/1
+title: EOSAT-1 against a CDS Rev. 14.1 6U slot (books/V2 H1, Table 4.2)
+note: "Exits 1 on purpose: 12.40 kg is 0.40 kg over the CDS 6U limit (V2 H1b)."
+extensions: [v2_extensions.yaml]
+dispenser: cds-14.1
+slot: 6U
+spacecraft:
+  name: EOSAT-1
+  mass:
+    - {eosat1: prop.sc_dry_mass_kg}
+    - {eosat1: prop.propellant_mass_kg}
+  envelope: {eosat1: geometry.bus.size_m}
+  envelope_schematic: true
+  axis_map: {x: y, y: x, z: z}
+  cg:
+    - {eosat1: v2.s1e10.cg_wet_x}
+    - {eosat1: v2.s1e10.cg_wet_y}
+    - {eosat1: v2.s1e10.cg_wet_z}

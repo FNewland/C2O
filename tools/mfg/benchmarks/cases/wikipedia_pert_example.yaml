@@ -1,0 +1,54 @@
+schema: c2o.mfg.schedule/1
+title: Wikipedia PERT example network (activities A-G, expected times)
+source: 'Wikipedia, ''Program evaluation and review technique'', section Example (read 2026-12-04): optimistic, most likely
+  and pessimistic times per activity; critical path a-c-e-g, critical time 19.51 work days.'
+unit: work days
+activities:
+- id: A
+  pert:
+  - 2
+  - 4
+  - 6
+  pred: []
+- id: B
+  pert:
+  - 3
+  - 5
+  - 9
+  pred: []
+- id: C
+  pert:
+  - 4
+  - 5
+  - 7
+  pred:
+  - A
+- id: D
+  pert:
+  - 4
+  - 6
+  - 10
+  pred:
+  - A
+- id: E
+  pert:
+  - 4
+  - 5
+  - 7
+  pred:
+  - B
+  - C
+- id: F
+  pert:
+  - 3
+  - 4
+  - 8
+  pred:
+  - D
+- id: G
+  pert:
+  - 3
+  - 5
+  - 8
+  pred:
+  - E

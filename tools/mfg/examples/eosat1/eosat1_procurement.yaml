@@ -1,0 +1,48 @@
+schema: c2o.mfg.procurement/1
+title: EOSAT-1 PFM procurement plan at CDR
+source: >
+  BOM eosat1_bom_pfm.yaml (lead times: engineering estimates within D1 §13.1.2 ranges); AIT flow V1 Table 4.3
+  laid back from the acceptance review with 20 % schedule margin (V1 C4.14); milestones D2 X-07 and V2 X7.
+  Order dates are teaching data [ASSUMPTION].
+bom: eosat1_bom_pfm.yaml
+status_date: 2025-03-17          # CDR (D2 X-07)
+confidence: 80                   # order on the P80 lead time
+transit: "5 d"                   # shipping and customs allowance before the need date [ASSUMPTION]
+default_need: A01                # V1 A01 'Receive units, incoming inspection'
+long_lead_before: CDR            # items whose order-by date is before CDR are released at PDR
+milestones:
+  PDR: 2024-07-15
+  CDR: 2025-03-17
+  MFG_START: 2025-09-15          # start of in-house harness and board manufacture [ASSUMPTION]
+  QR: 2026-01-19
+  AR: 2026-05-11
+  SHIP: 2026-06-21               # V2 X7: ship to integrator L-60 d (T0 2026-08-20)
+  T0: 2026-08-20
+calendar:
+  workdays: [mon, tue, wed, thu, fri]
+  holidays: ["2025-12-25", "2025-12-26", "2026-01-01", "2026-04-03", "2026-05-18"]
+ait:
+  file: eosat1_ait_schedule.yaml # activities only; anchor and margin below
+  anchor: AR
+  margin_pct: 20
+needs:                            # items needed before A01
+  EO1-1190-W22: MFG_START
+  EO1-1190-W24: MFG_START
+  EO1-1190-W26: MFG_START
+  EO1-1190-MDM9: MFG_START
+  EO1-1190-MDM15: MFG_START
+  EO1-1190-MDM25: MFG_START
+  EO1-1190-CT24: MFG_START
+  EO1-1140-PCB: MFG_START
+  EO1-1140-EO1-RBF-HDR4: MFG_START
+  EO1-1140-EO1-MDR9-PCB: MFG_START
+  EO1-1140-RCP0603W10K0GEA: MFG_START
+  EO1-1140-EO1-SW-SNAP-SPDT: MFG_START
+  EO1-1330-001: A03               # flight software load on the FlatSat
+orders:
+  - {pn: EO1-1810-001, po: PO-2024-011, ordered: 2024-08-12, promised: 2025-03-03, received: 2025-03-10}
+  - {pn: EO1-1710-001, po: PO-2024-012, ordered: 2024-08-26, promised: 2025-04-21}
+  - {pn: EO1-1420-001, po: PO-2024-019, ordered: 2024-10-07, promised: 2025-03-31}
+checks:
+  min_float: "0 d"
+  finish_before: SHIP

@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: eosat1-dry-mass-12p0
+title: EOSAT-1 PFM BOM mass roll-up with the D2 X-01 unallocated line (kg)
+method: c2o_mfg.benchfns:case_value
+inputs: {case: examples/eosat1/eosat1_bom_pfm.yaml, key: mass_kg}
+expected: 12.0
+tolerance: {abs: 0.0005}
+citation: "consistency with sim/configs/eosat1/subsystems/prop.yaml sc_dry_mass_kg 12.0 and D2 X-01 (nodes 11.23 kg + 0.77 kg unallocated)"
+date_checked: 2026-12-04
+status: consistency

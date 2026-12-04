@@ -1,0 +1,177 @@
+schema: c2o.mfg.asbuilt/1
+title: EOSAT-1 PFM as-built record at the acceptance review
+source: Serial numbers, lots, measured masses, NCRs and RFW are teaching data [ASSUMPTION]; NCR-PFM-004 follows the V1 Appendix
+  C example (OBC rework recorded), NCR-PFM-007 / RFW-PFM-002 the D2 Problem 6.1(j) case (as-built harness uses a connector
+  different from the drawing).
+bom: eosat1_bom_pfm.yaml
+configuration_tag: eosat1-AR
+model: PFM
+serial: EO1-1000-PFM-001
+date: '2026-05-04'
+measured:
+  mass: 12.03 kg
+  method: three-cell weighing platform (V2 A12 set-up), dry, RBF pin fitted
+  date: '2026-04-08'
+checks:
+  mass_tol_pct: 0.5
+ncrs:
+- id: NCR-PFM-004
+  status: closed
+  class: minor
+  disposition: rework
+  title: OBC board B solder joint rejected at MIP; board reworked to rev B
+  items:
+  - EO1-1310-001
+- id: NCR-PFM-007
+  status: closed
+  class: major
+  disposition: use-as-is
+  title: J-SWB-2 harness plug differs from the drawing
+  items:
+  - EO1-1190
+  rfw: RFW-PFM-002
+rfws:
+- id: RFW-PFM-002
+  status: approved
+  title: Accept EO1-1190-MDM9A at J-SWB-2
+  items:
+  - EO1-1190-MDM9A
+  requirement: harness drawing EO1-1190 rev A
+items:
+- pn: EO1-1000
+  rev: '-'
+  serial: EO1-1000-PFM-001
+- pn: EO1-1110-001
+  rev: A
+  serial: EO1-1110-001-PFM-001
+- pn: EO1-1120-PX
+  rev: A
+  serial: EO1-1120-PX-PFM-001
+  lot: CELL-LOT-2025-07
+- pn: EO1-1120-MX
+  rev: A
+  serial: EO1-1120-MX-PFM-001
+  lot: CELL-LOT-2025-07
+- pn: EO1-1120-PY
+  rev: A
+  serial: EO1-1120-PY-PFM-001
+  lot: CELL-LOT-2025-07
+- pn: EO1-1120-MY
+  rev: A
+  serial: EO1-1120-MY-PFM-001
+  lot: CELL-LOT-2025-07
+- pn: EO1-1120-PZ
+  rev: A
+  serial: EO1-1120-PZ-PFM-001
+  lot: CELL-LOT-2025-07
+- pn: EO1-1120-MZ
+  rev: A
+  serial: EO1-1120-MZ-PFM-001
+  lot: CELL-LOT-2025-07
+- pn: EO1-1140
+  rev: A
+  serial: EO1-1140-PFM-001
+  traveller: TRV-1140-PFM-001
+- pn: EO1-1210-001
+  rev: A
+  serial: EO1-1210-001-PFM-001
+  mass: 1.072 kg
+- pn: EO1-1210-001
+  rev: A
+  serial: EO1-1210-001-PFM-002
+  mass: 1.068 kg
+- pn: EO1-1230-001
+  rev: A
+  serial: EO1-1230-001-PFM-001
+  mass: 0.598 kg
+- pn: EO1-1310-001
+  rev: B
+  serial: EO1-1310-001-PFM-001
+  ncr: NCR-PFM-004
+  note: reworked after NCR-PFM-004 (OBC rework recorded, V1 App. C example)
+- pn: EO1-1330-001
+  rev: 1.0.0
+  serial: FSW-1.0.0-build-0412
+  software: EOSAT-1 FSW 1.0.0
+  checksum: crc32:0x5A3C91E7
+- pn: EO1-1410-001
+  rev: A
+  serial: EO1-1410-001-PFM-001
+- pn: EO1-1410-001
+  rev: A
+  serial: EO1-1410-001-PFM-002
+- pn: EO1-1410-001
+  rev: A
+  serial: EO1-1410-001-PFM-003
+- pn: EO1-1410-001
+  rev: A
+  serial: EO1-1410-001-PFM-004
+- pn: EO1-1420-001
+  rev: A
+  serial: EO1-1420-001-PFM-001
+- pn: EO1-1420-001
+  rev: A
+  serial: EO1-1420-001-PFM-002
+- pn: EO1-1430-001
+  rev: A
+  serial: EO1-1430-001-PFM-001
+- pn: EO1-1450-001
+  rev: A
+  serial: EO1-1450-001-PFM-001
+- pn: EO1-1450-001
+  rev: A
+  serial: EO1-1450-001-PFM-002
+- pn: EO1-1450-001
+  rev: A
+  serial: EO1-1450-001-PFM-003
+- pn: EO1-1470-001
+  rev: A
+  serial: EO1-1470-001-PFM-001
+- pn: EO1-1470-001
+  rev: A
+  serial: EO1-1470-001-PFM-002
+- pn: EO1-1470-001
+  rev: A
+  serial: EO1-1470-001-PFM-003
+- pn: EO1-1470-001
+  rev: A
+  serial: EO1-1470-001-PFM-004
+- pn: EO1-1470-001
+  rev: A
+  serial: EO1-1470-001-PFM-005
+- pn: EO1-1470-001
+  rev: A
+  serial: EO1-1470-001-PFM-006
+- pn: EO1-1510-001
+  rev: A
+  serial: EO1-1510-001-PFM-001
+- pn: EO1-1530-001
+  rev: A
+  serial: EO1-1530-001-PFM-001
+- pn: EO1-1190
+  rev: A
+  serial: EO1-1190-PFM-001
+  traveller: TRV-1190-PFM-001
+  ncr: NCR-PFM-007
+- pn: EO1-1810-001
+  rev: A
+  serial: EO1-1810-001-PFM-001
+  mass: 1.118 kg
+- pn: EO1-1710-001
+  rev: A
+  serial: EO1-1710-001-PFM-001
+  mass: 1.163 kg
+- pn: EO1-1190-MDM9
+  qty: 13
+  lot: MDM9-2025-31
+- pn: EO1-1190-MDM9A
+  replaces: EO1-1190-MDM9
+  qty: 1
+  lot: MDM9A-2025-02
+  ncr: NCR-PFM-007
+  rfw: RFW-PFM-002
+  note: J-SWB-2 built with the 9-way plug of the A variant (different backshell) in place of the drawing's part (D2 Problem
+    6.1(j) case)
+- pn: EO1-1190-CT24
+  qty: 168
+  lot: CT24-2025-11

@@ -1,0 +1,18 @@
+schema: c2o.launch_if.dispenser/1
+id: lsp-317
+title: Program Level Dispenser and CubeSat Requirements Document
+document: "NASA Launch Services Program, LSP-REQ-317.01 Rev. B, 30 January 2014"
+url: https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf
+licence: "US government work"
+checked: "2026-12-04 (WebFetch by the T19 build)"
+axes: "not stated for the requirements used here"
+note: "LSP-REQ-317.01 states no mass or CG limit (those come from the dispenser ICD); the deployables delay of CDS 2.4.4 has no counterpart in the clauses read."
+slots:
+  6U:
+    envelope_mm: {value: {x: 200.0, y: 100.0, z: 300.0}, clause: "6.2.3 (no larger than a 6U, 30 x 20 x 10 cm form factor)", status: V}
+rules:
+  rf_delay_min_s: {value: 2700, clause: "6.2.10 (no RF from delivery to the LV through 45 min after on-orbit deployment)", status: V}
+  rf_inhibits_min: {value: 3, clause: "6.2.11 (at least 3 independent inhibits against inadvertent RF transmission)", status: V}
+  pressure_vessel_allowed: {value: false, clause: "6.2.4 (pressurised vessels prohibited, non-ventable containers excepted; <= 1 atm on orbit, 6.2.4.1)", status: V}
+  propulsion_allowed: {value: false, clause: "6.2.5 (propulsion systems prohibited)", status: V}
+  powered_off_until_deployment: {value: true, clause: "6.2.9 (powered off from delivery to the LV through deployment; RTC allowed per 6.2.9.1-6.2.9.3)", status: V}

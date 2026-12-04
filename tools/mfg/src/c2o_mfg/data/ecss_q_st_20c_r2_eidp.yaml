@@ -1,0 +1,25 @@
+schema: c2o.mfg.eidp/1
+document: "ECSS-Q-ST-20C Rev.2, Space product assurance - Quality assurance, 1 February 2018"
+clause: "5.7.2 and Annex B (end item data package)"
+url: https://ecss.nl/standard/ecss-q-st-20c-rev-2-quality-assurance-1-february-2018/
+status: V
+checked: "2026-12-01 by books/D4 (SOURCES.md ECSS-Q-ST-20C-R2: 'EIDP (5.7.2, Annex B: 18 items)'); list as printed in D4 §15.6.2"
+items:
+  - {n: 1, key: delivery_review_minutes, title: "Delivery review board minutes"}
+  - {n: 2, key: acceptance_certificate, title: "Customer acceptance certificate (if not in the minutes)"}
+  - {n: 3, key: cover_page, title: "Cover page"}
+  - {n: 4, key: table_of_contents, title: "Table of contents"}
+  - {n: 5, key: change_record, title: "Change record"}
+  - {n: 6, key: certificate_of_conformity, title: "Certificate of conformity"}
+  - {n: 7, key: ncr_list, title: "NCR list and copies of major NCRs"}
+  - {n: 8, key: abcl, title: "As-built configuration list"}
+  - {n: 9, key: rfd_rfw_status, title: "Summary and status of requests for deviation and waiver"}
+  - {n: 10, key: logbook, title: "Logbook"}
+  - {n: 11, key: product_definition, title: "Product definition documents for higher-level integration, test and operation (including operating software and user manuals)"}
+  - {n: 12, key: handling_procedures, title: "Procedures for packing, handling, storage, transport, safety and cleanliness after delivery"}
+  - {n: 13, key: test_reports, title: "Test reports, or their list and location"}
+  - {n: 14, key: gse_list, title: "List of delivered ground support equipment with references to its EIDPs"}
+  - {n: 15, key: lower_tier_eidps, title: "List of EIDPs or logbooks of units from lower-tier suppliers"}
+  - {n: 16, key: loose_items, title: "List of loose and not-installed items"}
+  - {n: 17, key: other_data, title: "Other useful data, such as cleanliness certification"}
+  - {n: 18, key: mip_reports, title: "Mandatory inspection point reports"}

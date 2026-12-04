@@ -35,7 +35,7 @@ documents:
     audience: student
     category: textbook
     source: design/docs/pdf/Concurrent_Spacecraft_Design_OER.pdf
-    size: 12402724
+    size: 24741667
     pair: oer-textbook-fr
     licence: CC BY 4.0
   - id: oer-textbook-fr
@@ -44,7 +44,7 @@ documents:
     audience: student
     category: textbook
     source: design/docs/pdf/Concurrent_Spacecraft_Design_OER_FR.pdf
-    size: 14088814
+    size: 25746033
     pair: oer-textbook-en
     licence: CC BY 4.0
   - id: spacecdf-textbook-en
@@ -334,3 +334,233 @@ excluded:
   - {source: design/exports_demo/6U_EO_CubeSat_SRR.pdf, reason: "SpaceCDF export demo, not course material"}
   - {source: design/exports_demo/SpaceCDF_Installation_Guide.pdf, reason: "older copy kept with the export demo"}
   - {source: "sim/packages/smo-simulator/src/smo_simulator/instructor/static/PD F instructions.pdf", reason: "GNG 1103 deliverable brief, unrelated to this course"}
+  # added 2026-12-04: book production files and drafts
+  - {source: books/D2-space-systems-engineering/pdf/Space_Systems_Engineering_Through_the_Lifecycle_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D2-space-systems-engineering/pdf/Space_Systems_Engineering_Through_the_Lifecycle_DRAFT_cover_mixam_hardcover_13.95x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D2-space-systems-engineering/pdf/Space_Systems_Engineering_Through_the_Lifecycle_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D3-space-environment/pdf/The_Space_Environment_and_Its_Effects_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D3-space-environment/pdf/The_Space_Environment_and_Its_Effects_DRAFT_cover_mixam_hardcover_13.87x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D3-space-environment/pdf/The_Space_Environment_and_Its_Effects_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D4-product-assurance-reliability/pdf/Product_Assurance_and_Reliability_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D4-product-assurance-reliability/pdf/Product_Assurance_and_Reliability_DRAFT_cover_mixam_hardcover_13.89x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/D4-product-assurance-reliability/pdf/Product_Assurance_and_Reliability_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/L1-space-law-licensing-export/pdf/Space_Law_Licensing_and_Export_Control_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/L1-space-law-licensing-export/pdf/Space_Law_Licensing_and_Export_Control_DRAFT_cover_mixam_hardcover_13.81x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/L1-space-law-licensing-export/pdf/Space_Law_Licensing_and_Export_Control_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/L2-space-sustainability/pdf/Space_Sustainability_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/L2-space-sustainability/pdf/Space_Sustainability_DRAFT_cover_mixam_hardcover_13.79x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/L2-space-sustainability/pdf/Space_Sustainability_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/O1-spacecraft-mission-operations/prototype/card_proto.pdf, reason: "card layout prototype"}
+  - {source: books/O2-signals-from-orbit/svg/appA_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appB_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appC_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appD_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appD_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appD_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appD_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appE_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/appE_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d07.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d08.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch01_d09.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch02_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch02_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch02_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch02_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch02_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch03_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch03_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch03_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch03_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch03_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch03_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch03_d07.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch04_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch04_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch04_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch04_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch04_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch04_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch05_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch05_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch05_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch05_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch05_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch06_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch06_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch06_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch06_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch07_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch07_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch07_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch07_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch07_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch08_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch08_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch08_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch08_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch08_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch09_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch09_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch09_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch10_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch10_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch10_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch10_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch10_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch10_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch11_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch11_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch11_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch11_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch12_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch12_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch12_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch12_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch12_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch12_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch12_d07.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch13_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch13_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch13_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch13_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch13_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch14_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch14_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch14_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch14_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch15_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch15_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch15_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch15_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch15_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch15_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch15_d07.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d07.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d08.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d09.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch16_d10.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch17_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch17_d02.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch17_d03.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch17_d04.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch17_d05.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch17_d06.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/ch17_d07.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O2-signals-from-orbit/svg/index_d01.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch01_population_history.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch02_j2_rates.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch02_perturbations.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch02_regimes.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch03_data_age.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch03_field_coverage.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch04_error_growth.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch04_manoeuvre.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch05_latitude.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch05_ratio_map.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch05_reconstruction.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch05_residence.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch05_shells.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch06_dilution.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch06_pc_hist.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch06_shell_rates.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch07_eps_rate.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch07_residual.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch07b_budget.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch07b_outage.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch08_breakups.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch08_catastrophic.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch08_forecast.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch08_residence.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch08_sbm.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch09_bstar_ratio.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch09_density.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch09_dsi.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch09_lifetime.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch10_alumina_factors.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch10_ec_inclination.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch10_latitude.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch10_windows.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch11_gps_retirements.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch11_hhi.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch11_weibull_censoring.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch12_faced_caused.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch12_pca.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch12_rank_intervals.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch12_shares.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch13_aggregation.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch13_goalposts.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch13_rank_intervals.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch13_reference_ratio.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch14_incidents.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch14_trend.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch14_waterfall.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch15_boundaries.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch15_poisson.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch15_replay.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch15_scenarios.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/O3-space-situational-awareness-analysis/figures/generated/ch16_holes.pdf, reason: "figure source (vector PDF built into the book)"}
+  - {source: books/P1-optical-payloads/pdf/Optical_Payloads_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/P1-optical-payloads/pdf/Optical_Payloads_DRAFT_cover_mixam_hardcover_13.74x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/P1-optical-payloads/pdf/Optical_Payloads_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/P2-rf-payloads/pdf/RF_Payloads_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/P2-rf-payloads/pdf/RF_Payloads_DRAFT_cover_mixam_hardcover_13.75x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/P2-rf-payloads/pdf/RF_Payloads_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S1-spacecraft-structures/pdf/Spacecraft_Structures_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S1-spacecraft-structures/pdf/Spacecraft_Structures_DRAFT_cover_mixam_hardcover_13.81x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S1-spacecraft-structures/pdf/Spacecraft_Structures_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S2-spacecraft-thermal-control/pdf/Spacecraft_Thermal_Control_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S2-spacecraft-thermal-control/pdf/Spacecraft_Thermal_Control_DRAFT_cover_mixam_hardcover_13.72x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S2-spacecraft-thermal-control/pdf/Spacecraft_Thermal_Control_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S3-spacecraft-power-systems/pdf/Spacecraft_Power_Systems_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S3-spacecraft-power-systems/pdf/Spacecraft_Power_Systems_DRAFT_cover_mixam_hardcover_13.81x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S3-spacecraft-power-systems/pdf/Spacecraft_Power_Systems_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S4-attitude-determination-control/pdf/Attitude_Determination_and_Control_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S4-attitude-determination-control/pdf/Attitude_Determination_and_Control_DRAFT_cover_mixam_hardcover_13.82x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S4-attitude-determination-control/pdf/Attitude_Determination_and_Control_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S5-orbit-determination-control-propulsion/pdf/Orbit_Determination_Orbit_Control_and_Propulsion_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S5-orbit-determination-control-propulsion/pdf/Orbit_Determination_Orbit_Control_and_Propulsion_DRAFT_cover_mixam_hardcover_13.82x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S5-orbit-determination-control-propulsion/pdf/Orbit_Determination_Orbit_Control_and_Propulsion_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S6-onboard-computers-fpgas/pdf/On-board_Computers_Hardware_and_FPGAs_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S6-onboard-computers-fpgas/pdf/On-board_Computers_Hardware_and_FPGAs_DRAFT_cover_mixam_hardcover_13.68x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S6-onboard-computers-fpgas/pdf/On-board_Computers_Hardware_and_FPGAs_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S7-flight-software/pdf/Flight_Software_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S7-flight-software/pdf/Flight_Software_DRAFT_cover_mixam_hardcover_13.98x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S7-flight-software/pdf/Flight_Software_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S8-spacecraft-communications/pdf/Spacecraft_Communications_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S8-spacecraft-communications/pdf/Spacecraft_Communications_DRAFT_cover_mixam_hardcover_13.84x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/S8-spacecraft-communications/pdf/Spacecraft_Communications_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/V1-assembly-integration-test/pdf/Assembly_Integration_and_Test_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/V1-assembly-integration-test/pdf/Assembly_Integration_and_Test_DRAFT_cover_mixam_hardcover_13.88x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/V1-assembly-integration-test/pdf/Assembly_Integration_and_Test_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/V2-launch-interfaces-procurement/pdf/Launch_Interfaces_and_Procurement_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/V2-launch-interfaces-procurement/pdf/Launch_Interfaces_and_Procurement_DRAFT_cover_mixam_hardcover_13.74x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: books/V2-launch-interfaces-procurement/pdf/Launch_Interfaces_and_Procurement_DRAFT_print.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
+  - {source: design/docs/pdf/Concurrent_Spacecraft_Design_OER_FR_cover_mixam_hardcover_14.49x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
+  - {source: design/docs/pdf/Concurrent_Spacecraft_Design_OER_FR_print.pdf, reason: "hardback interior (print production file)"}
+  - {source: design/docs/pdf/Concurrent_Spacecraft_Design_OER_cover_mixam_hardcover_14.33x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
+  - {source: design/docs/pdf/Concurrent_Spacecraft_Design_OER_print.pdf, reason: "hardback interior (print production file)"}
+  - {source: design/docs/pdf/Signals_from_Orbit.pdf, reason: "e-book not yet released to students (list it here when it is)"}
+  - {source: design/docs/pdf/Signals_from_Orbit_cover_mixam_hardcover_14.35x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
+  - {source: design/docs/pdf/Signals_from_Orbit_print.pdf, reason: "hardback interior (print production file)"}
+  - {source: design/docs/pdf/Space_Situational_Awareness_Analysis.pdf, reason: "e-book not yet released to students (list it here when it is)"}
+  - {source: design/docs/pdf/Space_Situational_Awareness_Analysis_cover_mixam_hardcover_13.71x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
+  - {source: design/docs/pdf/Space_Situational_Awareness_Analysis_print.pdf, reason: "hardback interior (print production file)"}
+  - {source: design/docs/pdf/Spacecraft_Mission_Operations.pdf, reason: "e-book not yet released to students (list it here when it is)"}
+  - {source: design/docs/pdf/Spacecraft_Mission_Operations_FR.pdf, reason: "e-book not yet released to students (list it here when it is)"}
+  - {source: design/docs/pdf/Spacecraft_Mission_Operations_FR_cover_mixam_hardcover_14.80x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
+  - {source: design/docs/pdf/Spacecraft_Mission_Operations_FR_print.pdf, reason: "hardback interior (print production file)"}
+  - {source: design/docs/pdf/Spacecraft_Mission_Operations_cover_mixam_hardcover_14.61x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
+  - {source: design/docs/pdf/Spacecraft_Mission_Operations_print.pdf, reason: "hardback interior (print production file)"}

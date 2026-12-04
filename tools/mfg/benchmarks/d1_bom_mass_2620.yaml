@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d1-bom-mass-2620
+title: D1 §13.3.4 6U BOM summary, total mass (g)
+method: c2o_mfg.benchfns:case_value
+inputs: {case: benchmarks/cases/d1_6u_bom_summary.yaml, key: mass_kg}
+output_unit: gram
+expected: 2620
+tolerance: {abs: 0.5}
+citation: "books/D1-concurrent-spacecraft-design chapter 13 §13.3.4 worked example table, total 2620 g (open, CC BY 4.0)"
+date_checked: 2026-12-04
+status: consistency

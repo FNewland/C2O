@@ -1,0 +1,21 @@
+schema: c2o.launch_if.timeline/1
+title: EOSAT-1 separation timeline against CDS 2.4.4 and 2.4.5 (books/V2 Ch. 10, H4)
+extensions: [v2_extensions.yaml]
+rules_from: [cds-14.1]
+designs:
+  - name: configured
+    note: "simulation.yaml phases.separation_timer_s and the manual/09_leop.md section 3.1 steps"
+    deploy_timer: {eosat1: simulation.phases.separation_timer_s}
+    rf_steps:
+      - {name: POWER_STABILIZE, dt: {eosat1: v2.leop.power_stabilize}}
+      - {name: ANTENNA_DEPLOY, dt: {eosat1: v2.leop.antenna_deploy}}
+      - {name: BEACON_START, dt: {eosat1: v2.leop.beacon_start}}
+  - name: X8
+    note: "proposed transmitter-enable timer 2700 s (author to rule)"
+    deploy_timer: {eosat1: simulation.phases.separation_timer_s}
+    tx_timer: {eosat1: v2.x8.tx_timer}
+  - name: X8b
+    note: "proposed timer pair with tolerance margin (author to rule)"
+    deploy_timer: {eosat1: v2.x8b.deploy_timer}
+    tx_timer: {eosat1: v2.x8b.tx_timer}
+tolerances: ["0.1 %", "1 %", "2 %", "5 %"]

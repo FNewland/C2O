@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: jssod-6u-per-u-limit
+title: 'J-SSOD specifications: 1.33 kg per U x 6 U (kg)'
+method: c2o_launch_if.benchfns:limit
+inputs:
+  dispenser: jssod
+  slot: 6U
+output_unit: ''
+expected: 7.98
+tolerance:
+  abs: 1.0e-09
+citation: JAXA Human Spaceflight Technology Directorate, JEM Small Satellite Orbital Deployer (J-SSOD) web page, specifications
+  table
+url: https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/
+date_checked: '2026-12-04'
+status: V

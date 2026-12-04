@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-mfg"
+version = "0.1.0"
+description = "C2O tool T25: manufacturing, procurement and build: configuration-controlled BOM, cost roll-up with uncertainty, procurement plan, travellers, as-built status and hand-over data package."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+cyclonedx = ["cyclonedx-python-lib[json-validation]>=11"]   # Apache-2.0; only to validate exports
+
+[project.scripts]
+c2o-mfg = "c2o_mfg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_mfg = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

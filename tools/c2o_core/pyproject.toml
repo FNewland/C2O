@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "c2o-core"
-version = "0.1.0"
+version = "0.2.0"
 description = "Shared core for the C2O engineering tools: units, constants, EOSAT-1 loader, orbit geometry, margins, NUMBERS.md rows, benchmarks, plotting, i18n."
 readme = "README.md"
 requires-python = ">=3.10"

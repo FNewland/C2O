@@ -11,3 +11,11 @@ tables:
     generator: "c2o_core.data:generate_eclipse_beta0"
     sha256: 77c966769c67558e8119bbea9ee50577c6b1fcefb98c8f5109a18de59f417e49
     date: 2026-12-01
+  igrf14:
+    file: igrf14.yaml
+    columns: [kind, n, m, value_nT, sv_nT_per_yr]
+    description: IGRF-14 Schmidt semi-normalised coefficients, degree 1-13, main field 2025.0 and secular variation 2025-2030
+    source: "IAGA Working Group V-MOD / NOAA NCEI, igrf14coeffs.txt, https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt; byte-identical copy of tools/adcsbud data/igrf14.yaml (its schema line is kept so the SHA-256 matches); all 195 (g, h) pairs and SV terms compared with the NOAA file on 2026-12-04"
+    licence: "IGRF coefficients are published by IAGA for free use; NOAA NCEI distribution (US Government work)"
+    sha256: 30e5462efe4b627568b114f95623c5ec8535fd7e94ba998a3a5e7a06cfd1d1f3
+    date: 2026-12-04

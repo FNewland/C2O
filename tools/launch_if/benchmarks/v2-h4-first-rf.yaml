@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: v2-h4-first-rf
+title: 'EOSAT-1 first RF after separation: 1800 s timer + 30 + 60 + 10 s (min)'
+method: c2o_launch_if.benchfns:first_rf_min
+inputs:
+  deploy_timer: 1800
+  steps:
+  - 30
+  - 60
+  - 10
+output_unit: ''
+expected: 31.67
+tolerance:
+  abs: 0.005
+citation: consistency with books/V2-launch-interfaces-procurement NUMBERS H4b (31.67 min)
+url: ''
+date_checked: '2026-12-04'
+status: consistency
+note: regression

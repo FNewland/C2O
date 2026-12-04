@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: lsp317-rf-inhibits
+title: 'LSP-REQ-317.01 Rev. B 6.2.11: RF inhibits'
+method: c2o_launch_if.benchfns:limit
+inputs:
+  dispenser: lsp-317
+  key: rf_inhibits_min
+output_unit: ''
+expected: 3
+tolerance:
+  abs: 0
+citation: NASA Launch Services Program, LSP-REQ-317.01 Rev. B, Program Level Dispenser and CubeSat Requirements Document,
+  30 January 2014
+url: https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf
+date_checked: '2026-12-04'
+status: V

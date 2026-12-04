@@ -1,0 +1,53 @@
+schema: c2o.launch_if.inhibits/1
+title: EOSAT-1 hazard paths, X2/X4 architecture (books/V2 Ch. 10, analysis/ch10_inhibits.py)
+note: >
+  Events are failures or out-of-sequence actions. SWA, SWB, SWC: separation switch fails closed;
+  LIGHT: body cells illuminated (clean room, open access window); PA_SW: beacon PA enable;
+  BW_ANT: antenna burn-wire FET; PROP_LINE: PCDU propulsion line switch; LATCH_CMD, FCV_CMD:
+  valve drivers; LA_SEAT, LB_SEAT, FCV_SEAT: valve seat leaks. "As written" is X2 with the
+  switches in the battery line only; "corrected" is the X2 refinement (switches downstream of the
+  battery/array junction, V2-DR-12). Software-commanded switches are not credited as inhibits
+  (CDS 2.3.7 as read in V2; the data row is status C).
+rules_from: [cds-14.1]
+paths:
+  rf_as_written:
+    hazard: inadvertent RF emission
+    gates:
+      bus: {or: [{and: [SWA, SWB, SWC]}, LIGHT]}
+    top: {and: [bus, PA_SW]}
+    not_credited: [PA_SW]
+    required: {rule: rf_inhibits_min}
+    stages: 3
+  rf_corrected:
+    hazard: inadvertent RF emission
+    gates:
+      bus: {or: [{and: [SWA, SWB, SWC]}, {and: [LIGHT, SWA, SWB, SWC]}]}
+    top: {and: [bus, PA_SW]}
+    not_credited: [PA_SW]
+    required: {rule: rf_inhibits_min}
+    stages: 3
+  deploy_corrected:
+    hazard: early deployment (UHF antenna burn wire)
+    gates:
+      bus: {or: [{and: [SWA, SWB, SWC]}, {and: [LIGHT, SWA, SWB, SWC]}]}
+    top: {and: [bus, BW_ANT]}
+    not_credited: [BW_ANT]
+  prop_activation:
+    hazard: propellant release by activation
+    gates:
+      power: {and: [SWA, SWB, SWC, PROP_LINE]}
+      latch: {and: [power, LATCH_CMD]}
+      fcv: {and: [power, FCV_CMD]}
+    top: {and: [latch, fcv]}
+    required: {rule: propulsion_inhibits_min}
+    stages: 3
+  prop_with_seats:
+    hazard: propellant release by activation or seat leak
+    gates:
+      power: {and: [SWA, SWB, SWC, PROP_LINE]}
+      latch: {or: [{and: [power, LATCH_CMD]}, LA_SEAT, LB_SEAT]}
+      fcv: {or: [{and: [power, FCV_CMD]}, FCV_SEAT]}
+    top: {and: [latch, fcv]}
+  prop_single_command:
+    hazard: propellant release, both valves on one command (RPUG 5.5.7 example)
+    top: {and: [SWA, SWB, SWC, PROP_LINE, ONE_CMD]}

@@ -1,0 +1,211 @@
+# c2o-web interface, English. Every key here must also be in fr.yaml (tests check).
+site.name: C2O engineering tools
+nav.skip: Skip to the main content
+nav.label: Site
+nav.all_tools: All tools
+nav.switch_lang: English
+nav.admin: Usage (instructors)
+nav.crumbs: You are here
+who.signed_in: Signed in as
+who.local: this browser
+footer.text: "C2O engineering tools, MIT licence. Your cases are private to your account: instructors see counts only. Download anything you want to keep."
+
+index.title: Engineering tools
+index.lead: "Tools that take a spacecraft from concept design through detailed analysis, manufacture and test to operations. Each tool runs your case file and shows its checks, numbers and figures."
+index.privacy: "Your cases are kept in your own workspace for {days} days after your last change, and each run's results for {hours} hours. Only you can see them. Download what you want to keep."
+index.chain: From design to operations
+index.spacecdf: "Concept design and Phase 0/A budgets. Its numbers are the starting point for the tools below."
+index.not_installed: not installed yet
+index.planned: "Planned here:"
+index.ops: Mission control
+index.ops_blurb: The operations tools fly the spacecraft the tools helped design.
+index.none: "No engineering tool is installed on this server yet."
+
+tool.feeds: "Its results feed:"
+tool.fed_by: "It uses results from:"
+tool.case_type: "{kind} case"
+tool.no_examples: No EOSAT-1 example of this case type yet.
+tool.no_types: This tool lists no case types.
+tool.noscript: "The case editor and results need JavaScript. You can still download the tool and run it on your own computer."
+tool.start: Start from an EOSAT-1 example
+tool.start_help: "Run an example as it is (read-only), or edit a copy in your own workspace. Examples come from the tool's examples folder."
+tool.mine: My cases
+tool.no_cases: You have no saved cases for this tool yet.
+tool.loading: Loading…
+
+btn.run: Run
+btn.edit_copy: Edit a copy
+btn.new_case: "New blank {kind} case"
+btn.edit: Edit
+btn.delete: Delete
+btn.download: Download
+btn.download_case: Download the case (YAML)
+btn.download_zip: Download case and results (ZIP)
+btn.show: Show
+
+cases.name: Case file
+cases.changed: Last changed
+cases.actions: Actions
+cases.confirm_delete: "Delete {name}? This cannot be undone."
+cases.deleted: "{name} deleted."
+
+ed.title: Case editor
+ed.from_example: "Editing a copy of the example {name}. Saving puts the copy in your workspace; the example itself does not change."
+ed.from_case: "Editing {name} from your workspace."
+ed.new: A new case. Fill in the fields, then save.
+ed.name: Case file name
+ed.name_hint: "Letters, digits, - and _ only, ending in .yaml. Saving under an existing name replaces that file."
+ed.view: Editor view
+ed.form: Form
+ed.yaml: YAML
+ed.yaml_label: Case file (YAML)
+ed.yaml_hint: "Saving from this view keeps your comments. Quantities take units, for example \"513 km\"."
+ed.form_hint: "Fields are generated from the case file and the keys this case type accepts. Saving from the form rewrites the YAML without comments."
+ed.problems: "Please fix these before running:"
+ed.line: "(line {n})"
+ed.cannot_form: "The form cannot show this file:"
+ed.check: Check
+ed.check_ok: No problems found.
+ed.save: Save
+ed.save_run: Save and run
+ed.saved: "Saved as {name}."
+ed.close: Close the editor
+ed.discard: You have unsaved changes. Close the editor anyway?
+
+form.unit_of: "unit of {key}"
+form.unit: unit
+form.not_number: "Enter a number, for example 12.5 or -3e-4."
+form.eosat1_ref: "EOSAT-1 configuration key"
+form.eosat1_hint: "The value is read from the EOSAT-1 configuration when the case runs (read-only)."
+form.use_own: Use my own value instead
+form.remove: Remove
+form.add_item: Add an item to
+form.add_field: Add a field
+form.add_field_hint: "Keys this case type accepts that your case does not use yet."
+form.add_field_none: "Your case already uses every key this case type is known to accept; choose \"other key\" to type one."
+form.other_key: other key…
+form.key_name: key name
+form.add: Add
+
+runs.none: No runs yet. Run an example or one of your cases.
+runs.caption: "My runs of this tool ({n}, newest first)"
+runs.started: Started
+runs.case: Case
+runs.outcome: Outcome
+runs.actions: Actions
+runs.example: example
+runs.queue: "Server: {running} of {slots} runs in progress, {waiting} waiting."
+
+run.queued: Waiting
+run.running: Running
+run.timeout: Stopped, too long
+run.failed: Error
+run.not_passed: Did not pass
+run.passed: Passed
+run.unknown: Unknown
+run.started: "Run of {name} started."
+run.finished: "Run of {name} finished: {outcome}."
+
+res.title: Results
+res.heading: "Result of {name}"
+res.timeout: "The run took longer than the time limit and was stopped. Try a shorter case (fewer orbits, a coarser step)."
+res.error: "The tool stopped with an error before finishing. The message below says why; it is usually a mistake in the case file."
+res.failed: "{f} of {n} checks did not pass."
+res.passed: "All {n} checks passed."
+res.passed_nochecks: The case ran. It has no pass/fail checks.
+res.denied: "The case asked for a file outside its own folder, which is not allowed. Name files in the same folder as the case."
+res.seconds: "Run time {s} s."
+res.checks: Checks
+res.check: Check
+res.result: Result
+res.detail: Detail
+res.pass: Pass
+res.fail: Fail
+res.view: Chart
+res.figures: Figures written by the tool
+res.figure_alt: "Figure {name} drawn by the tool. The chart and tables on this page give the same numbers as text."
+res.numbers: Numbers (NUMBERS.md rows)
+res.numbers_hint: "Each row records a value, its unit, the tool version, a hash of the inputs and an independent check."
+res.full: Full result (the tool's own report)
+res.files: Other files
+res.log: Error output
+res.table: Result table
+res.zip_readme: "C2O engineering tool {tool}, run {run}. case/ holds the case file as run; results/ holds what the tool wrote: the result in Markdown, NUMBERS.md rows, figures and web_result.json (checks and values)."
+
+chart.desc: "Line chart with {n} series ({names}). Horizontal axis {x} from {x0} to {x1}; vertical axis {y} from {y0} to {y1}. The data table below gives the values."
+chart.legend: Legend
+chart.band: Shaded spans
+chart.bands_list: "(hatched: {list})"
+chart.data_table: Data table
+chart.sampled: "Every {step}th of {n} points shown."
+
+view.thermnet.title: Node temperatures over one orbit
+view.testlevels.psd_title: Random vibration test levels (acceleration spectral density)
+view.testlevels.srs_title: Shock response spectra
+view.powerbal.soc_title: Battery state of charge
+view.powerbal.dod_title: "State of charge after each day's longest eclipse, from a full battery (100 % minus depth of discharge)"
+view.powerbal.gen_title: Orbit-average generation over the year
+view.adcsbud.title: Wheel momentum to store, by disturbance source
+view.axis.time_min: time (min)
+view.axis.temp_c: temperature (°C)
+view.axis.freq_hz: frequency (Hz)
+view.axis.asd: "ASD (g²/Hz)"
+view.axis.srs: "SRS (g)"
+view.axis.soc_pct: state of charge (%)
+view.axis.day: day of the year
+view.axis.power_w: power (W)
+view.axis.orbits: time (orbits)
+view.axis.momentum_mnms: momentum (mN·m·s)
+view.eclipse: Eclipse
+
+admin.title: Tool usage
+admin.only: This page is for instructors.
+admin.privacy: "Counts only. Nobody, instructors included, can read another person's cases or results here; students download them to hand them in."
+admin.workspaces: Workspaces
+admin.active: Active in the last 24 hours
+admin.cases: Case files
+admin.runs: Runs kept
+admin.last24: in the last 24 hours
+admin.disk: Disk used
+admin.queue: Run queue now
+admin.queue_state: "{running} running of {slots}, {waiting} waiting (queue limit {queue}); {started_total} started since the server started"
+admin.limits: Limits per run
+admin.limits_text: "{t} s, {m} MB of memory, {c} runs at a time"
+admin.by_tool: By tool
+admin.tool: Tool
+
+auth.title: Sign-in needed
+auth.no_token: "This page is only reached through the C2O sign-in. Open it from https://c2o.live."
+auth.bad_token: Your sign-in could not be verified. Reload the page; if it persists, sign out and in again.
+auth.bad_identity: Your sign-in did not give a usable account name.
+auth.audience_unset: "The server is not yet set up to verify sign-ins (C2O_WEB_IAP_AUDIENCES is empty). An administrator must rerun deploy/gcp/setup.sh, then refresh the ground VM."
+auth.no_jwt: "The server lacks PyJWT to verify sign-ins (install c2o-web[iap])."
+
+err.case_name: "Case names use letters, digits, - and _ and end in .yaml (for example my_orbit.yaml)."
+err.tool: No such tool on this server.
+err.run_id: No such run.
+err.quota: "Your workspace is full ({mb} MB). Delete old cases or runs first."
+err.case_too_big: "A case file may be at most {kb} kB."
+err.too_many_cases: "At most {n} case files per tool."
+err.no_example: No such example.
+err.one_at_a_time: You already have a run in progress. Wait for it to finish.
+err.queue_full: "The server is busy: too many runs are waiting. Try again in a minute."
+err.case_refused: The case cannot run as it is.
+err.yaml: The file is not valid YAML.
+err.not_mapping: "A case file is a set of key: value lines."
+err.no_schema: "The case needs a schema line, for example schema: c2o.thermnet.orbit/1."
+err.path: "File names in a case must stay in the case's folder: no path starting with /, ~ or a drive letter, and no .. in a path."
+err.unknown_schema: This tool has no case type with this schema.
+err.unknown_key: This case type does not accept this key.
+err.json: The request was not understood.
+err.csrf: The request was refused (it did not come from this site's pages).
+err.not_found: Not found.
+err.run_busy: This run is still in progress.
+err.http: "Server error"
+
+meta.phase: Mission phase
+meta.element: Product-tree element
+meta.baseline: Baseline
+meta.seeded_from: Seeded from
+meta.not_enforced: "The case's mission context and seed values are recorded as given; they are not yet checked against an approved baseline."
+index.skipped: "These tools are in the repository but failed to install on this server: {names}."

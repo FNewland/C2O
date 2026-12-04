@@ -1,0 +1,118 @@
+mfg.checks: Checks
+mfg.pass: pass
+mfg.fail: FAIL
+mfg.numbers_written: "NUMBERS rows written to {path}"
+mfg.file_written: "file written to {path}"
+mfg.table.bom_summary: BOM summary by level-1 assembly
+mfg.table.cidl: Configuration item data list (CIDL)
+mfg.table.cost_lines: Cost lines
+mfg.table.cost_summary: Cost summary
+mfg.table.schedule: Activity network
+mfg.table.procurement: Procurement plan
+mfg.table.traveller: Traveller
+mfg.table.abcl: As-built configuration list (ABCL)
+mfg.table.discrepancies: As-designed to as-built discrepancies
+mfg.table.eidp: End item data package (EIDP) index
+mfg.table.integration: Integration status for AIT
+mfg.table.evidence: Verification evidence for se_trace
+mfg.col.pn: PN
+mfg.col.ci: CI
+mfg.col.name: Name
+mfg.col.qty: Qty
+mfg.col.mass_kg: Mass (kg)
+mfg.col.cost: "Cost ({currency})"
+mfg.col.items: Items
+mfg.col.rev: Rev.
+mfg.col.level: Level
+mfg.col.line: Line
+mfg.col.wbs: WBS
+mfg.col.dist: Distribution
+mfg.col.point: Point estimate
+mfg.col.mean: Mean
+mfg.col.sd: Std. dev.
+mfg.col.var_share: Share of variance
+mfg.col.quantity: Quantity
+mfg.col.monte_carlo: Monte Carlo
+mfg.col.moments: Moments (normal approx.)
+mfg.col.id: ID
+mfg.col.activity: Activity
+mfg.col.d: Duration
+mfg.col.es: Early start
+mfg.col.ef: Early finish
+mfg.col.tf: Total float
+mfg.col.critical: Critical
+mfg.col.start: Start
+mfg.col.finish: Finish
+mfg.col.lead_p50: Lead time P50
+mfg.col.lead_conf: "Lead time P{p}"
+mfg.col.need: Needed at
+mfg.col.need_date: Need date
+mfg.col.order_by: Order by
+mfg.col.status: Status
+mfg.col.float_d: Float (d)
+mfg.col.flags: Flags
+mfg.col.n: Step
+mfg.col.operation: Operation
+mfg.col.station: Workstation
+mfg.col.time_h: Time (h)
+mfg.col.inspection: Inspection
+mfg.col.criteria: Criteria
+mfg.col.operator: Operator
+mfg.col.inspector: Inspector
+mfg.col.result: Result
+mfg.col.serial: Serial no.
+mfg.col.lot: Lot
+mfg.col.ncr: NCR
+mfg.col.rfw: RFW
+mfg.col.kind: Kind
+mfg.col.text: Description
+mfg.col.refs: References
+mfg.col.covered: Covered
+mfg.col.eidp_item: EIDP item
+mfg.col.ref: Reference
+mfg.col.ready: Ready
+mfg.col.reasons: Reasons
+mfg.col.requirement: Requirement
+mfg.col.note: Note
+mfg.eidp.delivery_review_minutes: Delivery review board minutes
+mfg.eidp.acceptance_certificate: Customer acceptance certificate (if not in the minutes)
+mfg.eidp.cover_page: Cover page
+mfg.eidp.table_of_contents: Table of contents
+mfg.eidp.change_record: Change record
+mfg.eidp.certificate_of_conformity: Certificate of conformity
+mfg.eidp.ncr_list: NCR list and copies of major NCRs
+mfg.eidp.abcl: As-built configuration list
+mfg.eidp.rfd_rfw_status: Summary and status of requests for deviation and waiver
+mfg.eidp.logbook: Logbook
+mfg.eidp.product_definition: Product definition documents for higher-level integration, test and operation
+mfg.eidp.handling_procedures: Packing, handling, storage, transport, safety and cleanliness procedures
+mfg.eidp.test_reports: Test reports, or their list and location
+mfg.eidp.gse_list: Delivered ground support equipment and its EIDPs
+mfg.eidp.lower_tier_eidps: EIDPs or logbooks of units from lower-tier suppliers
+mfg.eidp.loose_items: Loose and not-installed items
+mfg.eidp.other_data: Other useful data (for example cleanliness certification)
+mfg.eidp.mip_reports: Mandatory inspection point reports
+mfg.status.generated: generated
+mfg.status.supplied: supplied
+mfg.status.missing: missing
+mfg.yes: "yes"
+mfg.no: "no"
+mfg.col.no: "No."
+mfg.gen.ncr_list: "generated: {n} NCRs ({open} open)"
+mfg.gen.abcl: "generated: {rows} rows, {disc} discrepancies"
+mfg.gen.rfw: "generated: {n} RFWs ({approved} approved)"
+mfg.gen.mip: "generated: {n} MIPs in {t} travellers"
+mfg.check.structure: BOM structure
+mfg.check.mass_routes: mass roll-up routes agree (tree and flat)
+mfg.check.mass_allocation: mass within allocation
+mfg.check.budget: "P{p} within budget"
+mfg.check.cpm_paths: CPM duration equals the enumerated longest path
+mfg.check.duration: duration within limit
+mfg.check.finish_before: "finish before {m}"
+mfg.check.need_dates: every item arrives by its need date
+mfg.check.ait_finish: "AIT finishes before {m}"
+mfg.check.inspection: inspection rules (no self-inspection, no bypassed hold point)
+mfg.check.discrepancies: every discrepancy is covered by an NCR or an approved RFW
+mfg.check.measured_mass: measured mass agrees with the as-built roll-up
+mfg.check.ci_ready: configuration items ready to integrate
+mfg.check.abcl_covered: ABCL discrepancies covered

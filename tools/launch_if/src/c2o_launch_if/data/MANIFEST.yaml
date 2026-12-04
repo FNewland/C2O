@@ -1,0 +1,40 @@
+schema: c2o.data_manifest/1
+# Every data file shipped with c2o_launch_if: kind, source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9). Regenerate the sha256
+# fields after an edit (README, 'Data files').
+files:
+  cds-14.1:
+    file: cds_rev14_1.yaml
+    kind: dispenser
+    description: "CubeSat Design Specification Rev. 14.1 (Cal Poly, Feb 2022): mass, CG, protrusion and the inhibit/timer rules, with clause and status per row"
+    licence: "Values are facts cited from the named documents with their clause; file MIT"
+    sha256: 800dd5864d0e9c72e97c8ee8f664ef28f99c28a0bc48033e7445c33c5ef41b86
+    date: 2026-12-04
+  exopod-nova:
+    file: exopod_nova_rev1_2.yaml
+    kind: dispenser
+    description: "EXOpod Nova User Manual Rev. 1.2 (Exolaunch, June 2024): 6U/6UXL/12U slot limits, CG guideline, tip-off and ejection band"
+    licence: "Values are facts cited from the named documents with their clause; file MIT"
+    sha256: 0f7800fd71fad05ba95a584f17a1af8aadf31e64a97b5058c9931b033a3a0fb6
+    date: 2026-12-04
+  jssod:
+    file: jssod.yaml
+    kind: dispenser
+    description: "JAXA J-SSOD specifications web page: per-U and W6U mass limits, envelopes, release inclination"
+    licence: "Values are facts cited from the named documents with their clause; file MIT"
+    sha256: b60d1410dc5120cc97d329da34a6c3f57afc7b88a713b2a4dd6e62281385447e
+    date: 2026-12-04
+  lsp-317:
+    file: lsp_req_317_01b.yaml
+    kind: dispenser
+    description: "NASA LSP-REQ-317.01 Rev. B (2014): RF delay and inhibits, propulsion and pressure-vessel prohibitions"
+    licence: "Values are facts cited from the named documents with their clause; file MIT"
+    sha256: 162bd94803c0b6e3d3d21f8f20bc20bdd46efd043d3b00c932aa569b2c3d7b02
+    date: 2026-12-04
+  part-grades:
+    file: part_grades.yaml
+    kind: grades
+    description: "Ordered EEE part / unit quality grades for procurement sheets (definitions to confirm, status C)"
+    licence: "Values are facts cited from the named documents with their clause; file MIT"
+    sha256: 0aabf6c8893449efe66a2d7b840cd76b6c296820f17d379400b28b3a13d2206a
+    date: 2026-12-04

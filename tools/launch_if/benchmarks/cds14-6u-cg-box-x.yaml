@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: cds14-6u-cg-box-x
+title: 'CDS Rev. 14.1 Table 2: 6U CG allowance in X (mm)'
+method: c2o_launch_if.benchfns:limit
+inputs:
+  dispenser: cds-14.1
+  slot: 6U
+  key: cg_box_mm
+  axis: x
+output_unit: ''
+expected: 45.0
+tolerance:
+  abs: 1.0e-09
+citation: The CubeSat Program, Cal Poly SLO, CubeSat Design Specification Rev. 14.1, CP-CDS-R14.1, February 2022
+url: https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf
+date_checked: '2026-12-04'
+status: V
+note: Table 2 prints X +-4.5 cm

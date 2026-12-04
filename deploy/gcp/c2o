@@ -334,7 +334,8 @@ cmd_check() {
     if [ -n "$ip" ]; then
         probe GET "https://c2o-check-unknown.$DOMAIN/" -k --resolve "c2o-check-unknown.$DOMAIN:443:$ip"
         case "$code:$loc" in
-            30[12]:https://"$DOMAIN"/*|30[12]:https://"$HOST_OPS"/*)
+            # Google's load balancer may write the default port out (https://c2o.live:443/).
+            30[12]:https://"$DOMAIN"/*|30[12]:https://"$DOMAIN":443/*|30[12]:https://"$HOST_OPS"/*|30[12]:https://"$HOST_OPS":443/*)
                 verdict OK "an unknown name is redirected to the welcome page" ;;
             *) verdict FAIL "an unknown name answered $code${loc:+ -> $loc} (rerun setup.sh for the default redirect)" ;;
         esac

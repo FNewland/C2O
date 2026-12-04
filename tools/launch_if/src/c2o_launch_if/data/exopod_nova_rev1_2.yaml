@@ -1,0 +1,31 @@
+schema: c2o.launch_if.dispenser/1
+id: exopod-nova
+title: EXOpod Nova advanced CubeSat deployment system
+document: "Exolaunch GmbH, EXOpod Nova User Manual, Rev. 1.2, June 2024"
+url: https://exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+licence: "Free PDF from the manufacturer; values cited with their clause, tables not reproduced"
+checked: "2026-12-04 (WebFetch of the PDF by the T19 build; also books/V2 SOURCES [EXONOVA], 2026-12-01)"
+axes: "EXOpod frame: Z along the rails; X is the rail width (226.3 mm for 6U and larger), Y the rail height (100.0 mm)"
+note: "Table 1 text extraction is ambiguous for some columns (the manual's XL definition varies by standard); the maximum protrusion per face is entered as status C until the slot drawing is read."
+slots:
+  6U:
+    mass_max_kg: {value: 14.0, clause: "Table 1 (maximum mass)", status: V}
+    rail_length_mm: {value: 340.5, tol_mm: 0.5, clause: "Table 1 (rail length Z, +-0.5 mm); 2.3", status: V}
+    rail_width_mm: {value: {x: 226.3, y: 100.0}, tol_mm: 0.1, clause: "Table 1 (rail width X, rail height Y, +-0.1 mm)", status: V}
+    space_between_rails_mm: {value: {x: 213.5, y: 87.2}, clause: "Table 1 (maximum space between rails)", status: V}
+    protrusion_max_mm: {value: {x: 39.5, y: 25.0}, clause: "Table 1 (maximum protrusion from rail); face assignment to be confirmed on the slot drawing (books/V2 finding V2-DR-05)", status: C}
+    cg_box_mm: {value: {x: 45.0, y: 20.0, z: 70.0}, clause: "Table 2 (maximum recommended CoG offset; a guideline, not a hard limit)", status: V, guideline: true}
+  6UXL:
+    mass_max_kg: {value: 16.0, clause: "Table 1 (maximum mass)", status: V}
+    rail_length_mm: {value: 365.9, tol_mm: 0.5, clause: "Table 1 (rail length Z, +-0.5 mm; XL definition per Exolaunch); 2.3", status: V}
+    rail_width_mm: {value: {x: 226.3, y: 100.0}, tol_mm: 0.1, clause: "Table 1 (rail width X, rail height Y, +-0.1 mm)", status: V}
+    space_between_rails_mm: {value: {x: 213.5, y: 87.2}, clause: "Table 1 (maximum space between rails)", status: V}
+    protrusion_max_mm: {value: {x: 39.5, y: 25.0}, clause: "Table 1 (maximum protrusion from rail); face assignment to be confirmed on the slot drawing (books/V2 finding V2-DR-05)", status: C}
+    cg_box_mm: {value: {x: 45.0, y: 20.0, z: 70.0}, clause: "Table 2 (6U, 6UXL; a guideline, not a hard limit)", status: V, guideline: true}
+  12U:
+    mass_max_kg: {value: 26.0, clause: "Table 1 (maximum mass)", status: V}
+    rail_length_mm: {value: 340.5, tol_mm: 0.5, clause: "Table 1", status: V}
+    cg_box_mm: {value: {x: 45.0, y: 45.0, z: 70.0}, clause: "Table 2 (guideline)", status: V, guideline: true}
+rules:
+  tipoff_max_deg_s: {value: 10.0, clause: "2.5 (tip-off expected below 10 deg/s in all axes, depending on mass properties)", status: V}
+  ejection_velocity_m_s: {value: [1.2, 2.4], clause: "2.4, Fig. 15 (band of the chart, mass dependent; the mission ICD gives the value)", status: V}

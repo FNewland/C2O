@@ -1,0 +1,67 @@
+schema: c2o.mfg.bom/1
+title: EOSAT-1 protoflight model, design baseline at CDR
+top: EO1-1000
+model: PFM
+baseline: eosat1-CDR
+currency: kCAD
+parts: [eosat1_parts.yaml]
+allocation:
+  mass: "12.00 kg"
+  source: "CDS Rev 14.1 Table 1 6U typical maximum (D2 X-02, SR-MASS-001); dry BOM only, the 0.400 kg of propellant is added at the launch site"
+# Level-2 order follows the D2 X-06 cost lines (structure, eps, obdh, aocs, ttc, thermal, harness, payload,
+# propulsion) so that the cost Monte Carlo draws in D2's order.
+structure:
+  EO1-1000:
+    - {pn: EO1-1100, qty: 1, find: "1"}
+    - {pn: EO1-1200, qty: 1, find: "2"}
+    - {pn: EO1-1300, qty: 1, find: "3"}
+    - {pn: EO1-1400, qty: 1, find: "4"}
+    - {pn: EO1-1500, qty: 1, find: "5"}
+    - {pn: EO1-1600, qty: 1, find: "6"}
+    - {pn: EO1-1190, qty: 1, find: "7"}
+    - {pn: EO1-1800, qty: 1, find: "8"}
+    - {pn: EO1-1700, qty: 1, find: "9"}
+    - {pn: EO1-1990, qty: 1, find: "10"}
+  EO1-1100:
+    - {pn: EO1-1110-001, qty: 1}
+    - {pn: EO1-1120, qty: 1}
+    - {pn: EO1-1140, qty: 1}
+  EO1-1120:
+    - {pn: EO1-1120-PX, qty: 1}
+    - {pn: EO1-1120-MX, qty: 1}
+    - {pn: EO1-1120-PY, qty: 1}
+    - {pn: EO1-1120-MY, qty: 1}
+    - {pn: EO1-1120-PZ, qty: 1}
+    - {pn: EO1-1120-MZ, qty: 1}
+  EO1-1140:
+    - {pn: EO1-1140-PCB, qty: 1}
+  EO1-1200:
+    - {pn: EO1-1210-001, qty: 2, refdes: [WING-PY, WING-MY]}
+    - {pn: EO1-1230-001, qty: 1}
+  EO1-1300:
+    - {pn: EO1-1310-001, qty: 1}
+    - {pn: EO1-1330-001, qty: 1}
+  EO1-1400:
+    - {pn: EO1-1410-001, qty: 4, refdes: [RW1, RW2, RW3, RW4]}
+    - {pn: EO1-1420-001, qty: 2, refdes: [ST1, ST2]}
+    - {pn: EO1-1430-001, qty: 1}
+    - {pn: EO1-1450-001, qty: 3, refdes: [MTQ-X, MTQ-Y, MTQ-Z]}
+    - {pn: EO1-1470-001, qty: 6}
+  EO1-1500:
+    - {pn: EO1-1510-001, qty: 1}
+    - {pn: EO1-1530-001, qty: 1}
+  EO1-1600:
+    - {pn: EO1-1610-001, qty: 3, refdes: [HTR-BAT, HTR-OBC, HTR-THR]}
+    - {pn: EO1-1620-001, qty: 1}
+  EO1-1700:
+    - {pn: EO1-1710-001, qty: 1}
+  EO1-1800:
+    - {pn: EO1-1810-001, qty: 1}
+imports:
+  - kicad_csv: eosat1_switch_board_kicad_bom.csv
+    parent: EO1-1140
+    prefix: EO1-1140
+    lead: {dist: pert, o: "4 wk", m: "6 wk", p: "10 wk"}
+    source: "KiCad 9 'sch export bom' CSV with --fields Reference,Value,Footprint,${QUANTITY},${DNP},MPN,Manufacturer,Mass; parts [ASSUMPTION]"
+  - harness: eosat1_harness.yaml
+    parent: EO1-1190

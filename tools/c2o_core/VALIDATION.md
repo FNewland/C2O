@@ -1,7 +1,7 @@
 # c2o_core validation cases
 
 Run on 2026-12-01 with Python 3.13, numpy, sgp4 2.27: `pytest tools/c2o_core/tests`
-gives 64 passed. `c2o-core validate --report md` reproduces the benchmark table in
+gives 64 passed (0.1.0). Since 0.2.0 (2026-12-04): see §2a; the suite gives 126 passed. `c2o-core validate --report md` reproduces the benchmark table in
 section 1. Status column: **V** = source looked up and confirmed on 2026-12-01;
 **C** = known source not looked up in this pass (confirm before a volume cites it);
 **closed form** / **consistency** = no external source needed or claimed.
@@ -50,6 +50,22 @@ state its Sun radius and distance. The EOSAT-1 differences (cylindrical vs conic
 | 19 | Earth view factor of a plate | nadir value (R/(R+h))² = 0.8567; continuous at θ = 90° ± ρ; orientation average (1−cos ρ)/2 = 0.3107 (THERMAL_MODEL.md: 0.311); direct quadrature of the element-to-sphere integral at θ = 0, 45, 80, 90, 100° agrees within 2e-4 | pass | `test_orbit.py` |
 | 20 | Margins, NUMBERS.md, bench, plotting, i18n, external, data, casefile, CLI | MoS = 300/(1.25·100) − 1 = 1.4; 45.1/28.8 = 1.57×; NUMBERS.md header once on append; failing benchmark detected; white background and Montserrat (or DejaVu Sans fallback); French fallback counted; subprocess with input/output files; SHA-256 mismatch refused | pass | `test_support_modules.py` |
 
+### 2a. Checks added in 0.2.0 (2026-12-04)
+
+| # | Quantity | Check | Result | Test |
+|---|---|---|---|---|
+| 21 | New units | 30 conversions (J/K, W/m/K, g/cm3, 1/K, ppm/K, rpm, T…nT, uN m, 1/s, GPa, kN, N/m, N/mm, kN/mm, N m^2, mm^4, kg/m^2, kg/m, K/min, MiB) against hand factors; round trips; dimension aliases; `"10 K"` accepted and `"10 degC"` refused as a temperature difference; wrong dimensions refused | pass | `test_c2o_core_units_additions.py` |
+| 22 | Loader suffix fixes | every numeric key of `sim/configs/eosat1` (5729) read before and after: only the 28 keys listed in README "Suffix fixes" changed; `temp_coeff_per_c` −0.002 1/K; wheel 5500 rpm = 575.96 rad/s; star-tracker 6″ = 2.909e-5 rad; `_mb` unchanged in `get()`, `get_data_volume` = raw × 8 × 2²⁰ bit | pass | `test_c2o_core_eosat1_additions.py` |
+| 23 | Orbit period, second route | 86400 / n equals the two-body period at a = (μ/n²)^(1/3) to 1e-12 | pass | as above |
+| 24 | Battery and TCS views | 100 Wh, 28.8 V nominal = midpoint of 24.0–33.6 V (eps.yaml comment); 3.47 Ah; heater set points K = °C + 273.15; coating fractions sum to 1 on all 10 surfaces; +X α = 0.73·0.91 + 0.27·0.17 | pass | as above |
+| 25 | GMST | J2000.0: 280.46061837° (constant term); Vallado, *Fundamentals of Astrodynamics*, Example 3-5, 1992-08-20 12:14 UT1 → 152.578788° (within 1e-5°); same angle one sidereal day later | pass | `test_c2o_core_geomag.py` |
+| 26 | IGRF-14 table | `data/igrf14.yaml` SHA-256 in MANIFEST; all 195 (g, h) main-field and SV values compared with NOAA NCEI `igrf14coeffs.txt` on 2026-12-04 (0 differences); g10 = −29350.0 nT | pass | as above (table SHA); the NOAA comparison was a one-off check |
+| 27 | IGRF dipole | B0 = √(g10² + g11² + h11²) = 29.73 µT at 2025.0; pole value twice the equator value; degree-1 synthesis equals the tilted-dipole formula at 20 random points (1e-10) | pass | as above |
+| 28 | IGRF synthesis, independent route | B = −∇V: the scalar potential written out separately (Legendre polynomials from numpy, Schmidt factor by hand), differentiated numerically at four points to degree 8, matches B_r, B_θ, B_φ within 1e-5 | pass | as above |
+| 29 | IGRF and GMST against tools/adcsbud | same field vector to 1e-12 and same GMST (skipped when adcsbud is absent) | pass | as above |
+| 30 | Field magnitude in LEO | 15–55 µT at 507 km over 12 latitude/longitude points | pass | as above |
+| 31 | i18n, data, casefile, bench, result | placeholder named `key` and `lang`; old `lang=` keyword calls; tool manifests (tables / files mapping / files list) and the eight finished tools' own manifests verify; `read_case` values identical to `load_case`; reference kept with its `Value`; lists summed; `20.0e9` warned, `2.0e+10` not; kind column only when set; Markdown report in en and fr | pass | `test_c2o_core_support_additions.py` |
+
 ## 3. The SSO check at 513 km, stated
 
 orbit.yaml's 513 km is a **mean geodetic altitude** of the propagated TLE, not a height above
@@ -89,3 +105,5 @@ by less than 0.002 and 0.03° respectively over this 7 km.
 | Howell, *A Catalog of Radiation Heat Transfer Configuration Factors*, thermalradiation.net | plate-to-sphere view factor form (checked here by direct quadrature) | V in TOOL_MAP §6 |
 | `docs/plan_2026-11/THERMAL_MODEL.md` | sphere-average view factor 0.311 at 513 km | project document |
 | `tools/TOOL_MAP.md` §0, §2.3 | sim `power_budget.py` results (\|β\| 20.8–31.2°, eclipse 0.351–0.372) | project document |
+| IAGA Working Group V-MOD, IGRF-14 coefficients, NOAA NCEI <https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt> | `data/igrf14.yaml` | V (downloaded and compared 2026-12-04) |
+| Vallado, *Fundamentals of Astrodynamics and Applications*, IAU 1982 GMST (eq. 3-45) and Example 3-5 | `orbit.gmst` | C |

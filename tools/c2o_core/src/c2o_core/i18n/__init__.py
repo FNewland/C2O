@@ -1,6 +1,6 @@
 """Message catalogues (en/fr) for user-facing strings.
 
-``t("key", lang=None, **kw)`` looks the key up in the catalogue for ``lang``
+``t(key, lang=None, /, **kw)`` looks the key up in the catalogue for ``lang``
 (default: ``$C2O_LANG`` or "en"), falls back to English when the French entry
 is missing (counted by :func:`status`), and formats ``{placeholders}``.
 Catalogues are flat YAML maps ``key: text``. Tools add their own with
@@ -47,8 +47,19 @@ def current_lang(lang: str | None = None) -> str:
     return lang
 
 
-def t(key: str, lang: str | None = None, **kw) -> str:
+def t(key: str, lang: str | None = None, /, **kw) -> str:
+    """Catalogue text for ``key`` in ``lang`` with ``{placeholders}`` filled from ``kw``.
+
+    ``key`` and ``lang`` are positional-only, so placeholders may be named
+    ``key`` or ``lang``. For calls written before 2026-12-04 as
+    ``t("k", lang="fr")``: a ``lang=`` keyword is taken as the language when no
+    positional language is given and the text has no ``{lang}`` placeholder.
+    """
     cats = _catalogues()
+    if lang is None and "lang" in kw and kw["lang"] in (*LANGS, None):
+        en_text = cats["en"].get(key, "")
+        if "{lang}" not in en_text:
+            lang = kw.pop("lang")
     lang = current_lang(lang)
     text = cats[lang].get(key)
     if text is None and lang != "en":

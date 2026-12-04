@@ -157,6 +157,8 @@ CERT_DOMAINS="$HOST_OPS,$HOST_PLAN,$HOST_SIM,$HOST_LINK"
 # Tool pages, one host each (the tools use root-relative URLs, so each needs
 # its own host rather than a path prefix). Fields:
 #   key  host-label  port  where(ground|sim)  who(all|instructors|public)  title
+# tools.$DOMAIN is the engineering tools' web front-end (tools/c2o_web): one
+# page per installed tool at /<tool>, its health check at /healthz.
 # "all" = students + instructors. "public" = no sign-in at all (IAP off): only for a
 # read-only page whose server is its own allowlist (wall: tools/wall.py). Ground tools run on the ground VM; the
 # instructor tools run next to the simulator on the sim VM (the scenario
@@ -168,6 +170,7 @@ radio     radio      8094 ground all         Radio view (RF bridge)
 docs      docs       8095 ground all         Documentation
 wall      wall       8099 ground public      Wall display (read-only, no sign-in)
 design    design     8000 ground all         SpaceCDF design tool
+tools     tools      8100 ground all         Engineering tools (one page per tool)
 scenarios scenarios  8096 sim    instructors Scenario generator
 adcs      adcs       8097 sim    instructors ADCS failure viewer
 "

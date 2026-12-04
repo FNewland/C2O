@@ -66,6 +66,128 @@ def table(name: str) -> np.ndarray:
     return np.loadtxt(p, delimiter=",", comments="#", ndmin=2)
 
 
+def load_yaml(name: str):
+    """Load a shipped YAML table after checking its SHA-256 against the manifest."""
+    p = path_of(name)
+    got = sha256_file(p)
+    if got != entry(name)["sha256"]:
+        raise ChecksumError(f"{name}: sha256 {got} does not match MANIFEST.yaml")
+    return yaml.safe_load(p.read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------------------
+# any tool's own data/ folder (added 2026-12-04)
+# ---------------------------------------------------------------------------
+class Manifest:
+    """``MANIFEST.yaml`` of any data folder (a tool's own ``data/``).
+
+    The manifest has ``schema: c2o.data_manifest/1`` and its entries under
+    ``tables:`` (the core's convention) or ``files:`` (a mapping, or a list
+    whose entries are then named by their file); each entry has at least
+    ``file`` and ``sha256``. Entries are found by their manifest name or by
+    their file name. Every read checks the SHA-256 first.
+
+        m = Manifest(Path(__file__).parent / "data")
+        m.verify_all(); doc = m.load_yaml("materials"); arr = m.table("psd")
+    """
+
+    def __init__(self, data_dir: str | Path, manifest_name: str = "MANIFEST.yaml"):
+        self.dir = Path(data_dir).resolve()
+        self.path = self.dir / manifest_name
+        doc = yaml.safe_load(self.path.read_text(encoding="utf-8")) or {}
+        if doc.get("schema") != "c2o.data_manifest/1":
+            raise ValueError(f"{self.path}: must start with schema: c2o.data_manifest/1")
+        ent = dict(doc.get("tables") or {})
+        files = doc.get("files") or {}
+        if isinstance(files, list):          # list form: entries named by their file
+            files = {str(e.get("file")): e for e in files if isinstance(e, dict)}
+        for k, v in files.items():
+            if k in ent:
+                raise ValueError(f"{self.path}: {k!r} listed under both tables and files")
+            ent[k] = v
+        for k, v in ent.items():
+            if not isinstance(v, dict) or "file" not in v or "sha256" not in v:
+                raise ValueError(f"{self.path}: entry {k!r} needs file and sha256")
+        self.entries: dict[str, dict] = ent
+
+    def names(self) -> list[str]:
+        return sorted(self.entries)
+
+    def entry(self, name: str) -> dict:
+        if name in self.entries:
+            return self.entries[name]
+        by_file = [e for e in self.entries.values() if e["file"] == name]
+        if len(by_file) == 1:
+            return by_file[0]
+        raise KeyError(f"{name!r} is not listed in {self.path}; known: {self.names()}")
+
+    def path_of(self, name: str) -> Path:
+        return self.dir / self.entry(name)["file"]
+
+    def verify(self, name: str) -> Path:
+        """Check one entry; return its path or raise :class:`ChecksumError`."""
+        p = self.path_of(name)
+        if not p.is_file():
+            raise ChecksumError(f"{p}: listed in the manifest but missing")
+        got = sha256_file(p)
+        if got != self.entry(name)["sha256"]:
+            raise ChecksumError(f"{p.name}: sha256 {got} does not match {self.path}")
+        return p
+
+    def verify_all(self) -> dict[str, bool]:
+        out = {}
+        for n in self.entries:
+            try:
+                self.verify(n)
+                out[n] = True
+            except ChecksumError:
+                out[n] = False
+        return out
+
+    def unlisted(self) -> list[str]:
+        """Files in the folder that the manifest does not list (MANIFEST and caches excluded)."""
+        listed = {e["file"] for e in self.entries.values()} | {self.path.name}
+        return sorted(str(p.relative_to(self.dir)).replace("\\", "/")
+                      for p in self.dir.rglob("*") if p.is_file()
+                      and "__pycache__" not in p.parts and p.suffix != ".py"
+                      and str(p.relative_to(self.dir)).replace("\\", "/") not in listed)
+
+    def read_bytes(self, name: str) -> bytes:
+        return self.verify(name).read_bytes()
+
+    def read_text(self, name: str) -> str:
+        return self.read_bytes(name).decode("utf-8")
+
+    def load_yaml(self, name: str, schema: str | None = None):
+        doc = yaml.safe_load(self.read_text(name))
+        if schema is not None and (not isinstance(doc, dict) or doc.get("schema") != schema):
+            raise ValueError(f"{name}: schema must be {schema}")
+        return doc
+
+    def table(self, name: str) -> np.ndarray:
+        return np.loadtxt(self.verify(name), delimiter=",", comments="#", ndmin=2)
+
+
+def verify_manifest(data_dir: str | Path, name: str | None = None) -> dict[str, bool]:
+    """Check SHA-256 of ``name`` (or of every entry) in ``data_dir/MANIFEST.yaml``.
+
+    Returns ``{entry: ok}``; never raises for a mismatch (use
+    ``Manifest(data_dir).verify(name)`` for that). An unknown ``name`` raises KeyError.
+    """
+    m = Manifest(data_dir)
+    if name is None:
+        return m.verify_all()
+    key = name if name in m.entries else next(
+        (k for k, e in m.entries.items() if e["file"] == name), None)
+    if key is None:
+        raise KeyError(f"{name!r} is not listed in {m.path}")
+    try:
+        m.verify(key)
+        return {key: True}
+    except ChecksumError:
+        return {key: False}
+
+
 def columns(name: str) -> list[str]:
     return list(entry(name).get("columns", []))
 

@@ -1,0 +1,33 @@
+schema: c2o.benchmark/1
+id: v2-ch10-rf-corrected
+title: 'EOSAT-1 RF path, X2 refinement: inhibit count'
+method: c2o_launch_if.benchfns:inhibit_count
+inputs:
+  top:
+    and:
+    - bus
+    - PA_SW
+  gates:
+    bus:
+      or:
+      - and:
+        - SWA
+        - SWB
+        - SWC
+      - and:
+        - LIGHT
+        - SWA
+        - SWB
+        - SWC
+  not_credited:
+  - PA_SW
+output_unit: ''
+expected: 3
+tolerance:
+  abs: 0
+citation: consistency with books/V2-launch-interfaces-procurement analysis/ch10_inhibits.py cut[RF_corrected_CDScount].min_order
+  = 3
+url: ''
+date_checked: '2026-12-04'
+status: consistency
+note: regression
