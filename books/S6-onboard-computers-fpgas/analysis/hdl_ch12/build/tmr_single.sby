@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal  tmr.v
+prep -top tmr_counter
+
+[files]
+tmr.v

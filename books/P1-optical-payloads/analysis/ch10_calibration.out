@@ -1,0 +1,24 @@
+A 443: S 11374 e- = 1165 DN; K 0.0603 per DN; L_sat 246.9 = 3.52 Ltyp = 2.44 Lhigh
+A 560: S 17946 e- = 1838 DN; K 0.0184 per DN; L_sat 75.6 = 2.23 Ltyp = 1.45 Lhigh
+A 665: S 8334 e- = 853 DN; K 0.0187 per DN; L_sat 76.8 = 4.80 Ltyp = 2.02 Lhigh
+A 865: S 2044 e- = 209 DN; K 0.0215 per DN; L_sat 88.1 = 19.57 Ltyp = 5.50 Lhigh
+B dark 0.82 e-/line; sigma 25.17 e- = 2.58 DN; lines for 1 e- 634; 15 s = 3660 lines -> 0.416 e- (0.043 DN)
+  COM-011 std limit 10 DN = 97.7 e- = 3.88 x expected; dark at +5 K 1.34 e-; uncooled 11.3 e- (shot 3.36); slope 10.4 %/K; std est rel unc (2048) 0.0156
+C lamp 20000 e-; per line 0.718 %; lines for 0.1 % 51.6, 0.02 % 1290; 15 s -> 0.0119 %
+D sza 30 443: L 189.0 (2.69 Ltyp); fill 1/2/4 ms 0.19/0.37/0.75; t90 4.82 ms; ND for 4 ms 1.000
+D sza 30 560: L 191.2 (5.64 Ltyp); fill 1/2/4 ms 0.62/1.23/2.47; t90 1.46 ms; ND for 4 ms 0.364
+D sza 30 665: L 165.5 (10.34 Ltyp); fill 1/2/4 ms 0.53/1.05/2.10; t90 1.71 ms; ND for 4 ms 0.428
+D sza 30 865: L 109.4 (24.31 Ltyp); fill 1/2/4 ms 0.30/0.61/1.21; t90 2.97 ms; ND for 4 ms 0.742
+D sza 45 443: L 154.3 (2.20 Ltyp); fill 1/2/4 ms 0.15/0.30/0.61; t90 5.90 ms; ND for 4 ms 1.000
+D sza 45 560: L 156.1 (4.61 Ltyp); fill 1/2/4 ms 0.50/1.01/2.02; t90 1.79 ms; ND for 4 ms 0.446
+D sza 45 665: L 135.1 (8.45 Ltyp); fill 1/2/4 ms 0.43/0.86/1.72; t90 2.10 ms; ND for 4 ms 0.524
+D sza 45 865: L 89.3 (19.85 Ltyp); fill 1/2/4 ms 0.25/0.50/0.99; t90 3.64 ms; ND for 4 ms 0.909
+E Moon 0.518 deg (9.04 mrad) range 0.509-0.527; 139 px across, 15149 px on disc; scan 0.910 deg/s for 0.57 s
+F sigma 0.5 %: months to 2-sigma detection of 0.5 %/yr 20; slope sigma after 3 yr 0.096 %/yr
+F sigma 1.0 %: months to 2-sigma detection of 0.5 %/yr 31; slope sigma after 3 yr 0.193 %/yr
+F sigma 2.0 %: months to 2-sigma detection of 0.5 %/yr 49; slope sigma after 3 yr 0.385 %/yr
+G pre-flight RSS 1.79 % (largest Sphere radiance (transfer from the standard) 1.5 %; without it 0.97 %)
+  vicarious sigma 3.0 %: N 36; 11.7/yr one site -> 3.1 yr (4 sites 0.8 yr); after 3 yr one site 0.51 %
+  vicarious sigma 5.0 %: N 100; 11.7/yr one site -> 8.6 yr (4 sites 2.1 yr); after 3 yr one site 0.85 %
+D proposed set [0.35, 0.7, 1.4] ms: max fill at 1.4 ms 0.864; min fill at 0.35 ms 0.065; E band offset 0.123 s
+CHK dark_dn 0.084; ocean_rho443_sza30 0.149; moon_frac_of_line 0.017; budget_arith_sum 3.900; read_noise_limit_ratio 3.906

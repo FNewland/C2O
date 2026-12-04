@@ -1,0 +1,11 @@
+range_tb                 2717.39
+range_res_sim_m          1.32849
+range_res_theory_m       1.32808
+range_res_ideal_m        1.49896
+range_pslr_dB            -13.2878
+az_aperture_m            5681.09
+az_samples               4118
+az_res_sim_m             1.41793
+az_res_theory_m          1.4176
+az_res_ideal_m           1.6
+az_pslr_dB               -13.2857

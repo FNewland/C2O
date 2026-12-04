@@ -1,0 +1,191 @@
+[
+ {
+  "tool": "antpat",
+  "name": "half-wave dipole directivity (linear)",
+  "ref": 1.64,
+  "val": 1.640922376984585,
+  "tol": 0.005,
+  "ok": true,
+  "src": "closed form, D = 1.641"
+ },
+ {
+  "tool": "antpat",
+  "name": "half-wave dipole radiation resistance (ohm)",
+  "ref": 73.1,
+  "val": 73.12960179171674,
+  "tol": 0.1,
+  "ok": true,
+  "src": "closed form, 73.1 ohm"
+ },
+ {
+  "tool": "antpat",
+  "name": "dipole R by Cin(2 pi) route (ohm)",
+  "ref": 73.12960179171674,
+  "val": 73.12960179171672,
+  "tol": 0.01,
+  "ok": "True",
+  "src": "second route"
+ },
+ {
+  "tool": "antpat",
+  "name": "uniform hemisphere gain (dBi)",
+  "ref": 3.01,
+  "val": 3.010299956639812,
+  "tol": 0.005,
+  "ok": true,
+  "src": "NUMBERS N6"
+ },
+ {
+  "tool": "antpat",
+  "name": "cos^q (q = 1.23): angle of 3.0 dBi (deg)",
+  "ref": 58.6,
+  "val": 58.668987249250264,
+  "tol": 0.1,
+  "ok": true,
+  "src": "NUMBERS N6 / E2"
+ },
+ {
+  "tool": "antpat",
+  "name": "cos^q (q = 1.23): boresight (dBi)",
+  "ref": 6.5,
+  "val": 6.493348587121419,
+  "tol": 0.05,
+  "ok": true,
+  "src": "E2"
+ },
+ {
+  "tool": "antpat",
+  "name": "cos^0 returns hemisphere bound (dBi)",
+  "ref": 3.01,
+  "val": 3.010299956639812,
+  "tol": 0.005,
+  "ok": true,
+  "src": "limiting case"
+ },
+ {
+  "tool": "antpat",
+  "name": "phase error at 2D^2/lambda (deg)",
+  "ref": 22.5,
+  "val": 22.466626373317844,
+  "tol": 0.5,
+  "ok": true,
+  "src": "Fraunhofer criterion pi/8"
+ },
+ {
+  "tool": "rflink",
+  "name": "N2: 15 station-rung margins vs link_budget_ladder.py, max |diff| (dB)",
+  "ref": 0.0,
+  "val": 0.046228186370221636,
+  "tol": 0.05,
+  "ok": true,
+  "src": "TOOLS.md 2.1 benchmark (2)"
+ },
+ {
+  "tool": "rflink",
+  "name": "BPSK BER at 9.6 dB uncoded",
+  "ref": 9.700000000000001,
+  "val": 9.736176018578607,
+  "tol": 0.1,
+  "ok": "True",
+  "src": "NUMBERS N2 check (3), x1e6"
+ },
+ {
+  "tool": "rflink",
+  "name": "FSPL 2200 MHz at 2110.8 km (dB)",
+  "ref": 165.79,
+  "val": 165.785359923994,
+  "tol": 0.01,
+  "ok": true,
+  "src": "NUMBERS N1"
+ },
+ {
+  "tool": "rflink",
+  "name": "Art. 21 PFD excess, SAFE (dB)",
+  "ref": 24.8,
+  "val": 24.815854014182534,
+  "tol": 0.05,
+  "ok": true,
+  "src": "L1 NUMBERS H3"
+ },
+ {
+  "tool": "rflink",
+  "name": "Art. 21 PFD excess, LOW (dB)",
+  "ref": 15.2,
+  "val": 15.171328505350573,
+  "tol": 0.05,
+  "ok": true,
+  "src": "L1 NUMBERS H3"
+ },
+ {
+  "tool": "rflink",
+  "name": "Art. 21 PFD excess, HIGH (dB)",
+  "ref": 12.2,
+  "val": 12.16102854871076,
+  "tol": 0.05,
+  "ok": true,
+  "src": "L1 NUMBERS H3"
+ },
+ {
+  "tool": "rflink",
+  "name": "zero-error BER test bits, 1e-6 at 90 % (x1e6)",
+  "ref": 2.302585,
+  "val": 2.302585092994046,
+  "tol": 1e-06,
+  "ok": true,
+  "src": "-ln(0.1)/p"
+ },
+ {
+  "tool": "spurscan",
+  "name": "two-tone product count, order 3",
+  "ref": 12,
+  "val": 12,
+  "tol": 0,
+  "ok": true,
+  "src": "N^2 + N"
+ },
+ {
+  "tool": "spurscan",
+  "name": "two-tone product count, order 5",
+  "ref": 30,
+  "val": 30,
+  "tol": 0,
+  "ok": true,
+  "src": "N^2 + N"
+ },
+ {
+  "tool": "spurscan",
+  "name": "two-tone product count, order 7",
+  "ref": 56,
+  "val": 56,
+  "tol": 0,
+  "ok": true,
+  "src": "N^2 + N"
+ },
+ {
+  "tool": "spurscan",
+  "name": "fifth-order hits near 2025 MHz / L1 (NUMBERS S3)",
+  "ref": 0,
+  "val": 0,
+  "tol": 0,
+  "ok": true,
+  "src": "NUMBERS S3"
+ },
+ {
+  "tool": "spurscan",
+  "name": "nearest UHF harmonic to 2025 MHz (MHz)",
+  "ref": 2187.5,
+  "val": 2187.5,
+  "tol": 0,
+  "ok": true,
+  "src": "hand: 5 x 437.5"
+ },
+ {
+  "tool": "spurscan",
+  "name": "triangle-wave fundamental, FFT vs 8/pi^2 (mA)",
+  "ref": 15.479625278690495,
+  "val": 15.479628314112574,
+  "tol": 0.0001,
+  "ok": true,
+  "src": "closed form"
+ }
+]

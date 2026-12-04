@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s4-h3-rss
+title: "EOSAT-1 RSS of the four worst-case torques"
+method: c2o_adcsbud.benchfns:example_value
+inputs: {case: eosat1_disturbances.yaml, path: rss}
+output_unit: "N m"
+expected: 6.482e-7
+tolerance: {abs: 5.0e-11}
+citation: "consistency with books/S4-attitude-determination-control/analysis/NUMBERS_ch04.md WE4.1 (sum 1.118e-6, RSS 6.482e-7 N m)"
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,41 @@
+N7_Vmp_hot_EOL                                    14.4 V    
+N7_Vmp_hot_BOL                                   15.23 V    
+N7_Vmp_cold                                       20.9 V    
+N7_Voc_cold                                       22.6 V    
+N15_Vmp_hot_EOL                                  30.85 V    
+N15_Vmp_hot_BOL                                  32.63 V    
+N15_Vmp_cold                                     44.78 V    
+N15_Voc_cold                                     48.42 V    
+N16_Vmp_hot_EOL                                  32.91 V    
+N16_Vmp_hot_BOL                                   34.8 V    
+N16_Vmp_cold                                     47.76 V    
+N16_Voc_cold                                     51.65 V    
+N18_Vmp_hot_EOL                                  37.02 V    
+N18_Vmp_hot_BOL                                  39.15 V    
+N18_Vmp_cold                                     53.73 V    
+N18_Voc_cold                                      58.1 V    
+sim_MPP_32p4_cells_hot_BOL                        14.9 cells eps_basic _SA_MPP_V / Vmp(65 C, BOL)
+sim_MPP_32p4_cells_28C                           13.44 cells 
+boost_strings_per_wing                               5      39 positions / 7
+eclipse_share_load_energy                       0.3699      
+regulated_bus_factor                            0.9639      
+energy_per_cell_DET + shunt (16-cell)           0.7962 Wh   
+energy_per_cell_Buck MPPT (18-cell)             0.9065 Wh   
+energy_per_cell_Boost MPPT (7-cell)             0.8878 Wh   
+energy_per_cell_Buck-boost MPPT (15-cell)       0.8784 Wh   
+energy_per_cell_Regulated 28 V bus              0.8738 Wh   
+score_DET + shunt (16-cell)                       3.05      
+score_Buck MPPT (18-cell)                         3.85      
+score_Boost MPPT (7-cell)                         3.18      
+score_Buck-boost MPPT (15-cell)                  2.846      
+score_Regulated 28 V bus                         2.953      
+winner_index                                         1      Buck MPPT (18-cell)
+runner_up_index                                      2      Boost MPPT (7-cell)
+margin_winner_runner                            0.6695      
+oat_flips                                            0      none
+mc_win_frac_DET + shunt (16-cell)                    0      
+mc_win_frac_Buck MPPT (18-cell)                      1      
+mc_win_frac_Boost MPPT (7-cell)                      0      
+mc_win_frac_Buck-boost MPPT (15-cell)                0      
+mc_win_frac_Regulated 28 V bus                       0      
+user_rail_weight_regulated_wins                   0.35      

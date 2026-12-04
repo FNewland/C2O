@@ -1,0 +1,70 @@
+{
+  "a_km": 6871.926883215788,
+  "v_km_s": 7.616047129345143,
+  "closed": {
+    "rr_max_km_s": 7.04849451787593,
+    "rdd_tca_km_s2": 0.10464262463757107,
+    "fd_max_ais_hz": 3808.234226936269,
+    "fdot_tca_ais_hz_s": 56.53741004275223,
+    "fd_max_adsb_hz": 25627.259190372177,
+    "fdot_tca_adsb_hz_s": 380.46474422966463
+  },
+  "pass_90deg": {
+    "duration_s": 702.2999999993613,
+    "rr_max_km_s": 7.048494514162529,
+    "rdd_max_km_s2": 0.10464257113672763,
+    "fd_max_ais_hz": 3808.2342249299536,
+    "fdot_max_ais_hz_s": 56.537381136757816,
+    "fd_max_adsb_hz": 25627.25917687081,
+    "fdot_max_adsb_hz_s": 380.46454970869587
+  },
+  "pass_60deg": {
+    "duration_s": 698.2999999993649,
+    "rr_max_km_s": 7.003983786937173,
+    "rdd_max_km_s2": 0.09165264152687387,
+    "fd_max_ais_hz": 3784.1855043903365,
+    "fdot_max_ais_hz_s": 49.51904631074941,
+    "fd_max_adsb_hz": 25465.42490992725,
+    "fdot_max_adsb_hz_s": 333.2351318334117
+  },
+  "pass_30deg": {
+    "duration_s": 670.9999999993897,
+    "rr_max_km_s": 6.702934042984182,
+    "rdd_max_km_s2": 0.05725084853348972,
+    "fd_max_ais_hz": 3621.531204805569,
+    "fdot_max_ais_hz_s": 30.932086327575316,
+    "fd_max_adsb_hz": 24370.853608507918,
+    "fdot_max_adsb_hz_s": 208.15541964535944
+  },
+  "pass_10deg": {
+    "duration_s": 543.9999999995052,
+    "rr_max_km_s": 5.344522867385735,
+    "rdd_max_km_s2": 0.03013302050481822,
+    "fd_max_ais_hz": 2887.5946286974454,
+    "fdot_max_ais_hz_s": 16.280583003418755,
+    "fd_max_adsb_hz": 19431.876186326383,
+    "fdot_max_adsb_hz_s": 109.55910155101986
+  },
+  "check_closed_vs_numeric_rdd": 5.112719947662543e-07,
+  "check_closed_vs_numeric_rr": 5.268360687119956e-10,
+  "doppler_change_in_one_slot_hz": 1.5076642678067262,
+  "fd_ais_over_bitrate": 0.39669106530586135,
+  "sgp4": {
+    "site": "60.0N 20.0W, spherical Earth 6371 km",
+    "passes_in_48h": 20,
+    "best_pass_max_elev_deg": 69.37702431149914,
+    "best_pass_start_utc": "2026-08-21T10:14:08+00:00",
+    "best_pass_duration_s": 679.0,
+    "rr_max_km_s": 7.1293649959751555,
+    "fd_max_ais_hz": 3851.9277733900694,
+    "fd_approach_ais_hz": 3851.9277733900694,
+    "fd_recede_ais_hz": -3848.0635352956583,
+    "fdot_max_ais_hz_s": 56.52565622462381,
+    "mean_pass_duration_s": 490.9
+  },
+  "sgp4_over_closed_fd": 1.0114734398805485,
+  "sgp4_time_in_view_per_day_s": 4909.0,
+  "sgp4_fraction_of_day": 0.05681712962962963,
+  "earth_rot_speed_eq_km_s": 0.46458064665,
+  "earth_rot_speed_60N_km_s": 0.23229032332500005
+}

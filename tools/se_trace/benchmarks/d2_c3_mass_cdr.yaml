@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-c3-eosat1-mass-cdr
+title: EOSAT-1 wet mass at CDR (Phase C categories, 5 %) (D2 case C-3)
+method: c2o_se_trace.benchfns:eosat1_budget
+inputs: {file: eosat1_mass.yaml, review: CDR, key: total}
+output_unit: ""
+expected: 14.06
+tolerance: {abs: 0.005}
+citation: "consistency with books/D2 Appendix C case C-3 (14.06 kg, -17.2 %)"
+date_checked: 2026-12-04
+status: consistency

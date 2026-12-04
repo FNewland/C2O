@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: plate-leissa-cccc-square-35p99
+title: Clamped square plate, fundamental frequency parameter omega a^2 sqrt(rho h / D), FD 20/40/80 + Richardson
+method: c2o_struct.plate:bench_frequency_parameter
+inputs: {bc: CCCC, aspect: 1.0}
+output_unit: ""
+expected: 35.99
+tolerance: {rel: 0.002}
+citation: "A. W. Leissa, Vibration of Plates, NASA SP-160, 1969, Ch. 4 (rectangular plates, all edges clamped): square plate fundamental lambda = 35.99"
+url: "https://ntrs.nasa.gov/citations/19700009156"
+date_checked: 2026-12-04
+status: C
+note: "Value not read from the PDF in this pass (NTRS PDF not reachable by the fetch tool on 2026-12-04); the document itself is V in TOOL_MAP §6. Confirm the table number and value before a volume cites it."

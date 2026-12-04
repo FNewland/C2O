@@ -1,0 +1,243 @@
+{
+  "A": {
+    "443": {
+      "signal_e": 11374.422170873968,
+      "signal_dn": 1164.7408302974943,
+      "radiance_per_dn": 0.06027091879493032,
+      "L_sat": 246.8696833840346,
+      "Lhigh": 101.0,
+      "L_sat_over_Lhigh": 2.4442542909310356,
+      "L_sat_over_Ltyp": 3.516662156467729
+    },
+    "560": {
+      "signal_e": 17946.18561737599,
+      "signal_dn": 1837.6894072193015,
+      "radiance_per_dn": 0.01844707808992367,
+      "L_sat": 75.55923185632736,
+      "Lhigh": 52.0,
+      "L_sat_over_Lhigh": 1.4530621510832185,
+      "L_sat_over_Ltyp": 2.2288858954668838
+    },
+    "665": {
+      "signal_e": 8334.048272376038,
+      "signal_dn": 853.4065430913063,
+      "radiance_per_dn": 0.018748391525149292,
+      "L_sat": 76.7934116870115,
+      "Lhigh": 38.0,
+      "L_sat_over_Lhigh": 2.0208792549213555,
+      "L_sat_over_Ltyp": 4.799588230438219
+    },
+    "865": {
+      "signal_e": 2044.2807836902437,
+      "signal_dn": 209.33435224988094,
+      "radiance_per_dn": 0.021496710652766544,
+      "L_sat": 88.05052683373177,
+      "Lhigh": 16.0,
+      "L_sat_over_Lhigh": 5.503157927108235,
+      "L_sat_over_Ltyp": 19.56678374082928
+    }
+  },
+  "B": {
+    "dark_e_per_line": 0.819672131147541,
+    "sigma_dark_e": 25.174728560626026,
+    "sigma_dark_dn": 2.577892204608105,
+    "lines_for_1e": 633.7669581011997,
+    "lines_per_15s": 3660.0,
+    "knowledge_15s_e": 0.4161254270840723,
+    "knowledge_15s_dn": 0.042611243733409,
+    "std_limit_dn": 10.0,
+    "std_limit_e": 97.65625,
+    "std_limit_over_expected": 3.8791381509764156,
+    "dark_e_at_plus5K": 1.3448120590289148,
+    "dark_e_uncooled_11p5C": 11.304561590124298,
+    "dark_slope_pct_per_K": 10.408951367381224,
+    "shot_noise_uncooled_e": 3.362225689944727,
+    "std_estimate_rel_unc_2048": 0.015628816094818164
+  },
+  "C": {
+    "lamp_signal_e": 20000.0,
+    "rel_noise_per_line": 0.007182086619842811,
+    "lines_for_0p1pct": 51.58236821492513,
+    "lines_for_0p02pct": 1289.5592053731282,
+    "rel_knowledge_15s": 0.00011871622984293942
+  },
+  "D": {
+    "rho": 0.4,
+    "cases": {
+      "sza 30": {
+        "443": {
+          "L": 188.9556464674634,
+          "L_over_Ltyp": 2.6916758756048917,
+          "fills": {
+            "1.0 ms": 0.18675917231334996,
+            "2.0 ms": 0.3735183446266999,
+            "4.0 ms": 0.7470366892533998
+          },
+          "t_max_90pct_ms": 4.819040419015961,
+          "nd_trans_for_4ms": 1.0
+        },
+        "560": {
+          "L": 191.21685207786476,
+          "L_over_Ltyp": 5.640615105541733,
+          "fills": {
+            "1.0 ms": 0.6174879066493836,
+            "2.0 ms": 1.2349758132987672,
+            "4.0 ms": 2.4699516265975343
+          },
+          "t_max_90pct_ms": 1.457518423127645,
+          "nd_trans_for_4ms": 0.36437960578191125
+        },
+        "665": {
+          "L": 165.51893564607795,
+          "L_over_Ltyp": 10.344933477879872,
+          "fills": {
+            "1.0 ms": 0.525912567372936,
+            "2.0 ms": 1.051825134745872,
+            "4.0 ms": 2.103650269491744
+          },
+          "t_max_90pct_ms": 1.711311073047225,
+          "nd_trans_for_4ms": 0.42782776826180624
+        },
+        "865": {
+          "L": 109.38645581135995,
+          "L_over_Ltyp": 24.308101291413323,
+          "fills": {
+            "1.0 ms": 0.3031247645839967,
+            "2.0 ms": 0.6062495291679934,
+            "4.0 ms": 1.2124990583359867
+          },
+          "t_max_90pct_ms": 2.969074470821099,
+          "nd_trans_for_4ms": 0.7422686177052747
+        }
+      },
+      "sza 45": {
+        "443": {
+          "L": 154.28163928767202,
+          "L_over_Ltyp": 2.197744149397037,
+          "fills": {
+            "1.0 ms": 0.1524882256507423,
+            "2.0 ms": 0.3049764513014846,
+            "4.0 ms": 0.6099529026029692
+          },
+          "t_max_90pct_ms": 5.9020950382185715,
+          "nd_trans_for_4ms": 1.0
+        },
+        "560": {
+          "L": 156.1279059373393,
+          "L_over_Ltyp": 4.60554294800411,
+          "fills": {
+            "1.0 ms": 0.5041767645434404,
+            "2.0 ms": 1.0083535290868808,
+            "4.0 ms": 2.0167070581737616
+          },
+          "t_max_90pct_ms": 1.7850882136843396,
+          "nd_trans_for_4ms": 0.4462720534210849
+        },
+        "665": {
+          "L": 135.14564503381897,
+          "L_over_Ltyp": 8.446602814613685,
+          "fills": {
+            "1.0 ms": 0.4294058131269245,
+            "2.0 ms": 0.858811626253849,
+            "4.0 ms": 1.717623252507698
+          },
+          "t_max_90pct_ms": 2.0959194600702262,
+          "nd_trans_for_4ms": 0.5239798650175566
+        },
+        "865": {
+          "L": 89.3136671697772,
+          "L_over_Ltyp": 19.847481593283824,
+          "fills": {
+            "1.0 ms": 0.24750033387735526,
+            "2.0 ms": 0.4950006677547105,
+            "4.0 ms": 0.990001335509421
+          },
+          "t_max_90pct_ms": 3.636358730917835,
+          "nd_trans_for_4ms": 0.9090896827294588
+        }
+      }
+    },
+    "proposed_set_ms": [
+      0.35,
+      0.7,
+      1.4
+    ],
+    "proposed_max_fill": 0.8644830693091371,
+    "proposed_min_fill_035": 0.06536571030967249
+  },
+  "E": {
+    "ang_diam_deg": 0.5179293769745701,
+    "ang_diam_mrad": 9.039572921009155,
+    "px_across": 138.88071124095885,
+    "px_on_disc": 15148.643501177557,
+    "scan_rate_deg_s": 0.9099519065864672,
+    "scan_time_s": 0.5691832427908149,
+    "band_offset_s": 0.12295081967213115,
+    "ang_diam_range_deg": [
+      0.5088171989324052,
+      0.5273738794013718
+    ]
+  },
+  "F": {
+    "drift_pct_per_yr": 0.5,
+    "cases": {
+      "0.5": {
+        "sigma_view_pct": 0.5,
+        "months_to_2sigma": 20,
+        "slope_sigma_3yr": 0.09626219022237789
+      },
+      "1.0": {
+        "sigma_view_pct": 1.0,
+        "months_to_2sigma": 31,
+        "slope_sigma_3yr": 0.19252438044475578
+      },
+      "2.0": {
+        "sigma_view_pct": 2.0,
+        "months_to_2sigma": 49,
+        "slope_sigma_3yr": 0.38504876088951157
+      }
+    }
+  },
+  "G": {
+    "preflight": {
+      "Sphere radiance (transfer from the standard)": 1.5,
+      "Sphere spatial and angular non-uniformity": 0.5,
+      "Non-linearity residual": 0.3,
+      "Spectral response knowledge (band-integrated)": 0.5,
+      "Temperature sensitivity residual": 0.3,
+      "Stray light in the set-up": 0.4,
+      "Polarisation (sphere output, instrument sensitivity)": 0.3,
+      "Repeatability (noise, mean of many lines)": 0.1
+    },
+    "rss": 1.786057109949175,
+    "largest": "Sphere radiance (transfer from the standard)",
+    "rss_without_largest": 0.9695359714832658,
+    "target_preflight": 2.0,
+    "target_vicarious": 0.5,
+    "vicarious": {
+      "3.0": {
+        "n_req": 36.0,
+        "per_year_one_site": 11.669329073482427,
+        "years_one_site": 3.085010266940452,
+        "years_four_sites": 0.771252566735113,
+        "gain_unc_after_3yr_one_site": 0.5070347018811477
+      },
+      "5.0": {
+        "n_req": 100.0,
+        "per_year_one_site": 11.669329073482427,
+        "years_one_site": 8.569472963723479,
+        "years_four_sites": 2.1423682409308697,
+        "gain_unc_after_3yr_one_site": 0.8450578364685796
+      }
+    },
+    "revisit_d": 9.39,
+    "p_clear": 0.3
+  },
+  "CHK": {
+    "dark_dn": 0.0839344262295082,
+    "ocean_rho443_sza30": 0.1486063027221319,
+    "moon_frac_of_line": 0.01695321182140611,
+    "budget_arith_sum": 3.9,
+    "read_noise_limit_ratio": 3.90625
+  }
+}

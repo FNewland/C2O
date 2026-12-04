@@ -1,0 +1,24 @@
+schema: c2o.benchmark/1
+id: loads-zenith-sun-average
+title: Orbit-average sun on a zenith plate (alpha 0.7, 0.1 m2, beta -31.2 deg, 513 km)
+method: c2o_thermnet.benchcases:zenith_plate_sun_average
+inputs:
+  alpha: 0.7
+  area: 0.1 m2
+  S: 1361 W/m2
+  beta: -31.2 deg
+  altitude: 513 km
+  r_earth: 6371 km
+input_dims:
+  area: area
+  S: irradiance
+  beta: angle
+  altitude: length
+  r_earth: length
+output_unit: W
+expected: 25.939249
+tolerance:
+  rel: 1.0e-05
+citation: 'closed form: alpha S A cos(beta)/pi (books/S2 NUMBERS H3 check)'
+status: closed form
+date_checked: '2026-12-04'

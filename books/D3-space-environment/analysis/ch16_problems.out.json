@@ -1,0 +1,15 @@
+{
+  "P16_4_p_saa": 0.022916666666666665,
+  "P16_4_tail_prob": 4.374854141926938e-06,
+  "P16_4_expected_in_saa_physical": 4.127932322672823,
+  "P16_7_scrubs_per_day_sep": 37.666666666666664,
+  "P16_7_scrub_hours_per_day_sep": 12.555555555555554,
+  "P16_7_duty_pct": 52.31481481481481,
+  "T16_quiet_scrub_duty_pct": 4.212962962962963,
+  "T16_sim_scrub_duty_pct": 5.601851851851851,
+  "P16_8_G3plus_days": 3,
+  "P16_8_G1plus_days": 74,
+  "P16_8_G1_interval_days": 9.878378378378379,
+  "T16_ww_daily_scrub_week": 0.0032175561006850947,
+  "T16_ww_noscrub_week": 0.022522892704795665
+}

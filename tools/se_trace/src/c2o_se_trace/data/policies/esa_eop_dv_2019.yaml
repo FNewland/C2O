@@ -1,0 +1,11 @@
+schema: c2o.margin_policy/1
+name: esa_eop_dv_2019
+source: >-
+  ESA, Guidelines for the computation of Delta-V and propellant budget, EOP-PhiMP/2019-07-2155/AG/ag,
+  Issue 1 Rev 0, 11 November 2019, https://eopro.esa.int/wp-content/uploads/2020/10/Guidelines-for-DeltaV-and-propellant-budget-computation.pdf
+  (opened 2026-12-04): no margin on computed delta-V except 15 % on the final burn of a controlled
+  re-entry (§4.7, §4.11); a factor 2 on the number of collision-avoidance manoeuvres (§4.7).
+note: Used by the benchmark that reproduces the document's Annex A "TEST" mission total (293.9 m/s).
+budgets:
+  dv:
+    classes: {computed: 0.0, cam: 1.0, final_burn: 0.15}

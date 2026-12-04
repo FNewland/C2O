@@ -1,0 +1,422 @@
+{
+ "rate simulator": {
+  "value": 12.959999999999999,
+  "unit": "/day",
+  "check": ""
+ },
+ "UE/yr simulator scrub 20 min": {
+  "value": 6.34830610529713e-06,
+  "unit": "/yr",
+  "check": "T^2 approx 6.348e-06"
+ },
+ "MTBUE simulator scrub 20 min": {
+  "value": 157522.33484229498,
+  "unit": "yr",
+  "check": ""
+ },
+ "UE/yr simulator scrub 24 h": {
+  "value": 0.0004570779688606308,
+  "unit": "/yr",
+  "check": "T^2 approx 4.571e-04"
+ },
+ "MTBUE simulator scrub 24 h": {
+  "value": 2187.8105446489226,
+  "unit": "yr",
+  "check": ""
+ },
+ "expected UE words, no scrub, 2 yr, simulator": {
+  "value": 0.6677281967695308,
+  "unit": "words",
+  "check": ""
+ },
+ "expected UE words, no scrub, 3 yr, simulator": {
+  "value": 1.5023177963812484,
+  "unit": "words",
+  "check": ""
+ },
+ "rate physics quiet LIS": {
+  "value": 12.998093388643127,
+  "unit": "/day",
+  "check": ""
+ },
+ "UE/yr physics quiet LIS scrub 20 min": {
+  "value": 6.385680000775551e-06,
+  "unit": "/yr",
+  "check": "T^2 approx 6.386e-06"
+ },
+ "MTBUE physics quiet LIS scrub 20 min": {
+  "value": 156600.39336116883,
+  "unit": "yr",
+  "check": ""
+ },
+ "UE/yr physics quiet LIS scrub 24 h": {
+  "value": 0.0004597689003649208,
+  "unit": "/yr",
+  "check": "T^2 approx 4.598e-04"
+ },
+ "MTBUE physics quiet LIS scrub 24 h": {
+  "value": 2175.005745726375,
+  "unit": "yr",
+  "check": ""
+ },
+ "expected UE words, no scrub, 2 yr, physics quiet LIS": {
+  "value": 0.6716590931700921,
+  "unit": "words",
+  "check": ""
+ },
+ "expected UE words, no scrub, 3 yr, physics quiet LIS": {
+  "value": 1.5111616885260446,
+  "unit": "words",
+  "check": ""
+ },
+ "rate physics quiet FF400": {
+  "value": 6.327537339986103,
+  "unit": "/day",
+  "check": ""
+ },
+ "UE/yr physics quiet FF400 scrub 20 min": {
+  "value": 1.5132730643574455e-06,
+  "unit": "/yr",
+  "check": "T^2 approx 1.513e-06"
+ },
+ "MTBUE physics quiet FF400 scrub 20 min": {
+  "value": 660819.2688770366,
+  "unit": "yr",
+  "check": ""
+ },
+ "UE/yr physics quiet FF400 scrub 24 h": {
+  "value": 0.0001089556483062637,
+  "unit": "/yr",
+  "check": "T^2 approx 1.090e-04"
+ },
+ "MTBUE physics quiet FF400 scrub 24 h": {
+  "value": 9178.046439493413,
+  "unit": "yr",
+  "check": ""
+ },
+ "expected UE words, no scrub, 2 yr, physics quiet FF400": {
+  "value": 0.15917690241894888,
+  "unit": "words",
+  "check": ""
+ },
+ "expected UE words, no scrub, 3 yr, physics quiet FF400": {
+  "value": 0.3581398078586062,
+  "unit": "words",
+  "check": ""
+ },
+ "rate physics worst week": {
+  "value": 302.7147718377115,
+  "unit": "/day",
+  "check": ""
+ },
+ "UE/yr physics worst week scrub 20 min": {
+  "value": 0.0034634989266670857,
+  "unit": "/yr",
+  "check": "T^2 approx 3.463e-03"
+ },
+ "MTBUE physics worst week scrub 20 min": {
+  "value": 288.72536737359314,
+  "unit": "yr",
+  "check": ""
+ },
+ "UE/yr physics worst week scrub 24 h": {
+  "value": 0.24937118205434675,
+  "unit": "/yr",
+  "check": "T^2 approx 2.494e-01"
+ },
+ "MTBUE physics worst week scrub 24 h": {
+  "value": 4.010086457311916,
+  "unit": "yr",
+  "check": ""
+ },
+ "expected UE words, no scrub, 2 yr, physics worst week": {
+  "value": 363.5330297453038,
+  "unit": "words",
+  "check": ""
+ },
+ "expected UE words, no scrub, 3 yr, physics worst week": {
+  "value": 817.0516989454627,
+  "unit": "words",
+  "check": ""
+ },
+ "max scrub period for 1e-3 UE/yr at worst-week rate": {
+  "value": 0.09624178555553427,
+  "unit": "h",
+  "check": ""
+ },
+ "max scrub period for 1e-3 UE/yr at simulator rate": {
+  "value": 52.50744630942534,
+  "unit": "h",
+  "check": ""
+ },
+ "scrub bandwidth 20 min (256 MiB data)": {
+  "value": 223.69621333333336,
+  "unit": "kB/s",
+  "check": ""
+ },
+ "scrub share of 320 MB/s peak": {
+  "value": 0.06990506666666667,
+  "unit": "%",
+  "check": ""
+ },
+ "scrub share of 320 MB/s peak, 24 h": {
+  "value": 0.0009709037037037037,
+  "unit": "%",
+  "check": ""
+ },
+ "Monte Carlo P(>=2) scaled": {
+  "value": 5.10375e-05,
+  "unit": "",
+  "check": "analytic 4.9668e-05"
+ },
+ "expected UE words during one worst week, 20-min scrub": {
+  "value": 6.637780283824668e-05,
+  "unit": "words",
+  "check": ""
+ },
+ "expected UE words during one worst week, 24 h scrub": {
+  "value": 0.00477918760952889,
+  "unit": "words",
+  "check": ""
+ },
+ "GR712RC MBE rate, Poisson pair term": {
+  "value": 2.0870404411764702e-13,
+  "unit": "/device/day",
+  "check": "published 4e-13 /device/day"
+ },
+ "GR712RC MBE rate without the 1/2": {
+  "value": 4.1740808823529404e-13,
+  "unit": "/device/day",
+  "check": ""
+ },
+ "GR712RC test residual/corrected ratio (IU)": {
+  "value": 0.0002841745237539455,
+  "unit": "",
+  "check": ""
+ },
+ "UE/yr no interleave, MBU fraction 0.001": {
+  "value": 4.733639999999999,
+  "unit": "/yr",
+  "check": "each 2-bit MBU in one word is uncorrectable"
+ },
+ "UE/yr no interleave, MBU fraction 0.01": {
+  "value": 47.3364,
+  "unit": "/yr",
+  "check": "each 2-bit MBU in one word is uncorrectable"
+ },
+ "UE/yr interleaved (random pairs only), sim, 20 min": {
+  "value": 6.34830610529713e-06,
+  "unit": "/yr",
+  "check": ""
+ },
+ "simplex R, 3 yr, 2000 FIT": {
+  "value": 0.9487632354131608,
+  "unit": "",
+  "check": ""
+ },
+ "TMR R (perfect voter)": {
+  "value": 0.9923933959922915,
+  "unit": "",
+  "check": ""
+ },
+ "TMR R with 100 FIT voter": {
+  "value": 0.98978702845429,
+  "unit": "",
+  "check": ""
+ },
+ "TMR crossover time ln2/lambda": {
+  "value": 39.536115706134225,
+  "unit": "yr",
+  "check": ""
+ },
+ "voter rate that cancels TMR gain at 3 yr": {
+  "value": 1709.6478146943198,
+  "unit": "FIT",
+  "check": ""
+ },
+ "TMR R with common-cause beta = 0.01": {
+  "value": 0.9920164113627039,
+  "unit": "",
+  "check": "unreliability 0.0080; beta=1 returns simplex"
+ },
+ "TMR R with common-cause beta = 0.05": {
+  "value": 0.9904970109537343,
+  "unit": "",
+  "check": "unreliability 0.0095; beta=1 returns simplex"
+ },
+ "TMR R with common-cause beta = 0.1": {
+  "value": 0.98857185097798,
+  "unit": "",
+  "check": "unreliability 0.0114; beta=1 returns simplex"
+ },
+ "unreliability simplex / TMR": {
+  "value": 6.735826465386656,
+  "unit": "",
+  "check": ""
+ },
+ "TMR register fail rate, voted every clock": {
+  "value": 2.7302596028645837e-23,
+  "unit": "/bit/yr",
+  "check": "3 lambda^2 Tclk"
+ },
+ "simplex register upset probability, 3 yr, never rewritten": {
+  "value": 0.0004546328731417967,
+  "unit": "",
+  "check": ""
+ },
+ "TMR register (no refresh) failure probability, 3 yr": {
+  "value": 6.198852109322657e-07,
+  "unit": "",
+  "check": ""
+ },
+ "TMR flip-flop overhead (3x + voter)": {
+  "value": 3.0,
+  "unit": "x",
+  "check": "plus ~1 voter per protected bit"
+ },
+ "3.3 V rail current": {
+  "value": 0.4848484848484849,
+  "unit": "A",
+  "check": ""
+ },
+ "1.8 V rail current": {
+  "value": 0.5555555555555556,
+  "unit": "A",
+  "check": ""
+ },
+ "OBC input current at 24.0 V": {
+  "value": 0.125,
+  "unit": "A",
+  "check": ""
+ },
+ "OBC input current at 28.8 V": {
+  "value": 0.10416666666666666,
+  "unit": "A",
+  "check": ""
+ },
+ "OBC input current at 33.6 V": {
+  "value": 0.08928571428571429,
+  "unit": "A",
+  "check": ""
+ },
+ "input-line current step for 200 mA SEL on 3.3 V": {
+  "value": 26.44230769230769,
+  "unit": "mA",
+  "check": ""
+ },
+ "input current span over 24-33.6 V": {
+  "value": 35.714285714285715,
+  "unit": "mA",
+  "check": ""
+ },
+ "3.3 V rail: max normal (+30%)": {
+  "value": 0.6303030303030304,
+  "unit": "A",
+  "check": ""
+ },
+ "3.3 V rail: min normal + SEL": {
+  "value": 0.5393939393939394,
+  "unit": "A",
+  "check": "overlap if < max normal"
+ },
+ "SDRAM rail: max normal": {
+  "value": 0.13,
+  "unit": "A",
+  "check": ""
+ },
+ "SDRAM rail: min normal + SEL": {
+  "value": 0.27,
+  "unit": "A",
+  "check": ""
+ },
+ "SDRAM rail threshold chosen": {
+  "value": 0.2,
+  "unit": "A",
+  "check": ""
+ },
+ "window whole 3.3 V rail (min SEL - max normal)": {
+  "value": -90.90909090909093,
+  "unit": "mA",
+  "check": ""
+ },
+ "window SDRAM branch (min SEL - max normal)": {
+  "value": 140.0,
+  "unit": "mA",
+  "check": ""
+ },
+ "in-rush for 47 uF, 3.3 V in 1 ms": {
+  "value": 155.09999999999997,
+  "unit": "mA",
+  "check": ""
+ },
+ "SDRAM rail current during soft start": {
+  "value": 255.1,
+  "unit": "mA",
+  "check": "exceeds the 200 mA threshold: blank detection for the 1 ms ramp plus margin"
+ },
+ "rail decay to 0.5 V (100 ohm bleed, 47 uF)": {
+  "value": 8.869227350452183,
+  "unit": "ms",
+  "check": ""
+ },
+ "response time budget: filter + switch": {
+  "value": 15,
+  "unit": "us",
+  "check": ""
+ },
+ "time spent off per SEL event (off time 20 ms + reboot 50 s)": {
+  "value": 50.02,
+  "unit": "s",
+  "check": ""
+ },
+ "P(>=5 reboots in 3 yr) at 1/yr": {
+  "value": 0.18473675547622792,
+  "unit": "",
+  "check": ""
+ },
+ "P(>=5 reboots in 3 yr) at 2/yr": {
+  "value": 0.7149434996833688,
+  "unit": "",
+  "check": ""
+ },
+ "P(>=5 reboots in 3 yr) at 4/yr": {
+  "value": 0.992399609318933,
+  "unit": "",
+  "check": ""
+ },
+ "P(>=5 in any given 24 h) at 2/yr": {
+  "value": 4.085620730620576e-14,
+  "unit": "",
+  "check": ""
+ },
+ "time for seu_count to reach yellow 10 (sim)": {
+  "value": 18.518518518518523,
+  "unit": "h",
+  "check": ""
+ },
+ "time for seu_count to reach red 50 (sim)": {
+  "value": 3.858024691358025,
+  "unit": "day",
+  "check": ""
+ },
+ "seu_count after 1 orbit (5669.3 s), sim": {
+  "value": 0.8503949999999999,
+  "unit": "",
+  "check": ""
+ },
+ "RS(12,8) UE per year, 20 min, simulator rate": {
+  "value": 8.083311116344533e-15,
+  "unit": "/yr",
+  "check": "reviewer check; analysis/review/independent_checks.py same value"
+ },
+ "RS(12,8) UE per worst week, 20 min": {
+  "value": 1.9741626256396013e-12,
+  "unit": "per week",
+  "check": ""
+ },
+ "RS(12,8) UE per worst week, 24 h": {
+  "value": 1.0234020532231249e-08,
+  "unit": "per week",
+  "check": ""
+ }
+}

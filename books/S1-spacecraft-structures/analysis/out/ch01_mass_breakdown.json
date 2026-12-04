@@ -1,0 +1,96 @@
+{
+  "E08": {
+    "items": {
+      "frame_and_rails": 1.2,
+      "decks_and_brackets": 0.8,
+      "fasteners_inserts_standoffs": 0.35,
+      "harness_and_connectors": 0.6,
+      "hinges_hdrm_snubbers": 0.1,
+      "balance_and_misc": 0.15
+    },
+    "sum_kg": 3.2,
+    "structure_node_kg": 3.2,
+    "structure_fraction_of_dry_pct": 26.666666666666668,
+    "primary_frame_fraction_pct": 10.0
+  },
+  "dry_groups_kg": {
+    "Structure node (E-08)": 3.2,
+    "Body panels": 1.49,
+    "Solar wings": 2.14,
+    "Payload (imager)": 1.1,
+    "Propulsion (dry)": 1.15,
+    "AOCS": 0.9,
+    "Battery": 0.6,
+    "OBC": 0.35,
+    "TT&C": 0.3,
+    "Unallocated": 0.7699999999999996
+  },
+  "dry_groups_sum_kg": 12.0,
+  "masses": {
+    "dry": 12.0,
+    "prop": 0.4,
+    "wet": 12.4,
+    "node_sum": 11.23,
+    "unallocated": 0.7699999999999996
+  },
+  "parametric": {
+    "source": "spacecdf_common.physics.structures (imported)",
+    "frame": 0.7,
+    "fasteners": 0.36,
+    "mechanisms": 0.08,
+    "total": 1.1400000000000001,
+    "fraction_pct": 9.500000000000002,
+    "f1_Hz": 90.0,
+    "total_12U_24kg": 2.0,
+    "frame_12U": 1.2,
+    "fasteners_12U": 0.72,
+    "mech_12U": 0.08,
+    "launch_loads_falcon9": [
+      6.0,
+      2.0
+    ],
+    "bottom_up_like_for_like_kg": 1.65,
+    "bottom_up_not_in_parametric_kg": 1.5500000000000003,
+    "ratio_structure_node_to_parametric": 2.807017543859649
+  },
+  "WE1_1": {
+    "imager_mass_kg": 1.1,
+    "F_axial_limit_N": 107.87315,
+    "F_lateral_limit_N": 183.38435500000003,
+    "per_bolt_axial_limit_N": 26.9682875,
+    "per_bolt_lateral_limit_N": 45.84608875000001,
+    "F_axial_design_yield_N": 177.99069749999998,
+    "F_lateral_design_yield_N": 302.58418575,
+    "F_axial_design_ult_N": 202.26215625,
+    "F_lateral_design_ult_N": 343.84566562500004,
+    "imager_share_of_sc_axial_pct": 8.870967741935484,
+    "sc_axial_limit_N": 1216.0246,
+    "sc_lateral_limit_N": 2067.24182,
+    "per_rail_end_axial_N": 304.00615,
+    "rail_end_stress_MPa": 7.195411834319527,
+    "imager_cg_height_above_deck_mm": 88.0,
+    "random3s_444N_over_lateral_limit": 2.4211443773379684,
+    "random3s_444N_over_lateral_ult": 1.2912770012469166
+  },
+  "P1_battery_lateral_N": 100.02782999999998,
+  "P1_battery_lateral_per_bolt_N_4bolts": 25.006957499999995,
+  "CG": {
+    "baseline_mass_kg": 12.4,
+    "baseline_cg_mm": [
+      0.0,
+      -5.14,
+      0.41
+    ],
+    "E14_mass_kg": 12.56,
+    "E14_cg_mm": [
+      0.0,
+      -5.08,
+      -0.8
+    ],
+    "E14_within_cds": true,
+    "E14_z_use_of_allowance_pct": 1.1476342129208372,
+    "E14_margin_6UXL_pct": 21.499999999999996,
+    "E14_margin_6U_pct": 10.285714285714281,
+    "E14_share_of_unallocated_pct": 20.77922077922079
+  }
+}

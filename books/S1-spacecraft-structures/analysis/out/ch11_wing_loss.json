@@ -1,0 +1,119 @@
+{
+  "both_wings": {
+    "nominal": {
+      "worst-beta (day 345, \u03b2=-31.2\u00b0)": {
+        "gen_avg_w": 45.06745360653266,
+        "load_avg_w": 22.861535745742763,
+        "margin_w": 22.205917860789896,
+        "margin_ratio": 1.971322229081878,
+        "soc_min": 86.86208614165294,
+        "shed_events": 0
+      },
+      "max-eclipse (day 95, \u03b2=-20.8\u00b0)": {
+        "gen_avg_w": 46.9890690137445,
+        "load_avg_w": 22.93453723089386,
+        "margin_w": 24.05453178285064,
+        "margin_ratio": 2.0488344081540086,
+        "soc_min": 85.25279175061462,
+        "shed_events": 0
+      }
+    },
+    "nominal_imaging": {
+      "worst-beta (day 345, \u03b2=-31.2\u00b0)": {
+        "gen_avg_w": 45.06745360653266,
+        "load_avg_w": 26.474700444816825,
+        "margin_w": 18.592753161715834,
+        "margin_ratio": 1.7022837973358786,
+        "soc_min": 86.83276107670297,
+        "shed_events": 0
+      },
+      "max-eclipse (day 95, \u03b2=-20.8\u00b0)": {
+        "gen_avg_w": 46.9890690137445,
+        "load_avg_w": 26.39434649015314,
+        "margin_w": 20.594722523591358,
+        "margin_ratio": 1.7802702192787598,
+        "soc_min": 85.22164767876357,
+        "shed_events": 0
+      }
+    }
+  },
+  "one_wing": {
+    "nominal": {
+      "worst-beta (day 345, \u03b2=-31.2\u00b0)": {
+        "gen_avg_w": 27.66883998116744,
+        "load_avg_w": 22.897989449446474,
+        "margin_w": 4.770850531720967,
+        "margin_ratio": 1.2083523770614846,
+        "soc_min": 84.51452300195828,
+        "shed_events": 0
+      },
+      "max-eclipse (day 95, \u03b2=-20.8\u00b0)": {
+        "gen_avg_w": 28.44986710220858,
+        "load_avg_w": 22.986277971634593,
+        "margin_w": 5.463589130573986,
+        "margin_ratio": 1.237689161216798,
+        "soc_min": 82.97903062860296,
+        "shed_events": 0
+      }
+    },
+    "nominal_imaging": {
+      "worst-beta (day 345, \u03b2=-31.2\u00b0)": {
+        "gen_avg_w": 27.66883998116744,
+        "load_avg_w": 26.474700444816825,
+        "margin_w": 1.1941395363506153,
+        "margin_ratio": 1.045104930982681,
+        "soc_min": 81.09434447606462,
+        "shed_events": 0
+      },
+      "max-eclipse (day 95, \u03b2=-20.8\u00b0)": {
+        "gen_avg_w": 28.44986710220858,
+        "load_avg_w": 26.39434649015314,
+        "margin_w": 2.055520612055439,
+        "margin_ratio": 1.0778773065217693,
+        "soc_min": 79.78295276146557,
+        "shed_events": 0
+      }
+    }
+  },
+  "no_wings": {
+    "nominal": {
+      "worst-beta (day 345, \u03b2=-31.2\u00b0)": {
+        "gen_avg_w": 10.268052157777156,
+        "load_avg_w": 15.71346421796501,
+        "margin_w": -5.445412060187854,
+        "margin_ratio": 0.6534556616762979,
+        "soc_min": 0.0,
+        "shed_events": 13
+      },
+      "max-eclipse (day 95, \u03b2=-20.8\u00b0)": {
+        "gen_avg_w": 9.91127908495355,
+        "load_avg_w": 15.641709221634583,
+        "margin_w": -5.730430136681033,
+        "margin_ratio": 0.6336442484971477,
+        "soc_min": 0.0,
+        "shed_events": 12
+      }
+    },
+    "nominal_imaging": {
+      "worst-beta (day 345, \u03b2=-31.2\u00b0)": {
+        "gen_avg_w": 10.268052157777156,
+        "load_avg_w": 15.691018731853886,
+        "margin_w": -5.42296657407673,
+        "margin_ratio": 0.6543904085037052,
+        "soc_min": 0.0,
+        "shed_events": 6
+      },
+      "max-eclipse (day 95, \u03b2=-20.8\u00b0)": {
+        "gen_avg_w": 9.91127908495355,
+        "load_avg_w": 15.612899036449393,
+        "margin_w": -5.701619951495843,
+        "margin_ratio": 0.6348135001587458,
+        "soc_min": 0.0,
+        "shed_events": 4
+      }
+    }
+  },
+  "one_wing_loss_W": 17.39861362536522,
+  "one_wing_loss_frac": 0.3860571705973474,
+  "body_cell_area_m2": 0.19799999999999998
+}

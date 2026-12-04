@@ -1,0 +1,10 @@
+# CHANGES — Chapter 8 (drafting pass, 2026-12-01 to 2026-12-03)
+
+- Wrote `chapters/08_reentry_casualty.md` (about 5 500 words), sections 8.1–8.6 as PLAN.md plus §8.3.4 (probabilistic assessment) and §8.3.5 (reading a tool's output) and §8.6.4 (re-entry notification), summary, 8 problems with answers.
+- Worked examples: WE 8.1 (casualty area 2.265 m² for three fragments; A→0 limit 0.36 m²); WE 8.2 (EOSAT-1 demise screen from 78 km: no survivor at nominal heating; at 0.6× heating four flywheels survive, 43.7 J, E_c 2.66 × 10⁻⁵); WE 8.3 (titanium tank survives with 20.6 J, A_c 0.477 m², E_c 7.67 × 10⁻⁶, 7.7 × the constellation limit).
+- Script `analysis/ch08_demise_screen.py` (new; a screening model, the T2 tool is not built). Checks/benchmarks: reproduces ESSBHBU003's ~1 kg steel-flywheel survival threshold; aluminium survival threshold more conservative than the handbook's 20 kg (compact spheres); X-5 inertia reproduced; casualty-area algebra and impact-energy formula by hand; heat-factor sensitivity ×0.6/×1.4.
+- Figures: `fig_l2_8_1_demise` (sphere demise altitude vs diameter), `fig_l2_8_2_latitude` (analytic dwell vs area; Orrery weights not available), `fig_l2_8_3_budget` (demise ratio by component).
+- Sources: one new reference, SuttonGraves1971 (NTRS record verified; air constant used as an estimate) in SOURCES_ch08.md. Material properties are rounded handbook values, labelled [E] in NUMBERS_ch08.md; population density is an assumption (world mean, 16.08 /km²) because no open gridded dataset is held by the volume and Orrery is not on disk.
+- Plan deviations: T2 and Orrery `risk.ground.casualty` unavailable; latitude weighting shown analytically and world-mean density used. Ferreira2024 and Murphy2023 cited qualitatively only.
+- Design-review finding **L2-DR-81 (provisional)**: demise case rests on assumed masses/materials (X-3 to X-5, X-ch8-1 to X-ch8-3); flywheels survive at 0.6× heating. Recommendation: datasheet values from S4/S5/P1 and a DRAMA/SARA run before CDR. Note for S5: check the thruster's catalyst bed and nozzle materials (not screened).
+- New assumptions: EXTENSIONS_ch08.md (X-ch8-1 to X-ch8-4).

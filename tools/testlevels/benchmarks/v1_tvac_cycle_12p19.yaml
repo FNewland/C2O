@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: v1-tvac-cycle
+title: EOSAT-1 TVAC cycle, 65.6 K span, 1 C/min, 2 h dwell + 3 h test per plateau
+method: c2o_testlevels.thermal:cycle_duration_s
+inputs: {span: 65.6, rate_K_per_s: 0.016666666666666666, dwell_s: "2 h", test_s: "3 h"}
+input_dims: {dwell_s: time, test_s: time}
+output_unit: h
+expected: 12.19
+tolerance: {abs: 0.005}
+citation: "consistency with books/V1 NUMBERS H4.7 (12.2 h; Ch. 3 text 12.19 h)"
+date_checked: 2026-12-01
+status: consistency

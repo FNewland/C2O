@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "material": "Al 7075-T7351",
+      "rho": 2810,
+      "E_GPa": 72.0,
+      "nu": 0.33,
+      "sy": 435,
+      "su": 505,
+      "alpha": 23.4,
+      "k": 155,
+      "E_rho": 25.622775800711743,
+      "used_in": "frame and rails (E-09)"
+    },
+    {
+      "material": "Al 7075-T6",
+      "rho": 2810,
+      "E_GPa": 71.7,
+      "nu": 0.33,
+      "sy": 503,
+      "su": 572,
+      "alpha": 23.4,
+      "k": 130,
+      "E_rho": 25.516014234875446,
+      "used_in": "rejected for rails (SCC, Ch. 3)"
+    },
+    {
+      "material": "Al 6061-T6",
+      "rho": 2700,
+      "E_GPa": 68.9,
+      "nu": 0.33,
+      "sy": 276,
+      "su": 310,
+      "alpha": 23.6,
+      "k": 167,
+      "E_rho": 25.51851851851852,
+      "used_in": "decks, brackets, imager mount (E-09, E-13)"
+    },
+    {
+      "material": "Al 6082-T6",
+      "rho": 2700,
+      "E_GPa": 70.0,
+      "nu": 0.33,
+      "sy": 260,
+      "su": 310,
+      "alpha": 23.4,
+      "k": 170,
+      "E_rho": 25.925925925925927,
+      "used_in": "CDS-listed alternative"
+    },
+    {
+      "material": "Al 5052-H32",
+      "rho": 2680,
+      "E_GPa": 70.3,
+      "nu": 0.33,
+      "sy": 193,
+      "su": 228,
+      "alpha": 23.8,
+      "k": 138,
+      "E_rho": 26.23134328358209,
+      "used_in": "honeycomb foil alloy"
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "rho": 4430,
+      "E_GPa": 114.0,
+      "nu": 0.34,
+      "sy": 880,
+      "su": 950,
+      "alpha": 8.6,
+      "k": 6.7,
+      "E_rho": 25.733634311512414,
+      "used_in": "tank shell (Ch. 12)"
+    },
+    {
+      "material": "A286",
+      "rho": 7940,
+      "E_GPa": 201.0,
+      "nu": 0.3,
+      "sy": 827,
+      "su": 1103,
+      "alpha": 16.5,
+      "k": 12.7,
+      "E_rho": 25.31486146095718,
+      "used_in": "fasteners M2.5/M3 (E-09)"
+    },
+    {
+      "material": "SS 304",
+      "rho": 8000,
+      "E_GPa": 193.0,
+      "nu": 0.29,
+      "sy": 215,
+      "su": 505,
+      "alpha": 17.3,
+      "k": 16.2,
+      "E_rho": 24.125,
+      "used_in": "inserts (helical coil, E-09)"
+    },
+    {
+      "material": "FR-4",
+      "rho": 1850,
+      "E_GPa": 20.0,
+      "nu": 0.13,
+      "sy": null,
+      "su": 310,
+      "alpha": 14.0,
+      "k": 0.3,
+      "E_rho": 10.81081081081081,
+      "used_in": "wing and body-panel substrates (E-06)"
+    }
+  ],
+  "cfrp": [
+    135000000000.0,
+    10000000000.0,
+    5000000000.0,
+    0.3
+  ],
+  "honeycomb": {
+    "rho": 50.0,
+    "Gc": 150000000.0,
+    "tau_allow": 900000.0,
+    "Ec": 600000000.0,
+    "cell": 0.0032
+  },
+  "a286_fastener": {
+    "E": 201000000000.0,
+    "nu": 0.3,
+    "rho": 7940.0,
+    "sy": 880000000.0,
+    "su": 1100000000.0,
+    "alpha": 1.65e-05
+  }
+}

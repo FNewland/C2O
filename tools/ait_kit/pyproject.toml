@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-ait_kit"
+version = "0.1.0"
+description = "C2O tool T16: AIT test procedures and test reports with the sim MCS as EGSE (P1 core: procedure, coverage, report, NCR) for volume V1."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+c2o-ait_kit = "c2o_ait_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_ait_kit = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

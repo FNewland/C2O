@@ -1,0 +1,65 @@
+K_EOL_closed                                   267.18 W/m2 ch02_geometry loss stack
+K_eff_simulator                                267.18 W/m2 eps_basic attributes at EOL
+year_diff_pct_min                              1.0854 % closed (analytic beta) - simulator
+year_diff_pct_max                              1.6668 % 
+year_diff_pct_mean                             1.4452 % 
+year_diff_simbeta_pct_min                      1.08 % closed at the simulator's own beta
+year_diff_simbeta_pct_max                      1.5691 % 
+d_beta_W_min                                   -0.0022198 W 
+d_beta_W_max                                   0.13553 W 
+d_beta_W_mean                                  0.062686 W 
+d_shadow_W_min                                 -0.16244 W 
+d_shadow_W_max                                 -0.031939 W 
+d_shadow_W_mean                                -0.077293 W 
+d_sada_W_min                                   0.62411 W 
+d_sada_W_max                                   0.77996 W 
+d_sada_W_mean                                  0.67439 W 
+d_noise_W_min                                  -0.0084309 W 
+d_noise_W_max                                  0.012385 W 
+d_noise_W_mean                                 0.0015886 W 
+d_sada_pct_min                                 1.3699 % 
+d_sada_pct_max                                 1.6626 % 
+beta_an_minus_sim_min                          -0.0087761 deg 
+beta_an_minus_sim_max                          0.53513 deg 
+sim_gen_min                                    44.993 W 
+sim_gen_max                                    47 W 
+day345_beta_an                                 -30.657  
+day345_beta_sim                                -31.167  
+day345_closed_an                               45.67  
+day345_closed_simbeta                          45.539  
+day345_sim                                     45.043  
+day345_rep_track                               45.674  
+day345_rep_actual                              45.04  
+day345_d_beta                                  0.13098  
+day345_d_shadow                                -0.13545  
+day345_d_sada                                  0.63389  
+day345_d_noise                                 -0.0031197  
+day345_diff_pct                                1.3904  
+day345_f_cyl_sim_beta                          0.35675  
+day345_f_sim                                   0.35485  
+day345_total_W                                 0.62631 W 
+day345_sada_share                              1.0121  fraction of the total difference
+day90_beta_an                                  -20.665  
+day90_beta_sim                                 -20.798  
+day90_closed_an                                47.702  
+day90_closed_simbeta                           47.682  
+day90_sim                                      47  
+day90_rep_track                                47.73  
+day90_rep_actual                               46.995  
+day90_d_beta                                   0.01997  
+day90_d_shadow                                 -0.047624  
+day90_d_sada                                   0.73473  
+day90_d_noise                                  -0.0055393  
+day90_diff_pct                                 1.4926  
+day90_f_cyl_sim_beta                           0.36965  
+day90_f_sim                                    0.36897  
+day90_total_W                                  0.70154 W 
+day90_sada_share                               1.0473  fraction of the total difference
+sada_parked_bearing_change_deg                 127.75 deg 360 f
+sada_lost_equivalent_s                         70.452 s per orbit
+sada_loss_closed_W                             0.68185 W K A_w cos(beta) t_lost / T
+sada_loss_replica_W_day345                     0.63389 W replica difference (second route)
+sada_loss_pct_of_gen                           1.5138 % 
+sada_catchup_s                                 127.75 s 
+penumbra_fraction_typ                          0.0035305  ticks with 0 < sun fraction < 1
+penumbra_s_per_orbit                           20.015 s 

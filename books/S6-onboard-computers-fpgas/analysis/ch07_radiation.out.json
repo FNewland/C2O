@@ -1,0 +1,362 @@
+{
+ "1 Gy in rad": {
+  "value": 100.0,
+  "unit": "",
+  "check": ""
+ },
+ "charge per um for LET 1 MeV cm2/mg in Si": {
+  "value": 0.010365192723850001,
+  "unit": "pC/um",
+  "check": "D3 Ch 4: 96.48 MeV cm2/mg per pC/um"
+ },
+ "LET per pC/um": {
+  "value": 96.47673966534454,
+  "unit": "MeV cm2/mg",
+  "check": ""
+ },
+ "D3 sector dose at OBC, 3 yr 95%": {
+  "value": 2.9067111038596836,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "solid-sphere dose 1.0 mm Al, 3 yr 95%": {
+  "value": 24.485298773829772,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "solid-sphere dose 1.0 mm Al, 2 yr 95%": {
+  "value": 17.076744139123946,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "part rating for RDM 2 at 1.0 mm": {
+  "value": 48.970597547659544,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "GR712RC RDM at 1.0 mm": {
+  "value": 12.252249922334792,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 10 krad part at 1.0 mm": {
+  "value": 0.40840833074449306,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 20 krad part at 1.0 mm": {
+  "value": 0.8168166614889861,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 50 krad part at 1.0 mm": {
+  "value": 2.0420416537224653,
+  "unit": "",
+  "check": ""
+ },
+ "solid-sphere dose 2.5 mm Al, 3 yr 95%": {
+  "value": 6.821020714876012,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "solid-sphere dose 2.5 mm Al, 2 yr 95%": {
+  "value": 4.845989651826533,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "part rating for RDM 2 at 2.5 mm": {
+  "value": 13.642041429752023,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "GR712RC RDM at 2.5 mm": {
+  "value": 43.98168727822918,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 10 krad part at 2.5 mm": {
+  "value": 1.4660562426076393,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 20 krad part at 2.5 mm": {
+  "value": 2.9321124852152787,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 50 krad part at 2.5 mm": {
+  "value": 7.330281213038197,
+  "unit": "",
+  "check": ""
+ },
+ "solid-sphere dose 4.0 mm Al, 3 yr 95%": {
+  "value": 3.1535692654564507,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "solid-sphere dose 4.0 mm Al, 2 yr 95%": {
+  "value": 2.3074654815730433,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "part rating for RDM 2 at 4.0 mm": {
+  "value": 6.307138530912901,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "GR712RC RDM at 4.0 mm": {
+  "value": 95.13030307789283,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 10 krad part at 4.0 mm": {
+  "value": 3.1710101025964277,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 20 krad part at 4.0 mm": {
+  "value": 6.342020205192855,
+  "unit": "",
+  "check": ""
+ },
+ "RDM of 50 krad part at 4.0 mm": {
+  "value": 15.855050512982139,
+  "unit": "",
+  "check": ""
+ },
+ "GR712RC RDM, sector dose": {
+  "value": 103.20943130593345,
+  "unit": "",
+  "check": ""
+ },
+ "part rating for RDM 2, sector dose": {
+  "value": 5.813422207719367,
+  "unit": "krad(Si)",
+  "check": ""
+ },
+ "RDM of 20 krad part, sector dose": {
+  "value": 6.880628753728897,
+  "unit": "",
+  "check": ""
+ },
+ "E4 interim requirement vs RDM2 at 2.5 mm": {
+  "value": 0.8796337455645836,
+  "unit": "",
+  "check": ""
+ },
+ "D1 rule range over 3 yr": {
+  "value": "3-9",
+  "unit": "krad(Si)",
+  "check": "D3 2.5 mm value 6.82 inside"
+ },
+ "dose share electrons at 2.5 mm": {
+  "value": 72.18723044887935,
+  "unit": "%",
+  "check": ""
+ },
+ "dose share solar protons at 2.5 mm": {
+  "value": 23.44404262840628,
+  "unit": "%",
+  "check": ""
+ },
+ "dose ratio 1 mm / 4 mm": {
+  "value": 7.764312977690612,
+  "unit": "",
+  "check": ""
+ },
+ "check: D3 SDRAM GCR LIS rate reproduced": {
+  "value": 3.254893648245388e-09,
+  "unit": "/bit/day",
+  "check": "D3 value 3.2549e-09"
+ },
+ "GR712RC SRAM GCR rate L0=0.5 LIS": {
+  "value": 5.207829837192619e-07,
+  "unit": "/bit/day",
+  "check": ""
+ },
+ "GR712RC SRAM upsets/day L0=0.5 LIS": {
+  "value": 0.2250449091886372,
+  "unit": "/day",
+  "check": ""
+ },
+ "GR712RC SRAM GCR rate L0=0.5 FF400": {
+  "value": 1.1299208758127706e-07,
+  "unit": "/bit/day",
+  "check": ""
+ },
+ "GR712RC SRAM upsets/day L0=0.5 FF400": {
+  "value": 0.04882704482232209,
+  "unit": "/day",
+  "check": ""
+ },
+ "GR712RC SRAM GCR rate L0=1.0 LIS": {
+  "value": 4.1477955419921287e-07,
+  "unit": "/bit/day",
+  "check": ""
+ },
+ "GR712RC SRAM upsets/day L0=1.0 LIS": {
+  "value": 0.17923785919699745,
+  "unit": "/day",
+  "check": ""
+ },
+ "GR712RC SRAM GCR rate L0=1.0 FF400": {
+  "value": 8.532183126158143e-08,
+  "unit": "/bit/day",
+  "check": ""
+ },
+ "GR712RC SRAM upsets/day L0=1.0 FF400": {
+  "value": 0.03686995229940466,
+  "unit": "/day",
+  "check": ""
+ },
+ "GR712RC SRAM GCR rate L0=3.0 LIS": {
+  "value": 2.3609342667847954e-07,
+  "unit": "/bit/day",
+  "check": ""
+ },
+ "GR712RC SRAM upsets/day L0=3.0 LIS": {
+  "value": 0.10202258028371801,
+  "unit": "/day",
+  "check": ""
+ },
+ "GR712RC SRAM GCR rate L0=3.0 FF400": {
+  "value": 4.1727125151710685e-08,
+  "unit": "/bit/day",
+  "check": ""
+ },
+ "GR712RC SRAM upsets/day L0=3.0 FF400": {
+  "value": 0.018031459137558437,
+  "unit": "/day",
+  "check": ""
+ },
+ "upper bound step sigma L0=1 LIS": {
+  "value": 6.764430506635769e-06,
+  "unit": "/bit/day",
+  "check": "must exceed Weibull value"
+ },
+ "Weibull/step ratio L0=1 LIS": {
+  "value": 0.061317734551685106,
+  "unit": "",
+  "check": ""
+ },
+ "omni flux LET>1 at OBC LIS": {
+  "value": 0.004748443880771239,
+  "unit": "cm^-2 s^-1",
+  "check": ""
+ },
+ "omni flux LET>10 at OBC LIS": {
+  "value": 7.347729364749558e-05,
+  "unit": "cm^-2 s^-1",
+  "check": ""
+ },
+ "GR712RC device upsets per year L0=1 LIS": {
+  "value": 65.46662807170331,
+  "unit": "/yr",
+  "check": ""
+ },
+ "Qcrit from L0=1 over 0.35 um": {
+  "value": 3.6278174533475003,
+  "unit": "fC",
+  "check": ""
+ },
+ "Qcrit from L0=1 over 1.35 um": {
+  "value": 13.993010177197503,
+  "unit": "fC",
+  "check": ""
+ },
+ "D3 quiet_upsets_per_day_256MB_LIS (data bits)": {
+  "value": 10.665102267604617,
+  "unit": "/day",
+  "check": ""
+ },
+ "quiet_upsets_per_day_256MB_LIS incl. check bits x39/32": {
+  "value": 12.998093388643127,
+  "unit": "/day",
+  "check": ""
+ },
+ "D3 quiet_upsets_per_day_256MB_FF400 (data bits)": {
+  "value": 5.191825509732187,
+  "unit": "/day",
+  "check": ""
+ },
+ "quiet_upsets_per_day_256MB_FF400 incl. check bits x39/32": {
+  "value": 6.327537339986103,
+  "unit": "/day",
+  "check": ""
+ },
+ "D3 sep_ww_upsets_per_day_256MB (data bits)": {
+  "value": 248.38135125145558,
+  "unit": "/day",
+  "check": ""
+ },
+ "sep_ww_upsets_per_day_256MB incl. check bits x39/32": {
+  "value": 302.7147718377115,
+  "unit": "/day",
+  "check": ""
+ },
+ "simulator upsets/day": {
+  "value": 12.959999999999999,
+  "unit": "/day",
+  "check": ""
+ },
+ "simulator / physics LIS (codeword bits)": {
+  "value": 0.9970693095130081,
+  "unit": "",
+  "check": ""
+ },
+ "simulator / physics FF400 (codeword bits)": {
+  "value": 2.048190204757996,
+  "unit": "",
+  "check": ""
+ },
+ "worst week / quiet LIS": {
+  "value": 23.28916732527892,
+  "unit": "",
+  "check": ""
+ },
+ "trapped share of quiet LIS rate": {
+  "value": 34.46072329922488,
+  "unit": "%",
+  "check": ""
+ },
+ "trapped peak over mean along track": {
+  "value": 116.31552088222254,
+  "unit": "",
+  "check": ""
+ },
+ "GCR polar over orbit mean": {
+  "value": 2.857496532804986,
+  "unit": "",
+  "check": ""
+ },
+ "1-day series: share of >10 MeV flux in SAA box": {
+  "value": 99.88112412518613,
+  "unit": "%",
+  "check": "D3 7-day value 99.8 %"
+ },
+ "1-day series: time with >10 MeV flux > 1 /cm2/s": {
+  "value": 6.527777777777779,
+  "unit": "%",
+  "check": "D3 7-day value 6.8 %"
+ },
+ "1-day series: SAA passes (contiguous >1)": {
+  "value": 10,
+  "unit": "passes/day",
+  "check": ""
+ },
+ "COTS SDRAM SEL P(>=1) over 2 yr (2 devices, D3 assumption)": {
+  "value": 4.421970383137419,
+  "unit": "%",
+  "check": ""
+ },
+ "COTS SDRAM SEL P(>=1) over 3 yr (2 devices, D3 assumption)": {
+  "value": 6.559079162038806,
+  "unit": "%",
+  "check": ""
+ },
+ "GR712RC SEL test LET (no SEL)": {
+  "value": 118,
+  "unit": "MeV cm2/mg",
+  "check": "Sturesson 2011, 125 C"
+ }
+}

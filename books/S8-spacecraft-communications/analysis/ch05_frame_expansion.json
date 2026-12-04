@@ -1,0 +1,66 @@
+{
+ "frame_length": 1115,
+ "interleave_depth": 5,
+ "data_field": 1107,
+ "rs_len": 1275,
+ "cadu": 1279,
+ "conv_bits": 20464,
+ "expansion_rs_only": 1.1553748870822043,
+ "expansion_concat": 2.3107497741644085,
+ "expansion_s1_rs": 1.151761517615176,
+ "expansion_s1_concat": 2.303523035230352,
+ "asm_overhead_pct": 0.31372549019610396,
+ "measured": {
+  "frame": 1115,
+  "rs": 1275,
+  "cadu": 1279,
+  "conv_bytes_with_flush": 2560,
+  "conv_bytes_expected_with_flush": 2560
+ },
+ "transition_density_idle": 0.04000392195313266,
+ "transition_density_randomised": 0.4976958525345622,
+ "hk_channel_bps_s1": 1587.7032520325201,
+ "hk_channel_bps_with_asm": 1592.6842818428186,
+ "rs_overhead_pct": 14.34977578475336,
+ "rungs": [
+  {
+   "name": "SAFE",
+   "bps": 1000,
+   "modulation": "BPSK",
+   "coding": "CONV_RS",
+   "channel_bits_per_info_bit": 2.3107497741644085,
+   "symbol_rate": 2310.7497741644083,
+   "symbol_rate_s1": 2303.523035230352,
+   "occ_bw_hz": 3119.5121951219517,
+   "occ_bw_s1_hz": 3109.7560975609754,
+   "frame_period_s": 8.856,
+   "frames_per_s": 0.11291779584462512
+  },
+  {
+   "name": "LOW",
+   "bps": 16000,
+   "modulation": "BPSK",
+   "coding": "CONV_RS",
+   "channel_bits_per_info_bit": 2.3107497741644085,
+   "symbol_rate": 36971.99638663053,
+   "symbol_rate_s1": 36856.36856368563,
+   "occ_bw_hz": 49912.19512195123,
+   "occ_bw_s1_hz": 49756.097560975606,
+   "frame_period_s": 0.5535,
+   "frames_per_s": 1.806684733514002
+  },
+  {
+   "name": "HIGH",
+   "bps": 128000,
+   "modulation": "QPSK",
+   "coding": "RS",
+   "channel_bits_per_info_bit": 1.1553748870822043,
+   "symbol_rate": 73943.99277326107,
+   "symbol_rate_s1": 73712.73712737126,
+   "occ_bw_hz": 99824.39024390245,
+   "occ_bw_s1_hz": 99512.19512195121,
+   "frame_period_s": 0.0691875,
+   "frames_per_s": 14.453477868112016
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "peak_bus_power_W": {
+  "value": 62.0,
+  "unit": "W",
+  "note": "OBC+RX+TX HIGH+payload imaging+cooler+AOCS FINE+bat heater"
+ },
+ "peak_over_orbit_average": {
+  "value": 2.7074235807860263,
+  "unit": "",
+  "note": ""
+ },
+ "peak_current_at_24V_A": {
+  "value": 2.5833333333333335,
+  "unit": "A",
+  "note": ""
+ },
+ "peak_current_at_33.6V_A": {
+  "value": 1.8452380952380951,
+  "unit": "A",
+  "note": ""
+ },
+ "energy_per_orbit_load_Wh": {
+  "value": 36.062992125984245,
+  "unit": "Wh",
+  "note": ""
+ },
+ "eclipse_energy_Wh": {
+  "value": 13.336311265118747,
+  "unit": "Wh",
+  "note": "22.9 W x longest eclipse"
+ },
+ "eclipse_DoD": {
+  "value": 0.13336311265118747,
+  "unit": "",
+  "note": ""
+ },
+ "string_cell_area_m2": {
+  "value": 0.054324,
+  "unit": "m2",
+  "note": ""
+ },
+ "G_EOL_worst_W": {
+  "value": 45.669018152188656,
+  "unit": "W",
+  "note": ""
+ },
+ "G_EOL_maxecl_W": {
+  "value": 47.708350005389434,
+  "unit": "W",
+  "note": ""
+ },
+ "dG_one_wing_string_W": {
+  "value": 8.021230985403035,
+  "unit": "W",
+  "note": ""
+ },
+ "G_EOL_worst_one_string_lost_W": {
+  "value": 37.64778716678562,
+  "unit": "W",
+  "note": ""
+ },
+ "R1_ratio_nominal": {
+  "value": 1.6440081732220795,
+  "unit": "",
+  "note": "requirement >= 1.05"
+ },
+ "R2_ratio_nominal_imaging": {
+  "value": 1.4206712138409667,
+  "unit": "",
+  "note": "requirement >= 1.05"
+ },
+ "G_EOL_worst_sectionA_lost_W": {
+  "value": 23.489069243327695,
+  "unit": "W",
+  "note": "eps_basic string A (+X,+Y,+Z,+Y wing) failed"
+ },
+ "ratio_sectionA_lost": {
+  "value": 1.0257235477435676,
+  "unit": "",
+  "note": ""
+ },
+ "cycles_3yr": {
+  "value": 16699.23,
+  "unit": "cycles",
+  "note": ""
+ },
+ "DoD_margin_vs_limit": {
+  "value": 2.6244138505932177,
+  "unit": "",
+  "note": "limit/actual"
+ },
+ "cycle_life_screen": {
+  "value": 27284.833970135627,
+  "unit": "cycles",
+  "note": "D1 fit N = 618 DoD^-1.88"
+ },
+ "safe_load_W": {
+  "value": 14.635000000000002,
+  "unit": "W",
+  "note": "OBC+RX+AOCS COARSE_SUN+TX LOW x duty+bat heater"
+ },
+ "bus_one_cell_short_full_V": {
+  "value": 29.400000000000002,
+  "unit": "V",
+  "note": ""
+ },
+ "headroom_to_UV_V": {
+  "value": 1.0000000000000036,
+  "unit": "V",
+  "note": ""
+ },
+ "SoC_at_UV_with_7_cells": {
+  "value": 0.8809523809523806,
+  "unit": "",
+  "note": "linear OCV of 7 cells"
+ },
+ "leop_tumble_gen_W": {
+  "value": 9.260731040077447,
+  "unit": "W",
+  "note": ""
+ },
+ "leop_unswitched_W": {
+  "value": 7.5,
+  "unit": "W",
+  "note": ""
+ },
+ "leop_ratio": {
+  "value": 1.234764138676993,
+  "unit": "",
+  "note": ""
+ },
+ "margin_GSFC_worst": {
+  "value": 0.49856596601907605,
+  "unit": "",
+  "note": "(available - required)/available"
+ },
+ "margin_ratio_worst": {
+  "value": 0.9942802686545267,
+  "unit": "",
+  "note": "available/required - 1"
+ },
+ "energy_margin_Wh_worst": {
+  "value": 35.856721499509696,
+  "unit": "Wh",
+  "note": ""
+ },
+ "margin_GSFC_maxecl": {
+  "value": 0.5200001677397548,
+  "unit": "",
+  "note": "(available - required)/available"
+ },
+ "margin_ratio_maxecl": {
+  "value": 1.0833340613707176,
+  "unit": "",
+  "note": "available/required - 1"
+ },
+ "energy_margin_Wh_maxecl": {
+  "value": 39.06826772502273,
+  "unit": "Wh",
+  "note": ""
+ },
+ "GSFC_5pct_equiv_ratio": {
+  "value": 1.0526315789473684,
+  "unit": "",
+  "note": "G >= L/(1-0.05)"
+ },
+ "P_G_needed_5pct_ratio_form_W": {
+  "value": 24.044999999999998,
+  "unit": "W",
+  "note": ""
+ },
+ "P_G_needed_5pct_GSFC_form_W": {
+  "value": 24.105263157894736,
+  "unit": "W",
+  "note": ""
+ },
+ "P_margin_GSFC_imaging_worst": {
+  "value": 0.41973790827535,
+  "unit": "",
+  "note": ""
+ },
+ "P_peak_10min_eclipse_Wh": {
+  "value": 10.333333333333334,
+  "unit": "Wh",
+  "note": ""
+ },
+ "P_peak_10min_eclipse_DoD": {
+  "value": 0.10333333333333333,
+  "unit": "",
+  "note": ""
+ },
+ "P_eclipse_with_peak_Wh": {
+  "value": 19.852977931785414,
+  "unit": "Wh",
+  "note": "longest eclipse, 10 min of peak replacing nominal"
+ },
+ "P_eclipse_with_peak_DoD": {
+  "value": 0.19852977931785415,
+  "unit": "",
+  "note": ""
+ },
+ "P_obc_trip_power_W": {
+  "value": 57.6,
+  "unit": "W",
+  "note": "2.0 A x 28.8 V"
+ },
+ "P_obc_trip_150pct_at_24V_A": {
+  "value": 0.375,
+  "unit": "A",
+  "note": ""
+ },
+ "oc_table": {
+  "obc": {
+   "P_max_W": 6.0,
+   "I_at_24V": 0.25,
+   "I_at_33.6V": 0.17857142857142858,
+   "trip_A": 2.0,
+   "trip_over_I24": 8.0,
+   "trip_over_I33": 11.2,
+   "trip_power_at_28.8V_W": 57.6
+  },
+  "ttc_rx": {
+   "P_max_W": 1.5,
+   "I_at_24V": 0.0625,
+   "I_at_33.6V": 0.044642857142857144,
+   "trip_A": 0.3,
+   "trip_over_I24": 4.8,
+   "trip_over_I33": 6.72,
+   "trip_power_at_28.8V_W": 8.64
+  },
+  "ttc_tx": {
+   "P_max_W": 11.0,
+   "I_at_24V": 0.4583333333333333,
+   "I_at_33.6V": 0.3273809523809524,
+   "trip_A": 1.0,
+   "trip_over_I24": 2.181818181818182,
+   "trip_over_I33": 3.0545454545454547,
+   "trip_power_at_28.8V_W": 28.8
+  },
+  "payload": {
+   "P_max_W": 5.5,
+   "I_at_24V": 0.22916666666666666,
+   "I_at_33.6V": 0.1636904761904762,
+   "trip_A": 2.5,
+   "trip_over_I24": 10.90909090909091,
+   "trip_over_I33": 15.272727272727273,
+   "trip_power_at_28.8V_W": 72.0
+  },
+  "fpa_cooler": {
+   "P_max_W": 15.0,
+   "I_at_24V": 0.625,
+   "I_at_33.6V": 0.4464285714285714,
+   "trip_A": 1.0,
+   "trip_over_I24": 1.6,
+   "trip_over_I33": 2.24,
+   "trip_power_at_28.8V_W": 28.8
+  },
+  "htr_bat": {
+   "P_max_W": 8.0,
+   "I_at_24V": 0.3333333333333333,
+   "I_at_33.6V": 0.23809523809523808,
+   "trip_A": 0.5,
+   "trip_over_I24": 1.5,
+   "trip_over_I33": 2.1,
+   "trip_power_at_28.8V_W": 14.4
+  },
+  "htr_obc": {
+   "P_max_W": 4.0,
+   "I_at_24V": 0.16666666666666666,
+   "I_at_33.6V": 0.11904761904761904,
+   "trip_A": 0.3,
+   "trip_over_I24": 1.8,
+   "trip_over_I33": 2.52,
+   "trip_power_at_28.8V_W": 8.64
+  },
+  "aocs_wheels": {
+   "P_max_W": 15.0,
+   "I_at_24V": 0.625,
+   "I_at_33.6V": 0.4464285714285714,
+   "trip_A": 0.8,
+   "trip_over_I24": 1.28,
+   "trip_over_I33": 1.7920000000000003,
+   "trip_power_at_28.8V_W": 23.040000000000003
+  },
+  "prop": {
+   "P_max_W": 14.0,
+   "I_at_24V": 0.5833333333333334,
+   "I_at_33.6V": 0.41666666666666663,
+   "trip_A": 0.8,
+   "trip_over_I24": 1.3714285714285714,
+   "trip_over_I33": 1.9200000000000004,
+   "trip_power_at_28.8V_W": 23.040000000000003
+  }
+ },
+ "jacklin_entries": {
+  "value": 199,
+  "unit": "",
+  "note": ""
+ },
+ "jacklin_power_keyword": {
+  "value": 30,
+  "unit": "",
+  "note": "entries mentioning power/battery/solar/charge/electrical"
+ },
+ "jacklin_no_contact_unknown": {
+  "value": 89,
+  "unit": "",
+  "note": "of the rest: no signal / presumed failure"
+ },
+ "jacklin_other": {
+  "value": 80,
+  "unit": "",
+  "note": ""
+ },
+ "jacklin_power_share_all": {
+  "value": 0.1507537688442211,
+  "unit": "",
+  "note": ""
+ },
+ "jacklin_power_share_of_known": {
+  "value": 0.2727272727272727,
+  "unit": "",
+  "note": "excluding no-contact/unknown"
+ },
+ "_jacklin_power_entries": [
+  "2000 5.9 kg ASUSat-1 A problem with the power system prevented solar arrays Arizona State University from char",
+  "2000 52 kg FalconSat-1 The FalconSat-1 spacecraft failed on-orbit soon after US Air Force Academy deployment b",
+  "2001 92 kg BIRD Failure of 3 of 4 reaction wheels occurred, plus failure DLR of the gyroscope. New control sof",
+  "2003 3U QuakeSat, 3U CubeSat, 6 months into launch, both Stanford University batteries were lost, allowing the",
+  "2006 85 kg COMPASS-2 The COMPASS-2 spacecraft lost communication after Russian Academy of launch due to a stab",
+  "2007 1 kg AeroCube-2 Almost immediate failure after launch due to failure of solar The Aerospace Corporation p",
+  "2007 163 kg CFESat Overall, a successful mission, but there were some Los Alamos National problems. Only one o",
+  "2007 1U x 3 MAST Sought to deploy a 1,000 m tether, but deployed only 1 m Tethers Unlimited and before \u201cTed\u201d s",
+  "2008 6.5 kg PSSCT Loss of spin stabilization caused by eddy currents in The Aerospace Corporation aluminum hul",
+  "2009 50 kg SpriteSat (Rising) Several problems prevented operation. The battery Tohoku University of Sendai, c",
+  "2009 160 kg Sterkh 1 and 2 Sterkh 1 suffered a failure of the flight control system that PO Polyot, Russia pre",
+  "2009 82 kg SumbandilaSat The satellite suffered a permanent loss of the Z-axis University of Stellenbosch, rea",
+  "2009 1U SwissCube Over time, the computer data bus hung, but it was possible Swiss Federal Institute of to res",
+  "2010 180 kg FalconSat-5 Mission could not be completed due to failure of US Air Force Academy electrical power",
+  "2010 3 kg RAX-1 The RAX-1 electrical power system created electro- University of Michigan magnetic interferenc",
+  "2011 169 kg Sich 2 Battery failure caused satellite to stop operating after 1 year Yuzhnoye, NKAU of planned 5",
+  "2012 12 kg ALMASat-1 A few days into operation, contact lost due to suspected University of Bologna, Italy pow",
+  "2012 3U CSSWE Communication with the satellite was lost 6 months Year Mass Small Satellite Partial Mission Fai",
+  "2012 1U PW-Sat The PW-Sat CubeSat\u2019s power consumption was higher than Warsaw University of expected. Mission t",
+  "2012 30 kg ROBUSTA The Robusta satellite emitted a weak signal at the beginning CNES of the mission, then fail",
+  "2012 120 kg TET-1 The temperature within the satellite was higher than DLR predicted, causing the battery volt",
+  "2013 1U ESTCube-1 The primary mission was to deploy a tether to see if it University of Tartu, Estonia would a",
+  "2013 1U KySat-2 Two months after deployment, KySat-2 Kentucky Space Consortium encountered a radiation- induce",
+  "2013 3U SENSE SV-1 Bi-fold solar array failed to completely deploy after US Air Force launch. Vehicle somewhat",
+  "2013 3U SENSE SV-2 Bi-fold and tri-fold solar arrays failed to deploy as US Air Force planned 30 minutes after",
+  "2014 1U Lituanica-Sat 1 Satellite released from ISS and began to experience battery Innovative Engineering pow",
+  "2014 1U NanoSatC-Br1 Experienced low voltage problems 3 months into CRS/CCR/INPE-MCT, Brazil mission. Battery ",
+  "2014 5 kg STARS 2 Mother-daughter tethered satellite experiment 4 kg Kagawa University and conducted before da",
+  "2014 4.3 kg VELOX-1, VELOX P3 Ground contact established successfully. The satellite was Nanyang Technological",
+  "2015 1.9 kg BRICSat-P Issues with the power system prevented consistent US Naval Academy and communication fro"
+ ]
+}

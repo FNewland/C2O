@@ -1,0 +1,418 @@
+{
+ "n": 31,
+ "counts": {
+  "open-LS": 3,
+  "closed": 18,
+  "open-orbit": 4,
+  "finding": 6
+ },
+ "rows": [
+  {
+   "id": "R01",
+   "text": "Wet mass at launch <= 12.40 kg",
+   "methods": "I, A",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V01, V04, V14",
+   "status": "open-LS",
+   "note": "Measured mass closed at AR; final weighing at the launch site (V14); CDS 6U 12.00 kg exceedance carried as a waiver by V2",
+   "card": ""
+  },
+  {
+   "id": "R02",
+   "text": "Stowed envelope within 100 x 226 x 366 mm",
+   "methods": "I, T",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V04, V07",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R03",
+   "text": "CG within the CDS 6U box (+/-45, +/-20, +/-70 mm)",
+   "methods": "A, T",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V01, V04",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R04",
+   "text": "Battery energy >= 100 Wh at BOL",
+   "methods": "R, T",
+   "level": "Equipment",
+   "stage": "Acceptance",
+   "events": "V02, V05",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R05",
+   "text": "EOL orbit-average generation > 28.8 W nominal load",
+   "methods": "A",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V01",
+   "status": "closed",
+   "note": "Closed by analysis validated by the solar-array illumination test added to V05 (Chapter 2 revision)",
+   "card": ""
+  },
+  {
+   "id": "R06",
+   "text": "Downlink rates 1/16/128 kbit/s",
+   "methods": "T",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V03, V11",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R07",
+   "text": "S-band uplink 2025.0 MHz, downlink 2200.0 MHz",
+   "methods": "T, I",
+   "level": "System",
+   "stage": "Acceptance",
+   "events": "V02, V11",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R08",
+   "text": "128 kbit/s rung closes at elevation >= 10 deg",
+   "methods": "A, T",
+   "level": "System",
+   "stage": "In-orbit",
+   "events": "V01, V11, V15",
+   "status": "open-orbit",
+   "note": "Ground events complete; closes in orbit with COM-006",
+   "card": "COM-006"
+  },
+  {
+   "id": "R09",
+   "text": "Telecommand acceptance at 4 kbit/s",
+   "methods": "T",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V03, V05, V11",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R10",
+   "text": "UHF beacon 437.5 MHz, 1 kbit/s, 1 W",
+   "methods": "T",
+   "level": "System",
+   "stage": "Acceptance",
+   "events": "V05, V11",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R11",
+   "text": "FPA held at -15 C while imaging",
+   "methods": "T, A",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V01, V08",
+   "status": "closed",
+   "note": "Set points demonstrated in the hot thermal balance case, not at the hot cycling plateau (V1-DR-15)",
+   "card": ""
+  },
+  {
+   "id": "R12",
+   "text": "Imager bands 443/560/665/865 nm",
+   "methods": "R, T",
+   "level": "Equipment",
+   "stage": "Acceptance",
+   "events": "V02",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R13",
+   "text": "Wheel momentum >= 30 mN m s each",
+   "methods": "R, T",
+   "level": "Equipment",
+   "stage": "Acceptance",
+   "events": "V02, V05",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R14",
+   "text": "Pointing 1-sigma <= 0.020 deg in NOMINAL",
+   "methods": "A",
+   "level": "System",
+   "stage": "In-orbit",
+   "events": "V01, V15",
+   "status": "open-orbit",
+   "note": "Ground events complete; closes in orbit with COM-005",
+   "card": "COM-005"
+  },
+  {
+   "id": "R15",
+   "text": "Detumble from 14 deg/s within one orbit",
+   "methods": "A",
+   "level": "System",
+   "stage": "In-orbit",
+   "events": "V01, V15",
+   "status": "open-orbit",
+   "note": "Ground events complete; closes in orbit with LEOP-005",
+   "card": "LEOP-005"
+  },
+  {
+   "id": "R16",
+   "text": "Residual dipole <= 0.02 A m2",
+   "methods": "T, A",
+   "level": "System",
+   "stage": "Acceptance",
+   "events": "V01, V10",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R17",
+   "text": "No deployment or power-on before 30 min after separation",
+   "methods": "T, I",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V06, V13",
+   "status": "finding",
+   "note": "Closed by test with zero margin to the CDS 30 min rule, or timer changed (V1-DR-07)",
+   "card": ""
+  },
+  {
+   "id": "R18",
+   "text": "No RF transmission before 45 min after separation (CDS)",
+   "methods": "T, R",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V01, V13",
+   "status": "finding",
+   "note": "Non-compliant: beacon at about 31 min; modified configuration or launch-provider waiver (V1-X16, V1-DR-02)",
+   "card": ""
+  },
+  {
+   "id": "R19",
+   "text": "Each wing deploys and latches within 30 s",
+   "methods": "T",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V06, V15",
+   "status": "open-orbit",
+   "note": "Ground events complete; closes in orbit with LEOP-004",
+   "card": "LEOP-004"
+  },
+  {
+   "id": "R20",
+   "text": "Survive protoflight random 8.19 grms, 1 min/axis",
+   "methods": "T",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V07",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R21",
+   "text": "Quasi-static 10 g axial, 17 g lateral with positive margins",
+   "methods": "A",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V01",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R22",
+   "text": "First mode in dispenser > 150 Hz",
+   "methods": "A, T",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V01, V07",
+   "status": "finding",
+   "note": "S1's stowed first-mode goal is 100 Hz, below 150 Hz: the requirement may not be met and the sine test is restored (V1-DR-12); closes on the measured signature",
+   "card": ""
+  },
+  {
+   "id": "R23",
+   "text": "Operate across protoflight TVAC ranges",
+   "methods": "T",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V08",
+   "status": "finding",
+   "note": "Closed at the capped test temperatures, with the OBC cold shortfall (V1-DR-04), the two-zone chamber condition (V1-DR-13) and the cycle-count decision (V1-DR-14) recorded",
+   "card": ""
+  },
+  {
+   "id": "R24",
+   "text": "Materials TML <= 1.0 %, CVCM <= 0.1 %",
+   "methods": "R, I",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V01, V04",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R25",
+   "text": "Bake-out >= 70 C for >= 3 h (LSP-317)",
+   "methods": "T",
+   "level": "System",
+   "stage": "Acceptance",
+   "events": "V08",
+   "status": "finding",
+   "note": "Closed by the alternative of V1-X08 (battery-out system bake + separate battery bake) with a deviation from LSP-317 for the battery (V1-DR-03)",
+   "card": ""
+  },
+  {
+   "id": "R26",
+   "text": "Battery not charged below 0 C",
+   "methods": "R, T",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V01, V08",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R27",
+   "text": "Three independent inhibits on RF transmission",
+   "methods": "R, T, I",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V01, V13, V14",
+   "status": "finding",
+   "note": "Open: UHF beacon has two physical RF inhibits unless the deployment switches count as three (V1-DR-18)",
+   "card": ""
+  },
+  {
+   "id": "R28",
+   "text": "RBF pin and deployment switches remove all power",
+   "methods": "I, T",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V04, V13, V14",
+   "status": "open-LS",
+   "note": "Ground events complete except launch-site check (V14)",
+   "card": ""
+  },
+  {
+   "id": "R29",
+   "text": "All 73 procedures validated against the flight database",
+   "methods": "T",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V03, V12",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  },
+  {
+   "id": "R30",
+   "text": "Propellant 0.400 kg loaded, module leak-tight",
+   "methods": "T, I",
+   "level": "System",
+   "stage": "Pre-launch",
+   "events": "V14",
+   "status": "open-LS",
+   "note": "Ground events complete except launch-site check (V14)",
+   "card": ""
+  },
+  {
+   "id": "R31",
+   "text": "Thermal model correlated to balance test data",
+   "methods": "T",
+   "level": "System",
+   "stage": "Qualification/PF",
+   "events": "V09",
+   "status": "closed",
+   "note": "",
+   "card": ""
+  }
+ ],
+ "events": [
+  [
+   "V01",
+   "CDR analyses and design review"
+  ],
+  [
+   "V02",
+   "Supplier data and unit acceptance review"
+  ],
+  [
+   "V03",
+   "FlatSat (EM) tests"
+  ],
+  [
+   "V04",
+   "Incoming inspection and mass properties"
+  ],
+  [
+   "V05",
+   "Initial CPT"
+  ],
+  [
+   "V06",
+   "Deployment tests"
+  ],
+  [
+   "V07",
+   "Random vibration and signature sweeps"
+  ],
+  [
+   "V08",
+   "Bake-out and TVAC"
+  ],
+  [
+   "V09",
+   "Thermal balance"
+  ],
+  [
+   "V10",
+   "Magnetic dipole measurement"
+  ],
+  [
+   "V11",
+   "RF self-compatibility and RF compatibility"
+  ],
+  [
+   "V12",
+   "System validation test (operations team)"
+  ],
+  [
+   "V13",
+   "Final CPT and inhibit verification"
+  ],
+  [
+   "V14",
+   "Launch-site checks"
+  ],
+  [
+   "V15",
+   "In-orbit commissioning"
+  ],
+  [
+   "V09",
+   "Thermal balance (traced by R31)"
+  ]
+ ]
+}

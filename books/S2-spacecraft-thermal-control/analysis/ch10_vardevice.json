@@ -1,0 +1,196 @@
+{
+ "eps_mz_baseline": 0.914,
+ "radiator_states": [
+  {
+   "eps_white": 0.92,
+   "eps_mz": 0.914,
+   "cold_payload_min": -30.49680071280912,
+   "cold_payload_mean": -29.207855792991595,
+   "nominal_payload_mean": 11.297287382349499,
+   "nominal_fpa_floor_imaging": -19.90450789673231,
+   "hot_payload_mean": 38.692590557308556,
+   "hot_fpa_floor": 5.88321660338223
+  },
+  {
+   "eps_white": 0.7,
+   "eps_mz": 0.727,
+   "cold_payload_min": -25.89462158353922,
+   "cold_payload_mean": -24.602188158268994,
+   "nominal_payload_mean": 15.550725548274553,
+   "nominal_fpa_floor_imaging": -15.905545541058611,
+   "hot_payload_mean": 45.10188309263016,
+   "hot_fpa_floor": 11.926640659584272
+  },
+  {
+   "eps_white": 0.5,
+   "eps_mz": 0.5569999999999999,
+   "cold_payload_min": -20.795168158793985,
+   "cold_payload_mean": -19.499173943583866,
+   "nominal_payload_mean": 20.4711687030252,
+   "nominal_fpa_floor_imaging": -11.277177037893573,
+   "hot_payload_mean": 52.58316895204064,
+   "hot_fpa_floor": 18.98545652691928
+  },
+  {
+   "eps_white": 0.3,
+   "eps_mz": 0.387,
+   "cold_payload_min": -14.430544940799905,
+   "cold_payload_mean": -13.130517402909181,
+   "nominal_payload_mean": 26.920336597594076,
+   "nominal_fpa_floor_imaging": -5.207178760323902,
+   "hot_payload_mean": 62.541412023180264,
+   "hot_fpa_floor": 28.38875383624803
+  },
+  {
+   "eps_white": 0.15,
+   "eps_mz": 0.2595,
+   "cold_payload_min": -8.428312962609994,
+   "cold_payload_mean": -7.124858875506175,
+   "nominal_payload_mean": 33.32142675532281,
+   "nominal_fpa_floor_imaging": 0.8215426799300616,
+   "hot_payload_mean": 72.65824834188997,
+   "hot_fpa_floor": 37.95010925984141
+  }
+ ],
+ "survival_heater": [
+  {
+   "P_W": 0.0,
+   "payload_min": -30.49680071280912,
+   "payload_mean": -29.207855792991595
+  },
+  {
+   "P_W": 0.5,
+   "payload_min": -26.520988058949712,
+   "payload_mean": -25.23317034143715
+  },
+  {
+   "P_W": 1.0,
+   "payload_min": -22.63956340861867,
+   "payload_mean": -21.35287931131582
+  },
+  {
+   "P_W": 1.5,
+   "payload_min": -18.848028621277763,
+   "payload_mean": -17.56248668964927
+  },
+  {
+   "P_W": 2.0,
+   "payload_min": -15.14215163073203,
+   "payload_mean": -13.857761959982035
+  },
+  {
+   "P_W": 3.0,
+   "payload_min": -7.971686016716433,
+   "payload_mean": -6.6896351882313185
+  }
+ ],
+ "survival_heater_P_for_-20C_W": 1.3480864025607238,
+ "survival_heater_P_for_-25C_W": 0.695931674059419,
+ "survival_heater_dTdP_K_per_W": 7.508371565364229,
+ "check_island_G_inverse_K_per_W": 5.529255478546628,
+ "trade": {
+  "criteria": [
+   [
+    "cold survival margin",
+    0.3
+   ],
+   [
+    "hot FPA margin",
+    0.2
+   ],
+   [
+    "mass",
+    0.1
+   ],
+   [
+    "orbit-average power",
+    0.15
+   ],
+   [
+    "TRL / heritage",
+    0.15
+   ],
+   [
+    "verification cost",
+    0.1
+   ]
+  ],
+  "options": {
+   "operational rule only": [
+    2,
+    3,
+    5,
+    5,
+    5,
+    5
+   ],
+   "payload survival heater (1.5 W)": [
+    5,
+    3,
+    4,
+    3,
+    5,
+    4
+   ],
+   "variable-emittance -Z radiator": [
+    4,
+    2,
+    4,
+    5,
+    2,
+    2
+   ],
+   "PCM capacitor (30 g eicosane)": [
+    1,
+    3,
+    4,
+    5,
+    4,
+    3
+   ],
+   "deployable radiator": [
+    1,
+    4,
+    2,
+    5,
+    3,
+    2
+   ]
+  },
+  "totals": {
+   "operational rule only": 3.6999999999999997,
+   "payload survival heater (1.5 W)": 4.1000000000000005,
+   "variable-emittance -Z radiator": 3.25,
+   "PCM capacitor (30 g eicosane)": 2.9499999999999997,
+   "deployable radiator": 2.7
+  },
+  "weights_sum": 1.0,
+  "totals_power_heavy": {
+   "operational rule only": 4.15,
+   "payload survival heater (1.5 W)": 3.8,
+   "variable-emittance -Z radiator": 3.4,
+   "PCM capacitor (30 g eicosane)": 3.55,
+   "deployable radiator": 3.3000000000000003
+  }
+ },
+ "problem4": {
+  "epsA_open_m2": 0.020881321165054572,
+  "epsA_closed_m2": 0.013718038072932091,
+  "ratio": 1.5221798521070442,
+  "area_at_eps0.8_m2": 0.026101651456318212,
+  "eps_closed_on_that_area": 0.5255620739511284
+ },
+ "problem5": {
+  "G_on_min_W_per_K": 0.1,
+  "G_off_max_W_per_K": 0.05,
+  "ratio": 2.0
+ },
+ "text_checks": {
+  "P6_w_tie": 0.21999999999999992,
+  "P6_total_at_tie": 3.94,
+  "single_node_rise_halving_eps_243K": 45.977328945661206,
+  "network_rise_at_half_eps": 13.445528564599886,
+  "G_rad_ratio_243_311": 0.4770211704823676,
+  "cycles_3yr": 16699.23
+ }
+}

@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: solver-slab-k10-fo0p5
+title: Slab, 10 nodes, node next to the adiabatic face at Fo = 0.5 (BDF on the network)
+method: c2o_thermnet.benchcases:slab_network_theta
+inputs:
+  k: 10
+  fo: 0.5
+  method: bdf
+output_unit: ''
+expected: 0.369635
+tolerance:
+  abs: 0.002
+citation: series solution of the plane wall with one face stepped (Carslaw, H. S. & Jaeger, J. C., Conduction of Heat in Solids,
+  2nd ed., Oxford, 1959, section 3.3); books/S2 ch06_slab_benchmark.py
+status: closed form
+note: 'tolerance is the node-breakdown error at k = 10 (books/S2 NUMBERS L1: max 0.0015)'
+date_checked: '2026-12-04'

@@ -1,0 +1,178 @@
+{
+  "script": "ch09_collision.py",
+  "results": {
+    "P": {
+      "P1_linear_km": 25.92,
+      "P1_cw_km": 25.6,
+      "P4_day_km": 13.0,
+      "P4_rev_km": 0.85,
+      "P6_Pcmax": 0.000556,
+      "P6_alerts": 0.116,
+      "P6_eta": 0.82,
+      "P9_Pcmax": 0.000556,
+      "P9_Pth": 5.56e-05,
+      "P9_alerts": 0.039,
+      "P10_sigma_eff_m2": 35.28,
+      "P10_ratio": 89.1,
+      "WE93_natural_solmin_Pc_m6U_8": 0.00157,
+      "WE93_natural_solmin_Pc_m6U_10": 0.00126,
+      "WE93_natural_solmin_Pc_m6U_12": 0.00105,
+      "al_sphere_1cm_g": 1.41,
+      "al_sphere_1cm_KE_kJ_10kms": 70.7
+    },
+    "C1": {
+      "inputs": {
+        "miss_x_m": 40.0,
+        "miss_z_m": 150.0,
+        "sigma_x_m": 50.0,
+        "sigma_z_m": 300.0,
+        "HBR_m": 0.5,
+        "HBR_intact_m": 1.0
+      },
+      "miss_distance_m": 155.2,
+      "Pc_HBR0p5_numeric": 5.34e-06,
+      "Pc_HBR0p5_smallR": 5.34e-06,
+      "Pc_HBR1p0_numeric": 2.14e-05,
+      "Pc_HBR1p0_smallR": 2.14e-05,
+      "ratio_HBR1_to_HBR0p5": 4.0,
+      "dilution_k_at_max_numeric": 0.668,
+      "dilution_k_at_max_analytic": 0.667,
+      "Pc_max_over_scale_HBR0p5": 6.89e-06,
+      "check_zero_miss_iso100_numeric": 1.25e-05,
+      "check_zero_miss_iso100_exact": 1.25e-05
+    },
+    "C2": {
+      "flux_catalogued_per_km2_yr": 11.99,
+      "collision_rate_HBR0p5_per_yr": 9.42e-06,
+      "collision_rate_HBR1p0_per_yr": 3.77e-05,
+      "alert_rate_max_HBR0p5_per_yr": 0.0346,
+      "alert_rate_max_HBR1p0_per_yr": 0.139,
+      "alerts_2yr_HBR0p5": 0.0693,
+      "alerts_2yr_HBR1p0": 0.277,
+      "sigma_at_max_alert_rate_HBR0p5_m": 21.4,
+      "sigma_at_max_alert_rate_HBR1p0_m": 42.9,
+      "sigma_limit_no_alert_HBR0p5_m": 35.4,
+      "examples_HBR0p5": {
+        "sigma_10m": {
+          "Pc_max": 0.00125,
+          "risk_removed_frac": 0.92,
+          "alerts_per_yr": 0.019
+        },
+        "sigma_20m": {
+          "Pc_max": 0.000313,
+          "risk_removed_frac": 0.68,
+          "alerts_per_yr": 0.0343
+        },
+        "sigma_35m": {
+          "Pc_max": 0.000102,
+          "risk_removed_frac": 0.02,
+          "alerts_per_yr": 0.00186
+        },
+        "sigma_50m": {
+          "Pc_max": 5e-05,
+          "risk_removed_frac": 0.0,
+          "alerts_per_yr": 0.0
+        },
+        "sigma_100m": {
+          "Pc_max": 1.25e-05,
+          "risk_removed_frac": 0.0,
+          "alerts_per_yr": 0.0
+        }
+      },
+      "check_risk_removed_sigma10_closed_form": 0.92,
+      "check_risk_removed_sigma10_monte_carlo": 0.92,
+      "sigma_eff_tracked_m2": 2.14,
+      "tracked_collision_rate_no_CA_per_yr": 2.57e-05,
+      "tracked_collisions_2yr_no_CA": 5.13e-05
+    },
+    "C3": {
+      "orbit_period_s": 5693.1,
+      "mean_motion_rad_s": 0.0011037,
+      "dv_per_CAM_allocation_m_s": 0.1,
+      "dv_for_500m_1orbit_mm_s": 29.3,
+      "dv_for_500m_1orbit_linear_mm_s": 29.3,
+      "dv_for_500m_2orbit_mm_s": 14.6,
+      "dv_for_500m_2orbit_linear_mm_s": 14.6,
+      "dv_for_500m_3orbit_mm_s": 9.8,
+      "dv_for_500m_3orbit_linear_mm_s": 9.8,
+      "alongtrack_km_dv0p1_lead6h": 6.83,
+      "alongtrack_km_dv0p1_lead12h": 13.15,
+      "alongtrack_km_dv0p1_lead24h": 25.6,
+      "alongtrack_km_dv0p1_lead48h": 51.55,
+      "radial_amplitude_dv0p1_m": 362.4,
+      "burn_time_dv0p1_BOL_s": 3.76,
+      "burn_time_dv0p1_EOL_s": 8.76,
+      "thrust_EOL_N": 0.14,
+      "timeline_12h_lead_left_h": 5.85,
+      "timeline_12h_alongtrack_km_dv0p1": 6.66,
+      "timeline_12h_dv_for_1km_mm_s": 15.0,
+      "missed_cam_tC_h": 17.65,
+      "missed_cam_P_fraction_ESA_example": 0.1,
+      "missed_cam_N_2yr_HBR1p0": 0.277,
+      "missed_cam_expected_HBR1p0": 0.0277
+    },
+    "C4": {
+      "B_6U_ESA_kg_m2": 40.6,
+      "lifetime_6U_513_mean_yr": 2.58,
+      "flux_eff_per_m2_yr_by_6U_mass": {
+        "m8kg": 0.000519,
+        "m10kg": 0.000415,
+        "m12kg": 0.000346
+      },
+      "flux_eff_nominal_per_m2_yr": 0.000415,
+      "check_DISCOS_ratio": 33.1,
+      "check_flux_DISCOS_ratio_per_m2_yr": 0.000396,
+      "S_1cm_equiv_km3": 1.73e-06,
+      "ESSB_5333b_threshold_km3": 1e-07,
+      "impact_rate_1cm_per_yr_A0p214": 8.89e-05,
+      "Pc_ops_2yr": 0.000178,
+      "Pc_postEOL_natural_mean": 0.00044,
+      "Pc_postEOL_natural_solmin": 0.00126,
+      "Pc_postEOL_disposal_mean": 0.00013,
+      "Pc_postEOL_disposal_solmin": 0.000371,
+      "lifetimes_used_yr": [
+        4.95,
+        14.15,
+        1.46,
+        4.17
+      ],
+      "check_area_independence_EOSAT1_vs_6U_mass_ratio": 1.2,
+      "check_Pc_EOSAT1_by_mass_scaling_from_ESA_curve": 0.00044,
+      "ratio_untracked_to_tracked_rate": 3.5
+    },
+    "C5": {
+      "natural_mean": {
+        "lifetime_yr": 4.95,
+        "years_in_450_500km": 2.31,
+        "integral_S_dt_km3_yr": 8.94e-07,
+        "expected_collisions_no_CA": 0.00652,
+        "expected_collisions_no_CA_in_450_500": 0.00645,
+        "upper_bound_CAMs_imposed_on_others_Pth1e-4": 23.7
+      },
+      "natural_solmin": {
+        "lifetime_yr": 14.15,
+        "years_in_450_500km": 6.6,
+        "integral_S_dt_km3_yr": 2.55e-06,
+        "expected_collisions_no_CA": 0.0186,
+        "expected_collisions_no_CA_in_450_500": 0.0184,
+        "upper_bound_CAMs_imposed_on_others_Pth1e-4": 67.8
+      },
+      "disposal_mean": {
+        "lifetime_yr": 1.46,
+        "years_in_450_500km": 0.25,
+        "integral_S_dt_km3_yr": 1.51e-07,
+        "expected_collisions_no_CA": 0.0008,
+        "expected_collisions_no_CA_in_450_500": 0.000769,
+        "upper_bound_CAMs_imposed_on_others_Pth1e-4": 2.83
+      },
+      "disposal_solmin": {
+        "lifetime_yr": 4.17,
+        "years_in_450_500km": 0.73,
+        "integral_S_dt_km3_yr": 4.32e-07,
+        "expected_collisions_no_CA": 0.00229,
+        "expected_collisions_no_CA_in_450_500": 0.0022,
+        "upper_bound_CAMs_imposed_on_others_Pth1e-4": 8.08
+      }
+    }
+  }
+}

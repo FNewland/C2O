@@ -1,0 +1,43 @@
+{
+ "drag_rate_m_s_per_yr": 7.556890339452003,
+ "aD_m_s2": 2.394634046775421e-07,
+ "v_m_s": 7605.424262664998,
+ "lines": {
+  "Drag make-up, 2 years": 15.113780678904005,
+  "SMA/LTAN biasing": 3.0,
+  "Collision avoidance (6 events)": 0.6,
+  "Commissioning and calibration": 1.0,
+  "Eccentricity control": 1.5,
+  "End-of-life disposal 513 -> 390 km perigee": 34.32036944992615
+ },
+ "subtotal": 55.534150128830156,
+ "margin5": 2.776707506441508,
+ "reserve10": 5.831085763527167,
+ "total": 64.14194339879883,
+ "cap_mean_isp": 66.88412972531356,
+ "cap_blowdown": 65.78622977694874,
+ "cap_blowdown_5g_floor": 64.98528029982468,
+ "floor_loss_m_s": 0.800949477124064,
+ "margin_mean": 2.7421863265147266,
+ "margin_mean_pct": 4.2751843508472165,
+ "margin_bd": 1.6442863781499142,
+ "margin_bd_pct": 2.563511940894367,
+ "margin_floor": 0.8433369010258502,
+ "factor": 1.1550000000000002,
+ "disposal_reserve_policy": 37.752406394918765,
+ "isp_mean": 208.0,
+ "propellant_check": {
+  "active_dv_with_margins": 24.501916684134134,
+  "active_used_kg": 0.14515047170783368,
+  "p_after_active_bar": 14.735054144828869,
+  "disposal_used_kg": 0.21142089996209015,
+  "left_after_disposal_kg": 0.04342862833007618,
+  "p_after_disposal_bar": 9.949439071929067,
+  "left_after_disposal_margins_kg": 0.010262810161781192,
+  "disposal_margin_share_m_s": 5.319657264738561
+ },
+ "tank": {
+  "prop_volume_cm3": 322.5806451612903,
+  "ullage_cm3": 237.4193548387097
+ }
+}

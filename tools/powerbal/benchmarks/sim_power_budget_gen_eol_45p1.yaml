@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: sim-power-budget-gen-eol-45p1
+title: EOSAT-1 EOL generation at the simulator's worst beta (-31.2 deg), cylindrical shadow, vs sim/tools/power_budget.py
+method: c2o_powerbal.benchfns:gen_orbit_average
+inputs: {k: 267.18462671 W/m2, beta: -31.2 deg, alt: 493.79 km, px: 0.060 m2, mx: 0.060 m2, py: 0.030 m2, my: 0.030 m2, pz: 0.018 m2, mz: 0 m2, wings: 0.240 m2}
+input_dims: {k: irradiance, beta: angle, alt: length, px: area, mx: area, py: area, my: area, pz: area, mz: area, wings: area}
+output_unit: W
+expected: 45.1
+tolerance: {rel: 0.02}
+citation: consistency with sim/tools/power_budget.py (45.1 W EOL at beta -31.2 deg), recorded in sim/configs/eosat1/subsystems/eps.yaml and books/S3 NUMBERS H3.2; TOOL_MAP T7 tolerance 2 %
+date_checked: '2026-12-04'
+status: consistency
+note: 'The tool is about 1.3 % high; S3 ch. 13 attributes the offset to the simulator parking the drive through eclipse (finding S3-DR-23). Live run: c2o-powerbal crosscheck.'

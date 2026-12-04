@@ -1,0 +1,13 @@
+F1 fit residual 0.050 mm, 0.0001 mm/s; a before 6871.9289 km, after 6873.4553 km, da 1526.4 m
+F1 check 2 a dv / v (circular, WGS-72 mu): 1533.9 m
+F1 new TLE:
+    1 99001U 26001A   26232.75000000  .00000100  00000-0  10000-4 0  9991
+    2 99001  97.3900 120.2464 0001189 312.4142 338.3061 15.23492379    14
+F2 new elset vs numerical post-burn: +1.57 h RIC [  0.2 -81.8  -0.4] m
+F2 new elset vs numerical post-burn: +6.00 h RIC [  12.  -336.     1.3] m
+F2 new elset vs numerical post-burn: +24.00 h RIC [   11.7 -1137.3     7.7] m
+F2 old elset vs numerical unburned: +1.57 h RIC [-1.000e-01 -1.269e+02  2.000e-01] m
+F2 old elset vs numerical unburned: +6.00 h RIC [  15.6 -509.2   -1.2] m
+F2 old elset vs numerical unburned: +24.00 h RIC [   16.9 -1795.7     9.2] m
+F3 old minus new elset at +24 h: RIC [-5.07300e+00  2.16009e+02 -4.80000e-02] km; linear rule 3 pi da x orbits = 219.24 km; time offset 28.4 s
+F4 B* old 1.00e-05, new 1.00e-05; epoch of new elset 2461273.25000 (burn at JD 2461273.25000)

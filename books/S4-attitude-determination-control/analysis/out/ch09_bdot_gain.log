@@ -1,0 +1,9 @@
+k 1.0e+05: mean 6775 s, range 4274 .. 8468 s, not converged 0/8
+k 2.0e+05: mean 3619 s, range 2884 .. 4483 s, not converged 0/8
+k 5.0e+05: mean 3113 s, range 1910 .. 4550 s, not converged 0/8
+k 1.0e+06: mean 1916 s, range 764 .. 2898 s, not converged 0/8
+k 1.5e+06: mean 2219 s, range 707 .. 3677 s, not converged 0/8
+k 2.5e+06: mean 3855 s, range 671 .. 5558 s, not converged 0/8
+k 4.0e+06: mean 5637 s, range 661 .. 8189 s, not converged 0/8
+planar optimum k* = 2 w_B I / B^2 with I_max 0.180: 5.22e+05 A m2 (T/s)^-1
+planar optimum k* = 2 w_B I / B^2 with I_min 0.060: 1.74e+05 A m2 (T/s)^-1

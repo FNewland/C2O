@@ -1,0 +1,78 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NTIP and time  0.1000000E+01
+
+        44  2.203912E-16 -5.562564E-11  3.376444E-02
+
+                        S T E P       2
+
+
+     E I G E N V A L U E   O U T P U T
+
+ MODE NO    EIGENVALUE                       FREQUENCY   
+                                     REAL PART            IMAGINARY PART
+                           (RAD/TIME)      (CYCLES/TIME     (RAD/TIME)
+
+      1   0.5958140E+04   0.7718899E+02   0.1228501E+02   0.0000000E+00
+      2   0.1467163E+06   0.3830357E+03   0.6096202E+02   0.0000000E+00
+      3   0.2339919E+06   0.4837271E+03   0.7698756E+02   0.0000000E+00
+      4   0.1834576E+07   0.1354465E+04   0.2155699E+03   0.0000000E+00
+
+     P A R T I C I P A T I O N   F A C T O R S
+
+MODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION
+
+      1  -0.2342775E-14  -0.1758047E-09   0.1120637E+00   0.5603185E-03  -0.2984314E-01  -0.4660261E-10
+      2   0.2883358E-15   0.1122608E+00   0.1243794E-09   0.6575076E-10  -0.4254562E-10   0.2985944E-01
+      3  -0.1528434E-13  -0.9264922E-10  -0.6211691E-01  -0.3105845E-03   0.4829538E-02  -0.2500310E-10
+      4   0.2545625E-14   0.9639748E-11  -0.3644649E-01  -0.1822325E-03   0.1746658E-02   0.2178556E-11
+
+     E F F E C T I V E   M O D A L   M A S S
+
+MODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION
+
+      1   0.5488593E-29   0.3090731E-19   0.1255827E-01   0.3139568E-06   0.8906129E-03   0.2171804E-20
+      2   0.8313755E-31   0.1260249E-01   0.1547023E-19   0.4323163E-20   0.1810130E-20   0.8915859E-03
+      3   0.2336110E-27   0.8583878E-20   0.3858510E-02   0.9646275E-07   0.2332444E-04   0.6251552E-21
+      4   0.6480209E-29   0.9292473E-22   0.1328347E-02   0.3320867E-07   0.3050813E-05   0.4746104E-23
+TOTAL     0.2456629E-27   0.1260249E-01   0.1774513E-01   0.4436283E-06   0.9169881E-03   0.8915859E-03
+
+     T O T A L   E F F E C T I V E   M A S S
+
+MODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION
+
+          0.2034065E-01   0.2034065E-01   0.2037874E-01   0.6860717E-06   0.9184627E-03   0.9191339E-03
+
+
+                    E I G E N V A L U E    N U M B E R     1
+
+
+ displacements (vx,vy,vz) for set NTIP and time  0.2000000E+01
+
+        44 -3.231720E-13 -2.146599E-08  1.397415E+01
+
+                    E I G E N V A L U E    N U M B E R     2
+
+
+ displacements (vx,vy,vz) for set NTIP and time  0.2000000E+01
+
+        44  4.647093E-14  1.394493E+01  3.496430E-08
+
+                    E I G E N V A L U E    N U M B E R     3
+
+
+ displacements (vx,vy,vz) for set NTIP and time  0.2000000E+01
+
+        44 -1.090399E-12 -1.208236E-08  1.397377E+01
+
+                    E I G E N V A L U E    N U M B E R     4
+
+
+ displacements (vx,vy,vz) for set NTIP and time  0.2000000E+01
+
+        44  3.659503E-13  5.618405E-10 -1.397387E+01

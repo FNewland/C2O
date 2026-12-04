@@ -1,0 +1,292 @@
+[
+  {
+    "method": "Log\u2013log PSD integration",
+    "benchmark": "GEVS Table 2.4-4 workmanship, published 6.8 g rms",
+    "reference": 6.8,
+    "value": 6.789244567073062,
+    "unit": "g rms",
+    "diff": "-0.158 %",
+    "script": "00_baseline_check.py",
+    "note": "published value rounded to 0.1 g"
+  },
+  {
+    "method": "Log\u2013log PSD integration",
+    "benchmark": "GEVS Table 2.4-3 qualification, published 14.1 g rms",
+    "reference": 14.1,
+    "value": 14.124642924496184,
+    "unit": "g rms",
+    "diff": "+0.175 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "Log\u2013log PSD integration",
+    "benchmark": "GEVS Table 2.4-3 acceptance, published 10.0 g rms",
+    "reference": 10.0,
+    "value": 9.98763079374984,
+    "unit": "g rms",
+    "diff": "-0.124 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "Log\u2013log PSD integration",
+    "benchmark": "SpaceX RPUG v11 Table 4-6 MPE, published 5.57 g rms",
+    "reference": 5.57,
+    "value": 5.567822766518718,
+    "unit": "g rms",
+    "diff": "-0.039 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "Log\u2013log PSD integration",
+    "benchmark": "Same MPE, numerical trapezoid on 200 001 log points",
+    "reference": 5.567822767073174,
+    "value": 5.567822766518718,
+    "unit": "g rms",
+    "diff": "-0.000 %",
+    "script": "chApp_C_derivation_checks.py",
+    "note": "second method"
+  },
+  {
+    "method": "Margin of +3 dB",
+    "benchmark": "GEVS 2.4-3 qualification / acceptance ratio = \u221a2",
+    "reference": 1.4142135623730951,
+    "value": 1.414213562373095,
+    "unit": "\u2014",
+    "diff": "-0.000 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "Plate frequency, closed form",
+    "benchmark": "SSSS plate (NASA SP-160 form) vs FD eigen-solve, Richardson",
+    "reference": 47.57262450381091,
+    "value": 47.57247081179404,
+    "unit": "Hz",
+    "diff": "-0.000 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "Plate frequency, Rayleigh\u2013Ritz",
+    "benchmark": "SSSS closed form vs Legendre Ritz",
+    "reference": 47.57262450381091,
+    "value": 47.57262450327833,
+    "unit": "Hz",
+    "diff": "-0.000 %",
+    "script": "ch06_plates.py",
+    "note": ""
+  },
+  {
+    "method": "Plate with point support",
+    "benchmark": "SSSS + centre point: Ritz vs FD Richardson",
+    "reference": 86.37841940721113,
+    "value": 86.37905752585077,
+    "unit": "Hz",
+    "diff": "+0.001 %",
+    "script": "ch06_plates.py",
+    "note": ""
+  },
+  {
+    "method": "CalculiX S8R shell, modal",
+    "benchmark": "SSSS plate closed form, 1664 elements",
+    "reference": 47.5726245038109,
+    "value": 47.45099,
+    "unit": "Hz",
+    "diff": "-0.256 %",
+    "script": "ch10_fe_benchmarks.py",
+    "note": "CalculiX 2.21, Gmsh 4.15.2"
+  },
+  {
+    "method": "CalculiX S4 shell, modal",
+    "benchmark": "SSSS plate closed form, 1664 elements",
+    "reference": 47.5726245038109,
+    "value": 47.56944,
+    "unit": "Hz",
+    "diff": "-0.007 %",
+    "script": "ch10_fe_benchmarks.py",
+    "note": ""
+  },
+  {
+    "method": "CalculiX B32, static",
+    "benchmark": "Cantilever tip deflection, closed form",
+    "reference": 0.03418960669456066,
+    "value": 0.03306458,
+    "unit": "m",
+    "diff": "-3.291 %",
+    "script": "ch10_fe_benchmarks.py",
+    "note": ""
+  },
+  {
+    "method": "CalculiX B32, modal",
+    "benchmark": "Cantilever first frequency, closed form",
+    "reference": 12.183006387274158,
+    "value": 12.45718,
+    "unit": "Hz",
+    "diff": "+2.250 %",
+    "script": "ch10_fe_benchmarks.py",
+    "note": ""
+  },
+  {
+    "method": "CalculiX S8R, static",
+    "benchmark": "Cantilever tip deflection, closed form",
+    "reference": 0.03418960669456066,
+    "value": 0.03376444,
+    "unit": "m",
+    "diff": "-1.244 %",
+    "script": "ch10_fe_benchmarks.py",
+    "note": ""
+  },
+  {
+    "method": "CalculiX S8R, modal",
+    "benchmark": "Cantilever first frequency, closed form",
+    "reference": 12.183006387274158,
+    "value": 12.28501,
+    "unit": "Hz",
+    "diff": "+0.837 %",
+    "script": "ch10_fe_benchmarks.py",
+    "note": ""
+  },
+  {
+    "method": "Clamped plate bending (FD)",
+    "benchmark": "Clamped square, edge moment \u03b2: 41 vs 81 nodes vs Richardson",
+    "reference": 0.05133124811993184,
+    "value": 0.0512936606669104,
+    "unit": "\u2014",
+    "diff": "-0.073 %",
+    "script": "ch12_tank.py",
+    "note": "bounded by clamped strip 1/12"
+  },
+  {
+    "method": "ECSS factor chain",
+    "benchmark": "ECSS-E-ST-32-10 Tables 4-1\u20134-3: 1.25 \u00d7 1.0 \u00d7 1.2 \u00d7 1.1",
+    "reference": 1.65,
+    "value": 1.6500000000000001,
+    "unit": "\u2014",
+    "diff": "+0.000 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "ECSS factor chain",
+    "benchmark": "Same, ultimate 1.25 \u00d7 1.0 \u00d7 1.2 \u00d7 1.25",
+    "reference": 1.875,
+    "value": 1.875,
+    "unit": "\u2014",
+    "diff": "+0.000 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "ECSS factor chain",
+    "benchmark": "Correlated, KM 1.0: 1.375 / 1.5625",
+    "reference": 1.5625,
+    "value": 1.5625,
+    "unit": "\u2014",
+    "diff": "+0.000 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "Margin recomputation (K_M 1.2 \u2192 1.0)",
+    "benchmark": "Rail-end margin: Ch. 4 direct vs Ch. 14 rescaling",
+    "reference": 42.9674119630923,
+    "value": 42.96741196309231,
+    "unit": "\u2014",
+    "diff": "+0.000 %",
+    "script": "ch14_final_margins.py",
+    "note": ""
+  },
+  {
+    "method": "Miles' equation",
+    "benchmark": "Exact SDOF integral over the EOSAT-1 envelope (WE 9.1)",
+    "reference": 13.740794825106398,
+    "value": 13.729368492956537,
+    "unit": "g rms",
+    "diff": "-0.083 %",
+    "script": "00_baseline_check.py",
+    "note": ""
+  },
+  {
+    "method": "SDOF integral",
+    "benchmark": "Closed form \u03c0 f_n (1 + 4\u03b6\u00b2)/(4\u03b6) vs quadrature",
+    "reference": 4759.512870188537,
+    "value": 4759.512870188539,
+    "unit": "Hz",
+    "diff": "+0.000 %",
+    "script": "chApp_C_derivation_checks.py",
+    "note": ""
+  },
+  {
+    "method": "Effective mass",
+    "benchmark": "2-DOF: \u03a3 m_eff = total mass",
+    "reference": 11.1,
+    "value": 11.100000000000001,
+    "unit": "kg",
+    "diff": "+0.000 %",
+    "script": "chApp_C_derivation_checks.py",
+    "note": ""
+  },
+  {
+    "method": "Effective mass",
+    "benchmark": "EOSAT-1 X model: \u03a3 m_eff + support mass = 12.40 kg",
+    "reference": 12.4,
+    "value": 12.400000000000006,
+    "unit": "kg",
+    "diff": "+0.000 %",
+    "script": "ch08_dynamics.py",
+    "note": ""
+  },
+  {
+    "method": "Deployed-wing model",
+    "benchmark": "Rigid-wing limit vs closed form",
+    "reference": 1.4255996844118624,
+    "value": 1.425599721101534,
+    "unit": "Hz",
+    "diff": "+0.000 %",
+    "script": "ch08_dynamics.py",
+    "note": ""
+  },
+  {
+    "method": "Rayleigh quotient",
+    "benchmark": "Cantilever + tip mass, static shape vs 200-element eigen-solve (upper bound)",
+    "reference": 128.5985701527988,
+    "value": 128.9249232191772,
+    "unit": "Hz",
+    "diff": "+0.254 %",
+    "script": "chApp_C_derivation_checks.py",
+    "note": ""
+  },
+  {
+    "method": "Stick model (Ch. 14)",
+    "benchmark": "Rigid rail ends reproduce Ch. 8 WE 8.1 first mode",
+    "reference": 122.45678166471619,
+    "value": 122.45678110218526,
+    "unit": "Hz",
+    "diff": "-0.000 %",
+    "script": "ch14_correlation.py",
+    "note": ""
+  },
+  {
+    "method": "Model updating",
+    "benchmark": "Recovered k_im scale vs synthetic truth 0.80",
+    "reference": 0.8,
+    "value": 0.8032724528518591,
+    "unit": "\u2014",
+    "diff": "+0.409 %",
+    "script": "ch14_correlation.py",
+    "note": "k_\u03b8 unidentified (0.161 vs 0.40)"
+  },
+  {
+    "method": "SRS by SDOF integration",
+    "benchmark": "Half-sine pulse, undamped SRS at 100 Hz vs residual closed form",
+    "reference": 39.627354845631395,
+    "value": 39.627035464924816,
+    "unit": "g",
+    "diff": "-0.001 %",
+    "script": "ch09_srs.py",
+    "note": ""
+  }
+]

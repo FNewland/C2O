@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "generator": "x^7+x^6+x^2+1",
+    "n_random": 10000,
+    "n_edge": 6,
+    "seed": 20261201,
+    "decoder_blocks": 200
+  },
+  "reference_codewords_zero_syndrome": "10006/10006",
+  "sim_vs_ccsds_mismatches": "10006/10006",
+  "parity_all_zero_data": {
+    "ccsds": "0xFE",
+    "sim": "0x01"
+  },
+  "sim_checker_accepts_standard_blocks": "0/10006",
+  "sim_corrector_on_standard_blocks_500": {
+    "rejected": 259,
+    "accepted_with_wrong_data": 241
+  },
+  "sim_self_consistency_pass": "10006/10006",
+  "decoder_single_errors_corrected": "12600/12600",
+  "decoder_double_errors": {
+    "total": 390600,
+    "detected": 390600,
+    "miscorrected": 0
+  },
+  "filler_bit_flip_seen_as_clean": "200/200",
+  "ghdl": {
+    "available": true,
+    "returncode": 0,
+    "result_line": "pass=1000 fail=0",
+    "version": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "log_tail": [
+      "RESULT pass=1000 fail=0"
+    ],
+    "result_line_sim_vectors": "pass=0 fail=1000"
+  }
+}

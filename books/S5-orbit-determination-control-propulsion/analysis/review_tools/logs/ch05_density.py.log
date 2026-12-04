@@ -1,0 +1,12 @@
+D1 F10.7= 70: pymsis global mean 7.9741e-14  spacecdf table 8.2056e-14  ratio 0.9718
+D1 F10.7=140: pymsis global mean 5.2970e-13  spacecdf table 5.3452e-13  ratio 0.9910
+D1 F10.7=200: pymsis global mean 1.3494e-12  spacecdf table 1.3541e-12  ratio 0.9966
+D2 F10.7=140 equinox grid at 513 km: min 3.153e-13 max 1.251e-12 ratio 3.97
+D3 ratio rho(F200)/rho(F70) at 513 km (pymsis) 16.92
+D3 design density 6.45e-13 equals global-mean NRLMSIS 2.1 at F10.7 = 150.5
+D4 storm Ap=100 vs Ap=12 at F10.7=140, 513 km: 8.012e-13 / 5.297e-13 = 1.51
+   h=300 km: F70 8.123e-12  F140 2.134e-11  F200 3.541e-11
+   h=400 km: F70 7.704e-13  F140 3.290e-12  F200 6.768e-12
+   h=450 km: F70 2.691e-13  F140 1.427e-12  F200 3.236e-12
+   h=513 km: F70 7.974e-14  F140 5.297e-13  F200 1.349e-12
+   h=600 km: F70 1.954e-14  F140 1.489e-13  F200 4.361e-13

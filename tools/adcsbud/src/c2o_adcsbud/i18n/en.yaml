@@ -1,0 +1,153 @@
+adcsbud.checks: Checks
+adcsbud.pass: pass
+adcsbud.fail: FAIL
+adcsbud.result: Result
+adcsbud.methods: Method status
+adcsbud.status.benchmarked: reproduces a published open benchmark (VALIDATION.md)
+adcsbud.status.estimate: engineering estimate
+adcsbud.estimate_note: "Engineering estimate: no published open benchmark is reproduced for this method yet, so its numbers may not close a verification item (TOOL_MAP principle 6)."
+adcsbud.method.gravity_gradient: Gravity-gradient torque
+adcsbud.method.aerodynamic: Aerodynamic torque
+adcsbud.method.solar_pressure: Solar radiation pressure torque
+adcsbud.method.magnetic: Residual-dipole torque
+adcsbud.method.momentum: Momentum accumulation
+adcsbud.method.wheels: Reaction-wheel envelope and desaturation trigger
+adcsbud.method.magnetorquers: Magnetorquer sizing
+adcsbud.method.slew: Slew time
+adcsbud.method.pointing: Pointing error budget
+adcsbud.method.stability: Stability helpers (deadband drift, imbalance allocation)
+adcsbud.numbers_written: "NUMBERS rows written to {path}"
+adcsbud.figure_written: "figure written to {path}"
+adcsbud.axis.orbits: Time (orbits)
+adcsbud.axis.momentum: Wheel momentum |h| (mN m s)
+adcsbud.axis.torque: Worst-case torque (µN m)
+adcsbud.source.gg: Gravity gradient
+adcsbud.source.aero: Aerodynamic
+adcsbud.source.srp: Solar pressure
+adcsbud.source.mag: Residual dipole
+adcsbud.source.gyro: Gyroscopic (nominal frame rate)
+adcsbud.source.total: Total
+adcsbud.source.gravity_gradient: Gravity gradient
+adcsbud.source.aerodynamic: Aerodynamic
+adcsbud.source.solar_pressure: Solar pressure
+adcsbud.source.magnetic: Residual dipole
+adcsbud.status.short: benchmarked
+adcsbud.title.disturbances: Worst-case disturbance torques
+adcsbud.title.momentum: "Wheel momentum along the orbit, model {model}"
+adcsbud.title.actuators: Actuator sizing
+adcsbud.title.pointing: Pointing error budget
+adcsbud.row.sum: sum of magnitudes
+adcsbud.row.rss: RSS
+adcsbud.row.worst: worst direction
+adcsbud.lat.pole: magnetic pole
+adcsbud.lat.equator: magnetic equator
+adcsbud.kind.bias: bias
+adcsbud.kind.random: random
+adcsbud.kind.periodic: periodic
+adcsbud.kind.drift: drift
+adcsbud.h.source: Source
+adcsbud.h.torque_Nm: Torque (N m)
+adcsbud.h.torque_mNm: Torque (mN m)
+adcsbud.h.status: Status
+adcsbud.h.case: Case
+adcsbud.h.rho: Density (kg/m3)
+adcsbud.h.aero_torque: Aerodynamic torque (N m)
+adcsbud.h.momentum_orbit: Momentum (mN m s/orbit)
+adcsbud.h.peak_tau: Peak |tau| (N m)
+adcsbud.h.rms_tau: RMS |tau| (N m)
+adcsbud.h.h1: "|h| after 1 orbit (mN m s)"
+adcsbud.h.hend: "|h| after {n} orbits (mN m s)"
+adcsbud.h.hpeak: Peak |h| (mN m s)
+adcsbud.h.axis: Axis
+adcsbud.h.envelope: Envelope (mN m s)
+adcsbud.h.lp: Linear-programme check (mN m s)
+adcsbud.h.trigger: "Trigger at {f} % (mN m s)"
+adcsbud.h.slew: Slew
+adcsbud.h.angle: Angle (deg)
+adcsbud.h.time: Time (s)
+adcsbud.h.peak_rate: Peak rate (deg/s)
+adcsbud.h.peak_h: Peak momentum (mN m s)
+adcsbud.h.index: Index
+adcsbud.h.mean: "Mean ({u})"
+adcsbud.h.sigma: "Sigma ({u})"
+adcsbud.h.per_axis: "Per axis ({u})"
+adcsbud.h.los: "Line of sight ({u})"
+adcsbud.h.req: "Requirement ({u})"
+adcsbud.h.margin: Margin
+adcsbud.h.contributor: Contributor
+adcsbud.h.class: Class
+adcsbud.h.sigma_first: "Sigma ({u}, first index)"
+adcsbud.h.share: Share of variance
+adcsbud.n.worst: "worst-case {source} torque"
+adcsbud.n.rss: disturbance torque RSS
+adcsbud.n.bound: momentum bound RSS x period
+adcsbud.n.aero_secular: aerodynamic secular momentum per orbit
+adcsbud.n.mag_cyclic: magnetic cyclic momentum amplitude
+adcsbud.n.density: "aerodynamic torque, density case {name}"
+adcsbud.n.h1: "model {model}: |h| after 1 orbit, {source}"
+adcsbud.n.hend: "model {model}: |h| after {n} orbits, {source}"
+adcsbud.n.orbits_thr: "model {model}: orbits to {v} mN m s"
+adcsbud.n.envelope: "wheel momentum envelope {axis}"
+adcsbud.n.inscribed: wheel envelope, worst direction (inscribed)
+adcsbud.n.trigger: "desaturation trigger at {f} % on the most-loaded wheel, {axis}"
+adcsbud.n.trigger_worst: desaturation trigger, worst direction
+adcsbud.n.orbits_trigger: "orbits to the trigger, {name} ({d})"
+adcsbud.n.mtq_torque: magnetorquer torque, equator field (pole in the check column)
+adcsbud.n.dump: "dump time lower bound, {v} mN m s"
+adcsbud.n.gain: desaturation gain / field sweep rate 2n
+adcsbud.n.dipole_need: magnetorquer dipole needed for the disturbance
+adcsbud.n.dipole_orbit: magnetorquer dipole to dump one orbit's momentum
+adcsbud.n.slew_time: "slew {name}: time"
+adcsbud.n.slew_h: "slew {name}: peak momentum"
+adcsbud.n.max_offset: largest thrust offset for one burn
+adcsbud.n.thrust_torque: thrust misalignment torque
+adcsbud.n.impulse: angular impulse per burn
+adcsbud.n.per_axis: "{b} {i} per axis ({conf})"
+adcsbud.n.los: "{b} {i} line of sight ({m})"
+adcsbud.n.deadband: "deadband drift in the window, {name}"
+adcsbud.n.ud: "allowed dynamic imbalance, {name}"
+adcsbud.n.us: "allowed static imbalance, {name}"
+adcsbud.n.rate_gate: motion at the rate gate over the window
+adcsbud.c.gg: "vector form, maximum over 65 341 nadir directions {v} N m"
+adcsbud.c.aero: "1/2 rho v^2 Cd A d with v = sqrt(mu/r)"
+adcsbud.c.srp: "(S/c) A Cr d, S = {s} W/m2"
+adcsbud.c.mag: "|D| B, B = {b} uT ({lat}); A m2 x T = N m"
+adcsbud.c.sum_bound: "the sum {v} N m is the upper bound"
+adcsbud.c.period: "period {P} s ({src})"
+adcsbud.c.aero_period: T_aero x period
+adcsbud.c.mag_cyclic: T_mag / 2n (torque at twice the orbit rate)
+adcsbud.c.linear_rho: "linear in rho: {k} N m per kg/m3"
+adcsbud.c.peak_tau: "peak |tau| {v} N m"
+adcsbud.c.peak_h: "peak |h| {v} mN m s"
+adcsbud.c.growth: "mean growth {v} mN m s/orbit, linear extrapolation"
+adcsbud.c.lp: "linear programme {v}"
+adcsbud.c.facets: exact, from the zonotope facets
+adcsbud.c.bisection: closed form equals bisection
+adcsbud.c.sphere: 4000-point Fibonacci sphere
+adcsbud.c.orbits_vs: "{v} orbits against at least {lim}"
+adcsbud.c.pole: "pole field {v} N m"
+adcsbud.c.dump: "H / (m B): the torque is perpendicular to B, so the real dump takes longer"
+adcsbud.c.dipole_need: "margin x T/B; capability {m} A m2 ({r}x)"
+adcsbud.c.stepped: "time-stepped {v} s"
+adcsbud.c.i_rate: I x peak rate
+adcsbud.c.offset: "{f} % of the envelope / (m dv)"
+adcsbud.c.impulse: "d m dv, independent of the thrust profile"
+adcsbud.c.mu_sigma: "mean {m} + {n} x sigma {s}"
+adcsbud.c.per_axis: "per axis {v}"
+adcsbud.c.exit: "leaves the band after {v} s"
+adcsbud.c.rate_window: rate x window
+adcsbud.basis.estimate: engineering estimate (no published numerical benchmark)
+adcsbud.basis.bound: "engineering estimate: whole RSS torque held constant in the body frame"
+adcsbud.basis.along: "engineering estimate: no published benchmark for the along-orbit route"
+adcsbud.basis.linear: "engineering estimate: linear extrapolation"
+adcsbud.basis.constant: "engineering estimate: constant growth"
+adcsbud.basis.rigid: "engineering estimate: rigid body above the control bandwidth"
+adcsbud.k.gg_search: "gravity gradient: closed form equals the vector-form search"
+adcsbud.k.max_rss: RSS disturbance within the allowed torque
+adcsbud.k.threshold: momentum threshold not reached too early
+adcsbud.k.interval: "desaturation interval, {name}"
+adcsbud.k.dipole: magnetorquer dipole covers the disturbance
+adcsbud.k.slew: "slew {name}: momentum within the wheel envelope"
+adcsbud.k.thrust: "thrust misalignment: one burn fits in {f} % of the {axis} envelope"
+adcsbud.k.req: "{b}: {i} within the requirement"
+adcsbud.line: "{a}: {b}"

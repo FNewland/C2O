@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-c6-eosat1-power-margin
+title: EOSAT-1 EOL power margin against capability, worst beta, nominal imaging (D2 case C-6)
+method: c2o_se_trace.benchfns:eosat1_budget
+inputs: {file: eosat1_power.yaml, review: AR, policy: gsfc_std_1000_rev_i, key: margin_vs_capability_pct}
+output_unit: "%"
+expected: 41.2
+tolerance: {abs: 0.05}
+citation: "consistency with books/D2 NUMBERS.md 2.3 (41.2 %; 45.1 W generation, 26.5 W load from sim/tools/power_budget.py via O1 numbers.json)"
+date_checked: 2026-12-04
+status: consistency

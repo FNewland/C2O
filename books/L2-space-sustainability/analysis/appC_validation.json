@@ -1,0 +1,97 @@
+{
+  "V1_closed_form": [
+    {
+      "h0_km": 513.0,
+      "h_end_km": 450.0,
+      "H_km": 63.822,
+      "closed_form_yr": 3.3183,
+      "numeric_yr": 3.3247,
+      "diff_pct": -0.19
+    },
+    {
+      "h0_km": 513.0,
+      "h_end_km": 300.0,
+      "H_km": 63.822,
+      "closed_form_yr": 5.1015,
+      "numeric_yr": 5.1224,
+      "diff_pct": -0.41
+    },
+    {
+      "h0_km": 400.0,
+      "h_end_km": 300.0,
+      "H_km": 58.515,
+      "closed_form_yr": 0.611,
+      "numeric_yr": 0.6126,
+      "diff_pct": -0.27
+    }
+  ],
+  "V2_regression": {
+    "nat_mean": 4.95,
+    "nat_min": 14.15,
+    "res_mean": 1.46,
+    "res_min": 4.17
+  },
+  "V2_expected": {
+    "nat_mean": 4.95,
+    "nat_min": 14.15,
+    "res_mean": 1.46,
+    "res_min": 4.17
+  },
+  "V2_pass": true,
+  "V2_ratio_nat": 2.857,
+  "V2_ratio_expected_1_over_0p35": 2.857,
+  "V3_weights_sum": 1.0,
+  "V3_factors": [
+    0.5,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "V3_atp_hand": {
+    "natural_mean": 0.4865,
+    "disposal_mean": 0.2422,
+    "natural_solmin": 1.1305,
+    "disposal_solmin": 0.4319
+  },
+  "present_ch08_demise_screen.out.json": true,
+  "ch08_demise_screen.out.json:benchmark_steel_flywheel": [
+    {
+      "m_kg": 0.1,
+      "demised": true,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 0.25,
+      "demised": true,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 0.5,
+      "demised": true,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 1.0,
+      "demised": false,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 1.5,
+      "demised": false,
+      "ratio": 0.91
+    },
+    {
+      "m_kg": 2.0,
+      "demised": false,
+      "ratio": 0.85
+    },
+    {
+      "m_kg": 3.0,
+      "demised": false,
+      "ratio": 0.78
+    }
+  ],
+  "present_ch05_lifetime_compliance.out.json": true,
+  "present_ch11_brightness.out.json": true,
+  "present_ch12_lca_screen.out.json": true
+}

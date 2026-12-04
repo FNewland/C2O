@@ -1,0 +1,3 @@
+# L1 Chapter 6 — Sources re-verified (for the editor to merge into SOURCES.md)
+
+- **CDS-14.1** — Cal Poly, *CubeSat Design Specification*, Rev. 14.1 (CP-CDS-R14.1), February 2022. https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf (redirects to static1.squarespace.com). Open. Re-fetched 2026-12-01 (V; upgrades the inherited entry). Supports: 2.1.4 propulsion inhibits; 2.2.10 6U typical maximum 12.00 kg, heavier assessed per mission; 2.3.1 power off until deployment; 2.3.2 deployment switch; 2.3.5 RBF pin; 2.3.7 three independent RF inhibits (timer not an inhibit, note 2.3.7.2); 2.3.8 deployable inhibits; 2.4.1 licence documentation, note 2.4.1.1 IARU proof for amateur frequencies; 2.4.4 30-minute deployables; 2.4.5 no transmission before 45 minutes (Ch 6).

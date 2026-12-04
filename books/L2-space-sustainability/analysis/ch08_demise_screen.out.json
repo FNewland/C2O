@@ -1,0 +1,545 @@
+{
+  "breakup_state": {
+    "v0_m_s": 7832.032,
+    "gamma0_deg": -0.356,
+    "v_break_m_s": 6725.751,
+    "gamma_break_deg": -1.675,
+    "t_120_to_78_s": 611.294
+  },
+  "geometry": {
+    "r_tank_m": 0.0511,
+    "Al_tank_wall_mm": 2.03,
+    "r_flywheel_m": 0.0322,
+    "t_flywheel_mm": 3.87,
+    "check_I_disc_kgm2": 5.2e-05,
+    "t_lens_mm": 20.4,
+    "L_mtq_mm": 75.8
+  },
+  "screen": {
+    "Propellant tank (Al, X-3)": {
+      "beta_kg_m2": 21.91,
+      "Q_demise_kJ": 166.1,
+      "Q_absorbed_peak_kJ": 166.1,
+      "demise_ratio": 1.0,
+      "demised": true,
+      "demise_alt_km": 74.2,
+      "melt_reached": true,
+      "n": 1,
+      "mass_each_kg": 0.18
+    },
+    "Reaction-wheel flywheel (steel, X-5)": {
+      "beta_kg_m2": 54.65,
+      "Q_demise_kJ": 97.0,
+      "Q_absorbed_peak_kJ": 97.0,
+      "demise_ratio": 1.0,
+      "demised": true,
+      "demise_alt_km": 68.7,
+      "melt_reached": true,
+      "n": 4,
+      "mass_each_kg": 0.1
+    },
+    "Optical element (glass, X-4: 3 x 0.10 kg)": {
+      "beta_kg_m2": 56.12,
+      "Q_demise_kJ": 100.8,
+      "Q_absorbed_peak_kJ": 100.8,
+      "demise_ratio": 1.0,
+      "demised": true,
+      "demise_alt_km": 70.0,
+      "melt_reached": true,
+      "n": 3,
+      "mass_each_kg": 0.1
+    },
+    "Magnetorquer core (3, assumed 0.03 kg)": {
+      "beta_kg_m2": 59.81,
+      "Q_demise_kJ": 27.89,
+      "Q_absorbed_peak_kJ": 27.89,
+      "demise_ratio": 1.0,
+      "demised": true,
+      "demise_alt_km": 75.0,
+      "melt_reached": true,
+      "n": 3,
+      "mass_each_kg": 0.03
+    },
+    "18650 cell (8, assumed 0.045 kg, steel can)": {
+      "beta_kg_m2": 41.97,
+      "Q_demise_kJ": 65.16,
+      "Q_absorbed_peak_kJ": 65.16,
+      "demise_ratio": 1.0,
+      "demised": true,
+      "demise_alt_km": 73.1,
+      "melt_reached": true,
+      "n": 8,
+      "mass_each_kg": 0.045
+    },
+    "Structure rail (Al, 0.20 kg)": {
+      "beta_kg_m2": 67.16,
+      "Q_demise_kJ": 184.56,
+      "Q_absorbed_peak_kJ": 184.56,
+      "demise_ratio": 1.0,
+      "demised": true,
+      "demise_alt_km": 75.0,
+      "melt_reached": true,
+      "n": 1,
+      "mass_each_kg": 0.2
+    }
+  },
+  "heat_factor_sensitivity_demise_ratio": {
+    "x0.6": {
+      "Propellant tank (Al, X-3)": 1.0,
+      "Reaction-wheel flywheel (steel, X-5)": 0.9,
+      "Optical element (glass, X-4: 3 x 0.10 kg)": 1.0,
+      "Magnetorquer core (3, assumed 0.03 kg)": 1.0,
+      "18650 cell (8, assumed 0.045 kg, steel can)": 1.0,
+      "Structure rail (Al, 0.20 kg)": 1.0
+    },
+    "x1.0": {
+      "Propellant tank (Al, X-3)": 1.0,
+      "Reaction-wheel flywheel (steel, X-5)": 1.0,
+      "Optical element (glass, X-4: 3 x 0.10 kg)": 1.0,
+      "Magnetorquer core (3, assumed 0.03 kg)": 1.0,
+      "18650 cell (8, assumed 0.045 kg, steel can)": 1.0,
+      "Structure rail (Al, 0.20 kg)": 1.0
+    },
+    "x1.4": {
+      "Propellant tank (Al, X-3)": 1.0,
+      "Reaction-wheel flywheel (steel, X-5)": 1.0,
+      "Optical element (glass, X-4: 3 x 0.10 kg)": 1.0,
+      "Magnetorquer core (3, assumed 0.03 kg)": 1.0,
+      "18650 cell (8, assumed 0.045 kg, steel can)": 1.0,
+      "Structure rail (Al, 0.20 kg)": 1.0
+    }
+  },
+  "heat_factor_sensitivity_casualty": {
+    "x0.6": {
+      "survivors": {
+        "Reaction-wheel flywheel (steel, X-5)": {
+          "n": 4,
+          "KE_J": 43.7,
+          "A_c_m2": 1.6526
+        }
+      },
+      "A_c_m2": 1.6526,
+      "E_c": 2.66e-05
+    },
+    "x1.0": {
+      "survivors": {},
+      "A_c_m2": 0.0,
+      "E_c": 0.0
+    },
+    "x1.4": {
+      "survivors": {},
+      "A_c_m2": 0.0,
+      "E_c": 0.0
+    }
+  },
+  "casualty": {
+    "A_c_m2": 0.0,
+    "pop_density_per_km2": 16.08,
+    "E_c": 0.0,
+    "limit": 0.0001
+  },
+  "WE8_3": {
+    "m_ti_kg": 0.146,
+    "Ti": {
+      "beta_kg_m2": 17.72,
+      "Q_demise_kJ": 187.18,
+      "Q_absorbed_peak_kJ": 133.88,
+      "demise_ratio": 0.72,
+      "demised": false,
+      "melt_reached": true,
+      "impact_speed_m_s": 16.8,
+      "impact_KE_J": 20.6,
+      "counts_15J": true,
+      "A_proj_m2": 0.00821,
+      "casualty_area_m2": 0.477
+    },
+    "Al": {
+      "beta_kg_m2": 21.91,
+      "Q_demise_kJ": 166.1,
+      "Q_absorbed_peak_kJ": 166.1,
+      "demise_ratio": 1.0,
+      "demised": true,
+      "demise_alt_km": 74.2,
+      "melt_reached": true,
+      "n": 1,
+      "mass_each_kg": 0.18
+    },
+    "Ti_2mm": {
+      "beta_kg_m2": 35.44,
+      "Q_demise_kJ": 374.36,
+      "Q_absorbed_peak_kJ": 307.88,
+      "demise_ratio": 0.82,
+      "demised": false,
+      "melt_reached": true,
+      "impact_speed_m_s": 23.8,
+      "impact_KE_J": 82.6,
+      "counts_15J": true,
+      "A_proj_m2": 0.00821,
+      "casualty_area_m2": 0.477
+    },
+    "m_ti_2mm_kg": 0.291,
+    "E_c_Ti_1mm": 7.67e-06,
+    "E_c_Ti_2mm": 7.67e-06
+  },
+  "benchmark_steel_flywheel": [
+    {
+      "m_kg": 0.1,
+      "demised": true,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 0.25,
+      "demised": true,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 0.5,
+      "demised": true,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 1.0,
+      "demised": false,
+      "ratio": 1.0
+    },
+    {
+      "m_kg": 1.5,
+      "demised": false,
+      "ratio": 0.91
+    },
+    {
+      "m_kg": 2.0,
+      "demised": false,
+      "ratio": 0.85
+    },
+    {
+      "m_kg": 3.0,
+      "demised": false,
+      "ratio": 0.78
+    }
+  ],
+  "spheres": {
+    "Al alloy": [
+      {
+        "d_cm": 1,
+        "m_kg": 0.001,
+        "demised": true,
+        "alt_km": 77.1,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 2,
+        "m_kg": 0.011,
+        "demised": true,
+        "alt_km": 75.4,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 3,
+        "m_kg": 0.038,
+        "demised": true,
+        "alt_km": 73.3,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 4,
+        "m_kg": 0.09,
+        "demised": true,
+        "alt_km": 71.0,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 5,
+        "m_kg": 0.177,
+        "demised": true,
+        "alt_km": 68.4,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 6,
+        "m_kg": 0.305,
+        "demised": true,
+        "alt_km": 65.8,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 8,
+        "m_kg": 0.724,
+        "demised": true,
+        "alt_km": 60.3,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 10,
+        "m_kg": 1.414,
+        "demised": true,
+        "alt_km": 54.7,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 12,
+        "m_kg": 2.443,
+        "demised": true,
+        "alt_km": 48.7,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 15,
+        "m_kg": 4.771,
+        "demised": true,
+        "alt_km": 34.3,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 20,
+        "m_kg": 11.31,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.77
+      },
+      {
+        "d_cm": 25,
+        "m_kg": 22.089,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.62
+      },
+      {
+        "d_cm": 30,
+        "m_kg": 38.17,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.52
+      }
+    ],
+    "stainless steel": [
+      {
+        "d_cm": 1,
+        "m_kg": 0.004,
+        "demised": true,
+        "alt_km": 74.9,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 2,
+        "m_kg": 0.033,
+        "demised": true,
+        "alt_km": 69.7,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 3,
+        "m_kg": 0.112,
+        "demised": true,
+        "alt_km": 64.0,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 4,
+        "m_kg": 0.265,
+        "demised": true,
+        "alt_km": 58.2,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 5,
+        "m_kg": 0.517,
+        "demised": true,
+        "alt_km": 52.3,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 6,
+        "m_kg": 0.893,
+        "demised": true,
+        "alt_km": 46.3,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 8,
+        "m_kg": 2.118,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.92
+      },
+      {
+        "d_cm": 10,
+        "m_kg": 4.136,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.76
+      },
+      {
+        "d_cm": 12,
+        "m_kg": 7.148,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.66
+      },
+      {
+        "d_cm": 15,
+        "m_kg": 13.96,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.55
+      },
+      {
+        "d_cm": 20,
+        "m_kg": 33.091,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.42
+      },
+      {
+        "d_cm": 25,
+        "m_kg": 64.632,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.34
+      },
+      {
+        "d_cm": 30,
+        "m_kg": 111.684,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.29
+      }
+    ],
+    "Ti-6Al-4V": [
+      {
+        "d_cm": 1,
+        "m_kg": 0.002,
+        "demised": true,
+        "alt_km": 75.5,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 2,
+        "m_kg": 0.019,
+        "demised": true,
+        "alt_km": 71.0,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 3,
+        "m_kg": 0.063,
+        "demised": true,
+        "alt_km": 65.8,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 4,
+        "m_kg": 0.148,
+        "demised": true,
+        "alt_km": 60.2,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 5,
+        "m_kg": 0.29,
+        "demised": true,
+        "alt_km": 54.1,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 6,
+        "m_kg": 0.501,
+        "demised": true,
+        "alt_km": 46.3,
+        "ratio": 1.0
+      },
+      {
+        "d_cm": 8,
+        "m_kg": 1.188,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.83
+      },
+      {
+        "d_cm": 10,
+        "m_kg": 2.32,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.71
+      },
+      {
+        "d_cm": 12,
+        "m_kg": 4.008,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.63
+      },
+      {
+        "d_cm": 15,
+        "m_kg": 7.828,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.53
+      },
+      {
+        "d_cm": 20,
+        "m_kg": 18.556,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.42
+      },
+      {
+        "d_cm": 25,
+        "m_kg": 36.243,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.34
+      },
+      {
+        "d_cm": 30,
+        "m_kg": 62.628,
+        "demised": false,
+        "alt_km": null,
+        "ratio": 0.29
+      }
+    ]
+  },
+  "WE8_1": {
+    "areas_m2": [
+      0.01,
+      0.05,
+      0.2
+    ],
+    "A_c_m2": 2.265,
+    "A_c_sum_of_areas_plus_0p36_naive_m2": 0.62,
+    "single_fragment_limit_A_to_0_m2": 0.36,
+    "single_fragment_0p2_m2": 1.097
+  },
+  "P8_6": {
+    "A_c_m2": 27.13,
+    "E_c": 0.000436
+  },
+  "P8_1": {
+    "r_m": 0.0694,
+    "t_mm": 8.4,
+    "A_proj_m2": 0.0085,
+    "A_c_m2": 0.479
+  },
+  "latitude": {
+    "max_lat_deg": 82.61,
+    "pdf_norm_check": 1.0088,
+    "time_frac_poleward_60": 0.33,
+    "area_frac_poleward_60": 0.134,
+    "time_frac_within_30": 0.333,
+    "area_frac_within_30": 0.5
+  },
+  "text_checks": {
+    "sink_rate_120km_m_s": 48.7,
+    "rho_120km": 2.44e-08,
+    "A_c_limit_1e-4_m2": 6.22,
+    "A_c_limit_1e-6_m2": 0.0622,
+    "n_point_fragments_at_1e-4": 17.3,
+    "Ti_Ec_fraction_of_1e-4": 0.077,
+    "Ti_Ec_over_1e-6": 7.67,
+    "flywheel_x0p6_Ec_fraction_of_limit": 0.266,
+    "P8_1_surface_m2": 0.0339,
+    "time_frac_30_60": 0.337,
+    "area_frac_30_60": 0.366
+  },
+  "alumina_upper_bound_kg_per_4kg_Al": 7.56
+}

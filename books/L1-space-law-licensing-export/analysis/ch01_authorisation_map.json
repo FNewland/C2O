@@ -1,0 +1,232 @@
+{
+  "T0": "2026-08-20",
+  "problems": {
+    "P1.7_T0": "2027-03-15",
+    "P1.7_ops_licence_by": "2027-01-14",
+    "P1.7_ised_application_by": "2026-09-10",
+    "P1.7_rsssa_complete_by": "2026-07-18",
+    "P1.7_api_preferably_by": "2025-03-15",
+    "P1.7_api_plus_6mo_application_by": "2025-09-14",
+    "P1.3_consultation_to_decision_days_header": 474,
+    "P1.3_consultation_to_decision_days_metadata": 557,
+    "P1.4_D19_binding_from_header": "2028-04-01",
+    "P1.4_D19_binding_from_metadata": "2028-06-23",
+    "P1.4_ambiguity_days": 83
+  },
+  "reviews_D2_X07": {
+    "Phase B KO": "2024-01-08",
+    "SRR": "2024-03-18",
+    "PDR": "2024-07-15",
+    "CDR": "2025-03-17",
+    "QR": "2026-01-19",
+    "AR": "2026-05-11",
+    "ORR": "2026-06-22",
+    "FRR": "2026-07-27",
+    "LRR": "2026-08-18",
+    "T-0": "2026-08-20",
+    "CRR": "2026-09-17",
+    "ELR": "2028-08-21"
+  },
+  "phases": [
+    {
+      "phase": "0/A",
+      "start": "2023-01-09",
+      "end": "2024-01-08"
+    },
+    {
+      "phase": "B",
+      "start": "2024-01-08",
+      "end": "2024-07-15"
+    },
+    {
+      "phase": "C",
+      "start": "2024-07-15",
+      "end": "2025-03-17"
+    },
+    {
+      "phase": "D",
+      "start": "2025-03-17",
+      "end": "2026-08-20"
+    },
+    {
+      "phase": "E",
+      "start": "2026-08-20",
+      "end": "2028-08-21"
+    },
+    {
+      "phase": "F",
+      "start": "2028-08-21",
+      "end": "2030-02-05"
+    }
+  ],
+  "authorisations": [
+    {
+      "id": "A1",
+      "authorisation": "ITU advance publication (API) via ISED e-Submission, option A",
+      "authority": "ISED / ITU BR; RR No. 9.1",
+      "date": "2024-08-20",
+      "rule": "T-0 - 2 yr (preferred latest)",
+      "phase": "C",
+      "gate": "PDR",
+      "gate_date": "2024-07-15",
+      "days_deadline_after_gate": 36
+    },
+    {
+      "id": "A2",
+      "authorisation": "ISED space station licence application, option A",
+      "authority": "ISED; CPC-2-6-02",
+      "date": "2025-02-19",
+      "rule": "API + 6 months",
+      "phase": "C",
+      "gate": "CDR",
+      "gate_date": "2025-03-17",
+      "days_deadline_after_gate": -26
+    },
+    {
+      "id": "B1",
+      "authorisation": "ITU filing via ISED e-Submission, option B (earliest)",
+      "authority": "ISED / ITU BR; CPC-2-6-02 s. 5.2",
+      "date": "2025-08-16",
+      "rule": "application - 6 months",
+      "phase": "D",
+      "gate": "QR",
+      "gate_date": "2026-01-19",
+      "days_deadline_after_gate": -156
+    },
+    {
+      "id": "B2",
+      "authorisation": "ISED space station licence application, option B (latest)",
+      "authority": "ISED; CPC-2-6-02 s. 10",
+      "date": "2026-02-15",
+      "rule": "op. licence date - 126 d",
+      "phase": "D",
+      "gate": "QR",
+      "gate_date": "2026-01-19",
+      "days_deadline_after_gate": 27
+    },
+    {
+      "id": "A3",
+      "authorisation": "ITU notification, earliest",
+      "authority": "ITU BR; RR No. 11.25",
+      "date": "2023-08-20",
+      "rule": "T-0 - 3 yr",
+      "phase": "0/A",
+      "gate": "PDR",
+      "gate_date": "2024-07-15",
+      "days_deadline_after_gate": -330
+    },
+    {
+      "id": "A4",
+      "authorisation": "RSSSA operating licence, complete application",
+      "authority": "GAC; RSSSA, SOR/2007-66 s. 7",
+      "date": "2025-12-23",
+      "rule": "op. licence date - 180 d",
+      "phase": "D",
+      "gate": "CDR",
+      "gate_date": "2025-03-17",
+      "days_deadline_after_gate": 281
+    },
+    {
+      "id": "A5",
+      "authorisation": "ISED licence pre-operational to operational",
+      "authority": "ISED; N2",
+      "date": "2026-06-21",
+      "rule": "T-0 - 60 d",
+      "phase": "D",
+      "gate": "ORR",
+      "gate_date": "2026-06-22",
+      "days_deadline_after_gate": -1
+    },
+    {
+      "id": "A6",
+      "authorisation": "Export classification of BOM and software; permits for shipment",
+      "authority": "GAC (EIPA, ECL); US DDTC/BIS for US-origin items",
+      "date": "2026-05-11",
+      "rule": "before shipment [ASSUMPTION: ship after AR]",
+      "phase": "D",
+      "gate": "AR",
+      "gate_date": "2026-05-11",
+      "days_deadline_after_gate": 0
+    },
+    {
+      "id": "A7",
+      "authorisation": "Launch-provider payload data for FAA payload review",
+      "authority": "launch operator; 14 CFR 450.43",
+      "date": "2026-05-11",
+      "rule": "launch contract [ASSUMPTION: by AR]",
+      "phase": "D",
+      "gate": "AR",
+      "gate_date": "2026-05-11",
+      "days_deadline_after_gate": 0
+    },
+    {
+      "id": "A8",
+      "authorisation": "SSA service registration in force",
+      "authority": "ISED; N2 / SMSE-009-26 D4",
+      "date": "2026-06-21",
+      "rule": "before operations [ASSUMPTION: with A5]",
+      "phase": "D",
+      "gate": "ORR",
+      "gate_date": "2026-06-22",
+      "days_deadline_after_gate": -1
+    },
+    {
+      "id": "A9",
+      "authorisation": "Registration data to CSA for the UN Register",
+      "authority": "CSA / Permanent Mission; Registration Convention Art. IV",
+      "date": "2026-10-19",
+      "rule": "as soon as practicable [ASSUMPTION: T-0 + 60 d]",
+      "phase": "E",
+      "gate": "CRR",
+      "gate_date": "2026-09-17",
+      "days_deadline_after_gate": 32
+    },
+    {
+      "id": "A10",
+      "authorisation": "First ISED annual report after launch",
+      "authority": "ISED; N2",
+      "date": "2027-03-31",
+      "rule": "31 March",
+      "phase": "E",
+      "gate": "CRR",
+      "gate_date": "2026-09-17",
+      "days_deadline_after_gate": 195
+    },
+    {
+      "id": "A11",
+      "authorisation": "Decommissioning notice to ISED",
+      "authority": "ISED; N2, CPC-2-6-02 s. 8.3",
+      "date": "2028-02-20",
+      "rule": "ELR - 6 months",
+      "phase": "E",
+      "gate": "ELR",
+      "gate_date": "2028-08-21",
+      "days_deadline_after_gate": -183
+    },
+    {
+      "id": "A12",
+      "authorisation": "Final debris-mitigation report to ISED",
+      "authority": "ISED; N2",
+      "date": "2028-11-02",
+      "rule": "decommissioning + 60 d",
+      "phase": "F",
+      "gate": "ELR",
+      "gate_date": "2028-08-21",
+      "days_deadline_after_gate": 73
+    }
+  ],
+  "checks": {
+    "T0_minus_API_pref_days": 730,
+    "appl_B_days_before_T0": 186,
+    "appl_A_days_before_T0": 547,
+    "appl_A_earlier_than_B_days": 361,
+    "itu_send_B_months_before_T0": 12.1,
+    "rsssa_days_before_T0": 240,
+    "matches_NUMBERS_H5": {
+      "ops": true,
+      "appl": true,
+      "itu": true,
+      "rsssa": true
+    }
+  }
+}

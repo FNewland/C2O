@@ -1,0 +1,56 @@
+{
+  "GSD_m": 33.39,
+  "G1": {
+    "capture gate 0.05 deg (3 sigma)": {
+      "m_exact": 447.7,
+      "m_small_angle": 447.7,
+      "GSD": 13.41
+    },
+    "launch misalignment 0.10 deg [ASSUMPTION]": {
+      "m_exact": 895.4,
+      "m_small_angle": 895.4,
+      "GSD": 26.81
+    },
+    "FINE_POINT 1 sigma": {
+      "m_exact": 62.7,
+      "m_small_angle": 62.7,
+      "GSD": 1.88
+    },
+    "manual 06 imaging constraint 0.5 deg": {
+      "m_exact": 4476.9,
+      "m_small_angle": 4476.8,
+      "GSD": 134.08
+    }
+  },
+  "G2": {
+    "per_image_m": 64.3,
+    "N5": {
+      "bias_sigma_m": 28.7,
+      "mc_m": 28.5
+    },
+    "N10": {
+      "bias_sigma_m": 20.3,
+      "mc_m": 19.9
+    },
+    "N20": {
+      "bias_sigma_m": 14.4,
+      "mc_m": 14.3
+    },
+    "N40": {
+      "bias_sigma_m": 10.2,
+      "mc_m": 10.2
+    }
+  },
+  "G3": {
+    "pointing (FINE_POINT, H6)": 62.7,
+    "orbit knowledge": 10.0,
+    "time tagging (1 ms x ground speed)": 7.0,
+    "thermo-elastic line of sight (0.25 IFOV, Ch. 12)": 8.3,
+    "residual bias after 20 GCP images": 14.4,
+    "RSS_m": 66.0,
+    "RSS_GSD": 1.98,
+    "pointing_share_of_variance": 0.902,
+    "requirement_half_300m_cell_m": 150.0,
+    "meets_150m_at_2sigma": true
+  }
+}

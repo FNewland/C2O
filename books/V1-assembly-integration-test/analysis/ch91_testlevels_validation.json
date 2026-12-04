@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "case": "Component minimum workmanship random, overall",
+   "source": "GEVS Table 2.4-4",
+   "computed": 6.789244567073062,
+   "published": 6.8,
+   "tol": 0.05,
+   "unit": "grms",
+   "pass": true
+  },
+  {
+   "case": "Generalised component qualification random (<= 22.7 kg)",
+   "source": "GEVS Table 2.4-3",
+   "computed": 14.124642924496184,
+   "published": 14.1,
+   "tol": 0.05,
+   "unit": "grms",
+   "pass": true
+  },
+  {
+   "case": "Generalised component acceptance random",
+   "source": "GEVS Table 2.4-3",
+   "computed": 9.98763079374984,
+   "published": 10.0,
+   "tol": 0.05,
+   "unit": "grms",
+   "pass": true
+  },
+  {
+   "case": "Rideshare random MPE (P95/50)",
+   "source": "SPX-RPUG v11 Table 4-6",
+   "computed": 5.567822766518718,
+   "published": 5.57,
+   "tol": 0.005,
+   "unit": "grms",
+   "pass": true
+  },
+  {
+   "case": "D1 teaching protoflight level (workmanship + 3 dB)",
+   "source": "D1 Ch. 14",
+   "computed": 9.601441745022578,
+   "published": 9.6,
+   "tol": 0.05,
+   "unit": "grms",
+   "pass": true
+  },
+  {
+   "case": "Qualification/acceptance ratio for +3 dB",
+   "source": "identity sqrt(2)",
+   "computed": 1.414213562373095,
+   "published": 1.4142135623730951,
+   "tol": 0.001,
+   "unit": "-",
+   "pass": true
+  },
+  {
+   "case": "Sine displacement/acceleration crossover, 1.25 g at 12.5 mm 0-pk",
+   "source": "D1 Ch. 14 \u00a714.3.2",
+   "computed": 4.984027953287711,
+   "published": 4.98,
+   "tol": 0.01,
+   "unit": "Hz",
+   "pass": true
+  },
+  {
+   "case": "Sine sweep time 5-100 Hz at 4 oct/min",
+   "source": "GEVS Table 2.2-2 rate; log2(20)/4",
+   "computed": 1.0804820237218407,
+   "published": 1.08,
+   "tol": 0.005,
+   "unit": "min",
+   "pass": true
+  },
+  {
+   "case": "EOSAT-1 envelope (closed form on break points vs numerical)",
+   "source": "internal consistency",
+   "computed": 8.188900853928331,
+   "published": 8.189,
+   "tol": 0.001,
+   "unit": "grms",
+   "pass": true
+  },
+  {
+   "case": "TVAC rework rule: unit-level failure",
+   "source": "GEVS \u00a72.6.2.2.2",
+   "computed": "('repeat entire unit-level TVAC', 0)",
+   "published": "('repeat entire unit-level TVAC', 0)",
+   "tol": 0,
+   "unit": "cycles",
+   "pass": true
+  },
+  {
+   "case": "TVAC rework rule: subsystem failure, subsystem testing remaining",
+   "source": "GEVS \u00a72.6.2.2.2",
+   "computed": "(4, 2)",
+   "published": "(4, 2)",
+   "tol": 0,
+   "unit": "cycles",
+   "pass": true
+  },
+  {
+   "case": "TVAC rework rule: subsystem failure, none remaining",
+   "source": "GEVS \u00a72.6.2.2.2",
+   "computed": "(8, 0)",
+   "published": "(8, 0)",
+   "tol": 0,
+   "unit": "cycles",
+   "pass": true
+  },
+  {
+   "case": "TVAC rework rule: system failure, system testing remaining",
+   "source": "GEVS \u00a72.6.2.2.2",
+   "computed": "(6, 2)",
+   "published": "(6, 2)",
+   "tol": 0,
+   "unit": "cycles",
+   "pass": true
+  },
+  {
+   "case": "TVAC rework rule: system failure, none remaining",
+   "source": "GEVS \u00a72.6.2.2.2",
+   "computed": "(10, 0)",
+   "published": "(10, 0)",
+   "tol": 0,
+   "unit": "cycles",
+   "pass": true
+  }
+ ],
+ "n": 14,
+ "n_pass": 14,
+ "tool_crosscheck": {
+  "workmanship": {
+   "tool": 6.789244567073062,
+   "prototype": 6.789244567073062,
+   "rel_diff": 0.0
+  },
+  "gevs_qual": {
+   "tool": 14.124642924496184,
+   "prototype": 14.124642924496184,
+   "rel_diff": 0.0
+  },
+  "gevs_acc": {
+   "tool": 9.98763079374984,
+   "prototype": 9.98763079374984,
+   "rel_diff": 0.0
+  },
+  "spx_mpe": {
+   "tool": 5.567822766518718,
+   "prototype": 5.567822766518718,
+   "rel_diff": 0.0
+  },
+  "eosat1_protoflight": {
+   "tool": 8.188900853081334,
+   "prototype": 8.188900853928331,
+   "rel_diff": 1.0343233532812804e-10
+  },
+  "miles_150Hz_Q10_0.04": {
+   "tool": 9.708129562778497,
+   "prototype": 9.708129562778497,
+   "rel_diff": 0.0
+  },
+  "crossover_1.25g_12.5mm": {
+   "tool": 4.984027953287711,
+   "prototype": 4.984027953287711,
+   "rel_diff": 0.0
+  },
+  "max_rel_diff": 1.0343233532812804e-10
+ }
+}

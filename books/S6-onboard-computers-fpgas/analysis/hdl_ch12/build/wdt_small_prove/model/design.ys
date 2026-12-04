@@ -1,0 +1,9 @@
+# running in wdt_small_prove/src/
+read -formal wdt.v
+chparam -set TIMEOUT 30 -set WINDOW 5 wdt
+prep -top wdt
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

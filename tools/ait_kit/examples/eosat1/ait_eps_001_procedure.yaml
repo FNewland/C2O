@@ -1,0 +1,59 @@
+schema: c2o.ait_kit.procedure/1
+title: EPS functional test derived from COM-001 (power system checkout)
+note: >
+  V1 Worked example 7.1: COM-001 converted into the automated AIT procedure AIT-EPS-001. The
+  expected block holds the numbers V1 publishes (NUMBERS.md C7.1 to C7.5); the run fails if the
+  tool does not reproduce them. Classification per card step from analysis/ch07_egse.py
+  (G bench as is, S needs the solar-array simulator).
+id: AIT-EPS-001
+version: "1.0"
+card: commissioning/eps_checkout.md          # under sim/configs/eosat1/procedures/
+classification: GGSSSSG
+grammar: strict
+test_spec: {id: TSPE-EPS-01, title: EOSAT-1 PFM electrical functional tests (V1 Chapter 8)}
+purpose: >
+  Run the EPS power system checkout card COM-001 on the EOSAT-1 protoflight model as an automated
+  functional test, with the MCS as check-out terminal, so that the operations card and the test
+  procedure stay one procedure (V1 section 7.4.1).
+open_issues:
+  - "V1-DR-08: step 6 requests 0x0108 (eps.eclipse_flag) as total load power; 0x0106 (eps.power_cons) is meant"
+  - "V1-DR-09: 7 of 14 verifications are prose and stay operator checks"
+requirements:
+  - {id: R-EPS-BUS, text: Bus voltage within the console band in all tested states, steps: ["1", "7"]}
+  - {id: R-EPS-BAT, text: Battery voltage and SoC telemetry within range, steps: ["2"]}
+  - {id: R-EPS-SA, text: Array generation and eclipse behaviour (needs the SAS), steps: ["3", "4", "5", "6"]}
+item_under_test: {model: PFM, configuration: flight, flight_software: "[TO BE COMPLETED]", database: "sim/configs/eosat1 (blob SHAs in section 2)"}
+setup:
+  - "MCS of sim/ as check-out terminal, umbilical TM/TC through the EGSE (V1 Chapter 7)"
+  - "Bench supply on the umbilical power input; first power-on current limit 0.375 A (V1 C8.10)"
+  - "Solar-array simulator (SAS) on the array inputs for S steps 3 to 6"
+preconditions:
+  - "AIT (test-mode) limit set loaded (V1-X15)"
+  - "Archive run identifier opened and written on this sheet"
+gse:
+  - {name: MCS check-out terminal (sim/ smo-mcs), id: EGSE-01, version: "[TO BE COMPLETED]", cal_due: "n/a"}
+  - {name: Bench power supply, id: PS-01, cal_due: "[TO BE COMPLETED]"}
+  - {name: Solar-array simulator, id: SAS-01, cal_due: "[TO BE COMPLETED]"}
+facility: "Integration clean room, ESD-protected bench (V1 Chapters 5 and 8)"
+conditions:
+  - "Ambient laboratory conditions"
+  - "Telemetry criteria and timeouts as written in COM-001 (strict grammar)"
+documentation: ["As-run sheet and MCS runner log", "Test report (c2o-ait_kit report)"]
+participants: [{role: Test conductor}, {role: Quality representative}, {role: EPS engineer}]
+constraints:
+  safety: ["ESD precautions per V1 Chapter 5"]
+  change_rules: ["Redlines signed by test conductor and quality; fed back to COM-001 (V1 7.4.1 item 6)"]
+abort_criteria:
+  - "Bus voltage below 28.4 V or a supply current above the set limit"
+  - "Any unexplained OBC reset"
+duration: {setup: "60 min", per_tc: "1 min", per_verify: "0.5 min"}
+expected:
+  commands: {value: 10, source: "V1 C7.1"}
+  card_gonogo: {value: 7, source: "V1 C7.1"}
+  verify_lines: {value: 14, source: "V1 C7.2"}
+  verify_convertible: {value: 7, source: "V1 C7.3"}
+  verify_operator: {value: 7, source: "V1 C7.3"}
+  tlm_checks: {value: 11, source: "V1 C7.4"}
+  verify_G: {value: 6, source: "V1 C7.5"}
+  verify_S: {value: 8, source: "V1 C7.5"}
+  verify_O: {value: 0, source: "V1 C7.5"}

@@ -1,0 +1,136 @@
+{
+  "tolerances_dl": [
+    {
+      "line": "PA output power (temperature, supply)",
+      "fav": 0.5,
+      "adv": -1.0,
+      "dist": "uniform",
+      "mean": -0.25,
+      "var": 0.1875
+    },
+    {
+      "line": "Feed and implementation loss",
+      "fav": 0.3,
+      "adv": -0.5,
+      "dist": "triangular",
+      "mean": -0.06666666666666667,
+      "var": 0.02722222222222222
+    },
+    {
+      "line": "Spacecraft antenna gain toward station",
+      "fav": 1.0,
+      "adv": -1.5,
+      "dist": "uniform",
+      "mean": -0.25,
+      "var": 0.5208333333333334
+    },
+    {
+      "line": "Atmospheric and polarisation loss",
+      "fav": 0.3,
+      "adv": -0.5,
+      "dist": "triangular",
+      "mean": -0.06666666666666667,
+      "var": 0.02722222222222222
+    },
+    {
+      "line": "Ground station G/T",
+      "fav": 0.75,
+      "adv": -0.75,
+      "dist": "gaussian",
+      "mean": 0.0,
+      "var": 0.0625
+    },
+    {
+      "line": "Ground antenna pointing",
+      "fav": 0.0,
+      "adv": -0.3,
+      "dist": "uniform",
+      "mean": -0.15,
+      "var": 0.0075
+    },
+    {
+      "line": "Demodulator implementation (required Eb/N0)",
+      "fav": 0.3,
+      "adv": -0.7,
+      "dist": "triangular",
+      "mean": -0.13333333333333333,
+      "var": 0.04388888888888889
+    }
+  ],
+  "tolerances_ul": [
+    {
+      "line": "Ground EIRP (HPA setting, pointing)",
+      "fav": 1.0,
+      "adv": -1.0,
+      "dist": "gaussian",
+      "mean": 0.0,
+      "var": 0.1111111111111111
+    },
+    {
+      "line": "Spacecraft antenna gain toward station",
+      "fav": 1.0,
+      "adv": -1.5,
+      "dist": "uniform",
+      "mean": -0.25,
+      "var": 0.5208333333333334
+    },
+    {
+      "line": "Feed loss and receiver noise temperature",
+      "fav": 0.3,
+      "adv": -0.9,
+      "dist": "triangular",
+      "mean": -0.20000000000000004,
+      "var": 0.065
+    },
+    {
+      "line": "Atmospheric and polarisation loss",
+      "fav": 0.3,
+      "adv": -0.5,
+      "dist": "triangular",
+      "mean": -0.06666666666666667,
+      "var": 0.02722222222222222
+    },
+    {
+      "line": "Receiver implementation (required Eb/N0)",
+      "fav": 0.3,
+      "adv": -1.0,
+      "dist": "triangular",
+      "mean": -0.2333333333333333,
+      "var": 0.07722222222222223
+    }
+  ],
+  "downlink_high_troll_5": {
+    "design_db": 25.974128489891534,
+    "mean_db": 25.057461823224866,
+    "sigma_db": 0.9363047936792093,
+    "mean_minus_2sigma_db": 23.184852235866448,
+    "mean_minus_3sigma_db": 22.24854744218724,
+    "worst_case_db": 20.724128489891534,
+    "rss_adverse_db": 23.762228853832067,
+    "mc_mean_db": 25.056393892219308,
+    "mc_sigma_db": 0.9361704829010982,
+    "mc_p0p135pct_db": 22.597055377773895,
+    "mc_p2p275pct_db": 23.25365937615082,
+    "mc_min_db": 21.71157463059395
+  },
+  "uplink_5_800K": {
+    "design_db": 39.71468146860155,
+    "mean_db": 38.96468146860155,
+    "sigma_db": 0.8952032667997191,
+    "mean_minus_3sigma_db": 36.27907166820239,
+    "mean_minus_2sigma_db": 37.17427493500211,
+    "worst_case_db": 34.81468146860155,
+    "rss_adverse_db": 37.41033774424096,
+    "mc_mean_db": 38.96453750401582,
+    "mc_sigma_db": 0.8955432038755675,
+    "mc_p0p135pct_db": 36.56318938708128,
+    "mc_p2p275pct_db": 37.24258249253009,
+    "mc_min_db": 35.321673211944336
+  },
+  "correlated_dl": {
+    "mean_db": 25.024269220282466,
+    "sigma_db": 1.0507824583671241,
+    "mean_minus_2sigma_db": 22.92270430354822,
+    "independent_sigma_db": 0.9363047936792093
+  }
+}

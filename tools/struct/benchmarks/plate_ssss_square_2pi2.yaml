@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: plate-ssss-square-2pi2
+title: Simply supported square plate by the FD route, lambda = 2 pi^2 = 19.739
+method: c2o_struct.plate:bench_frequency_parameter
+inputs: {bc: SSSS, aspect: 1.0}
+output_unit: ""
+expected: 19.7392088
+tolerance: {rel: 1.0e-4}
+citation: "closed form (Navier): lambda_11 = pi^2 (1 + (a/b)^2); Leissa NASA SP-160 Eq. for SSSS plates"
+date_checked: 2026-12-04
+status: closed form

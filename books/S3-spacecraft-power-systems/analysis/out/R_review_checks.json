@@ -1,0 +1,163 @@
+{
+ "period_min": {
+  "reviewer": 94.48818897637794,
+  "author": 94.49,
+  "unit": "min",
+  "route": "Kepler from n",
+  "rel_diff_pct": -0.0019166299312664342
+ },
+ "node_rate_deg_day": {
+  "reviewer": 0.9872028707358216,
+  "author": 0.9872,
+  "unit": "deg/d",
+  "route": "J2 secular, SI",
+  "rel_diff_pct": 0.0002907957679916949
+ },
+ "eclipse_frac_beta-30.66": {
+  "reviewer": 0.357555,
+  "author": 0.358,
+  "unit": "-",
+  "route": "sampled shadow test",
+  "rel_diff_pct": -0.12430167597764614
+ },
+ "eclipse_frac_beta-20.6": {
+  "reviewer": 0.369825,
+  "author": 0.37,
+  "unit": "-",
+  "route": "sampled shadow test",
+  "rel_diff_pct": -0.04729729729729209
+ },
+ "K_BOL": {
+  "reviewer": 291.20940241175003,
+  "author": 291.2,
+  "unit": "W/m2",
+  "route": "product of config factors",
+  "rel_diff_pct": 0.003228850188889184
+ },
+ "gen_BOL_worst_beta": {
+  "reviewer": 49.77569626591804,
+  "author": 49.8,
+  "unit": "W",
+  "route": "numerical projection",
+  "rel_diff_pct": -0.04880267887942586
+ },
+ "gen_EOL_worst_beta": {
+  "reviewer": 45.669201323979806,
+  "author": 45.7,
+  "unit": "W",
+  "route": "numerical projection",
+  "rel_diff_pct": -0.06739316415798038
+ },
+ "gen_BOL_longest_ecl": {
+  "reviewer": 52.002083004606384,
+  "author": 52.0,
+  "unit": "W",
+  "route": "numerical projection",
+  "rel_diff_pct": 0.004005778089199142
+ },
+ "tumble_gen_worst_beta": {
+  "reviewer": 9.248814131146876,
+  "author": 9.26,
+  "unit": "W",
+  "route": "Monte Carlo attitudes",
+  "rel_diff_pct": -0.12079771979615435
+ },
+ "cell_FF": {
+  "reviewer": 0.8675239018087856,
+  "author": 0.868,
+  "unit": "-",
+  "route": "Vmp Jmp/(Voc Jsc)",
+  "rel_diff_pct": -0.054850022029310316
+ },
+ "eclipse_energy_Wh": {
+  "reviewer": 13.320166666666665,
+  "author": 13.3,
+  "unit": "Wh",
+  "route": "P t",
+  "rel_diff_pct": 0.1516290726816892
+ },
+ "NMC_DoD_for_16700_cycles_pct": {
+  "reviewer": 17.315799772017872,
+  "author": null,
+  "unit": "%",
+  "route": "inverse of N=618 DoD^-1.88",
+  "rel_diff_pct": null
+ },
+ "NMC_cycles_at_13.34pct": {
+  "reviewer": 27270.651628777017,
+  "author": 27300,
+  "unit": "cyc",
+  "route": "forward law",
+  "rel_diff_pct": -0.10750319129297684
+ },
+ "cycles_per_year": {
+  "reviewer": 5566.41,
+  "author": 5566,
+  "unit": "1/yr",
+  "route": "year / period",
+  "rel_diff_pct": 0.007366151634923724
+ },
+ "V_7cells_full": {
+  "reviewer": 29.400000000000002,
+  "author": 29.4,
+  "unit": "V",
+  "route": "7 x 4.2",
+  "rel_diff_pct": 1.2084060131974494e-14
+ },
+ "SoC_at_UV_flag_pct": {
+  "reviewer": 45.833333333333314,
+  "author": 45.8,
+  "unit": "%",
+  "route": "linear OCV",
+  "rel_diff_pct": 0.07278020378453544
+ },
+ "hard_short_A": {
+  "reviewer": 96.00000000000001,
+  "author": 96.0,
+  "unit": "A",
+  "route": "Thevenin, Rh 0.03 ohm",
+  "rel_diff_pct": 1.4802973661668755e-14
+ },
+ "hard_short_W_in_battery": {
+  "reviewer": 2949.120000000001,
+  "author": 2949,
+  "unit": "W",
+  "route": "I^2 R0",
+  "rel_diff_pct": 0.004069175991888788
+ },
+ "LC_resonance_kHz": {
+  "reviewer": 23.215134420947205,
+  "author": 23.2,
+  "unit": "kHz",
+  "route": "1/(2 pi sqrt LC)",
+  "rel_diff_pct": 0.0652345730483006
+ },
+ "buck_switch_fundamental_A": {
+  "reviewer": 0.9140821917652933,
+  "author": 0.913,
+  "unit": "A",
+  "route": "FFT of pulse train",
+  "rel_diff_pct": 0.11853140912302604
+ },
+ "AWG26_ohm_per_m": {
+  "reviewer": 0.13390427668244567,
+  "author": 0.1339,
+  "unit": "ohm/m",
+  "route": "AWG geometric series",
+  "rel_diff_pct": 0.0031939375994628843
+ },
+ "age_compound_3yr": {
+  "reviewer": 0.9197479531250001,
+  "author": 0.9197,
+  "unit": "-",
+  "route": "compounded",
+  "rel_diff_pct": 0.005213996411891525
+ },
+ "one_string_loss_W": {
+  "reviewer": 8.017621303575527,
+  "author": 8.0,
+  "unit": "W",
+  "route": "tracked wing term",
+  "rel_diff_pct": 0.22026629469409365
+ }
+}

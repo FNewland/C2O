@@ -1,0 +1,76 @@
+{
+ "lambda_m": 0.685239904,
+ "quarter_wave_m": 0.171309976,
+ "half_wave_m": 0.342619952,
+ "tip_to_tip_m": 0.343,
+ "a_eq_mm": 1.25,
+ "L_over_a": 274.40000000000003,
+ "carter_half_wave_ohm": [
+  73.07901024562058,
+  42.51511468253746
+ ],
+ "carter_half_wave_thin_ohm": [
+  73.07901024562058,
+  42.5151146825374
+ ],
+ "mom_convergence_Ltt": {
+  "20": [
+   85.67708699271051,
+   41.1184857209413
+  ],
+  "40": [
+   87.81200841397587,
+   44.17359154031302
+  ],
+  "80": [
+   89.647569136729,
+   46.3999324562867
+  ]
+ },
+ "resonant_length_mom_m": 0.32447763263254875,
+ "resonant_length_mom_over_lambda": 0.4735241347423759,
+ "resonant_length_carter_m": 0.32506676022787784,
+ "R_at_resonance_mom_ohm": 72.0653809913071,
+ "Zin_Ltt_mom_ohm": [
+  87.81200841397587,
+  44.17359154031302
+ ],
+ "D_max_dBi_Ltt": 2.1846460003617785,
+ "Prad_over_Pin": 0.9997968284783572,
+ "D_short_dipole_dBi": 1.7652288652673551,
+ "short_Prad_over_Pin": 0.9998452688120242,
+ "vswr_50_Ltt": 2.343321846800629,
+ "mismatch_loss_50_Ltt_dB": 0.7646443962456619,
+ "vswr_50_resonant": 1.4413076342345545,
+ "mismatch_loss_50_resonant_dB": 0.1442834011447356,
+ "bw_vswr2_MHz": 52.5,
+ "bw_vswr2_fraction": 0.12,
+ "Zin_Ltt_435MHz": [
+  85.95881145405842,
+  39.41104871682007
+ ],
+ "Zin_Ltt_438MHz": [
+  88.18774068907105,
+  45.12709481686869
+ ],
+ "yagi_forward_dBi": 6.417345031434082,
+ "yagi_back_dBi": -4.202139503281803,
+ "yagi_Prad_over_Pin": 0.9998701142507761,
+ "hpbw_half_wave_deg": 78.0776502941924,
+ "monopole_Z_ohm": [
+  36.53950512281029,
+  21.25755734126873
+ ],
+ "monopole_D": 3.2818,
+ "monopole_D_dBi": 5.161121106771562,
+ "carter_resonance_over_lambda": 0.47438387392552933,
+ "shortening_factor_mom": 0.9470482694847518,
+ "Q_from_bw": 5.892556509887895,
+ "over_plane_h_over_lambda": 0.09485728957197449,
+ "over_plane_Zin_ohm": [
+  20.23220102957208,
+  22.967723564009
+ ],
+ "over_plane_broadside_dBi": 8.836579458968375,
+ "trim_per_arm_mm": 9.261183683725637
+}

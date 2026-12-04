@@ -1,0 +1,38 @@
+K_fit_gen                                291.184 W/m2 
+K_se_gen                                 0.0303108 W/m2 
+resid_rms_gen                            0.216611 W 
+K_fit_strings                            291.207 W/m2 
+K_se_strings                             0.0312847 W/m2 
+resid_rms_strings                        0.223571 W 
+K_design_BOL                             291.209 W/m2 
+K_fit_over_design                        0.999913  
+n_samples                                730  
+beta_day6_sim_deg                        -30.0139 deg 
+gen_measured_W                           49.3341 W 
+gen_predicted_closed_W                   49.9527 W closed form, BOL, day's beta
+gen_meas_minus_pred_pct                  -1.23835 % 
+load_measured_W                          22.927 W 
+load_design_W                            22.9 W 
+margin_measured_Wh                       41.5859 Wh/orbit 
+margin_predicted_Wh                      42.6026 Wh/orbit closed form vs 22.9 W
+soc_min_orbit2_3                         88.1915 % 
+measured_over_closed_ratio               0.987617  
+gen_EOL_projected_W                      45.0994 W worst beta, measured K x 0.9175 x measured/closed ratio
+margin_EOL_projected_Wh                  34.9597 Wh/orbit vs 35.9 Wh predicted (H6.1)
+com001_eclipse_soc_rate_pct_min          0.381667 %/min nominal load, limit 1.5 %/min
+com001_sunpoint_EOL_W                    80.1554 W card says about 74 W
+comm_K_A                                 291.238 W/m2 
+comm_K_A_se                              0.0452664 W/m2 
+comm_K_B                                 291.17 W/m2 
+comm_K_B_se                              0.0421622 W/m2 
+comm_KA_over_KB                          1.00023  
+comm_gen_avg_W                           49.3341 W 
+comm_weak_K_A                            279.589 W/m2 
+comm_weak_K_A_se                         0.0434837 W/m2 
+comm_weak_K_B                            291.17 W/m2 
+comm_weak_K_B_se                         0.0421434 W/m2 
+comm_weak_KA_over_KB                     0.960225  
+comm_weak_gen_avg_W                      48.3741 W 
+weak_detect_sigma                        187.213  4 % deficit in units of the ratio's standard error
+weak_detect_sigma_cal                    2.8125  with 1 % gain uncertainty per current channel
+weak_gen_drop_pct                        1.94589 % 

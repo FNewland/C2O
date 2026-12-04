@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: s4-ch11-ake-radial
+title: "EOSAT-1 FINE_POINT AKE, line of sight, 99.73 %"
+method: c2o_adcsbud.benchfns:example_value_deg
+inputs: {case: eosat1_pointing.yaml, path: FINE cross-boresight/AKE/radial}
+output_unit: ""
+expected: 0.0266
+tolerance: {abs: 0.00005}
+citation: "consistency with books/S4-attitude-determination-control/analysis/NUMBERS_ch11.md (AKE radial 3 sigma 0.0266 deg)"
+date_checked: 2026-12-04
+status: consistency
+note: "Value in degrees."

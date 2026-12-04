@@ -1,0 +1,305 @@
+{
+ "cards": [
+  {
+   "card": "LEOP-001",
+   "file": "first_acquisition.md",
+   "steps": 9,
+   "tc": 9,
+   "verify": 25,
+   "G": 7,
+   "S": 2,
+   "O": 0,
+   "classification": {
+    "1": [
+     "S",
+     "station receiver set-up exercised against the RF SCOE with Doppler injected; real station in the RF compatibility test"
+    ],
+    "2": [
+     "G",
+     "blind connection test from the MCS through the link chain"
+    ],
+    "3": [
+     "S",
+     "carrier lock and link quality measured over cable at set levels, not over the air"
+    ],
+    "4": [
+     "G",
+     "boot-loader state read from telemetry"
+    ],
+    "5": [
+     "G",
+     "boot into the application image"
+    ],
+    "5a": [
+     "G",
+     "beacon mode cleared, LOW rung selected"
+    ],
+    "6": [
+     "G",
+     "unset clock observed (clock left at epoch for the test)"
+    ],
+    "7": [
+     "G",
+     "EPS housekeeping request"
+    ],
+    "8": [
+     "G",
+     "log and report through the archive"
+    ]
+   }
+  },
+  {
+   "card": "LEOP-002",
+   "file": "initial_health_check.md",
+   "steps": 6,
+   "tc": 4,
+   "verify": 16,
+   "G": 6,
+   "S": 0,
+   "O": 0,
+   "classification": {
+    "1": [
+     "G",
+     "housekeeping read and compared with the card's bands"
+    ],
+    "2": [
+     "G",
+     "housekeeping read and compared with the card's bands"
+    ],
+    "3": [
+     "G",
+     "housekeeping read and compared with the card's bands"
+    ],
+    "4": [
+     "G",
+     "housekeeping read and compared with the card's bands"
+    ],
+    "5": [
+     "G",
+     "housekeeping read and compared with the card's bands"
+    ],
+    "6": [
+     "G",
+     "housekeeping read and compared with the card's bands"
+    ]
+   }
+  },
+  {
+   "card": "LEOP-004",
+   "file": "solar_array_verification.md",
+   "steps": 8,
+   "tc": 9,
+   "verify": 14,
+   "G": 2,
+   "S": 6,
+   "O": 0,
+   "classification": {
+    "0": [
+     "S",
+     "deployment command verified into a burn-wire dummy load; real release only in the deployment test (Ch. 12)"
+    ],
+    "1": [
+     "G",
+     "detailed EPS telemetry"
+    ],
+    "2": [
+     "S",
+     "deployment switch states set by the stowed-to-deployed test harness; array current from the solar-array simulator"
+    ],
+    "3": [
+     "S",
+     "as step 2 for the -Y wing"
+    ],
+    "4": [
+     "S",
+     "generation supplied by the solar-array simulator"
+    ],
+    "5": [
+     "S",
+     "eclipse transition played by the solar-array simulator profile"
+    ],
+    "6": [
+     "S",
+     "wing symmetry checked on simulator-supplied currents"
+    ],
+    "7": [
+     "G",
+     "power-margin estimate from telemetry"
+    ]
+   }
+  },
+  {
+   "card": "LEOP-007",
+   "file": "sequential_power_on.md",
+   "steps": 6,
+   "tc": 11,
+   "verify": 19,
+   "G": 5,
+   "S": 1,
+   "O": 0,
+   "classification": {
+    "1": [
+     "G",
+     "EPS baseline on the solar-array simulator"
+    ],
+    "2": [
+     "G",
+     "heater lines switched on condition"
+    ],
+    "3": [
+     "G",
+     "AOCS suite line and SID 2 enable"
+    ],
+    "4": [
+     "G",
+     "magnetometer, magnetorquers, GPS enabled"
+    ],
+    "5": [
+     "S",
+     "DETUMBLE commanded on a static spacecraft: magnetometer reads the laboratory field; polarity checked with a coil (Ch. 11)"
+    ],
+    "6": [
+     "G",
+     "exit power state"
+    ]
+   }
+  },
+  {
+   "card": "LEOP-005",
+   "file": "sun_acquisition.md",
+   "steps": 6,
+   "tc": 5,
+   "verify": 16,
+   "G": 1,
+   "S": 2,
+   "O": 3,
+   "classification": {
+    "1": [
+     "S",
+     "body rates read from a static spacecraft (near zero)"
+    ],
+    "2": [
+     "O",
+     "rate damping needs free rotation in a real field"
+    ],
+    "3": [
+     "S",
+     "mode transition logic stepped with a lamp on the Sun sensors"
+    ],
+    "4": [
+     "O",
+     "Sun hold needs free attitude motion"
+    ],
+    "5": [
+     "O",
+     "generation in the hold needs real Sun pointing"
+    ],
+    "6": [
+     "G",
+     "logging of AOCS state"
+    ]
+   }
+  },
+  {
+   "card": "LEOP-006",
+   "file": "time_sync.md",
+   "steps": 8,
+   "tc": 13,
+   "verify": 18,
+   "G": 7,
+   "S": 1,
+   "O": 0,
+   "classification": {
+    "1": [
+     "G",
+     "OBC status and communication"
+    ],
+    "2": [
+     "G",
+     "clock, reference and slant range read (range from the test set-up)"
+    ],
+    "3": [
+     "G",
+     "time delta calculated by the ground"
+    ],
+    "4": [
+     "G",
+     "time update command"
+    ],
+    "5": [
+     "G",
+     "time accuracy against the station reference"
+    ],
+    "6": [
+     "G",
+     "clock rate over a timed interval on the bench"
+    ],
+    "6a": [
+     "S",
+     "GPS discipline with a GPS signal simulator on the receiver antenna port"
+    ],
+    "7": [
+     "G",
+     "time-stamping confirmed and logged"
+    ]
+   }
+  },
+  {
+   "card": "LEOP-003",
+   "file": "initial_orbit_determination.md",
+   "steps": 7,
+   "tc": 12,
+   "verify": 11,
+   "G": 2,
+   "S": 5,
+   "O": 0,
+   "classification": {
+    "1": [
+     "S",
+     "navigation report from the GPS signal simulator"
+    ],
+    "2": [
+     "S",
+     "position fix of the simulated scenario"
+    ],
+    "3": [
+     "S",
+     "ECEF state of the simulated scenario"
+    ],
+    "4": [
+     "S",
+     "flight dynamics compares with the scenario truth"
+    ],
+    "5": [
+     "S",
+     "second fix from the simulator"
+    ],
+    "6": [
+     "G",
+     "orbit determination report distributed"
+    ],
+    "7": [
+     "G",
+     "GO/NO-GO poll and phase declaration; the phase counter is returned to its launch value afterwards and the return is a hand-over item"
+    ]
+   }
+  }
+ ],
+ "totals": {
+  "steps": 50,
+  "tc": 63,
+  "verify": 119,
+  "G": 30,
+  "S": 17,
+  "O": 3,
+  "pct_G": 60.0,
+  "pct_S": 34.0,
+  "pct_O": 6.0
+ },
+ "variant_no_gps_sim": {
+  "moved_to_O": 6,
+  "O": 9,
+  "S": 11,
+  "pct_O": 18.0
+ }
+}

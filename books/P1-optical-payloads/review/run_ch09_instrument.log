@@ -1,0 +1,10 @@
+GSD 33.39 m (H1 33.39); t_int 4.098 ms; gain 9.77 e-/DN
+443 nm: S 11374 (H3 11374); SNR 103.8 (H3 103.8)
+560 nm: S 17946 (H3 17946); SNR 131.7 (H3 131.7)
+665 nm: S 8334 (H3 8334); SNR 88.0 (H3 88.0)
+865 nm: S 2044 (H3 2044); SNR 39.5 (H3 39.5)
+Planck Sun total irradiance (200 nm-100 um, 1 nm steps): 1359 W m-2
+F0_planck(443) = 1714 W m-2 um-1
+F0_planck(560) = 1734 W m-2 um-1
+F0_planck(665) = 1501 W m-2 um-1
+F0_planck(865) = 992 W m-2 um-1

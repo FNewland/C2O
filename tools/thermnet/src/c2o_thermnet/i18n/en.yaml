@@ -1,0 +1,86 @@
+thermnet.checks: Checks
+thermnet.pass: pass
+thermnet.fail: FAIL
+thermnet.result: Result
+thermnet.methods: Method status
+thermnet.estimate_note: "A method marked engineering estimate has no passing benchmark: its numbers may not close a verification item."
+thermnet.numbers_written: "NUMBERS rows written to {path}"
+thermnet.figure_written: "figure written to {path}"
+thermnet.file_written: "file written to {path}"
+thermnet.table.nodes: Node temperatures
+thermnet.table.heaters: Heaters
+thermnet.table.heater_sizing: Heater sizing
+thermnet.table.sensitivity: Sensitivity (one group at a time)
+thermnet.table.factors: Configuration factors and insulation
+thermnet.axis.time: Time (min)
+thermnet.axis.temperature: Temperature (°C)
+thermnet.legend.eclipse: eclipse
+thermnet.validate.title: "c2o_thermnet validation cases"
+thermnet.validate.benchmarks: "Benchmark files (benchmarks/*.yaml)"
+thermnet.validate.methods: "Method status"
+thermnet.validate.routes: "Independent-route checks (tests)"
+thermnet.validate.not_reproduced: "Published cases looked at and not used"
+thermnet.status.estimate: engineering estimate
+thermnet.status.validated: "validated ({ids})"
+thermnet.labels: "Labels"
+thermnet.row.q_abs: orbit-average absorbed environmental heat (after cell extraction)
+thermnet.row.duty: "{h} heater duty"
+thermnet.row.mean: "{n} orbit mean"
+thermnet.row.min: "{n} orbit minimum"
+thermnet.row.max: "{n} orbit maximum"
+thermnet.row.cold_margin: "{n} cold margin (U = {u} K)"
+thermnet.row.hot_margin: "{n} hot margin (U = {u} K)"
+thermnet.row.authority: "{h} heater authority P/G"
+thermnet.row.p_required: "{n} orbit-average heater power to hold {t} C"
+thermnet.chk.sunlit: "sunlit fraction {f} vs cylindrical 1 - f = {c}"
+thermnet.chk.periodic: periodic steady state reached
+thermnet.chk.periodic_ok: "{n} orbits, last-orbit change below {tol} K"
+thermnet.chk.periodic_no: "not converged in {n} orbits"
+thermnet.chk.energy: "heater energy {e} Wh/orbit"
+thermnet.chk.closure: "energy closure {e} J of {q} J; orbit-average steady state {ss} C"
+thermnet.chk.limits: "{n} within limits with {u} K uncertainty"
+thermnet.chk.limits_detail: "cold margin {mc} K, hot margin {mh} K (limits {lo} .. {hi} C)"
+thermnet.chk.installed: "{h}: installed {p} W covers the need at {d} duty"
+thermnet.chk.installed_detail: "needs {r} W to hold {t} C, {i} W at {d} duty"
+thermnet.chk.cond_only: "conduction only {a} K"
+thermnet.chk.held: "node held in the orbit-average steady state; free temperature {t} C"
+thermnet.chk.expect: "{k} reproduces {v}"
+thermnet.chk.expect_detail: "{g} vs {v} (tolerance {t}, difference {d})"
+thermnet.vf.symmetric: "symmetric pair: F12 = F21"
+thermnet.vf.reciprocity: "reciprocity A1 F12 - A2 F21 = {e}"
+thermnet.vf.quadrature: "quadrature {f}"
+thermnet.vf.n0: "N = 0 limit {f} = parallel plates"
+thermnet.vf.lockheed: "radiation term alone eps* {f} [engineering estimate]"
+thermnet.h.node: node
+thermnet.h.q_abs: q_abs W
+thermnet.h.steady: steady C
+thermnet.h.mean: mean C
+thermnet.h.min: min C
+thermnet.h.max: max C
+thermnet.h.limits: limits C
+thermnet.h.cold_margin: cold margin K
+thermnet.h.hot_margin: hot margin K
+thermnet.h.heater: heater
+thermnet.h.power: power W
+thermnet.h.onoff: ON/OFF C
+thermnet.h.duty: duty
+thermnet.h.wh_orbit: Wh/orbit
+thermnet.h.target: target C
+thermnet.h.free: free C
+thermnet.h.p_req: P req W
+thermnet.h.p_duty: P at duty limit W
+thermnet.h.installed: installed W
+thermnet.h.authority: authority K
+thermnet.h.tau: tau s
+thermnet.h.change: change
+thermnet.h.factor: "{p} x {f}"
+thermnet.h.d_mean: d mean K
+thermnet.h.d_min: d min K
+thermnet.h.d_max: d max K
+thermnet.h.name: name
+thermnet.h.type: type
+thermnet.h.value: value
+thermnet.h.check: check
+thermnet.h.method: method
+thermnet.row.duty_avg: "{h} heater duty, average of the last {n} orbits"
+thermnet.chk.duty_spread: "single-orbit duty ranges {lo} .. {hi} over those orbits"

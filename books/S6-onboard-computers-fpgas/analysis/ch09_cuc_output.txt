@@ -1,0 +1,38 @@
+CUC {'coarse': 4, 'fine': 2, 'resolution_s': 1.52587890625e-05, 'span_s': 4294967296, 'span_days': 49710.26962962963, 'span_years': 136.09930083403046, 'wrap': '2136-02-07', 'pfield_agency': '0x2E', 'pfield_1958': '0x1E'}
+CUC {'coarse': 3, 'fine': 1, 'resolution_s': 0.00390625, 'span_s': 16777216, 'span_days': 194.18074074074073, 'span_years': 0.5316378938829315, 'wrap': '2000-07-13', 'pfield_agency': '0x29', 'pfield_1958': '0x19'}
+CUC {'coarse': 4, 'fine': 3, 'resolution_s': 5.960464477539063e-08, 'span_s': 4294967296, 'span_days': 49710.26962962963, 'span_years': 136.09930083403046, 'wrap': '2136-02-07', 'pfield_agency': '0x2F', 'pfield_1958': '0x1F'}
+CUC {'coarse': 4, 'fine': 1, 'resolution_s': 0.00390625, 'span_s': 4294967296, 'span_days': 49710.26962962963, 'span_years': 136.09930083403046, 'wrap': '2136-02-07', 'pfield_agency': '0x2D', 'pfield_1958': '0x1D'}
+CUC {'coarse': 2, 'fine': 2, 'resolution_s': 1.52587890625e-05, 'span_s': 65536, 'span_days': 0.7585185185185185, 'span_years': 0.002076710522980201, 'wrap': '2000-01-02', 'pfield_agency': '0x26', 'pfield_1958': '0x16'}
+CUC {'coarse': 4, 'fine': 0, 'resolution_s': 1.0, 'span_s': 4294967296, 'span_days': 49710.26962962963, 'span_years': 136.09930083403046, 'wrap': '2136-02-07', 'pfield_agency': '0x2C', 'pfield_1958': '0x1C'}
+res_4p2_us                   15.2587890625 us  
+res_3p1_ms                   3.90625 ms  
+res_4p3_ns                   59.604644775390625 ns  
+span_4_years                 136.09930083403046 yr  
+span_3_days                  194.18074074074073 day  
+span_2_hours                 18.204444444444444 h  
+pfield_4p2_agency            0x2E -  
+pfield_4p2_1958              0x1E -  
+wrap_4p2                     2136-02-07 date  
+t0_epoch                     2026-08-20T12:00:00Z -  
+example_time                 2026-08-20T12:00:00.250000+00:00 -  mission T-0 plus 0.25 s
+example_coarse               840499200 s  
+example_fine                 16384 LSB  
+example_hex                  32 19 00 00 40 00 -  
+example_roundtrip_err_s      0.0 s  check: decode(encode(t)) - t
+dump_decoded                 2030-11-22T14:15:41.500000+00:00 -  3A 1B 2C 4D 80 00
+dump_coarse                  974859341 s  
+leaps_epoch_to_t0            5 s  leap seconds between J2000 and T-0
+tai_minus_utc_2000           32 s  
+tai_minus_utc_t0             37 s  
+tt_minus_tai                 32.184 s  TT = TAI + 32.184 s (definition)
+elapsed_utc_naive_s          840499200.0 s  calendar subtraction, ignores leap seconds (what the simulator's CUC counts)
+elapsed_si_s                 840499205.0 s  SI seconds actually elapsed between the two UTC instants
+adev_whitefm_tau1            9.961589233352327e-10 -  expected 1e-9
+adev_whitefm_slope           -0.5001354472989945 -  expected -0.5
+adev_drift_ratio             0.9999999999999756 -  expected 1
+x_offset_1d_s                1.0368 s  
+x_ageing_1d_s                4.3200000000000007e-05 s  
+x_offset_7d_s                7.2576 s  
+x_ageing_7d_s                0.0021168000000000003 s  
+x_offset_30d_s               31.104 s  
+x_ageing_30d_s               0.038880000000000005 s  

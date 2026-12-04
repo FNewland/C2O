@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: eosat1-we73-battery-duty
+title: 'EOSAT-1 cold load shed, tumbling: battery heater duty, 80th orbit (WE7.3 configured)'
+method: c2o_thermnet.benchcases:eosat1_we73_battery_duty
+inputs: {}
+output_unit: ''
+expected: 0.53611
+tolerance:
+  abs: 0.0001
+citation: consistency with books/S2 WE7.3 (ch07_mli.json configured duty 53.6 %); the simulator engine measured 49.0 % (OBC_THERMAL_ANALYSIS.md)
+status: consistency
+note: single-orbit duty of a run that does not repeat; the 20-orbit average is 52.8 % (README, findings)
+date_checked: '2026-12-04'

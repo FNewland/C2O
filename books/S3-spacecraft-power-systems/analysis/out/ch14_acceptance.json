@@ -1,0 +1,165 @@
+{
+ "cell_energy_min_Wh": {
+  "value": 12.0375,
+  "unit": "Wh",
+  "note": ""
+ },
+ "cell_capacity_min_2p5V_Ah": {
+  "value": 3.34375,
+  "unit": "Ah",
+  "note": "at 1.5 A, 20 degC, to 2.5 V"
+ },
+ "cell_capacity_min_fraction": {
+  "value": 0.9553571428571429,
+  "unit": "",
+  "note": "of the 3.5 Ah datasheet value"
+ },
+ "cell_capacity_min_2p95V_Ah": {
+  "value": 2.961607142857143,
+  "unit": "Ah",
+  "note": "same fraction of 3.1 Ah"
+ },
+ "sizing_margin_pct": {
+  "value": 3.842159916926269,
+  "unit": "%",
+  "note": ""
+ },
+ "matching_band_pct": {
+  "value": 1.9210799584631344,
+  "unit": "%",
+  "note": "half the sizing margin"
+ },
+ "matching_band_rounded_pct": {
+  "value": 1.5,
+  "unit": "%",
+  "note": ""
+ },
+ "weakest_dod_factor": {
+  "value": 1.015228426395939,
+  "unit": "",
+  "note": ""
+ },
+ "weakest_cycle_life_change_pct": {
+  "value": -2.8013767855970984,
+  "unit": "%",
+  "note": "D1 fit exponent -1.88"
+ },
+ "eclipse_current_A": {
+  "value": 0.7951388888888888,
+  "unit": "A",
+  "note": ""
+ },
+ "impedance_spread_heat_mW": {
+  "value": 2.5289834104938267,
+  "unit": "mW",
+  "note": "+10 % of 40 mOhm"
+ },
+ "impedance_spread_voltage_mV": {
+  "value": 3.1805555555555554,
+  "unit": "mV",
+  "note": ""
+ },
+ "ocv_slope_50pct_mV_per_pct": {
+  "value": 11.631656799833566,
+  "unit": "mV/%",
+  "note": ""
+ },
+ "leak_14d_soc_pct": {
+  "value": 0.48,
+  "unit": "%",
+  "note": "50 uA for 14 days"
+ },
+ "leak_14d_dV_mV": {
+  "value": 5.583195263920111,
+  "unit": "mV",
+  "note": ""
+ },
+ "pcoe_n": {
+  "value": 7.0,
+  "unit": "",
+  "note": ""
+ },
+ "pcoe_cap_min": {
+  "value": 1.686525555152074,
+  "unit": "Ah",
+  "note": ""
+ },
+ "pcoe_cap_max": {
+  "value": 2.035337591005598,
+  "unit": "Ah",
+  "note": ""
+ },
+ "pcoe_cap_spread_pct": {
+  "value": 19.125116766862256,
+  "unit": "%",
+  "note": "range / mean"
+ },
+ "pcoe_R_min": {
+  "value": 0.09974908184175531,
+  "unit": "ohm",
+  "note": ""
+ },
+ "pcoe_R_max": {
+  "value": 0.22484163777326596,
+  "unit": "ohm",
+  "note": ""
+ },
+ "pcoe_pass_capacity": {
+  "value": 1.0,
+  "unit": "",
+  "note": "capacity >= 0.955 x 2.0 Ah"
+ },
+ "pcoe_largest_matched_set": {
+  "value": 2.0,
+  "unit": "",
+  "note": "B0005,B0007"
+ },
+ "pcoe_rows": [
+  {
+   "cell": "B0005",
+   "cap_2p7_Ah": 1.8564874208181579,
+   "R_ohm": 0.11412497341153087,
+   "I_mean_A": 2.0126207740316393
+  },
+  {
+   "cell": "B0006",
+   "cap_2p7_Ah": 2.035337591005598,
+   "R_ohm": 0.13977512967659095,
+   "I_mean_A": 2.010939166720232
+  },
+  {
+   "cell": "B0007",
+   "cap_2p7_Ah": 1.8910522953907902,
+   "R_ohm": 0.09974908184175531,
+   "I_mean_A": 1.9901694640399548
+  },
+  {
+   "cell": "B0018",
+   "cap_2p7_Ah": 1.8550003600674267,
+   "R_ohm": 0.16071184728477217,
+   "I_mean_A": 2.0090740713556783
+  },
+  {
+   "cell": "B0042",
+   "cap_2p7_Ah": 1.728712663375535,
+   "R_ohm": 0.20419515207299857,
+   "I_mean_A": 2.011829549269263
+  },
+  {
+   "cell": "B0043",
+   "cap_2p7_Ah": 1.7137826421268851,
+   "R_ohm": 0.1822394792262951,
+   "I_mean_A": 1.988336697275179
+  },
+  {
+   "cell": "B0044",
+   "cap_2p7_Ah": 1.686525555152074,
+   "R_ohm": 0.22484163777326596,
+   "I_mean_A": 1.9934806212832308
+  }
+ ],
+ "pcoe_matched": [
+  "B0005",
+  "B0007"
+ ]
+}

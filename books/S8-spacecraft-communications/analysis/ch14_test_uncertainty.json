@@ -1,0 +1,149 @@
+{
+ "chain_level_dbm": -124.9,
+ "chain_target_dbm": -124.855,
+ "sens_budget": {
+  "chain calibrated with power meter at -21.9 dBm (cal cert, k=2)": {
+   "value": 0.15,
+   "dist": "normal_k2",
+   "u": 0.075
+  },
+  "two 30 dB pads (cal cert, k=2)": {
+   "value": 0.2,
+   "dist": "normal_k2",
+   "u": 0.1
+  },
+  "step attenuator 43 dB setting (cal cert)": {
+   "value": 0.3,
+   "dist": "rect",
+   "u": 0.17320508075688773
+  },
+  "mismatch, receiver VSWR 1.5 vs pad VSWR 1.1": {
+   "value": 0.08229854689276925,
+   "dist": "U",
+   "u": 0.058193860589676204
+  },
+  "cable flexing and temperature": {
+   "value": 0.05,
+   "dist": "rect",
+   "u": 0.02886751345948129
+  },
+  "repeatability (n = 5 readings)": {
+   "value": 0.05,
+   "dist": "normal_k1",
+   "u": 0.05
+  }
+ },
+ "sens_uc_db": 0.22878998829420835,
+ "sens_U_k2_db": 0.4575799765884167,
+ "guard_level_RF08_dbm": -120.45757997658842,
+ "guard_level_E5_dbm": -125.31257997658842,
+ "E5_margin_on_RF08_db": 4.855000000000004,
+ "gamma_receiver_vswr1p5": 0.2,
+ "gamma_pad_vswr1p1": 0.047619047619047616,
+ "ber_duration": {
+  "p1e-06_cl0.9_k0": {
+   "bits": 2302585.092994046,
+   "t_4k_s": 575.6462732485115,
+   "t_16k_s": 143.91156831212788,
+   "t_128k_s": 17.988946039015985,
+   "t_1k_s": 2302.585092994046
+  },
+  "p1e-06_cl0.95_k0": {
+   "bits": 2995732.2735539903,
+   "t_4k_s": 748.9330683884975,
+   "t_16k_s": 187.23326709712438,
+   "t_128k_s": 23.404158387140548,
+   "t_1k_s": 2995.73227355399
+  },
+  "p1e-05_cl0.9_k0": {
+   "bits": 230258.50929940457,
+   "t_4k_s": 57.564627324851145,
+   "t_16k_s": 14.391156831212786,
+   "t_128k_s": 1.7988946039015983,
+   "t_1k_s": 230.25850929940458
+  },
+  "p1e-06_cl0.9_k1": {
+   "bits": 3889720.16986743,
+   "t_4k_s": 972.4300424668575,
+   "t_16k_s": 243.10751061671436,
+   "t_128k_s": 30.388438827089296,
+   "t_1k_s": 3889.72016986743
+  },
+  "p1e-06_cl0.9_k3": {
+   "bits": 6680783.068255865,
+   "t_4k_s": 1670.1957670639663,
+   "t_16k_s": 417.5489417659916,
+   "t_128k_s": 52.19361772074895,
+   "t_1k_s": 6680.783068255865
+  }
+ },
+ "check_k0_closed": 2302585.0929940455,
+ "eirp_budget": {
+  "standard gain horn gain (cal, k=2)": {
+   "value": 0.3,
+   "dist": "normal_k2",
+   "u": 0.15
+  },
+  "receiver/power meter level (cal, k=2)": {
+   "value": 0.2,
+   "dist": "normal_k2",
+   "u": 0.1
+  },
+  "range length 3.0 m +/- 0.02 m": {
+   "value": 0.05771376474976331,
+   "dist": "rect",
+   "u": 0.033321057614222584
+  },
+  "alignment and pointing": {
+   "value": 0.2,
+   "dist": "rect",
+   "u": 0.11547005383792516
+  },
+  "cables and connectors": {
+   "value": 0.1,
+   "dist": "rect",
+   "u": 0.05773502691896258
+  },
+  "mismatch at horn and receiver": {
+   "value": 0.1,
+   "dist": "U",
+   "u": 0.07071067811865475
+  },
+  "chamber reflections (quiet-zone ripple)": {
+   "value": 0.25,
+   "dist": "rect",
+   "u": 0.14433756729740646
+  }
+ },
+ "eirp_uc_db": 0.2758809396832814,
+ "eirp_U_k2_db": 0.5517618793665628,
+ "tcxo_err_2025_khz": 4.05,
+ "tcxo_err_2200_khz": 4.4,
+ "acq_spare_khz": 8.55,
+ "bpsk_mc": {
+  "2.0": {
+   "errors": 74851,
+   "ber_mc": 0.0374255,
+   "ber_theory": 0.03750612835892598,
+   "ratio": 0.9978502617451105
+  },
+  "4.0": {
+   "errors": 24791,
+   "ber_mc": 0.0123955,
+   "ber_theory": 0.01250081804073755,
+   "ratio": 0.9915751080933791
+  },
+  "6.0": {
+   "errors": 4860,
+   "ber_mc": 0.00243,
+   "ber_theory": 0.002388290780932807,
+   "ratio": 1.0174640455844755
+  },
+  "8.0": {
+   "errors": 398,
+   "ber_mc": 0.000199,
+   "ber_theory": 0.00019090777407599314,
+   "ratio": 1.0423881424587018
+  }
+ }
+}

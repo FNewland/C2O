@@ -1,0 +1,38 @@
+{
+  "P13_1": {
+    "period_bits": 255,
+    "frame_bits": 8920,
+    "periods_per_frame": 34.98039215686274
+  },
+  "P13_2": {
+    "frames_before_wrap": 256,
+    "bmc_depth_frames": 257
+  },
+  "P13_3": {
+    "tests_95pct": 2995
+  },
+  "P13_4": {
+    "p_simplex": 8.163940363070665e-06,
+    "p_tmr_no_refresh": 1.2498446722020162e-11,
+    "flops_tmr": 48,
+    "voters": 16
+  },
+  "P13_5": {
+    "expected_upsets": 0.0010204967111349106
+  },
+  "P13_6": {
+    "essential_upsets_per_day": 0.0009313225746154785,
+    "unavailability": {
+      "10": 5.389598232728464e-08,
+      "60": 3.233758939637078e-07,
+      "600": 3.233758939637078e-06
+    },
+    "scrub_period_for_1e-6_s": 185.54258718719998
+  },
+  "P13_7": {
+    "T_ticks": 10000,
+    "counter_bits": 14,
+    "plain_k": 10001,
+    "with_invariant_k": 1
+  }
+}

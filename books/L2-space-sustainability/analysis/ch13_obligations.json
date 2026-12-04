@@ -1,0 +1,128 @@
+{
+  "inputs": {
+    "t0_epoch": "2026-08-20",
+    "active_phase_yr": 2.0,
+    "design_life_yr": 3.0,
+    "campaign_days_assumed": 10,
+    "passivation_days_assumed": 2
+  },
+  "lifetimes_yr": {
+    "natural_mean": 4.95,
+    "natural_solmin": 14.15,
+    "residual_mean": 1.46,
+    "residual_solmin": 4.17
+  },
+  "timeline": {
+    "launch_assumed_t0": "2026-08-20",
+    "ised_six_month_notice_due": "2028-02-18",
+    "end_of_operational_life": "2028-08-19",
+    "disposal_campaign_ends": "2028-08-29",
+    "decommissioning_last_emission": "2028-08-31",
+    "ised_final_report_due_60d": "2028-10-30",
+    "reentry_predicted_mean": "2030-02-03",
+    "reentry_predicted_solmin": "2032-10-20",
+    "five_year_deadline": "2033-08-19",
+    "reentry_no_disposal_mean": "2033-08-01",
+    "reentry_no_disposal_solmin": "2042-10-12",
+    "eool_if_design_life_3yr": "2029-08-20"
+  },
+  "ised_d19_applies_to_launches_from": "2028-04-01",
+  "eosat1_launch_months_before_d19": 20,
+  "fcc_5yr_applies_to_launches_after": "2024-09-29",
+  "eosat1_after_fcc_date": true,
+  "margin_to_5yr_deadline_solmin_days": 303,
+  "margin_to_5yr_deadline_solmin_yr": 0.83,
+  "check_margin_yr_from_lifetimes": 0.83,
+  "fig13_2_limits": [
+    [
+      "FCC 22-74 (adopted)",
+      2022.75,
+      5,
+      "adopted 29 Sep 2022"
+    ],
+    [
+      "FCC 22-74 (applies)",
+      2024.74,
+      5,
+      "launches after 29 Sep 2024"
+    ],
+    [
+      "ESSB-ST-U-007 (ESA)",
+      2023.83,
+      5,
+      "30 Oct 2023"
+    ],
+    [
+      "ECSS-U-AS-10C Rev.2 (ISO 24113:2023)",
+      2024.11,
+      25,
+      "9 Feb 2024"
+    ],
+    [
+      "IADC-02-01 Rev. 4",
+      2025.04,
+      25,
+      "16 Jan 2025"
+    ],
+    [
+      "ISED SMSE-009-26 (decided)",
+      2026.29,
+      5,
+      "April 2026"
+    ],
+    [
+      "ISED SMSE-009-26 (applies, D19)",
+      2028.25,
+      5,
+      "launches from about April 2028"
+    ]
+  ],
+  "zero_debris": {
+    "P_disposal_series_model": 0.92,
+    "unreliability_reduction_factor_all_units": 8.2,
+    "units_needed_for_0p99": {
+      "propulsion": 0.9951,
+      "aocs_inertial_hold": 0.9976,
+      "eps": 0.9988,
+      "obc_cold_redundant": 0.9994,
+      "ttc_commanding": 0.9994,
+      "no_disabling_impact": 0.9998
+    },
+    "check_product_needed": 0.99,
+    "backup_reliability_needed_for_0p99": 0.875,
+    "check_backup": 0.99
+  },
+  "ch03_ensemble_dates": {
+    "p50_yr": 4.6,
+    "p90_yr": 5.41,
+    "reentry_p50": "2033-03-26",
+    "reentry_p90": "2034-01-16",
+    "p90_beyond_deadline_days": 150
+  },
+  "problems": {
+    "p1_design_life_3yr_eool": "2029-08-20",
+    "p1_notice_due": "2029-02-18",
+    "p1_five_year_deadline": "2034-08-20",
+    "p1_reentry_solmin_if_same_disposal": "2033-10-21",
+    "p5_natural_reentry_solmin_after_eool": "2042-10-12",
+    "p5_years_beyond_deadline_solmin": 9.15,
+    "p5_years_beyond_deadline_mean": -0.05,
+    "p6_period_operational_min_from_tle_n": 94.49,
+    "p6_period_disposal_orbit_min": 93.62,
+    "p6_check_period_circular_513_min": 94.88,
+    "long_tail_decom_to_solmin_reentry_yr": 4.14
+  },
+  "controlled_reentry": {
+    "dv_390_to_50km_perigee_m_s": 99.0,
+    "check_linearised_m_s": 93.8,
+    "ratio_to_capability_66p9": 1.48
+  },
+  "natural_5yr_altitude_km": {
+    "solar_min": 452.8,
+    "mean": 513.6
+  },
+  "prop_dry_share": {
+    "prop_module_dry_kg": 1.15,
+    "share_of_12kg_pct": 9.6
+  }
+}

@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: modal-rayleigh-upper-bound
+title: Rayleigh quotient (static 1 g shape) on the same cantilever lies 0.4 % above the eigenvalue
+method: c2o_struct.modal:bench_cantilever_rayleigh
+inputs: {E: 210000.0, rho: 7.8e-9, b: 1.5, h: 1.0, L: 8.0}
+output_unit: ""
+expected: 13147.5
+tolerance: {rel: 0.001}
+citation: "closed form: Rayleigh with the uniform-load static deflection gives omega^2 = (162/13) EI/(m L^4) for a cantilever, i.e. sqrt(162/13)/1.8751^2 = 1.00398 x the exact first frequency"
+date_checked: 2026-12-04
+status: closed form
+note: "1.00398 x 13096.7 = 13148.8 for the continuous beam; the 60-element lumped model gives 13147.5."

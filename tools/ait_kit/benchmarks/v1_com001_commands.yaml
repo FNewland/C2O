@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: v1-com001-commands
+title: "COM-001 converted for AIT: commands (V1 C7.1)"
+method: c2o_ait_kit.benchfns:card_count
+inputs: {card: commissioning/eps_checkout.md, quantity: commands}
+output_unit: ""
+expected: 10
+tolerance: {abs: 0}
+citation: "consistency with books/V1-assembly-integration-test NUMBERS.md C7.1 (Worked example 7.1, analysis/ch07_egse.py)"
+date_checked: 2026-12-04
+status: consistency

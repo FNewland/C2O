@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: v1-leop-verify
+title: "LEOP cards in the SVT: verify (V1 C13.24)"
+method: c2o_ait_kit.benchfns:coverage_count
+inputs: {case: leop_svt_coverage.yaml, quantity: verify}
+output_unit: ""
+expected: 119
+tolerance: {abs: 0}
+citation: "consistency with books/V1-assembly-integration-test NUMBERS.md C13.24 (analysis/ch13_svt_coverage.py)"
+date_checked: 2026-12-04
+status: consistency

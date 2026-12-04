@@ -1,0 +1,50 @@
+{
+ "2x2_d0.5": {
+  "D0_dBi": 11.195985934702184,
+  "N_times_elem_dBi": 12.520599913279625,
+  "hpbw_deg": 53.75
+ },
+ "2x2_d0.7": {
+  "D0_dBi": 13.538509993584436,
+  "N_times_elem_dBi": 12.520599913279625,
+  "hpbw_deg": 39.75,
+  "pointing_for_1dB_deg": 11.474836600143814,
+  "xband_EIRP_dBW": 15.548809950224248,
+  "xband_CN0_dBHz": 95.6358079705648,
+  "xband_rate_Mbps": 730.433691649692
+ },
+ "4x4_d0.5": {
+  "D0_dBi": 17.12354766777156,
+  "N_times_elem_dBi": 18.54119982655925,
+  "hpbw_deg": 26.0
+ },
+ "4x4_d0.7": {
+  "D0_dBi": 19.539833472725682,
+  "N_times_elem_dBi": 18.54119982655925,
+  "hpbw_deg": 18.75,
+  "pointing_for_1dB_deg": 5.412658773652742,
+  "xband_EIRP_dBW": 21.550133429365495,
+  "xband_CN0_dBHz": 101.63713144970606,
+  "xband_rate_Mbps": 2908.795200581935
+ },
+ "scan45_d0.5": {
+  "peak_dir_deg": 40.625,
+  "peak_dBi": 16.096341882293277,
+  "broadside_dBi": 17.12354766777156,
+  "scan_loss_dB": 1.0272057854782837,
+  "largest_other_lobe_dB": -5.511964116415275
+ },
+ "scan45_d0.7": {
+  "peak_dir_deg": 42.5,
+  "peak_dBi": 15.851388085175708,
+  "broadside_dBi": 19.539833472725682,
+  "scan_loss_dB": 3.688445387549974,
+  "largest_other_lobe_dB": -0.09806341856271052
+ },
+ "grating_limit_d_over_lambda_45deg": 0.585786437626905,
+ "element_scan_loss_45_dB": 1.8564790168894933,
+ "aocs_nominal_sigma_deg": 0.02,
+ "xband_fspl_dB": 177.21300197965942,
+ "eess_band_MHz": 375,
+ "xband_rate_bw_limit_qpsk_r12_Mbps": 277.7777777777777
+}

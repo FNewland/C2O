@@ -1,0 +1,18 @@
+acquisition from 120 deg: < 5 deg after 249.0 s, < 0.1 deg after 328.0 s (FDIR persistence 420 s)
+acquisition from 166 deg: < 5 deg after 342.0 s, < 0.1 deg after 421.0 s (FDIR persistence 420 s)
+acquisition from 175 deg: < 5 deg after 360.0 s, < 0.1 deg after 439.0 s (FDIR persistence 420 s)
+DETUMBLE commanded with the magnetometer failed: {'success': False, 'error_code': 2592, 'code': 'DETUMBLE_NO_MAG', 'message': 'DETUMBLE refused: the magnetometer (S2 device 0x0209) is off or failed — B-dot has no field reference'}
+mag fails at 300 s during DETUMBLE from 3 deg/s: |w| 1.38 deg/s at 300 s, 1.39 deg/s at 1500 s; mode 2; mag_valid False
+healthy, DETUMBLE from 3 deg/s: |w| after 1500 s 0.60 deg/s; left DETUMBLE at None s
+mag failed, DESAT command: {'success': True}; |h| 19.89 -> 7.79 mN m s in 1500 s; modes [4, 7]
+COARSE_SUN wheels, seed 9, mag healthy: first sunlit arc after 15 min mean 2.2 deg, max 6.5 deg; max knowledge 3s in eclipse 48.0 deg; sun error at eclipse exit 154.0 deg
+COARSE_SUN wheels, seed 9, mag FAILED: first sunlit arc after 15 min mean 2.0 deg, max 6.5 deg; max knowledge 3s in eclipse 180.0 deg; sun error at eclipse exit 4.1 deg
+COARSE_SUN wheels, seed 10, mag healthy: first sunlit arc after 15 min mean 2.2 deg, max 6.5 deg; max knowledge 3s in eclipse 17.8 deg; sun error at eclipse exit 82.2 deg
+COARSE_SUN wheels, seed 10, mag FAILED: first sunlit arc after 15 min mean 2.0 deg, max 6.4 deg; max knowledge 3s in eclipse 180.0 deg; sun error at eclipse exit 4.1 deg
+   FINE accepted at t = 1500 s: True
+exclusion 15.0 deg, ST1 selected: ST1 blind 0.0 %, ST2 blind 0.0 %, eclipse 36.9 %; FINE 62.7 %, NOMINAL 0.5 %; max knowledge 3s 0.014 deg; max pointing error 0.079 deg
+   FINE accepted at t = 1680 s: True
+exclusion 45.0 deg, ST1 selected: ST1 blind 22.8 %, ST2 blind 0.0 %, eclipse 36.9 %; FINE 39.0 %, NOMINAL 24.2 %; max knowledge 3s 7.799 deg; max pointing error 1.750 deg
+   st_select 2: {'success': True}
+   FINE accepted at t = 1500 s: True
+exclusion 45.0 deg, ST2 selected: ST1 blind 22.3 %, ST2 blind 0.0 %, eclipse 36.9 %; FINE 62.7 %, NOMINAL 0.5 %; max knowledge 3s 0.014 deg; max pointing error 0.071 deg

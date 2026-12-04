@@ -1,0 +1,218 @@
+[
+  {
+    "key": "H1a clock drift, nominal",
+    "value": 1.037,
+    "unit": "s/day",
+    "inputs": "obdh.yaml clock_drift_ppm_nominal = 12.0",
+    "check": "stepping obc_time_s += dt(1+ppm e-6) for 86 400 1-s ticks gives 1.037 s; manual 12 \u00a75 says '~1 s/day'",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H1b clock drift, +/-2 sigma unit spread",
+    "value": "0.35 to 1.73",
+    "unit": "s/day",
+    "inputs": "clock_drift_sigma_ppm = 4.0",
+    "check": "linear in ppm; limits bracket H1a",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H1c clock drift, injected oscillator failure",
+    "value": 43.2,
+    "unit": "s/day",
+    "inputs": "clock_drift_failure_ppm = 500.0",
+    "check": "manual 12 \u00a75 quotes '~43 s/day'",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H1d time for nominal drift to reach the 1 s clock-event threshold",
+    "value": 23.1,
+    "unit": "h",
+    "inputs": "clock_jump_event_threshold_s = 1.0",
+    "check": "1 s / 12e-6 = 83 333 s; consistent with 'sync once a shift' (manual 12 \u00a75)",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H1e INCONSISTENCY manual 04 \u00a78.1 vs obdh.yaml",
+    "value": 1037,
+    "unit": "x",
+    "inputs": "manual 04 \u00a78.1 '< 1 ms/day' vs 12 ppm",
+    "check": "ratio of the two statements",
+    "check_ok": false,
+    "note": "Flag to author: 1 ms/day = 0.012 ppm, which is OCXO/GPS-disciplined, not a TCXO"
+  },
+  {
+    "key": "H2a CUC fine-time resolution (2-octet fraction)",
+    "value": 15.259,
+    "unit": "us",
+    "inputs": "manual 12 \u00a73: coarse uint32 + fine uint16, unit 1/65536 s",
+    "check": "1/65536 s = 15.2588 us; manual quotes ~15.26 us",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H2b CUC coarse-field rollover from J2000",
+    "value": "2136-02-07",
+    "unit": "date",
+    "inputs": "mission.yaml time_epoch = 2000-01-01T12:00:00; 2^32 s",
+    "check": "2^32 s = 136.10 Julian years after 2000.0 -> year 2136.1",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H3a simulated SEU rate",
+    "value": 12.96,
+    "unit": "upsets/day",
+    "inputs": "obdh_basic.py seu_prob = 0.00015 * dt",
+    "check": "= 0.85 per 94.49-min orbit; code comment says '~1 per orbit' (it uses a 6600 s orbit)",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H3b implied per-bit upset rate in 256 MiB SEC-DED SDRAM",
+    "value": "4.95e-09",
+    "unit": "upsets/bit/day",
+    "inputs": "H3a, manual 04 \u00a72.1 256 MB, (39,32) code [EXTENSION]",
+    "check": "D1 rule 1-10 /day/GB = 1.3e-10 to 1.3e-09 /bit/day: sim is 4.0x the top of that range",
+    "check_ok": true,
+    "note": "Sim rate is pedagogically high; S6 to compute a physics rate with the SEU tool"
+  },
+  {
+    "key": "H3c full-memory scrub period (simulator)",
+    "value": 20.0,
+    "unit": "min",
+    "inputs": "obdh_basic.py scrub_progress_pct += dt/60*5.0",
+    "check": "100 % / 5 % per min = 20 min; code comment '~20 min'",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H3d mean time between uncorrectable (double-bit) words, 20-min scrub",
+    "value": "1.58e+05",
+    "unit": "years",
+    "inputs": "H3a rate, (39,32) SEC-DED, 67 108 864 words, T = 1200 s",
+    "check": "pair-count approx C(n,2)(lam T)^2 gives 1.62e+05 yr (ratio n/(n-1) = 1.0263, as expected); Monte Carlo P(>=2 hits/word) = 2.885e-03 vs analytic 2.888e-03 at scaled lam*T",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H3e expected uncorrectable words over 2 years with NO scrubbing",
+    "value": 0.7,
+    "unit": "words",
+    "inputs": "same inputs, T = 2 yr (orbit.yaml '2-year active phase')",
+    "check": "with the 20-min scrub the same 2 years give 1.3e-05 words: the ratio 5.3e+04 = T_noscrub/T_scrub, as the T^2 law predicts",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H3f scrub bandwidth as share of SDRAM peak",
+    "value": "0.070",
+    "unit": "%",
+    "inputs": "256 MiB / 1200 s vs 80 MHz x 4 B [EXTENSION: 32-bit SDRAM, 1 word/clock]",
+    "check": "224 kB/s vs 320 MB/s",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H4a watchdog timeout (config)",
+    "value": 30.0,
+    "unit": "s",
+    "inputs": "obdh.yaml watchdog_period_ticks = 30; mission.yaml sim_tick_hz = 1.0",
+    "check": "manual 04 \u00a72.2 says 10 s",
+    "check_ok": false,
+    "note": "INCONSISTENCY: config 30 s vs manual 10 s; flag to author"
+  },
+  {
+    "key": "H4b loss of application after a watchdog bite (timeout + auto-boot delay + CRC)",
+    "value": "50 (config) / 30 (manual)",
+    "unit": "s",
+    "inputs": "H4a; manual 04 \u00a73.1 auto-boot 10 s; obdh_basic.py 10 s CRC",
+    "check": "sum of three serial delays; O1 \u00a717.8 narrative hears the beacon ~15 s after loss",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H4c reboots before autonomous EMERGENCY",
+    "value": 5,
+    "unit": "reboots",
+    "inputs": "fdir.yaml obdh.reboot_count > 4",
+    "check": "manual 04 \u00a72.2: 3 consecutive WD resets -> stay in bootloader; FDIR fires on the 5th total",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H5a non-volatile memory mapped (boot, 2 images, config, 4 S15 stores)",
+    "value": 14.0,
+    "unit": "MiB",
+    "inputs": "subsystems/memory_map.yaml memory_regions",
+    "check": "no overlaps = True; top address 0x00FC0000 (< 16 MiB); S15 sizes equal pus_services capacity_bytes = True",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H5b HK store bytes per packet slot",
+    "value": 233.0,
+    "unit": "B",
+    "inputs": "4 194 304 B / 18 000 packets",
+    "check": "largest HK packet 152 octets (pus_services comment) -> 53 % margin",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H5c application image slot",
+    "value": 512,
+    "unit": "KiB",
+    "inputs": "memory_map.yaml Application A/B size 0x80000",
+    "check": "two equal slots: A active, B upload target (memory/memory_map.yaml)",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H6a OBC board rise above structure (conductive link only)",
+    "value": 5.0,
+    "unit": "K",
+    "inputs": "tcs.yaml obc dissipation 3.0 W, obc-structure G = 0.6 W/K",
+    "check": "Euler integration after 5 tau reaches 4.97 K (analytic 4.97 K); tcs.yaml comment '~5 K'",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H6b OBC node thermal time constant",
+    "value": 525,
+    "unit": "s",
+    "inputs": "C = 0.35 kg x 900 J/kg/K = 315 J/K",
+    "check": "= 0.09 orbits: the stack follows the orbit-average, not each eclipse",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H6c FDIR OBC over-temperature trip",
+    "value": 65.0,
+    "unit": "degC",
+    "inputs": "fdir.yaml obdh.temp > 65",
+    "check": "mcs/limits.yaml tcs.temp_obc red-high is 70 degC: the on-board trip (65) acts before the ground red limit",
+    "check_ok": true,
+    "note": ""
+  },
+  {
+    "key": "H7 radiation design margin, GR712RC vs 2-yr mission TID [EXTENSION]",
+    "value": "50 to 150",
+    "unit": "-",
+    "inputs": "D1 1-3 krad/yr behind 2-3 mm Al x 2 yr; GR712RC 300 krad(Si)",
+    "check": "ECSS-E-ST-10-12C asks RDM >= 2 for TID; the processor is not the TID driver, COTS parts on the board are",
+    "check_ok": true,
+    "note": "Replace D1 rate with a SHIELDOSE-2 dose-depth run for 513 km SSO (tool seu-scrub / D3)"
+  },
+  {
+    "key": "H8 CPU demand at baseline load, one GR712RC core at 80 MHz [EXTENSION]",
+    "value": 35,
+    "unit": "DMIPS",
+    "inputs": "obdh.yaml cpu_baseline_pct = 35.0; 1.25 DMIPS/MHz/core x 80.0 MHz",
+    "check": "core capacity 100 DMIPS; headroom to the 85 % yellow limit = 143 % of present load; within a 50 % CPU-load design target [ASSUMPTION, policy TBC by author]",
+    "check_ok": true,
+    "note": ""
+  }
+]

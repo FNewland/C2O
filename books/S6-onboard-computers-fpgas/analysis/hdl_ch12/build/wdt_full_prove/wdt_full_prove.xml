@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-04T04:08:53" hostname="vm" package="wdt_full" id="0" name="prove" tests="6" errors="0" failures="0" time="0" skipped="1">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="prove" name="build execution" time="0">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in wdt at wdt.v:50.13-50.40" time="0" type="ASSERT" location="wdt.v:50.13-50.40" id="_witness_.check_wdt_v_50_assert_82">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in wdt at wdt.v:52.13-52.34" time="0" type="ASSERT" location="wdt.v:52.13-52.34" id="_witness_.check_wdt_v_52_assert_84">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in wdt at wdt.v:57.19-57.115" time="0" type="ASSERT" location="wdt.v:57.19-57.115" id="_witness_.check_wdt_v_57_assert_98">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in wdt at wdt.v:59.58-59.71" time="0" type="ASSERT" location="wdt.v:59.58-59.71" id="_witness_.check_wdt_v_59_assert_108">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in wdt at wdt.v:61.52-61.66" time="0" type="ASSERT" location="wdt.v:61.52-61.66" id="_witness_.check_wdt_v_61_assert_111">
+</testcase>
+<testcase classname="prove" name="Property COVER in wdt at wdt.v:63.27-63.49" time="0" type="COVER" location="wdt.v:63.27-63.49" id="_witness_.check_wdt_v_63_cover_114">
+<skipped />
+</testcase>
+<system-out>SBY  4:08:49 [wdt_full_prove] Removing directory '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt_full_prove'.
+SBY  4:08:49 [wdt_full_prove] Copy '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt.v' to '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt_full_prove/src/wdt.v'.
+SBY  4:08:49 [wdt_full_prove] engine_0: smtbmc z3
+SBY  4:08:49 [wdt_full_prove] base: starting process &quot;cd wdt_full_prove/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  4:08:50 [wdt_full_prove] base: finished (returncode=0)
+SBY  4:08:50 [wdt_full_prove] prep: starting process &quot;cd wdt_full_prove/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  4:08:51 [wdt_full_prove] prep: finished (returncode=0)
+SBY  4:08:51 [wdt_full_prove] smt2: starting process &quot;cd wdt_full_prove/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  4:08:52 [wdt_full_prove] smt2: finished (returncode=0)
+SBY  4:08:52 [wdt_full_prove] engine_0.basecase: starting process &quot;cd wdt_full_prove; yosys-smtbmc -s z3 --presat --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  4:08:52 [wdt_full_prove] engine_0.induction: starting process &quot;cd wdt_full_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: finished (returncode=0)
+SBY  4:08:53 [wdt_full_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: finished (returncode=0)
+SBY  4:08:53 [wdt_full_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY  4:08:53 [wdt_full_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY  4:08:53 [wdt_full_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  4:08:53 [wdt_full_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  4:08:53 [wdt_full_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  4:08:53 [wdt_full_prove] summary: engine_0 did not produce any traces
+SBY  4:08:53 [wdt_full_prove] summary: successful proof by k-induction.
+SBY  4:08:53 [wdt_full_prove] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

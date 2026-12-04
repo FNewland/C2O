@@ -1,0 +1,20 @@
+schema: c2o.benchmark/1
+id: esa-eop-test-mission-total-dv
+title: ESA EOP delta-V guideline, Annex A TEST mission total delta-V with the guideline's margins
+method: c2o_se_trace.benchfns:dv_required
+inputs:
+  policy: esa_eop_dv_2019
+  lines:
+    computed: ["13.0 m/s", "19.5 m/s",                        # beginning of life (SMA, inclination)
+               "5.0 m/s", "24.7 m/s", "6.3 m/s",               # orbit transfer, out-of-plane, in-plane
+               "28.9 m/s", "28.7 m/s", "29.3 m/s", "29.8 m/s", "30.5 m/s"]   # de-orbit manoeuvres 1-5
+    cam: ["1.2 m/s"]                                           # CAMs, factor 2 on their number
+    final_burn: ["65.9 m/s"]                                   # controlled re-entry last burn, +15 %
+output_unit: m/s
+expected: 293.9
+tolerance: {abs: 0.05}
+citation: "ESA, Guidelines for the computation of Delta-V and propellant budget, EOP-PhiMP/2019-07-2155/AG/ag, Issue 1 Rev 0, 11 Nov 2019, Annex A summary table (TOTAL 293.9 m/s), §4.7 and §4.11 margin rules"
+url: https://eopro.esa.int/wp-content/uploads/2020/10/Guidelines-for-DeltaV-and-propellant-budget-computation.pdf
+date_checked: 2026-12-04
+status: V
+note: "Computed 293.885 m/s. The document's in-plane yearly lines add to 7.2 m/s but its total prints 6.3 m/s; the benchmark uses the printed 6.3 m/s, as the summary does."

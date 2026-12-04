@@ -1,0 +1,26 @@
+{
+  "format": "Yosys Witness Trace",
+  "generator": "smtbmc",
+  "clocks": [
+    {"path": ["\\clk"], "edge": "posedge", "offset": 0}
+  ],
+  "signals": [
+    {"path": ["\\clk"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\inj0"], "width": 16, "offset": 0, "init_only": false},
+    {"path": ["\\inj1"], "width": 16, "offset": 0, "init_only": false},
+    {"path": ["\\inj2"], "width": 16, "offset": 0, "init_only": false},
+    {"path": ["\\rst"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\g"], "width": 16, "offset": 0, "init_only": true},
+    {"path": ["\\past_valid"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\r0"], "width": 16, "offset": 0, "init_only": true},
+    {"path": ["\\r1"], "width": 16, "offset": 0, "init_only": true},
+    {"path": ["\\r2"], "width": 16, "offset": 0, "init_only": true}
+  ],
+  "steps": [
+    {"bits": "0000000000001000000000000000000000000000000000000111111110111101000000000000000000000001111111110100000111111111010"},
+    {"bits": "00000000000000000111111001010111111111000110101010"},
+    {"bits": "00000000000000000010011111111110010110000000000010"},
+    {"bits": "10000000000000000111111110111011101111111011101110"},
+    {"bits": "00000000000000000000000000000000100000000000100010"}
+  ]
+}

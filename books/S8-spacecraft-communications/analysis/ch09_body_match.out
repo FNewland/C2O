@@ -1,0 +1,42 @@
+s15_g30_vswr                       4.916447777716172
+s15_g30_mismatch_dB                2.5041064923121503
+s15_g20_vswr                       4.455211710632922
+s15_g20_mismatch_dB                2.2269488169909843
+s25_g30_vswr                       3.629393714167737
+s25_g30_mismatch_dB                1.6915416118519835
+s25_g20_vswr                       3.345909856031098
+s25_g20_mismatch_dB                1.4958720011320281
+s15_g30_wings_vswr                 10.006659252253334
+s15_g30_wings_mismatch_dB          4.809619405809597
+s15_g30_wings45_vswr               3.653767575785288
+s15_g30_wings45_mismatch_dB        1.7080847004740307
+s15_g30_wings90_vswr               2.972447983713042
+s15_g30_wings90_mismatch_dB        1.2294218354052762
+ZA_437p5                           [np.float64(10.281676953921547), np.float64(-5.1503382641984174)]
+L_section_Q                        1.9654566735910104
+series_X_ohm                       25.358528848990414
+series_L_nH                        9.224994779097727
+shunt_B_S                          0.03930913347182021
+shunt_C_pF                         14.29998377302689
+matched_Zin_437p5                  [np.float64(49.99999999999998), np.float64(0.0)]
+matched_Zin_abcd_437p5             [np.float64(49.99999999999998), np.float64(3.4913524046782558e-15)]
+matched_vswr_max_435_438           1.4004985290374652
+matched_mismatch_max_dB            0.12260240019573287
+matched_bw_vswr2_MHz               10.25
+antenna_Q_from_matched_bw          30.181387001864834
+inductor_Q_assumed                 50.0
+match_loss_dB_est                  0.20911101255978043
+matched_s15_g30_vswr               1.0001144051289819
+matched_s15_g30_mismatch_dB        1.420906919437478e-08
+matched_s15_g20_vswr               1.1227709832555044
+matched_s15_g20_mismatch_dB        0.014551134263708812
+matched_s25_g30_vswr               3.786962918130157
+matched_s25_g30_mismatch_dB        1.7976908266076164
+matched_s25_g20_vswr               3.2880709391505536
+matched_s25_g20_mismatch_dB        1.4552275280713043
+matched_s15_g30_wings_vswr         3.028493152785279
+matched_s15_g30_wings_mismatch_dB  1.2699867220554173
+matched_s15_g30_wings45_vswr       2.852305430215545
+matched_s15_g30_wings45_mismatch_dB 1.1418540568601219
+matched_s15_g30_wings90_vswr       1.721152473892055
+matched_s15_g30_wings90_mismatch_dB 0.3162641767710956

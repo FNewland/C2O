@@ -1,0 +1,153 @@
+adcsbud.checks: Vérifications
+adcsbud.pass: conforme
+adcsbud.fail: ÉCHEC
+adcsbud.result: Résultat
+adcsbud.methods: Statut des méthodes
+adcsbud.status.benchmarked: reproduit un cas de référence ouvert publié (VALIDATION.md)
+adcsbud.status.estimate: estimation d'ingénierie
+adcsbud.estimate_note: "Estimation d'ingénierie : aucun cas de référence ouvert publié n'est encore reproduit pour cette méthode; ses valeurs ne peuvent donc pas clore un point de vérification (principe 6 de TOOL_MAP)."
+adcsbud.method.gravity_gradient: Couple de gradient de gravité
+adcsbud.method.aerodynamic: Couple aérodynamique
+adcsbud.method.solar_pressure: Couple de pression de radiation solaire
+adcsbud.method.magnetic: Couple du dipôle magnétique résiduel
+adcsbud.method.momentum: Accumulation du moment cinétique
+adcsbud.method.wheels: Enveloppe des roues de réaction et seuil de désaturation
+adcsbud.method.magnetorquers: Dimensionnement des magnétocoupleurs
+adcsbud.method.slew: Durée de basculement
+adcsbud.method.pointing: Bilan d'erreur de pointage
+adcsbud.method.stability: Aides de stabilité (dérive dans la bande morte, allocation de balourd)
+adcsbud.numbers_written: "Lignes NUMBERS écrites dans {path}"
+adcsbud.figure_written: "figure écrite dans {path}"
+adcsbud.axis.orbits: Temps (orbites)
+adcsbud.axis.momentum: Moment cinétique des roues |h| (mN m s)
+adcsbud.axis.torque: Couple dans le pire cas (µN m)
+adcsbud.source.gg: Gradient de gravité
+adcsbud.source.aero: Aérodynamique
+adcsbud.source.srp: Pression de radiation solaire
+adcsbud.source.mag: Dipôle résiduel
+adcsbud.source.gyro: Gyroscopique (vitesse du repère nominal)
+adcsbud.source.total: Total
+adcsbud.source.gravity_gradient: Gradient de gravité
+adcsbud.source.aerodynamic: Aérodynamique
+adcsbud.source.solar_pressure: Pression de radiation solaire
+adcsbud.source.magnetic: Dipôle résiduel
+adcsbud.status.short: validé
+adcsbud.title.disturbances: Couples perturbateurs dans le pire cas
+adcsbud.title.momentum: "Moment cinétique des roues le long de l'orbite, modèle {model}"
+adcsbud.title.actuators: Dimensionnement des actionneurs
+adcsbud.title.pointing: Bilan d'erreur de pointage
+adcsbud.row.sum: somme des modules
+adcsbud.row.rss: RSS
+adcsbud.row.worst: direction la plus défavorable
+adcsbud.lat.pole: pôle magnétique
+adcsbud.lat.equator: équateur magnétique
+adcsbud.kind.bias: biais
+adcsbud.kind.random: aléatoire
+adcsbud.kind.periodic: périodique
+adcsbud.kind.drift: dérive
+adcsbud.h.source: Source
+adcsbud.h.torque_Nm: Couple (N m)
+adcsbud.h.torque_mNm: Couple (mN m)
+adcsbud.h.status: Statut
+adcsbud.h.case: Cas
+adcsbud.h.rho: Masse volumique (kg/m3)
+adcsbud.h.aero_torque: Couple aérodynamique (N m)
+adcsbud.h.momentum_orbit: Moment cinétique (mN m s/orbite)
+adcsbud.h.peak_tau: "|tau| crête (N m)"
+adcsbud.h.rms_tau: "|tau| efficace (N m)"
+adcsbud.h.h1: "|h| après 1 orbite (mN m s)"
+adcsbud.h.hend: "|h| après {n} orbites (mN m s)"
+adcsbud.h.hpeak: "|h| crête (mN m s)"
+adcsbud.h.axis: Axe
+adcsbud.h.envelope: Enveloppe (mN m s)
+adcsbud.h.lp: Vérification par programmation linéaire (mN m s)
+adcsbud.h.trigger: "Seuil à {f} % (mN m s)"
+adcsbud.h.slew: Basculement
+adcsbud.h.angle: Angle (degrés)
+adcsbud.h.time: Durée (s)
+adcsbud.h.peak_rate: Vitesse crête (degrés/s)
+adcsbud.h.peak_h: Moment cinétique crête (mN m s)
+adcsbud.h.index: Indice
+adcsbud.h.mean: "Moyenne ({u})"
+adcsbud.h.sigma: "Écart-type ({u})"
+adcsbud.h.per_axis: "Par axe ({u})"
+adcsbud.h.los: "Ligne de visée ({u})"
+adcsbud.h.req: "Exigence ({u})"
+adcsbud.h.margin: Marge
+adcsbud.h.contributor: Contributeur
+adcsbud.h.class: Classe
+adcsbud.h.sigma_first: "Écart-type ({u}, premier indice)"
+adcsbud.h.share: Part de la variance
+adcsbud.n.worst: "couple {source} dans le pire cas"
+adcsbud.n.rss: RSS des couples perturbateurs
+adcsbud.n.bound: borne du moment cinétique, RSS x période
+adcsbud.n.aero_secular: moment cinétique séculaire aérodynamique par orbite
+adcsbud.n.mag_cyclic: amplitude cyclique du moment cinétique magnétique
+adcsbud.n.density: "couple aérodynamique, cas de masse volumique {name}"
+adcsbud.n.h1: "modèle {model} : |h| après 1 orbite, {source}"
+adcsbud.n.hend: "modèle {model} : |h| après {n} orbites, {source}"
+adcsbud.n.orbits_thr: "modèle {model} : orbites jusqu'à {v} mN m s"
+adcsbud.n.envelope: "enveloppe de moment cinétique des roues {axis}"
+adcsbud.n.inscribed: enveloppe des roues, direction la plus défavorable (sphère inscrite)
+adcsbud.n.trigger: "seuil de désaturation à {f} % sur la roue la plus chargée, {axis}"
+adcsbud.n.trigger_worst: seuil de désaturation, direction la plus défavorable
+adcsbud.n.orbits_trigger: "orbites jusqu'au seuil, {name} ({d})"
+adcsbud.n.mtq_torque: couple des magnétocoupleurs, champ à l'équateur (pôle dans la colonne de vérification)
+adcsbud.n.dump: "borne inférieure de la durée de vidage, {v} mN m s"
+adcsbud.n.gain: gain de désaturation / vitesse de balayage du champ 2n
+adcsbud.n.dipole_need: dipôle de magnétocoupleur nécessaire contre la perturbation
+adcsbud.n.dipole_orbit: dipôle de magnétocoupleur pour vider le moment cinétique d'une orbite
+adcsbud.n.slew_time: "basculement {name} : durée"
+adcsbud.n.slew_h: "basculement {name} : moment cinétique crête"
+adcsbud.n.max_offset: plus grand décalage de poussée pour une manœuvre
+adcsbud.n.thrust_torque: couple de désalignement de poussée
+adcsbud.n.impulse: impulsion angulaire par manœuvre
+adcsbud.n.per_axis: "{b} {i} par axe ({conf})"
+adcsbud.n.los: "{b} {i} ligne de visée ({m})"
+adcsbud.n.deadband: "dérive dans la bande morte sur la fenêtre, {name}"
+adcsbud.n.ud: "balourd dynamique admissible, {name}"
+adcsbud.n.us: "balourd statique admissible, {name}"
+adcsbud.n.rate_gate: déplacement au seuil de vitesse sur la fenêtre
+adcsbud.c.gg: "forme vectorielle, maximum sur 65 341 directions du nadir {v} N m"
+adcsbud.c.aero: "1/2 rho v^2 Cd A d avec v = sqrt(mu/r)"
+adcsbud.c.srp: "(S/c) A Cr d, S = {s} W/m2"
+adcsbud.c.mag: "|D| B, B = {b} µT ({lat}); A m2 x T = N m"
+adcsbud.c.sum_bound: "la somme {v} N m est la borne supérieure"
+adcsbud.c.period: "période {P} s ({src})"
+adcsbud.c.aero_period: T_aero x période
+adcsbud.c.mag_cyclic: T_mag / 2n (couple au double de la fréquence orbitale)
+adcsbud.c.linear_rho: "linéaire en rho : {k} N m par kg/m3"
+adcsbud.c.peak_tau: "|tau| crête {v} N m"
+adcsbud.c.peak_h: "|h| crête {v} mN m s"
+adcsbud.c.growth: "croissance moyenne {v} mN m s/orbite, extrapolation linéaire"
+adcsbud.c.lp: "programmation linéaire {v}"
+adcsbud.c.facets: exact, à partir des facettes du zonotope
+adcsbud.c.bisection: la forme fermée égale la bissection
+adcsbud.c.sphere: sphère de Fibonacci de 4000 points
+adcsbud.c.orbits_vs: "{v} orbites contre au moins {lim}"
+adcsbud.c.pole: "champ au pôle {v} N m"
+adcsbud.c.dump: "H / (m B) : le couple est perpendiculaire à B, le vidage réel est donc plus long"
+adcsbud.c.dipole_need: "marge x T/B; capacité {m} A m2 ({r}x)"
+adcsbud.c.stepped: "intégration pas à pas {v} s"
+adcsbud.c.i_rate: I x vitesse crête
+adcsbud.c.offset: "{f} % de l'enveloppe / (m dv)"
+adcsbud.c.impulse: "d m dv, indépendant du profil de poussée"
+adcsbud.c.mu_sigma: "moyenne {m} + {n} x écart-type {s}"
+adcsbud.c.per_axis: "par axe {v}"
+adcsbud.c.exit: "sort de la bande après {v} s"
+adcsbud.c.rate_window: vitesse x fenêtre
+adcsbud.basis.estimate: estimation d'ingénierie (aucun cas de référence numérique publié)
+adcsbud.basis.bound: "estimation d'ingénierie : tout le couple RSS supposé constant dans le repère du satellite"
+adcsbud.basis.along: "estimation d'ingénierie : aucun cas de référence publié pour le calcul le long de l'orbite"
+adcsbud.basis.linear: "estimation d'ingénierie : extrapolation linéaire"
+adcsbud.basis.constant: "estimation d'ingénierie : croissance constante"
+adcsbud.basis.rigid: "estimation d'ingénierie : corps rigide au-delà de la bande passante du contrôle"
+adcsbud.k.gg_search: "gradient de gravité : la forme fermée égale la recherche par la forme vectorielle"
+adcsbud.k.max_rss: RSS des perturbations sous le couple admissible
+adcsbud.k.threshold: seuil de moment cinétique non atteint trop tôt
+adcsbud.k.interval: "intervalle entre désaturations, {name}"
+adcsbud.k.dipole: le dipôle des magnétocoupleurs couvre la perturbation
+adcsbud.k.slew: "basculement {name} : moment cinétique dans l'enveloppe des roues"
+adcsbud.k.thrust: "désalignement de poussée : une manœuvre tient dans {f} % de l'enveloppe {axis}"
+adcsbud.k.req: "{b} : {i} conforme à l'exigence"
+adcsbud.line: "{a} : {b}"

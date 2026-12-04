@@ -1,0 +1,19 @@
+| ID | Requirement | Config key | Method | Level | Evidence |
+|---|---|---|---|---|---|
+| PR-01 | Deliver at least 64.1 m/s with 0.4 kg of propellant | capability | A, T | M | rocket equation through the blowdown (Ch 12-13); Isp(P) from hot-fire at 3+ inlet pressures |
+| PR-02 | Thrust 0.33 N at 22.0 bar, F proportional to P | thrust_bol_n | T | C | hot-fire thrust-stand test at 22, 15 and 9.3 bar |
+| PR-03 | Isp 220.0 s BOL, 196.0 s EOL | isp_bol_s/isp_eol_s | T | C | hot-fire, propellant flow measured |
+| PR-04 | Tank 560.0 cm3 holds the load with ullage at 22.0 bar | tank_volume_cm3 | I, A | C | volume by weighing water fill; ullage by analysis |
+| PR-05 | Tank proof and burst per ECSS-E-ST-32-02C Table 4-1 (PV 1.25/1.5 x MDP) | X6 | T, A | C | proof test on every flight tank; burst on a qualification tank or by analysis with LBB |
+| PR-06 | External leak below the allowable rate over the design life | X6/ch16 | T | M | helium leak test at MEOP, module level, before and after environmental tests |
+| PR-07 | Catalyst bed reaches 180.0 C with 12.0 W in <= 20 min | catbed_min_c | T, A | M | thermal-vacuum preheat test, RC model correlation (Ch 13) |
+| PR-08 | Arm refused unless all interlocks hold (9 interlocks) | interlocks | T | S | software test of every interlock branch on the flight software, then functional test on the spacecraft |
+| PR-09 | Burn aborts at attitude error > 2.0 deg, P < 4.0 bar, catbed > 350.0 C, t > 300.0 s | abort | T | S | fault-injection tests in the software validation facility and on the EM |
+| PR-10 | Two-step arming: PROP_SET_BURN within 300.0 s of PROP_ARM with code | arm_code/arm_window_s | T | S | command-sequence test, including stale and wrong-code cases |
+| PR-11 | At least three independent inhibits to activation [CDS-14.1 2.1.4] | X6 | R, I, T | S | inhibit-diagram review, as-built inspection, functional test of each inhibit |
+| PR-12 | Thrust-vector offset <= 5.0 mm from the centre of mass | thrust_offset_mm | I, A | S | mass-properties measurement and alignment inspection; momentum analysis (Ch 13) |
+| PR-13 | Valve power <= 2.0 W while armed or firing | valve_power_w | T | M | electrical functional test |
+| PR-14 | Propellant compatible with wetted materials for the storage life | propellant | R, A, T | C | material list review; supplier compatibility data; storage test on samples |
+| PR-15 | Module survives qualification vibration and shock with propellant or simulant | - | T | M | random vibration and shock on the module loaded with simulant (V1) |
+| PR-16 | Passivation possible at end of life [IADC-2025 5.2.1] | - | R, A | S | design review of venting path; depletion analysis (Ch 15) |
+{'A': 7, 'T': 13, 'I': 3, 'R': 3}

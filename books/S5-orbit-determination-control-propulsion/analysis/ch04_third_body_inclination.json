@@ -1,0 +1,12 @@
+{
+  "di_dt_sun_60d_deg_day": -0.00010490958288172419,
+  "di_dt_sun_365d_deg_day": -0.00010208688687660668,
+  "di_dt_moon_60d_deg_day": -2.5186111905325995e-05,
+  "di_dt_sun_moon_60d_deg_yr": -0.04751745252097008,
+  "di_dt_sun_365d_deg_yr": -0.03728723543168059,
+  "di_dt_annual_estimate_deg_yr": -0.04648646280510091,
+  "ltan_error_1yr_min_annual_estimate": -4.504297063676232,
+  "ltan_error_2yr_min_annual_estimate": -18.017188254704926,
+  "inclination_bias_deg": 0.04648646280510091,
+  "ltan_error_max_with_bias_min": 4.504297063676232
+}

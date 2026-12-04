@@ -1,0 +1,200 @@
+inputs:
+  altitude_km: 513.000
+  earth_radius_km: 6371.000
+  dl_mhz: 2200.000
+  ul_mhz: 2025.000
+  beacon_mhz: 437.500
+N1:
+  slant_range_5deg_km: 2110.840
+  slant_range_5deg_km_Re6378: 2111.721
+  slant_range_90deg_km: 513.000
+  fspl_dl_5deg_db: 165.785
+  fspl_ul_5deg_db: 165.065
+  fspl_beacon_5deg_db: 151.756
+  fspl_dl_zenith_db: 153.499
+  check_fspl_handbook_dl_5deg_db: 165.788
+  check_zenith_range_equals_h: True
+  check_horizon_range_km: 2607.645
+  check_horizon_closed_form_km: 2607.645
+N2:
+  eirp_dbw: 6.000
+  losses_5deg_db: 5.168
+  margins_5deg:
+    Iqaluit:
+      SAFE:
+        cn0_dbhz: 82.146
+        ebn0_db: 52.146
+        req_db: 2.100
+        margin_db: 50.046
+        check_margin_cn0_route_db: 50.046
+      LOW:
+        cn0_dbhz: 82.146
+        ebn0_db: 40.105
+        req_db: 2.100
+        margin_db: 38.005
+        check_margin_cn0_route_db: 38.005
+      HIGH:
+        cn0_dbhz: 82.146
+        ebn0_db: 31.074
+        req_db: 3.600
+        margin_db: 27.474
+        check_margin_cn0_route_db: 27.474
+    Troll:
+      SAFE:
+        cn0_dbhz: 80.646
+        ebn0_db: 50.646
+        req_db: 2.100
+        margin_db: 48.546
+        check_margin_cn0_route_db: 48.546
+      LOW:
+        cn0_dbhz: 80.646
+        ebn0_db: 38.605
+        req_db: 2.100
+        margin_db: 36.505
+        check_margin_cn0_route_db: 36.505
+      HIGH:
+        cn0_dbhz: 80.646
+        ebn0_db: 29.574
+        req_db: 3.600
+        margin_db: 25.974
+        check_margin_cn0_route_db: 25.974
+    Svalbard:
+      SAFE:
+        cn0_dbhz: 83.646
+        ebn0_db: 53.646
+        req_db: 2.100
+        margin_db: 51.546
+        check_margin_cn0_route_db: 51.546
+      LOW:
+        cn0_dbhz: 83.646
+        ebn0_db: 41.605
+        req_db: 2.100
+        margin_db: 39.505
+        check_margin_cn0_route_db: 39.505
+      HIGH:
+        cn0_dbhz: 83.646
+        ebn0_db: 32.574
+        req_db: 3.600
+        margin_db: 28.974
+        check_margin_cn0_route_db: 28.974
+    Inuvik:
+      SAFE:
+        cn0_dbhz: 84.146
+        ebn0_db: 54.146
+        req_db: 2.100
+        margin_db: 52.046
+        check_margin_cn0_route_db: 52.046
+      LOW:
+        cn0_dbhz: 84.146
+        ebn0_db: 42.105
+        req_db: 2.100
+        margin_db: 40.005
+        check_margin_cn0_route_db: 40.005
+      HIGH:
+        cn0_dbhz: 84.146
+        ebn0_db: 33.074
+        req_db: 3.600
+        margin_db: 29.474
+        check_margin_cn0_route_db: 29.474
+    O'Higgins:
+      SAFE:
+        cn0_dbhz: 82.146
+        ebn0_db: 52.146
+        req_db: 2.100
+        margin_db: 50.046
+        check_margin_cn0_route_db: 50.046
+      LOW:
+        cn0_dbhz: 82.146
+        ebn0_db: 40.105
+        req_db: 2.100
+        margin_db: 38.005
+        check_margin_cn0_route_db: 38.005
+      HIGH:
+        cn0_dbhz: 82.146
+        ebn0_db: 31.074
+        req_db: 3.600
+        margin_db: 27.474
+        check_margin_cn0_route_db: 27.474
+  worst:
+    station: Troll
+    tier: HIGH
+    margin_db: 25.974
+  low_iqaluit_db: 38.005
+  check_manual_05_table:
+    HIGH_Troll: 26.000
+    LOW_Iqaluit: 38.000
+    SAFE_Iqaluit: 50.000
+  check_required_uncoded_ebn0_gives_ber: 9.736e-06
+  check_rung_steps_db: [12.041199826559248, 9.030899869919436]
+N3:
+  sc_gt_dbk: -26.031
+  cn0_ul_dbhz: 85.335
+  ebn0_ul_db: 49.315
+  margin_ul_vs_9p6_db: 39.715
+  manual_claim: > 6 dB at 5 deg
+  rfsim_tc_uplink_ebn0_db: 25.000
+  check_9m_dish_gain_dbi_eta055: 43.024
+  check_full_hpa_eirp_dbw: 66.034
+  check_backoff_implied_by_53dbw_db: 13.034
+  check_received_power_at_sc_dbm: -84.234
+  tsys_from_nf_chain_k: 649.229
+  tsys_check_vs_manual_800k_db: 0.907
+  rx_sensitivity_dbm_at_4kbps_ebn0_9p6: -124.855
+N4:
+  eirp_dbw: 0.000
+  margin_5deg_with_gt_derate_db: 29.096
+  margin_5deg_without_gt_derate_db: 30.596
+  ttc_yaml_comment_claim_db: ~27
+  check_by_differences_from_SAFE_Iqaluit_db: 29.096
+  check_delta_fspl_db: 14.029
+N5:
+  turnaround_dl_from_ul_mhz: 2199.095
+  ul_for_coherent_dl_mhz: 2025.833
+  offset_dl_khz: -904.977
+  orbital_speed_m_s: 7609.366
+  max_range_rate_5deg_m_s: 7015.513
+  max_doppler_ul_5deg_khz: 47.387
+  max_doppler_dl_5deg_khz: 51.483
+  max_doppler_beacon_5deg_khz: 10.238
+  check_rdot_bounded_by_v: True
+  check_period_min: 94.737
+  check_rfsim_example_max_doppler_khz_550km: 48.000
+N6:
+  uhf_lambda_m: 0.685
+  uhf_quarter_wave_m: 0.171
+  geometry_uhf_length_m: 0.170
+  uhf_half_wave_dipole_m: 0.343
+  patch_W_mm: 45.173
+  patch_L_mm: 35.766
+  patch_eeff: 3.351
+  check_patch_L_air_mm_lambda_over_2: 68.135
+  check_patch_L_over_L_air_vs_1_over_sqrt_eeff: [0.5249272420985679, 0.5463003231078751]
+  hemispherical_uniform_gain_dbi: 3.010
+  dipole_directivity_dbi: 2.148
+  patch_cosq_exponent: 1.233
+  patch_angle_where_gain_falls_to_cfg_dbi_deg: 58.649
+  patch_gain_at_60deg_dbi: 2.787
+  patch_gain_at_80deg_dbi: -2.878
+  check_cosq_q0_gives_3p01_dbi: 3.010
+  splitter_two_patch_loss_db: 3.010
+N7_harmonic_im_hits_within_15MHz: []
+supporting:
+  occupied_bw:
+    SAFE:
+      coded_symbol_rate_sps: 2303.523
+      occupied_bw_khz: 3.110
+    LOW:
+      coded_symbol_rate_sps: 36856.369
+      occupied_bw_khz: 49.756
+    HIGH:
+      coded_symbol_rate_sps: 73712.737
+      occupied_bw_khz: 99.512
+  check_manual_bw_khz:
+    SAFE: 3.100
+    LOW: 49.800
+    HIGH: 99.500
+  pa_dc_to_rf_eff_nominal: 0.182
+  pa_dissipation_nominal_w: 9.000
+  pa_dc_to_rf_eff_max_level: 0.455
+  eps_comment_low_tier_rf_w: 0.500
+  pa_dc_to_rf_eff_low_tier_eps: 0.100

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: esa-eop-test-mission-eol-propellant
+title: ESA EOP guideline, TEST mission end-of-life propellant (223 m/s, Isp 200 s, efficiency 0.985, 736 kg)
+method: c2o_se_trace.expr:rocket_propellant
+inputs: {dv: "223.0 m/s", isp_s: "200 s", m_final: "736 kg", eta: 0.985}
+input_dims: {dv: velocity, isp_s: time, m_final: mass}
+output_unit: kg
+expected: 90
+tolerance: {abs: 0.5}
+citation: "ESA, Guidelines for the computation of Delta-V and propellant budget, EOP-PhiMP/2019-07-2155/AG/ag, Issue 1 Rev 0, 11 Nov 2019, §5.5.1 and Annex A (end of life: 90 kg)"
+url: https://eopro.esa.int/wp-content/uploads/2020/10/Guidelines-for-DeltaV-and-propellant-budget-computation.pdf
+date_checked: 2026-12-04
+status: V
+note: "m_p = m_f (exp(dV / (Isp eta g0)) - 1) = 90.05 kg; the document prints whole kilograms. The same function inverted gives the SR-DV-001 capability."

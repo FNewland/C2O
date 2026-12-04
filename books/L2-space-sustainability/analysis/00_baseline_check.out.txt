@@ -1,0 +1,69 @@
+  input  altitude_km (orbit.yaml altitude_km): 513.0
+  input  inclination_deg (orbit.yaml): 97.39
+  input  dry_mass_kg (prop.yaml sc_dry_mass_kg): 12.0
+  input  propellant_kg (prop.yaml propellant_mass_kg): 0.4
+  input  isp_bol_s / isp_eol_s (prop.yaml): [220.0, 196.0]
+  input  C_D (aocs.yaml disturbances.cd): 2.2
+  input  B_kg_m2 (prop.yaml comment): 77.9
+  input  drag_area_m2 (manual 07_orbit_ops.md): 0.07
+  input  drag_area_m2 (aocs.yaml disturbances.drag_area_m2): 0.06
+  input  bus_size_m (geometry.yaml): [0.1, 0.226, 0.366]
+  input  disposal_perigee_km (prop.yaml comment): 390.0
+H1
+    natural_lifetime_mean_yr: 4.95
+    natural_lifetime_solmin_yr: 14.15
+    check_quadrature_mean_yr: 4.95
+    check_quadrature_solmin_yr: 14.15
+    check_ratio_solmin_over_mean: 2.857
+    config_values_yr: [5.0, 14.2]
+    check_B_from_mass_area: 77.9
+    check_eccentric_solver_e0_mean_yr: 4.95
+H2
+    disposal_dv_m_s: 34.32
+    check_linearised_m_s: 33.94
+    check_perigee_sensitivity_km_per_m_s: 3.58
+    config_value_m_s: 34.3
+    six_burns_each_m_s: 5.72
+H3
+    residual_lifetime_mean_yr: 1.46
+    residual_lifetime_solmin_yr: 4.17
+    check_lower_bracket_circ390_mean_yr: 0.54
+    check_upper_bracket_circ_mean_alt_mean_yr: 1.71
+    config_values_yr: [1.5, 4.2]
+    margin_vs_5yr_at_solmin_pct: 16.6
+H4
+    dv_capability_mean_isp_m_s: 66.9
+    dv_capability_eol_isp_m_s: 63.0
+    disposal_share_of_capability_pct: 51.3
+    disposal_share_of_required_64p1_pct: 53.5
+    disposal_propellant_kg_isp196: 0.217
+    disposal_propellant_kg_isp205: 0.207
+    reserve_policy_m_s: 38.0
+    check_reserve_equals_1p1_dv: 37.8
+    config_values: 66.9 m/s capability; 0.211 kg disposal propellant; 38 m/s reserve
+H5
+    rho_design_kg_m3: 6.456e-13
+    v_m_s: 7605.0
+    drag_accel_m_s2: 2.397e-07
+    dragmakeup_m_s_per_yr: 7.56
+    check_from_decay_rate: 7.56
+    config_value_m_s_per_yr: 7.6
+H6
+    area_m2: 0.07
+    active_phase_yr: 2.0
+    area_time_m2_yr: {'natural_mean': 0.487, 'natural_solmin': 1.13, 'disposal_mean': 0.242, 'disposal_solmin': 0.432}
+    reduction_factor_solmin: 2.62
+    reduction_factor_mean: 2.01
+    post_mission_reduction_factor_solmin: 3.39
+S1
+    bus_surface_m2: 0.2838
+    wing_area_one_side_m2: 0.2859
+    tumbling_mean_cross_section_m2: 0.214
+    check_monte_carlo_m2: 0.214
+    B_tumbling_kg_m2: 25.5
+    residual_lifetime_disposal_orbit_tumbling_solmin_yr: 1.36
+    natural_lifetime_tumbling_solmin_yr: 4.63
+    ram_area_bus_only_plusX_m2: 0.0827
+    ram_area_bus_plus_wings_drive0_m2: 0.3686
+    ram_area_bus_plus_wings_drive90_m2: 0.0827
+    note: upper-bound drag (shorter lifetime); compliance cases keep B = 77.9

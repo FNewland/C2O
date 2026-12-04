@@ -1,0 +1,115 @@
+{
+  "H1": {
+    "slant_range_horizon_km": 2607.6454897090593,
+    "pr_nadir_dbm": -95.8699901663864,
+    "pr_horizon_dbm": -109.99261383595939,
+    "t_sys_k": 344.6656459567354,
+    "noise_dbm_25khz": -129.24661993429007,
+    "cn_nadir_db": 33.376629767903665,
+    "cn_horizon_db": 19.254006098330677,
+    "margin_horizon_db": 9.254006098330677,
+    "check_fspl_two_routes_db": 0.0,
+    "check_m2084_model_dbm": -111.20954782169699,
+    "check_m2084_published_dbm": -111.7,
+    "check_nadir_minus_horizon_db": 14.122623669572988,
+    "check_20log_range_ratio_db": 14.12262366957296
+  },
+  "H2": {
+    "central_angle_deg": 22.259248388569834,
+    "ground_radius_km": 2475.115491730035,
+    "footprint_area_km2": 19005162.26683042,
+    "earth_fraction": 0.037260313771063314,
+    "check_area_numeric_km2": 19005162.266824443,
+    "check_rel_diff": 3.144075043843049e-13
+  },
+  "H3": {
+    "v_orbit_km_s": 7.616047129345143,
+    "a_km": 6871.926883215788,
+    "max_range_rate_km_s": 7.04849451787593,
+    "doppler_ais_hz": 3808.234226936269,
+    "doppler_adsb_hz": 25627.259190372173,
+    "doppler_ais_frac_of_channel": 0.3046587381549015,
+    "check_numeric_range_rate_km_s": 7.048494517614017,
+    "check_rel_diff": 3.715873753810598e-11
+  },
+  "H4": {
+    "noise_m2413_dbm": -108.4296666070122,
+    "implied_aircraft_eirp_dbm": 53.446046660404036,
+    "check_cn_1500km_model_db": 16.15757490560675,
+    "check_cn_1500km_published_db": 16.2,
+    "cn_eosat_nadir_3dbi_db": 17.47705278448406,
+    "max_slant_range_cn9_km": 1361.3506540389574,
+    "min_elevation_deg": 16.568619297305613,
+    "usable_ground_radius_km": 1214.9397870360167
+  },
+  "H5": {
+    "passes_per_day": 51.5,
+    "pass_mean_s": 450.0,
+    "capacity_low_mb_day": 46.35,
+    "capacity_high_mb_day": 370.8,
+    "ais_decoded_mb_day": 48.0,
+    "ais_frac_of_low": 1.035598705501618,
+    "ais_frac_of_high": 0.12944983818770225,
+    "iq_snapshot_mb_per_orbit": 2177.007874015748,
+    "iq_orbits_to_fill_store": 9.186921296296298,
+    "check_per_pass_high_x_passes_mb": 370.8,
+    "note": "capacity excludes RS/frame overhead (1115-byte frame, RS(255,223)) and ignores overlapping passes"
+  },
+  "H6": {
+    "gen_w": 45.1,
+    "load_w": 22.9,
+    "margin_w": 22.2,
+    "ais_payload_w": 3.5,
+    "margin_with_ais_w": 18.7,
+    "margin_ratio_with_ais": 1.7083333333333335,
+    "check_energy_per_orbit_wh": 5.511811023622047,
+    "check_ratio_from_margin": 1.7083333333333333
+  },
+  "S1": {
+    "monopole_length_m": 0.4627140885939188,
+    "vhf_mono_x_vs_st1_min_deg": 124.12424500325768,
+    "vhf_mono_x_vs_st1_half_fov_deg": 6.0,
+    "vhf_mono_x_vs_st2_min_deg": 117.91447872618609,
+    "vhf_mono_x_vs_st2_half_fov_deg": 6.0,
+    "vhf_mono_x_vs_imager_min_deg": 93.68266899950372,
+    "vhf_mono_x_vs_imager_half_fov_deg": 14.928,
+    "vhf_mono_z_vs_st1_min_deg": 19.458417981114536,
+    "vhf_mono_z_vs_st1_half_fov_deg": 6.0,
+    "vhf_mono_z_vs_st2_min_deg": 39.94294729890588,
+    "vhf_mono_z_vs_st2_half_fov_deg": 6.0,
+    "vhf_mono_z_vs_imager_min_deg": 164.9387933629002,
+    "vhf_mono_z_vs_imager_half_fov_deg": 14.928
+  },
+  "_inputs": {
+    "altitude_km": 513.0,
+    "earth_radius_km": 6371.0,
+    "mean_motion_rev_day": 15.24,
+    "tiers_bps": {
+      "SAFE": 1000,
+      "LOW": 16000,
+      "HIGH": 128000
+    },
+    "store_mb": 20000.0,
+    "uhf_beacon_mhz": 437.5,
+    "payload_power_w": 5.5,
+    "ext": {
+      "ais_f_hz": 161975000.0,
+      "ais_f2_hz": 162025000.0,
+      "adsb_f_hz": 1090000000.0,
+      "ship_p_dbm": 40.96910013008056,
+      "ship_feeder_db": 3.0,
+      "ship_gain_dbi": 0.0,
+      "pol_loss_db": 3.0,
+      "sc_ais_gain_dbi": 0.0,
+      "lna_nf_db": 0.75,
+      "t_ant_k": 290.0,
+      "ais_bw_hz": 25000.0,
+      "ais_req_cn_db": 10.0,
+      "ais_payload_w": 3.5,
+      "msg_bytes": 48,
+      "msgs_per_day": 1000000.0,
+      "iq_bytes_s": 384000.0,
+      "sc_adsb_gain_dbi": 3.0
+    }
+  }
+}

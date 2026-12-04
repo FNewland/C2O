@@ -1,0 +1,22 @@
+{
+ "T_WD_CFG": 30.0,
+ "T_WD_MAN": 10.0,
+ "T_AUTO": 10.0,
+ "T_BEACON": 30.0,
+ "sim": {
+  "obc_crash": {
+   "reset_tick": 1,
+   "app_tick": 10,
+   "outage": 10,
+   "reboots": 1
+  },
+  "watchdog_reset": {
+   "reset_tick": 1,
+   "app_tick": 11,
+   "outage": 11,
+   "reboots": 1
+  }
+ },
+ "gap_red": 3.0999999999999996,
+ "t_min": 6.199999999999999
+}

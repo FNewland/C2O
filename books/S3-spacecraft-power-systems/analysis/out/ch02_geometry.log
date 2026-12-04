@@ -1,0 +1,87 @@
+S_perihelion                                                   1407.6 W/m2     1361/(1-e)^2
+S_aphelion                                                     1316.7 W/m2     1361/(1+e)^2
+S_year_range                                           1316.6, 1407.6 W/m2     ephemeris r over 366 d from epoch
+period_min                                                     94.488 min      
+a_km                                                           6871.9 km       
+h_above_Req_km                                                 493.79 km       
+raan_rate_deg_day                                              0.9872 deg/day  SSO rate 0.9856
+LTAN_h                                                         10.021 h        
+beta_abs_range_deg                                      20.623, 30.66 deg      sim (20.8, 31.2)
+beta_max_signed_deg                                           -20.623 deg      negative all year if < 0
+eclipse_fraction_range                               0.35756, 0.36981          sim (0.351, 0.372)
+eclipse_min_range                                      33.785, 34.942 min      sim (33.2, 35.2)
+beta_eclipse_free_deg                                          68.147 deg      cylindrical: |beta| above which no eclipse
+beta_abs_range_LTAN1030_deg                             13.81, 23.574 deg      
+beta_equinox_noon_deg                                        0.017907 deg      
+beta_equinox_dawn_dusk_0600_deg                               -82.471 deg      
+beta_equinox_1000_deg                                         -29.705 deg      
+worst_beta_case                                       -30.66, 0.35756 deg, -   
+max_eclipse_case                                     -20.623, 0.36981 deg, -   
+conical_umbra_frac_worst_beta                                 0.35579          
+conical_total_frac_worst_beta                                 0.35933          cylindrical 0.3576
+penumbra_each_s_worst_beta                                     10.035 s        per entry or exit
+conical_umbra_frac_max_eclipse                                0.36821          
+conical_total_frac_max_eclipse                                 0.3714          cylindrical 0.3698
+penumbra_each_s_max_eclipse                                    9.0709 s        per entry or exit
+earth_angular_radius_deg                                       68.147 deg      
+sun_angular_radius_deg                                        0.26645 deg      
+temp_factor_65C                                                 0.926          
+K_BOL                                                          291.21 W/m2     
+age_EOL_linear                                                 0.9175          
+K_EOL                                                          267.18 W/m2     
+A_body_m2                                                       0.198 m2       
+A_total_deployed_m2                                             0.438 m2       
+P_wings_BOL_normal_W                                            69.89 W        
+P_noon_BOL_beta0_W                                             75.132 W        wings + zenith at orbit noon, beta 0
+P_peak_BOL_beta0_W                                             88.132 W        max over orbit angle: wings + sqrt(Az^2 + Ax^2); manual ~89 W
+phi_peak_deg                                                   73.301 deg      orbit angle of the peak from noon
+gen_BOL_worst_beta_W                                           49.775 W        numeric 49.772; sim 49.1 (+1.4 %)
+gen_BOL_worst_beta_numeric_W                                   49.772 W        
+gen_BOL_worst_beta_wings_W                                     38.624 W        
+gen_BOL_worst_beta_side_W                                      2.8621 W        
+gen_BOL_worst_beta_zenith_W                                    1.4353 W        
+gen_BOL_worst_beta_ram_wake_W                                  6.8544 W        
+gen_EOL_worst_beta_W                                           45.669 W        numeric 45.666; sim 45.1 (+1.3 %)
+gen_EOL_worst_beta_numeric_W                                   45.666 W        
+gen_EOL_worst_beta_wings_W                                     35.437 W        
+gen_EOL_worst_beta_side_W                                       2.626 W        
+gen_EOL_worst_beta_zenith_W                                    1.3169 W        
+gen_EOL_worst_beta_ram_wake_W                                  6.2889 W        
+gen_BOL_max_eclipse_W                                          51.998 W        numeric 51.999; sim 51.2 (+1.6 %)
+gen_BOL_max_eclipse_numeric_W                                  51.999 W        
+gen_BOL_max_eclipse_wings_W                                    41.222 W        
+gen_BOL_max_eclipse_side_W                                     1.9391 W        
+gen_BOL_max_eclipse_zenith_W                                   1.5616 W        
+gen_BOL_max_eclipse_ram_wake_W                                 7.2755 W        
+gen_EOL_max_eclipse_W                                          47.708 W        numeric 47.709; sim 47.0 (+1.5 %)
+gen_EOL_max_eclipse_numeric_W                                  47.709 W        
+gen_EOL_max_eclipse_wings_W                                    37.821 W        
+gen_EOL_max_eclipse_side_W                                     1.7792 W        
+gen_EOL_max_eclipse_zenith_W                                   1.4328 W        
+gen_EOL_max_eclipse_ram_wake_W                                 6.6752 W        
+gen_EOL_worst_beta_LTAN1030_W                                  47.219 W        beta -23.57
+gen_EOL_worst_SADA_parked_zenith_W                              27.79 W        
+wing_ratio_parked_vs_tracking                                 0.49547          
+day_worst_beta                                                    343 d        2027-07-29
+day_max_eclipse                                                    95 d        2026-11-23
+P_gen_EOL_worst_perihelion_W                                   47.233 W        
+P_gen_EOL_worst_aphelion_W                                     44.181 W        
+P_dpsi_dphi_at_boundary                                       0.83554 -        
+P_penumbra_estimate_s                                          10.044 s        2 alpha / (n dpsi/dphi)
+P_parked_plus_string_lost_W                                    23.816 W        parked at zenith, one wing string lost
+P_cos_gain_1030                                                1.0655 -        
+tumble_body_only_BOL_worst_beta_W                              9.2607 W        K x A_body/4 x (1-f)
+tumble_body_only_sim_cosbeta_BOL_worst_beta_W                   7.9661 W        eps_basic fallback multiplies by |cos beta| (finding)
+tumble_deployed_BOL_worst_beta_W                               20.486 W        
+tumble_body_only_BOL_max_eclipse_W                             9.0842 W        K x A_body/4 x (1-f)
+tumble_body_only_sim_cosbeta_BOL_max_eclipse_W                    8.502 W        eps_basic fallback multiplies by |cos beta| (finding)
+tumble_deployed_BOL_max_eclipse_W                              20.095 W        
+leop_unswitched_load_W                                            7.5 W        
+tumble_body_sunlit_BOL_W                                       14.415 W        
+albedo_BOL_worst_wings_W                                      0.24345 W        
+albedo_BOL_worst_side_W                                       0.21071 W        
+albedo_BOL_worst_ram_wake_W                                   0.76805 W        
+albedo_BOL_worst_zenith_W                                           0 W        
+albedo_BOL_worst_total_W                                       1.2222 W        
+albedo_share_of_direct                                       0.024554          
+albedo_check_nadir_subsolar_Wm2                                349.76 W/m2     analytic upper a S F = 351.73

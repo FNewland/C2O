@@ -1,0 +1,482 @@
+{
+ "U_K": 10.0,
+ "rows": [
+  {
+   "case": "HOT-OP",
+   "unit": "battery",
+   "state": "operating",
+   "aft": [
+    0.0,
+    45.0
+   ],
+   "pred_min": 19.35741936302128,
+   "pred_max": 25.333536740276315,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 9.357419363021279,
+   "hot_margin_K": 9.666463259723685
+  },
+  {
+   "case": "HOT-OP",
+   "unit": "obc",
+   "state": "operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": 27.81552023101284,
+   "pred_max": 40.21310115713254,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 42.81552023101284,
+   "hot_margin_K": 14.786898842867458
+  },
+  {
+   "case": "HOT-OP",
+   "unit": "payload",
+   "state": "operating",
+   "aft": [
+    -10.0,
+    50.0
+   ],
+   "pred_min": 38.48039869202751,
+   "pred_max": 40.59882090272322,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 38.48039869202751,
+   "hot_margin_K": -0.5988209027232188
+  },
+  {
+   "case": "HOT-OP-B",
+   "unit": "battery",
+   "state": "operating",
+   "aft": [
+    0.0,
+    45.0
+   ],
+   "pred_min": 18.81129547339276,
+   "pred_max": 24.7146542845353,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 8.81129547339276,
+   "hot_margin_K": 10.2853457154647
+  },
+  {
+   "case": "HOT-OP-B",
+   "unit": "obc",
+   "state": "operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": 27.261633309645674,
+   "pred_max": 39.457568474292316,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 42.261633309645674,
+   "hot_margin_K": 15.542431525707684
+  },
+  {
+   "case": "HOT-OP-B",
+   "unit": "payload",
+   "state": "operating",
+   "aft": [
+    -10.0,
+    50.0
+   ],
+   "pred_min": 37.656538849389165,
+   "pred_max": 39.56643465691718,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 37.656538849389165,
+   "hot_margin_K": 0.4335653430828188
+  },
+  {
+   "case": "COLD-OP",
+   "unit": "battery",
+   "state": "operating",
+   "aft": [
+    0.0,
+    45.0
+   ],
+   "pred_min": 4.972406371790328,
+   "pred_max": 10.181962966672359,
+   "heater_controlled": true,
+   "duty": 0.17222222222222222,
+   "cold_margin_K": 4.972406371790328,
+   "hot_margin_K": 24.81803703332764
+  },
+  {
+   "case": "COLD-OP",
+   "unit": "obc",
+   "state": "operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": 6.434395928609604,
+   "pred_max": 17.50183168911127,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 21.434395928609604,
+   "hot_margin_K": 37.49816831088873
+  },
+  {
+   "case": "COLD-OP",
+   "unit": "payload",
+   "state": "operating",
+   "aft": [
+    -10.0,
+    50.0
+   ],
+   "pred_min": 6.743105961185734,
+   "pred_max": 8.257976250509898,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 6.743105961185734,
+   "hot_margin_K": 31.7420237494901
+  },
+  {
+   "case": "SAFE-C",
+   "unit": "battery",
+   "state": "operating",
+   "aft": [
+    0.0,
+    45.0
+   ],
+   "pred_min": 4.959164191261209,
+   "pred_max": 10.069578785264639,
+   "heater_controlled": true,
+   "duty": 0.17777777777777778,
+   "cold_margin_K": 4.959164191261209,
+   "hot_margin_K": 24.93042121473536
+  },
+  {
+   "case": "SAFE-C",
+   "unit": "obc",
+   "state": "operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": 4.652280486137215,
+   "pred_max": 16.709753635195568,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 19.652280486137215,
+   "hot_margin_K": 38.29024636480443
+  },
+  {
+   "case": "SAFE-C",
+   "unit": "payload",
+   "state": "non-operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -30.690451620011032,
+   "pred_max": -28.760943452692743,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -15.690451620011032,
+   "hot_margin_K": 83.76094345269274
+  },
+  {
+   "case": "SURV-ON",
+   "unit": "battery",
+   "state": "operating",
+   "aft": [
+    0.0,
+    45.0
+   ],
+   "pred_min": 4.959778160515725,
+   "pred_max": 10.138166570572935,
+   "heater_controlled": true,
+   "duty": 0.5361111111111111,
+   "cold_margin_K": 4.959778160515725,
+   "hot_margin_K": 24.861833429427065
+  },
+  {
+   "case": "SURV-ON",
+   "unit": "obc",
+   "state": "operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -8.260205154058156,
+   "pred_max": 1.3751017239263206,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 6.739794845941844,
+   "hot_margin_K": 53.62489827607368
+  },
+  {
+   "case": "SURV-ON",
+   "unit": "payload",
+   "state": "non-operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -28.329661866893048,
+   "pred_max": -25.636036658867795,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -13.329661866893048,
+   "hot_margin_K": 80.6360366588678
+  },
+  {
+   "case": "SURV-OFF",
+   "unit": "battery",
+   "state": "non-operating",
+   "aft": [
+    -20.0,
+    60.0
+   ],
+   "pred_min": -15.359013826538614,
+   "pred_max": -9.522545373997445,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -5.3590138265386145,
+   "hot_margin_K": 59.522545373997445
+  },
+  {
+   "case": "SURV-OFF",
+   "unit": "obc",
+   "state": "operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -12.357956118284392,
+   "pred_max": -2.706884551968301,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 2.6420438817156082,
+   "hot_margin_K": 57.7068845519683
+  },
+  {
+   "case": "SURV-OFF",
+   "unit": "payload",
+   "state": "non-operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -30.49680071280912,
+   "pred_max": -27.815696620524506,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -15.496800712809119,
+   "hot_margin_K": 82.8156966205245
+  }
+ ],
+ "violations": [
+  {
+   "case": "HOT-OP",
+   "unit": "payload",
+   "state": "operating",
+   "aft": [
+    -10.0,
+    50.0
+   ],
+   "pred_min": 38.48039869202751,
+   "pred_max": 40.59882090272322,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": 38.48039869202751,
+   "hot_margin_K": -0.5988209027232188
+  },
+  {
+   "case": "SAFE-C",
+   "unit": "payload",
+   "state": "non-operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -30.690451620011032,
+   "pred_max": -28.760943452692743,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -15.690451620011032,
+   "hot_margin_K": 83.76094345269274
+  },
+  {
+   "case": "SURV-ON",
+   "unit": "payload",
+   "state": "non-operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -28.329661866893048,
+   "pred_max": -25.636036658867795,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -13.329661866893048,
+   "hot_margin_K": 80.6360366588678
+  },
+  {
+   "case": "SURV-OFF",
+   "unit": "battery",
+   "state": "non-operating",
+   "aft": [
+    -20.0,
+    60.0
+   ],
+   "pred_min": -15.359013826538614,
+   "pred_max": -9.522545373997445,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -5.3590138265386145,
+   "hot_margin_K": 59.522545373997445
+  },
+  {
+   "case": "SURV-OFF",
+   "unit": "payload",
+   "state": "non-operating",
+   "aft": [
+    -25.0,
+    65.0
+   ],
+   "pred_min": -30.49680071280912,
+   "pred_max": -27.815696620524506,
+   "heater_controlled": false,
+   "duty": 0.0,
+   "cold_margin_K": -15.496800712809119,
+   "hot_margin_K": 82.8156966205245
+  }
+ ],
+ "fpa_hot": {
+  "floor_imaging_c": 6.680886917307625,
+  "margin_to_setpoint_K": -21.680886917307625
+ },
+ "chain": {
+  "obc": {
+   "pred": [
+    -12.357956118284392,
+    40.21310115713254
+   ],
+   "design": [
+    -22.357956118284392,
+    50.21310115713254
+   ],
+   "acceptance": [
+    -27.357956118284392,
+    55.21310115713254
+   ],
+   "qualification": [
+    -32.35795611828439,
+    60.21310115713254
+   ],
+   "gevs_protoflight_on_aft": [
+    -35.0,
+    75.0
+   ],
+   "gevs_acceptance_on_aft": [
+    -30.0,
+    70.0
+   ]
+  },
+  "payload": {
+   "pred": [
+    6.743105961185734,
+    40.59882090272322
+   ],
+   "design": [
+    -3.2568940388142664,
+    50.59882090272322
+   ],
+   "acceptance": [
+    -8.256894038814266,
+    55.59882090272322
+   ],
+   "qualification": [
+    -13.256894038814266,
+    60.59882090272322
+   ],
+   "gevs_protoflight_on_aft": [
+    -20.0,
+    60.0
+   ],
+   "gevs_acceptance_on_aft": [
+    -15.0,
+    55.0
+   ]
+  },
+  "battery": {
+   "pred": [
+    5.0,
+    25.333536740276315
+   ],
+   "design": [
+    5.0,
+    35.333536740276315
+   ],
+   "acceptance": [
+    0.0,
+    40.333536740276315
+   ],
+   "qualification": [
+    -5.0,
+    45.333536740276315
+   ],
+   "gevs_protoflight_on_aft": [
+    -10.0,
+    55.0
+   ]
+  }
+ },
+ "obc_limits": {
+  "yellow_high": 60.0,
+  "red_high": 70.0,
+  "aft_high": 65.0,
+  "red_minus_aft_K": 5.0,
+  "pred_max_hot": 40.21310115713254,
+  "design_max_hot": 50.21310115713254
+ },
+ "mc_text_checks": {
+  "HOT-OP_obc_max": {
+   "pct_minus_base": 2.931382540845192,
+   "stack_minus_base": 8.74832302449903,
+   "stack_minus_pct": 5.816940483653838,
+   "mean_minus_base": 0.05288617535435236,
+   "stack_beyond_all_samples": true,
+   "ci_width": 0.2517360699206961
+  },
+  "HOT-OP_payload_max": {
+   "pct_minus_base": 3.736707382870229,
+   "stack_minus_base": 9.13227028118888,
+   "stack_minus_pct": 5.395562898318651,
+   "mean_minus_base": 0.016568718612369082,
+   "stack_beyond_all_samples": true,
+   "ci_width": 0.2636748064899166
+  },
+  "SURV-ON_obc_min": {
+   "pct_minus_base": -1.4522329004915093,
+   "stack_minus_base": -1.4459966319981277,
+   "stack_minus_pct": 0.006236268493381658,
+   "mean_minus_base": 0.11287903628610252,
+   "stack_beyond_all_samples": false,
+   "ci_width": 0.028480462547179286
+  },
+  "SURV-ON_payload_min": {
+   "pct_minus_base": -1.8313054921585774,
+   "stack_minus_base": -5.935265133186618,
+   "stack_minus_pct": -4.103959641028041,
+   "mean_minus_base": -0.02290019540319932,
+   "stack_beyond_all_samples": true,
+   "ci_width": 0.20582653501827508
+  },
+  "SURV-ON_battery_duty": {
+   "pct_minus_base": 0.09444444444444444,
+   "stack_minus_base": 0.25277777777777777,
+   "stack_minus_pct": 0.15833333333333333,
+   "mean_minus_base": 0.015606944444444437,
+   "stack_beyond_all_samples": true,
+   "ci_width": 0.008333333333333304
+  }
+ }
+}

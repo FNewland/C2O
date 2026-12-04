@@ -1,0 +1,39 @@
+{
+  "P14.1": {
+    "gate_m": 447.7,
+    "misalignment_m": 895.4,
+    "sum_m": 1343.1,
+    "sum_px": 40.0
+  },
+  "P14.2": {
+    "E1_bias_pct_560": -3.0,
+    "E2_bias_pct_560": 0.3,
+    "agg_ratio_560": 0.401
+  },
+  "P14.4": {
+    "ready_band_C": [
+      -16.0,
+      -10.0
+    ],
+    "imaging_max_C": -3.0,
+    "hysteresis_s": 60,
+    "loss_of_control_below_C": -22.5
+  },
+  "P14.5": {
+    "slope_sigma_1yr": 1.003,
+    "months_monthly": 31
+  },
+  "P14.6": {
+    "bias_m": 28.7,
+    "rss_m": 70.5,
+    "rss_gsd": 2.11
+  },
+  "P14.7": {
+    "activities_in_30min": 2,
+    "minutes_used": 22.0
+  },
+  "P14.8": {
+    "Wh_15W": 27.5,
+    "Wh_4.81W": 8.8
+  }
+}

@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: eosat1-h3-body-q-31p2
+title: EOSAT-1 body faces, orbit-average absorbed heat, nominal, beta -31.2 deg
+method: c2o_thermnet.benchcases:eosat1_body_q_abs
+inputs:
+  beta: -31.2 deg
+input_dims:
+  beta: angle
+output_unit: W
+expected: 62.652
+tolerance:
+  abs: 0.005
+citation: consistency with books/S2 NUMBERS H3 (62.65 W; 00_baseline_check.json 62.6523)
+status: consistency
+date_checked: '2026-12-04'

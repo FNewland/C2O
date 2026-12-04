@@ -1,0 +1,19 @@
+
+7. Printing statistics.
+
+=== simplex_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+       66 wire bits
+       36 public wires
+       66 public wire bits
+        3 ports
+       18 port bits
+       47 cells
+        1   $scopeinfo
+       14   SB_CARRY
+       16   SB_DFFSR
+       16   SB_LUT4
+

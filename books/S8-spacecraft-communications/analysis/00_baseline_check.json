@@ -1,0 +1,244 @@
+{
+  "inputs": {
+    "altitude_km": 513.0,
+    "earth_radius_km": 6371.0,
+    "dl_mhz": 2200.0,
+    "ul_mhz": 2025.0,
+    "beacon_mhz": 437.5
+  },
+  "N1": {
+    "slant_range_5deg_km": 2110.8400865963135,
+    "slant_range_5deg_km_Re6378": 2111.720522648505,
+    "slant_range_90deg_km": 513.0,
+    "fspl_dl_5deg_db": 165.7853435022123,
+    "fspl_ul_5deg_db": 165.0653904367819,
+    "fspl_beacon_5deg_db": 151.75645103293482,
+    "fspl_dl_zenith_db": 153.49858414056382,
+    "check_fspl_handbook_dl_5deg_db": 165.78756028032893,
+    "check_zenith_range_equals_h": true,
+    "check_horizon_range_km": 2607.6454897090593,
+    "check_horizon_closed_form_km": 2607.6454897090593
+  },
+  "N2": {
+    "eirp_dbw": 6.0,
+    "losses_5deg_db": 5.168428311417463,
+    "margins_5deg": {
+      "Iqaluit": {
+        "SAFE": {
+          "cn0_dbhz": 82.14622818637022,
+          "ebn0_db": 52.14622818637022,
+          "req_db": 2.0999999999999996,
+          "margin_db": 50.04622818637022,
+          "check_margin_cn0_route_db": 50.04622818637022
+        },
+        "LOW": {
+          "cn0_dbhz": 82.14622818637022,
+          "ebn0_db": 40.10502835981097,
+          "req_db": 2.0999999999999996,
+          "margin_db": 38.00502835981097,
+          "check_margin_cn0_route_db": 38.00502835981097
+        },
+        "HIGH": {
+          "cn0_dbhz": 82.14622818637022,
+          "ebn0_db": 31.074128489891535,
+          "req_db": 3.5999999999999996,
+          "margin_db": 27.474128489891534,
+          "check_margin_cn0_route_db": 27.474128489891534
+        }
+      },
+      "Troll": {
+        "SAFE": {
+          "cn0_dbhz": 80.64622818637022,
+          "ebn0_db": 50.64622818637022,
+          "req_db": 2.0999999999999996,
+          "margin_db": 48.54622818637022,
+          "check_margin_cn0_route_db": 48.54622818637022
+        },
+        "LOW": {
+          "cn0_dbhz": 80.64622818637022,
+          "ebn0_db": 38.60502835981097,
+          "req_db": 2.0999999999999996,
+          "margin_db": 36.50502835981097,
+          "check_margin_cn0_route_db": 36.50502835981097
+        },
+        "HIGH": {
+          "cn0_dbhz": 80.64622818637022,
+          "ebn0_db": 29.574128489891535,
+          "req_db": 3.5999999999999996,
+          "margin_db": 25.974128489891534,
+          "check_margin_cn0_route_db": 25.974128489891534
+        }
+      },
+      "Svalbard": {
+        "SAFE": {
+          "cn0_dbhz": 83.64622818637022,
+          "ebn0_db": 53.64622818637022,
+          "req_db": 2.0999999999999996,
+          "margin_db": 51.54622818637022,
+          "check_margin_cn0_route_db": 51.54622818637022
+        },
+        "LOW": {
+          "cn0_dbhz": 83.64622818637022,
+          "ebn0_db": 41.60502835981097,
+          "req_db": 2.0999999999999996,
+          "margin_db": 39.50502835981097,
+          "check_margin_cn0_route_db": 39.50502835981097
+        },
+        "HIGH": {
+          "cn0_dbhz": 83.64622818637022,
+          "ebn0_db": 32.574128489891535,
+          "req_db": 3.5999999999999996,
+          "margin_db": 28.974128489891534,
+          "check_margin_cn0_route_db": 28.974128489891534
+        }
+      },
+      "Inuvik": {
+        "SAFE": {
+          "cn0_dbhz": 84.14622818637022,
+          "ebn0_db": 54.14622818637022,
+          "req_db": 2.0999999999999996,
+          "margin_db": 52.04622818637022,
+          "check_margin_cn0_route_db": 52.04622818637022
+        },
+        "LOW": {
+          "cn0_dbhz": 84.14622818637022,
+          "ebn0_db": 42.10502835981097,
+          "req_db": 2.0999999999999996,
+          "margin_db": 40.00502835981097,
+          "check_margin_cn0_route_db": 40.00502835981097
+        },
+        "HIGH": {
+          "cn0_dbhz": 84.14622818637022,
+          "ebn0_db": 33.074128489891535,
+          "req_db": 3.5999999999999996,
+          "margin_db": 29.474128489891534,
+          "check_margin_cn0_route_db": 29.474128489891534
+        }
+      },
+      "O'Higgins": {
+        "SAFE": {
+          "cn0_dbhz": 82.14622818637022,
+          "ebn0_db": 52.14622818637022,
+          "req_db": 2.0999999999999996,
+          "margin_db": 50.04622818637022,
+          "check_margin_cn0_route_db": 50.04622818637022
+        },
+        "LOW": {
+          "cn0_dbhz": 82.14622818637022,
+          "ebn0_db": 40.10502835981097,
+          "req_db": 2.0999999999999996,
+          "margin_db": 38.00502835981097,
+          "check_margin_cn0_route_db": 38.00502835981097
+        },
+        "HIGH": {
+          "cn0_dbhz": 82.14622818637022,
+          "ebn0_db": 31.074128489891535,
+          "req_db": 3.5999999999999996,
+          "margin_db": 27.474128489891534,
+          "check_margin_cn0_route_db": 27.474128489891534
+        }
+      }
+    },
+    "worst": {
+      "station": "Troll",
+      "tier": "HIGH",
+      "margin_db": 25.974128489891534
+    },
+    "low_iqaluit_db": 38.00502835981097,
+    "check_manual_05_table": {
+      "HIGH_Troll": 26.0,
+      "LOW_Iqaluit": 38.0,
+      "SAFE_Iqaluit": 50.0
+    },
+    "check_required_uncoded_ebn0_gives_ber": 9.736176018578603e-06,
+    "check_rung_steps_db": [
+      12.041199826559248,
+      9.030899869919436
+    ]
+  },
+  "N3": {
+    "sc_gt_dbk": -26.030899869919438,
+    "cn0_ul_dbhz": 85.33528138188117,
+    "ebn0_ul_db": 49.31468146860155,
+    "margin_ul_vs_9p6_db": 39.71468146860155,
+    "manual_claim": "> 6 dB at 5 deg",
+    "rfsim_tc_uplink_ebn0_db": 25.0,
+    "check_9m_dish_gain_dbi_eta055": 43.02356103006681,
+    "check_full_hpa_eirp_dbw": 66.03386098670663,
+    "check_backoff_implied_by_53dbw_db": 13.033860986706628,
+    "check_received_power_at_sc_dbm": -84.23381874819937,
+    "tsys_from_nf_chain_k": 649.2291301848184,
+    "tsys_check_vs_manual_800k_db": 0.9069198909298777,
+    "rx_sensitivity_dbm_at_4kbps_ebn0_9p6": -124.85542010773082
+  },
+  "N4": {
+    "eirp_dbw": 0.0,
+    "margin_5deg_with_gt_derate_db": 29.096177642498184,
+    "margin_5deg_without_gt_derate_db": 30.596177642498184,
+    "ttc_yaml_comment_claim_db": "~27",
+    "check_by_differences_from_SAFE_Iqaluit_db": 29.09617764249818,
+    "check_delta_fspl_db": 14.028892469277483
+  },
+  "N5": {
+    "turnaround_dl_from_ul_mhz": 2199.0950226244345,
+    "ul_for_coherent_dl_mhz": 2025.8333333333333,
+    "offset_dl_khz": -904.9773755655224,
+    "orbital_speed_m_s": 7609.365710337153,
+    "max_range_rate_5deg_m_s": 7015.512882909314,
+    "max_doppler_ul_5deg_khz": 47.38749494455714,
+    "max_doppler_dl_5deg_khz": 51.482710557049735,
+    "max_doppler_beacon_5deg_khz": 10.238039031231482,
+    "check_rdot_bounded_by_v": true,
+    "check_period_min": 94.73730422292935,
+    "check_rfsim_example_max_doppler_khz_550km": 48.0
+  },
+  "N6": {
+    "uhf_lambda_m": 0.685239904,
+    "uhf_quarter_wave_m": 0.171309976,
+    "geometry_uhf_length_m": 0.17,
+    "uhf_half_wave_dipole_m": 0.342619952,
+    "patch_W_mm": 45.172832780318764,
+    "patch_L_mm": 35.765733677247894,
+    "patch_eeff": 3.3507118783635925,
+    "check_patch_L_air_mm_lambda_over_2": 68.13464954545455,
+    "check_patch_L_over_L_air_vs_1_over_sqrt_eeff": [
+      0.5249272420985679,
+      0.5463003231078751
+    ],
+    "hemispherical_uniform_gain_dbi": 3.010299956639812,
+    "dipole_directivity_dbi": 2.1484384804769787,
+    "patch_cosq_exponent": 1.233417960754816,
+    "patch_angle_where_gain_falls_to_cfg_dbi_deg": 58.64908087163766,
+    "patch_gain_at_60deg_dbi": 2.7870419662210137,
+    "patch_gain_at_80deg_dbi": -2.878043944002697,
+    "check_cosq_q0_gives_3p01_dbi": 3.010299956639812,
+    "splitter_two_patch_loss_db": 3.010299956639812
+  },
+  "N7_harmonic_im_hits_within_15MHz": [],
+  "supporting": {
+    "occupied_bw": {
+      "SAFE": {
+        "coded_symbol_rate_sps": 2303.523035230352,
+        "occupied_bw_khz": 3.1097560975609753
+      },
+      "LOW": {
+        "coded_symbol_rate_sps": 36856.36856368563,
+        "occupied_bw_khz": 49.756097560975604
+      },
+      "HIGH": {
+        "coded_symbol_rate_sps": 73712.73712737126,
+        "occupied_bw_khz": 99.51219512195121
+      }
+    },
+    "check_manual_bw_khz": {
+      "SAFE": 3.1,
+      "LOW": 49.8,
+      "HIGH": 99.5
+    },
+    "pa_dc_to_rf_eff_nominal": 0.18181818181818182,
+    "pa_dissipation_nominal_w": 9.0,
+    "pa_dc_to_rf_eff_max_level": 0.45454545454545453,
+    "eps_comment_low_tier_rf_w": 0.5,
+    "pa_dc_to_rf_eff_low_tier_eps": 0.1
+  }
+}

@@ -1,0 +1,37 @@
+ocv_a                                        1.0132 V    
+ocv_b                                       0.62761 V    
+ocv_sigma                                    0.1503      
+ocv_resid_max                            4.4409e-16 V    
+ocv_monotonic                                     1      must be True
+lin_soc_err_max                             0.06025      linear minus datasheet-anchored
+lin_soc_err_min                            -0.36667      
+lin_soc_err_at_s                                  0      
+lin_soc_err_max_20_100                      0.06025      over 20-100 % SoC
+lin_soc_err_at_max_20_100                     0.467      
+lin_soc_err_min_20_100                    -0.013026      
+lin_soc_err_at_min_20_100                       0.2      
+pack_ocv_anchored_at_0                        20.48 V    
+soc_uv_linear                               0.45833      28.4 V
+soc_uv_anchored                             0.40073      
+soc_uv_b0005                               0.091807      
+soc_eps_safe_linear                         0.38542      27.7 V
+soc_eps_safe_anchored                       0.33708      
+soc_eps_safe_b0005                         0.060264      
+soc_aocs_safe_linear                        0.21875      26.1 V
+soc_aocs_safe_anchored                      0.21859      
+soc_aocs_safe_b0005                         0.02643      
+soc_cascade_linear                          0.19792      25.9 V
+soc_cascade_anchored                        0.20627      
+soc_cascade_b0005                          0.023609      
+ocv_pack_90pct_anchored                      32.783 V    
+ocv_pack_eclipse_end_anchored                31.684 V    linear model gives 31.36 V
+ocv_pack_eclipse_end_linear                  31.359 V    
+ocv_pack_mean_anchored                         28.8 V    28.8 V nominal
+ocv_cell_at_4p0_soc                         0.80474      SoC at the recommended 4.0 V/cell
+window_energy_loaded_bottom_Wh               69.403 Wh   bottom: 2.95 V at 1.5 A; datasheet 87 Wh
+window_energy_ocv_bottom_Wh                   71.02 Wh   bottom: OCV 2.95 V
+energy_below_window_Wh                       8.9791 Wh   
+s40_implied_by_87Wh                         0.95801      assumes 4.1 V mean above 4.0 V
+energy_0_to_4p0_cell_Wh                      9.7978 Wh   
+mean_ocv_0_to_4p0_V                          3.4786 V    
+energy_0_to_4p0_pack_Wh                      78.382 Wh   

@@ -1,0 +1,17 @@
+schema: c2o.testlevels.thermal/1
+title: EOSAT-1 TVAC margin chains (books/V1 Ch. 10 section M; S2 X1 allowable flight temperatures)
+route: gevs
+aft_from: uncertainty           # GEVS §2.6.4.1: AFT = predicted -+ 5 C
+fail_on_limits: false           # V1 Ch. 10 caps the plateau at the AFT and reports the shortfall
+units:
+  - name: battery
+    predicted: ["5 degC", "22 degC"]
+    limits: ["0 degC", "45 degC"]
+  - name: obc
+    predicted: ["-12.6 degC", "33 degC"]
+    limits: ["-25 degC", "65 degC"]
+  - name: battery heater (from tcs.yaml)
+    predicted: ["5 degC", "22 degC"]
+    heater_setpoint: {eosat1: "subsystems/tcs.yaml:heaters.battery.on_temp_c"}
+    sensor_accuracy: "0.5 K"                # S2 X5
+    governs_plateaus: false

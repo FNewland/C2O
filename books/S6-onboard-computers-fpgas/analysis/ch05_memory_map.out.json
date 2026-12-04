@@ -1,0 +1,272 @@
+{
+ "subsystem map regions": {
+  "value": 11,
+  "unit": "",
+  "check": ""
+ },
+ "subsystem map non-volatile total": {
+  "value": 14.0,
+  "unit": "MiB",
+  "check": ""
+ },
+ "subsystem map RAM total": {
+  "value": 384.0,
+  "unit": "KiB",
+  "check": ""
+ },
+ "subsystem map top of NV": {
+  "value": "0x00FC0000",
+  "unit": "",
+  "check": ""
+ },
+ "subsystem map overlaps": {
+  "value": 0,
+  "unit": "",
+  "check": ""
+ },
+ "PUS S6 map regions": {
+  "value": 7,
+  "unit": "",
+  "check": ""
+ },
+ "PUS S6 map overlaps": {
+  "value": 0,
+  "unit": "",
+  "check": ""
+ },
+ "regions only in subsystem map": {
+  "value": "HK Store, Event Store, Science Store, Alarm Store, Stack/Heap",
+  "unit": "",
+  "check": ""
+ },
+ "regions only in PUS S6 map": {
+  "value": "aocs_gains",
+  "unit": "",
+  "check": ""
+ },
+ "bytes reachable by S6 but absent from subsystem map": {
+  "value": 12,
+  "unit": "B",
+  "check": ""
+ },
+ "subsystem-map bytes not reachable by S6": {
+  "value": 12.875,
+  "unit": "MiB",
+  "check": ""
+ },
+ "S6 patchable RAM window": {
+  "value": 262156,
+  "unit": "B",
+  "check": ""
+ },
+ "S6 RAM window share of 256 MiB": {
+  "value": 0.09766072034835815,
+  "unit": "%",
+  "check": ""
+ },
+ "HK SID 1 EPS: payload/packet": {
+  "value": "86/105",
+  "unit": "octets",
+  "check": "TMBuilder 105 interval 1.0 s"
+ },
+ "HK SID 2 AOCS: payload/packet": {
+  "value": "134/153",
+  "unit": "octets",
+  "check": "TMBuilder 153 interval 4.0 s"
+ },
+ "HK SID 3 TCS: payload/packet": {
+  "value": "31/50",
+  "unit": "octets",
+  "check": "TMBuilder 50 interval 60.0 s"
+ },
+ "HK SID 4 Platform: payload/packet": {
+  "value": "69/88",
+  "unit": "octets",
+  "check": "TMBuilder 88 interval 8.0 s"
+ },
+ "HK SID 5 Payload: payload/packet": {
+  "value": "56/75",
+  "unit": "octets",
+  "check": "TMBuilder 75 interval 8.0 s"
+ },
+ "HK SID 6 TTC: payload/packet": {
+  "value": "47/66",
+  "unit": "octets",
+  "check": "TMBuilder 66 interval 8.0 s"
+ },
+ "HK SID 7 AOCS_DETERMINATION: payload/packet": {
+  "value": "82/101",
+  "unit": "octets",
+  "check": "TMBuilder 101 interval 4.0 s"
+ },
+ "HK SID 8 EPS Power Management: payload/packet": {
+  "value": "27/46",
+  "unit": "octets",
+  "check": "TMBuilder 46 interval 8.0 s"
+ },
+ "HK SID 9 PROP: payload/packet": {
+  "value": "40/59",
+  "unit": "octets",
+  "check": "TMBuilder 59 interval 8.0 s"
+ },
+ "HK SID 11 Beacon: payload/packet": {
+  "value": "10/29",
+  "unit": "octets",
+  "check": "TMBuilder 29 interval 30.0 s"
+ },
+ "HK SID 12 GPS_NAV: payload/packet": {
+  "value": "40/59",
+  "unit": "octets",
+  "check": "TMBuilder 59 interval 8.0 s"
+ },
+ "largest HK packet": {
+  "value": 153,
+  "unit": "octets",
+  "check": "AOCS; configs/tests quote 152"
+ },
+ "HK store bytes per slot": {
+  "value": 233.0168888888889,
+  "unit": "B",
+  "check": ""
+ },
+ "HK slot margin over largest packet": {
+  "value": 52.29862018881628,
+  "unit": "%",
+  "check": ""
+ },
+ "max_dump_bytes memory_map / pus_services": {
+  "value": "1024 / 4096",
+  "unit": "",
+  "check": ""
+ },
+ "TM(6,6) octets at max_dump_bytes": {
+  "value": 1047,
+  "unit": "octets",
+  "check": "limit 256 (tm_builder MAX_TM_PACKET_OCTETS)"
+ },
+ "largest dump that fits one 256-octet packet": {
+  "value": 233,
+  "unit": "B",
+  "check": ""
+ },
+ "dumps to read one 512 KiB image at 233 B": {
+  "value": 2251,
+  "unit": "",
+  "check": ""
+ },
+ "checks to cover one 512 KiB image (max_check 1 MiB)": {
+  "value": 1,
+  "unit": "",
+  "check": ""
+ },
+ "checks to cover the 4 MiB HK store": {
+  "value": 4,
+  "unit": "",
+  "check": "if the store were mapped for S6"
+ },
+ "loads to patch one image at max_load 512 B": {
+  "value": 1024,
+  "unit": "",
+  "check": ""
+ },
+ "HK packets/s, default SIDs [1, 11]": {
+  "value": 1.0333333333333334,
+  "unit": "1/s",
+  "check": ""
+ },
+ "HK store retention, default SIDs": {
+  "value": 4.838709677419354,
+  "unit": "h",
+  "check": ""
+ },
+ "HK bytes/s, default SIDs": {
+  "value": 105.96666666666667,
+  "unit": "B/s",
+  "check": ""
+ },
+ "HK store wraps per day, default SIDs": {
+  "value": 4.960000000000001,
+  "unit": "1/day",
+  "check": ""
+ },
+ "HK store P/E cycles over 3 yr, default SIDs": {
+  "value": 5434.920000000001,
+  "unit": "cycles",
+  "check": ""
+ },
+ "HK packets/s, all SIDs": {
+  "value": 2.3,
+  "unit": "1/s",
+  "check": ""
+ },
+ "HK store retention, all SIDs": {
+  "value": 2.173913043478261,
+  "unit": "h",
+  "check": ""
+ },
+ "HK bytes/s, all SIDs": {
+  "value": 219.425,
+  "unit": "B/s",
+  "check": ""
+ },
+ "HK store wraps per day, all SIDs": {
+  "value": 11.04,
+  "unit": "1/day",
+  "check": ""
+ },
+ "HK store P/E cycles over 3 yr, all SIDs": {
+  "value": 12097.08,
+  "unit": "cycles",
+  "check": ""
+ },
+ "discrete-event retention, default SIDs": {
+  "value": 4.838611111111111,
+  "unit": "h",
+  "check": ""
+ },
+ "retention / max contact gap (79.3 min), default": {
+  "value": 3.6610665907334328,
+  "unit": "",
+  "check": ""
+ },
+ "retention / max contact gap (79.3 min), all SIDs": {
+  "value": 1.644827019025166,
+  "unit": "",
+  "check": ""
+ },
+ "endurance use default SIDs vs 1e+04": {
+  "value": 54.34920000000001,
+  "unit": "%",
+  "check": ""
+ },
+ "endurance use all SIDs vs 1e+04": {
+  "value": 120.9708,
+  "unit": "%",
+  "check": ""
+ },
+ "endurance use default SIDs vs 1e+05": {
+  "value": 5.434920000000001,
+  "unit": "%",
+  "check": ""
+ },
+ "endurance use all SIDs vs 1e+05": {
+  "value": 12.09708,
+  "unit": "%",
+  "check": ""
+ },
+ "required endurance, all SIDs, margin x2": {
+  "value": 24194.16,
+  "unit": "cycles",
+  "check": ""
+ },
+ "config table cycles at one rewrite/day, 3 yr": {
+  "value": 1095.75,
+  "unit": "cycles",
+  "check": ""
+ },
+ "cycles if HK wear levelled over 16 MiB (all SIDs, bytes model)": {
+  "value": 1238.201805353165,
+  "unit": "cycles",
+  "check": ""
+ }
+}

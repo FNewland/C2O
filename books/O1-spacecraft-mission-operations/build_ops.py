@@ -147,6 +147,8 @@ h1 { string-set: running-chapter content(); }
 
 .cover { page: cover; height: 9.21in; position: relative; page-break-after: always; overflow: hidden; }
 .cover img.art { position: absolute; top: 0; left: 0; width: 6.14in; height: 9.21in; margin: 0; max-width: none; }
+/* covers fill the page: cancel the body's default 8px margin, which otherwise shows as a white strip */
+.cover { margin: -8px -8px 0 -8px; } .backcover { margin-left: -8px; margin-right: -8px; }
 COVERBLEED
 .cover.type { background: #fffce9; }
 .cover.type .t { position: absolute; top: 2.3in; left: 0.7in; right: 0.7in; text-align: center; }

@@ -1,0 +1,28 @@
+schema: c2o.powerbal.sizing/1
+title: EOSAT-1 wing and battery sizing (S3 WE5.2 and WE7.1)
+source: eosat1
+orbit: {altitude: tle, node_rate: j2, cases: [worst_beta, max_eclipse]}
+wing:
+  loads: {nominal: "22.9 W", nominal_imaging: "26.5 W"}   # power_budget.py EOL (S3 N5.22 note)
+  # eta_ecl defaults to the battery's charge x discharge efficiency (0.94 x 1.0)
+battery_sizing:
+  chemistry: NMC
+  mission: "3 yr"
+  cases:
+    - {name: A_dod35, p_ecl: "22.9 W", t_ecl: max_eclipse, dod: 0.35}
+    - {name: B_cycle_life, p_ecl: "22.9 W", t_ecl: max_eclipse, dod: cycle_life}
+    - {name: B_cycle_life_fade20, p_ecl: "22.9 W", t_ecl: max_eclipse, dod: cycle_life, fade: 0.20}
+    - {name: C_safe_cold, p_ecl: "19.5 W", t_ecl: max_eclipse, dod: 0.35}
+checks:
+  min_configured_ratio: 1.0
+expect:
+  wing_area_worst_beta_nominal_imaging_m2: {value: 0.1143, tol_abs: 0.00005, source: S3 N5.22}
+  wing_area_worst_beta_nominal_m2: {value: 0.08934, tol_abs: 0.00001, source: S3 N5.23}
+  wing_area_max_eclipse_nominal_m2: {value: 0.08601, tol_abs: 0.00001, source: S3 N5.24}
+  wing_area_max_eclipse_nominal_imaging_m2: {value: 0.1094, tol_abs: 0.00005, source: S3 N5.24}
+  max_load_worst_beta_W: {value: 44.65, tol_abs: 0.005, source: S3 N5.27}
+  max_load_max_eclipse_W: {value: 46.61, tol_abs: 0.005, source: S3 N5.27}
+  battery_A_dod35_Wh: {value: 38.1, tol_abs: 0.05, source: "S3 WE7.1 case A"}
+  battery_B_cycle_life_Wh: {value: 77.02, tol_abs: 0.01, source: "S3 WE7.1 case B"}
+  battery_B_cycle_life_fade20_Wh: {value: 96.27, tol_abs: 0.01, source: "S3 WE7.1 case B, 20 % fade"}
+  battery_C_safe_cold_Wh: {value: 32.45, tol_abs: 0.01, source: "S3 WE7.1 case C"}

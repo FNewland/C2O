@@ -1,0 +1,245 @@
+{
+  "script": "ch11_brightness.py",
+  "results": {
+    "B1": {
+      "formula_513": 6.92,
+      "limit_with_floor_513": 7.0,
+      "formula_390": 6.63,
+      "formula_1200": 7.85
+    },
+    "B2": {
+      "n_facets": 10,
+      "total_area_m2": 0.8558,
+      "area_weighted_reflectance": 0.223,
+      "facets": [
+        [
+          "body",
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          0.0827,
+          0.2767,
+          0.0131
+        ],
+        [
+          "body",
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          0.0827,
+          0.2767,
+          0.0131
+        ],
+        [
+          "body",
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          0.0366,
+          0.2084,
+          0.0148
+        ],
+        [
+          "body",
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          0.0366,
+          0.2084,
+          0.0148
+        ],
+        [
+          "body",
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          0.0226,
+          0.2236,
+          0.0144
+        ],
+        [
+          "body",
+          [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          0.0226,
+          0.7205,
+          0.0
+        ],
+        [
+          "wing_front",
+          null,
+          0.143,
+          0.1005,
+          0.0151
+        ],
+        [
+          "wing_back",
+          null,
+          0.143,
+          0.25,
+          0.0
+        ],
+        [
+          "wing_front",
+          null,
+          0.143,
+          0.1005,
+          0.0151
+        ],
+        [
+          "wing_back",
+          null,
+          0.143,
+          0.25,
+          0.0
+        ]
+      ],
+      "check_flat_plate_I_over_E": 0.07958,
+      "check_flat_plate_closed_form": 0.07958,
+      "check_lambert_sphere_phase60_MC": 0.0387,
+      "check_lambert_sphere_phase60_closed": 0.03877,
+      "zenith_mag_phase30.0_nominal": 6.56,
+      "zenith_mag_phase67.5_nominal": 7.44,
+      "zenith_mag_phase75.0_nominal": 7.87,
+      "zenith_mag_phase90.0_nominal": 46.93
+    },
+    "B3": {
+      "sites": {
+        "VLT (Chile)": {
+          "samples": 19,
+          "minutes_per_year_el10": 9.5,
+          "minutes_per_year_el20": 0.0,
+          "minutes_per_year_above10_dark_any_illum": 2812.0,
+          "nominal_median": 11.84,
+          "nominal_brightest": 11.52,
+          "tumble_median": 12.95,
+          "tumble_brightest": 9.47
+        },
+        "Mauna Kea (Hawaii)": {
+          "samples": 0,
+          "minutes_per_year_el10": 0.0,
+          "minutes_per_year_el20": 0.0,
+          "minutes_per_year_above10_dark_any_illum": 2646.5,
+          "nominal_median": null,
+          "nominal_brightest": null,
+          "tumble_median": null,
+          "tumble_brightest": null
+        },
+        "Roque de los Muchachos": {
+          "samples": 4,
+          "minutes_per_year_el10": 2.0,
+          "minutes_per_year_el20": 0.0,
+          "minutes_per_year_above10_dark_any_illum": 2879.5,
+          "nominal_median": 12.11,
+          "nominal_brightest": 12.09,
+          "tumble_median": 11.16,
+          "tumble_brightest": 10.47
+        },
+        "Yunnan (China)": {
+          "samples": 0,
+          "minutes_per_year_el10": 0.0,
+          "minutes_per_year_el20": 0.0,
+          "minutes_per_year_above10_dark_any_illum": 2766.5,
+          "nominal_median": null,
+          "nominal_brightest": null,
+          "tumble_median": null,
+          "tumble_brightest": null
+        },
+        "Vainu Bappu (India)": {
+          "samples": 0,
+          "minutes_per_year_el10": 0.0,
+          "minutes_per_year_el20": 0.0,
+          "minutes_per_year_above10_dark_any_illum": 2577.5,
+          "nominal_median": null,
+          "nominal_brightest": null,
+          "tumble_median": null,
+          "tumble_brightest": null
+        },
+        "SALT (South Africa)": {
+          "samples": 363,
+          "minutes_per_year_el10": 181.5,
+          "minutes_per_year_el20": 40.5,
+          "minutes_per_year_above10_dark_any_illum": 3070.0,
+          "nominal_median": 11.46,
+          "nominal_brightest": 9.62,
+          "tumble_median": 11.68,
+          "tumble_brightest": 7.67
+        }
+      },
+      "nominal_all_median": 11.51,
+      "nominal_all_p05": 10.31,
+      "nominal_all_brightest": 9.62,
+      "nominal_frac_brighter_than_7p0": 0.0,
+      "nominal_frac_brighter_than_6p92": 0.0,
+      "nominal_n": 386,
+      "tumble_all_median": 11.74,
+      "tumble_all_p05": 9.3,
+      "tumble_all_brightest": 7.67,
+      "tumble_frac_brighter_than_7p0": 0.0,
+      "tumble_frac_brighter_than_6p92": 0.0,
+      "tumble_n": 307
+    },
+    "B4": {
+      "S_EIRP_dBW": 6.0,
+      "UHF_EIRP_dBW": 0.0,
+      "slant_km_el90": 513.0,
+      "pfd_S_dBW_m2_el90": -119.2,
+      "pfd_UHF_dBW_m2_el90": -125.2,
+      "slant_km_el30": 931.3,
+      "pfd_S_dBW_m2_el30": -124.4,
+      "pfd_UHF_dBW_m2_el30": -130.4,
+      "slant_km_el5": 2111.7,
+      "pfd_S_dBW_m2_el5": -131.5,
+      "pfd_UHF_dBW_m2_el5": -137.5,
+      "RA769_2695MHz_pfd_dBW_m2_10MHz": -177.0,
+      "RA769_408MHz_pfd_dBW_m2_3p9MHz": -189.0,
+      "required_attenuation_S_into_2690_2700_dB_zenith": 57.8,
+      "required_attenuation_UHF_into_406_410_dB_zenith": 63.8,
+      "separation_S_carrier_to_2690_MHz": 490.0,
+      "separation_UHF_to_410_MHz": 27.5,
+      "UHF_beacon_duty_pct": 0.75,
+      "check_duty_dB": -21.3
+    },
+    "B5": {
+      "EOSAT1_tumble_area_h400": 7.08,
+      "EOSAT1_tumble_area_h513": 7.62,
+      "EOSAT1_tumble_area_h550": 7.77,
+      "EOSAT1_tumble_area_h800": 8.59,
+      "EOSAT1_tumble_area_h1200": 9.47,
+      "avg_LEO_payload_6m2_h400": 3.46,
+      "avg_LEO_payload_6m2_h513": 4.0,
+      "avg_LEO_payload_6m2_h550": 4.16,
+      "avg_LEO_payload_6m2_h800": 4.97,
+      "avg_LEO_payload_6m2_h1200": 5.85,
+      "EOSAT1_sphere_phase0_h513_ESA_bound": 6.78,
+      "EOSAT1_sphere_phase67p5_h513": 7.46,
+      "min_phase_overhead_sunlit_deg": 67.8,
+      "EOSAT1_equiv_crosses_7_at_km": 385.0,
+      "rho_used": 0.223,
+      "phase_deg": 75.0
+    },
+    "P": {
+      "P3_base_zenith_phase75": 7.87,
+      "P3_black_minusZ_zenith_phase75": 8.27,
+      "P6_max_depression_deg": 22.2,
+      "P6_min_phase_deg": 67.8,
+      "P7_fs_m2_sr": 0.0244,
+      "P7_mag": 6.16,
+      "P1_sphere_513_phase75": 7.62,
+      "mag_gain_1100_vs_550": 1.51
+    }
+  }
+}

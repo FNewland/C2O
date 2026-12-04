@@ -1,0 +1,21 @@
+antpat    PASS  half-wave dipole directivity (linear)                          ref 1.64  got 1.64092  tol 0.005
+antpat    PASS  half-wave dipole radiation resistance (ohm)                    ref 73.1  got 73.1296  tol 0.1
+antpat    PASS  dipole R by Cin(2 pi) route (ohm)                              ref 73.1296  got 73.1296  tol 0.01
+antpat    PASS  uniform hemisphere gain (dBi)                                  ref 3.01  got 3.0103  tol 0.005
+antpat    PASS  cos^q (q = 1.23): angle of 3.0 dBi (deg)                       ref 58.6  got 58.669  tol 0.1
+antpat    PASS  cos^q (q = 1.23): boresight (dBi)                              ref 6.5  got 6.49335  tol 0.05
+antpat    PASS  cos^0 returns hemisphere bound (dBi)                           ref 3.01  got 3.0103  tol 0.005
+antpat    PASS  phase error at 2D^2/lambda (deg)                               ref 22.5  got 22.4666  tol 0.5
+rflink    PASS  N2: 15 station-rung margins vs link_budget_ladder.py, max |diff| (dB) ref 0  got 0.0462282  tol 0.05
+rflink    PASS  BPSK BER at 9.6 dB uncoded                                     ref 9.7  got 9.73618  tol 0.1
+rflink    PASS  FSPL 2200 MHz at 2110.8 km (dB)                                ref 165.79  got 165.785  tol 0.01
+rflink    PASS  Art. 21 PFD excess, SAFE (dB)                                  ref 24.8  got 24.8159  tol 0.05
+rflink    PASS  Art. 21 PFD excess, LOW (dB)                                   ref 15.2  got 15.1713  tol 0.05
+rflink    PASS  Art. 21 PFD excess, HIGH (dB)                                  ref 12.2  got 12.161  tol 0.05
+rflink    PASS  zero-error BER test bits, 1e-6 at 90 % (x1e6)                  ref 2.30259  got 2.30259  tol 1e-06
+spurscan  PASS  two-tone product count, order 3                                ref 12  got 12  tol 0
+spurscan  PASS  two-tone product count, order 5                                ref 30  got 30  tol 0
+spurscan  PASS  two-tone product count, order 7                                ref 56  got 56  tol 0
+spurscan  PASS  fifth-order hits near 2025 MHz / L1 (NUMBERS S3)               ref 0  got 0  tol 0
+spurscan  PASS  nearest UHF harmonic to 2025 MHz (MHz)                         ref 2187.5  got 2187.5  tol 0
+spurscan  PASS  triangle-wave fundamental, FFT vs 8/pi^2 (mA)                  ref 15.4796  got 15.4796  tol 0.0001

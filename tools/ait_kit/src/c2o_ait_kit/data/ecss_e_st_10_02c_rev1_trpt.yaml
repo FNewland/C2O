@@ -1,0 +1,19 @@
+schema: c2o.ait_kit.drd/1
+id: trpt
+drd: Test report (TRPT)
+document: ECSS-E-ST-10-02C Rev.1, Space engineering - Verification, 1 February 2018
+annex: "C, clause C.2.1 Scope and content"
+url: "https://ecss.nl/wp-content/uploads/2018/02/ECSS-E-ST-10-02C-Rev.1(1February2018).pdf"
+page: https://ecss.nl/standard/ecss-e-st-10-02c-rev-1-verification-1-february-2018/
+status: V
+date_checked: 2026-12-04
+note: >
+  Headings and required items read from the open PDF on 2026-12-04 (WebFetch). The summaries
+  are this tool's wording.
+headings:
+  - {n: 1, key: introduction, title: Introduction, items: "a. purpose, objective, content, reason; b. open issues, assumptions, constraints"}
+  - {n: 2, key: documents, title: Applicable and reference documents, items: "a. list; b. the test procedure and test specification applied (ECSS-E-ST-10-03 DRDs)"}
+  - {n: 3, key: definitions, title: Definitions and abbreviations, items: "a. glossary and abbreviations"}
+  - {n: 4, key: results, title: Test results, items: "a. results with supporting data (dates, as-run procedure, facility results); b. analysis and assessment; c. synthesis"}
+  - {n: 5, key: anomalies, title: Anomalies, items: "a. deviations from the procedure, nonconformances including failures, problems"}
+  - {n: 6, key: conclusions, title: Conclusions, items: "a. results against requirements correlated with the VCD, traceability, conformance or deviation, close-out judgement; b. open issues; c. cross-references to separate test analyses"}

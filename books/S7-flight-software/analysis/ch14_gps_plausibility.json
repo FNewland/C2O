@@ -1,0 +1,40 @@
+{
+  "drift_nominal_s_per_day": 1.0368,
+  "drift_3sigma_s_per_day": 2.0736,
+  "drift_failed_s_per_day": 43.2,
+  "holdover_to_5s_nominal_days": 4.822530864197531,
+  "holdover_to_5s_3sigma_days": 2.4112654320987654,
+  "failed_osc_to_5s_hours": 2.7777777777777777,
+  "bound_table_s": {
+    "1 h": 1.086,
+    "1 orbit 94.49 min": 1.136,
+    "12 h": 2.037,
+    "1 day": 3.074,
+    "3 days": 7.221,
+    "7 days": 15.515
+  },
+  "failed_osc_offset_vs_bound": {
+    "1 h": {
+      "offset_s": 1.8,
+      "bound_s": 1.086,
+      "implausible": true
+    },
+    "6 h": {
+      "offset_s": 10.8,
+      "bound_s": 1.518,
+      "implausible": true
+    },
+    "1 day": {
+      "offset_s": 43.2,
+      "bound_s": 3.074,
+      "implausible": true
+    }
+  },
+  "failed_osc_exceeds_bound_after_s": 2100.8403361344535,
+  "persistence": {
+    "fixes": 3,
+    "spacing_s": 1.0,
+    "agreement_s": 0.001,
+    "added_latency_s": 2.0
+  }
+}

@@ -1,0 +1,3 @@
+read_verilog wdt.v secded.v tmr.v scrub.v bench.v
+synth_ice40 -top simplex_top -json simplex_top.json
+tee -o simplex_top.stat stat

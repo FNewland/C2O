@@ -1,0 +1,130 @@
+{
+ "src_tsys_base": "baseline_cable_lna_saw_rfic.t_sys_k",
+ "src_tsys_lpf": "lpf.tsys_with_lpf_k",
+ "T_sys_base_K": 371.3128789519566,
+ "T_sys_lpf_K": 397.8689180803759,
+ "base_Te_K": 81.31287895195658,
+ "base_NF_dB": 1.073420150513221,
+ "base_Y_lin": 25.697783821484055,
+ "base_Y_dB": 14.098956713623798,
+ "base_check_roundtrip_Te_K": 81.31287895195659,
+ "lpf_Te_K": 107.86891808037592,
+ "lpf_NF_dB": 1.3734201505132213,
+ "lpf_Y_lin": 24.049312971554343,
+ "lpf_Y_dB": 13.811026741849151,
+ "lpf_check_roundtrip_Te_K": 107.86891808037595,
+ "sens_enr_plus0p2_NF_dB": 1.5734201505132206,
+ "sens_enr_minus0p2_NF_dB": 1.1734201505132205,
+ "sens_enr_dNF_per_dB": 1.0000000000000002,
+ "sens_tcold_296_assumed290_NF_dB": 1.4412666946054995,
+ "sens_tcold_296_corrected_NF_dB": 1.3734201505132213,
+ "power_rel_std": 0.006324555320336758,
+ "Y_rel_std": 0.008944271909999158,
+ "mc_NF_std_dB": 0.04047596807671161,
+ "lin_NF_std_dB": 0.04052975650643501,
+ "Y_dB_enr6_lpf": 5.912579455660996,
+ "Y_dB_enr25_lpf": 23.645381064947763,
+ "second_stage_contrib_K": 389.9621553470549,
+ "second_stage_contrib_with_20dB_preamp_K": 4.6231815775826774,
+ "tsys_enr_err_0.2_hi_K": 379.96186697512906,
+ "tsys_enr_err_0.2_lo_K": 416.6199025040863,
+ "tsys_enr_err_0.1_hi_K": 388.81231580956165,
+ "tsys_enr_err_0.1_lo_K": 407.13647571797406,
+ "tsys_margin_to_400_K": 2.13108191962408,
+ "dTsys_per_dB_enr_K": 91.6127039737543,
+ "enr_unc_for_margin_dB": 0.023261860279056974,
+ "tsys_margin_to_420_K": 22.13108191962408,
+ "ant_D_m": 0.829,
+ "ant_lambda_m": 1.8508563543756753,
+ "ant_ff_2D2_over_lambda_m": 0.742619488946583,
+ "ant_ff_10lambda_m": 18.508563543756754,
+ "scale_model_1to5_MHz": 809.875,
+ "scale_model_1to5_monopole_m": 0.09254,
+ "cr_rcs_1m_m2": 4340.120925850543,
+ "cr_rcs_1m_dBsm": 36.37501830134164,
+ "cr_rcs_0p5m_dBsm": 24.33381847478239,
+ "P1_Te_K": 119.63588794059876,
+ "P1_Y_dB": 5.818794800020623,
+ "P1_Y_lin": 3.818382931264454,
+ "floor_base_dBm_25k": -128.9223669569945,
+ "floor_lpf_dBm_25k": -128.6223669569945,
+ "floor_lpf_Tant1000_rise_dB": 4.447483652019903,
+ "cal_source_enr5_rise_dB": 5.1916243581064165,
+ "sens_per20_dBm": -118.75736134916006,
+ "sens_per1_dBm": -116.24872823639757,
+ "sens_vs_M2084_minus120_dB": 1.242638650839936,
+ "horizon_pr_dBm_H1": -110.0,
+ "horizon_margin_over_sens_dB": 8.757361349160064,
+ "tvac_tool": "tools/testlevels c2o_testlevels.thermal",
+ "gevs_ranges_c": {
+  "aft": [
+   -20.0,
+   50.0
+  ],
+  "qualification": [
+   -35.0,
+   65.0
+  ],
+  "protoflight": [
+   -30.0,
+   60.0
+  ],
+  "acceptance": [
+   -25.0,
+   55.0
+  ]
+ },
+ "ecss_ranges_c": {
+  "predicted": [
+   -20.0,
+   50.0
+  ],
+  "design": [
+   -20.0,
+   50.0
+  ],
+  "acceptance": [
+   -25.0,
+   55.0
+  ],
+  "qualification": [
+   -30.0,
+   60.0
+  ],
+  "protoflight": [
+   -30.0,
+   60.0
+  ]
+ },
+ "gevs_confirmed": true,
+ "ecss_confirmed": true,
+ "gevs_sources": [
+  "gevs \u00a72.6.1 (V)",
+  "gevs \u00a72.6.1 (V)",
+  "gevs \u00a72.6.1 (V)"
+ ],
+ "ecss_sources": [
+  "ecss ECSS-E-ST-10-03C (acceptance margin 5 K beyond the design range) (V)",
+  "ecss ECSS-E-ST-10-03C (qualification margin 5 K beyond acceptance) (V)",
+  "ecss protoflight at qualification temperatures, as read in books/S2 Ch. 13.2.1 (V)"
+ ],
+ "gevs_pf_margin_to_nonop_K": [
+  0.0,
+  0.0
+ ],
+ "ecss_pf_margin_to_nonop_K": [
+  0.0,
+  0.0
+ ],
+ "cycles_gevs_system": 4,
+ "cycles_gevs_system_src": "gevs \u00a72.6.3.2.2.1, Table 2.6-1 (V)",
+ "cycles_gevs_total_minimum": 12,
+ "cycles_gevs_total_minimum_src": "gevs \u00a72.6.3.2.2.1, Table 2.6-1 (V)",
+ "cycles_ecss_protoflight": 4,
+ "cycles_ecss_protoflight_src": "ecss ECSS-E-ST-10-03C equipment thermal cycling - numbers to confirm against the standard's tables (C) [TO CONFIRM]",
+ "cycles_ecss_acceptance": 4,
+ "cycles_ecss_acceptance_src": "ecss ECSS-E-ST-10-03C equipment thermal cycling - numbers to confirm against the standard's tables (C) [TO CONFIRM]",
+ "dwell_gevs_system_h": 24.0,
+ "dwell_gevs_system_src": "gevs \u00a72.6.3.2.3, Table 2.6-1 (V)",
+ "tvac_cycle_h_gevs_pf": 9.0
+}

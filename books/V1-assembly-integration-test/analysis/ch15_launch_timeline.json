@@ -1,0 +1,142 @@
+{
+ "rows": [
+  {
+   "id": "A1",
+   "name": "Arrival, unpack, receiving inspection",
+   "start_d": -26.0,
+   "dur_d": 1.0,
+   "end_d": -25.0,
+   "hazardous": false,
+   "hold_point": true,
+   "procedure": "LS-01 receiving inspection",
+   "safe_state": "RBF in, battery at storage SoC, container logger read"
+  },
+  {
+   "id": "A2",
+   "name": "Post-shipment functional test (LPT over umbilical)",
+   "start_d": -25.0,
+   "dur_d": 1.0,
+   "end_d": -24.0,
+   "hazardous": false,
+   "hold_point": true,
+   "procedure": "LS-02 LPT",
+   "safe_state": "RBF in except during powered steps; AIT limit set off, flight limit set on"
+  },
+  {
+   "id": "A3",
+   "name": "Battery top-up charge to flight SoC",
+   "start_d": -24.0,
+   "dur_d": 1.0,
+   "end_d": -23.0,
+   "hazardous": true,
+   "hold_point": true,
+   "procedure": "LS-03 battery charge (hazardous)",
+   "safe_state": "charge current limited by EGSE; 0-45 C window; RBF in at end"
+  },
+  {
+   "id": "A4",
+   "name": "Final configuration: flight software CRC, phase counter, covers, mass check",
+   "start_d": -23.0,
+   "dur_d": 0.5,
+   "end_d": -22.5,
+   "hazardous": false,
+   "hold_point": true,
+   "procedure": "LS-04 final configuration",
+   "safe_state": "RBF in"
+  },
+  {
+   "id": "A5",
+   "name": "Inhibit verification and last look (red-tag items removed)",
+   "start_d": -22.5,
+   "dur_d": 0.5,
+   "end_d": -22.0,
+   "hazardous": true,
+   "hold_point": true,
+   "procedure": "LS-05 inhibits and last look",
+   "safe_state": "deployment switches actuated by fixture; RBF state per dispenser access"
+  },
+  {
+   "id": "A6",
+   "name": "Dispenser integration (dispenser provider)",
+   "start_d": -22.0,
+   "dur_d": 1.0,
+   "end_d": -21.0,
+   "hazardous": true,
+   "hold_point": true,
+   "procedure": "Dispenser provider integration procedure",
+   "safe_state": "deployment switches held by dispenser rails"
+  },
+  {
+   "id": "A7",
+   "name": "Dispenser closeout, access-port checks, hand-over to launch provider",
+   "start_d": -21.0,
+   "dur_d": 1.0,
+   "end_d": -20.0,
+   "hazardous": false,
+   "hold_point": true,
+   "procedure": "Dispenser provider closeout",
+   "safe_state": "dispenser door locked; RBF removed or via access port"
+  },
+  {
+   "id": "A8",
+   "name": "Plate mate and encapsulation (launch provider)",
+   "start_d": -12.0,
+   "dur_d": 2.0,
+   "end_d": -10.0,
+   "hazardous": false,
+   "hold_point": false,
+   "procedure": "Launch provider",
+   "safe_state": "no electrical access (RPUG Table 7-4)"
+  },
+  {
+   "id": "A9",
+   "name": "Transport to hangar, LV mate",
+   "start_d": -5.0,
+   "dur_d": 1.0,
+   "end_d": -4.0,
+   "hazardous": false,
+   "hold_point": false,
+   "procedure": "Launch provider",
+   "safe_state": "no access"
+  },
+  {
+   "id": "A10",
+   "name": "Launch",
+   "start_d": 0.0,
+   "dur_d": 0.1,
+   "end_d": 0.1,
+   "hazardous": false,
+   "hold_point": true,
+   "procedure": "LRR",
+   "safe_state": "-"
+  }
+ ],
+ "overlaps": [],
+ "hazardous": [
+  "A3",
+  "A5",
+  "A6"
+ ],
+ "all_hazardous_have_procedure_and_safe_state": true,
+ "notice_given_day": -29.0,
+ "notice_72h_ok": {
+  "A3": true,
+  "A5": true,
+  "A6": true
+ },
+ "days_last_charge_to_launch": 23.0,
+ "soc_limit_days_base": 67.2710210475692,
+ "soc_limit_days_high": 55.09440669817659,
+ "soc_ok_base": true,
+ "soc_ok_high": true,
+ "customer_ppf_days": 6.0,
+ "rpug_ppf_max_days": 45,
+ "encapsulated_max_days": 40,
+ "encapsulated_days_planned": 7.0,
+ "pad_max_days": 5,
+ "soc_at_launch_base": 96.58099436550307,
+ "soc_at_launch_high": 95.82534754825461,
+ "slip_allowed_days_high": 32.09440669817659,
+ "ocv_at_launch_base_v": 33.271775459088296,
+ "soc_at_30v_pct": 62.49999999999999
+}

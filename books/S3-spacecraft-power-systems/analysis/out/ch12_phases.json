@@ -1,0 +1,73 @@
+{
+ "rows": [
+  {
+   "phase": "LEOP, stowed, tumbling",
+   "gen_W": 9.260686063332,
+   "load_W": 13.16,
+   "dE_Wh": -6.21681351354168,
+   "simple_Wh": -6.140639587464765,
+   "orbits_90_to_50": 6.434164369394482,
+   "hours_90_to_50": 10.13252204892243
+  },
+  {
+   "phase": "LEOP, stowed, +X to Sun",
+   "gen_W": 11.22507401616,
+   "load_W": 13.16,
+   "dE_Wh": -3.3089064543149576,
+   "simple_Wh": -3.047121439351231,
+   "orbits_90_to_50": 12.088585927788397,
+   "hours_90_to_50": 19.03710511908117
+  },
+  {
+   "phase": "LEOP, wings deployed, Sun-pointing",
+   "gen_W": 56.1253700808,
+   "load_W": 13.16,
+   "dE_Wh": 63.157540613724414,
+   "simple_Wh": 67.66186480324384
+  },
+  {
+   "phase": "Commissioning (BOL, imaging tests)",
+   "gen_W": 49.11997039697911,
+   "load_W": 26.474700444816825,
+   "dE_Wh": 32.62761367624784,
+   "simple_Wh": 35.66177112066517
+  },
+  {
+   "phase": "Routine, nominal (EOL)",
+   "gen_W": 45.06745360653266,
+   "load_W": 22.861535745742763,
+   "dE_Wh": 32.09930673963235,
+   "simple_Wh": 34.96987944717193
+  },
+  {
+   "phase": "Routine, three captures (EOL)",
+   "gen_W": 45.06745360653266,
+   "load_W": 26.474700444816825,
+   "dE_Wh": 26.628624441148474,
+   "simple_Wh": 29.279867679070094
+  },
+  {
+   "phase": "Manoeuvre orbit (EOL)",
+   "gen_W": 45.06745360653266,
+   "load_W": 25.82295819944646,
+   "dE_Wh": 27.615425503894247,
+   "simple_Wh": 30.306231367079345
+  },
+  {
+   "phase": "Continuous imaging (EOL)",
+   "gen_W": 45.06745360653266,
+   "load_W": 46.10478470407618,
+   "dE_Wh": -3.0932297833206306,
+   "simple_Wh": -1.633589012411538
+  },
+  {
+   "phase": "Safe, Sun-pointing (EOL)",
+   "gen_W": 51.4950223272,
+   "load_W": 12.14,
+   "dE_Wh": 57.84756034176287,
+   "simple_Wh": 61.97628916087456
+  }
+ ],
+ "leop_load_W": 13.16,
+ "hours_90_to_50_no_generation": 3.03951367781155
+}

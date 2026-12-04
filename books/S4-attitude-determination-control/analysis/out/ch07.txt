@@ -1,0 +1,93 @@
+
+========================================================================
+Noise-free agreement
+========================================================================
+  noisefree_TRIAD_frob                           4.4e-16 (Frobenius norm of C - C_true)
+  noisefree_q-method_frob                        2.7e-15 (Frobenius norm of C - C_true)
+  noisefree_QUEST_frob                           1.5e-16 (Frobenius norm of C - C_true)
+  noisefree_SVD_frob                             4.7e-16 (Frobenius norm of C - C_true)
+  P2_q_xyzw                                      [0.0000, 0.0000, 0.7071, 0.7071] 
+  P2_lambda_max                                  1.0000 (= sum of weights for noise-free data)
+  P2_B_trace                                     0.3333 
+
+========================================================================
+TRIAD covariance: formula against Monte Carlo
+========================================================================
+  triad_rss_analytic_90deg                       3.46 deg (1-sigma RSS)
+  triad_rss_mc_90deg                             3.45 deg
+  triad_roll_about_b1_analytic_90                2.00 deg
+  triad_roll_about_b1_mc_90                      2.00 deg
+  triad_rss_analytic_30deg                       6.00 deg (1-sigma RSS)
+  triad_rss_mc_30deg                             5.94 deg
+  triad_roll_about_b1_analytic_30                5.29 deg
+  triad_roll_about_b1_mc_30                      5.23 deg
+  triad_rss_analytic_10deg                       16.41 deg (1-sigma RSS)
+  triad_rss_mc_10deg                             16.38 deg
+  triad_roll_about_b1_analytic_10                16.17 deg
+  triad_roll_about_b1_mc_10                      16.14 deg
+  P1_triad_mag_first_rss_deg                     2.31 deg
+  P1_triad_sun_first_rss_deg                     3.06 deg
+  P1_qmethod_rss_deg                             2.31 deg
+  P4_triad_30deg_equal2deg_rss                   6.00 deg
+  P4_qmethod_30deg_equal2deg_rss                 5.83 deg
+
+========================================================================
+WE7.1 / WE7.2 COARSE_SUN coarse determination over an orbit and a day
+========================================================================
+  we71_triad_rms_deg                             1.48 deg (sunlit, gate passed)
+  we71_triad_p95_deg                             3.17 deg
+  we71_triad_sunfirst_rms_deg                    1.78 deg (sunlit, gate passed)
+  we71_triad_sunfirst_p95_deg                    3.49 deg
+  we71_qm_rms_deg                                1.48 deg (sunlit, gate passed)
+  we71_qm_p95_deg                                3.17 deg
+  we71_2L_mean                                   0.25 (chi2 with 1 dof has mean 1)
+  we71_2L_p95                                    1.06 (chi2_1 95 % = 3.84)
+  we71_2L_expected_mean_facenormal               0.23 ((1.35/sqrt2 / 2)^2: CSS with the Sun on +X, weighted as 2 deg)
+  we71_sunlit_frac                               63.3 % of orbit
+  we71_gate_reject_frac_of_sunlit                0.0 %
+  we71_sep_min_deg                               21.7 deg
+  we71_sep_max_deg                               161.4 deg
+  gate_angle_deg                                 9.8 deg (|s x B| > 0.17)
+  we72_day_lo_eclipse_frac                       36.6 %
+  we72_day_lo_gate_reject_frac                   0.00 % of day (sunlit, rejected)
+  we72_day_lo_no_fix_frac                        36.6 % of day without a TRIAD fix
+  we72_day_lo_sep_min_deg                        19.1 deg
+  we72_day_hi_eclipse_frac                       35.9 %
+  we72_day_hi_gate_reject_frac                   0.00 % of day (sunlit, rejected)
+  we72_day_hi_no_fix_frac                        35.9 % of day without a TRIAD fix
+  we72_day_hi_sep_min_deg                        29.9 deg
+  ltan06_sunlit_frac                             79.9 % of day
+  ltan06_gate_reject_frac_of_sunlit              0.00 %
+  ltan06_sep_min_deg                             59.9 deg
+  ltan12_sunlit_frac                             62.5 % of day
+  ltan12_gate_reject_frac_of_sunlit              4.44 %
+  ltan12_sep_min_deg                             0.3 deg
+
+========================================================================
+WE7.3 Dual star-tracker fusion
+========================================================================
+  we73_ST1_sigma_xyz_arcsec                      [6.00, 6.00, 40.00] 
+  we73_ST1_worst_axis_arcsec                     40.00 arcsec
+  we73_ST1_rss_arcsec                            40.89 arcsec
+  we73_ST2_sigma_xyz_arcsec                      [6.00, 28.60, 28.60] 
+  we73_ST2_worst_axis_arcsec                     40.00 arcsec
+  we73_ST2_rss_arcsec                            40.89 arcsec
+  we73_fused_sigma_xyz_arcsec                    [4.24, 5.82, 9.79] 
+  we73_fused_worst_axis_arcsec                   10.42 arcsec
+  we73_fused_rss_arcsec                          12.15 arcsec
+  we73_mc_fused_sigma_xyz_arcsec                 [4.28, 5.84, 9.78] 
+  we73_mc_vs_analytic_rss_err_pct                0.2 %
+  we73_avg_equal_sigma_xyz_arcsec                [4.28, 14.74, 24.62] 
+  we73_avg_equal_rss_arcsec                      29.01 arcsec
+  we73_bias_floor_per_axis_arcsec                15.3 arcsec (filter R_bias)
+  rel_align_per_fix_worst_arcsec                 52.4 arcsec (1 sigma, one pair of fixes)
+  rel_align_fixes_for_1arcsec                    2742 fixes (1 Hz -> seconds)
+  skew_err_100ms_at_0p5dps_deg                   0.050 deg
+  P5_min_cant_sun45_deg                          24.2 deg (ST2 never blinded at 45 deg)
+  P5_max_cant_limb25_deg                         87.2 deg (25 deg Earth exclusion)
+  P5_worst_axis_cant24_arcsec                    16.67 arcsec
+  P5_worst_axis_cant45_arcsec                    10.42 arcsec
+  P5_worst_axis_cant60_arcsec                    8.21 arcsec
+  P5_worst_axis_cant87_arcsec                    6.09 arcsec
+  P5_worst_axis_cant90_arcsec                    5.93 arcsec
+  P3_note                                        q-method: 4x4 symmetric eigen-decomposition; QUEST: ~5 Newton steps + one 3x3 solve 

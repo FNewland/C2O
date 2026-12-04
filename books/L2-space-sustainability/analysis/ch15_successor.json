@@ -1,0 +1,29 @@
+{
+  "sail_backup": {
+    "p_s_0.8": 0.9841,
+    "p_s_0.875": 0.99,
+    "p_s_0.9": 0.992
+  },
+  "depletion_credited": {
+    "perigee_km": 368.0,
+    "mean": 1.12,
+    "solmin": 3.19,
+    "atp_mean": 0.218,
+    "atp_solmin": 0.363
+  },
+  "expected_atp": {
+    "baseline_P092_solmin": 0.488,
+    "backup_P099_solmin": 0.439,
+    "backup_P099_depletion_solmin": 0.371,
+    "baseline_P092_mean": 0.262,
+    "backup_P099_depletion_mean": 0.221
+  },
+  "p2_36ms": {
+    "dispose_now_margin_over_dv_m_s": 1.68,
+    "below_reserve_by_m_s": 2.0,
+    "E1_left_after_makeup_m_s": 28.44,
+    "E1_perigee_reachable_km": 410.9,
+    "E1_residual_solmin_yr": 5.29,
+    "E2_left_after_dv_to_390_from_497p6_m_s": 5.92
+  }
+}

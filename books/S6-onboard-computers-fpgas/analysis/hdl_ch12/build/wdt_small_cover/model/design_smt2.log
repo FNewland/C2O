@@ -1,0 +1,64 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `wdt'. Setting top module to wdt.
+
+2.1. Analyzing design hierarchy..
+Top module:  \wdt
+
+2.2. Analyzing design hierarchy..
+Top module:  \wdt
+Removed 0 unused modules.
+Module wdt directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== wdt ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+       44 wire bits
+        6 public wires
+       10 public wire bits
+        5 ports
+        5 port bits
+       24 cells
+        1   $add
+        3   $anyinit
+        2   $assume
+        1   $cover
+        1   $eq
+        2   $ff
+        1   $initstate
+        1   $logic_and
+        1   $logic_not
+        1   $lt
+        9   $mux
+        1   $not
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module wdt.
+
+End of script. Logfile hash: 432113ce28, time: 0.02s, user: 0.04s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 49% 2x read_rtlil (0 sec), 41% 2x write_smt2 (0 sec), ...

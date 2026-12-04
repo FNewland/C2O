@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-thermnet"
+version = "0.1.0"
+description = "C2O tool T6: lumped thermal network solver, orbit heat loads, closed-form view factors and heater sizing (volume S2; also V1, S3, S6)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+viewfactor = ["pyviewfactor==1.1.1"]
+
+[project.scripts]
+c2o-thermnet = "c2o_thermnet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_thermnet = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

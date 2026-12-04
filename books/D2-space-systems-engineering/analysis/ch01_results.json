@@ -1,0 +1,151 @@
+{
+ "1A": {
+  "intervals": [
+   [
+    "KO_phaseB",
+    "SRR",
+    70,
+    2.3
+   ],
+   [
+    "SRR",
+    "PDR",
+    119,
+    3.91
+   ],
+   [
+    "PDR",
+    "CDR",
+    245,
+    8.05
+   ],
+   [
+    "CDR",
+    "QR",
+    308,
+    10.12
+   ],
+   [
+    "QR",
+    "AR",
+    112,
+    3.68
+   ],
+   [
+    "AR",
+    "ORR",
+    42,
+    1.38
+   ],
+   [
+    "ORR",
+    "FRR",
+    35,
+    1.15
+   ],
+   [
+    "FRR",
+    "LRR",
+    22,
+    0.72
+   ],
+   [
+    "LRR",
+    "T0",
+    2,
+    0.07
+   ],
+   [
+    "T0",
+    "CRR",
+    28,
+    0.92
+   ],
+   [
+    "CRR",
+    "ELR",
+    704,
+    23.13
+   ],
+   [
+    "ELR",
+    "MCR",
+    56,
+    1.84
+   ]
+  ],
+  "phases": {
+   "B": 6.209445585215605,
+   "C": 8.049281314168377,
+   "D": 15.178644763860369,
+   "E": 25.987679671457904,
+   "F": 1.839835728952772
+  },
+  "ko_t0_months": 31.37577002053388,
+  "dev_share": {
+   "B": 21.09375,
+   "C": 27.343749999999996,
+   "D": 51.56249999999999
+  },
+  "srr_t0": 29.075975359342916
+ },
+ "P1.4": {
+  "slip_days": 274,
+  "cdr_new": "2025-12-16",
+  "t0_rigid": "2027-05-21",
+  "phaseD_compression_pct": 59.307359307359306,
+  "cdr_orr_days": 462
+ },
+ "1B": {
+  "base_pw": 3.0,
+  "cost_rows": {
+   "Requirements (Phase A / SRR)": [
+    3.0,
+    3.0
+   ],
+   "Design (Phase B/C)": [
+    9.0,
+    24.0
+   ],
+   "Build (Phase C/D)": [
+    21.0,
+    48.0
+   ],
+   "Integration and test (Phase D)": [
+    63.0,
+    234.0
+   ],
+   "Operations (Phase E)": [
+    87.0,
+    4500.0
+   ]
+  },
+  "cap": 66.88412972531356,
+  "req_before": 24.486000000000008,
+  "req_after": 64.10250000000002,
+  "margin_before": 42.39812972531355,
+  "margin_after": 2.781629725313536,
+  "disp_with_margins": 39.6165,
+  "mp_needed": 0.38310178211113044
+ },
+ "P1.3": [
+  [
+   "A: interface connector change found at PDR (design)",
+   3,
+   8,
+   4.898979485566356
+  ],
+  [
+   "B: harness length error found at integration",
+   21,
+   78,
+   40.47221268969612
+  ],
+  [
+   "C: ground-station frequency error found in commissioning",
+   29,
+   1500,
+   208.5665361461421
+  ]
+ ]
+}

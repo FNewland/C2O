@@ -1,0 +1,28 @@
+t_ecl_max_min                                34.94 min   
+A_E_req_Wh                                    38.1 Wh    13.34 Wh / 0.35
+B_dod_allow                                 0.1732       
+B_E_req_Wh                                   77.02 Wh    
+B_E_req_fade20_Wh                            96.27 Wh    
+C_P_safe_W                                    11.5 W     OBC 6 + RX 1.5 + AOCS COARSE_SUN 4
+C_P_safe_cold_W                               19.5 W     + battery heater 8 W continuously
+C_E_ecl_Wh                                   11.36 Wh    
+C_E_req_Wh                                   32.45 Wh    
+D_gen_tumble_worst_beta_W                    9.261 W     Cauchy 1/4, BOL, no cos(beta)
+D_gen_tumble_sim_worst_beta_W                7.966 W     simulator law with cos(beta)
+D_gen_tumble_max_eclipse_W                   9.084 W     Cauchy 1/4, BOL, no cos(beta)
+D_gen_tumble_sim_max_eclipse_W               8.502 W     simulator law with cos(beta)
+D_A_body_m2                                  0.198 m2    
+D_E_avail_to_50pct_Wh                           40 Wh    90 % -> 50 % of 100 Wh
+D_net_unswitchable_only_W                    1.584 W     load 7.5 W
+D_net_detumble_W                            -2.416 W     load 11.5 W
+D_hours_to_50pct_detumble                    16.56 h     
+D_E_24h_detumble_Wh                          57.98 Wh    deficit over 24 h before deployment
+D_net_detumble_heater50_W                   -6.416 W     load 15.5 W
+D_hours_to_50pct_detumble_heater50           6.235 h     
+D_E_24h_detumble_heater50_Wh                   154 Wh    deficit over 24 h before deployment
+D_E_req_24h_detumble_Wh                        145 Wh    nameplate for 24 h at 11.5 W between 90 % and 50 % SoC
+E_one_orbit_safe_Wh                          18.11 Wh    
+E_one_orbit_safe_cold_Wh                     30.71 Wh    
+window_DoD                                  0.1533       
+governing_E_req_Wh                           96.27 Wh    
+airline_100Wh_note                             100 Wh    CDS 2.1.5 note

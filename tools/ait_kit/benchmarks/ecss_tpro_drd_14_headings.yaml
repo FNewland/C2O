@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: ecss-tpro-drd-headings
+title: "Test procedure answers all 14 headings of the ECSS TPRO DRD (EOSAT-1 AIT-EPS-001)"
+method: c2o_ait_kit.benchfns:drd_headings_covered
+inputs: {drd: tpro, case: ait_eps_001_procedure.yaml}
+output_unit: ""
+expected: 14
+tolerance: {abs: 0}
+citation: "ECSS, ECSS-E-ST-10-03C Rev.1, Space engineering - Testing, 31 May 2022, Annex C (Test procedure DRD), C.2.1 <1> to <14>"
+url: "https://ecss.nl/wp-content/uploads/2022/05/ECSS-E-ST-10-03-Rev.1(31May2022).pdf"
+date_checked: 2026-12-04
+status: V
+note: "Headings read from the open PDF on 2026-12-04; listed in src/c2o_ait_kit/data/ecss_e_st_10_03c_rev1_tpro.yaml."

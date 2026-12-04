@@ -1,0 +1,11 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+engine_0 (smtbmc z3) returned FAIL for basecase
+engine_0 (smtbmc z3) returned FAIL for induction
+counterexample trace [basecase]: engine_0/trace.vcd
+counterexample trace [basecase]: engine_0/trace.yw
+  failed assertion wdt._witness_.check_wdt_mut_v_50_assert_82 at wdt_mut.v:50.13-50.40 step 31
+  failed assertion wdt._witness_.check_wdt_mut_v_52_assert_84 at wdt_mut.v:52.13-52.34 step 31
+counterexample trace [induction]: engine_0/trace_induct.vcd
+counterexample trace [induction]: engine_0/trace_induct.yw
+  failed assertion wdt._witness_.check_wdt_mut_v_59_assert_108 at wdt_mut.v:59.58-59.71

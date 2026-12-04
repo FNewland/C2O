@@ -1,0 +1,17 @@
+p1_spacing_deg_0.366                 21.332
+p1_spacing_deg_0.1                   78.077
+p2_two_ge_3                          0.47936
+p2_two_ge_-3                         0.8285
+p2_three_ge_3                        0.64367
+p2_three_ge_-3                       0.90484
+p3_forward_blocked_max               0
+p3_power_blocked_max                 0.011173
+p4_psi90_mean_dBi                    4.2497
+p4_psi90_frac_ge3                    0.65278
+p4_psi0_dBi                          -10
+p6_distance_m                        0.051856
+p6_angle_from_patch_boresight_deg    129.52
+p6_patch_gain_dBi                    -10
+p6_fspl_dB                           13.543
+p6_coupling_dB                       -23.543
+p6_far_field_2D2_over_lambda_m       0.018913

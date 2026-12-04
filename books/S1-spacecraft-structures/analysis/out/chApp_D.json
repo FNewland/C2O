@@ -1,0 +1,115 @@
+{
+  "envelope_m": [
+    0.1,
+    0.226,
+    0.366
+  ],
+  "m_dry": 12.0,
+  "m_prop": 0.4,
+  "E08": {
+    "frame_and_rails": 1.2,
+    "decks_and_brackets": 0.8,
+    "fasteners_inserts_standoffs": 0.35,
+    "harness_and_connectors": 0.6,
+    "hinges_hdrm_snubbers": 0.1,
+    "balance_and_misc": 0.15
+  },
+  "unallocated": 0.7699999999999996,
+  "cg_wet_mm": [
+    0.0,
+    -5.14,
+    0.41
+  ],
+  "cg_dry_mm": [
+    0.0,
+    -5.31,
+    -1.31
+  ],
+  "I_stowed_unit": [
+    0.1968,
+    0.159,
+    0.0765
+  ],
+  "I_deployed": [
+    0.442,
+    0.1526,
+    0.3153
+  ],
+  "grms": {
+    "mpe": 5.567822766518718,
+    "mpe3": 7.874090469300458,
+    "wm": 6.789244567073062,
+    "env_numeric": 8.188900857894959,
+    "env_breakpoints": 8.188900853081355,
+    "tol_lo": 6.762278462218034,
+    "tol_hi": 11.567129910970111,
+    "overall_lo": 7.370010772105463,
+    "overall_hi": 9.007790943684455,
+    "v_rms_mm_s": 59.1937926198173,
+    "d_rms_mm": 0.24513171929648564,
+    "d_3sig_pp_mm": 1.4707903157789137
+  },
+  "H6": {
+    "phaseB_KM1.2": {
+      "design_factor": 1.5,
+      "yield_on_limit": 1.6500000000000001,
+      "ultimate_on_limit": 1.875
+    },
+    "correlated_KM1.0": {
+      "design_factor": 1.25,
+      "yield_on_limit": 1.375,
+      "ultimate_on_limit": 1.5625
+    },
+    "analysis_only_KM1.2": {
+      "design_factor": 1.5,
+      "yield_on_limit": 1.875,
+      "ultimate_on_limit": 3.0
+    }
+  },
+  "f_ch8_x": [
+    122.45678166471619,
+    127.96679325439015,
+    268.78977103703676
+  ],
+  "f_ch8_y": [
+    290.8299661466534,
+    391.61941514668,
+    649.1786923289368
+  ],
+  "f_wing_stowed": 127.96679325439013,
+  "f_prop": 462.5211859546829,
+  "f_deployed_wing": 1.359166184510148,
+  "alloc": {
+    "system_goal": 100.0,
+    "system_min": 40.0,
+    "box_x": 290.51361650836805,
+    "box_y": 472.4693155624851,
+    "wing": 127.96679325439013,
+    "imager": 300.0,
+    "prop": 462.5211859546829,
+    "pcb": 134.0838730757749,
+    "deck_lowest": 479.25657456890974,
+    "octave_above_goal": 200.0
+  },
+  "f_fe_first": 123.5376,
+  "tank": {
+    "MDP_bar": 26.0,
+    "proof_bar": 32.5,
+    "burst_bar": 39.0,
+    "line_burst_bar": 104.0
+  },
+  "spring_motorisation_min": {
+    "inner": 0.1997983865997064,
+    "outer": 0.1635413237500558
+  },
+  "tie_line_MoS": 1.166085986249123,
+  "burnwire_t_cut_s": 0.8516999999999225,
+  "tipoff_detumble_s": {
+    "10dps": 3885.5823064772153,
+    "14dps": 4322.0
+  },
+  "min_margin_correlated": [
+    1.1124077907445815,
+    "Wing tie line, factor 2 on breaking load (no K_M)"
+  ]
+}

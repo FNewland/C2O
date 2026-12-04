@@ -1,0 +1,73 @@
+{
+  "n_structures": 11,
+  "n_fields": 335,
+  "n_integer_fields": 335,
+  "fields_by_format": {
+    "H": 116,
+    "h": 75,
+    "B": 112,
+    "I": 20,
+    "i": 12
+  },
+  "att_error_0x0217": {
+    "sid": 2,
+    "format": "H",
+    "scale": 100.0,
+    "range_deg": [
+      0.0,
+      655.35
+    ],
+    "resolution_deg": 0.01,
+    "range_at_historical_scale_1000_deg": [
+      0.0,
+      65.535
+    ]
+  },
+  "vectors": [
+    {
+      "input_deg": "121.0",
+      "packed_raw": 12100,
+      "decoded_deg": 121.0
+    },
+    {
+      "input_deg": "180.0",
+      "packed_raw": 18000,
+      "decoded_deg": 180.0
+    },
+    {
+      "input_deg": "655.35",
+      "packed_raw": 65535,
+      "decoded_deg": 655.35
+    },
+    {
+      "input_deg": "700.0",
+      "packed_raw": 65535,
+      "decoded_deg": 655.35
+    },
+    {
+      "input_deg": "1000000000.0",
+      "packed_raw": 65535,
+      "decoded_deg": 655.35
+    },
+    {
+      "input_deg": "-1.0",
+      "packed_raw": 0,
+      "decoded_deg": 0.0
+    },
+    {
+      "input_deg": "nan",
+      "packed_raw": 0,
+      "decoded_deg": 0.0
+    },
+    {
+      "input_deg": "inf",
+      "packed_raw": 0,
+      "decoded_deg": 0.0
+    },
+    {
+      "input_deg": "-inf",
+      "packed_raw": 0,
+      "decoded_deg": 0.0
+    }
+  ]
+}

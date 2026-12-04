@@ -1,0 +1,32 @@
+schema: c2o.adcsbud.disturbances/1
+title: EOSAT-1 worst-case disturbance torques at 513 km (books/S4 NUMBERS H3, WE4.1, WE4.4)
+note: >
+  Reproduces books/S4 NUMBERS.md H3 and H4 and NUMBERS_ch04 WE4.1/WE4.4. Orbit radius is
+  R_E (WGS-84 equatorial) + 513 km as in the volume; the period comes from the TLE mean motion.
+  The SRP centre-of-pressure offset (0.05 m) is a constant in the simulator code
+  (aocs_basic._disturbance_torques), not a configuration key. The density cases are NRLMSIS 2.0
+  orbit means from books/S4 EXTENSIONS_ch04 (E3), entered here as user data until T11 orbenv exists.
+orbit:
+  altitude: {eosat1: orbit.yaml:altitude_km}
+  tle: eosat1
+inertia_kgm2: {eosat1: aocs.mass_properties.inertia_kgm2}
+aero:
+  rho: {eosat1: aocs.disturbances.rho_kgm3}
+  cd: {eosat1: aocs.disturbances.cd}
+  area: {eosat1: aocs.disturbances.drag_area_m2}
+  cp_offset: {eosat1: aocs.disturbances.cp_cg_offset_m}
+  density_cases:
+    - {name: "NRLMSIS 2.0 F10.7 70", rho: "7.624e-14 kg/m3"}
+    - {name: "NRLMSIS 2.0 F10.7 140", rho: "4.689e-13 kg/m3"}
+    - {name: "NRLMSIS 2.0 F10.7 200", rho: "1.114e-12 kg/m3"}
+srp:
+  area: {eosat1: aocs.disturbances.srp_area_m2}
+  cr: {eosat1: aocs.disturbances.cr}
+  cp_offset: "0.05 m"
+  flux: "1361 W/m2"
+magnetic:
+  residual_dipole_am2: {eosat1: aocs.disturbances.residual_dipole_am2}
+  field_model: sim_tilted_dipole
+  latitude: pole
+checks:
+  gg_search_rel_tol: 1.0e-3

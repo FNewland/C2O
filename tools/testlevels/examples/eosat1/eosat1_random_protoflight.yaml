@@ -1,0 +1,21 @@
+schema: c2o.testlevels.random/1
+title: EOSAT-1 protoflight random vibration (books/V1 NUMBERS H1.5, V1-X03; S1 E-03)
+environment: spx_rpug_v11_environment.yaml
+standard: gevs
+models: [protoflight]
+# GEVS App. B §2.4.2.3: envelope of limit + 3 dB and the Table 2.4-4 workmanship spectrum
+workmanship_floor: true
+article:
+  moving_mass_kg: 25.0          # [ASSUMPTION V1-X14] spacecraft + test pod + adapter + head expander
+  stroke_pp: "25.4 mm"          # [ASSUMPTION V1 NUMBERS H2.3] electrodynamic shaker stroke
+responses:                      # S1 E-07/E-12/E-13: first-mode goal 100 Hz, imager bracket 300 Hz, Q 10/25
+  - {fn_hz: 100, q: 10}
+  - {fn_hz: 100, q: 25}
+  - {fn_hz: 200, q: 10}
+  - {fn_hz: 300, q: 10}
+  - {fn_hz: 300, q: 25}
+runup_db: [-12, -6, -3, 0]
+tolerance: true
+checks:
+  mpe_published_tol_pct: 1.0
+  shaker_rating_grms: 14.1      # TriScape100 rating used in books/V1 Ch. 3 comparison

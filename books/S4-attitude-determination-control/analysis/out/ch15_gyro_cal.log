@@ -1,0 +1,8 @@
+case A healthy: {'pre_resid': 2.3190616883979798e-05, 'accepted': True, 'state': 2, 'result': 1, 'comp': [-7.467045988907234e-05, 1.0838748323432566e-05, -4.52420713456277e-05], 'post_resid': 8.21870871063575e-05, 'kn3': 0.014305798030760462, 'coast_err_deg': 0.10171339379337353}
+case B 0.01 deg/s per axis, calibrated: {'pre_resid': 0.017316046766812573, 'accepted': True, 'state': 2, 'result': 1, 'comp': [0.010005602160275694, 0.00994322684008786, 0.010100821518076413], 'post_resid': 0.00010949418388956455, 'kn3': 0.014411487581340155, 'coast_err_deg': 0.034835409087978865}
+case C 0.01 deg/s per axis, not calibrated: {'pre_resid': 0.017316046766812573, 'coast_err_deg': 0.07845359925111478}
+case B with filter bias reset before coast: 0.04214029504245179
+case C with filter bias reset before coast: 10.149684561528625
+case A |compensation| = 8.80e-05 deg/s
+case B per-axis estimate error % = [0.06, -0.57, 1.01]
+injected |b| = 0.01732 deg/s; |b| x 600 s = 10.39 deg

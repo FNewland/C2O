@@ -1,0 +1,74 @@
+== H1
+   slant_range_horizon_km             2608
+   pr_nadir_dbm                       -95.87
+   pr_horizon_dbm                     -110
+   t_sys_k                            344.7
+   noise_dbm_25khz                    -129.2
+   cn_nadir_db                        33.38
+   cn_horizon_db                      19.25
+   margin_horizon_db                  9.254
+   check_fspl_two_routes_db           0
+   check_m2084_model_dbm              -111.2
+   check_m2084_published_dbm          -111.7
+   check_nadir_minus_horizon_db       14.12
+   check_20log_range_ratio_db         14.12
+== H2
+   central_angle_deg                  22.26
+   ground_radius_km                   2475
+   footprint_area_km2                 1.901e+07
+   earth_fraction                     0.03726
+   check_area_numeric_km2             1.901e+07
+   check_rel_diff                     3.144e-13
+== H3
+   v_orbit_km_s                       7.616
+   a_km                               6872
+   max_range_rate_km_s                7.048
+   doppler_ais_hz                     3808
+   doppler_adsb_hz                    2.563e+04
+   doppler_ais_frac_of_channel        0.3047
+   check_numeric_range_rate_km_s      7.048
+   check_rel_diff                     3.716e-11
+== H4
+   noise_m2413_dbm                    -108.4
+   implied_aircraft_eirp_dbm          53.45
+   check_cn_1500km_model_db           16.16
+   check_cn_1500km_published_db       16.2
+   cn_eosat_nadir_3dbi_db             17.48
+   max_slant_range_cn9_km             1361
+   min_elevation_deg                  16.57
+   usable_ground_radius_km            1215
+== H5
+   passes_per_day                     51.5
+   pass_mean_s                        450
+   capacity_low_mb_day                46.35
+   capacity_high_mb_day               370.8
+   ais_decoded_mb_day                 48
+   ais_frac_of_low                    1.036
+   ais_frac_of_high                   0.1294
+   iq_snapshot_mb_per_orbit           2177
+   iq_orbits_to_fill_store            9.187
+   check_per_pass_high_x_passes_mb    370.8
+   note                               capacity excludes RS/frame overhead (1115-byte frame, RS(255,223)) and ignores overlapping passes
+== H6
+   gen_w                              45.1
+   load_w                             22.9
+   margin_w                           22.2
+   ais_payload_w                      3.5
+   margin_with_ais_w                  18.7
+   margin_ratio_with_ais              1.708
+   check_energy_per_orbit_wh          5.512
+   check_ratio_from_margin            1.708
+== S1
+   monopole_length_m                  0.4627
+   vhf_mono_x_vs_st1_min_deg          124.1
+   vhf_mono_x_vs_st1_half_fov_deg     6
+   vhf_mono_x_vs_st2_min_deg          117.9
+   vhf_mono_x_vs_st2_half_fov_deg     6
+   vhf_mono_x_vs_imager_min_deg       93.68
+   vhf_mono_x_vs_imager_half_fov_deg  14.93
+   vhf_mono_z_vs_st1_min_deg          19.46
+   vhf_mono_z_vs_st1_half_fov_deg     6
+   vhf_mono_z_vs_st2_min_deg          39.94
+   vhf_mono_z_vs_st2_half_fov_deg     6
+   vhf_mono_z_vs_imager_min_deg       164.9
+   vhf_mono_z_vs_imager_half_fov_deg  14.93

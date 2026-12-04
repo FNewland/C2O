@@ -1,0 +1,49 @@
+cell_Isc_BOL28                                     0.5191 A      
+cell_Imp_BOL28                                     0.5043 A      
+cell_Pmp_BOL28                                      1.216 W      fit; datasheet 2.411 x 0.5043 = 1.2159
+cell_Vmp_65                                         2.175 V      
+cell_Vmp_65_EOL                                     2.057 V      
+cell_Voc_m60                                        3.228 V      
+cell_P_ratio_65_28                                 0.9155        config temp factor 1-0.0020*37 = 0.9260
+fit_n_28                                            2.539        
+fit_Rs_28                                          0.1018 ohm    
+str_Voc_BOL28                                        48.6 V      
+str_Vmp_BOL28                                        43.4 V      
+str_Vmp_65_BOL                                      39.15 V      
+str_Vmp_65_EOL                                      37.02 V      
+str_Voc_m60_BOL                                      58.1 V      
+buck_min_string_V                                   36.12 V      33.6/0.95 + 0.45 + 0.30
+hot_EOL_headroom_V                                 0.9057 V      
+N_min_buck                                             18 cells  
+N17_hot_EOL_Vmp                                     34.97 V      
+T_limit_headroom                                     76.2 degC   18-cell EOL Vmp = buck minimum
+conv_V_rating_min                                   72.63 V      cold Voc / 0.80
+str_Vmp_m60                                         53.73 V      
+cells_fit_wing_py_area_m2                              39 cells  0.12 m2 / 0.003018 m2
+cells_fit_px_area_m2                                   19 cells  0.06 m2 / 0.003018 m2
+cells_fit_py_area_m2                                    9 cells  0.03 m2 / 0.003018 m2
+cells_fit_pz_area_m2                                    5 cells  0.018 m2 / 0.003018 m2
+wing_cells_used                                        36 cells  2 strings x 18
+wing_cell_area_used_m2                             0.1086 m2     
+wing_Pmp_cells_BOL28                                43.77 W      
+wing_Pmp_cells_65                                   40.07 W      
+wing_P_65_after_mppt_harness                        36.93 W      x0.97 MPPT x0.95 harness
+wing_P_config_normal_BOL                            34.95 W      0.120 m2 x K_BOL
+implied_assembly_factor                            0.9463        mismatch/assembly share of the 0.85 for the 36-cell layout
+short_string_pmY_Vmp_65_EOL                         18.51 V      
+short_string_pmY_Voc_m60                            29.05 V      
+short_string_pZ_Vmp_65_EOL                          10.28 V      
+short_string_pZ_Voc_m60                             16.14 V      
+bypass_Vf_at_Imp_65                                0.6719 V      
+bypass_P_at_Imp_65                                 0.3388 W      
+shade_healthy_Pmp                                   20.04 W      at 39.20 V, 0.511 A
+shade_shade50_bypass_Pmp                            18.59 W      at 36.37 V, 0.511 A
+shade50_bypass_n_peaks                                  2        11.28 W@42.7 V, 18.59 W@36.4 V
+shade_shade50_nobypass_Pmp                          13.98 W      at 27.64 V, 0.506 A
+shade50_nobypass_cell_V_at_mpp                      -9.71 V      
+shade_shade0_bypass_Pmp                             18.58 W      at 36.35 V, 0.511 A
+shade50_bypass_loss_frac                            0.072        
+shade50_nobypass_loss_frac                         0.3022        
+hotspot_Isc_string_nobypass                        0.5297 A      
+hotspot_cell_V                                     -9.719 V      
+hotspot_cell_P                                      5.148 W      

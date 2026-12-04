@@ -1,0 +1,42 @@
+{
+ "rx_rejection_req_dB": 93.0,
+ "tx_noise_in_4kHz_dBm": -81.97940008672037,
+ "tx_rejection_req_dB": 62.520599913279625,
+ "fixed_channel": {
+  "rx_order": 4,
+  "rx_fbw": 0.004938286658418489,
+  "tx_order": 3,
+  "tx_fbw": 0.004545466284793788,
+  "rx_IL_dB_ceramic coaxial (Qu 500)": 8.800623230929437,
+  "tx_IL_dB_ceramic coaxial (Qu 500)": 6.135127754641345,
+  "rx_IL_dB_air cavity / combline (Qu 2000)": 2.2001558077323593,
+  "tx_IL_dB_air cavity / combline (Qu 2000)": 1.5337819386603362,
+  "front_end_loss_dB_ceramic coaxial (Qu 500)": 9.800623230929437,
+  "sensitivity_at_antenna_dBm_ceramic coaxial (Qu 500)": -115.59937676907057,
+  "downlink_extra_loss_vs_E4_dB_ceramic coaxial (Qu 500)": 6.135127754641345,
+  "front_end_loss_dB_air cavity / combline (Qu 2000)": 3.2001558077323593,
+  "sensitivity_at_antenna_dBm_air cavity / combline (Qu 2000)": -122.19984419226765,
+  "downlink_extra_loss_vs_E4_dB_air cavity / combline (Qu 2000)": 1.5337819386603362
+ },
+ "full_band": {
+  "rx_order": 8,
+  "rx_fbw": 0.04112114361738799,
+  "tx_order": 6,
+  "tx_fbw": 0.04009714285859763,
+  "rx_IL_dB_ceramic coaxial (Qu 500)": 2.725221072549553,
+  "tx_IL_dB_ceramic coaxial (Qu 500)": 1.930159890196786,
+  "rx_IL_dB_air cavity / combline (Qu 2000)": 0.6813052681373882,
+  "tx_IL_dB_air cavity / combline (Qu 2000)": 0.4825399725491965,
+  "front_end_loss_dB_ceramic coaxial (Qu 500)": 3.725221072549553,
+  "sensitivity_at_antenna_dBm_ceramic coaxial (Qu 500)": -121.67477892745045,
+  "downlink_extra_loss_vs_E4_dB_ceramic coaxial (Qu 500)": 1.930159890196786,
+  "front_end_loss_dB_air cavity / combline (Qu 2000)": 1.6813052681373883,
+  "sensitivity_at_antenna_dBm_air cavity / combline (Qu 2000)": -123.71869473186261,
+  "downlink_extra_loss_vs_E4_dB_air cavity / combline (Qu 2000)": 0.4825399725491965
+ },
+ "check_g_N3": [
+  1.0315851425078761,
+  1.1474003299537219,
+  1.031585142507876
+ ]
+}

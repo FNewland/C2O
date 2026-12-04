@@ -554,6 +554,10 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
              f'<b class="num">{e(cfg.domain)}</b><span data-i18n>; sign in once with your C2O account.</span>'
              if cfg.domain else '')
     boot = json.dumps({"domain": cfg.domain, "instructor": bool(instructor)}).replace("</", "<\\/")
+    import draft_library
+    drafts = ('<p class="pt-intro"><a href="/drafts" data-i18n>Drafts for review</a> <span data-i18n>— first drafts '
+              'of the book series, for the author and reviewers.</span></p>\n'
+              if instructor or (user or "").lower() in draft_library.reviewers() else "")
     return f"""<!DOCTYPE html>
 <html lang="{e(lang)}"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -567,7 +571,7 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
 <main id="content" class="pt-main">
 <p class="pt-intro"><span data-i18n>Where do you want to go? Design the mission, fly it, then review what happened.</span> {where}</p>
 <p class="pt-intro"><a href="/videos" data-i18n>Course videos</a> <span data-i18n>— short walkthroughs of each tool, with questions for your workbook.</span></p>
-<div class="pt-cards{" has-4" if instructor else ""}">{"".join(sections)}</div>
+{drafts}<div class="pt-cards{" has-4" if instructor else ""}">{"".join(sections)}</div>
 <p class="pt-foot" id="foot"></p>
 </main>
 <script id="pt-boot" type="application/json">{boot}</script>
@@ -747,6 +751,8 @@ def create_app(cfg: Config | None = None, prober: Prober | None = None) -> web.A
 
     import video_library
     video_library.register(app, is_instructor=_instructor, user_of=lambda r: iap_user(r.headers))
+    import draft_library
+    draft_library.register(app, is_instructor=_instructor, user_of=lambda r: iap_user(r.headers))
 
     app.router.add_get("/", index)
     app.router.add_get("/api/status", status)

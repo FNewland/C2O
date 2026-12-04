@@ -1,0 +1,90 @@
+schema: c2o.ait_kit.coverage/1
+title: LEOP cards validated on the PFM in the system validation test (SVT)
+source: >
+  V1 Chapter 13, analysis/ch13_svt_coverage.py (C13.24 to C13.26): flight order of O1 Table 14.1;
+  per-step class and reason are the volume author's engineering judgement, copied here as data.
+cards:
+  - card: leop/first_acquisition.md
+    id: LEOP-001
+    classification:
+      "1": [S, "station receiver set-up exercised against the RF SCOE with Doppler injected; real station in the RF compatibility test"]
+      "2": [G, "blind connection test from the MCS through the link chain"]
+      "3": [S, "carrier lock and link quality measured over cable at set levels, not over the air"]
+      "4": [G, "boot-loader state read from telemetry"]
+      "5": [G, "boot into the application image"]
+      "5a": [G, "beacon mode cleared, LOW rung selected"]
+      "6": [G, "unset clock observed (clock left at epoch for the test)"]
+      "7": [G, "EPS housekeeping request"]
+      "8": [G, "log and report through the archive"]
+  - card: leop/initial_health_check.md
+    id: LEOP-002
+    classification:
+      "1": [G, "housekeeping read and compared with the card's bands"]
+      "2": [G, "housekeeping read and compared with the card's bands"]
+      "3": [G, "housekeeping read and compared with the card's bands"]
+      "4": [G, "housekeeping read and compared with the card's bands"]
+      "5": [G, "housekeeping read and compared with the card's bands"]
+      "6": [G, "housekeeping read and compared with the card's bands"]
+  - card: leop/solar_array_verification.md
+    id: LEOP-004
+    classification:
+      "0": [S, "deployment command verified into a burn-wire dummy load; real release only in the deployment test (Ch. 12)"]
+      "1": [G, "detailed EPS telemetry"]
+      "2": [S, "deployment switch states set by the stowed-to-deployed test harness; array current from the solar-array simulator"]
+      "3": [S, "as step 2 for the -Y wing"]
+      "4": [S, "generation supplied by the solar-array simulator"]
+      "5": [S, "eclipse transition played by the solar-array simulator profile"]
+      "6": [S, "wing symmetry checked on simulator-supplied currents"]
+      "7": [G, "power-margin estimate from telemetry"]
+  - card: leop/sequential_power_on.md
+    id: LEOP-007
+    classification:
+      "1": [G, "EPS baseline on the solar-array simulator"]
+      "2": [G, "heater lines switched on condition"]
+      "3": [G, "AOCS suite line and SID 2 enable"]
+      "4": [G, "magnetometer, magnetorquers, GPS enabled"]
+      "5": [S, "'DETUMBLE commanded on a static spacecraft: magnetometer reads the laboratory field; polarity checked with a coil (Ch. 11)'"]
+      "6": [G, "exit power state"]
+  - card: leop/sun_acquisition.md
+    id: LEOP-005
+    classification:
+      "1": [S, "body rates read from a static spacecraft (near zero)"]
+      "2": [O, "rate damping needs free rotation in a real field"]
+      "3": [S, "mode transition logic stepped with a lamp on the Sun sensors"]
+      "4": [O, "Sun hold needs free attitude motion"]
+      "5": [O, "generation in the hold needs real Sun pointing"]
+      "6": [G, "logging of AOCS state"]
+  - card: leop/time_sync.md
+    id: LEOP-006
+    classification:
+      "1": [G, "OBC status and communication"]
+      "2": [G, "clock, reference and slant range read (range from the test set-up)"]
+      "3": [G, "time delta calculated by the ground"]
+      "4": [G, "time update command"]
+      "5": [G, "time accuracy against the station reference"]
+      "6": [G, "clock rate over a timed interval on the bench"]
+      "6a": [S, "GPS discipline with a GPS signal simulator on the receiver antenna port"]
+      "7": [G, "time-stamping confirmed and logged"]
+  - card: leop/initial_orbit_determination.md
+    id: LEOP-003
+    classification:
+      "1": [S, "navigation report from the GPS signal simulator"]
+      "2": [S, "position fix of the simulated scenario"]
+      "3": [S, "ECEF state of the simulated scenario"]
+      "4": [S, "flight dynamics compares with the scenario truth"]
+      "5": [S, "second fix from the simulator"]
+      "6": [G, "orbit determination report distributed"]
+      "7": [G, "GO/NO-GO poll and phase declaration; the phase counter is returned to its launch value afterwards and the return is a hand-over item"]
+variants:
+  - name: no GPS signal simulator
+    move:
+      - {card: LEOP-003, steps: ["1", "2", "3", "4", "5"], to: O}
+      - {card: LEOP-006, steps: ["6a"], to: O}
+expected:
+  steps: {value: 50, source: "V1 C13.24"}
+  tc: {value: 63, source: "V1 C13.24"}
+  verify: {value: 119, source: "V1 C13.24"}
+  steps_G: {value: 30, source: "V1 C13.25"}
+  steps_S: {value: 17, source: "V1 C13.25"}
+  steps_O: {value: 3, source: "V1 C13.25"}
+  variant0_steps_O: {value: 9, source: "V1 C13.26"}

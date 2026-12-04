@@ -1,0 +1,206 @@
+{
+  "lifetimes_yr": {
+    "nat_mean": 4.95,
+    "nat_min": 14.15,
+    "res_mean": 1.46,
+    "res_min": 4.17
+  },
+  "atp_m2yr": {
+    "nat_mean": 0.487,
+    "res_mean": 0.242,
+    "nat_min": 1.13,
+    "res_min": 0.432,
+    "expected_mean_P092": 0.262,
+    "expected_min_P092": 0.488
+  },
+  "Ir": {
+    "mean": {
+      "planned_P092": 0.538,
+      "ideal_P1": 0.498
+    },
+    "min": {
+      "planned_P092": 0.432,
+      "ideal_P1": 0.382
+    }
+  },
+  "Sr": {
+    "mean": 0.844,
+    "min": 0.92
+  },
+  "Sa_central_ihat_1e-4": 0.92,
+  "Sa_range": [
+    1.0,
+    0.82
+  ],
+  "MI_weighted": {
+    "mean": 0.452,
+    "min": 0.46
+  },
+  "MI_range_mean": [
+    0.484,
+    0.412
+  ],
+  "mission_index_options_solmin": {
+    "baseline_P092_390": {
+      "Ir": 0.432,
+      "Sr": 0.92,
+      "MI": 0.46,
+      "residual_solmin_yr": 4.17
+    },
+    "P099_390": {
+      "Ir": 0.388,
+      "Sr": 0.941,
+      "MI": 0.462,
+      "residual_solmin_yr": 4.17
+    },
+    "P092_300": {
+      "Ir": 0.267,
+      "Sr": 0.981,
+      "MI": 0.466,
+      "residual_solmin_yr": 1.28
+    },
+    "P099_300": {
+      "Ir": 0.211,
+      "Sr": 0.991,
+      "MI": 0.467,
+      "residual_solmin_yr": 1.28
+    },
+    "no_disposal": {
+      "Ir": 1.0,
+      "Sr": 0.0,
+      "MI": 0.368,
+      "residual_solmin_yr": 4.17
+    }
+  },
+  "DIT": {
+    "D": 1.0,
+    "T": 0.667,
+    "Q": 0.5,
+    "score": 0.722
+  },
+  "CA": {
+    "elements": {
+      "orbital_state_knowledge": "medium",
+      "availability_to_coordinate": "medium",
+      "capability_to_coordinate": "medium"
+    },
+    "points": 15,
+    "score": 0.556
+  },
+  "DS": {
+    "earned_A": 82,
+    "earned_B": 145,
+    "possible": 222,
+    "score_A": 0.369,
+    "score_B": 0.653
+  },
+  "STD": {
+    "items": {
+      "debris_guidelines_IADC": "mandatory",
+      "LTS_guidelines": "voluntary",
+      "verifiable_standard_or_law": "mandatory",
+      "CCSDS_products": "voluntary"
+    },
+    "score": 0.5,
+    "bonus_items": 2
+  },
+  "external_services_bonus": 0,
+  "totals": {
+    "A_assertion": {
+      "factor": 0.5,
+      "module_scores": {
+        "MI": 0.905,
+        "DIT": 0.722,
+        "CA": 0.556,
+        "DS": 0.369,
+        "STD": 0.5
+      },
+      "weighted_contrib": {
+        "MI": 0.2262,
+        "DIT": 0.0542,
+        "CA": 0.0417,
+        "DS": 0.0277,
+        "STD": 0.0125
+      },
+      "total": 0.362
+    },
+    "A_docs": {
+      "factor": 0.6,
+      "module_scores": {
+        "MI": 0.905,
+        "DIT": 0.722,
+        "CA": 0.556,
+        "DS": 0.369,
+        "STD": 0.5
+      },
+      "weighted_contrib": {
+        "MI": 0.2715,
+        "DIT": 0.065,
+        "CA": 0.05,
+        "DS": 0.0332,
+        "STD": 0.015
+      },
+      "total": 0.435
+    },
+    "B_public": {
+      "factor": 0.8,
+      "module_scores": {
+        "MI": 0.905,
+        "DIT": 0.722,
+        "CA": 0.556,
+        "DS": 0.653,
+        "STD": 0.5
+      },
+      "weighted_contrib": {
+        "MI": 0.362,
+        "DIT": 0.0867,
+        "CA": 0.0667,
+        "DS": 0.0784,
+        "STD": 0.02
+      },
+      "total": 0.614
+    },
+    "B_authority": {
+      "factor": 1.0,
+      "module_scores": {
+        "MI": 0.905,
+        "DIT": 0.722,
+        "CA": 0.556,
+        "DS": 0.653,
+        "STD": 0.5
+      },
+      "weighted_contrib": {
+        "MI": 0.4524,
+        "DIT": 0.1083,
+        "CA": 0.0833,
+        "DS": 0.098,
+        "STD": 0.025
+      },
+      "total": 0.767
+    }
+  },
+  "check_hand_total_A_assertion": 0.362,
+  "raise_A_to_B_public": 0.252,
+  "problems": {
+    "p1_dv_513_to_300km_perigee_m_s": 59.93,
+    "p1_dv_excess_over_capability_m_s": -7.0,
+    "p3_compliant_minimal_DS_earned": 22,
+    "p3_compliant_minimal_CA": 0.222,
+    "p3_compliant_minimal_total": 0.317,
+    "p6_Sa_ihat_1e-3": 0.82,
+    "p6_Sa_ihat_1e-2": 0.72,
+    "p6_Sa_ihat_1": 0.5,
+    "p6_Sa_ihat_10": 0.22,
+    "p7_Ir_P090_mean": 0.548,
+    "p7_Sr_P090_mean": 0.836,
+    "p8_DIT_with_retroreflector": 0.889,
+    "p8_total_B_public_with_retroreflector": 0.634
+  },
+  "check_ch10_relative_index": {
+    "Ir_ch10": 0.551,
+    "Ir_proxy_mean": 0.538,
+    "Sr_ch10": 0.833,
+    "dSr": 0.012,
+    "dTotal_caseA": 0.0006
+  }
+}

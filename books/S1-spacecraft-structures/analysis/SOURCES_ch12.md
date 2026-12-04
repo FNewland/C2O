@@ -1,0 +1,8 @@
+# S1 — Sources extended by Chapter 12 (for the editor to merge into SOURCES.md)
+
+No new references. Content read on 2026-12-01 from references already in SOURCES.md:
+
+| Key | What Chapter 12 now draws from it |
+|---|---|
+| ECSS-E-ST-32-02 | Read from the PDF https://ecss.nl/wp-content/uploads/2025/10/ECSS-E-ST-32-02C-Rev.2(15October2025).pdf (issue 15 October 2025): Table 4-1 (unmanned) minimum factors: metallic pressure vessel proof 1.25 / burst 1.5; metallic pressurised structure 1.1 / 1.25; lines and fittings < 38 mm 1.5 / 4.0, ≥ 38 mm 1.5 / 2.5; other metallic pressure components 1.5 / 2.5; sealed containers and non-hazardous batteries 1.25 / 1.5; hazardous-fluid containers 1.5 / 2.5. Definitions 3.2.14 (design burst pressure = MDP × burst factor), 3.2.41 (proof pressure = MDP × proof factor), 3.2.36 (pressure vessel: ≥ 19 310 J, or ≥ 0.69 MPa, or ≥ 0.10 MPa with hazardous release), 3.2.26 (leak-before-burst, not a protection against over-pressure). Clause 4.3.2.3 (acceptance of every flight PV: NDI, proof, leak, NDI incl. welds); 4.3.2.2 (qualification articles with design-burst test); 4.2.3.6 (pressure-cycle log); fatigue scatter factor 5. MDP itself is defined by reference to ECSS-E-ST-32. |
+| CDS-14.1 | Clauses 2.1.3 (propulsion designed, integrated and tested to the range-safety manual named there), 2.1.4 (at least three inhibits for propulsion), 2.1.6 (hazardous materials); no pressure-vessel clause of its own (read via the redirected PDF https://static1.squarespace.com/static/5418c831e4b0fa4ecac1bacd/t/62193b7fc9e72e0053f00910/1645820809779/CDS+REV14_1+2022-02-09.pdf). |

@@ -1,0 +1,6 @@
+runs 299, FINE held in 299
+per-run mean error: median 0.0100 deg, mean 0.0100
+per-run max error: median 0.0191, 95th pct 0.0232, largest 0.0318 deg
+runs with max above gate 0.05: 0
+zero-failure confidence that P(max<=largest)>=0.99: 0.950
+elapsed 1644 s

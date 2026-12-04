@@ -1,0 +1,245 @@
+# c2o_ait_kit : chaînes destinées à l'utilisateur (français, usage canadien, terminologie de la
+# collection : fiche, étape, télécommande, télémesure, exécuteur de procédures, non-conformité).
+ait.checks: Vérifications
+ait.pass: RÉUSSI
+ait.fail: ÉCHEC
+ait.none: Aucun.
+ait.todo: "[À COMPLÉTER]"
+ait.written: "écrit : {path}"
+ait.engineering_estimate: estimation d'ingénierie
+
+ait.chk.schema: Liste d'étapes canonique bien formée (sim/docs/PROCEDURE_SCHEMA.md)
+ait.chk.schema_detail: "{n} étapes canoniques contrôlées"
+ait.chk.catalogue: Chaque référence de TC et de TM concorde avec les catalogues d'EOSAT-1
+ait.chk.catalogue_detail: "{e} erreurs, {w} avertissements à examiner"
+ait.chk.warnings: Nombre d'avertissements dans la limite admise
+ait.chk.operator: Nombre de vérifications laissées à l'opérateur dans la limite admise
+ait.chk.le: "{got} (limite admise {lim})"
+ait.chk.expected: "Concorde avec la valeur attendue de {name}"
+ait.chk.expected_detail: "{got} contre {want} (tolérance {tol}) {src}"
+ait.chk.version: Déroulé enregistré avec la version de procédure visée par le rapport
+ait.chk.all_recorded: Chaque étape a un résultat enregistré
+ait.chk.n_missing: "{n} étapes sans enregistrement"
+ait.chk.no_fail: Aucune étape en échec
+ait.chk.n_fail: "{n} étapes en échec"
+ait.chk.agree: Les résultats enregistrés concordent avec les critères
+ait.chk.n_disagree: "{n} discordances ou valeurs manquantes"
+ait.chk.near_assessed: Chaque réussite proche d'une limite a une évaluation écrite
+ait.chk.near_detail: "{n} à moins de {pct} % d'une limite, dont {u} sans évaluation"
+ait.chk.ncr_complete: "{ncr} complet pour son statut"
+ait.chk.ok: complet
+
+ait.cnt.commands: Commandes (lignes TC)
+ait.cnt.card_gonogo: Étapes GO/NO-GO de la fiche
+ait.cnt.verify_lines: Lignes Verify
+ait.cnt.convertible: Lignes Verify convertibles / laissées à l'opérateur
+ait.cnt.tlm_checks: Étapes tlm_check (une plage en donne deux)
+ait.cnt.canonical: Étapes canoniques au total
+ait.cnt.grammar: Grammaire des lignes Verify
+ait.cnt.verify_by_class: Vérifications dans les étapes G / S / O
+ait.cnt.duration: Durée estimée
+
+ait.col.field: Champ
+ait.col.value: Valeur
+ait.col.requirement: Exigence
+ait.col.text: Texte
+ait.col.card_steps: Étapes de la fiche
+ait.col.proc_steps: Étapes de la procédure
+ait.col.item: Élément
+ait.col.id: Identifiant
+ait.col.version: Version
+ait.col.cal_due: Échéance d'étalonnage
+ait.col.role: Rôle
+ait.col.name: Nom
+ait.col.step: Étape
+ait.col.class: Classe
+ait.col.action: Action (TC, consigne ou action manuelle)
+ait.col.expected: Résultat attendu et tolérance
+ait.col.measured: Valeur mesurée
+ait.col.pf: R/É
+ait.col.time: Heure (UTC)
+ait.col.signature: Signature
+ait.col.notes: Notes, corrections manuscrites
+ait.col.date: Date
+ait.col.quantity: Grandeur
+ait.col.severity: Gravité
+ait.col.code: Code
+ait.col.message: Message
+ait.col.card: Fiche
+ait.col.steps: Étapes
+ait.col.verify: Verify
+ait.col.gso: Étapes G / S / O
+ait.col.ground_tc_verify: TC / Verify dans les étapes G + S
+ait.col.result: Résultat
+ait.col.margin: Marge %
+ait.col.by: Par
+ait.col.parameter: Paramètre
+ait.col.limit: Limite
+ait.col.assessment: Évaluation
+ait.col.kind: Type
+ait.col.ncr: NCR
+ait.col.method: Méthode
+ait.col.verdict: Verdict
+ait.col.evidence: Preuve
+ait.col.status: Statut
+ait.col.disposition: Décision
+ait.col.problems: Manquant ou invalide
+ait.col.retest: Nouvel essai
+ait.col.vcd_effect: Effet sur le VCD et la configuration telle que construite
+ait.col.rfw_id: Identifiant de la demande de dérogation
+
+ait.cov.total: Total
+ait.cov.shares: "Parts des étapes G / S / O : {g} / {s} / {o} %."
+ait.cov.variant: "Variante « {name} » : {n} étapes déplacées ; étapes G / S / O {g} / {s} / {o} (O {po} %)."
+ait.cov.duration: "Durée de l'essai fonctionnel {h} h pour {tc} TC et {v} vérifications (préparation {setup} min, {ttc} min par TC, {tv} min par vérification)."
+
+ait.proc.id: Identifiant de la procédure
+ait.proc.version: Version
+ait.proc.derived_from: Dérivée de
+ait.proc.revision: révision
+ait.proc.test_spec: Spécification d'essai
+ait.proc.status: Statut
+ait.proc.status_draft: ébauche produite par c2o_ait_kit ; à revoir et à approuver
+ait.proc.open_issues: Points ouverts, hypothèses, contraintes
+ait.proc.card: Fiche d'exploitation
+ait.proc.database: Fichier de la base de données de vol
+ait.proc.schema_doc: "Schéma canonique des procédures du MCS, sim/docs/PROCEDURE_SCHEMA.md (schema_version 1)"
+ait.proc.def_classes: "G : exécutable au banc avec l'EGSE tel quel ; S : exige un stimulus (simulateur de panneau solaire, SCOE RF, simulateur de signal GPS, lampe, charge fictive) ; O : en orbite seulement."
+ait.proc.def_ref: "Les étapes sont numérotées <étape de la fiche>.<n> ; <étape de la fiche>.0 est le titre de l'étape de la fiche."
+ait.proc.entry_state: "État d'entrée (d'après la fiche) :"
+ait.proc.preconditions: Conditions préalables
+ait.proc.asrun_rule: "Remplie pendant l'exécution, cette procédure devient le déroulé tel qu'exécuté : chaque étape reçoit un résultat et une signature ou une entrée du journal de l'exécuteur de procédures ; elle indique la version exécutée (V1, annexe C.2)."
+ait.proc.c_safety: Sécurité
+ait.proc.c_hazards: Dangers
+ait.proc.c_change_rules: Règles de modification et de compte rendu
+ait.proc.c_qa: Assurance produit et assurance qualité
+ait.proc.abort: Critères d'interruption
+ait.proc.redline_rule: "Une correction manuscrite est signée par le responsable de l'essai et le représentant qualité ; une variation de niveau, de durée ou d'ordre exige l'approbateur de la procédure ; une anomalie arrête la procédure à son étape et le numéro de son rapport est inscrit dans la colonne des notes."
+ait.proc.contingency: "Actions de contingence (traitement hors nominal de {card})"
+ait.proc.postconditions: "Conditions de sortie de {card}"
+ait.proc.closing: "Bloc de clôture : configuration en fin d'essai, anomalies et NCR ouvertes, signatures"
+ait.proc.role_tc: Responsable de l'essai
+ait.proc.role_qa: Représentant qualité
+ait.proc.role_facility: Représentant de l'installation d'essai
+ait.proc.annex: "A. Relevé de conversion (hors rubriques du DRD)"
+ait.proc.findings: Constats à examiner
+
+ait.step.check_tm: Contrôler la télémesure
+ait.step.expect_command: Acceptée et exécutée (TM[1,1], TM[1,7])
+ait.step.expect_operator: L'opérateur confirme et consigne la valeur
+ait.step.expect_gonogo: GO consigné par le responsable de l'essai
+ait.step.within: "en {t} s au plus"
+
+ait.sev.error: erreur
+ait.sev.warning: avertissement
+ait.sev.info: information
+
+ait.st.pass: réussi
+ait.st.fail: ÉCHEC
+ait.st.skip: sautée
+ait.st.done: faite
+ait.st.not_run: non exécutée
+
+ait.vd.verified: vérifiée
+ait.vd.failed: non vérifiée (défaillance)
+ait.vd.incomplete: incomplète
+ait.vd.no_evidence: aucune preuve dans cet essai
+
+ait.dev.unknown_step: Enregistrement d'une étape inconnue
+ait.dev.version: Version de la procédure
+ait.dev.not_run: Étape non exécutée
+ait.dev.disagreement: Résultat enregistré contraire au critère
+ait.dev.no_value: Réussite sans valeur mesurée
+ait.dev.redline: Correction manuscrite
+ait.dev.recorded: Écart consigné
+
+ait.rep.synthetic: "[DÉROULÉ ILLUSTRATIF] Ces données n'ont pas été mesurées ; elles montrent la forme du rapport."
+ait.rep.procedure: Procédure appliquée
+ait.rep.run_id: Identifiant de l'exécution
+ait.rep.item: Article en essai
+ait.rep.dates: Exécution (UTC)
+ait.rep.verdict: Verdict
+ait.rep.v_pass: toutes les étapes sont réussies et enregistrées ; les exigences de la section 6 peuvent être proposées à la clôture
+ait.rep.v_fail: en échec ; voir la section 5 et les NCR émises
+ait.rep.v_open: ouvert ; des enregistrements, des évaluations ou la version de procédure demandent attention (section 5)
+ait.rep.open_issues: Points ouverts
+ait.rep.assumptions: Hypothèses
+ait.rep.constraints: Contraintes
+ait.rep.applied_procedure: Procédure d'essai appliquée
+ait.rep.def_margin: "Marge : pour une plage, écart de la valeur mesurée à la borne la plus proche, en pourcentage de la largeur de la plage ; pour une borne unique, en pourcentage de la limite."
+ait.rep.configuration: Identifiants de configuration en vigueur
+ait.rep.asrun: Procédure telle qu'exécutée
+ait.rep.synthesis: Synthèse
+ait.rep.synthesis_text: "{rec} étapes enregistrées sur {req} : {p} réussies, {f} en échec, {k} sautées, {d} actions faites, {n} non exécutées. Contrôles de télémesure : {cp} réussis sur {c} ; plus petite marge à une limite {m} %."
+ait.rep.near_limit: "Réussites à moins de {pct} % d'une limite (chacune exige une évaluation écrite)"
+ait.rep.assessment_needed: "[ÉVALUATION REQUISE]"
+ait.rep.assessment: Évaluation d'ingénierie
+ait.rep.no_deviations: Aucun écart à la procédure.
+ait.rep.ncrs: Rapports de non-conformité émis
+ait.rep.judgement: Jugement de clôture de la vérification
+ait.rep.open_items: Points ouverts
+ait.rep.analyses: Analyses d'essai séparées
+
+ait.ncr.title: "Rapports de non-conformité {project}"
+ait.ncr.s_open: ouvert
+ait.ncr.s_closed: clos
+
+# Rubriques des DRD (traduction de la collection ; les DRD ECSS sont publiés en anglais)
+ait.drd.tpro.introduction: Introduction
+ait.drd.tpro.documents: Documents applicables et de référence
+ait.drd.tpro.definitions: Définitions et abréviations
+ait.drd.tpro.req_mapping: Correspondance des exigences avec la TSPE
+ait.drd.tpro.item_under_test: Article en essai
+ait.drd.tpro.setup: Montage d'essai
+ait.drd.tpro.gse: GSE et outils d'essai requis
+ait.drd.tpro.instrumentation: Instrumentation d'essai
+ait.drd.tpro.facility: Installation d'essai
+ait.drd.tpro.conditions: Conditions d'essai
+ait.drd.tpro.documentation: Documentation
+ait.drd.tpro.participants: Participants
+ait.drd.tpro.constraints: Contraintes et opérations d'essai
+ait.drd.tpro.steps: Procédure pas à pas
+ait.drd.trpt.introduction: Introduction
+ait.drd.trpt.documents: Documents applicables et de référence
+ait.drd.trpt.definitions: Définitions et abréviations
+ait.drd.trpt.results: Résultats d'essai
+ait.drd.trpt.anomalies: Anomalies
+ait.drd.trpt.conclusions: Conclusions
+ait.drd.ncr.company: Société
+ait.drd.ncr.project: Nom du projet
+ait.drd.ncr.ncr_no: N° de NCR
+ait.drd.ncr.revision: Révision
+ait.drd.ncr.critical_item: Article critique
+ait.drd.ncr.page: Page
+ait.drd.ncr.attachments: Pièces jointes
+ait.drd.ncr.nc_item: Article non conforme
+ait.drd.ncr.drawing_no: N° de plan / N° de pièce
+ait.drd.ncr.procedure_no: N° de procédure
+ait.drd.ncr.supplier: Fournisseur
+ait.drd.ncr.purchase_order: Bon de commande
+ait.drd.ncr.nc_observation: Constat de la non-conformité
+ait.drd.ncr.activity: Activité
+ait.drd.ncr.description: Description
+ait.drd.ncr.initiator: Initiateur
+ait.drd.ncr.internal_nrb: NRB interne
+ait.drd.ncr.minutes: Références des comptes rendus de réunion
+ait.drd.ncr.classification: Classification
+ait.drd.ncr.customer_notification: Avis au client
+ait.drd.ncr.verification: Vérification
+ait.drd.ncr.cause: Cause de la non-conformité
+ait.drd.ncr.failure_report: Référence du rapport de défaillance
+ait.drd.ncr.corrective_action: Actions correctives ou préventives
+ait.drd.ncr.pa_signature: Signature de l'assurance produit
+ait.drd.ncr.engineering_signature: Signature de l'ingénierie
+ait.drd.ncr.customer_nrb_dispositions: Décisions du NRB client
+ait.drd.ncr.final_cause: Cause de la non-conformité déterminée en définitive
+ait.drd.ncr.customer_failure_report: Référence du rapport de défaillance (NRB client)
+ait.drd.ncr.customer_corrective_action: Actions correctives ou préventives (NRB client)
+ait.drd.ncr.request_for_waiver: Demande de dérogation
+ait.drd.ncr.other_documents: Autres documents
+ait.drd.ncr.chairman: Président
+ait.drd.ncr.members: Membres
+ait.drd.ncr.chairman_signature: Signature du président
+ait.drd.ncr.members_signature: Signature des membres
+ait.drd.ncr.close_out: Clôture de la NCR
+ait.drd.ncr.additional_information: Informations complémentaires et feuille de suite

@@ -1,0 +1,84 @@
+
+============================================================================
+7A  Mass budget by review (ECSS-E-ST-10C Annex I layout)
+============================================================================
+  SRR (Phase A): CBE 12.00  maturity +1.218  MEV 13.218  system 20% +2.644  dry 15.861  prop 0.408  wet 16.269  margin vs 12.0 kg -4.269 kg (-35.6 %)
+  PDR (Phase B): CBE 12.00  maturity +1.218  MEV 13.218  system 10% +1.322  dry 14.539  prop 0.408  wet 14.947  margin vs 12.0 kg -2.947 kg (-24.6 %)
+  CDR (Phase C): CBE 12.00  maturity +1.005  MEV 13.005  system  5% +0.650  dry 13.655  prop 0.408  wet 14.063  margin vs 12.0 kg -2.063 kg (-17.2 %)
+  AR  (Phase D): CBE 12.00  maturity +0.000  MEV 12.000  system  0% +0.000  dry 12.000  prop 0.408  wet 12.408  margin vs 12.0 kg -0.408 kg (-3.4 %)
+  check: wet masses equal 00_baseline_check.py H1 for all four phases
+    structure    CBE 3.200  cat C/C  MEV(A/B) 3.520  MEV(C) 3.520
+    panels       CBE 1.490  cat C/C  MEV(A/B) 1.639  MEV(C) 1.639
+    wings        CBE 2.140  cat A/A  MEV(A/B) 2.247  MEV(C) 2.247
+    obc          CBE 0.350  cat B/A  MEV(A/B) 0.367  MEV(C) 0.367
+    battery      CBE 0.600  cat A/A  MEV(A/B) 0.630  MEV(C) 0.630
+    ttc          CBE 0.300  cat A/A  MEV(A/B) 0.315  MEV(C) 0.315
+    payload      CBE 1.100  cat D/C  MEV(A/B) 1.320  MEV(C) 1.210
+    aocs         CBE 0.900  cat C/B  MEV(A/B) 0.990  MEV(C) 0.945
+    prop         CBE 1.150  cat C/B  MEV(A/B) 1.265  MEV(C) 1.207
+    unallocated  CBE 0.770  cat D/D  MEV(A/B) 0.925  MEV(C) 0.925
+  limiting cases Phase A: all-A 15.528 kg, all-D 17.688 kg (EOSAT-1 16.269)
+  allocation for +10 % margin at CDR: 15.63 kg
+  all-C at PDR: wet 14.928 kg, margin vs 12.00 -24.4 %
+  compound allowance Phase A: cat A 26.0 %, C 32.0 %, D 44.0 %; EOSAT-1 mix 32.2 %
+  compound allowance Phase B: cat A 15.5 %, C 21.0 %, D 32.0 %; EOSAT-1 mix 21.2 %
+  compound allowance Phase C: cat A 10.3 %, C 15.5 %, D 26.0 %; EOSAT-1 mix 13.8 %
+  compound allowance Phase D: cat A 5.0 %, C 10.0 %, D 20.0 %; EOSAT-1 mix 0.0 %
+  EOSAT-1 mix minus all-C at PDR: 0.019 kg
+
+============================================================================
+7B  Power budget at EOL
+============================================================================
+  nominal imaging worst beta: gen 45.1 W, load 26.5 W -> 41.2 % of capability, 70.2 % over load (ratio 1.70)
+    GSFC preA > 25 %: met
+    GSFC A    > 20 %: met
+    GSFC B    > 15 %: met
+    GSFC C    > 10 %: met
+    GSFC D    > 5 %: met
+  ESA rule: load x 1.10 x 1.20 = 35.0 W required vs 45.1 W
+  max-eclipse beta: gen 47.0 W, load 26.4 W -> 43.8 %
+  continuous imaging worst beta: gen 45.1, load 46.1 -> -2.2 %
+  sustainable imaging duty (linear between nominal 22.9 W and continuous 46.1 W): 78.0 % at ratio 1.10, 95.7 % break-even (O1 log: 77.9 %)
+  K BOL 291.2 W/m2, ageing 0.9175, K EOL 267.2 W/m2; wings-only lower bound 35.6 W (body cells and Earth-facing geometry supply the rest of 45.1 W)
+  body-cell area 0.198 m2; generation not from wings 9.5 W
+
+============================================================================
+7C  Delta-V under two policies
+============================================================================
+  capability: mean Isp 66.9 m/s (BOL 70.7, EOL 63.0, blowdown 65.8)
+  lines: calculated 38.9 + maintenance 16.6 = 55.5 m/s
+  EOSAT-1 rule: 64.1 m/s -> margin +2.8 m/s (+4.3 %); blowdown +1.7
+  ESA SRE-PA rule: 38.9x1.05 + 16.6x2 = 40.8 + 33.2 = 74.0 m/s -> margin -7.2 m/s
+  with 2 % residual unusable (8 g): capability 65.5 m/s
+  propellant needed for 64.1 m/s at 208.0 s: 383 g (load 400 g)
+  drag at 1.5x design: deterministic 63.05, required 72.8 -> margin -5.9 m/s
+  drag factor for zero margin (EOSAT-1 rule): 1.16 x design case
+  disposal reserve policy: 34.3 x 1.10 = 37.7 m/s (prop.yaml: >= 38 m/s)
+
+============================================================================
+7.6  Data, link and pointing in brief
+============================================================================
+  1 image(s) at 128 kbit/s: 262.1 s = 58 % of a 450 s mean pass
+  2 image(s) at 128 kbit/s: 524.3 s = 117 % of a 450 s mean pass
+  store 20000 MB / 4.0 MB = 5000 raw images
+  ESA 50 % memory margin: plan at most 3333 images in store
+  link margin 5 deg HIGH Troll 26.0 dB vs 3 dB requirement: 23.0 dB above
+  pointing 0.020 deg (1 sigma) -> 179 m on ground = 5.4 pixels; 3 sigma 537 m; swath fraction 0.20 %
+
+============================================================================
+7D  Margin history SRR -> AR
+============================================================================
+  SRR (S0): mass  -35.6 % vs 12.00 kg | power  23.8 % | dV +10.6 m/s ( +18.9 %)
+  PDR (S2): mass  -24.6 % vs 12.00 kg | power  23.8 % | dV +42.4 m/s (+173.2 %)
+  CDR (S4): mass  -17.2 % vs 12.00 kg | power  41.2 % | dV +42.4 m/s (+173.2 %)
+  QR  (S5): mass  -17.2 % vs 12.00 kg | power  41.2 % | dV  +2.8 m/s (  +4.3 %)
+  AR  (S5): mass   -3.4 % vs 12.00 kg | power  41.2 % | dV  +2.8 m/s (  +4.3 %)
+
+============================================================================
+Problem answers
+============================================================================
+  P4 residual: capability 65.5 m/s, margin +1.4 m/s
+  P6 two images 524.3 s vs max pass 570 s (above 10 deg the HIGH rung is allowed only part of it)
+  P8 burn rate -0.738 %/month, intercept 30.05 %, month 14 -> 19.7 %, reaches 10 % at month 27.2
+
+wrote ch07_results.json

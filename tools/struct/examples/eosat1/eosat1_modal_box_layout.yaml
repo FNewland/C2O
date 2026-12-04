@@ -1,0 +1,28 @@
+schema: c2o.struct.modal/1
+title: "EOSAT-1 bare box (no local oscillators), E-10 layout, fixed at the rail ends, X (S1 WE 5.4; NUMBERS N5.20)"
+extensions: [s1_extensions.yaml]
+length: {eosat1: "geometry.bus.size_m[2]"}
+beam:
+  material: Al7075-T7351
+  rail: {type: equal_angle, leg: "8.5 mm", t: "2.0 mm"}
+  box: {wall_t: "1.0 mm", shear_eff: 0.40, widths: {x: {eosat1: "geometry.bus.size_m[0]"}}}
+  axis: x
+n_el: 122
+bc: fixed
+origin: centre
+masses:
+  - {name: structure, mass: {eosat1: tcs.network.nodes.structure.mass_kg}, kind: dist}
+  - {name: unallocated (E-08), mass: "0.77 kg", kind: dist}
+  - {name: panels +X/-X, mass: [{eosat1: tcs.network.nodes.panel_px.mass_kg}, {eosat1: tcs.network.nodes.panel_mx.mass_kg}], kind: dist}
+  - {name: panels +Y/-Y, mass: [{eosat1: tcs.network.nodes.panel_py.mass_kg}, {eosat1: tcs.network.nodes.panel_my.mass_kg}], kind: dist}
+  - {name: panel +Z, mass: {eosat1: tcs.network.nodes.panel_pz.mass_kg}, z: "183 mm"}
+  - {name: panel -Z, mass: {eosat1: tcs.network.nodes.panel_mz.mass_kg}, z: "-183 mm"}
+  - {name: wings, mass: [{eosat1: tcs.network.nodes.wing_py.mass_kg}, {eosat1: tcs.network.nodes.wing_my.mass_kg}], kind: dist}
+  - {name: imager, mass: {eosat1: tcs.network.nodes.payload.mass_kg}, z: "-95 mm"}
+  - {name: propulsion module (wet), mass: ["1.15 kg", {eosat1: prop.propellant_mass_kg}], z: "52 mm"}
+  - {name: battery, mass: "0.60 kg", z: "-90 mm"}
+  - {name: obc, mass: {eosat1: tcs.network.nodes.obc.mass_kg}, z: "-90 mm"}
+  - {name: ttc, mass: {eosat1: tcs.network.nodes.ttc.mass_kg}, z: "100 mm"}
+  - {name: aocs, mass: {eosat1: tcs.network.nodes.aocs.mass_kg}, z: "100 mm"}
+n_modes: 3
+first_mode_min: {eosat1: s1.e07.first_mode_goal}

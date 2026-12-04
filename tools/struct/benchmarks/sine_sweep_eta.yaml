@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: sine-sweep-eta-0p361
+title: Sweep parameter Q^2 R ln2 / fn, 80 Hz, Q 25, 4 oct/min
+method: c2o_struct.sine:bench_sweep_eta
+inputs: {fn: 80.0, q: 25.0, rate_oct_per_min: 4.0}
+output_unit: ""
+expected: 0.361
+tolerance: {abs: 0.0005}
+citation: "consistency with books/S1 NUMBERS R9.40 and problem P9.5 (eta 0.361)"
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,88 @@
+i_effective_deg                                               82.61 deg        180 - 97.39
+front_equiv_fused_silica_um                                  116.09 um         100 um CMG x 2.554/2.2
+rear_equiv_fused_silica_mm                                   1.3455 mm         1.6 mm FR-4 x 1.85/2.2 [ASSUMPTION]
+benchmark_anspaugh_interp                                1.3382e+16 e/cm2      handbook quotes 1.34e16
+annual_e_max_front                                       1.1335e+11 e/cm2/yr   
+annual_e_max_rear                                        2.3618e+10 e/cm2/yr   
+annual_e_min_front                                       5.5925e+10 e/cm2/yr   
+annual_e_min_rear                                        1.2058e+10 e/cm2/yr   
+annual_p_pmax_front                                      2.8758e+11 e/cm2/yr   
+annual_p_pmax_rear                                       1.1269e+11 e/cm2/yr   
+annual_p_voc_front                                       4.0245e+11 e/cm2/yr   
+annual_p_voc_rear                                        1.5774e+11 e/cm2/yr   
+annual_p_isc_front                                        1.021e+11 e/cm2/yr   
+annual_p_isc_rear                                        2.3791e+10 e/cm2/yr   
+annual_e_max_bare                                        1.7248e+11 e/cm2/yr   
+annual_p_pmax_bare                                       4.6112e+14 e/cm2/yr   
+phi3yr_BODY_e_max_pmax                                   1.2028e+12 e/cm2      electrons 3.4e+11 + protons 8.63e+11
+phi3yr_BODY_e_max_voc                                    1.5474e+12 e/cm2      electrons 3.4e+11 + protons 1.21e+12
+phi3yr_BODY_e_max_isc                                    6.4634e+11 e/cm2      electrons 3.4e+11 + protons 3.06e+11
+phi3yr_BODY_e_min_pmax                                   1.0305e+12 e/cm2      electrons 1.68e+11 + protons 8.63e+11
+phi3yr_BODY_e_min_voc                                    1.3751e+12 e/cm2      electrons 1.68e+11 + protons 1.21e+12
+phi3yr_BODY_e_min_isc                                    4.7407e+11 e/cm2      electrons 1.68e+11 + protons 3.06e+11
+phi3yr_WING_e_max_pmax                                   1.6117e+12 e/cm2      electrons 3.4e+11 + protons 8.63e+11
+phi3yr_WING_e_max_voc                                    2.0915e+12 e/cm2      electrons 3.4e+11 + protons 1.21e+12
+phi3yr_WING_e_max_isc                                    7.8856e+11 e/cm2      electrons 3.4e+11 + protons 3.06e+11
+phi3yr_WING_e_min_pmax                                   1.4047e+12 e/cm2      electrons 1.68e+11 + protons 8.63e+11
+phi3yr_WING_e_min_voc                                    1.8845e+12 e/cm2      electrons 1.68e+11 + protons 1.21e+12
+phi3yr_WING_e_min_isc                                    5.8162e+11 e/cm2      electrons 1.68e+11 + protons 3.06e+11
+phi3yr_WING_e_max_pmax_linear_thk                        1.6774e+12 e/cm2      linear thickness interpolation
+phi3yr_WING_e_max_pmax_494km                             1.3657e+12 e/cm2      
+RF_Pmax_ASEC_fit_at_phi                                     0.98731 -          phi 1.61e+12 (floored at 1e+13)
+RF_Voc_ASEC                                                  0.9902 -          
+RF_Isc_ASEC                                                 0.98521 -          
+RF_Pmax_ASEC_at_1e13                                        0.98731 -          
+RF_Pmax_Spectrolab_fit_at_phi                               0.98289 -          phi 1.61e+12 (floored at 1e+13)
+RF_Voc_Spectrolab                                           0.98813 -          
+RF_Isc_Spectrolab                                           0.99374 -          
+RF_Pmax_Spectrolab_at_1e13                                  0.98289 -          
+RF_Pmax_Spectrolab_unfloored                                0.99614 -          fit extrapolated below 1e13 (monotonic for this cell)
+age_linear_3yr                                               0.9175 -          
+age_compounded_3yr                                          0.91975 -          
+age_difference_pct_points                                    0.2248 %          
+gen_EOL_linear_W                                             45.669 W          
+gen_EOL_compounded_W                                         45.781 W          
+gen_difference_W                                            0.11189 W          
+age_linear_5yr                                               0.8625 -          
+age_compounded_5yr                                          0.86986 -          
+sim_rate_per_sunlit_hour                                 4.8296e-06 1/h        eps.yaml: 4.83e-6 /h
+phi_implied_by_config_ASEC                               1.4968e+14 e/cm2      Pmax RF = 0.9175
+ratio_implied_to_trapped                                     92.874 -          
+nonradiation_allowance_3yr                                   0.9293 -          config factor / radiation remaining factor
+nonradiation_allowance_per_yr                              0.024147 1/yr       
+P_RF_Isc_ASEC_1e15                                           0.8306 -          
+P_RF_Voc_ASEC_1e15                                           0.9158 -          
+P_RF_Imp_ASEC_1e15                                          0.82677 -          
+P_RF_Vmp_ASEC_1e15                                          0.93963 -          
+P_RF_Pmax_ASEC_1e15                                         0.78302 -          
+P_Pmp_from_Imp_Vmp_1e15                                     0.77686 -          product vs direct Pmax fit
+P_EOL_1e15_Isc                                              0.43116 A or V     
+P_EOL_1e15_Voc                                               2.4726 A or V     
+P_EOL_1e15_Imp                                              0.41695 A or V     
+P_EOL_1e15_Vmp                                               2.2654 A or V     
+P_EOL_1e15_FF                                               0.88599 -          
+P_area_ratio_5yr_vs_3yr_compounded                           1.0574 -          
+P_DDD_1MeV_eq_MeV_per_g                                   4.271e+07 MeV/g      phi x NIEL(1 MeV e, GaAs) 26.5 eV cm2/g (Summers 1994)
+P_2MeV_to_1MeV_factor_quadratic                               2.782 -          p-type GaAs, quadratic NIEL (Summers 1994)
+P_2MeV_to_1MeV_factor_linear                                 1.6679 -          
+P_phi_for_RF095_ASEC                                     6.0244e+13 e/cm2      
+P_extra_fluence_for_RF095                                5.8633e+13 e/cm2      
+P_area_ratio_5yr_vs_3yr                                      1.0638 -          linear law, same EOL generation
+cover_50um_phi                                            2.299e+12 e/cm2      mass 55.9 g on 0.438 m2; RF(Spectrolab) 0.9942
+cover_75um_phi                                           1.7988e+12 e/cm2      mass 83.9 g on 0.438 m2; RF(Spectrolab) 0.9956
+cover_100um_phi                                          1.6117e+12 e/cm2      mass 111.9 g on 0.438 m2; RF(Spectrolab) 0.9961
+cover_150um_phi                                          1.3998e+12 e/cm2      mass 167.8 g on 0.438 m2; RF(Spectrolab) 0.9969
+cover_300um_phi                                          1.1432e+12 e/cm2      mass 335.6 g on 0.438 m2; RF(Spectrolab) 0.9979
+phi3yr_bare_front_pmax                                   1.3839e+15 e/cm2      
+RF_Pmax_bare_ASEC                                           0.74687 -          
+alt_277km_phi3yr                                          1.704e+11 e/cm2      e 1.49e+11 p 2.14e+10
+alt_400km_phi3yr                                          4.022e+11 e/cm2      e 2.31e+11 p 1.72e+11
+alt_463km_phi3yr                                         7.8669e+11 e/cm2      e 2.89e+11 p 4.98e+11
+alt_513km_phi3yr                                         1.2028e+12 e/cm2      e 3.4e+11 p 8.63e+11
+alt_555km_phi3yr                                         1.7588e+12 e/cm2      e 3.9e+11 p 1.37e+12
+alt_700km_phi3yr                                         4.5797e+12 e/cm2      e 5.89e+11 p 3.99e+12
+alt_800km_phi3yr                                         9.1312e+12 e/cm2      e 7.81e+11 p 8.35e+12
+alt_833km_phi3yr                                         1.1511e+13 e/cm2      e 8.58e+11 p 1.07e+13
+voc_cell_cold_V                                               3.228 V          Voc at -60 C, EXT-S3-09 coefficient
+voc_string18_cold_V                                          58.104 V          18 cells, EXT-S3-03
+vmp_string18_hot_BOL_V                                       39.269 V          18 cells at 65 C, EXT-S3-02

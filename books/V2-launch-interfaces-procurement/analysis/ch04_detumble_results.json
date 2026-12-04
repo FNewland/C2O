@@ -1,0 +1,43 @@
+{
+  "orbit_period_s": 5693.1,
+  "rates": {
+    "2": {
+      "mean_s": 1207,
+      "min_s": 617,
+      "max_s": 1712,
+      "mean_orbits": 0.21,
+      "converged": "8/8"
+    },
+    "3.5": {
+      "mean_s": 2141,
+      "min_s": 1831,
+      "max_s": 2576,
+      "mean_orbits": 0.38,
+      "converged": "8/8"
+    },
+    "5": {
+      "mean_s": 2575,
+      "min_s": 2389,
+      "max_s": 2860,
+      "mean_orbits": 0.45,
+      "converged": "8/8"
+    },
+    "10": {
+      "mean_s": 3248,
+      "min_s": 2934,
+      "max_s": 3751,
+      "mean_orbits": 0.57,
+      "converged": "8/8"
+    },
+    "14": {
+      "mean_s": 3936,
+      "min_s": 3645,
+      "max_s": 4299,
+      "mean_orbits": 0.69,
+      "converged": "8/8"
+    }
+  },
+  "check_time_constant_s": 235.0,
+  "check_saturation_rate_dps": 4.69,
+  "sim_reference_14dps_s": 4322
+}

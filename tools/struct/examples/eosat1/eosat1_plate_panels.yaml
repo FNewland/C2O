@@ -1,0 +1,41 @@
+schema: c2o.struct.plate/1
+title: "EOSAT-1 stowed wing panel and the Ch. 6 plate cases (S1 H4, N6.1-N6.3, N6.23, N6.40, N6.60)"
+extensions: [s1_extensions.yaml]
+panels:
+  - name: stowed wing panel (SSSS idealisation)
+    a: {eosat1: "geometry.wings[0].panel_size_m[0]"}
+    b: {eosat1: "geometry.wings[0].panel_size_m[1]"}
+    mass: {eosat1: tcs.network.nodes.wing_py.mass_kg}
+    mass_share: 0.5
+    material: FR-4
+    thickness: {eosat1: s1.e06.wing_substrate_thickness}
+    bc: SSSS
+    fd: true
+    requirement: {eosat1: s1.e07.first_mode_launcher}
+  - name: P6.1 6061 plate 200 x 300 x 2 mm, SSSS
+    a: "200 mm"
+    b: "300 mm"
+    areal_density: "5.4 kg/m2"
+    material: Al6061-T6
+    thickness: "2 mm"
+    bc: SSSS
+  - name: P6.1 6061 plate 200 x 300 x 2 mm, CCCC
+    a: "200 mm"
+    b: "300 mm"
+    areal_density: "5.4 kg/m2"
+    material: Al6061-T6
+    thickness: "2 mm"
+    bc: CCCC
+  - name: honeycomb substrate 0.3/5/0.3 (wing areal density held)
+    a: {eosat1: "geometry.wings[0].panel_size_m[0]"}
+    b: {eosat1: "geometry.wings[0].panel_size_m[1]"}
+    mass: {eosat1: tcs.network.nodes.wing_py.mass_kg}
+    mass_share: 0.5
+    sandwich: {face_material: Al6061-T6, face_t: "0.3 mm", core_t: "5 mm"}
+    bc: SSSS
+  - name: deck sandwich 0.5/8/0.5, bare deck without the imager (N6.40)
+    a: "210 mm"
+    b: "92 mm"
+    mass: "0.066 kg"
+    sandwich: {face_material: Al6061-T6, face_t: "0.5 mm", core_t: "8 mm", core_shear_modulus: "0.15 GPa"}
+    bc: SSSS

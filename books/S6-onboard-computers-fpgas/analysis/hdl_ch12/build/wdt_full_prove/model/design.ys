@@ -1,0 +1,9 @@
+# running in wdt_full_prove/src/
+read -formal wdt.v
+chparam -set TIMEOUT 360000000 -set WINDOW 6000000 wdt
+prep -top wdt
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

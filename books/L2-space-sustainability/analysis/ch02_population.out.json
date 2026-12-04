@@ -1,0 +1,367 @@
+{
+  "inputs": {
+    "catalogue": "GCAT currentcat.tsv 2026-12-01, In Earth orbit, CC BY 4.0",
+    "n_in_orbit_all_regimes": 34505,
+    "n_leo_apogee_lt_2000": 29028
+  },
+  "checks": {
+    "residence_rows_sum_min_max": [
+      1.0,
+      1.0
+    ],
+    "volume_500_525_exact_vs_thin_km3": [
+      14917000000.0,
+      14917000000.0
+    ],
+    "O3_benchmark_450_475_13Nov2026": {
+      "O3_N": 6226,
+      "O3_density": 4.2e-07,
+      "this_N": 5707.0,
+      "this_density": 3.88e-07
+    },
+    "vrel_polar_vs_polar_mc_vs_4v_over_pi": [
+      9663.0,
+      9677.0
+    ],
+    "history_lifetimes_yr": {
+      "natural_mean": 4.95,
+      "natural_solmin": 14.15,
+      "disposal_mean": 1.46,
+      "disposal_solmin": 4.17
+    },
+    "hand_debris_rate_513_A0.07_per_yr": 1.562e-07,
+    "k0_limit_N_equals_S_tau": 713.0
+  },
+  "population": {
+    "by_type_all": {
+      "P": 20248,
+      "R": 2122,
+      "C": 1454,
+      "D": 10681
+    },
+    "by_type_leo": {
+      "P": 18160,
+      "R": 1024,
+      "C": 827,
+      "D": 9017
+    },
+    "discos_2026_11_17": {
+      "catalogued": 47450,
+      "gt10cm": 68450,
+      "1to10cm": 1500000.0,
+      "1mmto1cm": 230000000.0,
+      "fragmentations": 660,
+      "mass_t": 17600
+    }
+  },
+  "P1": {
+    "band_500_525": {
+      "N": 713.5,
+      "N_debris": 56.0,
+      "density_km3": 4.783e-08,
+      "density_debris_km3": 3.754e-09,
+      "volume_km3": 14917000000.0
+    },
+    "band_375_400": {
+      "N": 204.2,
+      "density_km3": 1.42e-08,
+      "density_debris_km3": 6.737e-10
+    },
+    "band_450_475": {
+      "N": 5706.8,
+      "density_km3": 3.882e-07
+    },
+    "peak_band_km": [
+      450.0,
+      475.0
+    ],
+    "peak_density_km3": 3.882e-07,
+    "peak_band_debris_km": [
+      775.0,
+      800.0
+    ],
+    "peak_density_debris_km3": 4.018e-08,
+    "ratio_peak_to_513": 8.1
+  },
+  "P2": {
+    "v_circ_513_m_s": 7605.0,
+    "vrel_band_500_525_m_s": 9923.0,
+    "vrel_band_375_400_m_s": 10439.0,
+    "vrel_band_450_475_m_s": 10465.0
+  },
+  "P3": {
+    "A0.07_Aint1": {
+      "ops_2yr": 4.446e-05,
+      "rate_513_per_yr": 2.223e-05,
+      "natural_mean": {
+        "decay": 0.0004354,
+        "total": 0.0004798,
+        "P": 0.0004797,
+        "const_shell": 0.0001545
+      },
+      "natural_solmin": {
+        "decay": 0.001244,
+        "total": 0.001288,
+        "P": 0.001288,
+        "const_shell": 0.0003589
+      },
+      "disposal_mean": {
+        "decay": 6.282e-05,
+        "total": 0.0001073,
+        "P": 0.0001073,
+        "const_shell": 7.689e-05
+      },
+      "disposal_solmin": {
+        "decay": 0.0001795,
+        "total": 0.0002239,
+        "P": 0.0002239,
+        "const_shell": 0.0001371
+      }
+    },
+    "A0.07_Aint10": {
+      "ops_2yr": 0.0003245,
+      "rate_513_per_yr": 0.0001622,
+      "natural_mean": {
+        "decay": 0.003194,
+        "total": 0.003519,
+        "P": 0.003513,
+        "const_shell": 0.001128
+      },
+      "natural_solmin": {
+        "decay": 0.009126,
+        "total": 0.009451,
+        "P": 0.009406,
+        "const_shell": 0.002619
+      },
+      "disposal_mean": {
+        "decay": 0.0004609,
+        "total": 0.0007854,
+        "P": 0.0007851,
+        "const_shell": 0.0005612
+      },
+      "disposal_solmin": {
+        "decay": 0.001317,
+        "total": 0.001641,
+        "P": 0.00164,
+        "const_shell": 0.001001
+      }
+    },
+    "A0.07_Aint30": {
+      "ops_2yr": 0.0009104,
+      "rate_513_per_yr": 0.0004552,
+      "natural_mean": {
+        "decay": 0.008967,
+        "total": 0.009877,
+        "P": 0.009829,
+        "const_shell": 0.003164
+      },
+      "natural_solmin": {
+        "decay": 0.02562,
+        "total": 0.02653,
+        "P": 0.02618,
+        "const_shell": 0.007349
+      },
+      "disposal_mean": {
+        "decay": 0.001294,
+        "total": 0.002204,
+        "P": 0.002202,
+        "const_shell": 0.001575
+      },
+      "disposal_solmin": {
+        "decay": 0.003697,
+        "total": 0.004607,
+        "P": 0.004596,
+        "const_shell": 0.002808
+      }
+    },
+    "A0.214_Aint1": {
+      "ops_2yr": 5.979e-05,
+      "rate_513_per_yr": 2.99e-05,
+      "natural_mean": {
+        "decay": 0.0005828,
+        "total": 0.0006426,
+        "P": 0.0006424,
+        "const_shell": 0.0002078
+      },
+      "natural_solmin": {
+        "decay": 0.001665,
+        "total": 0.001725,
+        "P": 0.001724,
+        "const_shell": 0.0004827
+      },
+      "disposal_mean": {
+        "decay": 8.409e-05,
+        "total": 0.0001439,
+        "P": 0.0001439,
+        "const_shell": 0.0001034
+      },
+      "disposal_solmin": {
+        "decay": 0.0002403,
+        "total": 0.0003001,
+        "P": 0.0003,
+        "const_shell": 0.0001844
+      }
+    },
+    "A0.214_Aint10": {
+      "ops_2yr": 0.0003635,
+      "rate_513_per_yr": 0.0001817,
+      "natural_mean": {
+        "decay": 0.003575,
+        "total": 0.003938,
+        "P": 0.00393,
+        "const_shell": 0.001263
+      },
+      "natural_solmin": {
+        "decay": 0.01021,
+        "total": 0.01058,
+        "P": 0.01052,
+        "const_shell": 0.002934
+      },
+      "disposal_mean": {
+        "decay": 0.0005158,
+        "total": 0.0008792,
+        "P": 0.0008788,
+        "const_shell": 0.0006286
+      },
+      "disposal_solmin": {
+        "decay": 0.001474,
+        "total": 0.001837,
+        "P": 0.001835,
+        "const_shell": 0.001121
+      }
+    },
+    "A0.214_Aint30": {
+      "ops_2yr": 0.0009747,
+      "rate_513_per_yr": 0.0004873,
+      "natural_mean": {
+        "decay": 0.009597,
+        "total": 0.01057,
+        "P": 0.01052,
+        "const_shell": 0.003387
+      },
+      "natural_solmin": {
+        "decay": 0.02742,
+        "total": 0.02839,
+        "P": 0.02799,
+        "const_shell": 0.007868
+      },
+      "disposal_mean": {
+        "decay": 0.001385,
+        "total": 0.002359,
+        "P": 0.002357,
+        "const_shell": 0.001686
+      },
+      "disposal_solmin": {
+        "decay": 0.003956,
+        "total": 0.004931,
+        "P": 0.004919,
+        "const_shell": 0.003006
+      }
+    }
+  },
+  "P3_point_target_rate_513_A0.07_per_yr": 1.048e-06,
+  "P3_point_target_16p15yr_A0.07": 1.693e-05,
+  "P3_size_factor_intact10_vs_point": 167.8,
+  "P4_scale_1to10cm_per_catalogued_fragment": 140.4,
+  "P4": {
+    "rate_513_per_yr_tumble": 0.0002171,
+    "rate_390band_per_yr_tumble": 6.529e-05,
+    "natural_mean": {
+      "N": 0.003674,
+      "Pc": 0.003667,
+      "N_small_1to10cm_part": 9.939e-05,
+      "N_catalogued_part": 0.003575,
+      "Pc_flight_area": 0.003222
+    },
+    "natural_solmin": {
+      "N": 0.0105,
+      "Pc": 0.01044,
+      "N_small_1to10cm_part": 0.000284,
+      "N_catalogued_part": 0.01021,
+      "Pc_flight_area": 0.009177
+    },
+    "disposal_mean": {
+      "N": 0.0005297,
+      "Pc": 0.0005296,
+      "N_small_1to10cm_part": 1.392e-05,
+      "N_catalogued_part": 0.0005158,
+      "Pc_flight_area": 0.0004653
+    },
+    "disposal_solmin": {
+      "N": 0.001513,
+      "Pc": 0.001512,
+      "N_small_1to10cm_part": 3.977e-05,
+      "N_catalogued_part": 0.001474,
+      "Pc_flight_area": 0.001329
+    }
+  },
+  "P4_sensitivity_intact_area": {
+    "Aint1": {
+      "natural_mean": 0.000682,
+      "natural_solmin": 0.001947,
+      "disposal_mean": 9.801e-05,
+      "disposal_solmin": 0.00028
+    },
+    "Aint10": {
+      "natural_mean": 0.003667,
+      "natural_solmin": 0.01044,
+      "disposal_mean": 0.0005296,
+      "disposal_solmin": 0.001512
+    },
+    "Aint30": {
+      "natural_mean": 0.009649,
+      "natural_solmin": 0.02732,
+      "disposal_mean": 0.001398,
+      "disposal_solmin": 0.003988
+    }
+  },
+  "P5": {
+    "tau_band_mean_yr": 2.056,
+    "tau_band_solmin_yr": 5.874,
+    "dhdt_mean_km_per_yr": 12.16,
+    "N0": 713.0,
+    "S_equilibrium_per_yr": 347.0,
+    "alpha_per_obj_yr": 4.198e-06,
+    "S_crit_per_yr": 14090.0,
+    "N_crit": 57930.0,
+    "S_crit_over_S_eq": 41.0,
+    "collisions_per_yr_now": 0.02137,
+    "inputs": {
+      "sigma_m2": 4.0,
+      "F_fragments": 100.0,
+      "B_kg_m2": 77.9
+    },
+    "tau_band_fragment_B20_mean_yr": 0.528
+  },
+  "P6": {
+    "400km": {
+      "H_km": 58.515,
+      "rho": 3.725e-12,
+      "t_H_yr_B77.9": 0.746
+    },
+    "513km": {
+      "H_km": 63.822,
+      "rho": 5.683e-13,
+      "t_H_yr_B77.9": 5.289
+    },
+    "800km": {
+      "H_km": 124.64,
+      "rho": 1.17e-14,
+      "t_H_yr_B77.9": 491.621
+    }
+  },
+  "text": {
+    "ratio_1to10cm_per_catalogued": 31.6,
+    "ratio_1mm_per_catalogued": 4847.0,
+    "sigma_eff_0.07_vs_10_m2": 11.74,
+    "flux_513_m2_yr": 1.498e-05,
+    "flux_390band_m2_yr": 4.678e-06,
+    "point_rate_390band_A0.07": 3.275e-07,
+    "S_crit_over_S_eq_unrounded": 40.6,
+    "F_for_critical_now": 4060.0,
+    "P5_wing_hits_2yr": 4.288e-06,
+    "reduction_disposal_mean": 4.5,
+    "reduction_disposal_solmin": 5.8,
+    "gcat_fraction_of_discos_catalogued": 0.727
+  }
+}

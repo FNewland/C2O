@@ -1,0 +1,236 @@
+{
+ "rows": [
+  {
+   "part": "Ceramic chip capacitor",
+   "N": 140,
+   "lambda_g": 0.0017,
+   "pi_Q": 3.0,
+   "category": "Capacitor ceramic chip CDR",
+   "lambda": 0.714,
+   "share": 0.28244743471271067
+  },
+  {
+   "part": "Chip resistor",
+   "N": 90,
+   "lambda_g": 0.0018,
+   "pi_Q": 3.0,
+   "category": "Resistor film chip RM",
+   "lambda": 0.486,
+   "share": 0.19225413623302154
+  },
+  {
+   "part": "SDRAM 1 Gbit x16 (3 devices: 32 data + 16 RS check bits)",
+   "N": 3,
+   "lambda_g": 0.011,
+   "pi_Q": 10.0,
+   "category": "DRAM 256K-1MB (largest listed)",
+   "lambda": 0.33,
+   "share": 0.13054293201007636
+  },
+  {
+   "part": "TCXO (oscillator IC)",
+   "N": 1,
+   "lambda_g": 0.017,
+   "pi_Q": 10.0,
+   "category": "Linear MOS 101-300 transistors",
+   "lambda": 0.17,
+   "share": 0.06724938921731206
+  },
+  {
+   "part": "NOR flash 16 MiB (images, config, S15 stores)",
+   "N": 1,
+   "lambda_g": 0.012,
+   "pi_Q": 10.0,
+   "category": "PROM/EEPROM 256K-1MB (largest listed)",
+   "lambda": 0.12,
+   "share": 0.047470157094573216
+  },
+  {
+   "part": "NAND flash 2 GB mass memory",
+   "N": 1,
+   "lambda_g": 0.012,
+   "pi_Q": 10.0,
+   "category": "PROM/EEPROM 256K-1MB (largest listed)",
+   "lambda": 0.12,
+   "share": 0.047470157094573216
+  },
+  {
+   "part": "Power MOSFET (SEL switch, input protection)",
+   "N": 3,
+   "lambda_g": 0.049,
+   "pi_Q": 0.7,
+   "category": "Si FET <= 400 MHz",
+   "lambda": 0.1029,
+   "share": 0.04070565970859654
+  },
+  {
+   "part": "Reflow solder joints",
+   "N": 2600,
+   "lambda_g": 3.5e-05,
+   "pi_Q": 1.0,
+   "category": "Connection, reflow solder",
+   "lambda": 0.091,
+   "share": 0.03599820246338469
+  },
+  {
+   "part": "Switching diode",
+   "N": 6,
+   "lambda_g": 0.012,
+   "pi_Q": 0.7,
+   "category": "Diode, switching",
+   "lambda": 0.0504,
+   "share": 0.019937465979720754
+  },
+  {
+   "part": "Rectangular connector (stack, debug)",
+   "N": 2,
+   "lambda_g": 0.025,
+   "pi_Q": 1.0,
+   "category": "Connector rectangular",
+   "lambda": 0.05,
+   "share": 0.019779232122738844
+  },
+  {
+   "part": "GR712RC processor",
+   "N": 1,
+   "lambda_g": 0.19,
+   "pi_Q": 0.25,
+   "category": "Microprocessor MOS up to 32 bits",
+   "lambda": 0.0475,
+   "share": 0.0187902705166019
+  },
+  {
+   "part": "Glue logic",
+   "N": 4,
+   "lambda_g": 0.01,
+   "pi_Q": 1.0,
+   "category": "Digital MOS 101-1000 gates",
+   "lambda": 0.04,
+   "share": 0.015823385698191073
+  },
+  {
+   "part": "CAN transceiver",
+   "N": 2,
+   "lambda_g": 0.017,
+   "pi_Q": 1.0,
+   "category": "Linear MOS 101-300 transistors",
+   "lambda": 0.034,
+   "share": 0.013449877843462413
+  },
+  {
+   "part": "Current-sense amplifier (SEL detection)",
+   "N": 2,
+   "lambda_g": 0.017,
+   "pi_Q": 1.0,
+   "category": "Linear MOS 101-300 transistors",
+   "lambda": 0.034,
+   "share": 0.013449877843462413
+  },
+  {
+   "part": "TCXO (crystal)",
+   "N": 1,
+   "lambda_g": 0.016,
+   "pi_Q": 2.1,
+   "category": "Quartz crystal, non-MIL",
+   "lambda": 0.033600000000000005,
+   "share": 0.013291643986480504
+  },
+  {
+   "part": "Buck converter 28.8 V -> 3.3 V",
+   "N": 1,
+   "lambda_g": 0.033,
+   "pi_Q": 1.0,
+   "category": "Linear MOS 301-1000 transistors",
+   "lambda": 0.033,
+   "share": 0.013054293201007636
+  },
+  {
+   "part": "Buck converter 3.3 V -> 1.8 V core (WE13.2 choice)",
+   "N": 1,
+   "lambda_g": 0.033,
+   "pi_Q": 1.0,
+   "category": "Linear MOS 301-1000 transistors",
+   "lambda": 0.033,
+   "share": 0.013054293201007636
+  },
+  {
+   "part": "RS-422 transceiver (payload link)",
+   "N": 1,
+   "lambda_g": 0.017,
+   "pi_Q": 1.0,
+   "category": "Linear MOS 101-300 transistors",
+   "lambda": 0.017,
+   "share": 0.006724938921731207
+  },
+  {
+   "part": "Reset supervisor / external watchdog",
+   "N": 1,
+   "lambda_g": 0.0095,
+   "pi_Q": 1.0,
+   "category": "Linear MOS 1-100 transistors",
+   "lambda": 0.0095,
+   "share": 0.00375805410332038
+  },
+  {
+   "part": "Boot PROM 64 KiB (primary, backup)",
+   "N": 2,
+   "lambda_g": 0.012,
+   "pi_Q": 0.25,
+   "category": "PROM/EEPROM 256K-1MB",
+   "lambda": 0.006,
+   "share": 0.002373507854728661
+  },
+  {
+   "part": "SMT circuit board (8-layer)",
+   "N": 1,
+   "lambda_g": 0.0025,
+   "pi_Q": 1.0,
+   "category": "SMT circuit board",
+   "lambda": 0.0025,
+   "share": 0.000988961606136942
+  },
+  {
+   "part": "TVS diode",
+   "N": 2,
+   "lambda_g": 0.0016,
+   "pi_Q": 0.7,
+   "category": "Transient suppressor",
+   "lambda": 0.00224,
+   "share": 0.0008861095990987001
+  },
+  {
+   "part": "Tantalum chip capacitor",
+   "N": 6,
+   "lambda_g": 6.8e-05,
+   "pi_Q": 3.0,
+   "category": "Capacitor tantalum chip CWR",
+   "lambda": 0.001224,
+   "share": 0.00048419560236464686
+  },
+  {
+   "part": "Power inductor",
+   "N": 2,
+   "lambda_g": 2e-05,
+   "pi_Q": 1.0,
+   "category": "Coil, fixed inductor",
+   "lambda": 4e-05,
+   "share": 1.5823385698191075e-05
+  }
+ ],
+ "lambda_per_1e6h": 2.5279039999999995,
+ "FIT": 2527.9039999999995,
+ "MTBF_years": 45.12715519675757,
+ "R_single_3y": 0.9356827339756508,
+ "R_single_2y": 0.9566485341484509,
+ "R_cold_pair_3y_d0.1": 0.9976795154884055,
+ "R_cold_pair_3y_d0.1_D4_1500FIT": 0.9991674326152775,
+ "R_cold_pair_3y_d0.1_S6_2000FIT": 0.9985333862660248,
+ "R_cold_pair_3y_c0.99": 0.997059547673278,
+ "MC_cold_pair_3y": 0.9976775,
+ "MC_sigma": 7.611021603158811e-05,
+ "lambda_memories": 0.5700000000000001,
+ "FIT_if_memories_classB": 2014.9039999999995,
+ "FIT_if_all_passives_ER_S": 1338.6922399999996,
+ "passives_share": 0.47518576654809686,
+ "n_parts": 274
+}

@@ -1,0 +1,316 @@
+{
+ "area_by_class": {
+  "Framework": {
+   "closed": 1
+  },
+  "Spectrum": {
+   "closed": 2,
+   "finding": 4
+  },
+  "ITU": {
+   "finding": 1,
+   "planned": 1
+  },
+  "ISED": {
+   "finding": 1,
+   "closed": 1,
+   "planned": 4,
+   "open": 1
+  },
+  "Debris": {
+   "open": 2,
+   "planned": 1,
+   "closed": 2,
+   "finding": 4,
+   "n/a": 1
+  },
+  "RSSSA": {
+   "finding": 4,
+   "open": 2,
+   "planned": 2
+  },
+  "Export": {
+   "finding": 2,
+   "planned": 1,
+   "open": 1
+  },
+  "Launch": {
+   "planned": 1,
+   "finding": 1
+  },
+  "UN": {
+   "finding": 1
+  },
+  "Liability": {
+   "open": 1
+  },
+  "University": {
+   "closed": 1
+  },
+  "Close-out": {
+   "planned": 1
+  }
+ },
+ "specimen": {
+  "eirp_nominal_dBW": 6.01,
+  "eirp_capped_dBW": {
+   "S-band SAFE": -18.8,
+   "S-band LOW": -9.2,
+   "S-band HIGH": -6.2
+  },
+  "max_pfd_as_configured": -119.2,
+  "itu_altitudes_km": [
+   503.0,
+   530.0
+  ],
+  "un_register": {
+   "nodal_period_min": 94.5,
+   "inclination_deg": 97.39,
+   "apogee_km": 495,
+   "perigee_km": 493,
+   "method_note": "a from the TLE mean motion by Kepler's third law, heights a(1 +/- e) - 6378.137 km; reproducible from the published element set"
+  },
+  "designators": {
+   "S-band SAFE": "3K11G1D",
+   "S-band LOW": "49K8G1D",
+   "S-band HIGH": "99K5G1D",
+   "UHF beacon": "3K11G1D"
+  }
+ },
+ "problems": {
+  "unisat_items_remaining": 36,
+  "rsssa_items": 8,
+  "cdr_slipped_10mo": "2026-01-17",
+  "rsssa_float_after_slipped_cdr_days": -25,
+  "n_findings_volume": 20
+ },
+ "stale_rules": [
+  {
+   "id": "R02",
+   "as_of": "RR 2024",
+   "source": "ITU-RR-24 Art. 5"
+  },
+  {
+   "id": "R03",
+   "as_of": "RR 2024",
+   "source": "ITU-RR-24; IARU-INFO"
+  },
+  {
+   "id": "R04",
+   "as_of": "RR 2024",
+   "source": "ITU-RR-24 App. 1"
+  },
+  {
+   "id": "R05",
+   "as_of": "RR 2024",
+   "source": "ITU-RR-24 No. 21.16"
+  },
+  {
+   "id": "R06",
+   "as_of": "RR 2024",
+   "source": "ITU-RR-24 No. 22.1"
+  },
+  {
+   "id": "R07",
+   "as_of": "Rev. 27 (2010)",
+   "source": "IARU-CTRL"
+  },
+  {
+   "id": "R09",
+   "as_of": "RR 2024",
+   "source": "ITU-RR-24 Nos. 11.25, 11.44"
+  }
+ ],
+ "reviews": {
+  "Phase B kick-off": "2024-01-08",
+  "SRR": "2024-03-18",
+  "PDR": "2024-07-15",
+  "CDR": "2025-03-17",
+  "QR": "2026-01-19",
+  "AR": "2026-05-11",
+  "ORR": "2026-06-22",
+  "FRR": "2026-07-27",
+  "LRR": "2026-08-18",
+  "CRR": "2026-09-17",
+  "ELR": "2028-08-21",
+  "MCR": "2028-10-16"
+ },
+ "plan_early": {
+  "API (ITU filing via ISED)": "2024-08-20",
+  "ISED application by": "2025-02-19",
+  "ISED licence (pre-operational) expected": "2025-06-25"
+ },
+ "plan_late": {
+  "API (ITU filing via ISED) no earlier than": "2025-08-16",
+  "ISED application by": "2026-02-15",
+  "API lead before BIU (years)": 1.01
+ },
+ "latest_starts": {
+  "RSSSA complete application": "2025-12-23",
+  "ISED application": "2026-02-15",
+  "ISED pre-op to operational switch": "2026-06-21",
+  "RSSSA proposed-launch report": "2026-07-06"
+ },
+ "critical_item": "RSSSA complete application",
+ "days_after_CDR": {
+  "RSSSA complete application": 281,
+  "ISED application": 335,
+  "ISED pre-op to operational switch": 461,
+  "RSSSA proposed-launch report": 476
+ },
+ "rsssa_app_before_ised_app_days": 54,
+ "early_ised_app_days_before_CDR": 26,
+ "api_pref_days_after_PDR": 36,
+ "n_register": 44,
+ "by_area": {
+  "Framework": 1,
+  "Spectrum": 6,
+  "ITU": 2,
+  "ISED": 7,
+  "Debris": 10,
+  "RSSSA": 8,
+  "Export": 4,
+  "Launch": 2,
+  "UN": 1,
+  "Liability": 1,
+  "University": 1,
+  "Close-out": 1
+ },
+ "by_class": {
+  "closed": 7,
+  "finding": 18,
+  "planned": 11,
+  "open": 7,
+  "n/a": 1
+ },
+ "by_gate": {
+  "MDR": 1,
+  "SRR": 4,
+  "PDR": 8,
+  "CDR": 15,
+  "LRR": 4,
+  "ORR": 3,
+  "Phase E": 2,
+  "ELR": 2,
+  "AR": 2,
+  "Continuous": 1,
+  "CRR": 1,
+  "MCR": 1
+ },
+ "gantt": [
+  {
+   "lane": "Programme",
+   "label": "Phase B",
+   "start": "2024-01-08",
+   "end": "2024-07-15"
+  },
+  {
+   "lane": "Programme",
+   "label": "Phase C",
+   "start": "2024-07-15",
+   "end": "2025-03-17"
+  },
+  {
+   "lane": "Programme",
+   "label": "Phase D",
+   "start": "2025-03-17",
+   "end": "2026-08-20"
+  },
+  {
+   "lane": "Programme",
+   "label": "Phase E",
+   "start": "2026-08-20",
+   "end": "2028-08-20"
+  },
+  {
+   "lane": "Programme",
+   "label": "Phase F (to final report)",
+   "start": "2028-08-20",
+   "end": "2028-11-02"
+  },
+  {
+   "lane": "ITU",
+   "label": "API window (7 yr .. preferred 2 yr)",
+   "start": "2019-08-20",
+   "end": "2024-08-20"
+  },
+  {
+   "lane": "ITU",
+   "label": "Notification window (from 3 yr)",
+   "start": "2023-08-20",
+   "end": "2026-08-20"
+  },
+  {
+   "lane": "ITU",
+   "label": "API published (plan B) to bringing into use",
+   "start": "2025-08-16",
+   "end": "2026-08-20"
+  },
+  {
+   "lane": "ISED",
+   "label": "Application to licence (plan B, 126 d)",
+   "start": "2026-02-15",
+   "end": "2026-06-21"
+  },
+  {
+   "lane": "ISED",
+   "label": "Operational licence",
+   "start": "2026-06-21",
+   "end": "2028-09-03"
+  },
+  {
+   "lane": "RSSSA",
+   "label": "Decision period (180 d)",
+   "start": "2025-12-23",
+   "end": "2026-06-21"
+  },
+  {
+   "lane": "RSSSA",
+   "label": "Licence held",
+   "start": "2026-06-21",
+   "end": "2028-09-03"
+  },
+  {
+   "lane": "Export",
+   "label": "Classification (PDR to CDR)",
+   "start": "2024-07-15",
+   "end": "2025-03-17"
+  },
+  {
+   "lane": "Export",
+   "label": "Permit for shipment (AR to ship)",
+   "start": "2026-05-11",
+   "end": "2026-06-21"
+  },
+  {
+   "lane": "Debris",
+   "label": "Five-year window",
+   "start": "2028-08-20",
+   "end": "2033-08-20"
+  },
+  {
+   "lane": "Debris",
+   "label": "Residual life, solar minimum",
+   "start": "2028-09-03",
+   "end": "2032-11-04"
+  }
+ ],
+ "milestones": {
+  "Phase B kick-off": "2024-01-08",
+  "SRR": "2024-03-18",
+  "PDR": "2024-07-15",
+  "CDR": "2025-03-17",
+  "QR": "2026-01-19",
+  "AR": "2026-05-11",
+  "ORR": "2026-06-22",
+  "FRR": "2026-07-27",
+  "LRR": "2026-08-18",
+  "CRR": "2026-09-17",
+  "ELR": "2028-08-21",
+  "MCR": "2028-10-16",
+  "T-0": "2026-08-20",
+  "ISED notice": "2028-02-20",
+  "Re-entry (solar min)": "2032-11-04"
+ },
+ "check_counts_sum": 44
+}

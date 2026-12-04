@@ -1,0 +1,88 @@
+config:
+  ul_freq_mhz: 2025.0000
+  dl_freq_mhz: 2200.0000
+  tc_uplink_rate_bps: 4000
+  tiers:
+    SAFE:
+      bps: 1000
+      modulation: BPSK
+      coding: CONV_RS
+      coding_gain_db: 7.5000
+    LOW:
+      bps: 16000
+      modulation: BPSK
+      coding: CONV_RS
+      coding_gain_db: 7.5000
+    HIGH:
+      bps: 128000
+      modulation: QPSK
+      coding: RS
+      coding_gain_db: 6.0000
+  eirp_dbw_at_port: 3.0000
+  pa_ref_power_w: 2.0000
+  sc_gain_dbi: 3.0000
+  pa_levels_w: 1.000, 2.000, 5.000
+  required_eb_n0_db: 9.6000
+  transponder_power_w: 5.0000
+  transponder_hi_power_w: 11.0000
+  transponder_rx_power_w: 1.5000
+  power_lines_ttc:
+    ttc_rx: True
+    ttc_tx: False
+  cmd_loss_switch_timeout_s: 86400
+  beacon:
+    dl_freq_mhz: 437.5000
+    band_mhz: 435.000, 438.000
+    rf_power_w: 1.0000
+    sc_gain_dbi: 0.0000
+    bps: 1000
+    dc_power_w: 1.8000
+    standby_dc_power_w: 0.2000
+    eps_line: ttc_rx
+    hk_sid: 11
+    polarization_loss_db: 3.0000
+  high_min_elevation_deg: 10.0000
+  rrc_rolloff: 0.3500
+  tm_frame_length_bytes: 1115
+  stations:
+    Iqaluit: 20.0000
+    Troll: 18.5000
+    Svalbard: 21.5000
+    Inuvik: 22.0000
+    O'Higgins: 20.0000
+derived:
+  eirp_dbw: 6.0000
+  pa_ref_dbw: 3.0103
+  pa_ref_dbm: 33.0103
+  eirp_at_pa_levels_dbw: 2.990, 6.000, 9.979
+  hk_generation_bps: 1378.5000
+  hk_channel_bps: 1587.7033
+  low_duty_for_realtime_hk: 0.0992
+  safe_below_hk: True
+  sid11_bps: 7.4667
+  safe_headroom_over_sid11: 133.9286
+  beacon_burst_s: 0.2240
+  beacon_duty_pct: 0.7467
+  beacon_orbit_avg_dc_w: 0.2119
+  beacon_eirp_dbw: 0.0000
+  image_dump_s_at_high: 262.1440
+  tle_period_min: 94.4882
+  rx_energy_wh_per_orbit: 2.3622
+  rx_energy_wh_per_day: 36.0000
+  battery_capacity_wh: 100.0000
+  rx_orbit_fraction_of_battery_pct: 2.3622
+  pa_eff_at_levels_on_11w_pct: 9.091, 18.182, 45.455
+  tx_dc_low_tier_w: 5.0000
+  tx_dc_high_w: 11.0000
+  pa_eff_nominal: 0.1818
+  cmd_loss_timeout_h: 24.0000
+  rung_steps_db: 12.041, 9.031
+  dl_ul_separation_mhz: 175.0000
+checks:
+  eirp_config_minus_exact_10log2_plus_3_db: -0.0103
+  hk_channel_vs_ttc_comment_1588: 1588
+  beacon_avg_vs_ttc_comment_0p013_tx: 0.0134
+  dump_vs_ttc_comment_262p1: 262.1000
+  period_sphere_513km_min: 94.7373
+  safe_tier_bootloader_only: True
+  high_requires_antenna: True

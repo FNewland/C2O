@@ -1,0 +1,16 @@
+schema: c2o.data_manifest/1
+# Every data file shipped with c2o_struct: source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9).
+files:
+  factors:
+    file: factors.yaml
+    description: "Design and test factor tables (ECSS-E-ST-32-10C Rev.2 Corr.1, GSFC-STD-7000B, NASA-STD-5001B w/Change 3); values cited with clause and status per row"
+    licence: "Factor values are facts cited from open standards; file MIT"
+    sha256: fdf5dd46e45cac26926a8847dacd874dcc40ca11bc39af3cea74c9cf1e00fe47
+    date: 2026-12-04
+  materials:
+    file: materials.yaml
+    description: "Typical material properties used by the S1 EOSAT-1 examples (not design allowables); source per row"
+    licence: "MIT (values from books/S1 analysis scripts, CC BY 4.0, cited)"
+    sha256: 80a2fb89e0ad3a605dae893f0d3408e71216ea71b863cfa39e12ef2cab17f8c9
+    date: 2026-12-04

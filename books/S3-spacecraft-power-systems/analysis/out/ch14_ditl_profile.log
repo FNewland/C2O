@@ -1,0 +1,42 @@
+sas_orbit_avg_terminals_W                47.047 W 
+delivered_orbit_avg_W                    45.6356 W x 0.97; closed form 45.67 W (H3.2)
+closed_form_check_W                      45.6688 W 
+sas_peak_total_W                         75.9226 W 
+ch_wing_A1_Isc_max_A                     0.388762 A 
+ch_wing_A1_Voc_max_V                     54.0682 V 
+ch_wing_A1_Pmax_W                        14.2166 W 
+ch_wing_A2_Isc_max_A                     0.388762 A 
+ch_wing_A2_Voc_max_V                     54.0682 V 
+ch_wing_A2_Pmax_W                        14.2166 W 
+ch_wing_B1_Isc_max_A                     0.388762 A 
+ch_wing_B1_Voc_max_V                     54.0682 V 
+ch_wing_B1_Pmax_W                        14.2166 W 
+ch_wing_B2_Isc_max_A                     0.388762 A 
+ch_wing_B2_Voc_max_V                     54.0682 V 
+ch_wing_B2_Pmax_W                        14.2166 W 
+ch_+X_Isc_max_A                          0.378062 A 
+ch_+X_Voc_max_V                          44.5181 V 
+ch_+X_Pmax_W                             14.2165 W 
+ch_-X_Isc_max_A                          0.321779 A 
+ch_-X_Voc_max_V                          54.0682 V 
+ch_-X_Pmax_W                             14.2164 W 
+ch_+Y_Isc_max_A                          0 A 
+ch_+Y_Voc_max_V                          0 V 
+ch_+Y_Pmax_W                             0 W 
+ch_-Y_Isc_max_A                          0.230463 A 
+ch_-Y_Voc_max_V                          27.0341 V 
+ch_-Y_Pmax_W                             4.21388 W 
+ch_+Z_Isc_max_A                          0.414069 A 
+ch_+Z_Voc_max_V                          14.0648 V 
+ch_+Z_Pmax_W                             4.26497 W 
+T_exit_C                                 -48.9634 degC 
+T_max_C                                  56.9486 degC 
+wing_Vmp_exit_V                          49.6406 V cold, eclipse exit
+wing_Vmp_hot_V                           37.9027 V 
+wing_Imp_exit_A                          0 A 
+expected_orbit_min_soc_pct               86.86 % power_budget nominal EOL worst beta (N11.5)
+sunlit_surplus_Wh                        48.7216 Wh 
+deficit_energy_Wh                        12.9131 Wh load above generation
+net_simple_Wh                            35.804 Wh H6.1 35.9 Wh
+ditl_24h_cycles                          15.24  one per orbit
+ditl_24h_cycles_share_pct                0.0912631 % of the 3-year need (N6.23)

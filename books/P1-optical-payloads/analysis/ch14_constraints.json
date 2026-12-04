@@ -1,0 +1,51 @@
+{
+  "C1": {
+    "period_min": 94.49,
+    "thermal_limit_fraction": 0.318,
+    "power_duty_limit": 0.77,
+    "continuous_limit_min": 10.0,
+    "capture_s": 8.39,
+    "strip_km": 59.1,
+    "activity_booked_s": 660,
+    "cooler_lead_s": 480,
+    "solar_elevation_min_deg": 10.0,
+    "max_off_nadir_deg": 14.928,
+    "cooler_energy_per_activity_Wh_15W": 2.75,
+    "cooler_energy_per_activity_Wh_4.81W": 0.88,
+    "battery_fraction_15W": 0.0275,
+    "image_MiB_dump_s_with_allowance": 327.7,
+    "mean_pass_s_manual": 445,
+    "fraction_of_mean_pass": 0.74
+  },
+  "C2": {
+    "active_min": {
+      "COM-009 payload power-on": 25,
+      "COM-010 cooler activation": 50,
+      "COM-012 first light (excl. site wait)": 40,
+      "COM-011 calibration (excl. site wait)": 75
+    },
+    "total_active_h": 3.17,
+    "cooldown_to_ready_s": 377,
+    "settle_min": 10
+  },
+  "C3": {
+    "12 views over 1 yr": {
+      "slope_sigma_pct_per_yr": 1.003,
+      "mc": 0.993,
+      "detects_0.5_at_2sigma": false
+    },
+    "24 views over 2 yr": {
+      "slope_sigma_pct_per_yr": 0.354,
+      "mc": 0.354,
+      "detects_0.5_at_2sigma": false
+    },
+    "36 views over 3 yr": {
+      "slope_sigma_pct_per_yr": 0.193,
+      "mc": 0.193,
+      "detects_0.5_at_2sigma": true
+    },
+    "months_monthly_for_0.5pct_2sigma": 31,
+    "views_per_year_for_0.5pct_2sigma_in_1yr": 193,
+    "sigma_per_view_pct": 1.0
+  }
+}

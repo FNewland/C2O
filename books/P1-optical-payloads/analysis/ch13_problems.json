@@ -1,0 +1,48 @@
+{
+  "P13.1_slit50um": 768.2,
+  "P13.1_slit100um": 1536.4,
+  "P13.3": {
+    "uut": 0.3031,
+    "rel_sigma": 0.0224,
+    "acceptance_limit": 0.3049,
+    "pass_guard_banded": false,
+    "pass_without_guard": true,
+    "requirement": 0.2919
+  },
+  "P13.5": {
+    "stability_pct": 0.125
+  },
+  "P13.6": {
+    "pixels": 80001,
+    "lines_of_8192": 10
+  },
+  "P13.7": {
+    "sigma_focus_um_noise0.010": 0.626,
+    "ratio_to_0.005_case": 2.08
+  },
+  "P13.8": {
+    "detectable_um": 0.85
+  },
+  "P13.2": {
+    "predicted": [
+      10.9,
+      37.9
+    ],
+    "aft": [
+      10.9,
+      37.9
+    ],
+    "qualification": [
+      -4.1,
+      52.9
+    ],
+    "protoflight": [
+      0.9,
+      47.9
+    ],
+    "acceptance": [
+      5.9,
+      42.9
+    ]
+  }
+}

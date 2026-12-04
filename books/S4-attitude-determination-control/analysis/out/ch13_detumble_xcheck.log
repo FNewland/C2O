@@ -1,0 +1,15 @@
+orbit period (TLE) 5669.3 s
+independent RK4 exit: 4086 s = 0.72 orbit
+simulator DETUMBLE->COARSE_SUN: 3439 s = 0.61 orbit
+at the simulator's exit: true |w| 0.605 deg/s, published (guard) |w| 0.439 deg/s
+difference sim vs independent: -15.8 %
+  dir 0: independent 3692 s, simulator 3464 s, diff -6.2 %; at sim exit true 0.604, guard 0.428 deg/s
+  dir 1: independent 1512 s, simulator 1295 s, diff -14.3 %; at sim exit true 0.446, guard 0.476 deg/s
+  dir 2: independent 4904 s, simulator 3788 s, diff -22.7 %; at sim exit true 0.835, guard 0.415 deg/s
+  dir 3: independent 4430 s, simulator 3472 s, diff -21.6 %; at sim exit true 0.740, guard 0.373 deg/s
+  dir 4: independent 2762 s, simulator 2715 s, diff -1.7 %; at sim exit true 0.454, guard 0.483 deg/s
+  dir 5: independent 1440 s, simulator 1687 s, diff +17.2 %; at sim exit true 0.467, guard 0.485 deg/s
+  dir 6: independent 4380 s, simulator 3862 s, diff -11.8 %; at sim exit true 0.601, guard 0.416 deg/s
+  dir 7: independent 2365 s, simulator 2490 s, diff +5.3 %; at sim exit true 0.459, guard 0.489 deg/s
+spread independent 1440-4904 s (mean 3185), simulator 1295-3862 s (mean 2847)
+mean ratio sim/independent 0.930, range 0.773-1.172

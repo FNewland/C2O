@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: sim-procedure-schema-example
+title: "Canonical-step checker accepts the published example of PROCEDURE_SCHEMA.md section 2 (5 steps, 0 problems)"
+method: c2o_ait_kit.benchfns:schema_doc_example_problems
+inputs: {}
+output_unit: ""
+expected: 0
+tolerance: {abs: 0}
+citation: "C2O simulator, sim/docs/PROCEDURE_SCHEMA.md, Canonical Procedure Schema, section 2 (schema_version 1); read as a document"
+date_checked: 2026-12-04
+status: consistency
+note: "The schema the MCS ProcedureRunner loads. The tests also run the simulator's own validator as a separate process on every generated procedure."

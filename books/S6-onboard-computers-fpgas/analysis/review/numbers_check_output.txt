@@ -1,0 +1,183 @@
+2292 numeric tokens; matched to script output 2046; to number log 1899; neither 182
+UNMATCHED ch1:85 '513' … ets the board temperature range. EOSAT-1 flies at 513 km in a sun-synchronous orbit at 97.39°
+UNMATCHED ch1:85 '97.39' … T-1 flies at 513 km in a sun-synchronous orbit at 97.39° inclination (), which takes it through
+UNMATCHED ch1:87 '0.99' … d of the three-year design life shall be at least 0.99" passes it, provided the analysis metho
+UNMATCHED ch1:93 '5.2' … *[Source: SS-E-ST-10-02C Rev.1, clauses 5.2.2 and 5.2.4.]*
+UNMATCHED ch1:93 '5.2' … *[Source: SS-E-ST-10-02C Rev.1, clauses 5.2.2 and 5.2.4.]*
+UNMATCHED ch1:112 '12.40' … EOSAT-1 is a 6U Earth-observation CubeSat of 12.40 kg wet mass, flying an ocean-colour ima
+UNMATCHED ch1:112 '513' … kg wet mass, flying an ocean-colour imager from a 513 km sun-synchronous orbit; volume O1  de
+UNMATCHED ch1:179 '1.25' … T at 80 MHz, 256 MB  RAM, 2 GB flash); GR712RC at 1.25 DMIPS per MHz per core  [EXTENSION ];  
+UNMATCHED ch1:195 '0.99' …  dormant factor of 0.1 and a switching success of 0.99, the cold-redundant pair reaches 0.9980
+UNMATCHED ch1:195 '0.99804' …  success of 0.99, the cold-redundant pair reaches 0.99804 at three years ().  computes the second
+UNMATCHED ch1:197 '0.99' … d of the three-year design life shall be at least 0.99. After a transient fault that stops the
+UNMATCHED ch1:197 '0.99804' … on without ground action within 60 s. *Achieved:* 0.99804 with the assumed 2 000 FIT, and 0.99706
+UNMATCHED ch1:197 '0.99706' … chieved:* 0.99804 with the assumed 2 000 FIT, and 0.99706 with the parts-count rate of 2 528 FIT 
+UNMATCHED ch1:197 '2 528' … 000 FIT, and 0.99706 with the parts-count rate of 2 528 FIT from ; 40 s on the OBC model, which
+UNMATCHED ch1:203 '6.82' … nterim dose with the three-year dose–depth curve (6.82 krad(Si) behind 2.5 mm of aluminium) an
+UNMATCHED ch1:203 '2.5' … three-year dose–depth curve (6.82 krad(Si) behind 2.5 mm of aluminium) and proposes raising t
+UNMATCHED ch1:221 '0.99' … |  | P(OBC available, 3 yr) ≥ 0.99; recovery ≤ 60 s | 0.99804 (0.99706 at 
+UNMATCHED ch1:221 '0.99804' …  P(OBC available, 3 yr) ≥ 0.99; recovery ≤ 60 s | 0.99804 (0.99706 at the  rate); 40 s on the OBC
+UNMATCHED ch1:221 '0.99706' … ailable, 3 yr) ≥ 0.99; recovery ≤ 60 s | 0.99804 (0.99706 at the  rate); 40 s on the OBC model ()
+UNMATCHED ch1:226 '2.43' … wed load against 35 DMIPS of demand is a ratio of 2.43, the same as the 143 % growth allowance
+UNMATCHED ch1:226 '143' … IPS of demand is a ratio of 2.43, the same as the 143 % growth allowance computed from percen
+UNMATCHED ch1:226 '86 400' … ed by stepping the simulator's own clock rule for 86 400 one-second ticks, which gives the same 
+UNMATCHED ch1:242 '422' … 0-52C  | Same documents used directly; I2C and RS-422 from manufacturer documents ,  |
+UNMATCHED ch1:245 '8739.10' … SS-Q-ST-60-15C Rev.1 ; SS-Q-ST-60-03C  | NASA-STD-8739.10 parts assurance ; -INST-002 screening a
+UNMATCHED ch1:246 '8739.6' … SS-Q-ST-70-12C Rev.1 ; SS-Q-ST-70-61C  | NASA-STD-8739.6B workmanship  |
+UNMATCHED ch1:247 '133.0' … CSDS (not SS) | Packet format; time codes | CCSDS 133.0-B-2 ; CCSDS 301.0-B-4  | CCSDS recommen
+UNMATCHED ch1:247 '301.0' … cket format; time codes | CCSDS 133.0-B-2 ; CCSDS 301.0-B-4  | CCSDS recommendations are agency
+UNMATCHED ch1:251 '101' … em. The NASA CubeSat Launch Initiative's *CubeSat 101* describes a lighter development flow s
+UNMATCHED ch1:303 '8739.6' … *Answer:* -INST-002; NASA-STD-8739.6B; NASA-STD-8739.10 (with -INST-002);  (
+UNMATCHED ch1:303 '8739.10' … *Answer:* -INST-002; NASA-STD-8739.6B; NASA-STD-8739.10 (with -INST-002);  (SS-E-ST-20-40C) has
+UNMATCHED ch1:311 '1.9' … **1.9** Explain, in terms of the hardware, wh
+UNMATCHED ch2:227 '1980' … AN.** Classical CAN, standardised by Bosch in the 1980s and widely used in space through SS-E-
+UNMATCHED ch2:279 '104' … ctors.** Stacked printed circuit boards on the PC/104 pattern dominate CubeSats; backplane ca
+UNMATCHED ch3:3 '6.004' … n computer organisation helps; MIT OpenCourseWare 6.004, *Computation Structures*, covers datap
+UNMATCHED ch3:54 '1.8' … ESA quotes 1.4 DMIPS/MHz and 1.8 CoreMark/MHz for LEON3, and 1.7 DMIPS/M
+UNMATCHED ch3:54 '4.03' … more than the pipeline. Frontgrade Gaisler quotes 4.03 CoreMark/MHz for a 64-bit dual-issue NO
+UNMATCHED ch3:76 '550' … oard with two Cortex-M7 microcontrollers at up to 550 MHz drawing about 0.1 W, with an estima
+UNMATCHED ch3:88 '667' … g others, a dual-core Cortex-A9 FPGA SoC board at 667 MHz drawing under 4 W and a Cortex-A72 
+UNMATCHED ch3:88 '1.8' … 67 MHz drawing under 4 W and a Cortex-A72 card at 1.8 GHz drawing under 25 W with a 100 krad 
+UNMATCHED ch3:121 '192' … | On-chip memory | 192 KiB with  |  |
+UNMATCHED ch3:124 '1553' …  on shared pins), two CAN 2.0B, redundant MIL-STD-1553B, six UARTs, SPI and I2C masters, Ether
+UNMATCHED ch3:126 '1.8' … | Supplies | 1.8 V and 3.3 V |  |
+UNMATCHED ch3:128 '1.6 × 10-8' … ne; heavy-ion SRAM saturation cross section about 1.6 × 10-8 cm2/bit; no latch-up observed up to an 
+UNMATCHED ch3:128 '118' … 0-8 cm2/bit; no latch-up observed up to an LET of 118 MeV·cm2/mg | ,  |
+UNMATCHED ch3:129 '180' … | Process | 180 nm CMOS |  |
+UNMATCHED ch3:145 '20191213' … n Set Manual, Volume I: Unprivileged ISA, version 20191213.]*
+UNMATCHED ch3:258 '550' … | Throughput | 0.15 | 5 | 3 | 3 | A: up to 550 MHz; B: 100 DMIPS per core at 80 MHz; C
+UNMATCHED ch3:300 '3.4' … **3.4** A requirement says that a single upse
+UNMATCHED ch3:306 '3.6' … **3.6** Compute the GR712RC's DMIPS per watt 
+UNMATCHED ch3:309 '3.7' … **3.7** In , at what weight on radiation evid
+UNMATCHED ch3:316 '513' …  reports. Differences to address: orbit and dose (513 km SSO, 3 years), board design and ther
+UNMATCHED ch4:24 '422' … CXO; reset supervisor; external watchdog; CAN, RS-422 and low-speed interfaces; point-of-load
+UNMATCHED ch4:26 '192' … ontroller with error detection and correction (), 192 KiB of on-chip RAM with , timers includ
+UNMATCHED ch4:30 '256' … **SDRAM.** Manual 04 gives 256 MB of -protected RAM. The GR712RC's mem
+UNMATCHED ch4:32 '128' … lication A at _0000, Application B at _0000), the 128 KiB configuration table at _0000, and t
+UNMATCHED ch4:42 '422' … s.** Two CAN transceivers for CAN-A and CAN-B, RS-422 drivers and receivers for point-to-poin
+UNMATCHED ch4:44 '3.3' … r conversion.** Point-of-load converters make the 3.3 V and 1.8 V rails the GR712RC needs  fr
+UNMATCHED ch4:44 '1.8' … on.** Point-of-load converters make the 3.3 V and 1.8 V rails the GR712RC needs  from the bat
+UNMATCHED ch4:44 '33.6' …   from the battery bus, which runs from 24.0 V to 33.6 V with a nominal 28.8 V (). The convert
+UNMATCHED ch4:44 '28.8' … , which runs from 24.0 V to 33.6 V with a nominal 28.8 V (). The converters sit behind the uns
+UNMATCHED ch4:62 '1.8' … uctures between the two domains. The GR712RC uses 1.8 V and 3.3 V supplies ; the sequence and
+UNMATCHED ch4:62 '3.3' … tween the two domains. The GR712RC uses 1.8 V and 3.3 V supplies ; the sequence and timing co
+UNMATCHED ch4:66 '3.3' … Take a 3.3 V rail on a device specified for ±5 % a
+UNMATCHED ch4:220 '513' … - Geomagnetic field magnitude at 513 km, upper bound: 50 µT (assumed).
+UNMATCHED ch4:279 '3.3' … **4.4** A 3.3 V rail feeds a device specified for ±5 
+UNMATCHED ch4:285 '4.6' … **4.6** Complete an FM line for "watchdog sha
+UNMATCHED ch4:294 '4.9' … **4.9** Write the inspection checklist that v
+UNMATCHED ch5:19 '432 128' … evice ; the heavy-ion test of that device counted 432 128 bits of on-chip memory, check bits incl
+UNMATCHED ch5:117 '010101' … 20 \oplus 21 \oplus 22 \oplus 34 = 010100 \oplus 010101 \oplus 010110 \oplus 100010 = 110101 = 
+UNMATCHED ch5:117 '100010' … us 34 = 010100 \oplus 010101 \oplus 010110 \oplus 100010 = 110101 = 53
+UNMATCHED ch5:117 '110101' … 10100 \oplus 010101 \oplus 010110 \oplus 100010 = 110101 = 53
+UNMATCHED ch5:121 '0071' … -bit codeword, read with bit n as position n, is  0071 0012. Two error cases complete the  Fli
+UNMATCHED ch5:123 '6 332' … ve a syndrome above 38 and are flagged; the other 6 332, a fraction of 0.69, are miscorrected i
+UNMATCHED ch5:166 '4 194 304' … ne field grew to two octets. The HK store's slot, 4 194 304 bytes over 18 000 packets, is 233.0 byt
+UNMATCHED ch5:241 '25 000' … which sets a flash endurance requirement of about 25 000 cycles with margin.
+UNMATCHED ch5:245 '1011011' … **5.1** A Hamming (7,4) codeword is read as 1011011 (positions 1 to 7). Compute the syndrom
+UNMATCHED ch5:248 '5.2' … **5.2** How many check bits does a S-D code n
+UNMATCHED ch5:251 '5.3' … **5.3** An RS(12,8) code over GF(2^4) protect
+UNMATCHED ch5:261 '365.25' … nswer:* r = 0.5 × 10^4 \times 18\,000 / (3 \times 365.25 \times 86\,400) = 0.951 packets/s.
+UNMATCHED ch5:267 '563' … hree regions are not contiguous); 2 251 + 2 251 + 563 = 5 065 dumps.
+UNMATCHED ch5:269 '5.9' … **5.9** Explain in one paragraph why EOSAT-1'
+UNMATCHED ch6:32 '9.6' … | UART / RS-422 | point-to-point | 9.6 kbit/s – 10 Mbit/s | differential (RS-4
+UNMATCHED ch6:41 '1980' … N was developed by Bosch for road vehicles in the 1980s, with version 2.0 published in , and w
+UNMATCHED ch6:41 '11898' …  extension protocol  . The standard keeps the ISO 11898 data-link and physical layers and adds 
+UNMATCHED ch6:64 '11898' … *[Source: frame format of ISO 11898-1 as adopted by ; field count as in .]*
+UNMATCHED ch6:84 '255' … ror flags); a node whose transmit counter exceeds 255 goes bus-off and stops driving the bus 
+UNMATCHED ch6:84 '128' … s-off and stops driving the bus until it has seen 128 sequences of 11 recessive bits and is a
+UNMATCHED ch6:104 '134' … formats (payloads from 10 bytes for the Beacon to 134 bytes for AOCS; intervals from 1 s for 
+UNMATCHED ch6:124 '0.8473' … b. The rise from 30 % to 70 % of the supply takes 0.8473\,R_p C_b, and the specification limits 
+UNMATCHED ch6:126 '0.8473' … R_{p,\max} = \frac{t_r}{0.8473\,C_b}
+UNMATCHED ch6:154 '1990' … SpaceWire was developed in the late 1990s from the I 1355 serial link and standa
+UNMATCHED ch6:154 '1355' … ceWire was developed in the late 1990s from the I 1355 serial link and standardised by SS in ;
+UNMATCHED ch6:197 '120' … wo independent linear buses, each terminated with 120 Ω at both ends; all subsystems on both 
+UNMATCHED ch6:252 '6.4' … **6.4** Compute the link time and the overall
+UNMATCHED ch7:3 '513' … A sun-synchronous orbit at 513 km sits below the heart of the Van Alle
+UNMATCHED ch7:5 '513' … ds. It describes the particle populations seen at 513 km, the mechanisms by which they damage
+UNMATCHED ch7:9 '513' … , solar and galactic particle populations seen at 513 km SSO, including the South Atlantic An
+UNMATCHED ch7:20 '25.1' … d over the orbit, the proton flux above 10 MeV is 25.1 cm-2 s-1; 99.8 % of it is collected ins
+UNMATCHED ch7:20 '−110' … x around the SAA (latitude −55° to 10°, longitude −110° to 30°), and the spacecraft spends 6.8
+UNMATCHED ch7:20 '74.7' … bove 1 MeV come mostly from the outer-belt horns: 74.7 % of their flux is collected at latitud
+UNMATCHED ch7:97 '2.33' … .6 eV needed per pair in silicon and a density of 2.33 g/cm3, an LET of 1 MeV·cm2/mg deposits
+UNMATCHED ch7:134 '1.1' … e cyclotron used ion cocktails covering LETs from 1.1 to 67.7 MeV·cm2/mg and measured a satur
+UNMATCHED ch7:134 '67.7' … tron used ion cocktails covering LETs from 1.1 to 67.7 MeV·cm2/mg and measured a saturation cr
+UNMATCHED ch7:134 '128' … o figures are consistent: 1.6 × 10^-8 \times 432\,128 = 6.9 × 10^-3 cm2. The paper does not p
+UNMATCHED ch7:134 '1.1' … nted at every LET tested, so the onset lies below 1.1 MeV·cm2/mg.
+UNMATCHED ch7:164 '513' … ible order of magnitude for a commercial SDRAM at 513 km in quiet conditions. The simulator l
+UNMATCHED ch7:198 '4002' … leed charge from dielectrics) are given in NASA-K-4002B  and applied to the board layout in 
+UNMATCHED ch7:212 '11.3' … *Answer:* 5.63 and 1.95 krad(Si); ratings 11.3 and 3.91 krad(Si).
+UNMATCHED ch7:212 '3.91' … Answer:* 5.63 and 1.95 krad(Si); ratings 11.3 and 3.91 krad(Si).
+UNMATCHED ch7:226 '7.7' … **7.7** List the radiation tests you would as
+UNMATCHED ch8:69 '2 190' … e volume's number log. With a 24-hour scrub it is 2 190 years. Without scrubbing, the memory co
+UNMATCHED ch8:71 '105' …  with x \ll 1. A Monte Carlo of 400 trials on 2 × 105 words at x = 10^{-2} gives P_{\ge 2} = 
+UNMATCHED ch8:71 '5.8 × 10-7' … r device per day for its on-chip memory (SEU rate 5.8 × 10-7 per device per second, 34 816 words, 0.
+UNMATCHED ch8:71 '34 816' … emory (SEU rate 5.8 × 10-7 per device per second, 34 816 words, 0.5 s between accesses) ; the pa
+UNMATCHED ch8:81 '5003' … scrub when the memory-error monitor trips (, rule 5003). A flight memory controller scrubs con
+UNMATCHED ch8:195 '5003' …   +1 | SEU_DETT () |  yellow 10, red 50; S19 rule 5003 commands OBC_MEMORY_SCRUB on the memory
+UNMATCHED ch8:197 '5001' … | MEMORY_ERROR (), OBC_ROOT () | reboot; S19 rule 5001 requests OBC_DIAGNOSTIC | dump error lo
+UNMATCHED ch8:231 '8.4' … **8.4** What voter failure rate cancels the r
+UNMATCHED ch8:237 '8.6' … **8.6** Isolated OBC reboots occur at two per
+UNMATCHED ch8:240 '8.7' … **8.7** An SDRAM SI makes a block of addresse
+UNMATCHED ch8:243 '8.8' … **8.8** When does power cycling clear a SI, a
+UNMATCHED ch9:187 '398 600' … ite speed from v = \sqrt{\mu/r}\,R_E/r with \mu = 398 600.4 km3/s2, R_E = 6 371 km and h = 513 km
+UNMATCHED ch10:22 '65 536' … lds 16 bits and can implement any of the 2^{16} = 65 536 functions of four variables. Larger fam
+UNMATCHED ch10:103 '513' … ee-year design life [EOSAT1_SERIES_BASELINE] in a 513 km sun-synchronous orbit, the dose behi
+UNMATCHED ch10:103 '2.5' … 513 km sun-synchronous orbit, the dose behind the 2.5 mm aluminium-equivalent shielding the s
+UNMATCHED ch10:132 '123' … | CCSDS-123 compression front end | Payload FPGA | 
+UNMATCHED ch10:172 '123' … to a 20 GB payload memory, behind which the CCSDS-123 compressor reduces the data before stor
+UNMATCHED ch10:172 '450' … that the 244 Hz line rate was sized at an earlier 450 km altitude and that at 513 km the velo
+UNMATCHED ch10:172 '513' … s sized at an earlier 450 km altitude and that at 513 km the velocity-matched rate would be a
+UNMATCHED ch10:172 '211' … t 513 km the velocity-matched rate would be about 211 Hz; S6 sizes the interface for the conf
+UNMATCHED ch10:178 '106' … er the 35 % baseline load, the processor has 65 × 106 / 7.995 × 106 = 8.1 instructions per pi
+UNMATCHED ch10:228 '10.3' … **10.3** In , find the weight on configuration
+UNMATCHED ch10:231 '10.4' … **10.4** EOSAT-1's payload FPGA is a small des
+UNMATCHED ch10:234 '10.5' … **10.5** List four risks of reprogramming a fl
+UNMATCHED ch10:237 '123' … **10.6** A team proposes to run EOSAT-1's CCSDS-123 compressor in software on the payload c
+UNMATCHED ch11:74 '513' … IES_BASELINE]. The physics-based per-bit rate for 513 km behind 2.5 mm of aluminium comes fro
+UNMATCHED ch11:103 '513' … Worked ) gives two physics-based per-bit rates at 513 km that bracket what a real configurati
+UNMATCHED ch11:235 '108' … *Answer:* (a) 108 kbit, tolerates any number of upsets in
+UNMATCHED ch11:237 '11.6' … **11.6** How many fault injections, with no fa
+UNMATCHED ch12:178 '268 435 456' … > **Sanity check.** Bits: 2^{28} = 268 435 456 < 360 000 000 < 2^{29} = 536 870 912, s
+UNMATCHED ch12:178 '536 870 912' … ts: 2^{28} = 268 435 456 < 360 000 000 < 2^{29} = 536 870 912, so 29 is the minimum. Flip-flops: 29 +
+UNMATCHED ch12:178 '14.6' … the watchdog contract that S7 receives in Section 14.6: software must kick no earlier than 0.5
+UNMATCHED ch12:180 '14.5' … seful for testing but a hazard in flight; Section 14.5 shows what else the campaign found abou
+UNMATCHED ch12:214 '400 000' … andom distinct-or-repeated bits in a 39-bit word (400 000 intervals per case) gives the exact pro
+UNMATCHED ch12:222 '1 106' … | C | 24 947 | 250 000 | 22 596 | 1 097 | 1 106.9 | 1 169.7 |
+UNMATCHED ch12:222 '1 169' … C | 24 947 | 250 000 | 22 596 | 1 097 | 1 106.9 | 1 169.7 |
+UNMATCHED ch12:273 '123456789' … esses one byte per clock. Using the check string "123456789", what value must the testbench expect 
+UNMATCHED ch12:305 '0.99' … **12.7** n = \ln(0.05)/\ln(0.99) = 298.1, so 299 injections with no fai
+UNMATCHED ch12:305 '298.1' … **12.7** n = \ln(0.05)/\ln(0.99) = 298.1, so 299 injections with no failure.
+UNMATCHED ch12:309 '15.8' … **12.9** Period 1/63.3 MHz = 15.8 ns; plus 4 ns gives 19.8 ns, so about 5
+UNMATCHED ch12:309 '19.8' … .9** Period 1/63.3 MHz = 15.8 ns; plus 4 ns gives 19.8 ns, so about 50.5 MHz.
+UNMATCHED ch13:25 '8739.10' … on requirements and its derating rules . NASA-STD-8739.10 sets the parts assurance requirements a
+UNMATCHED ch13:27 '38535' … y and space microcircuits are procured to MIL-PRF-38535 classes (Class S or V for space, Class 
+UNMATCHED ch13:71 '1.65' … ctive plus 50 mW static, so 1.25 W at 80 MHz; VDD 1.65 to 1.95 V recommended, 2.4 V absolute m
+UNMATCHED ch13:145 '7.5' … ine. The strap adds mass and an assembly step for 7.5 K more and is not needed.
+UNMATCHED ch13:182 '8739.6' … es, inspection criteria, rework limits . NASA-STD-8739.6B is the NASA counterpart that invokes t
+UNMATCHED ch13:208 '4002' …  that can upset or damage nearby circuits. NASA-K-4002B gives the design guidelines: ground ev
+UNMATCHED ch13:230 '0.99804' …  pair's three-year reliability with c = 0.99 from 0.99804 to 0.99706. The redundancy conclusions 
+UNMATCHED ch13:284 '1.72 × 10-8' … ocessor's core supply. Take copper resistivity as 1.72 × 10-8 Ω·m. (a) What is its resistance? (b) Ho
+UNMATCHED ch13:302 '1.72× 10^-8' … [(0.15 + 0.025)^2 - 0.15^2] mm2 = 0.0255 mm2; R = 1.72× 10^-8 \times 1.6× 10^-3 / 2.55× 10^-8 = 1.08 
+UNMATCHED ch13:306 '1013' …  105 s, about 2.9 days. (b) R = V/I = 1 / 10-13 = 1013 Ω; any practical bleed resistor (megohm
+UNMATCHED ch14:47 '14.5' … clause fails on the integrated simulator (Section 14.5.3); the rest await hardware.
+UNMATCHED ch14:57 '0.99706' … ication back ≤ 60 s after a hang | A done (Ch 13: 0.99706 with c = 0.99); T **fails on the integr
+UNMATCHED ch14:62 '7 839' … tern test; scrub period measured | A done (Ch 12: 7 839 and 14 820 cases); T open |
+UNMATCHED ch14:62 '14 820' …  scrub period measured | A done (Ch 12: 7 839 and 14 820 cases); T open |
+UNMATCHED ch14:75 '422' …  frames with a bus analyser on both buses; the RS-422 link to the payload is looped back; the
+UNMATCHED ch14:84 '59.9' … rms, with the workmanship spectrum governing from 59.9 Hz to 667 Hz (). The same tool gives V1
+UNMATCHED ch14:84 '667' … he workmanship spectrum governing from 59.9 Hz to 667 Hz (). The same tool gives V1 and S1 th
+UNMATCHED ch14:129 '1012' … SUMPTION: an illustrative value], 100 events need 1012 protons/cm2, which at a facility flux o
+UNMATCHED ch14:143 '422' … d through its real electrical interfaces (CAN, RS-422, the pulse-per-second line, its power i
+UNMATCHED ch14:205 '250 000' … le, and to RTL simulation, where 's scrubber took 250 000 visits in under ten seconds.
+UNMATCHED ch14:223 '422' … t/s [EXTENSION ], bus selection by command (); RS-422 to the payload | S7 | Ch 6 |
+UNMATCHED ch14:243 '123456789' … routine reproduces the standard check value  for "123456789" (); the ground computation uses a diff
+UNMATCHED ch14:259 '14.1' … **14.1** EOSAT-1's OBC is built as an EM and t
+UNMATCHED ch14:265 '14.4' … **14.4** A HIL bench steps the simulator at 1 
+UNMATCHED ch14:267 '14.5' … **14.5** Write a fault-injection test case for
+UNMATCHED ch14:271 '14.7' … **14.7** List six items from  that S7 needs be
+UNMATCHED ch14:275 '14.1' … **14.1** Random vibration and thermal vacuum: 
+UNMATCHED ch14:281 '14.4' … **14.4** Up to 1 s old in true simulator state
+UNMATCHED ch14:283 '14.5' … **14.5** Stimulus: inject an uncorrectable err
+UNMATCHED ch14:285 '2 301' … **14.6** n = \ln(0.10)/\ln(0.999) = 2 301.4, so 2 302 injections.
+UNMATCHED ch14:287 '14.7' … **14.7** Memory map, memory protection and scr

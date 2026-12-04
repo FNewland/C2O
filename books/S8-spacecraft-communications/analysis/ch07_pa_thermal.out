@@ -1,0 +1,26 @@
+mass                              0.30
+cp                              900.00
+C_J_per_K                       270.00
+G                                 0.80
+tau_s                           337.50
+rx_w                              1.50
+q_tx_tcs_w                        9.35
+q_tx_physics_w                    9.00
+sink20 {'T_rx_only': 21.88, 'T_steady_tx': 33.56, 'T_after_600s': 31.59, 'T_after_600s_euler': 31.59, 'T_max_3_passes': 31.64}
+sink40 {'T_rx_only': 41.88, 'T_steady_tx': 53.56, 'T_after_600s': 51.59, 'T_after_600s_euler': 51.59, 'T_max_3_passes': 51.64}
+final_dissipation_w               6.00
+tj_at_yellow                    103.00
+tj_margin_yellow                 47.00
+tj_at_red                       113.00
+tj_margin_red                    37.00
+rejection_needed_2nd_db          35.00
+rejection_needed_3rd_db          30.00
+butter_order                      8.00
+butter_att_2nd                   39.28
+butter_att_3rd                   67.46
+cheb_order                        6.00
+cheb_att_2nd                     38.41
+cheb_att_3rd                     62.39
+butter_att_passband_edge          0.95
+butter_att_2200                   0.53
+cheb_att_max_passband             0.10

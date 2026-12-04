@@ -1,0 +1,99 @@
+== we31
+   lambda_ais_m                               1.8509
+   quarter_wave_ais_m                         0.4627
+   half_wave_ais_m                            0.9254
+   lambda_uhf_m                               0.6852
+   quarter_wave_uhf_m                         0.1713
+   geometry_uhf_element_m                     0.1700
+   uhf_check_rel_diff                         0.0077
+   ais_monopole_in_uhf_wavelengths            0.6753
+   ais_monopole_in_sband_wavelengths          3.3956
+   bus_z_over_lambda                          0.1977
+== D_short
+   linear                                     1.5000
+   dbi                                        1.7609
+== D_half_wave
+   linear                                     1.6409
+   dbi                                        2.1509
+D_closed_short_dbi                           1.7609
+D_closed_half_dbi                            2.1508
+== pol
+   mean_power_loss_db                         3.0103
+   median_loss_db                             3.0103
+   mean_of_db_loss                            6.0208
+   p_loss_gt_10db                             0.2048
+   p_loss_gt_20db                             0.0638
+   linear_vs_circular_db                      3.0103
+   check_p_gt_10db_analytic                   0.2048
+   p_both_gt_10db_independent                 0.0420
+   p_both_gt_20db_independent                 0.0041
+== footprint
+   iso_min_dbm                                -109.9266
+   iso_max_dbm                                -95.8700
+   iso_spread_db                              14.0566
+   iso_area_frac_ge_iso_horizon               1.0000
+   mono_x_min_dbm                             -117.9955
+   mono_x_max_dbm                             -93.7191
+   mono_x_spread_db                           24.2764
+   mono_x_area_frac_ge_iso_horizon            0.6519
+   mono_z_min_dbm                             -193.7191
+   mono_z_max_dbm                             -101.1419
+   mono_z_spread_db                           92.5772
+   mono_z_area_frac_ge_iso_horizon            0.9984
+   diversity_min_dbm                          -108.7410
+   diversity_max_dbm                          -93.7191
+   diversity_spread_db                        15.0219
+   diversity_area_frac_ge_iso_horizon         1.0000
+== gains
+   z_at_nadir_dbi                             -95.1098
+   z_at_limb_dbi                              1.1856
+   x_at_nadir_dbi                             2.1509
+   x_at_limb_alongtrack_dbi                   -8.0692
+   x_at_limb_crosstrack_dbi                   2.1509
+   z_theta_at_limb_deg                        112.2592
+   x_theta_at_limb_alongtrack_deg             22.2592
+   diversity_min_gain_dbi                     -1.8890
+   diversity_min_gain_eta_deg                 44.9903
+   diversity_min_gain_phi_deg                 0.0000
+   diversity_min_gain_ground_km               535.9827
+   diversity_area_frac_ge_0dbi                0.9529
+== tilt_cases
+   minusX_20                                  {'diversity_min_gain_dbi': -4.067662091045304, 'diversity_worst_minus_iso_horizon_db': -1.3947525996142645, 'diversity_spread_db': 17.6022373382162, 'area_frac_ge_0dbi': 0.714091110812026, 'area_frac_ge_iso_horizon': 0.917725991755428}
+   plusY_12                                   {'diversity_min_gain_dbi': -1.889171046401536, 'diversity_worst_minus_iso_horizon_db': 0.15930334272529478, 'diversity_spread_db': 16.04818139587664, 'area_frac_ge_0dbi': 0.9356447161759249, 'area_frac_ge_iso_horizon': 1.0}
+isoflux_horizon_db                           14.1226
+diversity_worst_minus_iso_horizon_db         1.1856
+== diversity_worst_at
+   eta_deg                                    67.7401
+   phi_deg                                    0.0000
+   elev_ground_deg                            0.1782
+== ship_dipole
+   ship_gain_nadir_dbi                        -97.8491
+   ship_gain_10deg_dbi                        1.9566
+   ship_gain_30deg_dbi                        0.3900
+   ship_gain_60deg_dbi                        -5.4299
+   div_with_ship_min_dbm_excl_5deg_cone       -114.6844
+   div_with_ship_max_dbm                      -98.1379
+   div_with_ship_at_horizon_crosstrack_dbm    -105.6249
+== aperture
+   pz_face_1575_dbi                           8.9447
+   px_face_1575_dbi                           14.5795
+   patch_spacing_half_lambda_1575_m           0.0951
+   array_2x2_footprint_m                      0.1903
+   iceye_dbi_ideal                            42.2183
+   iceye_bw_az_deg                            0.5562
+   iceye_bw_el_deg                            4.4500
+   iceye_check_beam_solid_angle_dbi           42.2183
+   endfire_len_10dbi_1090_m                   0.6876
+   endfire_len_10dbi_1090_lambda              2.5000
+   refl_0p1m_183GHz_dbi                       43.4518
+   refl_0p1m_183GHz_hpbw_deg                  1.1448
+   refl_0p1m_183GHz_footprint_km              10.2504
+== mismatch
+   rl6                                        {'gamma': 0.5011872336272722, 'vswr': 3.00952047507449, 'mismatch_loss_db': 1.2562757749181508}
+   rl10                                       {'gamma': 0.31622776601683794, 'vswr': 1.924950591148529, 'mismatch_loss_db': 0.4575749056067512}
+   rl15                                       {'gamma': 0.1778279410038923, 'vswr': 1.4325808425575168, 'mismatch_loss_db': 0.13955433882055845}
+   rl20                                       {'gamma': 0.1, 'vswr': 1.2222222222222223, 'mismatch_loss_db': 0.04364805402450088}
+array_half_lambda_mm_9p65                    15.5333
+array_elements_3p2x0p4_half_lambda           5304.9730
+sband_patch_eff_area_cm2                     29.4840
+ais_monopole_eff_area_m2_at_0dbi             0.2726

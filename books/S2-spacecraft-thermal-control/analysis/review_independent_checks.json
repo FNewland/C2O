@@ -1,0 +1,54 @@
+{
+ "eclipse_fraction_beta_20.75": 0.3672425,
+ "eclipse_fraction_beta_31.17": 0.3540225,
+ "eclipse_fraction_beta_0": 0.3763375,
+ "F_nadir_MC": 0.8570165,
+ "F_side_MC": 0.26495,
+ "F_nadir_closed_sin2": 0.8565120688450191,
+ "F_sphere_closed": 0.3106009958084646,
+ "F_sphere_MC_orient_avg": 0.3147620833333333,
+ "mli_eps_eff_N20_eps0.03": 0.000725163161711386,
+ "single_node_hot_C": [
+  23.686260290598852,
+  23.68626002428482
+ ],
+ "single_node_nominal_C": [
+  7.05326052876967,
+  7.053260253455846
+ ],
+ "single_node_cold_C": [
+  -11.190951669739434,
+  -11.190951794306443
+ ],
+ "obc_tau_s": 481.45557415559585,
+ "obc_authority_K": 6.113721576578995,
+ "battery_authority_K": 26.666666666666668,
+ "two_node_dt_crit_eig_vs_experiment_s": [
+  276.38058201517055,
+  276.59881960434177
+ ],
+ "perp_squares_MC": [
+  0.1984812840723418,
+  0.0009083464981144172
+ ],
+ "px_alpha_eps": [
+  0.7102,
+  0.8689
+ ],
+ "mz_alpha_eps": [
+  0.2795,
+  0.914
+ ],
+ "cell_alpha_drop_K_over_S": 0.2139672299779574,
+ "stuck_rate_K_per_min": {
+  "battery": 0.888888888888889,
+  "obc": 0.7619047619047619,
+  "catbed": 14.399999999999999
+ },
+ "S_perihelion_aphelion": [
+  1407.6506342139783,
+  1316.6305713201705
+ ],
+ "cooler_carnot_cop": 9.56111111111111,
+ "T_plate_alpha_eps_1_K": 393.60589767130836
+}

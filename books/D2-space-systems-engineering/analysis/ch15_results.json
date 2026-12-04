@@ -1,0 +1,408 @@
+{
+ "problems": {
+  "P15.3": {
+   "SRR": 0.0,
+   "PDR": 0.0,
+   "CDR": 0.05,
+   "QR": 0.61,
+   "AR": 0.82,
+   "ORR": 0.89
+  },
+  "P15.8": {
+   "labour": 9412.731006160164,
+   "se_lo": 941.2731006160164,
+   "se_hi": 1411.9096509240246,
+   "per_doc_lo": 78.43942505133471,
+   "per_doc_hi": 117.65913757700206
+  },
+  "SRR_to_PDR_months": 3.909650924024641
+ },
+ "date": "2026-12-01",
+ "documents": {
+  "n_full": 35,
+  "n_tailored": 12,
+  "dropped": [
+   "Interface definition document",
+   "Configuration status accounting report"
+  ],
+  "generated": [
+   "Technical budget",
+   "Specification tree",
+   "Requirements traceability matrix",
+   "Verification control document",
+   "Interface identification document",
+   "Product tree",
+   "Configuration item list"
+  ],
+  "by_target": {
+   "1": [
+    "System engineering plan",
+    "Project management plan",
+    "Configuration management plan",
+    "Risk management policy and plan",
+    "Product assurance plan"
+   ],
+   "2": [
+    "Specification tree",
+    "Requirements justification file",
+    "Technical requirements specification"
+   ],
+   "3": [
+    "Requirements traceability matrix",
+    "Verification control document"
+   ],
+   "4": [
+    "Technology matrix",
+    "Design definition file",
+    "Function tree",
+    "Design justification file",
+    "Trade-off report",
+    "Product tree"
+   ],
+   "5": [
+    "Technical budget",
+    "Configuration item list"
+   ],
+   "6": [
+    "Interface requirements document",
+    "Interface control document",
+    "Interface identification document"
+   ],
+   "7": [
+    "Verification plan"
+   ],
+   "8": [
+    "Test reports",
+    "Review-of-design reports"
+   ],
+   "9": [
+    "Technology plan",
+    "Risk register",
+    "Critical items list",
+    "Nonconformance reports"
+   ],
+   "10": [
+    "Work breakdown structure",
+    "Cost estimate and cost reports",
+    "Schedule and schedule reports"
+   ],
+   "11": [
+    "Operations plan and procedures"
+   ],
+   "12": [
+    "Disposal plan"
+   ]
+  },
+  "n_merged_targets": 9,
+  "reduction_ratio": 2.9166666666666665,
+  "reviews_full": 11,
+  "boards": [
+   "B1 SRR/PDR",
+   "B2 CDR",
+   "B3 AR/ORR",
+   "B4 FRR"
+  ],
+  "polls": [
+   "P1 launch poll",
+   "P2 commissioning poll",
+   "P3 end-of-life poll"
+  ]
+ },
+ "effort": {
+  "members": 12,
+  "h_per_week": 8.0,
+  "weeks_per_year": 40,
+  "years_KO_to_T0": 2.614647501711157,
+  "labour_h": 10040.246406570843,
+  "se_h_lo": 1004.0246406570843,
+  "se_h_hi": 1506.0369609856264,
+  "se_h_per_doc_lo": 83.66872005475703,
+  "se_h_per_doc_hi": 125.50308008213553,
+  "se_fte_people_lo": 1.2,
+  "se_fte_people_hi": 1.8
+ },
+ "turnover": {
+  "stay_months": 24.0,
+  "reviews": {
+   "SRR": {
+    "months_before_T0": 29.075975359342916,
+    "fraction_still_present": 0.0,
+    "mc": 0.0
+   },
+   "PDR": {
+    "months_before_T0": 25.166324435318277,
+    "fraction_still_present": 0.0,
+    "mc": 0.0
+   },
+   "CDR": {
+    "months_before_T0": 17.117043121149898,
+    "fraction_still_present": 0.2867898699520876,
+    "mc": 0.28784
+   },
+   "QR": {
+    "months_before_T0": 6.997946611909651,
+    "fraction_still_present": 0.7084188911704312,
+    "mc": 0.708315
+   },
+   "AR": {
+    "months_before_T0": 3.3182751540041067,
+    "fraction_still_present": 0.8617385352498289,
+    "mc": 0.86288
+   },
+   "ORR": {
+    "months_before_T0": 1.9383983572895278,
+    "fraction_still_present": 0.919233401779603,
+    "mc": 0.91983
+   }
+  },
+  "term_boundaries": [
+   "2024-05-01",
+   "2024-09-01",
+   "2025-01-01",
+   "2025-05-01",
+   "2025-09-01",
+   "2026-01-01",
+   "2026-05-01"
+  ],
+  "n_boundaries": 7
+ },
+ "full": [
+  [
+   "System engineering plan",
+   "E-ST-10 Annex D",
+   1,
+   false
+  ],
+  [
+   "Technology plan",
+   "E-ST-10 Annex E",
+   9,
+   false
+  ],
+  [
+   "Technology matrix",
+   "E-ST-10 Annex F",
+   4,
+   false
+  ],
+  [
+   "Design definition file",
+   "E-ST-10 Annex G",
+   4,
+   false
+  ],
+  [
+   "Function tree",
+   "E-ST-10 Annex H",
+   4,
+   false
+  ],
+  [
+   "Technical budget",
+   "E-ST-10 Annex I",
+   5,
+   true
+  ],
+  [
+   "Specification tree",
+   "E-ST-10 Annex J",
+   2,
+   true
+  ],
+  [
+   "Design justification file",
+   "E-ST-10 Annex K",
+   4,
+   false
+  ],
+  [
+   "Trade-off report",
+   "E-ST-10 Annex L",
+   4,
+   false
+  ],
+  [
+   "Requirements traceability matrix",
+   "E-ST-10 Annex N",
+   3,
+   true
+  ],
+  [
+   "Requirements justification file",
+   "E-ST-10 Annex O",
+   2,
+   false
+  ],
+  [
+   "Technical requirements specification",
+   "E-ST-10-06",
+   2,
+   false
+  ],
+  [
+   "Verification plan",
+   "E-ST-10-02",
+   7,
+   false
+  ],
+  [
+   "Verification control document",
+   "E-ST-10-02",
+   3,
+   true
+  ],
+  [
+   "Test reports",
+   "E-ST-10-02",
+   8,
+   false
+  ],
+  [
+   "Review-of-design reports",
+   "E-ST-10-02",
+   8,
+   false
+  ],
+  [
+   "Interface requirements document",
+   "E-ST-10-24",
+   6,
+   false
+  ],
+  [
+   "Interface control document",
+   "E-ST-10-24",
+   6,
+   false
+  ],
+  [
+   "Interface definition document",
+   "E-ST-10-24",
+   0,
+   false
+  ],
+  [
+   "Interface identification document",
+   "E-ST-10-24",
+   6,
+   true
+  ],
+  [
+   "Project management plan",
+   "M-ST-10",
+   1,
+   false
+  ],
+  [
+   "Product tree",
+   "M-ST-10",
+   4,
+   true
+  ],
+  [
+   "Work breakdown structure",
+   "M-ST-10",
+   10,
+   false
+  ],
+  [
+   "Configuration management plan",
+   "M-ST-40",
+   1,
+   false
+  ],
+  [
+   "Configuration item list",
+   "M-ST-40",
+   5,
+   true
+  ],
+  [
+   "Configuration status accounting report",
+   "M-ST-40",
+   0,
+   false
+  ],
+  [
+   "Cost estimate and cost reports",
+   "M-ST-60",
+   10,
+   false
+  ],
+  [
+   "Schedule and schedule reports",
+   "M-ST-60",
+   10,
+   false
+  ],
+  [
+   "Risk management policy and plan",
+   "M-ST-80",
+   1,
+   false
+  ],
+  [
+   "Risk register",
+   "M-ST-80",
+   9,
+   false
+  ],
+  [
+   "Product assurance plan",
+   "Q-ST-10 Annex A",
+   1,
+   false
+  ],
+  [
+   "Critical items list",
+   "Q-ST-10",
+   9,
+   false
+  ],
+  [
+   "Nonconformance reports",
+   "Q-ST-10-09",
+   9,
+   false
+  ],
+  [
+   "Operations plan and procedures",
+   "O1 Ch 7, 12",
+   11,
+   false
+  ],
+  [
+   "Disposal plan",
+   "O1 Ch 19",
+   12,
+   false
+  ]
+ ],
+ "tailored": {
+  "1": "Project and SE plan (SEP, CM, risk and PA sections)",
+  "2": "Requirement baseline (YAML, with rationale)",
+  "3": "RTM and VCD (generated from 2)",
+  "4": "Design file (definition, justification, trades, trees)",
+  "5": "Technical budgets (generated, with history)",
+  "6": "Interface control document set",
+  "7": "Verification and AIT plan",
+  "8": "Test and analysis reports",
+  "9": "Risk, RFD/RFW and NCR log",
+  "10": "Schedule and cost sheet",
+  "11": "Operations plan and cards",
+  "12": "Licensing, disposal and launch compliance file"
+ },
+ "reviews_map": {
+  "SRR": "B1 SRR/PDR",
+  "PDR": "B1 SRR/PDR",
+  "CDR": "B2 CDR",
+  "QR": "B3 AR/ORR",
+  "AR": "B3 AR/ORR",
+  "ORR": "B3 AR/ORR",
+  "FRR": "B4 FRR",
+  "LRR": "P1 launch poll",
+  "CRR": "P2 commissioning poll",
+  "ELR": "P3 end-of-life poll",
+  "MCR": "P3 end-of-life poll"
+ }
+}

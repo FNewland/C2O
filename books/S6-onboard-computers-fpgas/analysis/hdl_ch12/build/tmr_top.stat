@@ -1,0 +1,60 @@
+
+7. Printing statistics.
+
+=== $paramod\maj3\N=s32'00000000000000000000000000010000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       64 wire bits
+        4 public wires
+       64 public wire bits
+        4 ports
+       64 port bits
+       16 cells
+       16   SB_LUT4
+
+=== tmr_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       38 wires
+       98 wire bits
+       38 public wires
+       98 public wire bits
+        3 ports
+       18 port bits
+       47 cells
+        1   $scopeinfo
+       14   SB_CARRY
+       16   SB_DFFSR
+       16   SB_LUT4
+        1 submodules
+        1   $paramod\maj3\N=s32'00000000000000000000000000010000
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       63 tmr_top
+       16 $paramod\maj3\N=s32'00000000000000000000000000010000
+
+        +----------Count including submodules.
+        | 
+       42 wires
+      162 wire bits
+       42 public wires
+      162 public wire bits
+        7 ports
+       82 port bits
+        - memories
+        - memory bits
+        - processes
+       63 cells
+        1   $scopeinfo
+       14   SB_CARRY
+       16   SB_DFFSR
+       32   SB_LUT4
+        1 submodules
+        1   $paramod\maj3\N=s32'00000000000000000000000000010000
+

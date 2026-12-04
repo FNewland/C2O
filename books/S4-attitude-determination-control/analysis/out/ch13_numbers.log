@@ -1,0 +1,23 @@
+== zero-failure sample size n = ceil(ln(1-C)/ln(p)) ==
+content 0.95, confidence 0.95: n = 59; check 1 - p^n = 0.9515
+content 0.99, confidence 0.95: n = 299; check 1 - p^n = 0.9505
+content 0.99, confidence 0.99: n = 459; check 1 - p^n = 0.9901
+content 0.9973, confidence 0.95: n = 1109; check 1 - p^n = 0.9501
+== allowing one failure (second-largest as bound): smallest n with P(X<=1) <= 1-C ==
+content 0.99, confidence 0.95, one exceedance allowed: n = 473
+== Clopper-Pearson upper bound on exceedance probability, 0 failures in 299 ==
+95 % upper bound: 0.00997
+== SECULAR detumble (closed-form e-fold 150 s in aocs_basic._tick_secular) ==
+14 -> 0.5 deg/s: 500 s (full model 3439-4322 s; ratio 6.9-8.6)
+== Problem 13.5 timing budget at 2 Hz ==
+  MEKF propagate + ST update: 60000 cycles = 0.750 ms
+  reference + PD + allocation: 20000 cycles = 0.250 ms
+  sensor I/O and checks: 40000 cycles = 0.500 ms
+  mode logic and FDIR: 15000 cycles = 0.188 ms
+  total 1.688 ms per 500 ms cycle = 0.34 % CPU [ASSUMPTION: cycle counts]
+== checks quoted in WE13.2 and 13.1.1 ==
+mean magnitude of 3-axis Gaussian error, sigma 0.007 deg: 0.0112 deg
+FINE omega_n/2pi = 0.0127 Hz; 2 Hz control is 157 x that
+omega_n h at h = 0.5 s: 0.040
+bias 2.8e-5 deg/s vs 0.5 deg/s guard: ratio 1.79e+04
+worst exit rate 0.835 vs 0.5: 67 % above

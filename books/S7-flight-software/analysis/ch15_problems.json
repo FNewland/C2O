@@ -1,0 +1,23 @@
+{
+  "P15_5": {
+    "suite_files": 358,
+    "files_mentioning_s11": 36,
+    "files_mentioning_s11_or_schedule": 83,
+    "share_strict_pct": 10.1,
+    "share_broad_pct": 23.2
+  },
+  "P15_8": {
+    "5": {
+      "mcdc_min": 6,
+      "exhaustive": 32
+    },
+    "10": {
+      "mcdc_min": 11,
+      "exhaustive": 1024
+    },
+    "20": {
+      "mcdc_min": 21,
+      "exhaustive": 1048576
+    }
+  }
+}

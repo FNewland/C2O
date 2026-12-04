@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: ecss-hb-60-10a-c74-low-frequency-sine
+title: "Stability contribution of a 0.005 deg sine at 0.001 rad/s over a 10 s window"
+method: c2o_adcsbud.pointing:periodic_window_change
+inputs: {amplitude: "0.005 deg", frequency_hz: 1.5915494309189535e-4, window_s: "10 s"}
+input_dims: {amplitude: angle, window_s: time}
+output_unit: deg
+expected: 5.0e-5
+tolerance: {rel: 0.01}
+citation: "ECSS Secretariat, ECSS-E-HB-60-10A Control performance guidelines, 14 December 2010, Annex C.7.4 pointing stability budget example (environmental disturbance, A1 = 0.005 deg at omega0 = 0.001 rad/s, long-term PSE B1 = 5e-5 deg for Delta t <= 10 s)"
+url: https://ecss.nl/wp-content/uploads/handbooks/ecss-e-hb/ECSS-E-HB-60-10A14Dec2010.pdf
+date_checked: 2026-12-04
+status: V
+note: "2 A sin(pi f dt) with f = omega0 / 2 pi; the handbook uses the small-angle form A omega0 dt. Computed 4.99998e-5 deg."

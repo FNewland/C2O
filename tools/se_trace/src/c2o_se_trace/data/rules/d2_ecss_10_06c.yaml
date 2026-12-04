@@ -1,0 +1,42 @@
+schema: c2o.se_trace.rules/1
+id: d2
+name: D2 Chapter 2 requirement quality rules
+source: >-
+  ECSS-E-ST-10-06C (6 March 2009) clause 8.3.3 list of terms not to be used in a requirement,
+  and the NASA Systems Engineering Handbook (NASA/SP-2016-6105 Rev 2) Appendix C checks for one
+  "shall", singularity and a quantified threshold, as applied in books/D2 analysis/ch02_requirements_metrics.py.
+url: https://ecss.nl/standard/ecss-e-st-10-06c-technical-requirements-specification/
+status: V
+date_checked: 2026-12-01
+note: >-
+  The word list is the one D2 Chapter 2 prints. The compound-requirement rule is D2's heuristic
+  (two quantified clauses joined by "and" after the verb), kept identical so that the tool and
+  the chapter give the same findings. SpaceCDF's INCOSE/EARS rule set is the other choice
+  (--rules spacecdf).
+rules:
+  - id: FORBIDDEN
+    kind: words
+    severity: error
+    words: ["and/or", "etc.", "goal", "shall be included but not limited to", "relevant",
+            "necessary", "appropriate", "as far as possible", "optimize", "minimize",
+            "maximize", "typical", "rapid", "user-friendly", "easy", "sufficient", "enough",
+            "suitable", "satisfactory", "adequate", "quick", "first rate", "best possible",
+            "great", "small", "large", "state of the art"]
+    message: "forbidden term: {terms}"
+  - id: NO-SHALL
+    kind: no_modal
+    severity: error
+    message: "no 'shall'"
+  - id: MULTI-SHALL
+    kind: multi_modal
+    severity: error
+    message: "more than one 'shall'"
+  - id: COMPOUND
+    kind: compound_d2
+    severity: warning
+    message: "possible compound requirement"
+  - id: NO-NUMBER
+    kind: no_number
+    severity: warning
+    skip_levels: [mission]
+    message: "no quantified threshold"

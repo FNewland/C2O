@@ -1,0 +1,18 @@
+1 spherical swath (km)                    reviewer 274.34       book 274.3      agree
+2 edge GSD across (m)                     reviewer 36.082       book 36.1       agree
+3 line rate from mean motion (Hz)         reviewer 211.46       book 210.9      agree
+4 diffraction MTF Nyquist 443 nm (MC)     reviewer 0.85662      book 0.857      agree
+4 diffraction MTF Nyquist 865 nm (MC)     reviewer 0.72203      book 0.722      agree
+5 signal e- at 443 (band-integrated)      reviewer 11373        book 11374      agree
+6 SNR 865 nm full res                     reviewer 39.501       book 39.5       agree
+7 relative illumination edge (MC)         reviewer 0.87836      book 0.8784     agree
+8 defocus for 10% loss, 443 nm (um, FFT)  reviewer 10.134       book 10.1       agree
+9 cooler lift imaging, +12 C sink (K)     reviewer 31.244       book 31.24      agree
+10 Miles grms at 300 Hz                   reviewer 13.729       book 13.73      agree
+11 crab angle equator (deg)               reviewer 3.7117       book 3.71       agree
+12 edge-spread tail at 3 km (443 nm)      reviewer 0.00016117   book 0.0001619  agree
+13 CTI limit single port                  reviewer 1.2268e-06   book 1.23e-06   agree
+14 Moon diameter (px)                     reviewer 138.88       book 139        agree
+15 baffle length 45 deg (mm)              reviewer 76.766       book 76.8       agree
+16 kappa(alpha=1), band-averaged          reviewer 3.3703       book 3.373      agree
+17 geolocation knowledge RSS (m)          reviewer 33.695       book 33.7       agree

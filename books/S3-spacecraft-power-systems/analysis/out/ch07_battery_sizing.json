@@ -1,0 +1,142 @@
+{
+ "t_ecl_max_min": {
+  "value": 34.94230025795305,
+  "unit": "min",
+  "note": ""
+ },
+ "A_E_req_Wh": {
+  "value": 38.10374647176785,
+  "unit": "Wh",
+  "note": "13.34 Wh / 0.35"
+ },
+ "B_dod_allow": {
+  "value": 0.17316224464231048,
+  "unit": "",
+  "note": ""
+ },
+ "B_E_req_Wh": {
+  "value": 77.01627622503197,
+  "unit": "Wh",
+  "note": ""
+ },
+ "B_E_req_fade20_Wh": {
+  "value": 96.27034528128996,
+  "unit": "Wh",
+  "note": ""
+ },
+ "C_P_safe_W": {
+  "value": 11.5,
+  "unit": "W",
+  "note": "OBC 6 + RX 1.5 + AOCS COARSE_SUN 4"
+ },
+ "C_P_safe_cold_W": {
+  "value": 19.5,
+  "unit": "W",
+  "note": "+ battery heater 8 W continuously"
+ },
+ "C_E_ecl_Wh": {
+  "value": 11.35624758383474,
+  "unit": "Wh",
+  "note": ""
+ },
+ "C_E_req_Wh": {
+  "value": 32.44642166809926,
+  "unit": "Wh",
+  "note": ""
+ },
+ "D_gen_tumble_worst_beta_W": {
+  "value": 9.260731040077447,
+  "unit": "W",
+  "note": "Cauchy 1/4, BOL, no cos(beta)"
+ },
+ "D_gen_tumble_sim_worst_beta_W": {
+  "value": 7.966148688200803,
+  "unit": "W",
+  "note": "simulator law with cos(beta)"
+ },
+ "D_gen_tumble_max_eclipse_W": {
+  "value": 9.084161538625278,
+  "unit": "W",
+  "note": "Cauchy 1/4, BOL, no cos(beta)"
+ },
+ "D_gen_tumble_sim_max_eclipse_W": {
+  "value": 8.502037647952033,
+  "unit": "W",
+  "note": "simulator law with cos(beta)"
+ },
+ "D_A_body_m2": {
+  "value": 0.19799999999999998,
+  "unit": "m2",
+  "note": ""
+ },
+ "D_E_avail_to_50pct_Wh": {
+  "value": 40.0,
+  "unit": "Wh",
+  "note": "90 % -> 50 % of 100 Wh"
+ },
+ "D_net_unswitchable_only_W": {
+  "value": 1.5841615386252776,
+  "unit": "W",
+  "note": "load 7.5 W"
+ },
+ "D_net_detumble_W": {
+  "value": -2.4158384613747224,
+  "unit": "W",
+  "note": "load 11.5 W"
+ },
+ "D_hours_to_50pct_detumble": {
+  "value": 16.557398451731817,
+  "unit": "h",
+  "note": ""
+ },
+ "D_E_24h_detumble_Wh": {
+  "value": 57.98012307299334,
+  "unit": "Wh",
+  "note": "deficit over 24 h before deployment"
+ },
+ "D_net_detumble_heater50_W": {
+  "value": -6.415838461374722,
+  "unit": "W",
+  "note": "load 15.5 W"
+ },
+ "D_hours_to_50pct_detumble_heater50": {
+  "value": 6.234570935788367,
+  "unit": "h",
+  "note": ""
+ },
+ "D_E_24h_detumble_heater50_Wh": {
+  "value": 153.98012307299334,
+  "unit": "Wh",
+  "note": "deficit over 24 h before deployment"
+ },
+ "D_E_req_24h_detumble_Wh": {
+  "value": 144.95030768248333,
+  "unit": "Wh",
+  "note": "nameplate for 24 h at 11.5 W between 90 % and 50 % SoC"
+ },
+ "E_one_orbit_safe_Wh": {
+  "value": 18.11023622047244,
+  "unit": "Wh",
+  "note": ""
+ },
+ "E_one_orbit_safe_cold_Wh": {
+  "value": 30.708661417322833,
+  "unit": "Wh",
+  "note": ""
+ },
+ "window_DoD": {
+  "value": 0.15329093408182468,
+  "unit": "",
+  "note": ""
+ },
+ "governing_E_req_Wh": {
+  "value": 96.27034528128996,
+  "unit": "Wh",
+  "note": ""
+ },
+ "airline_100Wh_note": {
+  "value": 100.0,
+  "unit": "Wh",
+  "note": "CDS 2.1.5 note"
+ }
+}

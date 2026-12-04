@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-04T04:09:06" hostname="vm" package="tmr_single" id="0" name="default" tests="2" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in tmr_counter at tmr.v:42.9-42.24" time="0" type="ASSERT" location="tmr.v:42.9-42.24" id="_witness_.check_tmr_v_42_assert_26">
+</testcase>
+<testcase classname="default" name="Property ASSERT in tmr_counter at tmr.v:43.9-43.38" time="0" type="ASSERT" location="tmr.v:43.9-43.38" id="_witness_.check_tmr_v_43_assert_28">
+</testcase>
+<system-out>SBY  4:09:03 [tmr_single] Removing directory '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/tmr_single'.
+SBY  4:09:03 [tmr_single] Copy '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/tmr.v' to '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/tmr_single/src/tmr.v'.
+SBY  4:09:03 [tmr_single] engine_0: smtbmc z3
+SBY  4:09:03 [tmr_single] base: starting process &quot;cd tmr_single/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  4:09:04 [tmr_single] base: finished (returncode=0)
+SBY  4:09:04 [tmr_single] prep: starting process &quot;cd tmr_single/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  4:09:05 [tmr_single] prep: finished (returncode=0)
+SBY  4:09:05 [tmr_single] smt2: starting process &quot;cd tmr_single/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  4:09:05 [tmr_single] smt2: finished (returncode=0)
+SBY  4:09:05 [tmr_single] engine_0.basecase: starting process &quot;cd tmr_single; yosys-smtbmc -s z3 --presat --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  4:09:06 [tmr_single] engine_0.induction: starting process &quot;cd tmr_single; yosys-smtbmc -s z3 --presat -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  4:09:06 [tmr_single] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  4:09:06 [tmr_single] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  4:09:06 [tmr_single] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  4:09:06 [tmr_single] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  4:09:06 [tmr_single] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  4:09:06 [tmr_single] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  4:09:06 [tmr_single] engine_0.induction: ##   0:00:00  Status: passed
+SBY  4:09:06 [tmr_single] engine_0.basecase: finished (returncode=0)
+SBY  4:09:06 [tmr_single] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  4:09:06 [tmr_single] engine_0.induction: finished (returncode=0)
+SBY  4:09:06 [tmr_single] engine_0.induction: Status returned by engine for induction: pass
+SBY  4:09:06 [tmr_single] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY  4:09:06 [tmr_single] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  4:09:06 [tmr_single] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  4:09:06 [tmr_single] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  4:09:06 [tmr_single] summary: engine_0 did not produce any traces
+SBY  4:09:06 [tmr_single] summary: successful proof by k-induction.
+SBY  4:09:06 [tmr_single] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

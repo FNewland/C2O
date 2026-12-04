@@ -1,0 +1,117 @@
+{
+  "orbit": {
+    "altitude_km": 513.0,
+    "inclination_deg": 97.39,
+    "period_min_kepler": 94.88,
+    "period_min_tle": 94.49,
+    "v_circ_m_s": 7605.0,
+    "ltan_note": "LTAN ~10:00 (orbit.yaml header)",
+    "tle_epoch": "2026-08-20T12:00:00Z"
+  },
+  "mass": {
+    "dry_kg": 12.0,
+    "propellant_kg": 0.4,
+    "wet_kg": 12.4,
+    "prop_fraction_pct": 3.23
+  },
+  "geometry": {
+    "bus_m": [
+      0.1,
+      0.226,
+      0.366
+    ],
+    "largest_dimension_m": 0.366,
+    "deployed_span_m": 1.062,
+    "wing_panel_m": [
+      0.209,
+      0.342
+    ]
+  },
+  "drag": {
+    "B_kg_m2": 77.9,
+    "C_D": 2.2,
+    "A_behind_B_m2": 0.07,
+    "aocs_drag_area_m2": 0.06,
+    "B_check": 77.9,
+    "B_wet": 80.5,
+    "ram_face_bus_m2": 0.0827
+  },
+  "propulsion": {
+    "propellant": "LMP-103S/ADN",
+    "isp_bol_s": 220.0,
+    "isp_eol_s": 196.0,
+    "tank_cm3": 560.0,
+    "p_bol_bar": 22.0,
+    "p_eol_bar": 9.33
+  },
+  "lifetimes_and_disposal": {
+    "H1": {
+      "natural_lifetime_mean_yr": 4.95,
+      "natural_lifetime_solmin_yr": 14.15,
+      "check_quadrature_mean_yr": 4.95,
+      "check_quadrature_solmin_yr": 14.15,
+      "check_ratio_solmin_over_mean": 2.857,
+      "config_values_yr": [
+        5.0,
+        14.2
+      ],
+      "check_B_from_mass_area": 77.9,
+      "check_eccentric_solver_e0_mean_yr": 4.95
+    },
+    "H2": {
+      "disposal_dv_m_s": 34.32,
+      "check_linearised_m_s": 33.94,
+      "check_perigee_sensitivity_km_per_m_s": 3.58,
+      "config_value_m_s": 34.3,
+      "six_burns_each_m_s": 5.72
+    },
+    "H3": {
+      "residual_lifetime_mean_yr": 1.46,
+      "residual_lifetime_solmin_yr": 4.17,
+      "check_lower_bracket_circ390_mean_yr": 0.54,
+      "check_upper_bracket_circ_mean_alt_mean_yr": 1.71,
+      "config_values_yr": [
+        1.5,
+        4.2
+      ],
+      "margin_vs_5yr_at_solmin_pct": 16.6
+    },
+    "H4": {
+      "dv_capability_mean_isp_m_s": 66.9,
+      "dv_capability_eol_isp_m_s": 63.0,
+      "disposal_share_of_capability_pct": 51.3,
+      "disposal_share_of_required_64p1_pct": 53.5,
+      "disposal_propellant_kg_isp196": 0.217,
+      "disposal_propellant_kg_isp205": 0.207,
+      "reserve_policy_m_s": 38.0,
+      "check_reserve_equals_1p1_dv": 37.8,
+      "config_values": "66.9 m/s capability; 0.211 kg disposal propellant; 38 m/s reserve"
+    }
+  },
+  "stored_energy_eol": {
+    "battery_J": 360000.0,
+    "battery_Wh": 100.0,
+    "pressurant_isothermal_to_1bar_J": 1167.0,
+    "pressurant_pV_J": 522.0,
+    "wheels_nominal_bias_J": 1.642,
+    "wheels_max_speed_J": 34.5
+  },
+  "emissions": {
+    "sband_dl_mhz": 2200.0,
+    "sband_ul_mhz": 2025.0,
+    "uhf_beacon_mhz": 437.5,
+    "uhf_beacon_rf_w": 1.0
+  },
+  "checks": {
+    "wheel_energy_hand_J": 1.642,
+    "period_diff_min": 0.4,
+    "battery_over_pressurant": 309.0
+  },
+  "problem_1_2": {
+    "N": 713.5,
+    "V_km3": 14917000000.0,
+    "vrel_km_s": 9.923,
+    "lambda_one_obj_per_yr": 5.983e-05,
+    "added_total_rate_per_yr": 5.991e-05
+  }
+}

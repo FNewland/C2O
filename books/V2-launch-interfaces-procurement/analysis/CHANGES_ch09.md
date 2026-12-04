@@ -1,0 +1,8 @@
+# V2 Chapter 9 drafting pass, 2026-12-01 to 2026-12-03
+
+- Wrote `chapters/09_pressure_systems_propellants.md` (about 7 400 words): MEOP with ullage compression, stored energy (isentropic, isothermal, vacuum), RPUG classification and factors, propellant restrictions, fuelling, leak tests and leak budget, EOSAT-1 worked example, 8 problems with answers.
+- Scripts: `analysis/ch09_pressure.py` (+ `ch09_pressure.json`); figures `fig_v2_09_1_meop.py`, `fig_v2_09_2_energy.py`. Numbers in `analysis/NUMBERS_ch09.md`.
+- Sources: only keys already in SOURCES.md ([SXRPUG], [CDS14], [E3202], [NSTD5001]); RPUG v11 clauses re-read from the PDF (sections 4.1.9-4.1.11, 4.3, 5.5, 6.8, 9.5.3, 11.2, App. I). [MASSE15] not used (abstract mismatch noted in SOURCES). No new references; no SOURCES_ch09.md needed.
+- Design-review finding **V2-DR-31** (provisional number): X3 hot case 50 °C not bounded against the RPUG Table 4-11 hot conductive boundary (69 °C from T+3000 s); at 69 °C tank pressure 26.75 bar > MCS red 26.0 bar, proof/burst 40.1/53.5 bar. Options: S2 transient analysis (preferred); raise MEOP; change loading; relief valve at 1.1 x MEOP (new release path). VCD line L-16 open.
+- Other results flagged to other volumes: arm interlock (24.0 bar) reached at 41.1 °C (harmless, phase-gated); a fuelled tank taken to 61 °C in TVAC reaches 25.94 bar > MEOP, so V1 must test the tank unfuelled/inert (V1); leak at the RPUG criterion could cost ~1.35 bar over 90 days (operations leak-check use, O1).
+- Plan deviation: none of substance; the plan's "loading sequence" problem is kept, and the 100 psid redesign became problem 9.5.

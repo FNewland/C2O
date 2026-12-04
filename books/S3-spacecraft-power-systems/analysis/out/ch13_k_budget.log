@@ -1,0 +1,48 @@
+K_BOL                                        291.21 W/m2 
+K_EOL                                        267.18 W/m2 
+sigma_TSI                                    0.036738 % Kopp & Lean 2011: 1360.8 +/- 0.5 W/m2
+sigma_cell_efficiency                        1 % ASSUMPTION
+sigma_inherent/assembly_factor               2 % ASSUMPTION; ch05 implies 0.946 for the 36-cell wing
+sigma_array_temperature                      2.1598 % ASSUMPTION sigma 10 K
+sigma_MPPT_x                                 1 % ch09: 0.981 analysed
+sigma_harness_0.95                           1.5 % ch10: 0.983 bottom-up
+sigma_3-year_age                             3 % ASSUMPTION; ch04: radiation-only 0.987
+rss_BOL_pct                                  3.5939 % 
+rss_EOL_pct                                  4.6815 % 
+K_EOL_sigma                                  12.508 W/m2 
+gen_EOL_worst_sigma                          2.138 W on 45.67 W (H3.2)
+margin_over_gen_sigma                        10.65  EOL worst-beta margin in units of sigma
+mc_EOL_rel_sigma_pct                         4.6804 % Monte Carlo second route
+mc_EOL_p05                                   -7.5709 % 
+model_vs_model_pct                           1.39 % WE13.1 closed form - simulator at day 345 (ch13_validation)
+ratio_K_sigma_to_model_diff                  3.368  
+f_T_network_mean                             0.9928  31.6 degC
+K_EOL_best_estimate                          299.77 W/m2 T 31.6 C, conversion 0.981, harness 0.983, age as config
+K_best_over_design                           1.122  
+wing_T_lit_mean                              31.498 degC illumination-weighted
+wing_T_lit_min                               -48.981 degC 
+wing_T_lit_max                               56.949 degC 
+wing_temp_ratio                              1.0724  network-temperature wing energy / constant-65 C energy
+wings_EOL_worst_W                            35.437 W 
+wings_EOL_network_W                          38.001 W 
+wing_gain_W                                  2.5642 W 
+gen_EOL_network_W                            48.234 W body faces kept at 65 C
+wing_temp_ratio_first10min                   1.1963  eclipse exit, 60 x 10 s
+wing_T_at_exit                               -48.963 degC 
+p13_1_f_umbra                                0.35579  
+p13_1_f_total                                0.35933  
+p13_1_f_cyl                                  0.35756  
+p13_1_f_eff                                  0.35756  
+p13_1_dP_W                                   0.00014992 W closed form with linear penumbra - cylindrical
+p13_2_rss_EOL_5K_pct                         4.2916 % 
+p13_3_sigma_load_orbit_W                     0.041996 W 
+p13_3_sigma_gen_orbit_W                      0.010756 W approximate
+p13_3_sigma_margin_Wh                        0.06827 Wh 
+p13_4_K_BOL                                  291.21 W/m2 
+p13_4_K_EOL                                  267.18 W/m2 
+p13_4_tol_one_digit                          0.31448 W/m2 change of K for a 0.5 K edit of 65 C
+p13_5_K_model_loss_pct                       2.7778 % area-proportional, one cell at 50 %
+p13_5_ratio_bypass                           2.592  N5.18 7.2 %
+p13_5_ratio_nobypass                         10.872  N5.20 30.2 %
+p13_6_resid_min_pct                          -0.30077 % 
+p13_6_resid_max_pct                          0.21962 % 

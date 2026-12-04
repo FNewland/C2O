@@ -1,0 +1,27 @@
+S1 443: 433.0-453.0 nm, IOCCG-1 overlap ['6'], IOCCG-13 width 15 (ratio 1.33, SNR x1.155), into WV 0.0
+S1 560: 542.5-577.5 nm, IOCCG-1 overlap ['4'], IOCCG-13 width 15 (ratio 2.33, SNR x1.528), into WV 10.5
+S1 665: 650.0-680.0 nm, IOCCG-1 overlap [], IOCCG-13 width 10 (ratio 3.00, SNR x1.732), into WV 0.0
+S1 865: 845.0-885.0 nm, IOCCG-1 overlap ['1'], IOCCG-13 width 40 (ratio 1.00, SNR x1.000), into WV 0.0
+   model widths: {"443": {"width": 20.0, "signal": 11374.4, "snr": 103.8, "snr_1km": 3108.6, "into_wv": 0.0}, "560": {"width": 20.0, "signal": 10255.0, "snr": 98.3, "snr_1km": 2943.2, "into_wv": 3.0}, "665": {"width": 20.0, "signal": 5556.0, "snr": 70.6, "snr_1km": 2115.0, "into_wv": 0.0}, "865": {"width": 40.0, "signal": 2044.3, "snr": 39.5, "snr_1km": 1183.1, "into_wv": 0.0}}
+   Ltyp(560) interp 32.86 vs 555 33.9 (-3.1 %)
+S2 marginal 10.12 deg, half field 14.928 deg, n_eff 2.0
+   443: CRA 0.00: chief 0.00 cone 0.87; CRA 5.00: chief 0.42 cone 1.26; CRA 10.00: chief 1.67 cone 2.45; CRA 14.93: chief 3.69 cone 4.36 | centre-edge design 0.40 nm (2.0 % of width), non-tel 3.49 nm (17.5 %) | slope -0.052 %/nm -> dL design +0.021 %, non-tel +0.181 %
+   560: CRA 0.00: chief 0.00 cone 1.09; CRA 5.00: chief 0.53 cone 1.60; CRA 10.00: chief 2.11 cone 3.09; CRA 14.93: chief 4.66 cone 5.51 | centre-edge design 0.50 nm (1.4 % of width), non-tel 4.42 nm (12.6 %) | slope -0.630 %/nm -> dL design +0.316 %, non-tel +2.784 %
+   665: CRA 0.00: chief 0.00 cone 1.30; CRA 5.00: chief 0.63 cone 1.89; CRA 10.00: chief 2.51 cone 3.67; CRA 14.93: chief 5.54 cone 6.54 | centre-edge design 0.60 nm (2.0 % of width), non-tel 5.25 nm (17.5 %) | slope -0.579 %/nm -> dL design +0.345 %, non-tel +3.039 %
+   865: CRA 0.00: chief 0.00 cone 1.69; CRA 5.00: chief 0.82 cone 2.46; CRA 10.00: chief 3.27 cone 4.78; CRA 14.93: chief 7.21 cone 8.51 | centre-edge design 0.78 nm (1.9 % of width), non-tel 6.82 nm (17.1 %) | slope -0.346 %/nm -> dL design +0.268 %, non-tel +2.359 %
+   665 at 10 deg chief only: 2.51 nm
+S3 {"ocean_Ltyp": {"error_pct_at_0p1pct": 6.433780143631908, "leak_for_1pct": 0.00015542961955107996, "leak_for_0p1pct": 1.5542961955107995e-05}, "cloud_Lmax": {"error_pct_at_0p1pct": 1.5417174802530769, "leak_for_1pct": 0.0006486272697873592, "leak_for_0p1pct": 6.486272697873591e-05}, "mixed_vis_cloud_nir_ocean": {"error_pct_at_0p1pct": 112.36960326142702, "leak_for_1pct": 8.899203796897883e-06}, "oob_fraction_of_total_response_pct": 0.7444168734491315, "mean_vis_over_865_Ltyp": 8.900317629054456}
+S4 footprint 107.1 um + dead 50.0 = 157.1 um -> 30 px = 165.0 um; band span 500.5 um
+   delay 142.2 ms = 34.71 lines at 244 Hz; total 426.7 ms = 104.12 lines
+   v_cross 455.9 m/s, offset 64.8 m = 1.94 px per spacing, total 5.83 px; spacing for 1 line 4.75 um
+   100 um: 18.18 px, delay 86.2 ms, offset 39.3 m
+   0.080 px  attitude change between band lines (RPE over 3 delays)
+   0.050 px  resampling to a common grid
+   0.050 px  lateral colour residual after design
+   0.009 px  altitude knowledge 50 m (on-board GPS) in the delay model
+   0.011 px  yaw knowledge 0.007 deg over the band separation
+   0.055 px  line-spacing knowledge 0.1 um (lithography)
+   RSS 0.121 px vs 0.2 goal; overlap 87.9 %; TLE-only altitude term 0.175 -> RSS 0.213
+Sx {"rpe_alloc_urad": 5.207100591715976, "yaw_rad": 0.00012217304763960306, "blocking_abs": 0.00012900658422739636, "hand_leak_pct": 6.675238221790841, "offset_100um_px": 1.1770467242503375, "green_snr_ratio": 0.7464412543458832}
+S5 {"0.3": {"m_for_0p5pct": 1.6666666666666667, "error_pct_at_m1pct": 0.3}, "0.5": {"m_for_0p5pct": 1.0, "error_pct_at_m1pct": 0.5}, "0.7": {"m_for_0p5pct": 0.7142857142857143, "error_pct_at_m1pct": 0.7}}
+S6 {"step_s": 2.0, "ground_m_per_step": 14084.622004810577, "gsd_per_step": 421.814835869748, "ground_m_3steps": 42253.86601443173}

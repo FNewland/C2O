@@ -1,0 +1,83 @@
+monopole_length_m                            0.4627140885939188
+excl_earth_deg                               25.0
+excl_sun_deg                                 15.0
+== mono_x_vs_st1
+   min_deg                        124.12424500325768
+   check_golden_deg               124.12424500325768
+   half_fov_deg                   6.0
+   margin_to_fov_deg              118.12424500325768
+   inside_baffle_exclusion        False
+== mono_x_vs_st2
+   min_deg                        117.91447872618609
+   check_golden_deg               117.91447872618609
+   half_fov_deg                   6.0
+   margin_to_fov_deg              111.91447872618609
+   inside_baffle_exclusion        False
+== mono_x_vs_imager
+   min_deg                        93.68266899950372
+   check_golden_deg               93.68266899950372
+   half_fov_deg                   14.928
+   margin_to_fov_deg              78.75466899950372
+   inside_baffle_exclusion        False
+== mono_z_vs_st1
+   min_deg                        19.458417981114536
+   check_golden_deg               19.458417981114536
+   half_fov_deg                   6.0
+   margin_to_fov_deg              13.458417981114536
+   inside_baffle_exclusion        True
+== mono_z_vs_st2
+   min_deg                        39.942928040509464
+   check_golden_deg               39.942927955848035
+   half_fov_deg                   6.0
+   margin_to_fov_deg              33.942928040509464
+   inside_baffle_exclusion        False
+== mono_z_vs_imager
+   min_deg                        164.9387933629002
+   check_golden_deg               164.9387933629002
+   half_fov_deg                   14.928
+   margin_to_fov_deg              150.01079336290022
+   inside_baffle_exclusion        False
+monoz_inside_st1_cone_from_m                 0.3505984649276123
+monoz_inside_st1_cone_length_m               0.11211562366630651
+hand_check_tip_st1_deg                       19.45841798111455
+hand_lateral_st1_m                           0.16347782724271814
+== zenith_options
+   E2_baseline_tilt0              {'st1_deg': 19.458417981114536, 'st2_deg': 39.942928040509464, 'clears_25': False}
+   E2_baseline_tilt20             {'st1_deg': 31.74049769636511, 'st2_deg': 47.84247132074299, 'clears_25': True}
+   E2_baseline_tilt30             {'st1_deg': 39.65510155979776, 'st2_deg': 52.41189480344175, 'clears_25': True}
+   E2_baseline_tilt45             {'st1_deg': 52.07374820160591, 'st2_deg': 60.41861278883488, 'clears_25': True}
+   far_corner_-x+y_tilt0          {'st1_deg': 21.471274509640587, 'st2_deg': 35.67391078307514, 'clears_25': False}
+   far_corner_-x+y_tilt20         {'st1_deg': 33.097143661758494, 'st2_deg': 45.54130833375714, 'clears_25': True}
+   far_corner_-x+y_tilt30         {'st1_deg': 40.728455982978375, 'st2_deg': 50.700254750162095, 'clears_25': True}
+   far_corner_-x+y_tilt45         {'st1_deg': 52.812944608349646, 'st2_deg': 58.837348430440535, 'clears_25': True}
+   far_corner_-x-y_tilt0          {'st1_deg': 10.394304310916752, 'st2_deg': 65.22105565756296, 'clears_25': False}
+   far_corner_-x-y_tilt20         {'st1_deg': 28.210983433731357, 'st2_deg': 68.68496439281185, 'clears_25': True}
+   far_corner_-x-y_tilt30         {'st1_deg': 37.28980499803899, 'st2_deg': 71.86842245085774, 'clears_25': True}
+   far_corner_-x-y_tilt45         {'st1_deg': 50.72332543074679, 'st2_deg': 77.99838354280838, 'clears_25': True}
+   centre_-x_edge_tilt0           {'st1_deg': 11.268567244305348, 'st2_deg': 52.87525028120067, 'clears_25': False}
+   centre_-x_edge_tilt20          {'st1_deg': 28.492837748086476, 'st2_deg': 57.608367728031624, 'clears_25': True}
+   centre_-x_edge_tilt30          {'st1_deg': 37.48083116753921, 'st2_deg': 61.503063699518236, 'clears_25': True}
+   centre_-x_edge_tilt45          {'st1_deg': 50.836493938576524, 'st2_deg': 68.61259794687392, 'clears_25': True}
+lateral_needed_for_25deg_m                   0.21576712304755483
+max_lateral_on_pz_face_from_st1_m            0.18855768348173987
+min_tilt_minus_x_to_clear_25deg              10.6
+min_tilt_plus_y_to_clear_25deg               6.8
+== plusY_tilt12
+   st1_deg                        29.362603751851758
+   st2_deg                        29.761966700875014
+   min_radius_from_Y_axis_in_wing_span_m 0.2940188123081158
+   wing_sweep_radius_m            0.171
+   wing_clearance_m               0.12301881230811576
+   tip_m                          [-0.04, 0.18620366852476017, 0.6356026755838713]
+nadir_option_vs_imager_deg                   12.016071336714456
+imager_half_fov_deg                          14.928
+dist_monoz_root_to_sband_zenith_m            0.09124143795447329
+dist_monoz_root_to_sband_zenith_lambda       0.6695670893089686
+dist_monox_root_to_sband_nadir_m             0.09213576938409969
+min_dist_uhf_dipole_to_monoz_m               0.09637945839233586
+min_dist_uhf_dipole_to_monox_m               0.31622776601683794
+min_dist_uhf_dipole_to_monoz_lambda_uhf      0.1406506799001826
+min_dist_uhf_dipole_to_monox_lambda_uhf      0.46148475033473524
+angle_uhf_vs_monoz_deg                       90.0
+angle_uhf_vs_monox_deg                       0.0
+uhf_lambda_over_2pi_m                        0.10905931792541583

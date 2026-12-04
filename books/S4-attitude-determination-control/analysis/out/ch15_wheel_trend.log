@@ -1,0 +1,11 @@
+baseline current 0.0832 A; reference mean 0.0837, sd 0.0015; level threshold 0.0910 A
+level rule first alarm: day 15 (d = 0.025, 5 days after onset)
+7-day slope rule first alarm: day 16 (d = 0.030)
+temperature at day 40: 32.6 C; d needed for 60 C at 1200 rpm: 0.91
+current rise at day 40: 0.0450 A (54 %)
+friction at 1200 rpm: healthy 3.26 uN m, day 40 6.26 uN m
+threshold_A 0.09101
+NOMINAL steady pointing offset at day 15 (level alarm), d = 0.025: 0.088 deg
+NOMINAL steady pointing offset at day 40, d = 0.150: 0.531 deg
+NOMINAL steady pointing offset at d = 0.5 (Chapter 6 case, RW3), d = 0.500: 1.770 deg
+d at which the NOMINAL offset reaches the 1 deg yellow limit: 0.283

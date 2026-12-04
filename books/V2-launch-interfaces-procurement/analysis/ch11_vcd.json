@@ -1,0 +1,178 @@
+{
+  "grms_MPE": {
+    "value": 5.57,
+    "unit": "grms",
+    "note": "testlevels: 5.568"
+  },
+  "grms_GEVS": {
+    "value": 6.78,
+    "unit": "grms",
+    "note": "testlevels: 6.784"
+  },
+  "grms_MPE+3dB": {
+    "value": 7.87,
+    "unit": "grms",
+    "note": "Table 6-1 protoflight / Table 6-2 qualification"
+  },
+  "GEVS_over_MPE_min_dB": {
+    "value": -1.42,
+    "unit": "dB",
+    "note": "at 925 Hz"
+  },
+  "GEVS_below_MPE_bands": {
+    "value": [
+      [
+        777,
+        1285
+      ]
+    ],
+    "unit": "Hz",
+    "note": "bands where GEVS is below the level"
+  },
+  "GEVS_over_MPE+3dB_min_dB": {
+    "value": -4.43,
+    "unit": "dB",
+    "note": "at 925 Hz"
+  },
+  "GEVS_below_MPE+3dB_bands": {
+    "value": [
+      [
+        20,
+        60
+      ],
+      [
+        667,
+        2000
+      ]
+    ],
+    "unit": "Hz",
+    "note": "bands where GEVS is below the level"
+  },
+  "grms_envelope_GEVS_MPE": {
+    "value": 6.94,
+    "unit": "grms",
+    "note": "trapezoid, 20 001 points; testlevels exact envelope 6.938"
+  },
+  "grms_envelope_GEVS_MPE+3dB": {
+    "value": 8.19,
+    "unit": "grms",
+    "note": "trapezoid, 20 001 points; testlevels exact envelope 8.189"
+  },
+  "PF_random_duration_total": {
+    "value": 3,
+    "unit": "min",
+    "note": "1 min per axis x 3 axes (Tables 6-1, 6-2)"
+  },
+  "m_wet": {
+    "value": 12.4,
+    "unit": "kg",
+    "note": "H1a"
+  },
+  "mass_tol_final": {
+    "value": 0.124,
+    "unit": "kg",
+    "note": "+-1 % (flyaway >= 10 kg)"
+  },
+  "mass_tol_kickoff": {
+    "value": 1.86,
+    "unit": "kg",
+    "note": "+-15 % CBE"
+  },
+  "m_wet_low_1pct": {
+    "value": 12.276,
+    "unit": "kg",
+    "note": "still above CDS 12.00 kg"
+  },
+  "CDS_excess_at_low_bound": {
+    "value": 0.276,
+    "unit": "kg",
+    "note": ""
+  },
+  "EXONOVA_margin_at_high_bound": {
+    "value": 3.476,
+    "unit": "kg",
+    "note": ""
+  },
+  "CDS_needed_meas_error": {
+    "value": 3.2,
+    "unit": "%",
+    "note": "error that would hide the exceedance"
+  },
+  "weigh_W": {
+    "value": 121.6,
+    "unit": "N",
+    "note": ""
+  },
+  "sigma_cg_x_cells": {
+    "value": 0.101,
+    "unit": "mm",
+    "note": "r sqrt(1.5) sigma_F / W, CG at centre"
+  },
+  "sigma_cg_y_cells": {
+    "value": 0.101,
+    "unit": "mm",
+    "note": ""
+  },
+  "sigma_cg_x_MC": {
+    "value": 0.1,
+    "unit": "mm",
+    "note": "200 000 draws"
+  },
+  "P5_sigma_cells": {
+    "value": 0.151,
+    "unit": "mm",
+    "note": "r = 0.15 m, sigma_F = 0.1 N"
+  },
+  "P5_rss_with_2mm": {
+    "value": 2.01,
+    "unit": "mm",
+    "note": ""
+  },
+  "P1a_margin_16kg": {
+    "value": 3.62,
+    "unit": "kg",
+    "note": ""
+  },
+  "cg_guideline_y": {
+    "value": 20.0,
+    "unit": "mm",
+    "note": "EXONOVA Table 2, 6U/6UXL Y"
+  },
+  "leak_test_band": {
+    "value": [
+      24.86,
+      26.1
+    ],
+    "unit": "bar",
+    "note": "MEOP +5/-0 %"
+  },
+  "vcd_n": {
+    "value": 20,
+    "unit": "requirements",
+    "note": ""
+  },
+  "vcd_methods": {
+    "value": {
+      "T": 14,
+      "I": 4,
+      "A": 4,
+      "R": 1
+    },
+    "unit": "-",
+    "note": "ECSS-E-ST-10-02: T test, A analysis, R review of design, I inspection"
+  },
+  "vcd_status": {
+    "value": {
+      "C": 16,
+      "W": 1,
+      "O": 3
+    },
+    "unit": "-",
+    "note": "C closed, O open, W waiver"
+  },
+  "vcd_closed_pct": {
+    "value": 80.0,
+    "unit": "%",
+    "note": ""
+  }
+}

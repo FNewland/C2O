@@ -1,0 +1,32 @@
+{
+  "e9": {
+    "psat_dbm_assumed": 34.0,
+    "obo_for_acpr30_db": 2.7252877672589673,
+    "pout_dbm": 31.27471223274103,
+    "pout_w": 1.34113106796315,
+    "margin_cost_db": 1.73558776725897,
+    "acpr_at_rated_db": -22.82374108050442,
+    "high_troll_5_margin_after_db": 24.238540722632564
+  },
+  "peak_power_for_2w_qpsk_w": 4.742910659722027,
+  "p4_1_gmsk_9k6_bw99_khz": 9.9,
+  "p4_2_qpsk": {
+    "papr_db": 3.7501494843651715,
+    "env_min": 5.15769917003702e-17,
+    "oqpsk_env_min": 0.42844861323163047
+  },
+  "p4_4_irr_1db_2deg_db": 24.423658546369687,
+  "p4_6_pcm_pm_1p1": {
+    "carrier_frac_db": -6.86661335261477,
+    "data_frac_db": -1.0004247104430817
+  },
+  "p4_7": {
+    "8psk_rs_msps": 44.44444444444445,
+    "8psk_bw_mhz": 60.00000000000001,
+    "qpsk_rs_msps": 66.66666666666666,
+    "qpsk_bw_mhz": 90.0,
+    "8psk_uncoded_ebn0_1e5_db": 12.971632588635483,
+    "qpsk_uncoded_ebn0_1e5_db": 9.587858346847607,
+    "penalty_db": 3.383774241787876
+  }
+}

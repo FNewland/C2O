@@ -1,0 +1,78 @@
+{
+  "run_utc": "2026-12-04T03:18:23+00:00",
+  "H1_orbit": {
+    "mean_motion_rev_day": 15.24,
+    "a_kepler_km": 6871.926883215788,
+    "alt_above_equatorial_radius_km": 493.789883215788,
+    "period_min": 94.48818897637796,
+    "inclination_tle_deg": 97.39,
+    "i_sso_J2_kepler_a_deg": 97.3783132435698,
+    "node_rate_J2_at_tle_inc_deg_day": 0.9871998718046152,
+    "node_rate_sgp4_60d_deg_day": 0.9855421942856326,
+    "sun_rate_deg_day": 0.9856473320990837,
+    "ltan_drift_sgp4_min_per_year": -0.15360634545208218
+  },
+  "H2_capability": {
+    "isp_mean_s": 208.0,
+    "dv_mean_isp_m_s": 66.88412972531356,
+    "dv_bol_isp_m_s": 70.74282951715855,
+    "dv_eol_isp_m_s": 63.025429933468544,
+    "dv_blowdown_integrated_m_s": 65.78668229222572,
+    "total_burn_time_s": 4054.9639028449296,
+    "p_end_bar": 9.327188940092165,
+    "total_impulse_mean_isp_n_s": 815.91328
+  },
+  "H3_drag": {
+    "rho_design_kg_m3": 6.45e-13,
+    "ballistic_coeff_kg_m2": 77.9,
+    "v_circ_m_s": 7605.424262664998,
+    "a_drag_m_s2": 2.394634046775421e-07,
+    "dv_per_year_m_s": 7.556890339452003,
+    "da_10_orbits_m": -24.703142439648218,
+    "dv_per_year_numerical_m_s": 7.556338926596626,
+    "drag_area_implied_m2_dry": 0.07001983895437039
+  },
+  "H3b_area_check": {
+    "body_ram_face_m2": 0.082716,
+    "wing_area_total_m2": 0.285912,
+    "area_tracking_mean_m2": 0.2647332323571599,
+    "area_wings_face_on_m2": 0.368628,
+    "area_feathered_m2": 0.082716,
+    "B_tracking_mean_kg_m2": 21.290729487106635,
+    "dv_per_year_tracking_mean_m_s": 27.649675310552812,
+    "B_feathered_kg_m2": 68.14115330001012,
+    "dv_per_year_feathered_m_s": 8.639151657024033
+  },
+  "H4_disposal": {
+    "dv_disposal_m_s": 34.32036944992589,
+    "dv_linearised_m_s": 33.937330817388876,
+    "perigee_alt_numerical_km": 390.0000000040036,
+    "burns_of_5p72_m_s": 6.000064589147883
+  },
+  "H5_budget": {
+    "lines_m_s": {
+      "drag make-up 2 yr": 15.113780678904005,
+      "SMA/LTAN biasing": 3.0,
+      "CAM (6 events)": 0.6,
+      "commissioning/cal": 1.0,
+      "eccentricity control": 1.5,
+      "disposal 513->390 km": 34.32036944992589
+    },
+    "deterministic_m_s": 55.5341501288299,
+    "with_5pc_margin_and_10pc_reserve_m_s": 64.14194339879855,
+    "margin_vs_mean_isp_m_s": 2.742186326515011,
+    "margin_vs_blowdown_m_s": 1.6447388934271743,
+    "prop_yaml_total_m_s": 64.1
+  },
+  "H6_cam": {
+    "period_s": 5669.291338582672,
+    "dv_for_500m_one_orbit_mm_s": 29.398148148148174,
+    "separation_numerical_m": 500.00771992929936,
+    "burn_time_at_bol_thrust_s": 1.1046576879910224
+  },
+  "gps_noise_model": {
+    "sigma_pos_m_at_pdop_1p8": 9.0,
+    "sigma_vel_m_s_at_pdop_1p8": 0.09000000000000001,
+    "source": "aocs_basic._publish_gps_pvt (5 m x PDOP, 0.05 m/s x PDOP)"
+  }
+}

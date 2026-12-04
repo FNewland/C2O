@@ -1,0 +1,33 @@
+estimator NOMINAL (n_avg 1): X/Y filter sigma 7.29", actual noise-driven 5.25" (gain 0.197); Z filter 12.19", actual 11.78"
+   filter's own 3-sigma total (as 0x02A7): 0.0133 deg
+estimator FINE (n_avg 4): X/Y filter sigma 7.08", actual noise-driven 4.81" (gain 0.206); Z filter 9.20", actual 8.24"
+   filter's own 3-sigma total (as 0x02A7): 0.0113 deg
+
+AKE (FINE) per LOS axis, 1 sigma arcsec:
+  Estimator noise (ST NEA + gyro ARW) random (white, filtered)      4.81   Riccati, NEA 6" at 4 Hz, ARW 0.001 deg/rt s
+  ST low-frequency error             periodic (orbit)              3.00   aocs.yaml lf_bias 3" 1s
+  ST mounting misalignment           bias                         15.00   aocs.yaml misalign 15"
+  Imager-to-ST alignment knowledge   bias                         15.00   X11-1 [ASSUMPTION]
+  Thermoelastic ST-imager            periodic (orbit)              3.54   X11-2 5" amplitude, sine
+  Orbit knowledge (GPS)              random                        4.02   5 m x PDOP 2 / 513 km
+  Time-tag mismatch                  bias                          0.23   1 ms x 0.0632 deg/s
+  RSS 1s 22.60", 3s 67.8" = 0.0188 deg per axis; LOS radial 3s (2 axes) 0.0266 deg; requirement 0.05 deg
+  after in-flight calibration of the two alignments (residual 3" each): 3s 26.6" = 0.0074 deg per axis
+ST2 only: raw body-Y NEA 28.6" -> after MEKF 7.02" (vs 4.81" with ST1)
+
+APE (FINE): control error per axis 17.8" (from 0.007 deg total); APE 1s 28.8", 3s 0.0240 deg per axis, radial 0.0339 deg; requirement 0.10 deg
+APE with only the terms the simulator models (estimator, LF, misalignment, control): 1s 23.97", radial 3s 0.0283 deg
+rotation about LOS 1s 23.0"; swath 274 km; 3s edge displacement 46 m (1.37 GSD)
+
+simulator fine4: 894 s of FINE; mean X -13.9" Y 5.2"; std 17.3" 17.7"; 99.73 % |e| X 54.3" Y 47.3"; radial mean 25.8", 99.73 % 59.6"
+   RPE over 8 s windows: mean X 6.8" Y 7.0"; 99.73 % X 22.2" Y 21.0" against 6.7"
+
+simulator fine3: 894 s of FINE; mean X -13.5" Y 3.4"; std 18.6" 24.6"; 99.73 % |e| X 58.8" Y 60.3"; radial mean 30.3", 99.73 % 72.1"
+   RPE over 8 s windows: mean X 5.8" Y 6.1"; 99.73 % X 24.0" Y 16.9" against 6.7"
+deadband drift under RSS 0.65 uN m: accel 4.32e-06 rad/s2, leaves the 18" band after 6.4 s (rate gate reached after 8.1 s); drift in 8.4 s from rest 31.4"
+deadband drift under aero 0.23 uN m: accel 1.53e-06 rad/s2, leaves the 18" band after 10.7 s (rate gate reached after 22.9 s); drift in 8.4 s from rest 11.1"
+
+rate gate 0.005 deg/s = 18"/s -> 151" over 8.4 s against RPE 6.7" (23x); rate consistent with RPE 6.7"/8.4 s = 0.80"/s
+
+wheel jitter allocation 2": dynamic imbalance U_d <= 1.45e-06 kg m2 = 1454 g mm2; static U_s <= 2.91e-05 kg m = 29 g mm (lever arm 0.05 m); bias 1200 rpm = 20 Hz; desat 200 rpm = 3.33 Hz; 1 Hz wing mode met at 60 rpm
+IFOV 13.43"; RPE requirement 6.7" = 0.50 pixel

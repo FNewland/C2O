@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-c4-eosat1-mass-ar
+title: EOSAT-1 wet mass at AR (masses measured, 0 % system, 2 % residual) (D2 case C-4)
+method: c2o_se_trace.benchfns:eosat1_budget
+inputs: {file: eosat1_mass.yaml, review: AR, key: total}
+output_unit: ""
+expected: 12.41
+tolerance: {abs: 0.005}
+citation: "consistency with books/D2 Appendix C case C-4 (12.41 kg, -3.4 %)"
+date_checked: 2026-12-04
+status: consistency

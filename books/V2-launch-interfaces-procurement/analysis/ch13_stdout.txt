@@ -1,0 +1,127 @@
+A.a                                                 6871.9 km         Kepler from TLE mean motion
+A.v                                                 7616.0 m/s        circular speed sqrt(mu/a)
+A.T                                                  94.49 min        2 pi / n
+A.range[along,30min]                                  4962 m          two-body 4961 m (-1 m)
+A.range[radial,30min]                                 4015 m          two-body 4015 m (+0 m)
+A.range[cross,30min]                                  1234 m          two-body 1234 m (+0 m)
+A.range[along,45min]                                 12558 m          two-body 12554 m (-3 m)
+A.range[radial,45min]                                 5387 m          two-body 5389 m (+1 m)
+A.range[cross,45min]                                   201 m          two-body 201 m (+0 m)
+A.radial_recontact_cw                                  0.0 m          CW: x,y return to 0 at t = T for a radial impulse
+A.radial_min_range_2body                               2.5 m          two-body minimum near one period, at t = 94.49 min
+A.radial_max_along_excursion                          5414 m          CW: |y|max = 4 dv/n at half period
+A.radial_max_radial_excursion                         1353 m          CW: |x|max = dv/n
+A.radial_da_second_order                              0.27 m          vis-viva: da/a = (dv/v)^2 for a radial dv
+A.radial_drift_per_orbit_est                           2.5 m          along-track drift per orbit 3 pi da
+A.along_drift_per_orbit                              25.51 km         6 pi dv / n
+A.along_drift_per_orbit_2body                        25.53 km         two-body after one CW period
+A.dT_per_m_s                                          2.23 s per m/s  dT = 3 T dv / v
+P5.drift_2p4                                         40.82 km         6 pi dv/n, 2.4 m/s
+P5.dT_2p4                                             5.36 s          3 T dv / v
+P5.range45_2p4                                       20092 m          CW range at 45 min
+P5.range30_1p2                                        3970 m          CW range at 30 min, 1.2 m/s
+P1.radial0p5_max_along                                1805 m          4 dv/n
+P1.radial0p5_min_range_2body                          0.28 m          two-body minimum near one period
+B.along_err[1.5m/s,2h]                                27.0 km         AOS time error 3.5 s (|y|/v)
+B.along_err[1.5m/s,6h]                               102.2 km         AOS time error 13.4 s (|y|/v)
+B.along_err[1.5m/s,12h]                              198.1 km         AOS time error 26.0 s (|y|/v)
+B.along_err[1.5m/s,24h]                              383.4 km         AOS time error 50.3 s (|y|/v)
+P2.along_err[0.2m/s,24h]                              51.1 km         time error 6.71 s
+P2.along_err_secular_only                             51.8 km         3 dv t
+B.point_err[2h,1000km]                                1.55 deg        angle subtended by the along-track error at the given slant range
+B.point_err[2h,2000km]                                0.77 deg        angle subtended by the along-track error at the given slant range
+B.point_err[6h,1000km]                                5.84 deg        angle subtended by the along-track error at the given slant range
+B.point_err[6h,2000km]                                2.93 deg        angle subtended by the along-track error at the given slant range
+B.point_err[24h,1000km]                              20.98 deg        angle subtended by the along-track error at the given slant range
+B.point_err[24h,2000km]                              10.85 deg        angle subtended by the along-track error at the given slant range
+B.hpbw[Iqaluit]                                       1.06 deg        70 lambda/D, D = 9.0 m, lambda = 13.63 cm
+B.hpbw[Troll]                                         1.31 deg        70 lambda/D, D = 7.3 m, lambda = 13.63 cm
+C.first_RF_now                                       31.67 min        H4b
+C.first_RF_X8                                         45.0 min        X8
+C.first_contact[LEOP,now]                             69.7 min        Troll pass AOS 69.7 min LOS 78.2 min, max el 31.5 deg
+C.first_contact[LEOP,X8]                              69.7 min        Troll pass AOS 69.7 min LOS 78.2 min, max el 31.5 deg
+C.first_contact[ALL5,now]                             69.7 min        Troll pass AOS 69.7 min LOS 78.2 min, max el 31.5 deg
+C.first_contact[ALL5,X8]                              69.7 min        Troll pass AOS 69.7 min LOS 78.2 min, max el 31.5 deg
+C.sweep[LEOP].median_now                              72.7 min        first usable contact after separation, 288 separation times over a day
+C.sweep[LEOP].p90_now                                148.8 min        90th percentile
+C.sweep[LEOP].max_now                                272.3 min        worst case
+C.sweep[LEOP].median_X8                               85.8 min        
+C.sweep[LEOP].p90_X8                                 163.8 min        
+C.sweep[LEOP].max_X8                                 287.3 min        
+C.sweep[LEOP].mean_delay_X8                           13.4 min        mean extra wait for the X8 timer
+C.sweep[LEOP].frac_pass_lost_X8                       14.9 %          share of separation times where X8 moves first contact to a later pass (>15 min later)
+C.sweep[LEOP].frac_delayed_X8                         19.4 %          share of separation times where X8 delays first contact at all
+C.sweep[ALL5].median_now                              49.7 min        first usable contact after separation, 288 separation times over a day
+C.sweep[ALL5].p90_now                                 73.2 min        90th percentile
+C.sweep[ALL5].max_now                                112.2 min        worst case
+C.sweep[ALL5].median_X8                               62.9 min        
+C.sweep[ALL5].p90_X8                                  87.2 min        
+C.sweep[ALL5].max_X8                                 126.0 min        
+C.sweep[ALL5].mean_delay_X8                           13.3 min        mean extra wait for the X8 timer
+C.sweep[ALL5].frac_pass_lost_X8                       26.4 %          share of separation times where X8 moves first contact to a later pass (>15 min later)
+C.sweep[ALL5].frac_delayed_X8                         40.6 %          share of separation times where X8 delays first contact at all
+C.second_contact[LEOP].max                            6.12 h          worst-case time from separation to the SECOND usable pass (first one missed)
+C.second_contact[LEOP].p90                            4.94 h          90th percentile
+C.first_contact_worst[LEOP]                           4.54 h          worst first usable pass
+C.second_contact[ALL5].max                            2.87 h          worst-case time from separation to the SECOND usable pass (first one missed)
+C.second_contact[ALL5].p90                            1.96 h          90th percentile
+C.first_contact_worst[ALL5]                           1.87 h          worst first usable pass
+D.K                                                  291.2 W/m^2      H3a
+D.P_tumble_stowed                                     9.05 W          H3c
+D.P_load_beacon                                        9.3 W          H3d
+D.balance_stowed                                     -0.25 W          H3e
+D.spin_axis_sun[pz]                                   3.29 W          orbit average, face pz toward the Sun
+D.spin_axis_sun[mz]                                    0.0 W          orbit average, face mz toward the Sun
+D.spin_axis_sun[px]                                  10.97 W          orbit average, face px toward the Sun
+D.P_tumble_wings                                     20.03 W          body + wings, uniform tumble
+D.balance_tumble_wings                               10.73 W          beacon-mode load
+D.E_wing_deploy                                       0.96 Wh         2 wings x 2 A x 30 s x 28.8 V
+D.wing_payback_min                                     5.4 min        deployment energy / balance gain with wings out (tumbling)
+P6.wing_first_gain_detumble                           13.2 Wh         (balance with wings - balance stowed) x 4322 s detumble (aocs.yaml sweep)
+A.half_period                                         47.2 min        cross-track range returns to zero at T/2
+D.E_tx_hold                                          0.417 Wh         one 300 s TX hold at 5 W
+D.SoC_first_contact_batt_only                         83.9 %          no Sun at all from separation to the first LEOP pass
+D.SoC_first_contact_neutral                           89.8 %          orbit-average balance H3e
+D.SoC_UV                                              45.8 %          H3f basis
+D.endurance_batt_only                                 4.75 h          H3f
+F.SoC_req_first[LEOP]                                 83.3 %          battery-only (no Sun) to the worst-case FIRST usable pass, 4.03 h of load
+F.SoC_req_second[LEOP]                                98.0 %          battery-only (no Sun) to the worst-case SECOND usable pass, 5.61 h of load
+F.SoC_req_first[ALL5]                                 58.5 %          battery-only (no Sun) to the worst-case FIRST usable pass, 1.36 h of load
+F.SoC_req_second[ALL5]                                67.8 %          battery-only (no Sun) to the worst-case SECOND usable pass, 2.36 h of load
+F.cover_h_at_90                                       4.75 h          same as H3f
+E.doppler_slope[600km]                                 709 Hz/s       f v^2 /(c rho_min), overhead-ish pass
+E.df_at_TCA[600km]                                     9.5 kHz        two objects with TCA 13.4 s apart
+E.doppler_slope[1500km]                                284 Hz/s       f v^2 /(c rho_min), overhead-ish pass
+E.df_at_TCA[1500km]                                    3.8 kHz        two objects with TCA 13.4 s apart
+E.dt_TCA_6h                                           13.4 s          1.5 m/s along-track, 6 h after separation
+E.doppler_max                                         55.9 kHz        upper bound f v / c
+C.check.sim_propagator                                  12 s          max AOS difference vs smo_common contact_windows (27 vs 27 passes in 12 h)
+
+Passes in the first 12 h after separation at 2026-08-20T12:00:00Z
+  Iqaluit    AOS    14.0 LOS    22.0 dur   8.0 max el  24.7
+  Svalbard   AOS    19.8 LOS    23.3 dur   3.5 max el   6.8
+  Inuvik     AOS    21.8 LOS    27.2 dur   5.3 max el  10.1
+  Troll      AOS    69.7 LOS    78.2 dur   8.5 max el  31.5
+  O'Higgins  AOS    74.3 LOS    81.7 dur   7.3 max el  16.9
+  Iqaluit    AOS   107.0 LOS   116.0 dur   9.0 max el  70.7
+  Inuvik     AOS   114.0 LOS   119.5 dur   5.5 max el  10.8
+  Troll      AOS   163.0 LOS   170.7 dur   7.7 max el  19.5
+  O'Higgins  AOS   167.7 LOS   176.8 dur   9.2 max el  84.8
+  Iqaluit    AOS   202.3 LOS   209.2 dur   6.8 max el  14.3
+  Inuvik     AOS   205.7 LOS   213.0 dur   7.3 max el  18.8
+  Troll      AOS   255.8 LOS   263.2 dur   7.3 max el  17.8
+  O'Higgins  AOS   261.7 LOS   269.5 dur   7.8 max el  22.0
+  Inuvik     AOS   298.0 LOS   306.7 dur   8.7 max el  50.2
+  Svalbard   AOS   308.2 LOS   309.8 dur   1.7 max el   5.4
+  Troll      AOS   348.2 LOS   356.3 dur   8.2 max el  24.0
+  O'Higgins  AOS   355.8 LOS   360.2 dur   4.3 max el   7.8
+  Inuvik     AOS   391.8 LOS   400.5 dur   8.7 max el  40.1
+  Svalbard   AOS   401.7 LOS   407.3 dur   5.7 max el  10.4
+  Troll      AOS   440.8 LOS   449.8 dur   9.0 max el  48.9
+  Inuvik     AOS   487.8 LOS   493.7 dur   5.8 max el  11.2
+  Svalbard   AOS   495.7 LOS   503.3 dur   7.7 max el  20.1
+  Troll      AOS   534.5 LOS   543.7 dur   9.2 max el  56.9
+  Svalbard   AOS   589.7 LOS   598.3 dur   8.7 max el  40.9
+  Troll      AOS   629.5 LOS   637.3 dur   7.8 max el  19.1
+  O'Higgins  AOS   630.7 LOS   636.8 dur   6.2 max el  11.9
+  Svalbard   AOS   683.5 LOS   692.5 dur   9.0 max el  85.4

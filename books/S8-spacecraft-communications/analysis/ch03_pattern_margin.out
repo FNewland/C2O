@@ -1,0 +1,79 @@
+{
+  "q": 1.233417960754816,
+  "nadir_pass_high_troll": [
+    {
+      "elev_deg": 5,
+      "nadir_angle_deg": 67.21397515313816,
+      "gain_dbi": 1.4187755011392111,
+      "margin_scalar_db": 25.974128489891534,
+      "margin_pattern_db": 24.392903991030742
+    },
+    {
+      "elev_deg": 10,
+      "nadir_angle_deg": 65.70222565821857,
+      "gain_dbi": 1.743294377488584,
+      "margin_scalar_db": 30.149602239525585,
+      "margin_pattern_db": 28.892896617014166
+    },
+    {
+      "elev_deg": 20,
+      "nadir_angle_deg": 60.419865618849336,
+      "gain_dbi": 2.718472075806751,
+      "margin_scalar_db": 33.87914246292609,
+      "margin_pattern_db": 33.597614538732834
+    },
+    {
+      "elev_deg": 30,
+      "nadir_angle_deg": 53.2724937533768,
+      "gain_dbi": 3.745881784889156,
+      "margin_scalar_db": 36.95079691382809,
+      "margin_pattern_db": 37.69667869871724
+    },
+    {
+      "elev_deg": 45,
+      "nadir_angle_deg": 40.87513578772676,
+      "gain_dbi": 5.002640398721448,
+      "margin_scalar_db": 39.42631012875193,
+      "margin_pattern_db": 41.42895052747337
+    },
+    {
+      "elev_deg": 60,
+      "nadir_angle_deg": 27.564036236125737,
+      "gain_dbi": 5.854625189598694,
+      "margin_scalar_db": 40.985899384420684,
+      "margin_pattern_db": 43.840524574019376
+    },
+    {
+      "elev_deg": 90,
+      "nadir_angle_deg": 3.246909859163691e-15,
+      "gain_dbi": 6.5,
+      "margin_scalar_db": 42.12931616295747,
+      "margin_pattern_db": 45.62931616295747
+    }
+  ],
+  "nadir_pass_min": {
+    "elev_deg": 5.0,
+    "margin_db": 24.392903991030742
+  },
+  "spread_scalar_db": 16.15518767306594,
+  "spread_pattern_db": 21.23641217192673,
+  "sphere": {
+    "min_gain_dbi": -10.0,
+    "theta_at_min_deg": 87.4,
+    "frac_below_3dbi": 0.5206372000233043,
+    "frac_below_0dbi": 0.29695828106334077,
+    "theta_where_single_patch_3dbi_deg": 58.64908087163764,
+    "worst_margin_high_troll_5_db": 12.974128489891534,
+    "worst_margin_low_troll_5_db": 23.50502835981097,
+    "worst_margin_safe_troll_5_db": 35.54622818637022,
+    "gain_needed_high_troll_5_dbi": -22.974128489891534
+  },
+  "splitter": {
+    "loss_per_patch_db": 3.010299956639812,
+    "boresight_gain_dbi": 4.700813195800898,
+    "theta90_max_dbi": -6.989700043360188,
+    "theta90_min_dbi": -120.0,
+    "theta80_max_dbi": -2.718346000289802,
+    "theta80_min_dbi": -10.931653791423322
+  }
+}

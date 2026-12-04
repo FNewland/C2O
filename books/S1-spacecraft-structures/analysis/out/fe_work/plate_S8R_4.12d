@@ -1,0 +1,168 @@
+ ELEMENT           27 with label "S8R     " and with nodes:
+          1          5         45         37          8         63         64         44
+  is expanded into a "C3D20RL " element with topology:
+        108        120        240        216        110        122        242        218        129        294
+        297        237        131        296        299        239        109        121        241        217
+
+ ELEMENT           28 with label "S8R     " and with nodes:
+         37         45         46         36         64         65         66         43
+  is expanded into a "C3D20RL " element with topology:
+        216        240        243        213        218        242        245        215        297        300
+        303        234        299        302        305        236        217        241        244        214
+
+ ELEMENT           29 with label "S8R     " and with nodes:
+         36         46         47         35         66         67         68         42
+  is expanded into a "C3D20RL " element with topology:
+        213        243        246        210        215        245        248        212        303        306
+        309        231        305        308        311        233        214        244        247        211
+
+ ELEMENT           30 with label "S8R     " and with nodes:
+         35         47         48         34         68         69         70         41
+  is expanded into a "C3D20RL " element with topology:
+        210        246        249        207        212        248        251        209        309        312
+        315        228        311        314        317        230        211        247        250        208
+
+ ELEMENT           31 with label "S8R     " and with nodes:
+         34         48         49         33         70         71         72         40
+  is expanded into a "C3D20RL " element with topology:
+        207        249        252        204        209        251        254        206        315        318
+        321        225        317        320        323        227        208        250        253        205
+
+ ELEMENT           32 with label "S8R     " and with nodes:
+         33         49         50         32         72         73         74         39
+  is expanded into a "C3D20RL " element with topology:
+        204        252        255        201        206        254        257        203        321        324
+        327        222        323        326        329        224        205        253        256        202
+
+ ELEMENT           33 with label "S8R     " and with nodes:
+         32         50         27          4         74         75         31         38
+  is expanded into a "C3D20RL " element with topology:
+        201        255        186        117        203        257        188        119        327        330
+        198        219        329        332        200        221        202        256        187        118
+
+ ELEMENT           34 with label "S8R     " and with nodes:
+          5          6         51         45          9         76         77         63
+  is expanded into a "C3D20RL " element with topology:
+        120        123        258        240        122        125        260        242        132        333
+        336        294        134        335        338        296        121        124        259        241
+
+ ELEMENT           35 with label "S8R     " and with nodes:
+         45         51         52         46         77         78         79         65
+  is expanded into a "C3D20RL " element with topology:
+        240        258        261        243        242        260        263        245        336        339
+        342        300        338        341        344        302        241        259        262        244
+
+ ELEMENT           36 with label "S8R     " and with nodes:
+         46         52         53         47         79         80         81         67
+  is expanded into a "C3D20RL " element with topology:
+        243        261        264        246        245        263        266        248        342        345
+        348        306        344        347        350        308        244        262        265        247
+
+ ELEMENT           37 with label "S8R     " and with nodes:
+         47         53         54         48         81         82         83         69
+  is expanded into a "C3D20RL " element with topology:
+        246        264        267        249        248        266        269        251        348        351
+        354        312        350        353        356        314        247        265        268        250
+
+ ELEMENT           38 with label "S8R     " and with nodes:
+         48         54         55         49         83         84         85         71
+  is expanded into a "C3D20RL " element with topology:
+        249        267        270        252        251        269        272        254        354        357
+        360        318        356        359        362        320        250        268        271        253
+
+ ELEMENT           39 with label "S8R     " and with nodes:
+         49         55         56         50         85         86         87         73
+  is expanded into a "C3D20RL " element with topology:
+        252        270        273        255        254        272        275        257        360        363
+        366        324        362        365        368        326        253        271        274        256
+
+ ELEMENT           40 with label "S8R     " and with nodes:
+         50         56         26         27         87         88         30         75
+  is expanded into a "C3D20RL " element with topology:
+        255        273        183        186        257        275        185        188        366        369
+        195        330        368        371        197        332        256        274        184        187
+
+ ELEMENT           41 with label "S8R     " and with nodes:
+          6          7         57         51         10         89         90         76
+  is expanded into a "C3D20RL " element with topology:
+        123        126        276        258        125        128        278        260        135        372
+        375        333        137        374        377        335        124        127        277        259
+
+ ELEMENT           42 with label "S8R     " and with nodes:
+         51         57         58         52         90         91         92         78
+  is expanded into a "C3D20RL " element with topology:
+        258        276        279        261        260        278        281        263        375        378
+        381        339        377        380        383        341        259        277        280        262
+
+ ELEMENT           43 with label "S8R     " and with nodes:
+         52         58         59         53         92         93         94         80
+  is expanded into a "C3D20RL " element with topology:
+        261        279        282        264        263        281        284        266        381        384
+        387        345        383        386        389        347        262        280        283        265
+
+ ELEMENT           44 with label "S8R     " and with nodes:
+         53         59         60         54         94         95         96         82
+  is expanded into a "C3D20RL " element with topology:
+        264        282        285        267        266        284        287        269        387        390
+        393        351        389        392        395        353        265        283        286        268
+
+ ELEMENT           45 with label "S8R     " and with nodes:
+         54         60         61         55         96         97         98         84
+  is expanded into a "C3D20RL " element with topology:
+        267        285        288        270        269        287        290        272        393        396
+        399        357        395        398        401        359        268        286        289        271
+
+ ELEMENT           46 with label "S8R     " and with nodes:
+         55         61         62         56         98         99        100         86
+  is expanded into a "C3D20RL " element with topology:
+        270        288        291        273        272        290        293        275        399        402
+        405        363        401        404        407        365        271        289        292        274
+
+ ELEMENT           47 with label "S8R     " and with nodes:
+         56         62         25         26        100        101         29         88
+  is expanded into a "C3D20RL " element with topology:
+        273        291        180        183        275        293        182        185        405        408
+        192        369        407        410        194        371        274        292        181        184
+
+ ELEMENT           48 with label "S8R     " and with nodes:
+          7          2         12         57         11         18        102         89
+  is expanded into a "C3D20RL " element with topology:
+        126        111        141        276        128        113        143        278        138        159
+        411        372        140        161        413        374        127        112        142        277
+
+ ELEMENT           49 with label "S8R     " and with nodes:
+         57         12         13         58        102         19        103         91
+  is expanded into a "C3D20RL " element with topology:
+        276        141        144        279        278        143        146        281        411        162
+        414        378        413        164        416        380        277        142        145        280
+
+ ELEMENT           50 with label "S8R     " and with nodes:
+         58         13         14         59        103         20        104         93
+  is expanded into a "C3D20RL " element with topology:
+        279        144        147        282        281        146        149        284        414        165
+        417        384        416        167        419        386        280        145        148        283
+
+ ELEMENT           51 with label "S8R     " and with nodes:
+         59         14         15         60        104         21        105         95
+  is expanded into a "C3D20RL " element with topology:
+        282        147        150        285        284        149        152        287        417        168
+        420        390        419        170        422        392        283        148        151        286
+
+ ELEMENT           52 with label "S8R     " and with nodes:
+         60         15         16         61        105         22        106         97
+  is expanded into a "C3D20RL " element with topology:
+        285        150        153        288        287        152        155        290        420        171
+        423        396        422        173        425        398        286        151        154        289
+
+ ELEMENT           53 with label "S8R     " and with nodes:
+         61         16         17         62        106         23        107         99
+  is expanded into a "C3D20RL " element with topology:
+        288        153        156        291        290        155        158        293        423        174
+        426        402        425        176        428        404        289        154        157        292
+
+ ELEMENT           54 with label "S8R     " and with nodes:
+         62         17          3         25        107         24         28        101
+  is expanded into a "C3D20RL " element with topology:
+        291        156        114        180        293        158        116        182        426        177
+        189        408        428        179        191        410        292        157        115        181
+

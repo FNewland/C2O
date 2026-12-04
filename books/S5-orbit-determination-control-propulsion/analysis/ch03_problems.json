@@ -1,0 +1,23 @@
+{
+  "p1_node_deg_day": 0.8864804963918168,
+  "p2_crit_deg": [
+    63.43494882292201,
+    116.56505117707799
+  ],
+  "p3_da_per_orbit_m": -2.4704945115579213,
+  "p3_closed_alt_form_m": -2.4704945115579218,
+  "p4_crossover_eosat_km": 505.1933441162115,
+  "p4_crossover_sail_km": 600.479583740235,
+  "p5_e_frozen": 0.0010766149439551777,
+  "p7_20pc_1d_m": 531.8813478217274,
+  "p7_20pc_3d_m": 4770.430762376499,
+  "p8_dnode_da_deg_day_per_km": -0.0005027992308467723,
+  "p8_ltan_min_per_yr_per_km": -0.7345896762671343,
+  "corot_alongtrack_km_s": -0.06445387573899462,
+  "corot_rel_speed_increase_pct": 0.8462904003134316,
+  "corot_drag_increase_pct": 1.6997428750434862,
+  "corot_crosstrack_max_km_s": 0.4969464140167988,
+  "drag_eq_srp_f70_km": 415.4631500244129,
+  "drag_eq_srp_f200_km": 569.4667663574221,
+  "drag_800km_f140_m_s2": 3.9825037410452916e-09
+}

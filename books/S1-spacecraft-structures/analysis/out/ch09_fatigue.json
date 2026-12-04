@@ -1,0 +1,51 @@
+{
+  "assumptions": {
+    "n_panels": 2,
+    "n_bolts": 4,
+    "phi": 0.2,
+    "As_m2": 3.39e-06,
+    "S_ref_Pa": 100000000.0,
+    "N_ref": 1000000.0,
+    "b": 5.0,
+    "scatter": 4.0
+  },
+  "rows": [
+    {
+      "sigma_rms_MPa": 0.23245826243823023,
+      "nu0_Hz": 221.3281782563526,
+      "cycles": 13279.690695381156,
+      "D_steinberg": 1.79168455036345e-14,
+      "D_rayleigh": 1.6945878707798584e-14,
+      "case": "protoflight test, envelope 8.19 g rms",
+      "T_s": 60.0,
+      "F_hinge_rms_N": 15.760670193312006
+    },
+    {
+      "sigma_rms_MPa": 0.14346527606587064,
+      "nu0_Hz": 231.04100780308693,
+      "cycles": 13862.460468185216,
+      "D_steinberg": 1.6746458028179832e-15,
+      "D_rayleigh": 1.5838917987723272e-15,
+      "case": "integrated dispenser acceptance, MPE",
+      "T_s": 60.0,
+      "F_hinge_rms_N": 9.726945717266029
+    },
+    {
+      "sigma_rms_MPa": 0.14346527606587064,
+      "nu0_Hz": 231.04100780308693,
+      "cycles": 27724.920936370432,
+      "D_steinberg": 3.3492916056359664e-15,
+      "D_rayleigh": 3.1677835975446544e-15,
+      "case": "flight, MPE",
+      "T_s": 120.0,
+      "F_hinge_rms_N": 9.726945717266029
+    }
+  ],
+  "D_total_steinberg": 2.294078291208845e-14,
+  "D_total_rayleigh": 2.1697554104115566e-14,
+  "D_total_x_scatter": 8.679021641646227e-14,
+  "sigma_allow_rms_envelope_MPa": 95.20304363805197,
+  "factor_allow_over_actual": 409.54897726360537,
+  "gapped_sigma_rms_envelope_MPa": 1.1622913121911511,
+  "gapped_factor": 81.90979545272108
+}

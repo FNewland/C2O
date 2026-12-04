@@ -1,0 +1,19 @@
+schema: c2o.ait_kit.report/1
+id: TR-AIT-EPS-001B-EX
+title: EPS bench functional test, illustrative run
+procedure: ait_eps_001b_bench.yaml
+asrun: ait_eps_001b_asrun.yaml
+near_limit_pct: 10
+purpose: Report of an illustrative bench run of AIT-EPS-001B, to show the report content (V1 Appendix C.3).
+assumptions: ["The as-run values are illustrative (synthetic: true in the as-run file)"]
+assessments:
+  eps.bus_voltage: >
+    Under the 8 W battery-heater load the bus read 28.6 V, 0.2 V above the 28.4 V lower bound of the
+    console band (3.6 % of the band). [ILLUSTRATIVE] An assessment states why this is acceptable,
+    for example the bench supply setting versus the flight battery state of charge.
+judgement: "[ILLUSTRATIVE] Bench subset passed; R-EPS-SA stays open until the SAS steps 3 to 6 are run."
+open_items: ["Steps 3 to 6 need the solar-array simulator (V1 C7.5)"]
+expected:
+  fail: 0
+  not_run: 0
+  near_limit: 1

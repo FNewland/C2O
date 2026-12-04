@@ -1,0 +1,38 @@
+{
+  "P1_mass_ratio_100": 1.0502464153603241,
+  "P2_isp_s": 220.0,
+  "P3_Me": 4.39582721293586,
+  "P3_pe_pc": 0.0015729800528779042,
+  "P3_CF": 1.9023586360936446,
+  "P4_volumes_L": {
+    "LMP-103S": 0.30501775285556804,
+    "Water (resistojet, illustrative Isp)": 0.5558372944488909,
+    "R134a (cold gas)": 1.719190970640474,
+    "Butane (cold/warm gas)": 2.049478891108349
+  },
+  "P5_ibit_mNs": 6.9953917050691246,
+  "P5_dv_mm_s": 0.5829493087557603,
+  "P6_units_dv": {
+    "VACCO MiPS (max)": 20.697871870145526,
+    "Busek BGT-X5": 46.04698813761708,
+    "EOSAT-1 module": 66.88412972531356,
+    "ENPULSION NANO R3": 431.189016386396
+  },
+  "P7_dv_wrong": 64.76046144394914,
+  "P7_err_pct": -3.1751452700156335,
+  "P8_Re": 2691.416745295562,
+  "P8_dt_mm": 0.12060033150203406,
+  "text_isp_massavg_s": 204.64627589593192,
+  "text_ve_bol_m_s": 2157.4629999999997,
+  "text_ve_eol_m_s": 1922.1034,
+  "text_cf_ratio_eps100_vs_inf_1p2": 0.8689793651835496,
+  "text_rho_isp_ratio_lmp_r134a": 5.636363636363637,
+  "text_burn_count_ibit_29mm": 11.047272727272727,
+  "text_fire_hours": 1.126429431743817,
+  "text_ecaps_fire_hours_ratio": 22.194022364363903,
+  "text_dv_40s_at_fraction": 12.862332639483375,
+  "text_dv_2500s_at_fraction": 803.895789967711,
+  "text_isp_shortfall_pct": 1.612367357725042,
+  "text_volume_ratio_lmp_r134a": 0.17741935483870971,
+  "text_mdot_ratio_eol_bol": 0.47588991544833603
+}

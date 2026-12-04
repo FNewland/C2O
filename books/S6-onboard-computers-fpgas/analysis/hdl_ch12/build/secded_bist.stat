@@ -1,0 +1,22 @@
+
+7. Printing statistics.
+
+=== secded_bist ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      222 wires
+      747 wire bits
+      222 public wires
+      747 public wire bits
+        4 ports
+        4 port bits
+      505 cells
+        2   $scopeinfo
+       13   SB_CARRY
+      142   SB_DFFE
+        1   SB_DFFESR
+       26   SB_DFFSR
+       13   SB_DFFSS
+      308   SB_LUT4
+

@@ -1,0 +1,209 @@
+{
+  "units": {
+    "battery (BPX, charge)": {
+      "node": "battery",
+      "pred_op": [
+        4.993838818528275,
+        26.927716194574543
+      ],
+      "pred_op_cases": [
+        "shed_htr",
+        "hot"
+      ],
+      "datasheet_op": [
+        0.0,
+        45.0
+      ],
+      "datasheet_nonop": [
+        -20.0,
+        60.0
+      ],
+      "ecss_design": [
+        4.5,
+        36.92771619457454
+      ],
+      "ecss_accept": [
+        -0.5,
+        41.92771619457454
+      ],
+      "ecss_qual": [
+        -5.5,
+        46.92771619457454
+      ],
+      "ecss_qual_margin_to_datasheet": [
+        -5.5,
+        -1.9277161945745434
+      ],
+      "gevs_A_test": [
+        -10.0,
+        55.0
+      ],
+      "gevs_A_beyond_datasheet_K": 10.0,
+      "gevs_B_aft": [
+        4.5,
+        31.927716194574543
+      ],
+      "gevs_B_test": [
+        -0.5,
+        41.92771619457454
+      ],
+      "gevs_B_margin_to_datasheet": [
+        -0.5,
+        3.0722838054254566
+      ]
+    },
+    "OBC (iOBC class)": {
+      "node": "obc",
+      "pred_op": [
+        -9.145418034040517,
+        38.00230479342315
+      ],
+      "pred_op_cases": [
+        "cold_htr",
+        "hot"
+      ],
+      "datasheet_op": [
+        -25.0,
+        65.0
+      ],
+      "datasheet_nonop": [
+        -25.0,
+        65.0
+      ],
+      "ecss_design": [
+        -19.145418034040517,
+        48.00230479342315
+      ],
+      "ecss_accept": [
+        -24.145418034040517,
+        53.00230479342315
+      ],
+      "ecss_qual": [
+        -29.145418034040517,
+        58.00230479342315
+      ],
+      "ecss_qual_margin_to_datasheet": [
+        -4.145418034040517,
+        6.99769520657685
+      ],
+      "gevs_A_test": [
+        -35.0,
+        75.0
+      ],
+      "gevs_A_beyond_datasheet_K": 10.0,
+      "gevs_B_aft": [
+        -14.145418034040517,
+        43.00230479342315
+      ],
+      "gevs_B_test": [
+        -24.145418034040517,
+        53.00230479342315
+      ],
+      "gevs_B_margin_to_datasheet": [
+        0.8545819659594827,
+        11.99769520657685
+      ]
+    },
+    "imager (TriScape100)": {
+      "node": "payload",
+      "pred_op": [
+        10.134313381220295,
+        38.86274905161889
+      ],
+      "pred_op_cases": [
+        "nominal_nocooler",
+        "hot"
+      ],
+      "datasheet_op": [
+        -10.0,
+        50.0
+      ],
+      "datasheet_nonop": [
+        -25.0,
+        65.0
+      ],
+      "ecss_design": [
+        0.13431338122029501,
+        48.86274905161889
+      ],
+      "ecss_accept": [
+        -4.865686618779705,
+        53.86274905161889
+      ],
+      "ecss_qual": [
+        -9.865686618779705,
+        58.86274905161889
+      ],
+      "ecss_qual_margin_to_datasheet": [
+        0.13431338122029501,
+        -8.862749051618891
+      ],
+      "gevs_A_test": [
+        -20.0,
+        60.0
+      ],
+      "gevs_A_beyond_datasheet_K": 10.0,
+      "gevs_B_aft": [
+        5.134313381220295,
+        43.86274905161889
+      ],
+      "gevs_B_test": [
+        -4.865686618779705,
+        53.86274905161889
+      ],
+      "gevs_B_margin_to_datasheet": [
+        5.134313381220295,
+        -3.8627490516188914
+      ],
+      "pred_nonop": [
+        -30.765062803691308,
+        -15.615334050510114
+      ],
+      "pred_nonop_case": "cold",
+      "nonop_margin_to_survival": -5.765062803691308
+    }
+  },
+  "system": {
+    "structure_hot_pred_C": 34.271123869796725,
+    "structure_cold_pred_C": -18.5439840620748,
+    "hot_limits": {
+      "battery (BPX, charge)": {
+        "offset_K": -7.343407675222181,
+        "structure_max_C": 52.34340767522218
+      },
+      "OBC (iOBC class)": {
+        "offset_K": 3.7311809236264253,
+        "structure_max_C": 61.268819076373575
+      },
+      "imager (TriScape100)": {
+        "offset_K": 4.591625181822167,
+        "structure_max_C": 45.40837481817783
+      }
+    },
+    "cold_limits": {
+      "battery (BPX, charge)": {
+        "offset_K": 3.5684606540868344,
+        "structure_min_C": -23.568460654086834,
+        "limit_used_C": -20.0
+      },
+      "OBC (iOBC class)": {
+        "offset_K": 5.942919177444651,
+        "structure_min_C": -30.94291917744465,
+        "limit_used_C": -25.0
+      },
+      "imager (TriScape100)": {
+        "offset_K": -12.221078741616509,
+        "structure_min_C": -12.778921258383491,
+        "limit_used_C": -25.0
+      }
+    },
+    "structure_hot_plateau_max_C": 45.40837481817783,
+    "hot_limiting_unit": "imager (TriScape100)",
+    "structure_cold_plateau_min_C": -12.778921258383491,
+    "cold_limiting_unit": "imager (TriScape100)",
+    "hot_plateau_above_prediction_K": 11.137250948381109,
+    "cold_plateau_vs_prediction_K": 5.765062803691308,
+    "ecss_qual_wanted_hot_C": 54.271123869796725,
+    "ecss_qual_wanted_cold_C": -38.5439840620748
+  }
+}

@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: random-gevs-qual-14p1
+title: GEVS generalized random qualification spectrum g_rms from its printed break points (Table 2.4-3)
+method: c2o_struct.randvib:bench_grms
+inputs: {points: [[20, 0.026], [50, 0.16], [800, 0.16], [2000, 0.026]]}
+output_unit: ""
+expected: 14.1
+tolerance: {abs: 0.05}
+citation: "NASA GSFC, GSFC-STD-7000B (GEVS), 28 April 2021, Table 2.4-3 (overall 14.1 grms)"
+url: "https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf"
+date_checked: 2026-12-01
+status: V
+note: "Computed 14.136 grms; the same case in tools/testlevels (benchmark gevs_qual_printed_breakpoints) gives the same value through a separate implementation."

@@ -1,0 +1,16 @@
+A1 body ram face 0.082716 m2, wings total 0.285912 m2
+A2 orbit-mean area (quadrature) 0.264733 m2; closed form 0.264733 m2; max 0.368628 min 0.082716
+A3 body face only, wings feathered        A=0.0827 m2  B= 68.14 kg/m2  dv=  8.64 m/s/yr (2 yr  17.28)
+A3 Sun tracking, orbit mean               A=0.2647 m2  B= 21.29 kg/m2  dv= 27.65 m/s/yr (2 yr  55.30)
+A3 Sun tracking, feathered in eclipse     A=0.2138 m2  B= 26.36 kg/m2  dv= 22.33 m/s/yr (2 yr  44.67)
+A3 configured B 77.9 kg/m2 (A = 12.0/(2.2*77.9) = 0.0700 m2) -> dv 7.557 m/s/yr (2 yr 15.11)
+A3 feathering in eclipse saves 28.0 % of the wing drag
+A4 no make-up, B=21.29, design-scaled exponential: altitude at 2 yr nan km, at 3 yr nan km, re-entry after 1.19 yr
+A4 no make-up, B=21.29, NRLMSIS 2.1 nominal cycle: altitude at 2 yr 438.9 km, at 3 yr 368.5 km, re-entry after 3.30 yr
+A4 hold 513 km for 2 yr, nominal cycle (mean F10.7 108.1): dv 23.18 m/s with B_geo, 6.33 m/s with B=77.9
+A4 residual natural lifetime from 513 km starting 2028.63, B_geo, strong cycle 26: 4.82 yr; with B=77.9: 6.94 yr
+A4 residual natural lifetime from 513 km starting 2028.63, B_geo, nominal cycle 26: 5.12 yr; with B=77.9: 8.61 yr
+A4 residual natural lifetime from 513 km starting 2028.63, B_geo, weak cycle 26: 5.49 yr; with B=77.9: 15.02 yr
+A4 disposal dv from 513 km circular to 390 km perigee: 34.32 m/s
+A4 disposal dv from 480 km circular to 390 km perigee: 25.22 m/s
+A4 disposal dv from 450 km circular to 390 km perigee: 16.88 m/s

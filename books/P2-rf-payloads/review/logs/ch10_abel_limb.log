@@ -1,0 +1,54 @@
+alpha_0km_deg                      1.56504
+alpha_0km_approx_deg               1.36504
+alpha_10km_deg                     0.337051
+alpha_10km_approx_deg              0.327351
+alpha_20km_deg                     0.0790401
+alpha_20km_approx_deg              0.0785093
+impact_minus_tangent_surface_m     2006.87
+abel_max_rel_err_pct               0.0134477
+defocus_0km_dB                     -9.19025
+defocus_5km_dB                     -7.91033
+defocus_10km_dB                    -5.02582
+defocus_20km_dB                    -1.67105
+L_R_km                             2607.65
+L_T_km                             25784.3
+L_eff_km                           2368.15
+limb_range_km                      28391.9
+fresnel_diam_km                    1.3426
+horizontal_res_km                  261.591
+clock_sigma_y_1mm_60s              5.5594e-14
+tcxo_12ppm_range_err_60s_km        215.851
+d_user_km                          25235
+d_limb_km                          28391.9
+extra_spreading_dB                 1.02384
+offnadir_user_deg                  13.8253
+offnadir_limb_deg                  13.8791
+P_limb_iso_dBW                     -159.524
+N0_dBW_Hz                          -203.225
+CN0_ro_above_atm_dBHz              53.7009
+CN0_ro_10km_dBHz                   48.6751
+CN0_ro_surface_dBHz                44.5107
+CN0_zenith_patch_above_atm_dBHz    33.7009
+CN0_zenith_patch_10km_dBHz         28.6751
+zenith_patch_offboresight_deg      112.259
+ro_array_area_m2                   0.0480272
+ro_array_side_m                    0.219151
+mx_face_area_m2                    0.082716
+CN0_ground_user_0dBic_dBHz         44.7248
+critical_gradient_N_per_km         156.961
+surface_gradient_N_per_km          45
+ro_event_bytes                     48000
+ro_daily_MB_336                    16.128
+ro_share_of_LOW_46p4MB_pct         34.7586
+P6_gain_for_35dBHz_surface_dBic    0.489332
+P7_face_fraction_pct               58.0628
+P5_LR_km                           3291.44
+P5_L_km                            2918.84
+P5_DF_L1_km                        1.49055
+P5_DF_L2_km                        1.68856
+check_CN0_linear_dBHz              53.7009
+{'z_km': np.float64(1.0), 'N_true': np.float64(273.066538421407), 'N_rec': 273.10325972518257}
+{'z_km': np.float64(5.0), 'N_true': np.float64(154.20562276036165), 'N_rec': 154.2153216633757}
+{'z_km': np.float64(10.0), 'N_true': np.float64(75.49007647922323), 'N_rec': 75.49239123338936}
+{'z_km': np.float64(20.0), 'N_true': np.float64(18.09127506935404), 'N_rec': 18.091387816054905}
+{'z_km': np.float64(30.0), 'N_true': np.float64(4.335592820980949), 'N_rec': 4.335602401095429}

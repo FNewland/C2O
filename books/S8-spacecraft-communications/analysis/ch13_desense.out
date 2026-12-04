@@ -1,0 +1,25 @@
+T_rx_K                             359.229
+T_sys_rx_input_K                   649.229
+T_sys_antenna_port_K               728.447
+N0_dbm_per_hz                      -170.475
+noise_floor_4kHz_dbm               -134.455
+kT0_dbm_per_hz                     -173.975
+sensitivity_dbm                    -124.855
+desense_at_IN_m10                  0.414
+desense_at_IN_m6                   0.973
+desense_at_IN_0                    3.01
+IN_for_0p1dB                       -16.328
+IN_for_0p5dB                       -9.136
+IN_for_1dB                         -5.868
+IN_for_3dB                         -0.021
+E11_criterion_dbm_corrected        -144.455
+E11_quoted_dbm                     -135.0
+IN_of_E11_quoted                   -0.545
+desense_of_E11_quoted              2.746
+uplink_margin_5deg_db              39.7
+IN_leaving_3dB_margin              36.699
+I_leaving_3dB_margin_dbm           -97.756
+tx_noise_density_dbm_hz            -117.975
+tx_noise_in_4kHz_dbm               -81.955
+isolation_needed_rx_band_db        62.5
+checks                             {'kT0_closed_form_-174.0': True, 'desense_limit_zero': True, 'desense_IN0_3.01': True, 'sens_route2': True, 'Tsys_E5_649': True, 'inverse': True}

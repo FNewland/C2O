@@ -1,0 +1,124 @@
+
+========================================================================
+WE5.1 Star-tracker sun blinding (nadir attitude)
+========================================================================
+  beta_min_abs_deg                             20.75 deg (day 94)
+  beta_max_abs_deg                             31.17 deg (day 344)
+  ST1_blind_frac_betalo_15                     0.0 % (orbit model)
+  ST1_blind_frac_betalo_15_closed              0.0 % (closed form)
+  ST2_blind_frac_betalo_15                     0.0 %
+  ST1_blind_frac_betalo_45                     22.7 % (orbit model)
+  ST1_blind_frac_betalo_45_closed              22.7 % (closed form)
+  ST2_blind_frac_betalo_45                     0.0 %
+  ST1_min_sun_angle_betalo                     20.8 deg
+  ST2_min_sun_angle_betalo                     65.8 deg
+  ST1_blind_minutes_betalo_45                  21.5 min per orbit
+  ST1_blind_frac_betahi_15                     0.0 % (orbit model)
+  ST1_blind_frac_betahi_15_closed              0.0 % (closed form)
+  ST2_blind_frac_betahi_15                     0.0 %
+  ST1_blind_frac_betahi_45                     19.0 % (orbit model)
+  ST1_blind_frac_betahi_45_closed              19.0 % (closed form)
+  ST2_blind_frac_betahi_45                     0.0 %
+  ST1_min_sun_angle_betahi                     31.2 deg
+  ST2_min_sun_angle_betahi                     76.2 deg
+  ST1_blind_minutes_betahi_45                  18.0 min per orbit
+  earth_angular_radius_deg                     67.8 deg
+  ST2_limb_clearance_deg                       67.2 deg
+
+========================================================================
+WE5.2 Gyro Allan deviation
+========================================================================
+  ARW_cfg_deg_rth                              0.060 deg/sqrt(h)
+  ARW_ds_deg_rth                               0.060 deg/sqrt(h)
+  bias_ss_cfg_deg_h                            0.101 deg/h
+  RRW_equiv_cfg                                9.333e-07 deg/s/sqrt(s)
+  ARW_sim_effective_1Hz                        0.0015 deg/sqrt(s) (ARW/sqrt(dt)+floor, dt=1 s)
+  ARW_sim_over_cfg_ratio                       1.50 
+  GM_peak_adev_per_sigma                       0.617 (unit-sigma GM, analytic)
+  GM_peak_T_over_tau                           1.91 
+  GM_peak_adev_cfg_deg_h                       0.062 deg/h
+  GM_peak_T_cfg_s                              3434 s
+  B_equiv_cfg_deg_h                            0.094 deg/h (peak read as a floor)
+  B_ratio_ds_over_cfg                          8.5 
+  ARW_term_at_GM_peak_deg_h                    0.061 deg/h
+  adev_floor_ds_deg_h                          0.531 deg/h (0.664 x 0.8)
+  T_ARW_meets_floor_ds_s                       46 s
+  flicker_component_sigma_deg_h                0.685 deg/h each (5 terms)
+  adev_ds_an_T100_deg_h                        0.642 deg/h
+  adev_cfg_an_T100_deg_h                       0.361 deg/h
+  adev_ds_an_T1000_deg_h                       0.543 deg/h
+  adev_cfg_an_T1000_deg_h                      0.124 deg/h
+  adev_ds_an_T10000_deg_h                      0.532 deg/h
+  adev_cfg_an_T10000_deg_h                     0.063 deg/h
+  ARW_read_from_synth_cfg                      0.00100 deg/sqrt(s)
+  ARW_read_error_pct                           0.1 % (check: < 5 %)
+  ARW_read_from_synth_sim                      0.00150 deg/sqrt(s)
+  adev_ds_synth_plateau_deg_h                  0.548 deg/h (min over 300-30000 s)
+  adev_ds_synth_plateau_err_pct                3.2 %
+  adev_cfg_synth_at_T_peak_deg_h               0.086 deg/h at T = 3224 s
+  adev_cfg_an_at_T_peak_deg_h                  0.089 deg/h
+
+========================================================================
+WE5.3 Six-head CSS sun vector (simulator model)
+========================================================================
+  css_err_median_deg                           1.57 deg
+  css_err_rms_deg                              1.93 deg
+  css_err_p95_deg                              3.38 deg
+  css_err_p997_deg                             4.96 deg
+  css_err_per_axis_sigma_deg                   1.36 deg (filter assumes 2.0)
+  css_frac_fewer_than_2_lit_3sig               0.69 % of sky
+  css_frac_3_lit                               82.7 % of sky
+  css_analytic_axis_sigma_deg                  1.62 deg (lit head + dark head noise, ignoring clipping)
+  dark_head_mean_reading                       0.0080 (fraction of full scale)
+  css_err_rms_face_normal_deg                  1.35 deg
+  css_err_rms_cube_diagonal_deg                1.91 deg
+
+========================================================================
+WE5.4 Magnetometer bias from the scalar (attitude-independent) check
+========================================================================
+  magcal_nadir_1orbit_bias                     [301, -236, 148] nT 
+  magcal_nadir_1orbit_sigma                    [4, 65, 3] nT 
+  magcal_nadir_1orbit_maxz                     0.89 sigma (check < 3)
+  nadir_By_rms_nT                              1103 nT
+  nadir_Bx_rms_nT                              17523 nT
+  nadir_Bz_rms_nT                              34851 nT
+  magcal_nadir_1day_bias                       [300, -206, 151] nT 
+  magcal_nadir_1day_sigma                      [1, 4, 1] nT 
+  magcal_nadir_1day_maxz                       1.59 sigma (check < 3)
+  magcal_tumble_1orbit_bias                    [300, -200, 148] nT 
+  magcal_tumble_1orbit_sigma                   [4, 4, 4] nT 
+  magcal_tumble_1orbit_maxz                    0.49 sigma (check < 3)
+
+========================================================================
+Problem answers
+========================================================================
+  P1_1sigma_total_arcsec                       60 arcsec
+  P1_per_axis_if_3axis_arcsec                  34.6 arcsec
+  P1_per_axis_if_2axis_arcsec                  42.4 arcsec
+  P2_r_axial_m                                 0.342 m (on the dipole axis)
+  P2_r_equatorial_m                            0.271 m (in the equatorial plane)
+  P2_field_of_EOSAT1_residual_at_0p3m_axial_nT 83 nT
+  P3_beta_1330_min_deg                         17.5 deg
+  P3_beta_1330_max_deg                         28.7 deg
+  P3_ST1_blind_frac_at_min_beta_45             23.4 %
+  P3_ST1_blind_frac_at_max_beta_45             20.2 %
+  P3_ST2_blind_frac_1330_maxbeta_45            29.8 %
+  P3_ST2_min_sun_1330_maxbeta                  16.3 deg
+  P3_ST1_blind_frac_1330_maxbeta_45_orbit      20.2 %
+  P4_bias_shift_30K_deg_h                      0.216 deg/h
+  P4_ratio_to_cfg_GM_peak                      3.5 x configured GM peak
+  P4_ratio_to_ds_floor                         0.41 x datasheet floor
+  P5_view_factor_nadir_plate                   0.857 
+  P5_albedo_over_direct                        0.064 
+  P5_error_deg                                 3.7 deg
+  P5_subsolar_albedo_over_direct               0.257 
+  P5_subsolar_error_deg                        14.4 deg (Sun horizontal, whole view sunlit)
+  rod_field_0p3m_axial_uT                      11.9 uT
+  P7_mag_dir_noise_Bmin_deg                    0.116 deg per axis
+  P7_mag_dir_noise_Bmax_deg                    0.058 deg per axis
+  P7_about_field_deg                           1.36 deg (CSS per-axis error, sin 90 = 1)
+  P7_rss_Bmin_deg                              1.37 deg
+  P6_tumble_over_range_pct                     3.5 %
+  P8_nadir_dir_err_arcsec_10m                  0.30 arcsec
+  P8_along_track_m_per_ms                      7.61 m per ms
+  P8_field_dir_err_deg_10km                    0.125 deg (dipole gradient bound 1.5 dr/r)

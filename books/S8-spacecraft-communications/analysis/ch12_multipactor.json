@@ -1,0 +1,28 @@
+{
+ "air_coax_b_over_a": 2.300975890892825,
+ "air_coax_outer_mm": 2.922239381433888,
+ "air_coax_gap": {
+  "d_mm": 0.826119690716944,
+  "fd_GHz_mm": 1.817463319577277,
+  "V_min": 199.08457425831168,
+  "V_phi0": 236.0042234563561,
+  "E_impact_eV_at_min": 76.08012908662526,
+  "E_impact_eV_phi0": 150.2449550145732,
+  "transit_half_periods_check": 1.0
+ },
+ "patch_edge_h": {
+  "d_mm": 1.524,
+  "fd_GHz_mm": 3.3528000000000002,
+  "V_min": 677.5191846144979,
+  "V_phi0": 803.1631262111837,
+  "E_impact_eV_at_min": 258.9138169854166,
+  "E_impact_eV_phi0": 511.3095265825988,
+  "transit_half_periods_check": 1.0
+ },
+ "V_peak_matched_line": 14.142135623730951,
+ "V_peak_standing_wave": 16.97056274847714,
+ "V_patch_edge_per_feed": 25.69824896758532,
+ "margin_coax_dB": 21.386827337116557,
+ "margin_patch_dB": 28.420361297914344,
+ "power_at_threshold_coax_W": 275.24074796953624
+}

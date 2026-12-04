@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-c11-eosat1-elr-reserve-drag-factor
+title: Drag make-up factor at which the 38 m/s disposal reserve is broken at the ELR (D2 case C-11)
+method: c2o_se_trace.benchfns:eosat1_budget
+inputs: {file: eosat1_dv_elr_reserve.yaml, key: "zero_margin_factor.drag make-up, 2 yr"}
+output_unit: ""
+expected: 1.51
+tolerance: {abs: 0.005}
+citation: "consistency with books/D2 Appendix C case C-11 and analysis/ch14_operations_eol.py 14B (k_break 1.51)"
+date_checked: 2026-12-04
+status: consistency

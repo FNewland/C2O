@@ -1,0 +1,112 @@
+struct.checks: Vérifications
+struct.pass: conforme
+struct.fail: ÉCHEC
+struct.result: Résultat
+struct.notes: Remarques
+struct.method_status: "Statut de la méthode :"
+struct.status.validated: validée par un cas de référence publié et ouvert
+struct.status.to_confirm: "validée par un cas de référence publié dont la source reste à confirmer [À CONFIRMER]"
+struct.status.estimate: "estimation d'ingénierie (aucun cas de référence publié pour l'instant; ne peut pas clore un point de vérification)"
+struct.to_confirm: "[À CONFIRMER] une ligne du fichier de facteurs a le statut C : vérifier la clause avant qu'un volume ne cite cette valeur"
+struct.numbers_written: "Lignes NUMBERS écrites dans {path}"
+struct.figure_written: "figure écrite dans {path}"
+struct.table.factors: Jeux de facteurs
+struct.table.margins: Marges de sécurité
+struct.table.box: Caisson à rails, charge limite latérale
+struct.table.columns: Colonnes (flambage)
+struct.table.frequencies: Fréquences du caisson (forme analytique)
+struct.table.plates: Panneaux
+struct.table.joint: Assemblage boulonné
+struct.table.modes: Modes et masses effectives
+struct.table.bounds: Premier mode par trois méthodes
+struct.table.random: Réponse aléatoire
+struct.table.sine: Réponse sinusoïdale
+struct.axis.frequency: Fréquence (Hz)
+struct.axis.ratio: Rapport de fréquences f / f_n
+struct.axis.h2: Transmissibilité au carré |H|²
+struct.axis.h: Transmissibilité |H|
+"struct.check.element_mos": "{element}, {case}, {factors} : MS >= {min}"
+"struct.check.column": "colonne {column} : MS au flambage >= 0"
+"struct.check.panel_frequency": "{panel} : premier mode au-dessus de {req} Hz"
+"struct.check.joint.separation": "{case} : MS au décollement >= 0"
+"struct.check.joint.slip": "{case} : MS au glissement >= 0"
+"struct.check.joint.tension at ultimate": "{case} : MS en traction à la charge de rupture >= 0"
+"struct.check.joint.yield": "{case} : MS à la limite élastique >= 0"
+"struct.check.joint.tension-shear interaction": "{case} : MS en interaction traction-cisaillement >= 0"
+"struct.check.bounds": "Dunkerley <= premier mode <= Rayleigh"
+"struct.check.meff_sum": "somme des masses effectives = masse libre"
+"struct.check.first_mode": "premier mode au-dessus de {req} Hz"
+"struct.col.% total": "% masse totale"
+"struct.col.ASD at fn g2/Hz": "DSP à fn g²/Hz"
+"struct.col.D N m": "D N m"
+"struct.col.DLL": "DLL"
+"struct.col.EI N m2": "EI N m²"
+"struct.col.FD Richardson Hz": "DF Richardson Hz"
+"struct.col.GA N": "GA N"
+"struct.col.I mm4": "I mm⁴"
+"struct.col.Le mm": "Le mm"
+"struct.col.M_ss N m": "M (appuis simples) N m"
+"struct.col.Miles error %": "écart de Miles %"
+"struct.col.Miles grms": "Miles g eff."
+"struct.col.MoS": "MS"
+"struct.col.MoS interaction": "MS interaction"
+"struct.col.MoS sep.": "MS décollement"
+"struct.col.MoS slip": "MS glissement"
+"struct.col.MoS tension u": "MS traction rupt."
+"struct.col.MoS u": "MS rupt."
+"struct.col.MoS ult.": "MS rupt."
+"struct.col.MoS web y": "MS âme lim. él."
+"struct.col.MoS y": "MS lim. él."
+"struct.col.MoS yield": "MS lim. él."
+"struct.col.P_b ult. N": "P_b rupt. N"
+"struct.col.P_cr N": "P_cr N"
+"struct.col.Q": "Q"
+"struct.col.T N": "T N"
+"struct.col.V N": "V N"
+"struct.col.W N": "W N"
+"struct.col.a x b mm": "a x b mm"
+"struct.col.axis": "axe"
+"struct.col.bc": "conditions aux limites"
+"struct.col.bending Hz": "flexion Hz"
+"struct.col.case": "cas"
+"struct.col.column": "colonne"
+"struct.col.combined Hz": "combinée Hz"
+"struct.col.cumulative kg": "cumul kg"
+"struct.col.cycles in half-power band": "cycles dans la bande à mi-puissance"
+"struct.col.direct grms": "intégrale directe g eff."
+"struct.col.edges": "bords"
+"struct.col.element": "élément"
+"struct.col.eta": "eta"
+"struct.col.f Hz": "f Hz"
+"struct.col.f1 Hz": "f1 Hz"
+"struct.col.factor set": "jeu de facteurs"
+"struct.col.fn Hz": "fn Hz"
+"struct.col.force N": "force N"
+"struct.col.input g": "entrée g"
+"struct.col.item": "élément"
+"struct.col.m_eff kg": "m_eff kg"
+"struct.col.mode": "mode"
+"struct.col.notch dB": "entaille dB"
+"struct.col.panel": "panneau"
+"struct.col.rail MPa": "rail MPa"
+"struct.col.regime": "régime"
+"struct.col.response at f g": "réponse à f g"
+"struct.col.rho h kg/m2": "rho h kg/m²"
+"struct.col.route": "méthode"
+"struct.col.shear Hz": "cisaillement Hz"
+"struct.col.sigma_cr MPa": "sigma_cr MPa"
+"struct.col.slenderness": "élancement"
+"struct.col.source": "source"
+"struct.col.steady g": "régime établi g"
+"struct.col.stress MPa": "contrainte MPa"
+"struct.col.test": "essai"
+"struct.col.ultimate": "rupture"
+"struct.col.web tau MPa": "tau âme MPa"
+"struct.col.yield": "limite élastique"
+"struct.col.yield / ult. factor": "facteur lim. él. / rupt."
+"struct.col.|H(fn)|": "|H(fn)|"
+"struct.col.model": "modèle"
+struct.typical: "[VALEUR TYPIQUE, NON ADMISSIBLE DE CALCUL]"
+struct.note.eta_small: "{mode} : paramètre de balayage eta = {eta} (inférieur à 0,1 : le pic en régime établi Q x entrée est atteint)"
+struct.note.eta_large: "{mode} : paramètre de balayage eta = {eta} (non négligeable : le pic balayé reste sous Q x entrée; vérifier par un calcul transitoire)"
+struct.note.core_shear: "{panel} : déformation en cisaillement de l'âme négligée (donner core_shear_modulus); la fréquence est une borne supérieure"

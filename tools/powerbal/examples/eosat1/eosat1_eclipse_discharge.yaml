@@ -1,0 +1,13 @@
+schema: c2o.powerbal.battery/1
+title: EOSAT-1 battery through the longest eclipse from the 90 % taper knee (S3 H5.2, H5.6)
+source: eosat1
+battery: {soc_start: 0.90}
+profile:
+  dt: "1 s"
+  segments:
+    - {name: longest eclipse, duration: "34.9423 min", power: "-22.9 W"}
+checks:
+  min_voltage: "28.4 V"
+expect:
+  soc_end: {value: 0.76664, tol_abs: 0.00001, source: "90 % - S3 H5.2 (13.34 %)"}
+  v_min_V: {value: 31.32, tol_abs: 0.005, source: "S3 H5.6 OCV 31.36 V less I R (0.73 A x 0.05 ohm)"}

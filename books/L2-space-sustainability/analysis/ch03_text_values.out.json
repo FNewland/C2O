@@ -1,0 +1,11 @@
+{
+  "msis_vs_config_pct": {
+    "natural_F140": 16.0,
+    "natural_F70": -11.4,
+    "disposal_F70": -8.5
+  },
+  "ram_face_lifetime_reduction_pct": 15.4,
+  "margin_eom2028_nominal_pct": 1.4,
+  "margin_p50_pct": 8.0,
+  "density_drop_for_5yr_pct": 16.6
+}

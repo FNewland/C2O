@@ -1,0 +1,289 @@
+{
+  "we51_packet_hex": "18 01 C0 01 00 04 20 11 01 7A 41",
+  "we51_packet_octets": 11,
+  "we51_packet_matches_sim": true,
+  "we51_packet_data_length_field": 4,
+  "we51_packet_crc": "0x7A41",
+  "we51_frame_AD_hex": "00 01 00 11 00 18 01 C0 01 00 04 20 11 01 7A 41 43 2E",
+  "we51_frame_BD_hex": "20 01 00 11 00 18 01 C0 01 00 04 20 11 01 7A 41 05 3A",
+  "we51_frame_octets": 18,
+  "we51_frame_length_field": 17,
+  "we51_fill_octets": 3,
+  "we51_codeblocks": 3,
+  "we51_cltu_octets": 34,
+  "we51_cltu_hex": "EB 90 00 01 00 11 00 18 01 C2 C0 01 00 04 20 11 01 EC 7A 41 43 2E 55 55 55 58 C5 C5 C5 C5 C5 C5 C5 79",
+  "we51_codeblocks_hex": [
+    "00 01 00 11 00 18 01 C2",
+    "C0 01 00 04 20 11 01 EC",
+    "7A 41 43 2E 55 55 55 58"
+  ],
+  "we51_bch_polydiv_all_zero": true,
+  "tc_uplink_bps": 4000,
+  "we51_cltu_time_ms": 68.0,
+  "we51_cltu_efficiency": 0.324,
+  "we51_sim_cltu_same_length": true,
+  "we51_sim_cltu_start_tail_equal": true,
+  "we51_sim_parity_differs_blocks": [
+    {
+      "block": 0,
+      "ccsds": 194,
+      "sim": 61,
+      "ccsds_hex": "0xC2",
+      "sim_hex": "0x3D",
+      "info_equal": true,
+      "parity_bits_complementary": true
+    },
+    {
+      "block": 1,
+      "ccsds": 236,
+      "sim": 18,
+      "ccsds_hex": "0xEC",
+      "sim_hex": "0x12",
+      "info_equal": true,
+      "parity_bits_complementary": true
+    },
+    {
+      "block": 2,
+      "ccsds": 88,
+      "sim": 166,
+      "ccsds_hex": "0x58",
+      "sim_hex": "0xA6",
+      "info_equal": true,
+      "parity_bits_complementary": true
+    }
+  ],
+  "we51_sim_bridge_wraps_packet_not_frame": true,
+  "we51_sim_bridge_cltu_octets": 26,
+  "we52": {
+    "gen_bps": 1755.4,
+    "param_bps": 1405.8,
+    "header_overhead_pct": 19.9,
+    "interleave_depth": 5,
+    "cadu_octets": 1279,
+    "data_field_no_ocf": 1107,
+    "data_field_ocf": 1103,
+    "cases": {
+      "baseline_H1c": {
+        "channel_bps": 2021.8,
+        "duty_pct": {
+          "SAFE": 202.18,
+          "LOW": 12.64,
+          "HIGH": 1.58
+        },
+        "factor": 1.1518
+      },
+      "with_ASM": {
+        "channel_bps": 2028.1,
+        "duty_pct": {
+          "SAFE": 202.81,
+          "LOW": 12.68,
+          "HIGH": 1.58
+        },
+        "factor": 1.1554
+      },
+      "with_ASM_and_OCF": {
+        "channel_bps": 2035.5,
+        "duty_pct": {
+          "SAFE": 203.55,
+          "LOW": 12.72,
+          "HIGH": 1.59
+        },
+        "factor": 1.1596
+      }
+    },
+    "frame_rate_method_bps": 2035.5,
+    "frame_rate_method_agrees": true,
+    "frames_per_s_ocf": 0.1989,
+    "packets_per_frame_avg": 11.56
+  },
+  "we53": {
+    "boot_sids": [
+      1,
+      11
+    ],
+    "boot_bps": 847.7,
+    "safe_duty_baseline_pct": 97.6,
+    "safe_duty_asm_pct": 97.9,
+    "safe_duty_asm_ocf_pct": 98.3,
+    "safe_frame_period_s": 10.232,
+    "low_frame_period_s": 0.6395,
+    "high_frame_period_s": 0.07994,
+    "sim_paced_packet_duty_pct": 84.8,
+    "packet_capacity_at_SAFE_bps": 862.4,
+    "spare_packet_bps_at_SAFE_no_ocf": 17.8,
+    "smallest_other_sid_bps": 6.7,
+    "smallest_other_sid": 3
+  },
+  "fop": {
+    "memload_cltu_octets": 626,
+    "t_cltu_s": 1.252,
+    "slant_5deg_km": 2111.7,
+    "round_trip_ms": 14.09,
+    "nadir_one_way_ms": 1.71,
+    "per_rung": {
+      "SAFE": {
+        "clcw_period_s": 10.232,
+        "loop_s": 21.73,
+        "K_min": 18
+      },
+      "LOW": {
+        "clcw_period_s": 0.639,
+        "loop_s": 2.545,
+        "K_min": 3
+      },
+      "HIGH": {
+        "clcw_period_s": 0.08,
+        "loop_s": 1.426,
+        "K_min": 2
+      }
+    },
+    "farm_window_max": 254
+  },
+  "memload_max": {
+    "max_tc_packet_octets": 1017,
+    "max_memload_data_octets": 1001,
+    "eosat1_limit_octets": 512,
+    "max_frame_cltu_octets": 1186,
+    "max_frame_cltu_time_s": 2.372,
+    "memload512_frame_octets": 535,
+    "memload512_cltu_octets": 626,
+    "memload_max_cltu_efficiency": 0.844,
+    "memload512_cltu_efficiency": 0.818
+  },
+  "prob_sid11_hex": "08 02 C0 01 00 16 10 03 19 32 9F 79 00 80 00 00 0B 0B 90 18 C4 00 00 02 00 00 01 3D 15",
+  "prob_sid11_octets": 29,
+  "sim_fhp_constants": {
+    "FIRST_HEADER_POINTER_IDLE": "0x7fe",
+    "FIRST_HEADER_POINTER_NO_PACKET": "0x7ff",
+    "ccsds_no_packet_starts": "0x7ff",
+    "ccsds_only_idle": "0x7fe"
+  },
+  "tm_sec_hdr_octet0": {
+    "tm_builder": "0x10",
+    "ecss_packet_SecondaryHeader": "0x12",
+    "tc": "0x20"
+  },
+  "per_sid": [
+    {
+      "sid": 1,
+      "name": "EPS",
+      "interval_s": 1.0,
+      "param_octets": 86,
+      "packet_octets": 105,
+      "bps": 840.0,
+      "overhead_fraction": 0.18095238095238095
+    },
+    {
+      "sid": 8,
+      "name": "EPS Power Management",
+      "interval_s": 8.0,
+      "param_octets": 27,
+      "packet_octets": 46,
+      "bps": 46.0,
+      "overhead_fraction": 0.41304347826086957
+    },
+    {
+      "sid": 2,
+      "name": "AOCS",
+      "interval_s": 4.0,
+      "param_octets": 134,
+      "packet_octets": 153,
+      "bps": 306.0,
+      "overhead_fraction": 0.12418300653594772
+    },
+    {
+      "sid": 3,
+      "name": "TCS",
+      "interval_s": 60.0,
+      "param_octets": 31,
+      "packet_octets": 50,
+      "bps": 6.666666666666667,
+      "overhead_fraction": 0.38
+    },
+    {
+      "sid": 4,
+      "name": "Platform",
+      "interval_s": 8.0,
+      "param_octets": 69,
+      "packet_octets": 88,
+      "bps": 88.0,
+      "overhead_fraction": 0.2159090909090909
+    },
+    {
+      "sid": 5,
+      "name": "Payload",
+      "interval_s": 8.0,
+      "param_octets": 56,
+      "packet_octets": 75,
+      "bps": 75.0,
+      "overhead_fraction": 0.25333333333333335
+    },
+    {
+      "sid": 6,
+      "name": "TTC",
+      "interval_s": 8.0,
+      "param_octets": 47,
+      "packet_octets": 66,
+      "bps": 66.0,
+      "overhead_fraction": 0.2878787878787879
+    },
+    {
+      "sid": 7,
+      "name": "AOCS_DETERMINATION",
+      "interval_s": 4.0,
+      "param_octets": 82,
+      "packet_octets": 101,
+      "bps": 202.0,
+      "overhead_fraction": 0.18811881188118812
+    },
+    {
+      "sid": 9,
+      "name": "PROP",
+      "interval_s": 8.0,
+      "param_octets": 40,
+      "packet_octets": 59,
+      "bps": 59.0,
+      "overhead_fraction": 0.3220338983050847
+    },
+    {
+      "sid": 11,
+      "name": "Beacon",
+      "interval_s": 30.0,
+      "param_octets": 10,
+      "packet_octets": 29,
+      "bps": 7.733333333333333,
+      "overhead_fraction": 0.6551724137931034
+    },
+    {
+      "sid": 12,
+      "name": "GPS_NAV",
+      "interval_s": 8.0,
+      "param_octets": 40,
+      "packet_octets": 59,
+      "bps": 59.0,
+      "overhead_fraction": 0.3220338983050847
+    }
+  ],
+  "text_numbers": {
+    "apid1_pkt_per_s_all_sids": 2.3,
+    "seq_wrap_h_all_sids": 1.98,
+    "event_118_at_safe_s_raw": 0.944,
+    "event_118_at_safe_s_channel": 1.09,
+    "sim_pacing_optimism_pct": 15.5,
+    "beacon_sid11_bps": 7.7,
+    "p_cltu_any_error_ber1e-5": 0.0488,
+    "p_cltu_any_error_ber1e-6": 0.005,
+    "p_block_ge2_ber1e-6": 2.016e-09,
+    "p_cltu_uncorrectable_ber1e-6": 1.552e-07,
+    "efficiency_gap_pts": 2.6,
+    "farm_pairs": 65536,
+    "apid_plan_used": 9,
+    "apid_remaining": 2038,
+    "sid1_wrap_h": 4.55
+  },
+  "tiers": {
+    "SAFE": 1000,
+    "LOW": 16000,
+    "HIGH": 128000
+  }
+}

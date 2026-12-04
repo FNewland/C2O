@@ -1,0 +1,59 @@
+
+============================================================================
+Replay of the five configuration rulings as ECRs
+============================================================================
+  drag check: a_D = 2.394e-07 m/s2 -> 15.1 m/s over 2 yr (config 15.1)
+  circular speed at 513 km 7605 m/s (config uses 7605)
+  disposal vis-viva 513 -> 390 km perigee: 34.32 m/s (config 34.3)
+  ballistic coefficient check m/(Cd A) = 12.0/(2.2 x 0.07) = 77.9 kg/m2
+  cooler duty in nominal_imaging 1300/5669 s = 0.2293; 5 W under-billing = 1.15 W orbit average
+  capability (mean Isp 208.0 s) 66.88 m/s; generation 45.1 W (worst beta, EOL)
+  S0 SRR functional baseline         2024-03-18  h 450 km  dV req  56.2 margin +10.6 m/s (+18.9 %) | load 34.35 W margin 23.8 % | GSD  9.0 m swath  45.0 km | dump  50000.0 s | life 1.7/4.8 yr
+  S1 after ECR-001 imager re-rule    2024-05-06  h 450 km  dV req  56.2 margin +10.6 m/s (+18.9 %) | load 34.35 W margin 23.8 % | GSD 29.3 m swath 239.9 km | dump    262.1 s | life 1.7/4.8 yr
+  S2 after ECR-002 orbit 450->513    2024-06-24  h 513 km  dV req  24.5 margin +42.4 m/s (+173.2 %) | load 34.35 W margin 23.8 % | GSD 33.4 m swath 273.5 km | dump    262.1 s | life 5.0/14.2 yr
+  S3 after ECR-003 OBC 15->6 W       2024-09-09  h 513 km  dV req  24.5 margin +42.4 m/s (+173.2 %) | load 25.35 W margin 43.8 % | GSD 33.4 m swath 273.5 km | dump    262.1 s | life 5.0/14.2 yr
+  S4 after DCR-004 cooler 10->15 W   2025-02-24  h 513 km  dV req  24.5 margin +42.4 m/s (+173.2 %) | load 26.50 W margin 41.2 % | GSD 33.4 m swath 273.5 km | dump    262.1 s | life 5.0/14.2 yr
+  S5 after ECR-005 disposal burn     2025-04-28  h 513 km  dV req  64.1 margin  +2.8 m/s ( +4.3 %) | load 26.50 W margin 41.2 % | GSD 33.4 m swath 273.5 km | dump    262.1 s | life 1.5/4.2 yr
+  check: S5 reproduces NUMBERS H3 (64.1 m/s req, +2.8 m/s) and H2 (41.2 %)
+  check: ECR-003 margin change 20.0 points = 9 W / 45.1 W x 100 = 20.0
+  DCR-004 margin change -2.54 points; ECR-002 drag removed 27.5 m/s; dV margin ratio S2/S1 3.99
+
+============================================================================
+Impact analysis of ECR-002 and ECR-005
+============================================================================
+  ECR-002 alone: dV margin +10.6 -> +42.4 m/s; natural life at solar min 4.8 -> 14.2 yr (SR-EOL-001 < 5 yr now violated)
+  ECR-005: +34.3 m/s deterministic -> required +39.6 m/s; margin +42.4 -> +2.8 m/s
+  propellant (prop.yaml blowdown model): active 0.145 + disposal 0.211 + left 0.044 = 0.400 kg (load 0.4)
+
+============================================================================
+6B  Status-accounting audit of the mass baseline
+============================================================================
+  structure   3.200 kg
+  obc         0.350 kg
+  ttc         0.300 kg
+  payload     1.100 kg
+  aocs        0.900 kg
+  panels      1.490 kg
+  wings       2.140 kg
+  battery     0.600 kg
+  prop        1.150 kg
+  sum 11.230 kg vs dry 12.0 kg -> unallocated 0.770 kg (6.4 %)
+  check: a structure node equal to the remainder would be 3.97 kg
+
+============================================================================
+6C  Request for deviation on SR-MASS-001
+============================================================================
+  wet 12.40 kg vs SR-MASS-001 12.00 kg: excess 0.40 kg (3.3 %)
+
+============================================================================
+6D  Baseline manifest of the configuration (status-accounting record)
+============================================================================
+  12 controlled files (subsystems/*.yaml + orbit, mission, simulation); digest 6cf555907ed3; 101 YAML files in the whole tree; 26 occurrences of 'ruling' in the controlled files
+
+============================================================================
+Problem answers
+============================================================================
+  P2 +0.2 kg imager at CDR: wet +0.231 kg -> 14.294 kg; margin vs 12.00 -19.1 % (was -17.2 %)
+  P7 measured items sum 11.96 kg vs weighed dry 12.06 kg -> unexplained 0.10 kg
+
+wrote ch06_results.json

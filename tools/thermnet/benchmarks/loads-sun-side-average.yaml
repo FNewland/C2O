@@ -1,0 +1,25 @@
+schema: c2o.benchmark/1
+id: loads-sun-side-average
+title: Orbit-average sun on the plate facing the orbit normal (-Y), beta -31.2 deg, cylindrical eclipse
+method: c2o_thermnet.benchcases:sun_side_plate_average
+inputs:
+  alpha: 0.7
+  area: 0.1 m2
+  S: 1361 W/m2
+  beta: -31.2 deg
+  altitude: 513 km
+  r_earth: 6371 km
+input_dims:
+  area: area
+  S: irradiance
+  beta: angle
+  altitude: length
+  r_earth: length
+output_unit: W
+expected: 31.883279
+tolerance:
+  rel: 0.001
+citation: 'closed form: alpha S A |sin beta| (1 - f_ecl), f_ecl from D1 eq. V.5 (books/S2 NUMBERS H3 check)'
+status: closed form
+note: '3600 phase points: the eclipse edges are resolved to one step (0.03 %)'
+date_checked: '2026-12-04'

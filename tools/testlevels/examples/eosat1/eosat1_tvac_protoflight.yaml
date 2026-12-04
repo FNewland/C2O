@@ -1,0 +1,18 @@
+schema: c2o.testlevels.thermal/1
+title: EOSAT-1 protoflight TVAC (books/V1 NUMBERS H3, H4; Ch. 3 Table 3.5)
+route: gevs
+aft_from: predicted             # V1-X06 reading: the simulator ranges are taken as the AFT
+# [ASSUMPTION V1-X06] predicted ranges from the simulator's 16-node network, to be replaced by S2
+units:
+  - name: battery (BPX)
+    predicted: ["5 degC", "22 degC"]
+    limits: ["0 degC", "45 degC"]          # GS-BPX charge range
+  - name: on-board computer
+    predicted: ["-12.6 degC", "33 degC"]
+    limits: ["-25 degC", "85 degC"]        # iOBC-class; +85 C hot rating assumed (V1 H3.2)
+cycle:
+  rate_K_per_min: 1.0                      # GEVS Table 2.6-1 note 6
+  dwell: "2 h"                             # [ASSUMPTION V1 H4.7]
+  test: "3 h"                              # [ASSUMPTION V1 H4.7] comprehensive test per plateau
+  n_cycles: 4                              # GEVS Table 2.6-1 system level (X7 tailoring)
+  overhead: ["24 h", "8 h", "24 h"]        # [ASSUMPTION V1 H4.8] pump-down and bake, set-up, thermal balance

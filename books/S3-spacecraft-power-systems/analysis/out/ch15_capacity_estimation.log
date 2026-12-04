@@ -1,0 +1,24 @@
+C_nameplate_Ah                           3.47222 Ah 
+C_true_Ah                                3.125 Ah 
+A_n_estimates                            40  
+A_true_swing_pct                         11.0213 % SoC (charge basis) per eclipse
+A_single_mean_Ah                         3.11432 Ah 
+A_single_sd_Ah                           0.0978535 Ah 
+A_single_sd_pct                          3.13131 % 
+A_mean_error_pct                         -0.341749 % bias after 40 orbits
+A_mean_se_pct                            0.495104 % 
+A_Rlow_error_pct                         -4.47145 % R_DC estimate 10 % low
+A_cold_error_pct                         -23.9223 % battery resistance doubled, estimator uses 25 C value
+A_no_offset_error_pct                    0.137259 % 
+B_true_dSoC_pct                          29.2583 % 
+B_mean_error_pct                         -1.12314 % 200 noise realisations
+B_sd_pct                                 1.29497 % 
+B_min_soc_pct                            69.6887 % 
+B_end_voltage_V                          30.7249 V 
+A_eclipse_current_A                      0.618663 A 
+ocv_slope_top_V                          8.20132 V/unit SoC 
+budget_voltage_noise_pct                 2.85651 % 
+budget_offset_pct                        1.61639 % 
+budget_current_noise_pct                 1.13523 % 
+budget_R10pct_pct                        2.73776 % 
+budget_random_single_pct                 3.07383 % compare A_single_sd_pct

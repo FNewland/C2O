@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: cauchy-cube-quarter
+title: 'Tumbling cube: mean projected area = surface / 4 (Cauchy), unit cube'
+method: c2o_powerbal.benchfns:cauchy_cube
+inputs: {}
+output_unit: ''
+expected: 1.5
+tolerance: {rel: 0.0001}
+citation: 'closed form: Cauchy''s surface-area formula, mean projection of a convex body = S/4'
+date_checked: '2026-12-04'
+status: closed form

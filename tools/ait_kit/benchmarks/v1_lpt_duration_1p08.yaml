@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: v1-lpt-duration
+title: "LPT with 20 TC, 30 verifications, 30 min set-up (engineering estimate; V1 P8.6)"
+method: c2o_ait_kit.benchfns:duration
+inputs: {n_tc: 20, n_verify: 30, setup_min: 30}
+output_unit: ""
+expected: 1.08
+tolerance: {abs: 0.005}
+citation: "consistency with books/V1-assembly-integration-test NUMBERS.md P8.6 (unit times of C8.14)"
+date_checked: 2026-12-04
+status: "consistency (engineering estimate: no published benchmark)"

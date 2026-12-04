@@ -1,0 +1,11 @@
+schema: c2o.margin_policy/1
+name: eosat1_prop_rule
+source: >-
+  EOSAT-1's own delta-V rule, sim/configs/eosat1/subsystems/prop.yaml comment block
+  (dV budget re-derived at 513 km, 2026-10-30): deterministic subtotal + ECSS Phase-C margin 5 %
+  + ops / dispersion reserve 10 % (of the subtotal with its Phase-C margin) = total required.
+  D2 Chapter 7 (7C) and Appendix C case C-7.
+budgets:
+  dv:
+    classes: {calculated: 0.0, maintenance: 0.0, attitude: 0.0, reserve: 0.0}
+    compound: [0.05, 0.10]

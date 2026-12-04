@@ -1,0 +1,25 @@
+{
+  "P14_2": {
+    "entry_octets": 1023,
+    "entries": 256,
+    "bytes": 261888,
+    "kib": 255.75
+  },
+  "P14_3": {
+    "independent": 2.998e-06,
+    "correlated": 0.0002,
+    "ratio": 66.711140760507
+  },
+  "P14_4": {
+    "shift_k": 1,
+    "scaled_value": 20000.0,
+    "resolution_units": 2,
+    "saturated_value": 32767
+  },
+  "P14_7": {
+    "best_integer_scale": 364,
+    "resolution_deg_at_best": 0.0027472527472527475,
+    "resolution_deg_at_100": 0.01,
+    "max_deg_at_best": 180.0412087912088
+  }
+}

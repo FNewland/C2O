@@ -1,0 +1,13 @@
+injected 0.01 deg/s / GM sigma 2.8e-5 = 357
+COM-003 limit 0.005 / case A residual 8.2e-5 = 61; / filter sigma 2.3e-5 = 217
+uncalibrated coast 10.15 / |b|t 10.39 = 0.977
+dump 25-48 min as fraction of 94.49 min orbit: 26.5 - 50.8 %
+planner 30 W / DESAT 6 W = 5
+70 % of 59.9 = 41.9 mN m s; orbits to trigger 11.4
+two weeks: 213.4 orbits; dumps at worst case 18.7
+arc for half the steady sigma: T = 8 tau_e = 7368 s = 2.05 h
+orbits for 1.5 arcsec with LF 3 arcsec per head: k = 8.0
+degradation rate 0.005 /day; d = 0.91 on day 192; 177 days after the day-15 alarm
+healthy current 0.0832 A; day-40 rise 0.045 A
+two weeks against the per-wheel trigger (5.1 orbits, Chapter 6 S4-DR-61): 42 dumps
+one dump per orbit vs 5.1-orbit worst case: 5.1x more often

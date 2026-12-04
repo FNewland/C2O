@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: closed-form-slope-n-2
+title: Sloped ASD W = 0.04 (f/100)^-2, 100-1000 Hz, int = W1 f1 (1 - f1/f2) = 3.6 g2
+method: c2o_testlevels.psd:grms_breakpoints
+inputs: {f_hz: [100, 1000], asd: [0.04, 0.0004]}
+output_unit: ""
+expected: 1.8973665961010275
+tolerance: {abs: 1.0e-9}
+citation: "closed form: int p1 (f/f1)^-2 df = p1 f1 (1 - f1/f2)"
+date_checked: 2026-12-01
+status: closed form
+note: "Log-log slope exactly -2 (-6.02 dB/oct)."

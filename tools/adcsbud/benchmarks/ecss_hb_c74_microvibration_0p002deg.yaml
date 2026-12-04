@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: ecss-hb-60-10a-c74-wheel-microvibration
+title: "Stability contribution of a 0.001 deg, 40 Hz wheel microvibration over a 10 s window"
+method: c2o_adcsbud.pointing:periodic_window_change
+inputs: {amplitude: "0.001 deg", frequency_hz: 40.0, window_s: "10 s"}
+input_dims: {amplitude: angle, window_s: time}
+output_unit: deg
+expected: 0.002
+tolerance: {rel: 1.0e-9}
+citation: "ECSS Secretariat, ECSS-E-HB-60-10A Control performance guidelines, 14 December 2010, Annex C.7.4 pointing stability budget example (reaction-wheel microvibration A2 = 0.001 deg at 40 Hz, B2 = 2 A2 = 0.002 deg)"
+url: https://ecss.nl/wp-content/uploads/handbooks/ecss-e-hb/ECSS-E-HB-60-10A14Dec2010.pdf
+date_checked: 2026-12-04
+status: V
+note: "A window much longer than the period sees the full peak-to-peak 2 A."

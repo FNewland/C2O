@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: gevs-generalized-qual-printed-points
+title: GEVS Table 2.4-3 qualification from its printed end values (0.026 g2/Hz at 20 and 2000 Hz)
+method: c2o_testlevels.psd:grms_breakpoints
+inputs: {f_hz: [20, 50, 800, 2000], asd: [0.026, 0.16, 0.16, 0.026]}
+output_unit: ""
+expected: 14.1
+tolerance: {abs: 0.05}
+citation: "NASA GSFC, GSFC-STD-7000B (GEVS), 28 April 2021, Table 2.4-3 (overall 14.1 grms)"
+url: https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf
+date_checked: 2026-12-01
+status: V
+note: "Same table read from its rounded end values instead of its slopes; both routes give 14.1."

@@ -1,0 +1,41 @@
+{
+ "formula": {
+  "NOMINAL": {
+   "cpu_pct": 35.0,
+   "P_W": 22.0
+  },
+  "SAFE": {
+   "cpu_pct": 25.0,
+   "P_W": 17.5
+  },
+  "EMERGENCY": {
+   "cpu_pct": 55.0,
+   "P_W": 29.0
+  }
+ },
+ "measured": {
+  "NOMINAL": {
+   "mean_W": 22.05184230587837,
+   "min_W": 19.844598932454385,
+   "max_W": 24.024798842224424,
+   "obc_mode": 0
+  },
+  "SAFE": {
+   "mean_W": 17.5149951512371,
+   "min_W": 15.986852614815815,
+   "max_W": 19.296557144113372,
+   "obc_mode": 1
+  },
+  "EMERGENCY": {
+   "mean_W": 28.981031861014937,
+   "min_W": 27.406115352107065,
+   "max_W": 30.767661972975944,
+   "obc_mode": 2
+  }
+ },
+ "thermal_model_obc_W": 3.0,
+ "eps_obc_line_W": 6.0,
+ "ratio_nominal_to_board": 7.333333333333333,
+ "ratio_nominal_to_line": 3.6666666666666665,
+ "ratio_nominal_to_spacecraft_load_28p8W": 0.7638888888888888
+}

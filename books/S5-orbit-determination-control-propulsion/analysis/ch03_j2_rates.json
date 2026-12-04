@@ -1,0 +1,30 @@
+{
+  "inc_deg": 97.39,
+  "a_kepler_km": 6871.926883215788,
+  "a_brouwer_km": 6868.884543874437,
+  "sun_rate_deg_day": 0.985647359894798,
+  "node_J2_kepler_deg_day": 0.9871998718046158,
+  "argp_J2_kepler_deg_day": -3.5201454534608305,
+  "mdot_J2_kepler_deg_day": -3.647121557864254,
+  "argp_period_kepler_day": 102.26850133310998,
+  "node_J2_brouwer_deg_day": 0.9887310826737044,
+  "argp_J2_brouwer_deg_day": -3.5256054267986094,
+  "mdot_J2_brouwer_deg_day": -3.6527784793548133,
+  "argp_period_brouwer_day": 102.1101219278796,
+  "sgp4_nodedot_deg_day": 0.9855202006201674,
+  "sgp4_argpdot_deg_day": -3.5167390930546882,
+  "sgp4_minus_J2brouwer_deg_day": -0.003210882053536923,
+  "i_sso_sgp4_secular_deg": 97.39095866791598,
+  "sgp4_residual_at_9739_deg_day": -0.00012715927463058385,
+  "cowell_node_J2_deg_day": 0.9878759321114964,
+  "cowell_node_J2J3J4_deg_day": 0.9855760715218741,
+  "cowell_J4share_deg_day": -0.0022998605896222823,
+  "closed_J4_node_deg_day": -0.0022989668429757963,
+  "dnode_da_deg_day_per_km": -0.0005027992308467723,
+  "dnode_di_deg_day_per_deg": 0.13284431354128465,
+  "critical_inclination_deg": [
+    63.43494882292201,
+    116.56505117707799
+  ],
+  "sgp4_60d_fit_deg_day_H1d": 0.9855421942856326
+}

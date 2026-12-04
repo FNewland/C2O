@@ -1,0 +1,5 @@
+FDIR rule: {'parameter': 'obdh.can_bus_status', 'condition': '< 1', 'threshold': 1.0, 'level': 3, 'action': 'spacecraft_emergency', 'description': 'CAN bus loss triggers emergency mode'}
+before: active_bus=0 can_bus_status(0x0A11)=1.0
+30 s after CAN-A failure: active_bus=0, bus_a=2, bus_b=0, can_bus_status=0.0
+rule 'can_bus_status < 1' would fire with CAN-B healthy: True
+after OBC_SELECT_BUS bus=1: {'success': True}, can_bus_status=1.0

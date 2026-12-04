@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: solver-radiative-cooling-explicit
+title: Radiative cooling as above, explicit Euler dt 1 s
+method: c2o_thermnet.benchcases:radiative_cooling_network
+inputs:
+  C: 1000.0
+  epsA: 0.1 m2
+  T0: 350 K
+  t: 1 h
+  method: explicit
+  dt: 1 s
+input_dims:
+  epsA: area
+  T0: temperature
+  t: time
+  dt: time
+output_unit: K
+expected: 227.827115
+tolerance:
+  abs: 0.05
+citation: closed form (as solver-radiative-cooling-implicit)
+status: closed form
+date_checked: '2026-12-04'

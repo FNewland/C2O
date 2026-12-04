@@ -1,0 +1,58 @@
+{
+ "root_centre": {
+  "0": {
+   "zenith": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.0019593488946834155
+   },
+   "nadir": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.0
+   }
+  },
+  "30": {
+   "zenith": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.005240217734853988
+   },
+   "nadir": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.008530906103138206
+   }
+  },
+  "60": {
+   "zenith": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.008933820784752767
+   },
+   "nadir": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.010691216980503472
+   }
+  },
+  "90": {
+   "zenith": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.010078248272398303
+   },
+   "nadir": {
+    "frac_forward_blocked": 0.0,
+    "frac_power_blocked": 0.011172761568810913
+   }
+  }
+ },
+ "equator_nulls_below_m20": 4,
+ "equator_null_depth_min_dBi": -93.26323839990131,
+ "separation_xy_m": 0.07433034373659253,
+ "separation_xy_lambda": 0.5454665447938105,
+ "wing_size_lambda": [
+  3.067455419442206,
+  2.509736252270896
+ ],
+ "central_half_angle_5deg": 17.786024846861835,
+ "overhead_pass_s_closed_form": 561.6666822779101,
+ "expected_nulls_path": 2.181866179175242,
+ "expected_nulls_total": 4.181866179175242,
+ "meridian_belt_minima": 3,
+ "meridian_lobe_spacing_deg_expected": 21.332392664248626
+}

@@ -1,0 +1,3 @@
+C1 true dv RIC [  7.2  824.47   0.  ] mm/s; estimated [6.9300e+00 8.2447e+02 3.9000e-01] mm/s; 1-sigma [0.52 0.12 0.24] mm/s
+C2 thrust scale factor 0.9700 +/- 0.0001 (truth 0.97); misalignment in R-I plane 0.48 deg +/- 0.04 deg (truth 0.5)
+C3 da (vis-viva, osculating) 1481.0 m; analytic 2 a^2 v dv_t / mu = 1480.6 m; estimated from OD states 1481.0 m

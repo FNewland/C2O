@@ -1,0 +1,163 @@
+{
+  "H1 semi-major axis km": {
+    "reviewer": 6871.926883215788,
+    "chapter": 6871.9,
+    "rel_diff": 3.912049911680202e-06,
+    "route": "Kepler from n",
+    "pass_": true,
+    "tol": 0.0001
+  },
+  "H1 period min": {
+    "reviewer": 94.48818897637794,
+    "chapter": 94.49,
+    "rel_diff": 1.916629931266434e-05,
+    "route": "2 pi / n",
+    "pass_": true,
+    "tol": 0.0001
+  },
+  "Ch5 proton threshold 2.5 mm Al MeV": {
+    "reviewer": 22.090770594717775,
+    "chapter": 21.900055626905644,
+    "rel_diff": 0.008708423899061925,
+    "route": "Bethe integral without shell correction",
+    "pass_": true,
+    "tol": 0.03
+  },
+  "Ch5 residual of 50 MeV proton MeV": {
+    "reviewer": 43.132372759923804,
+    "chapter": 43.16,
+    "rel_diff": 0.0006401121426365281,
+    "route": "Bethe stepping",
+    "pass_": true,
+    "tol": 0.01
+  },
+  "Ch5 electron threshold 2.5 mm Al MeV": {
+    "reviewer": 1.1796841463143848,
+    "chapter": 1.1796841463143848,
+    "rel_diff": 0.0,
+    "route": "ESTAR CSDA table, separate file and parser",
+    "pass_": true,
+    "tol": 0.01
+  },
+  "info_katz_penfold_practical_range_threshold_MeV": 1.4955365685849742,
+  "P9.1a Debye length mm": {
+    "reviewer": 23.50818869682884,
+    "chapter": 23.5,
+    "rel_diff": 0.00034845518420590277,
+    "route": "SI first principles",
+    "pass_": true,
+    "tol": 0.005
+  },
+  "P9.1b Debye length mm": {
+    "reviewer": 3.3245599281881235,
+    "chapter": 3.3,
+    "rel_diff": 0.007442402481249604,
+    "route": "SI first principles",
+    "pass_": true,
+    "tol": 0.02
+  },
+  "P9.3 floating potential V": {
+    "reviewer": -0.7515412826529031,
+    "chapter": -0.7515986914132344,
+    "rel_diff": 7.63821983555992e-05,
+    "route": "flux balance by bisection",
+    "pass_": true,
+    "tol": 0.01
+  },
+  "Ch7 uncorrectable/yr, 24 h, simulator": {
+    "reviewer": 0.00045707802772521983,
+    "chapter": 0.000457,
+    "rel_diff": 0.00017073900485740362,
+    "route": "pair-in-codeword Poisson, closed form",
+    "pass_": true,
+    "tol": 0.01
+  },
+  "Ch14 lifetime F140 closed form yr": {
+    "reviewer": 5.013804778117075,
+    "chapter": 5.018194012758396,
+    "rel_diff": 0.0008746641979488887,
+    "route": "reviewer closed form",
+    "pass_": true,
+    "tol": 0.02
+  },
+  "Ch14 closed form vs integration": {
+    "reviewer": 5.013804778117075,
+    "chapter": 4.703255175721217,
+    "rel_diff": 0.06602865266570138,
+    "route": "closed form vs numerical (expect <10 %)",
+    "pass_": true,
+    "tol": 0.1
+  },
+  "Ch14 make-up dV/yr F140 m/s": {
+    "reviewer": 5.608661558650922,
+    "chapter": 5.609061838354856,
+    "rel_diff": 7.136303992898011e-05,
+    "route": "a_D x t closed form",
+    "pass_": true,
+    "tol": 0.02
+  },
+  "Ch10 ram AO fluence F140, 2 yr": {
+    "reviewer": 7.772859743950715e+20,
+    "chapter": 7.753254143045813e+20,
+    "rel_diff": 0.002528693183943556,
+    "route": "global mean x Ch14 epoch-day ratio x v t",
+    "pass_": true,
+    "tol": 0.03
+  },
+  "Ch1/12 solar flux perihelion": {
+    "reviewer": 1407.6506342139783,
+    "chapter": 1407.6506342139783,
+    "rel_diff": 0.0,
+    "route": "inverse square",
+    "pass_": true,
+    "tol": 1e-06
+  },
+  "Ch1 vs Ch12 perihelion": {
+    "reviewer": 1407.6506342139783,
+    "chapter": 1407.6506342139783,
+    "rel_diff": 0.0,
+    "route": "cross-chapter consistency",
+    "pass_": true,
+    "tol": 0.0001
+  },
+  "Ch13 MTQ torque at 30 uT N m": {
+    "reviewer": 4.8e-05,
+    "chapter": 4.8e-05,
+    "rel_diff": 0.0,
+    "route": "m B",
+    "pass_": true,
+    "tol": 1e-06
+  },
+  "Ch13 residual torque bound N m": {
+    "reviewer": 5.787397078495673e-07,
+    "chapter": 5.787397078495673e-07,
+    "rel_diff": 0.0,
+    "route": "|m||B|max",
+    "pass_": true,
+    "tol": 0.001
+  },
+  "Ch4 Stormer constant GV": {
+    "reviewer": 14.186805079212306,
+    "chapter": 14.185331175341066,
+    "rel_diff": 0.0001039033811069606,
+    "route": "B0 R c / 4",
+    "pass_": true,
+    "tol": 0.005
+  },
+  "Ch12 eclipse at beta 20.8 min": {
+    "reviewer": 34.92705379775508,
+    "chapter": 35.1,
+    "rel_diff": 0.004927242229200075,
+    "route": "cylindrical shadow, spherical Earth",
+    "pass_": true,
+    "tol": 0.03
+  },
+  "Ch15 PNP from N, 1.88 mm": {
+    "reviewer": 0.9645989441332697,
+    "chapter": 0.965,
+    "rel_diff": 0.00041560193443546806,
+    "route": "exp(-N)",
+    "pass_": true,
+    "tol": 0.002
+  }
+}

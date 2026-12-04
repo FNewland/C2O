@@ -1,0 +1,25 @@
+schema: c2o.se_trace.budget/1
+budget: dv
+kind: capability
+title: EOSAT-1 delta-V budget under its own rule and under ESA's (D2 Chapter 7, 7C; Appendix C cases C-7, C-8)
+unit: m/s
+policy: [eosat1_prop_rule, esa_sre_pa_2011_097]
+capability:
+  derive: "rocket_dv(mean(isp_bol, isp_eol), dry + mp, dry)"
+  refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg",
+         isp_bol: "subsystems/prop.yaml:isp_bol_s", isp_eol: "subsystems/prop.yaml:isp_eol_s"}
+  source: "mean-Isp rocket equation on prop.yaml (Isp 220 -> 196 s, 208 s mean)"
+note: >-
+  Lines are the prop.yaml comment block (dV budget re-derived at 513 km, 2026-10-30), as D2
+  d2_extensions.yaml dv_lines copies them. The capability is the mean-Isp value (66.9 m/s);
+  prop.yaml quotes 65.8 m/s from the blowdown-integrated Isp(P) curve as the conservative value.
+sensitivity: ["drag make-up, 2 yr"]
+snapshots:
+  - {review: CDR, phase: C}
+items:
+  - {name: "disposal 513 -> 390 km perigee", value: "34.3 m/s", class: calculated}
+  - {name: "SMA/LTAN biasing", value: "3.0 m/s", class: calculated}
+  - {name: "CAM, 6 events", value: "0.6 m/s", class: calculated}
+  - {name: "commissioning / calibration", value: "1.0 m/s", class: calculated}
+  - {name: "drag make-up, 2 yr", value: "15.1 m/s", class: maintenance}
+  - {name: "eccentricity control", value: "1.5 m/s", class: maintenance}

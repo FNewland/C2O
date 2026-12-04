@@ -1,0 +1,206 @@
+{
+  "inputs": {
+    "prop.yaml:sc_dry_mass_kg": 12.0,
+    "prop.yaml:propellant_mass_kg": 0.4,
+    "geometry.yaml:bus.size_m": [
+      0.1,
+      0.226,
+      0.366
+    ],
+    "geometry.yaml:wings[0].panel_size_m": [
+      0.209,
+      0.342
+    ],
+    "geometry.yaml:wings[0].panels": 2,
+    "tcs.yaml:network.nodes(mass_kg)": {
+      "structure": 3.2,
+      "panel_px": 0.42,
+      "panel_mx": 0.42,
+      "panel_py": 0.19,
+      "panel_my": 0.19,
+      "panel_pz": 0.12,
+      "panel_mz": 0.15,
+      "wing_py": 1.07,
+      "wing_my": 1.07,
+      "obc": 0.35,
+      "ttc": 0.3,
+      "payload": 1.1,
+      "aocs": 0.9,
+      "battery": 0.6,
+      "prop_dry": 1.15
+    },
+    "aocs.yaml:mass_properties.inertia_kgm2": [
+      [
+        0.18,
+        0.002,
+        -0.003
+      ],
+      [
+        0.002,
+        0.15,
+        0.001
+      ],
+      [
+        -0.003,
+        0.001,
+        0.06
+      ]
+    ],
+    "eps.yaml:solar_panels.wing_deploy_time_s": 30.0
+  },
+  "H": {
+    "H1": {
+      "m_dry_kg": 12.0,
+      "m_prop_kg": 0.4,
+      "m_wet_kg": 12.4,
+      "cds_6u_kg": 12.0,
+      "excess_over_cds_kg": 0.40000000000000036,
+      "excess_over_cds_pct": 3.333333333333336,
+      "nova_6u_kg": 14.0,
+      "margin_nova_6u_pct": 11.428571428571427,
+      "nova_6uxl_kg": 16.0,
+      "margin_nova_6uxl_pct": 22.499999999999996,
+      "tcs_node_sum_dry_kg": 11.23,
+      "tcs_unallocated_kg": 0.7699999999999996,
+      "check_aocs_mass_kg": 12.0,
+      "check_bus_length_m": 0.366
+    },
+    "H1b": {
+      "layout_mass_kg": 12.4,
+      "cg_wet_m": [
+        0.0,
+        -0.0051,
+        0.0004
+      ],
+      "cg_dry_m": [
+        0.0,
+        -0.0053,
+        -0.0013
+      ],
+      "cds_limits_m": [
+        0.02,
+        0.045,
+        0.07
+      ],
+      "within_cds": true,
+      "cg_offset_from_thrust_line_mm": 5.157618779788544,
+      "prop_yaml_thrust_offset_mm": 5.0,
+      "cg_shift_wet_to_dry_mm": [
+        0.0,
+        -0.17,
+        -1.72
+      ]
+    },
+    "H2": {
+      "I_config_diag_kgm2": [
+        0.18,
+        0.15,
+        0.06
+      ],
+      "I_uniform_box_stowed_kgm2": [
+        0.185,
+        0.144,
+        0.0611
+      ],
+      "dev_config_vs_box_pct": [
+        -2.7,
+        4.2,
+        -1.8
+      ],
+      "I_deployed_estimate_kgm2": [
+        0.4259,
+        0.1391,
+        0.3032
+      ],
+      "deployed_over_config_ratio": [
+        2.37,
+        0.93,
+        5.05
+      ],
+      "geometric_centre_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "H3": {
+      "spacex_mpe_grms": 5.567822766518718,
+      "spacex_mpe_published_grms": 5.57,
+      "spacex_mpe_numeric_check_grms": 5.567822763915481,
+      "spacex_mpe_plus3dB_grms": 7.874090469300458,
+      "gevs_workmanship_grms": 6.789244567073062,
+      "gevs_workmanship_published_grms": 6.8,
+      "gevs_2_4_3_qual_grms": 14.124642924496184,
+      "gevs_2_4_3_qual_published": 14.1,
+      "gevs_2_4_3_acc_grms": 9.98763079374984,
+      "gevs_2_4_3_acc_published": 10.0,
+      "eosat1_pf_envelope_grms": 8.188900846160198,
+      "eosat1_pf_envelope_asd_at_300Hz": 0.04000000000000001
+    },
+    "H4": {
+      "panel_a_m": 0.209,
+      "panel_b_m": 0.342,
+      "m_panel_kg": 0.535,
+      "h_m": 0.0016,
+      "E_Pa": 20000000000.0,
+      "nu": 0.13,
+      "D_Nm": 6.944020615061202,
+      "rho_h_kg_m2": 7.484820504211086,
+      "f11_closed_form_Hz": 47.57262450381091,
+      "f11_fd_grids_Hz": [
+        47.49830767049111,
+        47.55323862404592,
+        47.56766276485701
+      ],
+      "f11_fd_richardson_Hz": 47.57247081179404,
+      "requirement_spacex_min_Hz": 40.0
+    },
+    "H5": {
+      "fn_Hz": 300.0,
+      "Q": 10.0,
+      "asd_at_fn_g2Hz": 0.04000000000000001,
+      "grms_miles": 13.729368492956537,
+      "grms_exact_sdof": 13.740794825106398,
+      "peak_3sigma_miles_g": 41.18810547886961,
+      "imager_mass_kg": 1.1,
+      "equiv_static_force_3sigma_N": 444.3090680537924
+    },
+    "H6": {
+      "ecss": {
+        "phaseB_KM1.2": {
+          "design_factor": 1.5,
+          "yield_on_limit": 1.6500000000000001,
+          "ultimate_on_limit": 1.875
+        },
+        "correlated_KM1.0": {
+          "design_factor": 1.25,
+          "yield_on_limit": 1.375,
+          "ultimate_on_limit": 1.5625
+        },
+        "analysis_only_KM1.2": {
+          "design_factor": 1.5,
+          "yield_on_limit": 1.875,
+          "ultimate_on_limit": 3.0
+        }
+      },
+      "gevs_protoflight": {
+        "test_factor": 1.25,
+        "FoS_yield": 1.25,
+        "FoS_ultimate": 1.4,
+        "analysis_only_yield": 2.0,
+        "analysis_only_ultimate": 2.6
+      },
+      "nasa_std_5001b_protoflight": {
+        "test_factor": 1.2,
+        "yield": 1.25,
+        "ultimate": 1.4
+      },
+      "rail_end_example": {
+        "n_axial_g": 10.0,
+        "F_limit_N": 1216.0246,
+        "sigma_limit_MPa": 7.195411834319527,
+        "MoS_yield_phaseB": 41.367065550642586
+      }
+    }
+  }
+}

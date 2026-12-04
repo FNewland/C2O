@@ -1,0 +1,82 @@
+{
+  "bands": {
+    "443": {
+      "x_nyq": 0.11276363636363636,
+      "grid_diffraction": 0.8570750800616771,
+      "closed": 0.8567297368529677,
+      "sigma75_waves": 0.1670881748199463,
+      "sigma75_nm": 74.02006144523621,
+      "sigma50_waves": 0.28058762550353994,
+      "sigma50_nm": 124.30031809806819,
+      "strehl75_marechal": 0.3321473609381086
+    },
+    "560": {
+      "x_nyq": 0.14254545454545456,
+      "grid_diffraction": 0.8193769027003519,
+      "closed": 0.8191220148293259,
+      "sigma75_waves": 0.1394528865814209,
+      "sigma75_nm": 78.0936164855957,
+      "sigma50_waves": 0.23134942054748536,
+      "sigma50_nm": 129.5556755065918,
+      "strehl75_marechal": 0.4640601813050486
+    },
+    "665": {
+      "x_nyq": 0.16927272727272727,
+      "grid_diffraction": 0.785770766615269,
+      "closed": 0.7855089869473123,
+      "sigma75_waves": 0.12311511039733887,
+      "sigma75_nm": 81.87154841423035,
+      "sigma50_waves": 0.20244545936584468,
+      "sigma50_nm": 134.62623047828671,
+      "strehl75_marechal": 0.5496973529234911
+    },
+    "865": {
+      "x_nyq": 0.22018181818181817,
+      "grid_diffraction": 0.7219388763689558,
+      "closed": 0.721937749265096,
+      "sigma75_waves": 0.10354619026184082,
+      "sigma75_nm": 89.56745457649231,
+      "sigma50_waves": 0.16814522743225097,
+      "sigma50_nm": 145.4456217288971,
+      "strehl75_marechal": 0.6548950851437128
+    }
+  },
+  "allocation_nm": {
+    "Design residual (field average)": 30.0,
+    "Fabrication (surface figure, index, centring)": 35.0,
+    "Assembly and alignment": 30.0,
+    "Environment (launch shift, thermal, gravity release)": 25.0
+  },
+  "allocation_total_nm": 60.41522986797286,
+  "allocation_check": {
+    "443": {
+      "sigma_waves": 0.13637749405862948,
+      "mean_ratio": 0.8213546418418648,
+      "worst_ratio": 0.7251741041892901,
+      "strehl_marechal": 0.4798642546568104
+    },
+    "560": {
+      "sigma_waves": 0.10788433904995154,
+      "mean_ratio": 0.838065045122671,
+      "worst_ratio": 0.7630917722556245,
+      "strehl_marechal": 0.6316053595154121
+    },
+    "665": {
+      "sigma_waves": 0.09084996972627497,
+      "mean_ratio": 0.8517403529938046,
+      "worst_ratio": 0.7931326021439618,
+      "strehl_marechal": 0.721918024156308
+    },
+    "865": {
+      "sigma_waves": 0.06984419637915938,
+      "mean_ratio": 0.8749529180483862,
+      "worst_ratio": 0.8293089773202007,
+      "strehl_marechal": 0.8248249629049546
+    }
+  },
+  "strehl_check": {
+    "sigma": 0.05,
+    "direct": 0.9052105835299288,
+    "marechal": 0.906018055788923
+  }
+}

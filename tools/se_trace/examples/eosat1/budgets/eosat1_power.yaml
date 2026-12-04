@@ -1,0 +1,24 @@
+schema: c2o.se_trace.budget/1
+budget: power
+kind: capability
+title: EOSAT-1 power at end of life, worst beta, nominal imaging (D2 Chapter 7, 7B; Appendix C case C-6)
+unit: W
+policy: [gsfc_std_1000_rev_i, esa_sre_pa_2011_097]
+capability:
+  derive: "o1_field(p, 'gen')"
+  raw_refs: {p: "numbers:nominal_imaging — worst-beta (day 345, β=-31.2°)"}
+  unit: W
+  source: "sim/tools/power_budget.py via books/O1 numbers.json (orbit-average EOL generation, day 345, beta -31.2 deg)"
+note: >-
+  [ASSUMPTION D2 esa_power_mean_maturity_pct] the load carries a load-weighted mean maturity margin
+  of 10 % (category C) under the ESA rule. GSFC adds nothing to the demand and checks
+  (capability - demand) / capability against its phase thresholds.
+snapshots:
+  - {review: AR, phase: D}
+items:
+  - name: orbit-average load, nominal imaging
+    value:
+      derive: "o1_field(p, 'load')"
+      raw_refs: {p: "numbers:nominal_imaging — worst-beta (day 345, β=-31.2°)"}
+      unit: W
+    category: C

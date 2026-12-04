@@ -1,0 +1,5 @@
+# SOURCES — Chapter 13 additions and re-checks
+
+No new keys. One existing entry re-fetched on 2026-12-01 (editor to merge into its content note):
+
+23. **CA-RSSSR** — re-fetched 2026-12-01 (V; current to 2026-11-12, page modified 2026-11-26). Additional content confirmed: s. 12(a)–(f) licence conditions (cleared contact; changes of control; changes of names and contacts; regular review of the disposal plan with amendment; review of command and data protection plans; notice of discontinuation); s. 15(1)(a)–(f) notifications and s. 15(2) 21-day written report; s. 16 records kept one year; s. 17 raw data kept 15 months, notice before disposal not before month 12, three-month wait; s. 20 design-review reports within 45 days; s. 21 launch contract and flight sensors; s. 22 proposed-launch report ≥ 45 days before launch; s. 23(1) operational report within 21 days, s. 23(2) inoperable report within 21 days; Schedule 1 item 12(a)–(h) disposal-plan content; Schedule 2 administrative monetary penalties (e.g. s. 15(1)(b) $5 000 / $25 000; s. 23(2) $3 000 / $15 000 for individuals / others). Supports Ch 12 Table 12.3 and Ch 13.

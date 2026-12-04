@@ -1,0 +1,118 @@
+powerbal.checks: Vérifications
+powerbal.pass: conforme
+powerbal.fail: ÉCHEC
+powerbal.values: Valeurs
+powerbal.methods: Méthodes
+powerbal.status.benchmarked: validée par cas de référence (voir VALIDATION.md)
+powerbal.status.estimate: estimation d'ingénierie
+powerbal.estimate_note: 'Estimation d''ingénierie : cette méthode n''a pas de cas de référence ouvert réussi. Ses valeurs ne peuvent pas servir à clore un élément de vérification.'
+powerbal.numbers_written: Lignes NUMBERS écrites dans {path}
+powerbal.figure_written: figure écrite dans {path}
+powerbal.table.generation: Production moyenne sur l'orbite
+powerbal.table.sizing_cases: Cas de dimensionnement
+powerbal.table.year: Bilan énergétique sur l'année
+powerbal.table.D1_chain: Chaîne de dimensionnement du générateur solaire (D1)
+powerbal.table.wing_sizing: Dimensionnement des ailes solaires
+powerbal.table.battery_sizing: Dimensionnement de la batterie
+powerbal.table.battery: État de charge de la batterie
+powerbal.table.radiation: Dégradation par rayonnement
+powerbal.axis.day: Jour depuis l'époque
+powerbal.axis.power: Puissance (W)
+powerbal.axis.time_min: Temps (min)
+powerbal.axis.soc: État de charge (%)
+powerbal.legend.generation: Production moyenne sur l'orbite, fin de vie
+powerbal.legend.load: Consommation moyenne sur l'orbite
+powerbal.title.array: production du générateur solaire
+powerbal.title.balance: bilan énergétique sur l'année
+powerbal.title.sizing: dimensionnement du générateur solaire et de la batterie
+powerbal.title.battery: état de charge de la batterie
+powerbal.title.radiation: dégradation du générateur solaire par rayonnement
+powerbal.row.k_bol: constante K du plan du générateur, début de vie
+powerbal.chk.k_bol: produit des facteurs de pertes; facteur de température {tf}
+powerbal.row.k_eol: constante K du plan du générateur, fin de vie ({yr} ans, {law})
+powerbal.chk.k_eol: facteur de vieillissement {a}; autre loi {b}
+powerbal.row.beta_max: plus grand |bêta| sur l'année
+powerbal.chk.beta: plus petit {b} deg; c2o_core.orbit.beta_series, dérive du nœud {rate}
+powerbal.row.f_max: fraction d'éclipse, la plus longue
+powerbal.chk.f: ombre {model} à {alt} km; la plus courte {f}
+powerbal.row.gen: production moyenne sur l'orbite {life}, {name} (bêta {b} deg, f {f})
+powerbal.chk.quad: quadrature au point milieu (20 000 points) {g} W
+powerbal.hdr.generation: cas|bêta deg|f_ecl|vie|K W/m2|moyenne orbite W|ailes W|corps W|quadrature W|note
+powerbal.row.peak: production instantanée maximale, début de vie, bêta 0
+powerbal.chk.peak: à {phi} deg du midi orbital; grille de 36 001 points puis section dorée
+powerbal.note.day: jour {d} ({date})
+powerbal.note.given: donné
+powerbal.year.sign_neg: négatif toute l'année
+powerbal.year.sign_pos: positif toute l'année
+powerbal.year.sign_chg: change de signe
+powerbal.row.margin: marge d'énergie par orbite, fin de vie, {name}
+powerbal.chk.margin: (production {g} - consommation {l}) W x {T} min
+powerbal.row.dod: profondeur de décharge en éclipse, {name}
+powerbal.chk.dod: variation de l'état de charge par pas de temps {s} points (périodique après {n} orbites, fin de charge à tension constante)
+powerbal.row.socmin: état de charge minimal par orbite (périodique), {name}
+powerbal.chk.socmin: 'forme fermée : état de charge max - profondeur de décharge à 0,1 point près'
+powerbal.hdr.sizing_cases: cas|bêta deg|f_ecl|production fin de vie W|production/consommation|marge Wh/orbite|profondeur de décharge en éclipse %|état de charge min %|V min|surface d'ailes requise m2|note
+powerbal.hdr.qv: grandeur|valeur
+powerbal.year.gen_min: production en fin de vie, minimum sur l'année (W)
+powerbal.year.day: '{g} (jour {d})'
+powerbal.year.ratio: rapport de bouclage production/consommation, minimum
+powerbal.year.gsfc: marge de puissance GSFC (disponible - consommation)/disponible, minimum
+powerbal.year.dod: profondeur de décharge en éclipse, maximum (avec perte de capacité)
+powerbal.year.cycles: cycles par an / requis sur {yr} ans
+powerbal.year.life: durée de vie en cycles {chem} à la profondeur de décharge max / rapport au besoin
+powerbal.year.dod_allowed: profondeur de décharge admissible {chem} pour les cycles requis
+powerbal.year.ocv: tension à vide en fin de la plus longue éclipse depuis le début de la fin de charge
+powerbal.row.cyclelife: durée de vie en cycles {chem} à la profondeur de décharge maximale en éclipse
+powerbal.chk.cyclelife: requis {n}; rapport {r}
+powerbal.row.cycles_yr: cycles de charge et décharge par an
+powerbal.chk.cycles_yr: 365,25 j / période
+powerbal.check.ratio: rapport production/consommation sur l'année
+powerbal.det.min_vs: minimum {a} contre {b}
+powerbal.check.gsfc: marge de puissance GSFC sur l'année
+powerbal.check.dod: profondeur de décharge en éclipse
+powerbal.det.vs: '{a} contre {b}'
+powerbal.check.cyclelife: durée de vie en cycles {chem} par rapport à la mission
+powerbal.det.cyclelife: '{a} contre {b} (loi de présélection, estimation d''ingénierie)'
+powerbal.check.socmin: état de charge minimal
+powerbal.check.vmin: tension minimale de la batterie
+powerbal.hdr.step: étape|valeur
+powerbal.d1.ecl: terme d'éclipse (W)
+powerbal.d1.area: surface (m2)
+powerbal.row.d1_eol: puissance requise du générateur solaire, fin de vie (D1 étape 2)
+powerbal.chk.d1_eol: terme d'éclipse {x} W
+powerbal.row.d1_bol: puissance requise du générateur solaire, début de vie (D1 étape 3)
+powerbal.row.d1_area: surface de cellules du générateur solaire (D1 étape 4)
+powerbal.chk.d1_area: substitution inverse P_BOL / surface = {x} W/m2
+powerbal.row.wing: surface des ailes orientables pour {l} {p} W, {name}, fin de vie
+powerbal.chk.wing: voie directe (production moyenne sur l'orbite = consommation + pertes de recharge) {a} m2
+powerbal.hdr.wing: consommation|W|cas|P_SA en ensoleillement W|corps en ensoleillement W|surface des ailes m2|configurée/requise
+powerbal.row.batt: énergie nominale de la batterie, {nm}
+powerbal.hdr.batt: cas|P_ecl W|t_ecl min|profondeur de décharge %|perte de capacité|E Wh
+powerbal.check.configured: surface d'ailes configurée / requise
+powerbal.prof.segments: segments
+powerbal.prof.periodic: ', périodique après {n} orbites'
+powerbal.bt.profile: profil
+powerbal.bt.socmin: état de charge min %
+powerbal.bt.socmax: état de charge max %
+powerbal.chk.discharge: énergie de décharge par profil {e} Wh = {p} % de l'énergie nominale
+powerbal.rad.given: donnée (T10 radenv ou utilisateur)
+powerbal.rad.tables: 'tables : électrons {e} + protons {p} (face avant)'
+powerbal.row.fluence: fluence équivalente 1 MeV sur {yr} ans, {prm}
+powerbal.row.rf: facteur résiduel {prm} {cell}
+powerbal.chk.rf: ajustement des tableaux 6-1/6-2 d'Anspaugh (1996)
+powerbal.chk.rf_floor: ' (plancher à 1e13)'
+powerbal.basis.rf: 'estimation d''ingénierie : aucun cas de référence pour les ajustements du facteur résiduel'
+powerbal.hdr.rad: paramètre|fluence e/cm2|cellule|facteur résiduel|source
+powerbal.check.expect: '{name} reproduit {src}'
+powerbal.check.expect_default: la valeur attendue
+powerbal.det.tol: '{a} contre {b} (tolérance {t})'
+powerbal.err.bool: '{field} : une grandeur, pas un booléen'
+powerbal.err.unit: '{field} : indiquer une unité (par exemple « {ex} »)'
+powerbal.err.mapping: '{field} : un dictionnaire est attendu'
+powerbal.err.unknown: '{field} : clés inconnues {keys}'
+powerbal.err.source: '{path} : source doit valoir eosat1 ou être absente'
+powerbal.err.required: '{field} est obligatoire (ou source: eosat1)'
+powerbal.err.choice: '{field} doit être l''une des valeurs {choices}'
+powerbal.err.needs: '{field} nécessite {what}'
+powerbal.err.expect: 'expect.{name} : valeur de résultat inconnue (disponibles : {have})'
+powerbal.err.schema: '{path} : le schéma {schema} n''est pas un cas powerbal'

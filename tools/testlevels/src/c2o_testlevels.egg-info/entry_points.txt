@@ -1,0 +1,2 @@
+[console_scripts]
+c2o-testlevels = c2o_testlevels.cli:main

@@ -1,0 +1,74 @@
+{
+ "p1_Isc_corr_A": {
+  "value": 0.49019607843137253,
+  "unit": "A"
+ },
+ "p1_err_pct": {
+  "value": 2.0,
+  "unit": "%"
+ },
+ "p2_u_pct": {
+  "value": 2.3790754506740637,
+  "unit": "%"
+ },
+ "p2_U_k2_pct": {
+  "value": 4.758150901348127,
+  "unit": "%"
+ },
+ "p3_frac_above_min": {
+  "value": 0.9999849418555037,
+  "unit": ""
+ },
+ "p3_frac_in_band": {
+  "value": 0.7887004526662893,
+  "unit": ""
+ },
+ "p3_cells_to_screen": {
+  "value": 11.0,
+  "unit": ""
+ },
+ "p5_trip_energy_J": {
+  "value": 4.175,
+  "unit": "J"
+ },
+ "p5_staircase_energy_Wh": {
+  "value": 0.3015277777777778,
+  "unit": "Wh"
+ },
+ "p6_deficit_W": {
+  "value": 10.95,
+  "unit": "W"
+ },
+ "p6_hours_90_to_UV": {
+  "value": 4.036529680365297,
+  "unit": "h"
+ },
+ "p7_sun_point_BOL_W": {
+  "value": 87.36299999999999,
+  "unit": "W"
+ },
+ "p7_sun_point_EOL_W": {
+  "value": 80.154,
+  "unit": "W"
+ },
+ "p7_peak_EOL_W": {
+  "value": 80.83175,
+  "unit": "W"
+ },
+ "p8_dV_25_to_28_mV": {
+  "value": 10.8,
+  "unit": "mV"
+ },
+ "p8_dV_28_to_65_mV": {
+  "value": 133.20000000000002,
+  "unit": "mV"
+ },
+ "p8_rel_pct": {
+  "value": 0.3571045576407508,
+  "unit": "%"
+ },
+ "p8_share_of_headroom_pct": {
+  "value": 14.637362637362639,
+  "unit": "%"
+ }
+}

@@ -1,0 +1,356 @@
+{
+  "run_utc": "2026-12-04T03:20:14+00:00",
+  "inputs": {
+    "bus_v_min": 24.0,
+    "bus_v_max": 33.6,
+    "cell_area_m2": 0.438,
+    "Te_eV": 0.2,
+    "Ti_eV": 0.1,
+    "j_ph_A_m2": 2e-05,
+    "track_points": 2880,
+    "umbra_fraction": 0.3524305555555556
+  },
+  "9a_plasma": {
+    "F70": {
+      "ne_min_m3": 1176253977.6229722,
+      "ne_median_m3": 17198073428.23835,
+      "ne_max_m3": 153627753066.98788,
+      "ne_mean_m3": 25915963172.26663,
+      "ne_median_sunlit_m3": 17333088712.343426,
+      "ne_median_umbra_m3": 16498437123.302124
+    },
+    "F140": {
+      "ne_min_m3": 8710388422.269358,
+      "ne_median_m3": 90602712447.67358,
+      "ne_max_m3": 709902741962.4263,
+      "ne_mean_m3": 141366601075.58386,
+      "ne_median_sunlit_m3": 85990393539.25813,
+      "ne_median_umbra_m3": 112132547081.81697
+    },
+    "F200": {
+      "ne_min_m3": 14163434563.124023,
+      "ne_median_m3": 166143278525.10406,
+      "ne_max_m3": 1427163167170.473,
+      "ne_mean_m3": 270021479220.71667,
+      "ne_median_sunlit_m3": 156157765651.51382,
+      "ne_median_umbra_m3": 202014827310.27606
+    }
+  },
+  "9a_debye": {
+    "F140_min": {
+      "ne_m3": 8710388422.269358,
+      "lambda_D_mm_SI": 35.62176259703311,
+      "lambda_D_mm_HDBK": 35.60287345322774,
+      "lambda_D_mm_Te0p1": 25.188389890179437,
+      "lambda_D_mm_Te0p3": 43.62757105064503
+    },
+    "F140_median": {
+      "ne_m3": 90602712447.67358,
+      "lambda_D_mm_SI": 11.044945215659226,
+      "lambda_D_mm_HDBK": 11.039088415116785,
+      "lambda_D_mm_Te0p1": 7.809955659826553,
+      "lambda_D_mm_Te0p3": 13.527240007679703
+    },
+    "F140_max": {
+      "ne_m3": 709902741962.4263,
+      "lambda_D_mm_SI": 3.9457970074502833,
+      "lambda_D_mm_HDBK": 3.943704670584654,
+      "lambda_D_mm_Te0p1": 2.7900998211536816,
+      "lambda_D_mm_Te0p3": 4.832594648427015
+    }
+  },
+  "9b_body_float": {
+    "min": {
+      "ne_m3": 8710388422.269358,
+      "phi_dark_V": -0.701758042277724,
+      "phi_sunlit_V": -0.46575575156411575,
+      "phi_closed_form_V": -0.7017580422777241
+    },
+    "median": {
+      "ne_m3": 90602712447.67358,
+      "phi_dark_V": -0.701758042277724,
+      "phi_sunlit_V": -0.6625237962884674,
+      "phi_closed_form_V": -0.7017580422777241
+    },
+    "max": {
+      "ne_m3": 709902741962.4263,
+      "phi_dark_V": -0.701758042277724,
+      "phi_sunlit_V": -0.6963009237407009,
+      "phi_closed_form_V": -0.7017580422777241
+    },
+    "face_areas_m2": {
+      "px": 0.082716,
+      "py": 0.0366,
+      "pz": 0.022600000000000002,
+      "total": 0.28383200000000003
+    },
+    "ram_to_total_ratio": 0.29142591392091094,
+    "v_e_flux_m_s": 74823.11123836329,
+    "v_ram_m_s": 7685.274227158277,
+    "limit_stationary_sphere_Te_eq_Ti_V": -1.028076632678094,
+    "limit_numeric_check_V": -1.0280766326780981
+  },
+  "9c_array_float": {
+    "closed_form_fraction": 0.9068546283653824,
+    "hdbk_rule_fraction": 0.9,
+    "fraction_Te0p1": 0.8731660685696566,
+    "fraction_Te0p3": 0.9226245836790573,
+    "sweep_struct_to_ic_area_ratio_at_33p6V": {
+      "0.0": {
+        "phi_struct_V": -30.64956858500876,
+        "fraction_of_V": 0.9121895412204987
+      },
+      "0.3": {
+        "phi_struct_V": -29.710439572309017,
+        "fraction_of_V": 0.8842392729853874
+      },
+      "1.0": {
+        "phi_struct_V": -27.519919944847096,
+        "fraction_of_V": 0.8190452364537826
+      },
+      "3.0": {
+        "phi_struct_V": -21.262615022062004,
+        "fraction_of_V": 0.6328159232756548
+      },
+      "10.0": {
+        "phi_struct_V": -1.2612565822670452,
+        "fraction_of_V": 0.0375373982817573
+      },
+      "100.0": {
+        "phi_struct_V": -0.7218570239882809,
+        "fraction_of_V": 0.021483839999651217
+      }
+    },
+    "a_ic_m2_assumed": 0.00219,
+    "phi_struct_numeric_ratio0_V": -30.64956858500876,
+    "phi_struct_closed_form_V": -30.47031551307685,
+    "phi_struct_at_24V_closed_V": -21.76451108076918,
+    "string_voltage_limit_for_arc_threshold_V": 82.7034429268873,
+    "margin_factor_vs_arc_threshold": 2.4614119918716457,
+    "below_STD4005_scope": true,
+    "below_snapover": true
+  },
+  "9d_auroral": {
+    "auroral_zone_def_deg": [
+      60.0,
+      75.0
+    ],
+    "auroral_crossings_per_day": 56,
+    "auroral_crossings_in_umbra": 6,
+    "auroral_time_fraction": 0.20868055555555556,
+    "polar_cap_time_fraction": 0.12256944444444444,
+    "above_60_time_fraction": 0.33125,
+    "auroral_crossing_duration_min_mean": 5.366071428571429,
+    "auroral_crossing_duration_min_max": 15.0,
+    "auroral_minutes_in_umbra_per_day": 47.0,
+    "orbits_per_day": 15.24,
+    "check_crossings_expected_4_per_orbit": 60.96,
+    "inv_lat_max_deg": 88.18784625299602
+  },
+  "9e_grounding": {
+    "panel_px_a0.91": {
+      "area_cm2": 603.7099999999999,
+      "R_max_ohm": 3312848.8843981386
+    },
+    "panel_px_a0.17": {
+      "area_cm2": 223.29000000000002,
+      "R_max_ohm": 8956961.798557928
+    },
+    "panel_mx_a0.91": {
+      "area_cm2": 603.7099999999999,
+      "R_max_ohm": 3312848.8843981386
+    },
+    "panel_mx_a0.17": {
+      "area_cm2": 223.29000000000002,
+      "R_max_ohm": 8956961.798557928
+    },
+    "panel_py_a0.91": {
+      "area_cm2": 300.11999999999995,
+      "R_max_ohm": 6664001.066240172
+    },
+    "panel_py_a0.17": {
+      "area_cm2": 65.88,
+      "R_max_ohm": 30358227.079538558
+    },
+    "panel_my_a0.91": {
+      "area_cm2": 300.11999999999995,
+      "R_max_ohm": 6664001.066240172
+    },
+    "panel_my_a0.17": {
+      "area_cm2": 65.88,
+      "R_max_ohm": 30358227.079538558
+    },
+    "panel_pz_a0.91": {
+      "area_cm2": 180.79999999999998,
+      "R_max_ohm": 11061946.902654868
+    },
+    "panel_pz_a0.17": {
+      "area_cm2": 45.199999999999996,
+      "R_max_ohm": 44247787.61061947
+    },
+    "panel_mz_a0.17": {
+      "area_cm2": 192.09999999999997,
+      "R_max_ohm": 10411244.14367517
+    },
+    "panel_mz_a0.9": {
+      "area_cm2": 33.9,
+      "R_max_ohm": 58997050.147492625
+    },
+    "wing_py_front_a0.91": {
+      "area_cm2": 1201.1999999999998,
+      "R_max_ohm": 1665001.6650016652
+    },
+    "wing_py_front_a0.75": {
+      "area_cm2": 228.79999999999998,
+      "R_max_ohm": 8741258.741258742
+    },
+    "wing_py_back_a0.75": {
+      "area_cm2": 1429.9999999999998,
+      "R_max_ohm": 1398601.3986013988
+    },
+    "wing_my_front_a0.91": {
+      "area_cm2": 1201.1999999999998,
+      "R_max_ohm": 1665001.6650016652
+    },
+    "wing_my_front_a0.75": {
+      "area_cm2": 228.79999999999998,
+      "R_max_ohm": 8741258.741258742
+    },
+    "wing_my_back_a0.75": {
+      "area_cm2": 1429.9999999999998,
+      "R_max_ohm": 1398601.3986013988
+    }
+  },
+  "9f_internal": {
+    "0.5mm": {
+      "E_pen_MeV": 0.3480889877628099,
+      "areal_g_cm2": 0.135,
+      "omni_flux_mean_cm2_s": 15429.139504737312,
+      "omni_flux_peak_cm2_s": 411057.7105796267,
+      "J_mean_pA_cm2": 0.0006180051699304112,
+      "J_peak_pA_cm2": 0.016464676477905314,
+      "J_worst10h_pA_cm2": 0.000775578889797907,
+      "fluence_worst10h_e_cm2": 174268176.4308183,
+      "J_mean_AE8MIN_pA_cm2": 0.00029624268492880746,
+      "time_fraction_flux_gt0": 0.2847222222222222
+    },
+    "1.0mm": {
+      "E_pen_MeV": 0.5697707375859634,
+      "areal_g_cm2": 0.27,
+      "omni_flux_mean_cm2_s": 6498.61586806687,
+      "omni_flux_peak_cm2_s": 192127.66571026962,
+      "J_mean_pA_cm2": 0.0002602982624289591,
+      "J_peak_pA_cm2": 0.007695561418648925,
+      "J_worst10h_pA_cm2": 0.0003256611221107696,
+      "fluence_worst10h_e_cm2": 73174206.55872396,
+      "J_mean_AE8MIN_pA_cm2": 0.00013593077099010437,
+      "time_fraction_flux_gt0": 0.27534722222222224
+    },
+    "1.5mm": {
+      "E_pen_MeV": 0.77673055234747,
+      "areal_g_cm2": 0.4050000000000001,
+      "omni_flux_mean_cm2_s": 3797.0759186762334,
+      "omni_flux_peak_cm2_s": 120474.42466392927,
+      "J_mean_pA_cm2": 0.0001520896578606786,
+      "J_peak_pA_cm2": 0.004825532704778519,
+      "J_worst10h_pA_cm2": 0.000190854840744866,
+      "fluence_worst10h_e_cm2": 42883999.93489841,
+      "J_mean_AE8MIN_pA_cm2": 8.203946283394887e-05,
+      "time_fraction_flux_gt0": 0.2725694444444444
+    },
+    "2.0mm": {
+      "E_pen_MeV": 0.9784732059379845,
+      "areal_g_cm2": 0.54,
+      "omni_flux_mean_cm2_s": 2570.2497422660163,
+      "omni_flux_peak_cm2_s": 84587.80245092369,
+      "J_mean_pA_cm2": 0.00010294985201507834,
+      "J_peak_pA_cm2": 0.003388115015206946,
+      "J_worst10h_pA_cm2": 0.0001292355474456273,
+      "fluence_worst10h_e_cm2": 29038494.316492345,
+      "J_mean_AE8MIN_pA_cm2": 5.59007342440818e-05,
+      "time_fraction_flux_gt0": 0.2652777777777778
+    },
+    "2.5mm": {
+      "E_pen_MeV": 1.1796841463143848,
+      "areal_g_cm2": 0.675,
+      "omni_flux_mean_cm2_s": 1818.1060889491907,
+      "omni_flux_peak_cm2_s": 61953.76945422935,
+      "J_mean_pA_cm2": 7.282317734618796e-05,
+      "J_peak_pA_cm2": 0.00248152204519473,
+      "J_worst10h_pA_cm2": 9.122145585983248e-05,
+      "fluence_worst10h_e_cm2": 20496943.60324799,
+      "J_mean_AE8MIN_pA_cm2": 3.87058142821334e-05,
+      "time_fraction_flux_gt0": 0.259375
+    },
+    "3.0mm": {
+      "E_pen_MeV": 1.3799961317913116,
+      "areal_g_cm2": 0.8100000000000002,
+      "omni_flux_mean_cm2_s": 1300.2183090722906,
+      "omni_flux_peak_cm2_s": 46489.54638438336,
+      "J_mean_pA_cm2": 5.2079484847365355e-05,
+      "J_peak_pA_cm2": 0.0018621116235579547,
+      "J_worst10h_pA_cm2": 6.50810196222096e-05,
+      "fluence_worst10h_e_cm2": 14623335.883698488,
+      "J_mean_AE8MIN_pA_cm2": 2.699195425492301e-05,
+      "time_fraction_flux_gt0": 0.25243055555555555
+    },
+    "3.3mm": {
+      "E_pen_MeV": 1.4995598382517037,
+      "areal_g_cm2": 0.891,
+      "omni_flux_mean_cm2_s": 1066.802649611128,
+      "omni_flux_peak_cm2_s": 39166.61406603815,
+      "J_mean_pA_cm2": 4.2730156957405954e-05,
+      "J_peak_pA_cm2": 0.0015687958472375512,
+      "J_worst10h_pA_cm2": 5.332142867172985e-05,
+      "fluence_worst10h_e_cm2": 11981022.51304131,
+      "J_mean_AE8MIN_pA_cm2": 2.1813728824390568e-05,
+      "time_fraction_flux_gt0": 0.25243055555555555
+    },
+    "4.0mm": {
+      "E_pen_MeV": 1.7833113697287186,
+      "areal_g_cm2": 1.08,
+      "omni_flux_mean_cm2_s": 661.3091075044313,
+      "omni_flux_peak_cm2_s": 24989.39945357513,
+      "J_mean_pA_cm2": 2.6488349997374847e-05,
+      "J_peak_pA_cm2": 0.0010009357975552609,
+      "J_worst10h_pA_cm2": 3.3057345480280227e-05,
+      "fluence_worst10h_e_cm2": 7427797.984539127,
+      "J_mean_AE8MIN_pA_cm2": 1.3673387149566098e-05,
+      "time_fraction_flux_gt0": 0.24618055555555557
+    },
+    "5.0mm": {
+      "E_pen_MeV": 2.194026992422753,
+      "areal_g_cm2": 1.35,
+      "omni_flux_mean_cm2_s": 336.98126960094936,
+      "omni_flux_peak_cm2_s": 13640.355536153334,
+      "J_mean_pA_cm2": 1.3497587906257388e-05,
+      "J_peak_pA_cm2": 0.0005463564729869353,
+      "J_worst10h_pA_cm2": 1.6826970319946436e-05,
+      "fluence_worst10h_e_cm2": 3780924.7661145944,
+      "J_mean_AE8MIN_pA_cm2": 7.060141022086529e-06,
+      "time_fraction_flux_gt0": 0.23541666666666666
+    }
+  },
+  "9f_check_estar_1MeV_g_cm2": 0.5546,
+  "9f_tau_dielectric_s": {
+    "rho_1e12": 0.265625634384,
+    "rho_1e14": 26.5625634384,
+    "rho_1e16": 2656.25634384,
+    "rho_1e18": 265625.63438400003
+  },
+  "9f_guides_pA_cm2": {
+    "guideline": 0.1,
+    "bodeau": 0.01,
+    "fluence_10h": 20000000000.0,
+    "flux_equiv_guideline_e_cm2_s": 624150.9074460763
+  },
+  "9f_derived": {
+    "ratio_guideline_to_mean_2p5mm": 1373.1891911914038,
+    "ratio_guideline_to_peak_2p5mm": 40.297848731040716,
+    "ratio_guideline_to_worst10h_2p5mm": 1096.2333264408355,
+    "ratio_fluence10h_criterion_to_worst_2p5mm": 975.7552339086672,
+    "tau_1e16_min": 44.270939064000004,
+    "tau_1e18_h": 73.78489844,
+    "orbit_period_min": 94.48818897637796
+  }
+}

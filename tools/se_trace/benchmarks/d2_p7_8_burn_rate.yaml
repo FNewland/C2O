@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-p7-8-margin-burn-projection
+title: Margin burn-down projection, least-squares line through 30/27/24.5/21 % at months 0/4/8/12, month 14
+method: c2o_se_trace.benchfns:trend_at
+inputs: {xs: [0, 4, 8, 12], ys: [30.0, 27.0, 24.5, 21.0], x: 14}
+output_unit: ""
+expected: 19.725
+tolerance: {abs: 1.0e-9}
+citation: "consistency with books/D2 analysis/ch07_results.json problems P8 (m14); closed-form least squares"
+date_checked: 2026-12-04
+status: consistency

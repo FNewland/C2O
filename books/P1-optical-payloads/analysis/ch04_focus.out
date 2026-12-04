@@ -1,0 +1,39 @@
+| Quantity | Value | Unit | Inputs | Check |
+|---|---|---|---|---|
+| 443 nm: quarter-wave depth of focus +/-2 lambda N^2 | 6.9 | um |  | MTF ratio there 0.952 |
+| 443 nm: defocus for 10 % MTF loss at Nyquist | 10.1 | um | exact defocused OTF | 1.46 x quarter-wave |
+| 560 nm: quarter-wave depth of focus +/-2 lambda N^2 | 8.8 | um |  | MTF ratio there 0.929 |
+| 560 nm: defocus for 10 % MTF loss at Nyquist | 10.5 | um | exact defocused OTF | 1.20 x quarter-wave |
+| 665 nm: quarter-wave depth of focus +/-2 lambda N^2 | 10.4 | um |  | MTF ratio there 0.907 |
+| 665 nm: defocus for 10 % MTF loss at Nyquist | 10.8 | um | exact defocused OTF | 1.04 x quarter-wave |
+| 865 nm: quarter-wave depth of focus +/-2 lambda N^2 | 13.6 | um |  | MTF ratio there 0.865 |
+| 865 nm: defocus for 10 % MTF loss at Nyquist | 11.6 | um | exact defocused OTF | 0.85 x quarter-wave |
+| Check: OTF routine at W020 = 0 vs closed form, 443 nm | 0.8567 |  |  | 0.8567 closed form |
+| P5: MTF ratio at Nyquist for 8 um defocus, 443 nm | 0.937 |  |  | 8 um > 6.9 um quarter-wave limit |
+| aluminium 6061: barrel image-plane motion | 1.99 | um/K | f x alpha |  |
+| aluminium 6061: net defocus rate | 1.67 | um/K | barrel - lens focal shift |  |
+| aluminium 6061: allowed bulk change for half the 443 nm DOF | +/-2.1 | K |  |  |
+| titanium Ti-6Al-4V: barrel image-plane motion | 0.73 | um/K | f x alpha |  |
+| titanium Ti-6Al-4V: net defocus rate | 0.40 | um/K | barrel - lens focal shift |  |
+| titanium Ti-6Al-4V: allowed bulk change for half the 443 nm DOF | +/-8.6 | K |  |  |
+| Thermal glass constant gamma = (dn/dT)/(n-1) - alpha_g | -3.81 | 1e-6/K | assumed crown data |  |
+| Lens focal-length change df/dT = -f gamma | 0.32 | um/K |  |  |
+| Barrel CTE for a passively athermal singlet (alpha = -gamma) | 3.81 | 1e-6/K |  | below titanium (8.6) |
+| Crown singlet: focal length 443 / 865 nm (f = 84.5 at 665) | 82.585 / 85.242 | mm | assumed Sellmeier | spread 2658 um |
+| Thin achromat (443 & 865 equalised): focal lengths 443/560/665/865 | 84.7084 / 84.4737 / 84.5000 / 84.7084 | mm |  | secondary spectrum 235 um |
+| Secondary spectrum vs 443 nm quarter-wave DOF | 33.8 | x |  | needs apochromatic correction |
+| Strehl at quarter-wave defocus (Marechal, rms = W020/sqrt 12) | 0.814 |  |  |  |
+| P7: Al barrel allowance if the full 443 nm quarter-wave DOF is thermal | +/-4.2 | K |  |  |
+| Achromat: 560 nm focus short of the 443/865 nm focus | 235 | um |  |  |
+| Achromat: 665 nm focus short of the 443/865 nm focus | 208 | um |  |  |
+| P6: distortion giving 1 GSD (1 px) at the swath edge | 0.0244 | % | 1 px / 22.528 mm |  |
+| P3: lateral colour (443 vs 865) for 0.2 px at the edge | 1.10 um = 49 ppm |  |  | fraction of image height |
+| 443 nm: polychromatic optics x detector MTF at Nyquist, axis / edge | 0.459 / 0.413 |  | allocation model | diffraction x detector 0.545 |
+| 560 nm: polychromatic optics x detector MTF at Nyquist, axis / edge | 0.447 / 0.405 |  | allocation model | diffraction x detector 0.521 |
+| 665 nm: polychromatic optics x detector MTF at Nyquist, axis / edge | 0.435 / 0.398 |  | allocation model | diffraction x detector 0.500 |
+| 865 nm: polychromatic optics x detector MTF at Nyquist, axis / edge | 0.409 / 0.379 |  | allocation model | diffraction x detector 0.460 |
+| 443 nm: aberration factor (allocation model / diffraction), axis / edge | 0.841 / 0.757 |  |  | A-01 = 0.75 |
+| 560 nm: aberration factor (allocation model / diffraction), axis / edge | 0.857 / 0.777 |  |  | A-01 = 0.75 |
+| 665 nm: aberration factor (allocation model / diffraction), axis / edge | 0.869 / 0.795 |  |  | A-01 = 0.75 |
+| 865 nm: aberration factor (allocation model / diffraction), axis / edge | 0.890 / 0.825 |  |  | A-01 = 0.75 |
+| Filter-substrate thickness difference to cancel the secondary spectrum | 745 | um | n = 1.46 assumed | t = dz / (1 - 1/n) |

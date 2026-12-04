@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-se-trace"
+version = "0.1.0"
+description = "C2O tool T1: requirements, traceability, configuration traces, VCD, test matrix and technical-budget margins (volume D2, also V1 and D4)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# StrictDoc and reqif (both Apache-2.0) are used only as independent parsers in the
+# round-trip checks; the tool writes and reads ReqIF and .sdoc with the standard library.
+strictdoc = ["strictdoc==0.32.4", "reqif"]
+
+[project.scripts]
+c2o-se_trace = "c2o_se_trace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_se_trace = ["data/*.yaml", "data/policies/*.yaml", "data/rules/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

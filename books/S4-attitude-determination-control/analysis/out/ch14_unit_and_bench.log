@@ -1,0 +1,46 @@
+== WE14.2 air bearing (12.0 kg test article, g0) ==
+CoM offset for gravity torque = wheel torque limit 2 mN m: 17 um
+CoM offset for gravity torque = orbital RSS disturbance 0.65 uN m: 0.005506 um
+CoM offset for gravity torque = 1 uN m (problem): 0.008498 um
+offset 1 um: torque 0.1177 mN m, time to fill 59.9 mN m s envelope 509 s, pendulum period about Y (I=0.150) 224.3 s
+offset 10 um: torque 1.1768 mN m, time to fill 59.9 mN m s envelope 51 s, pendulum period about Y (I=0.150) 70.9 s
+offset 100 um: torque 11.7680 mN m, time to fill 59.9 mN m s envelope 5 s, pendulum period about Y (I=0.150) 22.4 s
+CHECK pendulum period numerically (10 um): 70.9 s (downward zero crossings one period apart)
+
+== WE14.4 residual dipole acceptance ==
+|m| = 0.0112 A m2 at 1.0 m: axial 2.236 nT, equatorial 1.118 nT
+|m| = 0.0112 A m2 at 2.0 m: axial 0.280 nT, equatorial 0.140 nT
+distance at which the on-axis field equals the 50 nT magnetometer noise: 0.355 m
+CHECK dimensional: (T m/A)(A m2)/m3 = T; torque check |m|B_pole = 5.534e-07 N m (H3: 5.53e-7)
+
+== Wheel unit tests ==
+run-down from 5500 rpm, healthy: closed form 7050 s, numerical 7050 s
+run-down from 5500 rpm, bearing degradation 0.1 (coulomb x2): closed form 4638 s, numerical 4638 s
+run-down from 1200 rpm, healthy: closed form 2535 s, numerical 2535 s
+run-down from 1200 rpm, bearing degradation 0.1 (coulomb x2): closed form 1421 s, numerical 1421 s
+spin-up 0 -> 2000 rpm at the 2 mN m limit: 5.45 s; torque to do it in 60 s (COM-004 window): 0.182 mN m
+friction loss at 4000 rpm: 6.189 uN m, 2.592 mW
+
+== Rod bench check ==
+1.6 A m2 rod, axial field at 0.5 m: 2.560 uT
+1.6 A m2 rod, axial field at 1.0 m: 0.320 uT
+
+== Gyro Allan record length ==
++-25 % (1 sigma) on sigma_A at tau = 3402 s needs K = 9 clusters, record 8.5 h
++-10 % (1 sigma) on sigma_A at tau = 3402 s needs K = 51 clusters, record 48.2 h
+
+== WE14.3 polarity expectations ==
+wheel spin axes in body (columns of A):
+  RW1: [0.6124 0.6124 0.5   ]
+  RW2: [-0.6124  0.6124  0.5   ]
+  RW3: [-0.6124 -0.6124  0.5   ]
+  RW4: [ 0.6124 -0.6124  0.5   ]
+positive wheel acceleration on RW1 gives body reaction torque direction [-0.6124 -0.6124 -0.5   ]
+  rod X +, cage field +Z: torque [ 0.0e+00 -4.8e-05  0.0e+00] N m
+  rod Y +, cage field +Z: torque [4.8e-05 0.0e+00 0.0e+00] N m
+  rod Z +, cage field +X: torque [0.0e+00 4.8e-05 0.0e+00] N m
+
+== Problem 14.4 gyro thermal bias ==
+tempco 2e-06 deg/s/K x 10 K = 2.0e-05 deg/s = 0.072 deg/h
+tempco 2e-06 deg/s/K x 30 K = 6.0e-05 deg/s = 0.216 deg/h
+ratio of 30 K shift to the steady-state Gauss-Markov sigma 2.8e-5 deg/s: 2.1

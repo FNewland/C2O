@@ -1,0 +1,41 @@
+# Appendix D — EOSAT-1 structural data sheet
+
+This sheet collects, on one page, the structural facts about EOSAT-1 that the book derives. Every value is written by `analysis/chApp_D_datasheet.py` from the configuration and from the outputs of the chapter scripts, and the chapter or source of each is given in Table D.1. Values marked † are proposals of this volume (extensions) or depend on a design-review finding (Appendix E).
+
+**Table D.1** — EOSAT-1 structural data sheet.
+
+| Group | Item | Value | Source |
+|---|---|---|---|
+| Configuration | Envelope X × Y × Z | 100 × 226 × 366 mm | `geometry.yaml` |
+| | Dry / propellant / wet mass | 12.00 / 0.400 / 12.40 kg | `prop.yaml` |
+| | Launch | SpaceX rideshare, EXOpod Nova 6UXL slot (16.0 kg limit; margin 22.5 %) | Series baseline; E-01 |
+| Mass breakdown | Structure node (frame and rails / decks and brackets / fasteners, inserts, standoffs / harness / hinges, HDRMs, snubbers / balance and miscellany) | 3.20 kg (1.20 / 0.80 / 0.35 / 0.60 / 0.10 / 0.15) | `tcs.yaml`; E-08 |
+| | Unallocated dry mass | 0.77 kg† | NUMBERS H1.6; S1-DR-03 |
+| Mass properties | CG wet / dry | (0.00, -5.14, +0.41) / (0.00, -5.31, -1.31) mm; CDS box ±20, ±45, ±70 mm | Ch. 12 WE 12.2; E-10 |
+| | Inertia, stowed (configured / unit model) | diag(0.180, 0.150, 0.060) / diag(0.197, 0.159, 0.077) kg·m² | `aocs.yaml`; Ch. 12 |
+| | Inertia, deployed | diag(0.442, 0.153, 0.315) kg·m²† | Ch. 12; S1-DR-08 |
+| | Thrust-line offset | 5.16 (wet) to 5.47 (dry) mm; configured 5.0 mm† | Ch. 12 WE 12.3; S1-DR-09 |
+| Environment | Quasi-static limit loads | 10 g axial (Z), 17 g lateral | E-02; RPUG Table 4-1 |
+| | Random MPE / protoflight level | 5.57 / 8.19 g rms, 1 min per axis† | E-03; Ch. 13 WE 13.1 |
+| | Sine MPE | 1.4 g axial, 1.5 g lateral, 5–100 Hz (teaching; not tested) | E-04 |
+| | Shock | Interface SRS 30 g at 100 Hz to 1000 g at 1–10 kHz (Q = 10); verified by analysis† | E-05; S1-DR-02 |
+| | Damping for analysis | Q = 10 (ζ = 0.05); Q = 25 sensitivity | E-12 |
+| Factors | ECSS yield / ultimate multipliers on limit load, Phase B (K_M 1.2) | 1.650 / 1.875 | NUMBERS H6; Ch. 4 |
+| | Same, correlated (K_M 1.0) | 1.375 / 1.5625 | Ch. 14 |
+| | Joint factor K_LD | 1.2 | ECSS-E-ST-32-10; Ch. 7 |
+| Frequencies | Requirement / goal, stowed, fixed at the rails | ≥ 40 Hz / ≥ 100 Hz | RPUG §4.1.1; E-07 |
+| | First modes, lumped model X / Y | 122.5 / 290.8 Hz | Ch. 8 WE 8.1 |
+| | First mode, finite element model | 123.5 Hz | Ch. 10 |
+| | Stowed wing (twelve points) | 128.0 Hz† | Ch. 6; S1-DR-04 |
+| | Imager mount target / allocation | 300 Hz (E-13) / ≥ 384.7 Hz | Ch. 8 Table 8.3 |
+| | Propulsion module on struts | 462.5 Hz | Ch. 5 WE 5.1 |
+| | Deployed wing on latched hinges | 1.36 Hz (5 N·m/rad assumed) | Ch. 8 WE 8.4 |
+| Materials | Frame and rails / decks, brackets / fasteners / inserts / wing substrate | 7075-T7351, Type III anodise on rails / 6061-T6 / A286 M2.5, M3 / stainless helical coil / FR-4 1.6 mm | E-09; E-06; Ch. 3 |
+| Pressure | Tank MDP / proof / burst; lines burst | 26.0 / 32.5 / 39.0 bar; 104 bar† | Ch. 12 WE 12.1; E-C12-1; S1-DR-07 |
+| Mechanisms | Wing hinge motorisation margin (minimum, root / fold hinge line) | +0.20 / +0.16 | Ch. 11 WE 11.1 |
+| | Tie line margin (factor 2 on break) | +1.17 | Ch. 11 WE 11.2 |
+| | Burn-wire cut time at 1.5 A | 0.85 s (lumped model) | Ch. 11 WE 11.2 |
+| | Detumble from 10 / 14 °/s | 3886 / 4322 s | Ch. 11 WE 11.5; `aocs.yaml` |
+| Margins | Smallest margin after correlation | +1.12 (Wing tie line, factor 2 on breaking load (no K_M)) | Ch. 14 Table 14.4 |
+
+*[Source: `analysis/chApp_D_datasheet.py` and the chapter scripts named in the last column.]*

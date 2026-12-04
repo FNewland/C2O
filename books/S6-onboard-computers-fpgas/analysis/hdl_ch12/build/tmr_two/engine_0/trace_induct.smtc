@@ -1,0 +1,41 @@
+initial
+assume (= [g] #xff7a)
+assume (= [past_valid] false)
+assume (= [r0] #x0000)
+assume (= [r1] #x0000)
+assume (= [r2] #x0008)
+
+state 0
+assume (= [clk] false)
+assume (= [inj0] #x07fd)
+assume (= [inj1] #x07fd)
+assume (= [inj2] #x0000)
+assume (= [rst] false)
+
+state 1
+assume (= [clk] false)
+assume (= [inj0] #xf8d5)
+assume (= [inj1] #xfcaf)
+assume (= [inj2] #x0000)
+assume (= [rst] false)
+
+state 2
+assume (= [clk] false)
+assume (= [inj0] #xb001)
+assume (= [inj1] #x4ffc)
+assume (= [inj2] #x0000)
+assume (= [rst] false)
+
+state 3
+assume (= [clk] false)
+assume (= [inj0] #x7f77)
+assume (= [inj1] #xff77)
+assume (= [inj2] #x0000)
+assume (= [rst] true)
+
+state 4
+assume (= [clk] false)
+assume (= [inj0] #x0011)
+assume (= [inj1] #x0001)
+assume (= [inj2] #x0000)
+assume (= [rst] false)

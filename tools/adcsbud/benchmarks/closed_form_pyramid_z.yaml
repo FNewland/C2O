@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: closed-form-pyramid-envelope-z
+title: "4-wheel pyramid, elevation 30 deg, envelope along Z = 4 h sin(el)"
+method: c2o_adcsbud.benchfns:pyramid_envelope
+inputs: {elevation: "30 deg", capacity: "1 N m s", axis: Z}
+input_dims: {elevation: angle, capacity: angular_momentum}
+output_unit: "N m s"
+expected: 2.0
+tolerance: {abs: 1.0e-12}
+citation: "closed form: along the symmetry axis every wheel contributes h sin(el)"
+date_checked: 2026-12-04
+status: closed form

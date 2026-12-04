@@ -1,0 +1,105 @@
+{
+ "nominal_W": 22.87,
+ "imaging_adds": {
+  "AOCS FINE during captures (+6 W)": 0.38100076200152405,
+  "Payload imaging during captures (+3.1 W)": 0.19685039370078744,
+  "FPA cooler 1300 s per orbit (15 W)": 3.4395902125137585,
+  "Battery heater off (cooler heat)": -0.37
+ },
+ "nominal_imaging_W": 26.51744136821607,
+ "manoeuvre_adds": {
+  "Catbed heater 1200 s (12 W)": 2.54000508001016,
+  "Valve electronics 1232 s (2 W)": 0.43462309146840516,
+  "AOCS SLEW during burn (+3 W)": 0.016933367200067734,
+  "TX at 35 % commanding duty (+0.34 W)": 0.33999999999999986,
+  "Battery heater off": -0.37
+ },
+ "manoeuvre_W": 25.831561538678635,
+ "capture_fraction": 0.06350012700025401,
+ "sim_worst_beta": {
+  "quiescent": {
+   "gen": 45.06745360653266,
+   "load": 19.81027255129833
+  },
+  "nominal": {
+   "gen": 45.06745360653266,
+   "load": 22.861535745742763
+  },
+  "nominal_imaging": {
+   "gen": 45.06745360653266,
+   "load": 26.474700444816825
+  },
+  "imaging_continuous": {
+   "gen": 45.06745360653266,
+   "load": 46.10478470407618
+  },
+  "manoeuvre": {
+   "gen": 45.06745360653266,
+   "load": 25.82295819944646
+  },
+  "worst": {
+   "gen": 45.06745360653266,
+   "load": 46.449845467965126
+  }
+ },
+ "margins_EOL_worst_beta": {
+  "nominal": {
+   "load_W": 22.87,
+   "gsfc_margin": 0.4992336325815634,
+   "ratio": 1.9969392216878006,
+   "Wh_per_orbit": 35.90544,
+   "sim_load_W": 22.861535745742763
+  },
+  "nominal_imaging": {
+   "load_W": 26.51744136821607,
+   "gsfc_margin": 0.4193684832884592,
+   "ratio": 1.7222626936677337,
+   "Wh_per_orbit": 30.161449333333334,
+   "sim_load_W": 26.474700444816825
+  },
+  "manoeuvre": {
+   "load_W": 25.831561538678635,
+   "gsfc_margin": 0.43438665341189764,
+   "ratio": 1.7679922265487698,
+   "Wh_per_orbit": 31.24157288888889,
+   "sim_load_W": 25.82295819944646
+  }
+ },
+ "gsfc_thresholds": {
+  "pre-A": 0.25,
+  "A": 0.2,
+  "B": 0.15,
+  "C": 0.1,
+  "D": 0.05
+ },
+ "max_load_for_gsfc": {
+  "pre-A": 34.2525,
+  "A": 36.536,
+  "B": 38.8195,
+  "C": 41.103,
+  "D": 43.3865
+ },
+ "string_area_m2": 0.054324,
+ "string_loss_W": 8.021202127005647,
+ "gen_one_string_lost_W": 37.64879787299435,
+ "ecss_margin_one_string_lost": 0.6462089144291364,
+ "gsfc_margin_one_string_lost": 0.3925436855341202,
+ "capacity_one_cell_shorted_Wh": 87.5,
+ "eclipse_energy_Wh": 13.336311166666666,
+ "dod_one_cell_shorted": 0.15241498476190476,
+ "ecss_margin_failcase_imaging": 0.4197749077752418,
+ "maturity_and_year": {
+  "cbe_W": 22.87,
+  "mev_W": 24.819000000000003,
+  "maturity_pct": 8.522081329252295,
+  "gsfc_margin_mev": 0.4565579154806218,
+  "mev_plus_phaseA_20pct_W": 29.7828,
+  "gsfc_margin_mev_phaseA": 0.3478694985767462,
+  "year_surplus_min_Wh": 35.69727148756325,
+  "year_surplus_max_Wh": 39.08307952108549,
+  "year_surplus_min_day": 345,
+  "year_surplus_max_day": 95,
+  "year_beta_min": -31.170202415295403,
+  "year_beta_max": -20.75943292629044
+ }
+}

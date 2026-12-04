@@ -1,0 +1,8 @@
+# running in tmr_two/src/
+read -formal -DTWO_COPIES tmr.v
+prep -top tmr_counter
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

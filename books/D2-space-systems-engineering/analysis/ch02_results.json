@@ -1,0 +1,380 @@
+{
+ "n": 47,
+ "levels": {
+  "MR": 6,
+  "SR": 15,
+  "SSR": 16,
+  "IR": 6,
+  "OR": 4
+ },
+ "orphans": [
+  "SSR-TCS-002"
+ ],
+ "up_cov": 97.5609756097561,
+ "childless": [
+  "SR-PWR-002",
+  "SR-EOL-001"
+ ],
+ "down_cov": 90.47619047619048,
+ "no_method": [
+  "IR-AOCS-001"
+ ],
+ "meth_cov": 97.87234042553192,
+ "quality": {
+  "MR-002": [
+   "possible compound requirement"
+  ],
+  "SR-PL-003": [
+   "possible compound requirement"
+  ],
+  "SR-RED-001": [
+   "no quantified threshold"
+  ],
+  "SR-THM-001": [
+   "no quantified threshold"
+  ],
+  "SR-STR-001": [
+   "forbidden term: adequate",
+   "no quantified threshold"
+  ],
+  "SSR-PL-002": [
+   "possible compound requirement"
+  ],
+  "SSR-STR-001": [
+   "forbidden term: sufficient",
+   "no quantified threshold"
+  ],
+  "OR-003": [
+   "no quantified threshold"
+  ],
+  "OR-004": [
+   "no quantified threshold"
+  ]
+ },
+ "tbd_ids": [
+  [
+   "MR-005",
+   "TBC",
+   "PDR"
+  ],
+  [
+   "SR-PL-003",
+   "TBD",
+   "CDR"
+  ],
+  [
+   "SR-AOCS-001",
+   "TBC",
+   "PDR"
+  ],
+  [
+   "SR-THM-001",
+   "TBD",
+   "CDR"
+  ],
+  [
+   "SR-STR-001",
+   "TBD",
+   "open"
+  ],
+  [
+   "SSR-STR-001",
+   "TBD",
+   "open"
+  ],
+  [
+   "IR-PL-001",
+   "TBC",
+   "PDR"
+  ],
+  [
+   "IR-AOCS-001",
+   "TBC",
+   "CDR"
+  ],
+  [
+   "IR-LV-001",
+   "TBD",
+   "PDR"
+  ]
+ ],
+ "burn": {
+  "SRR": 9,
+  "PDR": 5,
+  "CDR": 2
+ },
+ "n_traced": 40,
+ "n_auto": 33,
+ "n_pass": 32,
+ "fails": [
+  "SR-MASS-001"
+ ],
+ "eval": {
+  "MR-001": [
+   "PASS",
+   [
+    443,
+    560,
+    665,
+    865
+   ],
+   "mission.yaml:payload.bands (blob 2f3024163d)"
+  ],
+  "MR-002": [
+   "PASS",
+   513.0,
+   "mission.yaml:orbit.altitude_km (blob 2f3024163d)"
+  ],
+  "MR-003": [
+   "MANUAL",
+   null,
+   "prop.yaml dV budget (2-yr active phase); eps.yaml design_life_years 3.0 (X-08)"
+  ],
+  "MR-004": [
+   "MANUAL",
+   null,
+   "ISED/IADC 5-year rule (O1 Ch 19)"
+  ],
+  "MR-005": [
+   "MANUAL",
+   null,
+   "O1 contact statistics (median gap 33.3 min)"
+  ],
+  "MR-006": [
+   "MANUAL",
+   null,
+   "EOSAT1_SERIES_BASELINE reference launch"
+  ],
+  "SR-PL-001": [
+   "PASS",
+   33.3905,
+   "computed:gsd_m"
+  ],
+  "SR-PL-002": [
+   "PASS",
+   273.5352,
+   "computed:swath_km"
+  ],
+  "SR-PL-003": [
+   "NONE",
+   null,
+   ""
+  ],
+  "SR-MASS-001": [
+   "FAIL",
+   12.4,
+   "computed:wet_mass_kg"
+  ],
+  "SR-PWR-001": [
+   "PASS",
+   1.7019,
+   "computed:power_ratio"
+  ],
+  "SR-PWR-002": [
+   "PASS",
+   77.9,
+   "O1 numbers.json"
+  ],
+  "SR-LNK-001": [
+   "PASS",
+   26.0,
+   "O1 numbers.json"
+  ],
+  "SR-DAT-001": [
+   "PASS",
+   262.144,
+   "computed:image_dump_s"
+  ],
+  "SR-DAT-002": [
+   "PASS",
+   5000.0,
+   "computed:images_stored"
+  ],
+  "SR-DV-001": [
+   "PASS",
+   66.8841,
+   "computed:dv_capability"
+  ],
+  "SR-EOL-001": [
+   "MANUAL",
+   null,
+   "prop.yaml comment: 4.2 yr at solar minimum from 513 x 390 km"
+  ],
+  "SR-AOCS-001": [
+   "PASS",
+   0.06,
+   "computed:pointing_3sigma"
+  ],
+  "SR-RED-001": [
+   "MANUAL",
+   null,
+   "O1 Ch 2; obdh.yaml, ttc.yaml, eps.yaml"
+  ],
+  "SR-THM-001": [
+   "NONE",
+   null,
+   ""
+  ],
+  "SR-STR-001": [
+   "NONE",
+   null,
+   ""
+  ],
+  "SSR-PL-001": [
+   "PASS",
+   8192,
+   "subsystems/payload.yaml:pixels_across_track (blob 96025fbd76)"
+  ],
+  "SSR-PL-002": [
+   "PASS",
+   5.5,
+   "subsystems/eps.yaml:payload_power_w (blob 97407f7034)"
+  ],
+  "SSR-PL-003": [
+   "PASS",
+   [
+    15.0,
+    15.0
+   ],
+   "subsystems/eps.yaml:fpa_cooler_power_w = subsystems/payload.yaml:fpa_cooler_power_w"
+  ],
+  "SSR-PL-004": [
+   "PASS",
+   -15.0,
+   "subsystems/payload.yaml:fpa_cooler_target_c (blob 96025fbd76)"
+  ],
+  "SSR-OBC-001": [
+   "PASS",
+   6.0,
+   "subsystems/eps.yaml:obc_power_w (blob 97407f7034)"
+  ],
+  "SSR-OBC-002": [
+   "PASS",
+   20000.0,
+   "subsystems/payload.yaml:total_storage_mb (blob 96025fbd76)"
+  ],
+  "SSR-EPS-001": [
+   "PASS",
+   100.0,
+   "subsystems/eps.yaml:battery.capacity_wh (blob 97407f7034)"
+  ],
+  "SSR-EPS-002": [
+   "PASS",
+   0.295,
+   "subsystems/eps.yaml:cell_efficiency (blob 97407f7034)"
+  ],
+  "SSR-TTC-001": [
+   "PASS",
+   128000,
+   "subsystems/ttc.yaml:tm_rate_hi_bps (blob 79958acc3e)"
+  ],
+  "SSR-TTC-002": [
+   "PASS",
+   11.0,
+   "subsystems/eps.yaml:transponder_hi_power_w (blob 97407f7034)"
+  ],
+  "SSR-AOCS-001": [
+   "PASS",
+   0.02,
+   "subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg (blob cf4d115830)"
+  ],
+  "SSR-PROP-001": [
+   "PASS",
+   0.4,
+   "subsystems/prop.yaml:propellant_mass_kg (blob 0bd867d547)"
+  ],
+  "SSR-PROP-002": [
+   "PASS",
+   196.0,
+   "subsystems/prop.yaml:isp_eol_s (blob 0bd867d547)"
+  ],
+  "SSR-TCS-001": [
+   "PASS",
+   8.0,
+   "O1 numbers.json"
+  ],
+  "SSR-TCS-002": [
+   "NONE",
+   null,
+   ""
+  ],
+  "SSR-STR-001": [
+   "NONE",
+   null,
+   ""
+  ],
+  "IR-EPS-001": [
+   "PASS",
+   [
+    24.0,
+    33.6
+   ],
+   "subsystems/eps.yaml:battery.soc_0_v, subsystems/eps.yaml:battery.soc_100_v"
+  ],
+  "IR-PL-001": [
+   "PASS",
+   5.5,
+   "subsystems/eps.yaml:payload_power_w (blob 97407f7034)"
+  ],
+  "IR-TTC-001": [
+   "PASS",
+   2200.0,
+   "subsystems/ttc.yaml:dl_freq_mhz (blob 79958acc3e)"
+  ],
+  "IR-GS-001": [
+   "PASS",
+   18.5,
+   "computed:min_station_gt"
+  ],
+  "IR-AOCS-001": [
+   "NONE",
+   null,
+   ""
+  ],
+  "IR-LV-001": [
+   "NONE",
+   null,
+   ""
+  ],
+  "OR-001": [
+   "PASS",
+   1800.0,
+   "simulation.yaml:phases.separation_timer_s (blob b5fe69ad58)"
+  ],
+  "OR-002": [
+   "PASS",
+   86400,
+   "subsystems/ttc.yaml:cmd_loss_switch_timeout_s (blob 79958acc3e)"
+  ],
+  "OR-003": [
+   "PASS",
+   73,
+   "computed:procedure_count"
+  ],
+  "OR-004": [
+   "MANUAL",
+   null,
+   "procedure NOM-014; EOL cards"
+  ]
+ },
+ "volatility": {
+  "B": {
+   "touched": 6,
+   "events": 6,
+   "pct": 12.76595744680851,
+   "pct_unique": 12.76595744680851
+  },
+  "C": {
+   "touched": 2,
+   "events": 2,
+   "pct": 4.25531914893617,
+   "pct_unique": 4.25531914893617
+  },
+  "D": {
+   "touched": 4,
+   "events": 4,
+   "pct": 8.51063829787234,
+   "pct_unique": 8.51063829787234
+  }
+ }
+}

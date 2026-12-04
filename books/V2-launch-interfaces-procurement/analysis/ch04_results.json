@@ -1,0 +1,235 @@
+{
+  "mass.wet": {
+    "value": 12.4,
+    "unit": "kg",
+    "note": "prop.yaml"
+  },
+  "mass.margin[CDS 6U]": {
+    "value": -0.4,
+    "unit": "kg",
+    "note": "-3.3 % of 12.0 kg"
+  },
+  "mass.margin[EXOpod Nova 6U]": {
+    "value": 1.6,
+    "unit": "kg",
+    "note": "+11.4 % of 14.0 kg"
+  },
+  "mass.margin[EXOpod Nova 6UXL]": {
+    "value": 3.6,
+    "unit": "kg",
+    "note": "+22.5 % of 16.0 kg"
+  },
+  "mass.margin[J-SSOD W6U]": {
+    "value": -5.6,
+    "unit": "kg",
+    "note": "-82.4 % of 6.8 kg"
+  },
+  "mass.margin[J-SSOD 1.33 kg/U x 6]": {
+    "value": -4.42,
+    "unit": "kg",
+    "note": "-55.4 % of 7.98 kg"
+  },
+  "env.size": {
+    "value": [
+      100.0,
+      226.0,
+      366.0
+    ],
+    "unit": "mm",
+    "note": "geometry.yaml"
+  },
+  "env.Z_minus_6U_rail": {
+    "value": 25.5,
+    "unit": "mm",
+    "note": "EXOpod 6U rail 340.5 mm"
+  },
+  "env.Z_minus_6UXL_rail": {
+    "value": 0.1,
+    "unit": "mm",
+    "note": "6UXL 365.9 mm, tolerance +-0.5 mm"
+  },
+  "env.Y_minus_rail_width": {
+    "value": -0.3,
+    "unit": "mm",
+    "note": "EXOpod rail width 226.3 +-0.1 mm (geometry.yaml value rounded)"
+  },
+  "env.rail_standoff_Y": {
+    "value": 6.4,
+    "unit": "mm",
+    "note": "(226.3 - 213.5)/2, rail width seen from the +-Y faces"
+  },
+  "env.rail_standoff_X": {
+    "value": 6.4,
+    "unit": "mm",
+    "note": "(100.0 - 87.2)/2"
+  },
+  "env.stowed_wing_outer_face": {
+    "value": 128.0,
+    "unit": "mm",
+    "note": "S1 E-10 centroid 123 mm + half of 10 mm stack"
+  },
+  "env.stowed_wing_beyond_rail_plane": {
+    "value": 14.85,
+    "unit": "mm",
+    "note": "against EXOpod 39.5 mm tabulated protrusion"
+  },
+  "env.wing_spare_vs_39.5": {
+    "value": 24.65,
+    "unit": "mm",
+    "note": "if the 39.5 mm allowance applies to the +-Y faces"
+  },
+  "cg.wet": {
+    "value": [
+      0.0,
+      -5.1,
+      0.4
+    ],
+    "unit": "mm",
+    "note": "S1 E-10"
+  },
+  "cg.box_EOSAT_axes": {
+    "value": [
+      20.0,
+      45.0,
+      70.0
+    ],
+    "unit": "mm",
+    "note": "CDS Table 2 and EXOpod Table 2 mapped"
+  },
+  "cg.utilisation": {
+    "value": [
+      0.0,
+      11.3,
+      0.6
+    ],
+    "unit": "%",
+    "note": ""
+  },
+  "prob.cg_shift_battery_30mm": {
+    "value": 1.45,
+    "unit": "mm",
+    "note": "0.60 kg x 30 mm / 12.40 kg"
+  },
+  "cg.dry_z_shift": {
+    "value": -1.73,
+    "unit": "mm",
+    "note": "propellant at z = +52 mm (S1 E-10) removed; S1 H1b.2 gives -1.7 mm"
+  },
+  "I.config_diag": {
+    "value": [
+      0.18,
+      0.15,
+      0.06
+    ],
+    "unit": "kg m2",
+    "note": "aocs.yaml"
+  },
+  "I.uniform_box": {
+    "value": [
+      0.185,
+      0.144,
+      0.061
+    ],
+    "unit": "kg m2",
+    "note": "m/12 (b^2 + c^2), 12.0 kg"
+  },
+  "ej.momentum": {
+    "value": 18.6,
+    "unit": "kg m/s",
+    "note": "12.40 kg x 1.5 m/s"
+  },
+  "ej.kinetic_energy": {
+    "value": 13.95,
+    "unit": "J",
+    "note": ""
+  },
+  "ej.distance_120s": {
+    "value": 180,
+    "unit": "m",
+    "note": "straight-line, before orbital effects"
+  },
+  "ej.distance_1800s_straight": {
+    "value": 2700,
+    "unit": "m",
+    "note": "straight-line; Ch 13 CW gives 4 962 m along-track"
+  },
+  "tip.offset_in_XY": {
+    "value": 5.1,
+    "unit": "mm",
+    "note": ""
+  },
+  "tip.unguided_bound": {
+    "value": 30.2,
+    "unit": "deg/s",
+    "note": "omega = m v e / I_xx, whole impulse unguided"
+  },
+  "tip.guided_fraction_for_10dps": {
+    "value": 0.33,
+    "unit": "-",
+    "note": "fraction of the impulse acting after the rails release that gives 10 deg/s"
+  },
+  "tip.H_at_10dps_about_X": {
+    "value": 0.0314,
+    "unit": "N m s",
+    "note": ""
+  },
+  "tip.H_vs_wheel_axis_capacity": {
+    "value": 0.8,
+    "unit": "x",
+    "note": "against 0.037 N m s per X/Y axis of the wheel pyramid (aocs.yaml comment)"
+  },
+  "prob.tip_5mm_unguided": {
+    "value": 29.6,
+    "unit": "deg/s",
+    "note": "about X"
+  },
+  "prob.tip_5mm_unguided_aboutY": {
+    "value": 35.5,
+    "unit": "deg/s",
+    "note": "about Y"
+  },
+  "prob.guided_frac_5mm_X": {
+    "value": 0.34,
+    "unit": "-",
+    "note": ""
+  },
+  "prob.guided_frac_5mm_Y": {
+    "value": 0.28,
+    "unit": "-",
+    "note": ""
+  },
+  "prob.spring_20J_fraction": {
+    "value": 0.7,
+    "unit": "-",
+    "note": "[ASSUMPTION 20 J stored]"
+  },
+  "prob.battery_moved_cg_y": {
+    "value": -6.55,
+    "unit": "mm",
+    "note": ""
+  },
+  "prob.battery_moved_util": {
+    "value": 14.6,
+    "unit": "%",
+    "note": ""
+  },
+  "prob.12U_margin_pct": {
+    "value": 7.7,
+    "unit": "%",
+    "note": ""
+  },
+  "prob.12U_cg_util": {
+    "value": [
+      22,
+      67,
+      57
+    ],
+    "unit": "%",
+    "note": "CG (10,30,40) mm vs +-45/45/70"
+  },
+  "prob.12U_margin_EXOpod": {
+    "value": 2.0,
+    "unit": "kg",
+    "note": "[ASSUMPTION 24.0 kg spacecraft]; EXOpod 12U 26.0 kg"
+  }
+}

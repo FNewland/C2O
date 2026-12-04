@@ -1,0 +1,21 @@
+schema: c2o.struct.beam/1
+title: "EOSAT-1 6U frame: corner rails as a box beam and as columns (S1 WE 5.2-5.4; NUMBERS N5.1-N5.18)"
+note: "Frame S1-X5-01 (books/S1 analysis/EXTENSIONS_ch05.md): 8.5 x 8.5 x 2.0 mm angle rails, 1.0 mm walls at 40 % shear effectiveness, ribs at 1U pitch."
+extensions: [s1_extensions.yaml]
+material: Al7075-T7351
+rail: {type: equal_angle, leg: "8.5 mm", t: "2.0 mm"}
+box:
+  wall_t: "1.0 mm"
+  shear_eff: 0.40
+  widths: {x: {eosat1: "geometry.bus.size_m[0]"}, y: {eosat1: "geometry.bus.size_m[1]"}}
+length: {eosat1: "geometry.bus.size_m[2]"}
+mass: [{eosat1: prop.sc_dry_mass_kg}, {eosat1: prop.propellant_mass_kg}]
+lateral_g: {eosat1: s1.e02.qs_lateral_load_factor}
+axial_g: {eosat1: s1.e02.qs_axial_load_factor}
+n_members: 4
+factors: {standard: ecss, verification: test, km: early}
+columns:
+  - {name: "braced at the deck ribs", length: "122 mm", end: pinned}
+  - {name: "unbraced", length: {eosat1: "geometry.bus.size_m[2]"}, end: pinned}
+frequency_bc: [fixed, pinned]
+local_buckling: {k: 0.43}

@@ -1,0 +1,278 @@
+{
+ "inputs": {
+  "altitude_km": 513.0,
+  "mean_motion_rev_day": 15.24,
+  "period_min": 94.48818897637794,
+  "earth_radius_sim_km": 6371.0,
+  "earth_radius_wgs84_km": 6378.137,
+  "environment_nominal": {
+   "solar_flux_w_m2": 1361.0,
+   "scale_solar_with_distance": true,
+   "albedo": 0.3,
+   "earth_ir_w_m2": 237.0
+  }
+ },
+ "H1_beta_eclipse": {
+  "ltan_at_epoch_h": 10.020905533391016,
+  "beta_range_deg_independent": [
+   -31.16627234575998,
+   -20.754219854846138
+  ],
+  "beta_abs_range_deg_independent": [
+   20.754219854846138,
+   31.16627234575998
+  ],
+  "beta_range_deg_number_log": [
+   -31.2,
+   -20.8
+  ],
+  "eclipse_fraction_number_log": [
+   0.351,
+   0.372
+  ],
+  "beta_star_deg_wgs84": 67.75242842645179,
+  "f_ecl_beta0_wgs84": 0.3764023801469543,
+  "t_ecl_min_beta0_wgs84": 35.56557922648388,
+  "f_ecl_beta20.8_wgs84": 0.3672696575761302,
+  "t_ecl_min_beta20.8_wgs84": 34.70264481034301,
+  "f_ecl_beta31.2_wgs84": 0.3540457255903307,
+  "t_ecl_min_beta31.2_wgs84": 33.45313942585802,
+  "beta_star_deg_sim_6371": 67.74075161143017,
+  "f_ecl_beta0_sim_6371": 0.3763375089523898,
+  "t_ecl_min_beta0_sim_6371": 35.55944966479274,
+  "f_ecl_beta20.8_sim_6371": 0.3671994099219906,
+  "t_ecl_min_beta20.8_sim_6371": 34.696007236723524,
+  "f_ecl_beta31.2_sim_6371": 0.3539674434660757,
+  "t_ecl_min_beta31.2_sim_6371": 33.44574268970794
+ },
+ "H2_view_factors": {
+  "H_ratio_sim": 1.0805211112855124,
+  "F_nadir_closed": 0.8565120688450191,
+  "F_nadir_numeric": 0.8564931599349087,
+  "F_side_closed": 0.26474769393099545,
+  "F_side_numeric": 0.2650008658642479,
+  "F_zenith_closed": 0.0,
+  "F_zenith_numeric": 0.0,
+  "F_tilt45_closed": 0.6321701395013064,
+  "F_tilt45_numeric": 0.6322735750364251,
+  "F_tumble_closed": 0.3106009958084646,
+  "F_tumble_numeric_avg": 0.3106068786231351,
+  "F_nadir_wgs84": 0.8566549306601176
+ },
+ "H3_face_flux_nominal": {
+  "K_bol_w_per_m2": 291.20940241175003,
+  "beta-31.2": {
+   "panel_px": {
+    "sun": 15.695229588620146,
+    "alb": 1.728617321464198,
+    "ir": 4.508746712703058,
+    "elec": 3.430678443789777,
+    "net_abs": 18.501915178997624,
+    "per_m2_net": 223.7232790688951
+   },
+   "panel_mx": {
+    "sun": 15.695229588620146,
+    "alb": 1.728617321464198,
+    "ir": 4.508746712703058,
+    "elec": 3.430678443789777,
+    "net_abs": 18.501915178997624,
+    "per_m2_net": 223.7232790688951
+   },
+   "panel_py": {
+    "sun": 0.0,
+    "alb": 0.8367639960484253,
+    "ir": 1.9809388577201767,
+    "elec": 0.0,
+    "net_abs": 2.817702853768602,
+    "per_m2_net": 76.98641676963393
+   },
+   "panel_my": {
+    "sun": 12.945573295098612,
+    "alb": 0.8367639960484253,
+    "ir": 1.9809388577201767,
+    "elec": 2.922802756758471,
+    "net_abs": 12.840473392108741,
+    "per_m2_net": 350.8326063417689
+   },
+   "panel_pz": {
+    "sun": 6.381498226051632,
+    "alb": 0.0,
+    "ir": 0.0,
+    "elec": 1.4271808687678247,
+    "net_abs": 4.9543173572838075,
+    "per_m2_net": 219.21758218069945
+   },
+   "panel_mz": {
+    "sun": 0.2413912525275085,
+    "alb": 0.6014565174391344,
+    "ir": 4.193112048036989,
+    "elec": 0.0,
+    "net_abs": 5.035959818003632,
+    "per_m2_net": 222.8300804426386
+   },
+   "total_net_abs_W": 62.65228377916003,
+   "sunlit_fraction": 0.6458333333333334,
+   "check_pz_sun_closed_W": 6.381499845981729,
+   "check_my_sun_closed_W": 12.94956667607203
+  },
+  "beta-20.8": {
+   "panel_px": {
+    "sun": 16.720973775435322,
+    "alb": 1.8892019833332834,
+    "ir": 4.508746712703058,
+    "elec": 3.6548865989289,
+    "net_abs": 19.464035872542762,
+    "per_m2_net": 235.35714477077101
+   },
+   "panel_mx": {
+    "sun": 16.720973775435326,
+    "alb": 1.8892019833332834,
+    "ir": 4.508746712703058,
+    "elec": 3.6548865989289006,
+    "net_abs": 19.464035872542766,
+    "per_m2_net": 235.35714477077107
+   },
+   "panel_py": {
+    "sun": 0.0,
+    "alb": 0.9144974895759828,
+    "ir": 1.9809388577201767,
+    "elec": 0.0,
+    "net_abs": 2.8954363472961595,
+    "per_m2_net": 79.11028271300982
+   },
+   "panel_my": {
+    "sun": 8.698601577670898,
+    "alb": 0.9144974895759828,
+    "ir": 1.9809388577201767,
+    "elec": 1.9639374859347563,
+    "net_abs": 9.6301004390323,
+    "per_m2_net": 263.11749833421584
+   },
+   "panel_pz": {
+    "sun": 6.974325060611322,
+    "alb": 0.0,
+    "ir": 0.0,
+    "elec": 1.5597627620482775,
+    "net_abs": 5.414562298563045,
+    "per_m2_net": 239.5824025912852
+   },
+   "panel_mz": {
+    "sun": 0.22025721710457352,
+    "alb": 0.6573304753606658,
+    "ir": 4.193112048036989,
+    "elec": 0.0,
+    "net_abs": 5.070699740502228,
+    "per_m2_net": 224.36724515496584
+   },
+   "total_net_abs_W": 61.93887057047926,
+   "sunlit_fraction": 0.6330555555555556,
+   "check_pz_sun_closed_W": 6.974326831029281,
+   "check_my_sun_closed_W": 8.69509818355995
+  }
+ },
+ "H4_single_node": {
+  "C_body_J_per_K": 9013.2,
+  "epsA_body_m2": 0.24704118,
+  "A_body_m2": 0.2838,
+  "eps_mean_body": 0.8704763213530655,
+  "beta_hot": -31.2,
+  "beta_cold": -20.8,
+  "P_int_W": {
+   "hot": 41.6,
+   "nominal": 23.7,
+   "cold": 7.7
+  },
+  "hot": {
+   "beta_deg": -31.2,
+   "S": 1414.0,
+   "albedo": 0.35,
+   "olr": 261.0,
+   "Q_env_avg_W": 67.15491556956839,
+   "T_eq_orbit_avg_C": 23.686260290598852,
+   "T_transient_mean_C": 23.63807951933353,
+   "T_transient_min_C": 18.113517448982407,
+   "T_transient_max_C": 28.69200894079961,
+   "energy_closure_last_orbit_J": 4.013794095488265,
+   "energy_throughput_last_orbit_J": 616563.3008668261
+  },
+  "nominal": {
+   "beta_deg": -31.2,
+   "S": 1361.0,
+   "albedo": 0.3,
+   "olr": 237.0,
+   "Q_env_avg_W": 62.65228377916003,
+   "T_eq_orbit_avg_C": 7.05326052876967,
+   "T_transient_mean_C": 7.008073350600796,
+   "T_transient_min_C": 1.8156376956947042,
+   "T_transient_max_C": 11.835674209165575,
+   "energy_closure_last_orbit_J": 7.623271221877076,
+   "energy_throughput_last_orbit_J": 489556.2544960137
+  },
+  "cold": {
+   "beta_deg": -20.8,
+   "S": 1322.0,
+   "albedo": 0.25,
+   "olr": 218.0,
+   "Q_env_avg_W": 58.26517300076604,
+   "T_eq_orbit_avg_C": -11.190951669739434,
+   "T_transient_mean_C": -11.236280909251548,
+   "T_transient_min_C": -16.22777625381849,
+   "T_transient_max_C": -6.497595352879159,
+   "energy_closure_last_orbit_J": 13.350180612353142,
+   "energy_throughput_last_orbit_J": 373975.7839413638
+  },
+  "sim_network_structure_mean_C": {
+   "hot": 27.7,
+   "nominal": 9.9,
+   "cold": -11.4,
+   "source": "docs/plan_2026-11/OBC_THERMAL_ANALYSIS.md 8.1 (hot; nominal cooler off; load shed cold season)"
+  }
+ },
+ "H5_heaters": {
+  "battery": {
+   "P_W": 8.0,
+   "G_cond_W_per_K": 0.3,
+   "G_rad_lin_W_per_K": 0.0,
+   "authority_K": 26.666666666666668,
+   "C_J_per_K": 540,
+   "tau_s": 1800.0,
+   "thermostat_on_off_C": [
+    5.0,
+    10.0
+   ]
+  },
+  "obc": {
+   "P_W": 4.0,
+   "G_cond_W_per_K": 0.6,
+   "G_rad_lin_W_per_K": 0.054265973662190735,
+   "authority_K": 6.113721576578995,
+   "C_J_per_K": 315.0,
+   "tau_s": 481.45557415559585,
+   "thermostat_on_off_C": [
+    -10.0,
+    -5.0
+   ]
+  },
+  "check_battery_rise_numeric_K": 26.666666666666657
+ },
+ "H6_fpa_cooler": {
+  "UA_W_per_K": 0.8333333333333334,
+  "lift_K": 27.0,
+  "Q_pumped_W": 22.5,
+  "COP_required": 1.5,
+  "COP_carnot": 9.56111111111111,
+  "fraction_of_carnot": 0.1568855316676351,
+  "tcs_yaml_quoted": {
+   "COP": 1.5,
+   "carnot": 9.56,
+   "fraction": 0.157
+  }
+ },
+ "H7_mli_ideal": {
+  "eps_eff_series_gaps": 0.0007251631617113851,
+  "eps_eff_D1_formula": 0.0007608419984783159,
+  "D1_quoted": 0.002,
+  "check_N0_two_plates": 0.015228426395939085,
+  "check_two_plates_direct": 0.015228426395939085
+ }
+}

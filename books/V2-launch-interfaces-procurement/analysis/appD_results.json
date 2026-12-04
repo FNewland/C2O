@@ -1,0 +1,228 @@
+{
+ "cases": [
+  {
+   "module": "dispenser",
+   "case": "EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg)",
+   "source": "CDS14 Table 1; H1b",
+   "expected": -0.4,
+   "obtained": -0.4,
+   "tol": 0.005,
+   "unit": "kg",
+   "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "dispenser",
+   "case": "EOSAT-1 margin to EXOpod Nova 6UXL (16.0 kg)",
+   "source": "EXONOVA Table 1; H1c",
+   "expected": 3.6,
+   "obtained": 3.6,
+   "tol": 0.005,
+   "unit": "kg",
+   "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "dispenser",
+   "case": "EOSAT-1 margin to J-SSOD W6U (6.8 kg)",
+   "source": "JSSOD; H1d",
+   "expected": -5.6,
+   "obtained": -5.6,
+   "tol": 0.005,
+   "unit": "kg",
+   "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "dispenser",
+   "case": "Z length minus 6UXL rail (365.9 mm), within +-0.5 mm",
+   "source": "EXONOVA Table 1",
+   "expected": 0.1,
+   "obtained": 0.1,
+   "tol": 0.05,
+   "unit": "mm",
+   "method": "ch04_dispenser_fit",
+   "pass": true
+  },
+  {
+   "module": "dispenser",
+   "case": "CG offset in EOSAT-1 Y (5.1 mm) against the mapped +-45 mm box, utilisation",
+   "source": "CDS14 Table 2 / EXONOVA Table 2; S1 E-10",
+   "expected": 11.3,
+   "obtained": 11.3,
+   "tol": 0.05,
+   "unit": "%",
+   "method": "ch04_dispenser_fit (hand check 5.1/45)",
+   "pass": true
+  },
+  {
+   "module": "pressure",
+   "case": "Blowdown end pressure reproduces prop.yaml 9.33 bar",
+   "source": "prop.yaml tank_pressure_eol_bar",
+   "expected": 9.33,
+   "obtained": 9.33,
+   "tol": 0.005,
+   "unit": "bar",
+   "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "pressure",
+   "case": "Isentropic energy below the expansion-to-vacuum bound pV/(g-1)",
+   "source": "analytic limit",
+   "expected": 1.0,
+   "obtained": 1.0,
+   "tol": 0.0,
+   "unit": "-",
+   "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "pressure",
+   "case": "Isentropic energy below the isothermal bound pV ln(p/pa)",
+   "source": "analytic limit",
+   "expected": 1.0,
+   "obtained": 1.0,
+   "tol": 0.0,
+   "unit": "-",
+   "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "pressure",
+   "case": "RPUG Table 5-7 threshold logic on three cases",
+   "source": "SXRPUG Table 5-7",
+   "expected": 3,
+   "obtained": 3,
+   "tol": 0,
+   "unit": "cases",
+   "method": "appD_validation",
+   "pass": true
+  },
+  {
+   "module": "pressure",
+   "case": "Load pressure giving MEOP = 100 psid at 50 degC",
+   "source": "SXRPUG Table 5-7; ch09",
+   "expected": 7.0,
+   "obtained": 7.0,
+   "tol": 0.05,
+   "unit": "bar abs",
+   "method": "ch09_pressure",
+   "pass": true
+  },
+  {
+   "module": "sepgeo",
+   "case": "CW vs two-body, along-track 1.5 m/s at 45 min, relative difference",
+   "source": "TOOLS.md (< 0.1 %)",
+   "expected": 0.0,
+   "obtained": 0.032,
+   "tol": 0.1,
+   "unit": "%",
+   "method": "ch13_separation",
+   "pass": true
+  },
+  {
+   "module": "sepgeo",
+   "case": "Along-track drift per orbit = 6 pi dv / n (two-body check)",
+   "source": "CW limit",
+   "expected": 25.51,
+   "obtained": 25.53,
+   "tol": 0.05,
+   "unit": "km",
+   "method": "ch13_separation",
+   "pass": true
+  },
+  {
+   "module": "sepgeo",
+   "case": "Period change per m/s against O1 ch. 14 (2.2 s)",
+   "source": "O1 ch. 14",
+   "expected": 2.2,
+   "obtained": 2.23,
+   "tol": 0.05,
+   "unit": "s",
+   "method": "ch13_separation",
+   "pass": true
+  },
+  {
+   "module": "sepgeo",
+   "case": "Radial impulse: return after one period (two-body minimum range)",
+   "source": "CW closed ellipse",
+   "expected": 0.0,
+   "obtained": 2.5,
+   "tol": 3.0,
+   "unit": "m",
+   "method": "ch13_separation",
+   "pass": true
+  },
+  {
+   "module": "sepgeo",
+   "case": "Pass list vs simulator propagator (max AOS difference, 12 h)",
+   "source": "smo_common contact_windows",
+   "expected": 0.0,
+   "obtained": 12,
+   "tol": 20.0,
+   "unit": "s",
+   "method": "ch13_separation",
+   "pass": true
+  },
+  {
+   "module": "levels",
+   "case": "SpaceX RPUG v11 MPE overall level",
+   "source": "SXRPUG Table 4-6 (5.57 grms)",
+   "expected": 5.57,
+   "obtained": 5.568,
+   "tol": 0.005,
+   "unit": "grms",
+   "method": "c2o_testlevels",
+   "pass": true
+  },
+  {
+   "module": "levels",
+   "case": "GEVS workmanship overall level",
+   "source": "GEVS (6.8 grms printed)",
+   "expected": 6.8,
+   "obtained": 6.784,
+   "tol": 0.05,
+   "unit": "grms",
+   "method": "c2o_testlevels",
+   "pass": true
+  },
+  {
+   "module": "levels",
+   "case": "Protoflight envelope (MPE + 3 dB with GEVS workmanship minimum)",
+   "source": "series baseline 8.19 grms",
+   "expected": 8.19,
+   "obtained": 8.189,
+   "tol": 0.005,
+   "unit": "grms",
+   "method": "c2o_testlevels",
+   "pass": true
+  },
+  {
+   "module": "levels",
+   "case": "Own log-log integration of the MPE (baseline script)",
+   "source": "SXRPUG Table 4-6",
+   "expected": 5.57,
+   "obtained": 5.57,
+   "tol": 0.005,
+   "unit": "grms",
+   "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "levels",
+   "case": "Closed form vs trapezoid, same MPE",
+   "source": "second method",
+   "expected": 5.57,
+   "obtained": 5.57,
+   "tol": 0.01,
+   "unit": "grms",
+   "method": "00_baseline_check",
+   "pass": true
+  }
+ ],
+ "n": 20,
+ "n_pass": 20,
+ "n_fail": 0,
+ "n_not_run": 0
+}

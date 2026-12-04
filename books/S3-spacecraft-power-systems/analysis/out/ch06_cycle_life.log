@@ -1,0 +1,35 @@
+cycles_per_year                              5566.4 1/yr    
+required_3yr                                  16699 cycles  
+required_5yr                                  27832 cycles  
+dod_nameplate                               0.13336         
+N_NMC_at_dod                                  27285 cycles  
+ratio_NMC_3yr                                1.6339         
+dod_allow_NMC_3yr                           0.17316         
+dod_allow_NMC_5yr                           0.13196         
+N_NCA_at_dod                                  18364 cycles  
+ratio_NCA_3yr                                1.0997         
+dod_allow_NCA_3yr                            0.1396         
+dod_allow_NCA_5yr                            0.1092         
+N_LFP_at_dod                                  61346 cycles  
+ratio_LFP_3yr                                3.6736         
+dod_allow_LFP_3yr                           0.43065         
+dod_allow_LFP_5yr                           0.27181         
+NMC_fit_vs_meas_100                          1.4372         measured 430
+NMC_fit_vs_meas_60                          0.58713         measured 2750
+NMC_fit_vs_meas_20                           1.1848         measured 10750
+dod_window_87Wh                             0.15329         
+N_NMC_window_87Wh                             21000 cycles  
+ratio_NMC_window_87Wh_3yr                    1.2575         
+dod_fade20_nameplate                         0.1667         
+N_NMC_fade20_nameplate                        17936 cycles  
+ratio_NMC_fade20_nameplate_3yr               1.0741         
+dod_eclipse_no_TX                              0.11         
+N_NMC_eclipse_no_TX                           39190 cycles  
+ratio_NMC_eclipse_no_TX_3yr                  2.3468         
+dod_fade20_window                           0.19161         
+N_NMC_fade20_window                           13805 cycles  
+ratio_NMC_fade20_window_3yr                 0.82667         
+pcoe_b0005_cycles_80                            101 cycles  
+pcoe_vs_NMCfit_100                          0.16343         
+E_bat_req_cycle_life                         77.016 Wh      13.34 Wh / allowable DoD
+E_bat_req_cycle_life_fade20                   96.27 Wh      

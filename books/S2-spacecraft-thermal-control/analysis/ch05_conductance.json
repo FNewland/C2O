@@ -1,0 +1,281 @@
+{
+ "k_293K": {
+  "Al6061-T6": 154.3665643944451,
+  "Ti-6Al-4V": 7.366544960755744,
+  "G10-normal": 0.5961062194379945,
+  "G10-warp": 0.8514645557768964,
+  "Cu-OFHC-RRR50": 392.79838777566664
+ },
+ "k_300K": {
+  "Al6061-T6": 155.31878979363233,
+  "Ti-6Al-4V": 7.5545723764593316,
+  "G10-normal": 0.6079827547309958,
+  "G10-warp": 0.8636378417366011,
+  "Cu-OFHC-RRR50": 392.36824486828715
+ },
+ "text": {
+  "ratio_al_ti": 20.955083450492975,
+  "ratio_al_g10n": 258.95815101540296,
+  "G_through_1mm_al_0p01m2_W_per_K": 1543.6656439444512,
+  "kt_cu_two_1oz_W_per_K": 0.02749588714429666,
+  "kt_laminate_W_per_K": 0.0013027407703386515,
+  "copper_share": 0.954763790337504,
+  "kt_al_1mm_W_per_K": 0.1543665643944451,
+  "G_rad_short_0p01m2_eps0p5_293K_W_per_K": 0.02857007811751665,
+  "n_conductors": 18,
+  "n_radiative": 7
+ },
+ "WE5_1": {
+  "panel_px": {
+   "G_cfg_W_per_K": 1.5,
+   "perimeter_mm": 1184,
+   "small_stiff": {
+    "g_joint_W_per_K": 0.26,
+    "joints_exact": 5.769230769230769,
+    "joints": 6,
+    "pitch_mm": 197.33333333333334
+   },
+   "large_thin": {
+    "g_joint_W_per_K": 0.132,
+    "joints_exact": 11.363636363636363,
+    "joints": 12,
+    "pitch_mm": 98.66666666666667
+   }
+  },
+  "panel_py": {
+   "G_cfg_W_per_K": 1.0,
+   "perimeter_mm": 932,
+   "small_stiff": {
+    "g_joint_W_per_K": 0.26,
+    "joints_exact": 3.846153846153846,
+    "joints": 4,
+    "pitch_mm": 233.0
+   },
+   "large_thin": {
+    "g_joint_W_per_K": 0.132,
+    "joints_exact": 7.575757575757575,
+    "joints": 8,
+    "pitch_mm": 116.5
+   }
+  },
+  "panel_pz": {
+   "G_cfg_W_per_K": 0.6,
+   "perimeter_mm": 652,
+   "small_stiff": {
+    "g_joint_W_per_K": 0.26,
+    "joints_exact": 2.3076923076923075,
+    "joints": 3,
+    "pitch_mm": 217.33333333333334
+   },
+   "large_thin": {
+    "g_joint_W_per_K": 0.132,
+    "joints_exact": 4.545454545454545,
+    "joints": 5,
+    "pitch_mm": 130.4
+   }
+  }
+ },
+ "WE5_2": {
+  "standoff_area_mm2": 11.592476891746335,
+  "g_ti_standoff_15mm_W_per_K": 0.005693100148638092,
+  "g_path_ti_W_per_K": 0.005454242098619929,
+  "n_ti_for_0p04": 7.333741201205771,
+  "L_mm_four_ti_standoffs_for_0p04": 7.882754051960434,
+  "g_four_ti_15mm_W_per_K": 0.021816968394479715,
+  "g_eight_ti_15mm_W_per_K": 0.04363393678895943,
+  "g_al_standoff_15mm_W_per_K": 0.11929938870672517,
+  "g_path_al_W_per_K": 0.062210022304221964,
+  "g_four_al_15mm_W_per_K": 0.24884008921688786,
+  "ratio_al_to_ti": 11.405805092510064,
+  "g10_washer_area_mm2": 42.223005264246815,
+  "g_g10_washer_2mm_W_per_K": 0.012584698020690352,
+  "g_path_g10_W_per_K": 0.011473957341848461,
+  "n_g10_for_0p02": 1.743077772047738
+ },
+ "WE5_2b": {
+  "g_al_standoff_10mm_W_per_K": 0.17894908306008775,
+  "g_path_W_per_K": 0.07529842965511212,
+  "g_four_paths_W_per_K": 0.30119371862044847,
+  "G_cfg_total_W_per_K": 0.3,
+  "n_for_0p25": 3.3201223603874603
+ },
+ "WE5_2c": {
+  "spread": {
+   "2": {
+    "kt_W_per_K": 0.028798627914635312,
+    "G_spread_W_per_K": 0.14417871938357316,
+    "G_over_kt": 5.006444050423051
+   },
+   "4": {
+    "kt_W_per_K": 0.05623491254002759,
+    "G_spread_W_per_K": 0.28153694331208173,
+    "G_over_kt": 5.006444050423051
+   }
+  },
+  "grid_check_G_over_kt": {
+   "n121": 4.570537886015412,
+   "n181": 4.714848800586143,
+   "n241": 4.788490968219231,
+   "richardson": 5.006444050423051,
+   "richardson_181_241": 5.009417471118496
+  },
+  "strip_check": {
+   "G_strip_1D_W_per_K": 0.36742196235213215,
+   "note": "upper bound for edge-cooled board; corner pads must give less"
+  },
+  "g_board_with_corner_joints_W_per_K": 0.12662435636148803,
+  "boards_for_0p6": 4.738424875283204,
+  "g_board_4planes_with_joints_W_per_K": 0.22155901318259286
+ },
+ "WE5_4": {
+  "nodes": {
+   "structure": {
+    "sum_G_W_per_K": 8.51,
+    "rad_int_lin_W_per_K": 0.6132055023827553,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 2867.2000000000003,
+    "tau_s": 314.2755031936044
+   },
+   "panel_px": {
+    "sum_G_W_per_K": 1.5,
+    "rad_int_lin_W_per_K": 0.1627979209865722,
+    "rad_ext_lin_W_per_K": 0.3899445963396912,
+    "C_J_per_K": 378.0,
+    "tau_s": 184.14389374676773
+   },
+   "panel_mx": {
+    "sum_G_W_per_K": 1.8,
+    "rad_int_lin_W_per_K": 0.1627979209865722,
+    "rad_ext_lin_W_per_K": 0.3899445963396912,
+    "C_J_per_K": 378.0,
+    "tau_s": 160.66356484668455
+   },
+   "panel_py": {
+    "sum_G_W_per_K": 1.3,
+    "rad_int_lin_W_per_K": 0.0813989604932861,
+    "rad_ext_lin_W_per_K": 0.171323973704481,
+    "C_J_per_K": 171.0,
+    "tau_s": 110.129113336211
+   },
+   "panel_my": {
+    "sum_G_W_per_K": 1.05,
+    "rad_int_lin_W_per_K": 0.0813989604932861,
+    "rad_ext_lin_W_per_K": 0.171323973704481,
+    "C_J_per_K": 171.0,
+    "tau_s": 131.2635215908776
+   },
+   "panel_pz": {
+    "sum_G_W_per_K": 0.6,
+    "rad_int_lin_W_per_K": 0.05426597366219074,
+    "rad_ext_lin_W_per_K": 0.10596191081174013,
+    "C_J_per_K": 108.0,
+    "tau_s": 142.0626659527686
+   },
+   "panel_mz": {
+    "sum_G_W_per_K": 1.54,
+    "rad_int_lin_W_per_K": 0.016279792098657223,
+    "rad_ext_lin_W_per_K": 0.11209396583556767,
+    "C_J_per_K": 135.0,
+    "tau_s": 80.91712025437067
+   },
+   "wing_py": {
+    "sum_G_W_per_K": 0.05,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 1.3192058197278567,
+    "C_J_per_K": 963.0,
+    "tau_s": 703.3274224553076
+   },
+   "wing_my": {
+    "sum_G_W_per_K": 0.05,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 1.3192058197278567,
+    "C_J_per_K": 963.0,
+    "tau_s": 703.3274224553076
+   },
+   "obc": {
+    "sum_G_W_per_K": 0.6,
+    "rad_int_lin_W_per_K": 0.05426597366219074,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 315.0,
+    "tau_s": 481.45557415559585
+   },
+   "battery": {
+    "sum_G_W_per_K": 0.3,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 540.0,
+    "tau_s": 1800.0
+   },
+   "ttc": {
+    "sum_G_W_per_K": 0.8,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 270.0,
+    "tau_s": 337.5
+   },
+   "payload": {
+    "sum_G_W_per_K": 1.52,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 990.0000000000001,
+    "tau_s": 651.3157894736843
+   },
+   "aocs": {
+    "sum_G_W_per_K": 1.0,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 810.0,
+    "tau_s": 810.0
+   },
+   "prop": {
+    "sum_G_W_per_K": 0.7416999999999999,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 1830.0,
+    "tau_s": 2467.3048402319
+   },
+   "thruster": {
+    "sum_G_W_per_K": 0.0417,
+    "rad_int_lin_W_per_K": 0.0,
+    "rad_ext_lin_W_per_K": 0.0,
+    "C_J_per_K": 50.0,
+    "tau_s": 1199.0407673860911
+   }
+  },
+  "obc_rise_K": 4.585291182434246,
+  "obc_rise_filler_K": 2.3918371884398937,
+  "G_obc_rad_lin_W_per_K": 0.054265973662190735,
+  "battery_tau_check_s": 1800.0,
+  "obc_tau_check_s": 481.45557415559585
+ },
+ "fillers": {
+  "thin_pad_k5_t0p25mm": {
+   "h_W_m2K": 20000.0,
+   "G_30x30mm_W_per_K": 18.0
+  },
+  "thick_pad_k6_t2mm": {
+   "h_W_m2K": 3000.0,
+   "G_30x30mm_W_per_K": 2.6999999999999997
+  }
+ },
+ "problems": {
+  "P5_1_ti_standoff_M3_10mm_W_per_K": 0.01084813290517929,
+  "P5_1_with_two_joints_W_per_K": 0.010012608961048212,
+  "P5_2_kt_2oz_two_planes_W_per_K": 0.05623491254002759,
+  "P5_2_G_spread_W_per_K": 0.28153694331208173,
+  "P5_3_paths_for_0p25": 3.3201223603874603,
+  "P5_3_paths_rounded": 4,
+  "P5_3_G_with_rounded_W_per_K": 0.30119371862044847,
+  "P5_5_obc_rise_K": 4.585291182434246,
+  "P5_5_obc_rise_filler_K": 2.3918371884398937,
+  "P5_6_thruster_tau_s": 1199.0407673860911,
+  "P5_6_authority_K": 287.76978417266184,
+  "P5_6_time_to_190C_from_10C_s": 1177.6540479914427,
+  "P5_7_paths_W_per_K": {
+   "a_ti": 0.005454242098619929,
+   "b_g10": 0.011473957341848461,
+   "c_al_bracket": 0.08325679111935357
+  },
+  "P5_7_total_W_per_K": 0.10018499055982195
+ }
+}

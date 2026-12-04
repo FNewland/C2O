@@ -1,0 +1,27 @@
+schema: c2o.thermnet.viewfactor/1
+title: "Configuration factors and MLI used by books/S2 (Ch. 4 and 7, NUMBERS H2, H7)"
+items:
+  - {name: perpendicular_unit_squares, type: perpendicular_rectangles, l: "1 m", w: "1 m", h: "1 m"}
+  - {name: parallel_unit_squares, type: parallel_rectangles, a: "1 m", b: "1 m", c: "1 m"}
+  - {name: parallel_2x1_at_0p5, type: parallel_rectangles, a: "2 m", b: "1 m", c: "0.5 m"}
+  - {name: perp_1x1_to_1x2, type: perpendicular_rectangles, l: "1 m", w: "1 m", h: "2 m"}
+  - {name: perp_1x2_to_1x1, type: perpendicular_rectangles, l: "1 m", w: "2 m", h: "1 m"}
+  - {name: equal_discs, type: coaxial_discs, r1: "1 m", r2: "1 m", a: "1 m"}
+  - {name: earth_nadir, type: plate_to_sphere, theta: "0 deg", altitude: "513 km", radius: "6371 km"}
+  - {name: earth_45, type: plate_to_sphere, theta: "45 deg", altitude: "513 km", radius: "6371 km"}
+  - {name: earth_side, type: plate_to_sphere, theta: "90 deg", altitude: "513 km", radius: "6371 km"}
+  - {name: mli_ideal_20, type: mli_ideal, n_shields: 20, eps: 0.03}
+  - {name: mli_ideal_0, type: mli_ideal, n_shields: 0, eps: 0.03}
+  - {name: mli_lockheed_20, type: mli_lockheed, n_shields: 20, layer_density_per_cm: 20, T_hot: "290 K", T_cold: "250 K"}
+expect:
+  perpendicular_unit_squares.F: [0.20004, 0.000005]     # S2 Ch. 4; HOWELL C-14
+  parallel_unit_squares.F: [0.19982, 0.000005]
+  parallel_2x1_at_0p5.F: [0.50899, 0.000005]
+  perp_1x1_to_1x2.F: [0.23285, 0.000005]
+  perp_1x2_to_1x1.F: [0.11643, 0.000005]
+  earth_nadir.F: [0.8565, 0.00005]                      # H2
+  earth_45.F: [0.6322, 0.00005]
+  earth_side.F: [0.2647, 0.00005]
+  mli_ideal_20.F: [7.25e-4, 0.005e-4]                   # H7 / I1
+  mli_ideal_0.F: [0.01523, 0.000005]
+  mli_lockheed_20.F: [1.28e-3, 0.005e-3]                # I2 (engineering estimate)

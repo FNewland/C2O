@@ -1,0 +1,19 @@
+{
+ "hard_short_A_R0_0p32": 96.00000000000001,
+ "hard_short_A_at_24V_R0_0p32": 68.57142857142857,
+ "hard_short_power_in_battery_W_R0_0p32": 2949.120000000001,
+ "hard_short_A_config_0p05": 420.0,
+ "hard_short_A_at_24V_config_0p05": 300.0,
+ "hard_short_power_in_battery_W_config_0p05": 8820.0,
+ "soft_short_current_A_24.0": 4.2875000000000005,
+ "soft_short_current_A_28.8": 3.572916666666667,
+ "soft_short_current_A_33.4": 3.080838323353294,
+ "soft_short_net_orbit_avg_W": -57.199999999999996,
+ "t_to_UV_from_90_h": 0.7721445221445224,
+ "t_to_empty_after_full_shed_h": 1.0007278020378456,
+ "t_to_UV_from_90_eclipse_h": 0.42921930677032727,
+ "i_max_discharge_A": 3.3333333333333335,
+ "fuse_rating_min_A": 4.533333333333333,
+ "pin_A": 6.0,
+ "short_to_fuse_ratio_R0": 19.200000000000003
+}

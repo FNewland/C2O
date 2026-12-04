@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Figure 11.2: boot-time image selection with CRC fallback (extension E-7), built on the
+boot states of manual/04_obdh.md §3 (boot_state 0-3) and the three-reset rule (OBDH-02)."""
+from _s7fig import plt, box, arrow, COLORS, save
+fig, ax = plt.subplots(figsize=(10, 5)); ax.set_xlim(0, 10); ax.set_ylim(0, 5.3); ax.axis("off")
+box(ax, 0.2, 3.7, 1.8, 0.9, "Reset /\npower-on", fc="white")
+box(ax, 2.6, 3.7, 2.0, 0.9, "Boot loader\nboot_state 0", weight="semibold")
+box(ax, 5.3, 3.7, 2.1, 0.9, "Verify selected\nimage CRC-32\nboot_state 1", fs=8)
+box(ax, 8.0, 3.7, 1.8, 0.9, "Run image\nboot_state 2", fc=COLORS["band_2"], ec=COLORS["accent_3"])
+box(ax, 5.3, 1.9, 2.1, 0.9, "Verify other\nimage CRC-32\n+ event", fs=8)
+box(ax, 8.0, 1.9, 1.8, 0.9, "Run other image\n(fallback)", fc=COLORS["band_2"], ec=COLORS["accent_2"])
+box(ax, 2.6, 0.3, 2.0, 0.9, "Stay in boot loader\nboot_state 3,\nbeacon SID 11", fs=8, fc=COLORS["band_2"], ec=COLORS["accent_2"])
+arrow(ax, (2.0, 4.15), (2.6, 4.15))
+arrow(ax, (4.6, 4.15), (5.3, 4.15))
+ax.text(4.95, 3.35, "auto after 10 s\nor OBC_BOOT_APP", ha="center", fontsize=7.5, color=COLORS["grey"])
+arrow(ax, (7.4, 4.15), (8.0, 4.15), "pass", off=(0, 0.06))
+arrow(ax, (6.35, 3.7), (6.35, 2.8), "fail", off=(0.25, -0.05))
+arrow(ax, (7.4, 2.35), (8.0, 2.35), "pass", off=(0, 0.06))
+arrow(ax, (5.3, 2.1), (4.0, 1.2), "fail", off=(-0.2, 0.0))
+ax.plot([8.9, 8.9], [4.6, 4.95], color=COLORS["grey"], lw=1.1)
+ax.annotate("", xy=(3.6, 4.6), xytext=(3.6, 4.95), arrowprops=dict(arrowstyle="-|>", color=COLORS["grey"]))
+ax.plot([3.6, 8.9], [4.95, 4.95], color=COLORS["grey"], lw=1.1)
+ax.text(6.2, 5.02, "watchdog reset (three in a row: stay in boot loader)", fontsize=7.6, color=COLORS["grey"], ha="center")
+ax.text(0.2, 2.6, "Selection register (config store):\nA or B, set by OBC_SELECT_IMAGE [E-7];\nthe boot ROM is never patched", fontsize=8, color=COLORS["ink"])
+save(fig, "fig_s7_11_2_images")

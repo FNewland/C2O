@@ -1,0 +1,69 @@
+schema: c2o.se_trace.requirements/1
+spec: EOSAT1-OPS-TIMERS
+title: EOSAT-1 operations timers against the CubeSat Design Specification quiet period (D2 Appendix B cases B-4, B-5)
+note: >-
+  OR-001 and OR-002 are the seed-set records (D2 Chapter 2). SR-CDS-001 is the system requirement
+  of D2 Chapter 13's VCD sample ("first transmission vs CDS 45-min rule", a V2/V1 finding): the
+  CubeSat Design Specification Rev 14.1 asks for no RF transmission until 45 minutes after
+  deployment. OR-001 is traced to it, so OR-001 passes its own threshold (1800 s) while its parent
+  fails by 900 s. MR-006 and SR-RED-001 are copied from the seed set so the graph is complete.
+requirements:
+  - id: MR-006
+    level: mission
+    text: >-
+      EOSAT-1 shall be launched as a 6U CubeSat in a rideshare dispenser.
+    parent: []
+    method: [I]
+    owner: SYS
+    config:
+      - manual: "EOSAT1_SERIES_BASELINE reference launch"
+  - id: SR-CDS-001
+    level: system
+    text: >-
+      The spacecraft shall not transmit until at least 45 min after deployment from the dispenser.
+    rationale: "CubeSat Design Specification Rev 14.1 45-minute rule (D2 Chapter 13, VCD line SR-CDS-001)"
+    parent: [MR-006]
+    method: [I, T]
+    closes_at: AR
+    owner: SYS
+    status: open-ncr
+    config:
+      - key: simulation.yaml:phases.separation_timer_s
+        compare: ">="
+        threshold: "2700 s"
+        note: CDS 45-minute rule
+  - id: SR-RED-001
+    level: system
+    text: >-
+      The on-board computer, the S-band transponder and the battery power path shall each be cold-redundant.
+    parent: [MR-006]
+    method: [R]
+    owner: SYS
+    config:
+      - manual: "O1 Ch 2; obdh.yaml, ttc.yaml, eps.yaml"
+  - id: OR-001
+    level: operations
+    text: >-
+      The spacecraft shall not transmit until 1800 s after separation.
+    parent: [SR-CDS-001]
+    method: [T, D]
+    closes_at: ORR
+    owner: SYS
+    status: closed
+    config:
+      - key: simulation.yaml:phases.separation_timer_s
+        compare: "=="
+        threshold: "1800 s"
+  - id: OR-002
+    level: operations
+    text: >-
+      After 24 h without a valid telecommand the spacecraft shall switch to the redundant transponder.
+    parent: [SR-RED-001]
+    method: [T]
+    closes_at: ORR
+    owner: TTC
+    status: closed
+    config:
+      - key: subsystems/ttc.yaml:cmd_loss_switch_timeout_s
+        compare: "=="
+        threshold: "86400 s"

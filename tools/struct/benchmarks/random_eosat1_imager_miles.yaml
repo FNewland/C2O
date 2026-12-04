@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: random-eosat1-imager-miles-13p73
+title: EOSAT-1 imager on its bracket, Miles' equation on the protoflight envelope (300 Hz, Q 10)
+method: c2o_struct.randvib:bench_envelope_miles
+inputs:
+  fn: 300.0
+  q: 10.0
+  spectra: [[[20, 0.01], [50, 0.015], [700, 0.015], [800, 0.03], [925, 0.03], [2000, 0.00644]],
+            [[20, 0.010047545726038321], [80, 0.04], [500, 0.04], [2000, 0.010047545726038321]]]
+  factors: [2.0, 1.0]
+output_unit: ""
+expected: 13.73
+tolerance: {abs: 0.005}
+citation: "consistency with books/S1 NUMBERS H5.2 / R9.2 (13.73 g rms; exact SDOF integral 13.74)"
+date_checked: 2026-12-04
+status: consistency

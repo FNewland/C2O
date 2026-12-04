@@ -1,0 +1,72 @@
+{
+ "case": "worst-beta (day 345, \u03b2=-31.2\u00b0)",
+ "contact": {
+  "passes_per_day": 51.5,
+  "mean_pass_s": 449.126213592233,
+  "contact_duty": 0.2677083333333333,
+  "tx_duty_with_hold": 0.3322337962962963,
+  "passes_ge_10deg_per_day": 42.5,
+  "passes_per_orbit": 3.379265091863517,
+  "auto_tx_hold_s": 300.0
+ },
+ "tx_duty": 0.3322337962962963,
+ "profiles": [
+  {
+   "profile": "quiescent",
+   "ttc_tx_avg_w": 2.7636539417970516,
+   "implied_dc_w": 8.318400995341065,
+   "ttc_rx_avg_w": 1.4999674712778706,
+   "margin_w": 25.25718105523433
+  },
+  {
+   "profile": "nominal",
+   "ttc_tx_avg_w": 3.6007417843982563,
+   "implied_dc_w": 10.837975619996842,
+   "ttc_rx_avg_w": 1.4999666520238737,
+   "margin_w": 22.205917860789896
+  },
+  {
+   "profile": "nominal_imaging",
+   "ttc_tx_avg_w": 3.6007257443620877,
+   "implied_dc_w": 10.837927340633492,
+   "ttc_rx_avg_w": 1.4999666314884041,
+   "margin_w": 18.592753161715834
+  },
+  {
+   "profile": "imaging_continuous",
+   "ttc_tx_avg_w": 3.6007014642037474,
+   "implied_dc_w": 10.837854259090882,
+   "ttc_rx_avg_w": 1.499933081621052,
+   "margin_w": -1.0373310975435217
+  },
+  {
+   "profile": "manoeuvre",
+   "ttc_tx_avg_w": 3.9417146469849946,
+   "implied_dc_w": 11.864279585420782,
+   "ttc_rx_avg_w": 1.4999664746121808,
+   "margin_w": 19.244495407086198
+  },
+  {
+   "profile": "worst",
+   "ttc_tx_avg_w": 6.96598384050827,
+   "implied_dc_w": 20.967113876325186,
+   "ttc_rx_avg_w": 1.4999310314191276,
+   "margin_w": -1.3823918614324668
+  }
+ ],
+ "avg_at_5W": 1.6611689814814814,
+ "avg_at_11W": 3.6545717592592593,
+ "wh_orbit_5W": 2.622985821759259,
+ "wh_orbit_11W": 5.7705688078703705,
+ "eff_implied_low_nominal": 0.4,
+ "eff_hi": 0.18181818181818182,
+ "underbill_tx_w": 6.0,
+ "underbill_orbit_avg_w": 1.9934027777777779,
+ "rx_avg_w": 1.5,
+ "dc_by_level_w": {
+  "0.25": 4.0,
+  "1.0": 7.0,
+  "2.0": 11.0,
+  "5.0": 23.0
+ }
+}

@@ -1,0 +1,6 @@
+# L1 — Changes, Chapter 3 (drafting pass L1a, 2026-12-01)
+
+- Wrote `chapters/03_registration.md` (≈6 000 words): purposes of registration; UN Register and national registries; resolution 62/101 and the model form; Canada's practice from ST/SG/SER.E/1221 (Transporter-9 payloads incl. HERON Mk. II; latencies 317–578 days); single State of registry; changes over life; UN Register vs ITU MIFR (Fig 3.1); worked example: EOSAT-1 record (Tables 3.1, 3.2; Fig 3.2); 7 problems with answers.
+- Script `analysis/ch03_registration.py` (SGP4 + J₂ theory; nodal period by two routes); `NUMBERS_ch03.md`; figures `fig_L1_03_1_registration_flow.py`, `fig_L1_03_2_altitude_routes.py`.
+- Sources: CA-REGISTRY (T) replaced by verified CA-REGISTRY-UN and CA-SER-E-1221 (SOURCES_ch03.md); Canada's route to registration confirmed in CPC-2-6-02 s. 8.8 (contact the CSA).
+- **Finding L1-DR-03 (provisional):** EOSAT-1's stated altitude depends on an unstated method: 513 km (config) vs 493–495 km (route A, registration), 496–523 km osculating geodetic, 505.8 km geodetic mean; apogee spread 31.4 km across routes. Recommendation: every filing states its element set and method; reconciliation held in the compliance register. Shared with D3 (owner of the 513 vs 505.8 km explanation).

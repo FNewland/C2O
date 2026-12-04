@@ -1,0 +1,291 @@
+{
+ "A.ship_day": {
+  "value": -60,
+  "unit": "d",
+  "note": "X7"
+ },
+ "A.team_on_site_days": {
+  "value": 26,
+  "unit": "d",
+  "note": "arrival L-56 to close-out L-30"
+ },
+ "A.closeout_to_launch": {
+  "value": 30,
+  "unit": "d",
+  "note": "X7: dispenser handed over at L-30"
+ },
+ "A.ship_to_launch": {
+  "value": 60,
+  "unit": "d",
+  "note": "X7"
+ },
+ "B.drain_60d": {
+  "value": 2.8,
+  "unit": "% SoC",
+  "note": "Ch 8: self-discharge 1 %/month + 20 uA (A8-1, A8-2)"
+ },
+ "B.drain_rate": {
+  "value": 0.0467,
+  "unit": "%/day",
+  "note": "linear"
+ },
+ "B.drain_power_equiv": {
+  "value": 1.94,
+  "unit": "mW",
+  "note": "average power equivalent"
+ },
+ "B.SoC_final[X5]": {
+  "value": 90.0,
+  "unit": "%",
+  "note": "X5 as written"
+ },
+ "B.SoC_final[DR09]": {
+  "value": 93,
+  "unit": "%",
+  "note": "V2-DR-09 option 1 (92.8 % rounded up)"
+ },
+ "B.SoC_sep_nominal[X5]": {
+  "value": 88.6,
+  "unit": "%",
+  "note": "30 days from close-out to launch"
+ },
+ "B.SoC_sep_60d[X5]": {
+  "value": 87.2,
+  "unit": "%",
+  "note": "at the X5 storage limit"
+ },
+ "B.SoC_sep_nominal[DR09]": {
+  "value": 91.6,
+  "unit": "%",
+  "note": "30 days from close-out to launch"
+ },
+ "B.SoC_sep_60d[DR09]": {
+  "value": 90.2,
+  "unit": "%",
+  "note": "at the X5 storage limit"
+ },
+ "C.SoC_floor_calc": {
+  "value": 83.3,
+  "unit": "%",
+  "note": "ch13: battery-only to worst-case first Iqaluit/Troll pass"
+ },
+ "C.SoC_floor_rule": {
+  "value": 84,
+  "unit": "%",
+  "note": "rounded up"
+ },
+ "C.days_to_floor[X5,x1]": {
+  "value": 129,
+  "unit": "d",
+  "note": "storage days from a 90.0 % final charge to the 84 % floor, drain x1"
+ },
+ "C.days_to_floor[X5,x2]": {
+  "value": 64,
+  "unit": "d",
+  "note": "storage days from a 90.0 % final charge to the 84 % floor, drain x2"
+ },
+ "C.days_to_floor[X5,x3]": {
+  "value": 43,
+  "unit": "d",
+  "note": "storage days from a 90.0 % final charge to the 84 % floor, drain x3"
+ },
+ "C.days_to_floor[DR09,x1]": {
+  "value": 193,
+  "unit": "d",
+  "note": "storage days from a 93 % final charge to the 84 % floor, drain x1"
+ },
+ "C.days_to_floor[DR09,x2]": {
+  "value": 96,
+  "unit": "d",
+  "note": "storage days from a 93 % final charge to the 84 % floor, drain x2"
+ },
+ "C.days_to_floor[DR09,x3]": {
+  "value": 64,
+  "unit": "d",
+  "note": "storage days from a 93 % final charge to the 84 % floor, drain x3"
+ },
+ "D.SoC_sep[X5,slip 14 d,x1]": {
+  "value": 87.9,
+  "unit": "%",
+  "note": "storage 44 d"
+ },
+ "D.SoC_sep[X5,slip 14 d,x2]": {
+  "value": 85.9,
+  "unit": "%",
+  "note": "storage 44 d"
+ },
+ "D.SoC_sep[X5,slip 45 d,x1]": {
+  "value": 86.5,
+  "unit": "%",
+  "note": "storage 75 d"
+ },
+ "D.SoC_sep[X5,slip 45 d,x2]": {
+  "value": 83.0,
+  "unit": "%",
+  "note": "storage 75 d"
+ },
+ "D.SoC_sep[X5,slip 75 d,x1]": {
+  "value": 85.1,
+  "unit": "%",
+  "note": "storage 105 d"
+ },
+ "D.SoC_sep[X5,slip 75 d,x2]": {
+  "value": 80.2,
+  "unit": "%",
+  "note": "storage 105 d"
+ },
+ "D.SoC_sep[X5,slip 100 d,x1]": {
+  "value": 83.9,
+  "unit": "%",
+  "note": "storage 130 d"
+ },
+ "D.SoC_sep[X5,slip 100 d,x2]": {
+  "value": 77.9,
+  "unit": "%",
+  "note": "storage 130 d"
+ },
+ "D.SoC_sep[DR09,slip 14 d,x1]": {
+  "value": 90.9,
+  "unit": "%",
+  "note": "storage 44 d"
+ },
+ "D.SoC_sep[DR09,slip 14 d,x2]": {
+  "value": 88.9,
+  "unit": "%",
+  "note": "storage 44 d"
+ },
+ "D.SoC_sep[DR09,slip 45 d,x1]": {
+  "value": 89.5,
+  "unit": "%",
+  "note": "storage 75 d"
+ },
+ "D.SoC_sep[DR09,slip 45 d,x2]": {
+  "value": 86.0,
+  "unit": "%",
+  "note": "storage 75 d"
+ },
+ "D.SoC_sep[DR09,slip 75 d,x1]": {
+  "value": 88.1,
+  "unit": "%",
+  "note": "storage 105 d"
+ },
+ "D.SoC_sep[DR09,slip 75 d,x2]": {
+  "value": 83.2,
+  "unit": "%",
+  "note": "storage 105 d"
+ },
+ "D.SoC_sep[DR09,slip 100 d,x1]": {
+  "value": 86.9,
+  "unit": "%",
+  "note": "storage 130 d"
+ },
+ "D.SoC_sep[DR09,slip 100 d,x2]": {
+  "value": 80.9,
+  "unit": "%",
+  "note": "storage 130 d"
+ },
+ "P4.drain_0p3mA": {
+  "value": 0.24,
+  "unit": "%/day",
+  "note": "self-discharge (Ch 8) + 0.3 mA at 28.8 V"
+ },
+ "P4.days_to_floor_0p3mA[DR09]": {
+  "value": 37,
+  "unit": "d",
+  "note": "from 93 %"
+ },
+ "P4.uA_equiv_of_drain": {
+  "value": 68,
+  "unit": "uA",
+  "note": "total drain expressed as an equivalent current"
+ },
+ "D.check.E_lost_75d": {
+  "value": 3.5,
+  "unit": "Wh",
+  "note": "drain x 100 Wh x 75 d"
+ },
+ "E.recharge_energy[X5]": {
+  "value": 6.0,
+  "unit": "Wh",
+  "note": "84 % -> 90.0 %"
+ },
+ "E.recharge_time_1A[X5]": {
+  "value": 0.22,
+  "unit": "h",
+  "note": "CC at 1 A, 28.8 V, charge efficiency 0.94; CV taper ignored"
+ },
+ "E.recharge_energy[DR09]": {
+  "value": 9.0,
+  "unit": "Wh",
+  "note": "84 % -> 93 %"
+ },
+ "E.recharge_time_1A[DR09]": {
+  "value": 0.33,
+  "unit": "h",
+  "note": "CC at 1 A, 28.8 V, charge efficiency 0.94; CV taper ignored"
+ },
+ "_tasks": [
+  [
+   "Pre-ship review and packing",
+   -67,
+   -61,
+   "EOSAT-1 team"
+  ],
+  [
+   "Ship to integrator (road/air, shock-logged)",
+   -60,
+   -57,
+   "EOSAT-1 team / freight"
+  ],
+  [
+   "Arrival inspection and functional test",
+   -56,
+   -53,
+   "EOSAT-1 team"
+  ],
+  [
+   "Fit check, mass properties, acceptance",
+   -52,
+   -45,
+   "EOSAT-1 team + integrator"
+  ],
+  [
+   "Dispenser integration and switch checks",
+   -44,
+   -38,
+   "EOSAT-1 team + integrator"
+  ],
+  [
+   "Final charge (access window), RBF, close-out",
+   -37,
+   -30,
+   "EOSAT-1 team + integrator"
+  ],
+  [
+   "Dispenser to launch-vehicle integration",
+   -30,
+   -14,
+   "integrator + launch provider"
+  ],
+  [
+   "Encapsulation, launch readiness, launch",
+   -13,
+   0,
+   "launch provider"
+  ]
+ ],
+ "_milestones": [
+  [
+   "18 SDS registration (SXRPUG: by L-2 months)",
+   -60
+  ],
+  [
+   "ISED licence to operational (N2 cl. 9: >= 60 d)",
+   -60
+  ],
+  [
+   "RSSSR s.22 launch report (>= 45 d)",
+   -45
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+OK  1 gravity-gradient worst case (N m)                        mine   2.1978e-07  book      2.2e-07  N m
+OK  2a envelope along X (mN m s)                               mine       73.362  book         73.4  mN m s
+OK  2b envelope along Z (mN m s)                               mine         59.9  book         59.9  mN m s
+OK  2c inscribed (worst-direction) envelope (mN m s)           mine       46.399  book         46.4  mN m s
+OK  3 roll-yaw e-folding time, stowed (s)                      mine       1469.5  book         1469  s
+OK  4 ST1 fraction blinded, beta -20.8 deg (%)                 mine       22.696  book         22.7  %
+OK  4 ST1 fraction blinded, beta -31.2 deg (%)                 mine       19.024  book           19  %
+OK  5 effective NOMINAL overshoot (%)                          mine       16.702  book         16.7  %
+OK  6a planar optimum dump gain (1/s)                          mine      0.00425  book    0.0044146  1/s
+OK  6b planar decay rate at k = 0.002 (1/s)                    mine   0.00098357  book        0.001  1/s
+OK  7 Euler norm drift to 1e-3 (steps)                         mine          105  book          105  steps
+OK  8a angular impulse per burn, 5 mm (mN m s)                 mine       350.49  book          350  mN m s
+OK  8b time to fill 73.4 mN m s at 0.33 N x 5 mm (s)           mine       44.485  book         44.5  s
+OK  9 Helmholtz centre field, R 0.5 m (uT per A-turn)          mine       1.7984  book       1.7984  uT/A
+OK  10 drift over a scene at the rate gate (arcsec)            mine       151.08  book        151.1  arcsec
+OK  11 B-dot rod saturation rate at 30 uT (deg/s)              mine       6.1115  book         6.11  deg/s
+OK  12 geolocation from 0.05 deg (m)                           mine       447.68  book          448  m
+REVIEW per-wheel trigger 18.9 mN m s, worst case 3.67 mN m s/orbit: 5.15 orbits, 2.96 dumps/day, one dump covers 8.1 h
+REVIEW per-wheel trigger 18.9 mN m s, drag only 1.30 mN m s/orbit: 14.53 orbits, 1.05 dumps/day, one dump covers 22.9 h
+REVIEW B-dot saturated phase with eta = 2/3 (book): 774 s
+REVIEW B-dot saturated phase with eta = pi/4 (mean of sin): 657 s
+
+17 of 17 independent checks agree with the book within tolerance.

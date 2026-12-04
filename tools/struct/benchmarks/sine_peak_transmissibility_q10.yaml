@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: sine-peak-transmissibility-q10
+title: Peak absolute-acceleration transmissibility of a base-excited SDOF, Q 10
+method: c2o_struct.sine:bench_peak
+inputs: {q: 10.0}
+output_unit: ""
+expected: 10.0622
+tolerance: {abs: 1.0e-4}
+citation: "closed form: r_pk = sqrt(sqrt(1 + 8 zeta^2) - 1)/(2 zeta); consistency with books/S1 NUMBERS N8.1 (10.06 at r = 0.9975)"
+date_checked: 2026-12-04
+status: closed form

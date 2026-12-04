@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: eosat1-h5-battery-authority
+title: EOSAT-1 battery heater authority, 8 W on 0.30 W/K
+method: c2o_thermnet.benchcases:eosat1_heater_authority
+inputs:
+  node: battery
+  power: 8 W
+input_dims:
+  power: power
+output_unit: ''
+expected: 26.6667
+tolerance:
+  abs: 0.0001
+citation: consistency with books/S2 NUMBERS H5 (26.7 K); tcs.yaml comment and THERMAL_MODEL.md section 6 (27 K)
+status: consistency
+date_checked: '2026-12-04'

@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: v1-cpt-duration
+title: "CPT duration from 215 TC and 275 verifications in G + S steps (engineering estimate; V1 C8.14)"
+method: c2o_ait_kit.benchfns:coverage_count
+inputs: {case: cpt_commissioning_coverage.yaml, quantity: duration_h}
+output_unit: ""
+expected: 6.9
+tolerance: {abs: 0.05}
+citation: "consistency with books/V1-assembly-integration-test NUMBERS.md C8.14 (unit times 60 / 1 / 0.5 min are the volume's assumptions)"
+date_checked: 2026-12-04
+status: "consistency (engineering estimate: no published benchmark)"
+note: "Computed 6.875 h; V1 prints 6.9 h."

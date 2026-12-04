@@ -1,0 +1,50 @@
+t = 2 yr = 17532 h, lambda*t = 0.0351
+  single string          R = 0.96554   Q = 3.4456e-02
+  hot pair  (c=0.99)       R = 0.99848   Q = 1.5199e-03
+  cold pair (k=0.1, c=0.99) R = 0.99900   Q = 9.9781e-04
+    Monte Carlo (2e6)    R = 0.99904 +/- 0.00002  (diff -0.00003 = -1.6 sigma)
+  cold pair, perfect switch c=1     R = 0.99934
+  cold pair, k=0 (no dormant fails) R = 0.99906
+  ideal active parallel (c=1)       R = 0.99881
+  2-out-of-3 voting                 R = 0.99652
+  unreliability ratio single/cold   = 34.5
+t = 3 yr = 26298 h, lambda*t = 0.0526
+  single string          R = 0.94876   Q = 5.1237e-02
+  hot pair  (c=0.99)       R = 0.99689   Q = 3.1113e-03
+  cold pair (k=0.1, c=0.99) R = 0.99804   Q = 1.9643e-03
+    Monte Carlo (2e6)    R = 0.99803 +/- 0.00003  (diff +0.00000 = +0.1 sigma)
+  cold pair, perfect switch c=1     R = 0.99853
+  cold pair, k=0 (no dormant fails) R = 0.99817
+  ideal active parallel (c=1)       R = 0.99737
+  2-out-of-3 voting                 R = 0.99239
+  unreliability ratio single/cold   = 26.1
+Limiting cases: k=1 -> hot, c=0 -> single, hot(c=1) -> ideal parallel: pass
+
+Coverage sensitivity at 3 yr (k=0.1):
+  c = 1.00: R = 0.99853, Q = 1.4666e-03
+  c = 0.99: R = 0.99804, Q = 1.9643e-03
+  c = 0.95: R = 0.99604, Q = 3.9551e-03
+  c = 0.90: R = 0.99356, Q = 6.4436e-03
+  c = 0.00: R = 0.94876, Q = 5.1237e-02
+Coverage floor (1-c)(1-e^-lt) at 3 yr = 5.1237e-04 (26% of cold-pair Q)
+Dormant-factor sensitivity at 3 yr (c=0.99):
+  k = 0.0: R = 0.99817
+  k = 0.1: R = 0.99804
+  k = 0.3: R = 0.99778
+  k = 1.0: R = 0.99689
+
+2-of-3 vs single crossover t = ln2/lambda = 346574 h = 39.5 yr
+MTTF single = 5.000e+05 h (57.0 yr); cold pair = 9.500e+05 h (108.4 yr); 2oo3 = 4.167e+05 h (47.5 yr)
+MTTF cold pair by trapezoid integration: 9.5000e+05 h
+Series switch 100 FIT at 2 yr: R_sw = 0.99825; pair x switch = 0.99725 (Q = 2.7477e-03)
+Series switch 100 FIT at 3 yr: R_sw = 0.99737; pair x switch = 0.99541 (Q = 4.5855e-03)
+
+Problems
+P2.1 2-of-3 at 3 yr R = 0.99239
+P2.2 cold pair c=0.95 at 3 yr R = 0.99604
+P2.3 cold-pair coverage that matches the hot pair (c=0.99) at 3 yr: c = 0.9670
+P2.7 pair x 100 FIT switch at 3 yr R = 0.99541
+P2.8 MTTF cold pair 108.4 yr vs P(survive 3 yr) 0.99804
+Small-x approximation Q = (1-c)x + x^2(c(1+k/2) - 1/2) = 2.018e-03 vs exact 1.964e-03 (x = 0.0526; error +2.8 %)
+Order-of-magnitude check: (lambda t)^2/2 at 3 yr = 0.14 %; single unit 1-e^-x = 5.1 %
+Q ratio c=0.95 vs c=0.99: 2.01

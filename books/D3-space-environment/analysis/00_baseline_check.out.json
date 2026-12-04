@@ -1,0 +1,118 @@
+{
+  "run_utc": "2026-12-01T18:53:30+00:00",
+  "inputs": {
+    "t0": "2026-08-20T12:00:00Z",
+    "alt_km": 513.0,
+    "inc_deg": 97.39,
+    "n_rev_day": 15.24,
+    "dry_kg": 12.0,
+    "prop_kg": 0.4,
+    "bc_kg_m2": 77.9,
+    "residual_dipole_am2": [
+      0.008,
+      -0.005,
+      0.006
+    ],
+    "seu_rate_per_s": 0.00015,
+    "ram_mb": 256,
+    "active_phase_yr": 2.0
+  },
+  "H1_orbit": {
+    "a_km": 6871.926883215788,
+    "T_min": 94.48818897637794,
+    "v_km_s": 7.616047129345143,
+    "T_check_min_from_RE_plus_h": 94.88467102072741,
+    "orbits_active_phase": 11132.82
+  },
+  "track_alt_km_min_max": [
+    495.8938993252241,
+    523.0191550056279
+  ],
+  "H2_field": {
+    "B_min_uT": 24.89911953305463,
+    "B_max_uT": 50.06491682181878,
+    "B_mean_uT": 38.142643221915776,
+    "check_B_eq_uT_mean_r": 24.930084099676424,
+    "check_B_pole_uT_mean_r": 49.86016819935285,
+    "residual_dipole_am2": 0.011180339887498949,
+    "torque_max_Nm": 5.597427865072976e-07,
+    "torque_min_Nm": 2.783806192790149e-07
+  },
+  "H3_lifetime": {
+    "bc_kg_m2": 77.9,
+    "cira_mean_yr": 4.950838635480535,
+    "cira_min_yr": 14.145225368641922,
+    "cira_mean_closed_form_yr": 5.289393310692995,
+    "rho_513_cira_mean": 5.683079202825133e-13,
+    "msis_F70_yr": 27.7343103961709,
+    "msis_F70_rho513": 8.686113157779576e-14,
+    "msis_F140_yr": 5.2796625092113105,
+    "msis_F140_rho513": 5.535550068079346e-13,
+    "msis_F200_yr": 2.3514954502513534,
+    "msis_F200_rho513": 1.3908176296726104e-12,
+    "dadt_km_per_yr_cira_mean": 12.06603408957658
+  },
+  "H4_atomic_oxygen": {
+    "F70": {
+      "nO_mean_m3": 2415555510272.0,
+      "rho_mean": 7.623406300758667e-14,
+      "O_mass_fraction": 0.8235996961593628,
+      "ram_flux_cm2_s": 1856664089016.7542,
+      "fluence_2yr_cm2": 1.1718372531111023e+20,
+      "kapton_erosion_um": 3.515511759333307
+    },
+    "F140": {
+      "nO_mean_m3": 15981110886400.0,
+      "rho_mean": 4.688511406371332e-13,
+      "O_mass_fraction": 0.9060829281806946,
+      "ram_flux_cm2_s": 12284289906465.975,
+      "fluence_2yr_cm2": 7.753254143045813e+20,
+      "kapton_erosion_um": 23.25976242913744
+    },
+    "F200": {
+      "nO_mean_m3": 37270199468032.0,
+      "rho_mean": 1.1138495724719033e-12,
+      "O_mass_fraction": 0.8914817571640015,
+      "ram_flux_cm2_s": 28649085114886.355,
+      "fluence_2yr_cm2": 1.8081927368430754e+21,
+      "kapton_erosion_um": 54.245782105292264
+    },
+    "v_rel_mean_km_s": 7.685274227158277,
+    "check_cira_route": {
+      "nO_m3": 19252373627260.55,
+      "ram_flux_cm2_s": 14795977084920.723,
+      "fluence_2yr_cm2": 9.338510529101884e+20,
+      "kapton_erosion_um": 28.015531587305652
+    }
+  },
+  "H5_edac": {
+    "upsets_per_day": 12.959999999999999,
+    "data_bits": 2147483648,
+    "words": 67108864,
+    "per_bit_per_day": 6.0349702835083e-09,
+    "1h": {
+      "upsets_in_interval": 0.5399999999999999,
+      "expected_double_words": 2.1725893020629876e-09,
+      "per_year_or_total": 1.9044917821884147e-05,
+      "monte_carlo": null
+    },
+    "1d": {
+      "upsets_in_interval": 12.959999999999999,
+      "expected_double_words": 1.251411437988281e-06,
+      "per_year_or_total": 0.0004570780277252196,
+      "monte_carlo": null
+    },
+    "30d": {
+      "upsets_in_interval": 388.79999999999995,
+      "expected_double_words": 0.001126270294189453,
+      "per_year_or_total": 0.013712340831756589,
+      "monte_carlo": 0.0015
+    },
+    "2yr_no_scrub": {
+      "upsets_in_interval": 9467.279999999999,
+      "expected_double_words": 0.6677909985065459,
+      "per_year_or_total": 0.6677909985065459,
+      "monte_carlo": 0.66625
+    }
+  }
+}

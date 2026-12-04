@@ -1,0 +1,58 @@
+{
+ "inputs": {
+  "separation_timer_s": 1800.0,
+  "watchdog_s": 30.0,
+  "watchdog_manual_s": 10.0,
+  "crc_window_s": 10.0,
+  "max_contact_gap_s": 4758.0,
+  "worst_kick_interval_s": 1.13
+ },
+ "B1_first_boot_s": {
+  "to_bootloader": 1800.0,
+  "to_app_after_command": 10.0,
+  "note": "application starts CRC s after OBC_BOOT_APP at first contact"
+ },
+ "B2_commanded_reboot_manual_s": 10.0,
+ "B2_integrated_sim_worst_s": 4768.0,
+ "B3_wd_resets_config_s": [
+  31.13,
+  71.13,
+  111.13
+ ],
+ "B3_wd_resets_manual_s": [
+  11.13,
+  31.13,
+  51.13
+ ],
+ "B3_lockout_config_s": 111.13,
+ "B3_lockout_manual_s": 51.13,
+ "B3_single_reset_recovery_s": 41.13,
+ "B3_model_cycle_s": 40.0,
+ "B3_model_resets_per_orbit": 141.7,
+ "P4_7_resets_s": [
+  21.13,
+  46.13,
+  71.13
+ ],
+ "P4_7_single_reset_s": 26.13,
+ "B4_crc_fail_s": {
+  "detected": 10.0,
+  "with_E7_fallback_app_at": 20.0
+ },
+ "simulator_check": {
+  "engine_boot_app_s": 10,
+  "engine_reboot_count_after_wd": 1,
+  "engine_seconds_in_app_next_200s": 0,
+  "model_reset_times_s": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55
+  ],
+  "model_reset_count_300s": 28,
+  "model_has_lockout": false,
+  "ok": true
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "inputs": {
+  "cap_wh": 100.0,
+  "cap_ah": 3.4722222222222223,
+  "soc_sim_pct": 90.0,
+  "timer_s": 1800.0,
+  "p_leop_w": 7.5,
+  "i_standby_A": {
+   "min": 2.5e-05,
+   "typ": 5e-05,
+   "max": 0.00012
+  },
+  "i_ena_active_A": {
+   "min": 0.0035,
+   "typ": 0.005,
+   "max": 0.008
+  },
+  "self_discharge_pct_month": {
+   "low": 1.0,
+   "base": 2.0,
+   "high": 3.0
+  }
+ },
+ "ground": {
+  "nominal_30d": {
+   "min_low": {
+    "soc_pct": 98.49597371663245,
+    "drain_pct": 0.5184000000000001,
+    "selfdis_pct": 0.9856262833675564
+   },
+   "min_base": {
+    "soc_pct": 97.51034743326488,
+    "drain_pct": 0.5184000000000001,
+    "selfdis_pct": 1.9712525667351128
+   },
+   "min_high": {
+    "soc_pct": 96.52472114989733,
+    "drain_pct": 0.5184000000000001,
+    "selfdis_pct": 2.9568788501026693
+   },
+   "typ_low": {
+    "soc_pct": 97.97757371663245,
+    "drain_pct": 1.0368000000000002,
+    "selfdis_pct": 0.9856262833675564
+   },
+   "typ_base": {
+    "soc_pct": 96.99194743326488,
+    "drain_pct": 1.0368000000000002,
+    "selfdis_pct": 1.9712525667351128
+   },
+   "typ_high": {
+    "soc_pct": 96.00632114989733,
+    "drain_pct": 1.0368000000000002,
+    "selfdis_pct": 2.9568788501026693
+   },
+   "max_low": {
+    "soc_pct": 96.52605371663245,
+    "drain_pct": 2.4883200000000003,
+    "selfdis_pct": 0.9856262833675564
+   },
+   "max_base": {
+    "soc_pct": 95.54042743326488,
+    "drain_pct": 2.4883200000000003,
+    "selfdis_pct": 1.9712525667351128
+   },
+   "max_high": {
+    "soc_pct": 94.55480114989733,
+    "drain_pct": 2.4883200000000003,
+    "selfdis_pct": 2.9568788501026693
+   }
+  },
+  "problem_60d": {
+   "min_low": {
+    "soc_pct": 96.99194743326488,
+    "drain_pct": 1.0368000000000002,
+    "selfdis_pct": 1.9712525667351128
+   },
+   "min_base": {
+    "soc_pct": 95.02069486652978,
+    "drain_pct": 1.0368000000000002,
+    "selfdis_pct": 3.9425051334702257
+   },
+   "min_high": {
+    "soc_pct": 93.04944229979466,
+    "drain_pct": 1.0368000000000002,
+    "selfdis_pct": 5.9137577002053385
+   },
+   "typ_low": {
+    "soc_pct": 95.95514743326488,
+    "drain_pct": 2.0736000000000003,
+    "selfdis_pct": 1.9712525667351128
+   },
+   "typ_base": {
+    "soc_pct": 93.98389486652978,
+    "drain_pct": 2.0736000000000003,
+    "selfdis_pct": 3.9425051334702257
+   },
+   "typ_high": {
+    "soc_pct": 92.01264229979466,
+    "drain_pct": 2.0736000000000003,
+    "selfdis_pct": 5.9137577002053385
+   },
+   "max_low": {
+    "soc_pct": 93.05210743326488,
+    "drain_pct": 4.976640000000001,
+    "selfdis_pct": 1.9712525667351128
+   },
+   "max_base": {
+    "soc_pct": 91.08085486652978,
+    "drain_pct": 4.976640000000001,
+    "selfdis_pct": 3.9425051334702257
+   },
+   "max_high": {
+    "soc_pct": 89.10960229979466,
+    "drain_pct": 4.976640000000001,
+    "selfdis_pct": 5.9137577002053385
+   }
+  },
+  "rpug_total_90d": {
+   "min_low": {
+    "soc_pct": 95.48792114989733,
+    "drain_pct": 1.5552000000000001,
+    "selfdis_pct": 2.9568788501026693
+   },
+   "min_base": {
+    "soc_pct": 92.53104229979466,
+    "drain_pct": 1.5552000000000001,
+    "selfdis_pct": 5.9137577002053385
+   },
+   "min_high": {
+    "soc_pct": 89.574163449692,
+    "drain_pct": 1.5552000000000001,
+    "selfdis_pct": 8.870636550308008
+   },
+   "typ_low": {
+    "soc_pct": 93.93272114989733,
+    "drain_pct": 3.1104000000000003,
+    "selfdis_pct": 2.9568788501026693
+   },
+   "typ_base": {
+    "soc_pct": 90.97584229979466,
+    "drain_pct": 3.1104000000000003,
+    "selfdis_pct": 5.9137577002053385
+   },
+   "typ_high": {
+    "soc_pct": 88.018963449692,
+    "drain_pct": 3.1104000000000003,
+    "selfdis_pct": 8.870636550308008
+   },
+   "max_low": {
+    "soc_pct": 89.57816114989733,
+    "drain_pct": 7.46496,
+    "selfdis_pct": 2.9568788501026693
+   },
+   "max_base": {
+    "soc_pct": 86.62128229979466,
+    "drain_pct": 7.46496,
+    "selfdis_pct": 5.9137577002053385
+   },
+   "max_high": {
+    "soc_pct": 83.66440344969199,
+    "drain_pct": 7.46496,
+    "selfdis_pct": 8.870636550308008
+   }
+  }
+ },
+ "required_charge_for_90pct_after_90d_worst": 106.33559655030801,
+ "required_charge_for_90pct_after_90d_base": 103.37871770020534,
+ "max_days_100_to_90_maxdrain_base": 67.2710210475692,
+ "max_days_100_to_90_maxdrain_high": 55.09440669817659,
+ "ena_active_error": {
+  "min": {
+   "pct_per_day": 2.4192,
+   "days_100_to_60": 16.534391534391535,
+   "days_100_to_0": 41.335978835978835
+  },
+  "typ": {
+   "pct_per_day": 3.456,
+   "days_100_to_60": 11.574074074074074,
+   "days_100_to_0": 28.935185185185187
+  },
+  "max": {
+   "pct_per_day": 5.5296,
+   "days_100_to_60": 7.233796296296296,
+   "days_100_to_0": 18.08449074074074
+  }
+ },
+ "leop": {
+  "t_launch_to_deploy_h": 3.0,
+  "soc_launch_90d_maxdrain_base": 86.62128229979466,
+  "soc_sep_90d": 86.61091429979466,
+  "dep_drain_pct": 0.010368,
+  "hours_to_60_nogen_from_sep": 3.5481219066392877,
+  "hours_to_60_nogen_from_sim90": 4.0,
+  "hours_to_50_nogen_from_sep": 4.881455239972621,
+  "k_bol_w_m2": 291.20940241175003,
+  "body_cell_area_m2": 0.19799999999999998,
+  "mean_projected_area_m2": 0.049499999999999995,
+  "eclipse_fraction_worst": 0.372,
+  "gen_tumble_orbit_avg_w": 9.05253548337166,
+  "gen_bound_largest_face_w": 10.97277028287474,
+  "net_tumble_w": 1.5525354833716598
+ },
+ "standby_max_pct_per_day": 0.082944,
+ "extra_15min_timer_pct": 1.875,
+ "timers": {
+  "configured_s": 1800.0,
+  "cds_deployables_s": 1800.0,
+  "cds_rf_s": 2700.0,
+  "margin_deployables_s": 0.0,
+  "beacon_start_min_o1": 31.0,
+  "rf_shortfall_min": 14.0,
+  "settings": {
+   "0.0001": {
+    "set_for_30min_s": 1800.1800180018001,
+    "set_for_45min_s": 2700.2700270027003
+   },
+   "0.01": {
+    "set_for_30min_s": 1818.1818181818182,
+    "set_for_45min_s": 2727.2727272727275
+   },
+   "0.05": {
+    "set_for_30min_s": 1894.7368421052633,
+    "set_for_45min_s": 2842.105263157895
+   }
+  }
+ },
+ "checks": {
+  "drain_60d_max_Ah": 0.1728,
+  "drain_60d_max_Wh": 4.976640000000001,
+  "pct_via_Ah": 4.976640000000001,
+  "pct_via_Wh": 4.976640000000001,
+  "zero_drain_soc": 100.0
+ }
+}

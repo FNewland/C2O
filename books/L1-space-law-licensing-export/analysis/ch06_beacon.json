@@ -1,0 +1,186 @@
+{
+  "C6.1": {
+    "437.5": [
+      {
+        "el": 5.0,
+        "range_km": 2111.7,
+        "fspl_dB": 151.76,
+        "atm_dB": 1.15,
+        "gt": -9.5,
+        "cn0_dBHz": 61.19,
+        "ebn0_dB": 31.19,
+        "req_dB": 2.1,
+        "margin_dB": 29.09
+      },
+      {
+        "el": 10.0,
+        "range_km": 1726.8,
+        "fspl_dB": 150.01,
+        "atm_dB": 0.58,
+        "gt": -8.5,
+        "cn0_dBHz": 64.51,
+        "ebn0_dB": 34.51,
+        "req_dB": 2.1,
+        "margin_dB": 32.41
+      },
+      {
+        "el": 30.0,
+        "range_km": 931.3,
+        "fspl_dB": 144.65,
+        "atm_dB": 0.2,
+        "gt": -8.0,
+        "cn0_dBHz": 70.75,
+        "ebn0_dB": 40.75,
+        "req_dB": 2.1,
+        "margin_dB": 38.65
+      },
+      {
+        "el": 90.0,
+        "range_km": 513.0,
+        "fspl_dB": 139.47,
+        "atm_dB": 0.2,
+        "gt": -8.0,
+        "cn0_dBHz": 75.93,
+        "ebn0_dB": 45.93,
+        "req_dB": 2.1,
+        "margin_dB": 43.83
+      }
+    ],
+    "401.5": [
+      {
+        "el": 5.0,
+        "range_km": 2111.7,
+        "fspl_dB": 151.01,
+        "atm_dB": 1.15,
+        "gt": -9.5,
+        "cn0_dBHz": 61.94,
+        "ebn0_dB": 31.94,
+        "req_dB": 2.1,
+        "margin_dB": 29.84
+      },
+      {
+        "el": 10.0,
+        "range_km": 1726.8,
+        "fspl_dB": 149.27,
+        "atm_dB": 0.58,
+        "gt": -8.5,
+        "cn0_dBHz": 65.26,
+        "ebn0_dB": 35.26,
+        "req_dB": 2.1,
+        "margin_dB": 33.16
+      },
+      {
+        "el": 30.0,
+        "range_km": 931.3,
+        "fspl_dB": 143.9,
+        "atm_dB": 0.2,
+        "gt": -8.0,
+        "cn0_dBHz": 71.5,
+        "ebn0_dB": 41.5,
+        "req_dB": 2.1,
+        "margin_dB": 39.4
+      },
+      {
+        "el": 90.0,
+        "range_km": 513.0,
+        "fspl_dB": 138.72,
+        "atm_dB": 0.2,
+        "gt": -8.0,
+        "cn0_dBHz": 76.68,
+        "ebn0_dB": 46.68,
+        "req_dB": 2.1,
+        "margin_dB": 44.58
+      }
+    ],
+    "check_LINK_BUDGET_9.3_5deg_margin_dB": 29.09
+  },
+  "C6.2": {
+    "delta_fspl_dB_437.5_vs_401.5": 0.75,
+    "check_from_budget_5deg": 0.75,
+    "wavelength_437.5_m": 0.6852,
+    "wavelength_401.5_m": 0.7467,
+    "yagi_boom_scale_factor": 1.09
+  },
+  "C6.3": {
+    "sid11_bytes": 28,
+    "t_tx_s": 0.224,
+    "duty_pct": 0.75,
+    "orbit_avg_dc_W": 0.013,
+    "check_ttc_comment": "0.224 s every 30 s = 0.75 %, 0.013 W",
+    "emissions_per_day": 2880,
+    "rf_energy_per_day_J": 645.1
+  },
+  "C6.4": {
+    "separation_timer_s": 1800.0,
+    "separation_timer_min": 30.0,
+    "CDS_2.4.5_first_tx_min": 45.0,
+    "CDS_2.4.4_deploy_min": 30.0,
+    "shortfall_if_beacon_keys_at_timer_expiry_min": 15.0,
+    "timer_needed_s": 2700.0
+  },
+  "C6.5": {
+    "crossover_licensing_weight_A_eq_B": 0.278,
+    "weights": {
+      "licensing risk": 0.35,
+      "schedule": 0.2,
+      "link margin": 0.1,
+      "ground network": 0.2,
+      "design change": 0.15
+    },
+    "scores": {
+      "A 437.5 MHz, administration-directed": {
+        "licensing risk": 2,
+        "schedule": 2,
+        "link margin": 4,
+        "ground network": 5,
+        "design change": 5
+      },
+      "B 401.5 MHz space operation": {
+        "licensing risk": 4,
+        "schedule": 4,
+        "link margin": 4,
+        "ground network": 2,
+        "design change": 3
+      },
+      "C genuine amateur payload": {
+        "licensing risk": 3,
+        "schedule": 2,
+        "link margin": 4,
+        "ground network": 5,
+        "design change": 2
+      }
+    },
+    "totals": {
+      "A 437.5 MHz, administration-directed": 3.25,
+      "B 401.5 MHz space operation": 3.45,
+      "C genuine amateur payload": 3.15
+    },
+    "sensitivity_licensing_weight": {
+      "0.15": {
+        "A 437.5 MHz, administration-directed": 3.63,
+        "B 401.5 MHz space operation": 3.28,
+        "C genuine amateur payload": 3.2
+      },
+      "0.25": {
+        "A 437.5 MHz, administration-directed": 3.44,
+        "B 401.5 MHz space operation": 3.37,
+        "C genuine amateur payload": 3.17
+      },
+      "0.35": {
+        "A 437.5 MHz, administration-directed": 3.25,
+        "B 401.5 MHz space operation": 3.45,
+        "C genuine amateur payload": 3.15
+      },
+      "0.45": {
+        "A 437.5 MHz, administration-directed": 3.06,
+        "B 401.5 MHz space operation": 3.53,
+        "C genuine amateur payload": 3.13
+      },
+      "0.55": {
+        "A 437.5 MHz, administration-directed": 2.87,
+        "B 401.5 MHz space operation": 3.62,
+        "C genuine amateur payload": 3.1
+      }
+    }
+  }
+}

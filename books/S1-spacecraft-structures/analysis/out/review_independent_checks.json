@@ -1,0 +1,218 @@
+[
+  {
+    "check": "SpaceX MPE g rms (Ch2 WE2.3, H3.1)",
+    "chapter": 5.568,
+    "independent": 5.567822766518717,
+    "rel_diff": -3.183072580498916e-05,
+    "tol": 0.0005,
+    "pass": true,
+    "route": "scipy quad per segment"
+  },
+  {
+    "check": "Protoflight envelope g rms (Ch2/Ch13, H3.5)",
+    "chapter": 8.189,
+    "independent": 8.188900853081348,
+    "rel_diff": -1.2107329179629042e-05,
+    "tol": 0.0005,
+    "pass": true,
+    "route": "brentq crossings + quad"
+  },
+  {
+    "check": "Workmanship lower crossing (Ch2, Ch13)",
+    "chapter": 59.9,
+    "independent": 59.94076699971363,
+    "rel_diff": 0.0006805843023978698,
+    "tol": 0.001,
+    "pass": true,
+    "route": "brentq"
+  },
+  {
+    "check": "Workmanship upper crossing (Ch2, Ch13)",
+    "chapter": 667.3,
+    "independent": 667.3254614875233,
+    "rel_diff": 3.8155983101049166e-05,
+    "tol": 0.001,
+    "pass": true,
+    "route": "brentq"
+  },
+  {
+    "check": "Imager exact SDOF response g rms (WE 9.1)",
+    "chapter": 13.74,
+    "independent": 13.740794765506958,
+    "rel_diff": 5.7843195557367414e-05,
+    "tol": 0.001,
+    "pass": true,
+    "route": "scipy quad"
+  },
+  {
+    "check": "Imager 3-sigma interface force N (H5.4)",
+    "chapter": 444.0,
+    "independent": 444.3552062884409,
+    "rel_diff": 0.0008000141631552051,
+    "tol": 0.002,
+    "pass": true,
+    "route": "3 x Miles-scaled quad x m g0"
+  },
+  {
+    "check": "Wing panel SSSS first mode Hz (H4.5, WE 6.2)",
+    "chapter": 47.57,
+    "independent": 47.572623539672314,
+    "rel_diff": 5.515113879154443e-05,
+    "tol": 0.0005,
+    "pass": true,
+    "route": "separable FD Laplacian squared, Richardson"
+  },
+  {
+    "check": "Box beam X pinned, uniform mass Hz (WE 5.4)",
+    "chapter": 214.8,
+    "independent": 214.73665209964247,
+    "rel_diff": -0.0002949157372325031,
+    "tol": 0.002,
+    "pass": true,
+    "route": "Timoshenko simply supported mode, shear-corrected"
+  },
+  {
+    "check": "Rail-end bearing MoS_y (WE 4.3)",
+    "chapter": 35.6,
+    "independent": 35.6395099692436,
+    "rel_diff": 0.0011098305967302327,
+    "tol": 0.002,
+    "pass": true,
+    "route": "direct"
+  },
+  {
+    "check": "Problem 8.2 first mode Hz",
+    "chapter": 27.24,
+    "independent": 27.237973314379154,
+    "rel_diff": -7.440108740251117e-05,
+    "tol": 0.0005,
+    "pass": true,
+    "route": "quadratic in w^2"
+  },
+  {
+    "check": "Problem 8.2 first effective mass kg",
+    "chapter": 2.914,
+    "independent": 2.9142135623730954,
+    "rel_diff": 7.328839159067325e-05,
+    "tol": 0.0005,
+    "pass": true,
+    "route": "mode shape from row 2"
+  },
+  {
+    "check": "Deployed wing first mode Hz (WE 8.4)",
+    "chapter": 1.36,
+    "independent": 1.3591661845101475,
+    "rel_diff": -0.0006130996248916311,
+    "tol": 0.004,
+    "pass": true,
+    "route": "det(K - w2 M) polynomial"
+  },
+  {
+    "check": "Deployed wing second mode Hz (WE 8.4)",
+    "chapter": 9.04,
+    "independent": 9.04260546773998,
+    "rel_diff": 0.00028821545796249315,
+    "tol": 0.002,
+    "pass": true,
+    "route": "det(K - w2 M) polynomial"
+  },
+  {
+    "check": "Thermal preload change N (WE 7.2)",
+    "chapter": 131.0,
+    "independent": 131.00265985745452,
+    "rel_diff": 2.030425537799678e-05,
+    "tol": 0.005,
+    "pass": true,
+    "route": "delta_free / (1/kb + 1/kc)"
+  },
+  {
+    "check": "Sine burst transmissibility (WE 13.2)",
+    "chapter": 1.043,
+    "independent": 1.04344007648551,
+    "rel_diff": 0.0004219333513999459,
+    "tol": 0.001,
+    "pass": true,
+    "route": "transmissibility at r = 0.204"
+  },
+  {
+    "check": "Sine burst 5 % frequency limit Hz (WE 13.2)",
+    "chapter": 26.7,
+    "independent": 26.73821782844168,
+    "rel_diff": 0.0014313793423850554,
+    "tol": 0.02,
+    "pass": true,
+    "route": "brentq on full transmissibility"
+  },
+  {
+    "check": "Tank sphere radius mm (WE 12.1)",
+    "chapter": 51.13,
+    "independent": 51.13282717745439,
+    "rel_diff": 5.529390679415844e-05,
+    "tol": 0.0005,
+    "pass": true,
+    "route": "volume formula"
+  },
+  {
+    "check": "Cylinder hoop-stress MoS at burst (WE 12.1)",
+    "chapter": 3.87,
+    "independent": 3.8717948717948714,
+    "rel_diff": 0.0004637911614654407,
+    "tol": 0.003,
+    "pass": true,
+    "route": "p r / t"
+  },
+  {
+    "check": "Disposal burn accumulated momentum N m s (WE 12.3)",
+    "chapter": 0.365,
+    "independent": 0.3644783999999999,
+    "rel_diff": -0.001429041095890593,
+    "tol": 0.01,
+    "pass": true,
+    "route": "cross product r x F, time integral"
+  },
+  {
+    "check": "Burn-wire lumped time to 250 C s (WE 11.2)",
+    "chapter": 0.85,
+    "independent": 0.8516839583606015,
+    "rel_diff": 0.0019811274830606285,
+    "tol": 0.015,
+    "pass": true,
+    "route": "ODE with R(T) and radiation"
+  },
+  {
+    "check": "Wet mass kg (H1.1)",
+    "chapter": 12.4,
+    "independent": 12.4,
+    "rel_diff": 0.0,
+    "tol": 0.0001,
+    "pass": true,
+    "route": "sum of Table 1.1"
+  },
+  {
+    "check": "Wet CG y mm (H1b.1)",
+    "chapter": -5.1,
+    "independent": -5.141129032258064,
+    "rel_diff": 0.008064516129032239,
+    "tol": 0.01,
+    "pass": true,
+    "route": "moment sum over Table 1.1"
+  },
+  {
+    "check": "Wet CG z mm (H1b.1)",
+    "chapter": 0.4,
+    "independent": 0.41209677419354834,
+    "rel_diff": 0.030241935483870802,
+    "tol": 0.05,
+    "pass": true,
+    "route": "moment sum over Table 1.1 (panels at face centres)"
+  },
+  {
+    "check": "Interface SRS at 300 Hz g (WE 2.4)",
+    "chapter": 159.9,
+    "independent": 159.85236737569014,
+    "rel_diff": -0.0002978900832387098,
+    "tol": 0.001,
+    "pass": true,
+    "route": "log-log interpolation"
+  }
+]

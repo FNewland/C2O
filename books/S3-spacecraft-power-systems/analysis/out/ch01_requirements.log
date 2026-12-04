@@ -1,0 +1,57 @@
+peak_bus_power_W                                           62 W       OBC+RX+TX HIGH+payload imaging+cooler+AOCS FINE+bat heater
+peak_over_orbit_average                                2.7074         
+peak_current_at_24V_A                                  2.5833 A       
+peak_current_at_33.6V_A                                1.8452 A       
+energy_per_orbit_load_Wh                               36.063 Wh      
+eclipse_energy_Wh                                      13.336 Wh      22.9 W x longest eclipse
+eclipse_DoD                                           0.13336         
+string_cell_area_m2                                  0.054324 m2      
+G_EOL_worst_W                                          45.669 W       
+G_EOL_maxecl_W                                         47.708 W       
+dG_one_wing_string_W                                   8.0212 W       
+G_EOL_worst_one_string_lost_W                          37.648 W       
+R1_ratio_nominal                                        1.644         requirement >= 1.05
+R2_ratio_nominal_imaging                               1.4207         requirement >= 1.05
+G_EOL_worst_sectionA_lost_W                            23.489 W       eps_basic string A (+X,+Y,+Z,+Y wing) failed
+ratio_sectionA_lost                                    1.0257         
+cycles_3yr                                              16699 cycles  
+DoD_margin_vs_limit                                    2.6244         limit/actual
+cycle_life_screen                                       27285 cycles  D1 fit N = 618 DoD^-1.88
+safe_load_W                                            14.635 W       OBC+RX+AOCS COARSE_SUN+TX LOW x duty+bat heater
+bus_one_cell_short_full_V                                29.4 V       
+headroom_to_UV_V                                            1 V       
+SoC_at_UV_with_7_cells                                0.88095         linear OCV of 7 cells
+leop_tumble_gen_W                                      9.2607 W       
+leop_unswitched_W                                         7.5 W       
+leop_ratio                                             1.2348         
+margin_GSFC_worst                                     0.49857         (available - required)/available
+margin_ratio_worst                                    0.99428         available/required - 1
+energy_margin_Wh_worst                                 35.857 Wh      
+margin_GSFC_maxecl                                       0.52         (available - required)/available
+margin_ratio_maxecl                                    1.0833         available/required - 1
+energy_margin_Wh_maxecl                                39.068 Wh      
+GSFC_5pct_equiv_ratio                                  1.0526         G >= L/(1-0.05)
+P_G_needed_5pct_ratio_form_W                           24.045 W       
+P_G_needed_5pct_GSFC_form_W                            24.105 W       
+P_margin_GSFC_imaging_worst                           0.41974         
+P_peak_10min_eclipse_Wh                                10.333 Wh      
+P_peak_10min_eclipse_DoD                              0.10333         
+P_eclipse_with_peak_Wh                                 19.853 Wh      longest eclipse, 10 min of peak replacing nominal
+P_eclipse_with_peak_DoD                               0.19853         
+P_obc_trip_power_W                                       57.6 W       2.0 A x 28.8 V
+P_obc_trip_150pct_at_24V_A                              0.375 A       
+  OC obc          Pmax   6.0 W  I24 0.250 A  I33.6 0.179 A  trip 2.0 A  ratio 8.00-11.20
+  OC ttc_rx       Pmax   1.5 W  I24 0.062 A  I33.6 0.045 A  trip 0.3 A  ratio 4.80-6.72
+  OC ttc_tx       Pmax  11.0 W  I24 0.458 A  I33.6 0.327 A  trip 1.0 A  ratio 2.18-3.05
+  OC payload      Pmax   5.5 W  I24 0.229 A  I33.6 0.164 A  trip 2.5 A  ratio 10.91-15.27
+  OC fpa_cooler   Pmax  15.0 W  I24 0.625 A  I33.6 0.446 A  trip 1.0 A  ratio 1.60-2.24
+  OC htr_bat      Pmax   8.0 W  I24 0.333 A  I33.6 0.238 A  trip 0.5 A  ratio 1.50-2.10
+  OC htr_obc      Pmax   4.0 W  I24 0.167 A  I33.6 0.119 A  trip 0.3 A  ratio 1.80-2.52
+  OC aocs_wheels  Pmax  15.0 W  I24 0.625 A  I33.6 0.446 A  trip 0.8 A  ratio 1.28-1.79
+  OC prop         Pmax  14.0 W  I24 0.583 A  I33.6 0.417 A  trip 0.8 A  ratio 1.37-1.92
+jacklin_entries                                           199         
+jacklin_power_keyword                                      30         entries mentioning power/battery/solar/charge/electrical
+jacklin_no_contact_unknown                                 89         of the rest: no signal / presumed failure
+jacklin_other                                              80         
+jacklin_power_share_all                               0.15075         
+jacklin_power_share_of_known                          0.27273         excluding no-contact/unknown

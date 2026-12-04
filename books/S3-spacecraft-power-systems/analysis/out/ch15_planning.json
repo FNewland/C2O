@@ -1,0 +1,162 @@
+{
+ "I_at_UV_A": {
+  "value": 0.8063380281690141,
+  "unit": "A",
+  "note": ""
+ },
+ "OCV_at_UV_loaded_V": {
+  "value": 28.658028169014084,
+  "unit": "V",
+  "note": ""
+ },
+ "SoC_UV_loaded_pct": {
+  "value": 48.521126760563384,
+  "unit": "%",
+  "note": ""
+ },
+ "eclipse_min": {
+  "value": 34.938827759999995,
+  "unit": "min",
+  "note": ""
+ },
+ "survival_eclipse_Wh": {
+  "value": 7.0692894834399995,
+  "unit": "Wh",
+  "note": ""
+ },
+ "floor_BOL_pct": {
+  "value": 61.590416244003386,
+  "unit": "%",
+  "note": ""
+ },
+ "floor_BOL_rounded_pct": {
+  "value": 62.0,
+  "unit": "%",
+  "note": ""
+ },
+ "floor_EOL_fade20_pct": {
+  "value": 63.35773861486338,
+  "unit": "%",
+  "note": "survival eclipse on 80 Wh"
+ },
+ "floor_minus_COM001_pct": {
+  "value": 12.0,
+  "unit": "points",
+  "note": "COM-001 step 6: end-of-eclipse SoC > 50 %"
+ },
+ "COM001_margin_over_UV_pts": {
+  "value": 4.200000000000003,
+  "unit": "points",
+  "note": "open-circuit flag 45.8 % (H7.4)"
+ },
+ "nominal_min_over_floor_pts": {
+  "value": 24.86,
+  "unit": "points",
+  "note": "N11.5"
+ },
+ "max_single_eclipse_load_from_full_W": {
+  "value": 65.25691175621745,
+  "unit": "W",
+  "note": "peak bus 62.0 W (ch01)"
+ },
+ "imaging_continuous_orbits_above_floor": {
+  "value": 4.0,
+  "unit": "orbits",
+  "note": "simulator, from 90 %"
+ },
+ "gen_BOL_measured_basis_W": {
+  "value": 49.15809184999815,
+  "unit": "W",
+  "note": ""
+ },
+ "duty_BOL_pct": {
+  "value": 90.41151207090965,
+  "unit": "%",
+  "note": ""
+ },
+ "gen_EOL_measured_basis_W": {
+  "value": 45.10254927237331,
+  "unit": "W",
+  "note": ""
+ },
+ "duty_EOL_pct": {
+  "value": 75.11335070680236,
+  "unit": "%",
+  "note": ""
+ },
+ "gen_5yr_measured_basis_W": {
+  "value": 42.39885422062341,
+  "unit": "W",
+  "note": ""
+ },
+ "duty_5yr_pct": {
+  "value": 64.91457646406415,
+  "unit": "%",
+  "note": ""
+ },
+ "anchored_soc_at_24V_pct": {
+  "value": 11.093808145108344,
+  "unit": "%",
+  "note": ""
+ },
+ "energy_below_24V_Wh": {
+  "value": 8.628422422779005,
+  "unit": "Wh",
+  "note": ""
+ },
+ "passivation_hours_tx_on": {
+  "value": 5.6,
+  "unit": "h",
+  "note": "70 Wh from 70 % on the linear (energy) model"
+ },
+ "passivation_hours_tx_off": {
+  "value": 9.333333333333334,
+  "unit": "h",
+  "note": "70 Wh from 70 % on the linear (energy) model"
+ },
+ "p15_3_apparent_rate_pct_per_yr": {
+  "value": -5.964073842302881,
+  "unit": "%/yr",
+  "note": "raw generation, day 90 to day 345 of the simulator year"
+ },
+ "p15_6_gen_implied_W": {
+  "value": 38.85758191516383,
+  "unit": "W",
+  "note": ""
+ },
+ "p15_6_K_ratio": {
+  "value": 0.8508338496860921,
+  "unit": "",
+  "note": ""
+ },
+ "p15_6_z": {
+  "value": -3.1863070308119625,
+  "unit": "sigma",
+  "note": ""
+ },
+ "p15_2_reported_capacity_Ah": {
+  "value": 2.3774294224829746,
+  "unit": "Ah",
+  "note": ""
+ },
+ "noise_ratio_A_over_B": {
+  "value": 2.4180517184838353,
+  "unit": "",
+  "note": ""
+ },
+ "swing_ratio_B_over_A": {
+  "value": 2.65469932921237,
+  "unit": "",
+  "note": ""
+ },
+ "eol_gain_if_fitted_rate": {
+  "value": 0.05795224069240246,
+  "unit": "",
+  "note": "fitted 1-yr rate vs config age factor"
+ },
+ "planner_minus_measured_duty_pts": {
+  "value": 1.8866492931976353,
+  "unit": "points",
+  "note": ""
+ }
+}

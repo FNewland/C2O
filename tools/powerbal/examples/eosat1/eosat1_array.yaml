@@ -1,0 +1,25 @@
+schema: c2o.powerbal.array/1
+title: EOSAT-1 array, NOMINAL nadir attitude with SADA-tracked wings (S3 H1-H3)
+source: eosat1            # eps.yaml loss stack and panels, orbit.yaml TLE, via c2o_core.eosat1
+orbit:
+  altitude: tle           # a - R_eq from the TLE mean motion (493.8 km), as S3 ch. 2
+  node_rate: j2
+  eclipse_model: cylindrical
+  cases: [worst_beta, max_eclipse]
+expect:
+  period_min: {value: 94.49, tol_abs: 0.005, source: S3 H1.1}
+  beta_abs_min_deg: {value: 20.62, tol_abs: 0.01, source: "S3 H1.4 (20.62 deg)"}
+  beta_abs_max_deg: {value: 30.66, tol_abs: 0.01, source: "S3 H1.4 (30.66 deg)"}
+  f_ecl_min: {value: 0.35756, tol_abs: 0.00002, source: S3 H1.6}
+  f_ecl_max: {value: 0.36981, tol_abs: 0.00002, source: S3 H1.6}
+  K_BOL_W_m2: {value: 291.21, tol_abs: 0.01, source: S3 H2.1}
+  age_factor_EOL: {value: 0.9175, tol_abs: 1.0e-9, source: S3 H2.2}
+  K_EOL_W_m2: {value: 267.18, tol_abs: 0.01, source: S3 H2.3}
+  gen_BOL_worst_beta_W: {value: 49.776, tol_abs: 0.002, source: S3 H3.1}
+  gen_EOL_worst_beta_W: {value: 45.669, tol_abs: 0.002, source: S3 H3.2}
+  gen_BOL_max_eclipse_W: {value: 51.998, tol_abs: 0.002, source: S3 H3.3}
+  gen_EOL_max_eclipse_W: {value: 47.708, tol_abs: 0.002, source: S3 H3.4}
+  wings_BOL_normal_W: {value: 69.89, tol_abs: 0.005, source: S3 H3.5}
+  peak_BOL_beta0_W: {value: 88.132, tol_abs: 0.002, source: "S3 ch. 2 P_peak_BOL_beta0"}
+  tumbling_body_BOL_worst_beta_W: {value: 9.2607, tol_abs: 0.0005, source: "S3 ch. 2 tumble_body_only_BOL_worst_beta"}
+  tumbling_body_BOL_worst_beta_sim_law_W: {value: 7.9661, tol_abs: 0.0005, source: "S3 ch. 2 (simulator law with |cos beta|)"}

@@ -1,0 +1,173 @@
+{
+  "scenarios": {
+    "S1 E-2 baseline: US rideshare from a US site, US broker": {
+      "launching_states": [
+        "Canada",
+        "United States"
+      ],
+      "basis": {
+        "Canada": "P",
+        "United States": "FLPT"
+      },
+      "rests_only_on_contestable_attribution": [
+        "Canada"
+      ],
+      "n_launching_states_certain": 1,
+      "n_launching_states_max": 2
+    },
+    "S2 Indian launch from Sriharikota, contract with the Indian launch company": {
+      "launching_states": [
+        "Canada",
+        "India"
+      ],
+      "basis": {
+        "Canada": "P",
+        "India": "FLT"
+      },
+      "rests_only_on_contestable_attribution": [
+        "Canada"
+      ],
+      "n_launching_states_certain": 1,
+      "n_launching_states_max": 2
+    },
+    "S3 Canadian launcher from a Canadian site (Bill C-28 in force)": {
+      "launching_states": [
+        "Canada"
+      ],
+      "basis": {
+        "Canada": "FLPT"
+      },
+      "rests_only_on_contestable_attribution": [],
+      "n_launching_states_certain": 1,
+      "n_launching_states_max": 1
+    },
+    "S4 US-built launcher operated by a US company from a Canadian site": {
+      "launching_states": [
+        "Canada",
+        "United States"
+      ],
+      "basis": {
+        "Canada": "FPT",
+        "United States": "L"
+      },
+      "rests_only_on_contestable_attribution": [],
+      "n_launching_states_certain": 2,
+      "n_launching_states_max": 2
+    },
+    "S5 US rideshare from a US site, broker incorporated in a third State X": {
+      "launching_states": [
+        "Canada",
+        "State X",
+        "United States"
+      ],
+      "basis": {
+        "Canada": "P",
+        "State X": "P",
+        "United States": "FLT"
+      },
+      "rests_only_on_contestable_attribution": [
+        "Canada",
+        "State X"
+      ],
+      "n_launching_states_certain": 1,
+      "n_launching_states_max": 3
+    },
+    "S6 D1 Problem 3.8: Indian launch, contract brokered by a Dutch company": {
+      "launching_states": [
+        "Canada",
+        "India",
+        "Netherlands"
+      ],
+      "basis": {
+        "Canada": "P",
+        "India": "FLT",
+        "Netherlands": "P"
+      },
+      "rests_only_on_contestable_attribution": [
+        "Canada",
+        "Netherlands"
+      ],
+      "n_launching_states_certain": 1,
+      "n_launching_states_max": 3
+    }
+  },
+  "damage_cases": {
+    "D1 fragment of EOSAT-1 damages property in a third State Z (party)": "Art. II absolute; Art. V joint and several among all launching States; claim by Z (Art. VIII) through diplomatic channels (Art. IX)",
+    "D2 EOSAT-1 collides with a satellite of State Y in orbit": "Art. III fault-based; Y must prove fault of the launching State or of persons for whom it is responsible",
+    "D3 debris from D2 falls on State Z": "Art. IV(1)(a) absolute and joint-and-several for the launching States of both satellites; burden shared by fault (Art. IV(2))",
+    "D4 fragment damages a Canadian farm (Canada a launching State)": "Art. VII(a): Convention does not apply to damage to nationals of that launching State; domestic law governs"
+  },
+  "claims_timeline": {
+    "illustrative_damage_date": "2027-01-01",
+    "latest_claim_presentation": "2028-01-01",
+    "earliest_commission_request_if_no_settlement": "2029-01-01",
+    "commission_established_at_latest": "2029-07-01",
+    "award_due_at_latest": "2030-07-01",
+    "total_months": 42,
+    "total_days": 1277,
+    "check_years": 3.5
+  },
+  "status_2026": {
+    "OST": {
+      "adopted": "1966-12-19",
+      "in_force": "1967-10-10",
+      "R": 118,
+      "S": 23
+    },
+    "ARRA": {
+      "adopted": "1967-12-19",
+      "in_force": "1968-12-03",
+      "R": 100,
+      "S": 23
+    },
+    "LIAB": {
+      "adopted": "1971-11-29",
+      "in_force": "1972-09-01",
+      "R": 100,
+      "S": 18
+    },
+    "REG": {
+      "adopted": "1974-11-12",
+      "in_force": "1976-09-15",
+      "R": 77,
+      "S": 3
+    },
+    "MOON": {
+      "adopted": "1979-12-05",
+      "in_force": "1984-07-11",
+      "R": 17,
+      "S": 4
+    }
+  },
+  "status_2025_parties": {
+    "OST": 116,
+    "ARRA": 100,
+    "LIAB": 100,
+    "REG": 76,
+    "MOON": 17
+  },
+  "change_2025_to_2026": {
+    "OST": 2,
+    "ARRA": 0,
+    "LIAB": 0,
+    "REG": 1,
+    "MOON": 0
+  },
+  "adoption_to_force_years": {
+    "OST": 0.81,
+    "ARRA": 0.96,
+    "LIAB": 0.76,
+    "REG": 1.84,
+    "MOON": 4.6
+  },
+  "country_rows_2026": {
+    "Canada": "R R R R -",
+    "United States": "R R R R -",
+    "United Kingdom": "R R R R -",
+    "Denmark": "R R R R -",
+    "Norway": "R R R R -",
+    "India": "R R R R S",
+    "Australia": "R R R R R",
+    "Chile": "R R R R R"
+  }
+}

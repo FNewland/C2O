@@ -1,0 +1,48 @@
+sim_wing_T_min                                -48.98 degC sunlit, settled orbit
+sim_wing_T_max                                 56.95 degC 
+sim_wing_T_sunlit_mean                         31.59 degC eps.yaml array_temp_sunlit_c = 65
+sim_wing_T_eclipse_min                        -49.34 degC EXT-S3-07 assumes -60
+sim_bus_V_min                                  32.37 V    
+sim_bus_V_max                                  33.43 V    
+sim_bus_V_sunlit_mean                          33.26 V    
+E_mppt18_EOL_Wh                                16.32 Wh   per string per orbit
+E_det18_EOL_Wh                                 14.46 Wh   
+E_det12_EOL_Wh                                 1.108 Wh   
+E_det13_EOL_Wh                                 2.744 Wh   
+E_det14_EOL_Wh                                 5.207 Wh   
+E_det15_EOL_Wh                                 12.43 Wh   
+E_det16_EOL_Wh                                 14.16 Wh   
+E_det17_EOL_Wh                                 14.42 Wh   
+E_det18_EOL_Wh                                 14.46 Wh   
+det_best_N_EOL                                    16 cells max energy per cell
+mppt_gain_vs_det18_EOL                         0.128      
+mppt_gain_vs_bestdet_per_cell_EOL            0.02416      equal cell count
+E_mppt18_BOL_Wh                                 17.9 Wh   per string per orbit
+E_det18_BOL_Wh                                 14.99 Wh   
+E_det12_BOL_Wh                                 2.195 Wh   
+E_det13_BOL_Wh                                 4.374 Wh   
+E_det14_BOL_Wh                                 11.75 Wh   
+E_det15_BOL_Wh                                 14.58 Wh   
+E_det16_BOL_Wh                                 14.93 Wh   
+E_det17_BOL_Wh                                 14.98 Wh   
+E_det18_BOL_Wh                                 14.99 Wh   
+det_best_N_BOL                                    15 cells max energy per cell
+mppt_gain_vs_det18_BOL                        0.1946      
+mppt_gain_vs_bestdet_per_cell_BOL            0.02311      equal cell count
+E_mppt18_EOL_bus28.8_Wh                        16.32 Wh   
+E_det16_EOL_bus28.8_Wh                         12.53 Wh   
+det_best_N_EOL_bus28.8                            14 cells 
+mppt_gain_vs_det16_per_cell_EOL_bus28.8       0.1574      
+E_mppt18_EOL_bus26.0_Wh                        16.32 Wh   
+E_det16_EOL_bus26.0_Wh                         11.32 Wh   
+det_best_N_EOL_bus26.0                            14 cells 
+mppt_gain_vs_det16_per_cell_EOL_bus26.0       0.2815      
+E_mppt18_EOL_65C_Wh                            15.02 Wh   
+E_det16_EOL_65C_Wh                             13.37 Wh   
+mppt_gain_vs_det16_per_cell_EOL_65C        -0.001401      
+limit_det_over_mppt_at_vmp                     1.031      expect 1/0.97 = 1.0309
+det16_wing_string_I_full_bus_A                0.4442 A    
+det16_wings_P_at_full_bus_W                    59.35 W    
+det_shunt_P_full_battery_W                     36.45 W    if the body faces carry nothing; upper bound
+str18_Voc_cold_sim_V                           56.95 V    T = -49.3 C
+str18_Voc_cold_ext07_V                          58.1 V    T = -60.0 C

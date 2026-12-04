@@ -1,0 +1,6 @@
+{'tc_frame_bytes': 32, 'blocks': 5, 'fill_bytes': 3, 'cltu_bytes': 50, 'cltu_bytes_smo_rfsim': 50, 'duration_s': 0.1, 'efficiency': 0.64, 'ebn0_99_sec': 6.760292559531809, 'ebn0_999_sec': 7.650449073648597, 'accept_at_9p6_sec': np.float64(0.9999990747118983), 'ebn0_99_det': 9.027114228860103, 'ebn0_999_det': 10.081524492884391, 'accept_at_9p6_det': np.float64(0.9969377877895677)}
+{'tc_frame_bytes': 1024, 'blocks': 147, 'fill_bytes': 5, 'cltu_bytes': 1186, 'cltu_bytes_smo_rfsim': 1186, 'duration_s': 2.372, 'efficiency': 0.863406408094435, 'ebn0_99_sec': 8.010494408316386, 'ebn0_999_sec': 8.698488997443224, 'accept_at_9p6_sec': np.float64(0.9999727968872348), 'ebn0_99_det': 10.499525871324424, 'ebn0_999_det': 11.284599280351827, 'accept_at_9p6_det': np.float64(0.9137784206869228)}
+p_bit at 49.3 dB: 0.000e+00
+margin over 99 % acceptance (32 B, SEC): 42.5 dB
+P(>=3 errors in a block) at 9.6 dB: 3.66e-11; at 6 dB: 4.86e-04
+smo_rfsim BCH corrected 64/64 single-bit errors

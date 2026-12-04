@@ -1,0 +1,526 @@
+{
+  "generated": "2026-12-04T04:30:24+00:00",
+  "config_dir": "sim/configs/eosat1",
+  "H1": {
+    "inputs": {
+      "altitude_km": 513.0,
+      "pixel_pitch_um": 5.5,
+      "focal_length_mm": 84.5,
+      "pixels_across_track": 8192
+    },
+    "gsd_nadir_m": 33.39,
+    "gsd_check_ifov_m": 33.39,
+    "ifov_urad": 65.09,
+    "full_fov_deg": 29.856,
+    "swath_flat_km": 273.5,
+    "swath_spherical_km": 274.3,
+    "edge_elevation_deg": 73.8
+  },
+  "H2": {
+    "alpha": 0.35,
+    "frame_overhead": 1.00723,
+    "links": [
+      {
+        "link": "S-band SAFE",
+        "f_MHz": 2200.0,
+        "bps": 1000,
+        "mod": "BPSK",
+        "coding": "CONV_RS",
+        "Rs_sps": 2303.5,
+        "occupied_bw_Hz": 3110.0,
+        "bw99_check_Hz": 2687.0,
+        "designator": "3K11G1D"
+      },
+      {
+        "link": "S-band LOW",
+        "f_MHz": 2200.0,
+        "bps": 16000,
+        "mod": "BPSK",
+        "coding": "CONV_RS",
+        "Rs_sps": 36856.4,
+        "occupied_bw_Hz": 49756.0,
+        "bw99_check_Hz": 42999.0,
+        "designator": "49K8G1D"
+      },
+      {
+        "link": "S-band HIGH",
+        "f_MHz": 2200.0,
+        "bps": 128000,
+        "mod": "QPSK",
+        "coding": "RS",
+        "Rs_sps": 73712.7,
+        "occupied_bw_Hz": 99512.0,
+        "bw99_check_Hz": 85997.0,
+        "designator": "99K5G1D"
+      },
+      {
+        "link": "UHF beacon",
+        "f_MHz": 437.5,
+        "bps": 1000,
+        "mod": "BPSK",
+        "coding": "CONV_RS [ASSUMPTION: as SAFE rung, coding_gain_db 7.5]",
+        "Rs_sps": 2303.5,
+        "occupied_bw_Hz": 3110.0,
+        "bw99_check_Hz": 2687.0,
+        "designator": "3K11G1D"
+      }
+    ],
+    "config_comment_kHz": [
+      3.1,
+      50,
+      100
+    ]
+  },
+  "H3": {
+    "sc_gain_dbi": 3.0,
+    "rows": [
+      {
+        "link": "S-band SAFE",
+        "pa": "LOW",
+        "eirp_dbw": 3.0,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -134.5,
+            "limit": -154.0,
+            "excess_dB": 19.5
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -132.7,
+            "limit": -151.5,
+            "excess_dB": 18.8
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -128.5,
+            "limit": -144.0,
+            "excess_dB": 15.5
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -124.9,
+            "limit": -144.0,
+            "excess_dB": 19.1
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -122.2,
+            "limit": -144.0,
+            "excess_dB": 21.8
+          }
+        ]
+      },
+      {
+        "link": "S-band SAFE",
+        "pa": "NOMINAL",
+        "eirp_dbw": 6.01,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -131.5,
+            "limit": -154.0,
+            "excess_dB": 22.5
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -129.7,
+            "limit": -151.5,
+            "excess_dB": 21.8
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -125.5,
+            "limit": -144.0,
+            "excess_dB": 18.5
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -121.9,
+            "limit": -144.0,
+            "excess_dB": 22.1
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -119.2,
+            "limit": -144.0,
+            "excess_dB": 24.8
+          }
+        ]
+      },
+      {
+        "link": "S-band SAFE",
+        "pa": "HIGH",
+        "eirp_dbw": 9.99,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -127.5,
+            "limit": -154.0,
+            "excess_dB": 26.5
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -125.7,
+            "limit": -151.5,
+            "excess_dB": 25.8
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -121.5,
+            "limit": -144.0,
+            "excess_dB": 22.5
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -117.9,
+            "limit": -144.0,
+            "excess_dB": 26.1
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -115.2,
+            "limit": -144.0,
+            "excess_dB": 28.8
+          }
+        ]
+      },
+      {
+        "link": "S-band LOW",
+        "pa": "LOW",
+        "eirp_dbw": 3.0,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -144.1,
+            "limit": -154.0,
+            "excess_dB": 9.9
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -142.4,
+            "limit": -151.5,
+            "excess_dB": 9.1
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -138.1,
+            "limit": -144.0,
+            "excess_dB": 5.9
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -134.5,
+            "limit": -144.0,
+            "excess_dB": 9.5
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -131.8,
+            "limit": -144.0,
+            "excess_dB": 12.2
+          }
+        ]
+      },
+      {
+        "link": "S-band LOW",
+        "pa": "NOMINAL",
+        "eirp_dbw": 6.01,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -141.1,
+            "limit": -154.0,
+            "excess_dB": 12.9
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -139.4,
+            "limit": -151.5,
+            "excess_dB": 12.1
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -135.1,
+            "limit": -144.0,
+            "excess_dB": 8.9
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -131.5,
+            "limit": -144.0,
+            "excess_dB": 12.5
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -128.8,
+            "limit": -144.0,
+            "excess_dB": 15.2
+          }
+        ]
+      },
+      {
+        "link": "S-band LOW",
+        "pa": "HIGH",
+        "eirp_dbw": 9.99,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -137.1,
+            "limit": -154.0,
+            "excess_dB": 16.9
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -135.4,
+            "limit": -151.5,
+            "excess_dB": 16.1
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -131.1,
+            "limit": -144.0,
+            "excess_dB": 12.9
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -127.6,
+            "limit": -144.0,
+            "excess_dB": 16.4
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -124.8,
+            "limit": -144.0,
+            "excess_dB": 19.2
+          }
+        ]
+      },
+      {
+        "link": "S-band HIGH",
+        "pa": "LOW",
+        "eirp_dbw": 3.0,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -147.1,
+            "limit": -154.0,
+            "excess_dB": 6.9
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -145.4,
+            "limit": -151.5,
+            "excess_dB": 6.1
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -141.1,
+            "limit": -144.0,
+            "excess_dB": 2.9
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -137.6,
+            "limit": -144.0,
+            "excess_dB": 6.4
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -134.8,
+            "limit": -144.0,
+            "excess_dB": 9.2
+          }
+        ]
+      },
+      {
+        "link": "S-band HIGH",
+        "pa": "NOMINAL",
+        "eirp_dbw": 6.01,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -144.1,
+            "limit": -154.0,
+            "excess_dB": 9.9
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -142.4,
+            "limit": -151.5,
+            "excess_dB": 9.1
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -138.1,
+            "limit": -144.0,
+            "excess_dB": 5.9
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -134.5,
+            "limit": -144.0,
+            "excess_dB": 9.5
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -131.8,
+            "limit": -144.0,
+            "excess_dB": 12.2
+          }
+        ]
+      },
+      {
+        "link": "S-band HIGH",
+        "pa": "HIGH",
+        "eirp_dbw": 9.99,
+        "points": [
+          {
+            "el_deg": 5.0,
+            "range_km": 2111.7,
+            "pfd": -140.1,
+            "limit": -154.0,
+            "excess_dB": 13.9
+          },
+          {
+            "el_deg": 10.0,
+            "range_km": 1726.8,
+            "pfd": -138.4,
+            "limit": -151.5,
+            "excess_dB": 13.1
+          },
+          {
+            "el_deg": 25.0,
+            "range_km": 1055.9,
+            "pfd": -134.1,
+            "limit": -144.0,
+            "excess_dB": 9.9
+          },
+          {
+            "el_deg": 45.0,
+            "range_km": 700.3,
+            "pfd": -130.6,
+            "limit": -144.0,
+            "excess_dB": 13.4
+          },
+          {
+            "el_deg": 90.0,
+            "range_km": 513.0,
+            "pfd": -127.9,
+            "limit": -144.0,
+            "excess_dB": 16.1
+          }
+        ]
+      }
+    ],
+    "worst_excess_dB": 28.8,
+    "nominal_backoff_needed_dB": {
+      "S-band SAFE": 24.8,
+      "S-band LOW": 15.2,
+      "S-band HIGH": 12.2
+    },
+    "pa_cap_for_compliance_W": {
+      "S-band SAFE": 0.0066,
+      "S-band LOW": 0.0604,
+      "S-band HIGH": 0.1205
+    },
+    "O1_margins_at_NOMINAL_dB": {
+      "LOW_30deg_min": 47.5,
+      "HIGH_30deg_min": 36.9,
+      "worst_5deg": 26.0
+    },
+    "margin_after_backoff_dB": {
+      "LOW_30deg_min_dB": 32.3,
+      "HIGH_30deg_min_dB": 24.7,
+      "HIGH_5deg_worst_dB": 13.8
+    },
+    "check_nadir_safe_nominal_hand_dBWm2": -119.18,
+    "check_spreading_loss_nadir_dB": 125.19,
+    "check_slant_5deg_km": 2111.7
+  },
+  "H4": {
+    "inputs": {
+      "B_kg_m2": 77.9,
+      "solar_min_scale": 0.35,
+      "h_km": 513.0,
+      "perigee_disposal_km": 390.0,
+      "dv_capability_mps_config": 66.9,
+      "dv_reserve_policy_mps": 38.0
+    },
+    "dv_disposal_mps": 34.32,
+    "dv_check_linear_mps": 33.94,
+    "natural_mean_yr": 4.95,
+    "natural_solmin_yr": 14.15,
+    "disposal_mean_yr": 1.46,
+    "disposal_solmin_yr": 4.17,
+    "config_values": {
+      "natural_mean": 5.0,
+      "natural_solmin": 14.2,
+      "disposal_mean": 1.5,
+      "disposal_solmin": 4.2,
+      "dv": 34.3
+    },
+    "check_rho_513": 5.683079202825133e-13,
+    "check_initial_decay_km_per_day": 0.033,
+    "meets_5yr_after_disposal_solmin": true,
+    "meets_25yr_natural_solmin": true
+  },
+  "H5": {
+    "calendar": {
+      "T0_launch_and_BIU": "2026-08-20",
+      "RR9.1_API_earliest": "2019-08-20",
+      "RR9.1_API_preferably_by": "2024-08-20",
+      "RR11.25_notification_earliest": "2023-08-20",
+      "ISED_op_licence_by_T0_minus_60d": "2026-06-21",
+      "ISED_application_by_(126d service standard)": "2026-02-15",
+      "ISED_application_no_later_than_6mo_after_ITU_filing_so_filing_after": "2025-08-16",
+      "RSSSA_complete_application_by_(180d)": "2025-12-23"
+    },
+    "D19_binding_from": {
+      "page_header_April_2026": "2028-04-01",
+      "page_metadata_2026-06-23": "2028-06-23"
+    },
+    "EOSAT1_T0_bound_by_D19": false,
+    "check_days_T0_minus_API_pref": 730
+  }
+}

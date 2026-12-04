@@ -1,0 +1,113 @@
+dv_m_s: 34.32
+check_linearised_m_s: 33.94
+sensitivity_km_per_m_s: 3.58
+local_sensitivity_at_513_km_per_m_s: 3.62
+v_circ_513_m_s: 7605.4
+n_burns: 6
+dv_each_m_s: 5.72
+perigee_after_each_km: [513.0, 492.3, 471.7, 451.2, 430.7, 410.3, 390.0]
+check_single_impulse_perigee_km: 390.0
+thrust_eol_n: 0.14
+burn_time_at_0p22N_s: 319.0
+burn_time_at_0p15N_s: 467.0
+burn_time_at_eol_thrust_s: 501.0
+mass_before_disposal_kg: 12.255
+arc_deg_319s: 20.2
+cosine_loss_pct_319s: 0.52
+arc_deg_480s: 30.4
+cosine_loss_pct_480s: 1.17
+period_min: 94.9
+P9_single_burn_s: 3005.0
+P9_single_burn_arc_deg: 190.0
+P9_single_burn_efficiency: 0.601
+residual_mean_yr: 1.46
+residual_solmin_yr: 4.17
+perigee_for_5yr_solmin_km: 405.8
+dv_for_5yr_solmin_m_s: 29.87
+prop_yaml_quote: 405 km / 30.1 m/s
+margin_solmin_pct_at_390: 16.6
+perigee_200_dv_m_s: 88.89
+perigee_200_life_mean_yr: 0.067
+perigee_200_life_solmin_yr: 0.191
+direct_reentry_perigee_50km_dv_m_s: 133.4
+capability_mean_isp_m_s: 66.9
+share_of_capability_pct: 51.3
+share_of_required_64p1_pct: 53.5
+prop_disposal_isp196_kg: 0.217
+prop_disposal_isp205_kg: 0.207
+reserve_1p1_m_s: 37.8
+dragmakeup_2yr_design_m_s: 15.1
+overrun_20pct_2yr_m_s: 3.02
+budget_margin_mean_isp_m_s: 2.8
+budget_margin_blowdown_m_s: 1.7
+extension_1yr_dragmakeup_m_s: 7.56
+extension_1yr_dragmakeup_plus_margins_m_s: 8.73
+margin_after_1yr_extension_mean_isp_m_s: -5.93
+margin_after_1yr_extension_blowdown_m_s: -7.03
+overrun_20pct_left_mean_isp_m_s: -0.22
+sails:
+    1.0 m2 / 0.25 kg class:
+        f1.0:
+            B_kg_m2: 5.2
+            life_mean_yr: 0.331
+            life_solmin_yr: 0.945
+            area_time_post_mission_solmin_m2yr: 1.011
+        f0.5:
+            B_kg_m2: 9.77
+            life_mean_yr: 0.621
+            life_solmin_yr: 1.774
+            area_time_post_mission_solmin_m2yr: 1.011
+        f0.38:
+            B_kg_m2: 12.37
+            life_mean_yr: 0.786
+            life_solmin_yr: 2.247
+            area_time_post_mission_solmin_m2yr: 1.011
+    2.2 m2 / 0.285 kg class:
+        f1.0:
+            B_kg_m2: 2.46
+            life_mean_yr: 0.156
+            life_solmin_yr: 0.447
+            area_time_post_mission_solmin_m2yr: 1.014
+        f0.5:
+            B_kg_m2: 4.77
+            life_mean_yr: 0.303
+            life_solmin_yr: 0.867
+            area_time_post_mission_solmin_m2yr: 1.014
+        f0.38:
+            B_kg_m2: 6.16
+            life_mean_yr: 0.392
+            life_solmin_yr: 1.119
+            area_time_post_mission_solmin_m2yr: 1.014
+sail_area_needed_for_5yr_solmin_m2:
+    f1.0: 0.132
+    f0.5: 0.264
+    f0.38: 0.348
+natural_solmin_yr: 14.15
+propulsive_post_mission_area_time_solmin_m2yr: 0.292
+natural_post_mission_area_time_solmin_m2yr: 0.99
+check_one_over_B_scaling: lifetime proportional to B for a fixed density profile
+P3_massless_sail:
+    B_needed_kg_m2: 27.5
+    A_eff_needed_m2: 0.198
+    added_eff_area_m2: 0.128
+    deployed_f0p5_m2: 0.26
+    deployed_f0p38_m2: 0.34
+Propulsive (baseline): 4.0
+Drag sail 2.2 m2: 3.15
+Propulsive + sail backup: 3.9
+Natural decay only: 3.4
+units_R_2yr:
+    Propulsion (latch valves, thruster, catbed heater, drivers): 0.96
+    AOCS for inertial hold (star tracker, gyro, 3 of 4 wheels): 0.98
+    EPS (battery, regulation, propulsion line): 0.99
+    OBC (cold-redundant pair): 0.995
+    TT&C commanding (two transponders): 0.995
+    No disabling debris or meteoroid impact: 0.998
+P_disposal_2yr: 0.92
+check_logsum: 0.92
+P_disposal_1yr_midmission: 0.959
+P_disposal_3yr_extension: 0.883
+P_disposal_2p5yr: 0.901
+t_at_P0p90_yr: 2.54
+propulsion_needed_for_3yr_P0p90: 0.9589
+propulsion_R2_equiv_for_3yr: 0.9724

@@ -1,0 +1,18 @@
+schema: c2o.powerbal.radiation/1
+title: EOSAT-1 wing radiation degradation, 3 years at 513 km (S3 ch. 4)
+source: eosat1                  # altitude 513 km, inclination 97.39 deg (82.61 deg equivalent), 3-yr life
+front: {thickness: "100 um", density: "2554 kg/m3"}   # EXT-S3-06 ceria-doped coverglass
+rear: {thickness: "1.6 mm", density: "1850 kg/m3"}    # [ASSUMPTION: FR-4 wing substrate], S3 ch. 4
+solar: e_max
+params: [pmax, voc, isc]
+cells: [ASEC, Spectrolab]
+expect:
+  front_equiv_fused_silica_um: {value: 116.09, tol_abs: 0.01, source: "S3 ch. 4"}
+  fluence_pmax: {value: 1.6117e12, tol_abs: 2.0e8, source: "S3 ch. 4 phi3yr_WING_e_max_pmax"}
+  fluence_voc: {value: 2.0915e12, tol_abs: 2.0e8, source: "S3 ch. 4 phi3yr_WING_e_max_voc"}
+  fluence_isc: {value: 7.8856e11, tol_abs: 2.0e7, source: "S3 ch. 4 phi3yr_WING_e_max_isc"}
+  RF_pmax_ASEC: {value: 0.98731, tol_abs: 0.00001, source: "S3 ch. 4 RF_Pmax_ASEC_fit_at_phi"}
+  RF_pmax_Spectrolab: {value: 0.98289, tol_abs: 0.00001, source: "S3 ch. 4"}
+  RF_voc_ASEC: {value: 0.9902, tol_abs: 0.00005, source: "S3 ch. 4"}
+  RF_isc_ASEC: {value: 0.98521, tol_abs: 0.00001, source: "S3 ch. 4"}
+  nonradiation_allowance: {value: 0.9293, tol_abs: 0.00005, source: "S3 ch. 4"}

@@ -1,0 +1,5 @@
+# D4 — EOSAT-1 extensions, Chapter 12 pass
+
+- **Assumption A12-1 (payload-compartment material masses):** FR-4 150 g, conformal coat 10 g, epoxy 8 g, potting 15 g, silicones 2 g and 5 g, baffle black 6 g, radiator white 12 g, wire insulation 40 g, standoffs 10 g, backshells 12 g, isolators 8 g, hook-and-loop 3 g, tape 1 g. Order-of-magnitude allocations used only to rank the condensable inventory; no config defines them. To be replaced from the P1/S1 mass breakdown.
+- **Open configuration gap (not filled here):** the structural alloy, its temper and finish, and the fastener/insert materials are not defined in `sim/configs/eosat1/`. Chapter 12 §12.5 shows that the choice changes the galvanic code from 2 (Al-Cu alloy with stainless or titanium) to 3 (7000-series with stainless). Owner: S1.
+- **Coatings:** the thermal model names a Z-93 white radiator (α 0.17, ε 0.92) and a black aperture/baffle (α 0.90) without products; Chapter 12 uses GSFC records GSFC32464 (Z93C55 dissipative white) and GSFC33016 (Aeroglaze Z306 over 9924 primer) as the nearest matches. Finding D4-DR-95.

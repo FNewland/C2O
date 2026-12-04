@@ -1,0 +1,11 @@
+schema: c2o.data_manifest/1
+# Every table shipped with c2o_powerbal: file, source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9).
+tables:
+  anspaugh1996_gaas:
+    file: anspaugh1996_gaas.yaml
+    description: Annual 1 MeV electron equivalent fluence for GaAs/Ge cells (80 and 90 deg, 277-833 km, eight fused-silica thicknesses, infinite backshielding) and remaining-factor fits for ASEC and Spectrolab cells
+    source: "Anspaugh, B. E., GaAs Solar Cell Radiation Handbook, JPL Publication 96-9 (NASA-CR-203421), 1996, Tables 9-44 to 9-53, 6-1 and 6-2; https://ntrs.nasa.gov/citations/19970010878 (record checked 2026-12-04). Values as transcribed by books/S3 analysis/ch04_array_fluence.py (2026-12-01)."
+    licence: "US Government work (NASA/JPL), public"
+    sha256: 00bd88bfbfc6f8b7ed116259fb4d49255599b549804f9505bf7792ce861811f9
+    date: 2026-12-04

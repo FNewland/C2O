@@ -1,0 +1,42 @@
+{
+ "icd_rows": 36,
+ "status": {
+  "value": 22,
+  "TBC": 11,
+  "TBD": 2,
+  "non-compliant": 1
+ },
+ "changes": [
+  {
+   "line": "Centre of gravity (stowed, wet)",
+   "from": "TBD / TBD",
+   "to": "0.0 / -5.1 / 0.4 / TBC",
+   "why": "Ch 4 analysis value"
+  },
+  {
+   "line": "Stowed protrusions (wings, UHF dipole)",
+   "from": "TBD / TBD",
+   "to": "wings 14.85 beyond the +-Y rail planes; dipole TBD / TBC (V2-DR-05)",
+   "why": "Ch 4 analysis value"
+  },
+  {
+   "line": "SoC at final charge / at separation",
+   "from": "TBC / 90 / TBC",
+   "to": "93 / 90 / TBC (V2-DR-09)",
+   "why": "final charge 93 % for 90 % at separation after 60 d"
+  },
+  {
+   "line": "Charging through the dispenser",
+   "from": "none / value",
+   "to": "access windows only, by a person (no umbilical) / value",
+   "why": "Ch 12 campaign"
+  },
+  {
+   "line": "First RF emission after separation",
+   "from": "31.67 / non-compliant (V2-DR-16)",
+   "to": "31.67 / non-compliant (V2-DR-16)",
+   "why": "source now names the Ch 10 timer analysis"
+  }
+ ],
+ "matrix_rows": 20
+}

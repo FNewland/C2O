@@ -1,0 +1,177 @@
+{
+ "cycles_per_year": {
+  "value": 5566.41,
+  "unit": "1/yr",
+  "note": ""
+ },
+ "required_3yr": {
+  "value": 16699.23,
+  "unit": "cycles",
+  "note": ""
+ },
+ "required_5yr": {
+  "value": 27832.05,
+  "unit": "cycles",
+  "note": ""
+ },
+ "dod_nameplate": {
+  "value": 0.13336311265118747,
+  "unit": "",
+  "note": ""
+ },
+ "N_NMC_at_dod": {
+  "value": 27284.833970135627,
+  "unit": "cycles",
+  "note": ""
+ },
+ "ratio_NMC_3yr": {
+  "value": 1.6338977288255583,
+  "unit": "",
+  "note": ""
+ },
+ "dod_allow_NMC_3yr": {
+  "value": 0.17316224464231048,
+  "unit": "",
+  "note": ""
+ },
+ "dod_allow_NMC_5yr": {
+  "value": 0.1319618978134562,
+  "unit": "",
+  "note": ""
+ },
+ "N_NCA_at_dod": {
+  "value": 18364.13562895117,
+  "unit": "cycles",
+  "note": ""
+ },
+ "ratio_NCA_3yr": {
+  "value": 1.0996995447665054,
+  "unit": "",
+  "note": ""
+ },
+ "dod_allow_NCA_3yr": {
+  "value": 0.13959794148789023,
+  "unit": "",
+  "note": ""
+ },
+ "dod_allow_NCA_5yr": {
+  "value": 0.10919957837140294,
+  "unit": "",
+  "note": ""
+ },
+ "N_LFP_at_dod": {
+  "value": 61345.54699336391,
+  "unit": "cycles",
+  "note": ""
+ },
+ "ratio_LFP_3yr": {
+  "value": 3.6735554270085453,
+  "unit": "",
+  "note": ""
+ },
+ "dod_allow_LFP_3yr": {
+  "value": 0.43064831022563504,
+  "unit": "",
+  "note": ""
+ },
+ "dod_allow_LFP_5yr": {
+  "value": 0.2718059810465125,
+  "unit": "",
+  "note": ""
+ },
+ "NMC_fit_vs_meas_100": {
+  "value": 1.4372093023255814,
+  "unit": "",
+  "note": "measured 430"
+ },
+ "NMC_fit_vs_meas_60": {
+  "value": 0.5871261590517192,
+  "unit": "",
+  "note": "measured 2750"
+ },
+ "NMC_fit_vs_meas_20": {
+  "value": 1.184796108301578,
+  "unit": "",
+  "note": "measured 10750"
+ },
+ "dod_window_87Wh": {
+  "value": 0.15329093408182468,
+  "unit": "",
+  "note": ""
+ },
+ "N_NMC_window_87Wh": {
+  "value": 20999.913717179705,
+  "unit": "cycles",
+  "note": ""
+ },
+ "ratio_NMC_window_87Wh_3yr": {
+  "value": 1.2575378455880724,
+  "unit": "",
+  "note": ""
+ },
+ "dod_fade20_nameplate": {
+  "value": 0.16670389081398432,
+  "unit": "",
+  "note": ""
+ },
+ "N_NMC_fade20_nameplate": {
+  "value": 17936.202190003834,
+  "unit": "cycles",
+  "note": ""
+ },
+ "ratio_NMC_fade20_nameplate_3yr": {
+  "value": 1.0740736063880691,
+  "unit": "",
+  "note": ""
+ },
+ "dod_eclipse_no_TX": {
+  "value": 0.11,
+  "unit": "",
+  "note": ""
+ },
+ "N_NMC_eclipse_no_TX": {
+  "value": 39189.54551858368,
+  "unit": "cycles",
+  "note": ""
+ },
+ "ratio_NMC_eclipse_no_TX_3yr": {
+  "value": 2.346787577546012,
+  "unit": "",
+  "note": ""
+ },
+ "dod_fade20_window": {
+  "value": 0.19161366760228082,
+  "unit": "",
+  "note": ""
+ },
+ "N_NMC_fade20_window": {
+  "value": 13804.690870255567,
+  "unit": "cycles",
+  "note": ""
+ },
+ "ratio_NMC_fade20_window_3yr": {
+  "value": 0.8266663115757773,
+  "unit": "",
+  "note": ""
+ },
+ "pcoe_b0005_cycles_80": {
+  "value": 101.0,
+  "unit": "cycles",
+  "note": ""
+ },
+ "pcoe_vs_NMCfit_100": {
+  "value": 0.1634304207119741,
+  "unit": "",
+  "note": ""
+ },
+ "E_bat_req_cycle_life": {
+  "value": 77.01627622503197,
+  "unit": "Wh",
+  "note": "13.34 Wh / allowable DoD"
+ },
+ "E_bat_req_cycle_life_fade20": {
+  "value": 96.27034528128996,
+  "unit": "Wh",
+  "note": ""
+ }
+}

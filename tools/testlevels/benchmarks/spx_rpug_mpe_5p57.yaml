@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: spx-rpug-v11-mpe-5p57
+title: SpaceX rideshare random vibration MPE (RPUG v11 Table 4-6)
+method: c2o_testlevels.psd:grms_breakpoints
+inputs: {f_hz: [20, 50, 700, 800, 925, 2000], asd: [0.01, 0.015, 0.015, 0.03, 0.03, 0.00644]}
+output_unit: ""
+expected: 5.57
+tolerance: {abs: 0.005}
+citation: "Space Exploration Technologies Corp., Rideshare Payload User's Guide, Version 11, August 2026, Table 4-6 (5.57 grms, P95/50); values cited, table not reproduced"
+url: https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf
+date_checked: 2026-12-01
+status: V
+note: "Computed 5.568 grms."

@@ -1,0 +1,23 @@
+# EOSAT-1 payload-compartment declared materials list (DML) candidates, Chapter 12 worked example.
+# Outgassing values transcribed from the NASA GSFC Outgassing Database (ASTM E595: 24 h at 125 C,
+# collector 25 C), queried 2026-12-01 through the database's public search page
+# https://etd.gsfc.nasa.gov/capabilities/outgassing-database/ ; "record" is the database Data Ref.
+# Masses are ASSUMPTION A12-1 (order-of-magnitude allocations for a 6U payload bay; no config
+# defines them). "use" says where the material sits relative to the cooled focal plane.
+schema: d4.dml/1
+materials:
+  - {id: M01, name: "FR-4 epoxy/glass laminate (Nanya FR-4-86)", record: GSFC21073, year: 1993, tml: 0.13, cvcm: 0.01, wvr: 0.06, use: "payload electronics boards", mass_g: 150, near_fpa: false}
+  - {id: M02, name: "Arathane 5750 A/B conformal coating (2023 formula)", record: GFC37328, year: 2023, tml: 0.48, cvcm: 0.05, wvr: 0.04, use: "conformal coat, payload boards", mass_g: 10, near_fpa: false}
+  - {id: M03, name: "Scotch-Weld 2216 A/B gray epoxy", record: GSFC35727, year: 2016, tml: 0.99, cvcm: 0.02, wvr: 0.21, use: "structural bonding, telescope brackets", mass_g: 8, near_fpa: true}
+  - {id: M04, name: "Stycast 2850 FT / Cat 9 epoxy", record: GSFC35499, year: 2015, tml: 0.39, cvcm: 0.00, wvr: 0.07, use: "potting, detector flex strain relief", mass_g: 15, near_fpa: true}
+  - {id: M05, name: "DC 93-500 silicone", record: GSFC15633, year: 1986, tml: 0.05, cvcm: 0.01, wvr: 0.00, use: "lens and filter bonding", mass_g: 2, near_fpa: true}
+  - {id: M06, name: "RTV 566 silicone (round robin)", record: GSFC30883, year: 2008, tml: 0.10, cvcm: 0.02, wvr: 0.03, use: "staking of harness and components", mass_g: 5, near_fpa: false}
+  - {id: M07, name: "Aeroglaze Z306 black over 9924 primer", record: GSFC33016, year: 2011, tml: 2.42, cvcm: 0.01, wvr: 1.10, use: "baffle and aperture black", mass_g: 6, near_fpa: true}
+  - {id: M08, name: "Z93C55 dissipative white silicate paint", record: GSFC32464, year: 2011, tml: 5.82, cvcm: 0.00, wvr: 1.73, use: "external -Z radiator (tcs.yaml Z-93 coating)", mass_g: 12, near_fpa: false}
+  - {id: M09, name: "Tefzel wire insulation (M27500-24SBIT23)", record: GSFC16712, year: 1987, tml: 0.21, cvcm: 0.01, wvr: 0.02, use: "harness insulation", mass_g: 40, near_fpa: false}
+  - {id: M10, name: "3M 1205 Kapton tape, acrylic PSA", record: GSFC36516, year: 2019, tml: 1.61, cvcm: 0.14, wvr: 0.42, use: "harness wrap (proposed)", mass_g: 1, near_fpa: false}
+  - {id: M11, name: "Vespel SP-1 polyimide", record: GSFC31030, year: 2008, tml: 1.04, cvcm: 0.00, wvr: 0.19, use: "thermal-isolation standoffs for the FPA", mass_g: 10, near_fpa: true}
+  - {id: M12, name: "Ultem 1000 polyetherimide", record: GSFC29566, year: 2005, tml: 0.69, cvcm: 0.00, wvr: 0.27, use: "connector backshells", mass_g: 12, near_fpa: false}
+  - {id: M13, name: "PEEK unfilled sheet", record: GSFC33550, year: 2012, tml: 0.31, cvcm: 0.01, wvr: 0.25, use: "electrical isolators", mass_g: 8, near_fpa: false}
+  - {id: M14, name: "Velcro #80 hook/loop, nylon", record: GSFC26797, year: 1999, tml: 1.85, cvcm: 0.09, wvr: 1.02, use: "harness tie-down (proposed)", mass_g: 3, near_fpa: false}
+  - {id: M15, name: "RTV 108 one-component silicone", record: GSFC09365, year: 1978, tml: 4.32, cvcm: 1.10, wvr: 0.02, use: "sealant (proposed by a student team)", mass_g: 0, near_fpa: false}

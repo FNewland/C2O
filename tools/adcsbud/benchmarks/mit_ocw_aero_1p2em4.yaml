@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: mit-ocw-16851-aero-torque
+title: "Aerodynamic torque, Cd 2.0, S 5 m2, cp-cm 0.1 m, rho 4e-12 kg/m3 (400 km), v circular"
+method: c2o_adcsbud.torques:aero_torque_circular
+inputs: {alt_m: "400 km", rho: "4e-12 kg/m3", cd: 2.0, area: "5 m2", arm: "0.1 m"}
+input_dims: {alt_m: length, rho: density, area: area, arm: length}
+output_unit: "N m"
+expected: 1.2e-4
+tolerance: {rel: 0.05}
+citation: "MIT OpenCourseWare, 16.851 Satellite Engineering, Fall 2003, lecture notes \"Attitude Control Subsystem\" (file l9_acs.pdf), CC BY-NC-SA; values cited, slides not reproduced; slide 'Aerodynamic Torque' (T = 1.2 x 10^-4 N m)"
+url: https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/ee22e157539639b68dedef68d5a0c45f_l9_acs.pdf
+date_checked: 2026-12-04
+status: V
+note: "The slide gives rho = 4e-12 kg/m3 as its 400 km value and prints no velocity; the tool uses the circular speed at 400 km (7.67 km/s) and gives 1.176e-4 N m. Tolerance 5 % is the rounding of the printed two-figure value."

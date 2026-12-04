@@ -1,0 +1,33 @@
+schema: c2o.se_trace.evidence/1
+note: >-
+  Evidence records for lines of the D2 Chapter 13 VCD sample. Test, model and facility names are
+  the ones the chapter's evidence column gives (FlatSat, EM, PFM). EV-PWR-0007 is D2 Appendix B's
+  example record: its result is read from the cached run of sim/tools/power_budget.py that D2
+  Chapter 13 (13B) uses (exit status 0: the tool's own gate passed). The other results are as the
+  chapter states them at the AR.
+evidence:
+  - id: EV-PWR-0007
+    requirement: SR-PWR-001
+    kind: analysis
+    document: ../../../../../books/D2-space-systems-engineering/analysis/ch13_power_budget_run.json
+    tool: sim/tools/power_budget.py
+    configuration_tag: d2-ar-2026-05-11
+    result: auto
+    produced_by: power lead
+    checked_by: systems lead
+  - {id: EV-DV-0001, requirement: SR-DV-001, kind: analysis, tool: c2o-se_trace trace,
+     document: "rocket equation, capability 66.9 vs 64.1 m/s", result: pass}
+  - {id: EV-LCH-0001, requirement: SR-LCH-001, kind: test, test: PFM random vibration, model: PFM,
+     document: "protoflight level 8.19 grms (V1)", result: pass}
+  - {id: EV-EPS-0001, requirement: IR-EPS-001, kind: test, test: FlatSat bus test, model: FlatSat,
+     document: "24.0-33.6 V at every user", result: pass}
+  - {id: EV-PL-0001, requirement: IR-PL-001, kind: test, test: EM imager on FlatSat, model: EM,
+     document: "5.0 V rail, 5.5 / 2.4 W", result: pass}
+  - {id: EV-TTC-0001, requirement: IR-TTC-001, kind: test, test: PFM RF test, model: PFM,
+     document: "2025.0 / 2200.0 MHz", result: pass}
+  - {id: EV-LNK-0001, requirement: SR-LNK-001, kind: test, test: RF compatibility test, model: PFM,
+     document: "RF compatibility test with a station", result: pass}
+  - {id: EV-OPS-0001, requirement: OR-001, kind: test, test: separation-timer test, model: PFM,
+     document: "separation-timer test (AR)", result: pass}
+  - {id: EV-OPS-0002, requirement: OR-002, kind: test, test: command-loss switch test, model: FlatSat,
+     document: "FlatSat test; simulator run 24 h", result: pass}

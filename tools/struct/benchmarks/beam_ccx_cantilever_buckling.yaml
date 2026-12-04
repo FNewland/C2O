@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: beam-ccx-cantilever-euler-1011p3
+title: Euler load of the CalculiX 1 x 1.5 x 8 cantilever (E 210 000), fixed-free
+method: c2o_struct.beam:bench_euler_load
+inputs: {E: "210000 MPa", b: "1.5 mm", h: "1 mm", L: "8 mm", end: fixed-free}
+input_dims: {E: pressure, b: length, h: length, L: length}
+output_unit: N
+expected: 1011.3
+tolerance: {rel: 0.002}
+citation: "G. Dhondt, CalculiX CrunchiX User's Manual (ccx 2.7), example 'Frequency calculation of a beam loaded by compressive forces': buckling load 21 x 48.155 = 1011.3 force units for the cantilever of the 'Cantilever beam' example (1 x 1.5 x 8, E 210 000, nu 0.3, fixed at one end)"
+url: "https://web.mit.edu/calculix_v2.7/CalculiX/ccx_2.7/doc/ccx/node8.html"
+date_checked: 2026-12-04
+status: V
+note: "Closed form pi^2 E I / (2L)^2 = 1012.0 (+0.07 %); CalculiX's value comes from a 3D solid model."

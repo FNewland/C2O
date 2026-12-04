@@ -1,0 +1,14 @@
+{
+ "s_band_nominal_w": 2.0,
+ "limit_s_nominal_dbc": 46.01,
+ "s_band_max_w": 5.0,
+ "limit_s_max_dbc": 49.99,
+ "ch07_project_requirement_dbc": 60.0,
+ "ch07_requirement_tighter_by_db": 13.99,
+ "beacon_w": 1.0,
+ "limit_beacon_dbc": 43.0,
+ "beacon_h5_requirement_selfcompat_dbc_23p5_coupling_40dB_rx_arm": 26.5,
+ "beacon_h5_governing_requirement_dbc": 43.0,
+ "beacon_h5_eirp_dbw_at_limit": -43.0,
+ "beacon_h5_example_40dBc_shortfall_db": 3.0
+}

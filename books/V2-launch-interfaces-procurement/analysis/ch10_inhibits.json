@@ -1,0 +1,508 @@
+{
+  "cut[RF_as_written].min_order": {
+    "value": 2,
+    "unit": "events",
+    "note": "RF path, PA switch included as an event"
+  },
+  "cut[RF_as_written].fault_tolerance": {
+    "value": 1,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[RF_as_written].n_min_cuts": {
+    "value": 2,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[RF_as_written].lowest_order_sets": {
+    "value": [
+      [
+        "LIGHT",
+        "PA_SW"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[RF_as_written_CDScount].min_order": {
+    "value": 1,
+    "unit": "events",
+    "note": "PA switch assumed commanded on (software/timer is not an inhibit)"
+  },
+  "cut[RF_as_written_CDScount].fault_tolerance": {
+    "value": 0,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[RF_as_written_CDScount].n_min_cuts": {
+    "value": 2,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[RF_as_written_CDScount].lowest_order_sets": {
+    "value": [
+      [
+        "LIGHT"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[RF_corrected].min_order": {
+    "value": 4,
+    "unit": "events",
+    "note": "RF path, PA switch included as an event"
+  },
+  "cut[RF_corrected].fault_tolerance": {
+    "value": 3,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[RF_corrected].n_min_cuts": {
+    "value": 1,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[RF_corrected].lowest_order_sets": {
+    "value": [
+      [
+        "PA_SW",
+        "SWA",
+        "SWB",
+        "SWC"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[RF_corrected_CDScount].min_order": {
+    "value": 3,
+    "unit": "events",
+    "note": "PA switch assumed commanded on (software/timer is not an inhibit)"
+  },
+  "cut[RF_corrected_CDScount].fault_tolerance": {
+    "value": 2,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[RF_corrected_CDScount].n_min_cuts": {
+    "value": 1,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[RF_corrected_CDScount].lowest_order_sets": {
+    "value": [
+      [
+        "SWA",
+        "SWB",
+        "SWC"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[DEPLOY_corrected_CDScount].min_order": {
+    "value": 3,
+    "unit": "events",
+    "note": "burn-wire FET assumed commanded"
+  },
+  "cut[DEPLOY_corrected_CDScount].fault_tolerance": {
+    "value": 2,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[DEPLOY_corrected_CDScount].n_min_cuts": {
+    "value": 1,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[DEPLOY_corrected_CDScount].lowest_order_sets": {
+    "value": [
+      [
+        "SWA",
+        "SWB",
+        "SWC"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[DEPLOY_corrected_withFET].min_order": {
+    "value": 4,
+    "unit": "events",
+    "note": "FET counted"
+  },
+  "cut[DEPLOY_corrected_withFET].fault_tolerance": {
+    "value": 3,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[DEPLOY_corrected_withFET].n_min_cuts": {
+    "value": 1,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[DEPLOY_corrected_withFET].lowest_order_sets": {
+    "value": [
+      [
+        "BW_ANT",
+        "SWA",
+        "SWB",
+        "SWC"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[PROP_activation].min_order": {
+    "value": 6,
+    "unit": "events",
+    "note": "electrical activation only"
+  },
+  "cut[PROP_activation].fault_tolerance": {
+    "value": 5,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[PROP_activation].n_min_cuts": {
+    "value": 1,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[PROP_activation].lowest_order_sets": {
+    "value": [
+      [
+        "FCV_CMD",
+        "LATCH_CMD",
+        "PROP_LINE",
+        "SWA",
+        "SWB",
+        "SWC"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[PROP_with_seats].min_order": {
+    "value": 2,
+    "unit": "events",
+    "note": "activation or seat leak"
+  },
+  "cut[PROP_with_seats].fault_tolerance": {
+    "value": 1,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[PROP_with_seats].n_min_cuts": {
+    "value": 6,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[PROP_with_seats].lowest_order_sets": {
+    "value": [
+      [
+        "FCV_SEAT",
+        "LA_SEAT"
+      ],
+      [
+        "FCV_SEAT",
+        "LB_SEAT"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "cut[PROP_single_command_variant].min_order": {
+    "value": 5,
+    "unit": "events",
+    "note": "both valves on one command"
+  },
+  "cut[PROP_single_command_variant].fault_tolerance": {
+    "value": 4,
+    "unit": "failures",
+    "note": "min order - 1"
+  },
+  "cut[PROP_single_command_variant].n_min_cuts": {
+    "value": 1,
+    "unit": "sets",
+    "note": ""
+  },
+  "cut[PROP_single_command_variant].lowest_order_sets": {
+    "value": [
+      [
+        "ONE_CMD",
+        "PROP_LINE",
+        "SWA",
+        "SWB",
+        "SWC"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  },
+  "X4_stage_count": {
+    "value": 3,
+    "unit": "inhibits",
+    "note": "power line, latch stage (A||B counted once), FCV"
+  },
+  "X4_mechanical_seals_in_series": {
+    "value": 2,
+    "unit": "seals",
+    "note": "latch seat (either branch) + FCV seat"
+  },
+  "t_antenna": {
+    "value": 30.0,
+    "unit": "min",
+    "note": "H4a"
+  },
+  "t_first_RF": {
+    "value": 31.67,
+    "unit": "min",
+    "note": "H4b"
+  },
+  "RF_shortfall": {
+    "value": 13.33,
+    "unit": "min",
+    "note": "H4c"
+  },
+  "deploy_margin": {
+    "value": 0.0,
+    "unit": "min",
+    "note": ""
+  },
+  "timer_for_RF_compliance": {
+    "value": 2600.0,
+    "unit": "s",
+    "note": "single-timer alternative, X8"
+  },
+  "X8_first_RF": {
+    "value": 45.0,
+    "unit": "min",
+    "note": ""
+  },
+  "X8_extra_silence": {
+    "value": 13.33,
+    "unit": "min",
+    "note": ""
+  },
+  "min_deploy_timer_nominal[tol=0.1%]": {
+    "value": 1801.8,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 30 min"
+  },
+  "min_TX_timer_nominal[tol=0.1%]": {
+    "value": 2702.7,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 45 min"
+  },
+  "early_deploy_at_1800[tol=0.1%]": {
+    "value": 29.97,
+    "unit": "min",
+    "note": "fast-timer deployment time"
+  },
+  "min_deploy_timer_nominal[tol=1%]": {
+    "value": 1818.2,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 30 min"
+  },
+  "min_TX_timer_nominal[tol=1%]": {
+    "value": 2727.3,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 45 min"
+  },
+  "early_deploy_at_1800[tol=1%]": {
+    "value": 29.7,
+    "unit": "min",
+    "note": "fast-timer deployment time"
+  },
+  "min_deploy_timer_nominal[tol=2%]": {
+    "value": 1836.7,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 30 min"
+  },
+  "min_TX_timer_nominal[tol=2%]": {
+    "value": 2755.1,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 45 min"
+  },
+  "early_deploy_at_1800[tol=2%]": {
+    "value": 29.4,
+    "unit": "min",
+    "note": "fast-timer deployment time"
+  },
+  "min_deploy_timer_nominal[tol=5%]": {
+    "value": 1894.7,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 30 min"
+  },
+  "min_TX_timer_nominal[tol=5%]": {
+    "value": 2842.1,
+    "unit": "s",
+    "note": "nominal so that the fast limit meets 45 min"
+  },
+  "early_deploy_at_1800[tol=5%]": {
+    "value": 28.5,
+    "unit": "min",
+    "note": "fast-timer deployment time"
+  },
+  "X8b_deploy_margin_frac": {
+    "value": 3.23,
+    "unit": "%",
+    "note": "nominal 1860 s covers this tolerance"
+  },
+  "X8b_TX_margin_frac": {
+    "value": 2.17,
+    "unit": "%",
+    "note": "nominal 2760 s covers this tolerance"
+  },
+  "drift_12ppm_on_2760s": {
+    "value": 0.033,
+    "unit": "s",
+    "note": "negligible against minutes"
+  },
+  "EIRP[UHF beacon]": {
+    "value": 1.0,
+    "unit": "W",
+    "note": ""
+  },
+  "RPUG_delay[UHF beacon]": {
+    "value": 4.5,
+    "unit": "s",
+    "note": "Table 4-10 interpolated at 1.5 m/s"
+  },
+  "EIRP[S-band LOW]": {
+    "value": 2.0,
+    "unit": "W",
+    "note": ""
+  },
+  "RPUG_delay[S-band LOW]": {
+    "value": 7.2,
+    "unit": "s",
+    "note": "Table 4-10 interpolated at 1.5 m/s"
+  },
+  "EIRP[S-band NOMINAL]": {
+    "value": 3.99,
+    "unit": "W",
+    "note": ""
+  },
+  "RPUG_delay[S-band NOMINAL]": {
+    "value": 9.9,
+    "unit": "s",
+    "note": "Table 4-10 interpolated at 1.5 m/s"
+  },
+  "EIRP[S-band HIGH]": {
+    "value": 9.98,
+    "unit": "W",
+    "note": ""
+  },
+  "RPUG_delay[S-band HIGH]": {
+    "value": 13.5,
+    "unit": "s",
+    "note": "Table 4-10 interpolated at 1.5 m/s"
+  },
+  "Sband_HIGH_occupied_bw": {
+    "value": 98.8,
+    "unit": "kHz",
+    "note": "1.35 x symbol rate"
+  },
+  "Sband_upper_edge_to_band1": {
+    "value": 5.951,
+    "unit": "MHz",
+    "note": "positive = outside the end-of-mission bands"
+  },
+  "antenna_vs_120s_rule": {
+    "value": 1680.0,
+    "unit": "s",
+    "note": "margin"
+  },
+  "seven_day_gap_if_NOMINAL_at_48h": {
+    "value": 120,
+    "unit": "h",
+    "note": "propulsion permitted on board but forbidden by RPUG 3.3.4"
+  },
+  "seven_day_gap_if_NOMINAL_at_72h": {
+    "value": 96,
+    "unit": "h",
+    "note": "propulsion permitted on board but forbidden by RPUG 3.3.4"
+  },
+  "eject_time_const_v": {
+    "value": 0.244,
+    "unit": "s",
+    "note": "L/v lower bound"
+  },
+  "eject_time_uniform_acc": {
+    "value": 0.488,
+    "unit": "s",
+    "note": "2L/v, uniform acceleration over the full rail"
+  },
+  "debounce_window": {
+    "value": 50.0,
+    "unit": "ms",
+    "note": "proposed; >= 5 x A10 bounce (10 ms)"
+  },
+  "debounce_vs_ejection": {
+    "value": 4.9,
+    "unit": "x",
+    "note": "ejection time over debounce window"
+  },
+  "P2_eject_L_over_v": {
+    "value": 0.189,
+    "unit": "s",
+    "note": "340.5 mm rail, 1.8 m/s"
+  },
+  "P2_eject_2L_over_v": {
+    "value": 0.378,
+    "unit": "s",
+    "note": ""
+  },
+  "P2_ratio_25ms": {
+    "value": 7.6,
+    "unit": "x",
+    "note": ""
+  },
+  "P7_deploy_nom_3pct": {
+    "value": 1855.7,
+    "unit": "s",
+    "note": ""
+  },
+  "P7_TX_nom_3pct": {
+    "value": 2783.5,
+    "unit": "s",
+    "note": ""
+  },
+  "P7_2790_covers": {
+    "value": 3.23,
+    "unit": "%",
+    "note": ""
+  },
+  "P6_interlock_s": {
+    "value": 604800,
+    "unit": "s",
+    "note": ""
+  },
+  "battery_capacity_Ah": {
+    "value": 3.47,
+    "unit": "Ah",
+    "note": "100 Wh / 28.8 V"
+  },
+  "CDS_RTC_10mA_60d_charge": {
+    "value": 14.4,
+    "unit": "Ah",
+    "note": "10 mA for 60 days"
+  },
+  "CDS_RTC_10mA_60d_fraction": {
+    "value": 415.0,
+    "unit": "% of capacity",
+    "note": ""
+  },
+  "I_allowed_3pct_60d": {
+    "value": 72.0,
+    "unit": "uA",
+    "note": "X5 budget, all of it to the timer"
+  },
+  "t_to_flat_at_10mA": {
+    "value": 14.5,
+    "unit": "days",
+    "note": ""
+  }
+}

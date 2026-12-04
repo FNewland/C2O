@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-core"
+version = "0.1.0"
+description = "Shared core for the C2O engineering tools: units, constants, EOSAT-1 loader, orbit geometry, margins, NUMBERS.md rows, benchmarks, plotting, i18n."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["numpy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+sgp4 = ["sgp4>=2.20"]
+test = ["pytest", "sgp4>=2.20"]
+
+[project.scripts]
+c2o-core = "c2o_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_core = ["data/*.yaml", "data/*.csv", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

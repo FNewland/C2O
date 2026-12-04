@@ -1,0 +1,165 @@
+{
+  "days": 30,
+  "step_s": 10.0,
+  "ascending_crossings_per_day": 15.233333333333333,
+  "swath_273km": {
+    "Gulf Stream": {
+      "revisit_days": 3,
+      "window_coverage_mean": 0.3914880952380952,
+      "window_coverage_min": 0.31666666666666665,
+      "centre_accesses": 3,
+      "centre_gap_max_day": 8.99537037037037,
+      "centre_gap_mean_day": 6.50017361111111,
+      "centre_lat_deg": 35.0,
+      "theory_daily_fraction": 0.12682503757310154,
+      "theory_window_coverage": 0.3804751127193046
+    },
+    "Kuroshio Current": {
+      "revisit_days": 3,
+      "window_coverage_mean": 0.3736507936507937,
+      "window_coverage_min": 0.29555555555555557,
+      "centre_accesses": 5,
+      "centre_gap_max_day": 8.995254629629631,
+      "centre_gap_mean_day": 6.500173611111111,
+      "centre_lat_deg": 32.5,
+      "theory_daily_fraction": 0.12318003616328245,
+      "theory_window_coverage": 0.36954010848984736
+    },
+    "Agulhas Current": {
+      "revisit_days": 5,
+      "window_coverage_mean": 0.5775641025641026,
+      "window_coverage_min": 0.5233333333333333,
+      "centre_accesses": 5,
+      "centre_gap_max_day": 8.99537037037037,
+      "centre_gap_mean_day": 6.500202546296296,
+      "centre_lat_deg": -32.5,
+      "theory_daily_fraction": 0.12318003616328245,
+      "theory_window_coverage": 0.6159001808164122
+    },
+    "Brazil Current": {
+      "revisit_days": 5,
+      "window_coverage_mean": 0.5682692307692307,
+      "window_coverage_min": 0.525,
+      "centre_accesses": 2,
+      "centre_gap_max_day": 13.000347222222224,
+      "centre_gap_mean_day": 13.000347222222224,
+      "centre_lat_deg": -29.999999999999996,
+      "theory_daily_fraction": 0.11996067129330217,
+      "theory_window_coverage": 0.5998033564665108
+    },
+    "East Australian Current": {
+      "revisit_days": 5,
+      "window_coverage_mean": 0.5708974358974359,
+      "window_coverage_min": 0.5233333333333333,
+      "centre_accesses": 4,
+      "centre_gap_max_day": 8.99548611111111,
+      "centre_gap_mean_day": 7.331944444444443,
+      "centre_lat_deg": -29.999999999999996,
+      "theory_daily_fraction": 0.11996067129330217,
+      "theory_window_coverage": 0.5998033564665108
+    },
+    "Labrador Current": {
+      "revisit_days": 7,
+      "window_coverage_mean": 0.8799382716049383,
+      "window_coverage_min": 0.8074074074074075,
+      "centre_accesses": 5,
+      "centre_gap_max_day": 8.99525462962963,
+      "centre_gap_mean_day": 6.500231481481481,
+      "centre_lat_deg": 51.0,
+      "theory_daily_fraction": 0.16508123727204493,
+      "theory_window_coverage": 1.0
+    },
+    "Antarctic Circumpolar Current": {
+      "revisit_days": 10,
+      "window_coverage_mean": 1.0,
+      "window_coverage_min": 1.0,
+      "centre_accesses": 4,
+      "centre_gap_max_day": 8.995254629629628,
+      "centre_gap_mean_day": 5.6685185185185185,
+      "centre_lat_deg": -59.99999999999999,
+      "theory_daily_fraction": 0.2077779775900686,
+      "theory_window_coverage": 1.0
+    }
+  },
+  "swath_240km": {
+    "Gulf Stream": {
+      "revisit_days": 3,
+      "window_coverage_mean": 0.3421428571428572,
+      "window_coverage_min": 0.2733333333333333,
+      "centre_accesses": 2,
+      "centre_gap_max_day": 13.00034722222222,
+      "centre_gap_mean_day": 13.00034722222222,
+      "centre_lat_deg": 35.0,
+      "theory_daily_fraction": 0.11149453852580356,
+      "theory_window_coverage": 0.3344836155774107
+    },
+    "Kuroshio Current": {
+      "revisit_days": 3,
+      "window_coverage_mean": 0.3251587301587301,
+      "window_coverage_min": 0.25555555555555554,
+      "centre_accesses": 5,
+      "centre_gap_max_day": 8.99537037037037,
+      "centre_gap_mean_day": 6.500202546296296,
+      "centre_lat_deg": 32.5,
+      "theory_daily_fraction": 0.10829014168200654,
+      "theory_window_coverage": 0.32487042504601965
+    },
+    "Agulhas Current": {
+      "revisit_days": 5,
+      "window_coverage_mean": 0.518974358974359,
+      "window_coverage_min": 0.4666666666666667,
+      "centre_accesses": 5,
+      "centre_gap_max_day": 8.99537037037037,
+      "centre_gap_mean_day": 6.500173611111111,
+      "centre_lat_deg": -32.5,
+      "theory_daily_fraction": 0.10829014168200654,
+      "theory_window_coverage": 0.5414507084100327
+    },
+    "Brazil Current": {
+      "revisit_days": 5,
+      "window_coverage_mean": 0.5052884615384615,
+      "window_coverage_min": 0.4525,
+      "centre_accesses": 2,
+      "centre_gap_max_day": 13.000462962962963,
+      "centre_gap_mean_day": 13.000462962962963,
+      "centre_lat_deg": -29.999999999999996,
+      "theory_daily_fraction": 0.10545993080729861,
+      "theory_window_coverage": 0.527299654036493
+    },
+    "East Australian Current": {
+      "revisit_days": 5,
+      "window_coverage_mean": 0.5046153846153847,
+      "window_coverage_min": 0.45666666666666667,
+      "centre_accesses": 2,
+      "centre_gap_max_day": 13.000462962962963,
+      "centre_gap_mean_day": 13.000462962962963,
+      "centre_lat_deg": -29.999999999999996,
+      "theory_daily_fraction": 0.10545993080729861,
+      "theory_window_coverage": 0.527299654036493
+    },
+    "Labrador Current": {
+      "revisit_days": 7,
+      "window_coverage_mean": 0.8279320987654321,
+      "window_coverage_min": 0.7407407407407407,
+      "centre_accesses": 5,
+      "centre_gap_max_day": 8.995138888888889,
+      "centre_gap_mean_day": 6.500202546296296,
+      "centre_lat_deg": 51.0,
+      "theory_daily_fraction": 0.14512636243696256,
+      "theory_window_coverage": 1.0
+    },
+    "Antarctic Circumpolar Current": {
+      "revisit_days": 10,
+      "window_coverage_mean": 1.0,
+      "window_coverage_min": 1.0,
+      "centre_accesses": 4,
+      "centre_gap_max_day": 8.99537037037037,
+      "centre_gap_mean_day": 5.6685185185185185,
+      "centre_lat_deg": -59.99999999999999,
+      "theory_daily_fraction": 0.18266195832093943,
+      "theory_window_coverage": 1.0
+    }
+  },
+  "mean_revisit_45deg_20km_swath_day": 92.90693532727619,
+  "mean_revisit_45deg_273km_swath_day": 6.806368888445142
+}

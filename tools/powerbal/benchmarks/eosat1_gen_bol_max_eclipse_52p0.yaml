@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: eosat1-gen-bol-max-eclipse-52p0
+title: EOSAT-1 orbit-average generation, BOL, longest-eclipse beta -20.62 deg, f 0.3698
+method: c2o_powerbal.benchfns:gen_orbit_average
+inputs: {k: 291.20940241 W/m2, beta: -20.6218 deg, alt: 493.79 km, f_ecl: 0.369807, px: 0.060 m2, mx: 0.060 m2, py: 0.030 m2, my: 0.030 m2, pz: 0.018 m2, mz: 0 m2, wings: 0.240 m2}
+input_dims: {k: irradiance, beta: angle, alt: length, px: area, mx: area, py: area, my: area, pz: area, mz: area, wings: area}
+output_unit: W
+expected: 51.998
+tolerance: {abs: 0.005}
+citation: consistency with books/S3-spacecraft-power-systems NUMBERS.md H3.3 (52.0 W; closed form 51.998 W)
+date_checked: '2026-12-04'
+status: consistency

@@ -1,0 +1,484 @@
+{
+ "angles": [
+  0,
+  15,
+  30,
+  45,
+  60,
+  75,
+  90,
+  105,
+  120,
+  135,
+  150,
+  165,
+  180
+ ],
+ "rows": [
+  {
+   "a_deg": 0,
+   "front": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.051145,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.05178,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.948855,
+   "back_space": 0.94822,
+   "F_wing_to_body_total": 0.0514625,
+   "F_front_to_py": 0.051145,
+   "F_back_to_py": 0.05178,
+   "F_py_to_wing": 0.4020149262295082,
+   "se_front_py": 0.0004925910523700162
+  },
+  {
+   "a_deg": 15,
+   "front": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.04946,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.050035,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.95054,
+   "back_space": 0.949965,
+   "F_wing_to_body_total": 0.0497475,
+   "F_front_to_py": 0.04946,
+   "F_back_to_py": 0.050035,
+   "F_py_to_wing": 0.38861768360655735,
+   "se_front_py": 0.00048483867626252755
+  },
+  {
+   "a_deg": 30,
+   "front": {
+    "body+X": 0.000735,
+    "body-X": 0.002725,
+    "body+Y": 0.04753,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.003025,
+    "body-X": 0.00075,
+    "body+Y": 0.04738,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.94901,
+   "back_space": 0.948845,
+   "F_wing_to_body_total": 0.0510725,
+   "F_front_to_py": 0.04753,
+   "F_back_to_py": 0.04738,
+   "F_py_to_wing": 0.37070912459016386,
+   "se_front_py": 0.00047576727031186164
+  },
+  {
+   "a_deg": 45,
+   "front": {
+    "body+X": 0.002145,
+    "body-X": 0.00661,
+    "body+Y": 0.04443,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.00634,
+    "body-X": 0.002125,
+    "body+Y": 0.04533,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.946815,
+   "back_space": 0.946205,
+   "F_wing_to_body_total": 0.053489999999999996,
+   "F_front_to_py": 0.04443,
+   "F_back_to_py": 0.04533,
+   "F_py_to_wing": 0.350593731147541,
+   "se_front_py": 0.0004607384024584884
+  },
+  {
+   "a_deg": 60,
+   "front": {
+    "body+X": 0.003935,
+    "body-X": 0.008055,
+    "body+Y": 0.04287,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.008065,
+    "body-X": 0.00405,
+    "body+Y": 0.0436,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.94514,
+   "back_space": 0.944285,
+   "F_wing_to_body_total": 0.0552875,
+   "F_front_to_py": 0.04287,
+   "F_back_to_py": 0.0436,
+   "F_py_to_wing": 0.33774331475409836,
+   "se_front_py": 0.00045294681310281893
+  },
+  {
+   "a_deg": 75,
+   "front": {
+    "body+X": 0.0057,
+    "body-X": 0.00832,
+    "body+Y": 0.04177,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.008315,
+    "body-X": 0.005595,
+    "body+Y": 0.04269,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.94421,
+   "back_space": 0.9434,
+   "F_wing_to_body_total": 0.056194999999999995,
+   "F_front_to_py": 0.04177,
+   "F_back_to_py": 0.04269,
+   "F_py_to_wing": 0.32989245245901644,
+   "se_front_py": 0.0004473548205842875
+  },
+  {
+   "a_deg": 90,
+   "front": {
+    "body+X": 0.00735,
+    "body-X": 0.007515,
+    "body+Y": 0.041405,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.007615,
+    "body-X": 0.00725,
+    "body+Y": 0.04241,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.94373,
+   "back_space": 0.942725,
+   "F_wing_to_body_total": 0.056772500000000004,
+   "F_front_to_py": 0.041405,
+   "F_back_to_py": 0.04241,
+   "F_py_to_wing": 0.32737314590163935,
+   "se_front_py": 0.0004454807850794465
+  },
+  {
+   "a_deg": 105,
+   "front": {
+    "body+X": 0.008335,
+    "body-X": 0.00575,
+    "body+Y": 0.04232,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.00578,
+    "body-X": 0.00794,
+    "body+Y": 0.042205,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.943595,
+   "back_space": 0.944075,
+   "F_wing_to_body_total": 0.05616500000000001,
+   "F_front_to_py": 0.04232,
+   "F_back_to_py": 0.042205,
+   "F_py_to_wing": 0.33014633606557375,
+   "se_front_py": 0.0004501611800233334
+  },
+  {
+   "a_deg": 120,
+   "front": {
+    "body+X": 0.00813,
+    "body-X": 0.00397,
+    "body+Y": 0.042105,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.0039,
+    "body-X": 0.00803,
+    "body+Y": 0.0432,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.945795,
+   "back_space": 0.94487,
+   "F_wing_to_body_total": 0.0546675,
+   "F_front_to_py": 0.042105,
+   "F_back_to_py": 0.0432,
+   "F_py_to_wing": 0.33319293934426225,
+   "se_front_py": 0.00044906663745484366
+  },
+  {
+   "a_deg": 135,
+   "front": {
+    "body+X": 0.00666,
+    "body-X": 0.00219,
+    "body+Y": 0.044015,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.002035,
+    "body-X": 0.00639,
+    "body+Y": 0.044715,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.947135,
+   "back_space": 0.94686,
+   "F_wing_to_body_total": 0.053002499999999994,
+   "F_front_to_py": 0.044015,
+   "F_back_to_py": 0.044715,
+   "F_py_to_wing": 0.3465706524590164,
+   "se_front_py": 0.000458681151645672
+  },
+  {
+   "a_deg": 150,
+   "front": {
+    "body+X": 0.00286,
+    "body-X": 0.000715,
+    "body+Y": 0.04706,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.000665,
+    "body-X": 0.00272,
+    "body+Y": 0.04614,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.949365,
+   "back_space": 0.950475,
+   "F_wing_to_body_total": 0.05008,
+   "F_front_to_py": 0.04706,
+   "F_back_to_py": 0.04614,
+   "F_py_to_wing": 0.3640300327868852,
+   "se_front_py": 0.0004735259042544558
+  },
+  {
+   "a_deg": 165,
+   "front": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.04975,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.050565,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.95025,
+   "back_space": 0.949435,
+   "F_wing_to_body_total": 0.0501575,
+   "F_front_to_py": 0.04975,
+   "F_back_to_py": 0.050565,
+   "F_py_to_wing": 0.3918205229508197,
+   "se_front_py": 0.0004861838001209008
+  },
+  {
+   "a_deg": 180,
+   "front": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.05082,
+    "body-Y": 0.0,
+    "body+Z": 5e-06,
+    "body-Z": 0.0
+   },
+   "back": {
+    "body+X": 0.0,
+    "body-X": 0.0,
+    "body+Y": 0.05102,
+    "body-Y": 0.0,
+    "body+Z": 0.0,
+    "body-Z": 0.0
+   },
+   "front_space": 0.949175,
+   "back_space": 0.94898,
+   "F_wing_to_body_total": 0.050922499999999996,
+   "F_front_to_py": 0.05082,
+   "F_back_to_py": 0.05102,
+   "F_py_to_wing": 0.3977770229508197,
+   "se_front_py": 0.0004911075625563101
+  }
+ ],
+ "checks": {
+  "0": {
+   "F_py_to_wing_direct": 0.39778,
+   "F_py_to_wing_reciprocity": 0.4020149262295082
+  },
+  "90": {
+   "F_py_to_wing_direct": 0.32614,
+   "F_py_to_wing_reciprocity": 0.32737314590163935
+  }
+ },
+ "earth_blocking": [
+  {
+   "a_deg": 0,
+   "F_earth": 0.2644975,
+   "F_earth_blocked": 0.097865,
+   "F_wing": 0.3984375
+  },
+  {
+   "a_deg": 15,
+   "F_earth": 0.264895,
+   "F_earth_blocked": 0.098295,
+   "F_wing": 0.38959
+  },
+  {
+   "a_deg": 30,
+   "F_earth": 0.2654075,
+   "F_earth_blocked": 0.09774,
+   "F_wing": 0.366
+  },
+  {
+   "a_deg": 45,
+   "F_earth": 0.2646275,
+   "F_earth_blocked": 0.1027075,
+   "F_wing": 0.3470175
+  },
+  {
+   "a_deg": 60,
+   "F_earth": 0.263625,
+   "F_earth_blocked": 0.1111175,
+   "F_wing": 0.3352475
+  },
+  {
+   "a_deg": 75,
+   "F_earth": 0.2651,
+   "F_earth_blocked": 0.1194675,
+   "F_wing": 0.32824
+  },
+  {
+   "a_deg": 90,
+   "F_earth": 0.2646475,
+   "F_earth_blocked": 0.122015,
+   "F_wing": 0.3257525
+  },
+  {
+   "a_deg": 105,
+   "F_earth": 0.26416,
+   "F_earth_blocked": 0.119535,
+   "F_wing": 0.328015
+  },
+  {
+   "a_deg": 120,
+   "F_earth": 0.2650125,
+   "F_earth_blocked": 0.11164,
+   "F_wing": 0.3355375
+  },
+  {
+   "a_deg": 135,
+   "F_earth": 0.265175,
+   "F_earth_blocked": 0.102725,
+   "F_wing": 0.3460625
+  },
+  {
+   "a_deg": 150,
+   "F_earth": 0.2661125,
+   "F_earth_blocked": 0.098625,
+   "F_wing": 0.3676625
+  },
+  {
+   "a_deg": 165,
+   "F_earth": 0.263495,
+   "F_earth_blocked": 0.097335,
+   "F_wing": 0.3888325
+  },
+  {
+   "a_deg": 180,
+   "F_earth": 0.2646325,
+   "F_earth_blocked": 0.0977275,
+   "F_wing": 0.398225
+  }
+ ],
+ "effect_nominal_beta-31.2": {
+  "F_py_to_wing_orbit_mean": 0.3558821592213115,
+  "F_py_to_wing_range": [
+   0.32737314590163935,
+   0.4020149262295082
+  ],
+  "q_net_wing_to_panel_mean_W": 1.0415154665145625,
+  "q_net_range_W": [
+   -1.6215638375710097,
+   3.13647932663718
+  ],
+  "dq_irradiation_vs_space_mean_W": 4.056133118512168,
+  "G_py_local_W_per_K": 1.4652744052370101,
+  "dT_py_local_K": 2.7681730493723347,
+  "mean_sigmaT4_wing_W_m2": 424.7729184029328,
+  "F_earth_py_mc": 0.2644975,
+  "F_earth_blocked_mean": 0.10658322916666667,
+  "dq_earth_lost_mean_W": 1.1363612368736944,
+  "dq_net_mean_W": 2.9197718816384737,
+  "dT_py_local_net_K": 1.9926451122076323,
+  "dT_body_both_wings_K": 4.735582123995616,
+  "wing_over_face_area": 3.905901639344262,
+  "check_product_of_means_W": 4.056696357385837
+ },
+ "inputs": {
+  "wing_m": [
+   0.418,
+   0.342
+  ],
+  "body_m": [
+   0.1,
+   0.226,
+   0.366
+  ],
+  "eps_w": 0.85,
+  "eps_p": 0.8626
+ }
+}

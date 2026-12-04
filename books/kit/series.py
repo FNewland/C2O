@@ -22,7 +22,7 @@ from paths import SERIES  # noqa: E402
 L10N = {
     "en": dict(heading="In this series", this_book="This book", pending="ISBN to be assigned",
                print="print", ebook="electronic", this_copy="this copy",
-               status={"forthcoming": "", "in-production": "In production", "planned": "Planned"},
+               status={"forthcoming": "", "in-production": "In production", "planned": "Planned", "draft": "First draft"},
                edition_of="edition", other_lang={"fr": "French edition", "en": "English edition"},
                intro="{title} is one volume of a series of open space textbooks, each free to read, share and adapt "
                      "under the Creative Commons Attribution 4.0 licence, and all set in the same style. Each can be "
@@ -31,7 +31,7 @@ L10N = {
                      "O operations, L law and sustainability."),
     "fr": dict(heading="Dans la même collection", this_book="Ce livre", pending="ISBN à attribuer",
                print="imprimé", ebook="électronique", this_copy="cet exemplaire",
-               status={"forthcoming": "", "in-production": "En production", "planned": "Prévu"},
+               status={"forthcoming": "", "in-production": "En production", "planned": "Prévu", "draft": "Première ébauche"},
                edition_of="édition", other_lang={"fr": "édition française", "en": "édition anglaise"},
                intro="{title} est un volume d’une collection de manuels spatiaux libres, que chacun peut lire, "
                      "partager et adapter sous la licence Creative Commons Attribution 4.0, tous composés dans le "
@@ -89,7 +89,13 @@ def series_html(vid: str, lang: str) -> str:
     this = volume(vid)
     out = [f'<div class="seriespage"><h2 class="nonum">{w["heading"]}</h2>',
            f'<p class="intro">{html.escape(w["intro"].format(title=t(this["title"], lang)))}</p>']
-    for v in reg["volumes"]:
+    vols = reg["volumes"]
+    if this.get("status") == "draft":       # draft builds list every volume, in strand order
+        order = "DSPVOL"
+        vols = sorted(vols, key=lambda v: (order.index(v["id"][0]), int(v["id"][1:])))
+    else:                                   # published builds leave first drafts out
+        vols = [v for v in vols if v.get("status") != "draft"]
+    for v in vols:
         note = w["this_book"] if v["id"] == vid else w["status"].get(v["status"], "")
         out.append(f'<div class="vol"><span class="num" style="background:{v.get("mark", v["accent"])}">{v["id"]}</span>'
                    f'<div class="txt"><p class="vt">{html.escape(t(v["title"], lang))}'

@@ -1,0 +1,8 @@
+# V2 Chapter 14 drafting pass, 2026-12-01 to 2026-12-03
+
+- Wrote `chapters/14_licensing_registration_insurance.md` (about 5 800 words): why providers ask for licences; spectrum (ISED N2 conditions); RSSSA/RSSSR and the L-225 d latest application; launching State and registration, nodal-period derivation and EOSAT-1 registration data; insurance types, cross-waivers, third-party liability; debris rules as launch conditions and EOSAT-1's disposal case; licensing schedule and the hand-over to L1; worked example; 8 problems with answers.
+- Script `analysis/ch14_registration.py` (+ `ch14_results.json`). Figures 14.1, 14.2. Numbers `NUMBERS_ch14.md`; source notes `SOURCES_ch14.md` (ISEDN2 and RSSSR clauses re-read 2026-12-01; no new keys).
+- Results: nodal period 94.55 min by SGP4 node crossings, checked by SGP4 secular rates (94.55) — 3.6 s longer than 1440/n = 94.49 min (the plan's "nodal period 94.49 min" corrected); apogee/perigee 494.6/493.0 km (mean elements, above 6378.137 km), osculating 502.0/485.5 km; WGS-84 mean geodetic altitude 505.8 km reproduces the series baseline; disposal Δv 34.3 m/s reproduced (equatorial radius; 34.0 m/s small-burn check).
+- Finding V2-DR-19 (drafted as V2-DR-13): the debris case at the launch interface needs a disposal-burn reliability figure (ISED N2 cl. 15 asks ≥ 90 % within 5 yr; residual life 4.2 yr / 7.2 yr bound; Δv margin 2.6 %). Owners D4, S5, L2.
+- Insurance: no open source on market terms or premiums verified, so none quoted; the section rests on [LIAB], [UKSIA], [UKSIR] and the contract structure of Chapter 6.
+- House-style pass done. No files outside the volume touched; no git operations.

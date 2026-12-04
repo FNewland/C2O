@@ -1,0 +1,12 @@
+K1 sigma_a 5e-7: steady formal 1-sigma RIC (mean after 1 h) [0.16 0.43 0.22] m; actual RMS RIC [2.69 6.88 0.21] m
+K2 95 % NEES bounds for M=25: [4.72, 7.43] (expected 6)
+K2 sigma_a 5.0e-07: mean NEES (t > 1 h) 1472.37; fraction inside bounds 0.00; K3 mean NIS 4.60; actual position RMS per axis 4.11 m; along-track RMS 6.60 m
+K2 sigma_a 5.0e-06: mean NEES (t > 1 h) 9.09; fraction inside bounds 0.00; K3 mean NIS 3.00; actual position RMS per axis 0.61 m; along-track RMS 0.68 m
+K2 sigma_a 8.0e-06: mean NEES (t > 1 h) 5.04; fraction inside bounds 0.73; K3 mean NIS 2.99; actual position RMS per axis 0.53 m; along-track RMS 0.62 m
+K2 sigma_a 1.5e-05: mean NEES (t > 1 h) 3.50; fraction inside bounds 0.00; K3 mean NIS 2.98; actual position RMS per axis 0.54 m; along-track RMS 0.64 m
+K2 sigma_a 5.0e-05: mean NEES (t > 1 h) 3.16; fraction inside bounds 0.00; K3 mean NIS 2.97; actual position RMS per axis 0.71 m; along-track RMS 0.69 m
+K5 sigma_a 5.0e-07: bandwidth 1.72e-04 rad/s, predicted lag a_u/w^2 = 8.13 m (a_u = 2.39e-07 m/s^2)
+K5 sigma_a 5.0e-06: bandwidth 5.43e-04 rad/s, predicted lag a_u/w^2 = 0.81 m (a_u = 2.39e-07 m/s^2)
+K5 sigma_a 5.0e-05: bandwidth 1.72e-03 rad/s, predicted lag a_u/w^2 = 0.08 m (a_u = 2.39e-07 m/s^2)
+K4 SGP4 truth, sigma_a 5.0e-07: mean NEES (t > 1 h) 182270; actual RMS RIC [5.07 4.19 1.09] m; formal [0.16 0.43 0.22] m
+K4 SGP4 truth, sigma_a 5.0e-05: mean NEES (t > 1 h) 304; actual RMS RIC [2.99 3.89 0.72] m; formal [0.88 0.77 0.72] m

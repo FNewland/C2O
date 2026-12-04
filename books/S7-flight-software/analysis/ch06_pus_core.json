@@ -1,0 +1,492 @@
+{
+  "we61_antenna_deployed_before": false,
+  "we61_ttc_tx_line_on": true,
+  "we61_beacon_mode": false,
+  "we61_antenna_deployed": false,
+  "we61_a": {
+    "label": "TTC_SET_DATA_RATE(HIGH), antenna stowed",
+    "tc_hex": "18 01 C0 2A 00 06 20 08 01 41 01 5F FC",
+    "tm": [
+      {
+        "svc": 1,
+        "sub": 1,
+        "octets": 21,
+        "apid": 1,
+        "request_id": "0x0000402A",
+        "rid_seq": 42,
+        "rid_apid": 1,
+        "rid_width": 4,
+        "sec_hdr_octet0": "0x10"
+      },
+      {
+        "svc": 1,
+        "sub": 3,
+        "octets": 19,
+        "apid": 1,
+        "request_id": "0x002A",
+        "rid_width": 2,
+        "sec_hdr_octet0": "0x10"
+      },
+      {
+        "svc": 1,
+        "sub": 8,
+        "octets": 69,
+        "apid": 1,
+        "request_id": "0x0000402A",
+        "rid_seq": 42,
+        "code": "0x0007",
+        "notice": "HIGH (128000 bps) requires a deployed antenna",
+        "rid_width": 4,
+        "sec_hdr_octet0": "0x10"
+      },
+      {
+        "svc": 5,
+        "sub": 2,
+        "octets": 118,
+        "apid": 1,
+        "event": "0x030B",
+        "text": "S8.1 func 65 rejected at execution, err 0x0007: HIGH (128000 bps) requires a deployed antenna",
+        "sec_hdr_octet0": "0x10"
+      }
+    ]
+  },
+  "we61_b": {
+    "label": "TC[17,1] with corrupted packet CRC",
+    "tc_hex": "18 01 C0 2B 00 04 20 11 01 C9 B4",
+    "tm": [
+      {
+        "svc": 1,
+        "sub": 1,
+        "octets": 21,
+        "apid": 1,
+        "request_id": "0x0000402B",
+        "rid_seq": 43,
+        "rid_apid": 1,
+        "rid_width": 4,
+        "sec_hdr_octet0": "0x10"
+      },
+      {
+        "svc": 1,
+        "sub": 3,
+        "octets": 19,
+        "apid": 1,
+        "request_id": "0x002B",
+        "rid_width": 2,
+        "sec_hdr_octet0": "0x10"
+      },
+      {
+        "svc": 1,
+        "sub": 7,
+        "octets": 21,
+        "apid": 1,
+        "request_id": "0x0000402B",
+        "rid_seq": 43,
+        "rid_apid": 1,
+        "rid_width": 4,
+        "sec_hdr_octet0": "0x10"
+      }
+    ]
+  },
+  "we61_c": {
+    "label": "TC[17,1] addressed to APID 0x03F",
+    "tc_hex": "18 3F C0 2C 00 04 20 11 01 D9 C7",
+    "tm": [
+      {
+        "svc": 1,
+        "sub": 1,
+        "octets": 21,
+        "apid": 1,
+        "request_id": "0x000FC02C",
+        "rid_seq": 44,
+        "rid_apid": 63,
+        "rid_width": 4,
+        "sec_hdr_octet0": "0x10"
+      },
+      {
+        "svc": 1,
+        "sub": 3,
+        "octets": 19,
+        "apid": 1,
+        "request_id": "0x002C",
+        "rid_width": 2,
+        "sec_hdr_octet0": "0x10"
+      },
+      {
+        "svc": 1,
+        "sub": 7,
+        "octets": 21,
+        "apid": 1,
+        "request_id": "0x000FC02C",
+        "rid_seq": 44,
+        "rid_apid": 63,
+        "rid_width": 4,
+        "sec_hdr_octet0": "0x10"
+      }
+    ]
+  },
+  "we61_crc_checked_at_acceptance": false,
+  "we61_apid_checked_at_acceptance": false,
+  "we62": {
+    "n_params": 76,
+    "param_octets_now": 134,
+    "param_octets_new": 115,
+    "packet_octets_now": 153,
+    "packet_octets_new": 134,
+    "octets_saved": 19,
+    "bps_saved": 38.0,
+    "interval_s": 4.0,
+    "n_repacked": 25,
+    "repacked": [
+      {
+        "param": "0x02D3",
+        "name": "aocs.pointing_limits_valid",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x020F",
+        "name": "aocs.mode",
+        "now": 8,
+        "new": 4,
+        "basis": "enum of 10 modes"
+      },
+      {
+        "param": "0x0240",
+        "name": "aocs.st1_status",
+        "now": 8,
+        "new": 3,
+        "basis": "enum 0-4"
+      },
+      {
+        "param": "0x0243",
+        "name": "aocs.st2_status",
+        "now": 8,
+        "new": 3,
+        "basis": "enum 0-4"
+      },
+      {
+        "param": "0x0244",
+        "name": "aocs.st_selected",
+        "now": 8,
+        "new": 2,
+        "basis": "enum 1-2"
+      },
+      {
+        "param": "0x0248",
+        "name": "aocs.css_valid",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x0254",
+        "name": "aocs.rw1_enabled",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x0255",
+        "name": "aocs.rw2_enabled",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x0256",
+        "name": "aocs.rw3_enabled",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x0257",
+        "name": "aocs.rw4_enabled",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x025C",
+        "name": "aocs.mag_enabled",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x025D",
+        "name": "aocs.gyro_enabled",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x025E",
+        "name": "aocs.mtq_enabled",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x0262",
+        "name": "aocs.submode",
+        "now": 8,
+        "new": 4,
+        "basis": "enum, <16 sub-modes [ASSUMPTION]"
+      },
+      {
+        "param": "0x0274",
+        "name": "aocs.gps_fix",
+        "now": 8,
+        "new": 2,
+        "basis": "enum 0-3 / 0-2"
+      },
+      {
+        "param": "0x0283",
+        "name": "aocs.attitude_source",
+        "now": 8,
+        "new": 2,
+        "basis": "enum 0-3 / 0-2"
+      },
+      {
+        "param": "0x0297",
+        "name": "aocs.commanded_mode",
+        "now": 8,
+        "new": 4,
+        "basis": "enum of 10 modes"
+      },
+      {
+        "param": "0x0298",
+        "name": "aocs.mode_demoted",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x0299",
+        "name": "aocs.fine_degraded",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x029A",
+        "name": "aocs.desat_inhibit",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x029C",
+        "name": "aocs.desat_ineffective",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x029D",
+        "name": "aocs.wheels_commissioned",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x0294",
+        "name": "aocs.gyro_units_on",
+        "now": 8,
+        "new": 2,
+        "basis": "count 0-3"
+      },
+      {
+        "param": "0x0295",
+        "name": "aocs.gyro_saturated",
+        "now": 8,
+        "new": 1,
+        "basis": "boolean"
+      },
+      {
+        "param": "0x02D1",
+        "name": "aocs.gyro_units_mask",
+        "now": 8,
+        "new": 3,
+        "basis": "3-bit mask"
+      }
+    ],
+    "mode_count": 10,
+    "tmbuilder_packet_octets": 153,
+    "tmbuilder_agrees": true,
+    "share_of_all_hk_pct": 2.16
+  },
+  "s12_vs_hk_range": [
+    {
+      "mon": 13,
+      "name": "AOCS Momentum Envelope High",
+      "param": "0x02BA",
+      "limits": [
+        -1.0,
+        70.0
+      ],
+      "sid": 7,
+      "hk_range": [
+        0.0,
+        6553.5
+      ]
+    },
+    {
+      "mon": 17,
+      "name": "AOCS Gyro X-Axis Bias High",
+      "param": "0x0270",
+      "limits": [
+        -0.5,
+        0.5
+      ],
+      "sid": 2,
+      "hk_range": [
+        -0.32768,
+        0.32767
+      ]
+    },
+    {
+      "mon": 18,
+      "name": "AOCS Gyro Y-Axis Bias High",
+      "param": "0x0271",
+      "limits": [
+        -0.5,
+        0.5
+      ],
+      "sid": 2,
+      "hk_range": [
+        -0.32768,
+        0.32767
+      ]
+    },
+    {
+      "mon": 19,
+      "name": "AOCS Gyro Z-Axis Bias High",
+      "param": "0x0272",
+      "limits": [
+        -0.5,
+        0.5
+      ],
+      "sid": 2,
+      "hk_range": [
+        -0.32768,
+        0.32767
+      ]
+    }
+  ],
+  "we63": {
+    "tc_catalog": 220,
+    "tc_service8": 120,
+    "xtce_metacommands": 220,
+    "catalog_not_in_xtce": [],
+    "xtce_not_in_catalog": [],
+    "parameters_yaml": 458,
+    "xtce_parameters": 471,
+    "params_missing_in_xtce": 0,
+    "hk_sids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ],
+    "xtce_hk_container_sids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      12
+    ],
+    "hk_sids_without_container": [
+      7,
+      8,
+      9,
+      11
+    ],
+    "hk_param_ids_not_in_parameters_yaml": [],
+    "s12_params_not_in_parameters_yaml": [],
+    "s19_reference_problems": [],
+    "obcp_unknown_funcs": [],
+    "s12_definitions": 41,
+    "s19_rules": 30,
+    "events": 155
+  },
+  "text_numbers": {
+    "s1_nominal_octets": 61,
+    "s1_failure_octets_with_notice": 69,
+    "s1_failure_octets_without_notice": 23,
+    "s1_failure_max_octets": 184,
+    "failure_reason_max": 160,
+    "event_aux_max": 120,
+    "event_max_octets": 145,
+    "event_rejected_octets": 118,
+    "failure_codes_n": 50,
+    "failure_codes": {
+      "0x0000": "No error",
+      "0x0001": "Generic failure / unknown service",
+      "0x0002": "Unknown subtype",
+      "0x0003": "Invalid parameter or data length",
+      "0x0004": "Subsystem unpowered or unreachable",
+      "0x0005": "Invalid in the current mode",
+      "0x0006": "Not permitted in bootloader",
+      "0x0007": "Not permitted in the current state",
+      "0x0021": "Capture refused: AOCS not in FINE_POINT",
+      "0x0022": "Capture refused: total pointing error above 0.05 deg",
+      "0x0023": "Capture refused: rate stability above 0.005 deg/s",
+      "0x0024": "Calibration refused: not permitted in IMAGING",
+      "0x0025": "Calibration refused: FPA not thermally ready",
+      "0x0026": "Calibration refused: shutter in the wrong position",
+      "0x0027": "Calibration refused: calibration lamp in the wrong state",
+      "0x0028": "Capture refused: shutter closed",
+      "0x0A01": "Gyro calibration refused: AOCS unpowered (mode OFF/SAFE_BOOT)",
+      "0x0A02": "Gyro calibration refused: not all three gyro units are powered (S2 devices 0x0206-0x0208)",
+      "0x0A03": "Gyro calibration refused: no stable attitude reference \u2014 the selected star tracker is not tracking (>=5 stars) or is not yet aiding the estimator (aocs.est_source bit 0)",
+      "0x0A04": "Gyro calibration refused: body rate above the calibration limit",
+      "0x0A05": "Gyro calibration refused: a calibration is already running",
+      "0x0A06": "Gyro calibration aborted: preconditions lost during the run",
+      "0x0A07": "Gyro calibration abort refused: no calibration is running",
+      "0x0A08": "Gyro calibration abandoned by operator command",
+      "0x0A20": "DETUMBLE refused: magnetometer off or failed \u2014 B-dot has no field reference (S2 device 0x0209)",
+      "0x0A21": "DETUMBLE refused: magnetorquers disabled or all rods off/failed \u2014 B-dot has no actuator",
+      "0x0A22": "FINE_POINT refused: entry preconditions unmet (decode aocs.fine_ready 0x02C5)",
+      "0x0B01": "Arm refused: catalyst bed below minimum temperature",
+      "0x0B02": "Arm refused: tank pressure outside the operating band",
+      "0x0B03": "Arm refused: insufficient propellant remaining",
+      "0x0B04": "Arm refused: AOCS not in a burn-capable mode (NOMINAL/FINE/INERTIAL)",
+      "0x0B05": "Arm refused: attitude error above the arm limit",
+      "0x0B06": "Arm refused: battery SoC below the arm limit",
+      "0x0B07": "Arm refused: spacecraft not in NOMINAL phase",
+      "0x0B08": "Arm refused: burn not permitted in eclipse",
+      "0x0B09": "Arm refused: no latch-valve branch open (PROP_ISO_OPEN first)",
+      "0x0B0A": "Arm refused: propulsion inhibit latched (PROP_INHIBIT_CLR required)",
+      "0x0B0B": "Arm refused: no burn loaded (PROP_SET_BURN within the arm window)",
+      "0x0B0C": "Burn refused: delta-V outside (0, 20] m/s",
+      "0x0B0D": "Burn refused: delta-V exceeds the remaining envelope",
+      "0x0B0E": "Burn refused: burn in progress",
+      "0x0B0F": "Arm refused: bad arm code",
+      "0x0B10": "Arm refused: not in SAFED state",
+      "0x0B11": "Execute refused: not ARMED (PROP_SET_BURN + PROP_ARM first)",
+      "0x0B12": "Valve command refused: latch valve(s) stuck",
+      "0x0B13": "Inhibit-clear refused: bad key",
+      "0x0C01": "Phase change refused: target phase outside 0-6",
+      "0x0C02": "Phase change refused: phases 0-2 are pre-separation states and are not ground-commandable",
+      "0x0C03": "Phase change refused: cannot enter an application phase while the OBC is running the bootloader (OBC_BOOT_APP first)",
+      "0x0C04": "Phase change refused: backwards transition requires the FORCE flag"
+    },
+    "s8_funcs_used": 120,
+    "s8_func_space": 256,
+    "refusal_plus_event_safe_s_raw": 1.5,
+    "refusal_plus_event_safe_s_coded": 1.73,
+    "prob68_octets": 229
+  }
+}

@@ -1,0 +1,242 @@
+{
+ "K_BOL": {
+  "value": 291.20940241175003,
+  "unit": "W/m2",
+  "note": ""
+ },
+ "K_EOL": {
+  "value": 267.18462671278064,
+  "unit": "W/m2",
+  "note": ""
+ },
+ "sigma_TSI": {
+  "value": 0.03673769287288758,
+  "unit": "%",
+  "note": "Kopp & Lean 2011: 1360.8 +/- 0.5 W/m2"
+ },
+ "sigma_cell_efficiency": {
+  "value": 1.0,
+  "unit": "%",
+  "note": "ASSUMPTION"
+ },
+ "sigma_inherent/assembly_factor": {
+  "value": 2.0,
+  "unit": "%",
+  "note": "ASSUMPTION; ch05 implies 0.946 for the 36-cell wing"
+ },
+ "sigma_array_temperature": {
+  "value": 2.159827213822894,
+  "unit": "%",
+  "note": "ASSUMPTION sigma 10 K"
+ },
+ "sigma_MPPT_x": {
+  "value": 1.0,
+  "unit": "%",
+  "note": "ch09: 0.981 analysed"
+ },
+ "sigma_harness_0.95": {
+  "value": 1.5,
+  "unit": "%",
+  "note": "ch10: 0.983 bottom-up"
+ },
+ "sigma_3-year_age": {
+  "value": 3.0,
+  "unit": "%",
+  "note": "ASSUMPTION; ch04: radiation-only 0.987"
+ },
+ "rss_BOL_pct": {
+  "value": 3.5939119704922637,
+  "unit": "%",
+  "note": ""
+ },
+ "rss_EOL_pct": {
+  "value": 4.6814744740997565,
+  "unit": "%",
+  "note": ""
+ },
+ "K_EOL_sigma": {
+  "value": 12.508180098277544,
+  "unit": "W/m2",
+  "note": ""
+ },
+ "gen_EOL_worst_sigma": {
+  "value": 2.1380293923213585,
+  "unit": "W",
+  "note": "on 45.67 W (H3.2)"
+ },
+ "margin_over_gen_sigma": {
+  "value": 10.64999390643435,
+  "unit": "",
+  "note": "EOL worst-beta margin in units of sigma"
+ },
+ "mc_EOL_rel_sigma_pct": {
+  "value": 4.680416759371655,
+  "unit": "%",
+  "note": "Monte Carlo second route"
+ },
+ "mc_EOL_p05": {
+  "value": -7.570939193957327,
+  "unit": "%",
+  "note": ""
+ },
+ "model_vs_model_pct": {
+  "value": 1.39,
+  "unit": "%",
+  "note": "WE13.1 closed form - simulator at day 345 (ch13_validation)"
+ },
+ "ratio_K_sigma_to_model_diff": {
+  "value": 3.367967247553782,
+  "unit": "",
+  "note": ""
+ },
+ "f_T_network_mean": {
+  "value": 0.9928,
+  "unit": "",
+  "note": "31.6 degC"
+ },
+ "K_EOL_best_estimate": {
+  "value": 299.7708735802538,
+  "unit": "W/m2",
+  "note": "T 31.6 C, conversion 0.981, harness 0.983, age as config"
+ },
+ "K_best_over_design": {
+  "value": 1.1219615337468607,
+  "unit": "",
+  "note": ""
+ },
+ "wing_T_lit_mean": {
+  "value": 31.49834720809047,
+  "unit": "degC",
+  "note": "illumination-weighted"
+ },
+ "wing_T_lit_min": {
+  "value": -48.98050445476245,
+  "unit": "degC",
+  "note": ""
+ },
+ "wing_T_lit_max": {
+  "value": 56.9486192146947,
+  "unit": "degC",
+  "note": ""
+ },
+ "wing_temp_ratio": {
+  "value": 1.0723577814080119,
+  "unit": "",
+  "note": "network-temperature wing energy / constant-65 C energy"
+ },
+ "wings_EOL_worst_W": {
+  "value": 35.43716778862541,
+  "unit": "W",
+  "note": ""
+ },
+ "wings_EOL_network_W": {
+  "value": 38.00132262919381,
+  "unit": "W",
+  "note": ""
+ },
+ "wing_gain_W": {
+  "value": 2.564154840568396,
+  "unit": "W",
+  "note": ""
+ },
+ "gen_EOL_network_W": {
+  "value": 48.2341548405684,
+  "unit": "W",
+  "note": "body faces kept at 65 C"
+ },
+ "wing_temp_ratio_first10min": {
+  "value": 1.196347198733018,
+  "unit": "",
+  "note": "eclipse exit, 60 x 10 s"
+ },
+ "wing_T_at_exit": {
+  "value": -48.96339927834428,
+  "unit": "degC",
+  "note": ""
+ },
+ "p13_1_f_umbra": {
+  "value": 0.355785,
+  "unit": "",
+  "note": ""
+ },
+ "p13_1_f_total": {
+  "value": 0.359325,
+  "unit": "",
+  "note": ""
+ },
+ "p13_1_f_cyl": {
+  "value": 0.3575570915115517,
+  "unit": "",
+  "note": ""
+ },
+ "p13_1_f_eff": {
+  "value": 0.357555,
+  "unit": "",
+  "note": ""
+ },
+ "p13_1_dP_W": {
+  "value": 0.0001499193789840092,
+  "unit": "W",
+  "note": "closed form with linear penumbra - cylindrical"
+ },
+ "p13_2_rss_EOL_5K_pct": {
+  "value": 4.29156883394291,
+  "unit": "%",
+  "note": ""
+ },
+ "p13_3_sigma_load_orbit_W": {
+  "value": 0.0419960525565808,
+  "unit": "W",
+  "note": ""
+ },
+ "p13_3_sigma_gen_orbit_W": {
+  "value": 0.010756406324356293,
+  "unit": "W",
+  "note": "approximate"
+ },
+ "p13_3_sigma_margin_Wh": {
+  "value": 0.0682703560482959,
+  "unit": "Wh",
+  "note": ""
+ },
+ "p13_4_K_BOL": {
+  "value": 291.20940241175003,
+  "unit": "W/m2",
+  "note": ""
+ },
+ "p13_4_K_EOL": {
+  "value": 267.18462671278064,
+  "unit": "W/m2",
+  "note": ""
+ },
+ "p13_4_tol_one_digit": {
+  "value": 0.3144809961250001,
+  "unit": "W/m2",
+  "note": "change of K for a 0.5 K edit of 65 C"
+ },
+ "p13_5_K_model_loss_pct": {
+  "value": 2.7777777777777777,
+  "unit": "%",
+  "note": "area-proportional, one cell at 50 %"
+ },
+ "p13_5_ratio_bypass": {
+  "value": 2.592,
+  "unit": "",
+  "note": "N5.18 7.2 %"
+ },
+ "p13_5_ratio_nobypass": {
+  "value": 10.872,
+  "unit": "",
+  "note": "N5.20 30.2 %"
+ },
+ "p13_6_resid_min_pct": {
+  "value": -0.3007679820110805,
+  "unit": "%",
+  "note": ""
+ },
+ "p13_6_resid_max_pct": {
+  "value": 0.21961964403179376,
+  "unit": "%",
+  "note": ""
+ }
+}

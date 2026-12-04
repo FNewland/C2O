@@ -1,0 +1,13 @@
+schema: c2o.margin_policy/1
+name: gsfc_std_1000_rev_i
+source: >-
+  NASA GSFC, Rules for the Design, Development, Verification, and Operation of Flight Systems,
+  GSFC-STD-1000 Rev I, 19 August 2025, Table 1.06-1, https://standards.nasa.gov/standard/GSFC/GSFC-STD-1000
+  (opened for books/D2 SOURCES, 2026-12-01): power margin against end-of-life capability
+  > 25 / 20 / 15 / 10 / 5 % from pre-Phase A to Phase D, as quoted in D1 Table 8.4.
+note: >-
+  GSFC states the power margin as (capability - demand) / capability and requires it to be
+  greater than the phase value. No contingency or system margin is added to the demand.
+budgets:
+  power:
+    capability_margin_min: {preA: 0.25, A: 0.20, B: 0.15, C: 0.10, D: 0.05}

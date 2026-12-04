@@ -1,0 +1,32 @@
+{
+ "P8.1 T max for 1e-3/yr, sim": {
+  "value": 3150.4467785655206,
+  "unit": "min",
+  "check": ""
+ },
+ "P8.1 T max for 1e-3/yr, worst week": {
+  "value": 5.774498428614643,
+  "unit": "min",
+  "check": ""
+ },
+ "P8.2 UE/yr 1% MBU no interleave": {
+  "value": 47.3364,
+  "unit": "/yr",
+  "check": ""
+ },
+ "P8.3 crossover 2000 FIT": {
+  "value": 39.53611570613422,
+  "unit": "yr",
+  "check": ""
+ },
+ "P8.3 crossover 20000 FIT": {
+  "value": 3.9536115706134227,
+  "unit": "yr",
+  "check": ""
+ },
+ "P8.5 ramp time to keep in-rush+max load below 90% of 200 mA": {
+  "value": 3.1020000000000003,
+  "unit": "ms",
+  "check": ""
+ }
+}

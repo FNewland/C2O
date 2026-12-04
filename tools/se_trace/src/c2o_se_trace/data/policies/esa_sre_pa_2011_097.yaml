@@ -1,0 +1,26 @@
+schema: c2o.margin_policy/1
+name: esa_sre_pa_2011_097
+source: >-
+  ESA, Margin philosophy for science assessment studies, SRE-PA/2011.097, Issue 1 Rev 3,
+  15 June 2012, https://sci.esa.int/documents/34375/36249/1567260131067-Margin_philosophy_for_science_assessment_studies_1.3.pdf
+  (opened 2026-12-01 for books/D2 SOURCES; rule values re-read 2026-12-04): equipment maturity
+  R-M1-4 / R-M2-4 (A/B 5 %, C 10 %, D 20 %); system mass margin 20 % R-M1-1; propellant residual
+  2 % R-M1-6; power system margin 20 % R-P-3; delta-V R-DV-11 5 % on accurately calculated
+  manoeuvres, R-DV-12 100 % on general orbit maintenance, R-DV-13 100 % on attitude control.
+note: >-
+  The document is written for assessment studies (Phase 0/A). D2 Chapters 7 and 9 apply it in
+  later phases as the stricter of two rules, so the system margins are given for every phase.
+  The power maturity margins use the same categories (R-P-11 to R-P-13). The harness line
+  (R-M1-7, harness at least 5 % of nominal dry mass) is applied as SpaceCDF applies it:
+  5 % of the summed MEV, before the system margin.
+budgets:
+  mass:
+    contingency: {A: 0.05, B: 0.05, C: 0.10, D: 0.20}
+    system_margin: {"0": 0.20, A: 0.20, B: 0.20, C: 0.20, D: 0.20}
+    propellant_residual: 0.02
+    harness_fraction: 0.05
+  power:
+    contingency: {A: 0.05, B: 0.05, C: 0.10, D: 0.20}
+    system_margin: {"0": 0.20, A: 0.20, B: 0.20, C: 0.20, D: 0.20}
+  dv:
+    classes: {calculated: 0.05, maintenance: 1.0, attitude: 1.0}

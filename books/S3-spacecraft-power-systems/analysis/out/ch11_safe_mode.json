@@ -1,0 +1,157 @@
+{
+ "loads_W": {
+  "survival_warm": 12.14,
+  "survival_cold": 15.5,
+  "eps_safe_nominal_att": 20.5
+ },
+ "gen_sunlit_W": {
+  "sun_point_wings_EOL": 80.15538,
+  "tumble_wings_EOL": 29.2567137,
+  "sun_point_stowed_BOL": 17.472564000000002,
+  "tumble_stowed_BOL": 14.4148653,
+  "nominal_att_EOL": 71.08835066309695
+ },
+ "gen_orbit_avg_W": {
+  "sun_point_wings_EOL": 51.4950223272,
+  "tumble_wings_EOL": 18.795683149428,
+  "sun_point_stowed_BOL": 11.22507401616,
+  "tumble_stowed_BOL": 9.260686063332,
+  "nominal_att_EOL": 45.67
+ },
+ "cases": [
+  {
+   "gen": "sun_point_wings_EOL",
+   "load": "survival_warm",
+   "dE_Wh_per_orbit": 57.84756034176287,
+   "orbits_10_to_30": 0.3457362744745012,
+   "hours_10_to_30": 0.5444654850424445,
+   "orbits_10_to_51.04": 0.7094508352216765,
+   "hours_10_to_51.04": 1.1172431753070962,
+   "orbits_10_to_90": 1.382945097898005,
+   "hours_10_to_90": 2.177861940169778
+  },
+  {
+   "gen": "sun_point_wings_EOL",
+   "load": "survival_cold",
+   "dE_Wh_per_orbit": 52.760193987382074,
+   "orbits_10_to_30": 0.3790736630874239,
+   "hours_10_to_30": 0.5969652046300752,
+   "orbits_10_to_51.04": 0.7778591566553938,
+   "hours_10_to_51.04": 1.2249725999009142,
+   "orbits_10_to_90": 1.5162946523496956,
+   "hours_10_to_90": 2.3878608185203007
+  },
+  {
+   "gen": "sun_point_wings_EOL",
+   "load": "eps_safe_nominal_att",
+   "dE_Wh_per_orbit": 45.18970834098208,
+   "orbits_10_to_30": 0.4425786475338281,
+   "hours_10_to_30": 0.6969728541362724,
+   "orbits_10_to_51.04": 0.9081713847394153,
+   "hours_10_to_51.04": 1.4301882966876311,
+   "orbits_10_to_90": 1.7703145901353123,
+   "hours_10_to_90": 2.7878914165450897
+  },
+  {
+   "gen": "tumble_wings_EOL",
+   "load": "survival_warm",
+   "dE_Wh_per_orbit": 9.442336164836856,
+   "orbits_10_to_30": 2.1181198858900783,
+   "hours_10_to_30": 3.3356151962996954,
+   "orbits_10_to_51.04": 4.34638200584644,
+   "hours_10_to_51.04": 6.844682382806973,
+   "orbits_10_to_90": 8.472479543560313,
+   "hours_10_to_90": 13.342460785198782
+  },
+  {
+   "gen": "tumble_wings_EOL",
+   "load": "survival_cold",
+   "dE_Wh_per_orbit": 4.354969810456058,
+   "orbits_10_to_30": 4.592454338484972,
+   "hours_10_to_30": 7.232197092246134,
+   "orbits_10_to_51.04": 9.423716302571162,
+   "hours_10_to_51.04": 14.840468433289065,
+   "orbits_10_to_90": 18.369817353939887,
+   "hours_10_to_90": 28.928788368984534
+  },
+  {
+   "gen": "tumble_wings_EOL",
+   "load": "eps_safe_nominal_att",
+   "dE_Wh_per_orbit": -3.2155158359439397,
+   "hours_from_45.8_to_10": 17.533062462262713
+  },
+  {
+   "gen": "sun_point_stowed_BOL",
+   "load": "survival_warm",
+   "dE_Wh_per_orbit": -1.7645273824493577,
+   "hours_from_45.8_to_10": 31.950674475644217
+  },
+  {
+   "gen": "sun_point_stowed_BOL",
+   "load": "survival_cold",
+   "dE_Wh_per_orbit": -6.851893736830157,
+   "hours_from_45.8_to_10": 8.228066891487094
+  },
+  {
+   "gen": "sun_point_stowed_BOL",
+   "load": "eps_safe_nominal_att",
+   "dE_Wh_per_orbit": -14.60615343935123,
+   "hours_from_45.8_to_10": 3.859869077378675
+  },
+  {
+   "gen": "tumble_stowed_BOL",
+   "load": "survival_warm",
+   "dE_Wh_per_orbit": -4.6724344416760815,
+   "hours_from_45.8_to_10": 12.06605265493598
+  },
+  {
+   "gen": "tumble_stowed_BOL",
+   "load": "survival_cold",
+   "dE_Wh_per_orbit": -9.825671587464766,
+   "hours_from_45.8_to_10": 5.73781033674327
+  },
+  {
+   "gen": "tumble_stowed_BOL",
+   "load": "eps_safe_nominal_att",
+   "dE_Wh_per_orbit": -17.699671587464763,
+   "hours_from_45.8_to_10": 3.185247800864725
+  },
+  {
+   "gen": "nominal_att_EOL",
+   "load": "survival_warm",
+   "dE_Wh_per_orbit": 49.2247098905408,
+   "orbits_10_to_30": 0.40630000754647966,
+   "hours_10_to_30": 0.6398412518841962,
+   "orbits_10_to_51.04": 0.8337276154853762,
+   "hours_10_to_51.04": 1.3129542488663704,
+   "orbits_10_to_90": 1.6252000301859186,
+   "hours_10_to_90": 2.5593650075367846
+  },
+  {
+   "gen": "nominal_att_EOL",
+   "load": "survival_cold",
+   "dE_Wh_per_orbit": 44.137343536159996,
+   "orbits_10_to_30": 0.4531310314046151,
+   "hours_10_to_30": 0.7135907482559878,
+   "orbits_10_to_51.04": 0.9298248764422702,
+   "hours_10_to_51.04": 1.464288215421287,
+   "orbits_10_to_90": 1.8125241256184603,
+   "hours_10_to_90": 2.854362993023951
+  },
+  {
+   "gen": "nominal_att_EOL",
+   "load": "eps_safe_nominal_att",
+   "dE_Wh_per_orbit": 36.566857889759994,
+   "orbits_10_to_30": 0.5469433567493012,
+   "hours_10_to_30": 0.8613263982087994,
+   "orbits_10_to_51.04": 1.122327768049566,
+   "hours_10_to_51.04": 1.7674417691244566,
+   "orbits_10_to_90": 2.1877734269972047,
+   "hours_10_to_90": 3.4453055928351977
+  }
+ ],
+ "no_array_hours_45.8_to_10_survival_warm": 2.948929159802306,
+ "no_array_hours_90_to_10_survival_warm": 6.589785831960461,
+ "no_array_hours_45.8_to_10_survival_cold": 2.3096774193548386,
+ "no_array_hours_90_to_10_survival_cold": 5.161290322580645
+}

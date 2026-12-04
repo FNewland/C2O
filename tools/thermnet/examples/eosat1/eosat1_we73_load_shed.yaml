@@ -1,0 +1,31 @@
+schema: c2o.thermnet.orbit/1
+title: "EOSAT-1 cold-season load shed, tumbling, battery heater (books/S2 WE7.3, WE9.1)"
+note: >
+  Cold environment 1322 / 0.25 / 218, beta -30.44 deg, AOCS off (orientation-averaged
+  loads), OBC line and receiver only, battery and OBC thermostats. books/S2 ch07_mli.json
+  WE7_3 "configured": battery duty 53.6 % (the simulator measured 49.0 %). Heater sizing:
+  battery authority 26.7 K and OBC 6.1 K (NUMBERS H5).
+  The thermostat settles into a two-orbit cycle: the state never repeats from one orbit
+  to the next within 1e-3 K and the single-orbit duty alternates between 51.9 % and
+  53.6 %. The book's 53.6 % is the 80th (last) orbit of such a run; this case reproduces it with the same
+  stopping rule and also reports the duty averaged over the last 20 orbits.
+network: eosat1
+orbit: {from: eosat1, beta: "-30.44 deg", n_phase: 720}
+environment: cold
+attitude: tumble
+array: eosat1
+loads: {obc: "3 W", structure: "3 W", ttc: "1.5 W"}
+heaters: [battery, obc]
+solver: {method: implicit, tol_K: 0.001, max_orbits: 80, require_convergence: false, average_orbits: 20}
+report_nodes: [battery, structure, panel_py, obc, payload, panel_mz]
+heater_sizing:
+  - {node: battery, heater: battery, target: "5 degC", duty_limit: 0.7}
+  - {node: obc, heater: obc, target: "-10 degC", duty_limit: 0.7}
+expect:
+  battery.duty: [0.53611, 0.0001]
+  battery.mean_c: [7.323, 0.005]
+  structure.mean_c: [-7.878, 0.005]
+  battery.authority_k: [26.667, 0.001]
+  obc.authority_k: [6.114, 0.001]
+  obc.tau_s: [481.5, 0.1]
+  battery.duty_avg: [0.52778, 0.0001]   # tool: 20-orbit average (not in the book)

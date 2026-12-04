@@ -1,0 +1,22 @@
+== D.1 gravity gradient ==
+relative difference exact vs closed form (20 directions): 2.16e-08 (expected O(size/r) ~ 2.9e-08)
+== D.2 gyrostat ==
+inertial |H| drift over 2000 s with internal torques: 1.17e-08
+== D.3 filter steady state (single axis, tracker + gyro) ==
+dt = 0.01: closed form (random-walk bias) sigma_theta 1.470 arcsec, sigma_b 3.055e-05 deg/s; CARE with Gauss-Markov bias 1.470, 2.304e-05; discrete Riccati (after update) 1.448, 2.304e-05
+dt = 1.0: closed form (random-walk bias) sigma_theta 4.651 arcsec, sigma_b 3.057e-05 deg/s; CARE with Gauss-Markov bias 4.650, 2.305e-05; discrete Riccati (after update) 4.010, 2.305e-05
+== D.4 B-dot dissipation ==
+max relative residual of w.tau = -k|w x B|^2: 2.0e-15
+Chapter 9 case: m [-0.75  1.5  -0.5 ], tau [-4.50e-05 -3.25e-05 -3.00e-05], w.tau -6.1250e-06 W
+== D.5 cross-product dump, planar ==
+k/wB =  0.50: eigenvalue decay 5.5185e-04 1/s, integrated 5.5133e-04 1/s; asymptotes k/2 5.518e-04, wB^2/k 4.415e-03
+k/wB =  0.91: eigenvalue decay 1.0044e-03 1/s, integrated 9.8901e-04 1/s; asymptotes k/2 1.004e-03, wB^2/k 2.426e-03
+k/wB =  2.00: eigenvalue decay 2.2074e-03 1/s, integrated 1.9648e-03 1/s; asymptotes k/2 2.207e-03, wB^2/k 1.104e-03
+k/wB =  4.00: eigenvalue decay 5.9147e-04 1/s, integrated 5.9147e-04 1/s; asymptotes k/2 4.415e-03, wB^2/k 5.518e-04
+k/wB = 20.00: eigenvalue decay 1.1065e-04 1/s, integrated 1.1065e-04 1/s; asymptotes k/2 2.207e-02, wB^2/k 1.104e-04
+optimum k = 2 wB = 4.415e-03 1/s, e-folding 1/wB = 453 s
+== D.6 Helmholtz ==
+d/R = 0.8: second derivative at centre -5.1394e+00 (relative -8.026e-01)
+d/R = 1.0: second derivative at centre -5.3291e-07 (relative -9.310e-08)
+d/R = 1.2: second derivative at centre +3.5998e+00 (relative +7.137e-01)
+centre field at d = R, mu0 N I = 1: B0 R = 0.715542; (4/5)^1.5 = 0.715542

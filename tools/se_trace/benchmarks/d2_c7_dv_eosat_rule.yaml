@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-c7-eosat1-dv-eosat-rule
+title: EOSAT-1 required delta-V under its own rule (+5 % Phase C, +10 % operations) (D2 case C-7)
+method: c2o_se_trace.benchfns:eosat1_budget
+inputs: {file: eosat1_dv.yaml, policy: eosat1_prop_rule, key: required}
+output_unit: ""
+expected: 64.1
+tolerance: {abs: 0.05}
+citation: "consistency with books/D2 NUMBERS.md 3.3 and prop.yaml TOTAL REQUIRED (64.1 m/s)"
+date_checked: 2026-12-04
+status: consistency

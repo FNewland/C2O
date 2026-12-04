@@ -1,0 +1,113 @@
+{
+ "periods_ms": [
+  500,
+  1000,
+  10000
+ ],
+ "wcet_ms": [
+  70,
+  120,
+  300
+ ],
+ "U_each": [
+  0.14,
+  0.12,
+  0.03
+ ],
+ "U_total": 0.29,
+ "LL_bound_n3": 0.7798,
+ "LL_bound_limit_ln2": 0.6931,
+ "LL_bound_n1000": 0.6934,
+ "RTA_ms": [
+  70,
+  190,
+  490
+ ],
+ "R_over_T_pct": [
+  14.0,
+  19.0,
+  4.9
+ ],
+ "sim_worst_ms": [
+  70,
+  190,
+  490
+ ],
+ "sim_miss": [
+  false,
+  false,
+  false
+ ],
+ "check_RTA_equals_sim": true,
+ "hyperperiod_ms": 10000,
+ "busy_fraction_sim": 0.29,
+ "max_CA_for_RG1_ms": 440,
+ "max_CA_for_RGS_ms": 425,
+ "U_A_plus_U_1_at_max": 1.0,
+ "max_CA_closed_form_ms": 440,
+ "breakdown_k": 3.448,
+ "breakdown_U": 0.9999,
+ "first_to_fail": "RG-S",
+ "P3_5_k": 2.897,
+ "P3_5_RTA_ms": [
+  202.8,
+  753.1,
+  3881.4
+ ],
+ "WE3_2": {
+  "watchdog_ms": 30000,
+  "kick_interval_max_ms": 1130,
+  "kick_interval_max_if_BCET_eq_WCET_ms": 1070,
+  "missed_kicks_tolerated": 25,
+  "ratio_timeout_to_period": 30.0,
+  "detection_latency_worst_s": 31.13,
+  "aocs_cycles_lost_in_worst_detection": 62
+ },
+ "WE3_2_limiting": [
+  {
+   "C_A_ms": 440,
+   "U_A_plus_U_1": 1.0,
+   "RG1_runs": true,
+   "RG1_meets_deadline": true
+  },
+  {
+   "C_A_ms": 460,
+   "U_A_plus_U_1": 1.04,
+   "RG1_runs": true,
+   "RG1_meets_deadline": false
+  },
+  {
+   "C_A_ms": 500,
+   "U_A_plus_U_1": 1.12,
+   "RG1_runs": false,
+   "RG1_meets_deadline": false
+  }
+ ],
+ "RG1_completion_period_CA460_ms": 1500.0,
+ "RG1_completion_period_CA480_ms": 3000.0,
+ "P3_4_minor_ms": 500,
+ "P3_4_major_ms": 10000,
+ "P3_4_frames": 20,
+ "P3_4_max_frame_load_ms": 370,
+ "P3_4_max_frame_fill_pct": 74.0,
+ "P3_4_check_total_U": 0.29,
+ "stack_model_pct_at_35": 40.5,
+ "stack_model_pct_at_90": 57.0,
+ "P3_6_kick_max_ms": 140,
+ "P3_6_wd_ms_choice": 500,
+ "P3_6_ratio": 3.57,
+ "P3_1_U": 0.8,
+ "P3_1_LL4": 0.7568,
+ "P3_1_RTA": [
+  4,
+  14,
+  47,
+  95
+ ],
+ "P3_1_sim": [
+  4,
+  14,
+  47,
+  95
+ ]
+}

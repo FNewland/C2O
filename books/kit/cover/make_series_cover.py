@@ -387,6 +387,9 @@ def _spec_for(vid: str, lang: str) -> dict:
         return dict(theme="dark", full_art=art_o2, front=dict(o2.TEXT), back=[html.escape(p) for p in o2.BLURB])
     if vid == "O3":
         return dict(theme="paper", motif=motif_o3, front=dict(O3_TEXT), back=O3_BACK)
+    if SER.volume(vid).get("status") == "draft":
+        import draft_motifs                                # the 17 volumes drafted in Dec 2026
+        return draft_motifs.spec(vid, lang, sys.modules[__name__])
     raise SystemExit(f"no cover spec for {vid}: add one to spec_for()")
 
 

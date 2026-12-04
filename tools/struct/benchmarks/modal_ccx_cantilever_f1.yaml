@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: modal-ccx-cantilever-f1-13096
+title: First bending frequency of the CalculiX 1 x 1.5 x 8 cantilever, lumped stick model (60 elements)
+method: c2o_struct.modal:bench_cantilever_f1
+inputs: {E: 210000.0, rho: 7.8e-9, b: 1.5, h: 1.0, L: 8.0}
+output_unit: ""
+expected: 13096
+tolerance: {rel: 0.001}
+citation: "G. Dhondt, CalculiX CrunchiX User's Manual (ccx 2.7), 'Frequency calculation of a beam loaded by compressive forces', eigenfrequency table, mode 1 without preload: CalculiX 13 096, ABAQUS 13 096 cycles/s"
+url: "https://web.mit.edu/calculix_v2.7/CalculiX/ccx_2.7/doc/ccx/node8.html"
+date_checked: 2026-12-04
+status: V
+note: "Consistent units mm, N, t (E in MPa, rho in t/mm3). The manual page does not print the density; 7.8e-9 t/mm3 (steel) is assumed and reproduces 13 096 to 0.01 %. Euler-Bernoulli closed form 13 096.7."

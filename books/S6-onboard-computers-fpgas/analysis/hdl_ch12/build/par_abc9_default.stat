@@ -1,0 +1,16 @@
+
+3. Printing statistics.
+
+=== parity32 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       48 wire bits
+        6 public wires
+       48 public wire bits
+        2 ports
+       33 port bits
+       12 cells
+       12   SB_LUT4
+

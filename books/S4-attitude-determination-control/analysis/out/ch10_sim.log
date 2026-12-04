@@ -1,0 +1,8 @@
+kick: first peak 0.4575 deg at 20 s, second -0.0727 deg at 82 s; ratio 0.159 -> zeta 0.505, w_n 0.0587 rad/s (pre-kick Y offset -0.0376 deg)
+no FF: mean error X 0.006 Y -1.152 Z -0.042 deg; |mean| 1.153 deg
+with FF: mean error X -0.0287 Y -0.0411 Z -0.0501 deg; mean total 0.0714 deg, max 0.0874
+acq 120 deg: peak relative rate 0.501 deg/s; < 1 deg at 259.0 s; < 0.1 deg at 328.0 s; modes [4]
+slew 30 deg: back in mode 4 at 60.0 s; peak |w| 0.590 deg/s; peak wheel torque 63.1 uN m
+FINE 4 wheels: accepted True, 954 s in FINE; total error mean 0.0103 deg, 99th 0.0499, max 0.0730; degraded flag False; modes seen [5, 8]
+FINE 3 wheels: accepted True, 954 s in FINE; total error mean 0.0119 deg, 99th 0.0534, max 0.0765; degraded flag True; modes seen [5, 8]
+wheel 4 lost in FINE: its momentum -6.51 mN m s; peak error 12.666 deg at 33 s; back under 0.05 deg at 134.0 s; modes [5]

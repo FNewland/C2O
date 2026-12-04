@@ -1,0 +1,87 @@
+{
+ "C1.ode_residual_max": {
+  "value": 5.05e-10,
+  "unit": "m/s^2",
+  "note": "finite-difference residual of the CW ODEs (should be ~0)"
+ },
+ "C1.closed_vs_numeric": {
+  "value": 0.0,
+  "unit": "m",
+  "note": "position difference at 5000 s, closed form vs numerical CW"
+ },
+ "C2.E_isentropic_N2": {
+  "value": 862,
+  "unit": "J",
+  "note": "H2d gives 863 J from unrounded p and V"
+ },
+ "C2.E_isentropic_He": {
+  "value": 628,
+  "unit": "J",
+  "note": "H2d gives 628 J"
+ },
+ "C2.E_vacuum_N2": {
+  "value": 1439,
+  "unit": "J",
+  "note": "pa -> 0 limit"
+ },
+ "C2.E_isen_N2_pa_1e-4": {
+  "value": 1438,
+  "unit": "J",
+  "note": "isentropic with pa = 1e-4 Pa approaches the vacuum limit"
+ },
+ "C2.E_isothermal": {
+  "value": 1842,
+  "unit": "J",
+  "note": "g -> 1 limit"
+ },
+ "C2.E_isen_g_1.0001": {
+  "value": 1842,
+  "unit": "J",
+  "note": "approaches the isothermal value"
+ },
+ "C3.flat_0.04": {
+  "value": 8.899,
+  "unit": "grms",
+  "note": "sqrt(0.04 x 1980) = 8.899"
+ },
+ "C3.slope_minus1_closed": {
+  "value": 3.0349,
+  "unit": "grms",
+  "note": "a1 f1 ln(f2/f1) branch"
+ },
+ "C3.slope_minus1_trap": {
+  "value": 3.0349,
+  "unit": "grms",
+  "note": "trapezoid on log grid"
+ },
+ "C3.MPE_closed": {
+  "value": 5.568,
+  "unit": "grms",
+  "note": "SXRPUG 5.57"
+ },
+ "C3.MPE_trap": {
+  "value": 5.568,
+  "unit": "grms",
+  "note": ""
+ },
+ "C4.box[unit cube]": {
+  "value": 0.9999,
+  "unit": "-",
+  "note": "Monte Carlo mean projected area / (A/4); A = 6.0000"
+ },
+ "C4.box[EOSAT-1 bus 0.100x0.226x0.366 m]": {
+  "value": 1.0003,
+  "unit": "-",
+  "note": "Monte Carlo mean projected area / (A/4); A = 0.2838"
+ },
+ "C4.one_sided_plate": {
+  "value": 0.2496,
+  "unit": "-",
+  "note": "mean of max(cos theta, 0) over the sphere; exact 1/4"
+ },
+ "C4.MC_std_error": {
+  "value": 0.00051,
+  "unit": "-",
+  "note": ""
+ }
+}

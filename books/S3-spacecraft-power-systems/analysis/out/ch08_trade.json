@@ -1,0 +1,288 @@
+{
+ "numbers": {
+  "N7_Vmp_hot_EOL": {
+   "value": 14.398264125,
+   "unit": "V",
+   "note": ""
+  },
+  "N7_Vmp_hot_BOL": {
+   "value": 15.2254515,
+   "unit": "V",
+   "note": ""
+  },
+  "N7_Vmp_cold": {
+   "value": 20.895651000000004,
+   "unit": "V",
+   "note": ""
+  },
+  "N7_Voc_cold": {
+   "value": 22.596,
+   "unit": "V",
+   "note": ""
+  },
+  "N15_Vmp_hot_EOL": {
+   "value": 30.853423125000003,
+   "unit": "V",
+   "note": ""
+  },
+  "N15_Vmp_hot_BOL": {
+   "value": 32.6259675,
+   "unit": "V",
+   "note": ""
+  },
+  "N15_Vmp_cold": {
+   "value": 44.77639500000001,
+   "unit": "V",
+   "note": ""
+  },
+  "N15_Voc_cold": {
+   "value": 48.42,
+   "unit": "V",
+   "note": ""
+  },
+  "N16_Vmp_hot_EOL": {
+   "value": 32.910318000000004,
+   "unit": "V",
+   "note": ""
+  },
+  "N16_Vmp_hot_BOL": {
+   "value": 34.801032,
+   "unit": "V",
+   "note": ""
+  },
+  "N16_Vmp_cold": {
+   "value": 47.76148800000001,
+   "unit": "V",
+   "note": ""
+  },
+  "N16_Voc_cold": {
+   "value": 51.648,
+   "unit": "V",
+   "note": ""
+  },
+  "N18_Vmp_hot_EOL": {
+   "value": 37.024107750000006,
+   "unit": "V",
+   "note": ""
+  },
+  "N18_Vmp_hot_BOL": {
+   "value": 39.151161,
+   "unit": "V",
+   "note": ""
+  },
+  "N18_Vmp_cold": {
+   "value": 53.731674000000005,
+   "unit": "V",
+   "note": ""
+  },
+  "N18_Voc_cold": {
+   "value": 58.104000000000006,
+   "unit": "V",
+   "note": ""
+  },
+  "sim_MPP_32p4_cells_hot_BOL": {
+   "value": 14.896109977428255,
+   "unit": "cells",
+   "note": "eps_basic _SA_MPP_V / Vmp(65 C, BOL)"
+  },
+  "sim_MPP_32p4_cells_28C": {
+   "value": 13.43840729987557,
+   "unit": "cells",
+   "note": ""
+  },
+  "boost_strings_per_wing": {
+   "value": 5.0,
+   "unit": "",
+   "note": "39 positions / 7"
+  },
+  "eclipse_share_load_energy": {
+   "value": 0.36987046441733135,
+   "unit": "",
+   "note": ""
+  },
+  "regulated_bus_factor": {
+   "value": 0.9639376297193101,
+   "unit": "",
+   "note": ""
+  },
+  "energy_per_cell_DET + shunt (16-cell)": {
+   "value": 0.7962186243661973,
+   "unit": "Wh",
+   "note": ""
+  },
+  "energy_per_cell_Buck MPPT (18-cell)": {
+   "value": 0.9064653284666591,
+   "unit": "Wh",
+   "note": ""
+  },
+  "energy_per_cell_Boost MPPT (7-cell)": {
+   "value": 0.8877753216941506,
+   "unit": "Wh",
+   "note": ""
+  },
+  "energy_per_cell_Buck-boost MPPT (15-cell)": {
+   "value": 0.8784303183078964,
+   "unit": "Wh",
+   "note": ""
+  },
+  "energy_per_cell_Regulated 28 V bus": {
+   "value": 0.8737760401448872,
+   "unit": "Wh",
+   "note": ""
+  },
+  "score_DET + shunt (16-cell)": {
+   "value": 3.05,
+   "unit": "",
+   "note": ""
+  },
+  "score_Buck MPPT (18-cell)": {
+   "value": 3.85,
+   "unit": "",
+   "note": ""
+  },
+  "score_Boost MPPT (7-cell)": {
+   "value": 3.180471061017142,
+   "unit": "",
+   "note": ""
+  },
+  "score_Buck-boost MPPT (15-cell)": {
+   "value": 2.8457065915257127,
+   "unit": "",
+   "note": ""
+  },
+  "score_Regulated 28 V bus": {
+   "value": 2.9534896545117224,
+   "unit": "",
+   "note": ""
+  },
+  "winner_index": {
+   "value": 1.0,
+   "unit": "",
+   "note": "Buck MPPT (18-cell)"
+  },
+  "runner_up_index": {
+   "value": 2.0,
+   "unit": "",
+   "note": "Boost MPPT (7-cell)"
+  },
+  "margin_winner_runner": {
+   "value": 0.6695289389828583,
+   "unit": "",
+   "note": ""
+  },
+  "oat_flips": {
+   "value": 0.0,
+   "unit": "",
+   "note": "none"
+  },
+  "mc_win_frac_DET + shunt (16-cell)": {
+   "value": 0.0,
+   "unit": "",
+   "note": ""
+  },
+  "mc_win_frac_Buck MPPT (18-cell)": {
+   "value": 1.0,
+   "unit": "",
+   "note": ""
+  },
+  "mc_win_frac_Boost MPPT (7-cell)": {
+   "value": 0.0,
+   "unit": "",
+   "note": ""
+  },
+  "mc_win_frac_Buck-boost MPPT (15-cell)": {
+   "value": 0.0,
+   "unit": "",
+   "note": ""
+  },
+  "mc_win_frac_Regulated 28 V bus": {
+   "value": 0.0,
+   "unit": "",
+   "note": ""
+  },
+  "user_rail_weight_regulated_wins": {
+   "value": 0.34999999999999987,
+   "unit": "",
+   "note": ""
+  }
+ },
+ "options": [
+  "DET + shunt (16-cell)",
+  "Buck MPPT (18-cell)",
+  "Boost MPPT (7-cell)",
+  "Buck-boost MPPT (15-cell)",
+  "Regulated 28 V bus"
+ ],
+ "criteria": [
+  "energy",
+  "mass",
+  "parts",
+  "fault_tol",
+  "user_rails",
+  "emc"
+ ],
+ "weights": [
+  0.25,
+  0.15,
+  0.15,
+  0.2,
+  0.15,
+  0.1
+ ],
+ "scores": [
+  [
+   1.0,
+   5.0,
+   5.0,
+   3.0,
+   2.0,
+   4.0
+  ],
+  [
+   5.0,
+   4.0,
+   4.0,
+   4.0,
+   2.0,
+   3.0
+  ],
+  [
+   4.321884244068567,
+   3.0,
+   3.0,
+   3.0,
+   2.0,
+   3.0
+  ],
+  [
+   3.9828263661028496,
+   3.0,
+   2.0,
+   3.0,
+   2.0,
+   2.0
+  ],
+  [
+   3.8139586180468883,
+   2.0,
+   1.0,
+   3.0,
+   5.0,
+   2.0
+  ]
+ ],
+ "totals": [
+  3.05,
+  3.85,
+  3.180471061017142,
+  2.8457065915257127,
+  2.9534896545117224
+ ],
+ "mc_wins": [
+  0.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

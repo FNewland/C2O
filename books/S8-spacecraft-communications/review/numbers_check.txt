@@ -1,0 +1,397 @@
+NUMBERS decimal values checked: 1090; reproduced by fresh script output: 1073; found verbatim in chapter text: 973
+ch01: unmatched-in-outputs 0: 
+ch01: NUMBERS value not found verbatim in chapter text 1: 33.01
+ch02: unmatched-in-outputs 1: 0.35
+ch02: NUMBERS value not found verbatim in chapter text 0: 
+ch03: unmatched-in-outputs 4: 3.2 3.5 1.8 9.6
+ch03: NUMBERS value not found verbatim in chapter text 14: 4.00 513.0 1.00 0.50 67.21 67.74 0.842 0.030 19.29 33.71 7.3 41.21 13.03 42.12
+ch04: unmatched-in-outputs 0: 
+ch04: NUMBERS value not found verbatim in chapter text 6: 3.68 3.66 1.85 1.78 −2.35 −1.95
+ch05: unmatched-in-outputs 0: 
+ch05: NUMBERS value not found verbatim in chapter text 6: 99.9 7.65 0.99999907 0.99694 3.66e-11 4.86e-4
+ch06: unmatched-in-outputs 0: 
+ch06: NUMBERS value not found verbatim in chapter text 13: 2110.8 165.07 152.78 85.74 43.76 27.89 386.0 203.2 57.51 2.97 0.11 0.012 −1.56
+ch07: unmatched-in-outputs 0: 
+ch07: NUMBERS value not found verbatim in chapter text 10: −1.17 −2.17 6.93 2.98 5.9 26.8 2.76 8.32 15.0 14.4
+ch08: unmatched-in-outputs 0: 
+ch08: NUMBERS value not found verbatim in chapter text 7: 5.72 4.64 0.480 0.240 12.67 0.000 0.305
+ch09: unmatched-in-outputs 0: 
+ch09: NUMBERS value not found verbatim in chapter text 2: 78.1 11.3
+ch10: unmatched-in-outputs 2: 2112.5 8.2
+ch10: NUMBERS value not found verbatim in chapter text 28: 3.351 0.728 35.77 1.138 1.221 0.594 35.98 3.313 2112.5 3.048 21.3 83.8 1.233 110.5 0.581 63.1 63.8 34.9 3.01 92.6 71.2 11.2 53.8 39.8 26.0 18.8 −0.1 0.061
+ch11: unmatched-in-outputs 2: 0.22 2187.5
+ch11: NUMBERS value not found verbatim in chapter text 7: 0.3735 0.0743 0.545 1.001 35.1 3.07 2.51
+ch12: unmatched-in-outputs 1: 32.5
+ch12: NUMBERS value not found verbatim in chapter text 4: 3.83 4.85 2.30 3.83
+ch13: unmatched-in-outputs 1: 9.6
+ch13: NUMBERS value not found verbatim in chapter text 2: 728.4 −12.5
+ch14: unmatched-in-outputs 5: −19.9 14.1 14.5 14.6 33.0
+ch14: NUMBERS value not found verbatim in chapter text 6: 3.00 0.049 0.896 2.862 0.337 0.569
+ch15: unmatched-in-outputs 1: 15.4
+ch15: NUMBERS value not found verbatim in chapter text 11: −128.0 −12.5 −84.3 −78.9 0.73 1.17 0.75 1.10 0.73 1.17 262.1
+
+Chapter-text decimal numbers checked: 3808; matched to that chapter's own script output (or 00_baseline): 3459
+--- 01_spacecraft_radio.md: 3 unmatched
+   e `ttc_tx` line as heat, 9.35 W, within 0
+   e ±Z face panels at z = ±0.183 m, the face
+   .183 m, the faces of the 0.366 m long axis
+--- 02_spectrum_frequency_plan.md: 18 unmatched
+   through the CCSDS. CCSDS 401.0-B, *Radio F
+   y missions | | VHF | 148–150.05 | Space ope
+    | Telecommand | | UHF | 400.15–401 | Space
+   bands at 137–138 and 148–150.05 MHz serve m
+   25–8400 MHz) or Ka-band (25.5–27 GHz). Pl
+   0 12:00 UTC, mean motion 15.24 rev/day, in
+   .24 rev/day, inclination 97.39°), `altitud
+   trum numerically for α = 0.35 places the 
+   fsim.yaml` `rrc_rolloff` 0.35, `tc_symbol
+   ne assumes the same SRRC 0.35 shaping as 
+   te; that is the price of 7.5 dB of codin
+   herent pair (for example 2201.0/2026.0 MHz)
+   ear 400 MHz (for example 400.15–401 MHz, sp
+    kHz (10.3 kHz Doppler + 0.875 kHz oscilla
+   ½ LDPC code and SRRC α = 0.35 (ignore fra
+   eam proposes a 3U with a 145.9 MHz amateur
+   niary interest, which RR 1.56 excludes: t
+    UHF TT&C transceiver at 9.6 kbit/s GMSK
+--- 03_link_budget_spacecraft_side.md: 35 unmatched
+   gineering units becomes $32.45 + 20\log_{1
+   eir comments)]*  ---  ## 3.2 Transmit si
+   EIRP it quotes.  ---  ## 3.3 Receive sid
+   0 K.  ### Worked example 3.2 — EOSAT-1's
+   B, receiver noise figure 3.5 dB. Extensi
+    800 K. (d) Check what a 3.5 dB receiver
+    therefore implies about 1.8 dB of passi
+    the path loss varies by 12.3 dB over a p
+   in 30° / \sin e$, giving 1.44 dB at 10° a
+    give 0.25 dB at 30° and 5.74 dB at 5°. T
+   14]*  ### Worked example 3.3 — Downlink 
+   sses, required $E_b/N_0$ 9.6 dB uncoded,
+    | | $E_b/N_0$ required (9.6 − 6.0 dB co
+   45 | 43.63 | | Svalbard (21.5 dB/K) | SAF
+   l tool's Earth radius of 6378.137 km against 
+   .04 dB (SAFE to LOW) and 10.53 dB (LOW to 
+   servative side.  ---  ## 3.5 Attitude-de
+   zenith the pattern gives 3.5 dB more tha
+   .2]*  ### Worked example 3.5 — Worst-cas
+   ins from Worked Examples 3.3 (HIGH, Trol
+   rances in Tables 3.4 and 3.5 [ASSUMPTION
+   6 / 0.90 | | Monte Carlo 2.275th percentil
+   00 K, required $E_b/N_0$ 9.6 dB, claimed
+   n (dB) | −5.17 | −5.17 | −2.80 | | Spacecr
+    63.97 | | **Margin over 9.6 dB** (dB) |
+   orrespond to a margin of 15.4 dB. The thr
+   5 dB, required $E_b/N_0$ 9.6 dB, atmosph
+   ry line traced.  ---  ## 3.8 Verificatio
+   ransmits a UHF beacon at 437.0 MHz, 1 W, 0
+   -Hz; margin 6.20 dB.*  **3.2** A spacecr
+    a required $E_b/N_0$ of 9.6 dB. *Answer
+   17.1 K; −123.36 dBm.*  **3.3** An extra 
+   e 5° mask; 24.61 dB.*  **3.5** For the d
+   able link for 262 s.*  **3.8** A portabl
+   41.97 dBW; 28.68 dB.*  **3.9** Rerun the
+--- 04_modulation_transmitter.md: 23 unmatched
+   SDS 401 limits.  ---  ## 4.1 What the mo
+   §2.3.1–§2.3.2]*  ---  ## 4.2 Residual-ca
+   ed-cosine spectrum gives 0.864 of the (1 +
+    + α)$R_s$ definition or 86.0 kHz at 99 %
+   dth.  ### Worked example 4.1 — Occupied 
+   2.30 ksym/s | 3.11 kHz | 2.69 kHz | 3.11 
+   .86 ksym/s | 49.76 kHz | 43.00 kHz | 3.11 
+   .71 ksym/s | 99.51 kHz | 86.00 kHz | 0.78 
+   z | | HIGH as BPSK, RS | 147.43 ksym/s | 19
+   43 ksym/s | 199.02 kHz | 172.0 kHz | 1.55 
+   199.02 kHz | 172.0 kHz | 1.55 Hz | | HIGH
+   IGH as GMSK BT 0.5, RS | 147.43 kbit/s chan
+   he analytic 1.167 $R_s$ (86.0 kHz) to 0.3
+    bandwidth by 0.31 %, to 3.12, 49.91 and 
+   idth by 0.31 %, to 3.12, 49.91 and 99.82 k
+   31 %, to 3.12, 49.91 and 99.82 kHz. The bo
+   wer.  ### Worked example 4.2 — QPSK, OQP
+    regrows less than QPSK, 2.5 dB lower in
+   cceptance test.  ---  ## 4.6 The EOSAT-1
+    of 152.0 kHz instead of 86.0 kHz, still 
+   -DR-06).  ## Problems  **4.1** Compute t
+   2. *Answer: 9.9 kHz.*  **4.2** For SRRC-
+   te in a contingency.*  **4.6** A residua
+--- 05_coding_and_framing.md: 8 unmatched
+   nded background.** CCSDS 131.0-B-6, *TM Sy
+   seudo-randomiser); CCSDS 231.0-B-4, *TC Sy
+   d Channel Coding*; CCSDS 130.1-G-3, the Gr
+   usekeeping set generates 1378.5 bit/s of pa
+   | | 3.0 | 200 000 | 87 | 4.35 × 10⁻⁴ | 5.
+   000 | 87 | 4.35 × 10⁻⁴ | 5.76 × 10⁻⁴ | | 
+   | | 3.5 | 400 000 | 33 | 8.25 × 10⁻⁵ | 1.
+   000 | 33 | 8.25 × 10⁻⁵ | 1.05 × 10⁻⁴ | | 
+--- 06_transceivers.md: 8 unmatched
+   nded background.** CCSDS 401.0-B-32, *Radi
+    receive chain.  ---  ## 6.1 Architectur
+    and the AGC reports, is −82.73 dBm, 42.1 d
+   .  At zenith the path is 12.29 dB shorter 
+   give ±47.9 kHz and leave 8.1 kHz at the 
+   p with damping $\zeta$ = 0.707 and one-sid
+   Table 2.3 the guards are 8.1 and 2.0 kHz
+   years of assumed ageing (8.1 and 2.0 kHz
+--- 07_power_amplifiers.md: 2 unmatched
+    spurious domain*; CCSDS 401.0-B-32, the s
+    the S-band downlink and 162.5 MHz above t
+--- 08_antenna_fundamentals.md: 3 unmatched
+    Faraday rotation; CCSDS 401.0-B-32 on pol
+   mega$$  where $\eta_0$ = 376.73 Ω is the im
+   $1/f^2$: (2200/437.5)² = 25.3, and 35.3°/
+--- 09_wire_deployable_antennas.md: 22 unmatched
+   $$  with $\eta_0 \approx 376.7\ \Omega$ th
+   e gives the directivity, 1.64, or 2.15 dB
+   d the impedance moves. A 145.9 MHz monopol
+   ses the method.  ---  ## 9.4 Deployment 
+   685 m and the 6U body is 0.366 m long: a l
+    space. The real face is 0.226 m wide acro
+   de across the dipole and 0.366 m long, nei
+   st have directivity 1.5 (1.76 dBi). The s
+   resonance 72.1 Ω against 62.5 Ω. The diff
+   impedance.py`]*  ---  ## 9.6 EOSAT-1's U
+   plus the 6U body 0.100 × 0.226 × 0.366 m (
+    6U body 0.100 × 0.226 × 0.366 m (`geometr
+   ptionally the two wings, 0.418 m outward a
+   8 m outward along ±Y and 0.342 m long (`ge
+   ### 9.6.5 Worked example 9.4: deployment
+   §3.4); battery 100 Wh at 28.8 V nominal (
+    × 100 mm end face for a 145.9 MHz uplink.
+    not protect against.  **9.4** The EOSAT
+   plain the difference.  **9.6** A 0.15 m 
+   to-tip dipole is used at 145.9 MHz on a 1U
+   s not free the element.  9.4 VSWR 3.03, 
+   f-wave dipole's 77.0 %.  9.6 $R_{rad}$ =
+--- 10_patches_helices_horns_arrays.md: 27 unmatched
+     $$\frac{\Delta L}{h} = 0.412\,\frac{(\va
+   silon_{eff} + 0.3)(W/h + 0.264)}{(\varepsi
+   4)}{(\varepsilon_{eff} - 0.258)(W/h + 0.8)
+   }{120\lambda_0}\left[1 - 0.636\ln(k_0 h)\r
+   , with $\varepsilon_r$ = 3.55 and $h$ = 1
+   e it stands on.  ---  ## 10.3 Horns  A ho
+   band and below.  ---  ## 10.4 Arrays and 
+   y of E2-type elements at 8.2 GHz. At bro
+   2-type patch elements at 8.2 GHz, for el
+   can loss above.  ---  ## 10.5 Reflectarra
+   4003C, $\varepsilon_r$ = 3.55, $h$ = 1.52
+   24 mm (E1); loss tangent 0.0027 `[ASSUMPTIO
+   d]`; copper conductivity 5.8 × 10⁷ S/m; 
+   ## 10.6.5 Worked example 10.3: an X-band 
+   r  **Inputs.** Frequency 8.2 GHz, in the
+   _{atm} - L_{pol} + G/T + 228.6$ dB; power-
+   tan\delta$ = 0.02, $h$ = 1.6 mm) with th
+   sumes that bandwidth?  **10.3** A single-
+   two mode frequencies.  **10.4** How many 
+   link budget, and why?  **10.5** Find the 
+   r than the element's?  **10.7** A success
+   u carry into Phase B?  **10.8** Size an o
+   ucture also consume it.  10.3 $Q$ = 69; s
+    the 2222.6 MHz centre.  10.4 3.0 turns, 
+   lations are optimistic.  10.5 0.667λ at 3
+   w degrees short of 45°.  10.7 25 dBi at X
+   he payload or radiator.  10.8 51.9 × 39.9
+--- 11_accommodation.md: 43 unmatched
+   an be verified.  ---  ## 11.1 Why accommo
+   switch? Sections 11.2 to 11.5 answer them
+   ic power, so it radiates 0.22 dB more tha
+   ver the sphere.  ---  ## 11.3 Switch or s
+   d creates none.  Figures 11.1 and 11.2 sh
+   ry these cases.  ---  ## 11.4 Blockage, s
+   -band the EOSAT-1 wings (0.418 × 0.342 m, 
+   e EOSAT-1 wings (0.418 × 0.342 m, 3.1 × 2.
+    The patches sit at z = ±0.183 m, beyond t
+   acon's fifth harmonic at 2187.5 MHz reachin
+   more important.  ---  ## 11.5 Coverage st
+    computes each.  ---  ## 11.6 EOSAT-1's t
+   atch at (−0.025, 0.000, +0.183) m and the 
+   patch at (0.000, +0.070, −0.183) m, with bo
+   ## 11.6.2 Worked example 11.1: coverage m
+   * Table 11.1 and Figures 11.1 to 11.3. Wi
+   11.1 and Figures 11.1 to 11.3. With the s
+   ains from Worked example 11.1, worst case
+   t's 3.0 dBi is therefore 1.6 dB optimist
+   rcle at 5° is 17.8°, and 35.6° of a 94.7-
+    above 22.7° and at most 1.6 dB below it
+   ## 11.6.4 Worked example 11.3: coverage i
+   ## 11.6.5 Worked example 11.4: tumbling a
+   olds from Worked example 11.1; the config
+   t is made, the budget is 1.6 dB optimist
+   zenith-patch coupling at 2187.5 MHz is −23.
+   rm rejection of 40 dB at 2187.5 MHz as the 
+    % of attitudes and lose 5.7 dB of margi
+    the budget's 3.0 dBi is 1.6 dB optimist
+   ng.  ---  ## Problems  **11.1** Two patch
+    cable and face area?  **11.3** With the 
+   rest the nadir patch?  **11.4** In coarse
+   the antenna geometry.  **11.5** Write the
+   oes the logic switch?  **11.6** Estimate 
+    and the zenith patch at 2187.5 MHz with th
+   should be determined.  **11.7** Rewrite t
+   d to each.  ### Answers  11.1 About 21.3°
+   ed safe mode needed it.  11.3 The patches
+   The patches are at |z| = 0.183 m, beyond t
+   ust then be recomputed.  11.4 4.2 dBi mea
+   e belt of both patches.  11.5 For example
+   ting it never switches.  11.6 Distance 52
+   with a full-wave model.  11.7 For example
+--- 12_feeds.md: 36 unmatched
+   does not prove.  ---  ## 12.1 Lines and c
+   ion, typically a VSWR of 1.05 or less for
+   pedance ratios.  ---  ## 12.2 S-parameter
+   f a wavelength.  ---  ## 12.3 Matching ne
+   a failure mode.  ---  ## 12.4 Diplexers, 
+   tor $Q_u$:  $$IL \approx 4.343\,\frac{\sum
+   to the pattern.  ---  ## 12.5 Multipactor
+   t at $\tan\phi = 2/\pi$ (32.5°), where th
+   product anyway.  ---  ## 12.6 EOSAT-1's f
+    sized in Worked example 12.3, whose loss
+   ## 12.6.1 Worked example 12.1: the implem
+   VSWR 1.2, SMA pairs VSWR 1.05, transceive
+   ## 12.6.2 Worked example 12.2: matching t
+   ## 12.6.3 Worked example 12.3: diplexer r
+   ions; receiver criterion −144.5 dBm in the 
+   ## 12.6.4 Worked example 12.4: multipacto
+   section with an SMA-size 1.27 mm inner co
+   er threshold is 199 V at 32.5° (236 V at 
+   o of the two thresholds, 3.40, equals the
+   aps, $(1.524/0.826)^2$ = 3.40. A 2 W, 2.2
+   nt.  ---  ## Problems  **12.1** Three ide
+   e dissipative losses.  **12.2** Design a 
+   ce, width and length.  **12.3** The EOSAT
+   design of Worked example 12.3.  **12.4** 
+    Worked example 12.3.  **12.4** A splitte
+    only one patch sees?  **12.5** A turnsti
+    imply qualitatively?  **12.6** A connect
+   What would you check?  **12.7** Choose co
+    you used.  ### Answers  12.1 0.91 dB to 
+   rage and up to 0.13 dB.  12.2 $Z_T$ = 70.
+   .86 mm, length 20.9 mm.  12.3 $N$ = 7, ab
+    93 dB, $N$ = 8 design.  12.4 3.01 + 0.3 
+    + 0.3 − 0.5 = 2.81 dB.  12.5 3.8° per mi
+   per millimetre, so up to 7.7° between tw
+   se-matched cable pairs.  12.6 26.3 V thre
+   and higher-order modes.  12.7 For example
+--- 13_emc_rfi_self_compatibility.md: 34 unmatched
+   ^2}{4\pi}$$  with $Z_0 = 376.7\ \Omega$ th
+   }$$  Adding the required 9.6 dB of $E_b/
+   h ahead of the LNA loses 1.68 dB with an 
+   apter 12 (Worked example 12.3) sized the 
+   apter 12 (Worked example 12.3) designs bo
+   3_desense.py`]*  ---  ## 13.4 Harmonics, 
+   , 1575.42 MHz. GPS L2 at 1227.60 MHz is adde
+   radio engineer.  ---  ## 13.5 Grounding, 
+    in Chapter 14.  ---  ## 13.6 External in
+   cal commanding.  ---  ## 13.7 EOSAT-1's c
+   PSK); required $E_b/N_0$ 9.6 dB (`ttc.ya
+   5° falls from 39.7 dB to 39.3 dB. For com
+    of margin is −97.8 dBm, 46.7 dB stronger
+   uilt from the N3 route ($-228.6 + 10\log 64
+   28.6 + 10\log 649 + 30 + 9.6 + 10\log 40
+   apter 14, Worked example 14.2), is invest
+   PS L1 1575.42 MHz and L2 1227.60 MHz [ISGPS2
+   ERS S3 found; $2025/80 = 25.3$, so the ne
+   fferent faces]`, and the 23.5 dB that Cha
+   meets. With Chapter 11's 23.5 dB coupling
+   stimates (30 dB assumed, 23.5 dB by Friis
+   ## 13.7.4 Worked example 13.4: conducted 
+   2** A 1 W transmitter at 525.14 MHz on a fu
+    2 dB noise figure and a 2.046 MHz bandwid
+   rest one from GPS L2.  **13.4** Find the 
+   in the receiver band.  **13.5** The trans
+   reat to the receiver?  **13.6** A clock h
+   −144.5 dBm criterion?  **13.7** A fixed-s
+   e uplink margin left.  **13.8** How many 
+   25.0 MHz, 97.4 MHz away. 13.4: effective 
+   round the receiver band. 13.5: harmonic n
+   A, far below any threat. 13.6: 44.5 dB. 1
+   y threat. 13.6: 44.5 dB. 13.7: free-space
+   dB; margin left 12.8 dB. 13.8: 90 product
+--- 14_rf_verification.md: 52 unmatched
+   es at least 3.0 dBi, the 62.5 dB of trans
+   d live signals.  ---  ## 14.1 Verificatio
+    they call for.  ---  ## 14.2 Unit tests:
+    of the UHF beacon (875, 1312.5, 1750, 2187
+   acon (875, 1312.5, 1750, 2187.5 MHz) are re
+   enuators. Worked example 14.2 below build
+    overhead pass.  ---  ## 14.3 Antenna mea
+   e enough (Worked example 14.3); compact r
+   n oscillator budget with 8.1 kHz of spar
+   raft for a day.  ---  ## 14.5 EMC test ca
+   at closes Worked example 13.4: the ripple
+   ened around 2025 MHz and 1575.42 MHz, with t
+   nges by no more than the 0.41 dB that the
+   han the 0.41 dB that the −144.5 dBm limit a
+   ±0.46 dB (Worked example 14.2), a single 
+   urement cannot resolve a 0.41 dB degradat
+   SAT-1 sequence.  ---  ## 14.6 RF compatib
+   t a 9 m dish LNA input | −86.0 dBm (5°) to
+   nput | −86.0 dBm (5°) to −73.8 dBm (zenith
+   | | Attenuation from the 33.0 dBm port | 
+    for the bench.  ---  ## 14.7 EOSAT-1's R
+   ## 14.7.1 Worked example 14.1: the RF ver
+   test methods of Sections 14.2 to 14.6.  *
+   hods of Sections 14.2 to 14.6.  **Method.
+   ertainty, Worked example 14.2) | | RF-09 
+   compatibility: desense ≤ 0.41 dB | T | S 
+   ## 14.7.2 Worked example 14.2: the conduc
+   .** Set the generator at −19.9 dBm, where 
+   t.** The chain delivers $-19.9 - 2.0 - 60 
+   ## 14.7.3 Worked example 14.3: pattern te
+   s from the transmitter's 33.0 dBm port. T
+    | 1.017 | | 8.0 | 398 | 1.99 × 10⁻⁴ | 1.
+   .0 | 398 | 1.99 × 10⁻⁴ | 1.91 × 10⁻⁴ | 1.
+   sh the downlink delivers −86.0 dBm to the 
+    the LNA input at 5° and −73.8 dBm at zeni
+   ; from the transmitter's 33.0 dBm port th
+    theory.  ## Problems  **14.1** An EIRP m
+   uncertainty at k = 2.  **14.2** Using the
+   ? Which term governs?  **14.3** In therma
+   t allowing one error.  **14.5** A pattern
+    computed with 3 dBi?  **14.6** During a 
+   ule uses that figure?  **14.7** The compa
+   s from the transmitter's 33.0 dBm port. U
+   st be configured for.  **14.8** In a comp
+   are of E4.  ### Answers  14.1: combined s
+   8 dB; expanded ±0.55 dB. 14.2: 6.85 m, se
+   mber about 8.9 m inside. 14.3: 4.05 kHz; 
+    3.89 × 10⁶ bits, 972 s. 14.5: 15.0 dB. 1
+   s, 972 s. 14.5: 15.0 dB. 14.6: 0.32 W/m²;
+   14.6: 0.32 W/m²; 0.18 m. 14.7: 119.1 dB a
+   36 856 and 73 713 sym/s. 14.8: theory 7.7
+    713 sym/s. 14.8: theory 7.7 × 10⁻⁴ at 7
+--- 15_licensing_handover.md: 35 unmatched
+    first contact.  ---  ## 15.1 From design
+   dwidths of Chapter 2 are 2.69, 43.0 and 8
+   ) above 25° [ITU_RR, No. 21.16 and Table 2
+   of 2024, Article 21, No. 21.16 and Table 2
+   ## 15.2.3 Worked example 15.1: EOSAT-1's 
+   log_{10}(4000/36\,856) = -9.6$ dB. The $R
+    0.03 dB; its LOW cap of 60.4 mW differs 
+   eed–Solomon coding gain (3.43 dB instead 
+    6.0 dB, S8-DR-07) takes 2.56 dB, leaving
+   L1's to answer.  ---  ## 15.3 The RF user
+   t station-dependent (the 7.3 m Troll ant
+   -07) every HIGH entry is 2.56 dB lower, a
+   red: HIGH at Troll reads 26.7, 38.0 and 4
+   oll reads 26.7, 38.0 and 43.3 dB at 5°, 3
+    at Troll reads 49.3 and 65.8 dB against 
+   t or a symptom.  ---  ## 15.4 First conta
+    a contingency.  ---  ## 15.5 Lessons fro
+    the same idea.  ---  ## 15.6 EOSAT-1 han
+    PFD from Worked example 15.1; antenna pa
+   , Inuvik, O'Higgins; G/T 18.5–22.0 dB/K |
+   he PFD of Worked example 15.1 used the 3.
+   ## 15.6.2 Worked example 15.3: the operat
+   z of NUMBERS N3 once the 0.72 dB frequenc
+   ## 15.6.3 Worked example 15.4: commission
+   Doppler data) | ±2 ppm, ±4.40 kHz at 2200
+   aseline.  ## Problems  **15.1** Compute t
+   widths of NUMBERS S1.  **15.3** The telem
+   mulator's definition?  **15.4** At first 
+   ung at NOMINAL power.  **15.5** Compute t
+    and 6 dB thresholds?  **15.6** An admini
+   ight gain.  ### Answers  15.1: −125.2 dB(
+   49K8 (LOW), 99K5 (HIGH). 15.3: −73.8 dBm;
+   Bm" holds on every pass. 15.4: SAFE 35.6 
+   W 23.5 dB, HIGH 13.0 dB. 15.5: 37.0 dB co
+   ise a false discrepancy. 15.6: 24.8 dB ba

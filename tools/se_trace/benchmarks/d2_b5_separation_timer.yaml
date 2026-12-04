@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-b5-separation-timer
+title: OR-001 / SR-CDS-001 separation timer read from simulation.yaml (D2 cases B-4, B-5)
+method: c2o_se_trace.benchfns:eosat1_trace_value
+inputs: {requirement: SR-CDS-001, folder: timers}
+output_unit: s
+expected: 1800
+tolerance: {abs: 1.0e-9}
+citation: "consistency with books/D2 analysis/ch13_results.json ops (1800 s; 900 s short of the 2700 s CDS rule)"
+date_checked: 2026-12-04
+status: consistency

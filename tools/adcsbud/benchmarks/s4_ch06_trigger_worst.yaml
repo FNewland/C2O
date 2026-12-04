@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s4-ch06-trigger-worst
+title: "EOSAT-1 desaturation trigger (70 % on the most-loaded wheel, 1200 rpm bias), worst direction"
+method: c2o_adcsbud.benchfns:example_value
+inputs: {case: eosat1_actuators.yaml, path: wheels/trigger_worst_Nms}
+output_unit: "mN m s"
+expected: 18.9
+tolerance: {abs: 0.05}
+citation: "consistency with books/S4-attitude-determination-control/analysis/NUMBERS_ch06.md WE6.1 (18.9 mN m s)"
+date_checked: 2026-12-04
+status: consistency

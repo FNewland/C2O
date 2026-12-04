@@ -1,0 +1,290 @@
+{
+ "date": "2026-12-01",
+ "causes": [
+  [
+   "MCO",
+   "Ground software produced thruster impulse in lbf s; the interface specification required N s",
+   "direct",
+   [
+    "Interfaces",
+    "Verification"
+   ]
+  ],
+  [
+   "MCO",
+   "No end-to-end verification of the ground trajectory software against the interface",
+   "contributing",
+   [
+    "Verification"
+   ]
+  ],
+  [
+   "MCO",
+   "Trajectory discrepancies seen in cruise were handled informally, not escalated",
+   "contributing",
+   [
+    "Risk and culture",
+    "Reviews"
+   ]
+  ],
+  [
+   "MPIAT",
+   "Fixed cost, schedule and launch left margins as the only variable; missions under-funded",
+   "organisational",
+   [
+    "Margins",
+    "Risk and culture"
+   ]
+  ],
+  [
+   "MPIAT",
+   "Reserves and margins eroded without the risk being made visible to decision makers",
+   "organisational",
+   [
+    "Margins",
+    "Reviews"
+   ]
+  ],
+  [
+   "Genesis",
+   "G-switch sensors installed inverted, following a design drawing error",
+   "direct",
+   [
+    "Interfaces",
+    "Verification"
+   ]
+  ],
+  [
+   "Genesis",
+   "Planned centrifuge test replaced by a drawing comparison with a heritage design",
+   "contributing",
+   [
+    "Verification",
+    "Config. mgmt"
+   ]
+  ],
+  [
+   "Genesis",
+   "Design reviews did not reach the depth needed to find the inversion",
+   "contributing",
+   [
+    "Reviews"
+   ]
+  ],
+  [
+   "Columbia",
+   "Foam strike damage to the wing leading edge (physical cause)",
+   "direct",
+   [
+    "Margins"
+   ]
+  ],
+  [
+   "Columbia",
+   "Repeated foam shedding accepted as normal on the strength of past success",
+   "organisational",
+   [
+    "Risk and culture",
+    "Reviews"
+   ]
+  ],
+  [
+   "Columbia",
+   "Schedule pressure and weak independence of safety and engineering voices",
+   "organisational",
+   [
+    "Risk and culture"
+   ]
+  ],
+  [
+   "Hitomi",
+   "Thruster control parameters uploaded after a configuration change were wrong and not checked on a simulator",
+   "direct",
+   [
+    "Ops change",
+    "Config. mgmt",
+    "Verification"
+   ]
+  ],
+  [
+   "Hitomi",
+   "Attitude estimate error not caught; safe-mode response made the spin worse",
+   "contributing",
+   [
+    "Verification",
+    "Ops change"
+   ]
+  ],
+  [
+   "Hitomi",
+   "Unplanned operational change without clear process ownership",
+   "organisational",
+   [
+    "Ops change",
+    "Risk and culture"
+   ]
+  ]
+ ],
+ "processes": [
+  "Interfaces",
+  "Verification",
+  "Reviews",
+  "Margins",
+  "Config. mgmt",
+  "Risk and culture",
+  "Ops change"
+ ],
+ "per_process": {
+  "Interfaces": 2,
+  "Verification": 6,
+  "Risk and culture": 5,
+  "Reviews": 4,
+  "Margins": 3,
+  "Config. mgmt": 2,
+  "Ops change": 3
+ },
+ "per_case": {
+  "MCO": 3,
+  "MPIAT": 2,
+  "Genesis": 3,
+  "Columbia": 3,
+  "Hitomi": 3
+ },
+ "per_class": {
+  "direct": 4,
+  "contributing": 5,
+  "organisational": 5
+ },
+ "lbf_s": 4.4482216152605,
+ "stecklein": {
+  "design": [
+   3,
+   8
+  ],
+  "build": [
+   7,
+   16
+  ],
+  "integration_test": [
+   21,
+   78
+  ],
+  "operations": [
+   29,
+   1500
+  ]
+ },
+ "unit_audit": {
+  "counts": {
+   "unit": 300,
+   "dimensionless": 101,
+   "unknown": 57,
+   "id": 156
+  },
+  "numeric_nonid": 458,
+  "unknown_pct": 12.445414847161572,
+  "unit_pct": 65.50218340611353,
+  "per_file": {
+   "aocs.yaml": {
+    "unit": 81,
+    "dimensionless": 12,
+    "unknown": 1,
+    "id": 31
+   },
+   "eps.yaml": {
+    "unit": 26,
+    "unknown": 1,
+    "dimensionless": 6,
+    "id": 11
+   },
+   "fdir.yaml": {
+    "unknown": 17,
+    "dimensionless": 19,
+    "unit": 1
+   },
+   "memory_map.yaml": {
+    "id": 22
+   },
+   "obdh.yaml": {
+    "unit": 6,
+    "id": 15
+   },
+   "payload.yaml": {
+    "unit": 12,
+    "dimensionless": 3,
+    "id": 10
+   },
+   "prop.yaml": {
+    "unit": 23,
+    "unknown": 1,
+    "dimensionless": 3,
+    "id": 28
+   },
+   "tcs.yaml": {
+    "unit": 112,
+    "dimensionless": 54,
+    "unknown": 31,
+    "id": 19
+   },
+   "ttc.yaml": {
+    "unit": 39,
+    "unknown": 6,
+    "dimensionless": 4,
+    "id": 20
+   }
+  },
+  "examples_unknown": [
+   "integration.secular_above_speed",
+   "battery.voltage_nom",
+   "rules[0].threshold",
+   "rules[1].threshold",
+   "rules[2].threshold",
+   "rules[3].threshold",
+   "rules[4].threshold",
+   "rules[5].threshold",
+   "rules[6].threshold",
+   "rules[7].threshold",
+   "rules[8].threshold",
+   "rules[9].threshold",
+   "rules[10].threshold",
+   "rules[11].threshold",
+   "rules[12].threshold",
+   "rules[13].threshold",
+   "rules[14].threshold",
+   "rules[15].threshold",
+   "rules[16].threshold",
+   "thrust_axis",
+   "network.surfaces[0].normal",
+   "network.surfaces[1].normal",
+   "network.surfaces[2].normal",
+   "network.surfaces[3].normal",
+   "network.surfaces[4].normal"
+  ]
+ },
+ "tc_audit": {
+  "n_commands": 220,
+  "criticality": {
+   "None": 199,
+   "critical": 5,
+   "caution": 15,
+   "normal": 1
+  },
+  "writers": [
+   "MEM_LOAD",
+   "AOCS_SET_TORQUE_GAIN_X",
+   "AOCS_SET_TORQUE_GAIN_Y",
+   "AOCS_SET_TORQUE_GAIN_Z",
+   "AOCS_SET_TORQUE_GAINS_ALL",
+   "OBCP_LOAD",
+   "SET_PARAM"
+  ],
+  "writers_unclassified": [
+   "MEM_LOAD",
+   "AOCS_SET_TORQUE_GAIN_X",
+   "AOCS_SET_TORQUE_GAIN_Y",
+   "AOCS_SET_TORQUE_GAIN_Z",
+   "AOCS_SET_TORQUE_GAINS_ALL",
+   "SET_PARAM"
+  ]
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "words": {
+  "value": 33554432,
+  "unit": "codewords",
+  "note": "256 MiB / 8 octets"
+ },
+ "flight_E6_rate_per_day": {
+  "value": 1.0,
+  "unit": "upset/day",
+  "note": ""
+ },
+ "flight_E6_upsets_per_scrub": {
+  "value": 0.01389,
+  "unit": "upset",
+  "note": "lambda T over the array"
+ },
+ "flight_E6_double_per_year": {
+  "value": 7.56e-08,
+  "unit": "words/year",
+  "note": "20 min scrub"
+ },
+ "flight_E6_mtbf_double_years": {
+  "value": 13200000.0,
+  "unit": "years",
+  "note": ""
+ },
+ "flight_E6_approx_rel_err": {
+  "value": 7.45e-09,
+  "unit": "-",
+  "note": "mu^2/2 vs exact"
+ },
+ "flight_E6_noscrub_life_expected": {
+  "value": 0.0179,
+  "unit": "words",
+  "note": "no scrub, 3 years: expected words with >=2 upsets"
+ },
+ "flight_E6_noscrub_life_prob": {
+  "value": 0.0177,
+  "unit": "-",
+  "note": "P(at least one uncorrectable word in 3 years)"
+ },
+ "training_H5c_rate_per_day": {
+  "value": 12.96,
+  "unit": "upset/day",
+  "note": ""
+ },
+ "training_H5c_upsets_per_scrub": {
+  "value": 0.18,
+  "unit": "upset",
+  "note": "lambda T over the array"
+ },
+ "training_H5c_double_per_year": {
+  "value": 1.27e-05,
+  "unit": "words/year",
+  "note": "20 min scrub"
+ },
+ "training_H5c_mtbf_double_years": {
+  "value": 78800.0,
+  "unit": "years",
+  "note": ""
+ },
+ "training_H5c_approx_rel_err": {
+  "value": 3.15e-08,
+  "unit": "-",
+  "note": "mu^2/2 vs exact"
+ },
+ "training_H5c_noscrub_life_expected": {
+  "value": 3.0,
+  "unit": "words",
+  "note": "no scrub, 3 years: expected words with >=2 upsets"
+ },
+ "training_H5c_noscrub_life_prob": {
+  "value": 0.95,
+  "unit": "-",
+  "note": "P(at least one uncorrectable word in 3 years)"
+ },
+ "flight_E6_scrub_for_1e-3_per_life_h": {
+  "value": 1470.0,
+  "unit": "h",
+  "note": "closed form"
+ },
+ "training_H5c_scrub_for_1e-3_per_life_h": {
+  "value": 8.75,
+  "unit": "h",
+  "note": "closed form"
+ },
+ "flight_E6_mu_per_word": {
+  "value": 4.14e-10,
+  "unit": "-",
+  "note": "per word per scrub interval"
+ },
+ "flight_E6_life_20min": {
+  "value": 2.27e-07,
+  "unit": "words",
+  "note": "3 years, 20 min scrub"
+ },
+ "training_life_20min": {
+  "value": 3.81e-05,
+  "unit": "words",
+  "note": "3 years, 20 min scrub"
+ },
+ "ratio_training_flight_risk": {
+  "value": 168.0,
+  "unit": "-",
+  "note": "should be (12.96)^2"
+ },
+ "rate_ratio_sq": {
+  "value": 168.0,
+  "unit": "-",
+  "note": ""
+ },
+ "margin_to_target_ratio": {
+  "value": 4410,
+  "unit": "-",
+  "note": "required scrub period / actual 20 min, at 1/day"
+ },
+ "margin_to_target_orders": {
+  "value": 3.64,
+  "unit": "decades",
+  "note": ""
+ },
+ "rate_needing_1min_scrub_1GiB": {
+  "value": 594.0,
+  "unit": "upset/day",
+  "note": "4N words"
+ },
+ "p8_events": {
+  "value": 2160,
+  "unit": "events",
+  "note": "12/s for 3 min"
+ },
+ "p8_fill_time_s": {
+  "value": 166.7,
+  "unit": "s",
+  "note": ""
+ },
+ "scrub_bw": {
+  "value": 0.2133,
+  "unit": "MiB/s",
+  "note": "256 MiB per 20 min"
+ },
+ "scrub_bw_words": {
+  "value": 27962,
+  "unit": "word/s",
+  "note": ""
+ },
+ "scrub_cpu_pct": {
+  "value": 0.35,
+  "unit": "%",
+  "note": "[ASSUMPTION: 10 cycles per word] at 80 MHz"
+ },
+ "rate_needing_1min_scrub": {
+  "value": 297.0,
+  "unit": "upset/day",
+  "note": "same 1e-3 per life target"
+ },
+ "mc_check_simulated": {
+  "value": 0.802,
+  "unit": "words/interval",
+  "note": "N=4096, mu=0.02, 400 trials"
+ },
+ "mc_check_closed_form": {
+  "value": 0.808,
+  "unit": "words/interval",
+  "note": ""
+ },
+ "gain_y_addr": {
+  "value": "0x20100004",
+  "unit": "",
+  "note": "aocs_gains start + offset 4"
+ },
+ "gain_y_bytes_new": {
+  "value": "3F800000",
+  "unit": "",
+  "note": "IEEE-754 BE float32 of 1.0"
+ },
+ "gain_y_bytes_bad": {
+  "value": "41200000",
+  "unit": "",
+  "note": "float32 of 10.0 (scenario 2)"
+ },
+ "memload_appdata": {
+  "value": "00201000043F800000",
+  "unit": "",
+  "note": "TC(6,2) application data"
+ },
+ "memload_packet_octets": {
+  "value": 20,
+  "unit": "octet",
+  "note": "6 + 3 + 9 + 2"
+ },
+ "memload_cltu_octets": {
+  "value": 42,
+  "unit": "octet",
+  "note": ""
+ },
+ "memcheck_appdata": {
+  "value": "0020100000000C",
+  "unit": "",
+  "note": "TC(6,9) over the 12-octet region"
+ },
+ "crc_region_good": {
+  "value": "0xB0FA",
+  "unit": "",
+  "note": "TM(6,10) CRC of gains 1,1,1"
+ },
+ "crc_region_bad": {
+  "value": "0x5BE8",
+  "unit": "",
+  "note": "TM(6,10) CRC of gains 1,10,1"
+ }
+}

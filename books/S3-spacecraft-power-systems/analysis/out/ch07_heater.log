@@ -1,0 +1,39 @@
+sim_worst_beta_htr_line_avg_W                   0.3729 W    12-orbit line average
+sim_worst_beta_htr_duty_last2                  0.06966      fraction of ticks heater ON
+sim_worst_beta_Tbat_min                          4.962 degC 
+sim_worst_beta_Tbat_max                           10.1 degC 
+sim_worst_beta_Tpy_mean                          4.366 degC 
+sim_worst_beta_Tpy_min                          -4.145 degC 
+sim_worst_beta_Tpy_max                           9.605 degC 
+sim_worst_beta_htr_avg_last2_W                  0.5573 W    
+sim_worst_beta_Tstr_mean                         10.14 degC 
+sim_max_eclipse_htr_line_avg_W                  0.4611 W    12-orbit line average
+sim_max_eclipse_htr_duty_last2                 0.06966      fraction of ticks heater ON
+sim_max_eclipse_Tbat_min                         4.979 degC 
+sim_max_eclipse_Tbat_max                         10.13 degC 
+sim_max_eclipse_Tpy_mean                         4.311 degC 
+sim_max_eclipse_Tpy_min                         -4.358 degC 
+sim_max_eclipse_Tpy_max                           9.23 degC 
+sim_max_eclipse_htr_avg_last2_W                 0.5573 W    
+sim_max_eclipse_Tstr_mean                         9.88 degC 
+book_worst_beta_htr_duty_last2                  0.0679      
+book_worst_beta_htr_avg_W                       0.5432 W    
+book_worst_beta_Tbat_min                         4.967 degC 
+book_worst_beta_rms_vs_sim_K                    0.5659 K    
+cold_worst_beta_cfgR_htr_avg_W                   3.139 W    boundaries -10 K
+cold_worst_beta_cfgR_Tbat_min                    4.964 degC 
+cold_worst_beta_ext05R_htr_avg_W                 2.977 W    boundaries -10 K
+cold_worst_beta_ext05R_Tbat_min                  4.946 degC 
+book_max_eclipse_htr_duty_last2                0.07055      
+book_max_eclipse_htr_avg_W                      0.5644 W    
+book_max_eclipse_Tbat_min                        4.982 degC 
+book_max_eclipse_rms_vs_sim_K                  0.04248 K    
+cold_max_eclipse_cfgR_htr_avg_W                  3.026 W    boundaries -10 K
+cold_max_eclipse_cfgR_Tbat_min                   4.946 degC 
+cold_max_eclipse_ext05R_htr_avg_W                2.808 W    boundaries -10 K
+cold_max_eclipse_ext05R_Tbat_min                 4.953 degC 
+authority_8W_K                                   26.67 K    8 W / 0.30 W/K
+authority_6W_K                                      20 K    BPX integral 6 W heater
+time_const_min                                      30 min  C/G
+min_sink_hold_5C                                -21.67 degC 
+min_sink_hold_5C_6W                                -15 degC 

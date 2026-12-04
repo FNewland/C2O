@@ -1,0 +1,346 @@
+{
+ "inputs": {
+  "AFT_c": {
+   "battery_charge": [
+    0.0,
+    45.0
+   ],
+   "battery_discharge": [
+    -20.0,
+    60.0
+   ],
+   "obc_operating": [
+    -25.0,
+    65.0
+   ],
+   "imager_operating": [
+    -10.0,
+    50.0
+   ],
+   "imager_nonoperating": [
+    -25.0,
+    65.0
+   ]
+  },
+  "U_pre_K": 10.0,
+  "U_post_K": 5.0,
+  "M_acc_K": 5.0,
+  "M_qual_K": 5.0,
+  "GEVS": {
+   "pf": 10.0,
+   "qual": 15.0,
+   "acc": 5.0,
+   "heater_cold": 5.0
+  },
+  "sim_extremes": {
+   "obc": {
+    "hot_max": 38.0,
+    "cold_min": -12.6,
+    "cold_case": "load shed, cold season, lines OFF"
+   },
+   "battery": {
+    "hot_max": 26.9,
+    "cold_min": 5.0,
+    "cold_case": "heater thermostat (ON +5 C)"
+   },
+   "imager": {
+    "hot_mean": 37.9,
+    "cold_mean_unpowered": -26.7,
+    "cold_case": "load shed, cold season (unpowered)"
+   }
+  },
+  "battery_thermostat_c": [
+   5.0,
+   10.0
+  ],
+  "obc_thermostat_c": [
+   -10.0,
+   -5.0
+  ]
+ },
+ "bands": {
+  "battery_charge": {
+   "aft_c": [
+    0.0,
+    45.0
+   ],
+   "pred_band_pre_corr_c": [
+    10.0,
+    35.0
+   ],
+   "pred_band_post_corr_c": [
+    5.0,
+    40.0
+   ],
+   "ecss_acceptance_c": [
+    -5.0,
+    50.0
+   ],
+   "ecss_qualification_c": [
+    -10.0,
+    55.0
+   ],
+   "gevs_protoflight_c": [
+    -10.0,
+    55.0
+   ],
+   "gevs_acceptance_c": [
+    -5.0,
+    50.0
+   ],
+   "gevs_qualification_c": [
+    -15.0,
+    60.0
+   ],
+   "strict_design_c": [
+    10.0,
+    35.0
+   ],
+   "strict_pred_band_pre_corr_c": [
+    20.0,
+    25.0
+   ],
+   "width_pre_corr_K": 25.0,
+   "width_strict_K": 5.0
+  },
+  "battery_discharge": {
+   "aft_c": [
+    -20.0,
+    60.0
+   ],
+   "pred_band_pre_corr_c": [
+    -10.0,
+    50.0
+   ],
+   "pred_band_post_corr_c": [
+    -15.0,
+    55.0
+   ],
+   "ecss_acceptance_c": [
+    -25.0,
+    65.0
+   ],
+   "ecss_qualification_c": [
+    -30.0,
+    70.0
+   ],
+   "gevs_protoflight_c": [
+    -30.0,
+    70.0
+   ],
+   "gevs_acceptance_c": [
+    -25.0,
+    65.0
+   ],
+   "gevs_qualification_c": [
+    -35.0,
+    75.0
+   ],
+   "strict_design_c": [
+    -10.0,
+    50.0
+   ],
+   "strict_pred_band_pre_corr_c": [
+    0.0,
+    40.0
+   ],
+   "width_pre_corr_K": 60.0,
+   "width_strict_K": 40.0
+  },
+  "obc_operating": {
+   "aft_c": [
+    -25.0,
+    65.0
+   ],
+   "pred_band_pre_corr_c": [
+    -15.0,
+    55.0
+   ],
+   "pred_band_post_corr_c": [
+    -20.0,
+    60.0
+   ],
+   "ecss_acceptance_c": [
+    -30.0,
+    70.0
+   ],
+   "ecss_qualification_c": [
+    -35.0,
+    75.0
+   ],
+   "gevs_protoflight_c": [
+    -35.0,
+    75.0
+   ],
+   "gevs_acceptance_c": [
+    -30.0,
+    70.0
+   ],
+   "gevs_qualification_c": [
+    -40.0,
+    80.0
+   ],
+   "strict_design_c": [
+    -15.0,
+    55.0
+   ],
+   "strict_pred_band_pre_corr_c": [
+    -5.0,
+    45.0
+   ],
+   "width_pre_corr_K": 70.0,
+   "width_strict_K": 50.0
+  },
+  "imager_operating": {
+   "aft_c": [
+    -10.0,
+    50.0
+   ],
+   "pred_band_pre_corr_c": [
+    0.0,
+    40.0
+   ],
+   "pred_band_post_corr_c": [
+    -5.0,
+    45.0
+   ],
+   "ecss_acceptance_c": [
+    -15.0,
+    55.0
+   ],
+   "ecss_qualification_c": [
+    -20.0,
+    60.0
+   ],
+   "gevs_protoflight_c": [
+    -20.0,
+    60.0
+   ],
+   "gevs_acceptance_c": [
+    -15.0,
+    55.0
+   ],
+   "gevs_qualification_c": [
+    -25.0,
+    65.0
+   ],
+   "strict_design_c": [
+    0.0,
+    40.0
+   ],
+   "strict_pred_band_pre_corr_c": [
+    10.0,
+    30.0
+   ],
+   "width_pre_corr_K": 40.0,
+   "width_strict_K": 20.0
+  },
+  "imager_nonoperating": {
+   "aft_c": [
+    -25.0,
+    65.0
+   ],
+   "pred_band_pre_corr_c": [
+    -15.0,
+    55.0
+   ],
+   "pred_band_post_corr_c": [
+    -20.0,
+    60.0
+   ],
+   "ecss_acceptance_c": [
+    -30.0,
+    70.0
+   ],
+   "ecss_qualification_c": [
+    -35.0,
+    75.0
+   ],
+   "gevs_protoflight_c": null,
+   "gevs_acceptance_c": null,
+   "gevs_qualification_c": null,
+   "strict_design_c": [
+    -15.0,
+    55.0
+   ],
+   "strict_pred_band_pre_corr_c": [
+    -5.0,
+    45.0
+   ],
+   "width_pre_corr_K": 70.0,
+   "width_strict_K": 50.0
+  }
+ },
+ "checks": {
+  "ecss_qual_equals_gevs_pf": true,
+  "zero_uncertainty_returns_aft": true
+ },
+ "margins": {
+  "obc_hot_margin_pre_K": 17.0,
+  "obc_cold_margin_pre_K": 2.4000000000000004,
+  "imager_hot_margin_pre_K": 2.1000000000000014,
+  "imager_cold_vs_nonop_aft_K": -1.6999999999999993,
+  "imager_cold_vs_nonop_band_pre_K": -11.7,
+  "battery_hot_margin_pre_K": 8.100000000000001,
+  "battery_thermostat_on_minus_charge_low_K": 5.0,
+  "battery_thermostat_meets_gevs_heater_rule": true,
+  "obc_thermostat_on_minus_aft_low_K": 15.0,
+  "obc_limits": {
+   "yellow_low": -10.0,
+   "yellow_high": 60.0,
+   "red_low": -20.0,
+   "red_high": 70.0
+  },
+  "battery_limits": {
+   "yellow_low": 2.0,
+   "yellow_high": 40.0,
+   "red_low": 0.0,
+   "red_high": 45.0
+  },
+  "obc_red_high_minus_aft_high_K": 5.0,
+  "obc_yellow_high_minus_aft_high_K": -5.0,
+  "obc_red_low_minus_aft_low_K": 5.0,
+  "battery_red_high_minus_charge_high_K": 0.0,
+  "battery_red_low_minus_charge_low_K": 0.0,
+  "gevs_system_pf_obc_c": [
+   -27.6,
+   53.0
+  ],
+  "gevs_system_pf_obc_vs_unit_pf": [
+   -35.0,
+   75.0
+  ]
+ },
+ "mass": {
+  "node_masses_kg": {
+   "structure": 3.2,
+   "panel_px": 0.42,
+   "panel_mx": 0.42,
+   "panel_py": 0.19,
+   "panel_my": 0.19,
+   "panel_pz": 0.12,
+   "panel_mz": 0.15,
+   "wing_py": 1.07,
+   "wing_my": 1.07,
+   "obc": 0.35,
+   "ttc": 0.3,
+   "payload": 1.1,
+   "aocs": 0.9,
+   "battery": 0.6,
+   "prop": 1.15
+  },
+  "sum_dry_kg": 11.23,
+  "dry_mass_kg": 12.0,
+  "unallocated_kg": 0.7699999999999996,
+  "thruster_node_mass": "not given (C = 50 J/K only); excluded",
+  "check_battery_C_from_masses": 539.6,
+  "check_battery_C_config": 540,
+  "check_prop_C_from_masses": 1830.3999999999999,
+  "check_prop_C_config": 1830,
+  "C_body_no_wings_J_per_K": 9013.2,
+  "C_total_J_per_K": 10939.2,
+  "unallocated_share_pct": 6.416666666666663,
+  "unallocated_C_if_Al_J_per_K": 689.9199999999996,
+  "unallocated_C_share_of_body_pct": 7.654551102826959
+ }
+}

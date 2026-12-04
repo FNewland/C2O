@@ -1,0 +1,46 @@
+{
+  "ifov_urad": 65.0887573964497,
+  "alt_km": 513.0,
+  "gsd_m": 33.390532544378694,
+  "fine_point_sigma_urad": 122.17304763960306,
+  "fine_point_sigma_deg": 0.007,
+  "cases": {
+    "A_lateral": {
+      "tilt_urad": 67.42857142857143,
+      "pixels": 1.035948051948052,
+      "ground_shift_m": 34.590857142857146,
+      "frac_finepoint_sigma": 0.5519103659219359
+    },
+    "B_through_thickness": {
+      "tilt_urad": 68.83333333333334,
+      "pixels": 1.0575303030303032,
+      "ground_shift_m": 35.3115,
+      "frac_finepoint_sigma": 0.5634084985453096
+    },
+    "C_soak_asym": {
+      "tilt_urad": 2.022857142857143,
+      "pixels": 0.031078441558441562,
+      "ground_shift_m": 1.0377257142857144,
+      "frac_finepoint_sigma": 0.016557310977658078
+    },
+    "B_3mm_plain_deck": {
+      "tilt_urad": 275.33333333333337,
+      "pixels": 4.230121212121213,
+      "ground_shift_m": 141.246,
+      "frac_finepoint_sigma": 2.2536339941812384
+    }
+  },
+  "dT_one_pixel_caseA_K": 9.652993681676863,
+  "inputs": {
+    "H_m": 0.02,
+    "w_m": 0.07,
+    "dT_lat_K": 10.0,
+    "t_deck_m": 0.012,
+    "L_m": 0.07,
+    "dT_thk_K": 1.0,
+    "dT_soak_K": 30.0,
+    "asym": 0.01,
+    "alpha_al": 2.36e-05,
+    "alpha_ti": 8.6e-06
+  }
+}

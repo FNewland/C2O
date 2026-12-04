@@ -1,0 +1,50 @@
+{
+ "closed_form_side_mm": 35.979751820345804,
+ "closed_form_tl_res_MHz": 2222.56,
+ "closed_form_rl_at_2200_dB": 4.85366147590033,
+ "closed_form_mismatch_at_2200_dB": 1.720267764380925,
+ "retuned_side_mm": 36.34648908237172,
+ "retune_mm": 0.3667372620259138,
+ "f_res_MHz": 2200.0025,
+ "R_edge_ohm": 330.23231827450434,
+ "ZT_ohm": 128.49753271454367,
+ "WT_mm": 0.42299407832582514,
+ "eeff_T": 2.466702994960847,
+ "quarter_len_mm": 21.690976643187867,
+ "W50_mm": 3.436491897321842,
+ "eeff_50": 2.78209932565344,
+ "WT_check_ohm": 128.49753271221212,
+ "L_section_B_S": 0.007179891774121544,
+ "L_section_X_ohm": 118.37159158798048,
+ "shunt_C_pF": 0.5194154400807643,
+ "series_L_nH": 8.563364779304619,
+ "L_section_Q": 2.3674134335789527,
+ "abcd_vs_formula_max_diff_dB": 7.105427357601002e-15,
+ "matches": {
+  "quarter_wave": {
+   "bw_rl10_MHz": 20.6,
+   "bw_vswr2_MHz": 22.2,
+   "rl_at_f0_dB": 54.35241001222113,
+   "rl_at_2200_dB": 54.445625199538625
+  },
+  "L_section": {
+   "bw_rl10_MHz": 20.8,
+   "bw_vswr2_MHz": 22.0,
+   "rl_at_f0_dB": 81.4681823750031,
+   "rl_at_2200_dB": 81.94258873389441
+  },
+  "probe_inset": {
+   "bw_rl10_MHz": 21.4,
+   "bw_vswr2_MHz": 22.6,
+   "rl_at_f0_dB": 70.89261814032093,
+   "rl_at_2200_dB": 71.22618887301871
+  },
+  "unmatched_edge": {
+   "bw_rl10_MHz": 0.0,
+   "bw_vswr2_MHz": 0.0,
+   "rl_at_f0_dB": 2.650579699945242,
+   "rl_at_2200_dB": 2.650576514227947
+  }
+ },
+ "probe_inset_mm": 13.419423996850538
+}

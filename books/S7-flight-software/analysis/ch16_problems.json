@@ -1,0 +1,19 @@
+{
+  "P16_2": {
+    "tolerated_losses": "W - 1",
+    "p_run_of_W_losses": {
+      "4": 1e-08,
+      "8": 1.0000000000000002e-16,
+      "16": 1.0000000000000003e-32
+    }
+  },
+  "P16_5": {
+    "plain_cltu": 34,
+    "sdls_cltu": 58,
+    "added_s_per_day": 9.6,
+    "share_of_570s_pass_pct": 1.6842105263157894
+  },
+  "P16_7": {
+    "days_to_rollover_2_octets": 6.5536
+  }
+}

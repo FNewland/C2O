@@ -1,0 +1,147 @@
+SBY  4:08:58 [wdt_mut_prove] Removing directory '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt_mut_prove'.
+SBY  4:08:58 [wdt_mut_prove] Copy '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt_mut.v' to '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt_mut_prove/src/wdt_mut.v'.
+SBY  4:08:58 [wdt_mut_prove] engine_0: smtbmc z3
+SBY  4:08:58 [wdt_mut_prove] base: starting process "cd wdt_mut_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  4:08:59 [wdt_mut_prove] base: finished (returncode=0)
+SBY  4:08:59 [wdt_mut_prove] prep: starting process "cd wdt_mut_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY  4:09:00 [wdt_mut_prove] prep: finished (returncode=0)
+SBY  4:09:00 [wdt_mut_prove] smt2: starting process "cd wdt_mut_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  4:09:01 [wdt_mut_prove] smt2: finished (returncode=0)
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: starting process "cd wdt_mut_prove; yosys-smtbmc -s z3 --presat --noprogress -t 40  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: starting process "cd wdt_mut_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 40  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 40..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 39..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 38..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 37..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 36..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 35..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 34..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 33..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 32..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  4:09:01 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  4:09:01 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 31..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 30..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 29..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 28..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 27..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 26..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 25..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 24..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 23..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 22..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 21..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 17..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 16..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 13..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Trying induction in step 0..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Temporal induction failed!
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Assert failed in wdt: wdt_mut.v:59.58-59.71 (_witness_.check_wdt_mut_v_59_assert_108)
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Writing trace to VCD file: engine_0/trace_induct.vcd
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_induct_tb.v
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Writing trace to constraints file: engine_0/trace_induct.smtc
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace_induct.yw
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: ##   0:00:00  Status: failed
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 20..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 20..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 21..
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: finished (returncode=1)
+SBY  4:09:02 [wdt_mut_prove] engine_0.induction: Status returned by engine for induction: FAIL
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 21..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 22..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 22..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 23..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 23..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 24..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 24..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 25..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 25..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 26..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 26..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 27..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 27..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 28..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 28..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 29..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 29..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 30..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 30..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 31..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 31..
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Assert failed in wdt: wdt_mut.v:50.13-50.40 (_witness_.check_wdt_mut_v_50_assert_82)
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Assert failed in wdt: wdt_mut.v:52.13-52.34 (_witness_.check_wdt_mut_v_52_assert_84)
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: ##   0:00:00  Status: failed
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: finished (returncode=1)
+SBY  4:09:02 [wdt_mut_prove] engine_0.basecase: Status returned by engine for basecase: FAIL
+SBY  4:09:02 [wdt_mut_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY  4:09:02 [wdt_mut_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  4:09:02 [wdt_mut_prove] summary: engine_0 (smtbmc z3) returned FAIL for basecase
+SBY  4:09:02 [wdt_mut_prove] summary: engine_0 (smtbmc z3) returned FAIL for induction
+SBY  4:09:02 [wdt_mut_prove] summary: counterexample trace [basecase]: wdt_mut_prove/engine_0/trace.vcd
+SBY  4:09:02 [wdt_mut_prove] summary:   failed assertion wdt._witness_.check_wdt_mut_v_50_assert_82 at wdt_mut.v:50.13-50.40 step 31
+SBY  4:09:02 [wdt_mut_prove] summary:   failed assertion wdt._witness_.check_wdt_mut_v_52_assert_84 at wdt_mut.v:52.13-52.34 step 31
+SBY  4:09:02 [wdt_mut_prove] summary: counterexample trace [induction]: wdt_mut_prove/engine_0/trace_induct.vcd
+SBY  4:09:02 [wdt_mut_prove] summary:   failed assertion wdt._witness_.check_wdt_mut_v_59_assert_108 at wdt_mut.v:59.58-59.71
+SBY  4:09:02 [wdt_mut_prove] DONE (FAIL, rc=2)

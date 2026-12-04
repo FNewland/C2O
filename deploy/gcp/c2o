@@ -65,8 +65,8 @@ Data (recordings on the VMs; scenarios, breakpoints and designs are kept)
 Code updates
   c2o update [ground|sim|both]   pull the latest code on the VMs, rebuild, restart (default both)
 
-Course videos (made with video/: python -m c2ovideo build ID --publish)
-  c2o videos push [DIR]          copy the published videos to the welcome page (/videos)
+Course videos and draft books (video/: c2ovideo build --publish; books/kit/publish_drafts.py)
+  c2o videos push | drafts push  copy them to the welcome page (/videos; /drafts: reviewers only)
 
 Setup (README steps 4-8)
   bash deploy/gcp/setup.sh       create or repair everything (rerun after updates)
@@ -926,6 +926,31 @@ cmd_videos() {
     log "Done: https://$DOMAIN/videos"
 }
 
+# ── drafts ────────────────────────────────────────────────────────────────
+# The draft books are built on a laptop (books/kit/editions.sh) and packed by
+# books/kit/publish_drafts.py; this ships the packed folder, which replaces the VM's copy.
+cmd_drafts() {
+    local sub="${1:-}" dir
+    [ "$#" -gt 0 ] && shift
+    case "$sub" in
+        push) ;;
+        *) die "usage: c2o drafts push [DIR]   (DIR defaults to sim/workspace/drafts)" ;;
+    esac
+    dir="${1:-$C2O_DIR/../../sim/workspace/drafts}"
+    [ -f "$dir/catalog.json" ] || die "no catalog.json in $dir: pack first (python3 books/kit/publish_drafts.py)"
+    require_gcloud_login
+    [ "$(vm_status "$VM_GROUND")" = RUNNING ] || die "$VM_GROUND is not running: c2o up first"
+    new_tmp
+    log "Packing $dir"
+    tar -C "$dir" -czf "$C2O_TMP/drafts.tgz" .
+    info "$(du -h "$C2O_TMP/drafts.tgz" | cut -f1) to send"
+    log "Copying to $VM_GROUND"
+    gcloud compute scp "$C2O_TMP/drafts.tgz" "$VM_GROUND:/tmp/c2o-drafts.tgz" \
+        --zone="$ZONE" --tunnel-through-iap --quiet
+    run_bootstrap "$VM_GROUND" drafts /tmp/c2o-drafts.tgz
+    log "Done: https://$DOMAIN/drafts (instructors and DRAFT_REVIEWERS)"
+}
+
 # ── users (Admin SDK Directory API) ───────────────────────────────────────
 full_email() {  # full_email NAME|EMAIL -> name@DOMAIN (lower case)
     local e
@@ -1407,7 +1432,7 @@ main() {
         return 0
     fi
     case "$cmd" in
-        status|up|down|schedule|data|users|videos|update|check) ;;
+        status|up|down|schedule|data|users|videos|drafts|update|check) ;;
         *) printf 'c2o: unknown command "%s"\n\n' "$cmd" >&2; help_main >&2; return 2 ;;
     esac
     # up/down hand over to start.sh / stop.sh, which load the settings themselves.
@@ -1424,6 +1449,7 @@ main() {
         data)     cmd_data ${args[@]+"${args[@]}"} ;;
         users)    cmd_users ${args[@]+"${args[@]}"} ;;
         videos)   cmd_videos ${args[@]+"${args[@]}"} ;;
+        drafts)   cmd_drafts ${args[@]+"${args[@]}"} ;;
         update)   cmd_update ${args[@]+"${args[@]}"} ;;
         check)    cmd_check ${args[@]+"${args[@]}"} ;;
     esac

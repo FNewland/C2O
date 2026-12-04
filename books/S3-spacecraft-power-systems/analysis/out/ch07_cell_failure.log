@@ -1,0 +1,37 @@
+v7_full_lin                                       29.4 V    
+v7_at_4p0_lin                                       28 V    
+soc_uv_v_7S_lin                                  0.881      28.4 V
+soc_uv_v_8S_lin                                 0.4583      
+soc_eps_safe_v_7S_lin                           0.7976      27.7 V
+soc_eps_safe_v_8S_lin                           0.3854      
+soc_aocs_safe_v_7S_lin                          0.6071      26.1 V
+soc_aocs_safe_v_8S_lin                          0.2188      
+soc_cascade_v_7S_lin                            0.5833      25.9 V
+soc_cascade_v_8S_lin                            0.1979      
+v7_eclipse_end_from100_lin                       28.28 V    
+v7_eclipse_end_from90_lin                        27.44 V    
+v7_full_anch                                      29.4 V    
+v7_at_4p0_anch                                      28 V    
+soc_uv_v_7S_anch                                0.8602      28.4 V
+soc_uv_v_8S_anch                                0.4007      
+soc_eps_safe_v_7S_anch                          0.7634      27.7 V
+soc_eps_safe_v_8S_anch                          0.3371      
+soc_aocs_safe_v_7S_anch                         0.5499      26.1 V
+soc_aocs_safe_v_8S_anch                         0.2186      
+soc_cascade_v_7S_anch                           0.5246      25.9 V
+soc_cascade_v_8S_anch                           0.2063      
+v7_eclipse_end_from100_anch                      28.45 V    
+v7_eclipse_end_from90_anch                       27.72 V    
+sim_inject_v_at_100                               29.9 V    8S linear - 3.7 V
+true_7S_lin_v_at_100                              29.4 V    
+sim_inject_v_at_90                               28.94 V    8S linear - 3.7 V
+true_7S_lin_v_at_90                              28.56 V    
+sim_inject_v_at_50                                25.1 V    8S linear - 3.7 V
+true_7S_lin_v_at_50                               25.2 V    
+bus_cap_v                                         33.4 V    eps_basic BUS_CAP_V
+ladder7_uv_v                                     24.85 V    level x 7/8 (same per-cell voltage, same SoC)
+ladder7_eps_safe_v                               24.24 V    level x 7/8 (same per-cell voltage, same SoC)
+ladder7_aocs_safe_v                              22.84 V    level x 7/8 (same per-cell voltage, same SoC)
+ladder7_cascade_v                                22.66 V    level x 7/8 (same per-cell voltage, same SoC)
+short_step_mid_soc_lin                             3.6 V    
+open_cell_capacity_Wh                                0 Wh   1P: string broken

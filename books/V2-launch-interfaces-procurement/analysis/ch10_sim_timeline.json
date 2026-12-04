@@ -1,0 +1,51 @@
+{
+  "dt_s": 5.0,
+  "events": [
+    {
+      "t_s": 5.0,
+      "phase": 1,
+      "beacon_tx_on": 1,
+      "beacon_active": 0,
+      "sband_tx_active": 0,
+      "antenna_deployed": false,
+      "in_contact": false
+    },
+    {
+      "t_s": 840.0,
+      "phase": 1,
+      "beacon_tx_on": 1,
+      "beacon_active": 1,
+      "sband_tx_active": 0,
+      "antenna_deployed": false,
+      "in_contact": false
+    },
+    {
+      "t_s": 1640.0,
+      "phase": 1,
+      "beacon_tx_on": 1,
+      "beacon_active": 0,
+      "sband_tx_active": 0,
+      "antenna_deployed": false,
+      "in_contact": false
+    },
+    {
+      "t_s": 1800.0,
+      "phase": 2,
+      "beacon_tx_on": 1,
+      "beacon_active": 0,
+      "sband_tx_active": 0,
+      "antenna_deployed": false,
+      "in_contact": false
+    },
+    {
+      "t_s": 1805.0,
+      "phase": 3,
+      "beacon_tx_on": 1,
+      "beacon_active": 0,
+      "sband_tx_active": 0,
+      "antenna_deployed": false,
+      "in_contact": false
+    }
+  ],
+  "beacon_active_seconds_in_phase_le_1": 800.0
+}

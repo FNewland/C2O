@@ -1,0 +1,15 @@
+G1 SIS URE (all AOD)            3.57 m
+G1 ionosphere above 513 km      1.00 m
+G1 multipath                    0.50 m
+G1 receiver noise               0.80 m
+G1 UERE (1 sigma, RSS)            3.83 m; zero-AOD SIS 1 sigma 1.94 m
+G2 delay per TECU at L1: 0.1624 m
+G2 delay per TECU at S-band uplink 2025 MHz: 0.0983 m
+G2 delay per TECU at S-band downlink 2200 MHz: 0.0833 m
+G3 PDOP over one orbit (0 deg mask): min 1.12 median 1.52 max 2.41; satellites in view 7-11 (median 9)
+G3 PDOP with 10 deg mask: median 2.06 max 10.53; in view 4-10
+G4 PDOP 1.20: budget per axis 2.65 m (3D 4.59 m); simulator per axis 6.00 m (3D 10.39 m)
+G4 PDOP 1.80: budget per axis 3.98 m (3D 6.89 m); simulator per axis 9.00 m (3D 15.59 m)
+G4 PDOP 1.52: budget per axis 3.37 m (3D 5.83 m); simulator per axis 7.62 m (3D 13.20 m)
+G5 tone 100 kHz: ambiguity 1499.0 m
+G5 tone 500 kHz: ambiguity 299.8 m

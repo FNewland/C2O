@@ -1,0 +1,241 @@
+{
+  "H1.wet_mass": {
+    "value": 12.4,
+    "unit": "kg",
+    "note": "prop.yaml sc_dry_mass_kg + propellant_mass_kg"
+  },
+  "H1.margin[CDS Rev 14.1 6U (Table 1)]": {
+    "value": -0.4,
+    "unit": "kg",
+    "note": "-3.3 % of the limit"
+  },
+  "H1.margin[EXOpod Nova 6U (UM rev 1.2 Table 1)]": {
+    "value": 1.6,
+    "unit": "kg",
+    "note": "+11.4 % of the limit"
+  },
+  "H1.margin[EXOpod Nova 6UXL (UM rev 1.2 Table 1)]": {
+    "value": 3.6,
+    "unit": "kg",
+    "note": "+22.5 % of the limit"
+  },
+  "H1.margin[J-SSOD W6U (JAXA web page)]": {
+    "value": -5.6,
+    "unit": "kg",
+    "note": "-82.4 % of the limit"
+  },
+  "H1.check.mass_per_U": {
+    "value": 2.067,
+    "unit": "kg/U",
+    "note": "CDS Table 1 implies 2.00 kg/U"
+  },
+  "H1.envelope_mm": {
+    "value": [
+      100.0,
+      226.0,
+      366.0
+    ],
+    "unit": "mm",
+    "note": "geometry.yaml bus.size_m; Z = 366 mm = 6UXL rail class (EXOpod 365.9 mm)"
+  },
+  "H2.ullage_volume_bol": {
+    "value": 237.4,
+    "unit": "cm^3",
+    "note": "tank 560 cm3 - 0.400 kg / 1240 kg/m3"
+  },
+  "H2.MEOP_gas_only": {
+    "value": 24.25,
+    "unit": "bar abs",
+    "note": "22.0 bar x T_hot/T_load"
+  },
+  "H2.MEOP": {
+    "value": 24.86,
+    "unit": "bar abs",
+    "note": "with liquid expansion (A3); proposed MEOP X3"
+  },
+  "H2.MEOP_psid": {
+    "value": 346.0,
+    "unit": "psid",
+    "note": "threshold 100 psid (SpaceX RPUG Table 5-7)"
+  },
+  "H2.stored_energy[N2]": {
+    "value": 863.0,
+    "unit": "J",
+    "note": "isentropic expansion to 1 atm; threshold 20 000 J"
+  },
+  "H2.stored_energy[He]": {
+    "value": 628.0,
+    "unit": "J",
+    "note": "isentropic expansion to 1 atm; threshold 20 000 J"
+  },
+  "H2.check.E_isothermal_bound": {
+    "value": 1843.0,
+    "unit": "J",
+    "note": "p V ln(p/pa), upper bound"
+  },
+  "H2.check.E_to_vacuum_N2": {
+    "value": 1439.0,
+    "unit": "J",
+    "note": "p V/(gamma-1), N2"
+  },
+  "H2.burst_required_2xMEOP": {
+    "value": 49.7,
+    "unit": "bar",
+    "note": "SpaceX RPUG Table 5-6, non-DOT vessel, burst 2.0 x MEOP"
+  },
+  "H2.proof_required_1.5xMEOP": {
+    "value": 37.3,
+    "unit": "bar",
+    "note": "proof 1.5 x MEOP"
+  },
+  "H2.check.EOL_pressure": {
+    "value": 9.33,
+    "unit": "bar",
+    "note": "isothermal blowdown to empty tank; prop.yaml quotes 9.33 bar"
+  },
+  "H3.K_BOL": {
+    "value": 291.2,
+    "unit": "W/m^2",
+    "note": "eps.yaml loss stack; config comment 292 W/m2"
+  },
+  "H3.body_cell_area": {
+    "value": 0.198,
+    "unit": "m^2",
+    "note": "stowed: wings not deployed"
+  },
+  "H3.P_tumble_orbit_avg": {
+    "value": 9.05,
+    "unit": "W",
+    "note": "K A/4 x (1 - eclipse fraction 0.372)"
+  },
+  "H3.P_beacon_mode_load": {
+    "value": 9.3,
+    "unit": "W",
+    "note": "OBC 6 + S-band RX 1.5 + UHF beacon 1.8"
+  },
+  "H3.balance": {
+    "value": -0.25,
+    "unit": "W",
+    "note": "orbit average, stowed, tumbling, bootloader"
+  },
+  "H3.SoC_UV": {
+    "value": 45.8,
+    "unit": "%",
+    "note": "simulation.yaml uv_v on the linear OCV"
+  },
+  "H3.battery_only_endurance": {
+    "value": 4.75,
+    "unit": "h",
+    "note": "44.2 Wh from 90 % to the UV level at 9.3 W, no sun"
+  },
+  "H3.check.MC_mean_projected_area": {
+    "value": 0.0495,
+    "unit": "m^2",
+    "note": "closed form A/4 = 0.0495 m2"
+  },
+  "H4.antenna_deploy_time": {
+    "value": 30.0,
+    "unit": "min",
+    "note": "CDS 2.4.4 requires >= 30 min"
+  },
+  "H4.first_RF": {
+    "value": 31.67,
+    "unit": "min",
+    "note": "CDS 2.4.5 requires >= 45 min"
+  },
+  "H4.RF_shortfall": {
+    "value": 13.33,
+    "unit": "min",
+    "note": "positive = non-compliant"
+  },
+  "H4.timer_needed_for_RF": {
+    "value": 43.33,
+    "unit": "min",
+    "note": "separation timer value that makes first RF land at 45 min"
+  },
+  "H5.semi_major_axis": {
+    "value": 6871.9,
+    "unit": "km",
+    "note": "Kepler from TLE mean motion (O1 NUMBER_LOG 6871.9 km)"
+  },
+  "H5.range[along,30 min]": {
+    "value": 4962.0,
+    "unit": "m",
+    "note": "two-body check 4961 m (difference -1 m)"
+  },
+  "H5.range[radial,30 min]": {
+    "value": 4015.0,
+    "unit": "m",
+    "note": "two-body check 4015 m (difference +0 m)"
+  },
+  "H5.range[cross,30 min]": {
+    "value": 1234.0,
+    "unit": "m",
+    "note": "two-body check 1234 m (difference +0 m)"
+  },
+  "H5.range[along,45 min]": {
+    "value": 12558.0,
+    "unit": "m",
+    "note": "two-body check 12554 m (difference -3 m)"
+  },
+  "H5.range[radial,45 min]": {
+    "value": 5387.0,
+    "unit": "m",
+    "note": "two-body check 5389 m (difference +1 m)"
+  },
+  "H5.range[cross,45 min]": {
+    "value": 201.0,
+    "unit": "m",
+    "note": "two-body check 201 m (difference +0 m)"
+  },
+  "H5.range[along,94.49 min]": {
+    "value": 25512.0,
+    "unit": "m",
+    "note": "two-body check 25532 m (difference +20 m)"
+  },
+  "H5.range[radial,94.49 min]": {
+    "value": 0.0,
+    "unit": "m",
+    "note": "two-body check 3 m (difference +2 m)"
+  },
+  "H5.range[cross,94.49 min]": {
+    "value": 0.0,
+    "unit": "m",
+    "note": "two-body check 3 m (difference +2 m)"
+  },
+  "H5.period_change_per_m_s": {
+    "value": 2.23,
+    "unit": "s per m/s",
+    "note": "dT/T = 3 dv/v; O1 quotes 2.2 s"
+  },
+  "H5.drift_per_orbit_along": {
+    "value": 25512.0,
+    "unit": "m",
+    "note": "along-track separation: -6 pi dv/n per orbit"
+  },
+  "H6.grms_SpaceX_MPE": {
+    "value": 5.57,
+    "unit": "grms",
+    "note": "RPUG v11 Table 4-6 publishes 5.57 grms"
+  },
+  "H6.grms_GEVS_workmanship": {
+    "value": 6.78,
+    "unit": "grms",
+    "note": "GEVS/D1 quote 6.8 grms"
+  },
+  "H6.grms_protoflight_MPE+3dB": {
+    "value": 7.87,
+    "unit": "grms",
+    "note": "MPE + 3 dB"
+  },
+  "H6.GEVS_minus_PF_min": {
+    "value": -4.43,
+    "unit": "dB",
+    "note": "worst at 925 Hz; negative = GEVS workmanship does NOT envelope MPE+3 dB"
+  },
+  "H6.check.grms_SpaceX_numerical": {
+    "value": 5.57,
+    "unit": "grms",
+    "note": "trapezoid on 2000 log-spaced points"
+  }
+}

@@ -1,0 +1,18 @@
+schema: c2o.data_manifest/1
+# Every table shipped with c2o_adcsbud: file, source, licence, SHA-256 (TOOL_MAP principle 9).
+# The tool never downloads data at run time; tests check every SHA-256 below.
+tables:
+  igrf14:
+    file: igrf14.yaml
+    description: IGRF-14 Schmidt semi-normalised coefficients, degree 1-13, main field 2025.0 and secular variation 2025-2030
+    source: "IAGA Working Group V-MOD / NOAA NCEI, igrf14coeffs.txt, https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt"
+    licence: "free use (IAGA); NOAA NCEI distribution"
+    sha256: 30e5462efe4b627568b114f95623c5ec8535fd7e94ba998a3a5e7a06cfd1d1f3
+    date: 2026-12-04
+  field_models:
+    file: field_models.yaml
+    description: Centred-dipole field models (EOSAT-1 simulator tilted dipole as coded; IGRF-14 degree 1)
+    source: "values read from sim/ smo_common.attitude (data only) and igrf14.yaml"
+    licence: MIT (this package)
+    sha256: 0a497e54d7d410bd63c6622407ee8028829355314c49fd5027c14a2214bb31db
+    date: 2026-12-04

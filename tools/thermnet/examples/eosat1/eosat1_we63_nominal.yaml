@@ -1,0 +1,44 @@
+schema: c2o.thermnet.orbit/1
+title: "EOSAT-1 nominal, cooler off (books/S2 WE6.3, ch06_network.py)"
+note: >
+  The 16-node network of sim/configs/eosat1/subsystems/tcs.yaml, nadir pointing with
+  Sun-tracking wings, beta -30.44 deg (the epoch of the simulator runs), nominal
+  environment, cells extracting the full maximum-power point (the simulator convention),
+  battery and OBC thermostats. Expected values: books/S2/analysis/ch06_network.json
+  (run 2026-12-01); NUMBERS.md Chapter 6 N1-N6, R1-R3, R12.
+network: eosat1
+orbit: {from: eosat1, beta: "-30.44 deg", n_phase: 720}
+environment: nominal
+attitude: nadir
+array: eosat1
+loads:                 # N3: OBC line 6 W split 50/50, RX 1.5 + 0.85 x TX 5 W, AOCS 9 W, imager idle 2.4 W
+  obc: "3 W"
+  structure: "3 W"
+  ttc: "5.75 W"
+  aocs: "9 W"
+  payload: "2.4 W"
+heaters: [battery, obc]
+analysis: both
+solver: {method: implicit, tol_K: 0.001, max_orbits: 80}
+limits:                # tcs.yaml event_thresholds temperature_warning (yellow); no uncertainty here
+  battery: ["0 degC", "40 degC"]
+  obc: ["-10 degC", "50 degC"]
+uncertainty: "0 K"
+report_nodes: [structure, obc, battery, payload, aocs, ttc, panel_my, panel_py, wing_py]
+export: esatan
+expect:
+  q_abs_total_w: [272.112, 0.01]      # R12 272.1 W
+  q_el_total_w: [50.129, 0.01]        # R12 50.1 W
+  orbits: [9, 0]                      # R1
+  battery.duty: [0.09167, 0.0001]     # R5 9.2 %
+  obc.duty: [0.0, 0.0]
+  structure.mean_c: [10.690, 0.005]
+  structure.min_c: [2.992, 0.005]
+  structure.max_c: [16.762, 0.005]
+  obc.mean_c: [15.285, 0.005]
+  battery.mean_c: [8.144, 0.005]
+  payload.mean_c: [11.235, 0.005]
+  aocs.mean_c: [19.690, 0.005]
+  panel_my.min_c: [-4.717, 0.005]
+  wing_py.min_c: [-44.706, 0.005]
+  wing_py.max_c: [56.170, 0.005]

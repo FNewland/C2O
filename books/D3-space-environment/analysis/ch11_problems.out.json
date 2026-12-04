@@ -1,0 +1,52 @@
+{
+  "P11.1": {
+    "A": {
+      "RML_pct": 0.75,
+      "pass_GSFC_TML_CVCM": true,
+      "pass_RML_CVCM": true
+    },
+    "B": {
+      "RML_pct": 0.85,
+      "pass_GSFC_TML_CVCM": false,
+      "pass_RML_CVCM": true
+    },
+    "C": {
+      "RML_pct": 0.4,
+      "pass_GSFC_TML_CVCM": false,
+      "pass_RML_CVCM": false
+    },
+    "D": {
+      "RML_pct": 0.27999999999999997,
+      "pass_GSFC_TML_CVCM": true,
+      "pass_RML_CVCM": true
+    },
+    "E": {
+      "RML_pct": 0.5499999999999999,
+      "pass_GSFC_TML_CVCM": true,
+      "pass_RML_CVCM": true
+    }
+  },
+  "P11.2_tau_h": 17.312340490667566,
+  "P11.3_loss_per_10nm": 0.009950166250831893,
+  "P11.4_time_ratio_60_vs_40": 6.325336924047385,
+  "P11.4_h_90pct_60C": 2055.9308994190433,
+  "P11.4_h_90pct_80C": 400.5536068727097,
+  "P11.5_ratio_tau_r": 82.39111089448106,
+  "P11.6_max_deposit_nm": 10.050335853501451,
+  "P11.6_max_deposit_ug_cm2": 1.005033585350145,
+  "P11.7_decon_h_Ed100": 2.7985135190700174,
+  "P11.7_decon_h_Ed110": 115.69556356008536,
+  "P11.8_mfp_km": 100.34990412295687,
+  "derived_text": {
+    "tau_s_12C_yr": 13.163757844783152,
+    "tau_r_FPA_Ed100_days": 198.29492527514503,
+    "tau_r_12C_Ed100_days": 2.406751445906621,
+    "tau_r_50C_Ed100_min": 24.307579577275185,
+    "tau_r_FPA_Ed110_yr": 57.29330949679928,
+    "tau_r_50C_Ed110_h": 16.748648278277336,
+    "planA_margin_factor": 1.6736832662001893,
+    "reservoir_mg": 100.0,
+    "released_2yr_mg": 14.095356339211717,
+    "bakeB_remaining_fraction": 0.049787068367863944
+  }
+}

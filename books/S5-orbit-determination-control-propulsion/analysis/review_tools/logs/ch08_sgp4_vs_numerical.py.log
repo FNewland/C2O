@@ -1,0 +1,12 @@
+N1 day-1 fit: RMS per axis [4.2  6.39 6.79] m, max |res| 18.9 m
+N2 no drag: day 1: SGP4 - numerical RIC [0.001 0.018 0.001] km
+N2 no drag: day 3: SGP4 - numerical RIC [ 0.002  0.644 -0.006] km
+N2 no drag: day 7: SGP4 - numerical RIC [-1.000e-03  4.404e+00 -3.600e-02] km
+N2 no drag: max |radial| 10 m, max |along| 4404 m, max |cross| 49 m
+N2 configured drag: day 1: SGP4 - numerical RIC [ 3.800e-02 -2.745e+00  2.000e-03] km
+N2 configured drag: day 3: SGP4 - numerical RIC [ 1.6400e-01 -2.4137e+01 -1.0000e-02] km
+N2 configured drag: day 7: SGP4 - numerical RIC [ 1.46600e+00 -1.30648e+02 -6.10000e-02] km
+N2 configured drag: max |radial| 1660 m, max |along| 130648 m, max |cross| 78 m
+N3 (3/4) n |da/dt| t^2 with 37.49 - 1.45 m/day at day 1: 2.6 km
+N3 (3/4) n |da/dt| t^2 with 37.49 - 1.45 m/day at day 3: 23.2 km
+N3 (3/4) n |da/dt| t^2 with 37.49 - 1.45 m/day at day 7: 126.3 km

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s4-ch04-we43-model-s
+title: "EOSAT-1 total wheel momentum after 3 orbits, simulator torque model (SGP4, 10 s)"
+method: c2o_adcsbud.benchfns:example_value
+inputs: {case: eosat1_momentum_sim.yaml, path: per_source/total/h_end_Nms}
+output_unit: "mN m s"
+expected: 1.7529
+tolerance: {abs: 0.0005}
+citation: "consistency with books/S4-attitude-determination-control/analysis/NUMBERS_ch04.md WE4.3 (model S, 1.7529 mN m s)"
+date_checked: 2026-12-04
+status: consistency

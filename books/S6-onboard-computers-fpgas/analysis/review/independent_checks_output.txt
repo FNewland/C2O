@@ -1,0 +1,31 @@
+PASS  Ch2 cold pair R(3 y), 2000 FIT, k=0.1, c=0.99 (numerical integral): ours 0.998036  text 0.99804  
+PASS  Ch8 UE/yr SEC-DED, scrub 20 min (exact Poisson): ours 6.34831e-06  text 6.35e-06  
+PASS  Ch8 UE/yr SEC-DED, scrub 1440 min (exact Poisson): ours 0.000457078  text 0.000457  
+PASS  Ch8 UE over 3 y unscrubbed: ours 1.50232  text 1.5  
+INFO  Ch8 RS(12,8) flight code, 20-min scrub, simulator rate: 8.08e-15 UE/yr (SEC-DED 6.35e-6)
+INFO  Ch8 RS(12,8) worst-week SEP, 20-min scrub: 1.98e-12 UE per week (SEC-DED 6.6e-5)
+PASS  Ch8 P(reboot_count > 4 in 3 y at 2/yr), Monte Carlo: ours 0.71487  text 0.71  
+PASS  Ch4 hold-up: 280 uF from 24 V to 18 V at 3 W/0.85 lasts (ms): ours 9.996  text 10  
+PASS  Ch6 CAN worst-case bits, s=0 (55+10s): ours 55  text 55  random search max stuff 5 <= 8
+PASS  Ch6 CAN worst-case bits, s=8 (55+10s): ours 135  text 135  random search max stuff 10 <= 24
+PASS  Ch9 CUC rollover year: ours 2136  text 2136  
+PASS  Ch9 light time at 5 deg elevation (ms): ours 7.041  text 7.04  
+PASS  Ch9 light time at zenith (ms): ours 1.71118  text 1.7  
+PASS  Ch9 sub-satellite speed (km/s), from mean motion: ours 7.06088  text 7.04  
+PASS  Ch9 one GSD of time error (ms): ours 4.73029  text 4.74  
+INFO  Ch5 singles all corrected True; doubles all flagged True
+PASS  Ch5 triple errors miscorrected: ours 6332  text 6332  
+PASS  Ch5 fraction miscorrected: ours 0.692855  text 0.69  
+PASS  Ch10 focal-plane rate (Mbit/s): ours 95.9447  text 95.94  
+PASS  Ch10 instructions per pixel sample free (65 DMIPS / 7.995 Msample/s): ours 8.12968  text 8.1  
+PASS  Ch11 simplex outage per year at 60 s scrub (s), Monte Carlo: ours 137.692  text 137  
+PASS  Ch13 board time constant (s): ours 525  text 525  
+PASS  Ch13 Tj at +70 C board, pad 8 K/W: ours 88  text 88  
+PASS  Ch14 injections for 0.99 coverage at 0.95: ours 299  text 299  
+PASS  Ch14 injections for 0.999 coverage at 0.9: ours 2302  text 2302  
+PASS  Ch12 watchdog counter bits (30 s at 12 MHz): ours 29  text 29  
+PASS  Ch8 TMR unreliability reduction factor (MC): ours 6.76795  text 6.7  
+PASS  Ch13 cold pair, 2528 FIT, c=0.99: ours 0.99706  text 0.99706  
+PASS  Ch7 RDM 2 x 6.82 krad: ours 13.64  text 13.6  
+
+27 of 27 checks pass

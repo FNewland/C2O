@@ -1,0 +1,134 @@
+{
+ "closed_form_side_mm": 35.979751820345804,
+ "closed_form_tl_res_MHz": 2222.56,
+ "closed_form_rl_at_2200_dB": 4.85366147590033,
+ "closed_form_mismatch_at_2200_dB": 1.720267764380925,
+ "retuned_side_mm": 36.34648908237172,
+ "retune_mm": 0.3667372620259138,
+ "f_res_MHz": 2200.0025,
+ "R_edge_ohm": 330.23231827450434,
+ "ZT_ohm": 128.49753271454367,
+ "WT_mm": 0.42299407832582514,
+ "eeff_T": 2.466702994960847,
+ "quarter_len_mm": 21.690976643187867,
+ "W50_mm": 3.436491897321842,
+ "eeff_50": 2.78209932565344,
+ "WT_check_ohm": 128.49753271221212,
+ "L_section_B_S": 0.007179891774121544,
+ "L_section_X_ohm": 118.37159158798048,
+ "shunt_C_pF": 0.5194154400807643,
+ "series_L_nH": 8.563364779304619,
+ "L_section_Q": 2.3674134335789527,
+ "abcd_vs_formula_max_diff_dB": 7.105427357601002e-15,
+ "matches": {
+  "quarter_wave": {
+   "bw_rl10_MHz": 20.6,
+   "bw_vswr2_MHz": 22.2,
+   "rl_at_f0_dB": 54.35241001222113,
+   "rl_at_2200_dB": 54.445625199538625
+  },
+  "L_section": {
+   "bw_rl10_MHz": 20.8,
+   "bw_vswr2_MHz": 22.0,
+   "rl_at_f0_dB": 81.4681823750031,
+   "rl_at_2200_dB": 81.94258873389441
+  },
+  "probe_inset": {
+   "bw_rl10_MHz": 21.4,
+   "bw_vswr2_MHz": 22.6,
+   "rl_at_f0_dB": 70.89261814032093,
+   "rl_at_2200_dB": 71.22618887301871
+  },
+  "unmatched_edge": {
+   "bw_rl10_MHz": 0.0,
+   "bw_vswr2_MHz": 0.0,
+   "rl_at_f0_dB": 2.650579699945242,
+   "rl_at_2200_dB": 2.650576514227947
+  }
+ },
+ "probe_inset_mm": 13.419423996850538
+}
+{
+ "rx_rejection_req_dB": 93.0,
+ "tx_noise_in_4kHz_dBm": -81.97940008672037,
+ "tx_rejection_req_dB": 62.520599913279625,
+ "fixed_channel": {
+  "rx_order": 4,
+  "rx_fbw": 0.004938286658418489,
+  "tx_order": 3,
+  "tx_fbw": 0.004545466284793788,
+  "rx_IL_dB_ceramic coaxial (Qu 500)": 8.800623230929437,
+  "tx_IL_dB_ceramic coaxial (Qu 500)": 6.135127754641345,
+  "rx_IL_dB_air cavity / combline (Qu 2000)": 2.2001558077323593,
+  "tx_IL_dB_air cavity / combline (Qu 2000)": 1.5337819386603362,
+  "front_end_loss_dB_ceramic coaxial (Qu 500)": 9.800623230929437,
+  "sensitivity_at_antenna_dBm_ceramic coaxial (Qu 500)": -115.59937676907057,
+  "downlink_extra_loss_vs_E4_dB_ceramic coaxial (Qu 500)": 6.135127754641345,
+  "front_end_loss_dB_air cavity / combline (Qu 2000)": 3.2001558077323593,
+  "sensitivity_at_antenna_dBm_air cavity / combline (Qu 2000)": -122.19984419226765,
+  "downlink_extra_loss_vs_E4_dB_air cavity / combline (Qu 2000)": 1.5337819386603362
+ },
+ "full_band": {
+  "rx_order": 8,
+  "rx_fbw": 0.04112114361738799,
+  "tx_order": 6,
+  "tx_fbw": 0.04009714285859763,
+  "rx_IL_dB_ceramic coaxial (Qu 500)": 2.725221072549553,
+  "tx_IL_dB_ceramic coaxial (Qu 500)": 1.930159890196786,
+  "rx_IL_dB_air cavity / combline (Qu 2000)": 0.6813052681373882,
+  "tx_IL_dB_air cavity / combline (Qu 2000)": 0.4825399725491965,
+  "front_end_loss_dB_ceramic coaxial (Qu 500)": 3.725221072549553,
+  "sensitivity_at_antenna_dBm_ceramic coaxial (Qu 500)": -121.67477892745045,
+  "downlink_extra_loss_vs_E4_dB_ceramic coaxial (Qu 500)": 1.930159890196786,
+  "front_end_loss_dB_air cavity / combline (Qu 2000)": 1.6813052681373883,
+  "sensitivity_at_antenna_dBm_air cavity / combline (Qu 2000)": -123.71869473186261,
+  "downlink_extra_loss_vs_E4_dB_air cavity / combline (Qu 2000)": 0.4825399725491965
+ },
+ "check_g_N3": [
+  1.0315851425078761,
+  1.1474003299537219,
+  1.031585142507876
+ ]
+}
+{
+ "air_coax_b_over_a": 2.300975890892825,
+ "air_coax_outer_mm": 2.922239381433888,
+ "air_coax_gap": {
+  "d_mm": 0.826119690716944,
+  "fd_GHz_mm": 1.817463319577277,
+  "V_min": 199.08457425831168,
+  "V_phi0": 236.0042234563561,
+  "E_impact_eV_at_min": 76.08012908662526,
+  "E_impact_eV_phi0": 150.2449550145732,
+  "transit_half_periods_check": 1.0
+ },
+ "patch_edge_h": {
+  "d_mm": 1.524,
+  "fd_GHz_mm": 3.3528000000000002,
+  "V_min": 677.5191846144979,
+  "V_phi0": 803.1631262111837,
+  "E_impact_eV_at_min": 258.9138169854166,
+  "E_impact_eV_phi0": 511.3095265825988,
+  "transit_half_periods_check": 1.0
+ },
+ "V_peak_matched_line": 14.142135623730951,
+ "V_peak_standing_wave": 16.97056274847714,
+ "V_patch_edge_per_feed": 25.69824896758532,
+ "margin_coax_dB": 21.386827337116557,
+ "margin_patch_dB": 28.420361297914344,
+ "power_at_threshold_coax_W": 275.24074796953624
+}
+p1_min_dB            0.91354
+p1_max_dB            1.0302
+p1_mean_dB           0.97215
+p1_matched_dB        1.0081
+p2_ZT_ohm            70.711
+p2_W_mm              1.8604
+p2_len_mm            20.878
+p3_order             7
+p3_IL_Qu2000_dB      0.57955
+p4_difference_dB     2.8103
+p5_phase_per_mm_deg  3.8284
+p6_V_min             26.254
+p6_E_impact_eV       10.033
+p6_margin_dB         3.79

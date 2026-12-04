@@ -1,0 +1,162 @@
+{
+ "A1_f_closed_beta-30.66": {
+  "value": 0.3575570915115517,
+  "unit": "",
+  "note": ""
+ },
+ "A1_f_numeric_beta-30.66": {
+  "value": 0.357555,
+  "unit": "",
+  "note": ""
+ },
+ "A1_diff_beta-30.66": {
+  "value": 2.091511551671754e-06,
+  "unit": "",
+  "note": ""
+ },
+ "A1_f_closed_beta0": {
+  "value": 0.37859614796051666,
+  "unit": "",
+  "note": ""
+ },
+ "A1_f_numeric_beta0": {
+  "value": 0.378595,
+  "unit": "",
+  "note": ""
+ },
+ "A1_diff_beta0": {
+  "value": 1.147960516645341e-06,
+  "unit": "",
+  "note": ""
+ },
+ "A2_umbra": {
+  "value": 0.355785,
+  "unit": "",
+  "note": ""
+ },
+ "A2_total": {
+  "value": 0.359325,
+  "unit": "",
+  "note": ""
+ },
+ "A2_cyl": {
+  "value": 0.3575570915115517,
+  "unit": "",
+  "note": ""
+ },
+ "A3_closed_beta-30.66": {
+  "value": 45.66884292463883,
+  "unit": "W",
+  "note": ""
+ },
+ "A3_quad_beta-30.66": {
+  "value": 45.6688429249516,
+  "unit": "W",
+  "note": ""
+ },
+ "A3_rel_diff_beta-30.66": {
+  "value": -6.848632772005203e-12,
+  "unit": "",
+  "note": ""
+ },
+ "A3_closed_beta-20.62": {
+  "value": 47.711745133490915,
+  "unit": "W",
+  "note": ""
+ },
+ "A3_quad_beta-20.62": {
+  "value": 47.71174513382436,
+  "unit": "W",
+  "note": ""
+ },
+ "A3_rel_diff_beta-20.62": {
+  "value": -6.988742917712898e-12,
+  "unit": "",
+  "note": ""
+ },
+ "A4_max_abs_diff_A": {
+  "value": 2.4580337765200966e-13,
+  "unit": "A",
+  "note": "271 voltages, 0 to Voc"
+ },
+ "A5_Vout_V": {
+  "value": 29.98191681735985,
+  "unit": "V",
+  "note": ""
+ },
+ "A5_ripple_closed_A": {
+  "value": 0.15965687620717278,
+  "unit": "A",
+  "note": ""
+ },
+ "A5_ripple_sim_A": {
+  "value": 0.15965687620720717,
+  "unit": "A",
+  "note": ""
+ },
+ "A6_euler_max_err_dt1_mV": {
+  "value": 0.03929506538769001,
+  "unit": "mV",
+  "note": ""
+ },
+ "A6_euler_max_err_dt10_mV": {
+  "value": 0.3979473734292416,
+  "unit": "mV",
+  "note": ""
+ },
+ "A6_final_value_V": {
+  "value": -0.3198413598606934,
+  "unit": "V",
+  "note": "I (R0 + R1 (1 - e^-6))"
+ },
+ "A7_sine_cycles_range10": {
+  "value": 9.5,
+  "unit": "",
+  "note": "10 periods from the mean: expect 9.5 full cycles of range 10 plus two half cycles of range 5"
+ },
+ "A7_hand_n": {
+  "value": 3.0,
+  "unit": "",
+  "note": ""
+ },
+ "A7_hand_full_range": {
+  "value": 3.0,
+  "unit": "",
+  "note": ""
+ },
+ "A7_nominal_cycles_ge1pt": {
+  "value": 4.0,
+  "unit": "",
+  "note": "counted cycles of range >= 1 SoC point"
+ },
+ "A7_nominal_mean_range_ge1pt": {
+  "value": 11.204065385761245,
+  "unit": "points",
+  "note": ""
+ },
+ "A7_nominal_damage_per_orbit": {
+  "value": 2.6454221791992715e-05,
+  "unit": "",
+  "note": "Miner sum per orbit"
+ },
+ "A7_worst_cycles_ge1pt": {
+  "value": 6.0,
+  "unit": "",
+  "note": "counted cycles of range >= 1 SoC point"
+ },
+ "A7_worst_mean_range_ge1pt": {
+  "value": 21.991113068667925,
+  "unit": "points",
+  "note": ""
+ },
+ "A7_worst_damage_per_orbit": {
+  "value": 0.00013049610860073994,
+  "unit": "",
+  "note": "Miner sum per orbit"
+ },
+ "A7_damage_per_orbit_one_13pct_cycle": {
+  "value": 3.6669457467043526e-05,
+  "unit": "",
+  "note": "H5.5: 1/27 285"
+ }
+}

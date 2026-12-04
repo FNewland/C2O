@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-b6-vcd-closure-at-ar
+title: EOSAT-1 30-line VCD sample, lines closed of those due by AR (D2 case B-6)
+method: c2o_se_trace.benchfns:eosat1_vcd_closure
+inputs: {at: AR}
+output_unit: "%"
+expected: 70.0
+tolerance: {abs: 1.0e-9}
+citation: "consistency with books/D2 Appendix B case B-6 and analysis/ch13_results.json (14 of 20, 70.0 %)"
+date_checked: 2026-12-04
+status: consistency

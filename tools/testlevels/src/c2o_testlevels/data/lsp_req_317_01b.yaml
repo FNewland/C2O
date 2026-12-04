@@ -1,0 +1,19 @@
+schema: c2o.testlevels.standard/1
+id: lsp-317
+title: Program Level Dispenser and CubeSat Requirements Document
+document: NASA Launch Services Program, LSP-REQ-317.01 Rev. B, 30 January 2014
+url: https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf
+licence: US government work
+checked: "2026-12-01 (read for books/V1 SOURCES no. 55)"
+
+random:
+  models:
+    protoflight: {margin_db: 3.0, duration_s: 120, clause: "Table 1 CubeSat tests (MPE + 3 dB, 2 min/axis), as used in books/V1 analysis/ch03_test_levels.py", status: V}
+shock:
+  random_equivalent:
+    clause: "Table 1 note 3 (random-equivalent shock: 3-sigma Miles response at Q = 10; above 2000 Hz the SRS is limited to 0.8 x f g, 50 in/s)"
+    status: V
+    sigma: 3.0
+    q: 10.0
+    above_hz: 2000.0
+    limit_g_per_hz: 0.8

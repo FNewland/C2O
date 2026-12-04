@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: loads-nadir-ir
+title: Earth IR on a nadir plate (eps 0.9, 0.1 m2, OLR 237 W/m2, 513 km above a 6371 km Earth)
+method: c2o_thermnet.benchcases:nadir_plate_ir
+inputs:
+  eps: 0.9
+  area: 0.1 m2
+  olr: 237 W/m2
+  altitude: 513 km
+  r_earth: 6371 km
+input_dims:
+  area: area
+  olr: irradiance
+  altitude: length
+  r_earth: length
+output_unit: W
+expected: 18.269402428
+tolerance:
+  rel: 1.0e-09
+citation: 'closed form: eps A q (R/(R+h))^2, plate facing the sphere centre'
+status: closed form
+date_checked: '2026-12-04'

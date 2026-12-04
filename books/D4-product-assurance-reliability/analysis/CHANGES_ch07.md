@@ -1,0 +1,6 @@
+# CHANGES — Chapter 7 (drafting pass 2026-12-01)
+
+- Wrote `chapters/07_life_testing.md` (≈5 200 words; 9 problems with answers), `analysis/ch07_life_test.py` (one script for the plan's three: `07_weibull_fit.py`, `07_demo_test.py`, `07_test_time.py`), `analysis/NUMBERS_ch07.md`, `analysis/EXTENSIONS_ch07.md`, figures `fig_d4_07_1_success_run`, `fig_d4_07_2_weibull_plot`, `fig_d4_07_3_test_hours` (plan order of 7.1/7.2 swapped to match first citation).
+- Sources: KAMINSKIY-GSFC-2015, LANGER-BOUWMEESTER-2016, LANGER-ET-AL-2017 (cited only for its existence and aim; the full text was not available, so its method is not used), ECSS-Q-ST-30C-R1. NIST/SEMATECH and GEVS not verified and not cited; statistical results derived from first principles.
+- Plan deviation: worked example (c) uses this chapter's own equivalent-age conditional-Weibull model with a stated test effectiveness k instead of the Langer et al. (2017) Bayesian approach, because that paper's content could not be checked. Result: 500 h at k = 0.5 moves first-month survival 0.699 → 0.804; 0.95 needs >12 000 h even at k = 1, i.e. not reachable by test hours.
+- No design-review finding. Observation for V1: a 20-deployment qualification campaign demonstrates R ≥ 0.891 at 90 %, below the 0.98 RBD planning value (the RBD value rests on heritage and margins, not test).

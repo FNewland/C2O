@@ -1,0 +1,119 @@
+se_trace.checks: Checks
+se_trace.pass: pass
+se_trace.fail: FAIL
+se_trace.result: Result
+se_trace.notes: Notes
+se_trace.title.check: "Requirement set: structure, coverage and quality ({n} requirements)"
+se_trace.title.rtm: "Requirements traceability matrix ({n} requirements)"
+se_trace.title.trace: "Configuration traces against {root}"
+se_trace.title.vcd: "Verification control document ({n} lines, state at {at})"
+se_trace.title.testmatrix: "Test matrix (requirement x test x model)"
+se_trace.title.margins: Technical budgets and margins
+se_trace.title.history: "Margin history: {budget}"
+se_trace.col.quantity: Quantity
+se_trace.col.value: Value
+se_trace.col.requirement: Requirement
+se_trace.col.findings: "Quality findings ({rules} rules)"
+se_trace.col.kind: Kind
+se_trace.col.closed_at: Closed at
+se_trace.col.level: Level
+se_trace.col.parents: Parents
+se_trace.col.children: Children
+se_trace.col.method: Method
+se_trace.col.closes_at: Closes at
+se_trace.col.trace: Configuration trace
+se_trace.col.status: Status
+se_trace.col.unit: Unit
+se_trace.col.threshold: Threshold
+se_trace.col.margin: Margin
+se_trace.col.source: Source
+se_trace.col.child: Child (passes)
+se_trace.col.parent: Parent (fails)
+se_trace.col.shortfall: Parent shortfall
+se_trace.col.review: Review
+se_trace.col.phase: Phase
+se_trace.col.policy: Policy
+se_trace.col.system: System margin
+se_trace.col.total: "Total ({unit})"
+se_trace.col.allocation: "Allocation ({unit})"
+se_trace.col.margin_u: "Margin ({unit})"
+se_trace.col.margin_pct: Margin (% of allocation)
+se_trace.col.capability: "Capability ({unit})"
+se_trace.col.demand: "Demand ({unit})"
+se_trace.col.required: "Required ({unit})"
+se_trace.col.margin_req: Margin (% of required)
+se_trace.col.margin_cap: (C - D)/C
+se_trace.col.notes: Notes
+se_trace.q.requirements: Requirements
+se_trace.q.by_level: By level
+se_trace.q.upward: Upward trace coverage
+se_trace.q.orphans: Orphans (no parent)
+se_trace.q.downward: "Downward trace coverage ({levels})"
+se_trace.q.widows: Widows (no child)
+se_trace.q.method: Verification-method coverage
+se_trace.q.no_method: Without a method
+se_trace.q.verification: Method and closure stage
+se_trace.q.tbx_open: "TBD/TBC open at {reviews}"
+se_trace.q.lines: VCD lines
+se_trace.q.method_lines: Lines using each method
+se_trace.q.multi: more than one method
+se_trace.q.planned: Planned closure by stage
+se_trace.q.due: "Due by {at}"
+se_trace.q.closed: "Closed by {at}"
+se_trace.q.rfd: Closed with a request for deviation
+se_trace.q.rfw: Closed with a request for waiver
+se_trace.q.ops: Closed with an operating constraint
+se_trace.q.open_due: "Still open and due by {at}"
+se_trace.q.iov: Left to in-orbit verification
+se_trace.check.structure: "Identifiers unique, parents exist, no cycles"
+se_trace.check.quality: No error-level quality finding
+se_trace.check.trace: "{id}: configuration trace"
+se_trace.check.trace_all: Every automatic configuration trace passes
+se_trace.check.evidence: Evidence consistent with the VCD status
+se_trace.check.margin: "{budget} at {review} under {policy}: margin not negative"
+se_trace.msg.none: none
+se_trace.msg.trace_summary: "{n} requirements evaluated automatically, {p} pass"
+se_trace.msg.uncovered: "Requirements verified by test or demonstration without a test record: {ids}"
+se_trace.msg.figure: "figure written to {path}"
+se_trace.msg.numbers_written: "NUMBERS rows written to {path}"
+se_trace.msg.written: "written to {path}"
+se_trace.msg.engineering_estimate: "[ENGINEERING ESTIMATE] this method has no passing open benchmark; its result may not close a verification item"
+se_trace.drd.id: Requirement identifier
+se_trace.drd.text: Requirement text
+se_trace.drd.traceability: Traceability
+se_trace.drd.level_stage: Level / stage
+se_trace.drd.methods: Methods
+se_trace.drd.plan_link: Verification plan
+se_trace.drd.documents: Compliance documents
+se_trace.drd.compliance: Compliance (yes/no/partial)
+se_trace.drd.closeout: Close-out (open/closed)
+se_trace.drd.reason: Reason
+se_trace.legend.policy: system margin of the phase (policy)
+se_trace.axis.margin_pct: Margin (%)
+se_trace.axis.review: Review
+se_trace.val.yes: "yes"
+se_trace.val.no: "no"
+se_trace.val.partial: partial
+se_trace.val.open: open
+se_trace.val.closed: closed
+se_trace.reason.closed: verified
+se_trace.reason.closed-ops: closed by an operating constraint
+se_trace.reason.closed-rfd: closed by a request for deviation
+se_trace.reason.closed-rfw: closed by a request for waiver
+se_trace.reason.open: open
+se_trace.reason.open-ncr: a nonconformance is open
+se_trace.reason.open-iov: in-orbit verification at the CRR
+se_trace.reason.draft: not yet baselined
+se_trace.reason.baselined: verification not started
+se_trace.sep: ": "
+se_trace.status.PASS: PASS
+se_trace.status.FAIL: FAIL
+se_trace.status.MANUAL: MANUAL
+se_trace.status.NONE: NONE
+se_trace.status.ERROR: ERROR
+se_trace.val.met: met
+se_trace.val.not_met: NOT met
+se_trace.msg.zero_factor: "zero margin at x{f} on {line}"
+se_trace.msg.reserve: "{left} {unit} left before the {reserve} {unit} reserve"
+se_trace.check.threshold: "{budget} at {review} under {policy}: margin above the policy threshold"
+se_trace.q.unplanned: Without a planned closure stage

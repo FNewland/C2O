@@ -1,0 +1,72 @@
+{
+ "wings_P_BOL_normal": {
+  "value": 69.89025657882,
+  "unit": "W",
+  "note": ""
+ },
+ "wings_P_EOL_normal": {
+  "value": 64.12431041106736,
+  "unit": "W",
+  "note": ""
+ },
+ "wings_mass": {
+  "value": 2.14,
+  "unit": "kg",
+  "note": ""
+ },
+ "spec_power_BOL": {
+  "value": 32.65899840131775,
+  "unit": "W/kg",
+  "note": ""
+ },
+ "spec_power_EOL": {
+  "value": 29.96463103320904,
+  "unit": "W/kg",
+  "note": ""
+ },
+ "areal_density_geo": {
+  "value": 7.482517482517483,
+  "unit": "kg/m2",
+  "note": "assembly incl. hinges and HDRM"
+ },
+ "packing_factor_wing": {
+  "value": 0.8391608391608392,
+  "unit": "",
+  "note": ""
+ },
+ "wings_orbit_avg_EOL_worst": {
+  "value": 35.44042953694154,
+  "unit": "W",
+  "note": ""
+ },
+ "spec_power_orbit_avg_EOL": {
+  "value": 16.560948381748382,
+  "unit": "W/kg",
+  "note": ""
+ },
+ "endurosat_wing_P_LEO": {
+  "value": 38.4,
+  "unit": "W",
+  "note": "2 x 19.2 W"
+ },
+ "endurosat_spec_power": {
+  "value": 36.056338028169016,
+  "unit": "W/kg",
+  "note": ""
+ },
+ "eosat_vs_endurosat_P": {
+  "value": 0.8349519584774395,
+  "unit": "",
+  "note": "one wing EOL normal / product 'in LEO'"
+ },
+ "D1_mass_range_lo": {
+  "value": 0.4145,
+  "unit": "kg",
+  "note": ""
+ },
+ "D1_mass_range_hi": {
+  "value": 0.8859999999999999,
+  "unit": "kg",
+  "note": ""
+ }
+}

@@ -1,0 +1,23 @@
+cell_energy_min_Wh                       12.0375 Wh 
+cell_capacity_min_2p5V_Ah                3.34375 Ah at 1.5 A, 20 degC, to 2.5 V
+cell_capacity_min_fraction               0.955357  of the 3.5 Ah datasheet value
+cell_capacity_min_2p95V_Ah               2.96161 Ah same fraction of 3.1 Ah
+sizing_margin_pct                        3.84216 % 
+matching_band_pct                        1.92108 % half the sizing margin
+matching_band_rounded_pct                1.5 % 
+weakest_dod_factor                       1.01523  
+weakest_cycle_life_change_pct            -2.80138 % D1 fit exponent -1.88
+eclipse_current_A                        0.795139 A 
+impedance_spread_heat_mW                 2.52898 mW +10 % of 40 mOhm
+impedance_spread_voltage_mV              3.18056 mV 
+ocv_slope_50pct_mV_per_pct               11.6317 mV/% 
+leak_14d_soc_pct                         0.48 % 50 uA for 14 days
+leak_14d_dV_mV                           5.5832 mV 
+pcoe_n                                   7  
+pcoe_cap_min                             1.68653 Ah 
+pcoe_cap_max                             2.03534 Ah 
+pcoe_cap_spread_pct                      19.1251 % range / mean
+pcoe_R_min                               0.0997491 ohm 
+pcoe_R_max                               0.224842 ohm 
+pcoe_pass_capacity                       1  capacity >= 0.955 x 2.0 Ah
+pcoe_largest_matched_set                 2  B0005,B0007

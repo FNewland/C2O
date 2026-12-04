@@ -1,0 +1,19 @@
+schema: c2o.thermnet.constants/1
+# Model constants that are not EOSAT-1 configuration keys. Each has a source.
+array:
+  reference_flux_w_m2:
+    value: 1361.0
+    source: "S at which the cell efficiency is quoted (sim/configs/eosat1/simulation.yaml; books/S2 00_baseline_check.py K_BOL)"
+  mppt_efficiency:
+    value: 0.97
+    source: "the simulator's EPS model default mppt_efficiency (sim/.../models/eps_basic.py, read as text, not imported); books/S2 00_baseline_check.py uses the same 0.97"
+mli_lockheed:
+  # NASA-CR-134477 Eq. (4-14), preconditioned silk net / double-aluminised Mylar, metric units
+  # q = C_s Nbar^n T_m (T_H - T_C)/(N_s + 1) + C_r eps_TR (T_H^4.67 - T_C^4.67)/N_s
+  c_s: 8.95e-8
+  c_r: 5.39e-10
+  eps_tr: 0.031
+  n_exponent: 2.56
+  t_exponent: 4.67
+  source: "Keller, Cunnington & Glassford, Thermal Performance of Multilayer Insulations, NASA-CR-134477, Lockheed, April 1974, section 4.1.6.2 Eq. (4-14), p. 4-30, as read by books/S2 (SOURCES.md, 2026-12-01). https://ntrs.nasa.gov/citations/19740014451"
+  note: "T_m is not defined in the excerpt the volume read; the tool takes the mean of the boundary temperatures (the volume's assumption)."

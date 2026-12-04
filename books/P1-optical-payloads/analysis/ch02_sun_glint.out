@@ -1,0 +1,6 @@
+LTAN 10.017 h, node hour angle -29.75 deg, gate 10.0 deg, glint limit 20.0 deg (assumed)
+| Case | SZA at equator (deg) | LST at equator (h) | Min SZA (deg) at lat | Gate met for lat | Min glint in swath (deg) at lat, side | Glint < 20 deg for lat | nadir glint - SZA max diff |
+|---|---|---|---|---|---|---|---|
+| equinox | 29.7 | 10.02 | 29.5 at -4.0 | -79.5 to 72.4 | 12.1 at -4.0, east | -21.3 to 12.9 | 7.82e-14 |
+| june_solstice | 37.2 | 10.02 | 30.2 at 22.8 | -54.8 to 82.5 | 12.8 at 22.8, east | 5.9 to 39.1 | 7.82e-14 |
+| december_solstice | 37.2 | 10.02 | 23.6 at -29.2 | -82.5 to 48.5 | 6.2 at -29.2, east | -48.9 to -9.4 | 8.88e-14 |

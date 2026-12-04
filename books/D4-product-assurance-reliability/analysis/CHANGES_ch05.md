@@ -1,0 +1,11 @@
+# CHANGES — Chapter 5 (drafting pass 2026-12-01)
+
+- Wrote `chapters/05_fmeca.md` (≈8 400 words incl. tables; 10 problems with answers), `analysis/ch05_fmeca.py`, `analysis/NUMBERS_ch05.md`, `analysis/EXTENSIONS_ch05.md`, figures `fig_d4_05_1_fmeca_flow`, `fig_d4_05_2_cascade`, `fig_d4_05_3_crit_matrix` (scripts in `figures/scripts/`, PNG 200 dpi in `figures/out/`).
+- Verified the content of ECSS-Q-ST-30-02C (severity Table 4-1, SN Table 5-1, PN Table 5-2, CN = SN × PN, critical-item rules 4.3a/5.3a, process FMECA DN and clause 8.4 criteria, HSIA clause 7, worksheet Annex B) by fetching the standard PDF from ecss.nl on 2026-12-01. No new reference keys.
+- Plan deviations: script named `ch05_fmeca.py` (plan: `05_fmeca_eosat1.py`); worksheet data embedded in the script instead of `analysis/data/eosat1_fmeca.yaml`; figure order changed (cascade is Fig 5.2, criticality matrix Fig 5.3); the C2O FMECA tool does not exist, so the chapter's script performs the traceability check. PLAN.md not edited (outside this agent's files): the editor should update the figure list and script name.
+- Design-review findings (provisional numbers; last agent renumbers):
+  - **D4-DR-51** OBC switchover logic: mission overview (switch after 3 WD resets), OBDH manual (stay in bootloader), `fdir.yaml` (`reboot_count > 4` → emergency) and the simulator (switch by command only) disagree; `obdh.reboot_count` is cumulative and cleared only by ground command. Options in §5.7.5.
+  - **D4-DR-52** Non-switchable `obc`/`ttc_rx` lines: OC thresholds defined in `simulation.yaml` but not applied by the model; no protection against propagation defined. Category 1 (propagation). Options in §5.7.5.
+  - **D4-DR-53** Magnetometer: single string, no on-board detection, mounted on a deployed boom absent from the Chapter 3 RBD. Options in §5.7.5.
+- Other observations: `ttc_basic.py` labels the S-band patch deployment failure "UHF antenna deployment failure" (label mismatch, for S8/O1); OBC overtemperature limits differ across `fdir.yaml` (65 °C), S12 (60 °C) and manual TCS-02 (70 °C) (S2 owns the OBC limit finding per series baseline).
+- Shorted-cell threshold effect (7S: EPS safe at 79.8 % SoC) quoted as an S3-owned finding, not re-raised.

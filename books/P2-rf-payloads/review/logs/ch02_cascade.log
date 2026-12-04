@@ -1,0 +1,56 @@
+lna_gain_interp_db               23.7154
+lna_nf_interp_db                 0.6892
+lna_op1db_interp_dbm             19.1042
+lna_oip3_interp_dbm              31.5615
+== lna_only
+   t_sys_k                      344.6656
+   t_rx_k                       54.6656
+   nf_cascade_db                0.7500
+   check_nf_from_te_db          0.7500
+   noise_dbm_25k                -129.2466
+   gain_db                      23.7154
+   contrib_k: LNA=54.67
+   cn_horizon_db                19.2538
+== baseline_cable_lna_saw_rfic
+   t_sys_k                      371.3129
+   t_rx_k                       81.3129
+   nf_cascade_db                1.0734
+   check_nf_from_te_db          1.0734
+   noise_dbm_25k                -128.9232
+   gain_db                      21.4154
+   contrib_k: loss 0.3 dB=20.74, LNA=58.58, loss 2.0 dB=0.77, AD9361=1.22
+   cn_horizon_db                18.9304
+== saw_first_cable_saw_lna_rfic
+   t_sys_k                      586.5507
+   t_rx_k                       296.5507
+   nf_cascade_db                3.0591
+   check_nf_from_te_db          3.0591
+   noise_dbm_25k                -126.9375
+   gain_db                      21.4154
+   contrib_k: loss 0.3 dB=20.74, loss 2.0 dB=181.75, LNA=92.84, AD9361=1.22
+   cn_horizon_db                16.9447
+== ideal_filter_cable_lna_rfic
+   t_sys_k                      370.0885
+   t_rx_k                       80.0885
+   nf_cascade_db                1.0591
+   check_nf_from_te_db          1.0591
+   noise_dbm_25k                -128.9375
+   gain_db                      23.4154
+   contrib_k: loss 0.3 dB=20.74, LNA=58.58, loss 1e-09 dB=0.00, AD9361=0.77
+saw_first_penalty_db             1.9857
+baseline_vs_lna_only_db          0.3234
+== cold_antenna_100K
+   lna_only                     154.6656
+   baseline_cable_lna_saw_rfic  181.3129
+   saw_first_cable_saw_lna_rfic 396.5507
+   ideal_filter_cable_lna_rfic  180.0885
+p22_cold_penalty_db              3.3987
+rfic_behind_lna_only_k           0.7210
+== p44_cable_160MHz_290K
+   t_without_k                  340.6225
+   t_with_k                     364.9836
+   penalty_db                   0.3000
+== p44_cable_1600MHz_100K
+   t_without_k                  172.7038
+   t_with_k                     198.6441
+   penalty_db                   0.6077

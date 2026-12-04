@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: d1-eosat3u-p-eol-18p49
+title: D1 EOSat-3U array power at EOL (Step 2)
+method: c2o_powerbal.benchfns:d1_chain
+inputs: {output: p_eol_w, p_sun: 13.5 W, p_ecl: 4.5 W, t_sun: 58.8 min, t_ecl: 35.8 min, eta_sun: 0.9, eta_ecl: 0.7866, annual: 0.025, years: 3 yr, temp_coeff_per_k: -0.0019, cell_temp: 65 degC, temp_ref: 28
+    degC, eta_cell: 0.295, theta: 23 deg, f_pack: 0.85, f_cover: 0.97}
+input_dims: {p_sun: power, p_ecl: power, t_sun: time, t_ecl: time, years: time, cell_temp: temperature, temp_ref: temperature, theta: angle}
+output_unit: W
+expected: 18.49
+tolerance: {abs: 0.01}
+citation: Newland, F., Concurrent Spacecraft Design (open space book series D1, CC BY 4.0), ch. 9 §9.2 worked example 'EOSat-3U solar array'; books/D1-concurrent-spacecraft-design/chapters/09_power_and_thermal.md
+  (18.49 W)
+date_checked: '2026-12-04'
+status: consistency
+note: eta_ecl = 0.92 x 0.95 x 0.90. Tool 18.483 W; D1 rounds the eclipse term to 3.49 W before adding (S3 App. C).

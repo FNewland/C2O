@@ -1,0 +1,13 @@
+schema: c2o.eosat1_extensions/1
+# Example overlay in the format a volume keeps beside its EOSAT1_EXTENSIONS.md.
+# Values here are ILLUSTRATIVE placeholders for the loader tests, not rulings.
+volume: EXAMPLE
+extensions:
+  - key: struct.first_lateral_frequency_hz
+    value: 100.0
+    reason: "Illustrative placeholder: a dispenser first-mode requirement would be entered here"
+    source: "none (example file)"
+  - key: tcs.panel_alpha_bol
+    value: 0.91
+    reason: "Illustrative: duplicates the cell absorptance already in tcs.yaml"
+    source: "subsystems/tcs.yaml network.surfaces (example only)"

@@ -1,0 +1,181 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$186] false)
+assume (= [$auto$async2sync.cc:107:execute$192] false)
+assume (= [$auto$async2sync.cc:107:execute$198] false)
+assume (= [$auto$async2sync.cc:116:execute$190] true)
+assume (= [$auto$async2sync.cc:116:execute$196] true)
+assume (= [$auto$async2sync.cc:116:execute$202] true)
+assume (= [_witness_.anyinit_procdff_168] false)
+assume (= [_witness_.anyinit_procdff_169] true)
+assume (= [_witness_.anyinit_procdff_170] #b000000)
+assume (= [_witness_.anyinit_procdff_171] false)
+assume (= [_witness_.anyinit_procdff_172] #b000000)
+assume (= [_witness_.anyinit_procdff_173] false)
+assume (= [_witness_.anyinit_procdff_174] #b000000)
+assume (= [_witness_.anyinit_procdff_175] false)
+assume (= [_witness_.anyinit_procdff_176] #b000000)
+assume (= [bite] false)
+assume (= [cnt] #b00000)
+assume (= [early] false)
+assume (= [past_valid] false)
+assume (= [since] #b000000)
+
+state 0
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] true)
+
+state 1
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 2
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 3
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 4
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 5
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 6
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 7
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 8
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 9
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 10
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 11
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 12
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 13
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 14
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 15
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 16
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 17
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 18
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 19
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 20
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 21
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 22
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 23
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 24
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 25
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 26
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 27
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 28
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 29
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 30
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)
+
+state 31
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] false)

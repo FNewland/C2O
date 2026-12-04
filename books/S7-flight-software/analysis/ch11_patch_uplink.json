@@ -1,0 +1,321 @@
+{
+ "image_bytes": {
+  "value": 524288,
+  "unit": "octet",
+  "note": "app_b size 0x80000"
+ },
+ "max_load": {
+  "value": 512,
+  "unit": "octet",
+  "note": "limits.max_load_bytes"
+ },
+ "n_memload": {
+  "value": 1024,
+  "unit": "TC",
+  "note": "H4a"
+ },
+ "tc_packet_512": {
+  "value": 528,
+  "unit": "octet",
+  "note": ""
+ },
+ "tc_frame_512": {
+  "value": 535,
+  "unit": "octet",
+  "note": ""
+ },
+ "cltu_512": {
+  "value": 626,
+  "unit": "octet",
+  "note": "H4b"
+ },
+ "efficiency_512": {
+  "value": 0.818,
+  "unit": "-",
+  "note": "image octets per CLTU octet"
+ },
+ "t_stream_s": {
+  "value": 1282.0,
+  "unit": "s",
+  "note": "H4c"
+ },
+ "t_line_bound_s": {
+  "value": 1048.6,
+  "unit": "s",
+  "note": "raw image at line rate"
+ },
+ "overhead_factor": {
+  "value": 1.223,
+  "unit": "-",
+  "note": ""
+ },
+ "t_stopwait_s": {
+  "value": 2964.4,
+  "unit": "s",
+  "note": "stop-and-wait on TM(1,1)"
+ },
+ "per_tc_stopwait_s": {
+  "value": 2.895,
+  "unit": "s",
+  "note": ""
+ },
+ "L_max_frame": {
+  "value": 1001,
+  "unit": "octet",
+  "note": "1024 - 5 - 2 - 11 - 5"
+ },
+ "L_best": {
+  "value": 999,
+  "unit": "octet",
+  "note": "highest image/CLTU efficiency within one frame"
+ },
+ "eff_best": {
+  "value": 0.848,
+  "unit": "-",
+  "note": ""
+ },
+ "t_stream_best_s": {
+  "value": 1236.5,
+  "unit": "s",
+  "note": ""
+ },
+ "eff_at_1001": {
+  "value": 0.844,
+  "unit": "-",
+  "note": ""
+ },
+ "sweep": {
+  "value": [
+   {
+    "L": 16,
+    "n": 32768,
+    "t_stream": 3801.1,
+    "t_stopwait": 57636.4
+   },
+   {
+    "L": 32,
+    "n": 16384,
+    "t_stream": 2424.8,
+    "t_stopwait": 29342.5
+   },
+   {
+    "L": 64,
+    "n": 8192,
+    "t_stream": 1867.8,
+    "t_stopwait": 15326.6
+   },
+   {
+    "L": 128,
+    "n": 4096,
+    "t_stream": 1523.7,
+    "t_stopwait": 8253.1
+   },
+   {
+    "L": 256,
+    "n": 2048,
+    "t_stream": 1351.7,
+    "t_stopwait": 4716.4
+   },
+   {
+    "L": 512,
+    "n": 1024,
+    "t_stream": 1282.0,
+    "t_stopwait": 2964.4
+   },
+   {
+    "L": 768,
+    "n": 683,
+    "t_stream": 1247.9,
+    "t_stopwait": 2370.1
+   },
+   {
+    "L": 1001,
+    "n": 524,
+    "t_stream": 1242.4,
+    "t_stopwait": 2103.3
+   }
+  ],
+  "unit": "",
+  "note": ""
+ },
+ "max_pass_s": {
+  "value": 570.0,
+  "unit": "s",
+  "note": "ch10_contacts.json; ttc.yaml comment says 514 s"
+ },
+ "passes_max_stream": {
+  "value": 2.25,
+  "unit": "passes",
+  "note": "if every pass were the longest"
+ },
+ "passes_514_stream": {
+  "value": 2.49,
+  "unit": "passes",
+  "note": "H4c's 2.49 with the ttc.yaml 514 s"
+ },
+ "passes_routine_stream": {
+  "value": 4,
+  "unit": "passes",
+  "note": "A11.1 60 s set-up per pass"
+ },
+ "elapsed_routine_stream_h": {
+  "value": 1.29,
+  "unit": "h",
+  "note": "from T-0 to last octet"
+ },
+ "passes_routine_stopwait": {
+  "value": 9,
+  "unit": "passes",
+  "note": "A11.1 60 s set-up per pass"
+ },
+ "elapsed_routine_stopwait_h": {
+  "value": 2.82,
+  "unit": "h",
+  "note": "from T-0 to last octet"
+ },
+ "passes_leop_stream": {
+  "value": 3,
+  "unit": "passes",
+  "note": "A11.1 60 s set-up per pass"
+ },
+ "elapsed_leop_stream_h": {
+  "value": 1.9,
+  "unit": "h",
+  "note": "from T-0 to last octet"
+ },
+ "passes_leop_stopwait": {
+  "value": 7,
+  "unit": "passes",
+  "note": "A11.1 60 s set-up per pass"
+ },
+ "elapsed_leop_stopwait_h": {
+  "value": 5.93,
+  "unit": "h",
+  "note": "from T-0 to last octet"
+ },
+ "patch_4096_n": {
+  "value": 8,
+  "unit": "TC",
+  "note": ""
+ },
+ "patch_4096_stream_s": {
+  "value": 10.02,
+  "unit": "s",
+  "note": ""
+ },
+ "patch_4096_stopwait_s": {
+  "value": 23.16,
+  "unit": "s",
+  "note": ""
+ },
+ "max_check_bytes": {
+  "value": 1048576,
+  "unit": "octet",
+  "note": "memory_map.yaml limits"
+ },
+ "check_len_field_max": {
+  "value": 65535,
+  "unit": "octet",
+  "note": "TC(6,9) length is uint16 (service_dispatch.py)"
+ },
+ "checks_needed_32k": {
+  "value": 16,
+  "unit": "TC(6,9)",
+  "note": "32 KiB slices, each representable in uint16"
+ },
+ "dump_limit_memmap": {
+  "value": 1024,
+  "unit": "octet",
+  "note": "memory_map.yaml"
+ },
+ "dump_limit_pus": {
+  "value": 4096,
+  "unit": "octet",
+  "note": "pus_services.yaml s6"
+ },
+ "dumps_full_image": {
+  "value": 512,
+  "unit": "TM(6,6)",
+  "note": ""
+ },
+ "dump_time_low_s": {
+  "value": 309.7,
+  "unit": "s",
+  "note": "whole image read back at LOW"
+ },
+ "dump_time_high_s": {
+  "value": 38.7,
+  "unit": "s",
+  "note": "at HIGH"
+ },
+ "crc16_undetected": {
+  "value": 1.53e-05,
+  "unit": "-",
+  "note": "random error pattern"
+ },
+ "crc32_undetected": {
+  "value": 2.33e-10,
+  "unit": "-",
+  "note": ""
+ },
+ "t_stopwait_best_s": {
+  "value": 2099.0,
+  "unit": "s",
+  "note": "stop-and-wait at the best length"
+ },
+ "stopwait_gain_best_pct": {
+  "value": 29.2,
+  "unit": "%",
+  "note": "vs 512"
+ },
+ "stream_gain_best_pct": {
+  "value": 3.55,
+  "unit": "%",
+  "note": "vs 512"
+ },
+ "stopwait_penalty_per_tc_s": {
+  "value": 1.643,
+  "unit": "s",
+  "note": ""
+ },
+ "stopwait_penalty_total_s": {
+  "value": 1682.4,
+  "unit": "s",
+  "note": ""
+ },
+ "p7_stopwait_10Hz_s": {
+  "value": 2043.0,
+  "unit": "s",
+  "note": "0.1 s processing cycle"
+ },
+ "p5_cfdp_segment": {
+  "value": 995,
+  "unit": "octet",
+  "note": "file octets per PDU in a 1024-octet frame"
+ },
+ "p5_cfdp_pdus": {
+  "value": 527,
+  "unit": "PDU",
+  "note": ""
+ },
+ "p5_cfdp_time_s": {
+  "value": 1249.9,
+  "unit": "s",
+  "note": "streamed, no retransmission"
+ },
+ "p5_memload_best_s": {
+  "value": 1236.5,
+  "unit": "s",
+  "note": ""
+ },
+ "sim_cltu_len": {
+  "value": 626,
+  "unit": "octet",
+  "note": "simulator encode_cltu on a 512-octet MEM_LOAD"
+ },
+ "sim_pkt_len": {
+  "value": 528,
+  "unit": "octet",
+  "note": "simulator build_tc_packet"
+ }
+}

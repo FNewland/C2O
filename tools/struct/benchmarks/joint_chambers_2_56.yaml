@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: joint-chambers-2-56-pmin-146
+title: "Minimum preload of a #2-56 A-286 bolt, T/KD = 204 lb (Chambers Table I)"
+method: c2o_struct.joint:bench_preload
+inputs: {p_nom: 204, variation: 0.25, relaxation: 0.05, which: min, relaxation_model: chambers}
+output_unit: ""
+expected: 146
+tolerance: {abs: 0.5}
+citation: "J. A. Chambers, NASA TM-106943, December 1995, Table I (#2-56: T/KD 204 lb, Po,min 146 lb)"
+url: "https://ntrs.nasa.gov/api/citations/19960012183/downloads/19960012183.pdf"
+date_checked: 2026-12-04
+status: V
+note: "Computed 145.7 lb."

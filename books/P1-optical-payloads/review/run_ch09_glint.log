@@ -1,0 +1,49 @@
+planner min solar elevation 10.0 deg; F0(865) Planck 992; flag Lg865 > 0.45 W m-2 um-1 sr-1
+June solstice | W=5: mean flagged 41.2 % of swath (max 83.7 % at +22.5), min glint angle 12.8 deg at +22.5, side ['east'], max Lg/Ltyp865 9.01, sun-ok lat [-52.5, 70.0]
+    lat -60.0: sza 84.6 (glint@nadir 84.6), min glint 75.6 at eta -14.9 (east), max Lg865 0.000, flagged 0 %
+    lat -40.0: sza 67.1 (glint@nadir 67.1), min glint 57.8 at eta -14.9 (east), max Lg865 0.001, flagged 0 %
+    lat -20.0: sza 50.8 (glint@nadir 50.8), min glint 40.2 at eta -14.9 (east), max Lg865 0.535, flagged 5 %
+    lat  +0.0: sza 37.2 (glint@nadir 37.2), min glint 23.6 at eta -14.9 (east), max Lg865 13.659, flagged 65 %
+    lat +20.0: sza 30.3 (glint@nadir 30.3), min glint 12.9 at eta -14.9 (east), max Lg865 40.403, flagged 83 %
+    lat +40.0: sza 34.5 (glint@nadir 34.5), min glint 21.1 at eta -14.9 (east), max Lg865 18.380, flagged 74 %
+    lat +60.0: sza 47.0 (glint@nadir 47.0), min glint 37.3 at eta -14.9 (east), max Lg865 1.068, flagged 26 %
+Equinox | W=5: mean flagged 37.1 % of swath (max 85.6 % at -5.0), min glint angle 12.1 deg at -5.0, side ['east'], max Lg/Ltyp865 9.42, sun-ok lat [-70.0, 70.0]
+    lat -60.0: sza 61.4 (glint@nadir 61.4), min glint 52.4 at eta -14.9 (east), max Lg865 0.010, flagged 0 %
+    lat -40.0: sza 45.4 (glint@nadir 45.4), min glint 34.4 at eta -14.9 (east), max Lg865 2.081, flagged 37 %
+    lat -20.0: sza 33.2 (glint@nadir 33.2), min glint 18.2 at eta -14.9 (east), max Lg865 25.532, flagged 76 %
+    lat  +0.0: sza 29.7 (glint@nadir 29.8), min glint 13.1 at eta -14.9 (east), max Lg865 39.607, flagged 85 %
+    lat +20.0: sza 37.5 (glint@nadir 37.5), min glint 26.2 at eta -14.9 (east), max Lg865 9.055, flagged 65 %
+    lat +40.0: sza 51.7 (glint@nadir 51.7), min glint 43.2 at eta -14.9 (east), max Lg865 0.224, flagged 0 %
+    lat +60.0: sza 68.5 (glint@nadir 68.5), min glint 60.7 at eta -14.9 (east), max Lg865 0.000, flagged 0 %
+December solstice | W=5: mean flagged 54.1 % of swath (max 100.0 % at -37.5), min glint angle 6.2 deg at -30.0, side ['east'], max Lg/Ltyp865 12.32, sun-ok lat [-70.0, 47.5]
+    lat -60.0: sza 38.4 (glint@nadir 38.4), min glint 29.3 at eta -14.9 (east), max Lg865 5.355, flagged 64 %
+    lat -40.0: sza 25.8 (glint@nadir 25.8), min glint 11.2 at eta -14.9 (east), max Lg865 43.950, flagged 98 %
+    lat -20.0: sza 25.3 (glint@nadir 25.3), min glint 11.7 at eta -14.9 (east), max Lg865 42.376, flagged 100 %
+    lat  +0.0: sza 37.2 (glint@nadir 37.2), min glint 29.5 at eta -14.9 (east), max Lg865 5.162, flagged 70 %
+    lat +20.0: sza 53.7 (glint@nadir 53.7), min glint 47.8 at eta -14.9 (east), max Lg865 0.049, flagged 0 %
+    lat +40.0: sza 71.8 (glint@nadir 71.8), min glint 66.1 at eta -14.9 (east), max Lg865 0.000, flagged 0 %
+    lat +60.0: sza 90.4 (glint@nadir nan), min glint 84.0 at eta -14.9 (east), max Lg865 0.000, flagged 0 %
+June solstice | W=10: mean flagged 69.4 % of swath (max 100.0 % at +0.0), min glint angle 12.8 deg at +22.5, side ['east'], max Lg/Ltyp865 5.86, sun-ok lat [-52.5, 70.0]
+    lat -60.0: sza 84.6 (glint@nadir 84.6), min glint 75.6 at eta -14.9 (east), max Lg865 0.000, flagged 0 %
+    lat -40.0: sza 67.1 (glint@nadir 67.1), min glint 57.8 at eta -14.9 (east), max Lg865 0.136, flagged 0 %
+    lat -20.0: sza 50.8 (glint@nadir 50.8), min glint 40.2 at eta -14.9 (east), max Lg865 3.079, flagged 61 %
+    lat  +0.0: sza 37.2 (glint@nadir 37.2), min glint 23.6 at eta -14.9 (east), max Lg865 15.380, flagged 100 %
+    lat +20.0: sza 30.3 (glint@nadir 30.3), min glint 12.9 at eta -14.9 (east), max Lg865 26.328, flagged 100 %
+    lat +40.0: sza 34.5 (glint@nadir 34.5), min glint 21.1 at eta -14.9 (east), max Lg865 17.798, flagged 100 %
+    lat +60.0: sza 47.0 (glint@nadir 47.0), min glint 37.3 at eta -14.9 (east), max Lg865 4.326, flagged 75 %
+Equinox | W=10: mean flagged 62.5 % of swath (max 100.0 % at -27.5), min glint angle 12.1 deg at -5.0, side ['east'], max Lg/Ltyp865 5.99, sun-ok lat [-70.0, 70.0]
+    lat -60.0: sza 61.4 (glint@nadir 61.4), min glint 52.4 at eta -14.9 (east), max Lg865 0.430, flagged 0 %
+    lat -40.0: sza 45.4 (glint@nadir 45.4), min glint 34.4 at eta -14.9 (east), max Lg865 6.039, flagged 79 %
+    lat -20.0: sza 33.2 (glint@nadir 33.2), min glint 18.2 at eta -14.9 (east), max Lg865 20.965, flagged 100 %
+    lat  +0.0: sza 29.7 (glint@nadir 29.8), min glint 13.1 at eta -14.9 (east), max Lg865 26.055, flagged 100 %
+    lat +20.0: sza 37.5 (glint@nadir 37.5), min glint 26.2 at eta -14.9 (east), max Lg865 12.510, flagged 100 %
+    lat +40.0: sza 51.7 (glint@nadir 51.7), min glint 43.2 at eta -14.9 (east), max Lg865 1.985, flagged 59 %
+    lat +60.0: sza 68.5 (glint@nadir 68.5), min glint 60.7 at eta -14.9 (east), max Lg865 0.064, flagged 0 %
+December solstice | W=10: mean flagged 73.6 % of swath (max 100.0 % at -60.0), min glint angle 6.2 deg at -30.0, side ['east'], max Lg/Ltyp865 6.83, sun-ok lat [-70.0, 47.5]
+    lat -60.0: sza 38.4 (glint@nadir 38.4), min glint 29.3 at eta -14.9 (east), max Lg865 9.613, flagged 100 %
+    lat -40.0: sza 25.8 (glint@nadir 25.8), min glint 11.2 at eta -14.9 (east), max Lg865 27.377, flagged 100 %
+    lat -20.0: sza 25.3 (glint@nadir 25.3), min glint 11.7 at eta -14.9 (east), max Lg865 26.874, flagged 100 %
+    lat  +0.0: sza 37.2 (glint@nadir 37.2), min glint 29.5 at eta -14.9 (east), max Lg865 9.422, flagged 100 %
+    lat +20.0: sza 53.7 (glint@nadir 53.7), min glint 47.8 at eta -14.9 (east), max Lg865 0.919, flagged 49 %
+    lat +40.0: sza 71.8 (glint@nadir 71.8), min glint 66.1 at eta -14.9 (east), max Lg865 0.013, flagged 0 %
+    lat +60.0: sza 90.4 (glint@nadir nan), min glint 84.0 at eta -14.9 (east), max Lg865 0.000, flagged 0 %

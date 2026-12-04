@@ -1,0 +1,23 @@
+PSA_sun_worst_beta_nominal                          36.46 W     beta -30.66, f 0.3576
+body_sun_avg_worst_beta_nominal                     15.93 W     
+A_wing_req_worst_beta_nominal                     0.08934 m2    both wings together
+A_ratio_cfg_worst_beta_nominal                      2.686       configured / required
+fwd_check_worst_beta_nominal                    3.553e-15 W     should be 0
+PSA_sun_worst_beta_nominal_imaging                  42.19 W     beta -30.66, f 0.3576
+body_sun_avg_worst_beta_nominal_imaging             15.93 W     
+A_wing_req_worst_beta_nominal_imaging              0.1143 m2    both wings together
+A_ratio_cfg_worst_beta_nominal_imaging                2.1       configured / required
+fwd_check_worst_beta_nominal_imaging            3.553e-15 W     should be 0
+PSA_sun_max_eclipse_nominal                          37.2 W     beta -20.62, f 0.3698
+body_sun_avg_max_eclipse_nominal                    15.69 W     
+A_wing_req_max_eclipse_nominal                    0.08601 m2    both wings together
+A_ratio_cfg_max_eclipse_nominal                     2.791       configured / required
+fwd_check_max_eclipse_nominal                           0 W     should be 0
+PSA_sun_max_eclipse_nominal_imaging                 43.04 W     beta -20.62, f 0.3698
+body_sun_avg_max_eclipse_nominal_imaging            15.69 W     
+A_wing_req_max_eclipse_nominal_imaging             0.1094 m2    both wings together
+A_ratio_cfg_max_eclipse_nominal_imaging             2.194       configured / required
+fwd_check_max_eclipse_nominal_imaging           3.553e-15 W     should be 0
+A_wing_req_beta0_nobody_imaging                    0.1611 m2    limiting case: cos beta = 1, body faces ignored, longest eclipse
+P_load_max_cfg_worst_EOL                            44.65 W     orbit-average load at which 0.240 m2 is just enough
+P_load_max_cfg_ecl_EOL                              46.61 W     

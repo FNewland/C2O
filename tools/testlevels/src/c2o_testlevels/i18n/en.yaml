@@ -1,0 +1,11 @@
+testlevels.checks: Checks
+testlevels.pass: pass
+testlevels.fail: FAIL
+testlevels.result: Result
+testlevels.to_confirm: "[TO CONFIRM] a row of the standard file has status C: confirm the clause before a volume cites this value"
+testlevels.numbers_written: "NUMBERS rows written to {path}"
+testlevels.figure_written: "figure written to {path}"
+testlevels.axis.frequency: Frequency (Hz)
+testlevels.axis.asd: ASD (g²/Hz)
+testlevels.axis.srs: SRS (g peak)
+testlevels.legend.mpe: MPE (limit level)

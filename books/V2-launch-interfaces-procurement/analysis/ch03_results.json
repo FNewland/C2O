@@ -1,0 +1,395 @@
+{
+  "rv.grms_MPE": {
+    "value": 5.57,
+    "unit": "grms",
+    "note": "tool; own log-log 5.568; published 5.57"
+  },
+  "rv.grms_MPE_plus3dB": {
+    "value": 7.87,
+    "unit": "grms",
+    "note": "x sqrt(2) check 7.874"
+  },
+  "rv.grms_GEVS_WM": {
+    "value": 6.78,
+    "unit": "grms",
+    "note": "own 6.784; GEVS prints 6.8"
+  },
+  "rv.grms_PF_envelope": {
+    "value": 8.19,
+    "unit": "grms",
+    "note": "series baseline 8.19 (S1 E-03)"
+  },
+  "rv.wm_governs_band": {
+    "value": [
+      59.9,
+      667.3
+    ],
+    "unit": "Hz",
+    "note": "band where workmanship sets the envelope"
+  },
+  "rv.grms_quadrature_bound": {
+    "value": 10.39,
+    "unit": "grms",
+    "note": "envelope must lie below this"
+  },
+  "rv.WM_minus_PF_min_dB": {
+    "value": -4.43,
+    "unit": "dB",
+    "note": "at 925 Hz"
+  },
+  "rv.WM_minus_PF_min_freq": {
+    "value": 925,
+    "unit": "Hz",
+    "note": ""
+  },
+  "rv.WM_minus_PF_max_dB": {
+    "value": 1.25,
+    "unit": "dB",
+    "note": "at 80 Hz"
+  },
+  "rv.WM_covers_PF_band": {
+    "value": [
+      60.0,
+      666.5
+    ],
+    "unit": "Hz",
+    "note": "only band where workmanship alone covers MPE + 3 dB (elsewhere it falls short)"
+  },
+  "rv.WM_at_925": {
+    "value": 0.0216,
+    "unit": "g2/Hz",
+    "note": "-3 dB/oct roll-off from 0.04 at 500 Hz"
+  },
+  "rv.PF_env_breakpoints": {
+    "value": [
+      [
+        20.0,
+        0.02
+      ],
+      [
+        50.0,
+        0.03
+      ],
+      [
+        59.9,
+        0.03
+      ],
+      [
+        80.0,
+        0.04
+      ],
+      [
+        500.0,
+        0.04
+      ],
+      [
+        667.3,
+        0.03
+      ],
+      [
+        700.0,
+        0.03
+      ],
+      [
+        800.0,
+        0.06
+      ],
+      [
+        925.0,
+        0.06
+      ],
+      [
+        2000.0,
+        0.01288
+      ]
+    ],
+    "unit": "Hz, g2/Hz",
+    "note": ""
+  },
+  "rv.vrms_MPE": {
+    "value": 40.0,
+    "unit": "mm/s",
+    "note": ""
+  },
+  "rv.xrms_MPE": {
+    "value": 0.172,
+    "unit": "mm",
+    "note": ""
+  },
+  "rv.vrms_PF_env": {
+    "value": 59.2,
+    "unit": "mm/s",
+    "note": ""
+  },
+  "rv.xrms_PF_env": {
+    "value": 0.245,
+    "unit": "mm",
+    "note": ""
+  },
+  "rv.check_PF_env_trapz": {
+    "value": 8.19,
+    "unit": "grms",
+    "note": "trapezoid, 20 001 log points"
+  },
+  "sdof.miles[panel 150 Hz, MPE]": {
+    "value": 5.94,
+    "unit": "grms",
+    "note": "exact SDOF integral 5.94; 3-sigma 17.8 g"
+  },
+  "sdof.miles[mode 924 Hz, MPE]": {
+    "value": 20.87,
+    "unit": "grms",
+    "note": "exact SDOF integral 19.71; 3-sigma 62.6 g"
+  },
+  "sdof.miles[mode 924 Hz, PF env]": {
+    "value": 29.51,
+    "unit": "grms",
+    "note": "exact SDOF integral 28.01; 3-sigma 88.5 g"
+  },
+  "sdof.miles[imager 300 Hz, PF env]": {
+    "value": 13.73,
+    "unit": "grms",
+    "note": "exact SDOF integral 13.74; 3-sigma 41.2 g"
+  },
+  "sdof.miles[stowed wing 47.6 Hz, PF env]": {
+    "value": 4.68,
+    "unit": "grms",
+    "note": "exact SDOF integral 4.61; 3-sigma 14.1 g"
+  },
+  "sdof.check_limit_fn_to_0": {
+    "value": 1.77,
+    "unit": "grms",
+    "note": "Miles at 20 Hz: small, quasi-static limit"
+  },
+  "rv.MPE_segments": {
+    "value": [
+      [
+        20,
+        50,
+        1.33,
+        0.443,
+        0.381
+      ],
+      [
+        50,
+        700,
+        0.0,
+        0.0,
+        9.75
+      ],
+      [
+        700,
+        800,
+        15.63,
+        5.191,
+        2.181
+      ],
+      [
+        800,
+        925,
+        0.0,
+        0.0,
+        3.75
+      ],
+      [
+        925,
+        2000,
+        -6.01,
+        -1.995,
+        14.939
+      ]
+    ],
+    "unit": "(f1, f2, dB/oct, m, g2)",
+    "note": "sum 31.001 g2"
+  },
+  "prob.notch6dB_924_response": {
+    "value": 14.79,
+    "unit": "grms",
+    "note": "Miles scales with sqrt(ASD)"
+  },
+  "prob.notch6dB_input_level": {
+    "value": 0.0151,
+    "unit": "g2/Hz",
+    "note": "0.06 g2/Hz less 6 dB"
+  },
+  "prob.notch_vs_MPE_at_924": {
+    "value": -2.99,
+    "unit": "dB",
+    "note": "notched input relative to MPE"
+  },
+  "prob.flat_0.04_20_2000": {
+    "value": 8.9,
+    "unit": "grms",
+    "note": "sqrt(0.04 x 1980)"
+  },
+  "prob.flat_tool_check": {
+    "value": 8.9,
+    "unit": "grms",
+    "note": ""
+  },
+  "prob.two_launcher_envelope": {
+    "value": 5.85,
+    "unit": "grms",
+    "note": "envelope of RPUG MPE and an illustrative second MPE (5.39 grms)"
+  },
+  "qs.axial_force": {
+    "value": 1216,
+    "unit": "N",
+    "note": "12.40 kg x 10 g"
+  },
+  "qs.lateral_force": {
+    "value": 2067,
+    "unit": "N",
+    "note": "12.40 kg x 17 g"
+  },
+  "qs.rail_end_stress": {
+    "value": 7.2,
+    "unit": "MPa",
+    "note": "four 6.5 x 6.5 mm rail ends; S1 H6.7 7.20 MPa"
+  },
+  "qs.rail_end_MoS_yield": {
+    "value": 41.0,
+    "unit": "-",
+    "note": "[ASSUMPTION sy = 503 MPa, 7075 typical]; yield design factor 1.65 (S1 H6.2); agrees with S1 H6.7 MoS_y = 41"
+  },
+  "qs.rail_end_ratio_unfactored": {
+    "value": 69.0,
+    "unit": "-",
+    "note": "allowable/applied - 1 without factors"
+  },
+  "qs.lateral_over_clamp_min": {
+    "value": 1.44,
+    "unit": "-",
+    "note": "lateral limit load / EXOpod 6U clamp force at minimum rail size (1431 N)"
+  },
+  "qs.lateral_over_clamp_max": {
+    "value": 0.47,
+    "unit": "-",
+    "note": "at maximum rail size (4365 N)"
+  },
+  "prob.axial_per_rail": {
+    "value": 304,
+    "unit": "N",
+    "note": ""
+  },
+  "sine.disp_peak_1.5g_5Hz": {
+    "value": 14.9,
+    "unit": "mm",
+    "note": "x = a/(2 pi f)^2"
+  },
+  "sine.disp_peak_1.5g_10Hz": {
+    "value": 3.73,
+    "unit": "mm",
+    "note": "x = a/(2 pi f)^2"
+  },
+  "sine.disp_peak_1.5g_100Hz": {
+    "value": 0.04,
+    "unit": "mm",
+    "note": "x = a/(2 pi f)^2"
+  },
+  "sine.crossover_1.4g_12.7mm": {
+    "value": 5.23,
+    "unit": "Hz",
+    "note": "stroke 25.4 mm p-p [ASSUMPTION typical shaker]"
+  },
+  "sine.crossover_1.5g_12.7mm": {
+    "value": 5.42,
+    "unit": "Hz",
+    "note": ""
+  },
+  "ac.p_rms_OASPL": {
+    "value": 185,
+    "unit": "Pa",
+    "note": "139.3 dB re 20 uPa"
+  },
+  "ac.force_on_X_face": {
+    "value": 15.3,
+    "unit": "N rms",
+    "note": "366 x 226 mm face, in-phase bound"
+  },
+  "sh.slope_LV": {
+    "value": 9.17,
+    "unit": "dB/oct",
+    "note": "100-1000 Hz"
+  },
+  "sh.slope_sep": {
+    "value": 9.23,
+    "unit": "dB/oct",
+    "note": "100-1950 Hz"
+  },
+  "sh.sep_over_LV_at_1950": {
+    "value": 9.1,
+    "unit": "dB",
+    "note": ""
+  },
+  "sh.PV_LV_knee": {
+    "value": 1.56,
+    "unit": "m/s",
+    "note": "pseudo-velocity = SRS g0/(2 pi f)"
+  },
+  "sh.PV_sep_knee": {
+    "value": 2.28,
+    "unit": "m/s",
+    "note": "pseudo-velocity = SRS g0/(2 pi f)"
+  },
+  "vent.V_envelope": {
+    "value": 8.27,
+    "unit": "L",
+    "note": ""
+  },
+  "vent.V_free": {
+    "value": 4.14,
+    "unit": "L",
+    "note": "[ASSUMPTION 50 %]"
+  },
+  "vent.dpmax[A=1.0 mm2, 2.8 kPa/s]": {
+    "value": 42591,
+    "unit": "Pa",
+    "note": "V/A = 4136 m"
+  },
+  "vent.dpmax[A=1.0 mm2, 4.5 kPa/s]": {
+    "value": 57868,
+    "unit": "Pa",
+    "note": "V/A = 4136 m"
+  },
+  "vent.dpmax[A=5.0 mm2, 2.8 kPa/s]": {
+    "value": 9100,
+    "unit": "Pa",
+    "note": "V/A = 827 m"
+  },
+  "vent.dpmax[A=5.0 mm2, 4.5 kPa/s]": {
+    "value": 14627,
+    "unit": "Pa",
+    "note": "V/A = 827 m"
+  },
+  "vent.dpmax[A=10.0 mm2, 2.8 kPa/s]": {
+    "value": 4547,
+    "unit": "Pa",
+    "note": "V/A = 414 m"
+  },
+  "vent.dpmax[A=10.0 mm2, 4.5 kPa/s]": {
+    "value": 7310,
+    "unit": "Pa",
+    "note": "V/A = 414 m"
+  },
+  "vent.dpmax[A=50.0 mm2, 2.8 kPa/s]": {
+    "value": 905,
+    "unit": "Pa",
+    "note": "V/A = 83 m"
+  },
+  "vent.dpmax[A=50.0 mm2, 4.5 kPa/s]": {
+    "value": 1456,
+    "unit": "Pa",
+    "note": "V/A = 83 m"
+  },
+  "vent.check_incompressible_t0_10mm2": {
+    "value": 218,
+    "unit": "Pa",
+    "note": "rho/2 (V |dp/dt| /(p Cd A))^2 at 1 atm"
+  },
+  "vent.sealed_bound": {
+    "value": 101325,
+    "unit": "Pa",
+    "note": "a sealed volume ends with 1 atm across its walls"
+  }
+}

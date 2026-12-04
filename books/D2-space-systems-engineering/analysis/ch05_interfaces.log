@@ -1,0 +1,67 @@
+
+============================================================================
+5A  EPS-payload ICD
+============================================================================
+  bus range 24.0-33.6 V; OCV slope 0.096 V/%; nominal 28.8 V
+  uv_v         28.4 V -> SoC 45.8 %
+  eps_safe_v   27.7 V -> SoC 38.5 %
+  aocs_safe_v  26.1 V -> SoC 21.9 %
+  cascade_v    25.9 V -> SoC 19.8 %
+  shed payload      28.4 V -> SoC 45.8 %
+  shed fpa_cooler   27.8 V -> SoC 39.6 %
+  shed ttc_tx       27.2 V -> SoC 33.3 %
+  shed aocs_wheels  26.5 V -> SoC 26.0 %
+  shed prop         26.1 V -> SoC 21.9 %
+  imager 5.0 V rail: imaging 5.5 W = 1.10 A; standby 2.4 W = 0.48 A
+  bus-side input current (eta 0.85): 193-270 mA (33.6 V .. 24.0 V)
+  FPA cooler line 15.0 W; payload+cooler imaging 20.5 W
+  at 450 km: v_ground 7.137 km/s, GSD 29.3 m, swath 239.9 km, velocity-matched line rate 243.7 Hz
+  at 513 km: v_ground 7.039 km/s, GSD 33.4 m, swath 273.5 km, velocity-matched line rate 210.8 Hz
+  configured line rate 244.0 Hz -> 95.9 Mbit/s; at 513 km matched 210.8 Hz -> 82.9 Mbit/s; over-sampling 1.157
+  along-track sample at 513 km with 244 Hz: 28.8 m (across-track 33.4 m); over-sampling 15.7 %
+  physical raw frame 8192 px x 4 bands x 12 bit x 2048 lines = 100.7 MB vs image_size_mb 4.0 (ratio 24)
+
+============================================================================
+5B  Space-ground ICD: HIGH rung at 5 deg, worst station
+============================================================================
+  d         2111.72
+  fspl       165.79
+  atm          2.87
+  derate       1.50
+  eirp         6.00
+  cn0         80.64
+  ebn0        29.57
+  req          3.60
+  m           25.97
+  worst station Troll G/T 18.5 dB/K -> margin 26.0 dB (sim/tools/link_budget_ladder.py: 26.0 dB)
+  LOW rung same geometry: 36.5 dB; step HIGH->LOW 10.53 dB (= 10log(128/16) + coding-gain difference 10.53)
+  same link at the SRR altitude 450 km: range 1944.5 km, margin 26.7 dB (+0.72 dB)
+  dump of one 4.0 MiB image at 128 kbit/s: 262.1 s
+
+============================================================================
+5C  Launch ICD mass line
+============================================================================
+  wet 12.40 kg vs CDS Rev 14.1 6U typical maximum 12.00 kg: excess 0.40 kg (3.3 % of the CDS figure)
+  d(dV)/d(mp) at 208 s, 12.4 kg: 164.5 m/s per kg = 1.64 m/s per 10 g
+  HIGH-rung margin after a 10 dB power reduction: 16.0 dB
+
+============================================================================
+N2  EOSAT-1 interface register (D2 proposal, derived from the configs)
+============================================================================
+  internal interfaces 30 over 22 of 28 possible pairs; by type {'D': 11, 'E': 7, 'M': 6, 'R': 1, 'T': 5}; external 7
+
+============================================================================
+MCO  lbf.s vs N.s
+============================================================================
+  1 lbf.s = 4.4482 N.s; an impulse reported in lbf.s and read as N.s is under-estimated by 4.45x (77.5 % of it missing)
+
+============================================================================
+Problem answers
+============================================================================
+  P1 AOCS FINE_POINT 15 W direct from bus: 0.625 A at 24.0 V, 0.446 A at 33.6 V
+  P3 UHF beacon at 5 deg: FSPL 151.76 dB, C/N0 63.64 dBHz, Eb/N0 33.64 dB, margin 31.5 dB
+  P4 excess 0.40 kg (3.3 %); allocation for zero margin at PDR 14.95 kg (NUMBERS 1.10)
+  P5 real-time HK 1588 bit/s of channel on the LOW rung: 9.9 % duty
+  P6 impulse 10.56 N s; written in lbf s as 2.374; read as N s -> error 8.19 N s; dv true 852 mm/s vs modelled 191 mm/s
+
+wrote ch05_results.json

@@ -1,0 +1,338 @@
+{
+ "tick": {
+  "value": 1.0,
+  "unit": "s",
+  "note": "mission.yaml sim_tick_hz"
+ },
+ "bus_alarm_low": {
+  "value": 27.7,
+  "unit": "V",
+  "note": "S12 ALARM low limit"
+ },
+ "bus_alarm_R": {
+  "value": 1,
+  "unit": "samples",
+  "note": "repetition (default 1)"
+ },
+ "obcp2_delays": {
+  "value": [
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "unit": "s",
+  "note": "step delays"
+ },
+ "obcp2_span": {
+  "value": 4.0,
+  "unit": "s",
+  "note": "first to last step"
+ },
+ "det_latency_min": {
+  "value": 0.0,
+  "unit": "s",
+  "note": "(R-1)T"
+ },
+ "det_latency_max": {
+  "value": 1.0,
+  "unit": "s",
+  "note": "RT"
+ },
+ "eps_safe_latency_max": {
+  "value": 1.0,
+  "unit": "s",
+  "note": "legacy rule acts in the detection tick"
+ },
+ "obcp2_to_coarse_sun_max": {
+  "value": 6.0,
+  "unit": "s",
+  "note": "detection + 1 tick + sum(delays)"
+ },
+ "ground_loop_worst_min": {
+  "value": 78.5,
+  "unit": "min",
+  "note": "worst wait for the next contact, routine network (merged gaps)"
+ },
+ "ground_loop_worst_leop_min": {
+  "value": 146.7,
+  "unit": "min",
+  "note": "LEOP network"
+ },
+ "det_latency_mc_mean": {
+  "value": 0.502,
+  "unit": "s",
+  "note": "uniform phase; closed form (R-1/2)T"
+ },
+ "det_latency_mc_max": {
+  "value": 1.0,
+  "unit": "s",
+  "note": ""
+ },
+ "fa_per_day_R1": {
+  "value": 1690.0,
+  "unit": "1/day",
+  "note": "p = 0.02"
+ },
+ "fa_per_day_R2": {
+  "value": 33.9,
+  "unit": "1/day",
+  "note": "p = 0.02"
+ },
+ "fa_per_day_R3": {
+  "value": 0.677,
+  "unit": "1/day",
+  "note": "p = 0.02"
+ },
+ "fa_per_day_R4": {
+  "value": 0.0135,
+  "unit": "1/day",
+  "note": "p = 0.02"
+ },
+ "fa_per_day_R5": {
+  "value": 0.000271,
+  "unit": "1/day",
+  "note": "p = 0.02"
+ },
+ "fa_per_day_R6": {
+  "value": 5.42e-06,
+  "unit": "1/day",
+  "note": "p = 0.02"
+ },
+ "fa_per_day_R7": {
+  "value": 1.08e-07,
+  "unit": "1/day",
+  "note": "p = 0.02"
+ },
+ "R_for_lt1_per_year": {
+  "value": 5,
+  "unit": "samples",
+  "note": "p = 0.02"
+ },
+ "latency_at_R_year": {
+  "value": 5.0,
+  "unit": "s",
+  "note": "worst detection latency at that R"
+ },
+ "fa_mc_R3_per_day": {
+  "value": 0.666,
+  "unit": "1/day",
+  "note": "Monte-Carlo, 1e8 samples"
+ },
+ "fa_cf_R3_per_day": {
+  "value": 0.677,
+  "unit": "1/day",
+  "note": "closed form"
+ },
+ "p_margin_10cV": {
+  "value": 0.0228,
+  "unit": "-",
+  "note": "sigma 0.05 V"
+ },
+ "p_margin_15cV": {
+  "value": 0.00135,
+  "unit": "-",
+  "note": "sigma 0.05 V"
+ },
+ "p_margin_20cV": {
+  "value": 3.17e-05,
+  "unit": "-",
+  "note": "sigma 0.05 V"
+ },
+ "wd_timeout": {
+  "value": 30.0,
+  "unit": "s",
+  "note": "obdh.yaml"
+ },
+ "autoboot": {
+  "value": 10.0,
+  "unit": "s",
+  "note": "obdh_basic.py"
+ },
+ "lockup_documented": {
+  "value": 110.0,
+  "unit": "s",
+  "note": "3 x 30 + 2 x 10"
+ },
+ "emergency_model": {
+  "value": 190.0,
+  "unit": "s",
+  "note": "5th reboot: 5 x 30 + 4 x 10"
+ },
+ "lockup_trace": {
+  "value": 110.0,
+  "unit": "s",
+  "note": "discrete trace"
+ },
+ "emergency_trace": {
+  "value": 190.0,
+  "unit": "s",
+  "note": "discrete trace"
+ },
+ "wd_events_documented": {
+  "value": [
+   [
+    "reset",
+    30.0
+   ],
+   [
+    "boot",
+    40.0
+   ],
+   [
+    "reset",
+    70.0
+   ],
+   [
+    "boot",
+    80.0
+   ],
+   [
+    "reset",
+    110.0
+   ],
+   [
+    "locked",
+    110.0
+   ]
+  ],
+  "unit": "",
+  "note": ""
+ },
+ "fpga_wd": {
+  "value": 60.0,
+  "unit": "s",
+  "note": "E-5"
+ },
+ "s19_rules": {
+  "value": 30,
+  "unit": "rules",
+  "note": ""
+ },
+ "s19_enabled": {
+  "value": 29,
+  "unit": "rules",
+  "note": ""
+ },
+ "s19_event_trig": {
+  "value": 10,
+  "unit": "rules",
+  "note": ""
+ },
+ "s19_param_trig": {
+  "value": 20,
+  "unit": "rules",
+  "note": ""
+ },
+ "s19_limit_high": {
+  "value": 5,
+  "unit": "rules",
+  "note": ""
+ },
+ "s19_limit_low": {
+  "value": 0,
+  "unit": "rules",
+  "note": ""
+ },
+ "s19_with_data": {
+  "value": 18,
+  "unit": "rules",
+  "note": ""
+ },
+ "s19_census": {
+  "value": {
+   "misrouted action (wrong S8 function)": 14,
+   "missing argument byte": 9,
+   "trigger drift / wrong namespace": 7,
+   "fired on both limits": 5
+  },
+  "unit": "rules",
+  "note": "rule blocks whose comments record the defect"
+ },
+ "s19_rules_with_history": {
+  "value": 22,
+  "unit": "rules",
+  "note": "at least one recorded defect"
+ },
+ "s19_rules_starting_obcp": {
+  "value": 0,
+  "unit": "rules",
+  "note": "action is always an S8 function id"
+ },
+ "threshold_rules": {
+  "value": 17,
+  "unit": "rules",
+  "note": "subsystems/fdir.yaml"
+ },
+ "threshold_rules_gated": {
+  "value": 2,
+  "unit": "rules",
+  "note": "min_phase present"
+ },
+ "fa_mc_R3_triggers": {
+  "value": 771,
+  "unit": "triggers",
+  "note": "counted in the Monte-Carlo run"
+ },
+ "fa_mc_R3_rel_sd_pct": {
+  "value": 3.6,
+  "unit": "%",
+  "note": "1/sqrt(n)"
+ },
+ "p2c_R4_per_year": {
+  "value": 1.2371,
+  "unit": "1/year",
+  "note": "4 s sampling, p = 0.02"
+ },
+ "p2c_R5_per_year": {
+  "value": 0.0247,
+  "unit": "1/year",
+  "note": "4 s sampling, p = 0.02"
+ },
+ "p2a_R4_per_year": {
+  "value": 4.95,
+  "unit": "1/year",
+  "note": ""
+ },
+ "p2a_R5_per_year": {
+  "value": 0.099,
+  "unit": "1/year",
+  "note": ""
+ },
+ "p3_k_sigma": {
+  "value": 5.41,
+  "unit": "sigma",
+  "note": "Q(k) (1-Q) N_year = 1"
+ },
+ "p3_margin_V": {
+  "value": 0.27,
+  "unit": "V",
+  "note": ""
+ },
+ "p3_R5_at_10cV_per_year": {
+  "value": 0.19,
+  "unit": "1/year",
+  "note": ""
+ },
+ "p4_full_factorial": {
+  "value": 420,
+  "unit": "states",
+  "note": ""
+ },
+ "p4_pairwise_min": {
+  "value": 35,
+  "unit": "cases",
+  "note": ""
+ },
+ "p8b_fallback_lock": {
+  "value": 150.0,
+  "unit": "s",
+  "note": "A twice, B twice"
+ },
+ "p8c_B_running": {
+  "value": 80.0,
+  "unit": "s",
+  "note": ""
+ }
+}

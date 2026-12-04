@@ -1,0 +1,135 @@
+{
+  "inputs": {
+    "C_fpa_J_per_K": 100.0,
+    "tau_s": 120.0,
+    "UA_W_per_K": 0.8333333333333334,
+    "P_cooler_W": 15.0,
+    "carnot_fraction": 0.23,
+    "imaging_load_W": 2.0,
+    "setpoint_C": -15.0
+  },
+  "T1_simulator_law": {
+    "sink +12 idle": {
+      "sink_C": 12.0,
+      "load_W": 0.0,
+      "lift_K": 32.35,
+      "floor_C": -20.35,
+      "margin_to_setpoint_K": 5.35,
+      "balance_residual_W": 7.105427357601002e-15
+    },
+    "sink +12 imaging": {
+      "sink_C": 12.0,
+      "load_W": 2.0,
+      "lift_K": 31.24,
+      "floor_C": -19.24,
+      "margin_to_setpoint_K": 4.24,
+      "balance_residual_W": 7.105427357601002e-15
+    },
+    "sink +20 idle": {
+      "sink_C": 20.0,
+      "load_W": 0.0,
+      "lift_K": 32.83,
+      "floor_C": -12.83,
+      "margin_to_setpoint_K": -2.17,
+      "balance_residual_W": 0.0
+    },
+    "S2 nominal, cooler off (+10.9)": {
+      "sink_C": 10.9,
+      "load_W": 2.0,
+      "lift_K": 31.18,
+      "floor_C": -20.28,
+      "margin_to_setpoint_K": 5.28,
+      "balance_residual_W": 3.552713678800501e-15
+    },
+    "S2 cooler running (+16.5)": {
+      "sink_C": 16.5,
+      "load_W": 2.0,
+      "lift_K": 31.51,
+      "floor_C": -15.01,
+      "margin_to_setpoint_K": 0.01,
+      "balance_residual_W": 7.105427357601002e-15
+    },
+    "S2 hot imaging (+37.9)": {
+      "sink_C": 37.9,
+      "load_W": 2.0,
+      "lift_K": 32.76,
+      "floor_C": 5.14,
+      "margin_to_setpoint_K": -20.14,
+      "balance_residual_W": 7.105427357601002e-15
+    },
+    "sink at which -15 C just holds, idle (C)": 17.69,
+    "sink at which -15 C just holds, imaging (C)": 16.51,
+    "lift cost of the 2 W imaging load at +12 C sink (K)": 1.11
+  },
+  "T2_cop": {
+    "lift_K": 27.0,
+    "parasitic_heat_W": 22.5,
+    "COP_required": 1.5,
+    "COP_carnot": 9.561,
+    "fraction_of_carnot": 0.1569,
+    "COP_TEC_optimum_ZT0.73": 0.87,
+    "check_COP_TEC_ZT_to_infinity_over_carnot": 0.9979
+  },
+  "T3_physical_cold_stage": {
+    "G_radiation_linearised_W_per_K": 0.00055,
+    "Q_radiation_exact_W": 0.0148,
+    "Q_radiation_linearised_W": 0.0147,
+    "G_posts_W_per_K": 0.00061,
+    "G_flex_W_per_K": 0.00112,
+    "G_bottom_up_W_per_K": 0.00228,
+    "G_design_W_per_K": 0.05,
+    "design_over_bottom_up": 21.9,
+    "heat_to_pump_imaging_W": 3.35,
+    "input_stirling_23pct_W": 1.52,
+    "input_TEC_optimum_W": 3.85,
+    "input_TEC_with_driver_W": 4.81,
+    "allocation_over_TEC_need": 3.1,
+    "UA_config_over_design": 16.7,
+    "floor_with_G_design_15W_sink12_imaging_C": -28.0,
+    "lift_capped_at_max": true
+  },
+  "T4_chain": {
+    "bracket_0x0408_C": -15.0,
+    "cold_finger_0x0601_C": -15.5,
+    "die_0x0617_C": -15.0,
+    "ready_band_C": [
+      -16.0,
+      -10.0
+    ],
+    "imaging_max_C": -3.0,
+    "control_3sigma_K": 0.5,
+    "uncooled_max_C": 12.5
+  },
+  "T5_dark": {
+    "setpoint -15": {
+      "dark_e_per_s": 200.0,
+      "dark_e_per_line": 0.82,
+      "dark_shot_e": 0.91,
+      "dark_shot_over_read": 0.036
+    },
+    "readiness top -10": {
+      "dark_e_per_s": 328.1,
+      "dark_e_per_line": 1.34,
+      "dark_shot_e": 1.16,
+      "dark_shot_over_read": 0.046
+    },
+    "imaging max -3": {
+      "dark_e_per_s": 656.3,
+      "dark_e_per_line": 2.69,
+      "dark_shot_e": 1.64,
+      "dark_shot_over_read": 0.066
+    },
+    "uncooled +11.5": {
+      "dark_e_per_s": 2758.3,
+      "dark_e_per_line": 11.3,
+      "dark_shot_e": 3.36,
+      "dark_shot_over_read": 0.134
+    },
+    "d(dark)/dT at -15 C (e-/s/K)": 19.8,
+    "offset change per line for +5 K drift at -15 C (e-)": 0.53,
+    "offset change per line for +5 K drift at +11.5 C (e-)": 7.24,
+    "slope ratio +11.5 vs -15": 13.8,
+    "t_int_s": 0.004098360655737705,
+    "doubling_K": 7.0
+  }
+}

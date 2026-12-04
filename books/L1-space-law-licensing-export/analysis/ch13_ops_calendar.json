@@ -1,0 +1,237 @@
+{
+ "T0": "2026-08-20",
+ "operational": "2026-09-17",
+ "EOO": "2028-08-20",
+ "ELR": "2028-02-20",
+ "decommissioning": "2028-09-03",
+ "reentry_mean": "2030-02-18",
+ "reentry_solmin": "2032-11-04",
+ "five_year_limit": "2033-08-20",
+ "margin_days_solmin_to_limit": 289,
+ "annual_reports": [
+  "2027-03-31",
+  "2028-03-31",
+  "2029-03-31"
+ ],
+ "decay_reviews": [
+  "2029-09-03",
+  "2030-09-03",
+  "2031-09-03",
+  "2032-09-03"
+ ],
+ "events": [
+  {
+   "date": "2026-06-21",
+   "what": "ISED licence switched from pre-operational to operational",
+   "rule": "N2 s.9: >= 60 days before launch",
+   "source": "ISED-N2",
+   "kind": "ISED"
+  },
+  {
+   "date": "2026-07-06",
+   "what": "RSSSA proposed-launch report (window, site, azimuth, vehicle, debris areas)",
+   "rule": "RSSSR s.22: >= 45 days before launch",
+   "source": "CA-RSSSR",
+   "kind": "RSSSA"
+  },
+  {
+   "date": "2026-08-20",
+   "what": "Launch and bringing into use (T-0)",
+   "rule": "orbit.yaml t0_epoch",
+   "source": "orbit.yaml",
+   "kind": "milestone"
+  },
+  {
+   "date": "2026-09-17",
+   "what": "Commissioning complete; system operational [A1]",
+   "rule": "assumption A1",
+   "source": "O1 Ch 15",
+   "kind": "milestone"
+  },
+  {
+   "date": "2026-10-08",
+   "what": "RSSSA report: satellite operational (launch, nodal period, i, apogee, perigee, performance deltas)",
+   "rule": "RSSSR s.23(1): within 21 days",
+   "source": "CA-RSSSR",
+   "kind": "RSSSA"
+  },
+  {
+   "date": "2027-03-31",
+   "what": "ISED annual report and licence fee (2027)",
+   "rule": "N2 s.19.2 (report by 31 March); s.20 (fee in advance by 31 March)",
+   "source": "ISED-N2",
+   "kind": "ISED"
+  },
+  {
+   "date": "2028-02-20",
+   "what": "End-of-life planning decision [A3]",
+   "rule": "assumption A3",
+   "source": "O1 Ch 12, 19",
+   "kind": "milestone"
+  },
+  {
+   "date": "2028-02-20",
+   "what": "ISED notice of decommissioning / de-orbit",
+   "rule": "N2 s.19.3: >= 6 months before",
+   "source": "ISED-N2",
+   "kind": "ISED"
+  },
+  {
+   "date": "2028-02-20",
+   "what": "RSSSA notice of decision to discontinue operation",
+   "rule": "RSSSR s.12(f): without delay",
+   "source": "CA-RSSSR",
+   "kind": "RSSSA"
+  },
+  {
+   "date": "2028-03-31",
+   "what": "ISED annual report and licence fee (2028)",
+   "rule": "N2 s.19.2 (report by 31 March); s.20 (fee in advance by 31 March)",
+   "source": "ISED-N2",
+   "kind": "ISED"
+  },
+  {
+   "date": "2028-08-20",
+   "what": "End of operational life; five-year clock starts",
+   "rule": "SMSE-009-26 D10; N2 s.15",
+   "source": "ISED-SMSE-009-26",
+   "kind": "ISED"
+  },
+  {
+   "date": "2028-08-21",
+   "what": "End-of-life review (D2 schedule)",
+   "rule": "D2 X-07",
+   "source": "D2",
+   "kind": "milestone"
+  },
+  {
+   "date": "2028-09-03",
+   "what": "Decommissioning: last emission (EOL-002) [A4]",
+   "rule": "RR No. 22.1; IARU-CTRL",
+   "source": "ITU-RR-24",
+   "kind": "ITU"
+  },
+  {
+   "date": "2028-10-16",
+   "what": "Mission close-out review (D2 schedule)",
+   "rule": "D2 X-07",
+   "source": "D2",
+   "kind": "milestone"
+  },
+  {
+   "date": "2028-11-02",
+   "what": "ISED final debris-mitigation report",
+   "rule": "N2 s.19.3: within 60 calendar days",
+   "source": "ISED-N2",
+   "kind": "ISED"
+  },
+  {
+   "date": "2029-03-31",
+   "what": "ISED annual report and licence fee (2029)",
+   "rule": "N2 s.19.2 (report by 31 March); s.20 (fee in advance by 31 March)",
+   "source": "ISED-N2",
+   "kind": "ISED"
+  },
+  {
+   "date": "2029-08-20",
+   "what": "Earliest RSSSA notice of raw-data disposal for the last scenes",
+   "rule": "RSSSR s.17(3): not before 12 of the 15 months",
+   "source": "CA-RSSSR",
+   "kind": "RSSSA"
+  },
+  {
+   "date": "2029-09-03",
+   "what": "RSSSA command records may be discarded (last commands + 1 year)",
+   "rule": "RSSSR s.16(1)",
+   "source": "CA-RSSSR",
+   "kind": "RSSSA"
+  },
+  {
+   "date": "2029-11-20",
+   "what": "Earliest disposal of the last raw data",
+   "rule": "RSSSR s.17(1), (4)",
+   "source": "CA-RSSSR",
+   "kind": "RSSSA"
+  },
+  {
+   "date": "2030-02-18",
+   "what": "Predicted re-entry, mean solar activity",
+   "rule": "Ch 12 D1",
+   "source": "ch12_debris.py",
+   "kind": "prediction"
+  },
+  {
+   "date": "2032-11-04",
+   "what": "Predicted re-entry, solar minimum",
+   "rule": "Ch 12 D1",
+   "source": "ch12_debris.py",
+   "kind": "prediction"
+  },
+  {
+   "date": "2032-11-04",
+   "what": "Notice of removal to ISED; date to the registry for the UN register (Art. IV(3))",
+   "rule": "N2 s.15; UN-REG Art. IV(3)",
+   "source": "ISED-N2",
+   "kind": "UN"
+  },
+  {
+   "date": "2033-08-20",
+   "what": "Five-year limit: re-entry no later than",
+   "rule": "SMSE-009-26 D10",
+   "source": "ISED-SMSE-009-26",
+   "kind": "ISED"
+  }
+ ],
+ "problems": {
+  "pfd_excess_at_PA_LOW_1W_dB": {
+   "S-band SAFE": 21.8,
+   "S-band LOW": 12.2,
+   "S-band HIGH": 9.2
+  },
+  "pfd_caps_W": {
+   "S-band SAFE": 0.0066,
+   "S-band LOW": 0.0604,
+   "S-band HIGH": 0.1205
+  },
+  "pfd_backoff_dB": {
+   "S-band SAFE": 24.8,
+   "S-band LOW": 15.2,
+   "S-band HIGH": 12.2
+  },
+  "sixth_station_first_use": "2027-06-01",
+  "rsssa_amendment_complete_by": "2027-03-03",
+  "ised_change_application_by_if_126d": "2027-01-26",
+  "attenuator_20dB_margin_dB": {
+   "S-band SAFE": {
+    "LOW": -1.8,
+    "NOMINAL": -4.8,
+    "HIGH": -8.8
+   },
+   "S-band LOW": {
+    "LOW": 7.8,
+    "NOMINAL": 4.8,
+    "HIGH": 0.8
+   },
+   "S-band HIGH": {
+    "LOW": 10.8,
+    "NOMINAL": 7.8,
+    "HIGH": 3.9
+   }
+  },
+  "p3_rsssa_by": "2027-12-02",
+  "p3_ised_by": "2027-10-27",
+  "p6_notice_days": 92,
+  "p6_six_months_days": 182,
+  "p6_shortfall_days": 90,
+  "p6_disposal_earliest": "2028-11-20",
+  "p7_notice_earliest": "2029-08-22",
+  "p7_delete_earliest": "2029-11-22"
+ },
+ "check_EOO_minus_ELR_days": 182,
+ "D2_ELR": "2028-08-21",
+ "D2_MCR": "2028-10-16",
+ "days_notice_before_D2_ELR": 183,
+ "days_D2_MCR_before_final_report_due": 17,
+ "check_final_report_days": 60,
+ "n_events": 23
+}

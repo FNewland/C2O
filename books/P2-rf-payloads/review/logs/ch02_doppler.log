@@ -1,0 +1,62 @@
+a_km                               6871.9
+v_km_s                             7.616
+== closed
+   rr_max_km_s                  7.0485
+   rdd_tca_km_s2                0.10464
+   fd_max_ais_hz                3808.2
+   fdot_tca_ais_hz_s            56.537
+   fd_max_adsb_hz               25627
+   fdot_tca_adsb_hz_s           380.46
+== pass_90deg
+   duration_s                   702.3
+   rr_max_km_s                  7.0485
+   rdd_max_km_s2                0.10464
+   fd_max_ais_hz                3808.2
+   fdot_max_ais_hz_s            56.537
+   fd_max_adsb_hz               25627
+   fdot_max_adsb_hz_s           380.46
+== pass_60deg
+   duration_s                   698.3
+   rr_max_km_s                  7.004
+   rdd_max_km_s2                0.091653
+   fd_max_ais_hz                3784.2
+   fdot_max_ais_hz_s            49.519
+   fd_max_adsb_hz               25465
+   fdot_max_adsb_hz_s           333.24
+== pass_30deg
+   duration_s                   671
+   rr_max_km_s                  6.7029
+   rdd_max_km_s2                0.057251
+   fd_max_ais_hz                3621.5
+   fdot_max_ais_hz_s            30.932
+   fd_max_adsb_hz               24371
+   fdot_max_adsb_hz_s           208.16
+== pass_10deg
+   duration_s                   544
+   rr_max_km_s                  5.3445
+   rdd_max_km_s2                0.030133
+   fd_max_ais_hz                2887.6
+   fdot_max_ais_hz_s            16.281
+   fd_max_adsb_hz               19432
+   fdot_max_adsb_hz_s           109.56
+check_closed_vs_numeric_rdd        5.1127e-07
+check_closed_vs_numeric_rr         5.2684e-10
+doppler_change_in_one_slot_hz      1.5077
+fd_ais_over_bitrate                0.39669
+== sgp4
+   site                         60.0N 20.0W, spherical Earth 6371 km
+   passes_in_48h                20
+   best_pass_max_elev_deg       69.377
+   best_pass_start_utc          2026-08-21T10:14:08+00:00
+   best_pass_duration_s         679
+   rr_max_km_s                  7.1294
+   fd_max_ais_hz                3851.9
+   fd_approach_ais_hz           3851.9
+   fd_recede_ais_hz             -3848.1
+   fdot_max_ais_hz_s            56.526
+   mean_pass_duration_s         490.9
+sgp4_over_closed_fd                1.0115
+sgp4_time_in_view_per_day_s        4909
+sgp4_fraction_of_day               0.056817
+earth_rot_speed_eq_km_s            0.46458
+earth_rot_speed_60N_km_s           0.23229

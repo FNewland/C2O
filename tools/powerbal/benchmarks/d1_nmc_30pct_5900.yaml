@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: d1-nmc-30pct-5900
+title: NMC cycle life at 30 % DoD from the D1 power-law fit (A 618, k 1.88)
+method: c2o_powerbal.benchfns:cycle_life
+inputs: {dod: 0.3, chem: NMC}
+output_unit: ''
+expected: 5900
+tolerance: {rel: 0.02}
+citation: D1 §9.3.2 cycle-life table (~5 900 cycles at 30 % DoD), fit to Preger et al. (2020)
+date_checked: '2026-12-04'
+status: consistency
+note: Tool 5 943 cycles.

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-c8-eosat1-dv-esa-rule
+title: EOSAT-1 required delta-V under ESA SRE-PA/2011.097 (5 % calculated, 100 % maintenance) (D2 case C-8)
+method: c2o_se_trace.benchfns:eosat1_budget
+inputs: {file: eosat1_dv.yaml, policy: esa_sre_pa_2011_097, key: required}
+output_unit: ""
+expected: 74.0
+tolerance: {abs: 0.05}
+citation: "consistency with books/D2 NUMBERS.md 3.5 (74.0 m/s = 38.9 x 1.05 + 16.6 x 2)"
+date_checked: 2026-12-04
+status: consistency

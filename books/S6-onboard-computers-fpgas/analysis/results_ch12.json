@@ -1,0 +1,295 @@
+{
+ "tool_versions": {
+  "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-",
+  "nextpnr": "\"yowasp-nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.",
+  "cocotb": "2.1.0"
+ },
+ "ghdl_wdt": {
+  "bites_sim": [
+   [
+    74,
+    false
+   ],
+   [
+    104,
+    false
+   ],
+   [
+    108,
+    true
+   ]
+  ],
+  "bites_model": [
+   [
+    74,
+    false
+   ],
+   [
+    104,
+    false
+   ],
+   [
+    108,
+    true
+   ]
+  ],
+  "match": true,
+  "last_valid_kick_sampled_edge": 43,
+  "timeout_cycles_observed": 30
+ },
+ "formal": {
+  "wdt_small_prove": {
+   "status": "PASS",
+   "seconds": 0.9,
+   "failed_at": null,
+   "counterexample_in_basecase": false
+  },
+  "wdt_full_prove": {
+   "status": "PASS",
+   "seconds": 1.0,
+   "failed_at": null,
+   "counterexample_in_basecase": false
+  },
+  "wdt_small_cover": {
+   "status": "PASS",
+   "seconds": 1.6,
+   "failed_at": null,
+   "counterexample_in_basecase": false
+  },
+  "wdt_mutant_prove": {
+   "status": "FAIL",
+   "seconds": 3.8,
+   "failed_at": "wdt_mut.v:50.13-50.40",
+   "counterexample_in_basecase": true
+  },
+  "tmr_single_event": {
+   "status": "PASS",
+   "seconds": 1.4,
+   "failed_at": null,
+   "counterexample_in_basecase": false
+  },
+  "tmr_two_copies": {
+   "status": "FAIL",
+   "seconds": 1.2,
+   "failed_at": "tmr.v:42.9-42.24",
+   "counterexample_in_basecase": true
+  }
+ },
+ "cocotb_secded": {
+  "pass": true,
+  "single_errors": 7839,
+  "double_errors": 14820,
+  "codeword_0x0801C000": "0x0500710012",
+  "seconds": 2.2,
+  "matches_ch05_codeword": true
+ },
+ "speed": {
+  "vectors": 1000000,
+  "icarus_s": 98.24,
+  "verilator_run_s": 0.53,
+  "verilator_build_s": 5.2,
+  "speedup": 183.7,
+  "icarus_errors0": true,
+  "verilator_errors0": true
+ },
+ "verilator_lint_secded": "%Warning-DECLFILENAME: secded.v:7:8: Filename 'secded' does not match MODULE name: 'secded_enc'\n    7 | module secded_enc (input wire [31:0] d, output reg [38:0] c);\n      |        ^~~~~~~~~~\n                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.020\n                       ... Use \"/* verilator lint_off DECLFILENAME */\" and lint_on around source to disable this message.\n%Warning-UNUSEDSIGNAL: secded.v:55:70: Signal is not used: 'syn_w'\n                                     : ... note: In instance 'secded_top'\n   55 |     wire [38:0] c_w; wire [31:0] d_w; wire corr_w, unc_w; wire [5:0] syn_w;\n      |                                                                      ^~~~~\n%Error: Exiting due to 2 warning(s)",
+ "synth": {
+  "wdt_top": {
+   "cells": {
+    "SB_CARRY": 48,
+    "SB_DFFSR": 31,
+    "SB_LUT4": 43
+   },
+   "lut4": 43,
+   "ff": 31,
+   "carry": 48,
+   "bram": 0,
+   "logic_cells": 68,
+   "fmax_mhz": 53.9,
+   "slack_at_12MHz_ns": 64.8,
+   "synth_s": 0.7,
+   "pnr_s": 1.2
+  },
+  "secded_bist": {
+   "cells": {
+    "SB_CARRY": 13,
+    "SB_DFFE": 142,
+    "SB_DFFESR": 1,
+    "SB_DFFSR": 26,
+    "SB_DFFSS": 13,
+    "SB_LUT4": 308
+   },
+   "lut4": 308,
+   "ff": 182,
+   "carry": 13,
+   "bram": 0,
+   "logic_cells": 448,
+   "fmax_mhz": 25.4,
+   "slack_at_12MHz_ns": 43.9,
+   "synth_s": 2.0,
+   "pnr_s": 7.4
+  },
+  "simplex_top": {
+   "cells": {
+    "SB_CARRY": 14,
+    "SB_DFFSR": 16,
+    "SB_LUT4": 16
+   },
+   "lut4": 16,
+   "ff": 16,
+   "carry": 14,
+   "bram": 0,
+   "logic_cells": 19,
+   "fmax_mhz": 102.5,
+   "slack_at_12MHz_ns": 73.6,
+   "synth_s": 0.5,
+   "pnr_s": 0.5
+  },
+  "tmr_top": {
+   "cells": {
+    "SB_LUT4": 32,
+    "SB_CARRY": 14,
+    "SB_DFFSR": 16
+   },
+   "lut4": 32,
+   "ff": 16,
+   "carry": 14,
+   "bram": 0,
+   "logic_cells": 35,
+   "fmax_mhz": 78.4,
+   "slack_at_12MHz_ns": 70.6,
+   "synth_s": 0.6,
+   "pnr_s": 0.5
+  },
+  "tmr_keep_top": {
+   "cells": {
+    "SB_LUT4": 32,
+    "SB_DFFSR": 48,
+    "SB_CARRY": 14
+   },
+   "lut4": 32,
+   "ff": 48,
+   "carry": 14,
+   "bram": 0,
+   "logic_cells": 83,
+   "fmax_mhz": 63.3,
+   "slack_at_12MHz_ns": 67.5,
+   "synth_s": 0.5,
+   "pnr_s": 0.5
+  },
+  "scrub_top": {
+   "cells": {
+    "SB_CARRY": 104,
+    "SB_DFF": 4,
+    "SB_DFFE": 8,
+    "SB_DFFESR": 104,
+    "SB_DFFSR": 1,
+    "SB_LUT4": 390,
+    "SB_RAM40_4K": 3
+   },
+   "lut4": 390,
+   "ff": 117,
+   "carry": 104,
+   "bram": 3,
+   "logic_cells": 418,
+   "fmax_mhz": 20.9,
+   "slack_at_12MHz_ns": 35.5,
+   "synth_s": 2.3,
+   "pnr_s": 1.5
+  }
+ },
+ "up5k_capacity": {
+  "logic_cells": 5280,
+  "bram_4k": 30,
+  "io_sg48": 39
+ },
+ "bitstream_bytes_wdt": 104090,
+ "tmr_overhead": {
+  "lut_ratio": 2.0,
+  "ff_ratio": 3.0,
+  "lc_ratio": 4.37,
+  "fmax_ratio": 0.62
+ },
+ "tmr_merged_ff": 16,
+ "wdt_counter_bits": 29,
+ "parity32_lut4": {
+  "abc9_default": 12,
+  "noabc": 21,
+  "bound": 11
+ },
+ "scrub_campaign": {
+  "A": {
+   "gap": 0,
+   "p_ppm": 12500,
+   "cycles": 1000000,
+   "injected": 12482,
+   "visits": 250000,
+   "corrected": 11877,
+   "uncorrectable": 287,
+   "scrub_period_cycles": 1024,
+   "m_per_word_per_period": 0.049999999999999996,
+   "p_ge2_closed_form": 0.00120910427425025,
+   "expected_unc_closed_form": 302.2760685625625,
+   "p_detected_mc": 0.0010675,
+   "expected_unc_mc": 266.875,
+   "p_odd3_mc": 2.75e-05,
+   "sigma_poisson": 17.386088362899876,
+   "z_vs_closed_form": -0.878637462533554,
+   "unc_per_megacycle": 287.0,
+   "sim_s": 3.2
+  },
+  "B": {
+   "gap": 4,
+   "p_ppm": 12500,
+   "cycles": 1000000,
+   "injected": 12482,
+   "visits": 125000,
+   "corrected": 11278,
+   "uncorrectable": 568,
+   "scrub_period_cycles": 2048,
+   "m_per_word_per_period": 0.09999999999999999,
+   "p_ge2_closed_form": 0.004678840160444286,
+   "expected_unc_closed_form": 584.8550200555358,
+   "p_detected_mc": 0.0044275,
+   "expected_unc_mc": 553.4375,
+   "p_odd3_mc": 0.000145,
+   "sigma_poisson": 24.183775967692384,
+   "z_vs_closed_form": -0.6969556812820602,
+   "unc_per_megacycle": 568.0,
+   "sim_s": 3.7
+  },
+  "C": {
+   "gap": 0,
+   "p_ppm": 25000,
+   "cycles": 1000000,
+   "injected": 24947,
+   "visits": 250000,
+   "corrected": 22596,
+   "uncorrectable": 1097,
+   "scrub_period_cycles": 1024,
+   "m_per_word_per_period": 0.09999999999999999,
+   "p_ge2_closed_form": 0.004678840160444286,
+   "expected_unc_closed_form": 1169.7100401110715,
+   "p_detected_mc": 0.0044275,
+   "expected_unc_mc": 1106.875,
+   "p_odd3_mc": 0.000145,
+   "sigma_poisson": 34.20102396290309,
+   "z_vs_closed_form": -2.12596091245508,
+   "unc_per_megacycle": 1097.0,
+   "sim_s": 9.1
+  }
+ },
+ "scrub_ratio_B_over_A_per_visit": 3.958188153310105,
+ "scrub_ratio_B_over_A_closed_form": 3.8696746509688547,
+ "scrub_ratio_B_over_A_per_time": 1.9790940766550522,
+ "eosat1_scrub": {
+  "words": 67108864,
+  "cycles_per_visit": 4,
+  "min_full_pass_s_at_80MHz": 3.3554432,
+  "gap_cycles_for_20min": 1426.511474609375,
+  "duty_for_20min": 0.0027962026666666666
+ }
+}

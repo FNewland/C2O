@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: random-gevs-workmanship-6p8
+title: GEVS component minimum workmanship spectrum (Table 2.4-4), plateau 0.04 g2/Hz 80-500 Hz, +-3 dB/oct
+method: c2o_struct.randvib:bench_grms
+inputs: {points: [[20, 0.010047545726038321], [80, 0.04], [500, 0.04], [2000, 0.010047545726038321]]}
+output_unit: ""
+expected: 6.8
+tolerance: {abs: 0.05}
+citation: "NASA GSFC, GSFC-STD-7000B (GEVS), 28 April 2021, Table 2.4-4 (overall 6.8 grms)"
+url: "https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf"
+date_checked: 2026-12-01
+status: V

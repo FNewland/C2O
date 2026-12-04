@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "tle_line2": "2 99001  97.3900 120.0000 0001200  90.0000 270.0000 15.24000000 00016",
+    "mean_motion_rev_per_day": 15.24,
+    "inclination_deg": 97.39,
+    "eccentricity": 0.00012,
+    "t0_epoch": "2026-08-20T12:00:00Z",
+    "R_E_km": 6378.137,
+    "mu": 398600.4418,
+    "J2": 0.00108262668
+  },
+  "period_from_mean_motion_min": 94.49,
+  "nodal_period_J2_min": 94.55,
+  "nodal_period_numerical_min": 94.55,
+  "nodal_minus_anomalistic_s": 3.6,
+  "raan_rate_deg_per_day": 0.9881,
+  "route_A_kepler": {
+    "a_km": 6871.9,
+    "apogee_km": 494.6,
+    "perigee_km": 493.0
+  },
+  "route_B_brouwer": {
+    "a_km": 6868.9,
+    "apogee_km": 491.6,
+    "perigee_km": 489.9
+  },
+  "route_C_osculating_geocentric": {
+    "apogee_km": 502.0,
+    "perigee_km": 485.5
+  },
+  "route_D_osculating_geodetic": {
+    "max_km": 523.0,
+    "min_km": 495.9,
+    "mean_km": 505.8
+  },
+  "config_geodetic_range_km": [
+    503,
+    530
+  ],
+  "spread_of_apogee_across_routes_km": 31.4,
+  "recommended_registration": {
+    "nodal_period_min": 94.5,
+    "inclination_deg": 97.39,
+    "apogee_km": 495,
+    "perigee_km": 493,
+    "method_note": "a from the TLE mean motion by Kepler's third law, heights a(1 +/- e) - 6378.137 km; reproducible from the published element set"
+  },
+  "registration_latency_SER_E_1221": {
+    "LEO3_launch_to_note_verbale_days": 433,
+    "Transporter9_launch_to_note_verbale_days": 317,
+    "Transporter9_launch_to_UN_register_entry_days": 328,
+    "Kepler1_reentry_to_note_verbale_days": 578
+  },
+  "problems": {
+    "P3.3_n15.10_e0.0012_i97.5": {
+      "a_km": 6914.3,
+      "apogee_km": 544.5,
+      "perigee_km": 527.9,
+      "period_min": 95.36,
+      "nodal_period_min": 95.42
+    },
+    "P3.3_check_EOSAT1_routeA": {
+      "a_km": 6871.9,
+      "apogee_km": 494.6,
+      "perigee_km": 493.0,
+      "period_min": 94.49,
+      "nodal_period_min": 94.55
+    }
+  }
+}

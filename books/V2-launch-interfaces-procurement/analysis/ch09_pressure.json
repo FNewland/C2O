@@ -1,0 +1,372 @@
+{
+  "liquid_volume_20C": {
+    "value": 322.6,
+    "unit": "cm3",
+    "note": "0.400 kg / 1240 kg/m3"
+  },
+  "ullage_volume_20C": {
+    "value": 237.4,
+    "unit": "cm3",
+    "note": "H2a"
+  },
+  "fill_fraction": {
+    "value": 0.576,
+    "unit": "-",
+    "note": "liquid / tank"
+  },
+  "pressurant_moles": {
+    "value": 0.2143,
+    "unit": "mol",
+    "note": "ideal gas at 22.0 bar, 20 degC"
+  },
+  "pressurant_mass_N2": {
+    "value": 6.0,
+    "unit": "g",
+    "note": "X3 nitrogen"
+  },
+  "pressurant_mass_He": {
+    "value": 0.86,
+    "unit": "g",
+    "note": "helium alternative"
+  },
+  "p_tank[15C]": {
+    "value": 21.54,
+    "unit": "bar abs",
+    "note": "with liquid expansion"
+  },
+  "p_tank[20C]": {
+    "value": 22.0,
+    "unit": "bar abs",
+    "note": "with liquid expansion"
+  },
+  "p_tank[30C]": {
+    "value": 22.94,
+    "unit": "bar abs",
+    "note": "with liquid expansion"
+  },
+  "p_tank[40C]": {
+    "value": 23.89,
+    "unit": "bar abs",
+    "note": "with liquid expansion"
+  },
+  "p_tank[50C]": {
+    "value": 24.86,
+    "unit": "bar abs",
+    "note": "with liquid expansion"
+  },
+  "p_tank[61C]": {
+    "value": 25.94,
+    "unit": "bar abs",
+    "note": "with liquid expansion"
+  },
+  "p_tank[69C]": {
+    "value": 26.75,
+    "unit": "bar abs",
+    "note": "with liquid expansion"
+  },
+  "MEOP_X3": {
+    "value": 24.86,
+    "unit": "bar abs",
+    "note": "H2c, 50 degC"
+  },
+  "MEOP_gas_only": {
+    "value": 24.25,
+    "unit": "bar abs",
+    "note": "H2b"
+  },
+  "MEOP_liquid_share": {
+    "value": 0.61,
+    "unit": "bar",
+    "note": "contribution of liquid expansion"
+  },
+  "MEOP_psid": {
+    "value": 346.0,
+    "unit": "psid",
+    "note": "100 psid threshold"
+  },
+  "MEOP_barD": {
+    "value": 23.85,
+    "unit": "bar diff",
+    "note": ""
+  },
+  "dp_dT_at_50C": {
+    "value": 0.098,
+    "unit": "bar/K",
+    "note": "central difference"
+  },
+  "dp_dT_analytic": {
+    "value": 0.0977,
+    "unit": "bar/K",
+    "note": "p[1/T + (m beta/rho)/V_u], second method"
+  },
+  "pV_at_MEOP": {
+    "value": 576.0,
+    "unit": "J",
+    "note": "dimensional check"
+  },
+  "He_over_N2_energy": {
+    "value": 0.728,
+    "unit": "-",
+    "note": ""
+  },
+  "dp_dT_gas_only": {
+    "value": 0.075,
+    "unit": "bar/K",
+    "note": "p0/T0, check"
+  },
+  "T_at[arm_interlock_24]": {
+    "value": 41.1,
+    "unit": "degC",
+    "note": "tank temperature at 24.0 bar"
+  },
+  "T_at[mcs_red_26]": {
+    "value": 61.6,
+    "unit": "degC",
+    "note": "tank temperature at 26.0 bar"
+  },
+  "MEOP_69C_case": {
+    "value": 26.75,
+    "unit": "bar abs",
+    "note": "RPUG Table 4-11 hot boundary 69 degC as tank temperature (bounding)"
+  },
+  "burst_69C_case": {
+    "value": 53.5,
+    "unit": "bar",
+    "note": "2.0 x MEOP"
+  },
+  "proof_69C_case": {
+    "value": 40.1,
+    "unit": "bar",
+    "note": "1.5 x MEOP"
+  },
+  "p_at_61C_TVAC": {
+    "value": 25.94,
+    "unit": "bar abs",
+    "note": "if flown pressurised through the -24..61 degC acceptance range"
+  },
+  "MEOP_beta[0]": {
+    "value": 24.25,
+    "unit": "bar abs",
+    "note": "A3 sensitivity"
+  },
+  "MEOP_beta[0.0006]": {
+    "value": 24.86,
+    "unit": "bar abs",
+    "note": "A3 sensitivity"
+  },
+  "MEOP_beta[0.0012]": {
+    "value": 25.5,
+    "unit": "bar abs",
+    "note": "A3 sensitivity"
+  },
+  "MEOP_load[0.380kg]": {
+    "value": 24.79,
+    "unit": "bar abs",
+    "note": "fill sensitivity, same 22.0 bar load"
+  },
+  "MEOP_load[0.400kg]": {
+    "value": 24.86,
+    "unit": "bar abs",
+    "note": "fill sensitivity, same 22.0 bar load"
+  },
+  "MEOP_load[0.420kg]": {
+    "value": 24.94,
+    "unit": "bar abs",
+    "note": "fill sensitivity, same 22.0 bar load"
+  },
+  "MEOP_load[0.450kg]": {
+    "value": 25.08,
+    "unit": "bar abs",
+    "note": "fill sensitivity, same 22.0 bar load"
+  },
+  "liquid_full_temperature": {
+    "value": 1247.0,
+    "unit": "degC",
+    "note": "linear expansion, far above any case"
+  },
+  "ullage_hot": {
+    "value": 231.6,
+    "unit": "cm3",
+    "note": "at 50 degC"
+  },
+  "E_isentropic[N2]": {
+    "value": 863.0,
+    "unit": "J",
+    "note": "H2d"
+  },
+  "E_isentropic[He]": {
+    "value": 628.0,
+    "unit": "J",
+    "note": "H2d"
+  },
+  "E_isothermal": {
+    "value": 1843.0,
+    "unit": "J",
+    "note": "upper bound"
+  },
+  "E_vacuum_N2": {
+    "value": 1439.0,
+    "unit": "J",
+    "note": "pV/(g-1)"
+  },
+  "E_isentropic_N2_69C": {
+    "value": 926.0,
+    "unit": "J",
+    "note": "69 degC case"
+  },
+  "p_for_20kJ_N2": {
+    "value": 421.0,
+    "unit": "bar abs",
+    "note": "same 231.6 cm3 ullage"
+  },
+  "p_100psid_abs": {
+    "value": 7.908,
+    "unit": "bar abs",
+    "note": "threshold as absolute"
+  },
+  "E_chem_lower_bound": {
+    "value": 0.832,
+    "unit": "MJ",
+    "note": "1/2 m (g0 Isp)^2 at mean Isp 208 s; chemical energy is larger"
+  },
+  "E_chem_over_threshold": {
+    "value": 42.0,
+    "unit": "x",
+    "note": "ratio to 20 000 J"
+  },
+  "proof_vessel": {
+    "value": 37.3,
+    "unit": "bar",
+    "note": "Table 5-6"
+  },
+  "burst_vessel": {
+    "value": 49.7,
+    "unit": "bar",
+    "note": "Table 5-6"
+  },
+  "burst_valves": {
+    "value": 62.1,
+    "unit": "bar",
+    "note": "valves, regulators: 2.5 x MEOP"
+  },
+  "ultimate_small_lines": {
+    "value": 99.4,
+    "unit": "bar",
+    "note": "lines < 1.5 in: 4.0 x MEOP"
+  },
+  "relief_setpoint": {
+    "value": 27.3,
+    "unit": "bar",
+    "note": "5.5.2.2: 10 % above MEOP, if means of exceeding MEOP"
+  },
+  "leak_test_p_min": {
+    "value": 24.86,
+    "unit": "bar",
+    "note": "MEOP +5/-0 %"
+  },
+  "leak_test_p_max": {
+    "value": 26.1,
+    "unit": "bar",
+    "note": ""
+  },
+  "hazard_4to1_line": {
+    "value": 99.4,
+    "unit": "bar",
+    "note": "burst below which a system is 'hazardous' (11.2)"
+  },
+  "leak_90d_scc": {
+    "value": 778.0,
+    "unit": "scc",
+    "note": "1e-4 sccs for 90 days"
+  },
+  "leak_90d_frac_He_rate": {
+    "value": 16.2,
+    "unit": "%",
+    "note": "of pressurant moles if gas escaped at the He test rate"
+  },
+  "molecular_flow_factor_N2": {
+    "value": 0.378,
+    "unit": "-",
+    "note": "sqrt(M_He/M_N2), free-molecular leak"
+  },
+  "leak_90d_frac_N2": {
+    "value": 6.1,
+    "unit": "%",
+    "note": "N2 at the molecular-flow-scaled rate"
+  },
+  "leak_90d_dp_N2": {
+    "value": 1.35,
+    "unit": "bar",
+    "note": "pressure drop at 20 degC"
+  },
+  "p_EOL_check": {
+    "value": 9.33,
+    "unit": "bar",
+    "note": "H2g; prop.yaml 9.33"
+  },
+  "load_p_for_100psid": {
+    "value": 7.0,
+    "unit": "bar abs",
+    "note": "load pressure at 20 degC giving MEOP = 100 psid"
+  },
+  "eol_p_100psid_design": {
+    "value": 2.97,
+    "unit": "bar",
+    "note": "blowdown end"
+  },
+  "thrust_bol_100psid_design": {
+    "value": 0.105,
+    "unit": "N",
+    "note": "F proportional to p"
+  },
+  "interlock_min_bar": {
+    "value": 6.0,
+    "unit": "bar",
+    "note": "tank_p_min_bar"
+  },
+  "P1_MEOP_60C": {
+    "value": 56.82,
+    "unit": "bar abs",
+    "note": "Charles"
+  },
+  "P1_proof": {
+    "value": 85.2,
+    "unit": "bar",
+    "note": "1.5 x MEOP"
+  },
+  "P1_burst": {
+    "value": 113.6,
+    "unit": "bar",
+    "note": "2.0 x MEOP"
+  },
+  "P2_E_isentropic_N2": {
+    "value": 39.0,
+    "unit": "kJ",
+    "note": ""
+  },
+  "P2_E_isothermal": {
+    "value": 105.7,
+    "unit": "kJ",
+    "note": ""
+  },
+  "P3_vessel_burst_300": {
+    "value": 600.0,
+    "unit": "bar",
+    "note": "2.0 x 300"
+  },
+  "P3_valve_burst_300": {
+    "value": 750.0,
+    "unit": "bar",
+    "note": "2.5 x 300"
+  },
+  "P3_line_ult_300": {
+    "value": 1200.0,
+    "unit": "bar",
+    "note": "4.0 x 300"
+  },
+  "P6_ullage_0.450": {
+    "value": 197.1,
+    "unit": "cm3",
+    "note": ""
+  }
+}

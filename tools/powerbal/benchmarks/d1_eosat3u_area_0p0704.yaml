@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d1-eosat3u-area-0p0704
+title: D1 EOSat-3U array area (Step 4, theta 23 deg)
+method: c2o_powerbal.benchfns:d1_chain
+inputs: {output: area_m2, p_sun: 13.5 W, p_ecl: 4.5 W, t_sun: 58.8 min, t_ecl: 35.8 min, eta_sun: 0.9, eta_ecl: 0.7866, annual: 0.025, years: 3 yr, temp_coeff_per_k: -0.0019, cell_temp: 65 degC, temp_ref: 28
+    degC, eta_cell: 0.295, theta: 23 deg, f_pack: 0.85, f_cover: 0.97}
+input_dims: {p_sun: power, p_ecl: power, t_sun: time, t_ecl: time, years: time, cell_temp: temperature, temp_ref: temperature, theta: angle}
+output_unit: m2
+expected: 0.0704
+tolerance: {abs: 5.0e-05}
+citation: Newland, F., Concurrent Spacecraft Design (open space book series D1, CC BY 4.0), ch. 9 §9.2 worked example 'EOSat-3U solar array'; books/D1-concurrent-spacecraft-design/chapters/09_power_and_thermal.md
+  (0.0704 m2)
+date_checked: '2026-12-04'
+status: consistency

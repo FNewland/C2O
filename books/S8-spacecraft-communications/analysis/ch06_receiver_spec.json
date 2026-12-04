@@ -1,0 +1,118 @@
+{
+ "T_rx": 359.2291301848184,
+ "T_sys_rx_input": 649.2291301848184,
+ "T_sys_ant_port": 728.447065137778,
+ "GT_rx_input": -25.62397997898956,
+ "GT_ant_port": -25.62397997898956,
+ "GT_manual_800K": -26.030899869919438,
+ "noise_density_dbm_hz": -170.47602002101044,
+ "noise_4khz_dbm": -134.45542010773082,
+ "sensitivity_dbm": -124.85542010773082,
+ "slant_5_km": 2110.8400865963135,
+ "fspl_5": 165.0653904367819,
+ "fspl_zen": 152.77863107513343,
+ "prx_port_5deg_dbm": -84.23381874819937,
+ "prx_in_5deg_dbm": -84.73381874819937,
+ "prx_in_zen_nom_dbm": -70.07863107513343,
+ "prx_in_zen_full_peak_dbm": -53.57863107513343,
+ "headroom_to_max_db": 3.57863107513343,
+ "dynamic_range_db": 74.85542010773082,
+ "signal_span_db": 31.15518767306594,
+ "margin_over_sens_5deg_db": 40.121601359531454,
+ "cn0_cascade": 85.74220127281106,
+ "ebn0_cascade": 49.721601359531434,
+ "margin_cascade": 40.12160135953143,
+ "ebn0_800K": 49.31468146860155,
+ "lineup": [
+  {
+   "stage": "LNA",
+   "gain_db": 15.0,
+   "nf_db": 1.6,
+   "cum_gain_db": 15.0,
+   "cum_nf_db": 1.5999999999999996,
+   "signal_dbm": -69.73381874819937,
+   "noise_dbm_4khz": -121.35542010773082
+  },
+  {
+   "stage": "Band-pass filter",
+   "gain_db": -2.0,
+   "nf_db": 2.0,
+   "cum_gain_db": 13.0,
+   "cum_nf_db": 1.6552200695124175,
+   "signal_dbm": -71.73381874819937,
+   "noise_dbm_4khz": -123.30020003821838
+  },
+  {
+   "stage": "Gain block",
+   "gain_db": 15.0,
+   "nf_db": 3.0,
+   "cum_gain_db": 28.0,
+   "cum_nf_db": 1.8007337632838358,
+   "signal_dbm": -56.73381874819937,
+   "noise_dbm_4khz": -108.15468634444699
+  },
+  {
+   "stage": "Mixer",
+   "gain_db": -7.5,
+   "nf_db": 7.5,
+   "cum_gain_db": 20.5,
+   "cum_nf_db": 1.8217050299734,
+   "signal_dbm": -64.23381874819937,
+   "noise_dbm_4khz": -115.63371507775742
+  },
+  {
+   "stage": "IF filter (SAW)",
+   "gain_db": -6.0,
+   "nf_db": 6.0,
+   "cum_gain_db": 14.5,
+   "cum_nf_db": 1.8969055389119909,
+   "signal_dbm": -70.23381874819937,
+   "noise_dbm_4khz": -121.55851456881882
+  },
+  {
+   "stage": "IF amplifier + AGC",
+   "gain_db": 30.0,
+   "nf_db": 5.0,
+   "cum_gain_db": 44.5,
+   "cum_nf_db": 2.1070205652123186,
+   "signal_dbm": -40.23381874819937,
+   "noise_dbm_4khz": -91.34839954251848
+  }
+ ],
+ "lineup_nf_db": 2.1070205652123186,
+ "lineup_nf_lna_only_db": 1.6,
+ "images": [
+  {
+   "if_mhz": 70.0,
+   "lo_high": 2095.0,
+   "image_high": 2165.0,
+   "lo_low": 1955.0,
+   "image_low": 1885.0
+  },
+  {
+   "if_mhz": 87.5,
+   "lo_high": 2112.5,
+   "image_high": 2200.0,
+   "lo_low": 1937.5,
+   "image_low": 1850.0
+  },
+  {
+   "if_mhz": 140.0,
+   "lo_high": 2165.0,
+   "image_high": 2305.0,
+   "lo_low": 1885.0,
+   "image_low": 1745.0
+  },
+  {
+   "if_mhz": 240.0,
+   "lo_high": 2265.0,
+   "image_high": 2505.0,
+   "lo_low": 1785.0,
+   "image_low": 1545.0
+  }
+ ],
+ "if_putting_image_on_downlink_mhz": 87.5,
+ "p_tx_dbm": 33.01029995663981,
+ "diplexer_rejection_for_blocking_db": 63.01029995663981,
+ "tx_rx_separation_mhz": 175.0
+}

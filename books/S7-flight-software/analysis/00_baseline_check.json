@@ -1,0 +1,241 @@
+{
+  "H1_hk_generation_bps": {
+    "value": 1755.4,
+    "unit": "bit/s",
+    "inputs": "hk_structures.yaml (11 SIDs, pack formats, intervals); 6+9+2+params+2 octets per packet",
+    "check": "simulator TMBuilder emits 1755.4 bit/s for the same structures; config comment's stale 1378.5 bit/s differs by +376.9",
+    "check_passed": true
+  },
+  "H1_hk_boot_bps": {
+    "value": 847.7,
+    "unit": "bit/s",
+    "inputs": "SIDs enabled at application boot [1, 11] (simulation.yaml default_enabled_sids)",
+    "check": "channel equivalent 976.4 bit/s = 97.6 % of the SAFE rung: the boot set just fits 1 kbit/s, any further SID does not",
+    "check_passed": true
+  },
+  "H1_hk_channel_bps": {
+    "value": 2021.8,
+    "unit": "bit/s",
+    "inputs": "x 1115/1107 frame overhead x 255/223 RS",
+    "check": "ratio channel/generation 1.1518 = (1115/1107)(255/223) = 1.1518; the stale comment's 1588/1378.5 = 1.1520 agrees",
+    "check_passed": true
+  },
+  "H1_duty_LOW": {
+    "value": 12.64,
+    "unit": "% of LOW rung",
+    "inputs": "channel bit/s / 16000",
+    "check": "HIGH duty 1.58 % = LOW duty / 8 (1.58 %); stale comment states 9.9 %",
+    "check_passed": true
+  },
+  "H1_duty_SAFE": {
+    "value": 202.2,
+    "unit": "% of SAFE rung",
+    "inputs": "channel bit/s / 1000",
+    "check": "limiting case: >100 % means full HK cannot be carried at SAFE (O1 Ch. 3: backlog grows and oldest packets drop)",
+    "check_passed": true
+  },
+  "H2_hk_store_endurance": {
+    "value": 2.17,
+    "unit": "h",
+    "inputs": "capacity 18000 packets / 2.3000 packets/s (all 11 SIDs)",
+    "check": "= 1.38 orbits; byte check: 18000 x 153 octets = 2.63 MiB <= 4 MiB partition",
+    "check_passed": true
+  },
+  "H3_drift_per_day": {
+    "value": 1.037,
+    "unit": "s/day",
+    "inputs": "obdh.yaml clock_drift_ppm_nominal = 12.0",
+    "check": "O1 Ch. 3 and obdh.yaml comment say 'about 1 s/day'; manual/04_obdh.md \u00a78.1 says '< 1 ms/day' (inconsistent, flagged)",
+    "check_passed": true
+  },
+  "H3_drift_per_day_3sigma": {
+    "value": 2.074,
+    "unit": "s/day",
+    "inputs": "12.0 + 3 x 4.0 ppm",
+    "check": "upper bound for NOM-008 cadence",
+    "check_passed": true
+  },
+  "H3_time_to_1s_threshold": {
+    "value": 23.1,
+    "unit": "h",
+    "inputs": "1 s NOM-008 correction threshold / nominal drift rate",
+    "check": "inverse of H3_drift_per_day x 24 = 23.1 h",
+    "check_passed": true
+  },
+  "H3_failed_oscillator_drift": {
+    "value": 43.2,
+    "unit": "s/day",
+    "inputs": "clock_drift_failure_ppm = 500.0",
+    "check": "O1 Ch. 3 quotes about 43 s/day",
+    "check_passed": true
+  },
+  "H3_cuc_resolution": {
+    "value": 15.259,
+    "unit": "us",
+    "inputs": "2-octet fine field, CCSDS 301.0-B-4 CUC",
+    "check": "1/65536 s; O1 Ch. 3 quotes about 15 us",
+    "check_passed": true
+  },
+  "H3_cuc_rollover": {
+    "value": "2136-02-07",
+    "unit": "date",
+    "inputs": "4-octet coarse field from epoch 2000-01-01T12:00:00",
+    "check": "closed form 2^32 s = 136.10 Julian years after 2000 -> 2136.1",
+    "check_passed": true
+  },
+  "H4_mem_load_count": {
+    "value": 1024,
+    "unit": "TC[6,2]",
+    "inputs": "app_a size 524288 B / max_load_bytes 512",
+    "check": "exact division check: 1024 x 512 = 524288",
+    "check_passed": true
+  },
+  "H4_cltu_octets": {
+    "value": 626,
+    "unit": "octets",
+    "inputs": "TC packet 528 -> frame 535 -> CLTU (BCH 7/8 + 2 + 8)",
+    "check": "efficiency 0.818 payload octets per CLTU octet",
+    "check_passed": true
+  },
+  "H4_upload_time": {
+    "value": 1282.0,
+    "unit": "s",
+    "inputs": "1024 CLTUs x 5008 bit / 4000 bit/s, no retransmission, no gaps",
+    "check": "lower bound (raw image at line rate) 1049 s; overhead factor 1.223; = 2.49 maximum-length passes of 514 s",
+    "check_passed": true
+  },
+  "H5_watchdog_timeout": {
+    "value": 30.0,
+    "unit": "s",
+    "inputs": "watchdog_period_ticks 30 / sim_tick_hz 1.0",
+    "check": "manual/04_obdh.md \u00a72.2 and \u00a73.4 say 10 s; obdh.yaml gives 30 s (inconsistent, flagged)",
+    "check_passed": true
+  },
+  "H5_cpu_margin_to_yellow": {
+    "value": 50.0,
+    "unit": "percentage points",
+    "inputs": "cpu_baseline_pct 35.0; yellow limit 85 % (mcs/limits.yaml via O1 NUMBER_LOG)",
+    "check": "utilisation ratio to yellow 0.41; ECSS-style 50 % CPU margin at PDR would need <= 56.7 % baseline [ASSUMPTION: margin policy set in EOSAT1_EXTENSIONS.md]",
+    "check_passed": true
+  },
+  "H5_seu_rate_model": {
+    "value": 12.96,
+    "unit": "upsets/day",
+    "inputs": "obdh_basic.py seu_prob = 0.00015 * dt (hard-coded, not in YAML)",
+    "check": "D1 range scaled to 256 MB: 0.25-2.50/day; model is 5x-52x above (flagged; see EXTENSIONS E-6)",
+    "check_passed": false
+  },
+  "inventory": {
+    "tc_catalog_total": 220,
+    "tc_service8": 120,
+    "s12_definitions": 41,
+    "s19_rules": 30,
+    "events": 155,
+    "obcp_limits": {
+      "max_procedures": 16,
+      "max_steps": 32
+    },
+    "hk_structures": 11
+  },
+  "per_sid": [
+    {
+      "sid": 1,
+      "name": "EPS",
+      "interval_s": 1.0,
+      "param_bytes": 86,
+      "packet_octets": 105,
+      "bps": 840.0,
+      "pkt_per_s": 1.0
+    },
+    {
+      "sid": 8,
+      "name": "EPS Power Management",
+      "interval_s": 8.0,
+      "param_bytes": 27,
+      "packet_octets": 46,
+      "bps": 46.0,
+      "pkt_per_s": 0.125
+    },
+    {
+      "sid": 2,
+      "name": "AOCS",
+      "interval_s": 4.0,
+      "param_bytes": 134,
+      "packet_octets": 153,
+      "bps": 306.0,
+      "pkt_per_s": 0.25
+    },
+    {
+      "sid": 3,
+      "name": "TCS",
+      "interval_s": 60.0,
+      "param_bytes": 31,
+      "packet_octets": 50,
+      "bps": 6.666666666666667,
+      "pkt_per_s": 0.016666666666666666
+    },
+    {
+      "sid": 4,
+      "name": "Platform",
+      "interval_s": 8.0,
+      "param_bytes": 69,
+      "packet_octets": 88,
+      "bps": 88.0,
+      "pkt_per_s": 0.125
+    },
+    {
+      "sid": 5,
+      "name": "Payload",
+      "interval_s": 8.0,
+      "param_bytes": 56,
+      "packet_octets": 75,
+      "bps": 75.0,
+      "pkt_per_s": 0.125
+    },
+    {
+      "sid": 6,
+      "name": "TTC",
+      "interval_s": 8.0,
+      "param_bytes": 47,
+      "packet_octets": 66,
+      "bps": 66.0,
+      "pkt_per_s": 0.125
+    },
+    {
+      "sid": 7,
+      "name": "AOCS_DETERMINATION",
+      "interval_s": 4.0,
+      "param_bytes": 82,
+      "packet_octets": 101,
+      "bps": 202.0,
+      "pkt_per_s": 0.25
+    },
+    {
+      "sid": 9,
+      "name": "PROP",
+      "interval_s": 8.0,
+      "param_bytes": 40,
+      "packet_octets": 59,
+      "bps": 59.0,
+      "pkt_per_s": 0.125
+    },
+    {
+      "sid": 11,
+      "name": "Beacon",
+      "interval_s": 30.0,
+      "param_bytes": 10,
+      "packet_octets": 29,
+      "bps": 7.733333333333333,
+      "pkt_per_s": 0.03333333333333333
+    },
+    {
+      "sid": 12,
+      "name": "GPS_NAV",
+      "interval_s": 8.0,
+      "param_bytes": 40,
+      "packet_octets": 59,
+      "bps": 59.0,
+      "pkt_per_s": 0.125
+    }
+  ]
+}

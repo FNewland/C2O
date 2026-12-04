@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: solver-heater-rise-fixed
+title: 'Heated node with held neighbours (G 0.25 + 0.05 W/K, P 8 W): rise = P/G'
+method: c2o_thermnet.benchcases:heater_rise_fixed_neighbours
+inputs:
+  G1: 0.25
+  G2: 0.05
+  P: 8 W
+input_dims:
+  P: power
+output_unit: ''
+expected: 26.666666667
+tolerance:
+  abs: 1.0e-09
+citation: 'closed form: P/(G1+G2); the EOSAT-1 battery heater of books/S2 NUMBERS H5 (26.7 K)'
+status: closed form
+date_checked: '2026-12-04'

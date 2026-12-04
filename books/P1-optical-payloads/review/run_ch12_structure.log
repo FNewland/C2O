@@ -1,0 +1,58 @@
+{
+  "mass_kg": 1.1,
+  "Q": 10.0,
+  "S1": {
+    "mpe_grms": 5.57,
+    "protoflight_grms": 8.19,
+    "protoflight_margin_dB": 3.0,
+    "protoflight_duration_s": 60.0,
+    "workmanship_enveloped": true,
+    "workmanship_governs_hz": [
+      [
+        59.9407669997136,
+        667.3254614875231
+      ]
+    ]
+  },
+  "S2": {
+    "100": {
+      "asd_g2_per_Hz": 0.04,
+      "miles_grms": 7.93,
+      "sdof_exact_grms": 7.84,
+      "three_sigma_g": 23.8,
+      "equivalent_static_N": 257.0
+    },
+    "200": {
+      "asd_g2_per_Hz": 0.04,
+      "miles_grms": 11.21,
+      "sdof_exact_grms": 11.2,
+      "three_sigma_g": 33.6,
+      "equivalent_static_N": 363.0
+    },
+    "300": {
+      "asd_g2_per_Hz": 0.04,
+      "miles_grms": 13.73,
+      "sdof_exact_grms": 13.74,
+      "three_sigma_g": 41.2,
+      "equivalent_static_N": 444.0
+    },
+    "quasi_static_lateral_N": 183.0
+  },
+  "S3": {
+    "IFOV_urad": 65.09,
+    "allocation_urad": 16.27,
+    "baseline_mm": 80.0,
+    "foot_height_mm": 20.0,
+    "allowed_differential_um": 1.302,
+    "aluminium 6061": {
+      "um_per_K": 0.472,
+      "allowed_dT_K": 2.8,
+      "tilt_urad_per_K": 5.9
+    },
+    "titanium Ti-6Al-4V": {
+      "um_per_K": 0.172,
+      "allowed_dT_K": 7.6,
+      "tilt_urad_per_K": 2.15
+    }
+  }
+}

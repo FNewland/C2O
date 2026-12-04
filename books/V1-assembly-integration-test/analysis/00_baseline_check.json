@@ -1,0 +1,285 @@
+{
+ "H1.gevs_workmanship_grms": {
+  "value": 6.789244567073062,
+  "unit": "grms",
+  "inputs": "GSFC-STD-7000B Table 2.4-4 break points",
+  "check": "published overall 6.8 grms; numerical log-grid integral",
+  "check_value": "6.789",
+  "ok": true
+ },
+ "H1.gevs_generalised_qual_grms": {
+  "value": 14.124642924496184,
+  "unit": "grms",
+  "inputs": "GSFC-STD-7000B Table 2.4-3 qualification column",
+  "check": "published 14.1 grms; qual/acceptance ratio sqrt(2) for +3 dB",
+  "check_value": "ratio 1.4142",
+  "ok": true
+ },
+ "H1.gevs_generalised_acc_grms": {
+  "value": 9.98763079374984,
+  "unit": "grms",
+  "inputs": "GSFC-STD-7000B Table 2.4-3 acceptance column",
+  "check": "published 10.0 grms",
+  "check_value": null,
+  "ok": true
+ },
+ "H1.spacex_rideshare_mpe_grms": {
+  "value": 5.567822766518718,
+  "unit": "grms",
+  "inputs": "SpaceX RPUG v11 Table 4-6 break points",
+  "check": "published 5.57 grms",
+  "check_value": null,
+  "ok": true
+ },
+ "H1.eosat1_pf_random_envelope_grms": {
+  "value": 8.188900853928331,
+  "unit": "grms",
+  "inputs": "max(2 x RPUG MPE, GEVS 2.4-4) 20-2000 Hz, 1 min/axis",
+  "check": "bounds [7.87, 10.40] grms; closed form on 4001-pt envelope",
+  "check_value": "8.189",
+  "ok": true
+ },
+ "H1.workmanship_governs_band_hz": {
+  "value": [
+   59.9,
+   667.3
+  ],
+  "unit": "Hz",
+  "inputs": "crossings of GEVS 2.4-4 and 2 x MPE",
+  "check": "inspection: workmanship plateau 0.04 > 0.03 between ~80 and ~500 Hz",
+  "check_value": null,
+  "ok": true
+ },
+ "H1.d1_teaching_pf_grms": {
+  "value": 9.601441745022578,
+  "unit": "grms",
+  "inputs": "D1 ch.14 proto-flight = GEVS workmanship + 3 dB",
+  "check": "D1 quotes 9.6 grms; V1 envelope is lower and launcher-derived",
+  "check_value": "9.60",
+  "ok": true
+ },
+ "H1.three_sigma_input_g": {
+  "value": 24.566702561784993,
+  "unit": "g",
+  "inputs": "3 x envelope grms",
+  "check": "Gaussian 99.73 % bound",
+  "check_value": null,
+  "ok": true
+ },
+ "H2.pf_sine_sweep_minutes_per_axis": {
+  "value": 1.0804820237218407,
+  "unit": "min",
+  "inputs": "5-100 Hz at 4 oct/min",
+  "check": "log2(20)=4.32 oct; 2 oct/min would double it",
+  "check_value": "4.322 oct",
+  "ok": true
+ },
+ "H2.pf_sine_disp_at_5hz_mm_0pk": {
+  "value": 18.63040097936497,
+  "unit": "mm 0-pk",
+  "inputs": "1.25 x 1.5 g = 1.875 g at 5 Hz",
+  "check": "v/omega route",
+  "check_value": "18.63 mm",
+  "ok": true
+ },
+ "H2.crossover_freq_for_12p7mm_hz": {
+  "value": 6.055907667386888,
+  "unit": "Hz",
+  "inputs": "f_c = sqrt(a/d)/2pi with d = 12.7 mm 0-pk [ASSUMPTION shaker stroke]",
+  "check": "d(f_c) reproduces stroke",
+  "check_value": "12.70 mm",
+  "ok": true
+ },
+ "H2.d1_crossover_benchmark_hz": {
+  "value": 4.984027953287711,
+  "unit": "Hz",
+  "inputs": "D1 Ch.14: a = 1.25 g, d = 12.5 mm",
+  "check": "D1 quotes 4.98 Hz",
+  "check_value": null,
+  "ok": true
+ },
+ "H2.gevs_sine_needed_below_hz": {
+  "value": 150.0,
+  "unit": "Hz",
+  "inputs": "1.5 x 100 Hz",
+  "check": "GEVS App. B 2.4.3 criterion",
+  "check_value": null,
+  "ok": true
+ },
+ "H3.battery_pf_test_range_c": {
+  "value": "-5.0 .. +32.0",
+  "unit": "C",
+  "inputs": "predicted +5.0..+22.0 C +/- 10 C (GEVS protoflight)",
+  "check": "rating +0..+45 C; margins cold -5.0 K, hot +13.0 K; MCS red +0..+45 C",
+  "check_value": null,
+  "ok": true
+ },
+ "H3.obc_pf_test_range_c": {
+  "value": "-22.6 .. +43.0",
+  "unit": "C",
+  "inputs": "predicted -12.6..+33.0 C +/- 10 C (GEVS protoflight)",
+  "check": "rating -25..+85 C; margins cold +2.4 K, hot +42.0 K; MCS red -20..+70 C",
+  "check_value": null,
+  "ok": true
+ },
+ "H3.battery_cold_pf_below_charge_limit_K": {
+  "value": -5.0,
+  "unit": "K",
+  "inputs": "PF cold plateau minus BPX 0 C charge limit",
+  "check": "negative => no charging at cold plateau; heater or non-op soak",
+  "check_value": null,
+  "ok": true
+ },
+ "H3.obc_cold_pf_vs_mcs_red_K": {
+  "value": -2.6000000000000014,
+  "unit": "K",
+  "inputs": "PF cold plateau minus MCS red-low (-20 C)",
+  "check": "negative => test-mode limit set needed in EGSE",
+  "check_value": null,
+  "ok": true
+ },
+ "H3.battery_heater_on_c": {
+  "value": 5.0,
+  "unit": "C",
+  "inputs": "tcs.yaml heaters.battery.on_temp_c",
+  "check": "equals predicted battery min (+5 C)",
+  "check_value": null,
+  "ok": true
+ },
+ "H4.spacecraft_heat_capacity_J_per_K": {
+  "value": 10939.2,
+  "unit": "J/K",
+  "inputs": "sum of tcs.yaml network nodes",
+  "check": "order check: 12 kg x ~900 J/kg/K",
+  "check_value": "10800",
+  "ok": true
+ },
+ "H4.external_area_m2_stowed": {
+  "value": 0.2838,
+  "unit": "m2",
+  "inputs": "tcs.yaml body surfaces",
+  "check": "6U envelope 2(0.0827+0.0366+0.0226)",
+  "check_value": "0.2838",
+  "ok": true
+ },
+ "H4.mean_ir_emissivity": {
+  "value": 0.8704763213530655,
+  "unit": "-",
+  "inputs": "area-weighted coatings",
+  "check": "between 0.85 and 0.92",
+  "check_value": null,
+  "ok": true
+ },
+ "H4.radiative_time_constant_h": {
+  "value": 2.152644357826726,
+  "unit": "h",
+  "inputs": "C/(4 sigma eps A T^3), T=293.15 K, shroud-only coupling",
+  "check": "nonlinear ODE settling (below)",
+  "check_value": null,
+  "ok": true
+ },
+ "H4.time_to_within_1K_of_10K_step_h": {
+  "value": 4.570145664195565,
+  "unit": "h",
+  "inputs": "nonlinear radiative ODE, shroud at plateau",
+  "check": "linear estimate tau ln(10) at mean T",
+  "check_value": "4.71 h",
+  "ok": true
+ },
+ "H4.tvac_span_C": {
+  "value": 65.6,
+  "unit": "K",
+  "inputs": "-22.6 .. +43.0 C (governing units)",
+  "check": "hot from OBC +43, cold from OBC -22.6",
+  "check_value": null,
+  "ok": true
+ },
+ "H4.tvac_cycle_duration_h": {
+  "value": 12.186666666666667,
+  "unit": "h",
+  "inputs": "2 x 65.6 K / 1.0 C/min + 2 x (2.0 h dwell + 3.0 h CPT)",
+  "check": "D1 formula t=2dT/r+2t_dw+2t_f",
+  "check_value": null,
+  "ok": true
+ },
+ "H4.tvac_campaign_duration_h": {
+  "value": 104.74666666666667,
+  "unit": "h",
+  "inputs": "4 cycles + 24 h pump/bake + 8 h set-up + 24 h thermal balance",
+  "check": "days of chamber time",
+  "check_value": "4.4 d",
+  "ok": true
+ },
+ "H4.tvac_campaign_duration_d": {
+  "value": 4.364444444444445,
+  "unit": "d",
+  "inputs": "",
+  "check": "",
+  "check_value": null,
+  "ok": true
+ },
+ "H5.bake_70C_minus_battery_red_K": {
+  "value": -25.0,
+  "unit": "K",
+  "inputs": "MCS red-high 45.0 C vs LSP bake-out 70 C (3 h)",
+  "check": "alternative 60 C/6 h margin -15 K; BPX discharge max 60.0 C",
+  "check_value": null,
+  "ok": true
+ },
+ "H5.bake_70C_minus_bpx_discharge_max_K": {
+  "value": -10.0,
+  "unit": "K",
+  "inputs": "BPX discharge max 60 C vs 70 C",
+  "check": "negative => battery out, or waiver/tailored bake",
+  "check_value": null,
+  "ok": true
+ },
+ "H6.wet_mass_kg": {
+  "value": 12.4,
+  "unit": "kg",
+  "inputs": "prop.yaml sc_dry_mass_kg + propellant_mass_kg",
+  "check": "NUMBER_LOG 12.4 kg; aocs.yaml mass 12.0 dry",
+  "check_value": "12.0",
+  "ok": true
+ },
+ "H6.wet_mass_over_cds_6u_kg": {
+  "value": 0.40000000000000036,
+  "unit": "kg",
+  "inputs": "12.40 - 12.00 (CDS 14.1 Table 1)",
+  "check": "3.3 % over the typical figure; dispenser waiver needed",
+  "check_value": null,
+  "ok": true
+ },
+ "H6.thermal_network_dry_mass_kg": {
+  "value": 11.285555555555558,
+  "unit": "kg",
+  "inputs": "tcs.yaml node masses + battery + prop dry",
+  "check": "vs 12.0 kg budget: difference +0.71 kg (unallocated in network)",
+  "check_value": null,
+  "ok": true
+ },
+ "H6.residual_dipole_Am2": {
+  "value": 0.011180339887498949,
+  "unit": "A m2",
+  "inputs": "aocs.yaml disturbances.residual_dipole_am2",
+  "check": "comment says ~0.011",
+  "check_value": null,
+  "ok": true
+ },
+ "H6.dipole_field_at_1m_axial_nT": {
+  "value": 2.23606797749979,
+  "unit": "nT",
+  "inputs": "mu0 m / (2 pi r^3), r = 1 m",
+  "check": "equatorial value is half",
+  "check_value": "1.12 nT",
+  "ok": true
+ },
+ "H6.dipole_torque_at_30uT_Nm": {
+  "value": 3.3541019662496847e-07,
+  "unit": "N m",
+  "inputs": "|m| B, B = 30 uT",
+  "check": "aocs.yaml quotes ~5e-7 N m at its field",
+  "check_value": null,
+  "ok": true
+ }
+}

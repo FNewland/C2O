@@ -1,0 +1,115 @@
+{
+  "f_imager_updated_Hz": 268.876404239322,
+  "r_imager": 0.9467072835875617,
+  "f_wing_ratio": 1.0514675258527428,
+  "r_wing": 1.0254109058581067,
+  "rows": [
+    {
+      "element": "Rail-end bearing, 10 g axial (yield)",
+      "source": "Ch. 4 WE 4.3",
+      "load": "QS",
+      "MoS_phaseB": 35.63950996924359,
+      "load_ratio": 1.0,
+      "MoS_correlated": 42.96741196309231,
+      "kind": "strength"
+    },
+    {
+      "element": "Rail bending, 17 g lateral X (yield)",
+      "source": "Ch. 5 WE 5.2",
+      "load": "QS",
+      "MoS_phaseB": 14.818378160537543,
+      "load_ratio": 1.0,
+      "MoS_correlated": 17.98205379264505,
+      "kind": "strength"
+    },
+    {
+      "element": "Side-frame web shear, 17 g lateral X (yield)",
+      "source": "Ch. 5 WE 5.2",
+      "load": "QS",
+      "MoS_phaseB": 10.111222119550249,
+      "load_ratio": 1.0,
+      "MoS_correlated": 12.333466543460299,
+      "kind": "strength"
+    },
+    {
+      "element": "Side-frame column between ribs, 10 g axial (buckling)",
+      "source": "Ch. 5 WE 5.3",
+      "load": "QS",
+      "MoS_phaseB": 5.9306676452383975,
+      "load_ratio": 1.0,
+      "MoS_correlated": 7.316801174286077,
+      "kind": "strength"
+    },
+    {
+      "element": "Propulsion-module strut, 10 g axial (yield)",
+      "source": "Ch. 5 WE 5.1",
+      "load": "QS",
+      "MoS_phaseB": 3.8838927835572346,
+      "load_ratio": 1.0,
+      "MoS_correlated": 4.860671340268682,
+      "kind": "strength"
+    },
+    {
+      "element": "-Z deck, ribbed 1.5 + 10.5 mm, under the imager (yield)",
+      "source": "Ch. 6 WE 6.4",
+      "load": "imager",
+      "MoS_phaseB": 8.831483565352466,
+      "load_ratio": 0.9467072835875617,
+      "MoS_correlated": 11.461909275394069,
+      "kind": "strength"
+    },
+    {
+      "element": "Imager joint, lateral case (separation)",
+      "source": "Ch. 7 WE 7.1",
+      "load": "imager",
+      "MoS_phaseB": 1.234692533995478,
+      "load_ratio": 0.9467072835875617,
+      "MoS_correlated": 1.8325873131898716,
+      "kind": "preload"
+    },
+    {
+      "element": "Wing hinge-bracket screws, mu = 0.20 (slip)",
+      "source": "Ch. 7 WE 7.3",
+      "load": "QS",
+      "MoS_phaseB": 0.7752068945006998,
+      "load_ratio": 1.0,
+      "MoS_correlated": 1.1302482734008397,
+      "kind": "preload"
+    },
+    {
+      "element": "Wing hinge-bracket screws (shear, ultimate)",
+      "source": "Ch. 7 WE 7.3",
+      "load": "QS",
+      "MoS_phaseB": 18.60176695438491,
+      "load_ratio": 1.0,
+      "MoS_correlated": 22.522120345261893,
+      "kind": "strength"
+    },
+    {
+      "element": "Capacitor staking bond",
+      "source": "Ch. 7 WE 7.4",
+      "load": "board random",
+      "MoS_phaseB": 62.00920569500851,
+      "load_ratio": 1.0,
+      "MoS_correlated": 74.61104683401021,
+      "kind": "strength"
+    },
+    {
+      "element": "Wing tie line, factor 2 on breaking load (no K_M)",
+      "source": "Ch. 11 WE 11.2",
+      "load": "wing random",
+      "MoS_phaseB": 1.166085986249123,
+      "load_ratio": 1.0254109058581067,
+      "MoS_correlated": 1.1124077907445815,
+      "kind": "noKM"
+    }
+  ],
+  "check_rail_ch4_correlated": 42.9674119630923,
+  "rail_y_random": {
+    "MoS_phaseB_QS": 35.86732088237074,
+    "load_ratio_random_over_QS": 1.1387303585872803,
+    "MoS_phaseB_random": 31.37581276757097,
+    "MoS_correlated_random": 37.85097532108516
+  },
+  "ch11_present": true
+}

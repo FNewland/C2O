@@ -1,0 +1,100 @@
+fit_residual_max                                        3.98082e-16 -        
+sweep_500ohm_n_total                                        1.77121 -        Rsh 500 ohm
+sweep_500ohm_Rs_ohm                                        0.213749 ohm      
+sweep_1e4ohmcm2_n_total                                     1.32113 -        Rsh 331.3 ohm
+sweep_1e4ohmcm2_Rs_ohm                                     0.286241 ohm      
+sweep_1e5ohmcm2_n_total                                     2.53879 -        Rsh 3313 ohm
+sweep_1e5ohmcm2_Rs_ohm                                     0.101813 ohm      
+sweep_1e8ohmcm2_n_total                                     2.67698 -        Rsh 3.313e+06 ohm
+sweep_1e8ohmcm2_Rs_ohm                                    0.0828915 ohm      
+Iph_A                                                      0.519112 A        
+I0_A                                                    8.25726e-19 A        
+n_ideality_total                                            2.53879 -        whole stack; three junctions in series
+n_per_junction_mean                                        0.846265 -        
+Rs_ohm                                                     0.101813 ohm      
+Rs_spec_ohm_cm2                                             3.07273 ohm cm2  
+Rsh_ohm                                                     3313.45 ohm      assumed 1e5 ohm cm2
+Isc_A                                                      0.519096 A        
+Imp_A                                                      0.504308 A        
+Pmp_cell_W                                                  1.21589 W        
+FF                                                         0.867524 -        
+Pmp_areal_W_m2                                              402.878 W/m2     SoA table 403.0
+eta_at_1361                                                0.296016 -        with Kopp-Lean TSI
+implied_reference_irradiance                                 1366.1 W/m2     SoA Pmp / SoA efficiency
+config_cell_power_density                                   401.495 W/m2     
+solver_max_diff_A                                       2.48412e-15 A        Newton vs Lambert-W
+model_Vmp_V                                                   2.411 V        
+model_Imp_A                                                0.504308 A        
+model_Pmp_W                                                 1.21589 W        
+model_Voc_V                                                     2.7 V        
+model_Isc_A                                                0.519096 A        
+Pmp_change_Rsh_minus10pct                              -0.000160243 -        
+Pmp_change_Rsh_div10                                     -0.0129743 -        
+Pmp_change_Rs_x2                                         -0.0212711 -        
+I_at_minus5V_A                                             0.520605 A        single-diode, no breakdown term
+P_Voc_from_diode_eq_V                                           2.7 V        n Vt ln((Iph - Voc/Rsh)/I0 + 1)
+P_Voc_ideal_Iph_over_I0_V                                    2.7001 V        neglecting the shunt term
+P_dVoc_half_sun_per_junction_n1_V                         0.0179879 V        
+P_dVoc_half_sun_fitted_V                                  0.0456676 V        
+ratio_Imp_Isc_data                                         0.971512 -        
+ratio_Vmp_Voc_data                                         0.892963 -        
+ratio_Imp_Isc_ideal_n3                                     0.968952 -        ideal diode n=3, no resistances
+ratio_Vmp_Voc_ideal_n3                                      0.89988 -        
+power_factor_65C_config                                       0.926 -        
+Vmp_65C_EXT_V                                                2.1816 V        
+Jmp_65C_EXT_mA_cm2                                            17.08 mA/cm2   
+implied_power_coeff_per_K                                -0.0019731 1/K      dVmp/Vmp + dJmp/Jmp
+Pmp_65C_EXT_ratio                                          0.924888 -        
+dVoc_dT_ideal_V_per_K                                   -0.00492632 V/K      (Voc - sum Eg - 3*gamma*kT/q)/T, gamma=3, n_i=1
+dVoc_ideal_over_EXT_S3_09                                  0.821053 -        
+dVoc_dT_ideal_without_T3                                -0.00415076 V/K      neglecting the T^3 prefactor
+T+28_Vmp_V                                                    2.411 V        
+T+28_Pmp_W                                                  1.21589 W        
+T+28_Voc_V                                                      2.7 V        
+T+65_Vmp_V                                                  2.17495 V        
+T+65_Pmp_W                                                  1.11313 W        
+T+65_Voc_V                                                    2.478 V        
+T-60_Vmp_V                                                  2.98475 V        
+T-60_Pmp_W                                                  1.44451 W        
+T-60_Voc_V                                                    3.228 V        
+model_power_coeff_per_K                                 -0.00228419 1/K      config -0.002
+model_dVmp_dT_V_per_K                                   -0.00637969 V/K      EXT-S3-02 -0.0062
+model_power_coeff_ideal_dVoc_per_K                      -0.00183268 1/K      with the ideal dVoc/dT
+model_dVmp_dT_ideal_dVoc_V_per_K                         -0.0053415 V/K      
+T_for_minus10pct_Pmp_C                                           78 degC     
+am0_table_integral_W_m2                                     1342.91 W/m2     0.205-2.95 um
+cutoff_InGaP_nm                                             666.582 nm       
+cutoff_GaAs_nm                                              873.128 nm       
+cutoff_Ge_nm                                                1850.51 nm       
+J_ideal_InGaP_mA_cm2                                        23.7785 mA/cm2   QE = 1 within the band, spectrum scaled to 1361
+J_ideal_GaAs_mA_cm2                                         14.5685 mA/cm2   QE = 1 within the band, spectrum scaled to 1361
+J_ideal_Ge_mA_cm2                                           42.0373 mA/cm2   QE = 1 within the band, spectrum scaled to 1361
+J_ideal_limiting_mA_cm2                                     14.5685 mA/cm2   
+Jsc_over_ideal_limit                                        1.18063 -        effective EQE of the limiting junction
+Ge_excess_ratio                                              2.8855 -        
+J_matched_ideal_mA_cm2                                      19.1735 mA/cm2   top thinned so top = middle
+top_absorbed_fraction_x                                    0.806336 -        
+Jsc_over_matched_ideal                                     0.897072 -        
+stack_current_change_blue_plus5                           0.0120089 -        +/-5 % irradiance below the InGaP edge, matched stack
+stack_current_change_blue_minus5                              -0.05 -        +/-5 % irradiance below the InGaP edge, matched stack
+  SoA 3G30-Adv      FF 0.868  Pmp  402.9 W/m2  Pmp/eta  1365.7
+  SoA 4G32-Adv      FF 0.828  Pmp  431.0 W/m2  Pmp/eta  1368.1
+  SoA TJ 3G28C      FF 0.855  Pmp  382.5 W/m2  Pmp/eta  1366.1
+  SoA ZTJ           FF 0.838  Pmp  397.6 W/m2  Pmp/eta  1348.0
+  SoA ZTJ+          FF 0.865  Pmp  397.9 W/m2  Pmp/eta  1353.5
+  SoA ZTJ Omega     FF 0.859  Pmp  408.2 W/m2  Pmp/eta  1351.8
+  SoA Z4J           FF 0.859  Pmp  407.1 W/m2  Pmp/eta  1300.6
+  SoA IMM-alpha     FF 0.847  Pmp  433.1 W/m2  Pmp/eta  1353.5
+  SoA ZTJM          FF 0.844  Pmp  392.7 W/m2  Pmp/eta  1331.2
+  SoA XTJ           FF 0.855  Pmp  399.6 W/m2  Pmp/eta  1354.7
+  SoA XTJ-Prime     FF 0.846  Pmp  415.9 W/m2  Pmp/eta  1354.6
+  SoA XTE-SF        FF 0.847  Pmp  433.4 W/m2  Pmp/eta  1346.1
+  SoA XTE-HF        FF 0.865  Pmp  433.3 W/m2  Pmp/eta  1349.7
+  SoA XTE-LILT      FF 0.858  Pmp  427.9 W/m2  Pmp/eta  1354.0
+  SoA UTJ           FF 0.844  Pmp  384.9 W/m2  Pmp/eta  1355.4
+  SoA TASC          FF 0.760  Pmp  613.2 W/m2  Pmp/eta  2271.1
+  SoA ITJ           FF 0.838  Pmp  363.2 W/m2  Pmp/eta  1355.2
+  SoA Silicon S 32  FF 0.797  Pmp  229.2 W/m2  Pmp/eta  1364.0
+soa_FF_range                                       0.76042, 0.86752 -        
+one_U_face_Si_S32_W                                         1.83322 W        0.01 m2 face, 80 % packing, BOL 28 C
+one_U_face_TJ_3G30_W                                        3.22302 W        0.01 m2 face, 80 % packing, BOL 28 C

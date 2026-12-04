@@ -1,0 +1,18 @@
+schema: c2o.data_manifest/1
+# Every data file shipped with c2o_thermnet: file, description, source, licence, SHA-256.
+# The tool never downloads data at run time (TOOL_MAP principle 9).
+tables:
+  environments:
+    file: environments.yaml
+    description: Orbital thermal environment presets (solar flux, albedo, OLR) with the source of each row
+    source: "sim/configs/eosat1/simulation.yaml; docs/plan_2026-11/THERMAL_MODEL.md; NASA/TM-2001-211221 Table 4.2.3-3 as transcribed by books/S2 (checked 2026-12-01)"
+    licence: "MIT (values are facts cited from public NASA and C2O sources)"
+    sha256: d3c4c19289fb271c70aabbfb3a0ee5036ee597c97832df477ddd3096066e5a7d
+    date: 2026-12-04
+  constants:
+    file: constants.yaml
+    description: Array reference flux and MPPT efficiency; NASA-CR-134477 Eq. (4-14) MLI coefficients
+    source: "sim/.../models/eps_basic.py default (read as text); NASA-CR-134477 section 4.1.6.2 as read by books/S2"
+    licence: "MIT (values are facts cited from public sources)"
+    sha256: 49acd2d1eb0e0aa304ccd940bdde413a446a138499c7a56210324faeecc3967b
+    date: 2026-12-04

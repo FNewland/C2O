@@ -1,0 +1,533 @@
+{
+  "WE6_1": {
+    "dv_m_s": 34.32,
+    "check_linearised_m_s": 33.94,
+    "sensitivity_km_per_m_s": 3.58,
+    "local_sensitivity_at_513_km_per_m_s": 3.62,
+    "v_circ_513_m_s": 7605.4
+  },
+  "burns": {
+    "n_burns": 6,
+    "dv_each_m_s": 5.72,
+    "perigee_after_each_km": [
+      513.0,
+      492.3,
+      471.7,
+      451.2,
+      430.7,
+      410.3,
+      390.0
+    ],
+    "check_single_impulse_perigee_km": 390.0,
+    "thrust_eol_n": 0.14,
+    "burn_time_at_0p22N_s": 319.0,
+    "burn_time_at_0p15N_s": 467.0,
+    "burn_time_at_eol_thrust_s": 501.0,
+    "mass_before_disposal_kg": 12.255,
+    "arc_deg_319s": 20.2,
+    "cosine_loss_pct_319s": 0.52,
+    "arc_deg_480s": 30.4,
+    "cosine_loss_pct_480s": 1.17,
+    "period_min": 94.9,
+    "P9_single_burn_s": 3005.0,
+    "P9_single_burn_arc_deg": 190.0,
+    "P9_single_burn_efficiency": 0.601
+  },
+  "perigee_table": [
+    {
+      "hp_km": 200,
+      "dv_m_s": 88.89,
+      "life_mean_yr": 0.067,
+      "life_solmin_yr": 0.191
+    },
+    {
+      "hp_km": 210,
+      "dv_m_s": 85.97,
+      "life_mean_yr": 0.085,
+      "life_solmin_yr": 0.242
+    },
+    {
+      "hp_km": 220,
+      "dv_m_s": 83.05,
+      "life_mean_yr": 0.106,
+      "life_solmin_yr": 0.303
+    },
+    {
+      "hp_km": 230,
+      "dv_m_s": 80.14,
+      "life_mean_yr": 0.131,
+      "life_solmin_yr": 0.374
+    },
+    {
+      "hp_km": 240,
+      "dv_m_s": 77.24,
+      "life_mean_yr": 0.16,
+      "life_solmin_yr": 0.458
+    },
+    {
+      "hp_km": 250,
+      "dv_m_s": 74.34,
+      "life_mean_yr": 0.195,
+      "life_solmin_yr": 0.556
+    },
+    {
+      "hp_km": 260,
+      "dv_m_s": 71.45,
+      "life_mean_yr": 0.233,
+      "life_solmin_yr": 0.667
+    },
+    {
+      "hp_km": 270,
+      "dv_m_s": 68.56,
+      "life_mean_yr": 0.277,
+      "life_solmin_yr": 0.792
+    },
+    {
+      "hp_km": 280,
+      "dv_m_s": 65.68,
+      "life_mean_yr": 0.327,
+      "life_solmin_yr": 0.935
+    },
+    {
+      "hp_km": 290,
+      "dv_m_s": 62.8,
+      "life_mean_yr": 0.384,
+      "life_solmin_yr": 1.097
+    },
+    {
+      "hp_km": 300,
+      "dv_m_s": 59.93,
+      "life_mean_yr": 0.448,
+      "life_solmin_yr": 1.28
+    },
+    {
+      "hp_km": 310,
+      "dv_m_s": 57.06,
+      "life_mean_yr": 0.519,
+      "life_solmin_yr": 1.482
+    },
+    {
+      "hp_km": 320,
+      "dv_m_s": 54.2,
+      "life_mean_yr": 0.597,
+      "life_solmin_yr": 1.707
+    },
+    {
+      "hp_km": 330,
+      "dv_m_s": 51.34,
+      "life_mean_yr": 0.685,
+      "life_solmin_yr": 1.957
+    },
+    {
+      "hp_km": 340,
+      "dv_m_s": 48.49,
+      "life_mean_yr": 0.782,
+      "life_solmin_yr": 2.236
+    },
+    {
+      "hp_km": 350,
+      "dv_m_s": 45.65,
+      "life_mean_yr": 0.891,
+      "life_solmin_yr": 2.546
+    },
+    {
+      "hp_km": 360,
+      "dv_m_s": 42.81,
+      "life_mean_yr": 1.012,
+      "life_solmin_yr": 2.892
+    },
+    {
+      "hp_km": 370,
+      "dv_m_s": 39.97,
+      "life_mean_yr": 1.147,
+      "life_solmin_yr": 3.276
+    },
+    {
+      "hp_km": 380,
+      "dv_m_s": 37.14,
+      "life_mean_yr": 1.295,
+      "life_solmin_yr": 3.701
+    },
+    {
+      "hp_km": 390,
+      "dv_m_s": 34.32,
+      "life_mean_yr": 1.459,
+      "life_solmin_yr": 4.169
+    },
+    {
+      "hp_km": 400,
+      "dv_m_s": 31.5,
+      "life_mean_yr": 1.639,
+      "life_solmin_yr": 4.682
+    },
+    {
+      "hp_km": 410,
+      "dv_m_s": 28.69,
+      "life_mean_yr": 1.834,
+      "life_solmin_yr": 5.239
+    },
+    {
+      "hp_km": 420,
+      "dv_m_s": 25.88,
+      "life_mean_yr": 2.045,
+      "life_solmin_yr": 5.842
+    },
+    {
+      "hp_km": 430,
+      "dv_m_s": 23.07,
+      "life_mean_yr": 2.273,
+      "life_solmin_yr": 6.494
+    },
+    {
+      "hp_km": 440,
+      "dv_m_s": 20.28,
+      "life_mean_yr": 2.52,
+      "life_solmin_yr": 7.2
+    },
+    {
+      "hp_km": 450,
+      "dv_m_s": 17.48,
+      "life_mean_yr": 2.786,
+      "life_solmin_yr": 7.961
+    },
+    {
+      "hp_km": 460,
+      "dv_m_s": 14.69,
+      "life_mean_yr": 3.072,
+      "life_solmin_yr": 8.778
+    },
+    {
+      "hp_km": 470,
+      "dv_m_s": 11.91,
+      "life_mean_yr": 3.379,
+      "life_solmin_yr": 9.654
+    },
+    {
+      "hp_km": 480,
+      "dv_m_s": 9.13,
+      "life_mean_yr": 3.707,
+      "life_solmin_yr": 10.592
+    },
+    {
+      "hp_km": 490,
+      "dv_m_s": 6.36,
+      "life_mean_yr": 4.058,
+      "life_solmin_yr": 11.593
+    },
+    {
+      "hp_km": 500,
+      "dv_m_s": 3.59,
+      "life_mean_yr": 4.431,
+      "life_solmin_yr": 12.661
+    },
+    {
+      "hp_km": 510,
+      "dv_m_s": 0.83,
+      "life_mean_yr": 4.828,
+      "life_solmin_yr": 13.793
+    },
+    {
+      "hp_km": 513,
+      "dv_m_s": 0.0,
+      "life_mean_yr": 4.951,
+      "life_solmin_yr": 14.145
+    }
+  ],
+  "WE6_2": {
+    "residual_mean_yr": 1.46,
+    "residual_solmin_yr": 4.17,
+    "perigee_for_5yr_solmin_km": 405.8,
+    "dv_for_5yr_solmin_m_s": 29.87,
+    "prop_yaml_quote": "405 km / 30.1 m/s",
+    "margin_solmin_pct_at_390": 16.6,
+    "perigee_200_dv_m_s": 88.89,
+    "perigee_200_life_mean_yr": 0.067,
+    "perigee_200_life_solmin_yr": 0.191,
+    "direct_reentry_perigee_50km_dv_m_s": 133.4
+  },
+  "WE6_3": {
+    "capability_mean_isp_m_s": 66.9,
+    "share_of_capability_pct": 51.3,
+    "share_of_required_64p1_pct": 53.5,
+    "prop_disposal_isp196_kg": 0.217,
+    "prop_disposal_isp205_kg": 0.207,
+    "reserve_1p1_m_s": 37.8,
+    "dragmakeup_2yr_design_m_s": 15.1,
+    "overrun_20pct_2yr_m_s": 3.02,
+    "budget_margin_mean_isp_m_s": 2.8,
+    "budget_margin_blowdown_m_s": 1.7,
+    "extension_1yr_dragmakeup_m_s": 7.56,
+    "extension_1yr_dragmakeup_plus_margins_m_s": 8.73,
+    "margin_after_1yr_extension_mean_isp_m_s": -5.93,
+    "margin_after_1yr_extension_blowdown_m_s": -7.03,
+    "overrun_20pct_left_mean_isp_m_s": -0.22
+  },
+  "WE6_4": {
+    "sails": {
+      "1.0 m2 / 0.25 kg class": {
+        "f1.0": {
+          "B_kg_m2": 5.2,
+          "life_mean_yr": 0.331,
+          "life_solmin_yr": 0.945,
+          "area_time_post_mission_solmin_m2yr": 1.011
+        },
+        "f0.5": {
+          "B_kg_m2": 9.77,
+          "life_mean_yr": 0.621,
+          "life_solmin_yr": 1.774,
+          "area_time_post_mission_solmin_m2yr": 1.011
+        },
+        "f0.38": {
+          "B_kg_m2": 12.37,
+          "life_mean_yr": 0.786,
+          "life_solmin_yr": 2.247,
+          "area_time_post_mission_solmin_m2yr": 1.011
+        }
+      },
+      "2.2 m2 / 0.285 kg class": {
+        "f1.0": {
+          "B_kg_m2": 2.46,
+          "life_mean_yr": 0.156,
+          "life_solmin_yr": 0.447,
+          "area_time_post_mission_solmin_m2yr": 1.014
+        },
+        "f0.5": {
+          "B_kg_m2": 4.77,
+          "life_mean_yr": 0.303,
+          "life_solmin_yr": 0.867,
+          "area_time_post_mission_solmin_m2yr": 1.014
+        },
+        "f0.38": {
+          "B_kg_m2": 6.16,
+          "life_mean_yr": 0.392,
+          "life_solmin_yr": 1.119,
+          "area_time_post_mission_solmin_m2yr": 1.014
+        }
+      }
+    },
+    "sail_area_needed_for_5yr_solmin_m2": {
+      "f1.0": 0.132,
+      "f0.5": 0.264,
+      "f0.38": 0.348
+    },
+    "natural_solmin_yr": 14.15,
+    "propulsive_post_mission_area_time_solmin_m2yr": 0.292,
+    "natural_post_mission_area_time_solmin_m2yr": 0.99,
+    "check_one_over_B_scaling": "lifetime proportional to B for a fixed density profile",
+    "sweep_f0p5": [
+      {
+        "S_m2": 0.0,
+        "life_mean_yr": 5.055,
+        "life_solmin_yr": 14.444
+      },
+      {
+        "S_m2": 0.25,
+        "life_mean_yr": 1.815,
+        "life_solmin_yr": 5.185
+      },
+      {
+        "S_m2": 0.5,
+        "life_mean_yr": 1.106,
+        "life_solmin_yr": 3.16
+      },
+      {
+        "S_m2": 0.75,
+        "life_mean_yr": 0.795,
+        "life_solmin_yr": 2.272
+      },
+      {
+        "S_m2": 1.0,
+        "life_mean_yr": 0.621,
+        "life_solmin_yr": 1.774
+      },
+      {
+        "S_m2": 1.25,
+        "life_mean_yr": 0.509,
+        "life_solmin_yr": 1.455
+      },
+      {
+        "S_m2": 1.5,
+        "life_mean_yr": 0.432,
+        "life_solmin_yr": 1.233
+      },
+      {
+        "S_m2": 1.75,
+        "life_mean_yr": 0.374,
+        "life_solmin_yr": 1.07
+      },
+      {
+        "S_m2": 2.0,
+        "life_mean_yr": 0.331,
+        "life_solmin_yr": 0.945
+      },
+      {
+        "S_m2": 2.25,
+        "life_mean_yr": 0.296,
+        "life_solmin_yr": 0.846
+      },
+      {
+        "S_m2": 2.5,
+        "life_mean_yr": 0.268,
+        "life_solmin_yr": 0.766
+      },
+      {
+        "S_m2": 2.75,
+        "life_mean_yr": 0.245,
+        "life_solmin_yr": 0.7
+      },
+      {
+        "S_m2": 3.0,
+        "life_mean_yr": 0.225,
+        "life_solmin_yr": 0.644
+      },
+      {
+        "S_m2": 3.25,
+        "life_mean_yr": 0.209,
+        "life_solmin_yr": 0.597
+      },
+      {
+        "S_m2": 3.5,
+        "life_mean_yr": 0.194,
+        "life_solmin_yr": 0.556
+      },
+      {
+        "S_m2": 3.75,
+        "life_mean_yr": 0.182,
+        "life_solmin_yr": 0.52
+      },
+      {
+        "S_m2": 4.0,
+        "life_mean_yr": 0.171,
+        "life_solmin_yr": 0.488
+      },
+      {
+        "S_m2": 4.25,
+        "life_mean_yr": 0.161,
+        "life_solmin_yr": 0.461
+      },
+      {
+        "S_m2": 4.5,
+        "life_mean_yr": 0.153,
+        "life_solmin_yr": 0.436
+      },
+      {
+        "S_m2": 4.75,
+        "life_mean_yr": 0.145,
+        "life_solmin_yr": 0.414
+      },
+      {
+        "S_m2": 5.0,
+        "life_mean_yr": 0.138,
+        "life_solmin_yr": 0.393
+      }
+    ],
+    "P3_massless_sail": {
+      "B_needed_kg_m2": 27.5,
+      "A_eff_needed_m2": 0.198,
+      "added_eff_area_m2": 0.128,
+      "deployed_f0p5_m2": 0.26,
+      "deployed_f0p38_m2": 0.34
+    }
+  },
+  "decision_matrix": {
+    "criteria": [
+      [
+        "Meets 5 yr at solar minimum with margin",
+        0.25
+      ],
+      [
+        "Probability of successful disposal",
+        0.2
+      ],
+      [
+        "Collision cross-section x time after mission",
+        0.15
+      ],
+      [
+        "Mass and volume on a full 6U",
+        0.15
+      ],
+      [
+        "Independence from a working bus at end of life",
+        0.1
+      ],
+      [
+        "Re-use of existing hardware and cards",
+        0.1
+      ],
+      [
+        "Flight heritage of the device class",
+        0.05
+      ]
+    ],
+    "scores": {
+      "Propulsive (baseline)": [
+        4,
+        3,
+        5,
+        5,
+        2,
+        5,
+        4
+      ],
+      "Drag sail 2.2 m2": [
+        4,
+        3,
+        2,
+        3,
+        4,
+        2,
+        4
+      ],
+      "Propulsive + sail backup": [
+        5,
+        5,
+        3,
+        2,
+        4,
+        3,
+        4
+      ],
+      "Natural decay only": [
+        1,
+        5,
+        1,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "weighted": {
+      "Propulsive (baseline)": 4.0,
+      "Drag sail 2.2 m2": 3.15,
+      "Propulsive + sail backup": 3.9,
+      "Natural decay only": 3.4
+    },
+    "gate_5yr_solmin": {
+      "Propulsive (baseline)": true,
+      "Drag sail 2.2 m2": true,
+      "Propulsive + sail backup": true,
+      "Natural decay only": false
+    },
+    "check_weights_sum": 1.0
+  },
+  "WE6_5": {
+    "units_R_2yr": {
+      "Propulsion (latch valves, thruster, catbed heater, drivers)": 0.96,
+      "AOCS for inertial hold (star tracker, gyro, 3 of 4 wheels)": 0.98,
+      "EPS (battery, regulation, propulsion line)": 0.99,
+      "OBC (cold-redundant pair)": 0.995,
+      "TT&C commanding (two transponders)": 0.995,
+      "No disabling debris or meteoroid impact": 0.998
+    },
+    "P_disposal_2yr": 0.92,
+    "check_logsum": 0.92,
+    "P_disposal_1yr_midmission": 0.959,
+    "P_disposal_3yr_extension": 0.883,
+    "P_disposal_2p5yr": 0.901,
+    "t_at_P0p90_yr": 2.54,
+    "propulsion_needed_for_3yr_P0p90": 0.9589,
+    "propulsion_R2_equiv_for_3yr": 0.9724
+  }
+}

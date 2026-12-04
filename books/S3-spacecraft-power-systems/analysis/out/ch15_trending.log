@@ -1,0 +1,21 @@
+sun_distance_factor_range_pct            6.91297 % peak to peak over the year
+raw_generation_min_W                     47.035 W 
+raw_generation_max_W                     52.92 W 
+rate_a_90d_pct_per_yr                    0.793071 %/yr 
+rate_a_90d_se_pct_per_yr                 0.452359 %/yr 
+rate_b_90d_pct_per_yr                    -19.4055 %/yr 
+rate_c_90d_pct_per_yr                    -40.0677 %/yr 
+rate_a_180d_pct_per_yr                   0.830848 %/yr 
+rate_a_180d_se_pct_per_yr                0.165464 %/yr 
+rate_b_180d_pct_per_yr                   -11.4328 %/yr 
+rate_c_180d_pct_per_yr                   -13.4276 %/yr 
+rate_a_365d_pct_per_yr                   0.977627 %/yr 
+rate_a_365d_se_pct_per_yr                0.053727 %/yr 
+rate_b_365d_pct_per_yr                   5.26991 %/yr 
+rate_c_365d_pct_per_yr                   8.20978 %/yr 
+stringA_5pct_yield_step_pct              2.5 % 
+stringA_step_in_sigma_daily              8.33333  one day's value
+stringA_step_in_sigma_string             16.6667  string-A yield channel alone
+projected_age_3yr                        0.970671  from the 1-year fit
+projected_age_3yr_2sigma_low             0.967448  
+config_age_3yr                           0.9175  

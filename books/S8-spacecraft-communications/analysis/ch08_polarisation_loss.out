@@ -1,0 +1,17 @@
+linear_vs_circular_closed_db          3.010
+linear_vs_circular_jones_db           3.010
+ar_equal_for_0p3_db                   2.296
+ar_sc_for_0p3_with_gs1_db             3.644
+cross_pol_AR1_vs_AR1_db              18.815
+lin_lin_loss_35deg_db                 1.767
+vswr_for_0p3_db                       1.697
+two_vswr1p5_worst_ml_db               0.695
+   {'ar_sc_db': 1.0, 'ar_gs_db': 1.0, 'worst_db': 0.057, 'best_db': -0.0, 'worst_jones_db': 0.057}
+   {'ar_sc_db': 3.0, 'ar_gs_db': 1.0, 'worst_db': 0.225, 'best_db': 0.055, 'worst_jones_db': 0.225}
+   {'ar_sc_db': 6.0, 'ar_gs_db': 1.0, 'worst_db': 0.637, 'best_db': 0.305, 'worst_jones_db': 0.637}
+Faraday {'10TECU_437.5': 35.3, '10TECU_2025.0': 1.6, '10TECU_2200.0': 1.4, '100TECU_437.5': 353.2, '100TECU_2025.0': 16.5, '100TECU_2200.0': 14.0}
+  VSWR 1.2 {'gamma': 0.091, 'rl_db': 20.828, 'ml_db': 0.036}
+  VSWR 1.5 {'gamma': 0.2, 'rl_db': 13.979, 'ml_db': 0.177}
+  VSWR 1.73 {'gamma': 0.267, 'rl_db': 11.457, 'ml_db': 0.322}
+  VSWR 2.0 {'gamma': 0.333, 'rl_db': 9.542, 'ml_db': 0.512}
+  VSWR 3.0 {'gamma': 0.5, 'rl_db': 6.021, 'ml_db': 1.249}

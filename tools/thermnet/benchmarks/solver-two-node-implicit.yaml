@@ -1,0 +1,26 @@
+schema: c2o.benchmark/1
+id: solver-two-node-implicit
+title: Two nodes (100 and 300 J/K, G 0.5 W/K, 350/250 K) after 200 s, implicit Euler, dt 0.1 s
+method: c2o_thermnet.benchcases:two_node_network
+inputs:
+  C1: 100.0
+  C2: 300.0
+  G: 0.5
+  T1_0: 350 K
+  T2_0: 250 K
+  t: 200 s
+  method: implicit
+  dt: 0.1 s
+input_dims:
+  T1_0: temperature
+  T2_0: temperature
+  t: time
+  dt: time
+output_unit: K
+expected: 294.769785
+tolerance:
+  abs: 0.02
+citation: 'closed form: T1 = Tm + dT0 C2/(C1+C2) exp(-t/tau), tau = C1 C2/(G (C1+C2))'
+status: closed form
+note: first-order step error about 0.009 K at dt 0.1 s
+date_checked: '2026-12-04'

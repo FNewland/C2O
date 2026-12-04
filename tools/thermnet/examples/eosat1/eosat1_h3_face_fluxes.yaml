@@ -1,0 +1,21 @@
+schema: c2o.thermnet.orbit/1
+title: "EOSAT-1 body faces, orbit-average absorbed heat, beta -31.2 deg (books/S2 NUMBERS H3)"
+note: >
+  Nominal environment, nadir attitude, cells extracting (K = 291.2 W/m2 from the eps.yaml
+  loss stack), 3600 phase points, wings excluded. The steady solution is only there to
+  give the case a temperature field; the numbers checked are the face loads.
+network: eosat1
+orbit: {from: eosat1, beta: "-31.2 deg", n_phase: 3600}
+environment: nominal
+array: eosat1
+wings: false
+analysis: steady
+report_nodes: [panel_px, panel_mx, panel_py, panel_my, panel_pz, panel_mz]
+expect:
+  q_abs_total_w: [62.652, 0.005]       # H3 body total 62.65 W
+  panel_px.q_abs_w: [18.502, 0.001]
+  panel_py.q_abs_w: [2.818, 0.001]
+  panel_my.q_abs_w: [12.840, 0.001]
+  panel_pz.q_abs_w: [4.954, 0.001]
+  panel_mz.q_abs_w: [5.036, 0.001]
+  sunlit_fraction: [0.6458, 0.0001]

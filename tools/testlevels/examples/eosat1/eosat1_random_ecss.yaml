@@ -1,0 +1,6 @@
+schema: c2o.testlevels.random/1
+title: EOSAT-1 random vibration by ECSS-E-ST-10-03C (element levels, no workmanship floor)
+environment: spx_rpug_v11_environment.yaml
+standard: ecss
+models: [qualification, protoflight, acceptance]
+workmanship_floor: false

@@ -1,0 +1,237 @@
+{
+ "A_contacts": {
+  "passes_per_day": 51.5,
+  "passes_ge10_per_day": 42.0,
+  "mean_pass_min": 7.375404530744336,
+  "sum_of_pass_durations_s_day": 22790.0,
+  "union_contact_5deg_s_day": 19775.0,
+  "union_contact_10deg_s_day": 14320.0,
+  "duty_5deg": 0.22887731481481483,
+  "duty_10deg": 0.16574074074074074,
+  "frame_efficiency": 0.868073047858942,
+  "user_rate_high_bps": 109734.85012594458,
+  "user_rate_low_bps": 12510.668765743072,
+  "capacity_high_refined_mb_day": 196.4253817254408,
+  "capacity_low_refined_mb_day": 30.92480935532116,
+  "capacity_high_H5_upper_mb_day": 370.8,
+  "check_overlap_s_day": 3015.0
+ },
+ "B_ladder_mb_day": {
+  "decoded_records": 48.0,
+  "soft_bits": 256.0,
+  "burst_snippets_all": 5120.0,
+  "continuous_iq": 33177.6
+ },
+ "B_shares": {
+  "decoded_records": {
+   "of_low": 1.552151848326294,
+   "of_high": 0.24436760452421255
+  },
+  "soft_bits": {
+   "of_low": 8.278143191073568,
+   "of_high": 1.3032938907958003
+  },
+  "burst_snippets_all": {
+   "of_low": 165.56286382147135,
+   "of_high": 26.065877815916004
+  },
+  "continuous_iq": {
+   "of_low": 1072.8473575631342,
+   "of_high": 168.9068882471357
+  }
+ },
+ "B_misc": {
+  "snippet_bytes": 5120.0,
+  "iq_mb_per_orbit": 2177.007874015748,
+  "orbits_to_fill_store_iq": 9.186921296296298,
+  "segment_mb": 2500.0,
+  "days_decoded_in_segment": 52.083333333333336,
+  "orbits_decoded_in_segment": 793.7500000000001,
+  "iq_seconds_per_day_in_20pct_high": 102.30488631533373,
+  "decoded_duty_fitting_low": 0.6442668615691908,
+  "check_snippet_fraction_affordable_high": 0.028989332368250152
+ },
+ "B_imager": {
+  "image_s_at_128k": 262.144,
+  "image_s_at_user_high": 305.77735296935293,
+  "ais_day_in_images": 11.444091796875,
+  "record32_share_high": 0.16291173634947503,
+  "uplink_4MB_bitstream_s": 8000.0,
+  "uplink_passes": 18.07810443176832
+ },
+ "C_bandpass": {
+  "band_hz": [
+   156000000.0,
+   163000000.0
+  ],
+  "bandwidth_hz": 7000000.0,
+  "n_max": 23,
+  "windows_first6": [
+   [
+    1,
+    326.0,
+    Infinity
+   ],
+   [
+    2,
+    163.0,
+    312.0
+   ],
+   [
+    3,
+    108.66666666666667,
+    156.0
+   ],
+   [
+    4,
+    81.5,
+    104.0
+   ],
+   [
+    5,
+    65.2,
+    78.0
+   ],
+   [
+    6,
+    54.333333333333336,
+    62.4
+   ]
+  ],
+  "windows_last3": [
+   [
+    21,
+    15.523809523809524,
+    15.6
+   ],
+   [
+    22,
+    14.818181818181818,
+    14.857142857142856
+   ],
+   [
+    23,
+    14.173913043478262,
+    14.181818181818182
+   ]
+  ],
+  "chosen_n": 8,
+  "window_mhz": [
+   40.75,
+   44.57142857142858
+  ],
+  "fs_chosen_hz": 42660714.28571428,
+  "alias_ais1_hz": 8667857.142857134,
+  "alias_ais2_hz": 8617857.142857134,
+  "alias_ch75_hz": 13867857.142857134,
+  "alias_ch76_hz": 13817857.142857134,
+  "spectral_inversion": true,
+  "lowpass_nyquist_hz": 326000000.0,
+  "min_complex_rate_two_ais_with_doppler_hz": 82620.0,
+  "n_max_window_width_hz": 7905.138339919969,
+  "n_max_half_width_frac": 0.0002787844995817887,
+  "sampled_band_edges_hz": [
+   7642857.142857134,
+   14642857.142857134
+  ],
+  "zone8_edges_hz": [
+   149312500.0,
+   170642857.14285713
+  ],
+  "zone7_overlay_hz": [
+   135625000.0,
+   142625000.0
+  ],
+  "zone9_overlay_hz": [
+   178285714.28571427,
+   185285714.28571427
+  ],
+  "check_zone7_alias_hz": [
+   7642857.142857149,
+   14642857.14285715
+  ],
+  "check_zone9_alias_hz": [
+   7642857.142857134,
+   14642857.142857134
+  ]
+ },
+ "C_jitter": {
+  "snr_1ps_162MHz_db": 59.84610234198507,
+  "snr_10ps_162MHz_db": 39.84610234198508
+ },
+ "D_adc": {
+  "noise_25khz_dbm": -129.24535425241783,
+  "strongest_dbm": -93.75,
+  "headroom_db": 12.0,
+  "in_band_spread_db": 16.25,
+  "required_snr_in_25khz_db": 57.495354252417826,
+  "adc_snr_in_25khz_db": {
+   "ideal12_61M44": 104.89481202687438,
+   "enob10_61M44": 92.85481202687436,
+   "enob10_1M92": 77.8033122436753,
+   "ideal8_1M92": 65.7633122436753,
+   "ideal16_10M": 121.09029995663981
+  },
+  "processing_gain_61M44_to_48k_db": 31.072099696478684,
+  "processing_gain_61M44_to_25kHz_db": 30.89481202687437,
+  "min_enob_at_1M92": 6.626585051286134,
+  "degradation_adc_10db_below_db": 0.41392685158225073,
+  "check_snr_formula_12bit_db": 74.0
+ },
+ "E_ddc": {
+  "fs_in": 1920000.0,
+  "R_cic": 10,
+  "N_cic": 4,
+  "R_fir": 4,
+  "fs_out": 48000.0,
+  "fs_after_cic": 192000.0,
+  "cic_droop_12k5_db": -0.24015321332175726,
+  "cic_droop_numeric_db": -0.24015321332175926,
+  "cic_alias_att_db": -92.31397074730886,
+  "cic_bit_growth_bits": 13.287712379549449,
+  "cic_impulse_len": 37
+ },
+ "F_processing": {
+  "macs_per_channel_per_s": 18720000.0,
+  "channels": 4,
+  "total_macs_per_s": 74880000.0,
+  "dsp_slices_at_100MHz": 0.7488,
+  "with_longrange_8ch_macs": 149760000.0
+ },
+ "G_power": {
+  "lna_w": 0.56,
+  "rfic_core_w": 0.34450000000000003,
+  "rfic_io_w": 0.05,
+  "fpga_w": 1.5,
+  "mem_osc_w": 0.3,
+  "sum_loads_w": 2.7545,
+  "dcdc_eff": 0.85,
+  "dc_input_w": 3.2405882352941178,
+  "margin_to_E1_w": 0.25941176470588223,
+  "margin_to_E1_pct": 8.005082592121978,
+  "fpga_w_that_reaches_E1": 1.7205,
+  "standby_w": 0.9411764705882354,
+  "thermal_dissipation_w": 3.2405882352941178
+ },
+ "H_seu": {
+  "config_bits": 30000000.0,
+  "upsets_per_day": 3.0,
+  "essential_upsets_per_day": 0.30000000000000004,
+  "mean_time_between_essential_upsets_h": 79.99999999999999,
+  "scrub_period_s": 60.0,
+  "fraction_time_corrupted": 0.00010416666666666669,
+  "messages_lost_per_day_at_1e6": 104.16666666666669,
+  "frames_per_scrub_bits_per_s": 500000.0
+ },
+ "I_problems": {
+  "p1_min_complex_rate_hz": 82620.0,
+  "p1_min_real_rate_hz": 165240.0,
+  "p2_proc_gain_61M44_to_48k_db": 31.072099696478684,
+  "p3_orbits_in_segment": 793.7500000000001,
+  "p4_iq_duty_in_20pct_high": 0.0011840843323533998,
+  "p5_mtbf_essential_h": 79.99999999999999,
+  "p6_16bit_10M_snr25k_db": 121.09029995663981,
+  "p6_12bit_61M44_snr25k_db": 104.89481202687438,
+  "p7_decoded_duty_low": 0.6442668615691908
+ }
+}

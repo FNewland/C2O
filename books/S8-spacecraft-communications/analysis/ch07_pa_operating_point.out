@@ -1,0 +1,54 @@
+p1db_in_rel_sat_db                      -1.165
+p1db_out_rel_psat_db                    -2.165
+small_signal_gain_check                  1.000
+ampm_at_p1db_deg                         6.934
+papr_peak_QPSK_db                        3.875
+papr_9999_QPSK_db                        3.753
+acpr_linear_QPSK_db                    -55.839
+acpr_hardlimit_QPSK_db                 -16.326
+min_envelope_QPSK                        0.000
+frac_env_below_0p2_QPSK                  0.022
+obo_for_acpr30_QPSK_db                   2.937
+ibo_for_acpr30_QPSK_db                   1.924
+papr_peak_OQPSK_db                       3.613
+papr_9999_OQPSK_db                       3.438
+acpr_linear_OQPSK_db                   -56.049
+acpr_hardlimit_OQPSK_db                -19.018
+min_envelope_OQPSK                       0.430
+frac_env_below_0p2_OQPSK                 0.000
+obo_for_acpr30_OQPSK_db                  3.073
+ibo_for_acpr30_OQPSK_db                  2.175
+eta_classA_rel_QPSK                      0.254
+eta_classB_rel_QPSK                      0.560
+eta_classA_rel_OQPSK                     0.246
+eta_classB_rel_OQPSK                     0.551
+eosat_eff_total                          0.182
+eosat_heat_w                             9.000
+eosat_eff_final_stage                    0.250
+eosat_final_dissipation_w                6.000
+eosat_breakdown_sum_w                   11.000
+eff_implied_5W_level                     0.455
+eff_implied_low_level_on_5W              0.200
+eff_implied_nominal_on_5W                0.400
+eff_implied_eps_comment_0p5W             0.100
+final_dc_at_5W_and_25pct                20.000
+tx_dc_at_5W_and_25pct_final             23.000
+  QPSK  IBO  -2.0 OBO  1.11 ACPR  -23.0 EVM  12.8 %
+  QPSK  IBO   0.0 OBO  1.86 ACPR  -26.1 EVM   9.2 %
+  QPSK  IBO   2.0 OBO  2.98 ACPR  -30.2 EVM   5.9 %
+  QPSK  IBO   4.0 OBO  4.47 ACPR  -34.8 EVM   3.5 %
+  QPSK  IBO   6.0 OBO  6.20 ACPR  -39.2 EVM   2.1 %
+  QPSK  IBO   8.0 OBO  8.08 ACPR  -42.9 EVM   1.3 %
+  QPSK  IBO  10.0 OBO 10.03 ACPR  -46.1 EVM   0.9 %
+  QPSK  IBO  12.0 OBO 12.01 ACPR  -49.1 EVM   0.6 %
+  QPSK  IBO  14.0 OBO 14.01 ACPR  -51.7 EVM   0.4 %
+  OQPSK IBO  -2.0 OBO  0.98 ACPR  -22.8 EVM  14.2 %
+  OQPSK IBO   0.0 OBO  1.79 ACPR  -25.7 EVM  10.2 %
+  OQPSK IBO   2.0 OBO  2.95 ACPR  -29.6 EVM   6.5 %
+  OQPSK IBO   4.0 OBO  4.45 ACPR  -34.2 EVM   3.8 %
+  OQPSK IBO   6.0 OBO  6.20 ACPR  -38.7 EVM   2.3 %
+  OQPSK IBO   8.0 OBO  8.08 ACPR  -42.5 EVM   1.4 %
+  OQPSK IBO  10.0 OBO 10.03 ACPR  -45.8 EVM   1.0 %
+  OQPSK IBO  12.0 OBO 12.01 ACPR  -48.8 EVM   0.6 %
+  OQPSK IBO  14.0 OBO 14.01 ACPR  -51.5 EVM   0.4 %
+{'pa_low_power_w': 3.0, 'pa_nominal_power_w': 6.0102999566398125, 'pa_max_power_w': 9.989700043360187}

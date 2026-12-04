@@ -1,0 +1,27 @@
+id,obligation,source,owner,evidence,gate,status
+C-01,"Screen team members, visitors and partners before access to controlled technology",GAC-EBC-HB,ECO,screening record per person,MDR,open
+C-02,Adopt a publication and release-review procedure,GAC-ECL-GUIDE-26,CE,approved procedure,MDR,open
+C-03,Set the records-retention rule for export and licensing files,US-EAR,ECO,retention schedule,MDR,open
+C-04,Decide whether Controlled Goods Program registration is needed,PSPC-CGP,ECO,written determination,SRR,open
+C-05,Visitor and laboratory access procedure (intangible transfers),GAC-EBC-HB,CE,procedure; access log,SRR,open
+C-06,ITU advance publication information filed through ISED,ITU-RR-24,CE,API reference from ISED,PDR,open
+C-07,"Classify every bill-of-materials item (ECL, and CCL/USML for US-origin parts)",GAC-ECL-GUIDE-26,CE,classification worksheet per item,PDR,open
+C-08,Export review of the simulator configuration before publication,GAC-ECL-GUIDE-26,ECO,release decision record,PDR,open
+C-09,Article 21 PFD compliance demonstration (finding L1-DR on E-5),ITU-RR-24,SE,analysis; design change record,PDR,finding
+C-10,UHF beacon service decision (amateur or space operation),IARU-INFO,SE,decision record,PDR,finding
+C-11,Debris mitigation plan for the ISED application,ISED-SMSE-009-26,SE,plan; lifetime analysis,PDR,open
+C-12,ISED space station licence application,ISED-CPC-2-6-02,CE,application; ISED acknowledgement,CDR,open
+C-13,RSSSA operating licence application,CA-RSSSR,CE,application; GAC acknowledgement,CDR,open
+C-14,System Participant and ground-station service agreements,GAC-RSSSA-GUIDE,PI,signed agreements,CDR,open
+C-15,Re-entry casualty expectation for the disposal plan,CA-RSSSR,SE,casualty analysis (L2),CDR,finding
+C-16,Supplier export documents and re-export conditions on file,US-ITAR,ECO,supplier statements; licences,CDR,open
+C-17,"Launch services agreement: liability, cross-waiver and insurance clauses",US-14CFR440,Legal,counsel's review memo,CDR,open
+C-18,Technical-data exchange plan with launch broker and provider,US-EAR,CE,data exchange log,CDR,open
+C-19,Payload information for the launch provider's FAA payload review,US-14CFR450,CE,payload data package,CDR,open
+C-20,Verify emission cessation by telecommand on the flight model,ITU-RR-24,SE,test report,QR/AR,open
+C-21,Export permit or exemption record for shipment to the launch site,CA-EIPA,ECO,permit or exemption record,QR/AR,open
+C-22,ISED licence moved to operational at least 60 days before launch,ISED-N2,CE,ISED notice,ORR,open
+C-23,Registration information to Global Affairs Canada after launch,UN-REG,CE,submission copy,Ops,open
+C-24,Annual reports and fees under licence conditions,ISED-N2,CE,report copies; receipts,Ops,open
+C-25,Decommissioning notice to ISED six months ahead,ISED-CPC-2-6-02,CE,notice copy,ELR,open
+C-26,Close-out: registry update and records archive,UN-REG,CE,archive index,ELR,open

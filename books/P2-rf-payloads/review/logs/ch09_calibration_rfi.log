@@ -1,0 +1,28 @@
+Tc_K                                       0.36293
+T_nd_K                                     300
+Th_K                                       300.363
+scene_K                                    250
+err_cold_K                                 0.0419691
+err_hot_K                                  0.499274
+err_nonlinearity_K                         0.167633
+err_beam_K                                 0.3
+err_cal_noise_K                            0.0295626
+err_total_rss_K                            0.608285
+check_at_Tc_cold_term_K                    0.25
+check_at_Tc_hot_term_K                     0
+check_at_Th_hot_term_K                     0.6
+check_at_Th_cold_term_K                    0
+error_if_cmb_2p725_K                       0.396536
+wc_at_320K                                 -0.0654569
+rs2017_max_abs_diff_dB                     0.421433
+dT_from_-163dBW_in_200MHz_K                0.0181504
+dT_from_-163dBW_spread_over_2GHz_channel_K 0.00181504
+1.370-1.427 GHz            P=-167.30 thr=-174.29 pub=-174 diff=-0.29
+23.6-24 GHz                P=-158.60 thr=-165.59 pub=-166 diff=+0.41
+31.3-31.8 GHz              P=-158.60 thr=-165.59 pub=-166 diff=+0.41
+50.2-50.4 GHz              P=-158.60 thr=-165.59 pub=-166 diff=+0.41
+52.6-59.3 GHz              P=-161.61 thr=-168.60 pub=-169 diff=+0.40
+86-92 GHz                  P=-161.61 thr=-168.60 pub=-169 diff=+0.40
+164-167 GHz (nadir)        P=-155.59 thr=-162.58 pub=-163 diff=+0.42
+174.8-191.8 GHz (nadir)    P=-155.59 thr=-162.58 pub=-163 diff=+0.42
+174.8-191.8 GHz (limb)     P=-181.61 thr=-188.60 pub=-189 diff=+0.40

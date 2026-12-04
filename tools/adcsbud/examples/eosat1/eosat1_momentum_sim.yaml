@@ -1,0 +1,24 @@
+schema: c2o.adcsbud.momentum/1
+title: EOSAT-1 wheel momentum over three orbits, simulator torque model as coded (books/S4 WE4.3, model S)
+note: >
+  SGP4 from the orbit.yaml TLE from its epoch (2026-08-20T12:00Z), 10 s steps, perfect nominal
+  attitude. The nominal frame rate is the circular rate at R_E + 513 km, as the volume uses.
+  Threshold: 70 % of the Z envelope (0.7 x 59.9 mN m s), as WE4.3.
+orbit: {tle: eosat1}
+duration_orbits: 3
+step: "10 s"
+model: sim
+orbit_rate_altitude: "513 km"
+spacecraft:
+  inertia_kgm2: {eosat1: aocs.mass_properties.inertia_kgm2}
+  residual_dipole_am2: {eosat1: aocs.disturbances.residual_dipole_am2}
+  rho: {eosat1: aocs.disturbances.rho_kgm3}
+  cd: {eosat1: aocs.disturbances.cd}
+  drag_area: {eosat1: aocs.disturbances.drag_area_m2}
+  cp_offset: {eosat1: aocs.disturbances.cp_cg_offset_m}
+  srp_area: {eosat1: aocs.disturbances.srp_area_m2}
+  cr: {eosat1: aocs.disturbances.cr}
+  srp_offset: "0.05 m"
+threshold: "41.93 mNms"
+checks:
+  min_orbits_to_threshold: 15

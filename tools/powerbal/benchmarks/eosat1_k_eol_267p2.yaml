@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: eosat1-k-eol-267p2
+title: EOSAT-1 K at 3-yr EOL, linear ageing 1 - 0.0275 x 3
+method: c2o_powerbal.benchfns:k_factor
+inputs: {life: EOL, cell_efficiency: 0.295, inherent: 0.85, temp_coeff_per_k: -0.002, temp_ref: 28 degC, array_temp: 65 degC, mppt: 0.97, harness: 0.95, annual: 0.0275, years: 3 yr}
+input_dims: {temp_ref: temperature, array_temp: temperature, years: time}
+output_unit: W/m2
+expected: 267.2
+tolerance: {abs: 0.05}
+citation: consistency with books/S3-spacecraft-power-systems NUMBERS.md H2.3 (267.2 W/m2)
+date_checked: '2026-12-04'
+status: consistency

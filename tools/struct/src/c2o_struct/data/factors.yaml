@@ -1,0 +1,32 @@
+schema: c2o.struct.factors/1
+# Structural design and test factors. The code holds no factor values: every
+# number below carries its clause and a status (V = read on the date given;
+# C = to confirm). A user may pass the path of their own file with the same
+# schema (for example a launch provider's or a project's factor table).
+standards:
+  ecss:
+    document: "ECSS-E-ST-32-10C Rev.2 Corr.1, Structural factors of safety for spaceflight hardware, 1 August 2019"
+    url: "https://ecss.nl/wp-content/uploads/2019/09/ECSS-E-ST-32-10C_Rev.2-Corr.1(1August2019).pdf"
+    route: chain          # DLL = KQ KP KM LL ; DYL = FOSY KLD DLL ; DUL = FOSU KLD DLL (Table 4-1, satellite)
+    KQ: {value: 1.25, clause: "Table 4-2 (global flight loads, satellite)", status: V, checked: 2026-12-04}
+    KA: {value: 1.0, clause: "Table 4-2", status: V, checked: 2026-12-04}
+    KP: {value: 1.0, clause: "Table 4-1 / clause 4.1.4.1 (project factor, 1.0 unless the project sets one)", status: V, checked: 2026-12-01}
+    KM: {value: {early: 1.2, correlated: 1.0}, clause: "clause 4.1.4.2 (typical 1.2 before model correlation)", status: V, checked: 2026-12-01}
+    KLD: {value: 1.2, clause: "clause 4.1.5.2 Note 2 (typical for joints, inserts, composite and sandwich discontinuities)", status: V, checked: 2026-12-04}
+    FOSY: {value: {test: 1.1, analysis_only: 1.25}, clause: "Table 4-3 (metallic parts)", status: V, checked: 2026-12-04}
+    FOSU: {value: {test: 1.25, analysis_only: 2.0}, clause: "Table 4-3 (metallic parts)", status: V, checked: 2026-12-04}
+    test_factor: {value: 1.25, clause: "Table 4-2 (qualification test KQ x limit)", status: V, checked: 2026-12-04}
+  gevs:
+    document: "GSFC-STD-7000B (GEVS), 28 April 2021"
+    url: "https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf"
+    route: direct         # design load = FoS x limit load
+    yield: {value: {test: 1.25, analysis_only: 2.0}, clause: "Table 2.2-3 (metallic, static); Table 2.2-2 note 1 (analysis only)", status: V, checked: 2026-12-01}
+    ultimate: {value: {test: 1.4, analysis_only: 2.6}, clause: "Table 2.2-3 (metallic, static); Table 2.2-2 note 1 (analysis only)", status: V, checked: 2026-12-01}
+    test_factor: {value: 1.25, clause: "Table 2.2-2 (protoflight structural load 1.25 x limit)", status: V, checked: 2026-12-01}
+  nasa-std-5001:
+    document: "NASA-STD-5001B w/Change 3, Structural Design and Test Factors of Safety for Spaceflight Hardware, 24 October 2022"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B-w/CHANGE-3/3/2022-10-24-NASA-STD-5001B-w-Change-3-Approved.pdf"
+    route: direct
+    yield: {value: {prototype: 1.0, protoflight: 1.25}, clause: "Table 1 (metallic); prototype yield 1.0 with the footnote on detrimental yielding", status: V, checked: 2026-12-04}
+    ultimate: {value: {prototype: 1.4, protoflight: 1.4}, clause: "Table 1 (metallic)", status: V, checked: 2026-12-04}
+    test_factor: {value: {prototype: 1.4, protoflight: 1.2}, clause: "Table 1 (qualification test factor)", status: V, checked: 2026-12-04}

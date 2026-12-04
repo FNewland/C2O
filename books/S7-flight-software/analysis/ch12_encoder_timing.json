@@ -1,0 +1,217 @@
+{
+ "f_clk": {
+  "value": 20.0,
+  "unit": "MHz",
+  "note": "E-1 assumption"
+ },
+ "interleave": {
+  "value": 5,
+  "unit": "-",
+  "note": "1115 / 223"
+ },
+ "codeblock": {
+  "value": 1275,
+  "unit": "octet",
+  "note": "1115 + 5 x 32"
+ },
+ "cadu": {
+  "value": 1279,
+  "unit": "octet",
+  "note": "ASM + codeblock"
+ },
+ "conv_enabled": {
+  "value": false,
+  "unit": "",
+  "note": "rfsim.yaml: channel bit = coded bit"
+ },
+ "cyc_per_bit_SAFE": {
+  "value": 20000.0,
+  "unit": "cycles",
+  "note": "1000 bit/s"
+ },
+ "cadu_time_SAFE_ms": {
+  "value": 10232.0,
+  "unit": "ms",
+  "note": ""
+ },
+ "frames_per_s_SAFE": {
+  "value": 0.098,
+  "unit": "1/s",
+  "note": ""
+ },
+ "cyc_per_bit_LOW": {
+  "value": 1250.0,
+  "unit": "cycles",
+  "note": "16000 bit/s"
+ },
+ "cadu_time_LOW_ms": {
+  "value": 639.5,
+  "unit": "ms",
+  "note": ""
+ },
+ "frames_per_s_LOW": {
+  "value": 1.564,
+  "unit": "1/s",
+  "note": ""
+ },
+ "cyc_per_bit_HIGH": {
+  "value": 156.25,
+  "unit": "cycles",
+  "note": "128000 bit/s"
+ },
+ "cadu_time_HIGH_ms": {
+  "value": 79.94,
+  "unit": "ms",
+  "note": ""
+ },
+ "frames_per_s_HIGH": {
+  "value": 12.51,
+  "unit": "1/s",
+  "note": ""
+ },
+ "encoder_cycles_per_cadu": {
+  "value": 1279,
+  "unit": "cycles",
+  "note": "byte-serial, 1 octet/clock"
+ },
+ "encoder_time_us": {
+  "value": 63.95,
+  "unit": "us",
+  "note": ""
+ },
+ "encoder_duty_HIGH": {
+  "value": 0.0008,
+  "unit": "-",
+  "note": "fraction of a CADU period the encoder is busy"
+ },
+ "cyc_per_bit_1M": {
+  "value": 20.0,
+  "unit": "cycles",
+  "note": "limiting case 1 Mbit/s"
+ },
+ "max_rate_bitserial": {
+  "value": 20.0,
+  "unit": "Mbit/s",
+  "note": "one output bit per clock"
+ },
+ "max_rate_conv": {
+  "value": 10.0,
+  "unit": "Mbit/s",
+  "note": "rate-1/2 convolutional code: two symbols per bit"
+ },
+ "frame_buffer_octets": {
+  "value": 2230,
+  "unit": "octet",
+  "note": "ping-pong buffer, one VC"
+ },
+ "frame_buffer_bram_18k": {
+  "value": 1,
+  "unit": "18 kbit blocks",
+  "note": ""
+ },
+ "rs_buffer_octets": {
+  "value": 160,
+  "unit": "octet",
+  "note": "parity of the five interleaved codewords"
+ },
+ "cyc_per_bit_tc": {
+  "value": 5000.0,
+  "unit": "cycles",
+  "note": "4000 bit/s"
+ },
+ "codeblock_time_ms": {
+  "value": 16.0,
+  "unit": "ms",
+  "note": "one 64-bit BCH codeblock"
+ },
+ "cltu_max_octets": {
+  "value": 1186,
+  "unit": "octet",
+  "note": "1024-octet TC frame"
+ },
+ "cltu_max_time_s": {
+  "value": 2.372,
+  "unit": "s",
+  "note": ""
+ },
+ "wd_counts": {
+  "value": "1.2e+09",
+  "unit": "counts",
+  "note": "60 s x 20 MHz"
+ },
+ "wd_bits_direct": {
+  "value": 31,
+  "unit": "bits",
+  "note": "single counter"
+ },
+ "wd_prescaler_bits": {
+  "value": 15,
+  "unit": "bits",
+  "note": "divide 20 MHz to 1 kHz (20 000)"
+ },
+ "wd_ms_bits": {
+  "value": 16,
+  "unit": "bits",
+  "note": "count 60 000 ms"
+ },
+ "wd_resolution_ms": {
+  "value": 1.0,
+  "unit": "ms",
+  "note": ""
+ },
+ "sync_tres_ns": {
+  "value": 48.0,
+  "unit": "ns",
+  "note": "one stage"
+ },
+ "sync_mtbf_log10_years": {
+  "value": 407.0,
+  "unit": "log10 years",
+  "note": "one flip-flop; tau 50 ps, Tw 100 ps [ASSUMPTION]"
+ },
+ "sync_mtbf_0p5ns_s": {
+  "value": 86.0,
+  "unit": "s",
+  "note": "if only 0.5 ns of slack were left"
+ },
+ "p1_cycles_per_frame": {
+  "value": 8920,
+  "unit": "cycles",
+  "note": "one bit per clock"
+ },
+ "p5_leon_cyc_per_bit": {
+  "value": 625.0,
+  "unit": "cycles",
+  "note": "80 MHz LEON3"
+ },
+ "p5_sw_cyc_per_frame": {
+  "value": "1.07e+06",
+  "unit": "cycles",
+  "note": ""
+ },
+ "p5_sw_load_pct": {
+  "value": 16.7,
+  "unit": "%",
+  "note": ""
+ },
+ "p9_rate_10pct_Mbps": {
+  "value": 16.0,
+  "unit": "Mbit/s",
+  "note": ""
+ },
+ "p9_cadu_time_us": {
+  "value": 639.5,
+  "unit": "us",
+  "note": ""
+ },
+ "p9_cadu_bits": {
+  "value": 10232,
+  "unit": "bit",
+  "note": ""
+ },
+ "wd_ff_listing": {
+  "value": 51,
+  "unit": "flip-flops",
+  "note": "state 2 + prescaler 15 + ms 16 + key 16 + reset count 2"
+ }
+}

@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: anspaugh-p98-interp-1p34e16
+title: JPL GaAs handbook worked interpolation in shield thickness, 13.9 mil between 12 and 20 mil
+method: c2o_powerbal.benchfns:interp_linear
+inputs: {x: 13.9, x0: 12.0, y0: 1.56e+16, x1: 20.0, y1: 6260000000000000.0}
+output_unit: ''
+expected: 1.34e+16
+tolerance: {rel: 0.005}
+citation: Anspaugh, B. E., GaAs Solar Cell Radiation Handbook, JPL Publication 96-9, 1996, p. 9-8 worked example (1.34e16 e/cm2)
+url: https://ntrs.nasa.gov/citations/19970010878
+date_checked: '2026-12-04'
+status: V
+note: NTRS record (title, report number, date) confirmed 2026-12-04; the page values were read by S3 ch. 4 on 2026-12-01. Tool 1.338e16.

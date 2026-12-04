@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: closed-form-rocket-mass-ratio-e
+title: Rocket equation at mass ratio e gives delta-V = Isp g0 exactly (Isp 300 s)
+method: c2o_se_trace.expr:rocket_dv
+inputs: {isp_s: "300 s", m0: "2.718281828459045 kg", mf: "1 kg"}
+input_dims: {isp_s: time, m0: mass, mf: mass}
+output_unit: m/s
+expected: 2941.995
+tolerance: {abs: 1.0e-9}
+citation: "closed form: dV = Isp g0 ln(m0/mf), g0 = 9.80665 m/s2 (CGPM 1901)"
+date_checked: 2026-12-04
+status: closed form

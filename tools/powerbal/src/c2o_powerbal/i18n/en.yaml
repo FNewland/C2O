@@ -1,0 +1,118 @@
+powerbal.checks: Checks
+powerbal.pass: pass
+powerbal.fail: FAIL
+powerbal.values: Values
+powerbal.methods: Methods
+powerbal.status.benchmarked: benchmarked (see VALIDATION.md)
+powerbal.status.estimate: engineering estimate
+powerbal.estimate_note: 'Engineering estimate: this method has no passing open benchmark. Its numbers may not be used to close a verification item.'
+powerbal.numbers_written: NUMBERS rows written to {path}
+powerbal.figure_written: figure written to {path}
+powerbal.table.generation: Orbit-average generation
+powerbal.table.sizing_cases: Sizing cases
+powerbal.table.year: Energy balance over the year
+powerbal.table.D1_chain: Array sizing chain (D1)
+powerbal.table.wing_sizing: Wing sizing
+powerbal.table.battery_sizing: Battery sizing
+powerbal.table.battery: Battery state of charge
+powerbal.table.radiation: Radiation degradation
+powerbal.axis.day: Day from epoch
+powerbal.axis.power: Power (W)
+powerbal.axis.time_min: Time (min)
+powerbal.axis.soc: State of charge (%)
+powerbal.legend.generation: Orbit-average generation, EOL
+powerbal.legend.load: Orbit-average load
+powerbal.title.array: array generation
+powerbal.title.balance: energy balance over the year
+powerbal.title.sizing: array and battery sizing
+powerbal.title.battery: battery state of charge
+powerbal.title.radiation: radiation degradation of the array
+powerbal.row.k_bol: plane-of-array constant K, BOL
+powerbal.chk.k_bol: product of the stack; temperature factor {tf}
+powerbal.row.k_eol: plane-of-array constant K, EOL ({yr} yr, {law})
+powerbal.chk.k_eol: age factor {a}; other law {b}
+powerbal.row.beta_max: largest |beta| over the year
+powerbal.chk.beta: smallest {b} deg; c2o_core.orbit.beta_series, node rate {rate}
+powerbal.row.f_max: eclipse fraction, longest
+powerbal.chk.f: '{model} shadow at {alt} km; shortest {f}'
+powerbal.row.gen: orbit-average generation {life}, {name} (beta {b} deg, f {f})
+powerbal.chk.quad: midpoint quadrature (20 000 points) {g} W
+powerbal.hdr.generation: case|beta deg|f_ecl|life|K W/m2|orbit avg W|wings W|body W|quadrature W|note
+powerbal.row.peak: peak instantaneous generation, BOL, beta 0
+powerbal.chk.peak: at {phi} deg from orbit noon; 36 001-point grid then golden section
+powerbal.note.day: day {d} ({date})
+powerbal.note.given: given
+powerbal.year.sign_neg: negative all year
+powerbal.year.sign_pos: positive all year
+powerbal.year.sign_chg: changes sign
+powerbal.row.margin: energy margin per orbit, EOL, {name}
+powerbal.chk.margin: (gen {g} - load {l}) W x {T} min
+powerbal.row.dod: eclipse depth of discharge, {name}
+powerbal.chk.dod: time-stepped SoC swing {s} points (periodic after {n} orbits, CV taper)
+powerbal.row.socmin: minimum SoC per orbit (periodic), {name}
+powerbal.chk.socmin: 'closed form: SoC_max - DoD within 0.1 point'
+powerbal.hdr.sizing_cases: case|beta deg|f_ecl|gen EOL W|gen/load|margin Wh/orbit|eclipse DoD %|SoC min %|V min|wing area needed m2|note
+powerbal.hdr.qv: quantity|value
+powerbal.year.gen_min: generation EOL, minimum over the year (W)
+powerbal.year.day: '{g} (day {d})'
+powerbal.year.ratio: closure ratio gen/load, minimum
+powerbal.year.gsfc: GSFC power margin (available - load)/available, minimum
+powerbal.year.dod: eclipse DoD, maximum (with fade)
+powerbal.year.cycles: cycles per year / required over {yr} yr
+powerbal.year.life: '{chem} cycle life at max DoD / ratio to required'
+powerbal.year.dod_allowed: '{chem} allowable DoD for the required cycles'
+powerbal.year.ocv: OCV at end of longest eclipse from the taper knee
+powerbal.row.cyclelife: '{chem} cycle life at maximum eclipse DoD'
+powerbal.chk.cyclelife: required {n}; ratio {r}
+powerbal.row.cycles_yr: charge-discharge cycles per year
+powerbal.chk.cycles_yr: 365.25 d / period
+powerbal.check.ratio: generation/load ratio over the year
+powerbal.det.min_vs: minimum {a} vs {b}
+powerbal.check.gsfc: GSFC power margin over the year
+powerbal.check.dod: eclipse depth of discharge
+powerbal.det.vs: '{a} vs {b}'
+powerbal.check.cyclelife: '{chem} cycle life against the mission'
+powerbal.det.cyclelife: '{a} vs {b} (screening fit, engineering estimate)'
+powerbal.check.socmin: minimum SoC
+powerbal.check.vmin: minimum battery voltage
+powerbal.hdr.step: step|value
+powerbal.d1.ecl: eclipse term (W)
+powerbal.d1.area: area (m2)
+powerbal.row.d1_eol: array power required, EOL (D1 Step 2)
+powerbal.chk.d1_eol: eclipse term {x} W
+powerbal.row.d1_bol: array power required, BOL (D1 Step 3)
+powerbal.row.d1_area: array cell area (D1 Step 4)
+powerbal.chk.d1_area: back-substitution P_BOL / area = {x} W/m2
+powerbal.row.wing: tracked-wing area for {l} {p} W, {name}, EOL
+powerbal.chk.wing: forward route (orbit-average generation = load + recharge loss) {a} m2
+powerbal.hdr.wing: load|W|case|P_SA sunlit W|body sunlit W|wing area m2|configured/required
+powerbal.row.batt: battery nameplate energy, {nm}
+powerbal.hdr.batt: case|P_ecl W|t_ecl min|DoD %|fade|E Wh
+powerbal.check.configured: configured wing area / required
+powerbal.prof.segments: segments
+powerbal.prof.periodic: ', periodic after {n} orbits'
+powerbal.bt.profile: profile
+powerbal.bt.socmin: SoC min %
+powerbal.bt.socmax: SoC max %
+powerbal.chk.discharge: discharge energy per profile {e} Wh = {p} % of nameplate
+powerbal.rad.given: given (T10 radenv or user)
+powerbal.rad.tables: 'tables: electrons {e} + protons {p} (front)'
+powerbal.row.fluence: '{yr}-yr 1 MeV equivalent fluence, {prm}'
+powerbal.row.rf: remaining factor {prm} {cell}
+powerbal.chk.rf: Anspaugh (1996) Tables 6-1/6-2 fit
+powerbal.chk.rf_floor: ' (floored at 1e13)'
+powerbal.basis.rf: 'engineering estimate: no benchmark of the remaining-factor fits'
+powerbal.hdr.rad: parameter|fluence e/cm2|cell|remaining factor|source
+powerbal.check.expect: '{name} reproduces {src}'
+powerbal.check.expect_default: the expected value
+powerbal.det.tol: '{a} vs {b} (tolerance {t})'
+powerbal.err.bool: '{field}: a quantity, not a boolean'
+powerbal.err.unit: '{field}: give a unit (for example "{ex}")'
+powerbal.err.mapping: '{field}: a mapping is expected'
+powerbal.err.unknown: '{field}: unknown keys {keys}'
+powerbal.err.source: '{path}: source must be eosat1 or absent'
+powerbal.err.required: '{field} is required (or source: eosat1)'
+powerbal.err.choice: '{field} must be one of {choices}'
+powerbal.err.needs: '{field} needs {what}'
+powerbal.err.expect: 'expect.{name}: no such result value (have {have})'
+powerbal.err.schema: '{path}: schema {schema} is not a powerbal case'

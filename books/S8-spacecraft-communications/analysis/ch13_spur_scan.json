@@ -1,0 +1,146 @@
+{
+ "inputs": {
+  "f_s": 2200.0,
+  "f_rx": 2025.0,
+  "f_u": 437.5,
+  "f_clk": 80.0,
+  "f_dcdc": 0.5
+ },
+ "two_transmitter": {
+  "N5_S-band RX channel": {
+   "nearest_mn": [
+    0,
+    5
+   ],
+   "nearest_f": 2187.5,
+   "offset_mhz": 162.5,
+   "order": 5,
+   "hits": 0
+  },
+  "N5_GPS L1": {
+   "nearest_mn": [
+    0,
+    4
+   ],
+   "nearest_f": 1750.0,
+   "offset_mhz": 174.58,
+   "order": 4,
+   "hits": 0
+  },
+  "N5_GPS L2": {
+   "nearest_mn": [
+    0,
+    3
+   ],
+   "nearest_f": 1312.5,
+   "offset_mhz": 84.9,
+   "order": 3,
+   "hits": 0
+  },
+  "N5_in_preselector": [],
+  "N7_S-band RX channel": {
+   "nearest_mn": [
+    0,
+    5
+   ],
+   "nearest_f": 2187.5,
+   "offset_mhz": 162.5,
+   "order": 5,
+   "hits": 0
+  },
+  "N7_GPS L1": {
+   "nearest_mn": [
+    0,
+    4
+   ],
+   "nearest_f": 1750.0,
+   "offset_mhz": 174.58,
+   "order": 4,
+   "hits": 0
+  },
+  "N7_GPS L2": {
+   "nearest_mn": [
+    0,
+    3
+   ],
+   "nearest_f": 1312.5,
+   "offset_mhz": 84.9,
+   "order": 3,
+   "hits": 0
+  },
+  "N7_in_preselector": []
+ },
+ "count_check": {
+  "3": [
+   12,
+   12
+  ],
+  "5": [
+   30,
+   30
+  ],
+  "7": [
+   56,
+   56
+  ]
+ },
+ "clock_harmonics": {
+  "S-band RX channel": {
+   "k": 25,
+   "f": 2000.0,
+   "offset": -25.0,
+   "in_window": false
+  },
+  "GPS L1": {
+   "k": 20,
+   "f": 1600.0,
+   "offset": 24.58,
+   "in_window": false
+  },
+  "GPS L2": {
+   "k": 15,
+   "f": 1200.0,
+   "offset": -27.6,
+   "in_window": false
+  }
+ },
+ "clock_harmonics_in_preselector": [
+  2080.0
+ ],
+ "clock_mixing": [
+  {
+   "base": "S",
+   "k": -2,
+   "f": 2040.0,
+   "victim": "S-band RX channel",
+   "offset": 15.0
+  },
+  {
+   "base": "S",
+   "k": -2,
+   "f": 2040.0,
+   "victim": "preselector band",
+   "offset": 15.0
+  }
+ ],
+ "dcdc_sidebands_mhz": [
+  2198.5,
+  2199.0,
+  2199.5,
+  2200.5,
+  2201.0,
+  2201.5
+ ],
+ "dcdc_harmonic_order_at_rx": 4050.0,
+ "uhf_harmonics": {
+  "2": 875.0,
+  "3": 1312.5,
+  "4": 1750.0,
+  "5": 2187.5,
+  "6": 2625.0,
+  "7": 3062.5
+ },
+ "uhf_h5_offset_from_rx": 162.5,
+ "uhf_h5_offset_from_dl": -12.5,
+ "uhf_h5_above_presel_edge": 77.5
+}

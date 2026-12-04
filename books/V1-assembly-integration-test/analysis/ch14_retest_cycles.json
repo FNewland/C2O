@@ -1,0 +1,124 @@
+{
+ "inputs": {
+  "dT_K": 73.0,
+  "rate_K_per_h": 60.0,
+  "planned_system_cycles": 4,
+  "failed_cycle": 2,
+  "unit_cycles_before_assumed": 8
+ },
+ "cycle_h": {
+  "system": 22.03729515204787,
+  "unit": 6.433333333333334,
+  "h47_formula_check": 12.186666666666667
+ },
+ "gevs_minimum_system_level_failure": {
+  "unit": 6,
+  "system": 2
+ },
+ "consistency": {
+  "unit_level": [
+   "repeat entire unit-level TVAC",
+   0
+  ],
+  "subsystem_remaining": [
+   4,
+   2
+  ],
+  "subsystem_none": [
+   8,
+   0
+  ],
+  "system_none": [
+   10,
+   0
+  ]
+ },
+ "obc_cycles_before_failure": 9,
+ "options": {
+  "A_gevs_minimum": {
+   "unit_cycles": 6,
+   "system_cycles": 2,
+   "cycles_after_rework": 8,
+   "meets_12_after_rework": false,
+   "shortfall_vs_12": 4,
+   "obc_total_cycles": 17,
+   "rest_of_spacecraft_system_cycles": 3,
+   "unit_chamber_h": 46.6,
+   "system_chamber_h": 76.07459030409575,
+   "added_chamber_h": 122.67459030409574,
+   "rest_meets_plan": false,
+   "delta_vs_plan_h": 56.56270484795212,
+   "delta_vs_plan_days_serial": 2.3567793686646716
+  },
+  "B_finish_plan": {
+   "unit_cycles": 6,
+   "system_cycles": 3,
+   "cycles_after_rework": 9,
+   "meets_12_after_rework": false,
+   "shortfall_vs_12": 3,
+   "obc_total_cycles": 18,
+   "rest_of_spacecraft_system_cycles": 4,
+   "unit_chamber_h": 46.6,
+   "system_chamber_h": 98.11188545614361,
+   "added_chamber_h": 144.71188545614362,
+   "rest_meets_plan": true,
+   "delta_vs_plan_h": 78.6,
+   "delta_vs_plan_days_serial": 3.275
+  },
+  "C_finish_plan_plus_unit": {
+   "unit_cycles": 9,
+   "system_cycles": 3,
+   "cycles_after_rework": 12,
+   "meets_12_after_rework": true,
+   "shortfall_vs_12": 0,
+   "obc_total_cycles": 21,
+   "rest_of_spacecraft_system_cycles": 4,
+   "unit_chamber_h": 65.9,
+   "system_chamber_h": 98.11188545614361,
+   "added_chamber_h": 164.0118854561436,
+   "rest_meets_plan": true,
+   "delta_vs_plan_h": 97.9,
+   "delta_vs_plan_days_serial": 4.079166666666667
+  },
+  "D_more_system_cycles": {
+   "unit_cycles": 6,
+   "system_cycles": 6,
+   "cycles_after_rework": 12,
+   "meets_12_after_rework": true,
+   "shortfall_vs_12": 0,
+   "obc_total_cycles": 21,
+   "rest_of_spacecraft_system_cycles": 7,
+   "unit_chamber_h": 46.6,
+   "system_chamber_h": 164.22377091228722,
+   "added_chamber_h": 210.82377091228722,
+   "rest_meets_plan": true,
+   "delta_vs_plan_h": 144.7118854561436,
+   "delta_vs_plan_days_serial": 6.029661894005983
+  }
+ },
+ "variant_last_cycle_no_more_system": {
+  "unit_cycles": 10,
+  "system_cycles": 0,
+  "unit_chamber_h": 72.33333333333334,
+  "cycles_after_rework": 10,
+  "shortfall_vs_12": 2,
+  "obc_total_cycles": 21
+ },
+ "variant_test_2h": {
+  "system_cycle_h": 20.03729515204787,
+  "delta_vs_plan_h": {
+   "A_gevs_minimum": 58.56270484795212,
+   "B_finish_plan": 78.6,
+   "C_finish_plan_plus_unit": 97.9,
+   "D_more_system_cycles": 138.7118854561436
+  }
+ },
+ "obc_cold_minus_flight_red_low_K": -5.0,
+ "obc_cold_margin_to_ait_red_low_K": 0.0,
+ "vibration_retest": {
+  "rule": "GEVS 2.4.2.8",
+  "level_grms": 6.8,
+  "axes_min": 1,
+  "duration_min_per_axis": 1
+ }
+}

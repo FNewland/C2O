@@ -1,0 +1,44 @@
+{
+  "file": "sim/packages/smo-simulator/src/smo_simulator/service_dispatch.py",
+  "lines": 3438,
+  "functions": 69,
+  "functions_over_60_lines": 19,
+  "longest_functions": [
+    [
+      "_route_payload_cmd",
+      253
+    ],
+    [
+      "_route_aocs_cmd",
+      236
+    ],
+    [
+      "_handle_s13",
+      227
+    ],
+    [
+      "_route_eps_cmd",
+      132
+    ],
+    [
+      "_route_ttc_cmd",
+      131
+    ]
+  ],
+  "broad_except_handlers": 5,
+  "assert_statements": 0,
+  "while_loops": 0,
+  "recursive_functions": [],
+  "s6_function_lengths": {
+    "_handle_s6": 107,
+    "_decode_mem_request": 30,
+    "_crc16_ccitt": 11
+  },
+  "s6_assert_statements": 0,
+  "s6_explicit_failure_reports": 13,
+  "crc16_implementations": [
+    "sim/packages/smo-common/src/smo_common/protocol/ecss_packet.py::crc16_ccitt",
+    "sim/packages/smo-rfsim/src/smo_rfsim/blind/framing.py::crc16",
+    "sim/packages/smo-simulator/src/smo_simulator/service_dispatch.py::_crc16_ccitt"
+  ]
+}

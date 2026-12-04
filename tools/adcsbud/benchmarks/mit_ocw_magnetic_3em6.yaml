@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: mit-ocw-16851-magnetic-torque
+title: "Residual-dipole torque, M 0.1 A m2 in B 3e-5 T"
+method: c2o_adcsbud.torques:magnetic_torque
+inputs: {dipole: "0.1 A m2", b: 3.0e-5}
+input_dims: {dipole: magnetic_dipole}
+output_unit: "N m"
+expected: 3.0e-6
+tolerance: {rel: 1.0e-9}
+citation: "MIT OpenCourseWare, 16.851 Satellite Engineering, Fall 2003, lecture notes \"Attitude Control Subsystem\" (file l9_acs.pdf), CC BY-NC-SA; values cited, slides not reproduced; slide 'Magnetic Torque' (T = 3 x 10^-6 N m)"
+url: https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/ee22e157539639b68dedef68d5a0c45f_l9_acs.pdf
+date_checked: 2026-12-04
+status: V
+note: "b is in tesla (c2o_core.units has no magnetic-field dimension; the value is SI)."

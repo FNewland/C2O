@@ -1,0 +1,19 @@
+# PA deliverables against the ECSS review sequence for EOSAT-1 (D4 Chapter 1, Fig. 1.2).
+# Status letters: P = preliminary issue, U = updated issue, F = final / as-built issue.
+# Basis: ECSS-Q-ST-10C Rev.1 Annex D (informative delivery table; slots checked against the
+# document by the author of this file only where the table was legible, so treat as this
+# book's tailoring for EOSAT-1), ECSS-Q-ST-30C Rev.1, ECSS-Q-ST-40C Rev.1, ECSS-Q-ST-10-04C,
+# ECSS-Q-ST-10-09C Rev.1. Reviews per ECSS-M-ST-10C Rev.1 (as used in D2).
+schema: d4.pa_deliverables/1
+reviews: [SRR, PDR, CDR, QR, AR, LRR]
+deliverables:
+  - {name: "PA plan",                         owner: PA,  slots: {SRR: P, PDR: U, CDR: U}}
+  - {name: "Dependability analyses (RBD, FMECA)", owner: PA, slots: {SRR: P, PDR: U, CDR: U, QR: F}}
+  - {name: "Hazard analysis and safety data package", owner: PA, slots: {SRR: P, PDR: U, CDR: U, AR: U, LRR: F}}
+  - {name: "Critical-item list",              owner: PA,  slots: {SRR: P, PDR: U, CDR: U, QR: U, AR: F}}
+  - {name: "Declared parts / materials / processes lists", owner: PA, slots: {PDR: P, CDR: U, AR: F}}
+  - {name: "Qualification status list",       owner: PA,  slots: {PDR: P, CDR: U, QR: F}}
+  - {name: "Software PA plan and status",     owner: PA,  slots: {SRR: P, PDR: U, CDR: U, QR: U, AR: F}}
+  - {name: "Nonconformance and waiver status", owner: PA, slots: {CDR: U, QR: U, AR: F, LRR: F}}
+  - {name: "End item data package",           owner: QA,  slots: {AR: F}}
+  - {name: "PA status report (each review)",  owner: PA,  slots: {SRR: U, PDR: U, CDR: U, QR: U, AR: U, LRR: U}}

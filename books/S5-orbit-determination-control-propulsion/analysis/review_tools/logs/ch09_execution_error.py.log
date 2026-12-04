@@ -1,0 +1,43 @@
+{
+ "misalignment": {
+  "dvN_3sigma_per_part_m_s": 0.0499157830506989,
+  "di_3sigma_per_part_deg": 0.00037604262446412726,
+  "dvN_total_linear_m_s": 0.2994946983041934,
+  "dvN_total_rss_m_s": 0.12226819858567736,
+  "inplane_loss_fraction": 3.807693582869032e-05,
+  "di_total_rss_deg": 0.0009211125514741463,
+  "mc_dvN_total_3sigma_m_s": 0.12211533450764615,
+  "rss_check_3sigma_m_s": 0.12226819858567736
+ },
+ "abort_2deg": {
+  "normal_fraction": 0.03489949670250097,
+  "inplane_loss_fraction": 0.0006091729809042379,
+  "dvN_on_5p72_m_s": 0.19962512113830552,
+  "dvN_on_0p0294_mm_s": 1.0260452030535285
+ },
+ "impulse_bit": {
+  "Ibit_bol_Ns": 0.033,
+  "dv_bol_mm_s": 2.661290322580645,
+  "Ibit_eol_Ns": 0.01399078341013825,
+  "dv_eol_mm_s": 1.1658986175115207
+ },
+ "offset_torque_mNm": 1.6500000000000001,
+ "calibration": {
+  "dv_m_s": 0.85,
+  "da_m": 1540.3391704929027,
+  "sigma_a_m": 5.0,
+  "sigma_da_m": 7.0710678118654755,
+  "sigma_scale_pct": 0.45905914407167614,
+  "sigma_dv_mm_s": 3.9020027246092472
+ },
+ "uncalibrated": {
+  "thrust_error_pct": 5.0,
+  "dv_error_on_0p85_mm_s": 42.5,
+  "da_error_m": 77.01695852464513
+ },
+ "table94": {
+  "att_dvN_bound_mm_s": 29.664572197125825,
+  "att_di_bound_deg": 0.00022347928652712153,
+  "ibit_da_m": 4.822693797558425
+ }
+}

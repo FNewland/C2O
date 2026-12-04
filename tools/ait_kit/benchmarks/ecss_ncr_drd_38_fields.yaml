@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: ecss-ncr-drd-fields
+title: "NCR form carries all 38 mandatory fields of the ECSS NCR DRD (EOSAT-1 NCR-017)"
+method: c2o_ait_kit.benchfns:drd_headings_covered
+inputs: {drd: ncr, case: ncr_log_tvac.yaml}
+output_unit: ""
+expected: 38
+tolerance: {abs: 0}
+citation: "ECSS, ECSS-Q-ST-10-09C Rev.1, Space product assurance - Nonconformance control system, 1 March 2018, Annex A (NCR DRD), A.2.1 <1> to <38>"
+url: "https://ecss.nl/wp-content/uploads/2018/03/ECSS-Q-ST-10-09C-Rev.1(1March2018).pdf"
+date_checked: 2026-12-04
+status: V
+note: "Fields read from the open PDF on 2026-12-04; item <39> (non-mandatory) is not counted."

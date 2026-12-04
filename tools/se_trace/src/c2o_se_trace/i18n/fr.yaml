@@ -1,0 +1,119 @@
+se_trace.checks: Vérifications
+se_trace.pass: conforme
+se_trace.fail: ÉCHEC
+se_trace.result: Résultat
+se_trace.notes: Remarques
+se_trace.title.check: "Ensemble d'exigences : structure, couverture et qualité ({n} exigences)"
+se_trace.title.rtm: "Matrice de traçabilité des exigences ({n} exigences)"
+se_trace.title.trace: "Traces de configuration par rapport à {root}"
+se_trace.title.vcd: "Document de contrôle de la vérification ({n} lignes, état à la {at})"
+se_trace.title.testmatrix: "Matrice des essais (exigence x essai x modèle)"
+se_trace.title.margins: Bilans techniques et marges
+se_trace.title.history: "Historique des marges : {budget}"
+se_trace.col.quantity: Grandeur
+se_trace.col.value: Valeur
+se_trace.col.requirement: Exigence
+se_trace.col.findings: "Constats de qualité (règles {rules})"
+se_trace.col.kind: Type
+se_trace.col.closed_at: Fermé à la revue
+se_trace.col.level: Niveau
+se_trace.col.parents: Exigences mères
+se_trace.col.children: Exigences filles
+se_trace.col.method: Méthode
+se_trace.col.closes_at: Fermeture prévue
+se_trace.col.trace: Trace de configuration
+se_trace.col.status: Statut
+se_trace.col.unit: Unité
+se_trace.col.threshold: Seuil
+se_trace.col.margin: Marge
+se_trace.col.source: Source
+se_trace.col.child: Exigence fille (conforme)
+se_trace.col.parent: Exigence mère (non conforme)
+se_trace.col.shortfall: Écart sur l'exigence mère
+se_trace.col.review: Revue
+se_trace.col.phase: Phase
+se_trace.col.policy: Politique de marges
+se_trace.col.system: Marge système
+se_trace.col.total: "Total ({unit})"
+se_trace.col.allocation: "Allocation ({unit})"
+se_trace.col.margin_u: "Marge ({unit})"
+se_trace.col.margin_pct: Marge (% de l'allocation)
+se_trace.col.capability: "Capacité ({unit})"
+se_trace.col.demand: "Besoin ({unit})"
+se_trace.col.required: "Exigé ({unit})"
+se_trace.col.margin_req: Marge (% de l'exigé)
+se_trace.col.margin_cap: (C - B)/C
+se_trace.col.notes: Remarques
+se_trace.q.requirements: Exigences
+se_trace.q.by_level: Par niveau
+se_trace.q.upward: Couverture de traçabilité ascendante
+se_trace.q.orphans: Orphelines (sans exigence mère)
+se_trace.q.downward: "Couverture de traçabilité descendante ({levels})"
+se_trace.q.widows: Sans exigence fille
+se_trace.q.method: Couverture des méthodes de vérification
+se_trace.q.no_method: Sans méthode
+se_trace.q.verification: Méthode et étape de fermeture
+se_trace.q.tbx_open: "TBD/TBC (à définir, à confirmer) ouverts à {reviews}"
+se_trace.q.lines: Lignes du VCD
+se_trace.q.method_lines: Lignes par méthode
+se_trace.q.multi: plus d'une méthode
+se_trace.q.planned: Fermeture prévue par étape
+se_trace.q.due: "À fermer au plus tard à la {at}"
+se_trace.q.closed: "Fermées à la {at}"
+se_trace.q.rfd: Fermées par une demande de dérogation (RFD)
+se_trace.q.rfw: Fermées par une demande de renonciation (RFW)
+se_trace.q.ops: Fermées par une contrainte d'exploitation
+se_trace.q.open_due: "Encore ouvertes et dues à la {at}"
+se_trace.q.iov: Laissées à la vérification en orbite
+se_trace.check.structure: "Identifiants uniques, exigences mères existantes, pas de cycle"
+se_trace.check.quality: Aucun constat de qualité de niveau erreur
+se_trace.check.trace: "{id} : trace de configuration"
+se_trace.check.trace_all: Toutes les traces de configuration automatiques sont conformes
+se_trace.check.evidence: Preuves cohérentes avec le statut du VCD
+se_trace.check.margin: "{budget} à la {review} selon {policy} : marge non négative"
+se_trace.msg.none: aucun
+se_trace.msg.trace_summary: "{n} exigences évaluées automatiquement, {p} conformes"
+se_trace.msg.uncovered: "Exigences vérifiées par essai ou démonstration sans enregistrement d'essai : {ids}"
+se_trace.msg.figure: "figure écrite dans {path}"
+se_trace.msg.numbers_written: "Lignes NUMBERS écrites dans {path}"
+se_trace.msg.written: "écrit dans {path}"
+se_trace.msg.engineering_estimate: "[ESTIMATION D'INGÉNIERIE] cette méthode n'a pas de cas de référence ouvert réussi ; son résultat ne peut pas fermer un élément de vérification"
+se_trace.drd.id: Identifiant de l'exigence
+se_trace.drd.text: Texte de l'exigence
+se_trace.drd.traceability: Traçabilité
+se_trace.drd.level_stage: Niveau / étape
+se_trace.drd.methods: Méthodes
+se_trace.drd.plan_link: Plan de vérification
+se_trace.drd.documents: Documents de conformité
+se_trace.drd.compliance: Conformité (oui/non/partielle)
+se_trace.drd.closeout: Clôture (ouverte/fermée)
+se_trace.drd.reason: Motif
+se_trace.legend.policy: marge système de la phase (politique)
+se_trace.axis.margin_pct: Marge (%)
+se_trace.axis.review: Revue
+se_trace.val.yes: oui
+se_trace.val.no: non
+se_trace.val.partial: partielle
+se_trace.val.open: ouverte
+se_trace.val.closed: fermée
+se_trace.reason.closed: vérifiée
+se_trace.reason.closed-ops: fermée par une contrainte d'exploitation
+se_trace.reason.closed-rfd: fermée par une demande de dérogation
+se_trace.reason.closed-rfw: fermée par une demande de renonciation
+se_trace.reason.open: ouverte
+se_trace.reason.open-ncr: une non-conformité est ouverte
+se_trace.reason.open-iov: vérification en orbite à la revue de mise en service (CRR)
+se_trace.reason.draft: pas encore dans la configuration de référence
+se_trace.reason.baselined: vérification non commencée
+se_trace.sep: " : "
+se_trace.status.PASS: CONFORME
+se_trace.status.FAIL: NON CONFORME
+se_trace.status.MANUAL: MANUEL
+se_trace.status.NONE: AUCUNE
+se_trace.status.ERROR: ERREUR
+se_trace.val.met: respecté
+se_trace.val.not_met: NON respecté
+se_trace.msg.zero_factor: "marge nulle à x{f} sur {line}"
+se_trace.msg.reserve: "{left} {unit} restants avant la réserve de {reserve} {unit}"
+se_trace.check.threshold: "{budget} à la {review} selon {policy} : marge au-dessus du seuil de la politique"
+se_trace.q.unplanned: Sans étape de fermeture prévue

@@ -1,0 +1,35 @@
+R1 D 30.18 mm, A 7.1530e-04 m2, Omega 4.2365e-09 sr, etendue 3.0304e-12 m2 sr (image side 3.0304e-12); Ltyp443 7.02 mW/cm2/um/sr; 865 photon rate 1.6627e+06/s at detector (2.3753e+06 at aperture), 2044 e-/dwell
+R2 443: S 11374, exact 11023, ratio 0.9691, E_img 0.0914 W/m2, resp 162.0 e per L-unit
+R2 560: S 17946, exact 17392, ratio 0.9691, E_img 0.0856 W/m2, resp 529.4 e per L-unit
+R2 665: S 8334, exact 8077, ratio 0.9691, E_img 0.0346 W/m2, resp 520.9 e per L-unit
+R2 865: S 2044, exact 1981, ratio 0.9691, E_img 0.0126 W/m2, resp 454.3 e per L-unit
+   hand 443: Lband 1.404 W/m2/sr, pi/4N2 0.10018, E 0.09142 W/m2, P 2.7655e-12 W, photons 25276, e- 11374; formula ratio 0.9691
+R3x {"sqrt_dwell_ratio": 1.4314958357846705, "smear_px_2ms": 0.421814835869748, "mtf_smear_2ms": 0.928419604813452, "margin_865_2ms": 1.233004350018156} photon E 4.4841e-19 J, resp ratio 3.267
+R3 n300 80.7 (sqrt 8.98), n1k 896.9 (sqrt 29.95)
+   443: SNR 103.8/933/3109 | 2 ms 70.6/634/2114 (gain x1.471) | NEdL 0.676, 2x2 0.338, 300 m 0.0753, 1 km 0.0226 | margin 3.11, n for spec 93 (322 m)
+   560: SNR 131.7/1183/3943 | 2 ms 90.4/812/2707 (gain x1.457) | NEdL 0.257, 2x2 0.129, 300 m 0.0287, 1 km 0.0086 | margin 3.94, n for spec 58 (254 m)
+   665: SNR 88.0/791/2636 | 2 ms 59.3/533/1777 (gain x1.484) | NEdL 0.182, 2x2 0.091, 300 m 0.0202, 1 km 0.0061 | margin 2.64, n for spec 129 (379 m)
+   865: SNR 39.5/355/1183 | 2 ms 24.7/222/740 (gain x1.599) | NEdL 0.114, 2x2 0.057, 300 m 0.0127, 1 km 0.0038 | margin 1.97, n for spec 231 (507 m)
+R4 443: Lsat 246.9 (3.52 Ltyp, 2.44 Lhigh) | fill Lmin 0.170 Lhigh 0.409 Lmax 2.69 | t90 1.371 ms SNR 57.1, 1 km 1711
+R4 560: Lsat 75.6 (2.23 Ltyp, 1.45 Lhigh) | fill Lmin 0.251 Lhigh 0.688 Lmax 8.51 | t90 0.433 ms SNR 37.7, 1 km 1130
+R4 665: Lsat 76.8 (4.80 Ltyp, 2.02 Lhigh) | fill Lmin 0.130 Lhigh 0.495 Lmax 6.98 | t90 0.528 ms SNR 26.0, 1 km 779
+R4 865: Lsat 88.1 (19.57 Ltyp, 5.50 Lhigh) | fill Lmin 0.025 Lhigh 0.182 Lmax 3.78 | t90 0.975 ms SNR 14.5, 1 km 435
+R5 443: surfaces 0.887 x glass 0.9 x filter 0.82 x window 0.99 = 0.648 (X-05 0.65, -0.3 %)
+R5 560: surfaces 0.923 x glass 0.97 x filter 0.85 x window 0.99 = 0.753 (X-05 0.72, +4.6 %)
+R5 665: surfaces 0.923 x glass 0.98 x filter 0.85 x window 0.99 = 0.761 (X-05 0.72, +5.7 %)
+R5 865: surfaces 0.887 x glass 0.98 x filter 0.83 x window 0.99 = 0.714 (X-05 0.7, +2.0 %)
+R6 full_well_mapped: 9.77 e/DN, max 39990 e, qnoise 2.82 e, read 2.56 DN, well used 1.00, SNR865 39.50
+R6 read_noise_1DN: 25.00 e/DN, max 102375 e, qnoise 7.22 e, read 1.00 DN, well used 1.00, SNR865 39.18
+R6 read_noise_2DN: 12.50 e/DN, max 51188 e, qnoise 3.61 e, read 2.00 DN, well used 1.00, SNR865 39.47
+R7 theta_ref 30.0; SZA where 1 km SNR = spec: 865 71.6 deg, 443 83.2, 665 80.6
+   latitude band with SNR_1km(865) >= 600: {"equinox": [-68.7, 68.7], "june": [-42.7, 90.0], "december": [-90.0, 42.7]}
+R8 RSS 3.01 % (target 5 %, margin 1.99); dominant pre-flight absolute calibration (lamp/sphere transfer) share 44 %
+    2.00  pre-flight absolute calibration (lamp/sphere transfer)
+    1.00  calibration-source to flight transfer (vacuum, temperature)
+    1.50  on-orbit degradation tracking residual (lunar, lamp)
+    0.50  detector non-linearity residual
+    1.00  stray light residual
+    0.50  polarisation sensitivity (1 % x DoLP 0.5, uncorrected)
+    0.50  spectral response knowledge (centre +/-0.5 nm)
+    0.20  dark and offset residual
+    0.08  noise at Ltyp, 1 km aggregate (865 nm)

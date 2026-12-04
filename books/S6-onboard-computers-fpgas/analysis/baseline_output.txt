@@ -1,0 +1,82 @@
+S6 baseline check  (2026-12-01 18:48 UTC)
+config: /home/claude/fnewland/c2o/sim/configs/eosat1
+orbit period 5669.3 s (94.49 min) from TLE mean motion 15.24
+
+[OK ] H1a clock drift, nominal: 1.037 s/day
+        inputs: obdh.yaml clock_drift_ppm_nominal = 12.0
+        check : stepping obc_time_s += dt(1+ppm e-6) for 86 400 1-s ticks gives 1.037 s; manual 12 §5 says '~1 s/day'
+[OK ] H1b clock drift, +/-2 sigma unit spread: 0.35 to 1.73 s/day
+        inputs: clock_drift_sigma_ppm = 4.0
+        check : linear in ppm; limits bracket H1a
+[OK ] H1c clock drift, injected oscillator failure: 43.2 s/day
+        inputs: clock_drift_failure_ppm = 500.0
+        check : manual 12 §5 quotes '~43 s/day'
+[OK ] H1d time for nominal drift to reach the 1 s clock-event threshold: 23.1 h
+        inputs: clock_jump_event_threshold_s = 1.0
+        check : 1 s / 12e-6 = 83 333 s; consistent with 'sync once a shift' (manual 12 §5)
+[FLAG] H1e INCONSISTENCY manual 04 §8.1 vs obdh.yaml: 1037 x
+        inputs: manual 04 §8.1 '< 1 ms/day' vs 12 ppm
+        check : ratio of the two statements
+        note  : Flag to author: 1 ms/day = 0.012 ppm, which is OCXO/GPS-disciplined, not a TCXO
+[OK ] H2a CUC fine-time resolution (2-octet fraction): 15.259 us
+        inputs: manual 12 §3: coarse uint32 + fine uint16, unit 1/65536 s
+        check : 1/65536 s = 15.2588 us; manual quotes ~15.26 us
+[OK ] H2b CUC coarse-field rollover from J2000: 2136-02-07 date
+        inputs: mission.yaml time_epoch = 2000-01-01T12:00:00; 2^32 s
+        check : 2^32 s = 136.10 Julian years after 2000.0 -> year 2136.1
+[OK ] H3a simulated SEU rate: 12.96 upsets/day
+        inputs: obdh_basic.py seu_prob = 0.00015 * dt
+        check : = 0.85 per 94.49-min orbit; code comment says '~1 per orbit' (it uses a 6600 s orbit)
+[OK ] H3b implied per-bit upset rate in 256 MiB SEC-DED SDRAM: 4.95e-09 upsets/bit/day
+        inputs: H3a, manual 04 §2.1 256 MB, (39,32) code [EXTENSION]
+        check : D1 rule 1-10 /day/GB = 1.3e-10 to 1.3e-09 /bit/day: sim is 4.0x the top of that range
+        note  : Sim rate is pedagogically high; S6 to compute a physics rate with the SEU tool
+[OK ] H3c full-memory scrub period (simulator): 20.0 min
+        inputs: obdh_basic.py scrub_progress_pct += dt/60*5.0
+        check : 100 % / 5 % per min = 20 min; code comment '~20 min'
+[OK ] H3d mean time between uncorrectable (double-bit) words, 20-min scrub: 1.58e+05 years
+        inputs: H3a rate, (39,32) SEC-DED, 67 108 864 words, T = 1200 s
+        check : pair-count approx C(n,2)(lam T)^2 gives 1.62e+05 yr (ratio n/(n-1) = 1.0263, as expected); Monte Carlo P(>=2 hits/word) = 2.885e-03 vs analytic 2.888e-03 at scaled lam*T
+[OK ] H3e expected uncorrectable words over 2 years with NO scrubbing: 0.7 words
+        inputs: same inputs, T = 2 yr (orbit.yaml '2-year active phase')
+        check : with the 20-min scrub the same 2 years give 1.3e-05 words: the ratio 5.3e+04 = T_noscrub/T_scrub, as the T^2 law predicts
+[OK ] H3f scrub bandwidth as share of SDRAM peak: 0.070 %
+        inputs: 256 MiB / 1200 s vs 80 MHz x 4 B [EXTENSION: 32-bit SDRAM, 1 word/clock]
+        check : 224 kB/s vs 320 MB/s
+[FLAG] H4a watchdog timeout (config): 30.0 s
+        inputs: obdh.yaml watchdog_period_ticks = 30; mission.yaml sim_tick_hz = 1.0
+        check : manual 04 §2.2 says 10 s
+        note  : INCONSISTENCY: config 30 s vs manual 10 s; flag to author
+[OK ] H4b loss of application after a watchdog bite (timeout + auto-boot delay + CRC): 50 (config) / 30 (manual) s
+        inputs: H4a; manual 04 §3.1 auto-boot 10 s; obdh_basic.py 10 s CRC
+        check : sum of three serial delays; O1 §17.8 narrative hears the beacon ~15 s after loss
+[OK ] H4c reboots before autonomous EMERGENCY: 5 reboots
+        inputs: fdir.yaml obdh.reboot_count > 4
+        check : manual 04 §2.2: 3 consecutive WD resets -> stay in bootloader; FDIR fires on the 5th total
+[OK ] H5a non-volatile memory mapped (boot, 2 images, config, 4 S15 stores): 14.0 MiB
+        inputs: subsystems/memory_map.yaml memory_regions
+        check : no overlaps = True; top address 0x00FC0000 (< 16 MiB); S15 sizes equal pus_services capacity_bytes = True
+[OK ] H5b HK store bytes per packet slot: 233.0 B
+        inputs: 4 194 304 B / 18 000 packets
+        check : largest HK packet 152 octets (pus_services comment) -> 53 % margin
+[OK ] H5c application image slot: 512 KiB
+        inputs: memory_map.yaml Application A/B size 0x80000
+        check : two equal slots: A active, B upload target (memory/memory_map.yaml)
+[OK ] H6a OBC board rise above structure (conductive link only): 5.0 K
+        inputs: tcs.yaml obc dissipation 3.0 W, obc-structure G = 0.6 W/K
+        check : Euler integration after 5 tau reaches 4.97 K (analytic 4.97 K); tcs.yaml comment '~5 K'
+[OK ] H6b OBC node thermal time constant: 525 s
+        inputs: C = 0.35 kg x 900 J/kg/K = 315 J/K
+        check : = 0.09 orbits: the stack follows the orbit-average, not each eclipse
+[OK ] H6c FDIR OBC over-temperature trip: 65.0 degC
+        inputs: fdir.yaml obdh.temp > 65
+        check : mcs/limits.yaml tcs.temp_obc red-high is 70 degC: the on-board trip (65) acts before the ground red limit
+[OK ] H7 radiation design margin, GR712RC vs 2-yr mission TID [EXTENSION]: 50 to 150 -
+        inputs: D1 1-3 krad/yr behind 2-3 mm Al x 2 yr; GR712RC 300 krad(Si)
+        check : ECSS-E-ST-10-12C asks RDM >= 2 for TID; the processor is not the TID driver, COTS parts on the board are
+        note  : Replace D1 rate with a SHIELDOSE-2 dose-depth run for 513 km SSO (tool seu-scrub / D3)
+[OK ] H8 CPU demand at baseline load, one GR712RC core at 80 MHz [EXTENSION]: 35 DMIPS
+        inputs: obdh.yaml cpu_baseline_pct = 35.0; 1.25 DMIPS/MHz/core x 80.0 MHz
+        check : core capacity 100 DMIPS; headroom to the 85 % yellow limit = 143 % of present load; within a 50 % CPU-load design target [ASSUMPTION, policy TBC by author]
+
+24 numbers, 2 flagged (configuration inconsistencies for the author).

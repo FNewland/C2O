@@ -1,0 +1,168 @@
+{
+ "A_energy": {
+  "bandwidth_hz": 25000.0,
+  "cases": {
+   "burst_26ms7": {
+    "M": 666,
+    "min_snr_db_pd0.9_pfa1e-6": -5.921316290896176,
+    "approx_db": -6.3106157629925725
+   },
+   "dwell_100ms": {
+    "M": 2500,
+    "min_snr_db_pd0.9_pfa1e-6": -8.97702986200969,
+    "approx_db": -9.182944660501256
+   },
+   "dwell_10s": {
+    "M": 250000,
+    "min_snr_db_pd0.9_pfa1e-6": -19.161823631934844,
+    "approx_db": -19.182944660501256
+   },
+   "single_sample": {
+    "M": 1,
+    "min_snr_db_pd0.9_pfa1e-6": 13.183490056794021
+   },
+   "burst_vs_single_db": 19.104806347690197
+  },
+  "noise_uncertainty_db": 0.5,
+  "snr_wall_db": -6.368253243801157,
+  "horizon_cn_H1_db": 19.3,
+  "pd_at_minus10db_100ms_pfa1e-3": 0.9557989024982106,
+  "excess_over_burst_threshold_db": 25.221316290896176,
+  "excess_over_wall_db": 25.668253243801157,
+  "power_25db_below_class_a_mw": 39.528470752104745
+ },
+ "B_survey": {
+  "n_tunings": 3,
+  "rbw_hz": 1000.0,
+  "dwell_s": 0.1,
+  "revisit_s": 0.31500000000000006,
+  "ffts_per_dwell": 100.0,
+  "fft_size_at_61M44": 65536,
+  "bin_width_hz": 937.5,
+  "ground_track_per_revisit_km": 2.2050000000000005,
+  "survey_rate_MB_s": 1.2483047619047618,
+  "measurements_per_9p4min_pass": 1798.0952380952376,
+  "noise_per_rbw_dbm_at_345K": -143.2247543391382
+ },
+ "B2_aoa": {
+  "vhf_0p3m_5deg_sigma_deg": 4.909548962532225,
+  "vhf_ground_err_nadir_km": 43.95783841642229,
+  "lband_0p2m_5deg_sigma_deg": 0.7455226811307722,
+  "lband_ground_err_nadir_km": 6.67506644765625,
+  "barnes_0p05deg_ground_err_nadir_km": 0.44767695313654554,
+  "vhf_unambiguous_baseline_m": 0.9254281771878377
+ },
+ "C_doppler": {
+  "emitter": [
+   45.0,
+   -56.0
+  ],
+  "pass_start_s": 6112.0,
+  "pass_dur_s": 527.0,
+  "max_el_deg": 39.72645871462553,
+  "n_meas": 264,
+  "sigma_f_hz": 10.0,
+  "doppler_span_hz": 7345.104074418545,
+  "max_doppler_rate_hz_s": 39.35081569850445,
+  "crlb_semi_axes_km": [
+   0.5422000114874173,
+   0.35102180553892803
+  ],
+  "crlb_north_km": 0.3563001722874669,
+  "crlb_east_km": 0.5387460882908439,
+  "crlb_f0_hz": 0.9265258084206069,
+  "mc_rms_north_km": 0.3965706310834663,
+  "mc_rms_east_km": 0.5387654155875694,
+  "mc_rms_f0_hz": 1.004275302381374,
+  "mc_cep50_km": 0.568187720774572,
+  "mirror_start": [
+   42.67598788073876,
+   -68.92305366821115
+  ],
+  "mirror_solution": [
+   42.79020051285358,
+   -69.21603476398236
+  ],
+  "mirror_rms_residual_hz": 10.870462710032452,
+  "cross_track_offset_km": 530.9049675741011,
+  "mirror_residual_over_sigma": 1.0870462710032451,
+  "mirror_delta_chi2": 311.960773159744,
+  "true_rms_residual_noiseless_hz": 0.0,
+  "subpoint_closest": [
+   43.93301693494981,
+   -62.57989056576503
+  ],
+  "pass_ellipse_major_axis_azimuth_deg": 81.49689562642826,
+  "sens_sigma1hz_major_km": 0.054220001148741724,
+  "mc_over_crlb_north": 1.1130239666668158,
+  "mc_over_crlb_east": 1.0000358745931444,
+  "drift_0p01ppm_bias_km": 0.30489785421344767
+ },
+ "C2_ais_check": {
+  "bursts_all": 66,
+  "crlb_all_bursts_km": [
+   1.0844180357379913,
+   0.7020393353379442
+  ],
+  "bursts_arctic": 44,
+  "crlb_arctic_km": [
+   1.341495096108463,
+   0.8426290535699051
+  ],
+  "bursts_natl_expected": 1.7292,
+  "spoof_offset_km": 10.0,
+  "spoof_sigmas_arctic": 7.454369403964989
+ },
+ "D_tdoa_fdoa": {
+  "separation_km": 100.0,
+  "lag_s": 13.00113862685595,
+  "emitter": [
+   44.05809841636833,
+   -58.86335845605909
+  ],
+  "sigma_t_s": 5e-08,
+  "sigma_fd_hz": 100.0,
+  "crlb_axes_km": [
+   164.0492069229798,
+   0.08822874543959959
+  ],
+  "crlb_axes_km_fdoa_1hz": [
+   1.6407285663330744,
+   0.08821602801454545
+  ],
+  "crlb_axes_km_1ghz": [
+   26.57188447060617,
+   0.08822869835861603
+  ],
+  "mc_rms_km_fd1hz": 1.6438384707358245,
+  "crlb_rss_km_fd1hz": 1.6430983829278298,
+  "multi60_both_axes_km": [
+   0.07330856912765692,
+   0.013954035493143531
+  ],
+  "multi60_tdoa_only_axes_km": [
+   0.07330873897044755,
+   0.013954040831951222
+  ],
+  "tdoa_true_us": 19.762040530620457,
+  "fdoa_true_hz": -650.9879879592936,
+  "tdoa_gradient_ns_per_km_under_mid": 662.613784513589,
+  "p1_tdoa_resolution_for_1km_ns": 662.613784513589,
+  "p2_fdoa_error_1ppm_hz": 161.975,
+  "range_rate_per_100hz_m_s": 185.0856354375675,
+  "range_diff_per_km_m": 198.6466151640112,
+  "range_diff_sigma_m": 14.989622899999999
+ },
+ "D2_tdoa_precision": {
+  "gmsk_rms_bandwidth_hz": 1912.6899320507175,
+  "E_over_N0_burst": 51422.9231413936,
+  "sigma_t_one_receiver_s": 2.594670306047046e-07,
+  "sigma_tdoa_two_receivers_s": 3.6694179366984823e-07,
+  "ratio_to_50ns": 7.338835873396965
+ },
+ "E_problems": {
+  "p3_min_snr_10s_db": -19.161823631934844,
+  "p4_revisit_s": 0.31500000000000006,
+  "p4_tunings": 3
+ }
+}

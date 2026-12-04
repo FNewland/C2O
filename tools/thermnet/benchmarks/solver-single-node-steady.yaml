@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: solver-single-node-steady
+title: 'Single radiating node, Q 30 W, eps A 0.1 m2: T = (Q/(sigma eps A))^(1/4)'
+method: c2o_thermnet.benchcases:single_node_steady
+inputs:
+  Q: 30 W
+  epsA: 0.1 m2
+input_dims:
+  Q: power
+  epsA: area
+output_unit: K
+expected: 269.697785
+tolerance:
+  abs: 1.0e-06
+citation: 'closed form: radiative equilibrium Q = eps A sigma T^4'
+status: closed form
+date_checked: '2026-12-04'

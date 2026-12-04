@@ -1,0 +1,9 @@
+# Changes — Chapter 12 (2026-12-01, drafting pass)
+
+- Wrote `chapters/12_readiness.md` (≈ 6 400 words): TRL scales (ISO 16290/ECSS-E-AS-11C, NPR 7123.1D App. E, ECSS-E-HB-11A), PDR thresholds (NPR 7120.5F, ECSS-E-HB-11A, GAO-20-48G), TRA (GAO five steps, heritage categories A–D), technology plan/matrix, MRL and an interface maturity ladder (this book's working scale), readiness vs model philosophy; worked examples 12A (TRL table, imager options priced on the Ch 11 network) and 12B (TRA of the propulsion module using SST-SOA 2026 Table 4-3); 8 problems.
+- Script `analysis/ch12_readiness.py` (+ `ch12_results.json`); figures `fig_d2_12_1_trl`, `fig_d2_12_2_models`.
+- Plan deviation: no IRL scale adopted (no verified open source defining one); an ICD-based interface maturity ladder is used and labelled as the book's own. Model philosophy follows the series baseline (no imager QM) where X-07 mentions one.
+- Design-review findings (provisional numbers):
+  - **D2-DR-35**: imager at TRL 5 at PDR, below TRL 6 required by NPR 7120.5F's technology plan and ECSS-E-HB-11A for Phase C entry (GAO prefers 7). Holding PDR for the EM test costs 17 weeks against 8 weeks of margin (delivery 9 weeks late); the scaling clause does not apply to a new cooled optical design. Recommended: delta-PDR for the imager at week 44 (2024-11-11) with a pre-agreed off-ramp to a catalogue imager documented in the technology plan before PDR.
+  - **D2-DR-36**: X-05 propulsion ratings (TRL 6 at PDR, 7 at CDR) not supported: the unit is heritage category C (modified), requires 0.82 kN s in 1U (2.04 × the listed lower bound of the only flight-demonstrated 1U-class product in SST-SOA 2026), and EOSAT-1 builds no QM. Proposed X-05 correction: TRL 5–6 at PDR, 6 at CDR, until supplier qualification data covering ≥ 0.82 kN s are assessed; add a delta qualification of mounting/thermal interface.
+- House-style pass done.

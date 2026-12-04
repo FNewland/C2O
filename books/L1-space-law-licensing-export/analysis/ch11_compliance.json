@@ -1,0 +1,163 @@
+{
+ "register_items": 26,
+ "missing_source_keys": [],
+ "per_gate": {
+  "MDR": 3,
+  "SRR": 2,
+  "PDR": 6,
+  "CDR": 8,
+  "QR/AR": 2,
+  "ORR": 1,
+  "Ops": 2,
+  "ELR": 2
+ },
+ "cumulative": [
+  [
+   "MDR",
+   3,
+   3,
+   12
+  ],
+  [
+   "SRR",
+   2,
+   5,
+   19
+  ],
+  [
+   "PDR",
+   6,
+   11,
+   42
+  ],
+  [
+   "CDR",
+   8,
+   19,
+   73
+  ],
+  [
+   "QR/AR",
+   2,
+   21,
+   81
+  ],
+  [
+   "ORR",
+   1,
+   22,
+   85
+  ],
+  [
+   "Ops",
+   2,
+   24,
+   92
+  ],
+  [
+   "ELR",
+   2,
+   26,
+   100
+  ]
+ ],
+ "per_owner": {
+  "ECO": 6,
+  "CE": 13,
+  "SE": 5,
+  "PI": 1,
+  "Legal": 1
+ },
+ "status": {
+  "open": 23,
+  "finding": 3
+ },
+ "closed_by_PDR_pct": 42,
+ "closed_by_CDR_pct": 73,
+ "raci_ok": {
+  "Screen people": true,
+  "Classify BOM items": true,
+  "Release review (paper/code)": true,
+  "Spectrum filings": true,
+  "RSSSA application": true,
+  "Launch contract review": true,
+  "Export permits for shipment": true,
+  "Compliance register upkeep": true,
+  "Licence reporting in ops": true,
+  "Records and audit": true
+ },
+ "raci_all_ok": true,
+ "accountable_counts": {
+  "ECO": 5,
+  "PI": 5
+ },
+ "team": {
+  "canadian_citizens": 14,
+  "permanent_residents": 3,
+  "international_students": 7,
+  "visitors_per_year": 10
+ },
+ "team_total": 24,
+ "team_needing_individual_review": 10,
+ "retention": {
+  "shipment": "2026-07-06",
+  "retain_to_from_shipment": "2031-07-06",
+  "end_of_mission": "2028-08-20",
+  "reentry_solar_min": "2032-11-04",
+  "retain_to_from_reentry": "2037-11-04",
+  "span_years_shipment_to_final": 11.3
+ },
+ "team_review_fraction_pct": 42,
+ "problem_11_6": {
+  "total": 30,
+  "review": 12,
+  "pct": 40
+ },
+ "per_gate_items": {
+  "MDR": [
+   "C-01",
+   "C-02",
+   "C-03"
+  ],
+  "SRR": [
+   "C-04",
+   "C-05"
+  ],
+  "PDR": [
+   "C-06",
+   "C-07",
+   "C-08",
+   "C-09",
+   "C-10",
+   "C-11"
+  ],
+  "CDR": [
+   "C-12",
+   "C-13",
+   "C-14",
+   "C-15",
+   "C-16",
+   "C-17",
+   "C-18",
+   "C-19"
+  ],
+  "QR/AR": [
+   "C-20",
+   "C-21"
+  ],
+  "ORR": [
+   "C-22"
+  ],
+  "Ops": [
+   "C-23",
+   "C-24"
+  ],
+  "ELR": [
+   "C-25",
+   "C-26"
+  ]
+ },
+ "checks": {
+  "gate_sum_equals_items": true
+ }
+}

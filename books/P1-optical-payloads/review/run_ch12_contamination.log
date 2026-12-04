@@ -1,0 +1,28 @@
+{
+  "K_ext": 0.01,
+  "rho_g_cm3": 1.0,
+  "K1": {
+    "thickness_for_1pct_at_443_nm": 35.4,
+    "areal_mass_ng_per_cm2": 3543.0,
+    "first_order_loss_at_that_thickness": 0.01005,
+    "loss_per_band_at_that_thickness_pct": {
+      "443": 1.0,
+      "560": 0.792,
+      "665": 0.667,
+      "865": 0.513
+    }
+  },
+  "K2": {
+    "total_allocation": 0.02,
+    "per_surface_loss": 0.01005,
+    "per_surface_thickness_nm": 35.6,
+    "SNR443_clean": 103.8,
+    "SNR443_end_of_life": 102.7,
+    "SNR_change_pct": -1.06,
+    "shot_limit_change_pct": -1.01
+  },
+  "K3": {
+    "PAC_for_1pct_ppm": 10000.0,
+    "PAC_for_1pct_fraction": 0.01
+  }
+}

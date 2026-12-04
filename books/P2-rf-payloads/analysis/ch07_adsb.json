@@ -1,0 +1,158 @@
+{
+ "A_m2413": {
+  "noise_dbm": -108.4296666070122,
+  "eirp_dbm": 53.446046660404036,
+  "eirp_w": 221.10810680786915,
+  "cn_1500_model": 16.15757490560675,
+  "cn_1500_published": 16.2,
+  "check_6db_per_doubling": 6.020599913279625
+ },
+ "B_whatif": {
+  "cn_nadir": 17.47705278448406,
+  "cn_horizon": 3.354429114911099,
+  "d_max_km": 1361.3506540389574,
+  "el_min_deg": 16.568619297305613,
+  "nadir_angle_max_deg": 62.50516469897647,
+  "ground_radius_km": 1214.9397870360167,
+  "check_slant_from_el_km": 1361.350654038957,
+  "area_usable_km2": 4623201.870862885,
+  "area_ratio_to_horizon": 0.24326032085144195,
+  "horizon_radius_km": 2475.115491730035
+ },
+ "C_horizon_gain_extra": {
+  "cn_horizon_21p5dbi": 21.8544291149111,
+  "cn_horizon_11dbi": 11.354429114911099
+ },
+ "C_horizon_gain": {
+  "gain_needed_at_horizon_dbi": 8.645570885088901,
+  "nadir_angle_horizon_deg": 67.74075161143017,
+  "isoflux_spread_db": 14.12262366957296,
+  "gain_m2413_at_1500_for_9db": 3.842425094393249
+ },
+ "D_doppler": {
+  "fd_max_hz": 25604.776864072293,
+  "fd_frac_of_bw": 0.019695982203132532,
+  "time_scale_error_over_frame_ns": 2.8188745171455736,
+  "chip_us": 0.5,
+  "range_change_during_frame_m": 0.8450773202886347
+ },
+ "E_garbling": {
+  "frame_s": 0.00012,
+  "vulnerable_window_s": 0.00024,
+  "cases": {
+   "100": {
+    "p_clean": 0.8617414459544692,
+    "p_pos_update_4s": 0.999999864416698,
+    "p_pos_update_8s": 0.9999999999999816,
+    "p_pos_update_1s": 0.9808110349582329
+   },
+   "250": {
+    "p_clean": 0.6893542425242224,
+    "p_pos_update_4s": 0.9999128033749408,
+    "p_pos_update_8s": 0.9999999923967485,
+    "p_pos_update_1s": 0.9033671209475409
+   },
+   "500": {
+    "p_clean": 0.47520927168614446,
+    "p_pos_update_4s": 0.9942342065937773,
+    "p_pos_update_8s": 0.9999667556263968,
+    "p_pos_update_1s": 0.7244408926084833
+   },
+   "1000": {
+    "p_clean": 0.22582385189647586,
+    "p_pos_update_4s": 0.8708689323861455,
+    "p_pos_update_8s": 0.9833251673769061,
+    "p_pos_update_1s": 0.4005434838081028
+   },
+   "2000": {
+    "p_clean": 0.050996412085361466,
+    "p_pos_update_4s": 0.34203862919891836,
+    "p_pos_update_8s": 0.5670868345335616,
+    "p_pos_update_1s": 0.0993623478086404
+   }
+  },
+  "n_for_95pct_update_8s": 1187.6666953075617,
+  "frame_err_ideal_at_9db": 0.0003083127341201308,
+  "check_small_load_linear": 0.98512,
+  "check_small_load_exact": 0.9852301601289047
+ },
+ "F_frames": {
+  "crc_id": 0,
+  "crc_even": 0,
+  "crc_odd": 0,
+  "crc_flipped_bit": 3189984,
+  "callsign_id": "KLM1023",
+  "icao_id": "4840D6",
+  "tc_id": 4,
+  "cpr_lat": 52.2572021484375,
+  "cpr_lon": 3.91937255859375,
+  "cpr_lat_odd_ref": 52.26578017412606,
+  "nl_at_lat": 36,
+  "nl_at_70": 20,
+  "nl_at_0": 59,
+  "cpr_lat_resolution_even_m": 5.0958251953125,
+  "flip_check_bit_index": 60,
+  "cpr_zone_km": 667.1695598673524,
+  "cpr_half_zone_km": 333.5847799336762,
+  "usable_radius_over_half_zone": 3.6420720012393035,
+  "ais_slot_over_adsb_frame": 222.22222222222223,
+  "nl_table": {
+   "0": 59,
+   "30": 51,
+   "45": 42,
+   "52": 36,
+   "60": 29,
+   "70": 20,
+   "80": 10,
+   "86": 3,
+   "87": 1
+  }
+ },
+ "G_ppm": {
+  "cases": {
+   "-2.0": {
+    "mc": 0.0,
+    "theory": 7.382076400813461e-06
+   },
+   "0.0": {
+    "mc": 0.0023333333333333335,
+    "theory": 0.002133098900018402
+   },
+   "2.0": {
+    "mc": 0.095,
+    "theory": 0.09092701107386458
+   },
+   "4.0": {
+    "mc": 0.548,
+    "theory": 0.5514143190002517
+   },
+   "6.0": {
+    "mc": 0.9283333333333333,
+    "theory": 0.9300672349649458
+   }
+  },
+  "ebn0_minus_cn_db": 4.14973347970818,
+  "pb_at_9db": 2.7532129264884956e-06
+ },
+ "G2_volume": {
+  "n_avg": 200,
+  "record_b": 24,
+  "frames_per_day": 79534484.51977597,
+  "all_frames_mb_day": 1908.8276284746232,
+  "share_of_high": 9.71782572958286,
+  "thinned_records_per_day": 2160000.0,
+  "thinned_mb_day": 51.84,
+  "thinned_share_of_high": 0.26391701288614955,
+  "cap_high_mb_day": 196.4253817254408,
+  "density_for_1188_per_km2": 0.0002568926749213944,
+  "km2_per_aircraft_at_capacity": 3892.67619369056
+ },
+ "H_problems": {
+  "p1_pclean_500": 0.47520927168614446,
+  "p2_gain_horizon_dbi": 8.645570885088901,
+  "p3_fd_hz": 25604.776864072293,
+  "p3_fd_frac_bw": 0.019695982203132532,
+  "p4_n95_8s": 1187.6666953075617,
+  "p6_cn_at_1361_with_11dbi": 17.000000000000014
+ }
+}

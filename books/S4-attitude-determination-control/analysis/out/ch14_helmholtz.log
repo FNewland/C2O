@@ -1,0 +1,12 @@
+CHECK square loop on axis: BS 7.658171e-07 vs closed form 7.658171e-07 T/A
+CHECK circular loop on axis: BS 7.923258e-07 vs closed form 7.923216e-07 T/A (360 segments)
+CHECK circular Helmholtz centre: BS 1.798371e-06 vs (4/5)^1.5 mu0/R 1.798353e-06 T/A
+square: side a for +-1 % over the 6U box (worst orientation) = 1.104 m
+circ: radius R for +-1 % over the 6U box (worst orientation) = 0.586 m
+wire per coil: circular perimeter 3.68 m, square perimeter 4.41 m
+square side rounded up for build: 1.15 m, spacing 0.626 m, nonuniformity 0.84 %
+on-axis radius of the 0.1 % contour 0.109 m, of the 1 % contour 0.197 m, ratio 0.55 (fourth-order scaling 10^-0.25 = 0.56)
+centre field per ampere-turn: 1.416 uT/(A turn)
+field needed per axis (range + Earth null): 120 uT -> 84.7 ampere-turns, 1.69 A with 50 turns
+field rotation rate to emulate 2 deg/s tumble at 50 uT: 1.75 uT/s
+orbital field-direction rate 2n|B|: 0.110 uT/s

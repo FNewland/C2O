@@ -1,0 +1,26 @@
+schema: c2o.powerbal.balance/1
+title: EOSAT-1 energy balance over the year, EOL, nominal operations (S3 H4-H6)
+source: eosat1
+orbit: {altitude: tle, node_rate: j2, cases: [worst_beta, max_eclipse]}
+loads:
+  orbit_average: "22.9 W"      # S3 H4.3, power_budget.py nominal profile (eclipse load taken equal)
+battery:
+  soc_start: 0.90              # simulation.yaml initial SoC
+life: {chemistry: NMC, mission: "3 yr"}
+simulate: {dt: "10 s"}
+checks:
+  min_margin_ratio: 1.10       # power_budget.py CI gate --min-margin-ratio
+  max_dod: 0.35                # manual 01_eps.md: 35 % DoD in nominal operations
+  min_cycle_life_ratio: 1.0
+  min_voltage: "28.4 V"        # simulation.yaml eps.bus_protection.uv_v
+expect:
+  eclipse_energy_max_Wh: {value: 13.336, tol_abs: 0.001, source: S3 H5.1}
+  dod_max: {value: 0.13336, tol_abs: 0.00001, source: S3 H5.2}
+  cycles_per_year: {value: 5566.41, tol_abs: 0.01, source: S3 H5.4}
+  cycles_required: {value: 16699, tol_abs: 1, source: "S3 ch. 6 required_3yr"}
+  cycle_life_at_dod: {value: 27285, tol_abs: 2, source: S3 H5.5}
+  dod_allowed: {value: 0.17316, tol_abs: 0.00001, source: "S3 ch. 6 dod_allow_NMC_3yr"}
+  ocv_eclipse_end_from_taper_V: {value: 31.36, tol_abs: 0.005, source: S3 H5.6}
+  margin_Wh_orbit_worst_beta: {value: 35.857, tol_abs: 0.002, source: S3 H6.1}
+  margin_Wh_orbit_max_eclipse: {value: 39.068, tol_abs: 0.002, source: S3 H6.2}
+  gsfc_margin_worst_beta: {value: 0.49857, tol_abs: 0.00002, source: S3 H6.3}

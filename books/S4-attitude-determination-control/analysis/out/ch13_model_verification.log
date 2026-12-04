@@ -1,0 +1,20 @@
+mom_drift        7.774116871739915e-11
+energy_drift     6.743678266839483e-12
+w_expect         0.05555555555555556
+w_meas           0.05555555555555562
+mtq_expect       4.8e-05
+mtq_meas         4.8e-05
+mtq_vec          [ 0.0e+00 -4.8e-05  0.0e+00]
+gg_closed_diag   2.2537389070918907e-07
+gg_vector        2.2537389070918912e-07
+gg_meas          2.2537389070918912e-07
+gg_r_km          6828.137
+gg_test_band     (np.float64(6.761216721275672e-08), np.float64(1.1268694535459454e-06))
+sub_e1           0.09489686038112329
+sub_e60          0.09724975030636722
+sub_ang          0.018805632638023415
+constant torque: expected 0.055556 rad/s, measured 0.055556, error +0.000 %
+MTQ: expected 4.800e-05, measured 4.800e-05 N m, vector [ 0.0e+00 -4.8e-05  0.0e+00]
+GG isolated at r = 6828.1 km: diagonal closed form 2.2537e-07, full-tensor vector form 2.2537e-07, model 2.2537e-07 N m; model/vector - 1 = +0.00e+00; model/diag = 1.0000
+unit-test band 0.3x..5x = 6.761e-08 .. 1.127e-06 N m; a factor-2 error (4.507e-07) would pass
+sub-step: att_error dt=1 0.0949 deg, dt=60 0.0972 deg, attitude difference 0.0188 deg

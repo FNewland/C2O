@@ -1,0 +1,112 @@
+# D2 (Space Systems Engineering Through the Lifecycle) — machine-readable EOSAT-1 extensions
+# =========================================================================================
+# Values EOSAT-1's simulator configuration does not define and that D2 needs. Every entry is
+# argued in ../EOSAT1_EXTENSIONS.md. Labels: config (read from sim/configs/eosat1),
+# estimated (basis given), assumed ([ASSUMPTION] in NUMBERS.md). Read by 00_baseline_check.py.
+# Status: PROPOSED 2026-12-01, awaiting the editor's reconciliation across volumes.
+
+# ---- Mass: one line per thermal-network node of subsystems/tcs.yaml (the only place the
+# configs split the 12.0 kg dry mass). The maturity category (ESA SRE-PA/2011.097, ECSS
+# categories A/B 5 %, C 10 %, D 20 %) is a D2 proposal per phase: [phase_B_and_A, phase_C].
+mass_items:
+  - {name: primary structure (frame, decks, brackets, harness), node: structure,  cat: [C, C]}
+  - {name: body panels +X/-X/+Y/-Y/+Z/-Z (walls, PCB, cells),   node: panels,     cat: [C, C]}
+  - {name: deployable wings x2 (6U double-deployable class),     node: wings,      cat: [A, A]}
+  - {name: OBC / avionics stack (cold-redundant),                node: obc,        cat: [B, A]}
+  - {name: battery (BPX class) + bracket,                        node: battery,    cat: [A, A]}
+  - {name: S-band transponder + patch,                           node: ttc,        cat: [A, A]}
+  - {name: imager (custom wide-field pushbroom, cooled FPA),     node: payload,    cat: [D, C]}
+  - {name: AOCS suite (4 RW, star trackers, IMU, MTQ),           node: aocs,       cat: [C, B]}
+  - {name: propulsion module dry (1U green monoprop),            node: prop,       cat: [C, B]}
+# The tcs.yaml comment says structure = "12 kg budget minus every unit below = 3.2 kg", but the
+# nodes sum to 11.23 kg. D2 carries the 0.77 kg difference as an explicit unallocated line
+# (UHF beacon and antenna, GPS receiver, magnetometer, thruster bed, fasteners, balance mass),
+# category D, until the editor rules (EOSAT1_EXTENSIONS.md X-01).
+unallocated_category: [D, D]
+
+maturity_margin_pct: {A: 5, B: 5, C: 10, D: 20}            # ESA SRE-PA/2011.097 Iss.1 Rev.3
+system_margin_pct:   {A: 20, B: 10, C: 5, D: 0}             # D1 Table 8.4 (ESA SRE-PA + GSFC-STD-1000I)
+cds_6u_typical_max_kg: 12.00                                # CDS Rev 14.1 Table 1 ("typical maximum")
+propellant_residual_pct: 2                                  # ESA SRE-PA/2011.097 (residuals)
+
+# ---- Power margin thresholds against EOL capability, GSFC-STD-1000 Rev I Table 1.06-1 as
+# quoted in D1 Table 8.4 caption (pre-A, A, B, C, D).
+gsfc_power_margin_pct: {preA: 25, A: 20, B: 15, C: 10, D: 5}
+esa_power_system_margin_pct: 20
+esa_power_mean_maturity_pct: 10        # [ASSUMPTION] load-weighted mean of unit categories
+
+# ---- Delta-V budget lines (m/s), copied from subsystems/prop.yaml comment block (2026-10-30)
+dv_lines:
+  calculated:      # ESA SRE-PA/2011.097: 5 % on accurately calculated manoeuvres
+    disposal_513_to_390: 34.3
+    sma_ltan_biasing: 3.0
+    cam_6_events: 0.6
+    commissioning_cal: 1.0
+  orbit_maintenance:   # ESA SRE-PA/2011.097: 100 % on orbit maintenance / attitude manoeuvres
+    drag_makeup_2yr: 15.1
+    eccentricity_control: 1.5
+eosat_policy: {phase_c_margin_pct: 5, ops_reserve_pct: 10}   # prop.yaml's own rule
+isp_mean_s: 208.0      # prop.yaml comment: mean of 220 -> 196 s blowdown
+
+# ---- Cost (kCAD, 2025). D1 illustrative CERs (D1 §16.1.3) and a D2 bottom-up baseline.
+# Every bottom-up line is [ASSUMPTION] scaled from D1 Table §16.1.6 (EOSat-3U bottom-up) unless
+# stated; the editor should rule (open question Q3).
+d1_cer:   # C = a M^b, kCAD; NOT fitted to any database (D1 says so); used to show failure at CubeSat mass
+  structure: [200, 0.80]
+  eps:       [350, 0.85]
+  ttc:       [1200, 0.75]
+  obdh:      [1200, 0.75]
+  aocs:      [900, 0.85]
+  prop:      [400, 0.75]
+  payload:   [2500, 0.70]
+cer_mass_groups:   # which mass nodes feed each CER (kg from tcs.yaml)
+  structure: [structure]
+  eps: [wings, battery, panels]
+  ttc: [ttc]
+  obdh: [obc]
+  aocs: [aocs]
+  prop: [prop]
+  payload: [payload]
+bottom_up:   # name: [kCAD, distribution, sigma_frac, basis]
+  structure:  [20,  normal,     0.10, "D1 3U ISIS structure 12.6 x1.6 for 6U"]
+  eps:        [110, normal,     0.10, "D1 3U EPS 55.2 x2: 6U wings + SADA + BPX battery"]
+  obdh:       [38,  normal,     0.10, "D1 OBC 18.9 x2, cold-redundant"]
+  aocs:       [185, normal,     0.10, "D1 AOCS 145.2 + second star tracker + GPS (+40)"]
+  ttc:        [71,  normal,     0.10, "D1 TT&C 39.5 x1.8: redundant S-band + UHF beacon"]
+  thermal:    [8,   normal,     0.10, "D1 thermal 4.7 + TEC cooler drive"]
+  harness:    [12,  normal,     0.10, "D1 harness 7.9 x1.5"]
+  payload:    [300, lognormal,  0.30, "custom pushbroom + cooled FPA, NRE dominated"]
+  propulsion: [200, lognormal,  0.30, "1U green-monoprop module, no D1 analogue"]
+  software:   [76,  triangular, 0.40, "8 % of hardware (D1 factor)"]
+  ait:        [113, lognormal,  0.25, "12 % of hardware (D1 factor)"]
+  pm_se_ma:   [123, normal,     0.15, "13 % of hardware (D1 factor)"]
+  launch:     [615, normal,     0.15, "D1 3U rideshare 307.7 x2 for 6U"]
+  ground:     [47,  normal,     0.15, "5 % of hardware (D1 factor), pass-based network"]
+  operations: [190, uniform,    0.25, "1.5 FTE x 2 yr active + disposal (D1: 0.5 FTE = 63.1 / 3 yr)"]
+mc_draws: 200000
+mc_seed: 20261201
+
+# ---- Schedule baseline (back-planned from orbit.yaml t0_epoch 2026-08-20) [ASSUMPTION]
+milestones:
+  KO_phaseB: 2024-01-08
+  SRR: 2024-03-18
+  PDR: 2024-07-15
+  CDR: 2025-03-17
+  QR:  2026-01-19
+  AR:  2026-05-11
+  ORR: 2026-06-22
+  FRR: 2026-07-27
+  LRR: 2026-08-18
+  T0:  2026-08-20     # orbit.yaml t0_epoch
+  CRR: 2026-09-17     # T0 + 4 weeks: O1 Table 12.2 commissioning 2-4 weeks after 1-3 day LEOP
+  ELR: 2028-08-21     # end of the 2-year active phase of prop.yaml's dV budget
+  MCR: 2028-10-16     # ECSS mission close-out review after disposal burns + passivation
+
+# ---- EVM teaching status at month 15 after Phase B kick-off [ASSUMPTION]
+evm:
+  bac_lines: [structure, eps, obdh, aocs, ttc, thermal, harness, payload, propulsion, software, ait, pm_se_ma]
+  status_month: 15
+  duration_months: 31
+  pv_frac: 0.55
+  ev_frac: 0.48
+  ac_frac: 0.56

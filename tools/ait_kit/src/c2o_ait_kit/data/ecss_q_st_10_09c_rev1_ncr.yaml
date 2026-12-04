@@ -1,0 +1,55 @@
+schema: c2o.ait_kit.drd/1
+id: ncr
+drd: Nonconformance report (NCR)
+document: ECSS-Q-ST-10-09C Rev.1, Space product assurance - Nonconformance control system, 1 March 2018
+annex: "A, clause A.2.1 Scope and content"
+url: "https://ecss.nl/wp-content/uploads/2018/03/ECSS-Q-ST-10-09C-Rev.1(1March2018).pdf"
+page: https://ecss.nl/standard/24183
+status: V
+date_checked: 2026-12-04
+note: >
+  The 38 mandatory data fields of the NCR DRD (item <39> lists non-mandatory "should" fields),
+  read from the open PDF on 2026-12-04 (WebFetch). Field names are the DRD's labels; keys are
+  this tool's. Dispositions per clauses 4.3.1, 5.2.2.4 and 5.2.3.4; classification per 5.2.2.2
+  ("when in doubt, the internal NRB classifies as Major").
+dispositions: [use_as_is, rework, repair, return_to_supplier, scrap]
+classifications: [minor, major]
+headings:
+  - {n: 1, key: company, title: Company}
+  - {n: 2, key: project, title: Project name}
+  - {n: 3, key: ncr_no, title: NCR-no.}
+  - {n: 4, key: revision, title: Revision}
+  - {n: 5, key: critical_item, title: Critical item}
+  - {n: 6, key: page, title: Page}
+  - {n: 7, key: attachments, title: Attachments}
+  - {n: 8, key: nc_item, title: NC item}
+  - {n: 9, key: drawing_no, title: Drawing no./Part no.}
+  - {n: 10, key: procedure_no, title: Procedure no.}
+  - {n: 11, key: supplier, title: Supplier}
+  - {n: 12, key: purchase_order, title: Purchase order}
+  - {n: 13, key: nc_observation, title: NC observation}
+  - {n: 14, key: activity, title: Activity}
+  - {n: 15, key: description, title: Description}
+  - {n: 16, key: initiator, title: Initiator}
+  - {n: 17, key: internal_nrb, title: Internal NRB}
+  - {n: 18, key: minutes, title: References to minutes of meetings}
+  - {n: 19, key: classification, title: Classification}
+  - {n: 20, key: customer_notification, title: Customer notification}
+  - {n: 21, key: verification, title: Verification}
+  - {n: 22, key: cause, title: Cause of NC}
+  - {n: 23, key: failure_report, title: Reference to failure report}
+  - {n: 24, key: corrective_action, title: Corrective or preventive actions}
+  - {n: 25, key: pa_signature, title: PA signature}
+  - {n: 26, key: engineering_signature, title: Engineering signature}
+  - {n: 27, key: customer_nrb_dispositions, title: Customer NRB dispositions}
+  - {n: 28, key: final_cause, title: Finally determined cause of NC}
+  - {n: 29, key: customer_failure_report, title: Reference to failure report (customer NRB)}
+  - {n: 30, key: customer_corrective_action, title: Corrective or preventive actions (customer NRB)}
+  - {n: 31, key: request_for_waiver, title: Request for waiver}
+  - {n: 32, key: other_documents, title: Other documents}
+  - {n: 33, key: chairman, title: Chairman}
+  - {n: 34, key: members, title: Members}
+  - {n: 35, key: chairman_signature, title: Chairman signature}
+  - {n: 36, key: members_signature, title: Members signature}
+  - {n: 37, key: close_out, title: NCR close-out}
+  - {n: 38, key: additional_information, title: Additional information and continuation sheet}

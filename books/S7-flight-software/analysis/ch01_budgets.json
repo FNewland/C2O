@@ -1,0 +1,267 @@
+{
+ "WE1_1": {
+  "tc_total": 220,
+  "per_service": {
+   "2": 49,
+   "3": 4,
+   "5": 2,
+   "6": 8,
+   "8": 120,
+   "9": 2,
+   "11": 6,
+   "12": 7,
+   "13": 4,
+   "15": 5,
+   "17": 1,
+   "18": 5,
+   "19": 5,
+   "20": 2
+  },
+  "services_configured": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   8,
+   9,
+   11,
+   12,
+   13,
+   15,
+   17,
+   18,
+   19,
+   20
+  ],
+  "services_without_tc": [
+   1
+  ],
+  "tc_services_not_configured": [],
+  "s8_functions_by_subsystem": {
+   "AOCS": 24,
+   "PAYLOAD": 20,
+   "TTC": 20,
+   "EPS": 17,
+   "OBC": 15,
+   "TCS": 13,
+   "PROP": 11
+  },
+  "s8_total": 120,
+  "check_every_service_one_owner": true
+ },
+ "WE1_2_cpu": {
+  "baseline_pct": 35.0,
+  "yellow_pct": 85,
+  "red_pct": 98,
+  "margin_to_yellow_pts": 50.0,
+  "per_mode": {
+   "NOMINAL": {
+    "load_pct": 35.0,
+    "load_3sigma_pct": 41.0,
+    "margin_pct": 65.0,
+    "margin_3sigma_pct": 59.0,
+    "meets": {
+     "PDR": true,
+     "CDR": true,
+     "launch": true
+    }
+   },
+   "SAFE": {
+    "load_pct": 25.0,
+    "load_3sigma_pct": 31.0,
+    "margin_pct": 75.0,
+    "margin_3sigma_pct": 69.0,
+    "meets": {
+     "PDR": true,
+     "CDR": true,
+     "launch": true
+    }
+   },
+   "EMERGENCY": {
+    "load_pct": 55.0,
+    "load_3sigma_pct": 61.0,
+    "margin_pct": 45.0,
+    "margin_3sigma_pct": 39.0,
+    "meets": {
+     "PDR": false,
+     "CDR": true,
+     "launch": true
+    }
+   }
+  },
+  "policy_E9": {
+   "PDR": 50,
+   "CDR": 25,
+   "launch": 10
+  },
+  "max_load_meeting_PDR_pct": 50
+ },
+ "WE1_2_ram": {
+  "items": [
+   {
+    "item": "Application image copy (code + data)",
+    "bytes": 524288,
+    "label": "C",
+    "basis": "memory_map.yaml app_a.size"
+   },
+   {
+    "item": "RTEMS kernel, workspace and C library heap",
+    "bytes": 2097152,
+    "label": "A",
+    "basis": "ASSUMPTION 2 MiB"
+   },
+   {
+    "item": "Task stacks: 12 tasks x 32 KiB",
+    "bytes": 393216,
+    "label": "A",
+    "basis": "ASSUMPTION 12 tasks, 32 KiB each"
+   },
+   {
+    "item": "S11 schedule: 256 slots x max TC",
+    "bytes": 262400,
+    "label": "C",
+    "basis": "pus_services s11.max_commands; TC packet <= 1017 octets"
+   },
+   {
+    "item": "S18 OBCPs: 16 x 32 steps x max TC",
+    "bytes": 524800,
+    "label": "C",
+    "basis": "pus_services s18"
+   },
+   {
+    "item": "S19 rules: 32 x max TC",
+    "bytes": 32800,
+    "label": "C",
+    "basis": "pus_services s19.max_rules"
+   },
+   {
+    "item": "S12 definitions: 64 x 64 octets",
+    "bytes": 4096,
+    "label": "A",
+    "basis": "64-octet record ASSUMPTION"
+   },
+   {
+    "item": "S5 event log: 500 x 64 octets",
+    "bytes": 32000,
+    "label": "A",
+    "basis": "64-octet entry ASSUMPTION"
+   },
+   {
+    "item": "Parameter pool: 458 x 16 octets",
+    "bytes": 7328,
+    "label": "A",
+    "basis": "parameters.yaml count; 16 octets each ASSUMPTION"
+   },
+   {
+    "item": "TM frame output queue: 64 x 1115",
+    "bytes": 71360,
+    "label": "A",
+    "basis": "rfsim.yaml frame length; 64-frame queue ASSUMPTION"
+   },
+   {
+    "item": "TC input buffers: 16 x 1024",
+    "bytes": 16384,
+    "label": "A",
+    "basis": "16-frame buffer ASSUMPTION"
+   },
+   {
+    "item": "Scratch RAM window (S6)",
+    "bytes": 262144,
+    "label": "C",
+    "basis": "memory_map.yaml scratch_ram.size"
+   }
+  ],
+  "total_bytes": 4227968,
+  "total_MiB": 4.03,
+  "capacity_MiB": 256,
+  "used_pct": 1.58,
+  "margin_pct": 98.42,
+  "check_assumed_share_pct": 62.0,
+  "kernel_growth_factor_to_PDR_limit": 63.0,
+  "assumed_doubled_pct_of_RAM": 2.55,
+  "stored_command_tables_bytes": 820000
+ },
+ "WE1_2_nv": {
+  "items": [
+   {
+    "item": "app_a image",
+    "bytes": 524288
+   },
+   {
+    "item": "app_b image",
+    "bytes": 524288
+   },
+   {
+    "item": "config store",
+    "bytes": 131072
+   },
+   {
+    "item": "HK Store",
+    "bytes": 4194304
+   },
+   {
+    "item": "Event Store",
+    "bytes": 524288
+   },
+   {
+    "item": "Science Store",
+    "bytes": 8388608
+   },
+   {
+    "item": "Alarm Store",
+    "bytes": 262144
+   }
+  ],
+  "total_bytes": 14548992,
+  "total_MiB": 13.88,
+  "stores_MiB": 12.75,
+  "used_pct_of_2GiB": 0.677,
+  "boot_prom_KiB": 128,
+  "check_flash_decimal_2e9_pct": 0.727
+ },
+ "WE1_3_hk": {
+  "all_sids_bps": 1755.4,
+  "all_sids_bps_route2": 1755.4,
+  "channel_bps": 2021.8,
+  "overhead_factor": 1.1518,
+  "duty_pct": {
+   "SAFE": 202.18,
+   "LOW": 12.64,
+   "HIGH": 1.58
+  },
+  "boot_set_bps": 847.7,
+  "boot_channel_bps": 976.4,
+  "boot_duty_SAFE_pct": 97.6,
+  "largest_sid": 1,
+  "sid1_share_pct": 47.9,
+  "P1_3_sid2_at_1s_bps": 2673.4,
+  "P1_3_channel_bps": 3079.1,
+  "P1_3_duty_LOW_pct": 19.24,
+  "P1_4_spare_generation_bps": 20.5,
+  "P1_4_sids_that_fit": [
+   3
+  ],
+  "P1_4_duty_with_fit_pct": 98.4,
+  "DR01_manual_bps": {
+   "NOMINAL": 2048.0,
+   "SAFE": 102.4,
+   "BOOTLOADER": 5.12
+  },
+  "DR01_config_beacon_bps": 7.73,
+  "DR01_config_beacon_octets": 29,
+  "DR01_nominal_diff_pct": 16.7
+ },
+ "P1_5": {
+  "bytes": 14548992,
+  "MiB": 13.88
+ },
+ "P1_6_max_baseline_pct": 24.0,
+ "P1_7": {
+  "slots": 800,
+  "worst_case_bytes": 820000,
+  "typical_bytes": 57600,
+  "saving_bytes": 762400,
+  "saving_pct_of_total": 18.0
+ }
+}

@@ -1,0 +1,1082 @@
+{
+ "t_hours": 48.0,
+ "step_s": 10.0,
+ "routine": {
+  "stations": [
+   "Iqaluit",
+   "Troll",
+   "Svalbard",
+   "Inuvik",
+   "O'Higgins"
+  ],
+  "stats": {
+   "gap_o1_median_min": 33.333333333333336,
+   "gap_o1_max_min": 79.33333333333333,
+   "passes_48h": 103,
+   "passes_per_day": 51.5,
+   "dur_mean_min": 7.485436893203883,
+   "dur_max_min": 9.5,
+   "dur_min_min": 1.8333333333333333,
+   "dur_max_s": 570.0,
+   "gap_median_min": 34.166666666666664,
+   "gap_max_min": 78.5,
+   "passes_ge10_per_day": 42.5
+  },
+  "windows": [
+   {
+    "gs": "Iqaluit",
+    "aos_s": 840.0,
+    "dur_s": 500.0,
+    "los_s": 1340.0,
+    "max_el_deg": 25.09
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 1180.0,
+    "dur_s": 230.0,
+    "los_s": 1410.0,
+    "max_el_deg": 7.03
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 1310.0,
+    "dur_s": 330.0,
+    "los_s": 1640.0,
+    "max_el_deg": 10.32
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 4180.0,
+    "dur_s": 520.0,
+    "los_s": 4700.0,
+    "max_el_deg": 31.87
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 4460.0,
+    "dur_s": 460.0,
+    "los_s": 4920.0,
+    "max_el_deg": 17.16
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 6410.0,
+    "dur_s": 560.0,
+    "los_s": 6970.0,
+    "max_el_deg": 71.0
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 6830.0,
+    "dur_s": 360.0,
+    "los_s": 7190.0,
+    "max_el_deg": 11.07
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 9780.0,
+    "dur_s": 470.0,
+    "los_s": 10250.0,
+    "max_el_deg": 19.78
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 10060.0,
+    "dur_s": 560.0,
+    "los_s": 10620.0,
+    "max_el_deg": 84.84
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 12140.0,
+    "dur_s": 420.0,
+    "los_s": 12560.0,
+    "max_el_deg": 14.54
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 12330.0,
+    "dur_s": 460.0,
+    "los_s": 12790.0,
+    "max_el_deg": 19.14
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 15350.0,
+    "dur_s": 450.0,
+    "los_s": 15800.0,
+    "max_el_deg": 18.05
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 15690.0,
+    "dur_s": 490.0,
+    "los_s": 16180.0,
+    "max_el_deg": 22.35
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 17870.0,
+    "dur_s": 550.0,
+    "los_s": 18420.0,
+    "max_el_deg": 50.61
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 18480.0,
+    "dur_s": 130.0,
+    "los_s": 18610.0,
+    "max_el_deg": 5.55
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 20890.0,
+    "dur_s": 500.0,
+    "los_s": 21390.0,
+    "max_el_deg": 24.37
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 21350.0,
+    "dur_s": 270.0,
+    "los_s": 21620.0,
+    "max_el_deg": 8.02
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 23500.0,
+    "dur_s": 540.0,
+    "los_s": 24040.0,
+    "max_el_deg": 40.53
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 24100.0,
+    "dur_s": 350.0,
+    "los_s": 24450.0,
+    "max_el_deg": 10.6
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 26450.0,
+    "dur_s": 550.0,
+    "los_s": 27000.0,
+    "max_el_deg": 49.27
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 29260.0,
+    "dur_s": 370.0,
+    "los_s": 29630.0,
+    "max_el_deg": 11.42
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 29740.0,
+    "dur_s": 470.0,
+    "los_s": 30210.0,
+    "max_el_deg": 20.4
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 32070.0,
+    "dur_s": 560.0,
+    "los_s": 32630.0,
+    "max_el_deg": 57.24
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 35370.0,
+    "dur_s": 540.0,
+    "los_s": 35910.0,
+    "max_el_deg": 41.35
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 37770.0,
+    "dur_s": 480.0,
+    "los_s": 38250.0,
+    "max_el_deg": 19.37
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 37840.0,
+    "dur_s": 380.0,
+    "los_s": 38220.0,
+    "max_el_deg": 12.17
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 41010.0,
+    "dur_s": 550.0,
+    "los_s": 41560.0,
+    "max_el_deg": 85.48
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 43330.0,
+    "dur_s": 540.0,
+    "los_s": 43870.0,
+    "max_el_deg": 38.4
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 43620.0,
+    "dur_s": 200.0,
+    "los_s": 43820.0,
+    "max_el_deg": 6.47
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 46630.0,
+    "dur_s": 540.0,
+    "los_s": 47170.0,
+    "max_el_deg": 55.82
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 47110.0,
+    "dur_s": 200.0,
+    "los_s": 47310.0,
+    "max_el_deg": 6.43
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 48940.0,
+    "dur_s": 550.0,
+    "los_s": 49490.0,
+    "max_el_deg": 41.09
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 52230.0,
+    "dur_s": 540.0,
+    "los_s": 52770.0,
+    "max_el_deg": 43.38
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 52640.0,
+    "dur_s": 520.0,
+    "los_s": 53160.0,
+    "max_el_deg": 31.88
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 54740.0,
+    "dur_s": 310.0,
+    "los_s": 55050.0,
+    "max_el_deg": 8.72
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 57830.0,
+    "dur_s": 540.0,
+    "los_s": 58370.0,
+    "max_el_deg": 46.15
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 58260.0,
+    "dur_s": 540.0,
+    "los_s": 58800.0,
+    "max_el_deg": 47.94
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 63430.0,
+    "dur_s": 550.0,
+    "los_s": 63980.0,
+    "max_el_deg": 67.48
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 63900.0,
+    "dur_s": 410.0,
+    "los_s": 64310.0,
+    "max_el_deg": 14.11
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 63980.0,
+    "dur_s": 370.0,
+    "los_s": 64350.0,
+    "max_el_deg": 11.81
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 69060.0,
+    "dur_s": 550.0,
+    "los_s": 69610.0,
+    "max_el_deg": 65.33
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 69570.0,
+    "dur_s": 540.0,
+    "los_s": 70110.0,
+    "max_el_deg": 41.99
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 69580.0,
+    "dur_s": 110.0,
+    "los_s": 69690.0,
+    "max_el_deg": 5.49
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 72440.0,
+    "dur_s": 330.0,
+    "los_s": 72770.0,
+    "max_el_deg": 9.44
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 74720.0,
+    "dur_s": 520.0,
+    "los_s": 75240.0,
+    "max_el_deg": 30.87
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 75190.0,
+    "dur_s": 550.0,
+    "los_s": 75740.0,
+    "max_el_deg": 49.02
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 78040.0,
+    "dur_s": 520.0,
+    "los_s": 78560.0,
+    "max_el_deg": 26.47
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 80450.0,
+    "dur_s": 430.0,
+    "los_s": 80880.0,
+    "max_el_deg": 15.7
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 80550.0,
+    "dur_s": 230.0,
+    "los_s": 80780.0,
+    "max_el_deg": 7.13
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 80820.0,
+    "dur_s": 460.0,
+    "los_s": 81280.0,
+    "max_el_deg": 18.8
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 83660.0,
+    "dur_s": 570.0,
+    "los_s": 84230.0,
+    "max_el_deg": 81.43
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 85980.0,
+    "dur_s": 460.0,
+    "los_s": 86440.0,
+    "max_el_deg": 19.29
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 86240.0,
+    "dur_s": 280.0,
+    "los_s": 86520.0,
+    "max_el_deg": 8.17
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 86420.0,
+    "dur_s": 350.0,
+    "los_s": 86770.0,
+    "max_el_deg": 10.98
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 89280.0,
+    "dur_s": 540.0,
+    "los_s": 89820.0,
+    "max_el_deg": 37.72
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 89580.0,
+    "dur_s": 390.0,
+    "los_s": 89970.0,
+    "max_el_deg": 12.11
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 91520.0,
+    "dur_s": 550.0,
+    "los_s": 92070.0,
+    "max_el_deg": 78.42
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 91970.0,
+    "dur_s": 340.0,
+    "los_s": 92310.0,
+    "max_el_deg": 10.38
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 94890.0,
+    "dur_s": 480.0,
+    "los_s": 95370.0,
+    "max_el_deg": 21.34
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 95160.0,
+    "dur_s": 570.0,
+    "los_s": 95730.0,
+    "max_el_deg": 57.51
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 97200.0,
+    "dur_s": 480.0,
+    "los_s": 97680.0,
+    "max_el_deg": 20.41
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 97470.0,
+    "dur_s": 430.0,
+    "los_s": 97900.0,
+    "max_el_deg": 16.33
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 100470.0,
+    "dur_s": 450.0,
+    "los_s": 100920.0,
+    "max_el_deg": 17.8
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 100790.0,
+    "dur_s": 520.0,
+    "los_s": 101310.0,
+    "max_el_deg": 29.5
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 102990.0,
+    "dur_s": 530.0,
+    "los_s": 103520.0,
+    "max_el_deg": 38.4
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 106010.0,
+    "dur_s": 490.0,
+    "los_s": 106500.0,
+    "max_el_deg": 22.0
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 106440.0,
+    "dur_s": 340.0,
+    "los_s": 106780.0,
+    "max_el_deg": 10.02
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 108600.0,
+    "dur_s": 550.0,
+    "los_s": 109150.0,
+    "max_el_deg": 56.39
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 109200.0,
+    "dur_s": 320.0,
+    "los_s": 109520.0,
+    "max_el_deg": 9.12
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 111570.0,
+    "dur_s": 540.0,
+    "los_s": 112110.0,
+    "max_el_deg": 40.19
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 114320.0,
+    "dur_s": 430.0,
+    "los_s": 114750.0,
+    "max_el_deg": 15.31
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 114840.0,
+    "dur_s": 450.0,
+    "los_s": 115290.0,
+    "max_el_deg": 17.52
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 117170.0,
+    "dur_s": 560.0,
+    "los_s": 117730.0,
+    "max_el_deg": 74.59
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 120480.0,
+    "dur_s": 530.0,
+    "los_s": 121010.0,
+    "max_el_deg": 34.82
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 122850.0,
+    "dur_s": 510.0,
+    "los_s": 123360.0,
+    "max_el_deg": 24.41
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 122990.0,
+    "dur_s": 330.0,
+    "los_s": 123320.0,
+    "max_el_deg": 9.69
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 126110.0,
+    "dur_s": 550.0,
+    "los_s": 126660.0,
+    "max_el_deg": 73.64
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 128460.0,
+    "dur_s": 510.0,
+    "los_s": 128970.0,
+    "max_el_deg": 28.23
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 128650.0,
+    "dur_s": 300.0,
+    "los_s": 128950.0,
+    "max_el_deg": 8.62
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 131730.0,
+    "dur_s": 550.0,
+    "los_s": 132280.0,
+    "max_el_deg": 61.96
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 134040.0,
+    "dur_s": 560.0,
+    "los_s": 134600.0,
+    "max_el_deg": 61.07
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 137340.0,
+    "dur_s": 540.0,
+    "los_s": 137880.0,
+    "max_el_deg": 44.73
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 137750.0,
+    "dur_s": 490.0,
+    "los_s": 138240.0,
+    "max_el_deg": 22.54
+   },
+   {
+    "gs": "O'Higgins",
+    "aos_s": 139780.0,
+    "dur_s": 410.0,
+    "los_s": 140190.0,
+    "max_el_deg": 12.79
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 142940.0,
+    "dur_s": 540.0,
+    "los_s": 143480.0,
+    "max_el_deg": 44.25
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 143360.0,
+    "dur_s": 550.0,
+    "los_s": 143910.0,
+    "max_el_deg": 70.1
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 148540.0,
+    "dur_s": 550.0,
+    "los_s": 149090.0,
+    "max_el_deg": 60.27
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 149000.0,
+    "dur_s": 450.0,
+    "los_s": 149450.0,
+    "max_el_deg": 17.94
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 149100.0,
+    "dur_s": 300.0,
+    "los_s": 149400.0,
+    "max_el_deg": 8.58
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 154160.0,
+    "dur_s": 550.0,
+    "los_s": 154710.0,
+    "max_el_deg": 77.0
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 154660.0,
+    "dur_s": 210.0,
+    "los_s": 154870.0,
+    "max_el_deg": 6.71
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 154680.0,
+    "dur_s": 520.0,
+    "los_s": 155200.0,
+    "max_el_deg": 30.79
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 157560.0,
+    "dur_s": 250.0,
+    "los_s": 157810.0,
+    "max_el_deg": 7.17
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 159810.0,
+    "dur_s": 540.0,
+    "los_s": 160350.0,
+    "max_el_deg": 36.45
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 160300.0,
+    "dur_s": 550.0,
+    "los_s": 160850.0,
+    "max_el_deg": 66.45
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 163150.0,
+    "dur_s": 490.0,
+    "los_s": 163640.0,
+    "max_el_deg": 20.96
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 165520.0,
+    "dur_s": 470.0,
+    "los_s": 165990.0,
+    "max_el_deg": 18.26
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 165720.0,
+    "dur_s": 140.0,
+    "los_s": 165860.0,
+    "max_el_deg": 5.81
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 165930.0,
+    "dur_s": 480.0,
+    "los_s": 166410.0,
+    "max_el_deg": 22.44
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 168770.0,
+    "dur_s": 560.0,
+    "los_s": 169330.0,
+    "max_el_deg": 62.65
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 171120.0,
+    "dur_s": 420.0,
+    "los_s": 171540.0,
+    "max_el_deg": 15.11
+   },
+   {
+    "gs": "Svalbard",
+    "aos_s": 171300.0,
+    "dur_s": 320.0,
+    "los_s": 171620.0,
+    "max_el_deg": 9.5
+   },
+   {
+    "gs": "Inuvik",
+    "aos_s": 171540.0,
+    "dur_s": 370.0,
+    "los_s": 171910.0,
+    "max_el_deg": 11.99
+   }
+  ]
+ },
+ "leop": {
+  "stations": [
+   "Iqaluit",
+   "Troll"
+  ],
+  "stats": {
+   "gap_o1_median_min": 84.33333333333333,
+   "gap_o1_max_min": 146.66666666666666,
+   "passes_48h": 40,
+   "passes_per_day": 20.0,
+   "dur_mean_min": 7.316666666666666,
+   "dur_max_min": 9.5,
+   "dur_min_min": 1.8333333333333333,
+   "dur_max_s": 570.0,
+   "gap_median_min": 84.33333333333333,
+   "gap_max_min": 146.66666666666666,
+   "passes_ge10_per_day": 15.5
+  },
+  "windows": [
+   {
+    "gs": "Iqaluit",
+    "aos_s": 840.0,
+    "dur_s": 500.0,
+    "los_s": 1340.0,
+    "max_el_deg": 25.09
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 4180.0,
+    "dur_s": 520.0,
+    "los_s": 4700.0,
+    "max_el_deg": 31.87
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 6410.0,
+    "dur_s": 560.0,
+    "los_s": 6970.0,
+    "max_el_deg": 71.0
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 9780.0,
+    "dur_s": 470.0,
+    "los_s": 10250.0,
+    "max_el_deg": 19.78
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 12140.0,
+    "dur_s": 420.0,
+    "los_s": 12560.0,
+    "max_el_deg": 14.54
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 15350.0,
+    "dur_s": 450.0,
+    "los_s": 15800.0,
+    "max_el_deg": 18.05
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 20890.0,
+    "dur_s": 500.0,
+    "los_s": 21390.0,
+    "max_el_deg": 24.37
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 26450.0,
+    "dur_s": 550.0,
+    "los_s": 27000.0,
+    "max_el_deg": 49.27
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 32070.0,
+    "dur_s": 560.0,
+    "los_s": 32630.0,
+    "max_el_deg": 57.24
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 37770.0,
+    "dur_s": 480.0,
+    "los_s": 38250.0,
+    "max_el_deg": 19.37
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 43620.0,
+    "dur_s": 200.0,
+    "los_s": 43820.0,
+    "max_el_deg": 6.47
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 47110.0,
+    "dur_s": 200.0,
+    "los_s": 47310.0,
+    "max_el_deg": 6.43
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 52640.0,
+    "dur_s": 520.0,
+    "los_s": 53160.0,
+    "max_el_deg": 31.88
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 58260.0,
+    "dur_s": 540.0,
+    "los_s": 58800.0,
+    "max_el_deg": 47.94
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 63900.0,
+    "dur_s": 410.0,
+    "los_s": 64310.0,
+    "max_el_deg": 14.11
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 69580.0,
+    "dur_s": 110.0,
+    "los_s": 69690.0,
+    "max_el_deg": 5.49
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 72440.0,
+    "dur_s": 330.0,
+    "los_s": 72770.0,
+    "max_el_deg": 9.44
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 78040.0,
+    "dur_s": 520.0,
+    "los_s": 78560.0,
+    "max_el_deg": 26.47
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 80550.0,
+    "dur_s": 230.0,
+    "los_s": 80780.0,
+    "max_el_deg": 7.13
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 83660.0,
+    "dur_s": 570.0,
+    "los_s": 84230.0,
+    "max_el_deg": 81.43
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 85980.0,
+    "dur_s": 460.0,
+    "los_s": 86440.0,
+    "max_el_deg": 19.29
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 89280.0,
+    "dur_s": 540.0,
+    "los_s": 89820.0,
+    "max_el_deg": 37.72
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 91520.0,
+    "dur_s": 550.0,
+    "los_s": 92070.0,
+    "max_el_deg": 78.42
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 94890.0,
+    "dur_s": 480.0,
+    "los_s": 95370.0,
+    "max_el_deg": 21.34
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 97200.0,
+    "dur_s": 480.0,
+    "los_s": 97680.0,
+    "max_el_deg": 20.41
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 100470.0,
+    "dur_s": 450.0,
+    "los_s": 100920.0,
+    "max_el_deg": 17.8
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 106010.0,
+    "dur_s": 490.0,
+    "los_s": 106500.0,
+    "max_el_deg": 22.0
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 111570.0,
+    "dur_s": 540.0,
+    "los_s": 112110.0,
+    "max_el_deg": 40.19
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 117170.0,
+    "dur_s": 560.0,
+    "los_s": 117730.0,
+    "max_el_deg": 74.59
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 122850.0,
+    "dur_s": 510.0,
+    "los_s": 123360.0,
+    "max_el_deg": 24.41
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 128650.0,
+    "dur_s": 300.0,
+    "los_s": 128950.0,
+    "max_el_deg": 8.62
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 137750.0,
+    "dur_s": 490.0,
+    "los_s": 138240.0,
+    "max_el_deg": 22.54
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 143360.0,
+    "dur_s": 550.0,
+    "los_s": 143910.0,
+    "max_el_deg": 70.1
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 149000.0,
+    "dur_s": 450.0,
+    "los_s": 149450.0,
+    "max_el_deg": 17.94
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 154660.0,
+    "dur_s": 210.0,
+    "los_s": 154870.0,
+    "max_el_deg": 6.71
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 157560.0,
+    "dur_s": 250.0,
+    "los_s": 157810.0,
+    "max_el_deg": 7.17
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 163150.0,
+    "dur_s": 490.0,
+    "los_s": 163640.0,
+    "max_el_deg": 20.96
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 165720.0,
+    "dur_s": 140.0,
+    "los_s": 165860.0,
+    "max_el_deg": 5.81
+   },
+   {
+    "gs": "Troll",
+    "aos_s": 168770.0,
+    "dur_s": 560.0,
+    "los_s": 169330.0,
+    "max_el_deg": 62.65
+   },
+   {
+    "gs": "Iqaluit",
+    "aos_s": 171120.0,
+    "dur_s": 420.0,
+    "los_s": 171540.0,
+    "max_el_deg": 15.11
+   }
+  ]
+ },
+ "check_vs_O1": {
+  "passes_48h": {
+   "here": 103,
+   "O1": 103,
+   "ok": true
+  },
+  "dur_mean_min": {
+   "here": 7.5,
+   "O1": 7.5,
+   "ok": true
+  },
+  "dur_max_min": {
+   "here": 9.5,
+   "O1": 9.5,
+   "ok": true
+  },
+  "gap_o1_median_min": {
+   "here": 33.3,
+   "O1": 33.3,
+   "ok": true
+  },
+  "gap_o1_max_min": {
+   "here": 79.3,
+   "O1": 79.3,
+   "ok": true
+  },
+  "leop_passes_48h": {
+   "here": 40,
+   "O1": 40,
+   "ok": true
+  }
+ }
+}

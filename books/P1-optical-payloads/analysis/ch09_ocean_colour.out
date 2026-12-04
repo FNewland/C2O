@@ -1,0 +1,51 @@
+A  Lw(443) = 7.02 W m-2 um-1 sr-1; full-res direct Lw noise 9.6 %
+   f_w 0.05: SNR_TOA needed 400; TOA noise 0.25 %
+   f_w 0.1: SNR_TOA needed 200; TOA noise 0.50 %
+   f_w 0.15: SNR_TOA needed 133; TOA noise 0.75 %
+B  F0(443)/F0(865) Planck = 1.727; SNR443 103.8, SNR865 39.5
+   alpha 0.0: kappa 1.727; side for 5 % = 67 m (4 px)
+      33 m (1 px)  n 1: direct 9.63 %, AC 2.80 %, total 10.03 %, AC/direct 0.29
+      100 m        n 9: direct 3.22 %, AC 0.94 %, total 3.35 %, AC/direct 0.29
+      300 m        n 81: direct 1.07 %, AC 0.31 %, total 1.12 %, AC/direct 0.29
+      1 km         n 897: direct 0.32 %, AC 0.09 %, total 0.34 %, AC/direct 0.29
+   alpha 0.5: kappa 2.414; side for 5 % = 69 m (4 px)
+      33 m (1 px)  n 1: direct 9.63 %, AC 3.92 %, total 10.40 %, AC/direct 0.41
+      100 m        n 9: direct 3.22 %, AC 1.31 %, total 3.47 %, AC/direct 0.41
+      300 m        n 81: direct 1.07 %, AC 0.44 %, total 1.16 %, AC/direct 0.41
+      1 km         n 897: direct 0.32 %, AC 0.13 %, total 0.35 %, AC/direct 0.41
+   alpha 1.0: kappa 3.373; side for 5 % = 74 m (5 px)
+      33 m (1 px)  n 1: direct 9.63 %, AC 5.47 %, total 11.08 %, AC/direct 0.57
+      100 m        n 9: direct 3.22 %, AC 1.83 %, total 3.70 %, AC/direct 0.57
+      300 m        n 81: direct 1.07 %, AC 0.61 %, total 1.23 %, AC/direct 0.57
+      1 km         n 897: direct 0.32 %, AC 0.18 %, total 0.37 %, AC/direct 0.57
+   alpha 1.5: kappa 4.713; side for 5 % = 82 m (6 px)
+      33 m (1 px)  n 1: direct 9.63 %, AC 7.65 %, total 12.30 %, AC/direct 0.79
+      100 m        n 9: direct 3.22 %, AC 2.55 %, total 4.11 %, AC/direct 0.79
+      300 m        n 81: direct 1.07 %, AC 0.85 %, total 1.37 %, AC/direct 0.79
+      1 km         n 897: direct 0.32 %, AC 0.26 %, total 0.41 %, AC/direct 0.79
+   check alpha=0, F0 ratio 1: AC sigma = NEdL(865) = 0.114
+C  La865 = 2.25
+   alpha 1.0->0.5: La443 true 7.59, error -2.16 W = -30.7 % of Lw443
+   alpha 0.5->1.0: La443 true 5.43, error +2.16 W = +30.7 % of Lw443
+   alpha 1.0->0.8: La443 true 7.59, error -0.95 W = -13.5 % of Lw443
+D  443: spec size 322 m (9.6 px, n 93)
+D  560: spec size 254 m (7.6 px, n 58)
+D  665: spec size 379 m (11.4 px, n 129)
+D  865: spec size 507 m (15.2 px, n 231)
+   SNR 600 @865: n 230.7 (231), side 15.19 px = 507 m
+   front: SNR needed 424, n 16.7, side 4.09 px = 136 m
+   bin 1x1: 33 m, SNR443 104, SNR865 40
+   bin 2x2: 67 m, SNR443 208, SNR865 79
+   bin 3x3: 100 m, SNR443 311, SNR865 119
+   bin 4x4: 134 m, SNR443 415, SNR865 158
+   bin 5x5: 167 m, SNR443 519, SNR865 198
+   bin 9x9: 301 m, SNR443 934, SNR865 356
+   bin 15x15: 501 m, SNR443 1557, SNR865 593
+   bin 30x30: 1002 m, SNR443 3114, SNR865 1185
+E  allowed stray 0.0702 W; edge requirement 1.057e-04; tail(0) 0.5000; tail*d ratio 1.000
+   1 km: 29.9 px, diffraction tail 4.857e-04 (asymptote 4.857e-04), req/tail 0.22, error 4.59 % of Lw443
+   3 km: 89.8 px, diffraction tail 1.619e-04 (asymptote 1.619e-04), req/tail 0.65, error 1.53 % of Lw443
+   4 km: 119.8 px, diffraction tail 1.214e-04 (asymptote 1.214e-04), req/tail 0.87, error 1.15 % of Lw443
+   diffraction alone meets the requirement at 138 px = 4.59 km
+F  HawkEye: GSD ratio 3.59, n 12.9, SNR443 373, SNR865 142, pixel area ratio 3.31
+P  p1_dLt_for_10pct_Rrs 0.702; p2_snr865_equal_terms 22.443; p3_bin16_side_m 534.249; p3_bin16_snr865 632.050; p7_front_0p5pct_n 66.827; p7_front_0p5pct_side_m 272.960; p8_n_for_snr400 14.850; p8_side_m_for_snr400 128.675; ratio_Ltyp443_865 15.600; ratio_Lmax_Ltyp_443 9.459; p2_margin_below_actual_pct 43.188; p2_2ms_over_equal 1.101; front_finer_than_1km_4px 7.327; front_finer_than_1km_5x5 5.990; edge_3km_um 494.152; tail_over_req_3km 1.531; total_over_direct_alpha1 1.150

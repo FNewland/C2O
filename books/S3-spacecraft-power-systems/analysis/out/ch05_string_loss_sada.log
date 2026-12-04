@@ -1,0 +1,48 @@
+gen_nominal_EOL_worst                             45.67 W     
+gen_one_wing_string_lost                          36.81 W     
+loss_one_wing_string                               8.86 W     
+ratio_one_wing_string                             1.608       gen / nominal load 22.9 W
+gen_px_face_lost                                  42.53 W     
+gen_sim_stringA_lost                              23.49 W     
+ratio_sim_stringA_lost                            1.026       
+gen_body_only_EOL                                 10.23 W     
+gen_body_only_BOL                                 11.15 W     
+wing_track_W                                      35.44 W     
+stuck_phys_best_theta                                65 deg   normal toward zenith = facing orbit noon
+stuck_phys_best_gen                               27.79 W     
+stuck_phys_best_wing_loss_frac                   0.5047       
+stuck_phys_worst_theta                              -90 deg   
+stuck_phys_worst_gen                              11.95 W     
+stuck_phys_worst_wing_loss_frac                  0.9515       
+stuck_phys_mean_gen                                21.5 W     uniform seize angle
+stuck_phys_mean_wing_loss_frac                    0.682       
+stuck_phys_frac_angles_below_load                0.5139       
+stuck_simcode_theta0_gen                          20.74 W     
+stuck_simcode_theta0_wing_loss_frac              0.7036       
+stuck_simcode_theta45_gen                         20.25 W     
+stuck_simcode_theta45_wing_loss_frac             0.7172       
+stuck_simcode_theta90_gen                         22.81 W     
+stuck_simcode_theta90_wing_loss_frac             0.6451       
+stuck_simcode_theta0_total_loss_frac              0.546       manual 01_eps.md says ~36 %
+stuck_simcode_theta90_total_loss_frac            0.5005       manual 01_eps.md says ~36 %
+stuck_phys_best_total_loss_frac                  0.3916       
+stuck_phys_worst_total_loss_frac                 0.7383       
+stuck_phys_best_theta_lo                             65 deg   
+stuck_phys_best_theta_hi                            115 deg   
+wing_sunpoint_gen_wings_only                       41.2 W     orbit average, wings at normal incidence
+sim_none_gen                                      45.18 W     beta -31.2
+sim_none_load                                     22.71 W     
+sim_none_socmin                                   88.29 %     
+sim_none_shed                                         0       
+sim_stringA_gen                                   23.26 W     beta -31.2
+sim_stringA_load                                  22.57 W     
+sim_stringA_socmin                                 82.7 %     
+sim_stringA_shed                                      0       
+sim_stuck0_gen                                    20.97 W     beta -31.2
+sim_stuck0_load                                   22.98 W     
+sim_stuck0_socmin                                 73.24 %     
+sim_stuck0_shed                                       0       
+sim_stuck90_gen                                   22.84 W     beta -31.2
+sim_stuck90_load                                  22.97 W     
+sim_stuck90_socmin                                80.28 %     
+sim_stuck90_shed                                      0       

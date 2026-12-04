@@ -1,0 +1,22 @@
+R1 H1a natural mean (4.95)                              4.95083
+R1 H1b natural solmin (14.15)                           14.1452
+R2 disposal dv numeric propagation (34.32)              34.3204
+R3 H3a residual mean (1.46)                             1.45927
+R3 H3b residual solmin (4.17)                           4.16918
+R4 S1a tumbling area Cauchy (0.214)                     0.213914
+R5 Pc HBR0.5 (5.34e-6)                                  5.34018e-06
+R5 Pc HBR1.0 (2.14e-5)                                  2.13604e-05
+R6 dv for 500 m after 1 orbit, numerical (29.3 mm/s)    29.2749
+R7 depletion dv (6.23)                                  6.23411
+R7 perigee after depletion (368.0)                      367.952
+R8 flywheel r mm (32.2)                                 32.249
+R9 pfd S-band zenith dBW/m2 (-119.2)                    -119.194
+R9b brightness formula 513 (6.92)                       6.92439
+R10 P(2yr) (0.920)                                      0.920257
+R10 t at 0.90 (2.54)                                    2.53569
+R10 P(3yr) (0.883)                                      0.882803
+R11 GEO dH CR1.5 (255.0)                                255
+R12 v_rel SSO-SSO limiting case (< 9923 band mean; 4v/pi = 9684)                9602.95
+R13 drag make-up m/s/yr (7.56)                          7.56389
+R14 discharge 7.5 W from 70% h (9.3)                    9.33333
+R15 ATP disposal mean (0.242)                           0.242149

@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: d1-crossover-4p98
+title: Sine crossover frequency, 1.25 g at 12.5 mm 0-pk
+method: c2o_testlevels.sine:crossover_frequency
+inputs: {a_g: 1.25, d_m: "12.5 mm"}
+input_dims: {d_m: length}
+output_unit: Hz
+expected: 4.98
+tolerance: {abs: 0.01}
+citation: "consistency with books/D1 §14.3.2 (4.98 Hz) as recorded in books/V1 NUMBERS H2.5"
+date_checked: 2026-12-01
+status: consistency

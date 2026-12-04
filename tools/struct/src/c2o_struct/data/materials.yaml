@@ -1,0 +1,59 @@
+schema: c2o.struct.materials/1
+# Material properties used by the EOSAT-1 examples of volume S1.
+# kind: typical = typical room-temperature handbook value for teaching, NOT a
+# design allowable (ECSS-E-ST-32-08 asks for allowables from a controlled
+# source). Every row states where the value comes from. Units: E, G, sy, su in
+# Pa (written with units), rho kg/m3, alpha 1/K.
+materials:
+  Al7075-T7351:
+    E: "72.0 GPa"
+    nu: 0.33
+    rho: 2810.0
+    sy: "435 MPa"
+    su: "505 MPa"
+    alpha: 23.4e-6
+    kind: typical
+    source: "books/S1-spacecraft-structures/analysis/ch05_common.py MAT (S1 E-09 temper) [ASSUMPTION: typical, not an allowable]"
+  Al7075-T6:
+    E: "71.7 GPa"
+    nu: 0.33
+    rho: 2810.0
+    sy: "503 MPa"
+    su: "572 MPa"
+    alpha: 23.4e-6
+    kind: typical
+    source: "books/S1 analysis/ch04_factor_chain.py (typical 7075-T6, NUMBERS H6.7) [ASSUMPTION: typical, not an allowable]"
+  Al6061-T6:
+    E: "68.9 GPa"
+    nu: 0.33
+    rho: 2700.0
+    sy: "276 MPa"
+    su: "310 MPa"
+    alpha: 23.6e-6
+    kind: typical
+    source: "books/S1 analysis/ch05_common.py MAT [ASSUMPTION: typical, not an allowable]"
+  A286-1100:
+    E: "201 GPa"
+    nu: 0.30
+    rho: 7940.0
+    sy: "880 MPa"
+    su: "1100 MPa"
+    alpha: 16.5e-6
+    kind: typical
+    source: "books/S1 analysis/ch05_common.py MAT (strength class 1100 MPa, typical yield) [ASSUMPTION]"
+  FR-4:
+    E: "20 GPa"
+    nu: 0.13
+    rho: 1850.0
+    alpha: 14.0e-6
+    kind: typical
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-06 / NUMBERS H4.3 [ASSUMPTION: typical PCB laminate]"
+  Ti-6Al-4V:
+    E: "114 GPa"
+    nu: 0.34
+    rho: 4430.0
+    sy: "880 MPa"
+    su: "950 MPa"
+    alpha: 8.6e-6
+    kind: typical
+    source: "alpha from books/S1 analysis/ch07_joints.py (Ti washer); E, nu, rho, sy, su typical annealed values [ASSUMPTION]"

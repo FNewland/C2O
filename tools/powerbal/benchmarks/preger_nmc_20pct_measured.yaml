@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: preger-nmc-20pct-measured
+title: NMC cycles to 80 % at 20 % DoD (40-60 % SOC window), fit vs measured
+method: c2o_powerbal.benchfns:cycle_life
+inputs: {dod: 0.2, chem: NMC}
+output_unit: ''
+expected: 10750
+tolerance: {rel: 0.25}
+citation: Preger, Y. et al., Degradation of Commercial Lithium-Ion Cells as a Function of Chemistry and Cycling Conditions, J. Electrochem. Soc. 167, 120532, 2020, doi:10.1149/1945-7111/abae37, as tabulated
+  in D1 §9.3.2 (10 750 cycles)
+url: https://doi.org/10.1149/1945-7111/abae37
+date_checked: '2026-12-04'
+status: C
+note: Fit gives 12 738 (+18 %). Tolerance 25 % = the data scatter S3 App. C reports (fit/measured 0.59-1.44); the 60 % DoD point (fit/measured 0.59) would fail it. DOI page refused automated fetch on 2026-12-04.

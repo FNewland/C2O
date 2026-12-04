@@ -1,0 +1,313 @@
+{
+ "date": "2026-12-01",
+ "10A_register": [
+  {
+   "id": "R-01",
+   "L": 5,
+   "C": 4,
+   "score": 20,
+   "band": "critical",
+   "ecss": "Very High"
+  },
+  {
+   "id": "R-02",
+   "L": 3,
+   "C": 4,
+   "score": 12,
+   "band": "high",
+   "ecss": "Medium"
+  },
+  {
+   "id": "R-03",
+   "L": 3,
+   "C": 3,
+   "score": 9,
+   "band": "medium",
+   "ecss": "Low"
+  },
+  {
+   "id": "R-04",
+   "L": 3,
+   "C": 4,
+   "score": 12,
+   "band": "high",
+   "ecss": "Medium"
+  },
+  {
+   "id": "R-05",
+   "L": 2,
+   "C": 4,
+   "score": 8,
+   "band": "medium",
+   "ecss": "Low"
+  },
+  {
+   "id": "R-06",
+   "L": 2,
+   "C": 3,
+   "score": 6,
+   "band": "medium",
+   "ecss": "Low"
+  },
+  {
+   "id": "R-07",
+   "L": 2,
+   "C": 5,
+   "score": 10,
+   "band": "high",
+   "ecss": "Medium"
+  }
+ ],
+ "10A_counts": {
+  "critical": 1,
+  "high": 3,
+  "medium": 3,
+  "low": 0
+ },
+ "10A_cdr": {
+  "R-01": {
+   "L": 2,
+   "C": 3,
+   "score": 6,
+   "band": "medium"
+  },
+  "R-02": {
+   "L": 3,
+   "C": 4,
+   "score": 12,
+   "band": "high"
+  },
+  "R-03": {
+   "L": 3,
+   "C": 3,
+   "score": 9,
+   "band": "medium"
+  },
+  "R-04": {
+   "L": 2,
+   "C": 3,
+   "score": 6,
+   "band": "medium"
+  },
+  "R-05": {
+   "L": 2,
+   "C": 4,
+   "score": 8,
+   "band": "medium"
+  },
+  "R-06": {
+   "L": 2,
+   "C": 3,
+   "score": 6,
+   "band": "medium"
+  },
+  "R-07": {
+   "L": 2,
+   "C": 5,
+   "score": 10,
+   "band": "high"
+  }
+ },
+ "10A_sum": {
+  "pdr": 77,
+  "cdr": 57
+ },
+ "10A_waterfall": {
+  "R-01": [
+   {
+    "date": "2024-03-18",
+    "L": 3,
+    "C": 4,
+    "score": 12,
+    "event": "SRR: mass growth expected from prop module and imager"
+   },
+   {
+    "date": "2024-07-15",
+    "L": 5,
+    "C": 4,
+    "score": 20,
+    "event": "PDR: MEV 14.95 kg against 12.00 kg"
+   },
+   {
+    "date": "2024-09-30",
+    "L": 4,
+    "C": 4,
+    "score": 16,
+    "event": "RFD raised; launch provider consulted"
+   },
+   {
+    "date": "2025-02-03",
+    "L": 2,
+    "C": 3,
+    "score": 6,
+    "event": "mission-specific allocation agreed"
+   },
+   {
+    "date": "2026-05-11",
+    "L": 1,
+    "C": 2,
+    "score": 2,
+    "event": "AR: measured wet mass inside allocation"
+   }
+  ],
+  "R-04": [
+   {
+    "date": "2024-03-18",
+    "L": 4,
+    "C": 4,
+    "score": 16,
+    "event": "SRR: imager TRL 4"
+   },
+   {
+    "date": "2024-07-15",
+    "L": 3,
+    "C": 4,
+    "score": 12,
+    "event": "PDR: TRL 5, EM in build"
+   },
+   {
+    "date": "2024-12-16",
+    "L": 2,
+    "C": 4,
+    "score": 8,
+    "event": "EM thermal-vacuum and imaging test passed"
+   },
+   {
+    "date": "2025-03-17",
+    "L": 2,
+    "C": 3,
+    "score": 6,
+    "event": "CDR: TRL 6, design frozen"
+   },
+   {
+    "date": "2026-01-19",
+    "L": 1,
+    "C": 3,
+    "score": 3,
+    "event": "QR: PFM imager qualified"
+   }
+  ]
+ },
+ "10B": {
+  "reserve": 135.4317718101006,
+  "reserve_vs_point": 153.47220002014865,
+  "burn": 40.516129032258064,
+  "impacts": {
+   "R-01": {
+    "cost": 92.25,
+    "months": 0.0,
+    "basis": "slot change to a larger-mass slot, +15 % of launch line"
+   },
+   "R-04": {
+    "cost": 181.5483870967742,
+    "months": 3.0,
+    "basis": "EM re-spin 60 kCAD + 3-month slip at the Phase B-D burn rate"
+   }
+  },
+  "emv_pdr": {
+   "R-01": 83.025,
+   "R-04": 63.541935483870965
+  },
+  "emv_cdr": {
+   "R-01": 11.53125,
+   "R-04": 22.693548387096776
+  },
+  "total_pdr": 146.56693548387096,
+  "total_cdr": 34.224798387096776,
+  "pct_pdr": 108.22197297203189,
+  "pct_cdr": 25.2708784132914,
+  "mit_cost": 45.0,
+  "mit_demv": 40.84838709677419,
+  "mit_net": -4.151612903225811,
+  "mit_dslip": 0.6749999999999999,
+  "mc_mean": 146.8865416935484,
+  "mc_p80": 273.7983870967742,
+  "mass_cut_needed": 2.947299107142859
+ },
+ "R02": {
+  "design": {
+   "factor": 1.0,
+   "det": 55.5,
+   "req": 64.10250000000002,
+   "margin": 2.781629725313536
+  },
+  "ram_face_area": {
+   "factor": 1.1814285714285713,
+   "det": 58.23957142857142,
+   "req": 67.266705,
+   "margin": -0.38257527468644525
+  },
+  "drag_1p5x": {
+   "factor": 1.5,
+   "det": 63.05,
+   "req": 72.82275000000001,
+   "margin": -5.938620274686457
+  }
+ },
+ "10C": {
+  "A0": 0.07001983895437039,
+  "B_target": 23.04084507042254,
+  "A_total": 0.24265208475734787,
+  "dev_area": 0.17263224580297748,
+  "dev_mass": 0.3,
+  "A1": {
+   "mean": 1.5,
+   "min": 4.2,
+   "f70": 7.2,
+   "dv_margin": 2.781629725313536
+  },
+  "A2": {
+   "mean": 1.47887323943662,
+   "min": 4.2,
+   "f70": 9.760563380281692,
+   "dv_margin": 42.39812972531355,
+   "wet": 12.700000000000001
+  },
+  "A3": {
+   "mean": 5.0,
+   "min": 14.2,
+   "f70": 33.0,
+   "dv_margin": 42.39812972531355
+  },
+  "ramface_factor": 0.8464328899637245
+ },
+ "problems": {
+  "limit_certain": 273.7983870967742,
+  "limit_remote": 6.8449596774193555,
+  "reserve_proposal": 2408.0391355040197,
+  "P1_scores": {
+   "a": [
+    12,
+    "high"
+   ],
+   "b": [
+    10,
+    "high"
+   ],
+   "c": [
+    4,
+    "low"
+   ],
+   "d": [
+    6,
+    "medium"
+   ],
+   "e": [
+    10,
+    "high"
+   ]
+  },
+  "P2_rate_design": 7.55,
+  "P2_extra_dv": 2.4083374245138836,
+  "P2_rate_trigger": 8.754168712256941,
+  "P2_ratio": 1.1594925446697937,
+  "P3_impact": 210,
+  "P3_emv": 73.5,
+  "P4_emv_r08": 5.0,
+  "P4_total": 151.56693548387096,
+  "P4_pct": 111.91386884932344,
+  "P5_area": 0.24659764711112586,
+  "P5_dev_area": 0.17657780815675547,
+  "P5_wet": 12.9
+ }
+}

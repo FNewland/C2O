@@ -1,0 +1,144 @@
+{
+  "C7.1": {
+    "geometry": {
+      "450.0": {
+        "h_km": 450.0,
+        "gsd_m": 29.29,
+        "swath_flat_km": 239.9,
+        "swath_sph_km": 240.6,
+        "edge_elev_deg": 74.0,
+        "diffraction_rayleigh_865nm_m": 15.8,
+        "slant_edge_km": 466.9,
+        "gsd_edge_across_m": 31.6
+      },
+      "513.0": {
+        "h_km": 513.0,
+        "gsd_m": 33.39,
+        "swath_flat_km": 273.5,
+        "swath_sph_km": 274.3,
+        "edge_elev_deg": 73.8,
+        "diffraction_rayleigh_865nm_m": 18.0,
+        "slant_edge_km": 532.4,
+        "gsd_edge_across_m": 36.1
+      },
+      "600.0": {
+        "h_km": 600.0,
+        "gsd_m": 39.05,
+        "swath_flat_km": 319.9,
+        "swath_sph_km": 321.0,
+        "edge_elev_deg": 73.6,
+        "diffraction_rayleigh_865nm_m": 21.1,
+        "slant_edge_km": 623.0,
+        "gsd_edge_across_m": 42.3
+      }
+    },
+    "f_number": 2.82,
+    "airy_blur_um_865": 5.94,
+    "pixel_um": 5.5,
+    "ifov_urad": 65.09,
+    "full_fov_deg": 29.856,
+    "stated_resolution_513_m": 33.39,
+    "courseware_swath_km": 240.0,
+    "swath_excess_over_courseware_pct": 14.0
+  },
+  "C7.2": {
+    "store_MB": 20000.0,
+    "image_MB": 4.0,
+    "images_in_store": 5000,
+    "physical_raw_frame_MB": 100.7,
+    "ratio_physical_to_config": 25.2,
+    "archive_min_months_s17": 15,
+    "notice_after_months_s17": 12,
+    "wait_after_notice_months": 3,
+    "records_retention_years_s16": 1
+  },
+  "C7.3": {
+    "T0": "2026-08-20",
+    "complete_application_by_(180 d before T0-60 d)": "2025-12-23",
+    "launch_report_by_(s.22, >=45 d before)": "2026-07-06",
+    "operational_report_by_(s.23, 21 d after) [assumed commissioning end T0+60 d]": "2026-11-09",
+    "design_review_report_lag_days_s20": 45,
+    "amendment_decision_days_s7": 90
+  },
+  "C7.4": {
+    "half_swath_km": 137.15,
+    "polygon_area_Mkm2": {
+      "Canada_coarse": 10.83,
+      "USA_coarse": 9.72
+    },
+    "August_week_from_T0": {
+      "Canada": {
+        "nadir_min_per_day_all": 47.2,
+        "nadir_min_per_day_daylit": 23.1,
+        "swath_min_per_day_daylit": 27.6
+      },
+      "USA": {
+        "nadir_min_per_day_all": 25.7,
+        "nadir_min_per_day_daylit": 12.8,
+        "swath_min_per_day_daylit": 15.5
+      },
+      "daylit_fraction_of_orbit": 0.435,
+      "daylit_min_per_day": 626.9
+    },
+    "December_week": {
+      "Canada": {
+        "nadir_min_per_day_all": 46.7,
+        "nadir_min_per_day_daylit": 1.6,
+        "swath_min_per_day_daylit": 2.2
+      },
+      "USA": {
+        "nadir_min_per_day_all": 26.3,
+        "nadir_min_per_day_daylit": 9.7,
+        "swath_min_per_day_daylit": 10.9
+      },
+      "daylit_fraction_of_orbit": 0.44,
+      "daylit_min_per_day": 633.5
+    },
+    "check_analytic_nadir_min_per_day": {
+      "Canada": 47.0,
+      "USA": 26.1
+    },
+    "sza_max_deg": 80.0
+  },
+  "C7.5": {
+    "stations": {
+      "Iqaluit": {
+        "jurisdiction": "Canada",
+        "passes_per_day": 9.0,
+        "contact_min_per_day": 59.0,
+        "O1_table_10_1_passes_per_day": 9.0
+      },
+      "Troll": {
+        "jurisdiction": "Antarctica (Norwegian station)",
+        "passes_per_day": 11.0,
+        "contact_min_per_day": 85.2,
+        "O1_table_10_1_passes_per_day": 11.0
+      },
+      "Svalbard": {
+        "jurisdiction": "Norway (Svalbard)",
+        "passes_per_day": 13.0,
+        "contact_min_per_day": 99.8,
+        "O1_table_10_1_passes_per_day": 13.0
+      },
+      "Inuvik": {
+        "jurisdiction": "Canada",
+        "passes_per_day": 10.5,
+        "contact_min_per_day": 76.8,
+        "O1_table_10_1_passes_per_day": 10.5
+      },
+      "O'Higgins": {
+        "jurisdiction": "Antarctica (German station at a Chilean base)",
+        "passes_per_day": 8.0,
+        "contact_min_per_day": 58.9,
+        "O1_table_10_1_passes_per_day": 8.0
+      }
+    },
+    "contact_min_per_day_by_jurisdiction": {
+      "Canada": 135.8,
+      "Antarctica (Norwegian station)": 85.2,
+      "Norway (Svalbard)": 99.8,
+      "Antarctica (German station at a Chilean base)": 58.9
+    },
+    "canada_share_pct": 35.8
+  }
+}

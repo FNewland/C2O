@@ -1,0 +1,287 @@
+{
+  "faces": {
+    "hot_op": {
+      "panel_px": {
+        "Q_avg_W": 19.802685943782095,
+        "Q_min_W": 4.965328658293239,
+        "Q_max_W": 60.863692840680955,
+        "epsA_m2": 0.07185803,
+        "T_sink_C": -9.116359305045592
+      },
+      "panel_mx": {
+        "Q_avg_W": 19.802685943782095,
+        "Q_min_W": 4.965328658293239,
+        "Q_max_W": 60.863692840680955,
+        "epsA_m2": 0.07185803,
+        "T_sink_C": -9.116359305045592
+      },
+      "panel_py": {
+        "Q_avg_W": 3.19577484029047,
+        "Q_min_W": 2.1815402610336125,
+        "Q_max_W": 5.367872385358323,
+        "epsA_m2": 0.03157116,
+        "T_sink_C": -67.59952989563891
+      },
+      "panel_my": {
+        "Q_avg_W": 13.608851652349955,
+        "Q_min_W": 2.1815402610336125,
+        "Q_max_W": 21.49134615886978,
+        "epsA_m2": 0.03157116,
+        "T_sink_C": 22.127123216810958
+      },
+      "panel_pz": {
+        "Q_avg_W": 5.147216799240105,
+        "Q_min_W": 0.0,
+        "Q_max_W": 16.170561104611103,
+        "epsA_m2": 0.0195264,
+        "T_sink_C": -12.033307694776227
+      },
+      "panel_mz": {
+        "Q_avg_W": 5.597521399379075,
+        "Q_min_W": 4.617730989610356,
+        "Q_max_W": 7.966866518801229,
+        "epsA_m2": 0.0206564,
+        "T_sink_C": -10.224718380138654
+      },
+      "total_body_W": 67.15473657882379
+    },
+    "cold_op": {
+      "panel_px": {
+        "Q_avg_W": 18.339307756890054,
+        "Q_min_W": 4.147286005777494,
+        "Q_max_W": 61.06964561060265,
+        "epsA_m2": 0.07185803,
+        "T_sink_C": -14.135561661118459
+      },
+      "panel_mx": {
+        "Q_avg_W": 18.339307756890058,
+        "Q_min_W": 4.147286005777494,
+        "Q_max_W": 61.06964561060265,
+        "epsA_m2": 0.07185803,
+        "T_sink_C": -14.135561661118459
+      },
+      "panel_py": {
+        "Q_avg_W": 2.5623684017770123,
+        "Q_min_W": 1.822129413430374,
+        "Q_max_W": 4.147673539499045,
+        "epsA_m2": 0.03157116,
+        "T_sink_C": -78.64318449620157
+      },
+      "panel_my": {
+        "Q_avg_W": 9.092566330442063,
+        "Q_min_W": 1.822129413430374,
+        "Q_max_W": 14.481173558485496,
+        "epsA_m2": 0.03157116,
+        "T_sink_C": -6.190087977250926
+      },
+      "panel_pz": {
+        "Q_avg_W": 5.259373805502569,
+        "Q_min_W": 0.0,
+        "Q_max_W": 16.522914967643487,
+        "epsA_m2": 0.0195264,
+        "T_sink_C": -10.622362589134127
+      },
+      "panel_mz": {
+        "Q_avg_W": 4.599447210940432,
+        "Q_min_W": 3.8569553859580745,
+        "Q_max_W": 6.969761142557315,
+        "epsA_m2": 0.0206564,
+        "T_sink_C": -22.82177680133759
+      },
+      "total_body_W": 58.19237126244219
+    },
+    "survival": {
+      "panel_px": {
+        "Q_avg_W": 16.245273636965877,
+        "Q_min_W": 4.865580297113926,
+        "Q_max_W": 25.670306342404473,
+        "epsA_m2": 0.07185803,
+        "T_sink_C": -21.868800271844037
+      },
+      "panel_mx": {
+        "Q_avg_W": 16.245273636965877,
+        "Q_min_W": 4.865580297113926,
+        "Q_max_W": 25.670306342404473,
+        "epsA_m2": 0.07185803,
+        "T_sink_C": -21.868800271844037
+      },
+      "panel_py": {
+        "Q_avg_W": 7.603506686553541,
+        "Q_min_W": 2.1377153541925837,
+        "Q_max_W": 12.1409556874129,
+        "epsA_m2": 0.03157116,
+        "T_sink_C": -17.863461827752445
+      },
+      "panel_my": {
+        "Q_avg_W": 7.603506686553541,
+        "Q_min_W": 2.1377153541925837,
+        "Q_max_W": 12.1409556874129,
+        "epsA_m2": 0.03157116,
+        "T_sink_C": -17.863461827752445
+      },
+      "panel_pz": {
+        "Q_avg_W": 4.640571448897486,
+        "Q_min_W": 1.3221524040328603,
+        "Q_max_W": 7.393470233487897,
+        "epsA_m2": 0.0195264,
+        "T_sink_C": -18.710586185803493
+      },
+      "panel_mz": {
+        "Q_avg_W": 2.910905914455351,
+        "Q_min_W": 1.3986658533403171,
+        "Q_max_W": 4.092506253697866,
+        "epsA_m2": 0.0206564,
+        "T_sink_C": -49.874819437788716
+      },
+      "total_body_W": 55.24903801039167
+    }
+  },
+  "flight_vs_chamber_hot": {
+    "structure": {
+      "flight_mean": 27.734820344433274,
+      "flight_min": 19.829651118403604,
+      "flight_max": 33.92692749977709,
+      "chamber": 29.245463109544744,
+      "chamber_minus_mean": 1.51064276511147,
+      "flight_steady_avg_input": 28.46549750141071,
+      "nonlinearity_K": 0.7306771569774355,
+      "stowed_wings_and_shroud_K": 0.7799656081340345
+    },
+    "panel_px": {
+      "flight_mean": 21.20537751878868,
+      "flight_min": 8.54980403343302,
+      "flight_max": 36.32275821249988,
+      "chamber": 22.702278698836835,
+      "chamber_minus_mean": 1.4969011800481553,
+      "flight_steady_avg_input": 21.879861667312127,
+      "nonlinearity_K": 0.6744841485234474,
+      "stowed_wings_and_shroud_K": 0.8224170315247079
+    },
+    "panel_mx": {
+      "flight_mean": 21.632832726310596,
+      "flight_min": 10.064776562681402,
+      "flight_max": 42.29012114009373,
+      "chamber": 23.196155645527483,
+      "chamber_minus_mean": 1.563322919216887,
+      "flight_steady_avg_input": 22.378033116683184,
+      "nonlinearity_K": 0.7452003903725881,
+      "stowed_wings_and_shroud_K": 0.8181225288442988
+    },
+    "panel_py": {
+      "flight_mean": 19.48196249934159,
+      "flight_min": 11.484577149921336,
+      "flight_max": 24.332305737656952,
+      "chamber": 20.915648723194636,
+      "chamber_minus_mean": 1.4336862238530443,
+      "flight_steady_avg_input": 20.322693355273145,
+      "nonlinearity_K": 0.8407308559315538,
+      "stowed_wings_and_shroud_K": 0.5929553679214905
+    },
+    "panel_my": {
+      "flight_mean": 26.5837480482391,
+      "flight_min": 9.83233806471543,
+      "flight_max": 36.25781624551411,
+      "chamber": 28.330120356216582,
+      "chamber_minus_mean": 1.7463723079774809,
+      "flight_steady_avg_input": 27.483762622609163,
+      "nonlinearity_K": 0.9000145743700614,
+      "stowed_wings_and_shroud_K": 0.8463577336074195
+    },
+    "panel_pz": {
+      "flight_mean": 22.589369317395665,
+      "flight_min": 9.390792336533593,
+      "flight_max": 38.01796541684922,
+      "chamber": 24.120180579111718,
+      "chamber_minus_mean": 1.5308112617160532,
+      "flight_steady_avg_input": 23.310813017059104,
+      "nonlinearity_K": 0.721443699663439,
+      "stowed_wings_and_shroud_K": 0.8093675620526142
+    },
+    "panel_mz": {
+      "flight_mean": 34.498792744427476,
+      "flight_min": 33.07340765277684,
+      "flight_max": 36.45316267088754,
+      "chamber": 35.57958371988093,
+      "chamber_minus_mean": 1.0807909754534535,
+      "flight_steady_avg_input": 34.757726660283026,
+      "nonlinearity_K": 0.25893391585555037,
+      "stowed_wings_and_shroud_K": 0.8218570595979031
+    },
+    "obc": {
+      "flight_mean": 32.26033556848921,
+      "flight_min": 26.052366878822056,
+      "flight_max": 37.73283471155793,
+      "chamber": 33.7625956299637,
+      "chamber_minus_mean": 1.5022600614744874,
+      "flight_steady_avg_input": 32.985967133708584,
+      "nonlinearity_K": 0.7256315652193734,
+      "stowed_wings_and_shroud_K": 0.776628496255114
+    },
+    "battery": {
+      "flight_mean": 23.19076801967708,
+      "flight_min": 20.23186083858542,
+      "flight_max": 25.93048211268183,
+      "chamber": 24.637284454253006,
+      "chamber_minus_mean": 1.4465164345759263,
+      "flight_steady_avg_input": 24.0131607129627,
+      "nonlinearity_K": 0.8223926932856216,
+      "stowed_wings_and_shroud_K": 0.6241237412903047
+    },
+    "ttc": {
+      "flight_mean": 34.92231967579431,
+      "flight_min": 28.107805808852902,
+      "flight_max": 40.70195351119446,
+      "chamber": 36.432963109544744,
+      "chamber_minus_mean": 1.510643433750431,
+      "flight_steady_avg_input": 35.65299750141071,
+      "nonlinearity_K": 0.7306778256163966,
+      "stowed_wings_and_shroud_K": 0.7799656081340345
+    },
+    "payload": {
+      "flight_mean": 38.02821216028832,
+      "flight_min": 37.08291283763475,
+      "flight_max": 38.96642916842961,
+      "chamber": 39.114661080271276,
+      "chamber_minus_mean": 1.0864489199829563,
+      "flight_steady_avg_input": 38.293355223982076,
+      "nonlinearity_K": 0.2651430636937562,
+      "stowed_wings_and_shroud_K": 0.8213058562892002
+    },
+    "aocs": {
+      "flight_mean": 36.334818625559365,
+      "flight_min": 31.39938315352282,
+      "flight_max": 41.03190709980697,
+      "chamber": 37.84546310954477,
+      "chamber_minus_mean": 1.510644483985402,
+      "flight_steady_avg_input": 37.06549750141073,
+      "nonlinearity_K": 0.7306788758513676,
+      "stowed_wings_and_shroud_K": 0.7799656081340345
+    },
+    "prop": {
+      "flight_mean": 25.11967514612104,
+      "flight_min": 22.44741874882169,
+      "flight_max": 28.563635204159368,
+      "chamber": 26.652902767823093,
+      "chamber_minus_mean": 1.5332276217020535,
+      "flight_steady_avg_input": 25.856584193670358,
+      "nonlinearity_K": 0.7369090475493181,
+      "stowed_wings_and_shroud_K": 0.7963185741527354
+    },
+    "thruster": {
+      "flight_mean": 25.11967111789926,
+      "flight_min": 23.40297792067355,
+      "flight_max": 26.966428808864237,
+      "chamber": 26.652902767823093,
+      "chamber_minus_mean": 1.5332316499238345,
+      "flight_steady_avg_input": 25.856584193670358,
+      "nonlinearity_K": 0.7369130757710991,
+      "stowed_wings_and_shroud_K": 0.7963185741527354
+    }
+  },
+  "max_abs_mean_error_units_K": 1.5332276217020535,
+  "max_abs_mean_error_panels_K": 1.7463723079774809,
+  "shroud_100K_W_m2": 5.670374419,
+  "black_290K_W_m2": 401.0548089444739,
+  "shroud_ratio": 0.01413865210574015,
+  "heater_2pct_error_my_hot_W": 0.2721770330469991
+}

@@ -1,0 +1,37 @@
+nominal_replica_soc_maxabs                   0 points S vs simulator
+nominal_replica_v_rms                        0.020182 V S vs simulator (sim noise 0.02 V)
+nominal_orbit_min_sim_last                   88.289 % 
+nominal_orbit_min_S_last                     88.289 % 
+nominal_orbit_min_E_last                     88.867 % 
+nominal_orbit_min_E0_last                    89.831 % 
+nominal_replica_orbit_min_diff_max           0 points TOOLS benchmark 2.2-5 (<1 %)
+nominal_eclipse_end_t_s                      17040 s 
+nominal_eclipse_end_v_sim                    32.438 V 
+nominal_eclipse_end_v_S                      32.459 V 
+nominal_eclipse_end_v_E                      32.417 V 
+nominal_eclipse_end_v_E0                     32.753 V 
+nominal_eclipse_end_soc_S                    88.51 % 
+nominal_eclipse_end_soc_E                    89.063 % 
+nominal_eclipse_swing_S                      11.3 points 
+nominal_eclipse_swing_E                      9.9011 points 
+nominal_eclipse_mean_discharge_W             20.341 W 
+nominal_eclipse_mean_current_E               0.61882 A 
+nominal_E_I2R0_orbit_avg_W                   0.11734 W 
+worst_replica_soc_maxabs                     0 points S vs simulator
+worst_replica_v_rms                          0.019854 V S vs simulator (sim noise 0.02 V)
+worst_t_UV_sim_h                             6.2528 h first loaded voltage below 28.4 V
+worst_soc_at_UV_sim                          46.659 % 
+worst_ecl_at_UV_sim                          1  
+worst_t_UV_S_h                               6.25 h first loaded voltage below 28.4 V
+worst_soc_at_UV_S                            46.803 % 
+worst_ecl_at_UV_S                            1  
+worst_t_UV_E_h                               7.7583 h first loaded voltage below 28.4 V
+worst_soc_at_UV_E                            46.543 % 
+worst_ecl_at_UV_E                            1  
+worst_t_UV_E0_h                              9.3833 h first loaded voltage below 28.4 V
+worst_soc_at_UV_E0                           40.754 % 
+worst_ecl_at_UV_E0                           1  
+worst_eclipse_mean_dV_E0_minus_E             0.66481 V eclipses before S reaches the flag
+worst_eclipse_mean_dV_E0_minus_S             0.88875 V 
+worst_mean_net_W                             -4.822 W unshed demand, whole run
+worst_mean_eclipse_discharge_W               49.022 W 

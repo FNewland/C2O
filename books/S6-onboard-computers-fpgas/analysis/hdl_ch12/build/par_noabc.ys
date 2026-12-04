@@ -1,0 +1,3 @@
+read_verilog parity32.v
+synth_ice40 -noabc -top parity32
+tee -o par_noabc.stat stat

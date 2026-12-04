@@ -1,0 +1,98 @@
+{
+  "A_cfg_m2": 0.07001983895437039,
+  "A_body_m2": 0.082716,
+  "A_wings_m2": 0.285912,
+  "A_track_mean_m2": 0.2647332323571599,
+  "A_tumble_m2": 0.213914,
+  "B": {
+    "configured": 77.9,
+    "body_only_wet": 68.14115330001012,
+    "tracking_wet": 21.290729487106635,
+    "tumbling_dry": 25.49877733362685
+  },
+  "drag_per_yr": {
+    "configured": 7.5568903394520035,
+    "body_only_wet": 8.639151657024033,
+    "tracking_wet": 27.649675310552812,
+    "tumbling_dry": 23.08666606798355
+  },
+  "lifetime_scaled_yr": {
+    "configured": {
+      "mean": 5.0,
+      "solar_min": 14.2
+    },
+    "body_only_wet": {
+      "mean": 4.373629865212459,
+      "solar_min": 12.421108817203383
+    },
+    "tracking_wet": {
+      "mean": 1.3665423290825822,
+      "solar_min": 3.8809802145945334
+    },
+    "tumbling_dry": {
+      "mean": 1.6366352588977437,
+      "solar_min": 4.6480441352695925
+    }
+  },
+  "breakeven_mean": {
+    "drag_per_yr_max": 8.74398398729387,
+    "k_max": 1.1570875842467168,
+    "B_min": 67.32420350937755
+  },
+  "breakeven_blowdown": {
+    "drag_per_yr_max": 8.268702624365382,
+    "k_max": 1.0941938089530352,
+    "B_min": 71.19396889527056
+  },
+  "breakeven_floor": {
+    "drag_per_yr_max": 7.921971248986999,
+    "k_max": 1.0483109973991591,
+    "B_min": 74.31000933241044
+  },
+  "k1p5": {
+    "drag_per_yr": 11.335335509178003,
+    "total": 72.87015174086591,
+    "margin_mean": -5.986022015552351,
+    "margin_bd": -7.083921963917163
+  },
+  "options_total": {
+    "A_configured": 64.14194339879883,
+    "B_tracking_maintain_with_disposal": 110.55627668204173,
+    "C_tracking_maintain_no_disposal": 70.91624996737701,
+    "D_body_only_feathered_with_disposal": 66.64196704239023,
+    "E_tracking_maintain_1yr_no_disposal": 38.9808749836885
+  },
+  "options_margin_mean": {
+    "A_configured": 2.7421863265147266,
+    "B_tracking_maintain_with_disposal": -43.67214695672817,
+    "C_tracking_maintain_no_disposal": -4.032120242063456,
+    "D_body_only_feathered_with_disposal": 0.24216268292332188,
+    "E_tracking_maintain_1yr_no_disposal": 27.903254741625055
+  },
+  "options_margin_bd": {
+    "A_configured": 1.6442863781499142,
+    "B_tracking_maintain_with_disposal": -44.77004690509298,
+    "C_tracking_maintain_no_disposal": -5.130020190428269,
+    "D_body_only_feathered_with_disposal": -0.8557372654414905,
+    "E_tracking_maintain_1yr_no_disposal": 26.805354793260243
+  },
+  "power_ratio_feathered_vs_tracking": 0.5068628760888387,
+  "power_feathered_W_indicative": 22.859515711606626,
+  "f107_cases": {
+    "70": {
+      "rho": 8.205593528620998e-14,
+      "drag_per_yr_B77p9": 0.9613762862931146,
+      "drag_per_yr_Bgeo": 3.5175503379340145
+    },
+    "140": {
+      "rho": 5.345151264672583e-13,
+      "drag_per_yr_B77p9": 6.262437512389751,
+      "drag_per_yr_Bgeo": 22.91344138821514
+    },
+    "200": {
+      "rho": 1.3540665197972916e-12,
+      "drag_per_yr_B77p9": 15.864391011521779,
+      "drag_per_yr_Bgeo": 58.04573584695402
+    }
+  }
+}

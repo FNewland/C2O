@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: closed-form-flat
+title: Flat ASD 0.04 g2/Hz, 20-2000 Hz, sqrt(W df) = sqrt(79.2)
+method: c2o_testlevels.psd:grms_breakpoints
+inputs: {f_hz: [20, 2000], asd: [0.04, 0.04]}
+output_unit: ""
+expected: 8.899438184514796
+tolerance: {abs: 1.0e-9}
+citation: "closed form: g_rms = sqrt(W (f2 - f1))"
+date_checked: 2026-12-01
+status: closed form
+note: "books/S1 Ch. 2 problem 7 MPE."

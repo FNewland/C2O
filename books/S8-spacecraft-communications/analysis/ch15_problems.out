@@ -1,0 +1,22 @@
+{
+ "p1_uhf_pfd_nadir": -125.19444594245728,
+ "p2_bandwidth_codes": {
+  "SAFE": "3K11",
+  "LOW": "49K8",
+  "HIGH": "99K5"
+ },
+ "p3_lna_zenith_dbm": -73.75507004506665,
+ "p3_isotropic_equiv_of_minus105_at_lna": -148.74351409549718,
+ "p3_rssi_max_dbm": -117.49858414056382,
+ "p4_stowed": {
+  "SAFE": 35.55,
+  "LOW": 23.51,
+  "HIGH": 12.97
+ },
+ "p5_high_troll_30_computed": 36.95,
+ "p5_com006": 38.0,
+ "p5_diff": 1.0499999999999972,
+ "p6_safe_backoff_db": 24.815854014182534,
+ "p6_safe_cap_mW": 6.5984904768538515,
+ "p6_margin_left_db": 23.684145985817466
+}

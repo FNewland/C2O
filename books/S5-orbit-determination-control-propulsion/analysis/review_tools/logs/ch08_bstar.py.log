@@ -1,0 +1,8 @@
+S1 TLE line 1: ndot/2 = 0.00000100 rev/day^2, B* = 1.000e-05 1/ER
+S2 C_D A/m = 1.274e-04 m^2/kg -> B = 7848 kg/m^2 (configuration 77.9); drag area at C_D 2.2 and 12.40 kg = 7.2 cm^2
+S3 SGP4 mean-a decay with the TLE as given: -1.453 m/day; implied by ndot/2: -0.601 m/day
+S4 configuration decay at the design density: -37.49 m/day (ratio to SGP4 26)
+S5 equivalent B* = 2.5803e-04 1/ER; SGP4 decay with it -37.69 m/day; implied B from it 304.2 kg/m^2
+S6 day 1: SGP4(configured TLE) - SGP4(equivalent B*) RIC = [ 0.038 -2.592  0.   ] km
+S6 day 3: SGP4(configured TLE) - SGP4(equivalent B*) RIC = [ 1.4100e-01 -2.3293e+01 -2.0000e-03] km
+S6 day 7: SGP4(configured TLE) - SGP4(equivalent B*) RIC = [ 1.36200e+00 -1.26968e+02 -2.20000e-02] km

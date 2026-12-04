@@ -1,0 +1,7 @@
+schema: c2o.margin_policy/1
+name: example-not-a-ruling
+source: "ILLUSTRATIVE numbers for the API example only; a volume replaces them with a cited policy (ECSS-E-ST-10C system margins or a NASA policy) after checking the source"
+budgets:
+  mass:
+    system_margin: {A: 0.20, B: 0.20, C: 0.10, D: 0.05}
+    contingency: {off_the_shelf: 0.05, modified: 0.10, new_design: 0.20}

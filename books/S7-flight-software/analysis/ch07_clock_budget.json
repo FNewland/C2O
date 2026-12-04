@@ -1,0 +1,135 @@
+{
+  "we71": {
+    "drift_nom_s_per_day": 1.037,
+    "drift_3sigma_s_per_day": 2.074,
+    "drift_minus3sigma_s_per_day": 0.0,
+    "drift_fail_s_per_day": 43.2,
+    "ppm_3sigma": 24.0,
+    "t_1s_nom_h": 23.1,
+    "t_1s_3s_h": 11.57,
+    "t_1s_fail_min": 33.3,
+    "t_0p1s_nom_h": 2.31,
+    "t_0p1s_3s_h": 1.16,
+    "t_10ms_3s_min": 6.9,
+    "week_error_nom_s": 7.26,
+    "week_error_3s_s": 14.52,
+    "jump_event_threshold_s": 1.0,
+    "check_H3a": true,
+    "check_H3b": true
+  },
+  "we72": {
+    "resolution_us": 15.259,
+    "rollover": "2136-02-07",
+    "rollover_years": 136.1,
+    "pfield_level2_hex": "0x2E",
+    "pfield_level1_hex": "0x1E",
+    "coarse_2023": null,
+    "fine_bits": 16,
+    "coarse_bits": 32,
+    "fine_res_3octets_ns": 59.6,
+    "example_utc": "2027-03-15T09:30:00.250000",
+    "example_coarse": 858375000,
+    "example_fine": 16384,
+    "example_hex": "33 29 C3 58 40 00",
+    "example_sim_agrees": true
+  },
+  "corr": {
+    "light_nadir_ms": 1.711,
+    "light_5deg_ms": 7.044,
+    "slant_5deg_km": 2111.7,
+    "light_variation_ms": 5.333,
+    "cuc_quant_us": 15.259,
+    "frame_period_s": {
+      "SAFE": 10.232,
+      "LOW": 0.6395,
+      "HIGH": 0.0799
+    },
+    "sid4_interval_s": 8.0
+  },
+  "leap": {
+    "tai_utc_at_epoch": 32,
+    "tai_utc_now": 37,
+    "leaps_since_epoch": 5,
+    "j2000_tt_minus_epoch_utc_s": 64.184,
+    "j2000_tt_in_utc": "2000-01-01T11:58:55.816000",
+    "si_seconds_epoch_to_now_minus_naive": 5
+  },
+  "we73": {
+    "days": 3,
+    "ppm": 24.0,
+    "offset_closed_form_s": 6.22,
+    "fires_early_by_s_sim": 6.0,
+    "tick_quantisation_s": 1.0,
+    "agree_within_tick": true,
+    "reboot_clock_years_until_fire": 26.92
+  },
+  "steps": {
+    "forward_5s": [
+      [
+        1,
+        "C"
+      ],
+      [
+        1,
+        "A"
+      ],
+      [
+        1,
+        "B"
+      ]
+    ],
+    "back_5s": [
+      [
+        7,
+        "A"
+      ],
+      [
+        8,
+        "B"
+      ],
+      [
+        9,
+        "C"
+      ]
+    ],
+    "none": [
+      [
+        2,
+        "A"
+      ],
+      [
+        3,
+        "B"
+      ],
+      [
+        4,
+        "C"
+      ]
+    ]
+  },
+  "s11_capacity_config": 256,
+  "s11_accepted_of_300": 300,
+  "text": {
+    "v_orbit_km_s": 7.605,
+    "v_groundtrack_km_s": 7.039,
+    "epoch_label_error_km": 488.0,
+    "geoloc_0p1s_m": 704.0,
+    "shift_8h_3s_s": 0.691,
+    "holdover_orbit_3s_s": 0.136,
+    "slew_100ppm_1s_h": 2.78,
+    "gps_minus_tai_s": -19
+  },
+  "prob": {
+    "rtc_3orbits_24ppm_s": 0.408,
+    "corr_offset_lo_s": 1.497,
+    "corr_offset_hi_s": 2.136,
+    "corr_offset_mid_s": 1.816,
+    "corr_half_width_s": 0.32,
+    "clock_event_aux_len": 64,
+    "clock_event_octets": 89,
+    "step_back_due3_exec_after_step_s": 8,
+    "fp_low_s": 0.6395,
+    "fp_safe_s": 10.232,
+    "min_of_n_reports_note": "queueing term shrinks towards 0 as min over many reports"
+  }
+}

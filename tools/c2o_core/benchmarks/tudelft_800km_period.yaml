@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: tudelft-800km-period
+title: Period of an 800 km circular orbit
+method: c2o_core.orbit:period
+inputs: {a_m: "7178.137 km"}
+input_dims: {a_m: length}
+output_unit: s
+expected: 6052.4
+tolerance: {abs: 0.1}
+citation: "TU Delft OpenCourseWare, AE2104 Flight and Orbital Mechanics, lecture slides 10, eclipse exercise answers (Torbit = 6052.4 s); deck gives mu = 398600.4415 km3/s2, Re = 6378.137 km"
+url: https://ocw.tudelft.nl/wp-content/uploads/AE2104-Orbital-Mechanics-Slides_10.pdf
+date_checked: 2026-12-01
+status: V
+note: "The exercise text is not in the deck; 800 km is inferred from the period answer (6052.4 s gives a = 7178.1 km with the deck's mu and Re)."

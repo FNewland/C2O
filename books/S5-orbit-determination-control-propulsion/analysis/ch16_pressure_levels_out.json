@@ -1,0 +1,91 @@
+{
+  "P1": {
+    "E_J": 1305.8064516129032,
+    "E_threshold_J": 19310.0,
+    "P_MPa": 2.2,
+    "P_threshold_MPa": 0.69,
+    "is_PV": true
+  },
+  "P2": {
+    "MDP_cases": {
+      "22.0 bar (BOL, config)": 22.0,
+      "24.0 bar (arm-interlock ceiling)": 24.0,
+      "24.76 bar (50 C hot case)": 24.755944032287864
+    },
+    "levels": {
+      "22.0 bar (BOL, config)": {
+        "PV (tank)": {
+          "proof_bar": 27.5,
+          "burst_bar": 33.0
+        },
+        "lines and fittings < 38 mm": {
+          "proof_bar": 33.0,
+          "burst_bar": 88.0
+        },
+        "other pressure components (valves, filter, transducer)": {
+          "proof_bar": 33.0,
+          "burst_bar": 55.0
+        }
+      },
+      "24.0 bar (arm-interlock ceiling)": {
+        "PV (tank)": {
+          "proof_bar": 30.0,
+          "burst_bar": 36.0
+        },
+        "lines and fittings < 38 mm": {
+          "proof_bar": 36.0,
+          "burst_bar": 96.0
+        },
+        "other pressure components (valves, filter, transducer)": {
+          "proof_bar": 36.0,
+          "burst_bar": 60.0
+        }
+      },
+      "24.76 bar (50 C hot case)": {
+        "PV (tank)": {
+          "proof_bar": 30.94493004035983,
+          "burst_bar": 37.1339160484318
+        },
+        "lines and fittings < 38 mm": {
+          "proof_bar": 37.1339160484318,
+          "burst_bar": 99.02377612915146
+        },
+        "other pressure components (valves, filter, transducer)": {
+          "proof_bar": 37.1339160484318,
+          "burst_bar": 61.88986008071966
+        }
+      }
+    }
+  },
+  "P3": {
+    "m_n2_g": 6.003168593695032,
+    "loss_g": 0.060031685936950324,
+    "scc": 48.00230764189215,
+    "q_n2_scc_s": 5.070337799441038e-07,
+    "q_he_scc_s": 1.3413703733573054e-06,
+    "q_he_mbar_l_s": 1.3591435308042897e-06
+  },
+  "P4": {
+    "leak_mg_s": 2.0,
+    "P_res_bar": 0.05,
+    "BOL": {
+      "P_bar": 22.0,
+      "dPdt_bar_h": 0.5380434782608695,
+      "t_detect_min": 16.72727272727273,
+      "lost_g": 2.0072727272727278,
+      "t_empty_days": 2.3148148148148153
+    },
+    "after active phase": {
+      "P_bar": 14.735069957911504,
+      "dPdt_bar_h": 0.24136617835732646,
+      "t_detect_min": 37.28774288614747,
+      "lost_g": 4.474529146337696,
+      "t_empty_days": 1.474826388888889
+    }
+  },
+  "P5": {
+    "q_liq_mg_s": 4.22507837520386e-05,
+    "q_liq_ml_h": 0.00012266356573172496,
+    "dv_cost_of_1pct_m_s": 0.6688
+  }
+}

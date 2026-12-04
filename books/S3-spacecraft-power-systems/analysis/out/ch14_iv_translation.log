@@ -1,0 +1,40 @@
+true_Pmp_28C_W                           42.0164 W 2 x 18 cells, factor 0.96
+true_Isc_28C_A                           0.996664 A 
+true_Voc_28C_V                           48.6 V 
+meas_Isc_A                               0.959486 A 
+meas_Pmp_W                               40.862 W 
+corr_Pmp_28C_W                           42.0468 W 
+corr_Vmp_28C_V                           43.2255 V 
+translation_error_pct                    0.0723936 % corrected vs true model
+uncorrected_error_pct                    -2.74755 % if no correction applied
+dIsc_dT_wing                             0.579456 mA/K 
+dVoc_dT_wing                             -108 mV/K 
+Rs_wing                                  0.91632 ohm 
+pred_wing_BOL_W                          35.8789 W normal incidence, delivered to the bus
+pred_wing_EOL_W                          32.9189 W 
+config_wing_BOL_W                        34.9458 W 0.120 m2 x K_BOL (H3.5/2)
+pred_over_config                         1.0267  
+cell_area_wing_m2                        0.108648 m2 
+implied_inherent_factor                  0.963899  vs 0.85 in eps.yaml
+u_reference_cell_calibration             1 % 
+u_spectral_mismatch_factor               0.7 % 
+u_irradiance_non-uniformity              1 % 
+u_temperature_(1_K)                      0.2 % 
+u_electrical_measurement                 0.2 % 
+u_repeatability                          0.3 % 
+u_orbit_temperature_(10_K)               2.15983 % 
+u_MPPT_x_tracking                        1 % 
+u_harness                                1.5 % 
+u_3-year_age_factor                      3 % 
+u_meas_pct                               1.63095 % 
+u_bol_pct                                3.2519 % 
+u_eol_pct                                4.42435 % 
+Pmp28_k2_low                             40.6753 W 
+Pmp28_k2_high                            43.4184 W 
+pred_BOL_k2_low                          33.5454 W 
+pred_BOL_k2_high                         38.2124 W 
+pred_EOL_k2_low                          30.006 W 
+pred_EOL_k2_high                         35.8318 W 
+config_wing_EOL_W                        32.0627 W 
+ch05_N5_15_x_F_ASSY                      35.4528 W second route: ch05 N5.15 (36.93 W, no assembly loss) x 0.96
+err_if_M_ignored_pct                     1 % first order

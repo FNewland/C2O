@@ -1,0 +1,25 @@
+schema: c2o.benchmark/1
+id: solver-two-node-explicit
+title: Two nodes as above, explicit Euler (simulator sub-stepping), dt 0.1 s
+method: c2o_thermnet.benchcases:two_node_network
+inputs:
+  C1: 100.0
+  C2: 300.0
+  G: 0.5
+  T1_0: 350 K
+  T2_0: 250 K
+  t: 200 s
+  method: explicit
+  dt: 0.1 s
+input_dims:
+  T1_0: temperature
+  T2_0: temperature
+  t: time
+  dt: time
+output_unit: K
+expected: 294.769785
+tolerance:
+  abs: 0.02
+citation: closed form (as solver-two-node-implicit)
+status: closed form
+date_checked: '2026-12-04'

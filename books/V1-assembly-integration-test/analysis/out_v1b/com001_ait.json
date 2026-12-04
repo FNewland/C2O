@@ -1,0 +1,203 @@
+{
+ "id": "AIT-EPS-001",
+ "derived_from": "COM-001",
+ "steps": [
+  {
+   "type": "command",
+   "service": 3,
+   "subtype": 27,
+   "mnemonic": "HK_REQUEST(sid=1)",
+   "description": "HK_REQUEST(sid=1)"
+  },
+  {
+   "type": "go_nogo",
+   "label": "Bus voltage regulated within specification",
+   "description": "GO/NO-GO: Bus voltage regulated within specification"
+  },
+  {
+   "type": "command",
+   "service": 20,
+   "subtype": 1,
+   "mnemonic": "GET_PARAM(param_id=0x0100)",
+   "description": "GET_PARAM(param_id=0x0100)"
+  },
+  {
+   "type": "command",
+   "service": 20,
+   "subtype": 1,
+   "mnemonic": "GET_PARAM(param_id=0x0101)",
+   "description": "GET_PARAM(param_id=0x0101)"
+  },
+  {
+   "type": "go_nogo",
+   "label": "Battery voltage and SOC within nominal range",
+   "description": "GO/NO-GO: Battery voltage and SOC within nominal range"
+  },
+  {
+   "type": "command",
+   "service": 3,
+   "subtype": 27,
+   "mnemonic": "HK_REQUEST(sid=1)",
+   "description": "HK_REQUEST(sid=1)"
+  },
+  {
+   "type": "go_nogo",
+   "label": "Solar array power generation within expected range",
+   "description": "GO/NO-GO: Solar array power generation within expected range"
+  },
+  {
+   "type": "command",
+   "service": 3,
+   "subtype": 27,
+   "mnemonic": "HK_REQUEST(sid=1)",
+   "description": "HK_REQUEST(sid=1)"
+  },
+  {
+   "type": "command",
+   "service": 3,
+   "subtype": 27,
+   "mnemonic": "HK_REQUEST(sid=1)",
+   "description": "HK_REQUEST(sid=1)"
+  },
+  {
+   "type": "go_nogo",
+   "label": "Battery discharge rate nominal, bus voltage maintained",
+   "description": "GO/NO-GO: Battery discharge rate nominal, bus voltage maintained"
+  },
+  {
+   "type": "command",
+   "service": 3,
+   "subtype": 27,
+   "mnemonic": "HK_REQUEST(sid=1)",
+   "description": "HK_REQUEST(sid=1)"
+  },
+  {
+   "type": "go_nogo",
+   "label": "Charge recovery nominal after eclipse",
+   "description": "GO/NO-GO: Charge recovery nominal after eclipse"
+  },
+  {
+   "type": "command",
+   "service": 20,
+   "subtype": 1,
+   "mnemonic": "GET_PARAM(param_id=0x0108)",
+   "description": "GET_PARAM(param_id=0x0108)"
+  },
+  {
+   "type": "go_nogo",
+   "label": "Positive orbit-average energy balance confirmed",
+   "description": "GO/NO-GO: Positive orbit-average energy balance confirmed"
+  },
+  {
+   "type": "command",
+   "service": 8,
+   "subtype": 1,
+   "func_id": 19,
+   "mnemonic": "EPS_POWER_ON(line_index=5)",
+   "description": "EPS_POWER_ON(line_index=5)"
+  },
+  {
+   "type": "command",
+   "service": 8,
+   "subtype": 1,
+   "func_id": 20,
+   "mnemonic": "EPS_POWER_OFF(line_index=5)",
+   "description": "EPS_POWER_OFF(line_index=5)"
+  },
+  {
+   "type": "go_nogo",
+   "label": "Bus regulation stable under transient load, line state restored",
+   "description": "GO/NO-GO: Bus regulation stable under transient load, line state restored"
+  }
+ ],
+ "tlm_checks": [
+  {
+   "type": "tlm_check",
+   "parameter": "eps.bus_voltage",
+   "condition": ">=",
+   "value": 28.4,
+   "timeout_s": 10,
+   "step": 1
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.bus_voltage",
+   "condition": "<=",
+   "value": 34.0,
+   "timeout_s": 10,
+   "step": 1
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.bat_voltage",
+   "condition": ">=",
+   "value": 24.0,
+   "timeout_s": 10,
+   "step": 2
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.bat_voltage",
+   "condition": "<=",
+   "value": 33.6,
+   "timeout_s": 10,
+   "step": 2
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.bat_soc",
+   "condition": ">",
+   "value": 70.0,
+   "timeout_s": 10,
+   "step": 2
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.power_gen",
+   "condition": ">=",
+   "value": 40.0,
+   "timeout_s": 10,
+   "step": 3
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.power_gen",
+   "condition": "<=",
+   "value": 90.0,
+   "timeout_s": 10,
+   "step": 3
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.power_gen",
+   "condition": "==",
+   "value": 0.0,
+   "timeout_s": 30,
+   "step": 4
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.power_gen",
+   "condition": ">",
+   "value": 35.0,
+   "timeout_s": 60,
+   "step": 5
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.bus_voltage",
+   "condition": ">=",
+   "value": 28.4,
+   "timeout_s": 5,
+   "step": 7
+  },
+  {
+   "type": "tlm_check",
+   "parameter": "eps.bus_voltage",
+   "condition": "<=",
+   "value": 34.0,
+   "timeout_s": 5,
+   "step": 7
+  }
+ ]
+}

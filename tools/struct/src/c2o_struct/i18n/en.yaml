@@ -1,0 +1,112 @@
+struct.checks: Checks
+struct.pass: pass
+struct.fail: FAIL
+struct.result: Result
+struct.notes: Notes
+struct.method_status: "Method status:"
+struct.status.validated: validated against a published open benchmark
+struct.status.to_confirm: "validated against a published benchmark whose reference is still to confirm [TO CONFIRM]"
+struct.status.estimate: "engineering estimate (no published benchmark yet; may not close a verification item)"
+struct.to_confirm: "[TO CONFIRM] a row of the factor file has status C: confirm the clause before a volume cites this value"
+struct.numbers_written: "NUMBERS rows written to {path}"
+struct.figure_written: "figure written to {path}"
+struct.table.factors: Factor sets
+struct.table.margins: Margins of safety
+struct.table.box: Rail box, lateral limit load
+struct.table.columns: Columns
+struct.table.frequencies: Box frequencies (closed form)
+struct.table.plates: Panels
+struct.table.joint: Bolted joint
+struct.table.modes: Modes and effective masses
+struct.table.bounds: First mode by three routes
+struct.table.random: Random response
+struct.table.sine: Sine response
+struct.axis.frequency: Frequency (Hz)
+struct.axis.ratio: Frequency ratio f / f_n
+struct.axis.h2: Transmissibility squared |H|²
+struct.axis.h: Transmissibility |H|
+"struct.check.element_mos": "{element}, {case}, {factors}: MoS >= {min}"
+"struct.check.column": "column {column}: buckling MoS >= 0"
+"struct.check.panel_frequency": "{panel}: first mode above {req} Hz"
+"struct.check.joint.separation": "{case}: MoS separation >= 0"
+"struct.check.joint.slip": "{case}: MoS slip >= 0"
+"struct.check.joint.tension at ultimate": "{case}: MoS tension at ultimate >= 0"
+"struct.check.joint.yield": "{case}: MoS yield >= 0"
+"struct.check.joint.tension-shear interaction": "{case}: MoS tension-shear interaction >= 0"
+"struct.check.bounds": "Dunkerley <= first mode <= Rayleigh"
+"struct.check.meff_sum": "sum of effective masses = free mass"
+"struct.check.first_mode": "first mode above {req} Hz"
+"struct.col.% total": "% total"
+"struct.col.ASD at fn g2/Hz": "ASD at fn g2/Hz"
+"struct.col.D N m": "D N m"
+"struct.col.DLL": "DLL"
+"struct.col.EI N m2": "EI N m2"
+"struct.col.FD Richardson Hz": "FD Richardson Hz"
+"struct.col.GA N": "GA N"
+"struct.col.I mm4": "I mm4"
+"struct.col.Le mm": "Le mm"
+"struct.col.M_ss N m": "M_ss N m"
+"struct.col.Miles error %": "Miles error %"
+"struct.col.Miles grms": "Miles grms"
+"struct.col.MoS": "MoS"
+"struct.col.MoS interaction": "MoS interaction"
+"struct.col.MoS sep.": "MoS sep."
+"struct.col.MoS slip": "MoS slip"
+"struct.col.MoS tension u": "MoS tension u"
+"struct.col.MoS u": "MoS u"
+"struct.col.MoS ult.": "MoS ult."
+"struct.col.MoS web y": "MoS web y"
+"struct.col.MoS y": "MoS y"
+"struct.col.MoS yield": "MoS yield"
+"struct.col.P_b ult. N": "P_b ult. N"
+"struct.col.P_cr N": "P_cr N"
+"struct.col.Q": "Q"
+"struct.col.T N": "T N"
+"struct.col.V N": "V N"
+"struct.col.W N": "W N"
+"struct.col.a x b mm": "a x b mm"
+"struct.col.axis": "axis"
+"struct.col.bc": "bc"
+"struct.col.bending Hz": "bending Hz"
+"struct.col.case": "case"
+"struct.col.column": "column"
+"struct.col.combined Hz": "combined Hz"
+"struct.col.cumulative kg": "cumulative kg"
+"struct.col.cycles in half-power band": "cycles in half-power band"
+"struct.col.direct grms": "direct grms"
+"struct.col.edges": "edges"
+"struct.col.element": "element"
+"struct.col.eta": "eta"
+"struct.col.f Hz": "f Hz"
+"struct.col.f1 Hz": "f1 Hz"
+"struct.col.factor set": "factor set"
+"struct.col.fn Hz": "fn Hz"
+"struct.col.force N": "force N"
+"struct.col.input g": "input g"
+"struct.col.item": "item"
+"struct.col.m_eff kg": "m_eff kg"
+"struct.col.mode": "mode"
+"struct.col.notch dB": "notch dB"
+"struct.col.panel": "panel"
+"struct.col.rail MPa": "rail MPa"
+"struct.col.regime": "regime"
+"struct.col.response at f g": "response at f g"
+"struct.col.rho h kg/m2": "rho h kg/m2"
+"struct.col.route": "route"
+"struct.col.shear Hz": "shear Hz"
+"struct.col.sigma_cr MPa": "sigma_cr MPa"
+"struct.col.slenderness": "slenderness"
+"struct.col.source": "source"
+"struct.col.steady g": "steady g"
+"struct.col.stress MPa": "stress MPa"
+"struct.col.test": "test"
+"struct.col.ultimate": "ultimate"
+"struct.col.web tau MPa": "web tau MPa"
+"struct.col.yield": "yield"
+"struct.col.yield / ult. factor": "yield / ult. factor"
+"struct.col.|H(fn)|": "|H(fn)|"
+"struct.col.model": "model"
+struct.typical: "[TYPICAL, NOT AN ALLOWABLE]"
+struct.note.eta_small: "{mode}: sweep parameter eta = {eta} (below 0.1: the steady-state peak Q x input is reached)"
+struct.note.eta_large: "{mode}: sweep parameter eta = {eta} (not small: the swept peak falls below Q x input; check with a transient run)"
+struct.note.core_shear: "{panel}: core shear deformation neglected (give core_shear_modulus); the frequency is an upper bound"

@@ -1,0 +1,51 @@
+{
+  "a_km": 6871.926883215788,
+  "ltan_epoch_h": 10.077565461333263,
+  "beta_min_deg": -31.182048447977362,
+  "beta_max_deg": -20.757150628810678,
+  "beta_min_day": 344.25,
+  "beta_max_day": 94.25,
+  "eclipse_cylindrical_min_min": 33.70586997191939,
+  "eclipse_cylindrical_max_min": 34.93075778840185,
+  "eclipse_fraction_cylindrical_range": [
+    0.35672045720281387,
+    0.36968385326058656
+  ],
+  "eclipse_conical_min_min": 33.53726902837935,
+  "eclipse_conical_max_min": 34.779395694897175,
+  "eclipse_fraction_conical_range": [
+    0.3549360972170151,
+    0.3680819377709954
+  ],
+  "eclipse_fraction_numerical_beta_-31.2": 0.35672,
+  "eclipse_fraction_numerical_beta_-20.8": 0.36968,
+  "beta_star_cyl_deg": 68.147306632893,
+  "period_min": 94.48818897637787,
+  "ltan_09_40_beta_range_deg": [
+    -35.92766085637561,
+    -25.21466503829266
+  ],
+  "ltan_09_40_eclipse_conical_range_min": [
+    32.69820665247494,
+    34.33373906996847
+  ],
+  "ltan_09_40_fraction_of_days_with_eclipse": 1.0,
+  "ltan_10_30_beta_range_deg": [
+    -24.087331110277596,
+    -13.94306220853009
+  ],
+  "ltan_10_30_eclipse_conical_range_min": [
+    34.45737149572126,
+    35.26092680803927
+  ],
+  "ltan_10_30_fraction_of_days_with_eclipse": 1.0,
+  "ltan_06_00_beta_range_deg": [
+    -89.83456717474583,
+    -59.17151375636926
+  ],
+  "ltan_06_00_eclipse_conical_range_min": [
+    0.0,
+    22.422288514890088
+  ],
+  "ltan_06_00_fraction_of_days_with_eclipse": 0.27720739219712526
+}

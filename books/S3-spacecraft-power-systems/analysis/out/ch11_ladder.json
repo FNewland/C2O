@@ -1,0 +1,102 @@
+{
+ "rungs": [
+  {
+   "rung": "uv_v (payload shed, UV flag)",
+   "V": 28.4,
+   "soc_ocv_8S": 45.83333333333331,
+   "soc_loaded_22.9W_R0.05": 46.252706553022904,
+   "soc_loaded_22.9W_R0.32": 48.497140721793315,
+   "soc_loaded_46.5W_R0.32": 51.19394355763676,
+   "soc_ocv_7S": 88.0952380952381,
+   "soc_ocv_sim_cellfail": 84.37499999999997,
+   "V_cell_aware_7S": 24.849999999999998
+  },
+  {
+   "rung": "fpa_cooler shed",
+   "V": 27.8,
+   "soc_ocv_8S": 39.583333333333336,
+   "soc_loaded_22.9W_R0.05": 40.01173135299024,
+   "soc_loaded_22.9W_R0.32": 42.30358355815042,
+   "soc_loaded_46.5W_R0.32": 45.05546826054504,
+   "soc_ocv_7S": 80.95238095238096,
+   "soc_ocv_sim_cellfail": 78.125,
+   "V_cell_aware_7S": 24.325
+  },
+  {
+   "rung": "eps_safe_v (EPS safe)",
+   "V": 27.7,
+   "soc_ocv_8S": 38.54166666666665,
+   "soc_loaded_22.9W_R0.05": 38.97160666258452,
+   "soc_loaded_22.9W_R0.32": 41.27155523490542,
+   "soc_loaded_46.5W_R0.32": 44.03283346697131,
+   "soc_ocv_7S": 79.76190476190473,
+   "soc_ocv_sim_cellfail": 77.08333333333331,
+   "V_cell_aware_7S": 24.2375
+  },
+  {
+   "rung": "ttc_tx shed",
+   "V": 27.2,
+   "soc_ocv_8S": 33.33333333333332,
+   "soc_loaded_22.9W_R0.05": 33.77115250660536,
+   "soc_loaded_22.9W_R0.32": 36.11244657502304,
+   "soc_loaded_46.5W_R0.32": 38.921642058935745,
+   "soc_ocv_7S": 73.80952380952382,
+   "soc_ocv_sim_cellfail": 71.875,
+   "V_cell_aware_7S": 23.8
+  },
+  {
+   "rung": "aocs_wheels shed",
+   "V": 26.5,
+   "soc_ocv_8S": 26.041666666666664,
+   "soc_loaded_22.9W_R0.05": 26.491013825079172,
+   "soc_loaded_22.9W_R0.32": 28.89272308752338,
+   "soc_loaded_46.5W_R0.32": 31.771776868884125,
+   "soc_ocv_7S": 65.47619047619048,
+   "soc_ocv_sim_cellfail": 64.58333333333334,
+   "V_cell_aware_7S": 23.1875
+  },
+  {
+   "rung": "aocs_safe_v / prop shed",
+   "V": 26.1,
+   "soc_ocv_8S": 21.87500000000001,
+   "soc_loaded_22.9W_R0.05": 22.33121084342158,
+   "soc_loaded_22.9W_R0.32": 24.76884658692503,
+   "soc_loaded_46.5W_R0.32": 27.689350921190233,
+   "soc_ocv_7S": 60.71428571428574,
+   "soc_ocv_sim_cellfail": 60.41666666666667,
+   "V_cell_aware_7S": 22.837500000000002
+  },
+  {
+   "rung": "cascade_v",
+   "V": 25.9,
+   "soc_ocv_8S": 19.79166666666665,
+   "soc_loaded_22.9W_R0.05": 20.251388454219786,
+   "soc_loaded_22.9W_R0.32": 22.707388507721156,
+   "soc_loaded_46.5W_R0.32": 25.64905419888857,
+   "soc_ocv_7S": 58.333333333333314,
+   "soc_ocv_sim_cellfail": 58.333333333333314,
+   "V_cell_aware_7S": 22.662499999999998
+  }
+ ],
+ "restore_v": 28.9,
+ "restore_soc": 51.04166666666664,
+ "ocv_at_nominal_min_worst_beta": 32.33856,
+ "headroom_to_uv_V_worst_beta": 3.9385600000000025,
+ "headroom_to_uv_soc_worst_beta": 41.02666666666669,
+ "bus_7S_at_nominal_min_worst_beta": 28.29624,
+ "bus_simfail_at_nominal_min_worst_beta": 28.638560000000002,
+ "ocv_at_nominal_min_longest_eclipse": 32.184,
+ "headroom_to_uv_V_longest_eclipse": 3.783999999999999,
+ "headroom_to_uv_soc_longest_eclipse": 39.41666666666669,
+ "bus_7S_at_nominal_min_longest_eclipse": 28.160999999999998,
+ "bus_simfail_at_nominal_min_longest_eclipse": 28.483999999999998,
+ "full_charge_7S_V": 29.400000000000002,
+ "full_charge_7S_4p0_V": 28.0,
+ "cell_V_if_pack_held_33p6_7cells": 4.8,
+ "cell_V_if_pack_held_32p0_7cells": 4.571428571428571,
+ "soc_stages": [
+  30.0,
+  20.0,
+  10.0
+ ]
+}

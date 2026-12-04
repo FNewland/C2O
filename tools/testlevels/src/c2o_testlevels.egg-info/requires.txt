@@ -1,0 +1,8 @@
+c2o-core
+numpy
+scipy
+pyyaml
+matplotlib
+
+[test]
+pytest

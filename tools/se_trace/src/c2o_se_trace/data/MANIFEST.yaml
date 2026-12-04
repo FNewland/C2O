@@ -1,0 +1,32 @@
+schema: c2o.data_manifest/1
+note: Data files of c2o_se_trace. Every policy and rule file names its source inside. tests/test_cli.py checks these
+  hashes; regenerate them only together with a deliberate change of the file.
+files:
+- file: policies/d1_table_8_4.yaml
+  source: books/D1 Table 8.4 (ESA SRE-PA/2011.097; NASA GSFC-STD-1000 Rev I Table 1.06-1)
+  licence: MIT (values cited from the source; no table reproduced)
+  sha256: 4769296f7b2791e39315b652fb1edbc1f49c37f1fb94e9611e22b1cc0f6be73b
+- file: policies/esa_sre_pa_2011_097.yaml
+  source: ESA SRE-PA/2011.097 Issue 1 Rev 3 (2012), margin philosophy for science assessment studies
+  licence: MIT (values cited from the source; no table reproduced)
+  sha256: ac9cff09c15502f7d9cd9e6d44829c4006a964d82751769e3a883b1dc0d08d00
+- file: policies/gsfc_std_1000_rev_i.yaml
+  source: NASA GSFC-STD-1000 Rev I (2025) Table 1.06-1 power margins
+  licence: MIT (values cited from the source; no table reproduced)
+  sha256: a2a31de8c4d7bea25daadf1130d5804c5fdae4356a704a716e9bd83fad1a7eb0
+- file: policies/eosat1_prop_rule.yaml
+  source: sim/configs/eosat1/subsystems/prop.yaml dV budget comment (2026-10-30)
+  licence: MIT (values cited from the source; no table reproduced)
+  sha256: 9f39a97e30d04436d9eda582356c8ad54aa5fed31c0ccf00d71a2c8cf3aea953
+- file: policies/eosat1_reserve_rule.yaml
+  source: sim/configs/eosat1/subsystems/prop.yaml disposal-reserve policy comment
+  licence: MIT (values cited from the source; no table reproduced)
+  sha256: 226b8014890d64d0acd777452928e1dfdc145d7e6eb14a68c0bc5dab254b0759
+- file: policies/esa_eop_dv_2019.yaml
+  source: ESA EOP-PhiMP/2019-07-2155/AG/ag Issue 1 Rev 0 (2019), delta-V and propellant budget guidelines
+  licence: MIT (values cited from the source; no table reproduced)
+  sha256: 99cad11d752558ab54a9e692837b8b76043733e570aee4e0835da5ef3deafa3f
+- file: rules/d2_ecss_10_06c.yaml
+  source: ECSS-E-ST-10-06C (2009) clause 8.3.3 term list; NASA SP-2016-6105 Rev 2 App. C; books/D2 Chapter 2
+  licence: MIT (values cited from the source; no table reproduced)
+  sha256: 35b477bd3df4d5a3ddbfc5cd378936d50a991f42d4cc402d6987b29413222439

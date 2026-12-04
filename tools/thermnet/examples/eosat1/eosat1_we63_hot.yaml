@@ -1,0 +1,24 @@
+schema: c2o.thermnet.orbit/1
+title: "EOSAT-1 hot case, imaging with the cooler on (books/S2 WE6.3, ch06_network.py)"
+note: >
+  Hot environment 1414 / 0.35 / 261 (THERMAL_MODEL.md; S2 X4 proposes the TM-2001-211221
+  sets), beta -30.44 deg, imager 5.5 W, FPA cooler 15 W rejected to the structure.
+  Expected values: books/S2/analysis/ch06_network.json (N4, R1).
+network: eosat1
+orbit: {from: eosat1, beta: "-30.44 deg", n_phase: 720}
+environment: hot
+array: eosat1
+loads: {obc: "3 W", structure: "18 W", ttc: "5.75 W", aocs: "9 W", payload: "5.5 W"}
+heaters: [battery, obc]
+report_nodes: [structure, obc, battery, payload, aocs, panel_my, wing_py]
+expect:
+  q_abs_total_w: [290.266, 0.01]
+  orbits: [10, 0]
+  battery.duty: [0.0, 0.0]
+  structure.mean_c: [27.643, 0.005]
+  obc.mean_c: [32.169, 0.005]
+  obc.max_c: [37.615, 0.005]
+  battery.mean_c: [20.438, 0.005]
+  payload.mean_c: [38.030, 0.005]
+  aocs.max_c: [41.313, 0.005]
+  wing_py.max_c: [62.994, 0.005]

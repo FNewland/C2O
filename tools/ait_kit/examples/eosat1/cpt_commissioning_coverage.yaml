@@ -1,0 +1,29 @@
+schema: c2o.ait_kit.coverage/1
+title: Commissioning cards COM-001 to COM-013 as the comprehensive performance test (CPT)
+source: >
+  V1 Chapter 8, analysis/ch08_electrical.py (C8.11 to C8.14). One letter per card step:
+  G bench as is, S with a stimulus, O orbit only. The classification is the volume author's
+  engineering judgement, copied here as data.
+cards:
+  - {card: commissioning/eps_checkout.md, id: COM-001, classification: GGSSSSG}
+  - {card: commissioning/tcs_verification.md, classification: GSSGGGGG}
+  - {card: commissioning/aocs_sensor_calibration.md, classification: GGSSGGGGGS}
+  - {card: commissioning/aocs_actuator_checkout.md, classification: GSGGGGGGSG}
+  - {card: commissioning/aocs_mode_transitions.md, classification: SSSSSSSG}
+  - {card: commissioning/ttc_link_verification.md, classification: GGOGGGGGGOGG}
+  - {card: commissioning/obdh_checkout.md, classification: GGGGGGGGG}
+  - {card: commissioning/fdir_configuration.md, classification: GGGGG}
+  - {card: commissioning/payload_power_on.md, classification: GGGGGGGGG}
+  - {card: commissioning/fpa_cooler_activation.md, classification: GGGSSSSOG}
+  - {card: commissioning/payload_calibration.md, classification: GGGSGGOOOGG}
+  - {card: commissioning/first_light.md, classification: SSSGSGGGO}
+  - {card: commissioning/adcs_commissioning.md, classification: GGGSO}
+duration: {setup: "60 min", per_tc: "1 min", per_verify: "0.5 min", classes: [G, S]}
+expected:
+  steps: {value: 112, source: "V1 C8.11"}
+  steps_G: {value: 76, source: "V1 C8.12"}
+  steps_S: {value: 28, source: "V1 C8.12"}
+  steps_O: {value: 8, source: "V1 C8.12"}
+  gs_tc: {value: 215, source: "V1 C8.13"}
+  gs_verify: {value: 275, source: "V1 C8.13"}
+  duration_h: {value: 6.9, tol: 0.05, source: "V1 C8.14 (printed to 0.1 h)"}

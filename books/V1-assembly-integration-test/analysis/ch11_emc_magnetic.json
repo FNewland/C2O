@@ -1,0 +1,578 @@
+{
+ "U.slant_5deg_km": {
+  "value": 2111.7205226485044,
+  "unit": "km",
+  "inputs": "513 km, 5 deg elevation, spherical Earth",
+  "check": "between 513 km and horizon range",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "U.fspl_5deg_db": {
+  "value": 165.06901258514222,
+  "unit": "dB",
+  "inputs": "20 log(4 pi d / lambda)",
+  "check": "10 deg: 163.3 dB (manual quotes 164.0)",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "U.prx_dbm": {
+  "value": -82.23744089655968,
+  "unit": "dBm",
+  "inputs": "EIRP 53 dBW - FSPL - 3.17 dB (cosec atmosphere) + 3.0 dBi",
+  "check": "S8 N3 quotes -84 dBm with its own loss set",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "U.c_n0_dbhz": {
+  "value": 87.33165923352088,
+  "unit": "dB-Hz",
+  "inputs": "Pr - k - 10 log Tsys (800 K)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "U.ebn0_db": {
+  "value": 49.311059320241256,
+  "unit": "dB",
+  "inputs": "C/N0 - 10 log 4000 - impl 2.0 dB",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "U.margin_db": {
+  "value": 39.711059320241255,
+  "unit": "dB",
+  "inputs": "minus required 9.6 dB",
+  "check": "manual: '> 6 dB at 5 deg'; S8 N3: 39.7 dB",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "U.sensitivity_dbm": {
+  "value": -121.94850021680094,
+  "unit": "dBm",
+  "inputs": "Eb/N0 req + impl + kT + 10 log Rb",
+  "check": "Pr - sensitivity = 39.7 dB = margin",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "U.rssi_threshold_dbm": {
+  "value": -105.0,
+  "unit": "dBm",
+  "inputs": "ttc.yaml cmd_loss_rssi_threshold_dbm",
+  "check": "used by the command-loss timer",
+  "label": "read",
+  "fmt": "{:.0f}"
+ },
+ "D.noise_floor_4khz_dbm": {
+  "value": -133.54850021680093,
+  "unit": "dBm",
+  "inputs": "k Tsys B, Tsys 800 K, B 4 kHz",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.noise_psd_dbm_hz": {
+  "value": -169.56910013008056,
+  "unit": "dBm/Hz",
+  "inputs": "k Tsys",
+  "check": "kT0 (290 K) = -174.0 dBm/Hz",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.limit_10db_dbm": {
+  "value": -143.54850021680093,
+  "unit": "dBm",
+  "inputs": "interference -10.0 dB re noise floor in 4 kHz",
+  "check": "desense 0.41 dB",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.desense_10db_db": {
+  "value": 0.41392685158225073,
+  "unit": "dB",
+  "inputs": "10 log(1 + I/N)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "D.limit_5.87db_dbm": {
+  "value": -139.41850021680094,
+  "unit": "dBm",
+  "inputs": "interference -5.87 dB re noise floor in 4 kHz",
+  "check": "desense 1.00 dB",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.desense_5.87db_db": {
+  "value": 0.9996407989530591,
+  "unit": "dB",
+  "inputs": "10 log(1 + I/N)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "D.margin_with_I_200dbm_db": {
+  "value": 39.711058337058425,
+  "unit": "dB",
+  "inputs": "I = -200.0 dBm in 4 kHz",
+  "check": "I -> 0 gives the clear-sky margin",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.margin_with_I_143dbm_db": {
+  "value": 39.2927009083339,
+  "unit": "dB",
+  "inputs": "I = -143.5 dBm in 4 kHz",
+  "check": "I -> 0 gives the clear-sky margin",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.margin_with_I_133dbm_db": {
+  "value": 36.676441551750194,
+  "unit": "dB",
+  "inputs": "I = -133.5 dBm in 4 kHz",
+  "check": "I -> 0 gives the clear-sky margin",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.margin_with_I_120dbm_db": {
+  "value": 25.974837438319,
+  "unit": "dB",
+  "inputs": "I = -120.0 dBm in 4 kHz",
+  "check": "I -> 0 gives the clear-sky margin",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.margin_with_I_100dbm_db": {
+  "value": 6.160641148550631,
+  "unit": "dB",
+  "inputs": "I = -100.0 dBm in 4 kHz",
+  "check": "I -> 0 gives the clear-sky margin",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.I_closes_link_dbm": {
+  "value": -93.83790509276818,
+  "unit": "dBm",
+  "inputs": "I for which desense = margin",
+  "check": "far above any credible self-emission",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.limit_psd_dbm_hz": {
+  "value": -179.56910013008056,
+  "unit": "dBm/Hz",
+  "inputs": "limit spread over 4 kHz (broadband case)",
+  "check": "below kT0 = -174 dBm/Hz",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.meas_floor_lna_rbw4000_dbm": {
+  "value": -136.97940008672037,
+  "unit": "dBm",
+  "inputs": "LNA NF 1 dB, RBW 4000 Hz",
+  "check": "limit for a CW spur -143.5 dBm",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.meas_floor_lna_rbw100_dbm": {
+  "value": -153.0,
+  "unit": "dBm",
+  "inputs": "LNA NF 1 dB, RBW 100 Hz",
+  "check": "limit for a CW spur -143.5 dBm",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.meas_floor_lna_rbw10_dbm": {
+  "value": -163.0,
+  "unit": "dBm",
+  "inputs": "LNA NF 1 dB, RBW 10 Hz",
+  "check": "limit for a CW spur -143.5 dBm",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.meas_floor_noLNA_rbw10_dbm": {
+  "value": -140.0,
+  "unit": "dBm",
+  "inputs": "DANL -150 dBm/Hz [ASSUMPTION], RBW 10 Hz",
+  "check": "too high: preamp needed",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.broadband_rise_at_limit_db": {
+  "value": 0.8648024037630131,
+  "unit": "dB",
+  "inputs": "floor rise in the LNA chain if the spacecraft adds broadband noise at the limit",
+  "check": "needs a reference measurement with the port terminated",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.gevs_ratio_pct": {
+  "value": 1.6666666666666667,
+  "unit": "%",
+  "inputs": "200 mV p-p on 12 V (GEVS App. B 2.5)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.scaled_28v8_mV": {
+  "value": 480.0,
+  "unit": "mV p-p",
+  "inputs": "same ratio on 28.8 V",
+  "check": "proportional scaling; S3 owns the limit",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.ratio_200mV_at_24V_pct": {
+  "value": 0.8333333333333334,
+  "unit": "%",
+  "inputs": "200 mV unscaled at 24.0 V",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.ratio_200mV_at_33.6V_pct": {
+  "value": 0.5952380952380952,
+  "unit": "%",
+  "inputs": "200 mV unscaled at 33.6 V",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.dipole_Am2": {
+  "value": 0.011180339887498949,
+  "unit": "A m2",
+  "inputs": "aocs.yaml residual_dipole_am2 magnitude",
+  "check": "H6.4 0.0112",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "M.B_axial_1m_nT": {
+  "value": 2.23606797749979,
+  "unit": "nT",
+  "inputs": "mu0 m/(2 pi r^3), r = 1.0 m",
+  "check": "equatorial is half",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.B_axial_1.5m_nT": {
+  "value": 0.6625386599999378,
+  "unit": "nT",
+  "inputs": "mu0 m/(2 pi r^3), r = 1.5 m",
+  "check": "equatorial is half",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.B_axial_2m_nT": {
+  "value": 0.2795084971874737,
+  "unit": "nT",
+  "inputs": "mu0 m/(2 pi r^3), r = 2.0 m",
+  "check": "equatorial is half",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.B_equat_1m_nT": {
+  "value": 1.118033988749895,
+  "unit": "nT",
+  "inputs": "mu0 m/(4 pi r^3), r = 1 m",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.r_for_1nT_axial_m": {
+  "value": 1.3076604860118306,
+  "unit": "m",
+  "inputs": "distance where the axial field falls to 1 nT",
+  "check": "B(r1) = 1.000 nT",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.r_for_5nT_axial_m": {
+  "value": 0.76472449133173,
+  "unit": "m",
+  "inputs": "axial field 5 nT (5 x the GEVS +/-1 nT tolerance)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.torque_30uT_Nm": {
+  "value": 3.3541019662496847e-07,
+  "unit": "N m",
+  "inputs": "|m| B, B = 30 uT",
+  "check": "aocs.yaml ~5e-7 N m",
+  "label": "calculated",
+  "fmt": "{:.2e}"
+ },
+ "M.torque_50uT_Nm": {
+  "value": 5.590169943749475e-07,
+  "unit": "N m",
+  "inputs": "|m| B, B = 50 uT",
+  "check": "aocs.yaml ~5e-7 N m",
+  "label": "calculated",
+  "fmt": "{:.2e}"
+ },
+ "M.torque_frac_wheel_pct": {
+  "value": 0.027950849718747374,
+  "unit": "%",
+  "inputs": "at 50 uT vs 2 mN m wheel torque",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "M.dipole_frac_mtq_pct": {
+  "value": 0.6987712429686843,
+  "unit": "%",
+  "inputs": "vs 1.6 A m2 rod",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "M.orbit_period_min": {
+  "value": 94.88467102072742,
+  "unit": "min",
+  "inputs": "513 km circular",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "M.h_peak_Nms": {
+  "value": 0.0005065151608276131,
+  "unit": "N m s",
+  "inputs": "tau/omega_orbit for a torque cycling at orbit rate",
+  "check": "1.7 % of the 0.030 N m s wheel",
+  "label": "calculated",
+  "fmt": "{:.2e}"
+ },
+ "M.h_peak_pct_wheel": {
+  "value": 1.688383869425377,
+  "unit": "%",
+  "inputs": "",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "M.accept_torque_50uT_Nm": {
+  "value": 1.0000000000000002e-06,
+  "unit": "N m",
+  "inputs": "0.02 A m2 x 50 uT",
+  "check": "V1-X11 1 uN m",
+  "label": "calculated",
+  "fmt": "{:.1e}"
+ },
+ "M.cds_magnet_5cm_Am2": {
+  "value": 0.03125000000000001,
+  "unit": "A m2",
+  "inputs": "dipole giving 50 uT on axis at 5 cm",
+  "check": "CDS 2.1.8 0.5 G limit",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "M.cds_magnet_2cm_Am2": {
+  "value": 0.0020000000000000005,
+  "unit": "A m2",
+  "inputs": "dipole giving 50 uT on axis at 2 cm",
+  "check": "CDS 2.1.8 0.5 G limit",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "M.fit_points": {
+  "value": 36,
+  "unit": "-",
+  "inputs": "12 azimuths x 3 heights on a 1 m ring",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:d}"
+ },
+ "M.fit_mean_Am2": {
+  "value": 0.011235119635961537,
+  "unit": "A m2",
+  "inputs": "least-squares fit, 2000 noise draws, uniform +/-1 nT",
+  "check": "true 0.0112",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "M.fit_sigma_Am2": {
+  "value": 0.0007887624669330509,
+  "unit": "A m2",
+  "inputs": "standard deviation of fitted |m|",
+  "check": "7.1 % of |m|",
+  "label": "calculated",
+  "fmt": "{:.5f}"
+ },
+ "M.fit_sigma_pct": {
+  "value": 7.054905976650928,
+  "unit": "%",
+  "inputs": "",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "M.fit_noise_free_err": {
+  "value": 2.6020852139652106e-18,
+  "unit": "A m2",
+  "inputs": "noise-free fit error",
+  "check": "should be ~0 (method check)",
+  "label": "calculated",
+  "fmt": "{:.1e}"
+ },
+ "P.rel_200": {
+  "value": -66.45149978319907,
+  "unit": "dB",
+  "inputs": "I = -200.0 dBm relative to the floor",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:+.1f}"
+ },
+ "P.desense_200": {
+  "value": 9.831828261090906e-07,
+  "unit": "dB",
+  "inputs": "10 log(1 + I/N)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.rel_143": {
+  "value": -9.951499783199068,
+  "unit": "dB",
+  "inputs": "I = -143.5 dBm relative to the floor",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:+.1f}"
+ },
+ "P.desense_143": {
+  "value": 0.41835841190735745,
+  "unit": "dB",
+  "inputs": "10 log(1 + I/N)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.rel_133": {
+  "value": 0.04850021680093164,
+  "unit": "dB",
+  "inputs": "I = -133.5 dBm relative to the floor",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:+.1f}"
+ },
+ "P.desense_133": {
+  "value": 3.0346177684910582,
+  "unit": "dB",
+  "inputs": "10 log(1 + I/N)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.rel_120": {
+  "value": 13.548500216800932,
+  "unit": "dB",
+  "inputs": "I = -120.0 dBm relative to the floor",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:+.1f}"
+ },
+ "P.desense_120": {
+  "value": 13.736221881922255,
+  "unit": "dB",
+  "inputs": "10 log(1 + I/N)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.rel_100": {
+  "value": 33.54850021680093,
+  "unit": "dB",
+  "inputs": "I = -100.0 dBm relative to the floor",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:+.1f}"
+ },
+ "P.desense_100": {
+  "value": 33.55041817169062,
+  "unit": "dB",
+  "inputs": "10 log(1 + I/N)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.close_above_limit_dB": {
+  "value": 49.71059512403275,
+  "unit": "dB",
+  "inputs": "I that closes the link minus the S8 limit",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.floor10_below_limit_dB": {
+  "value": 19.45149978319907,
+  "unit": "dB",
+  "inputs": "limit minus LNA floor in 10 Hz",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.loop_dipole_Am2": {
+  "value": 0.01,
+  "unit": "A m2",
+  "inputs": "2 A x 50 cm2",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "P.p5_field_uT": {
+  "value": 6.999999999999999,
+  "unit": "uT",
+  "inputs": "mu0 m/(2 pi r^3), r = 0.10 m",
+  "check": "CDS limit 50 uT",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p6_margin_dB": {
+  "value": 29.297132468659004,
+  "unit": "dB",
+  "inputs": "margin - 10 - 0.41",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p6_I_for_3dB_dbm": {
+  "value": -106.84671222279526,
+  "unit": "dBm",
+  "inputs": "I leaving 3 dB with EIRP -10 dB",
+  "check": "37 dB above the limit",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p6_I_above_limit_dB": {
+  "value": 36.70178799400567,
+  "unit": "dB",
+  "inputs": "",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.p7_above_floor_rbw100_dB": {
+  "value": 3.0,
+  "unit": "dB",
+  "inputs": "spur over LNA floor, RBW 100 Hz",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.p7_above_floor_rbw10_dB": {
+  "value": 13.0,
+  "unit": "dB",
+  "inputs": "spur over LNA floor, RBW 10 Hz",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.p7_below_limit_dB": {
+  "value": 6.451499783199068,
+  "unit": "dB",
+  "inputs": "limit minus spur",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ }
+}

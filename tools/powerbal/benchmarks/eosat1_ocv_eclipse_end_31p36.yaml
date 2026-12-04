@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: eosat1-ocv-eclipse-end-31p36
+title: EOSAT-1 OCV after the longest eclipse from 90 % SoC, 22.9 W for 34.94 min, 100 Wh, 24.0-33.6 V
+method: c2o_powerbal.benchfns:ocv_after_discharge
+inputs: {capacity: 100 Wh, soc_0_v: 24.0, soc_100_v: 33.6, soc_start: 0.9, p: 22.9 W, t: 34.9423 min}
+input_dims: {capacity: energy, p: power, t: time}
+output_unit: ''
+expected: 31.36
+tolerance: {abs: 0.005}
+citation: consistency with books/S3-spacecraft-power-systems NUMBERS.md H5.6 (31.4 V; script 31.360 V)
+date_checked: '2026-12-04'
+status: consistency

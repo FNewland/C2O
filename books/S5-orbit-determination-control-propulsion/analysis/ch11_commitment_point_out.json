@@ -1,0 +1,31 @@
+{
+  "T_min": 94.48818897637794,
+  "activity_duration_min": 35.0,
+  "lead_min": 20.5,
+  "requires_daylight": true,
+  "requires_contact": true,
+  "worst": {
+    "chain_min": 196.6,
+    "chain_plus_screen_min": 256.6,
+    "commit_before_TCA_halforbit_h": 5.064068241469816,
+    "commit_before_TCA_1orbit_h": 5.851469816272966,
+    "parts": {
+      "pass_wait": 79.3,
+      "upload": 7.5,
+      "activity_to_burn": 30.5,
+      "burn_window_wait": 79.3
+    }
+  },
+  "typical": {
+    "chain_min": 61.0,
+    "chain_plus_screen_min": 121.0,
+    "commit_before_TCA_halforbit_h": 2.804068241469816,
+    "commit_before_TCA_1orbit_h": 3.591469816272966,
+    "parts": {
+      "pass_wait": 33.0,
+      "upload": 7.5,
+      "activity_to_burn": 20.5,
+      "burn_window_wait": 0.0
+    }
+  }
+}

@@ -1,0 +1,63 @@
+schema: c2o.testlevels.standard/1
+id: ecss
+title: Space engineering - Testing (with ECSS-E-ST-31C temperature ranges and ECSS-E-ST-32-10C test factors)
+document: ECSS-E-ST-10-03C Rev.1, 31 May 2022; ECSS-E-ST-31C, 15 November 2008; ECSS-E-ST-32-10C Rev.2 Corr.1, 1 August 2019
+url: https://ecss.nl/wp-content/uploads/2022/05/ECSS-E-ST-10-03-Rev.1(31May2022).pdf
+licence: ECSS documents, free download after registration
+checked: "2026-12-01 (read for books/S1 SOURCES [ECSS-E-ST-10-03, ECSS-E-ST-32-10], books/V1 SOURCES nos. 3, 6, 7, books/S2 Ch. 13)"
+# Levels are for a space segment element (spacecraft) unless the clause says equipment.
+# status: V = read by a C2O volume on 2026-12-01; C = to confirm before a volume cites it;
+#         project = a choice recorded in a volume's EOSAT1_EXTENSIONS, not a requirement of the standard.
+
+random:
+  models:
+    qualification: {margin_db: 3.0, duration_s: 120, clause: "element qualification (MPE + 3 dB, 2 min/axis), as tabulated in books/S1 analysis/ch13_test_levels.py", status: C}
+    protoflight: {margin_db: 3.0, duration_s: 60, clause: "Table 6-6 (MPE + 3 dB, 1 min/axis)", status: V}
+    acceptance: {margin_db: 0.0, duration_s: 60, clause: "element acceptance (MPE, 1 min/axis), as tabulated in books/S1 analysis/ch13_test_levels.py", status: C}
+  tolerance:
+    clause: "Table 4-1 test tolerances"
+    status: V
+    bands:
+      - {f_lo: 20, f_hi: 1000, minus_db: 1.0, plus_db: 3.0}
+      - {f_lo: 1000, f_hi: 2000, minus_db: 3.0, plus_db: 3.0}
+    grms_pct: 10.0
+
+sine:
+  models:
+    qualification: {factor: 1.25, rate_oct_per_min: 2.0, clause: "KQ x limit, 2 oct/min (element qualification) - to confirm", status: C}
+    protoflight: {factor: 1.25, rate_oct_per_min: 4.0, band_hz: [5, 100], clause: "Table 6-6 (KQ x limit, 4 oct/min, 5-100 Hz); KQ = 1.25 from ECSS-E-ST-32-10 Table 4-2", status: V}
+    acceptance: {factor: 1.0, rate_oct_per_min: 4.0, clause: "limit, 4 oct/min (element acceptance) - to confirm", status: C}
+  tolerance_pct: {value: 10.0, clause: "Table 4-1 (sine amplitude +-10 %)", status: V}
+
+quasi_static:
+  models:
+    qualification: {factor: 1.25, clause: "ECSS-E-ST-32-10 Table 4-2 (KQ = 1.25)", status: V}
+    protoflight: {factor: 1.25, clause: "Table 6-6 (static / sine burst KQ x limit)", status: V}
+    acceptance: {factor: 1.0, clause: "ECSS-E-ST-32-10 Table 4-2 (KA = 1.0)", status: V}
+  tolerance_pct: {minus: 0.0, plus: 10.0, clause: "Table 4-1 (static -0/+10 %)", status: V}
+
+shock:
+  models:
+    qualification: {margin_db: 3.0, clause: "equipment qualification, MPE + 3 dB - to confirm", status: C}
+    protoflight: {margin_db: 0.0, clause: "Table 6-6 (shock by device actuation, no margin)", status: V}
+    acceptance: {margin_db: 0.0, clause: "acceptance at MPE - to confirm", status: C}
+
+signature:
+  frequency_shift_pct: {value: 5.0, clause: "6.5.2.7 resonance search before/after", status: V}
+  amplitude_shift_pct: {value: 20.0, clause: "6.5.2.7", status: V}
+
+thermal:
+  route: ladder
+  clause: "ECSS-E-ST-31C §3.2 Fig. 3-1 (calculated - predicted - design - acceptance - qualification); ECSS-E-ST-10-03C margins"
+  uncertainty_K:
+    before_thermal_balance: {value: 10.0, clause: "ECSS-E-ST-31C (uncertainty >= 10 K before the thermal balance test)", status: V}
+    after_correlation: {value: 5.0, clause: "books/S2 EOSAT1_EXTENSIONS X2 (after correlation)", status: project}
+  acceptance_margin_K: {value: 5.0, clause: "ECSS-E-ST-10-03C (acceptance margin 5 K beyond the design range)", status: V}
+  qualification_margin_K: {value: 5.0, clause: "ECSS-E-ST-10-03C (qualification margin 5 K beyond acceptance)", status: V}
+  protoflight_range: {value: qualification, clause: "protoflight at qualification temperatures, as read in books/S2 Ch. 13.2.1", status: V}
+  cycles:
+    clause: "ECSS-E-ST-10-03C equipment thermal cycling - numbers to confirm against the standard's tables"
+    status: C
+    qualification: 8
+    acceptance: 4
+    protoflight: 4

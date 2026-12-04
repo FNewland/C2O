@@ -1,0 +1,156 @@
+{
+ "components": [
+  {
+   "component": "Boot loader (PROM)",
+   "consequence": "spacecraft cannot boot or be recovered: loss of mission",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "TC decoding and acceptance (S1 path)",
+   "consequence": "spacecraft cannot be commanded: loss of mission",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "Watchdog servicing",
+   "consequence": "hang not detected, or healthy software reset in a loop",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "S12 on-board monitoring",
+   "consequence": "fault not detected: safe mode not entered",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "S19 event-action dispatcher",
+   "consequence": "wrong or missing autonomous response",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "OBCP engine (S18) running OBCP 2",
+   "consequence": "safe-mode sequence not executed",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "Mode manager (OBC_SET_MODE, safe mode)",
+   "consequence": "safe configuration not reached",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "EPS load-shed control",
+   "consequence": "battery exhausted: loss of mission",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "AOCS application (control law)",
+   "consequence": "loss of attitude: power and thermal at risk",
+   "category": "B",
+   "safe_chain": true
+  },
+  {
+   "component": "Time management (S9)",
+   "consequence": "wrong time tags and schedule timing: data degraded",
+   "category": "C",
+   "safe_chain": false
+  },
+  {
+   "component": "S11 time-based schedule",
+   "consequence": "planned activity missed or misplaced",
+   "category": "C",
+   "safe_chain": false
+  },
+  {
+   "component": "Housekeeping (S3)",
+   "consequence": "telemetry lost or wrong: ground blind for a period",
+   "category": "C",
+   "safe_chain": false
+  },
+  {
+   "component": "Packet stores (S15) and dump",
+   "consequence": "stored data lost",
+   "category": "C",
+   "safe_chain": false
+  },
+  {
+   "component": "Memory management (S6)",
+   "consequence": "patch fails or corrupts a region (guarded by checks)",
+   "category": "C",
+   "safe_chain": false
+  },
+  {
+   "component": "Payload control",
+   "consequence": "imaging lost",
+   "category": "C",
+   "safe_chain": false
+  },
+  {
+   "component": "Large-data transfer (S13)",
+   "consequence": "image downlink delayed",
+   "category": "D",
+   "safe_chain": false
+  }
+ ],
+ "category_counts": {
+  "B": 9,
+  "C": 6,
+  "D": 1
+ },
+ "n_components": 16,
+ "safe_cascades_in_config": [
+  [
+   "eps_undervoltage",
+   "aocs"
+  ],
+  [
+   "eps_overcurrent_aocs",
+   "aocs"
+  ],
+  [
+   "eps_low_soc",
+   "aocs"
+  ],
+  [
+   "aocs_wheel_failure_dual",
+   "aocs"
+  ],
+  [
+   "obdh_can_bus_failure",
+   "aocs"
+  ],
+  [
+   "obdh_can_bus_failure",
+   "eps"
+  ],
+  [
+   "obdh_watchdog_reset",
+   "aocs"
+  ]
+ ],
+ "n_safe_cascades": 7,
+ "n_fault_cascades": 9,
+ "obcp2_steps": 5,
+ "obcp2_func_ids": [
+  83,
+  16,
+  20,
+  20,
+  0
+ ],
+ "n_s19_rules": 30,
+ "s19_rules_commanding_a_mode": 3,
+ "s19_mode_rule_ids": [
+  2004,
+  3003,
+  5004
+ ],
+ "check_safe_chain_all_B": true,
+ "check_no_category_A": true,
+ "share_category_B_pct": 56.2
+}

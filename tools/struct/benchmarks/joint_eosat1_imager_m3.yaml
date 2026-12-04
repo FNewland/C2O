@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: joint-eosat1-imager-m3-sep-4p62
+title: EOSAT-1 imager interface M3 joint, separation MoS under the 3-sigma axial load (WE 7.1)
+method: c2o_struct.joint:bench_eosat1_we71
+inputs: {which: mos_separation_axial}
+output_unit: ""
+expected: 4.62
+tolerance: {abs: 0.005}
+citation: "consistency with books/S1 NUMBERS N7.11 (MoS separation +4.62)"
+date_checked: 2026-12-04
+status: consistency

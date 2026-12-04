@@ -1,0 +1,194 @@
+{
+ "eosat1": {
+  "min_dimension_cm": 10.0,
+  "size_m": [
+   0.1,
+   0.226,
+   0.366
+  ],
+  "wet_mass_kg": 12.4,
+  "altitude_km": 513.0,
+  "worst_pfd_excess_nominal_dB": 24.8,
+  "casualty_expectation": 3.239e-05
+ },
+ "lifetimes_yr": {
+  "active_2yr_propyaml": {
+   "mean": 3.46,
+   "solar_min": 6.17
+  },
+  "design_life_3yr_baseline": {
+   "mean": 4.46,
+   "solar_min": 7.17
+  },
+  "failed_disposal_natural": {
+   "mean": 4.95,
+   "solar_min": 14.15
+  }
+ },
+ "active_max_for_6yr_at_solar_min": 1.83,
+ "fcc_25122_tests": [
+  {
+   "criterion": "(b) number of space stations <= 10",
+   "eosat1": 1,
+   "op": "<=",
+   "limit": 10,
+   "pass": true
+  },
+  {
+   "criterion": "(c)(2) in-orbit lifetime <= 6 yr, 2-yr active, solar min",
+   "eosat1": 6.17,
+   "op": "<=",
+   "limit": 6.0,
+   "pass": false
+  },
+  {
+   "criterion": "(c)(2) in-orbit lifetime <= 6 yr, 3-yr design life, solar min",
+   "eosat1": 7.17,
+   "op": "<=",
+   "limit": 6.0,
+   "pass": false
+  },
+  {
+   "criterion": "(c)(2) in-orbit lifetime <= 6 yr, 3-yr design life, mean",
+   "eosat1": 4.46,
+   "op": "<=",
+   "limit": 6.0,
+   "pass": true
+  },
+  {
+   "criterion": "(c)(3)(i) altitude <= 600 km",
+   "eosat1": 513.0,
+   "op": "<=",
+   "limit": 600.0,
+   "pass": true
+  },
+  {
+   "criterion": "(c)(8) casualty probability = 0",
+   "eosat1": 3.239e-05,
+   "op": "==",
+   "limit": 0.0,
+   "pass": false
+  },
+  {
+   "criterion": "(c)(11) smallest dimension >= 10 cm",
+   "eosat1": 10.0,
+   "op": ">=",
+   "limit": 10.0,
+   "pass": true
+  },
+  {
+   "criterion": "(c)(12) mass incl. propellant <= 180 kg",
+   "eosat1": 12.4,
+   "op": "<=",
+   "limit": 180.0,
+   "pass": true
+  }
+ ],
+ "mass_ratio_to_180kg": 0.0689,
+ "extra": {
+  "active_max_mean_activity_yr": 4.54,
+  "uk_novel_before_uk_standard_days": 184,
+  "rsssa_before_uk_standard_days": 59,
+  "payload_data_to_provider_by_(MPL_minus_30d)": "2026-04-22",
+  "ch13_T0_to_reentry_solmin_yr": 6.21,
+  "ch13_EOO_to_decommissioning_days": 14,
+  "ch12_4yr_perigee_km": 386.5,
+  "ch12_4yr_dv_mps": 35.31,
+  "dv_increase_for_4yr_mps": 0.99,
+  "active_max_with_4yr_residual_yr": 2.0,
+  "margin_5yr_rule_solmin_yr": 0.83,
+  "mass_pct_of_180": 6.9,
+  "surviving_mass_kg_ch12": 0.325,
+  "counted_pieces": 6,
+  "human_area_floor_m2": 2.16,
+  "overshoot_2yr_active_yr": 0.17,
+  "overshoot_3yr_design_yr": 1.17
+ },
+ "lead_times": {
+  "T0": "2026-08-20",
+  "UK_orbital_apply_by_standard_6mo": "2026-02-20",
+  "UK_orbital_apply_by_novel_12mo": "2025-08-20",
+  "CA_ISED_apply_by": "2026-02-15",
+  "CA_RSSSA_apply_by": "2025-12-23",
+  "US_NOAA_complete_by_60d": "2026-06-21",
+  "US_FAA_MPL_request_by_90d": "2026-05-22"
+ },
+ "lead_days_before_T0": {
+  "UK_orbital_apply_by_standard_6mo": 181,
+  "UK_orbital_apply_by_novel_12mo": 365,
+  "CA_ISED_apply_by": 186,
+  "CA_RSSSA_apply_by": 240,
+  "US_NOAA_complete_by_60d": 60,
+  "US_FAA_MPL_request_by_90d": 90
+ },
+ "uk_fees_gbp": {
+  "one_operator_licence_plus_procurer": 13000,
+  "separate_licence_per_satellite_plus_procurer": 19500,
+  "single_entity_joint_SIA_OSA": 6500
+ },
+ "trade": {
+  "criteria": {
+   "operator eligibility without a new legal entity": {
+    "w": 0.3,
+    "CA": 5,
+    "US": 1,
+    "UK": 1
+   },
+   "fit of debris and casualty evidence already held": {
+    "w": 0.2,
+    "CA": 4,
+    "US": 2,
+    "UK": 4
+   },
+   "insurance and indemnity burden": {
+    "w": 0.15,
+    "CA": 4,
+    "US": 4,
+    "UK": 2
+   },
+   "lead time and fees": {
+    "w": 0.15,
+    "CA": 3,
+    "US": 4,
+    "UK": 3
+   },
+   "regulatory certainty on 1 Dec 2026": {
+    "w": 0.2,
+    "CA": 3,
+    "US": 4,
+    "UK": 4
+   }
+  },
+  "weight_sum": 1.0,
+  "scores": {
+   "CA": 3.95,
+   "US": 2.7,
+   "UK": 2.65
+  },
+  "eligibility_weight_where_CA_overtakes_US": 0.0,
+  "scores_with_zero_eligibility_weight": {
+   "CA": 3.5,
+   "US": 3.43,
+   "UK": 3.36
+  }
+ },
+ "c28": {
+  "TC_interim_approach_announced": "2023-01-20",
+  "TC_application_requirements_v0.4": "2025-04-30",
+  "C28_first_reading": "2026-04-21",
+  "LOP_legislative_summary": "2026-05-12",
+  "C28_second_reading_and_referral": "2026-11-26",
+  "as_of": "2026-12-01"
+ },
+ "c28_days": {
+  "first_to_second_reading": 219,
+  "interim_announcement_to_as_of_days": 1411,
+  "interim_announcement_to_as_of_years": 3.86
+ },
+ "checks": {
+  "lifetime_sum_check": true,
+  "uk_6mo_days": 181,
+  "uk_12mo_days_is_365": true,
+  "c28_check_days_by_month_sum": 219
+ }
+}

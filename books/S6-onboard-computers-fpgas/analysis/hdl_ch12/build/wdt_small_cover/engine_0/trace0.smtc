@@ -1,0 +1,16 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$204] false)
+assume (= [$auto$async2sync.cc:116:execute$208] true)
+assume (= [bite] true)
+assume (= [cnt] #b00000)
+assume (= [early] false)
+
+state 0
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] true)
+
+state 1
+assume (= [clk] false)
+assume (= [kick] false)
+assume (= [rst] true)

@@ -1,0 +1,11 @@
+cross-boresight NEA 6 arcsec: steady sigma_theta 4.01 arcsec, sigma_b 2.305e-05 deg/s (0.0830 deg/h); slow error mode time constant 921 s
+   arc-average residual: correlated-noise estimate 2.30e-05 deg/s; Monte Carlo bias error 2.313e-05, arc-average error 2.165e-05 deg/s
+   arc    30 s: Tb/T = 30.69
+   arc   300 s: Tb/T = 3.07
+   arc  1800 s: Tb/T = 0.51
+roll NEA 40 arcsec: steady sigma_theta 11.77 arcsec, sigma_b 2.310e-05 deg/s (0.0832 deg/h); slow error mode time constant 921 s
+   arc-average residual: correlated-noise estimate 2.31e-05 deg/s; Monte Carlo bias error 2.291e-05, arc-average error 2.204e-05 deg/s
+   arc    30 s: Tb/T = 30.69
+   arc   300 s: Tb/T = 3.07
+   arc  1800 s: Tb/T = 0.51
+prior Gauss-Markov sigma_b 2.80e-05 deg/s; COM-003 residual limit 0.005 deg/s = 179 x prior

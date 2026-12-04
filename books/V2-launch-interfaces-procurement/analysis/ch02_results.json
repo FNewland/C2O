@@ -1,0 +1,151 @@
+{
+  "t.separation_timer": {
+    "value": 1800.0,
+    "unit": "s",
+    "note": "simulation.yaml phases.separation_timer_s"
+  },
+  "t.antenna_margin_120s": {
+    "value": 1680.0,
+    "unit": "s",
+    "note": "antenna burn wire at timer expiry vs 120 s rule"
+  },
+  "t.wing_margin_120s": {
+    "value": 7080,
+    "unit": "s",
+    "note": "earliest wing deployment T+2 h"
+  },
+  "t.prop_gap_to_7day": {
+    "value": [
+      96,
+      120
+    ],
+    "unit": "h",
+    "note": "prop.yaml interlocks.min_phase = 6 (NOMINAL) reached at T+48-72 h; rule 168 h"
+  },
+  "t.first_RF": {
+    "value": 31.67,
+    "unit": "min",
+    "note": "H4b"
+  },
+  "tx.delay_1W_1.5ms_interp": {
+    "value": 4.5,
+    "unit": "s",
+    "note": "linear between the 1.0 and 2.0 m/s rows"
+  },
+  "tx.delay_1W_conservative": {
+    "value": 6,
+    "unit": "s",
+    "note": "use the 1.0 m/s row (next slower) as the bound"
+  },
+  "tx.check_distance_rows": {
+    "value": [
+      5.7,
+      5.5,
+      6.0,
+      6.0,
+      10.0
+    ],
+    "unit": "m",
+    "note": "v x delay for each row"
+  },
+  "tx.uhf_eirp": {
+    "value": 30.0,
+    "unit": "dBm",
+    "note": "ttc.yaml beacon rf_power_w, 0 dBi dipole"
+  },
+  "tx.sband_eirp_max": {
+    "value": 40.0,
+    "unit": "dBm",
+    "note": "pa_max_power_w 5 W + sc_gain_dbi 3 dBi"
+  },
+  "tx.first_RF_over_delay": {
+    "value": 317,
+    "unit": "x",
+    "note": "first RF 1900 s against 6 s"
+  },
+  "rf.sband_top_edge": {
+    "value": 2200.05,
+    "unit": "MHz",
+    "note": "2200 MHz + half of 100 kHz"
+  },
+  "rf.gap_to_band1": {
+    "value": 5.95,
+    "unit": "MHz",
+    "note": "Band 1 lower edge 2206 MHz [SXRPUG Table 4-10 note]"
+  },
+  "geo.deployed_span_y": {
+    "value": 1062,
+    "unit": "mm",
+    "note": "226 + 4 x 209"
+  },
+  "geo.hard_body_radius": {
+    "value": 564,
+    "unit": "mm",
+    "note": "about the geometric centre, any drive angle"
+  },
+  "geo.stowed_radius": {
+    "value": 221,
+    "unit": "mm",
+    "note": "bus half-diagonal"
+  },
+  "geo.uhf_half_wave_length": {
+    "value": 343,
+    "unit": "mm",
+    "note": "half-wave dipole at 437.5 MHz, tip to tip"
+  },
+  "prob.delay_1W_0.4ms": {
+    "value": 15.0,
+    "unit": "s",
+    "note": "linear between 0.3 and 0.5 m/s rows"
+  },
+  "prob.standoff_0.4ms": {
+    "value": 6.0,
+    "unit": "m",
+    "note": ""
+  },
+  "prob.hard_body_one_panel": {
+    "value": 374,
+    "unit": "mm",
+    "note": "226 + 2 x 209 span"
+  },
+  "prob.max_carrier_HIGH_clear": {
+    "value": 2205.95,
+    "unit": "MHz",
+    "note": ""
+  },
+  "p.MEOP": {
+    "value": 24.86,
+    "unit": "bar abs",
+    "note": "H2c"
+  },
+  "p.MEOP_barD": {
+    "value": 23.85,
+    "unit": "bar diff",
+    "note": "against 6.9 barD (100 psid)"
+  },
+  "p.proof": {
+    "value": 37.3,
+    "unit": "bar",
+    "note": "Table 5-6"
+  },
+  "p.burst": {
+    "value": 49.7,
+    "unit": "bar",
+    "note": "Table 5-6"
+  },
+  "reg.lead": {
+    "value": 60,
+    "unit": "days",
+    "note": "X7: registration with 18 SDS by L-60 d = L-2 months"
+  },
+  "matrix.lines": {
+    "value": 20,
+    "unit": "-",
+    "note": ""
+  },
+  "matrix.open_or_noncompliant": {
+    "value": 6,
+    "unit": "-",
+    "note": "lines needing action"
+  }
+}

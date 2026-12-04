@@ -1,0 +1,25 @@
+schema: c2o.struct.joint/1
+title: "EOSAT-1 imager interface, four M3 A286 bolts in helical-coil inserts (S1 WE 7.1-7.2; NUMBERS N7.1-N7.17)"
+note: "Joint S1-X7-01. The 3-sigma interface force 444.3 N is the random response of eosat1_random_imager.yaml (S1 H5.4). Nut factor, grip, torque and insert are S1 assumptions."
+thread: {d: "3 mm", p: "0.5 mm"}
+bolt_material: A286-1100
+member_material: Al6061-T6
+torque: "1.2 N m"
+nut_factor: 0.20
+preload_variation: 0.35
+relaxation: 0.05
+relaxation_model: factor
+n_bolts_slip: 4
+grip: "4.5 mm"
+layers: [{t: "4.0 mm", material: Al6061-T6}, {t: "0.5 mm", material: A286-1100}]
+bearing_diameter: "5.5 mm"
+hole_diameter: "3.4 mm"
+cone_half_angle_deg: 30
+load_introduction: 0.5
+friction: 0.10
+shear_allowable_fraction: 0.6
+temperatures: {assembly: "20 degC", range: ["-20 degC", "60 degC"]}
+factors: {standard: ecss, verification: test, km: early, kld: typical}
+loads: {force: "444.309 N", n_bolts: 4, square_side: "70 mm", cg_height: "88 mm"}
+thread_engagement: "4.5 mm"
+insert_diameter: "3.65 mm"

@@ -1,0 +1,32 @@
+I_at_UV_A                                0.806338 A 
+OCV_at_UV_loaded_V                       28.658 V 
+SoC_UV_loaded_pct                        48.5211 % 
+eclipse_min                              34.9388 min 
+survival_eclipse_Wh                      7.06929 Wh 
+floor_BOL_pct                            61.5904 % 
+floor_BOL_rounded_pct                    62 % 
+floor_EOL_fade20_pct                     63.3577 % survival eclipse on 80 Wh
+floor_minus_COM001_pct                   12 points COM-001 step 6: end-of-eclipse SoC > 50 %
+COM001_margin_over_UV_pts                4.2 points open-circuit flag 45.8 % (H7.4)
+nominal_min_over_floor_pts               24.86 points N11.5
+max_single_eclipse_load_from_full_W      65.2569 W peak bus 62.0 W (ch01)
+imaging_continuous_orbits_above_floor    4 orbits simulator, from 90 %
+gen_BOL_measured_basis_W                 49.1581 W 
+duty_BOL_pct                             90.4115 % 
+gen_EOL_measured_basis_W                 45.1025 W 
+duty_EOL_pct                             75.1134 % 
+gen_5yr_measured_basis_W                 42.3989 W 
+duty_5yr_pct                             64.9146 % 
+anchored_soc_at_24V_pct                  11.0938 % 
+energy_below_24V_Wh                      8.62842 Wh 
+passivation_hours_tx_on                  5.6 h 70 Wh from 70 % on the linear (energy) model
+passivation_hours_tx_off                 9.33333 h 70 Wh from 70 % on the linear (energy) model
+p15_3_apparent_rate_pct_per_yr           -5.96407 %/yr raw generation, day 90 to day 345 of the simulator year
+p15_6_gen_implied_W                      38.8576 W 
+p15_6_K_ratio                            0.850834  
+p15_6_z                                  -3.18631 sigma 
+p15_2_reported_capacity_Ah               2.37743 Ah 
+noise_ratio_A_over_B                     2.41805  
+swing_ratio_B_over_A                     2.6547  
+eol_gain_if_fitted_rate                  0.0579522  fitted 1-yr rate vs config age factor
+planner_minus_measured_duty_pts          1.88665 points 

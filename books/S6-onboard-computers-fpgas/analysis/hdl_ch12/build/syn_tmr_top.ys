@@ -1,0 +1,3 @@
+read_verilog wdt.v secded.v tmr.v scrub.v bench.v
+synth_ice40 -top tmr_top -json tmr_top.json
+tee -o tmr_top.stat stat

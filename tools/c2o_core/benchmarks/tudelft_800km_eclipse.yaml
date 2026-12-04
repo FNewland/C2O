@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: tudelft-800km-eclipse
+title: Cylindrical eclipse duration, 800 km circular, beta = 0
+method: c2o_core.orbit:eclipse_duration
+inputs: {alt_m: "800 km", beta_rad: "0 deg", model: cylindrical}
+input_dims: {alt_m: length, beta_rad: angle}
+output_unit: min
+expected: 35.1
+tolerance: {abs: 0.05}
+citation: "TU Delft OpenCourseWare, AE2104 Flight and Orbital Mechanics, lecture slides 10, eclipse exercise answers (Teclipse = 35.1 min)"
+url: https://ocw.tudelft.nl/wp-content/uploads/AE2104-Orbital-Mechanics-Slides_10.pdf
+date_checked: 2026-12-01
+status: V
+note: "Published value is rounded to 0.1 min, hence the 0.05 min tolerance. The same deck gives 34.93 min for the umbra; not used as a test because its Sun radius and distance inputs are not stated."

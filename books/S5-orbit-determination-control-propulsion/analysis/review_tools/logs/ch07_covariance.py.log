@@ -1,0 +1,5 @@
+V1 1 station(s) (Svalbard): 13.0 passes/day, 606 ranges; consider 1-sigma 3D at arc end 10.9 m; along-track +24 h 76.8 m; V2 with density error: 542 m (B 77.9), 1964 m (B 21.3)
+V1 2 station(s) (Svalbard + Troll): 24.0 passes/day, 1118 ranges; consider 1-sigma 3D at arc end 9.3 m; along-track +24 h 85.3 m; V2 with density error: 543 m (B 77.9), 1964 m (B 21.3)
+V1 3 station(s) (Svalbard + Troll + Inuvik): 34.5 passes/day, 1562 ranges; consider 1-sigma 3D at arc end 4.7 m; along-track +24 h 41.6 m; V2 with density error: 538 m (B 77.9), 1963 m (B 21.3)
+V1 4 station(s) (Svalbard + Troll + Inuvik + Iqaluit): 43.5 passes/day, 1945 ranges; consider 1-sigma 3D at arc end 4.3 m; along-track +24 h 43.0 m; V2 with density error: 538 m (B 77.9), 1963 m (B 21.3)
+V1 5 station(s) (Svalbard + Troll + Inuvik + Iqaluit + O'Higgins): 51.5 passes/day, 2297 ranges; consider 1-sigma 3D at arc end 3.9 m; along-track +24 h 42.5 m; V2 with density error: 538 m (B 77.9), 1963 m (B 21.3)

@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "w": 4,
+      "T": 12,
+      "variant": "eq",
+      "states": 224,
+      "violation_reachable": false,
+      "k_induction_plain": 14,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 4,
+      "T": 12,
+      "variant": "ge",
+      "states": 224,
+      "violation_reachable": false,
+      "k_induction_plain": 13,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 5,
+      "T": 28,
+      "variant": "eq",
+      "states": 960,
+      "violation_reachable": false,
+      "k_induction_plain": 30,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 5,
+      "T": 28,
+      "variant": "ge",
+      "states": 960,
+      "violation_reachable": false,
+      "k_induction_plain": 29,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 6,
+      "T": 60,
+      "variant": "eq",
+      "states": 3968,
+      "violation_reachable": false,
+      "k_induction_plain": 62,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 6,
+      "T": 60,
+      "variant": "ge",
+      "states": 3968,
+      "violation_reachable": false,
+      "k_induction_plain": 61,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 7,
+      "T": 124,
+      "variant": "eq",
+      "states": 16128,
+      "violation_reachable": false,
+      "k_induction_plain": 126,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 7,
+      "T": 124,
+      "variant": "ge",
+      "states": 16128,
+      "violation_reachable": false,
+      "k_induction_plain": 125,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 8,
+      "T": 252,
+      "variant": "eq",
+      "states": 65024,
+      "violation_reachable": false,
+      "k_induction_plain": 254,
+      "k_induction_with_invariant": 1
+    },
+    {
+      "w": 8,
+      "T": 252,
+      "variant": "ge",
+      "states": 65024,
+      "violation_reachable": false,
+      "k_induction_plain": 253,
+      "k_induction_with_invariant": 1
+    }
+  ],
+  "limiting_case_T1_w3": {
+    "ge": 2,
+    "eq": 3
+  },
+  "E5_watchdog": {
+    "timeout_s": 60.0,
+    "clock_Hz": 20000000.0,
+    "cycles": 1200000000.0,
+    "counter_bits_in_clock_cycles": 31,
+    "counter_bits_at_1Hz_tick": 6,
+    "prescaler_bits_20MHz_to_1Hz": 25,
+    "plain_induction_depth_clock_cycles": 1200000001.0,
+    "plain_induction_depth_1Hz": 61.0
+  }
+}

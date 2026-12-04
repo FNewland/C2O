@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: gevs-generalized-acc-10p0
+title: GEVS generalized random, acceptance, <= 22.7 kg (Table 2.4-3)
+method: c2o_testlevels.psd:grms_plateau
+inputs: {f_flat_lo: 50, level: 0.08, f_flat_hi: 800, f_lo: 20, f_hi: 2000, db_up: 6.0, db_down: -6.0}
+output_unit: ""
+expected: 10.0
+tolerance: {abs: 0.05}
+citation: "NASA GSFC, GSFC-STD-7000B (GEVS), 28 April 2021, Table 2.4-3 (overall 10.0 grms)"
+url: https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf
+date_checked: 2026-12-01
+status: V
+note: "20 Hz 0.013, +6 dB/oct, 50-800 Hz 0.08 g2/Hz, -6 dB/oct, 2000 Hz 0.013. Computed 9.99 grms."

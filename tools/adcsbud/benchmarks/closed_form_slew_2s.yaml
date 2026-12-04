@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: closed-form-bang-bang-slew
+title: "Bang-bang rest-to-rest slew, theta 1 rad, I 1 kg m2, T 1 N m: t = 2 sqrt(theta I / T)"
+method: c2o_adcsbud.benchfns:slew_time
+inputs: {theta: "1 rad", inertia: "1 kg m2", torque: "1 N m"}
+input_dims: {theta: angle, inertia: inertia, torque: torque}
+output_unit: s
+expected: 2.0
+tolerance: {abs: 1.0e-12}
+citation: "closed form: half the angle under constant acceleration T/I, half under deceleration"
+date_checked: 2026-12-04
+status: closed form
+note: "No published open numerical slew case was verified in this pass; the method stays an engineering estimate."

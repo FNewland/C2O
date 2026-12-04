@@ -1,0 +1,273 @@
+{
+  "unwanted_emissions": {
+    "tolerance_ppm": 20,
+    "tolerance_Hz_at_dl": 44000.0,
+    "tolerance_over_LOW_occ_bw": 0.884,
+    "spurious_LOW": {
+      "attenuation_dBc": 43.0,
+      "abs_limit_dBW": -43.0,
+      "abs_limit_uW": 50.1
+    },
+    "spurious_NOMINAL": {
+      "attenuation_dBc": 46.01,
+      "abs_limit_dBW": -43.0,
+      "abs_limit_uW": 50.1
+    },
+    "spurious_HIGH": {
+      "attenuation_dBc": 49.99,
+      "abs_limit_dBW": -43.0,
+      "abs_limit_uW": 50.1
+    }
+  },
+  "inputs": {
+    "altitude_km": 513.0,
+    "sc_gain_dbi": 3.0,
+    "pa_w": {
+      "LOW": 1.0,
+      "NOMINAL": 2.0,
+      "HIGH": 5.0
+    },
+    "alpha": 0.35,
+    "frame": "1115/1107",
+    "RS": "255/223",
+    "table_21_4": "2 200-2 300 MHz: -154 / -154+0.5(d-5) / -144 dB(W/m2) in 4 kHz (RR 2024)"
+  },
+  "rungs": [
+    {
+      "name": "SAFE",
+      "bps": 1000,
+      "mod": "BPSK",
+      "coding": "CONV_RS",
+      "Rs": 2303.5,
+      "occ_bw": 3110,
+      "designator": "3K11G1D"
+    },
+    {
+      "name": "LOW",
+      "bps": 16000,
+      "mod": "BPSK",
+      "coding": "CONV_RS",
+      "Rs": 36856.4,
+      "occ_bw": 49756,
+      "designator": "49K8G1D"
+    },
+    {
+      "name": "HIGH",
+      "bps": 128000,
+      "mod": "QPSK",
+      "coding": "RS",
+      "Rs": 73712.7,
+      "occ_bw": 99512,
+      "designator": "99K5G1D"
+    }
+  ],
+  "worst_excess": {
+    "SAFE_LOW": {
+      "worst_excess_dB": 21.8,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 19.5
+    },
+    "SAFE_NOMINAL": {
+      "worst_excess_dB": 24.8,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 22.5
+    },
+    "SAFE_HIGH": {
+      "worst_excess_dB": 28.8,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 26.5
+    },
+    "LOW_LOW": {
+      "worst_excess_dB": 12.2,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 9.9
+    },
+    "LOW_NOMINAL": {
+      "worst_excess_dB": 15.2,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 12.9
+    },
+    "LOW_HIGH": {
+      "worst_excess_dB": 19.2,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 16.9
+    },
+    "HIGH_LOW": {
+      "worst_excess_dB": 9.2,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 6.9
+    },
+    "HIGH_NOMINAL": {
+      "worst_excess_dB": 12.2,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 9.9
+    },
+    "HIGH_HIGH": {
+      "worst_excess_dB": 16.1,
+      "at_el_deg": 90.0,
+      "excess_at_5deg_dB": 13.9
+    }
+  },
+  "frac_4k_check": {
+    "SAFE": {
+      "exact": 1.0,
+      "flat_top": 1
+    },
+    "LOW": {
+      "exact": 0.10853,
+      "flat_top": 0.10853
+    },
+    "HIGH": {
+      "exact": 0.05426,
+      "flat_top": 0.05426
+    }
+  },
+  "pattern_sensitivity": {
+    "n0": {
+      "boresight_gain_dBi": 3.01,
+      "gain_at_5deg_el_dBi": 3.01,
+      "rungs": {
+        "SAFE": {
+          "worst_excess_dB": 24.8,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 22.5
+        },
+        "LOW": {
+          "worst_excess_dB": 15.2,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 12.9
+        },
+        "HIGH": {
+          "worst_excess_dB": 12.2,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 9.9
+        }
+      }
+    },
+    "n1": {
+      "boresight_gain_dBi": 6.02,
+      "gain_at_5deg_el_dBi": 1.9,
+      "rungs": {
+        "SAFE": {
+          "worst_excess_dB": 27.8,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 21.4
+        },
+        "LOW": {
+          "worst_excess_dB": 18.2,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 11.8
+        },
+        "HIGH": {
+          "worst_excess_dB": 15.2,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 8.8
+        }
+      }
+    },
+    "n2": {
+      "boresight_gain_dBi": 7.78,
+      "gain_at_5deg_el_dBi": -0.46,
+      "rungs": {
+        "SAFE": {
+          "worst_excess_dB": 29.6,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 19.1
+        },
+        "LOW": {
+          "worst_excess_dB": 20.0,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 9.4
+        },
+        "HIGH": {
+          "worst_excess_dB": 16.9,
+          "at_el_deg": 90.0,
+          "excess_at_5deg_dB": 6.4
+        }
+      }
+    }
+  },
+  "nadir_angle_at_5deg_el_deg": 67.2,
+  "margins_5deg_from_sim_tool_dB": {
+    "Iqaluit": {
+      "G/T": 20.0,
+      "SAFE": 50.0,
+      "LOW": 38.0,
+      "HIGH": 27.5
+    },
+    "Troll": {
+      "G/T": 18.5,
+      "SAFE": 48.5,
+      "LOW": 36.5,
+      "HIGH": 26.0
+    },
+    "Svalbard": {
+      "G/T": 21.5,
+      "SAFE": 51.5,
+      "LOW": 39.5,
+      "HIGH": 29.0
+    },
+    "Inuvik": {
+      "G/T": 22.0,
+      "SAFE": 52.0,
+      "LOW": 40.0,
+      "HIGH": 29.5
+    },
+    "O'Higgins": {
+      "G/T": 20.0,
+      "SAFE": 50.0,
+      "LOW": 38.0,
+      "HIGH": 27.5
+    }
+  },
+  "min_margin_5deg_by_rung_dB": {
+    "SAFE": 48.5,
+    "LOW": 36.5,
+    "HIGH": 26.0
+  },
+  "design_responses": {
+    "SAFE": {
+      "backoff_from_NOMINAL_dB": 24.8,
+      "power_cap_mW": 6.6,
+      "whole_dB_step": 25,
+      "power_after_step_mW": 6.3,
+      "worst_station_margin_5deg_at_NOMINAL_dB": 48.5,
+      "margin_5deg_after_step_dB": 23.5
+    },
+    "LOW": {
+      "backoff_from_NOMINAL_dB": 15.2,
+      "power_cap_mW": 60.4,
+      "whole_dB_step": 16,
+      "power_after_step_mW": 50.2,
+      "worst_station_margin_5deg_at_NOMINAL_dB": 36.5,
+      "margin_5deg_after_step_dB": 20.5
+    },
+    "HIGH": {
+      "backoff_from_NOMINAL_dB": 12.2,
+      "power_cap_mW": 120.5,
+      "whole_dB_step": 13,
+      "power_after_step_mW": 100.2,
+      "worst_station_margin_5deg_at_NOMINAL_dB": 26.0,
+      "margin_5deg_after_step_dB": 13.0
+    }
+  },
+  "spreading": {
+    "min_chip_rate_cps": 1212000.0,
+    "at_el_deg": 90.0,
+    "occupied_bw_kHz": 1637.0,
+    "fraction_of_5MHz_allocation": 0.327,
+    "processing_gain_SAFE_dB": 27.2
+  },
+  "problems": {
+    "P4.2_UHF_beacon_pfd_nadir_dBWm2": -125.19,
+    "P4.2_UHF_beacon_pfd_5deg_dBWm2": -137.48,
+    "P4.3_min_Rs_nadir_2W_sps": 1212000.0,
+    "P4.4_designator_14.5kHz_GMSK": "14K5F1D",
+    "P4.5_SAFE_minus_LOW_excess_dB": 9.6,
+    "P4.5_10log_RsLOW_over_4k_dB": 9.6,
+    "P4.6_LOW_16dB_step_margin_5deg_dB": 20.5,
+    "P4.6_LOW_16dB_step_worst_excess_dB": -0.8,
+    "P4.1_Xband_limit_relief_vs_Sband_dB": 4.0,
+    "P4.1_fspl_diff_8200_vs_2200_dB": 11.4
+  }
+}

@@ -1,0 +1,624 @@
+ ELEMENT           47 with label "S4      " and with nodes:
+          1          5         43         42
+  is expanded into a "C3D8I L " element with topology:
+        127        139        253        250        129        141        255        252          0          0
+          0
+
+ ELEMENT           48 with label "S4      " and with nodes:
+         42         43         44         41
+  is expanded into a "C3D8I L " element with topology:
+        250        253        256        247        252        255        258        249          0          0
+          0
+
+ ELEMENT           49 with label "S4      " and with nodes:
+         41         44         45         40
+  is expanded into a "C3D8I L " element with topology:
+        247        256        259        244        249        258        261        246          0          0
+          0
+
+ ELEMENT           50 with label "S4      " and with nodes:
+         40         45         46         39
+  is expanded into a "C3D8I L " element with topology:
+        244        259        262        241        246        261        264        243          0          0
+          0
+
+ ELEMENT           51 with label "S4      " and with nodes:
+         39         46         47         38
+  is expanded into a "C3D8I L " element with topology:
+        241        262        265        238        243        264        267        240          0          0
+          0
+
+ ELEMENT           52 with label "S4      " and with nodes:
+         38         47         48         37
+  is expanded into a "C3D8I L " element with topology:
+        238        265        268        235        240        267        270        237          0          0
+          0
+
+ ELEMENT           53 with label "S4      " and with nodes:
+         37         48         49         36
+  is expanded into a "C3D8I L " element with topology:
+        235        268        271        232        237        270        273        234          0          0
+          0
+
+ ELEMENT           54 with label "S4      " and with nodes:
+         36         49         50         35
+  is expanded into a "C3D8I L " element with topology:
+        232        271        274        229        234        273        276        231          0          0
+          0
+
+ ELEMENT           55 with label "S4      " and with nodes:
+         35         50         51         34
+  is expanded into a "C3D8I L " element with topology:
+        229        274        277        226        231        276        279        228          0          0
+          0
+
+ ELEMENT           56 with label "S4      " and with nodes:
+         34         51         52         33
+  is expanded into a "C3D8I L " element with topology:
+        226        277        280        223        228        279        282        225          0          0
+          0
+
+ ELEMENT           57 with label "S4      " and with nodes:
+         33         52         53         32
+  is expanded into a "C3D8I L " element with topology:
+        223        280        283        220        225        282        285        222          0          0
+          0
+
+ ELEMENT           58 with label "S4      " and with nodes:
+         32         53         54         31
+  is expanded into a "C3D8I L " element with topology:
+        220        283        286        217        222        285        288        219          0          0
+          0
+
+ ELEMENT           59 with label "S4      " and with nodes:
+         31         54         30          4
+  is expanded into a "C3D8I L " element with topology:
+        217        286        214        136        219        288        216        138          0          0
+          0
+
+ ELEMENT           60 with label "S4      " and with nodes:
+          5          6         55         43
+  is expanded into a "C3D8I L " element with topology:
+        139        142        289        253        141        144        291        255          0          0
+          0
+
+ ELEMENT           61 with label "S4      " and with nodes:
+         43         55         56         44
+  is expanded into a "C3D8I L " element with topology:
+        253        289        292        256        255        291        294        258          0          0
+          0
+
+ ELEMENT           62 with label "S4      " and with nodes:
+         44         56         57         45
+  is expanded into a "C3D8I L " element with topology:
+        256        292        295        259        258        294        297        261          0          0
+          0
+
+ ELEMENT           63 with label "S4      " and with nodes:
+         45         57         58         46
+  is expanded into a "C3D8I L " element with topology:
+        259        295        298        262        261        297        300        264          0          0
+          0
+
+ ELEMENT           64 with label "S4      " and with nodes:
+         46         58         59         47
+  is expanded into a "C3D8I L " element with topology:
+        262        298        301        265        264        300        303        267          0          0
+          0
+
+ ELEMENT           65 with label "S4      " and with nodes:
+         47         59         60         48
+  is expanded into a "C3D8I L " element with topology:
+        265        301        304        268        267        303        306        270          0          0
+          0
+
+ ELEMENT           66 with label "S4      " and with nodes:
+         48         60         61         49
+  is expanded into a "C3D8I L " element with topology:
+        268        304        307        271        270        306        309        273          0          0
+          0
+
+ ELEMENT           67 with label "S4      " and with nodes:
+         49         61         62         50
+  is expanded into a "C3D8I L " element with topology:
+        271        307        310        274        273        309        312        276          0          0
+          0
+
+ ELEMENT           68 with label "S4      " and with nodes:
+         50         62         63         51
+  is expanded into a "C3D8I L " element with topology:
+        274        310        313        277        276        312        315        279          0          0
+          0
+
+ ELEMENT           69 with label "S4      " and with nodes:
+         51         63         64         52
+  is expanded into a "C3D8I L " element with topology:
+        277        313        316        280        279        315        318        282          0          0
+          0
+
+ ELEMENT           70 with label "S4      " and with nodes:
+         52         64         65         53
+  is expanded into a "C3D8I L " element with topology:
+        280        316        319        283        282        318        321        285          0          0
+          0
+
+ ELEMENT           71 with label "S4      " and with nodes:
+         53         65         66         54
+  is expanded into a "C3D8I L " element with topology:
+        283        319        322        286        285        321        324        288          0          0
+          0
+
+ ELEMENT           72 with label "S4      " and with nodes:
+         54         66         29         30
+  is expanded into a "C3D8I L " element with topology:
+        286        322        211        214        288        324        213        216          0          0
+          0
+
+ ELEMENT           73 with label "S4      " and with nodes:
+          6          7         67         55
+  is expanded into a "C3D8I L " element with topology:
+        142        145        325        289        144        147        327        291          0          0
+          0
+
+ ELEMENT           74 with label "S4      " and with nodes:
+         55         67         68         56
+  is expanded into a "C3D8I L " element with topology:
+        289        325        328        292        291        327        330        294          0          0
+          0
+
+ ELEMENT           75 with label "S4      " and with nodes:
+         56         68         69         57
+  is expanded into a "C3D8I L " element with topology:
+        292        328        331        295        294        330        333        297          0          0
+          0
+
+ ELEMENT           76 with label "S4      " and with nodes:
+         57         69         70         58
+  is expanded into a "C3D8I L " element with topology:
+        295        331        334        298        297        333        336        300          0          0
+          0
+
+ ELEMENT           77 with label "S4      " and with nodes:
+         58         70         71         59
+  is expanded into a "C3D8I L " element with topology:
+        298        334        337        301        300        336        339        303          0          0
+          0
+
+ ELEMENT           78 with label "S4      " and with nodes:
+         59         71         72         60
+  is expanded into a "C3D8I L " element with topology:
+        301        337        340        304        303        339        342        306          0          0
+          0
+
+ ELEMENT           79 with label "S4      " and with nodes:
+         60         72         73         61
+  is expanded into a "C3D8I L " element with topology:
+        304        340        343        307        306        342        345        309          0          0
+          0
+
+ ELEMENT           80 with label "S4      " and with nodes:
+         61         73         74         62
+  is expanded into a "C3D8I L " element with topology:
+        307        343        346        310        309        345        348        312          0          0
+          0
+
+ ELEMENT           81 with label "S4      " and with nodes:
+         62         74         75         63
+  is expanded into a "C3D8I L " element with topology:
+        310        346        349        313        312        348        351        315          0          0
+          0
+
+ ELEMENT           82 with label "S4      " and with nodes:
+         63         75         76         64
+  is expanded into a "C3D8I L " element with topology:
+        313        349        352        316        315        351        354        318          0          0
+          0
+
+ ELEMENT           83 with label "S4      " and with nodes:
+         64         76         77         65
+  is expanded into a "C3D8I L " element with topology:
+        316        352        355        319        318        354        357        321          0          0
+          0
+
+ ELEMENT           84 with label "S4      " and with nodes:
+         65         77         78         66
+  is expanded into a "C3D8I L " element with topology:
+        319        355        358        322        321        357        360        324          0          0
+          0
+
+ ELEMENT           85 with label "S4      " and with nodes:
+         66         78         28         29
+  is expanded into a "C3D8I L " element with topology:
+        322        358        208        211        324        360        210        213          0          0
+          0
+
+ ELEMENT           86 with label "S4      " and with nodes:
+          7          8         79         67
+  is expanded into a "C3D8I L " element with topology:
+        145        148        361        325        147        150        363        327          0          0
+          0
+
+ ELEMENT           87 with label "S4      " and with nodes:
+         67         79         80         68
+  is expanded into a "C3D8I L " element with topology:
+        325        361        364        328        327        363        366        330          0          0
+          0
+
+ ELEMENT           88 with label "S4      " and with nodes:
+         68         80         81         69
+  is expanded into a "C3D8I L " element with topology:
+        328        364        367        331        330        366        369        333          0          0
+          0
+
+ ELEMENT           89 with label "S4      " and with nodes:
+         69         81         82         70
+  is expanded into a "C3D8I L " element with topology:
+        331        367        370        334        333        369        372        336          0          0
+          0
+
+ ELEMENT           90 with label "S4      " and with nodes:
+         70         82         83         71
+  is expanded into a "C3D8I L " element with topology:
+        334        370        373        337        336        372        375        339          0          0
+          0
+
+ ELEMENT           91 with label "S4      " and with nodes:
+         71         83         84         72
+  is expanded into a "C3D8I L " element with topology:
+        337        373        376        340        339        375        378        342          0          0
+          0
+
+ ELEMENT           92 with label "S4      " and with nodes:
+         72         84         85         73
+  is expanded into a "C3D8I L " element with topology:
+        340        376        379        343        342        378        381        345          0          0
+          0
+
+ ELEMENT           93 with label "S4      " and with nodes:
+         73         85         86         74
+  is expanded into a "C3D8I L " element with topology:
+        343        379        382        346        345        381        384        348          0          0
+          0
+
+ ELEMENT           94 with label "S4      " and with nodes:
+         74         86         87         75
+  is expanded into a "C3D8I L " element with topology:
+        346        382        385        349        348        384        387        351          0          0
+          0
+
+ ELEMENT           95 with label "S4      " and with nodes:
+         75         87         88         76
+  is expanded into a "C3D8I L " element with topology:
+        349        385        388        352        351        387        390        354          0          0
+          0
+
+ ELEMENT           96 with label "S4      " and with nodes:
+         76         88         89         77
+  is expanded into a "C3D8I L " element with topology:
+        352        388        391        355        354        390        393        357          0          0
+          0
+
+ ELEMENT           97 with label "S4      " and with nodes:
+         77         89         90         78
+  is expanded into a "C3D8I L " element with topology:
+        355        391        394        358        357        393        396        360          0          0
+          0
+
+ ELEMENT           98 with label "S4      " and with nodes:
+         78         90         27         28
+  is expanded into a "C3D8I L " element with topology:
+        358        394        205        208        360        396        207        210          0          0
+          0
+
+ ELEMENT           99 with label "S4      " and with nodes:
+          8          9         91         79
+  is expanded into a "C3D8I L " element with topology:
+        148        151        397        361        150        153        399        363          0          0
+          0
+
+ ELEMENT          100 with label "S4      " and with nodes:
+         79         91         92         80
+  is expanded into a "C3D8I L " element with topology:
+        361        397        400        364        363        399        402        366          0          0
+          0
+
+ ELEMENT          101 with label "S4      " and with nodes:
+         80         92         93         81
+  is expanded into a "C3D8I L " element with topology:
+        364        400        403        367        366        402        405        369          0          0
+          0
+
+ ELEMENT          102 with label "S4      " and with nodes:
+         81         93         94         82
+  is expanded into a "C3D8I L " element with topology:
+        367        403        406        370        369        405        408        372          0          0
+          0
+
+ ELEMENT          103 with label "S4      " and with nodes:
+         82         94         95         83
+  is expanded into a "C3D8I L " element with topology:
+        370        406        409        373        372        408        411        375          0          0
+          0
+
+ ELEMENT          104 with label "S4      " and with nodes:
+         83         95         96         84
+  is expanded into a "C3D8I L " element with topology:
+        373        409        412        376        375        411        414        378          0          0
+          0
+
+ ELEMENT          105 with label "S4      " and with nodes:
+         84         96         97         85
+  is expanded into a "C3D8I L " element with topology:
+        376        412        415        379        378        414        417        381          0          0
+          0
+
+ ELEMENT          106 with label "S4      " and with nodes:
+         85         97         98         86
+  is expanded into a "C3D8I L " element with topology:
+        379        415        418        382        381        417        420        384          0          0
+          0
+
+ ELEMENT          107 with label "S4      " and with nodes:
+         86         98         99         87
+  is expanded into a "C3D8I L " element with topology:
+        382        418        421        385        384        420        423        387          0          0
+          0
+
+ ELEMENT          108 with label "S4      " and with nodes:
+         87         99        100         88
+  is expanded into a "C3D8I L " element with topology:
+        385        421        424        388        387        423        426        390          0          0
+          0
+
+ ELEMENT          109 with label "S4      " and with nodes:
+         88        100        101         89
+  is expanded into a "C3D8I L " element with topology:
+        388        424        427        391        390        426        429        393          0          0
+          0
+
+ ELEMENT          110 with label "S4      " and with nodes:
+         89        101        102         90
+  is expanded into a "C3D8I L " element with topology:
+        391        427        430        394        393        429        432        396          0          0
+          0
+
+ ELEMENT          111 with label "S4      " and with nodes:
+         90        102         26         27
+  is expanded into a "C3D8I L " element with topology:
+        394        430        202        205        396        432        204        207          0          0
+          0
+
+ ELEMENT          112 with label "S4      " and with nodes:
+          9         10        103         91
+  is expanded into a "C3D8I L " element with topology:
+        151        154        433        397        153        156        435        399          0          0
+          0
+
+ ELEMENT          113 with label "S4      " and with nodes:
+         91        103        104         92
+  is expanded into a "C3D8I L " element with topology:
+        397        433        436        400        399        435        438        402          0          0
+          0
+
+ ELEMENT          114 with label "S4      " and with nodes:
+         92        104        105         93
+  is expanded into a "C3D8I L " element with topology:
+        400        436        439        403        402        438        441        405          0          0
+          0
+
+ ELEMENT          115 with label "S4      " and with nodes:
+         93        105        106         94
+  is expanded into a "C3D8I L " element with topology:
+        403        439        442        406        405        441        444        408          0          0
+          0
+
+ ELEMENT          116 with label "S4      " and with nodes:
+         94        106        107         95
+  is expanded into a "C3D8I L " element with topology:
+        406        442        445        409        408        444        447        411          0          0
+          0
+
+ ELEMENT          117 with label "S4      " and with nodes:
+         95        107        108         96
+  is expanded into a "C3D8I L " element with topology:
+        409        445        448        412        411        447        450        414          0          0
+          0
+
+ ELEMENT          118 with label "S4      " and with nodes:
+         96        108        109         97
+  is expanded into a "C3D8I L " element with topology:
+        412        448        451        415        414        450        453        417          0          0
+          0
+
+ ELEMENT          119 with label "S4      " and with nodes:
+         97        109        110         98
+  is expanded into a "C3D8I L " element with topology:
+        415        451        454        418        417        453        456        420          0          0
+          0
+
+ ELEMENT          120 with label "S4      " and with nodes:
+         98        110        111         99
+  is expanded into a "C3D8I L " element with topology:
+        418        454        457        421        420        456        459        423          0          0
+          0
+
+ ELEMENT          121 with label "S4      " and with nodes:
+         99        111        112        100
+  is expanded into a "C3D8I L " element with topology:
+        421        457        460        424        423        459        462        426          0          0
+          0
+
+ ELEMENT          122 with label "S4      " and with nodes:
+        100        112        113        101
+  is expanded into a "C3D8I L " element with topology:
+        424        460        463        427        426        462        465        429          0          0
+          0
+
+ ELEMENT          123 with label "S4      " and with nodes:
+        101        113        114        102
+  is expanded into a "C3D8I L " element with topology:
+        427        463        466        430        429        465        468        432          0          0
+          0
+
+ ELEMENT          124 with label "S4      " and with nodes:
+        102        114         25         26
+  is expanded into a "C3D8I L " element with topology:
+        430        466        199        202        432        468        201        204          0          0
+          0
+
+ ELEMENT          125 with label "S4      " and with nodes:
+         10         11        115        103
+  is expanded into a "C3D8I L " element with topology:
+        154        157        469        433        156        159        471        435          0          0
+          0
+
+ ELEMENT          126 with label "S4      " and with nodes:
+        103        115        116        104
+  is expanded into a "C3D8I L " element with topology:
+        433        469        472        436        435        471        474        438          0          0
+          0
+
+ ELEMENT          127 with label "S4      " and with nodes:
+        104        116        117        105
+  is expanded into a "C3D8I L " element with topology:
+        436        472        475        439        438        474        477        441          0          0
+          0
+
+ ELEMENT          128 with label "S4      " and with nodes:
+        105        117        118        106
+  is expanded into a "C3D8I L " element with topology:
+        439        475        478        442        441        477        480        444          0          0
+          0
+
+ ELEMENT          129 with label "S4      " and with nodes:
+        106        118        119        107
+  is expanded into a "C3D8I L " element with topology:
+        442        478        481        445        444        480        483        447          0          0
+          0
+
+ ELEMENT          130 with label "S4      " and with nodes:
+        107        119        120        108
+  is expanded into a "C3D8I L " element with topology:
+        445        481        484        448        447        483        486        450          0          0
+          0
+
+ ELEMENT          131 with label "S4      " and with nodes:
+        108        120        121        109
+  is expanded into a "C3D8I L " element with topology:
+        448        484        487        451        450        486        489        453          0          0
+          0
+
+ ELEMENT          132 with label "S4      " and with nodes:
+        109        121        122        110
+  is expanded into a "C3D8I L " element with topology:
+        451        487        490        454        453        489        492        456          0          0
+          0
+
+ ELEMENT          133 with label "S4      " and with nodes:
+        110        122        123        111
+  is expanded into a "C3D8I L " element with topology:
+        454        490        493        457        456        492        495        459          0          0
+          0
+
+ ELEMENT          134 with label "S4      " and with nodes:
+        111        123        124        112
+  is expanded into a "C3D8I L " element with topology:
+        457        493        496        460        459        495        498        462          0          0
+          0
+
+ ELEMENT          135 with label "S4      " and with nodes:
+        112        124        125        113
+  is expanded into a "C3D8I L " element with topology:
+        460        496        499        463        462        498        501        465          0          0
+          0
+
+ ELEMENT          136 with label "S4      " and with nodes:
+        113        125        126        114
+  is expanded into a "C3D8I L " element with topology:
+        463        499        502        466        465        501        504        468          0          0
+          0
+
+ ELEMENT          137 with label "S4      " and with nodes:
+        114        126         24         25
+  is expanded into a "C3D8I L " element with topology:
+        466        502        196        199        468        504        198        201          0          0
+          0
+
+ ELEMENT          138 with label "S4      " and with nodes:
+         11          2         12        115
+  is expanded into a "C3D8I L " element with topology:
+        157        130        160        469        159        132        162        471          0          0
+          0
+
+ ELEMENT          139 with label "S4      " and with nodes:
+        115         12         13        116
+  is expanded into a "C3D8I L " element with topology:
+        469        160        163        472        471        162        165        474          0          0
+          0
+
+ ELEMENT          140 with label "S4      " and with nodes:
+        116         13         14        117
+  is expanded into a "C3D8I L " element with topology:
+        472        163        166        475        474        165        168        477          0          0
+          0
+
+ ELEMENT          141 with label "S4      " and with nodes:
+        117         14         15        118
+  is expanded into a "C3D8I L " element with topology:
+        475        166        169        478        477        168        171        480          0          0
+          0
+
+ ELEMENT          142 with label "S4      " and with nodes:
+        118         15         16        119
+  is expanded into a "C3D8I L " element with topology:
+        478        169        172        481        480        171        174        483          0          0
+          0
+
+ ELEMENT          143 with label "S4      " and with nodes:
+        119         16         17        120
+  is expanded into a "C3D8I L " element with topology:
+        481        172        175        484        483        174        177        486          0          0
+          0
+
+ ELEMENT          144 with label "S4      " and with nodes:
+        120         17         18        121
+  is expanded into a "C3D8I L " element with topology:
+        484        175        178        487        486        177        180        489          0          0
+          0
+
+ ELEMENT          145 with label "S4      " and with nodes:
+        121         18         19        122
+  is expanded into a "C3D8I L " element with topology:
+        487        178        181        490        489        180        183        492          0          0
+          0
+
+ ELEMENT          146 with label "S4      " and with nodes:
+        122         19         20        123
+  is expanded into a "C3D8I L " element with topology:
+        490        181        184        493        492        183        186        495          0          0
+          0
+
+ ELEMENT          147 with label "S4      " and with nodes:
+        123         20         21        124
+  is expanded into a "C3D8I L " element with topology:
+        493        184        187        496        495        186        189        498          0          0
+          0
+
+ ELEMENT          148 with label "S4      " and with nodes:
+        124         21         22        125
+  is expanded into a "C3D8I L " element with topology:
+        496        187        190        499        498        189        192        501          0          0
+          0
+
+ ELEMENT          149 with label "S4      " and with nodes:
+        125         22         23        126
+  is expanded into a "C3D8I L " element with topology:
+        499        190        193        502        501        192        195        504          0          0
+          0
+
+ ELEMENT          150 with label "S4      " and with nodes:
+        126         23          3         24
+  is expanded into a "C3D8I L " element with topology:
+        502        193        133        196        504        195        135        198          0          0
+          0
+

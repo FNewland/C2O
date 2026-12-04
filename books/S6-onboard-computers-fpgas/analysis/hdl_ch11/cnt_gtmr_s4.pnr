@@ -1,0 +1,274 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:       64 LCs used as LUT4 only
+Info:       48 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:        0 LCs used as DFF only
+Info: Packing carries..
+Info:        0 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        0 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 48)
+Info: Constraining chains...
+Info:        3 LCs used to legalise carry chains.
+Info: Checksum: 0x7a533398
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:     117/   5280     2%
+Info: 	        ICESTORM_RAM:       0/     30     0%
+Info: 	               SB_IO:      18/     39    46%
+Info: 	               SB_GB:       1/      8    12%
+Info: 	        ICESTORM_PLL:       0/      1     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+Info: 	        ICESTORM_DSP:       0/      8     0%
+Info: 	      ICESTORM_HFOSC:       0/      1     0%
+Info: 	      ICESTORM_LFOSC:       0/      1     0%
+Info: 	              SB_I2C:       0/      2     0%
+Info: 	              SB_SPI:       0/      2     0%
+Info: 	              IO_I3C:       0/      2     0%
+Info: 	         SB_LEDDA_IP:       0/      1     0%
+Info: 	         SB_RGBA_DRV:       0/      1     0%
+Info: 	      ICESTORM_SPRAM:       0/      4     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 71 cells, random placement wirelen = 3279.
+Info:     at initial placer iter 0, wirelen = 473
+Info:     at initial placer iter 1, wirelen = 454
+Info:     at initial placer iter 2, wirelen = 391
+Info:     at initial placer iter 3, wirelen = 407
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type ALL: wirelen solved = 369, spread = 695, legal = 713; time = 0.02s
+Info:     at iteration #2, type ALL: wirelen solved = 429, spread = 637, legal = 672; time = 0.00s
+Info:     at iteration #3, type ALL: wirelen solved = 431, spread = 684, legal = 696; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 415, spread = 607, legal = 628; time = 0.01s
+Info:     at iteration #5, type ALL: wirelen solved = 421, spread = 632, legal = 658; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 435, spread = 726, legal = 745; time = 0.01s
+Info:     at iteration #7, type ALL: wirelen solved = 428, spread = 614, legal = 627; time = 0.00s
+Info:     at iteration #8, type ALL: wirelen solved = 424, spread = 625, legal = 629; time = 0.02s
+Info:     at iteration #9, type ALL: wirelen solved = 426, spread = 602, legal = 613; time = 0.02s
+Info:     at iteration #10, type ALL: wirelen solved = 420, spread = 582, legal = 628; time = 0.01s
+Info:     at iteration #11, type ALL: wirelen solved = 422, spread = 580, legal = 630; time = 0.00s
+Info:     at iteration #12, type ALL: wirelen solved = 424, spread = 602, legal = 644; time = 0.00s
+Info:     at iteration #13, type ALL: wirelen solved = 426, spread = 623, legal = 624; time = 0.01s
+Info:     at iteration #14, type ALL: wirelen solved = 428, spread = 591, legal = 600; time = 0.02s
+Info:     at iteration #15, type ALL: wirelen solved = 427, spread = 581, legal = 615; time = 0.01s
+Info:     at iteration #16, type ALL: wirelen solved = 417, spread = 594, legal = 624; time = 0.02s
+Info:     at iteration #17, type ALL: wirelen solved = 437, spread = 578, legal = 632; time = 0.02s
+Info:     at iteration #18, type ALL: wirelen solved = 419, spread = 594, legal = 618; time = 0.00s
+Info:     at iteration #19, type ALL: wirelen solved = 419, spread = 583, legal = 632; time = 0.02s
+Info: HeAP Placer Time: 0.29s
+Info:   of which solving equations: 0.21s
+Info:   of which spreading cells: 0.01s
+Info:   of which strict legalisation: 0.01s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 126, wirelen = 600
+Info:   at iteration #5: temp = 0.000000, timing cost = 83, wirelen = 550
+Info:   at iteration #6: temp = 0.000000, timing cost = 87, wirelen = 548 
+Info: SA placement time 0.09s
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 75.05 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 8.06 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 11.97 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 70008,  70326) |** 
+Info: [ 70326,  70644) |* 
+Info: [ 70644,  70962) |** 
+Info: [ 70962,  71280) |***** 
+Info: [ 71280,  71598) |********** 
+Info: [ 71598,  71916) |******* 
+Info: [ 71916,  72234) |******** 
+Info: [ 72234,  72552) |****** 
+Info: [ 72552,  72870) |***** 
+Info: [ 72870,  73188) |******* 
+Info: [ 73188,  73506) |***** 
+Info: [ 73506,  73824) |****** 
+Info: [ 73824,  74142) |******* 
+Info: [ 74142,  74460) |***** 
+Info: [ 74460,  74778) |****** 
+Info: [ 74778,  75096) |**** 
+Info: [ 75096,  75414) |** 
+Info: [ 75414,  75732) | 
+Info: [ 75732,  76050) |*** 
+Info: [ 76050,  76368) |** 
+Info: Checksum: 0x281e5151
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 403 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:        588 |      147        402 |  147   402 |         0|       0.67       0.67|
+Info: Routing complete.
+Info: Router1 time 0.67s
+Info: Checksum: 0x09a98fbf
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source u_i0.y_SB_LUT4_O_8_LC.O
+Info:    routing  1.76  3.15 Net r0[0] (10,3) -> (10,2)
+Info:                          Sink u_v2.y_SB_LUT4_O_1_LC.I0
+Info:                          Defined in:
+Info:                               tmr_counter.v:41.15-41.17
+Info:      logic  1.28  4.43 Source u_v2.y_SB_LUT4_O_1_LC.O
+Info:    routing  2.85  7.28 Net v2[0] (10,2) -> (7,2)
+Info:                          Sink $nextpnr_ICESTORM_LC_1.I1
+Info:                          Defined in:
+Info:                               tmr_counter.v:41.35-41.37
+Info:      logic  0.68  7.96 Source $nextpnr_ICESTORM_LC_1.COUT
+Info:    routing  0.00  7.96 Net $nextpnr_ICESTORM_LC_1$O (7,2) -> (7,2)
+Info:                          Sink u_i2.y_SB_LUT4_O_2_LC.CIN
+Info:      logic  0.28  8.23 Source u_i2.y_SB_LUT4_O_2_LC.COUT
+Info:    routing  0.00  8.23 Net u_i2.a_SB_CARRY_I1_CO[2] (7,2) -> (7,2)
+Info:                          Sink u_i2.y_SB_LUT4_O_3_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  8.51 Source u_i2.y_SB_LUT4_O_3_LC.COUT
+Info:    routing  0.00  8.51 Net u_i2.a_SB_CARRY_I1_CO[3] (7,2) -> (7,2)
+Info:                          Sink u_i2.y_SB_LUT4_O_4_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  8.79 Source u_i2.y_SB_LUT4_O_4_LC.COUT
+Info:    routing  0.00  8.79 Net u_i2.a_SB_CARRY_I1_CO[4] (7,2) -> (7,2)
+Info:                          Sink u_i2.y_SB_LUT4_O_5_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  9.07 Source u_i2.y_SB_LUT4_O_5_LC.COUT
+Info:    routing  0.00  9.07 Net u_i2.a_SB_CARRY_I1_CO[5] (7,2) -> (7,2)
+Info:                          Sink u_i2.y_SB_LUT4_O_6_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  9.35 Source u_i2.y_SB_LUT4_O_6_LC.COUT
+Info:    routing  0.00  9.35 Net u_i2.a_SB_CARRY_I1_CO[6] (7,2) -> (7,2)
+Info:                          Sink u_i2.y_SB_LUT4_O_7_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  9.62 Source u_i2.y_SB_LUT4_O_7_LC.COUT
+Info:    routing  0.00  9.62 Net u_i2.a_SB_CARRY_I1_CO[7] (7,2) -> (7,2)
+Info:                          Sink u_i2.y_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  9.90 Source u_i2.y_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  10.46 Net u_i2.a_SB_CARRY_I1_CO[8] (7,2) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_14_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  10.74 Source u_i2.y_SB_LUT4_O_14_LC.COUT
+Info:    routing  0.00  10.74 Net u_i2.a_SB_CARRY_I1_CO[9] (7,3) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_15_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  11.02 Source u_i2.y_SB_LUT4_O_15_LC.COUT
+Info:    routing  0.00  11.02 Net u_i2.a_SB_CARRY_I1_CO[10] (7,3) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_9_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  11.29 Source u_i2.y_SB_LUT4_O_9_LC.COUT
+Info:    routing  0.00  11.29 Net u_i2.a_SB_CARRY_I1_CO[11] (7,3) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_10_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  11.57 Source u_i2.y_SB_LUT4_O_10_LC.COUT
+Info:    routing  0.00  11.57 Net u_i2.a_SB_CARRY_I1_CO[12] (7,3) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_11_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  11.85 Source u_i2.y_SB_LUT4_O_11_LC.COUT
+Info:    routing  0.00  11.85 Net u_i2.a_SB_CARRY_I1_CO[13] (7,3) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_12_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  12.13 Source u_i2.y_SB_LUT4_O_12_LC.COUT
+Info:    routing  0.00  12.13 Net u_i2.a_SB_CARRY_I1_CO[14] (7,3) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_13_LC.CIN
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      logic  0.28  12.40 Source u_i2.y_SB_LUT4_O_13_LC.COUT
+Info:    routing  0.66  13.07 Net u_i2.a_SB_CARRY_I1_CO[15] (7,3) -> (7,3)
+Info:                          Sink u_i2.y_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               tmr_counter.v:19.28-19.37
+Info:                               /share/ice40/arith_map.v:51.21-51.22
+Info:      setup  0.82  13.89 Source u_i2.y_SB_LUT4_O_1_LC.I3
+Info: 8.06 ns logic, 5.83 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source rst$sb_io.D_IN_0
+Info:    routing  7.49  7.49 Net rst$SB_IO_IN (12,31) -> (9,2)
+Info:                          Sink u_i1.y_SB_LUT4_O_1_LC.I0
+Info:                          Defined in:
+Info:                               tmr_counter.v:40.35-40.38
+Info:      setup  1.23  8.72 Source u_i1.y_SB_LUT4_O_1_LC.I0
+Info: 1.23 ns logic, 7.49 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source u_i1.y_SB_LUT4_O_8_LC.O
+Info:    routing  2.41  3.80 Net r1[0] (10,2) -> (10,4)
+Info:                          Sink u_vo.y_SB_LUT4_O_1_LC.I1
+Info:                          Defined in:
+Info:                               tmr_counter.v:41.19-41.21
+Info:      logic  1.23  5.03 Source u_vo.y_SB_LUT4_O_1_LC.O
+Info:    routing  7.38  12.41 Net q[0]$SB_IO_OUT (10,4) -> (16,31)
+Info:                          Sink q[0]$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               tmr_counter.v:40.54-40.55
+Info: 2.62 ns logic, 9.79 ns routing
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 71.99 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 8.72 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 12.41 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 69442,  69786) |** 
+Info: [ 69786,  70130) |* 
+Info: [ 70130,  70474) |*** 
+Info: [ 70474,  70818) |****** 
+Info: [ 70818,  71162) |*************** 
+Info: [ 71162,  71506) |******* 
+Info: [ 71506,  71850) |****** 
+Info: [ 71850,  72194) |** 
+Info: [ 72194,  72538) |******* 
+Info: [ 72538,  72882) |*** 
+Info: [ 72882,  73226) |***** 
+Info: [ 73226,  73570) |********* 
+Info: [ 73570,  73914) |******** 
+Info: [ 73914,  74258) |**** 
+Info: [ 74258,  74602) |****** 
+Info: [ 74602,  74946) |*** 
+Info: [ 74946,  75290) |* 
+Info: [ 75290,  75634) | 
+Info: [ 75634,  75978) |*** 
+Info: [ 75978,  76322) |** 
+1 warning, 0 errors
+
+Info: Program finished normally.

@@ -1,0 +1,29 @@
+schema: c2o.adcsbud.pointing/1
+title: EOSAT-1 FINE_POINT knowledge and pointing budget (books/S4 Chapter 11, NUMBERS_ch11)
+note: >
+  One cross-boresight axis of the imager line of sight; the radial value is sqrt 2 x the axis value
+  as in the volume. The estimator line (4.81 arcsec) is the actual noise-driven MEKF error from
+  books/S4 ch11_budget_eosat1.py (single-axis Riccati), entered as data. X11-1..X11-4 are the
+  volume's assumptions (EXTENSIONS_ch11). Requirements are extension E2 (AKE 0.05 deg, APE 0.10 deg).
+confidence: 0.9973
+radial: sqrt2
+output_unit: arcsec
+budgets:
+  - name: FINE cross-boresight
+    requirements: {AKE: "0.05 deg", APE: "0.10 deg"}
+    contributors:
+      - {name: "Estimator noise (ST NEA + gyro ARW)", kind: random, value: "4.81 arcsec", basis: "books/S4 ch11 Riccati, NEA 6 arcsec at 4 Hz"}
+      - {name: "ST low-frequency error", kind: periodic, value: {eosat1: aocs.sensors.star_tracker.lf_bias_arcsec}, value_type: sigma, indices: [APE, AKE], basis: "aocs.yaml 1 sigma"}
+      - {name: "ST mounting misalignment", kind: bias, value: {eosat1: aocs.sensors.star_tracker.misalign_arcsec}, basis: "aocs.yaml"}
+      - {name: "Imager-to-ST alignment knowledge", kind: bias, value: "15 arcsec", basis: "X11-1 [ASSUMPTION]"}
+      - {name: "Thermoelastic ST-imager", kind: periodic, value: "5 arcsec", value_type: amplitude, indices: [APE, AKE], basis: "X11-2 [ASSUMPTION], 5 arcsec amplitude"}
+      - {name: "Orbit knowledge (GPS)", kind: random, value: {position: "10 m", range: "513 km"}, basis: "5 m x PDOP 2 (X11-3)"}
+      - {name: "Time-tag mismatch", kind: bias, value: {time: "1 ms", rate: "0.0632 deg/s"}, basis: "X11-4"}
+      - {name: "Control error (FINE_POINT)", kind: random, value: {eosat1: aocs.control.modes.FINE_POINT.pointing_sigma_deg}, scale: 0.7071067811865476, knowledge: false, indices: [APE], basis: "aocs.yaml pointing_sigma 0.007 deg total / sqrt 2"}
+stability:
+  deadband:
+    - {name: "RSS torque", torque: "6.48e-7 N m", inertia: "0.150 kg m2", deadband: "0.005 deg", window: "8.4 s", rate_gate: "0.002 deg/s"}
+    - {name: "aero torque", torque: "2.29e-7 N m", inertia: "0.150 kg m2", deadband: "0.005 deg", window: "8.4 s", rate_gate: "0.002 deg/s"}
+  imbalance:
+    - {name: "2 arcsec allocation", angle: "2 arcsec", inertia: "0.150 kg m2", lever_arm: "0.05 m"}
+  rate_gate: {rate: "0.005 deg/s", window: "8.4 s"}

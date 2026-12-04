@@ -1,0 +1,23 @@
+schema: c2o.powerbal.sizing/1
+title: D1 EOSat-3U worked example (array chain and battery), the shared method of D1 ch. 9 and S3 ch. 5
+d1_chain:
+  p_sun: "13.5 W"
+  p_ecl: "4.5 W"
+  t_sun: "58.8 min"
+  t_ecl: "35.8 min"
+  eta_sun: 0.90
+  eta_ecl: 0.7866          # 0.92 x 0.95 x 0.90
+  annual_degradation: 0.025
+  life: "3 yr"
+  age_law: compounded
+  temp_coeff_per_k: -0.0019
+  cell_temp: "65 degC"
+  temp_ref: "28 degC"
+  eta_cell: 0.295
+  theta: "23 deg"
+  f_pack: 0.85
+  f_cover: 0.97
+expect:
+  d1_p_eol_W: {value: 18.49, tol_abs: 0.01, source: "D1 ch. 9 (18.49 W)"}
+  d1_p_bol_W: {value: 21.45, tol_abs: 0.01, source: "D1 ch. 9 (21.45 W)"}
+  d1_area_m2: {value: 0.0704, tol_abs: 0.00005, source: "D1 ch. 9 (0.0704 m2)"}

@@ -1,0 +1,41 @@
+| Quantity | Value | Unit | Inputs | Check |
+|---|---|---|---|---|
+| 443 nm: cutoff 1/(lambda N) | 806 | cy/mm | N 2.8 | Nyquist 90.91 cy/mm; ratio 8.87 |
+| 443 nm: diffraction MTF at Nyquist closed / numeric | 0.8567 / 0.8568 |  | H4 | diff 2.2e-05 |
+| 443 nm: Q = lambda N / p | 0.23 |  |  |  |
+| 443 nm: optics MTF at the sampling frequency 1/p | 0.715 |  |  | energy that can alias |
+| 443 nm: first Airy dark ring radius 1.22 lambda N | 1.51 | um |  | pixel half-width 2.75 um |
+| 560 nm: cutoff 1/(lambda N) | 638 | cy/mm | N 2.8 | Nyquist 90.91 cy/mm; ratio 7.02 |
+| 560 nm: diffraction MTF at Nyquist closed / numeric | 0.8191 / 0.8192 |  | H4 | diff 5.2e-05 |
+| 560 nm: Q = lambda N / p | 0.29 |  |  |  |
+| 560 nm: optics MTF at the sampling frequency 1/p | 0.642 |  |  | energy that can alias |
+| 560 nm: first Airy dark ring radius 1.22 lambda N | 1.91 | um |  | pixel half-width 2.75 um |
+| 665 nm: cutoff 1/(lambda N) | 537 | cy/mm | N 2.8 | Nyquist 90.91 cy/mm; ratio 5.91 |
+| 665 nm: diffraction MTF at Nyquist closed / numeric | 0.7855 / 0.7855 |  | H4 | diff 2.3e-05 |
+| 665 nm: Q = lambda N / p | 0.34 |  |  |  |
+| 665 nm: optics MTF at the sampling frequency 1/p | 0.577 |  |  | energy that can alias |
+| 665 nm: first Airy dark ring radius 1.22 lambda N | 2.27 | um |  | pixel half-width 2.75 um |
+| 865 nm: cutoff 1/(lambda N) | 413 | cy/mm | N 2.8 | Nyquist 90.91 cy/mm; ratio 4.54 |
+| 865 nm: diffraction MTF at Nyquist closed / numeric | 0.7219 / 0.7220 |  | H4 | diff 2.0e-05 |
+| 865 nm: Q = lambda N / p | 0.44 |  |  |  |
+| 865 nm: optics MTF at the sampling frequency 1/p | 0.458 |  |  | energy that can alias |
+| 865 nm: first Airy dark ring radius 1.22 lambda N | 2.95 | um |  | pixel half-width 2.75 um |
+| Annulus formula, eps 0 at x 0.5 vs clear closed form | 0.3910 / 0.3910 |  |  | identical |
+| P2: MTF at x = 0.5, eps = 0.3: overlap formula / grid | 0.3371 / 0.3371 |  | 1500 x 1500 grid | clear 0.3910; ratio 0.862 |
+| Annulus eps 0.3: MTF at x 0.1 / 0.25 / 0.75 | 0.819 / 0.563 / 0.159 |  |  | clear 0.873 / 0.685 / 0.144 |
+| Annulus eps 0.5: MTF at x 0.1 / 0.25 / 0.75 | 0.746 / 0.377 / 0.192 |  |  | clear 0.873 / 0.685 / 0.144 |
+| Obscured eps 0.4 at Nyquist, 443 nm | 0.762 |  |  | clear 0.857 |
+| Obscured eps 0.4 at Nyquist, 865 nm | 0.543 |  |  | clear 0.722 |
+| Rayleigh angle 1.22 lambda/D projected to ground, 443 nm | 9.2 | m | D 30.2 mm, 513 km | vs GSD 33.39 m |
+| Rayleigh angle 1.22 lambda/D projected to ground, 865 nm | 17.9 | m | D 30.2 mm, 513 km | vs GSD 33.39 m |
+| 443 nm: encircled energy in a circle of the pixel's area | 0.914 |  | 1 - J0^2 - J1^2 |  |
+| 560 nm: encircled energy in a circle of the pixel's area | 0.905 |  | 1 - J0^2 - J1^2 |  |
+| 665 nm: encircled energy in a circle of the pixel's area | 0.872 |  | 1 - J0^2 - J1^2 |  |
+| 865 nm: encircled energy in a circle of the pixel's area | 0.838 |  | 1 - J0^2 - J1^2 |  |
+| 1 wave of spherical W040 (max dW/drho = 4): max transverse error at 665 nm | 14.90 | um | eps = 2 N lambda dW/drho | pixel 5.5 um |
+| 1 wave of coma W131 (max 3): max transverse error at 665 nm | 11.17 | um | eps = 2 N lambda dW/drho | pixel 5.5 um |
+| 1 wave of astigmatism W222 (max 2): max transverse error at 665 nm | 7.45 | um | eps = 2 N lambda dW/drho | pixel 5.5 um |
+| 1 wave of field curvature W220 (max 2): max transverse error at 665 nm | 7.45 | um | eps = 2 N lambda dW/drho | pixel 5.5 um |
+| 1 wave of distortion W311 (1): max transverse error at 665 nm | 3.72 | um | eps = 2 N lambda dW/drho | pixel 5.5 um |
+| N for Q = 2 at 443 nm; aperture; signal vs F/2.8 | 24.8 / 3.4 mm / 0.0127 |  | N = 2p/lambda |  |
+| N for Q = 2 at 665 nm; aperture; signal vs F/2.8 | 16.5 / 5.1 mm / 0.0287 |  | N = 2p/lambda |  |

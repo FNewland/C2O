@@ -1,0 +1,20 @@
+schema: c2o.se_trace.budget/1
+budget: dv
+kind: capability
+title: EOSAT-1 delta-V left at the end-of-life review against the 38 m/s disposal reserve (D2 14B; case C-11)
+unit: m/s
+policy: eosat1_reserve_rule
+capability:
+  derive: "rocket_dv(mean(isp_bol, isp_eol), dry + mp, dry)"
+  refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg",
+         isp_bol: "subsystems/prop.yaml:isp_bol_s", isp_eol: "subsystems/prop.yaml:isp_eol_s"}
+sensitivity: ["drag make-up, 2 yr"]
+snapshots:
+  - {review: ELR, phase: E}
+items:
+  - {name: "SMA/LTAN biasing", value: "3.0 m/s", class: calculated}
+  - {name: "CAM, 6 events", value: "0.6 m/s", class: calculated}
+  - {name: "commissioning / calibration", value: "1.0 m/s", class: calculated}
+  - {name: "drag make-up, 2 yr", value: "15.1 m/s", class: maintenance}
+  - {name: "eccentricity control", value: "1.5 m/s", class: maintenance}
+  - {name: "disposal reserve (34.3 m/s + 10 %, prop.yaml policy)", value: "38 m/s", class: reserve}

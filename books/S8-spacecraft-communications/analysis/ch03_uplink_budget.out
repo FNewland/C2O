@@ -1,0 +1,74 @@
+{
+  "ul_5_800K": {
+    "eirp_dbw": 53.0,
+    "range_km": 2110.8400865963135,
+    "fspl_db": 165.0653904367819,
+    "atm_db": 2.8684283114174636,
+    "pol_db": 0.3,
+    "impl_db": 2.0,
+    "gt_dbk": -26.030899869919438,
+    "cn0_dbhz": 85.33528138188117,
+    "rate_dbhz": 36.020599913279625,
+    "ebn0_db": 49.31468146860155,
+    "margin_db": 39.71468146860155,
+    "prx_port_dbm_with_impl": -84.23381874819937,
+    "prx_port_dbm": -82.23381874819937
+  },
+  "ul_5_e5_port": {
+    "eirp_dbw": 53.0,
+    "range_km": 2110.8400865963135,
+    "fspl_db": 165.0653904367819,
+    "atm_db": 2.8684283114174636,
+    "pol_db": 0.3,
+    "impl_db": 2.0,
+    "gt_dbk": -25.62397997898956,
+    "cn0_dbhz": 85.74220127281106,
+    "rate_dbhz": 36.020599913279625,
+    "ebn0_db": 49.721601359531434,
+    "margin_db": 40.12160135953143,
+    "prx_port_dbm_with_impl": -84.23381874819937,
+    "prx_port_dbm": -82.23381874819937
+  },
+  "ul_90_800K": {
+    "eirp_dbw": 53.0,
+    "range_km": 513.0,
+    "fspl_db": 152.77863107513343,
+    "atm_db": 0.5,
+    "pol_db": 0.3,
+    "impl_db": 2.0,
+    "gt_dbk": -26.030899869919438,
+    "cn0_dbhz": 99.99046905494711,
+    "rate_dbhz": 36.020599913279625,
+    "ebn0_db": 63.96986914166749,
+    "margin_db": 54.369869141667486,
+    "prx_port_dbm_with_impl": -69.57863107513343,
+    "prx_port_dbm": -67.57863107513343
+  },
+  "eirp_for_6db_margin_dbw": 19.285318531398453,
+  "eirp_gap_to_53_db": 33.71468146860155,
+  "dish": {
+    "g9m_dbi": 43.02356103006681,
+    "g7p3m_dbi": 41.205168043689426,
+    "eirp_full_200w_9m_dbw": 66.03386098670663,
+    "backoff_implied_db": 13.033860986706628,
+    "hpa_power_for_53dbw_9m_w": 9.945895617683115
+  },
+  "receiver": {
+    "sensitivity_dbm": -124.85542010773082,
+    "prx_input_5deg_dbm": -82.73381874819937,
+    "prx_input_zenith_dbm": -68.07863107513343,
+    "prx_input_zenith_full_hpa_dbm": -55.0447700884268,
+    "max_input_dbm": -50.0,
+    "headroom_full_hpa_db": 5.044770088426802,
+    "span_used_db": 14.655187673065939,
+    "above_sensitivity_5deg_db": 42.121601359531454,
+    "noise_floor_4khz_dbm": -134.45542010773082
+  },
+  "rfsim_fixed_uplink_ebn0_db": 25.0,
+  "manual_claim_margin_db": "> 6",
+  "check_n3": {
+    "gt_800": -26.030899869919438,
+    "margin_n3": 39.7,
+    "cn0_n3": 85.3
+  }
+}

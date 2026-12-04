@@ -1,0 +1,5 @@
+S-band patch alone               D 0.058 m  NF 0.023  2D2/l 0.049  10l 1.36  10D 0.58  -> 1.36 m (10 lambda); phase 20.82 deg
+S-band patch on its +-Z face     D 0.247 m  NF 0.206  2D2/l 0.896  10l 1.36  10D 2.47  -> 2.47 m (10 D); phase 22.39 deg
+S-band patch on the whole 6U     D 0.442 m  NF 0.493  2D2/l 2.862  10l 1.36  10D 4.42  -> 4.42 m (10 D); phase 22.47 deg
+UHF dipole tip to tip            D 0.340 m  NF 0.148  2D2/l 0.337  10l 6.85  10D 3.40  -> 6.85 m (10 lambda); phase 21.23 deg
+UHF dipole on the whole 6U       D 0.442 m  NF 0.220  2D2/l 0.569  10l 6.85  10D 4.42  -> 6.85 m (10 lambda); phase 21.71 deg

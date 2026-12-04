@@ -1,0 +1,105 @@
+{
+  "inputs": {
+    "dv_remaining_m_s": 41.0,
+    "reserve_m_s": 38.0,
+    "P_disposal_2yr": 0.92,
+    "dragmakeup_m_s_per_yr": {
+      "design": 7.56,
+      "mean": 6.66,
+      "solmin": 2.33
+    }
+  },
+  "option_D": {
+    "dv_m_s": 34.32,
+    "left_after_planned_m_s": 6.68,
+    "residual_mean_yr": 1.46,
+    "residual_solmin_yr": 4.17,
+    "perigee_if_all_41_used_km": 366.4,
+    "residual_solmin_all_41_yr": 3.13,
+    "residual_mean_all_41_yr": 1.1,
+    "P_disposal": 0.92
+  },
+  "option_E1_makeup": {
+    "design": {
+      "dv_left_m_s": 33.44,
+      "below_reserve": true,
+      "below_disposal_dv": true,
+      "perigee_reachable_km": 393.1,
+      "residual_solmin_yr": 4.33,
+      "residual_mean_yr": 1.51
+    },
+    "mean": {
+      "dv_left_m_s": 34.34,
+      "below_reserve": true,
+      "below_disposal_dv": false,
+      "perigee_reachable_km": 389.9,
+      "residual_solmin_yr": 4.17,
+      "residual_mean_yr": 1.46
+    },
+    "P_disposal_3yr": 0.883
+  },
+  "option_E2_no_makeup": {
+    "design": {
+      "altitude_after_1yr_km": 497.6,
+      "decay_km": 15.4,
+      "dv_to_390_m_s": 30.08,
+      "residual_solmin_390_yr": 3.76,
+      "perigee_same_4p17yr_km": 399.1,
+      "dv_same_4p17yr_m_s": 27.5,
+      "perigee_all_41_km": 351.4,
+      "residual_solmin_all_41_yr": 2.36
+    },
+    "mean": {
+      "altitude_after_1yr_km": 499.6,
+      "decay_km": 13.4,
+      "dv_to_390_m_s": 30.64,
+      "residual_solmin_390_yr": 3.81,
+      "perigee_same_4p17yr_km": 397.9,
+      "dv_same_4p17yr_m_s": 28.43,
+      "perigee_all_41_km": 353.4,
+      "residual_solmin_all_41_yr": 2.45
+    },
+    "solmin": {
+      "altitude_after_1yr_km": 508.6,
+      "decay_km": 4.4,
+      "dv_to_390_m_s": 33.12,
+      "residual_solmin_390_yr": 4.05,
+      "perigee_same_4p17yr_km": 392.5,
+      "dv_same_4p17yr_m_s": 32.42,
+      "perigee_all_41_km": 362.1,
+      "residual_solmin_all_41_yr": 2.89
+    },
+    "P_disposal_3yr": 0.883
+  },
+  "option_E3_half_year": {
+    "altitude_after_0p5yr_design_km": 505.8,
+    "dv_to_390_m_s": 32.33,
+    "left_after_m_s": 8.67,
+    "residual_solmin_390_yr": 3.97,
+    "P_disposal_2p5yr": 0.901,
+    "t_at_P0p90_yr": 2.54
+  },
+  "expected_atp_m2yr": {
+    "D_solmin": 0.488,
+    "D_mean": 0.262,
+    "E1_design_solmin": 0.594,
+    "E2_design_solmin": 0.532
+  },
+  "design_life_check": {
+    "required_2yr_m_s": 64.1,
+    "check_prop_yaml_64p1": 64.1,
+    "required_3yr_m_s": 72.8,
+    "capability_mean_isp_m_s": 66.9,
+    "capability_blowdown_m_s": 65.8,
+    "shortfall_3yr_m_s": 5.9,
+    "active_years_that_close_mean_isp": 2.32,
+    "check_det2": 55.5
+  },
+  "fig15_2": {
+    "active_end": 2.0,
+    "res_mean": 1.46,
+    "res_min": 4.17,
+    "nat_mean": 4.95,
+    "nat_min": 14.15
+  }
+}

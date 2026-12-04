@@ -1,0 +1,329 @@
+{
+  "orbit.v_circ_513": {
+    "value": 7605.4,
+    "unit": "m/s",
+    "note": "circular speed at 513 km"
+  },
+  "iss.hohmann_380_to_513": {
+    "value": 74.5,
+    "unit": "m/s",
+    "note": "[JSSOD] release orbit 380-420 km"
+  },
+  "iss.hohmann_400_to_513": {
+    "value": 63.1,
+    "unit": "m/s",
+    "note": "[JSSOD] release orbit 380-420 km"
+  },
+  "iss.hohmann_420_to_513": {
+    "value": 51.8,
+    "unit": "m/s",
+    "note": "[JSSOD] release orbit 380-420 km"
+  },
+  "iss.check_linear_400": {
+    "value": 63.1,
+    "unit": "m/s",
+    "note": "dv ~ v dr/(2r) at mean radius"
+  },
+  "iss.plane_change_513": {
+    "value": 5918.0,
+    "unit": "m/s",
+    "note": "2 v sin(di/2), di = 45.79 deg at 513 km"
+  },
+  "iss.plane_change_ratio_to_vcirc": {
+    "value": 0.778,
+    "unit": "-",
+    "note": ""
+  },
+  "prop.capability_blowdown": {
+    "value": 65.8,
+    "unit": "m/s",
+    "note": "prop.yaml comment"
+  },
+  "prop.total_required": {
+    "value": 64.1,
+    "unit": "m/s",
+    "note": "prop.yaml comment"
+  },
+  "prop.margin_blowdown": {
+    "value": 1.7,
+    "unit": "m/s",
+    "note": "prop.yaml comment"
+  },
+  "prop.biasing_line": {
+    "value": 3.0,
+    "unit": "m/s",
+    "note": "SMA/LTAN biasing allocation, prop.yaml"
+  },
+  "iss.raise400_fraction_of_capability": {
+    "value": 95.9,
+    "unit": "%",
+    "note": ""
+  },
+  "iss.plane_change_over_capability": {
+    "value": 90.0,
+    "unit": "x",
+    "note": ""
+  },
+  "sso.node_rate": {
+    "value": 0.9776,
+    "unit": "deg/day",
+    "note": "J2 secular, circular; Sun 0.9856"
+  },
+  "sso.node_drift_per_0.1deg_inc": {
+    "value": 4.805,
+    "unit": "deg/yr",
+    "note": "d(Omega_dot)/di = 1.5 n J2 (R/a)^2 sin i"
+  },
+  "sso.ltan_drift_per_0.1deg_inc": {
+    "value": 19.2,
+    "unit": "min/yr",
+    "note": "15 deg of node = 1 h"
+  },
+  "sso.ltan_drift_per_0.1deg_inc_3yr": {
+    "value": 57.7,
+    "unit": "min",
+    "note": "design life 3 yr"
+  },
+  "sso.node_drift_per_10km": {
+    "value": -1.814,
+    "unit": "deg/yr",
+    "note": "Omega_dot ~ a^-7/2"
+  },
+  "sso.ltan_drift_per_10km": {
+    "value": -7.3,
+    "unit": "min/yr",
+    "note": ""
+  },
+  "sso.ltan_drift_per_10km_3yr": {
+    "value": -21.8,
+    "unit": "min",
+    "note": "design life 3 yr"
+  },
+  "sso.check_fd_inc": {
+    "value": 4.804,
+    "unit": "deg/yr",
+    "note": "finite difference"
+  },
+  "sso.check_fd_alt": {
+    "value": -1.808,
+    "unit": "deg/yr",
+    "note": "finite difference"
+  },
+  "sso.dv_fix_0.1deg_inc": {
+    "value": 13.3,
+    "unit": "m/s",
+    "note": "2 v sin(0.05 deg)"
+  },
+  "sso.dv_fix_10km": {
+    "value": 5.52,
+    "unit": "m/s",
+    "note": "Hohmann 503 -> 513 km"
+  },
+  "beta.ltan_of_config_tle": {
+    "value": 10.078,
+    "unit": "h",
+    "note": "RAAN 120.0 deg vs mean-Sun RA 148.84 deg"
+  },
+  "beta.shadow_limit": {
+    "value": 67.8,
+    "unit": "deg",
+    "note": "beta* = asin(R/r): no eclipse above"
+  },
+  "beta.range_LTAN_9.0": {
+    "value": [
+      34.8,
+      46.5
+    ],
+    "unit": "deg",
+    "note": "|beta| over 2027; cylindrical eclipse fraction 0.314-0.347"
+  },
+  "beta.range_LTAN_9.5": {
+    "value": [
+      28.4,
+      39.4
+    ],
+    "unit": "deg",
+    "note": "|beta| over 2027; cylindrical eclipse fraction 0.337-0.358"
+  },
+  "beta.range_LTAN_10.0": {
+    "value": [
+      21.8,
+      32.3
+    ],
+    "unit": "deg",
+    "note": "|beta| over 2027; cylindrical eclipse fraction 0.352-0.366"
+  },
+  "beta.range_LTAN_10.078": {
+    "value": [
+      20.7,
+      31.2
+    ],
+    "unit": "deg",
+    "note": "|beta| over 2027; cylindrical eclipse fraction 0.354-0.367"
+  },
+  "beta.range_LTAN_10.5": {
+    "value": [
+      15.0,
+      25.2
+    ],
+    "unit": "deg",
+    "note": "|beta| over 2027; cylindrical eclipse fraction 0.363-0.372"
+  },
+  "beta.range_LTAN_11.0": {
+    "value": [
+      8.1,
+      18.1
+    ],
+    "unit": "deg",
+    "note": "|beta| over 2027; cylindrical eclipse fraction 0.370-0.375"
+  },
+  "beta.range_LTAN_12.0": {
+    "value": [
+      0.0,
+      6.0
+    ],
+    "unit": "deg",
+    "note": "|beta| over 2027; cylindrical eclipse fraction 0.376-0.376"
+  },
+  "beta.check_O1_10h": {
+    "value": [
+      20.8,
+      31.2
+    ],
+    "unit": "deg",
+    "note": "O1 NUMBER_LOG (SGP4 + conical): 20.8-31.2"
+  },
+  "price.reference_per_kg": {
+    "value": 7000,
+    "unit": "USD/kg",
+    "note": "[SOA26]: from about $350k for about 50 kg"
+  },
+  "price.eosat1_at_ref_rate": {
+    "value": 86.8,
+    "unit": "kUSD",
+    "note": "12.40 kg x reference rate"
+  },
+  "price.slot_16kg_at_ref_rate": {
+    "value": 112.0,
+    "unit": "kUSD",
+    "note": "if priced on the 6UXL slot allowance, not the actual mass"
+  },
+  "prob.price_6U_12kg": {
+    "value": 84.0,
+    "unit": "kUSD",
+    "note": ""
+  },
+  "prob.price_12U_24kg": {
+    "value": 168.0,
+    "unit": "kUSD",
+    "note": ""
+  },
+  "trade.score[Rideshare]": {
+    "value": 4.25,
+    "unit": "of 5",
+    "note": ""
+  },
+  "trade.score[Dedicated]": {
+    "value": 3.5,
+    "unit": "of 5",
+    "note": ""
+  },
+  "trade.score[ISS]": {
+    "value": 2.2,
+    "unit": "of 5",
+    "note": ""
+  },
+  "trade.score[Rideshare+OTV]": {
+    "value": 3.45,
+    "unit": "of 5",
+    "note": ""
+  },
+  "trade.score[Secondary]": {
+    "value": 2.95,
+    "unit": "of 5",
+    "note": ""
+  },
+  "trade.winner": {
+    "value": "Rideshare",
+    "unit": "-",
+    "note": ""
+  },
+  "trade.margin_to_second": {
+    "value": 0.75,
+    "unit": "points",
+    "note": "second: Dedicated"
+  },
+  "trade.oat_flips": {
+    "value": 0,
+    "unit": "of 12",
+    "note": "[]"
+  },
+  "trade.win_fraction_dirichlet20": {
+    "value": {
+      "Rideshare": 0.984,
+      "Dedicated": 0.016,
+      "ISS": 0.0,
+      "Rideshare+OTV": 0.0,
+      "Secondary": 0.0
+    },
+    "unit": "-",
+    "note": ""
+  },
+  "trade.win_fraction_uniform": {
+    "value": {
+      "Rideshare": 0.934,
+      "Dedicated": 0.064,
+      "ISS": 0.0,
+      "Rideshare+OTV": 0.002,
+      "Secondary": 0.0
+    },
+    "unit": "-",
+    "note": ""
+  },
+  "trade.price_weight_breakeven_vs_dedicated": {
+    "value": 0.015,
+    "unit": "-",
+    "note": "below this price weight the dedicated launcher outscores the rideshare"
+  },
+  "trade.orbit_weight_where_winner_changes": {
+    "value": 0.572,
+    "unit": "-",
+    "note": "new winner Dedicated"
+  },
+  "prob.3U_scores": {
+    "value": {
+      "Rideshare": 4.4,
+      "Dedicated": 3.0,
+      "ISS": 3.2,
+      "Rideshare+OTV": 3.5,
+      "Secondary": 3.25
+    },
+    "unit": "of 5",
+    "note": "ISS gate removed (3U fits J-SSOD, 1.33 kg/U), orbit score 2"
+  },
+  "prob.sched_P_on_time": {
+    "value": 0.7,
+    "unit": "-",
+    "note": "p = 0.3 per quarter"
+  },
+  "prob.sched_P_slip_ge_2q": {
+    "value": 0.09,
+    "unit": "-",
+    "note": ""
+  },
+  "prob.sched_expected_slip_untruncated": {
+    "value": 1.29,
+    "unit": "months",
+    "note": "dT p/(1-p)"
+  },
+  "prob.sched_expected_slip": {
+    "value": 1.28,
+    "unit": "months",
+    "note": "truncated at 4 quarters"
+  },
+  "prob.ltan_tolerance_note": {
+    "value": "see beta.range_LTAN_*",
+    "unit": "-",
+    "note": ""
+  }
+}

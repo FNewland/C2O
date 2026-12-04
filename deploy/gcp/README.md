@@ -817,6 +817,36 @@ REDESIGN_DECISIONS #4 and #6). The MCS manual explains the screens (`sim/docs/OP
   name; a command sent from a desk they do not hold is refused; the instructor sees them on
   `https://sim.<domain>` → *Crew*.
 
+## Draft books for review
+
+The first drafts of the open space book series (the 17 volumes with `status: draft` in
+`books/series.yaml`) can be read and annotated at **`https://c2o.live/drafts`**. Only the instructors
+and the accounts in `DRAFT_REVIEWERS` see the link on the welcome page; everyone else, students
+included, gets 403 on every drafts page and file. Each volume page shows the PDF beside a notes panel:
+a reviewer gives the printed page number, a kind (correction, question, needs a ruling, style,
+other) and the note. Instructors mark notes done or "will not change" and download every note as
+CSV from `/drafts`. Notes are kept on the ground VM in `workspace/draft-review/` and survive a new push.
+
+1. **Who may read.** In `c2o.env`, list co-authors and TAs who are not instructors (each needs a
+   `@c2o.live` account, like a student), then rerun setup and refresh the ground VM:
+   ```bash
+   DRAFT_REVIEWERS="gurpreet@c2o.live ta1@c2o.live"
+   bash deploy/gcp/setup.sh
+   gcloud compute ssh c2o-ground-vm --zone=northamerica-northeast2-a --tunnel-through-iap \
+       --command='sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh refresh'
+   ```
+2. **Pack and ship** (on the laptop, after rebuilding any PDF with `sh books/kit/editions.sh ID`):
+   ```bash
+   python3 books/kit/publish_drafts.py      # -> sim/workspace/drafts (e-book PDF, cover, REVIEW.md per volume)
+   c2o drafts push                          # about 230 MB; replaces the drafts on the ground VM
+   ```
+3. **Check** in a private window signed in as a student: `c2o.live` shows no "Drafts for review"
+   link and `c2o.live/drafts` answers 403.
+
+The zone in step 1 is `ZONE` from `c2o.env`. The files are served by the welcome
+page itself (`sim/tools/draft_library.py`), never as a static folder, so a file the catalogue does
+not name is never reachable.
+
 ## 12. Costs
 
 List prices in USD from Google's pricing pages, retrieved **2026-10-30**. CAD at an **assumed 1.39**: if

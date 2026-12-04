@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: plate-sphere-nadir
+title: 'Plate facing the Earth centre at 513 km (R 6371 km): F = (R/(R+h))^2'
+method: c2o_thermnet.viewfactor:plate_to_sphere
+inputs:
+  theta: 0 deg
+  h_ratio: 0.9254793724578734
+input_dims:
+  theta: angle
+output_unit: ''
+expected: 0.856512069
+tolerance:
+  abs: 1.0e-09
+citation: closed form for a plate facing a sphere; books/S2 NUMBERS H2 (0.8565)
+status: closed form
+date_checked: '2026-12-04'

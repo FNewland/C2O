@@ -1,0 +1,32 @@
+A1_f_closed_beta-30.66                   0.35755709  
+A1_f_numeric_beta-30.66                  0.357555  
+A1_diff_beta-30.66                       2.0915116e-06  
+A1_f_closed_beta0                        0.37859615  
+A1_f_numeric_beta0                       0.378595  
+A1_diff_beta0                            1.1479605e-06  
+A2_umbra                                 0.355785  
+A2_total                                 0.359325  
+A2_cyl                                   0.35755709  
+A3_closed_beta-30.66                     45.668843 W 
+A3_quad_beta-30.66                       45.668843 W 
+A3_rel_diff_beta-30.66                   -6.8486328e-12  
+A3_closed_beta-20.62                     47.711745 W 
+A3_quad_beta-20.62                       47.711745 W 
+A3_rel_diff_beta-20.62                   -6.9887429e-12  
+A4_max_abs_diff_A                        2.4580338e-13 A 271 voltages, 0 to Voc
+A5_Vout_V                                29.981917 V 
+A5_ripple_closed_A                       0.15965688 A 
+A5_ripple_sim_A                          0.15965688 A 
+A6_euler_max_err_dt1_mV                  0.039295065 mV 
+A6_euler_max_err_dt10_mV                 0.39794737 mV 
+A6_final_value_V                         -0.31984136 V I (R0 + R1 (1 - e^-6))
+A7_sine_cycles_range10                   9.5  10 periods from the mean: expect 9.5 full cycles of range 10 plus two half cycles of range 5
+A7_hand_n                                3  
+A7_hand_full_range                       3  
+A7_nominal_cycles_ge1pt                  4  counted cycles of range >= 1 SoC point
+A7_nominal_mean_range_ge1pt              11.204065 points 
+A7_nominal_damage_per_orbit              2.6454222e-05  Miner sum per orbit
+A7_worst_cycles_ge1pt                    6  counted cycles of range >= 1 SoC point
+A7_worst_mean_range_ge1pt                21.991113 points 
+A7_worst_damage_per_orbit                0.00013049611  Miner sum per orbit
+A7_damage_per_orbit_one_13pct_cycle      3.6669457e-05  H5.5: 1/27 285

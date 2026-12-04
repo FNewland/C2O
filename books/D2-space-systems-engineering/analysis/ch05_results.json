@@ -1,0 +1,464 @@
+{
+ "5A": {
+  "frame_MB": 100.663296,
+  "bus": [
+   24.0,
+   33.6
+  ],
+  "slope": 0.09600000000000002,
+  "ladder": {
+   "uv_v": [
+    28.4,
+    45.833333333333314
+   ],
+   "eps_safe_v": [
+    27.7,
+    38.54166666666665
+   ],
+   "aocs_safe_v": [
+    26.1,
+    21.87500000000001
+   ],
+   "cascade_v": [
+    25.9,
+    19.79166666666665
+   ]
+  },
+  "shed": {
+   "payload": [
+    28.4,
+    45.833333333333314
+   ],
+   "fpa_cooler": [
+    27.8,
+    39.583333333333336
+   ],
+   "ttc_tx": [
+    27.2,
+    33.33333333333332
+   ],
+   "aocs_wheels": [
+    26.5,
+    26.04166666666666
+   ],
+   "prop": [
+    26.1,
+    21.87500000000001
+   ]
+  },
+  "i_img": 1.1,
+  "i_sb": 0.48,
+  "iin": [
+   0.1925770308123249,
+   0.2696078431372549
+  ],
+  "eta": 0.85,
+  "gsd": [
+   29.289940828402365,
+   33.390532544378694
+  ],
+  "swath": [
+   239.94319526627214,
+   273.5352426035503
+  ],
+  "line": [
+   243.66373538095434,
+   210.8157528335944
+  ],
+  "dr_cfg": 95.944704,
+  "dr_513": 82.89612706621465,
+  "vg": [
+   7.136896391335645,
+   7.039250255857828
+  ]
+ },
+ "5B": {
+  "lb": {
+   "d": 2111.720522648504,
+   "fspl": 165.79118242868924,
+   "atm": 2.8684283114174636,
+   "derate": 1.5,
+   "eirp": 6.0,
+   "cn0": 80.64038925989328,
+   "ebn0": 29.568289563414595,
+   "req": 3.5999999999999996,
+   "m": 25.968289563414594
+  },
+  "worst": "Troll",
+  "low": 36.49918943333403,
+  "lb450": {
+   "d": 1944.4763856595334,
+   "fspl": 165.0745070825443,
+   "atm": 2.8684283114174636,
+   "derate": 1.5,
+   "eirp": 6.0,
+   "cn0": 81.35706460603822,
+   "ebn0": 30.284964909559534,
+   "req": 3.5999999999999996,
+   "m": 26.684964909559532
+  },
+  "t_dump": 262.144,
+  "gt_range": [
+   18.5,
+   22.0
+  ],
+  "tc_bps": 4000
+ },
+ "5C": {
+  "dvdm": 164.4986451612903,
+  "wet": 12.4,
+  "cds": 12.0,
+  "excess": 0.40000000000000036,
+  "pct": 3.333333333333336
+ },
+ "N2": {
+  "REG": [
+   [
+    "IF-EPS-OBC-01",
+    "EPS",
+    "OBDH",
+    "E",
+    "obc line, non-switchable, 6.0 W",
+    "eps.yaml obc_power_w"
+   ],
+   [
+    "IF-EPS-TTC-01",
+    "EPS",
+    "TT&C",
+    "E",
+    "ttc_rx 1.5 W always on; ttc_tx 5/11 W",
+    "eps.yaml"
+   ],
+   [
+    "IF-EPS-PL-01",
+    "EPS",
+    "PL",
+    "E",
+    "5.0 V rail, 5.5 W imaging / 2.4 W standby",
+    "eps.yaml"
+   ],
+   [
+    "IF-EPS-PL-02",
+    "EPS",
+    "PL",
+    "E",
+    "fpa_cooler line 15.0 W",
+    "eps.yaml, payload.yaml"
+   ],
+   [
+    "IF-EPS-AOCS-01",
+    "EPS",
+    "AOCS",
+    "E",
+    "aocs_wheels line, 4-15 W by mode",
+    "simulation.yaml, aocs.yaml"
+   ],
+   [
+    "IF-EPS-TCS-01",
+    "EPS",
+    "TCS",
+    "E",
+    "htr_bat 8 W, htr_obc 4 W",
+    "tcs.yaml, simulation.yaml"
+   ],
+   [
+    "IF-EPS-PROP-01",
+    "EPS",
+    "PROP",
+    "E",
+    "prop line: catbed 12 W, valves 2 W",
+    "prop.yaml"
+   ],
+   [
+    "IF-OBC-EPS-01",
+    "OBDH",
+    "EPS",
+    "D",
+    "line switching TCs; HK 0x0100-0x010A",
+    "eps.yaml param_ids"
+   ],
+   [
+    "IF-OBC-AOCS-01",
+    "OBDH",
+    "AOCS",
+    "D",
+    "mode TCs; HK 0x02xx",
+    "aocs.yaml"
+   ],
+   [
+    "IF-OBC-TTC-01",
+    "OBDH",
+    "TT&C",
+    "D",
+    "TC frames 4 kbit/s in, TM 1/16/128 kbit/s out",
+    "ttc.yaml"
+   ],
+   [
+    "IF-OBC-PL-01",
+    "OBDH",
+    "PL",
+    "D",
+    "capture TCs; image store 20 000 MB; HK 0x06xx",
+    "payload.yaml"
+   ],
+   [
+    "IF-OBC-TCS-01",
+    "OBDH",
+    "TCS",
+    "D",
+    "heater TCs; HK 0x04xx",
+    "tcs.yaml"
+   ],
+   [
+    "IF-OBC-PROP-01",
+    "OBDH",
+    "PROP",
+    "D",
+    "two-step arm 0xA5C3 within 300 s; HK 0x0Bxx",
+    "prop.yaml"
+   ],
+   [
+    "IF-AOCS-EPS-01",
+    "AOCS",
+    "EPS",
+    "D",
+    "Sun vector for SADA tracking (0x02B3-B5)",
+    "eps.yaml, aocs"
+   ],
+   [
+    "IF-AOCS-PL-01",
+    "AOCS",
+    "PL",
+    "D",
+    "FINE_POINT required for capture",
+    "power_budget.py profile"
+   ],
+   [
+    "IF-AOCS-PROP-01",
+    "AOCS",
+    "PROP",
+    "D",
+    "arm interlock modes 4/5/9, att. error <= 2 deg",
+    "prop.yaml interlocks"
+   ],
+   [
+    "IF-PROP-AOCS-01",
+    "PROP",
+    "AOCS",
+    "M",
+    "thrust offset 5 mm -> 1.65 mN m torque",
+    "prop.yaml"
+   ],
+   [
+    "IF-TCS-PL-01",
+    "TCS",
+    "PL",
+    "T",
+    "FPA target -15 C; payload-panel_mz 1.5 W/K",
+    "payload.yaml, tcs.yaml"
+   ],
+   [
+    "IF-TCS-EPS-01",
+    "TCS",
+    "EPS",
+    "T",
+    "battery-panel_py 0.25 W/K; 0-45 C red limits",
+    "tcs.yaml, limits.yaml"
+   ],
+   [
+    "IF-TCS-OBC-01",
+    "TCS",
+    "OBDH",
+    "T",
+    "obc-structure 0.6 W/K",
+    "tcs.yaml"
+   ],
+   [
+    "IF-TCS-PROP-01",
+    "TCS",
+    "PROP",
+    "T",
+    "catbed >= 180 C before arm",
+    "prop.yaml interlocks"
+   ],
+   [
+    "IF-STR-EPS-01",
+    "STR",
+    "EPS",
+    "M",
+    "wings on +/-Y, 1.07 kg each, hinge 0.05 W/K",
+    "eps.yaml, tcs.yaml"
+   ],
+   [
+    "IF-STR-PL-01",
+    "STR",
+    "PL",
+    "M",
+    "-Z face aperture, no cells on -Z",
+    "eps.yaml, tcs.yaml"
+   ],
+   [
+    "IF-STR-PROP-01",
+    "STR",
+    "PROP",
+    "M",
+    "thruster on -X, thrust +X body",
+    "prop.yaml"
+   ],
+   [
+    "IF-STR-TTC-01",
+    "STR",
+    "TT&C",
+    "R",
+    "S-band patches on +Z and -Z, 3 dBi",
+    "ttc.yaml"
+   ],
+   [
+    "IF-STR-AOCS-01",
+    "STR",
+    "AOCS",
+    "M",
+    "4-wheel pyramid, inertia 0.18/0.15/0.06 kg m2",
+    "aocs.yaml"
+   ],
+   [
+    "IF-STR-OBC-01",
+    "STR",
+    "OBDH",
+    "M",
+    "avionics stack mount",
+    "tcs.yaml node"
+   ],
+   [
+    "IF-STR-TCS-01",
+    "STR",
+    "TCS",
+    "T",
+    "panel-structure conductors 0.04-1.5 W/K",
+    "tcs.yaml"
+   ],
+   [
+    "IF-PL-OBC-01",
+    "PL",
+    "OBDH",
+    "D",
+    "4 MiB raw frame per capture; readout 96 Mbit/s",
+    "payload.yaml"
+   ],
+   [
+    "IF-TTC-OBC-01",
+    "TT&C",
+    "OBDH",
+    "D",
+    "decoded TCs; 24 h command-loss switch",
+    "ttc.yaml"
+   ]
+  ],
+  "EXT": [
+   [
+    "IF-SC-LV-01",
+    "S/C",
+    "Dispenser",
+    "M",
+    "wet mass 12.40 kg vs 12.00 kg CDS figure",
+    "prop.yaml; CDS"
+   ],
+   [
+    "IF-SC-LV-02",
+    "S/C",
+    "Dispenser",
+    "M",
+    "envelope 100 x 226 x 366 mm (6U)",
+    "eps.yaml comment; CDS"
+   ],
+   [
+    "IF-SC-LV-03",
+    "S/C",
+    "Dispenser",
+    "E",
+    "separation switch; quiet period 1800 s",
+    "simulation.yaml"
+   ],
+   [
+    "IF-SC-GS-01",
+    "S/C",
+    "Ground",
+    "R",
+    "2025.0 MHz up / 2200.0 MHz down",
+    "ttc.yaml"
+   ],
+   [
+    "IF-SC-GS-02",
+    "S/C",
+    "Ground",
+    "R",
+    "G/T 18.5-22.0 dB/K, 5 stations, 5 deg mask",
+    "ground_stations.yaml"
+   ],
+   [
+    "IF-SC-GS-03",
+    "S/C",
+    "Ground",
+    "S",
+    "PUS packets, XTCE database",
+    "xtce/eosat1.xml"
+   ],
+   [
+    "IF-SC-GS-04",
+    "S/C",
+    "Ground",
+    "R",
+    "UHF beacon 437.5 MHz, 1 kbit/s, 1.0 W",
+    "ttc.yaml beacon"
+   ]
+  ],
+  "types": {
+   "E": 7,
+   "D": 11,
+   "M": 6,
+   "T": 5,
+   "R": 1
+  },
+  "npairs": 22,
+  "possible": 28,
+  "nodes": [
+   "STR",
+   "EPS",
+   "OBDH",
+   "AOCS",
+   "TT&C",
+   "PL",
+   "PROP",
+   "TCS"
+  ]
+ },
+ "MCO": {
+  "factor": 4.4482216152605,
+  "missing_pct": 77.51910569002895
+ },
+ "problems": {
+  "P1": [
+   0.625,
+   0.4464285714285714
+  ],
+  "P3": {
+   "fspl": 151.76228995941176,
+   "cn0": 63.637710040588246,
+   "ebn0": 33.637710040588246,
+   "margin": 31.537710040588244
+  },
+  "P4": {
+   "excess": 0.40000000000000036,
+   "pct": 3.333333333333336,
+   "alloc_pdr": 14.95
+  },
+  "P5": 9.925,
+  "P6": {
+   "J": 10.56,
+   "J_lbf": 2.373982439132943,
+   "err": 8.186017560867057,
+   "dv_true": 0.8516129032258065,
+   "dv_read": 0.1914501967042696
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "sun_rate_deg_day": 0.985647359894798,
+  "i_sso_J2_h513_RE_deg": 97.45116534029376,
+  "i_sso_J2_kepler_a_deg": 97.37831345279953,
+  "i_sso_J2_brouwer_a_deg": 97.36682349902313,
+  "i_sso_c2o_core_513_deg": 97.45116534029376,
+  "i_sso_sgp4_deg": 97.39095866791598,
+  "cowell_rates_97p30_97p50": [
+    0.9736363743686416,
+    1.0001655049970728
+  ],
+  "i_sso_cowell_J2J4_deg": 97.39054940920894,
+  "i_sso_sentinel2_786km_deg": 98.54408672707001,
+  "sentinel2_published_deg": 98.62,
+  "node_rate_sgp4_97.39_deg_day": 0.9855202006201674,
+  "ltan_drift_97.39_min_per_yr": -0.185779700235283,
+  "node_rate_sgp4_97.45_deg_day": 0.9934781819384034,
+  "ltan_drift_97.45_min_per_yr": 11.440831005707507,
+  "node_rate_sgp4_98.0_deg_day": 1.066376096970524,
+  "ltan_drift_98.0_min_per_yr": 117.94468486763573,
+  "ltan_drift_97.39_2yr_s": -22.29356402823396,
+  "ltan_drift_97.45_2yr_h": 0.3813610335235836,
+  "ltan_drift_98.0_h_per_yr": 1.9657447477939287,
+  "dnode_di_sgp4_deg_day_per_deg": 0.13264176834626354,
+  "ltan_drift_per_0p01deg_min_per_yr": 1.9378962355389102,
+  "ltan_drift_per_0p1deg_min_per_yr": 19.378962355389106,
+  "ltan_epoch_h": 10.077565461333263,
+  "di_dt_deg_day": {
+    "zonal": -2.785136502054894e-09,
+    "zonal_sun_moon": -0.0001383485220419894,
+    "zonal_sun": -0.00010565011780416861
+  },
+  "di_dt_third_body_deg_per_yr": -0.05053078040472924,
+  "ltan_from_third_body_drift_1yr_min": -4.896170456258407,
+  "ltan_from_third_body_drift_2yr_min": -19.584681825033627
+}

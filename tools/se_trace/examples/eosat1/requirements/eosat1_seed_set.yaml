@@ -1,0 +1,556 @@
+schema: c2o.se_trace.requirements/1
+spec: EOSAT1-SRS-SEED
+title: EOSAT-1 seed requirement set (D2 Chapter 2, extension X-04 / E2-2)
+note: >-
+  The 47 requirements of books/D2-space-systems-engineering/analysis/ch02_requirements_metrics.py
+  (SEED), written in the se_trace input format. Wording is D2's; thresholds are EOSAT-1
+  configuration values or derived from them (D2 EOSAT1_EXTENSIONS.md X-04, E2-2). The set keeps
+  D2's deliberate teaching defects: one orphan (SSR-TCS-002), one requirement without a method
+  (IR-AOCS-001), two forbidden terms and compound statements. Thresholds with a unit are
+  compared with the SI value of the key; bare thresholds with the value as written.
+  tests/test_eosat1.py checks this file against the book's SEED field by field.
+expect_children: [mission, system]
+requirements:
+  - id: MR-001
+    level: mission
+    text: >-
+      EOSAT-1 shall acquire ocean-colour imagery in four spectral bands centred at 443, 560, 665 and 865 nm.
+    parent: []
+    method: [T, D]
+    owner: SYS
+    config:
+      - key: mission.yaml:payload.bands
+        compare: "=="
+        threshold: [443, 560, 665, 865]
+
+  - id: MR-002
+    level: mission
+    text: >-
+      EOSAT-1 shall operate from a sun-synchronous orbit of 513 km mean altitude and 97.39 deg inclination.
+    parent: []
+    method: [A]
+    owner: SYS
+    config:
+      - key: mission.yaml:orbit.altitude_km
+        compare: "=="
+        threshold: "513 km"
+
+  - id: MR-003
+    level: mission
+    text: >-
+      EOSAT-1 shall provide 2 years of routine operations followed by a disposal phase.
+    parent: []
+    method: [A, R]
+    owner: SYS
+    config:
+      - manual: "prop.yaml dV budget (2-yr active phase); eps.yaml design_life_years 3.0 (X-08)"
+
+  - id: MR-004
+    level: mission
+    text: >-
+      EOSAT-1 shall re-enter within 5 years of the end of its mission.
+    parent: []
+    method: [A]
+    owner: SYS
+    config:
+      - manual: "ISED/IADC 5-year rule (O1 Ch 19)"
+
+  - id: MR-005
+    level: mission
+    text: >-
+      EOSAT-1 shall deliver each acquired image to the ground within 24 h of acquisition.
+    parent: []
+    method: [A, D]
+    owner: SYS
+    tbx: [{kind: TBC, closed_at: PDR}]
+    config:
+      - manual: "O1 contact statistics (median gap 33.3 min)"
+
+  - id: MR-006
+    level: mission
+    text: >-
+      EOSAT-1 shall be launched as a 6U CubeSat in a rideshare dispenser.
+    parent: []
+    method: [I]
+    owner: SYS
+    config:
+      - manual: "EOSAT1_SERIES_BASELINE reference launch"
+
+  - id: SR-PL-001
+    level: system
+    text: >-
+      The imager ground sample distance at nadir from 513 km shall be no greater than 40 m.
+    parent: [MR-001]
+    method: [A, T]
+    owner: PAY
+    config:
+      - derive: "h * pitch / focal"
+        refs: {h: "mission.yaml:orbit.altitude_km", pitch: "subsystems/payload.yaml:pixel_pitch_um", focal: "subsystems/payload.yaml:focal_length_mm"}
+        compare: "<="
+        threshold: "40.0 m"
+
+  - id: SR-PL-002
+    level: system
+    text: >-
+      The imager swath at nadir from 513 km shall be no less than 240 km.
+    parent: [MR-001]
+    method: [A, T]
+    owner: PAY
+    config:
+      - derive: "h * pitch / focal * px"
+        refs: {h: "mission.yaml:orbit.altitude_km", pitch: "subsystems/payload.yaml:pixel_pitch_um", focal: "subsystems/payload.yaml:focal_length_mm"}
+        raw_refs: {px: "subsystems/payload.yaml:pixels_across_track"}
+        compare: ">="
+        threshold: "240 km"
+
+  - id: SR-PL-003
+    level: system
+    text: >-
+      The imager shall achieve a signal-to-noise ratio of at least 200 in each band and a radiometric accuracy of 5 %.
+    parent: [MR-001]
+    method: [T]
+    owner: PAY
+    tbx: [{kind: TBD, closed_at: CDR}]
+
+  - id: SR-MASS-001
+    level: system
+    text: >-
+      The spacecraft wet mass at launch shall not exceed 12.00 kg.
+    parent: [MR-006]
+    method: [I]
+    owner: SYS
+    config:
+      - derive: "dry + mp"
+        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg"}
+        compare: "<="
+        threshold: "12.00 kg"
+
+  - id: SR-PWR-001
+    level: system
+    text: >-
+      The orbit-average power generated at end of life at the worst-case beta angle shall be at least 1.10 times the orbit-average load in nominal imaging operations.
+    parent: [MR-003]
+    method: [A, T]
+    owner: EPS
+    config:
+      - derive: "o1_field(p, 'gen') / o1_field(p, 'load')"
+        raw_refs: {p: "numbers:nominal_imaging — worst-beta (day 345, β=-31.2°)"}
+        compare: ">="
+        threshold: 1.1
+
+  - id: SR-PWR-002
+    level: system
+    text: >-
+      Continuous imaging shall be limited by an operating rule to a duty cycle of no more than 77.9 % at the worst-case beta angle.
+    parent: [MR-003]
+    method: [A, R]
+    owner: EPS
+    config:
+      - number: "Sustainable imaging duty — worst-beta (day 345, β=-31.2°)"
+        compare: ">="
+        threshold: 77.9
+
+  - id: SR-LNK-001
+    level: system
+    text: >-
+      The S-band downlink margin at 5 deg elevation on the HIGH rate shall be at least 3 dB.
+    parent: [MR-005]
+    method: [A, T]
+    owner: TTC
+    config:
+      - number: "Downlink margin, worst case (5 deg)"
+        compare: ">="
+        threshold: 3.0
+
+  - id: SR-DAT-001
+    level: system
+    text: >-
+      The spacecraft shall downlink one 4 MiB image in no more than 300 s at the HIGH rate.
+    parent: [MR-005]
+    method: [A, D]
+    owner: TTC
+    config:
+      - derive: "size_mib * 2**20 * 8 / rate"
+        refs: {rate: "subsystems/ttc.yaml:tm_rate_hi_bps"}
+        raw_refs: {size_mib: "subsystems/payload.yaml:image_size_mb"}
+        compare: "<="
+        threshold: "300 s"
+
+  - id: SR-DAT-002
+    level: system
+    text: >-
+      The payload mass memory shall store no fewer than 1000 images of 4 MiB.
+    parent: [MR-005]
+    method: [A, I]
+    owner: OBDH
+    config:
+      - derive: "store / size"
+        raw_refs: {store: "subsystems/payload.yaml:total_storage_mb", size: "subsystems/payload.yaml:image_size_mb"}
+        compare: ">="
+        threshold: 1000
+
+  - id: SR-DV-001
+    level: system
+    text: >-
+      The propulsion system shall provide a delta-V capability of at least 64.1 m/s at the mean specific impulse.
+    parent: [MR-002, MR-004]
+    method: [A]
+    owner: PROP
+    config:
+      - derive: "mean(isp_bol, isp_eol) * g0 * log((dry + mp) / dry)"
+        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg", isp_bol: "subsystems/prop.yaml:isp_bol_s", isp_eol: "subsystems/prop.yaml:isp_eol_s"}
+        compare: ">="
+        threshold: "64.1 m/s"
+
+  - id: SR-EOL-001
+    level: system
+    text: >-
+      After the disposal burns the predicted residual lifetime at solar minimum shall be less than 5 years.
+    parent: [MR-004]
+    method: [A]
+    owner: FDYN
+    config:
+      - manual: "prop.yaml comment: 4.2 yr at solar minimum from 513 x 390 km"
+
+  - id: SR-AOCS-001
+    level: system
+    text: >-
+      The attitude control shall hold the imager boresight within 0.10 deg (3 sigma) of the commanded attitude during imaging.
+    parent: [SR-PL-001]
+    method: [A, T]
+    owner: AOCS
+    tbx: [{kind: TBC, closed_at: PDR}]
+    config:
+      - derive: "3 * sigma"
+        refs: {sigma: "subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg"}
+        compare: "<="
+        threshold: "0.1 deg"
+
+  - id: SR-RED-001
+    level: system
+    text: >-
+      The on-board computer, the S-band transponder and the battery power path shall each be cold-redundant.
+    parent: [MR-003]
+    method: [R]
+    owner: SYS
+    config:
+      - manual: "O1 Ch 2; obdh.yaml, ttc.yaml, eps.yaml"
+
+  - id: SR-THM-001
+    level: system
+    text: >-
+      Every unit shall remain within its qualification temperature range in all operational modes.
+    parent: [MR-003]
+    method: [A, T]
+    owner: TCS
+    tbx: [{kind: TBD, closed_at: CDR}]
+
+  - id: SR-STR-001
+    level: system
+    text: >-
+      The first natural frequency of the spacecraft in the launch configuration shall be adequate for the launcher.
+    parent: [MR-006]
+    method: [A, T]
+    owner: STR
+    tbx: [{kind: TBD}]
+
+  - id: SSR-PL-001
+    level: subsystem
+    text: >-
+      The imager focal plane shall have 8192 pixels across track at 5.5 um pitch behind an 84.5 mm focal length.
+    parent: [SR-PL-001, SR-PL-002]
+    method: [I]
+    owner: PAY
+    config:
+      - key: subsystems/payload.yaml:pixels_across_track
+        compare: "=="
+        threshold: 8192
+
+  - id: SSR-PL-002
+    level: subsystem
+    text: >-
+      The imager shall draw no more than 5.5 W when imaging and 2.4 W in standby from the 5.0 V rail.
+    parent: [SR-PWR-001]
+    method: [T]
+    owner: PAY
+    config:
+      - key: subsystems/eps.yaml:payload_power_w
+        compare: "<="
+        threshold: "5.5 W"
+
+  - id: SSR-PL-003
+    level: subsystem
+    text: >-
+      The focal-plane cooler shall draw no more than 15.0 W when active.
+    parent: [SR-PWR-001]
+    method: [T]
+    owner: PAY
+    config:
+      - keys: [subsystems/eps.yaml:fpa_cooler_power_w, subsystems/payload.yaml:fpa_cooler_power_w]
+        all_equal: true
+        compare: "<="
+        threshold: "15.0 W"
+
+  - id: SSR-PL-004
+    level: subsystem
+    text: >-
+      The focal plane shall be held at -15 C during imaging.
+    parent: [SR-PL-003]
+    method: [T]
+    owner: PAY
+    config:
+      - key: subsystems/payload.yaml:fpa_cooler_target_c
+        compare: "=="
+        threshold: "-15.0 degC"
+
+  - id: SSR-OBC-001
+    level: subsystem
+    text: >-
+      The on-board computer shall draw no more than 6.0 W.
+    parent: [SR-PWR-001]
+    method: [T]
+    owner: OBDH
+    config:
+      - key: subsystems/eps.yaml:obc_power_w
+        compare: "<="
+        threshold: "6.0 W"
+
+  - id: SSR-OBC-002
+    level: subsystem
+    text: >-
+      The payload mass memory shall have a capacity of no less than 20000 MB.
+    parent: [SR-DAT-002]
+    method: [I]
+    owner: OBDH
+    config:
+      - key: subsystems/payload.yaml:total_storage_mb
+        compare: ">="
+        threshold: "20000 MB"
+
+  - id: SSR-EPS-001
+    level: subsystem
+    text: >-
+      The battery shall have a capacity of no less than 100 Wh at beginning of life.
+    parent: [SR-PWR-001]
+    method: [I, T]
+    owner: EPS
+    config:
+      - key: subsystems/eps.yaml:battery.capacity_wh
+        compare: ">="
+        threshold: "100 Wh"
+
+  - id: SSR-EPS-002
+    level: subsystem
+    text: >-
+      The solar cells shall have a bare efficiency of no less than 29.5 % at 28 C.
+    parent: [SR-PWR-001]
+    method: [A]
+    owner: EPS
+    config:
+      - key: subsystems/eps.yaml:cell_efficiency
+        compare: ">="
+        threshold: 0.295
+
+  - id: SSR-TTC-001
+    level: subsystem
+    text: >-
+      The S-band transmitter shall support telemetry rates of 1, 16 and 128 kbit/s.
+    parent: [SR-DAT-001]
+    method: [T]
+    owner: TTC
+    config:
+      - key: subsystems/ttc.yaml:tm_rate_hi_bps
+        compare: "=="
+        threshold: "128000 bps"
+
+  - id: SSR-TTC-002
+    level: subsystem
+    text: >-
+      The S-band transmitter shall draw no more than 11.0 W at HIGH power.
+    parent: [SR-PWR-001]
+    method: [T]
+    owner: TTC
+    config:
+      - key: subsystems/eps.yaml:transponder_hi_power_w
+        compare: "<="
+        threshold: "11.0 W"
+
+  - id: SSR-AOCS-001
+    level: subsystem
+    text: >-
+      In NOMINAL mode the closed-loop pointing error shall not exceed 0.020 deg (1 sigma).
+    parent: [SR-AOCS-001]
+    method: [A, T]
+    owner: AOCS
+    config:
+      - key: subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg
+        compare: "<="
+        threshold: "0.02 deg"
+
+  - id: SSR-PROP-001
+    level: subsystem
+    text: >-
+      The propulsion module shall be loaded with no less than 0.400 kg of propellant.
+    parent: [SR-DV-001]
+    method: [I]
+    owner: PROP
+    config:
+      - key: subsystems/prop.yaml:propellant_mass_kg
+        compare: ">="
+        threshold: "0.4 kg"
+
+  - id: SSR-PROP-002
+    level: subsystem
+    text: >-
+      The thruster specific impulse shall be no less than 196 s at end-of-life tank pressure.
+    parent: [SR-DV-001]
+    method: [T]
+    owner: PROP
+    config:
+      - key: subsystems/prop.yaml:isp_eol_s
+        compare: ">="
+        threshold: "196 s"
+
+  - id: SSR-TCS-001
+    level: subsystem
+    text: >-
+      The battery heater shall provide no less than 8.0 W.
+    parent: [SR-THM-001]
+    method: [T]
+    owner: TCS
+    config:
+      - number: "Heater: battery"
+        compare: ">="
+        threshold: 8.0
+
+  - id: SSR-TCS-002
+    level: subsystem
+    text: >-
+      The on-board computer heater shall switch on below -10 C.
+    parent: []
+    method: [T]
+    owner: TCS
+
+  - id: SSR-STR-001
+    level: subsystem
+    text: >-
+      The structure shall be sized with sufficient stiffness for the launch environment.
+    parent: [SR-STR-001]
+    method: [A, T]
+    owner: STR
+    tbx: [{kind: TBD}]
+
+  - id: IR-EPS-001
+    level: interface
+    text: >-
+      The unregulated bus delivered to every user shall lie between 24.0 V and 33.6 V.
+    parent: [SR-PWR-001]
+    method: [T]
+    owner: EPS
+    config:
+      - keys: [subsystems/eps.yaml:battery.soc_0_v, subsystems/eps.yaml:battery.soc_100_v]
+        compare: range
+        threshold: ["24.0 V", "33.6 V"]
+
+  - id: IR-PL-001
+    level: interface
+    text: >-
+      The EPS shall supply the imager from a 5.0 V regulated rail rated for at least 5.5 W.
+    parent: [SSR-PL-002]
+    method: [T]
+    owner: EPS
+    tbx: [{kind: TBC, closed_at: PDR}]
+    config:
+      - key: subsystems/eps.yaml:payload_power_w
+        compare: "=="
+        threshold: "5.5 W"
+
+  - id: IR-TTC-001
+    level: interface
+    text: >-
+      The S-band uplink shall be at 2025.0 MHz and the downlink at 2200.0 MHz.
+    parent: [SR-LNK-001]
+    method: [T]
+    owner: TTC
+    config:
+      - key: subsystems/ttc.yaml:dl_freq_mhz
+        compare: "=="
+        threshold: "2200 MHz"
+
+  - id: IR-GS-001
+    level: interface
+    text: >-
+      Each ground station shall provide an S-band G/T of no less than 18.5 dB/K.
+    parent: [SR-LNK-001]
+    method: [A]
+    owner: GND
+    config:
+      - derive: "min(pluck(gs, 'g_t_db'))"
+        raw_refs: {gs: "planning/ground_stations.yaml:ground_stations"}
+        compare: ">="
+        threshold: 18.5
+
+  - id: IR-AOCS-001
+    level: interface
+    text: >-
+      The star tracker shall deliver attitude quaternions to the on-board computer at 4 Hz.
+    parent: [SR-AOCS-001]
+    method: []
+    owner: AOCS
+    tbx: [{kind: TBC, closed_at: CDR}]
+
+  - id: IR-LV-001
+    level: interface
+    text: >-
+      The spacecraft shall fit the 6U dispenser envelope of the launch service agreement.
+    parent: [SR-MASS-001]
+    method: [I]
+    owner: SYS
+    tbx: [{kind: TBD, closed_at: PDR}]
+
+  - id: OR-001
+    level: operations
+    text: >-
+      The spacecraft shall not transmit until 1800 s after separation.
+    parent: [MR-006]
+    method: [T, D]
+    owner: SYS
+    config:
+      - key: simulation.yaml:phases.separation_timer_s
+        compare: "=="
+        threshold: "1800 s"
+
+  - id: OR-002
+    level: operations
+    text: >-
+      After 24 h without a valid telecommand the spacecraft shall switch to the redundant transponder.
+    parent: [SR-RED-001]
+    method: [T]
+    owner: TTC
+    config:
+      - key: subsystems/ttc.yaml:cmd_loss_switch_timeout_s
+        compare: "=="
+        threshold: "24 h"
+
+  - id: OR-003
+    level: operations
+    text: >-
+      Every operations procedure shall be run on the simulator before the operational readiness review.
+    parent: [MR-003]
+    method: [D]
+    owner: OPS
+    config:
+      - derive: "len(p)"
+        raw_refs: {p: "procedures/procedure_index.yaml:procedures"}
+        compare: "=="
+        threshold: 73
+
+  - id: OR-004
+    level: operations
+    text: >-
+      The ground segment shall be able to command the disposal burns and passivation from any one station.
+    parent: [MR-004]
+    method: [D, R]
+    owner: OPS
+    config:
+      - manual: "procedure NOM-014; EOL cards"

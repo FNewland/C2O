@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-01",
+ "12A": {
+  "trl": {
+   "Imager (custom pushbroom, cooled FPA)": {
+    "SRR": 4,
+    "PDR": 5,
+    "CDR": 6
+   },
+   "Propulsion module (1U green monoprop)": {
+    "SRR": 6,
+    "PDR": 6,
+    "CDR": 7
+   },
+   "AOCS suite": {
+    "SRR": 7,
+    "PDR": 8,
+    "CDR": 8
+   },
+   "EPS (wings, SADA, battery)": {
+    "SRR": 8,
+    "PDR": 8,
+    "CDR": 9
+   },
+   "OBC, S-band, UHF beacon": {
+    "SRR": 8,
+    "PDR": 9,
+    "CDR": 9
+   }
+  },
+  "gaps": {
+   "NPR 7120.5F (TRL 6 by PDR)": [
+    {
+     "unit": "Imager (custom pushbroom, cooled FPA)",
+     "trl": 5
+    }
+   ],
+   "ECSS-E-HB-11A (TRL 6 to enter Phase C)": [
+    {
+     "unit": "Imager (custom pushbroom, cooled FPA)",
+     "trl": 5
+    }
+   ],
+   "GAO-20-48G (TRL 7 by PDR preferred)": [
+    {
+     "unit": "Imager (custom pushbroom, cooled FPA)",
+     "trl": 5
+    },
+    {
+     "unit": "Propulsion module (1U green monoprop)",
+     "trl": 6
+    }
+   ]
+  },
+  "sys_min": {
+   "SRR": 4,
+   "PDR": 5,
+   "CDR": 6
+  }
+ },
+ "12A_sched": {
+  "base": {
+   "PDR": 27.0,
+   "CDR": 62.0,
+   "QR": 106.0,
+   "AR": 122.0
+  },
+  "held": {
+   "PDR": 44.0,
+   "CDR": 79.0,
+   "QR": 123.0,
+   "AR": 139.0
+  },
+  "slip_ar": 17.0,
+  "margin": 8.0,
+  "late": 9.0,
+  "delta_pdr_wk": 44.0,
+  "delta_pdr_date": "2024-11-11"
+ },
+ "12B": {
+  "I_tot": 815.91328,
+  "isp_mean": 208.0,
+  "wet": 1.5499999999999998,
+  "soa": [
+   {
+    "name": "NanoAvionics EPSS C1K",
+    "prop": "IADN blend",
+    "I_kNs": 0.4,
+    "bound": ">",
+    "wet": 1.2,
+    "env": "1.3U",
+    "pmi": "F"
+   },
+   {
+    "name": "Busek BGT-X5 System",
+    "prop": "ASCENT",
+    "I_kNs": 0.57,
+    "bound": "=",
+    "wet": 1.5,
+    "env": "1U",
+    "pmi": "D"
+   },
+   {
+    "name": "Moog monoprop module",
+    "prop": "green or hydrazine",
+    "I_kNs": 0.5,
+    "bound": "=",
+    "wet": 1.0,
+    "env": "1U",
+    "pmi": "D"
+   },
+   {
+    "name": "Aerojet Rocketdyne MPS-130 (1U)",
+    "prop": "ASCENT",
+    "I_kNs": 1.1,
+    "bound": "=",
+    "wet": 1.7,
+    "env": "1U",
+    "pmi": "D"
+   }
+  ],
+  "ratio_to_flight": 2.0397831999999996,
+  "ns_per_kg": {
+   "eosat": 526.395664516129,
+   "c1k": 333.33333333333337,
+   "bgt": 380.0,
+   "mps": 647.0588235294118
+  }
+ },
+ "problems": {
+  "I_bol": 862.9852,
+  "I_bol_ratio": 1.0576923076923077,
+  "P7_I": 1054.214875,
+  "P8_slip": 11.0,
+  "P8_late": 3.0,
+  "P8_pdr_week": 38.0,
+  "P8_pdr_date": "2024-09-30"
+ }
+}

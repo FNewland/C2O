@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d1-eosat3u-phase-a-mass-margin
+title: D1 EOSat-3U Phase A mass budget, all items new design (20 %), 20 % system, against 6.00 kg
+method: c2o_se_trace.benchfns:mass_budget_phase_a
+inputs: {items: ["1.50 kg", "0.75 kg", "0.55 kg", "0.25 kg", "0.08 kg", "0.05 kg", "0.35 kg", "0.15 kg"],
+         allocation: "6.00 kg", category: D, phase: A, policy: d1_table_8_4, output: margin}
+output_unit: "%"
+expected: 11.7
+tolerance: {abs: 0.05}
+citation: "Concurrent Spacecraft Design (books/D1, CC BY 4.0), §8.4.2 worked example 'EOSat-3U mass budget (Phase A)': CBE 3.68 kg, MEV 4.42 kg, + 20 % = 5.30 kg, margin 0.70 kg (11.7 %)"
+date_checked: 2026-12-04
+status: V
+note: "Published open case (D1, Table 8.4 policy). Computed 11.68 %; the book prints one decimal."

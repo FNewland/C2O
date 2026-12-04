@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: v1-obc-pf-hot
+title: EOSAT-1 OBC protoflight TVAC hot plateau, predicted +33 C, GEVS +-10 C
+method: c2o_testlevels.thermal:gevs_test_range
+inputs: {pred_lo: "-12.6 degC", pred_hi: "33 degC", model: protoflight}
+input_dims: {pred_lo: temperature, pred_hi: temperature}
+output_index: 1
+output_unit: degC
+expected: 43.0
+tolerance: {abs: 1.0e-9}
+citation: "consistency with books/V1 NUMBERS H3.2"
+date_checked: 2026-12-01
+status: consistency

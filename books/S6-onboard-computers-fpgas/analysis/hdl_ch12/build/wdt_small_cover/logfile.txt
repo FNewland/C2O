@@ -1,0 +1,27 @@
+SBY  4:08:54 [wdt_small_cover] Removing directory '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt_small_cover'.
+SBY  4:08:54 [wdt_small_cover] Copy '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt.v' to '/home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/analysis/hdl_ch12/build/wdt_small_cover/src/wdt.v'.
+SBY  4:08:54 [wdt_small_cover] engine_0: smtbmc z3
+SBY  4:08:54 [wdt_small_cover] base: starting process "cd wdt_small_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  4:08:55 [wdt_small_cover] base: finished (returncode=0)
+SBY  4:08:55 [wdt_small_cover] prep: starting process "cd wdt_small_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  4:08:56 [wdt_small_cover] prep: finished (returncode=0)
+SBY  4:08:56 [wdt_small_cover] smt2: starting process "cd wdt_small_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  4:08:57 [wdt_small_cover] smt2: finished (returncode=0)
+SBY  4:08:57 [wdt_small_cover] engine_0: starting process "cd wdt_small_cover; yosys-smtbmc -s z3 --presat -c --noprogress -t 40  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Solver: z3
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at wdt: wdt.v:63.27-63.49 (_witness_.check_wdt_v_63_cover_114)
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  4:08:57 [wdt_small_cover] engine_0: ##   0:00:00  Status: passed
+SBY  4:08:57 [wdt_small_cover] engine_0: finished (returncode=0)
+SBY  4:08:57 [wdt_small_cover] engine_0: Status returned by engine: pass
+SBY  4:08:57 [wdt_small_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY  4:08:57 [wdt_small_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  4:08:57 [wdt_small_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY  4:08:57 [wdt_small_cover] summary: cover trace: wdt_small_cover/engine_0/trace0.vcd
+SBY  4:08:57 [wdt_small_cover] summary:   reached cover statement wdt._witness_.check_wdt_v_63_cover_114 at wdt.v:63.27-63.49 step 1
+SBY  4:08:57 [wdt_small_cover] DONE (PASS, rc=0)

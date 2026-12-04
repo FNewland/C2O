@@ -19,7 +19,7 @@
 #                  SpaceCDF's AI advisor (ground VM; optional: no version =
 #                  SpaceCDF runs in manual mode)
 #   c2o-voice-secret, c2o-voice-host, c2o-voice-instructors, c2o-instructors,
-#   c2o-video-reviewers
+#   c2o-video-reviewers, c2o-draft-reviewers
 #                  voice loops (ground VM; optional): the LiveKit key pair the
 #                  MCS signs tokens with, the voice server's name, and the
 #                  accounts with the instructor role -> sim/docker/voice.env
@@ -197,6 +197,8 @@ write_env() {
         # Course-video narration reviewers (c2o.env VIDEO_REVIEWERS): the
         # review pages under /videos/<id>/review, besides the instructors.
         echo "SMO_VIDEO_REVIEWERS=$(printf '%s' "$(attr c2o-video-reviewers)" | tr -cd 'A-Za-z0-9._%+@ -')"
+        # Draft-book reviewers (c2o.env DRAFT_REVIEWERS): /drafts, besides the instructors.
+        echo "SMO_DRAFT_REVIEWERS=$(printf '%s' "$(attr c2o-draft-reviewers)" | tr -cd 'A-Za-z0-9._%+@ -')"
         # Console seats (WP10): the IAP audiences the MCS accepts when it
         # verifies X-Goog-IAP-JWT-Assertion (setup.sh writes the metadata).
         # Empty = every command is refused until setup.sh has been rerun.
@@ -342,6 +344,27 @@ videos() {
     say "videos: $(find "$mp/videos" -maxdepth 1 -mindepth 1 -type d ! -name h5p-libraries | wc -l | tr -d ' ') published, $(du -sh "$mp/videos" | cut -f1)"
 }
 
+# drafts TARBALL: replace workspace/drafts in the ground workspace volume (the welcome page
+# serves it at /drafts, to instructors and DRAFT_REVIEWERS only) with the tarball made by
+# `c2o drafts push`. Same rename swap as videos; review notes (workspace/draft-review) stay.
+drafts() {
+    local tgz="${1:-}" mp
+    [ "$ROLE" = ground ] || die "drafts: run this on the ground VM"
+    [ -s "$tgz" ] || die "drafts: no tarball at '$tgz'"
+    mp="$(docker volume inspect -f '{{.Mountpoint}}' "${VOL_PREFIX}ground-workspace" 2>/dev/null)" \
+        || die "drafts: the ground-workspace volume does not exist yet (start the ground services once)"
+    rm -rf "$mp/drafts.new" "$mp/drafts.old"
+    mkdir -p "$mp/drafts.new"
+    tar -xzf "$tgz" -C "$mp/drafts.new" --no-same-owner
+    [ -f "$mp/drafts.new/catalog.json" ] || { rm -rf "$mp/drafts.new"; die "drafts: the tarball has no catalog.json"; }
+    chown -R 10001:10001 "$mp/drafts.new"
+    chmod -R u+rwX,g+rX,o-rwx "$mp/drafts.new"
+    [ -d "$mp/drafts" ] && mv "$mp/drafts" "$mp/drafts.old"
+    mv "$mp/drafts.new" "$mp/drafts"
+    rm -rf "$mp/drafts.old" "$tgz"
+    say "drafts: $(find "$mp/drafts" -maxdepth 1 -mindepth 1 -type d | wc -l | tr -d ' ') volumes, $(du -sh "$mp/drafts" | cut -f1)"
+}
+
 vol_kb() {  # vol_kb VOLUME -> size in KiB, or nothing if the volume does not exist
     local mp
     mp="$(docker volume inspect -f '{{.Mountpoint}}' "$VOL_PREFIX$1" 2>/dev/null)" || return 0
@@ -452,7 +475,9 @@ case "$ACTION" in
         shift; clean "$@" ;;
     videos)
         shift; videos "$@" ;;
+    drafts)
+        shift; drafts "$@" ;;
     *)
-        die "usage: vm-bootstrap.sh [boot|refresh|rotate|update|down|sizes|clean WHAT...|videos TARBALL]" ;;
+        die "usage: vm-bootstrap.sh [boot|refresh|rotate|update|down|sizes|clean WHAT...|videos TARBALL|drafts TARBALL]" ;;
 esac
 say "done ($ACTION, role $ROLE, $MY_IP)"

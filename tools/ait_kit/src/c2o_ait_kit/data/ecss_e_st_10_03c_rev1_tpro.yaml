@@ -1,0 +1,28 @@
+schema: c2o.ait_kit.drd/1
+id: tpro
+drd: Test procedure (TPRO)
+document: ECSS-E-ST-10-03C Rev.1, Space engineering - Testing, 31 May 2022
+annex: "C, clause C.2.1 Scope and contents"
+url: "https://ecss.nl/wp-content/uploads/2022/05/ECSS-E-ST-10-03-Rev.1(31May2022).pdf"
+page: https://ecss.nl/standard/ecss-e-st-10-03c-rev-1-testing-31-may-2022/
+status: V
+date_checked: 2026-12-04
+note: >
+  Headings read from the open PDF on 2026-12-04 (WebFetch). The ecss.nl page labels the Annex C
+  .docx "Test-report-TPRO"; the standard's own text calls Annex C the test procedure DRD. Titles
+  below are the DRD's; the one-line summaries are this tool's wording, not ECSS text.
+headings:
+  - {n: 1, key: introduction, title: Introduction, items: "purpose, objective, content and reason; open issues, assumptions, constraints"}
+  - {n: 2, key: documents, title: Applicable and reference documents, items: "list of applicable and reference documents"}
+  - {n: 3, key: definitions, title: Definitions and abbreviations, items: "glossary and abbreviations"}
+  - {n: 4, key: req_mapping, title: Requirements mapping w.r.t. the TSPE, items: "mapping matrix of test specification requirements to steps"}
+  - {n: 5, key: item_under_test, title: Item under test, items: "configuration, deviations, software version"}
+  - {n: 6, key: setup, title: Test set-up, items: "description of the set-up"}
+  - {n: 7, key: gse, title: GSE and test tools required, items: "GSE and tools including script, software and database versions"}
+  - {n: 8, key: instrumentation, title: Test instrumentation, items: "instrumentation, measurement uncertainties, fixtures"}
+  - {n: 9, key: facility, title: Test facility, items: "facility and data handling system"}
+  - {n: 10, key: conditions, title: Test conditions, items: "standards, levels, durations, tolerances, data acquisition and reduction"}
+  - {n: 11, key: documentation, title: Documentation, items: "how documentation supports the test"}
+  - {n: 12, key: participants, title: Participants, items: "responsibilities and resources"}
+  - {n: 13, key: constraints, title: Test constraints and operations, items: "safety and hazards, rules for changes and reporting, PA/QA, placeholders for variations and anomalies"}
+  - {n: 14, key: steps, title: Step-by-step procedure, items: "steps with expected results, tolerances, pass/fail criteria, QA witness points; automated procedures documented for consistency checks"}

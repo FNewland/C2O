@@ -1,0 +1,7 @@
+# L1 — Changes, Chapter 13 (drafting pass L1d, 2026-12-01 to 2026-12-03)
+
+- Wrote `chapters/13_operating_under_licence.md` (≈6 600 words): §13.1 conditions to artefacts (Table 13.1) and flight rules FR-1 to FR-6; §13.2 Worked example 13.1, the licence-driven operations calendar (Table 13.2, Fig 13.1), review-plan clash, event-driven reports (Table 13.3) and RSSSR Schedule 2 penalties; §13.3 amendments (sixth-station example); §13.4 interference card; §13.5 close-out (Table 13.4, extends O1 Table 19.2); §13.6 findings; §13.7 verification; 7 problems with answers.
+- Script `analysis/ch13_ops_calendar.py`; `NUMBERS_ch13.md`; `SOURCES_ch13.md` (RSSSR re-fetched; ss. 12, 15–17, 20–23 and Schedule 2 notes added). Figure `fig_L1_13_1_ops_calendar`.
+- Assumptions: operational at T-0 + 28 d (= D2 CRR); end of operational life T-0 + 2 yr; EOL planning decision 6 months earlier; decommissioning 14 days after.
+- Findings (final IDs): **L1-DR-19** D2's ELR (2028-08-21) is 183 days after the ISED notice must go; MCR precedes the final report by 17 days and the removal notice by ~4 years. **L1-DR-20** O1's EOL-003 omits RSSSR ss. 16–17 retention (earliest raw-data deletion 2029-11-20). The "no compliant PA setting" result (1 W still +9.2 to +21.8 dB) is merged into **L1-DR-03**.
+- Cross-chapter note: Ch 7 Problem 7.8 assumes commissioning ends at T-0 + 60 d (operational report 2026-11-09); Ch 13 uses T-0 + 28 d (2026-10-08). Both are labelled assumptions; the editor may align them.

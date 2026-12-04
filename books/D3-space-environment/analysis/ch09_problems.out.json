@@ -1,0 +1,24 @@
+{
+  "P9.1_debye_night_mm": 23.50818869682884,
+  "P9.1_debye_day_mm": 3.3245599281881235,
+  "P9.2_fraction": 0.8950257613394251,
+  "P9.2_phi_struct_V": -25.776741926575443,
+  "P9.3_phi_H_sphere_V": -0.7515986914132344,
+  "P9.4_auroral_min_per_orbit": 19.71784776902887,
+  "P9.5_thickness_peak_0p01_mm": 0.8278001043595966,
+  "P9.6_R_100cm2_ohm": 20000000.0,
+  "P9.6_R_1cm2_ohm": 2000000000.0,
+  "P9.7_tau_s": 309.8965734480001,
+  "P9.8_Vmax_Te0p3_V": 81.28983481117535,
+  "P9.9_Epen_1p5mm_MeV": 0.77673055234747,
+  "derived_text": {
+    "density_swing_F140_max_over_min": 81.50069865397255,
+    "median_ratio_F200_over_F70": 9.660575018379987,
+    "O_ion_thermal_speed_0p1eV_m_s": 1098.2106580655238,
+    "mass_ratio_Oplus_to_e": 29166.215843998318,
+    "area_where_1e7_rule_equals_eq11_cm2": 200.0,
+    "array_closed_vs_numeric_pct": 0.5882875477773775,
+    "ch03_AE8MAX_gt1p5MeV_orbit_avg_cm2_s": 1068.3566371191796,
+    "ch09_AE8MAX_gt1p4996MeV_orbit_avg_cm2_s": 1066.802649611128
+  }
+}

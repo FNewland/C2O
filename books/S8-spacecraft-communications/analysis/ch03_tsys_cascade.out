@@ -1,0 +1,46 @@
+{
+  "antenna_temperature": {
+    "earth_angular_radius_deg": 67.74075161143017,
+    "nadir_patch_earth_fraction": 0.8422519288123945,
+    "nadir_patch_ta_k": 245.83054006747048,
+    "zenith_patch_earth_fraction": 0.029533247468753434,
+    "zenith_patch_ta_k": 18.269309291250966,
+    "pattern_integral_over_2": 1.051268289317998,
+    "assumed_t_earth_k": 290.0,
+    "assumed_t_sky_k": 10.0
+  },
+  "E5_290K": {
+    "t_ant_k": 290.0,
+    "t_rx_k": 359.2291301848184,
+    "tsys_rx_input_k": 649.2291301848184,
+    "tsys_antenna_port_k": 728.447065137778,
+    "gt_rx_input_dbk": -25.62397997898956,
+    "gt_antenna_port_dbk": -25.62397997898956
+  },
+  "nadir_patch_computed": {
+    "t_ant_k": 245.83054006747048,
+    "t_rx_k": 359.2291301848184,
+    "tsys_rx_input_k": 609.8630575830906,
+    "tsys_antenna_port_k": 684.2776052052486,
+    "gt_rx_input_dbk": -25.352323267931318,
+    "gt_antenna_port_dbk": -25.352323267931318
+  },
+  "manual_800K": {
+    "gt_dbk": -26.030899869919438,
+    "tsys_dbk": 29.030899869919438
+  },
+  "e5_vs_manual_db_at_port": 0.4069198909298777,
+  "e5_vs_manual_db_rx_input": 0.9069198909298777,
+  "friis": {
+    "t_lna_k": 92.29445418135803,
+    "t_following_k": 2610.0,
+    "t_cascade_k": 133.6601665045931,
+    "nf_cascade_db": 1.6461963466353382,
+    "nf_if_no_lna_db": 10.0,
+    "nf_with_1p8db_ahead_db": 3.446196346635338
+  },
+  "checks": {
+    "loss_0db_gives_tsys_ta_plus_trx": 649.2291301848184,
+    "uniform_earth_fill_gives_290": 290.0
+  }
+}

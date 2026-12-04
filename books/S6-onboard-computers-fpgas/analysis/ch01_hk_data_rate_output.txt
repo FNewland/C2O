@@ -1,0 +1,47 @@
+Table 1.x  EOSAT-1 HK structures (hk_structures.yaml)
+SID name                    dt/s npar data/B pkt/B    bit/s
+  1 EPS                        1   52     86   104    832.0
+  8 EPS Power Management       8   15     27    45     45.0
+  2 AOCS                       4   76    134   152    304.0
+  3 TCS                       60   18     31    49      6.5
+  4 Platform                   8   36     69    87     87.0
+  5 Payload                    8   29     56    74     74.0
+  6 TTC                        8   25     47    65     65.0
+  7 AOCS_DETERMINATION         4   42     82   100    200.0
+  9 PROP                       8   23     40    58     58.0
+ 11 Beacon                    30    7     10    28      7.5
+ 12 GPS_NAV                    8   12     40    58     58.0
+
+All 11 SIDs enabled            :   1737.0 bit/s  =  18.76 MB/day
+Application SIDs (no beacon)   :   1729.5 bit/s  =  18.68 MB/day
+Default enabled [1, 11]       :    839.5 bit/s  =   9.07 MB/day
+
+Check: SID 2 packet = 152 octets; pus_services.yaml comment says 152 -> pass
+Check: 198720 packets/day x mean 94.4 B = 18.76 MB/day (vs 18.76)
+
+Manual 04 §5 mode table
+  NOMINAL     1.00 Hz x 256 B =  2048.0 bit/s = 22.1184 MB/day
+  SAFE        0.10 Hz x 128 B =   102.4 bit/s =  1.1059 MB/day
+  Bootloader  0.01 Hz x  64 B =     5.1 bit/s =  0.0553 MB/day
+
+Beacon: config 30 s x 28 B = 7.47 bit/s; manual 04 §3.2/§5 says 0.01 Hz (100 s) x 64 B = 5.12 bit/s -> rate ratio 3.33, size ratio 2.3
+
+HK store: 18000 packets / 2.267 packets/s = 2.21 h of history (1.64 MiB used of 4 MiB)
+HK store with default SIDs [1, 11]: 4.84 h
+
+Clock: 12.0 ppm -> 1.037 s/day; 1.0 s reached after 23.1 h
+Orbit period 5669.3 s; orbits/day 15.24
+HK history 132 min vs max contact gap 79.3 min -> ratio 1.67
+HK store, all 11 SIDs: 2.300 packets/s -> 2.17 h = 130 min (1.62 MiB used); ratio to max gap 1.64
+HK generated in one max gap (all app SIDs): 1029 kB
+
+Problems
+P1.1 NOMINAL 22.12 MB/day; SAFE 1.11 MB/day; all config SIDs 18.76 MB/day
+P1.3 TCS at 8 s: 49.0 bit/s instead of 6.5; total 1779.5 bit/s
+P1.4 AOCS SIDs 2 and 7 at 2 s: 2.767 packets/s -> HK store 1.81 h
+P1.7 beacons in an 8-min pass: config 16, manual 0.01 Hz 4.8
+P1.8 unit at +2 sigma (20 ppm) reaches 1 s in 13.9 h
+
+Worst case store: 18000 x 152 octets = 2.74 MB (partition 4.19 MB)
+Manual NOMINAL / config total = 1.179
+R-OBC-02 threshold 1.5 x 79.3 = 119 min

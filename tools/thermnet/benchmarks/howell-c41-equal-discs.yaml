@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: howell-c41-equal-discs
+title: 'Parallel coaxial discs, r1 = r2 = separation (Howell C-41): (3 - sqrt 5)/2'
+method: c2o_thermnet.viewfactor:coaxial_discs
+inputs:
+  r1: 1 m
+  r2: 1 m
+  a: 1 m
+input_dims:
+  r1: length
+  r2: length
+  a: length
+output_unit: ''
+expected: 0.381966011
+tolerance:
+  abs: 1.0e-09
+citation: Howell, J. R., A Catalog of Radiation Heat Transfer Configuration Factors, 2nd ed. (web), University of Texas at
+  Austin, case C-41 (R = r/a, X = 1 + (1 + R2^2)/R1^2); F = (X - sqrt(X^2 - 4 (R2/R1)^2))/2 as printed in Yovanovich, M. M.,
+  ME 353 Heat Transfer 1, view factor worksheet (Table 13.2, Figs. 13.4-13.6), University of Waterloo
+url: http://www.thermalradiation.net/sectionc/C-41.html
+status: V
+note: Variables read on the Howell page and the full formula text on the Waterloo worksheet, 2026-12-04.
+date_checked: '2026-12-04'

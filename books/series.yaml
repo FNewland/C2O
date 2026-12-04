@@ -82,3 +82,225 @@ volumes:
     isbn:
       en: {print: "978-1-0697553-8-4", ebook: "978-1-0697553-9-1"}
     pdf: {en: Space_Situational_Awareness_Analysis}
+
+  # First drafts (Dec 2026): listed only in draft builds (status draft).
+  - id: D2
+    folder: D2-space-systems-engineering
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#c55a11"
+    languages: [en]
+    title: {en: "Space Systems Engineering Through the Lifecycle"}
+    subtitle: {en: "An Open Textbook on Running a Spacecraft Project from Requirements to Disposal"}
+    about: {en: "How a team keeps a spacecraft’s technical baseline coherent from requirements to disposal: requirements and traceability, MBSE, interfaces, configuration control, reviews, risk, cost and schedule, and the ECSS and NASA processes."}
+    isbn: {}
+    pdf: {en: "Space_Systems_Engineering_Through_the_Lifecycle_DRAFT"}
+
+  - id: D3
+    folder: D3-space-environment
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#c55a11"
+    languages: [en]
+    title: {en: "The Space Environment and Its Effects"}
+    subtitle: {en: "An Open Textbook for Spacecraft Engineers"}
+    about: {en: "The environment a spacecraft meets and what it does to the hardware: radiation dose and single events, displacement damage, plasma and charging, vacuum and outgassing, atomic oxygen, thermal loads, micrometeoroids and debris."}
+    isbn: {}
+    pdf: {en: "The_Space_Environment_and_Its_Effects_DRAFT"}
+
+  - id: D4
+    folder: D4-product-assurance-reliability
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#c55a11"
+    languages: [en]
+    title: {en: "Product Assurance and Reliability"}
+    subtitle: {en: "An Open Textbook on Dependability, Safety and Quality for Small Spacecraft"}
+    about: {en: "How a small spacecraft is made dependable: FMECA and fault trees, reliability prediction and redundancy, EEE parts and COTS policy, materials and processes, software assurance and safety."}
+    isbn: {}
+    pdf: {en: "Product_Assurance_and_Reliability_DRAFT"}
+
+  - id: S1
+    folder: S1-spacecraft-structures
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "Spacecraft Structures"}
+    subtitle: {en: "Design, Analysis and Test"}
+    about: {en: "Loads, load paths, materials and margins; hand analysis and finite elements; modal, random and shock response; joints, mechanisms and deployables; and structural test."}
+    isbn: {}
+    pdf: {en: "Spacecraft_Structures_DRAFT"}
+
+  - id: S2
+    folder: S2-spacecraft-thermal-control
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "Spacecraft Thermal Control"}
+    subtitle: {en: "Design, Analysis and Test"}
+    about: {en: "The orbital thermal environment, heat balance, coatings, MLI, heaters and radiators, thermal network models, margins, and thermal-vacuum and thermal-balance testing."}
+    isbn: {}
+    pdf: {en: "Spacecraft_Thermal_Control_DRAFT"}
+
+  - id: S3
+    folder: S3-spacecraft-power-systems
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "Spacecraft Power Systems"}
+    subtitle: {en: "An Open Textbook on the Electrical Power System of a Small Spacecraft"}
+    about: {en: "Solar cells and arrays, lithium-ion batteries, conditioning and distribution, protection, energy balance, ageing, and power-system test and operations."}
+    isbn: {}
+    pdf: {en: "Spacecraft_Power_Systems_DRAFT"}
+
+  - id: S4
+    folder: S4-attitude-determination-control
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "Attitude Determination and Control"}
+    subtitle: {en: "An Open Textbook on the AOCS of a Small Spacecraft"}
+    about: {en: "Sensors and actuators, attitude estimation, control laws, pointing budgets, detumble and safe modes, and hardware-in-the-loop, air-bearing and Helmholtz-cage test."}
+    isbn: {}
+    pdf: {en: "Attitude_Determination_and_Control_DRAFT"}
+
+  - id: S5
+    folder: S5-orbit-determination-control-propulsion
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "Orbit Determination, Orbit Control and Propulsion"}
+    subtitle: {en: "An Open Textbook for Small Spacecraft"}
+    about: {en: "Own-spacecraft orbit determination, orbit design, manoeuvres and Δv, station-keeping and collision avoidance, propulsion from cold gas to electric, and disposal."}
+    isbn: {}
+    pdf: {en: "Orbit_Determination_Orbit_Control_and_Propulsion_DRAFT"}
+
+  - id: S6
+    folder: S6-onboard-computers-fpgas
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "On-board Computers: Hardware and FPGAs"}
+    subtitle: {en: "An Open Textbook for Small Spacecraft"}
+    about: {en: "Processor and OBC architectures, memory and buses, radiation mitigation with EDAC, TMR, scrubbing and watchdogs, FPGAs and space-grade parts, board design and hardware test."}
+    isbn: {}
+    pdf: {en: "On-board_Computers_Hardware_and_FPGAs_DRAFT"}
+
+  - id: S7
+    folder: S7-flight-software
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "Flight Software"}
+    subtitle: {en: "Processor and FPGA: An Open Textbook on the On-Board Software and Logic of a Small Spacecraft"}
+    about: {en: "Flight software architecture, RTOS and frameworks, PUS services, on-board FDIR and time, HDL design and verification, and software assurance to ECSS-E-ST-40 and Q-ST-80."}
+    isbn: {}
+    pdf: {en: "Flight_Software_DRAFT"}
+
+  - id: S8
+    folder: S8-spacecraft-communications
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#4a9ee0"
+    languages: [en]
+    title: {en: "Spacecraft Communications"}
+    subtitle: {en: "Transceivers and Antennas"}
+    about: {en: "On-board radios, modulation and coding, antenna design from patches to deployables, the spacecraft side of the link budget, spectrum rules and RF test."}
+    isbn: {}
+    pdf: {en: "Spacecraft_Communications_DRAFT"}
+
+  - id: P1
+    folder: P1-optical-payloads
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#a874e0"
+    languages: [en]
+    title: {en: "Optical Payloads"}
+    subtitle: {en: "Designing, Calibrating and Flying an Earth-Observation Imager"}
+    about: {en: "Earth-observation optical design, detectors, radiometry and SNR, MTF and GSD, calibration, the payload data chain and optical test."}
+    isbn: {}
+    pdf: {en: "Optical_Payloads_DRAFT"}
+
+  - id: P2
+    folder: P2-rf-payloads
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#a874e0"
+    languages: [en]
+    title: {en: "RF Payloads"}
+    subtitle: {en: "An Open Textbook on Radio-Frequency Payloads for Small Satellites"}
+    about: {en: "AIS and ADS-B receivers, spectrum monitoring, radio occultation, radiometers and small-satellite SAR: their design, calibration, test and operation."}
+    isbn: {}
+    pdf: {en: "RF_Payloads_DRAFT"}
+
+  - id: V1
+    folder: V1-assembly-integration-test
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#d9a520"
+    languages: [en]
+    title: {en: "Assembly, Integration and Test"}
+    subtitle: {en: "An Open Textbook on Verifying and Shipping a Small Spacecraft"}
+    about: {en: "Verification planning, the AIT flow, cleanrooms and ESD, vibration, shock, thermal-vacuum and EMC campaigns, test standards and test readiness."}
+    isbn: {}
+    pdf: {en: "Assembly_Integration_and_Test_DRAFT"}
+
+  - id: V2
+    folder: V2-launch-interfaces-procurement
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#d9a520"
+    languages: [en]
+    title: {en: "Launch: Interfaces and Procurement"}
+    subtitle: {en: "An Open Textbook on Getting a Small Spacecraft to Orbit"}
+    about: {en: "Choosing a launch, reading a user’s guide, the launch environment, dispensers and separation, ICDs, procurement, safety, batteries, the launch campaign and first contact."}
+    isbn: {}
+    pdf: {en: "Launch_Interfaces_and_Procurement_DRAFT"}
+
+  - id: L1
+    folder: L1-space-law-licensing-export
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#5fb04a"
+    languages: [en]
+    title: {en: "Space Law, Licensing and Export Control"}
+    subtitle: {en: "An Open Textbook on Authorising and Operating a Small Spacecraft"}
+    about: {en: "Space treaties, registration, radio regulation and ITU filing, Canadian licensing of radio and remote sensing, export control, liability and insurance."}
+    isbn: {}
+    pdf: {en: "Space_Law_Licensing_and_Export_Control_DRAFT"}
+
+  - id: L2
+    folder: L2-space-sustainability
+    status: draft
+    date: {en: "First draft, December 2026"}
+    authors: ["Franz Newland"]
+    accent: "#5fb04a"
+    languages: [en]
+    title: {en: "Space Sustainability"}
+    subtitle: {en: "An Open Textbook on Designing, Operating and Disposing of Spacecraft Responsibly"}
+    about: {en: "Debris mitigation rules, orbital lifetime, design for disposal, passivation and re-entry, collision avoidance, orbital capacity, dark and quiet skies, and lifecycle impacts."}
+    isbn: {}
+    pdf: {en: "Space_Sustainability_DRAFT"}

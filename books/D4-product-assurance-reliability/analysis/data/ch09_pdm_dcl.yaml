@@ -1,0 +1,135 @@
+# EOSAT-1 PDM board (path A; path B identical) -- declared components list, Chapter 9 worked example.
+# Ratings and grades are taken from the manufacturers' public product pages, read 2026-12-01
+# (URLs in analysis/SOURCES_ch09.md). "unverified" means the item must be confirmed from the
+# data sheet before CDR; the checker treats it as an open item, never as compliant.
+schema: d4.dcl/1
+unit: PDM-A
+policy_level: 2            # EXTENSION X5: Level 2 for OBC, PDM and battery protection
+unit_temp_c: [-20.0, 60.0] # ASSUMPTION A9-1: PDM shares the OBC unit band (tcs.yaml obc alarm)
+parts:
+  - ref: U1
+    part: LM5069
+    mfr: Texas Instruments
+    function: input hot-swap / inrush controller
+    family: microcircuit, linear (EEE-INST-002 M4, PEM)
+    quality: catalog
+    level: 3
+    package: plastic
+    qty: 1
+    temp_c: [-40, 125]
+    v_max_rec: 80.0
+    v_abs_max: 100.0
+    lead_finish: unverified
+    radiation_data: none
+  - ref: Q1
+    part: CSD19534Q5A
+    mfr: Texas Instruments
+    function: input pass MOSFET, N-channel 100 V
+    family: transistor, power MOSFET (EEE-INST-002 S1)
+    quality: catalog
+    level: 3
+    package: plastic
+    qty: 1
+    temp_c: [-55, 150]
+    v_max_rec: 100.0
+    v_abs_max: 100.0
+    lead_finish: unverified
+    radiation_data: none
+  - ref: U2-U8
+    part: TPS2663
+    mfr: Texas Instruments
+    function: eFuse, one per switchable line (lines 2-8)
+    family: microcircuit, mixed signal (EEE-INST-002 M4, PEM)
+    quality: catalog
+    level: 3
+    package: plastic
+    qty: 7
+    temp_c: [-40, 125]
+    v_max_rec: 60.0
+    v_abs_max: 67.0
+    lead_finish: unverified
+    radiation_data: none
+  - ref: U9-U17
+    part: INA901-SP
+    mfr: Texas Instruments
+    function: current-shunt monitor, one per line (lines 0-8)
+    family: microcircuit, linear (EEE-INST-002 M3, hermetic)
+    quality: QML-V (SMD 5962-18210)
+    level: 2
+    package: ceramic
+    qty: 9
+    temp_c: [-55, 125]
+    v_max_rec: 65.0
+    v_abs_max: 65.0
+    lead_finish: unverified
+    radiation_data: "RHA 50 krad(Si) low dose rate; SEL immune to 75 MeV cm2/mg at 125 C"
+  - ref: C1-C20
+    part: MLCC 1 uF 63 V X7R 1210
+    mfr: to be selected (procured to MIL-PRF-55681 style CDR)
+    function: bus and line decoupling
+    family: capacitor, ceramic (EEE-INST-002 C1)
+    quality: MIL-PRF-55681
+    level: 2
+    package: ceramic
+    qty: 20
+    temp_c: [-55, 125]
+    v_max_rec: 63.0
+    v_abs_max: 63.0
+    lead_finish: unverified
+    radiation_data: not required (passive)
+  - ref: R1-R40
+    part: thick-film chip resistor, RM style
+    mfr: to be selected (procured to MIL-PRF-55342)
+    function: dividers, pull-ups, eFuse current-limit setting
+    family: resistor, film chip (EEE-INST-002 R2)
+    quality: MIL-PRF-55342
+    level: 2
+    package: ceramic
+    qty: 40
+    temp_c: [-55, 125]
+    v_max_rec: null
+    v_abs_max: null
+    lead_finish: unverified
+    radiation_data: not required (passive)
+  - ref: RS1-RS9
+    part: metal-strip current-sense resistor 20 mohm 1 W
+    mfr: to be selected
+    function: shunt for U9-U17
+    family: resistor, others (EEE-INST-002 R2)
+    quality: catalog
+    level: 3
+    package: other
+    qty: 9
+    temp_c: [-55, 155]
+    v_max_rec: null
+    v_abs_max: null
+    lead_finish: unverified
+    radiation_data: not required (passive)
+  - ref: J1-J2
+    part: Micro-D connector, solder termination
+    mfr: to be selected (MIL-DTL-83513)
+    function: bus input and line output
+    family: connector (EEE-INST-002 C2)
+    quality: MIL-DTL-83513
+    level: 2
+    package: other
+    qty: 2
+    temp_c: [-55, 125]
+    v_max_rec: null
+    v_abs_max: null
+    lead_finish: unverified
+    radiation_data: not required
+  - ref: U18
+    part: TBD
+    mfr: TBD
+    function: PDM line-command interface to the OBC (CAN or discrete)
+    family: microcircuit, digital
+    quality: TBD
+    level: null
+    package: TBD
+    qty: 1
+    temp_c: null
+    v_max_rec: null
+    v_abs_max: null
+    lead_finish: unverified
+    radiation_data: none

@@ -1,0 +1,22 @@
+{
+  "p1_i_sso_400km_deg": 97.03003841135778,
+  "p1_i_sso_600km_deg": 97.78766974646996,
+  "p1_i_sso_800km_deg": 98.60311066082768,
+  "p2_ltan_drift_0p1_min_per_yr": 19.378962355389106,
+  "p2_ltan_after_2yr_min": 38.75792471077821,
+  "p3_15rev_1day_alt_km": 560.9919196927576,
+  "p3_16rev_1day_alt_km": 268.13125625330576,
+  "p4_sentinel2_alt_km": 786.1212884135211,
+  "p4_sentinel2_grid_km": 280.2448719271223,
+  "p5_e_frozen_sentinel2": 0.0010295889543185215,
+  "p6_beta_star_deg": 68.147306632893,
+  "p6_dawn_dusk_beta_range_deg": [
+    -89.83456717474583,
+    -59.17151375636926
+  ],
+  "p6_dawn_dusk_eclipse_max_min": 22.422288514890088,
+  "p7_dv_0p05_m_s": 6.646254708814571,
+  "p7_fraction_of_capability": 0.0993461092498441,
+  "p8_revisit_20km_45deg_day": 92.90693532727619,
+  "p8_revisit_273km_45deg_day": 6.806368888445142
+}

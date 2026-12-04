@@ -1,0 +1,174 @@
+{
+  "script": "ch12_lca_screen.py",
+  "results": {
+    "L1": {
+      "F9_propellant_kg": 524350.0,
+      "mass_share_nominal_min": 0.00532,
+      "mass_share_nominal_max": 0.0107,
+      "mass_share_all_min": 0.00379,
+      "mass_share_all_max": 0.0138,
+      "prop_share_kg_nominal_range": [
+        2791,
+        5601
+      ],
+      "prop_share_kg_all_range": [
+        1989,
+        7210
+      ],
+      "per_launch": {
+        "Transporter-4 (2022-033)": {
+          "payloads": 38,
+          "payload_mass_kg": 1629.0,
+          "share_pct": 1.068,
+          "prop_kg": 5601,
+          "CO2_kg": 3568,
+          "BC_kg": 123.2,
+          "per_payload_prop_kg": 13799
+        },
+        "Transporter-5 (2022-057)": {
+          "payloads": 51,
+          "payload_mass_kg": 1698.0,
+          "share_pct": 1.025,
+          "prop_kg": 5373,
+          "CO2_kg": 3423,
+          "BC_kg": 118.2,
+          "per_payload_prop_kg": 10281
+        },
+        "Transporter-6 (2023-001)": {
+          "payloads": 104,
+          "payload_mass_kg": 2762.0,
+          "share_pct": 0.63,
+          "prop_kg": 3303,
+          "CO2_kg": 2104,
+          "BC_kg": 72.7,
+          "per_payload_prop_kg": 5042
+        },
+        "Transporter-7 (2023-054)": {
+          "payloads": 48,
+          "payload_mass_kg": 2167.0,
+          "share_pct": 0.803,
+          "prop_kg": 4210,
+          "CO2_kg": 2682,
+          "BC_kg": 92.6,
+          "per_payload_prop_kg": 10924
+        },
+        "Transporter-8 (2023-084)": {
+          "payloads": 72,
+          "payload_mass_kg": 3269.0,
+          "share_pct": 0.532,
+          "prop_kg": 2791,
+          "CO2_kg": 1778,
+          "BC_kg": 61.4,
+          "per_payload_prop_kg": 7283
+        }
+      },
+      "H2O_kg_nominal_range": [
+        948.9,
+        1904.3
+      ],
+      "CO_kg_nominal_range": [
+        887.5,
+        1781.1
+      ],
+      "CO2_kg_nominal_range": [
+        1777.8,
+        3567.7
+      ],
+      "BC_kg_nominal_range": [
+        61.4,
+        123.2
+      ],
+      "equal_share_prop_kg_range": [
+        5042,
+        13799
+      ],
+      "equal_vs_mass_ratio_range": [
+        1.53,
+        2.61
+      ],
+      "electron_prop_kg": 11595.0,
+      "electron_kerosene_kg": 11350.0,
+      "electron_CO2_kg_kerosene_only": 7230,
+      "electron_vs_rideshare_prop_ratio_range": [
+        2.1,
+        4.2
+      ],
+      "check_CO2_EI_times_prop": 637
+    },
+    "L2": {
+      "EOSAT1_ablated_kg": 9.6,
+      "EOSAT1_Al2O3_kg": 7.26,
+      "EOSAT1_NO_kg": 4.8,
+      "EOSAT1_unablated_kg": 2.4,
+      "Al2O3_per_Al": 1.889,
+      "upper_stage_share_kg_range": [
+        22.6,
+        45.4
+      ],
+      "upper_stage_share_Al2O3_kg_range": [
+        19.4,
+        39.0
+      ],
+      "upper_stage_share_NO_kg_range": [
+        9.0,
+        18.2
+      ],
+      "check_Al_in_ablated_kg": 3.84
+    },
+    "L3": {
+      "passes_48h": 103,
+      "check_orbit_yaml_103": 103,
+      "passes_per_day": 51.5,
+      "mean_pass_min": 7.4,
+      "station_track_hours_per_yr": 2312,
+      "contact_fraction_any_station": 0.229,
+      "ops_energy_kWh_2yr": {
+        "Pst1.0_Pmoc0.2": 8131,
+        "Pst2.0_Pmoc0.5": 18015,
+        "Pst4.0_Pmoc1.0": 36030
+      },
+      "ops_CO2e_kg_range": [
+        244,
+        18015
+      ],
+      "ops_CO2e_kg_mid": 2702
+    },
+    "P": {
+      "P2_volume_alloc_prop_kg": 1311,
+      "P2_ratio_to_T6_mass": 0.4,
+      "P3_alumina_100kg_kg": 75.6,
+      "P7_ratio_range": [
+        2.1,
+        4.2
+      ],
+      "P8_tracking_kWh": 9248,
+      "P8_moc_kWh": 8766,
+      "P8_total_kWh": 18015,
+      "P8_CO2e_0p03": 540,
+      "P8_CO2e_0p5": 9008,
+      "P8_halving_passes_kWh": 4624,
+      "P8_grid_factor": 16.7,
+      "ops_range_factor": 73.8,
+      "launch_range_factor": 2.01,
+      "alumina_total_range_kg": [
+        26.7,
+        46.3
+      ],
+      "upper_stage_over_EOSAT1_alumina": [
+        2.7,
+        5.4
+      ]
+    },
+    "L4_summary_CO2e_kg": {
+      "launch_CO2_primary_range": [
+        1777.8,
+        3567.7
+      ],
+      "ground_ops_range": [
+        244,
+        18015
+      ],
+      "ground_ops_mid": 2702
+    }
+  }
+}

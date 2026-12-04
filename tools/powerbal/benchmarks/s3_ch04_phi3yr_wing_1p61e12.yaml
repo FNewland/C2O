@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: s3-ch04-phi3yr-wing-1p61e12
+title: EOSAT-1 wing 3-yr Pmax fluence, 513 km, 82.6 deg equivalent, 100 um CMG front, 1.6 mm FR-4 rear, AE8 MAX + AP8 MAX
+method: c2o_powerbal.benchfns:mission_fluence
+inputs: {t_front: 100 um, rho_front: 2554 kg/m3, t_rear: 1.6 mm, rho_rear: 1850 kg/m3, alt: 513 km, inc: 97.39 deg, years: 3 yr}
+input_dims: {t_front: length, rho_front: density, t_rear: length, rho_rear: density, alt: length, inc: angle, years: time}
+output_unit: ''
+expected: 1611700000000.0
+tolerance: {rel: 0.001}
+citation: consistency with books/S3-spacecraft-power-systems NUMBERS.md ch. 4 (phi3yr_WING_e_max_pmax 1.61e12 e/cm2) from the Anspaugh (1996) tables
+date_checked: '2026-12-04'
+status: consistency

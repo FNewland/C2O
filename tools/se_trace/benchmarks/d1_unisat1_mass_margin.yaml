@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d1-unisat1-phase-a-mass-margin
+title: D1 UniSat-1 Phase A mass budget (690 g CBE, all 20 %, 20 % system) against the 1.33 kg 1U allocation
+method: c2o_se_trace.benchfns:mass_budget_phase_a
+inputs: {items: ["0.050 kg", "0.250 kg", "0.030 kg", "0.080 kg", "0.200 kg", "0.030 kg", "0.050 kg"],
+         allocation: "1.330 kg", category: D, phase: A, policy: d1_table_8_4, output: margin}
+output_unit: "%"
+expected: 25.3
+tolerance: {abs: 0.05}
+citation: "Concurrent Spacecraft Design (books/D1, CC BY 4.0), §8.5 'Returning to UniSat-1' mass budget: 690 g -> 828 g MEV -> 994 g, margin 336 g (25.3 %)"
+date_checked: 2026-12-04
+status: V
+note: "D2 Appendix C case C-10. Computed 25.29 %."

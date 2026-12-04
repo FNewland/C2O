@@ -1,0 +1,13 @@
+max station speed / max range rate: 2.97 %
+station surface speeds (m/s): {'Iqaluit': 206, "O'Higgins": 209, 'Inuvik': 172, 'Troll': 143, 'Svalbard': 95}
+v_orb 7609.4 m/s
+emax   90: duration 562 s, |fd|max 47.39 kHz, |fdr|max 705.6 Hz/s
+emax   30: duration 521 s, |fd|max 43.76 kHz, |fdr|max 386.0 Hz/s
+emax   10: duration 338 s, |fd|max 27.89 kHz, |fdr|max 203.2 Hz/s
+closed form fd max 47.39 kHz, fdr max 705.6 Hz/s, DL fd 51.48 kHz
+TCXO 4.05 kHz (aged 10.12), window need 51.44 kHz (aged 57.51), guard 8.56 kHz (aged 2.49); TCXO at DL 4.40 kHz
+pre-comp residual for 1 s timing error 706 Hz
+B_L    30 Hz: wn 56.6 rad/s, phase err 79.38 deg, loop SNR 70.9 dB, sweep 255 Hz/s -> 471.2 s
+B_L   100 Hz: wn 188.6 rad/s, phase err 7.14 deg, loop SNR 65.7 dB, sweep 2829 Hz/s -> 42.4 s
+B_L   300 Hz: wn 565.7 rad/s, phase err 0.79 deg, loop SNR 60.9 dB, sweep 25465 Hz/s -> 4.7 s
+FFT: bin 100 Hz, 1200 bins, SNR in bin 65.7 dB, 2560 points

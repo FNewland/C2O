@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: eosat1-eclipse-beta-31.2
+title: EOSAT-1 eclipse fraction at |beta| = 31.2 deg (cylindrical vs sim conical)
+method: c2o_core.orbit:eclipse_fraction
+inputs: {alt_m: "513 km", beta_rad: "31.2 deg", model: cylindrical}
+input_dims: {alt_m: length, beta_rad: angle}
+expected: 0.351
+tolerance: {abs: 0.01}
+citation: "Consistency: sim/tools/power_budget.py year sweep (conical shadow, SGP4 orbit) as reported in tools/TOOL_MAP.md section 2.3; not an external benchmark"
+date_checked: 2026-12-01
+status: V
+note: "TOOL_MAP requires agreement within 0.01."

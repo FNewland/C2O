@@ -1,0 +1,164 @@
+== inputs
+   beacon_mhz                         437.5000
+   beacon_dbm                         30.0000
+   sband_mhz                          2200.0000
+   sband_dbm                          33.0103
+   sband_max_dbm                      36.9897
+   iso_beacon_db                      20.0000
+   iso_sband_db                       30.0000
+== lna_161.975MHz
+   nf_db                              0.6892
+   gain_db                            23.7154
+   op1db_dbm                          19.1042
+   oip3_dbm                           31.5615
+   ip1db_dbm                          -3.6112
+   iip3_dbm                           7.8461
+== lna_437.5MHz
+   nf_db                              0.6546
+   gain_db                            22.2914
+   op1db_dbm                          19.2768
+   oip3_dbm                           32.0362
+   ip1db_dbm                          -2.0146
+   iip3_dbm                           9.7448
+== lna_1090MHz
+   nf_db                              0.7786
+   gain_db                            17.7659
+   op1db_dbm                          19.9119
+   oip3_dbm                           33.4005
+   ip1db_dbm                          3.1460
+   iip3_dbm                           15.6346
+== lna_2200MHz
+   nf_db                              1.0082
+   gain_db                            12.5713
+   op1db_dbm                          20.8175
+   oip3_dbm                           32.9116
+   ip1db_dbm                          9.2462
+   iip3_dbm                           20.3403
+beacon_key_s                             0.2240
+beacon_duty                              0.0075
+beacon_slots_hit_per_key                 10
+== blocking_no_prefilter
+   beacon                             {'pin_dbm': 10.0, 'ip1db_dbm': -2.014570203817442, 'over_p1db_db': 12.014570203817442, 'below_abs_max_cont_db': 7.0, 'iso_needed_10db_backoff_db': 42.01457020381744}
+   sband_nom                          {'pin_dbm': 3.0102999566398125, 'ip1db_dbm': 9.246229775224052, 'over_p1db_db': -6.235929818584239, 'below_abs_max_cont_db': 13.989700043360187, 'iso_needed_10db_backoff_db': 33.76407018141576}
+   sband_max                          {'pin_dbm': 6.9897000433601875, 'ip1db_dbm': 9.246229775224052, 'over_p1db_db': -2.256529731863864, 'below_abs_max_cont_db': 10.010299956639813, 'iso_needed_10db_backoff_db': 37.743470268136136}
+prefilter_rejection_needed_beacon_db     22.0146
+prefilter_rejection_needed_sband_max_db  7.7435
+== beacon_iso_sweep
+   20dB                               12.0146
+   30dB                               2.0146
+   40dB                               -7.9854
+   50dB                               -17.9854
+== im_products_mhz
+   2*bcn-1*sb                         1325.0000
+   -1*bcn+2*sb                        3962.5000
+   1*bcn-2*sb                         3962.5000
+   2*bcn+1*sb                         3075.0000
+   1*bcn+2*sb                         4837.5000
+   3*bcn-1*sb                         887.5000
+   -1*bcn+3*sb                        6162.5000
+== im3_check
+   pin-60                             {'hand_dbm': -195.69220626167584, 'sim_dbm': -195.692206137856, 'diff_db': 1.2381983083287196e-07, 'fund_dbm': -60.000004278833174}
+   pin-40                             {'hand_dbm': -135.69220626167584, 'sim_dbm': -135.69220626043898, 'diff_db': 1.2368559509923216e-09, 'fund_dbm': -40.0004278937528}
+   pin-30                             {'hand_dbm': -105.69220626167584, 'sim_dbm': -105.69220626155223, 'diff_db': 1.2360601431282703e-10, 'fund_dbm': -30.004279886395796}
+== sfdr
+   noise_floor_dbm                    -128.9232
+   iip3_dbm                           7.8461
+   sfdr_db                            91.1795
+   ip1db_dbm                          -3.6112
+   compression_dr_db                  125.3120
+   pin_at_sfdr_dbm                    -37.7437
+   check_im3_at_pin_equals_floor_db   0.0000
+im3_two_nadir_ships_dbm                  -303.3022
+im3_two_nadir_ships_below_floor_db       174.3790
+== spur_hits (0)
+== spur_near_25MHz (0)
+spur_check_bruteforce_hits               0
+== nearest_by_order
+   162_order1                         {'m_bcn': -1, 'n_sb': 0, 'f_mhz': 437.5, 'dist_mhz': 275.5}
+   162_order2                         {'m_bcn': -2, 'n_sb': 0, 'f_mhz': 875.0, 'dist_mhz': 713.0}
+   162_order3                         {'m_bcn': -3, 'n_sb': 0, 'f_mhz': 1312.5, 'dist_mhz': 1150.5}
+   162_order4                         {'m_bcn': -3, 'n_sb': 1, 'f_mhz': 887.5, 'dist_mhz': 725.5}
+   162_order5                         {'m_bcn': -4, 'n_sb': 1, 'f_mhz': 450.0, 'dist_mhz': 288.0}
+   162_order6                         {'m_bcn': -5, 'n_sb': 1, 'f_mhz': 12.5, 'dist_mhz': 149.5}
+   162_order7                         {'m_bcn': -6, 'n_sb': 1, 'f_mhz': 425.0, 'dist_mhz': 263.0}
+   1090_order1                        {'m_bcn': -1, 'n_sb': 0, 'f_mhz': 437.5, 'dist_mhz': 652.5}
+   1090_order2                        {'m_bcn': -2, 'n_sb': 0, 'f_mhz': 875.0, 'dist_mhz': 215.0}
+   1090_order3                        {'m_bcn': -3, 'n_sb': 0, 'f_mhz': 1312.5, 'dist_mhz': 222.5}
+   1090_order4                        {'m_bcn': -3, 'n_sb': 1, 'f_mhz': 887.5, 'dist_mhz': 202.5}
+   1090_order5                        {'m_bcn': -4, 'n_sb': 1, 'f_mhz': 450.0, 'dist_mhz': 640.0}
+   1090_order6                        {'m_bcn': -5, 'n_sb': 1, 'f_mhz': 12.5, 'dist_mhz': 1077.5}
+   1090_order7                        {'m_bcn': -6, 'n_sb': 1, 'f_mhz': 425.0, 'dist_mhz': 665.0}
+lowest_order_within_2MHz_of_1090         None
+p46_lowest_order_within_2MHz_1090        None
+lowest_order_within_2MHz_ais1            None
+tunable_band_hits_order_le5_count        0
+== tunable_band_hits_examples (0)
+im_grid_khz                              12500
+== im_grid_nearest
+   near_ais_162.5MHz                  {'dist_mhz': 0.5250000000000057, 'min_order': 78, 'm_bcn': -65, 'n_sb': 13}
+   near_ais_150MHz                    {'dist_mhz': -11.974999999999994, 'min_order': 72, 'm_bcn': -60, 'n_sb': 12}
+   near_1090_1087.5MHz                {'dist_mhz': -2.5, 'min_order': 100, 'm_bcn': -83, 'n_sb': 17}
+   near_1090_1100MHz                  {'dist_mhz': 10.0, 'min_order': 105, 'm_bcn': 88, 'n_sb': -17}
+== obc_clock_harmonics
+   2x                                 {'f_mhz': 160.0, 'dist_ais1_mhz': -1.9749999999999943, 'dist_1090_mhz': -930.0}
+   13x                                {'f_mhz': 1040.0, 'dist_ais1_mhz': 878.025, 'dist_1090_mhz': -50.0}
+   14x                                {'f_mhz': 1120.0, 'dist_ais1_mhz': 958.025, 'dist_1090_mhz': 30.0}
+p41_recip_mix_rel_db                     -56.0206
+p41_max_blocker_dbm                      -72.9026
+p41_nadir_ship_adjacent_noise_dbm        -151.8906
+== p42
+   lo_high_mhz                        172.6750
+   image_high_mhz                     183.3750
+   lo_low_mhz                         151.2750
+   image_low_mhz                      140.5750
+   rejection_needed_db                59.9900
+== p43
+   psa4                               {'t_sys_k': 346.9425330732168, 'floor_dbm': -109.04769107025174, 'iip3_dbm': 15.634610980509468, 'sfdr_db': 83.12153470050747}
+   lna_b                              {'t_sys_k': 409.63588794059876, 'floor_dbm': -108.32628654130227, 'iip3_dbm': 25.0, 'sfdr_db': 88.88419102753484}
+   tsys_ratio_db                      0.7214
+== irr
+   0.1dB_0.5deg                       42.8254
+   0.2dB_1.0deg                       36.8049
+   0.5dB_3.0deg                       28.1997
+irr_check_small_error_0p2_1              36.7408
+== lpf
+   fc_mhz                             230.0000
+   order                              7
+   passband_loss_db                   0.3000
+   rej_beacon_db                      39.0956
+   rej_sband_db                       137.2973
+   rej_162_db                         0.0319
+   order_for_22db_at_beacon           4
+   beacon_pin_dbm                     -29.0956
+   beacon_backoff_from_ip1db_db       27.0810
+   sband_max_pin_dbm                  -43.0103
+   sband_backoff_from_ip1db_db        52.2565
+   tsys_base_k                        371.3129
+   tsys_with_lpf_k                    397.8689
+   penalty_db                         0.3000
+   cn_horizon_db                      18.6304
+   margin_horizon_db                  8.6304
+p44_max_lpf_loss_db                      0.3232
+p44_dT_per_0p01dB_k                      0.9172
+p48_order4_att_162_db                    0.2551
+p48_order4_att_beacon_db                 22.3653
+beacon_keys_per_day                      2880.0000
+beacon_slots_per_key_exact               8.4000
+== level_beacon_no_lpf
+   lna_in_dbm                         9.7000
+   lna_out_dbm                        20.2768
+   rfic_in_dbm                        -19.7232
+   compressed                         True
+== level_beacon_with_lpf
+   lna_in_dbm                         -29.3956
+   lna_out_dbm                        -7.1042
+   rfic_in_dbm                        -47.1042
+   compressed                         False
+recip_beacon_far_rfic_dbm                -153.1248
+recip_beacon_far_ant_dbm                 -174.2402
+recip_beacon_far_below_floor_db          45.3170
+tcxo_2ppm_offset_162_hz                  323.9500
+obc_12ppm_offset_162_hz                  1943.7000
+obc_harm2_to_ch76_mhz                    3.1750
+obc_harm2_to_ais2_mhz                    2.0250
+obc_harm2_channels_from_ais1             79.0000

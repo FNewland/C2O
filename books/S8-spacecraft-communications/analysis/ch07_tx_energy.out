@@ -1,0 +1,10 @@
+DC by PA level (W): {'0.25': 4.0, '1.0': 7.0, '2.0': 11.0, '5.0': 23.0}
+case worst-beta (day 345, β=-31.2°): passes/day 51.5, mean pass 449 s, contact duty 26.8 %, TX duty 33.2 %
+  quiescent              ttc_tx 2.76 W -> implied DC 8.32 W; margin 25.3 W
+  nominal                ttc_tx 3.60 W -> implied DC 10.84 W; margin 22.2 W
+  nominal_imaging        ttc_tx 3.60 W -> implied DC 10.84 W; margin 18.6 W
+  imaging_continuous     ttc_tx 3.60 W -> implied DC 10.84 W; margin -1.0 W
+  manoeuvre              ttc_tx 3.94 W -> implied DC 11.86 W; margin 19.2 W
+  worst                  ttc_tx 6.97 W -> implied DC 20.97 W; margin -1.4 W
+duty x 5 W = 1.66 W (2.62 Wh/orbit); duty x 11 W = 3.65 W (5.77 Wh/orbit)
+implied efficiency LOW@NOMINAL 40.0 % vs HIGH 18.2 %; under-billing 6.0 W TX, 1.99 W orbit average

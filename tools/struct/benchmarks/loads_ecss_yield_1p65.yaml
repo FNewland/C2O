@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: loads-ecss-phaseB-yield-1p65
+title: ECSS satellite yield multiplier on limit load, test-verified, KM 1.2 (KQ KP KM FOSY)
+method: c2o_struct.loads:bench_factor
+inputs: {standard: ecss, which: yield, verification: test, km: early}
+output_unit: ""
+expected: 1.65
+tolerance: {abs: 1.0e-9}
+citation: "ECSS-E-ST-32-10C Rev.2 Corr.1 (1 August 2019), Table 4-1 (Coef A x B), Table 4-2 (KQ 1.25), Table 4-3 (FOSY 1.1), clause 4.1.4.2 (KM 1.2); S1 NUMBERS H6.2"
+url: "https://ecss.nl/wp-content/uploads/2019/09/ECSS-E-ST-32-10C_Rev.2-Corr.1(1August2019).pdf"
+date_checked: 2026-12-04
+status: V
+note: "Tables 4-2 and 4-3 read by WebFetch on 2026-12-04."

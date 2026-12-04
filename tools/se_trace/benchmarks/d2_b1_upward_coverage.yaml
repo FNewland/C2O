@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-seed-upward-coverage
+title: EOSAT-1 seed set upward trace coverage, 40 of 41 below mission level (D2 Chapter 2)
+method: c2o_se_trace.benchfns:eosat1_seed_coverage
+inputs: {kind: upward}
+output_unit: "%"
+expected: 97.56097560975610
+tolerance: {abs: 1.0e-9}
+citation: "consistency with books/D2 analysis/NUMBERS_ch02.md 2.2 (97.6 %; 40/41 by hand)"
+date_checked: 2026-12-04
+status: consistency

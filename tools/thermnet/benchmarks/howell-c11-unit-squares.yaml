@@ -1,0 +1,25 @@
+schema: c2o.benchmark/1
+id: howell-c11-unit-squares
+title: Identical parallel directly opposed squares, side = separation (Howell C-11)
+method: c2o_thermnet.viewfactor:parallel_rectangles
+inputs:
+  a: 1 m
+  b: 1 m
+  c: 1 m
+input_dims:
+  a: length
+  b: length
+  c: length
+output_unit: ''
+expected: 0.19982
+tolerance:
+  abs: 5.0e-06
+citation: Howell, J. R., A Catalog of Radiation Heat Transfer Configuration Factors, 2nd ed. (web), University of Texas at
+  Austin, case C-11 (X = a/c, Y = b/c); formula also in Yovanovich, M. M., ME 353 Heat Transfer 1, view factor worksheet (Table
+  13.2, Figs. 13.4-13.6), University of Waterloo
+url: http://www.thermalradiation.net/sectionc/C-11.html
+status: V
+note: Case and variables read on the page 2026-12-04; the equation there is an image. Formula text read in the Waterloo worksheet
+  (https://www.mhtlab.uwaterloo.ca/courses_old/me353/maple/rad/view11.html). 0.19982 is the closed form at X = Y = 1 (books/S2
+  Ch. 4).
+date_checked: '2026-12-04'

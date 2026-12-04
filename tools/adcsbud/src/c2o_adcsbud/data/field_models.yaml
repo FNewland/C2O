@@ -1,0 +1,18 @@
+schema: c2o.adcsbud.field_models/1
+# Centred-dipole geomagnetic field models. B(r) = (r_ref/r)^3 (3 (m.r_hat) r_hat - m) with
+# m = b0 * m_hat in Tesla at r_ref, m_hat given in ECEF by colatitude and east longitude.
+# Every row gives its source; no value here is invented by the tool.
+models:
+  sim_tilted_dipole:
+    description: "EOSAT-1 simulator field model as coded (smo_common.attitude.igrf_dipole_eci): B0 = 31.2 uT at R_E, axis towards colatitude 9.41 deg, east longitude -72.70 deg"
+    b0_T: 3.12e-5
+    r_ref_m: 6378137.0
+    pole_colatitude_deg: 9.41
+    pole_east_longitude_deg: -72.70
+    sign: 1.0
+    source: "sim/packages/smo-common/src/smo_common/attitude.py (values read as data, GPL code not imported); re-implemented and checked against it to 0 T in books/S4 analysis/ch04_disturbances.py (NUMBERS_ch04 WE4.2)"
+    note: "books/S4 WE4.2 finds the sign of this field reversed against IGRF (the moment points to the north geomagnetic pole). Magnitudes and directions up to sign are a usable dipole; kept as coded so the tool reproduces the simulator."
+  igrf14_dipole:
+    description: "IGRF-14 degree-1 (centred dipole) terms at epoch 2025.0 with secular variation; b0 = sqrt(g10^2 + g11^2 + h11^2)"
+    from_igrf: igrf14.yaml
+    source: "IAGA / NOAA NCEI igrf14coeffs.txt (see igrf14.yaml)"

@@ -1,0 +1,40 @@
+T_rx                                   359.23
+T_sys_rx_input                         649.23
+T_sys_ant_port                         728.45
+GT_rx_input                            -25.62
+GT_ant_port                            -25.62
+GT_manual_800K                         -26.03
+noise_density_dbm_hz                  -170.48
+noise_4khz_dbm                        -134.46
+sensitivity_dbm                       -124.86
+slant_5_km                            2110.84
+fspl_5                                 165.07
+fspl_zen                               152.78
+prx_port_5deg_dbm                      -84.23
+prx_in_5deg_dbm                        -84.73
+prx_in_zen_nom_dbm                     -70.08
+prx_in_zen_full_peak_dbm               -53.58
+headroom_to_max_db                       3.58
+dynamic_range_db                        74.86
+signal_span_db                          31.16
+margin_over_sens_5deg_db                40.12
+cn0_cascade                             85.74
+ebn0_cascade                            49.72
+margin_cascade                          40.12
+ebn0_800K                               49.31
+lineup_nf_db                             2.11
+lineup_nf_lna_only_db                    1.60
+if_putting_image_on_downlink_mhz        87.50
+p_tx_dbm                                33.01
+diplexer_rejection_for_blocking_db      63.01
+tx_rx_separation_mhz                   175.00
+  LNA                  G   15.0 NF  1.6 | cumG   15.0 cumNF  1.60 sig   -69.7 noise  -121.4
+  Band-pass filter     G   -2.0 NF  2.0 | cumG   13.0 cumNF  1.66 sig   -71.7 noise  -123.3
+  Gain block           G   15.0 NF  3.0 | cumG   28.0 cumNF  1.80 sig   -56.7 noise  -108.2
+  Mixer                G   -7.5 NF  7.5 | cumG   20.5 cumNF  1.82 sig   -64.2 noise  -115.6
+  IF filter (SAW)      G   -6.0 NF  6.0 | cumG   14.5 cumNF  1.90 sig   -70.2 noise  -121.6
+  IF amplifier + AGC   G   30.0 NF  5.0 | cumG   44.5 cumNF  2.11 sig   -40.2 noise   -91.3
+  image {'if_mhz': 70.0, 'lo_high': 2095.0, 'image_high': 2165.0, 'lo_low': 1955.0, 'image_low': 1885.0}
+  image {'if_mhz': 87.5, 'lo_high': 2112.5, 'image_high': 2200.0, 'lo_low': 1937.5, 'image_low': 1850.0}
+  image {'if_mhz': 140.0, 'lo_high': 2165.0, 'image_high': 2305.0, 'lo_low': 1885.0, 'image_low': 1745.0}
+  image {'if_mhz': 240.0, 'lo_high': 2265.0, 'image_high': 2505.0, 'lo_low': 1785.0, 'image_low': 1545.0}

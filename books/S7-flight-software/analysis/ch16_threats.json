@@ -1,0 +1,154 @@
+{
+  "bootloader_entries": 22,
+  "by_class": {
+    "read": 7,
+    "integrity": 4,
+    "denial": 8,
+    "resource": 2,
+    "irreversible": 1
+  },
+  "harmful_entries": 15,
+  "entries": [
+    {
+      "command": "S17.1 connection test",
+      "class": "read"
+    },
+    {
+      "command": "S9.128 set time (fails until application runs)",
+      "class": "integrity"
+    },
+    {
+      "command": "S3.1 create HK structure (SID 11 only)",
+      "class": "read"
+    },
+    {
+      "command": "S3.3 delete HK structure (SID 11)",
+      "class": "denial"
+    },
+    {
+      "command": "S3.5 enable HK (SID 11)",
+      "class": "read"
+    },
+    {
+      "command": "S3.6 disable HK (SID 11): beacon off",
+      "class": "denial"
+    },
+    {
+      "command": "S3.27 one-shot HK report (SID 11)",
+      "class": "read"
+    },
+    {
+      "command": "S20.1 parameter get",
+      "class": "read"
+    },
+    {
+      "command": "S20.3 parameter set",
+      "class": "integrity"
+    },
+    {
+      "command": "S8 f19 EPS_POWER_ON (any line)",
+      "class": "resource"
+    },
+    {
+      "command": "S8 f20 EPS_POWER_OFF (any line, incl. transmitter)",
+      "class": "denial"
+    },
+    {
+      "command": "S8 f52 OBC_REBOOT",
+      "class": "denial"
+    },
+    {
+      "command": "S8 f53 OBC_SWITCH_UNIT",
+      "class": "denial"
+    },
+    {
+      "command": "S8 f54 OBC_SELECT_BUS",
+      "class": "denial"
+    },
+    {
+      "command": "S8 f55 OBC_BOOT_APP",
+      "class": "read"
+    },
+    {
+      "command": "S8 f56 OBC_BOOT_INHIBIT",
+      "class": "denial"
+    },
+    {
+      "command": "S8 f57 OBC_CLEAR_REBOOT_CNT",
+      "class": "integrity"
+    },
+    {
+      "command": "S8 f61 OBC_DIAGNOSTIC",
+      "class": "read"
+    },
+    {
+      "command": "S8 f66 TTC_PA_ON",
+      "class": "resource"
+    },
+    {
+      "command": "S8 f67 TTC_PA_OFF",
+      "class": "denial"
+    },
+    {
+      "command": "S8 f69 TTC_DEPLOY_ANTENNA",
+      "class": "irreversible"
+    },
+    {
+      "command": "S8 f120 SYS_SET_MISSION_PHASE (guarded)",
+      "class": "integrity"
+    }
+  ],
+  "narrow_unauthenticated_set": [
+    "S17.1 connection test",
+    "S20.1 parameter get",
+    "S3.27 one-shot HK report (SID 11)",
+    "S8 f55 OBC_BOOT_APP",
+    "S8 f61 OBC_DIAGNOSTIC"
+  ],
+  "narrow_set_size": 5,
+  "narrow_set_all_read": true,
+  "tc_paths": 8,
+  "paths_without_mitigation": [],
+  "paths": {
+    "application VC, real-time TC": [
+      "SDLS authentication",
+      "anti-replay window",
+      "S1 reports",
+      "COP-1"
+    ],
+    "application VC, time-tagged TC (S11)": [
+      "SDLS authentication at uplink",
+      "schedule report TC[11,17]"
+    ],
+    "S6 memory load and image upload": [
+      "SDLS authentication",
+      "TC[6,9] check",
+      "image CRC/hash before boot",
+      "critical command arm-and-execute"
+    ],
+    "S18/S19 on-board procedures and rules": [
+      "SDLS authentication",
+      "report all definitions",
+      "ground database check"
+    ],
+    "boot-loader channel": [
+      "restricted set",
+      "beacon shows sw_image and reboot_count",
+      "proposed narrowing (WE16.3)"
+    ],
+    "ground software and keys": [
+      "access control",
+      "key store separation",
+      "two-person rule for critical commands"
+    ],
+    "build chain (images, database)": [
+      "signed releases",
+      "reproducible builds",
+      "ground reference copy"
+    ],
+    "RF link (passive)": [
+      "no encryption needed for TM by policy",
+      "ITU-compliant emissions"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "B4_roll": {
+    "max_roll_deg": 14.928,
+    "sun_min_angle_rolled_deg": 52.81,
+    "L_for_rolled_case_mm": 53.6,
+    "aperture_rolled_mm": 84.9,
+    "ch03_ca_L1_mm": 56.3,
+    "exclusion_for_25mm_deg": 68.3
+  },
+  "half_fov_deg": 14.928,
+  "D_entrance_pupil_mm": 30.2,
+  "pupil_depth_mm": 49.000000000000014,
+  "D_front_mm": 56.3,
+  "earth_disc_radius_deg": 67.74,
+  "earth_disc_radius_with_100km_atm_deg": 70.05,
+  "B3": {
+    "30": {
+      "L_mm": 181.2,
+      "aperture_diameter_mm": 152.9,
+      "brute_lit_at_0.99L": true,
+      "brute_lit_at_1.01L": false
+    },
+    "45": {
+      "L_mm": 76.8,
+      "aperture_diameter_mm": 97.2,
+      "brute_lit_at_0.99L": true,
+      "brute_lit_at_1.01L": false
+    },
+    "60": {
+      "L_mm": 38.4,
+      "aperture_diameter_mm": 76.8,
+      "brute_lit_at_0.99L": true,
+      "brute_lit_at_1.01L": false
+    },
+    "67.74": {
+      "L_mm": 25.9,
+      "aperture_diameter_mm": 70.1,
+      "brute_lit_at_0.99L": true,
+      "brute_lit_at_1.01L": false
+    }
+  },
+  "envelope_length_mm": 176.5
+}

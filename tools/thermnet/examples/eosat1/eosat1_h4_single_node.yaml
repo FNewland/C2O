@@ -1,0 +1,24 @@
+schema: c2o.thermnet.orbit/1
+title: "EOSAT-1 body as one node, nominal case (books/S2 NUMBERS H4)"
+note: >
+  Every non-wing node lumped into one (C 9013 J/K, sum eps A 0.2470 m2), wings dropped,
+  beta -31.2 deg, nominal environment, P_int 23.7 W (the simulator's nominal, cooler off).
+  Explicit integration at 3600 steps per orbit as 00_baseline_check.py does.
+network: eosat1
+lump:
+  groups:
+    body: [structure, panel_px, panel_mx, panel_py, panel_my, panel_pz, panel_mz, obc, battery, ttc,
+           payload, aocs, prop, thruster]
+  drop: [wing_py, wing_my]
+orbit: {from: eosat1, beta: "-31.2 deg", n_phase: 3600}
+environment: nominal
+array: eosat1
+loads: {body: "23.7 W"}
+analysis: both
+solver: {method: explicit, tol_K: 0.000001}
+expect:
+  q_abs_total_w: [62.652, 0.005]
+  body.steady_c: [7.053, 0.001]        # H4 T_eq +7.1 C
+  body.mean_c: [7.008, 0.01]           # H4 transient +7.0 [+1.8 .. +11.8] C
+  body.min_c: [1.816, 0.01]
+  body.max_c: [11.836, 0.01]

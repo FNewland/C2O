@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Figure 12.2: clock-domain crossings used in the EOSAT-1 FPGA (Ch. 12 §12.4): a two-flop
+synchroniser for a single control bit, and a request/acknowledge handshake for a multi-bit word."""
+from _s7fig import plt, box, arrow, COLORS, save
+fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
+ax = axs[0]; ax.set_xlim(0, 5.5); ax.set_ylim(0, 3.6); ax.axis("off")
+ax.set_title("(a) two-flop synchroniser, one bit", fontsize=10)
+box(ax, 0.2, 1.4, 1.0, 0.8, "FF\nclk_a", fc="white")
+box(ax, 2.0, 1.4, 1.0, 0.8, "FF1\nclk_b", fs=8.5)
+box(ax, 3.6, 1.4, 1.0, 0.8, "FF2\nclk_b", fs=8.5)
+arrow(ax, (1.2, 1.8), (2.0, 1.8)); arrow(ax, (3.0, 1.8), (3.6, 1.8)); arrow(ax, (4.6, 1.8), (5.4, 1.8))
+ax.text(3.3, 2.3, "may go\nmetastable", fontsize=7.5, color=COLORS["accent_2"], ha="center")
+ax.text(5.0, 2.0, "safe", fontsize=7.5)
+ax.plot([1.6, 1.6], [0.6, 3.2], color=COLORS["grey"], ls="--", lw=1)
+ax.text(0.3, 3.1, "domain A", fontsize=8); ax.text(2.0, 3.1, "domain B", fontsize=8)
+ax.text(0.2, 0.3, "No logic between FF1 and FF2; both placed close together.", fontsize=7.6, color=COLORS["grey"])
+ax = axs[1]; ax.set_xlim(0, 5.5); ax.set_ylim(0, 3.6); ax.axis("off")
+ax.set_title("(b) req/ack handshake, multi-bit word", fontsize=10)
+box(ax, 0.2, 1.55, 1.3, 0.85, "data register\n(held stable)", fc="white", fs=8)
+box(ax, 0.2, 0.4, 1.3, 0.75, "req toggle", fc="white", fs=8)
+box(ax, 2.6, 0.4, 1.1, 0.75, "2-flop\nsync\n(clk_b)", fs=7.5)
+box(ax, 4.1, 1.9, 1.3, 1.0, "capture when\nreq edge seen", fs=8)
+box(ax, 0.2, 2.65, 1.3, 0.7, "2-flop sync\n(clk_a)", fs=7.5)
+arrow(ax, (1.5, 0.78), (2.6, 0.78)); arrow(ax, (3.7, 0.78), (4.75, 1.9))
+arrow(ax, (1.5, 2.0), (4.1, 2.2), "bus (not synchronised)", off=(0, -0.35))
+arrow(ax, (4.75, 2.9), (1.5, 3.0), "ack toggle", off=(0, 0.05))
+ax.plot([2.1, 2.1], [0.3, 3.4], color=COLORS["grey"], ls="--", lw=1)
+save(fig, "fig_s7_12_2_cdc")

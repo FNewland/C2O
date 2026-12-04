@@ -1,0 +1,14 @@
+| Criterion | Weight | R | C | T |
+|---|---|---|---|---|
+| Field coverage and image quality over 29.9 deg | 0.25 | 5 | 2 | 3 |
+| Fit in the 1.5U envelope | 0.15 | 4 | 4 | 1 |
+| Mass within 1.1 kg | 0.10 | 3 | 4 | 3 |
+| Filter incidence (telecentricity) | 0.10 | 5 | 3 | 3 |
+| Stray light and obscuration | 0.10 | 4 | 2 | 4 |
+| Focus stability with temperature | 0.10 | 3 | 3 | 5 |
+| Maturity, procurement and cost | 0.15 | 4 | 3 | 2 |
+| Chromatic correction 443-865 nm | 0.05 | 3 | 4 | 5 |
+| Weighted total | 1.00 | 4.10 | 2.95 | 2.95 |
+One-at-a-time +/-20 %: winner always {'R refractive'}, smallest margin 1.053
+Monte Carlo win fractions [1.0, 0.0, 0.0], smallest margin 0.913
+P4 mass x2 totals [4.0, 3.045, 2.955]

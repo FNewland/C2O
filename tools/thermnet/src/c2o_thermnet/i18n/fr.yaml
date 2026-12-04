@@ -1,0 +1,86 @@
+thermnet.checks: Vérifications
+thermnet.pass: conforme
+thermnet.fail: ÉCHEC
+thermnet.result: Résultat
+thermnet.methods: Statut des méthodes
+thermnet.estimate_note: "Une méthode marquée estimation d'ingénierie n'a aucun cas de référence réussi : ses valeurs ne peuvent pas clore un point de vérification."
+thermnet.numbers_written: "Lignes NUMBERS écrites dans {path}"
+thermnet.figure_written: "figure écrite dans {path}"
+thermnet.file_written: "fichier écrit dans {path}"
+thermnet.table.nodes: Températures des nœuds
+thermnet.table.heaters: Réchauffeurs
+thermnet.table.heater_sizing: Dimensionnement des réchauffeurs
+thermnet.table.sensitivity: Sensibilité (un groupe à la fois)
+thermnet.table.factors: Facteurs de forme et isolation
+thermnet.axis.time: Temps (min)
+thermnet.axis.temperature: Température (°C)
+thermnet.legend.eclipse: éclipse
+thermnet.validate.title: "Cas de validation de c2o_thermnet"
+thermnet.validate.benchmarks: "Fichiers de cas de référence (benchmarks/*.yaml)"
+thermnet.validate.methods: "Statut des méthodes"
+thermnet.validate.routes: "Vérifications par une seconde voie indépendante (tests)"
+thermnet.validate.not_reproduced: "Cas publiés examinés et non retenus"
+thermnet.status.estimate: estimation d'ingénierie
+thermnet.status.validated: "validée ({ids})"
+thermnet.labels: "Mentions"
+thermnet.row.q_abs: chaleur environnementale absorbée moyenne sur l'orbite (après extraction par les cellules)
+thermnet.row.duty: "rapport cyclique du réchauffeur {h}"
+thermnet.row.mean: "{n}, moyenne sur l'orbite"
+thermnet.row.min: "{n}, minimum sur l'orbite"
+thermnet.row.max: "{n}, maximum sur l'orbite"
+thermnet.row.cold_margin: "{n}, marge froide (U = {u} K)"
+thermnet.row.hot_margin: "{n}, marge chaude (U = {u} K)"
+thermnet.row.authority: "autorité du réchauffeur {h}, P/G"
+thermnet.row.p_required: "{n}, puissance de réchauffeur moyenne sur l'orbite pour tenir {t} °C"
+thermnet.chk.sunlit: "fraction éclairée {f} contre 1 - f cylindrique = {c}"
+thermnet.chk.periodic: régime périodique établi atteint
+thermnet.chk.periodic_ok: "{n} orbites, variation sur la dernière orbite inférieure à {tol} K"
+thermnet.chk.periodic_no: "pas de convergence en {n} orbites"
+thermnet.chk.energy: "énergie du réchauffeur {e} Wh/orbite"
+thermnet.chk.closure: "bilan d'énergie {e} J sur {q} J ; régime permanent moyen sur l'orbite {ss} °C"
+thermnet.chk.limits: "{n} dans ses limites avec une incertitude de {u} K"
+thermnet.chk.limits_detail: "marge froide {mc} K, marge chaude {mh} K (limites {lo} .. {hi} °C)"
+thermnet.chk.installed: "{h} : les {p} W installés couvrent le besoin à un rapport cyclique de {d}"
+thermnet.chk.installed_detail: "il faut {r} W pour tenir {t} °C, soit {i} W à un rapport cyclique de {d}"
+thermnet.chk.cond_only: "conduction seule {a} K"
+thermnet.chk.held: "nœud tenu en régime permanent moyen sur l'orbite ; température libre {t} °C"
+thermnet.chk.expect: "{k} reproduit {v}"
+thermnet.chk.expect_detail: "{g} contre {v} (tolérance {t}, écart {d})"
+thermnet.vf.symmetric: "paire symétrique : F12 = F21"
+thermnet.vf.reciprocity: "réciprocité A1 F12 - A2 F21 = {e}"
+thermnet.vf.quadrature: "quadrature {f}"
+thermnet.vf.n0: "limite N = 0 : {f} = plaques parallèles"
+thermnet.vf.lockheed: "terme radiatif seul eps* {f} [estimation d'ingénierie]"
+thermnet.h.node: nœud
+thermnet.h.q_abs: q_abs W
+thermnet.h.steady: permanent °C
+thermnet.h.mean: moyenne °C
+thermnet.h.min: min °C
+thermnet.h.max: max °C
+thermnet.h.limits: limites °C
+thermnet.h.cold_margin: marge froide K
+thermnet.h.hot_margin: marge chaude K
+thermnet.h.heater: réchauffeur
+thermnet.h.power: puissance W
+thermnet.h.onoff: MARCHE/ARRÊT °C
+thermnet.h.duty: rapport cyclique
+thermnet.h.wh_orbit: Wh/orbite
+thermnet.h.target: cible °C
+thermnet.h.free: libre °C
+thermnet.h.p_req: P requise W
+thermnet.h.p_duty: P à la limite de rapport cyclique W
+thermnet.h.installed: installée W
+thermnet.h.authority: autorité K
+thermnet.h.tau: tau s
+thermnet.h.change: variation
+thermnet.h.factor: "{p} x {f}"
+thermnet.h.d_mean: écart moyenne K
+thermnet.h.d_min: écart min K
+thermnet.h.d_max: écart max K
+thermnet.h.name: nom
+thermnet.h.type: type
+thermnet.h.value: valeur
+thermnet.h.check: vérification
+thermnet.h.method: méthode
+thermnet.row.duty_avg: "rapport cyclique du réchauffeur {h}, moyenne des {n} dernières orbites"
+thermnet.chk.duty_spread: "le rapport cyclique d'une seule orbite varie de {lo} à {hi} sur ces orbites"

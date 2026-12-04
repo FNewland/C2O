@@ -1,0 +1,32 @@
+Capacity: 1.25 DMIPS/MHz x 80 MHz = 100 DMIPS per core (dual-core device at 80 MHz: 200 DMIPS)
+Limits: yellow 85 %, red 98 %, design target 50 % [ASSUMPTION]
+  NOMINAL     35.0 % =  35.0 DMIPS; to target +15.0 pts; to yellow +50.0 pts; growth allowed before yellow   143 %
+  SAFE        25.0 % =  25.0 DMIPS; to target +25.0 pts; to yellow +60.0 pts; growth allowed before yellow   240 %
+  EMERGENCY   55.0 % =  55.0 DMIPS; to target  -5.0 pts; to yellow +30.0 pts; growth allowed before yellow    55 %
+  BOOTLOADER  15.0 % =  15.0 DMIPS; to target +35.0 pts; to yellow +70.0 pts; growth allowed before yellow   467 %
+Check: yellow limit = 85 DMIPS; nominal demand 35 DMIPS -> ratio 2.43 (= 1 + growth 143 %)
+
+Task split sums to 35.0 DMIPS = 35 % (matches cpu_baseline_pct)
+  AOCS estimation and control (1 Hz)            10.0 DMIPS  10.0 %
+  TC reception, PUS services, verification       6.0 DMIPS   6.0 %
+  HK sampling and TM packet build                4.0 DMIPS   4.0 %
+  On-board monitoring and FDIR (S12)             4.0 DMIPS   4.0 %
+  CAN bus drivers and redundancy management      3.0 DMIPS   3.0 %
+  Packet stores and flash writes (S15)           3.0 DMIPS   3.0 %
+  Time management and clock discipline (S9)      1.0 DMIPS   1.0 %
+  RTOS kernel, interrupts, background tasks      4.0 DMIPS   4.0 %
+
+4 Hz loop: +18 DMIPS -> NOMINAL 53 %, EMERGENCY 73 %
+At 100 MHz one core gives 125 DMIPS; nominal load would be 28 %
+WCET model: miss rate 0.00/instr -> 3.50 ms (factor 1.00)
+WCET model: miss rate 0.02/instr -> 4.50 ms (factor 1.29)
+WCET model: miss rate 0.10/instr -> 8.50 ms (factor 2.43)
+
+GR712RC: 200 DMIPS / 1.5 W = 133 DMIPS/W both cores; 67 DMIPS/W if only one core does work
+  UT699                1.14 DMIPS/MHz
+  LEON3FT-RTAX         0.80 DMIPS/MHz
+  GR712RC (per core)   1.25 DMIPS/MHz
+  LEON3 (non-FT) 1.4 DMIPS/MHz, LEON4 1.7 DMIPS/MHz (stated on [ESA-uP])
+
+Problems
+P3.1 one GR712RC core at 66 MHz: 82.5 DMIPS

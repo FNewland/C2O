@@ -1,0 +1,22 @@
+{
+  "P1": {
+    "steps": 50,
+    "images_total": 200,
+    "pixels_per_image_per_band": 524288,
+    "MB_per_image_all_bands": 3.15,
+    "data_total_MB": 629.1,
+    "test_time_min": 25.0,
+    "e_per_DN": 9.766,
+    "K_DN_per_e": 0.1024
+  },
+  "P2": {
+    "rel_sigma_one_variance_full_block": 0.00195,
+    "rel_sigma_one_variance_8192px_analytic": 0.01563,
+    "rel_sigma_one_variance_8192px_mc": 0.01592,
+    "K_true": 0.1024,
+    "K_mc_mean": 0.10236,
+    "K_mc_rel_sigma_8192px": 0.00579,
+    "K_rel_sigma_full_block_scaled": 0.000724,
+    "K_bias_pct": -0.039
+  }
+}

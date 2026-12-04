@@ -1,0 +1,173 @@
+{
+  "A.battery_energy_full": {
+    "value": 360.0,
+    "unit": "kJ",
+    "note": "100 Wh x 3600"
+  },
+  "A.battery_energy_at_sep": {
+    "value": 324.0,
+    "unit": "kJ",
+    "note": "at 90 % SoC"
+  },
+  "A.pressurant_energy_N2": {
+    "value": 863.0,
+    "unit": "J",
+    "note": "H2d"
+  },
+  "A.ratio_battery_to_pressurant": {
+    "value": 375,
+    "unit": "x",
+    "note": ""
+  },
+  "A.pressurant_vs_20kJ": {
+    "value": 4.3,
+    "unit": "% of threshold",
+    "note": ""
+  },
+  "B.FT[Inadvertent RF (S-band or UHF) before 45 min]": {
+    "value": 2,
+    "unit": "faults",
+    "note": "min cut 3; severity catastrophic needs 2; meets"
+  },
+  "B.FT[Premature deployment in dispenser]": {
+    "value": 2,
+    "unit": "faults",
+    "note": "min cut 3; severity critical needs 1; meets"
+  },
+  "B.FT[Inadvertent propellant release]": {
+    "value": 4,
+    "unit": "faults",
+    "note": "min cut 5; severity catastrophic needs 2; meets"
+  },
+  "B.FT[Inadvertent propellant release (X4 counting)]": {
+    "value": 2,
+    "unit": "faults",
+    "note": "min cut 3; severity catastrophic needs 2; meets"
+  },
+  "B.FT_after_separation_TX": {
+    "value": 0,
+    "unit": "faults",
+    "note": "after separation only software holds TX off: inhibits are spent"
+  },
+  "C.EIRP_W[S-band HIGH]": {
+    "value": 9.98,
+    "unit": "W",
+    "note": ""
+  },
+  "C.S_1m[S-band HIGH]": {
+    "value": 0.794,
+    "unit": "W/m^2",
+    "note": ""
+  },
+  "C.EIRP_W[S-band NOMINAL]": {
+    "value": 3.99,
+    "unit": "W",
+    "note": ""
+  },
+  "C.S_1m[S-band NOMINAL]": {
+    "value": 0.318,
+    "unit": "W/m^2",
+    "note": ""
+  },
+  "C.EIRP_W[UHF beacon]": {
+    "value": 1.0,
+    "unit": "W",
+    "note": ""
+  },
+  "C.S_1m[UHF beacon]": {
+    "value": 0.08,
+    "unit": "W/m^2",
+    "note": ""
+  },
+  "C.UHF_wavelength": {
+    "value": 0.686,
+    "unit": "m",
+    "note": ""
+  },
+  "C.UHF_far_field": {
+    "value": 0.34,
+    "unit": "m",
+    "note": "2D^2/lambda, D = 0.34 m"
+  },
+  "C.check.inverse_square": {
+    "value": 0.25,
+    "unit": "-",
+    "note": "doubling distance quarters density"
+  },
+  "P7.2.MEOP": {
+    "value": 113.6,
+    "unit": "bar abs",
+    "note": ""
+  },
+  "P7.2.MEOP_psid": {
+    "value": 1634,
+    "unit": "psid",
+    "note": ""
+  },
+  "P7.2.energy_isentropic": {
+    "value": 10518,
+    "unit": "J",
+    "note": ""
+  },
+  "P7.2.energy_bound_vacuum": {
+    "value": 14206,
+    "unit": "J",
+    "note": ""
+  },
+  "P7.6.S_0.5m": {
+    "value": 3.18,
+    "unit": "W/m^2",
+    "note": ""
+  },
+  "P7.7.inhibits": {
+    "value": 3,
+    "unit": "-",
+    "note": "timer not counted"
+  },
+  "P7.7.FT": {
+    "value": 2,
+    "unit": "faults",
+    "note": ""
+  },
+  "D.matrix": {
+    "value": [
+      [
+        "Battery thermal runaway",
+        "catastrophic",
+        "design (cell screening, protection)"
+      ],
+      [
+        "Pressure vessel burst",
+        "catastrophic",
+        "design (burst 2.0 x MEOP)"
+      ],
+      [
+        "Propellant release",
+        "catastrophic",
+        2
+      ],
+      [
+        "Inadvertent RF",
+        "catastrophic",
+        2
+      ],
+      [
+        "Premature deployment",
+        "critical",
+        2
+      ],
+      [
+        "Debris / detached parts",
+        "critical",
+        "design (2.1.1 retention)"
+      ],
+      [
+        "Toxic propellant exposure (ground)",
+        "critical",
+        "procedure (fuelling)"
+      ]
+    ],
+    "unit": "-",
+    "note": ""
+  }
+}

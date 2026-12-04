@@ -1,0 +1,81 @@
+== inputs
+   h_km                             513.0000
+   re_km                            6371.0000
+== footprint
+   central_angle_deg                22.2592
+   nadir_angle_horizon_deg          67.7408
+   ground_radius_km                 2475.1155
+   area_km2                         19005162.2668
+   earth_fraction                   0.0373
+   slant_range_horizon_km           2607.6455
+   check_pythagoras_horizon_km      2607.6455
+   ground_radius_5deg_km            1977.7157
+   area_5deg_km2                    12189539.2892
+   slant_5deg_km                    2110.8401
+   ground_radius_10deg_km           1589.8400
+   area_10deg_km2                   7899540.5293
+   slant_10deg_km                   1726.3086
+== noise
+   t_lna_k                          54.6656
+   t_sys_k                          344.6656
+   n_dbm                            -129.2466
+   n0_dbm_hz                        -173.2260
+   check_ktb_linear_dbm             -129.2458
+   kt0_dbm_hz                       -173.9752
+   min_detectable_dbm               -119.2466
+== budget_rows
+   elev_deg=90.00  slant_km=513.00  nadir_deg=0.00  central_deg=-0.00  fspl_db=130.84  pr_dbm=-95.87  cn_db=33.38  margin_db=23.38
+   elev_deg=60.00  slant_km=585.18  nadir_deg=27.56  central_deg=2.44  fspl_db=131.98  pr_dbm=-97.01  cn_db=32.23  margin_db=22.23
+   elev_deg=30.00  slant_km=931.20  nadir_deg=53.27  central_deg=6.73  fspl_db=136.02  pr_dbm=-101.05  cn_db=28.20  margin_db=18.20
+   elev_deg=10.00  slant_km=1726.31  nadir_deg=65.70  central_deg=14.30  fspl_db=141.38  pr_dbm=-106.41  cn_db=22.84  margin_db=12.84
+   elev_deg=5.00  slant_km=2110.84  nadir_deg=67.21  central_deg=17.79  fspl_db=143.13  pr_dbm=-108.16  cn_db=21.09  margin_db=11.09
+   elev_deg=0.00  slant_km=2607.65  nadir_deg=67.74  central_deg=22.26  fspl_db=144.96  pr_dbm=-109.99  cn_db=19.25  margin_db=9.25
+== budget_line_items
+   p_ship_dbm                       40.9691
+   feeder_db                        3.0000
+   g_ship_dbi                       0.0000
+   eirp_dbm                         37.9691
+   l_pol_db                         3.0000
+   g_sc_dbi                         0.0000
+nadir_minus_horizon_db               14.1226
+check_20log_ratio_db                 14.1226
+check_nadir_minus_horizon_1090_db    14.1226
+elev_6db_below_nadir_deg             26.1700
+elev_10db_below_nadir_deg            11.6330
+area_fraction_inside_30deg           0.0924
+area_fraction_below_10deg            0.5843
+== classB
+   p_dbm                            33.0103
+   pr_horizon_dbm                   -117.9514
+   pr_nadir_dbm                     -103.8288
+   cn_horizon_db                    11.2952
+   margin_horizon_db                1.2952
+   delta_vs_classA_db               7.9588
+== dynamic
+   strongest_dbm                    -95.8700
+   weakest_dbm                      -117.9514
+   spread_db                        22.0814
+   strongest_over_noise_db          33.3766
+   with_pattern_allowance_db        37.6766
+== p26
+   sensitivity_dbm                  -112.0000
+   n_equiv_dbm                      -122.0000
+   t_equiv_k                        1828.3528
+   cn0_at_sensitivity_dbhz          53.9794
+   nf_equiv_db_if_tant_290          7.9966
+horizon_cn0_dbhz                     63.2334
+horizon_ebn0_db                      23.4107
+check_ebn0_from_cn_db                23.4107
+== tant_cases
+   290K                             {'t_sys_k': 344.6656459567354, 'n_dbm': -129.24661993429007, 'cn_horizon_db': 19.254006098330677, 'margin_horizon_db': 9.254006098330677}
+   1000K                            {'t_sys_k': 1054.6656459567353, 'n_dbm': -124.38945191533844, 'cn_horizon_db': 14.396838079379052, 'margin_horizon_db': 4.396838079379052}
+   3000K                            {'t_sys_k': 3054.6656459567353, 'n_dbm': -119.77096310648804, 'cn_horizon_db': 9.77834927052865, 'margin_horizon_db': -0.22165072947134945}
+tant_for_zero_margin_k               2848.0107
+== m2084_check
+   slant_950_km                     3606.5773
+   pr_model_dbm                     -111.2095
+   published_dbm                    -111.7000
+lna_share_at_1000K                   0.0518
+outer1500_eta_inner_deg              58.8333
+outer1500_eta_span_deg               8.9075
+horizon_fspl_diff_505_vs_513_db      0.0637

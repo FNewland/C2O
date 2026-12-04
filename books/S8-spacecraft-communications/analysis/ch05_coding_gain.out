@@ -1,0 +1,30 @@
+uncoded required Eb/N0 @1e-5                  9.59 dB
+uncoded BER at 9.6 dB                         9.74e-06
+conv soft union bound req                     4.17 dB
+conv hard union bound req                     6.52 dB
+  MC conv 1.5 dB                              BER 1.53e-02 (UB 6.94e-02), byte ER 3.76e-02, bits/bad byte 3.26, n_err 3065
+  MC conv 1.75 dB                             BER 8.42e-03 (UB 3.29e-02), byte ER 2.17e-02, bits/bad byte 3.10, n_err 1684
+  MC conv 2.0 dB                              BER 4.85e-03 (UB 1.52e-02), byte ER 1.29e-02, bits/bad byte 3.00, n_err 969
+  MC conv 2.25 dB                             BER 2.90e-03 (UB 6.87e-03), byte ER 7.76e-03, bits/bad byte 2.98, n_err 579
+  MC conv 2.5 dB                              BER 2.09e-03 (UB 3.05e-03), byte ER 5.52e-03, bits/bad byte 3.02, n_err 417
+  MC conv 3.0 dB                              BER 4.35e-04 (UB 5.76e-04), byte ER 1.44e-03, bits/bad byte 2.42, n_err 87
+  MC conv 3.5 dB                              BER 8.25e-05 (UB 1.05e-04), byte ER 2.60e-04, bits/bad byte 2.54, n_err 33
+  MC conv 4.0 dB                              BER 1.30e-05 (UB 1.84e-05), byte ER 5.60e-05, bits/bad byte 1.86, n_err 13
+  concat 2.08 dB                              byteER_in 3.76e-02 BER_out 4.91e-04
+  concat 2.33 dB                              byteER_in 2.17e-02 BER_out 1.41e-06
+  concat 2.58 dB                              byteER_in 1.29e-02 BER_out 1.43e-09
+  concat 2.83 dB                              byteER_in 7.76e-03 BER_out 7.79e-13
+  concat 3.08 dB                              byteER_in 5.52e-03 BER_out 3.98e-15
+  concat 3.58 dB                              byteER_in 1.44e-03 BER_out 9.54e-25
+  concat 4.08 dB                              byteER_in 2.60e-04 BER_out 3.01e-37
+  concat 4.58 dB                              byteER_in 5.60e-05 BER_out 1.06e-48
+concat required (interp)                      2.25 dB
+RS-only hard required                         6.16 dB
+RS leading-term fraction                      0.605
+capacity r=1/2                                0.19 dB
+capacity r=0.437                              -0.09 dB
+capacity r=0.875                              2.84 dB
+gains conv/concat/rs                          5.42 / 7.34 / 3.43 dB
+configured CONV_RS / RS                       7.5 / 6.0 dB
+margin shift HIGH / LOW                       2.56 / 0.15 dB
+HIGH Troll 5 deg corrected                    23.4 dB

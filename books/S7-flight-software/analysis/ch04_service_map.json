@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "service": 1,
+   "tcs": 0,
+   "cfs": "GAP (command counters in each app; no TM[1,x] reports)",
+   "fprime": "Svc.CmdDispatcher (command response status)",
+   "cfs_fit": "gap",
+   "fprime_fit": "partial"
+  },
+  {
+   "service": 2,
+   "tcs": 49,
+   "cfs": "GAP (device access lives inside each app)",
+   "fprime": "GAP (project driver components)",
+   "cfs_fit": "gap",
+   "fprime_fit": "gap"
+  },
+  {
+   "service": 3,
+   "tcs": 4,
+   "cfs": "HK app + per-app HK packets",
+   "fprime": "Svc.TlmPacketizer / Svc.TlmChan",
+   "cfs_fit": "full",
+   "fprime_fit": "full"
+  },
+  {
+   "service": 5,
+   "tcs": 2,
+   "cfs": "cFE Event Services (EVS)",
+   "fprime": "Svc.EventManager",
+   "cfs_fit": "full",
+   "fprime_fit": "full"
+  },
+  {
+   "service": 6,
+   "tcs": 8,
+   "cfs": "MM (memory manager) + CS (checksum)",
+   "fprime": "GAP (no standard memory load/dump component)",
+   "cfs_fit": "full",
+   "fprime_fit": "gap"
+  },
+  {
+   "service": 8,
+   "tcs": 120,
+   "cfs": "App commands routed over the software bus by CI",
+   "fprime": "Svc.CmdDispatcher to component commands",
+   "cfs_fit": "full",
+   "fprime_fit": "full"
+  },
+  {
+   "service": 9,
+   "tcs": 2,
+   "cfs": "cFE Time Services (TIME)",
+   "fprime": "Time component (Svc.PosixTime / Svc.OsTime)",
+   "cfs_fit": "full",
+   "fprime_fit": "partial"
+  },
+  {
+   "service": 11,
+   "tcs": 6,
+   "cfs": "SC absolute-time sequences (ATS)",
+   "fprime": "Svc.CmdSequencer / Svc.FpySequencer (absolute time tags)",
+   "cfs_fit": "full",
+   "fprime_fit": "full"
+  },
+  {
+   "service": 12,
+   "tcs": 7,
+   "cfs": "LC watchpoints",
+   "fprime": "GAP (no standard limit-check component)",
+   "cfs_fit": "full",
+   "fprime_fit": "gap"
+  },
+  {
+   "service": 13,
+   "tcs": 4,
+   "cfs": "CF (CFDP)",
+   "fprime": "Svc.FileDownlink / Svc.FileUplink / Svc.CfdpManager",
+   "cfs_fit": "partial",
+   "fprime_fit": "partial"
+  },
+  {
+   "service": 15,
+   "tcs": 5,
+   "cfs": "DS (data storage) + FM",
+   "fprime": "Svc.ComLogger / Svc.DpManager",
+   "cfs_fit": "partial",
+   "fprime_fit": "partial"
+  },
+  {
+   "service": 17,
+   "tcs": 1,
+   "cfs": "NOOP command of each app",
+   "fprime": "Svc.CmdDispatcher NO_OP",
+   "cfs_fit": "full",
+   "fprime_fit": "full"
+  },
+  {
+   "service": 18,
+   "tcs": 5,
+   "cfs": "SC relative-time sequences (RTS)",
+   "fprime": "Svc.CmdSequencer / Svc.FpySequencer",
+   "cfs_fit": "partial",
+   "fprime_fit": "partial"
+  },
+  {
+   "service": 19,
+   "tcs": 5,
+   "cfs": "LC actionpoints starting SC RTS; HS event monitor",
+   "fprime": "GAP (no standard event-action component)",
+   "cfs_fit": "partial",
+   "fprime_fit": "gap"
+  },
+  {
+   "service": 20,
+   "tcs": 2,
+   "cfs": "cFE Table Services (TBL)",
+   "fprime": "Svc.PrmDb",
+   "cfs_fit": "partial",
+   "fprime_fit": "full"
+  }
+ ],
+ "n_services": 15,
+ "cfs_fit": {
+  "gap": 2,
+  "full": 8,
+  "partial": 5
+ },
+ "fprime_fit": {
+  "partial": 5,
+  "gap": 4,
+  "full": 6
+ },
+ "check_every_service_once": true,
+ "tcs_in_gap_services_cfs": 49,
+ "tcs_in_gap_services_fprime": 69
+}

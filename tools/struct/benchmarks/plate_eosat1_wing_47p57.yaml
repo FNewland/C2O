@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: plate-eosat1-wing-panel-47p57
+title: EOSAT-1 stowed wing panel SSSS (0.209 x 0.342 m, FR-4 1.6 mm, 0.535 kg), FD Richardson
+method: c2o_struct.plate:bench_panel_fd
+inputs: {a: 0.209, b: 0.342, E: 2.0e+10, h: 1.6e-3, nu: 0.13, mass: 0.535}
+output_unit: ""
+expected: 47.572
+tolerance: {abs: 0.001}
+citation: "consistency with books/S1 NUMBERS H4.5 (FD 47.50/47.55/47.57, Richardson 47.572 Hz) and N6.2"
+date_checked: 2026-12-04
+status: consistency

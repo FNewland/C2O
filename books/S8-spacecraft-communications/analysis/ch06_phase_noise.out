@@ -1,0 +1,14 @@
+linewidth 10.0 Hz; per-symbol rms phase step at 4000 sym/s: 7.18 deg
+required Eb/N0 no phase error 9.59 dB
+  lw     1 B_L    30: var 0.0262 (num 0.0262) rms 9.27 deg loss 0.152 dB (small-angle 0.114)
+  lw     1 B_L   100: var 0.0079 (num 0.0079) rms 5.08 deg loss 0.037 dB (small-angle 0.034)
+  lw     1 B_L   300: var 0.0026 (num 0.0026) rms 2.93 deg loss 0.012 dB (small-angle 0.011)
+  lw    10 B_L    30: var 0.2618 (num 0.2618) rms 29.32 deg loss inf dB (small-angle 1.137)
+  lw    10 B_L   100: var 0.0785 (num 0.0785) rms 16.06 deg loss 1.388 dB (small-angle 0.341)
+  lw    10 B_L   300: var 0.0262 (num 0.0262) rms 9.27 deg loss 0.152 dB (small-angle 0.114)
+  lw   100 B_L    30: var 2.6180 (num 2.6180) rms 92.71 deg loss inf dB (small-angle 11.370)
+  lw   100 B_L   100: var 0.7854 (num 0.7854) rms 50.78 deg loss inf dB (small-angle 3.411)
+  lw   100 B_L   300: var 0.2618 (num 0.2618) rms 29.32 deg loss inf dB (small-angle 1.137)
+coherent uplink for 2200 MHz: 2025.833 MHz; DL from 2025: 2199.095 MHz
+range-rate error per Hz (two-way, 2200 MHz): 68.1 mm/s; range error per ns: 0.150 m; chip (1 Mcps) one-way 150 m
+R single 0.9488, cold pair 0.99866; contacts lost during 24 h timer 51.5

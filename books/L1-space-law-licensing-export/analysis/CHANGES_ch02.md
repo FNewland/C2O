@@ -1,0 +1,7 @@
+# L1 — Changes, Chapter 2 (drafting pass L1a, 2026-12-01)
+
+- Wrote `chapters/02_international_space_law.md` (≈7 400 words): COPUOS/UNOOSA; OST Arts I–XI (Table 2.1); Liability Convention (launching State, absolute/fault, joint launches, claims procedure with 42-month longest path, Cosmos 954 settlement); Rescue Agreement Art. 5; Registration in brief; Moon Agreement; resolutions 41/65, 59/115, 62/101, 68/74 and LTS 2019 (Fig 2.1); status at 1 Jan 2026 (Table 2.2); worked example on launching States for six arrangements (Table 2.3, Fig 2.2) and four damage cases (Table 2.4); check against D1 Problem 3.8; 8 problems with answers.
+- Script `analysis/ch02_launching_states.py`; `NUMBERS_ch02.md`; figures `fig_L1_02_1_treaties.py`, `fig_L1_02_2_launching_state.py`.
+- Sources: verified and moved from T to V: UN-RES59-115, UN-RES68-74, UN-RES41-65, CA-COSMOS954; new UN-STATUS-26 (counts updated: OST 118, REG 77), UNOOSA-STATUS-WEB, UNOOSA-WEB (SOURCES_ch02.md). One WebSearch used (Cosmos 954 protocol); all other checks by direct download.
+- Editor notes: D1 §3.7 quotes 116 OST parties (correct at 1 Jan 2025; now 118). D1's summary that Canada "as launching state" is liable for Canadian satellites needs the qualification of Art. V joint liability and of the contestable *procures* test. The REG total rose by 1 between compilations while UNOOSA's notices list 2 accessions: unresolved discrepancy recorded.
+- Plan deviation: the plan's `01_launching_states.py` is implemented as `ch02_launching_states.py`.

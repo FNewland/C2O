@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: closed-form-slope-n-1
+title: Sloped ASD W = 0.04 (f/500)^-1, 500-2000 Hz, int = W1 f1 ln(f2/f1) = 20 ln 4 g2
+method: c2o_testlevels.psd:grms_breakpoints
+inputs: {f_hz: [500, 2000], asd: [0.04, 0.01]}
+output_unit: ""
+expected: 5.265537695468319
+tolerance: {abs: 1.0e-9}
+citation: "closed form: int p1 (f/f1)^-1 df = p1 f1 ln(f2/f1) (the n = -1 branch)"
+date_checked: 2026-12-01
+status: closed form
+note: "The logarithmic branch of the segment integral."

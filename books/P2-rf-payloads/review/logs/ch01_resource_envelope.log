@@ -1,0 +1,109 @@
+== pwr_nominal_worst_beta
+   gen_w                              45.1
+   load_w                             22.9
+   margin_w                           22.2
+   ratio                              1.969
+   margin_with_ais_w                  18.7
+   ratio_with_ais                     1.708
+   check_margin_from_gen_load_w       18.7
+== pwr_nominal_max_eclipse
+   gen_w                              47
+   load_w                             22.9
+   margin_w                           24.1
+   ratio                              2.052
+   margin_with_ais_w                  20.6
+   ratio_with_ais                     1.78
+   check_margin_from_gen_load_w       20.6
+== pwr_nominal_imaging_worst_beta
+   gen_w                              45.1
+   load_w                             26.5
+   margin_w                           18.6
+   ratio                              1.702
+   margin_with_ais_w                  15.1
+   ratio_with_ais                     1.503
+   check_margin_from_gen_load_w       15.1
+== pwr_nominal_imaging_max_eclipse
+   gen_w                              47
+   load_w                             26.4
+   margin_w                           20.6
+   ratio                              1.78
+   margin_with_ais_w                  17.1
+   ratio_with_ais                     1.572
+   check_margin_from_gen_load_w       17.1
+== pwr_quiescent_worst_beta
+   gen_w                              45.1
+   load_w                             19.8
+   margin_w                           25.3
+   ratio                              2.278
+   margin_with_ais_w                  21.8
+   ratio_with_ais                     1.936
+   check_margin_from_gen_load_w       21.8
+imaging_increment_w                      3.6
+ais_energy_per_orbit_wh                  5.512
+orbit_period_min                         94.49
+max_added_load_at_ratio_1p10_w           18.1
+load_shed_order_config                   ['payload', 'fpa_cooler', 'ttc_tx', 'aocs_wheels', 'prop']
+== load_shed_levels_v
+   payload                            28.4
+   fpa_cooler                         27.8
+   ttc_tx                             27.2
+   aocs_wheels                        26.5
+   prop                               26.1
+imager_power_w                           5.5
+imager_standby_w                         2.4
+ais_over_imager                          0.6364
+lna_pair_w                               0.56
+rfic_fpga_allowance_w                    2.94
+segment_mb                               2500
+ais_mb_day                               48
+segment_days_of_ais                      52.08
+images_per_segment                       625
+ais_mb_per_orbit                         3.15
+check_segment_days_from_orbits           52.08
+dry_kg                                   12
+variant_dry_kg                           12.3
+wet_kg                                   12.4
+variant_wet_kg                           12.7
+cds_6u_kg                                12
+variant_over_cds_kg                      0.7
+unmodelled_mass_kg                       0.77
+ais_mass_fraction_of_dry                 0.025
+== face_areas_m2
+   +-X                                0.08272
+   +-Y                                0.0366
+   +-Z                                0.0226
+== wavelength_m
+   161.975MHz                         1.851
+   437.500MHz                         0.6852
+   1090.000MHz                        0.275
+   1575.420MHz                        0.1903
+   2200.000MHz                        0.1363
+   9650.000MHz                        0.03107
+== quarter_wave_m
+   161.975MHz                         0.4627
+   437.500MHz                         0.1713
+   1090.000MHz                        0.06876
+   1575.420MHz                        0.04757
+   2200.000MHz                        0.03407
+   9650.000MHz                        0.007767
+bus_longest_dim_over_lambda_ais          0.1977
+bus_diagonal_m                           0.4416
+bus_diagonal_over_lambda_ais             0.2386
+aperture_limit_dbi_pz_1575               8.945
+aperture_limit_dbi_px_1575               14.58
+cap_low_mb_day                           46.35
+cap_high_mb_day                          370.8
+ais_share_low                            1.036
+ais_share_high                           0.1294
+images_per_day_high_capacity             92.7
+ais_day_in_image_equivalents             12
+contact_duty_from_log                    0.2682
+p15_mb_day_for_7_days                    357.1
+p15_msgs_day                             7.44e+06
+p15_share_high                           0.9632
+p18_cycle_min                            27.96
+p18_gap_min                              20.46
+p18_mean_wait_min                        10.23
+p18_median_gap_log_min                   33.3
+one_lna_w                                0.28
+p11_imaging_plus_ais_load_w              29.9

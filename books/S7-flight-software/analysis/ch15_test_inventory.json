@@ -1,0 +1,88 @@
+{
+  "total_files": 358,
+  "total_test_functions": 5355,
+  "by_layer": {
+    "acceptance": {
+      "files": 11,
+      "tests": 309,
+      "file_share_pct": 3.1,
+      "test_share_pct": 5.8
+    },
+    "unit": {
+      "files": 294,
+      "tests": 4389,
+      "file_share_pct": 82.1,
+      "test_share_pct": 82.0
+    },
+    "integration": {
+      "files": 15,
+      "tests": 241,
+      "file_share_pct": 4.2,
+      "test_share_pct": 4.5
+    },
+    "content": {
+      "files": 38,
+      "tests": 416,
+      "file_share_pct": 10.6,
+      "test_share_pct": 7.8
+    }
+  },
+  "by_directory": {
+    "(top level)": {
+      "files": 22,
+      "tests": 217
+    },
+    "test_acceptance": {
+      "files": 8,
+      "tests": 260
+    },
+    "test_commissioning": {
+      "files": 1,
+      "tests": 28
+    },
+    "test_common": {
+      "files": 38,
+      "tests": 468
+    },
+    "test_content": {
+      "files": 38,
+      "tests": 416
+    },
+    "test_e2e_browser": {
+      "files": 3,
+      "tests": 49
+    },
+    "test_gateway": {
+      "files": 1,
+      "tests": 25
+    },
+    "test_i18n": {
+      "files": 7,
+      "tests": 43
+    },
+    "test_integration": {
+      "files": 9,
+      "tests": 139
+    },
+    "test_link": {
+      "files": 5,
+      "tests": 101
+    },
+    "test_mcs": {
+      "files": 69,
+      "tests": 1179
+    },
+    "test_planner": {
+      "files": 25,
+      "tests": 446
+    },
+    "test_rfsim": {
+      "files": 32,
+      "tests": 351
+    },
+    "test_simulator": {
+      "files": 100,
+      "tests": 1633
+    }
+  }
+}

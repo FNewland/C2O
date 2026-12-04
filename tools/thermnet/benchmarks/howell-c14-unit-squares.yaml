@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: howell-c14-unit-squares
+title: Two squares with a common edge at 90 deg (Howell C-14)
+method: c2o_thermnet.viewfactor:perpendicular_rectangles
+inputs:
+  l: 1 m
+  w: 1 m
+  h: 1 m
+input_dims:
+  l: length
+  w: length
+  h: length
+output_unit: ''
+expected: 0.20004
+tolerance:
+  abs: 5.0e-06
+citation: Howell, J. R., A Catalog of Radiation Heat Transfer Configuration Factors, 2nd ed. (web), University of Texas at
+  Austin, case C-14 (H = h/l, W = w/l); catalogue value 0.20004 as cited by books/S2 Ch. 4 (HOWELL)
+url: http://www.thermalradiation.net/sectionc/C-14.html
+status: V
+note: Case and variables read on the page 2026-12-04; the equation is an image there; formula text from the Waterloo worksheet.
+date_checked: '2026-12-04'

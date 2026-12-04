@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: solver-radiative-heating-time
+title: 'Node C 1000 J/K, eps A 0.1 m2, Q 30 W: time from 250 K to 260 K (BDF)'
+method: c2o_thermnet.benchcases:radiative_heating_time_network
+inputs:
+  C: 1000.0
+  epsA: 0.1 m2
+  Q: 30 W
+  T0: 250 K
+  T1: 260 K
+input_dims:
+  epsA: area
+  Q: power
+  T0: temperature
+  T1: temperature
+output_unit: s
+expected: 1723.4231
+tolerance:
+  abs: 0.05
+citation: 'closed form: t = C/(sigma eps A) [ln|(Te+T)/(Te-T)|/4 + atan(T/Te)/2]/Te^3 between the limits'
+status: closed form
+date_checked: '2026-12-04'

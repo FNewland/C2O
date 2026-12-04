@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: mit-ocw-16851-srp-torque
+title: "Solar radiation torque, reflectivity 0.5, S 5 m2, cp offset 0.1 m, 1400 W/m2"
+method: c2o_adcsbud.torques:srp_torque
+inputs: {area: "5 m2", arm: "0.1 m", q: 0.5, flux: "1400 W/m2"}
+input_dims: {area: area, arm: length, flux: irradiance}
+output_unit: "N m"
+expected: 3.5e-6
+tolerance: {rel: 0.02}
+citation: "MIT OpenCourseWare, 16.851 Satellite Engineering, Fall 2003, lecture notes \"Attitude Control Subsystem\" (file l9_acs.pdf), CC BY-NC-SA; values cited, slides not reproduced; slide 'Solar Radiation Torque' (T = 3.5 x 10^-6 N m)"
+url: https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/ee22e157539639b68dedef68d5a0c45f_l9_acs.pdf
+date_checked: 2026-12-04
+status: V
+note: "T = (S/c) A (1 + q) d. Computed 3.502e-6 N m with c = 299 792 458 m/s."

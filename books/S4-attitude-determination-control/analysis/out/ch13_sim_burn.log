@@ -1,0 +1,6 @@
+BOL, NOMINAL: torque 1.65 mN m; first wheel at limit None s; att_error > 2 deg at 3 s; peak body rate 32.23 deg/s; mode changes [(1, 4), (5, 2)]
+EOL, NOMINAL: torque 0.70 mN m; first wheel at limit None s; att_error > 2 deg at 4 s; peak body rate 19.25 deg/s; mode changes [(1, 4), (11, 2)]
+BOL, FINE_POINT: torque 1.65 mN m; first wheel at limit None s; att_error > 2 deg at 3 s; peak body rate 38.50 deg/s; mode changes [(1, 5), (5, 2)]
+NOMINAL: saturated error 8.75 deg; max proportional torque about Y 73.3 uN m (BOL burn torque is 23 x this)
+FINE_POINT: saturated error 4.69 deg; max proportional torque about Y 157.1 uN m (BOL burn torque is 11 x this)
+angular acceleration about Y from 1.65 mN m: 0.630 deg/s^2; time to 2 deg/s from rest 3.2 s

@@ -1,0 +1,32 @@
+b0005_I_A                                     2.0126 A      
+b0005_capacity_Ah                             1.8565 Ah     to 2.7 V (PCoE field)
+relax_tau_s                                   85.814 s      
+relax_R0_ohm                                 0.16218 ohm    end of discharge, low SoC
+relax_R1_ohm                                 0.16737 ohm    
+relax_rms_resid_mV                            5.4109 mV     
+start_step_R_ohm                             0.10726 ohm    one sample, 18.9 s
+eis_Re_ohm                                  0.044669 ohm    
+eis_Rct_ohm                                 0.069456 ohm    
+eis_Re_plus_Rct_ohm                          0.11412 ohm    
+b0005_pseudoOCV_full_V                        4.2046 V      
+b0005_pseudoOCV_empty_V                       2.8422 V      
+b0005_dOCV_dt_full_V_per_s               -0.00054824 V/s    fitted OCV slope
+b0005_dOCV_dt_check_V_per_s              -0.00047084 V/s    pseudo-OCV slope 90-100 % x I/Q
+start_fit_rms_mV                              8.7413 mV     
+gs_R_lo_cell_ohm                                0.04 ohm    EXT-S3-05, 1 kHz bound
+gs_R_hi_cell_ohm                              0.1022 ohm    B0005 ratio (Re+Rct)/Re
+gs_R_lo_pack_ohm                                0.32 ohm    
+gs_R_hi_pack_ohm                             0.81757 ohm    
+gs_frac_above_2p95_lo                         0.9925        datasheet 0.886
+gs_frac_above_2p95_hi                          0.987        datasheet 0.886
+gs_mean_OCV_V                                 3.7767 V      datasheet nominal 3.6 V
+gs_OCV_at_empty_V                             2.8376 V      
+pack_I_nominal_A                             0.79514 A      
+pack_sag_nominal_cfg_V                      0.039757 V      
+pack_I2R_nominal_cfg_W                      0.031612 W      
+pack_sag_nominal_lo_V                        0.25444 V      
+pack_I2R_nominal_lo_W                        0.20232 W      
+pack_sag_nominal_hi_V                        0.65009 V      
+pack_I2R_nominal_hi_W                        0.51691 W      
+b0005_cycles_to_80pct                            101 cycles first discharge below 80 % of first capacity
+b0005_final_cap_frac                         0.71376        after 168 cycles

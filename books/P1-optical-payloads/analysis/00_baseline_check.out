@@ -1,0 +1,16 @@
+H1 GSD 33.39 m | IFOV 65.09 urad | FOV 29.856 deg (planner 29.856) | swath flat 273.5 km, spherical 274.3 km | edge cross-track GSD 36.1 m
+H2 v_orb 7.6094 km/s, v_ground 7.0423 km/s | matched line rate 210.9 Hz (cfg 244 Hz, oversample 1.157) | dwell 4.741 ms
+   raw rate matched 82.9 Mbit/s, at cfg line rate 95.9 Mbit/s (cfg 96) | frame 100.66 MB = 24.0x the 4 MiB courseware image | strip 59.1 km
+   dump raw frame at HIGH 7864 s (2.18 h); 4 MiB image 327.7 s | v_ground with rotation at equator 7.1170 km/s
+H3 t_int 4.098 ms, D 30.2 mm, 300 m = 81 px, 1 km = 897 px
+   443 nm: S 11374 e- (exact cone x0.9691) | SNR full 103.8 (2 ms: 70.6; shot limit 106.7) | 300 m 933 | 1 km 3109 (spec 1000) | NEdL 0.676 | Lmax fill 2.69
+   560 nm: S 17946 e- (exact cone x0.9691) | SNR full 131.7 (2 ms: 90.4; shot limit 134.0) | 300 m 1183 | 1 km 3943 (spec 1000) | NEdL 0.257 | Lmax fill 8.51
+   665 nm: S 8334 e- (exact cone x0.9691) | SNR full 88.0 (2 ms: 59.3; shot limit 91.3) | 300 m 791 | 1 km 2636 (spec 1000) | NEdL 0.182 | Lmax fill 6.98
+   865 nm: S 2044 e- (exact cone x0.9691) | SNR full 39.5 (2 ms: 24.7; shot limit 45.2) | 300 m 355 | 1 km 1183 (spec 600) | NEdL 0.114 | Lmax fill 3.78
+H4 Nyquist 90.91 cy/mm | det 0.637 | smear 0.864 px -> 0.720 | jitter 0.952 | aberr 0.75
+   443 nm: diffraction 0.8567 (numeric 0.8568) | Q 0.23 | Airy 3.03 um | DOF +/-6.9 um | system across 0.389, along 0.280
+   560 nm: diffraction 0.8191 (numeric 0.8192) | Q 0.29 | Airy 3.83 um | DOF +/-8.8 um | system across 0.372, along 0.268
+   665 nm: diffraction 0.7855 (numeric 0.7855) | Q 0.34 | Airy 4.54 um | DOF +/-10.4 um | system across 0.357, along 0.257
+   865 nm: diffraction 0.7219 (numeric 0.7220) | Q 0.44 | Airy 5.91 um | DOF +/-13.6 um | system across 0.328, along 0.236
+H5 track angle 101.09 deg | lon span 279.6 km | coverage 0.1064/day -> revisit est 9.40 d | sim mean (1/visit rate) 9.39 d, median 4.00 d, max 21.00 d, min 4.00 d
+H6 pointing 0.007 deg = 1.88 IFOV -> geolocation 62.7 m (small angle 62.7 m) = 1.88 GSD | 0.1 deg -> 895 m

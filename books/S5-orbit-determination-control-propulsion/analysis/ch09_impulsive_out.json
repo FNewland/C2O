@@ -1,0 +1,80 @@
+{
+  "r_m": 6891137.0,
+  "v_circ_m_s": 7605.424262664998,
+  "n_rad_s": 0.0011036530347118332,
+  "T_tle_s": 5669.291338582677,
+  "raise_1km": {
+    "dv_linear_m_s": 0.5518265173559167,
+    "dv_hohmann_total_m_s": 0.5517664656044872,
+    "dv_hohmann_1_m_s": 0.275888236751598,
+    "dv_hohmann_2_m_s": 0.27587822885288915,
+    "dv_single_tangential_m_s": 0.5517264390891796
+  },
+  "burn_time_1km": {
+    "m_wet_kg": 12.4,
+    "F_bol_N": 0.33,
+    "F_eol_N": 0.13995,
+    "t_bol_const_s": 20.731538923350993,
+    "t_eol_const_s": 47.30773325523513,
+    "t_bol_blowdown_s": 20.840323590454805,
+    "t_eol_blowdown_10g_s": 46.78996532818941
+  },
+  "planner_085": {
+    "t_bol_blowdown_s": 32.197871412098785,
+    "t_const_s": 31.939393939393934,
+    "da_m": 1540.3391704929027
+  },
+  "inc_005": {
+    "dv_m_s": 6.636984509130278,
+    "fraction_of_66p9": 0.09920754124260504,
+    "node_rate_change_deg_day": 0.006631769854170953,
+    "ltan_drift_min_per_year": 9.689015756943762,
+    "dv_small_angle_m_s": 6.636984719728313,
+    "propellant_kg_mean_isp": 0.040281174321944314
+  },
+  "combined": {
+    "dv_combined_m_s": 6.660117187832921,
+    "dv_separate_m_s": 7.188710948219458
+  },
+  "disposal": {
+    "dv_m_s": 34.32036944992615,
+    "dv_linear_m_s": 33.937330817388876,
+    "per_burn_6_m_s": 5.7200615749876915
+  },
+  "disposal_orbit": {
+    "a_km": 6829.637,
+    "e": 0.009004870976305182,
+    "omega_dot_deg_day": -3.597611078064244,
+    "e_after_1_burn": 0.0015042057819357835
+  },
+  "edelbaum": {
+    "dv_coplanar_m_s": 68.79701299432782,
+    "dv_with_005deg_m_s": 69.58951138864828,
+    "t_continuous_days": 28.21041538127199,
+    "propellant_kg": 0.03474732537709531,
+    "dv_inc_only_low_thrust_m_s": 10.42535121874309,
+    "dv_circle_1km_low_thrust_m_s": 0.5517664663293544
+  },
+  "text_checks": {
+    "v_ratio_r_vs_tle_pct": 0.13967487300208248,
+    "dv_1deg_m_s": 132.73800961668104,
+    "dv_1deg_over_capability": 1.9841257042852172,
+    "ltan_98deg_min_per_yr": 118.20599223471379,
+    "da_per_m_s_m": 1812.1637299916504,
+    "de_per_m_s": 0.00026297020796301835,
+    "drp_per_m_s_km": 3.624327459983301,
+    "di_per_m_s_deg": 0.007533541526979252,
+    "dOmega_per_m_s_deg": 0.007596642074526584,
+    "sin_i": 0.9916936263511843,
+    "alongtrack_per_mm_s_per_orbit_m": 17.00787401574803,
+    "de_from_1p5_pair": 0.0003944553119445275,
+    "preheat_Wh": 4.0,
+    "disposal_linear_shortfall_pct": 1.1160679173227717,
+    "eol_time_ratio_expected": 2.281920962555751,
+    "thrust_ratio": 2.357984994640943,
+    "isp_ratio": 1.1224489795918366,
+    "disposal_arc_loss_dv_equiv_per_burn_m_s": 0.029218074525037125,
+    "disposal_arc_loss_dv_equiv_total_m_s": 0.17530844715022276,
+    "feep_vs_chem_ratio": 2.0045533919646035
+  }
+}

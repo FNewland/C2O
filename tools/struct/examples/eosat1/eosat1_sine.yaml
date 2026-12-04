@@ -1,0 +1,11 @@
+schema: c2o.struct.sine/1
+title: "EOSAT-1 sine response, sweep rate and sine-burst frequency (S1 Ch. 8, 9, 13; NUMBERS N8.1-N8.2, R9.37-R9.41, 13.16-13.17)"
+modes:
+  - {name: imager signature survey, fn_hz: 300, q: 10, input_g: 0.25, rate_oct_per_min: 2}
+  - {name: spacecraft mode protoflight sine, fn_hz: 100, q: 10, input_g: 1.75, rate_oct_per_min: 4}
+  - {name: spacecraft mode Q 25, fn_hz: 100, q: 25, input_g: 1.75, rate_oct_per_min: 4}
+  - {name: P9.5 Q 25 mode, fn_hz: 80, q: 25, input_g: 1.0, rate_oct_per_min: 4}
+  - {name: imager under 100 Hz sine, fn_hz: 300, q: 10, input_g: 1.5, at_hz: 100}
+  - {name: Q 5 mode, fn_hz: 100, q: 5, input_g: 1.0}
+bursts:
+  - {name: lateral burst, f1_hz: 122.5, q: 10, overshoot: 0.05, freq_hz: 25}

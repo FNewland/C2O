@@ -1,0 +1,4 @@
+seed 11: first <15 deg at 677.0 s; sunlit after settle mean 8.3 deg, 95th pct 27.4, max 31.9; reacq after eclipse [479.0, 791.0, None] s; peak |w| 0.68 deg/s; modes [3]
+seed 12: first <15 deg at 629.0 s; sunlit after settle mean 7.0 deg, 95th pct 22.5, max 32.8; reacq after eclipse [535.0, 322.0, None] s; peak |w| 0.71 deg/s; modes [3]
+seed 13: first <15 deg at 566.0 s; sunlit after settle mean 6.6 deg, 95th pct 21.7, max 32.9; reacq after eclipse [429.0, 569.0, None] s; peak |w| 0.61 deg/s; modes [3]
+seed 14: first <15 deg at 476.0 s; sunlit after settle mean 6.5 deg, 95th pct 20.6, max 38.7; reacq after eclipse [795.0, 553.0, None] s; peak |w| 0.60 deg/s; modes [3]

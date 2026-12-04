@@ -1,0 +1,267 @@
+{
+ "A.EOSAT1.nodal_period_sgp4": {
+  "value": 94.55,
+  "unit": "min",
+  "note": "mean interval between ascending nodes, SGP4, 1 day"
+ },
+ "A.EOSAT1.period_from_n": {
+  "value": 94.49,
+  "unit": "min",
+  "note": "1440 / mean motion (TLE)"
+ },
+ "A.EOSAT1.nodal_period_J2_kozai_n": {
+  "value": 94.61,
+  "unit": "min",
+  "note": "first-order J2 draconitic period, TLE n taken as the unperturbed mean motion (approximate check)"
+ },
+ "A.EOSAT1.nodal_period_secular": {
+  "value": 94.55,
+  "unit": "min",
+  "note": "2 pi /(Mdot + argp-dot), SGP4 secular rates (check, no periodic terms)"
+ },
+ "A.EOSAT1.inclination": {
+  "value": 97.39,
+  "unit": "deg",
+  "note": "TLE"
+ },
+ "A.EOSAT1.apogee_sgp4": {
+  "value": 502.0,
+  "unit": "km",
+  "note": "max |r| - 6378.137 over 1 day (SGP4 osculating)"
+ },
+ "A.EOSAT1.perigee_sgp4": {
+  "value": 485.5,
+  "unit": "km",
+  "note": "min |r| - 6378.137 over 1 day (SGP4 osculating)"
+ },
+ "A.EOSAT1.apogee_mean_elem": {
+  "value": 494.6,
+  "unit": "km",
+  "note": "a(1+e) - Re, Kepler a, TLE e"
+ },
+ "A.EOSAT1.perigee_mean_elem": {
+  "value": 493.0,
+  "unit": "km",
+  "note": "a(1-e) - Re"
+ },
+ "A.EOSAT1.mean_radius_minus_6371": {
+  "value": 502.4,
+  "unit": "km",
+  "note": "mean |r| - 6371 km (spherical-Earth convention of orbit.yaml)"
+ },
+ "A.EOSAT1.mean_geodetic_alt": {
+  "value": 505.8,
+  "unit": "km",
+  "note": "WGS-84 geodetic height averaged over 1 day (series baseline: 505.8 km)"
+ },
+ "A.EOSAT1.geodetic_alt_range": {
+  "value": [
+   495.9,
+   523.0
+  ],
+  "unit": "km",
+  "note": "min / max"
+ },
+ "B.disposal_dv[Re=6371.0]": {
+  "value": 34.4,
+  "unit": "m/s",
+  "note": "prop.yaml formula, retrograde at r1"
+ },
+ "B.disposal_dv[Re=6378.137]": {
+  "value": 34.3,
+  "unit": "m/s",
+  "note": "prop.yaml formula, retrograde at r1"
+ },
+ "B.disposal_dv_linear": {
+  "value": 34.0,
+  "unit": "m/s",
+  "note": "dv ~ (v/4) * (ra - rp)/a for a small perigee drop (check)"
+ },
+ "B.disposal_dv_config": {
+  "value": 34.3,
+  "unit": "m/s",
+  "note": "prop.yaml comment"
+ },
+ "B.residual_life_solmin": {
+  "value": 4.2,
+  "unit": "yr",
+  "note": "prop.yaml comment (513 x 390 km, CIRA-72 x 0.35)"
+ },
+ "B.residual_life_sustained_F70": {
+  "value": 7.2,
+  "unit": "yr",
+  "note": "prop.yaml comment, NRLMSIS 2.1 sustained F10.7 = 70"
+ },
+ "B.natural_decay_solmin": {
+  "value": 14.2,
+  "unit": "yr",
+  "note": "prop.yaml comment, no disposal burn"
+ },
+ "_schedule": [
+  [
+   "ISED space station licence application filed",
+   -365,
+   "[ASSUMPTION] start 12 months out; coordination and ITU filing need time (N2 cl. 10, 19.2)"
+  ],
+  [
+   "RSSSA licence application complete",
+   -225,
+   "RSSSR s. 7 (180 d) before the s. 22 report at L-45"
+  ],
+  [
+   "RSSSA CDR report",
+   -240,
+   "RSSSR s. 20(3): within 45 d of the review [ASSUMPTION: CDR at L-285 d]"
+  ],
+  [
+   "Launch service agreement signed",
+   -456,
+   "Ch 6 payment schedule: signature at L-15 months"
+  ],
+  [
+   "Debris assessment to launch provider",
+   -180,
+   "SXRPUG deliverables / NASA-STD-8719.14 format [ASSUMPTION timing]"
+  ],
+  [
+   "Licences shown to launch provider",
+   -90,
+   "[ASSUMPTION] provider checks before integration"
+  ],
+  [
+   "18 SDS satellite registration",
+   -60,
+   "SXRPUG: by L-2 months"
+  ],
+  [
+   "ISED licence modified to operational",
+   -60,
+   "N2 cl. 9: at least 60 d before launch"
+  ],
+  [
+   "RSSSA launch report",
+   -45,
+   "RSSSR s. 22(1): at least 45 d before launch"
+  ],
+  [
+   "RSSSA operational report",
+   21,
+   "RSSSR s. 23(1): within 21 d of becoming operational (after commissioning)"
+  ],
+  [
+   "UN registration via the State of registry",
+   60,
+   "[ASSUMPTION] after launch, once the international designator exists"
+  ]
+ ],
+ "C.RSSSA_decision_window": {
+  "value": 180,
+  "unit": "d",
+  "note": "RSSSR s. 7"
+ },
+ "C.ISED_operational": {
+  "value": 60,
+  "unit": "d before launch",
+  "note": "N2 cl. 9"
+ },
+ "C.RSSSA_launch_report": {
+  "value": 45,
+  "unit": "d before launch",
+  "note": "RSSSR s. 22(1)"
+ },
+ "C.RSSSA_post_report": {
+  "value": 21,
+  "unit": "d after operational",
+  "note": "RSSSR s. 23(1)"
+ },
+ "C.ISED_LEO_disposal": {
+  "value": 5,
+  "unit": "yr",
+  "note": "N2 cl. 15: LEO NGSO re-entry no later than 5 years after end of life, >= 90 % success"
+ },
+ "C.ISED_decom_notice": {
+  "value": 6,
+  "unit": "months",
+  "note": "N2 cl. 19.3"
+ },
+ "C.RSSSA_latest_complete_application": {
+  "value": -225,
+  "unit": "d",
+  "note": "licence must exist to file the s.22 launch report at L-45; s.7 decision window 180 d"
+ },
+ "C.RSSSA_latest_months": {
+  "value": 7.4,
+  "unit": "months before launch",
+  "note": ""
+ },
+ "A.EOSAT1.nodal_minus_1440_over_n": {
+  "value": 3.6,
+  "unit": "s",
+  "note": "nodal period - 1440/n"
+ },
+ "A.P1.nodal_period_sgp4": {
+  "value": 92.84,
+  "unit": "min",
+  "note": "mean interval between ascending nodes, SGP4, 1 day"
+ },
+ "A.P1.period_from_n": {
+  "value": 92.9,
+  "unit": "min",
+  "note": "1440 / mean motion (TLE)"
+ },
+ "A.P1.nodal_period_J2_kozai_n": {
+  "value": 92.83,
+  "unit": "min",
+  "note": "first-order J2 draconitic period, TLE n taken as the unperturbed mean motion (approximate check)"
+ },
+ "A.P1.nodal_period_secular": {
+  "value": 92.84,
+  "unit": "min",
+  "note": "2 pi /(Mdot + argp-dot), SGP4 secular rates (check, no periodic terms)"
+ },
+ "A.P1.inclination": {
+  "value": 51.64,
+  "unit": "deg",
+  "note": "TLE"
+ },
+ "A.P1.apogee_sgp4": {
+  "value": 424.1,
+  "unit": "km",
+  "note": "max |r| - 6378.137 over 1 day (SGP4 osculating)"
+ },
+ "A.P1.perigee_sgp4": {
+  "value": 407.4,
+  "unit": "km",
+  "note": "min |r| - 6378.137 over 1 day (SGP4 osculating)"
+ },
+ "A.P1.apogee_mean_elem": {
+  "value": 420.1,
+  "unit": "km",
+  "note": "a(1+e) - Re, Kepler a, TLE e"
+ },
+ "A.P1.perigee_mean_elem": {
+  "value": 413.3,
+  "unit": "km",
+  "note": "a(1-e) - Re"
+ },
+ "A.P1.mean_radius_minus_6371": {
+  "value": 423.4,
+  "unit": "km",
+  "note": "mean |r| - 6371 km (spherical-Earth convention of orbit.yaml)"
+ },
+ "P7.RSSSA_complete": {
+  "value": "2027-01-19",
+  "unit": "date",
+  "note": "L-225 d for launch 2027-09-01"
+ },
+ "P7.ISED_operational": {
+  "value": "2027-07-03",
+  "unit": "date",
+  "note": "L-60 d for launch 2027-09-01"
+ },
+ "P7.RSSSA_launch_report": {
+  "value": "2027-07-18",
+  "unit": "date",
+  "note": "L-45 d for launch 2027-09-01"
+ }
+}

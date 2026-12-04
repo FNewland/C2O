@@ -1,0 +1,20 @@
+initial
+assume (= [g] #x0000)
+assume (= [past_valid] false)
+assume (= [r0] #x0000)
+assume (= [r1] #x0000)
+assume (= [r2] #x0000)
+
+state 0
+assume (= [clk] false)
+assume (= [inj0] #x0000)
+assume (= [inj1] #x0000)
+assume (= [inj2] #x0000)
+assume (= [rst] true)
+
+state 1
+assume (= [clk] false)
+assume (= [inj0] #x8000)
+assume (= [inj1] #x8000)
+assume (= [inj2] #x0000)
+assume (= [rst] false)

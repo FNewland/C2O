@@ -1,0 +1,91 @@
+schema: c2o.testlevels.standard/1
+id: gevs
+title: General Environmental Verification Standard (GEVS) for GSFC Flight Programs and Projects
+document: GSFC-STD-7000B, NASA Goddard Space Flight Center, approved 28 April 2021 (Appendix B, Environmental Verification for CubeSats, 17 May 2018)
+url: https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf
+licence: US government work, approved for public release
+checked: "2026-12-01 (read for books/S1 SOURCES [GEVS], books/V1 SOURCES no. 34, books/S2 Table 13.2)"
+# status: V = value read from the standard by a C2O volume on 2026-12-01 (clause given);
+#         C = to confirm against the standard before a volume cites it.
+
+random:
+  workmanship:
+    clause: Table 2.4-4 (component minimum workmanship random vibration test levels)
+    status: V
+    # 20 Hz 0.01 g2/Hz, +3 dB/oct to 80 Hz, 0.04 g2/Hz to 500 Hz, -3 dB/oct to 2000 Hz 0.01 g2/Hz
+    spectrum: {plateau: {f_flat_lo: 80, level: 0.04, f_flat_hi: 500, f_lo: 20, f_hi: 2000, db_up: 3.0, db_down: -3.0}}
+    grms_published: 6.8
+    applies_to:
+      protoflight: {status: V, clause: "App. B §2.4.2.3 (CubeSat: envelope of limit + 3 dB and workmanship), as used by V1 NUMBERS H1.5"}
+      qualification: {status: C, clause: "§2.4.2.5 (workmanship as a minimum level) - to confirm"}
+      acceptance: {status: C, clause: "§2.4.2.5 (workmanship as a minimum level) - to confirm"}
+  generalized:
+    mass_limit_kg: 22.7
+    mass_attenuation: {status: C, clause: "§2.4.2.5 mass attenuation above 22.7 kg - not implemented, rule to confirm"}
+    qualification:
+      clause: Table 2.4-3 (generalized random vibration test levels, components <= 22.7 kg), qualification/protoflight column
+      status: V
+      spectrum: {plateau: {f_flat_lo: 50, level: 0.16, f_flat_hi: 800, f_lo: 20, f_hi: 2000, db_up: 6.0, db_down: -6.0}}
+      grms_published: 14.1
+    acceptance:
+      clause: Table 2.4-3, acceptance column
+      status: V
+      spectrum: {plateau: {f_flat_lo: 50, level: 0.08, f_flat_hi: 800, f_lo: 20, f_hi: 2000, db_up: 6.0, db_down: -6.0}}
+      grms_published: 10.0
+  models:
+    qualification: {margin_db: 3.0, duration_s: 120, clause: "Table 2.2-2 (limit level + 3 dB, 2 min/axis)", status: C}
+    protoflight: {margin_db: 3.0, duration_s: 60, clause: "Table 2.2-2 (limit level + 3 dB, 1 min/axis)", status: V}
+    acceptance: {margin_db: 0.0, duration_s: 60, clause: "Table 2.2-2 (limit level, 1 min/axis)", status: C}
+  tolerance:
+    clause: "§1.13 test tolerances"
+    status: V
+    bands:
+      - {f_lo: 20, f_hi: 2000, minus_db: 3.0, plus_db: 3.0}
+    grms_pct: 10.0
+
+sine:
+  models:
+    qualification: {factor: 1.25, rate_oct_per_min: 2.0, clause: "Table 2.2-2 (1.25 x limit, 2 oct/min)", status: C}
+    protoflight: {factor: 1.25, rate_oct_per_min: 4.0, clause: "Table 2.2-2 (1.25 x limit, 4 oct/min)", status: V}
+    acceptance: {factor: 1.0, rate_oct_per_min: 4.0, clause: "Table 2.2-2 (limit, 4 oct/min)", status: C}
+  sine_test_if_f1_below_factor: {value: 1.5, clause: "App. B §2.4.3 (sine test when the first mode is below 1.5 x the upper sine frequency)", status: V}
+
+quasi_static:
+  models:
+    qualification: {factor: 1.25, clause: Table 2.2-2, status: C}
+    protoflight: {factor: 1.25, clause: "Table 2.2-2 (1.25 x limit)", status: V}
+    acceptance: {factor: 1.0, clause: Table 2.2-2, status: C}
+
+shock:
+  q: {value: 10, clause: "§2.4.4 SRS with Q = 10", status: C}
+  models:
+    qualification: {factor: 1.4, clause: "Table 2.2-2 (1.4 x limit, 2 actuations per axis)", status: C}
+    protoflight: {factor: 1.4, clause: "Table 2.2-2 (1.4 x limit, 1 actuation per axis)", status: C}
+    acceptance: {factor: 1.0, clause: "Table 2.2-2 (limit, 1 actuation per axis)", status: C}
+
+thermal:
+  route: aft
+  clause: "§2.6, Table 2.6-1"
+  margins_beyond_aft_K:
+    qualification: {value: 15.0, clause: "§2.6.1", status: V}
+    protoflight: {value: 10.0, clause: "§2.6.1", status: V}
+    acceptance: {value: 5.0, clause: "§2.6.1", status: V}
+  uncertainty_margin_K: {value: 5.0, clause: "§2.6.4.1 (AFT range reduced by 5 C at each end)", status: V}
+  heater_controlled_cold_margin_K: {value: 5.0, clause: "§2.6.3.2.1.1 (fixed-setpoint redundant heater control)", status: V}
+  tolerance_K: {value: 2.0, clause: "§1.13, §2.6.1", status: V}
+  max_rate_K_per_min: {value: 1.0, clause: "Table 2.6-1 note 6 (suggested maximum)", status: V}
+  stabilisation_K_per_h: {value: 0.1, clause: "§2.6.3.2.3, §2.6.4.2.5", status: V}
+  cycles:
+    clause: "§2.6.3.2.2.1, Table 2.6-1"
+    status: V
+    total_minimum: 12
+    before_system: 8
+    subsystem_minimum: 4
+    system: 4
+  dwell_h:
+    clause: "§2.6.3.2.3, Table 2.6-1"
+    status: V
+    unit: 4.0
+    subsystem: 12.0
+    system: 24.0
+    survival_system: 8.0

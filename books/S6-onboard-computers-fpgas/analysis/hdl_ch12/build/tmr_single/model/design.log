@@ -1,0 +1,363 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: tmr.v
+Parsing formal SystemVerilog input from `tmr.v' to AST representation.
+Storing AST representation for module `$abstract\maj3'.
+Storing AST representation for module `$abstract\tmr_counter'.
+Storing AST representation for module `$abstract\reg_k'.
+Storing AST representation for module `$abstract\tmr_counter_k'.
+Storing AST representation for module `$abstract\simplex_counter'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\tmr_counter'.
+Generating RTLIL representation for module `\tmr_counter'.
+
+2.2.1. Analyzing design hierarchy..
+Top module:  \tmr_counter
+Parameter \N = 16
+
+2.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\maj3'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+
+2.2.3. Analyzing design hierarchy..
+Top module:  \tmr_counter
+Used module:     $paramod\maj3\N=s32'00000000000000000000000000010000
+
+2.2.4. Analyzing design hierarchy..
+Top module:  \tmr_counter
+Used module:     $paramod\maj3\N=s32'00000000000000000000000000010000
+Removing unused module `$abstract\simplex_counter'.
+Removing unused module `$abstract\tmr_counter_k'.
+Removing unused module `$abstract\reg_k'.
+Removing unused module `$abstract\tmr_counter'.
+Removing unused module `$abstract\maj3'.
+Removed 5 unused modules.
+Module tmr_counter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.3. Executing PROC pass (convert processes to netlists).
+
+2.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $tmr.v:30$proc$8 in module tmr_counter.
+Marked 1 switch rules as full_case in process $tmr.v:20$proc$4 in module tmr_counter.
+Removed a total of 0 dead cases.
+
+2.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 5 assignments to connections.
+
+2.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\tmr_counter.$tmr.v:28$proc$33'.
+  Set init value: \past_valid = 1'0
+Found init rule in `\tmr_counter.$tmr.v:27$proc$32'.
+  Set init value: \g = 16'0000000000000000
+
+2.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+2.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tmr_counter.$tmr.v:29$proc$34'.
+Creating decoders for process `\tmr_counter.$tmr.v:28$proc$33'.
+Creating decoders for process `\tmr_counter.$tmr.v:27$proc$32'.
+Creating decoders for process `\tmr_counter.$tmr.v:41$proc$23'.
+     1/2: $tmr.v:43$assert$28_EN
+     2/2: $tmr.v:42$assert$26_EN
+Creating decoders for process `\tmr_counter.$tmr.v:39$proc$10'.
+Creating decoders for process `\tmr_counter.$tmr.v:30$proc$8'.
+     1/1: $0\g[15:0]
+Creating decoders for process `\tmr_counter.$tmr.v:20$proc$4'.
+     1/3: $0\r2[15:0]
+     2/3: $0\r1[15:0]
+     3/3: $0\r0[15:0]
+
+2.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tmr_counter.\g' using process `\tmr_counter.$tmr.v:30$proc$8'.
+  created $dff cell `$procdff$57' with positive edge clock.
+Creating register for signal `\tmr_counter.\past_valid' using process `\tmr_counter.$tmr.v:30$proc$8'.
+  created $dff cell `$procdff$58' with positive edge clock.
+Creating register for signal `\tmr_counter.\r0' using process `\tmr_counter.$tmr.v:20$proc$4'.
+  created $dff cell `$procdff$59' with positive edge clock.
+Creating register for signal `\tmr_counter.\r1' using process `\tmr_counter.$tmr.v:20$proc$4'.
+  created $dff cell `$procdff$60' with positive edge clock.
+Creating register for signal `\tmr_counter.\r2' using process `\tmr_counter.$tmr.v:20$proc$4'.
+  created $dff cell `$procdff$61' with positive edge clock.
+
+2.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `tmr_counter.$tmr.v:29$proc$34'.
+Removing empty process `tmr_counter.$tmr.v:28$proc$33'.
+Removing empty process `tmr_counter.$tmr.v:27$proc$32'.
+Found and cleaned up 1 empty switch in `\tmr_counter.$tmr.v:41$proc$23'.
+Removing empty process `tmr_counter.$tmr.v:41$proc$23'.
+Removing empty process `tmr_counter.$tmr.v:39$proc$10'.
+Found and cleaned up 1 empty switch in `\tmr_counter.$tmr.v:30$proc$8'.
+Removing empty process `tmr_counter.$tmr.v:30$proc$8'.
+Found and cleaned up 1 empty switch in `\tmr_counter.$tmr.v:20$proc$4'.
+Removing empty process `tmr_counter.$tmr.v:20$proc$4'.
+Cleaned up 3 empty switches.
+
+2.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tmr_counter.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\maj3\N=s32'00000000000000000000000000010000.
+
+2.4. Executing FUTURE pass.
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tmr_counter.
+Optimizing module $paramod\maj3\N=s32'00000000000000000000000000010000.
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module tmr_counter...
+Checking module $paramod\maj3\N=s32'00000000000000000000000000010000...
+Found and reported 0 problems.
+
+2.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tmr_counter..
+Finding unused cells or wires in module $paramod\maj3\N=s32'00000000000000000000000000010000..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~2 debug messages>
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tmr_counter.
+Optimizing module $paramod\maj3\N=s32'00000000000000000000000000010000.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tmr_counter'.
+Computing hashes of 40 cells of `\tmr_counter'.
+Finding duplicate cells in `\tmr_counter'.
+Computing hashes of 35 cells of `\tmr_counter'.
+Finding duplicate cells in `\tmr_counter'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Computing hashes of 5 cells of `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Finding duplicate cells in `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Removed a total of 5 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tmr_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\maj3\N=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tmr_counter.
+  Optimizing cells in module $paramod\maj3\N=s32'00000000000000000000000000010000.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tmr_counter'.
+Computing hashes of 35 cells of `\tmr_counter'.
+Finding duplicate cells in `\tmr_counter'.
+Computing hashes of 32 cells of `\tmr_counter'.
+Finding duplicate cells in `\tmr_counter'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Computing hashes of 5 cells of `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Finding duplicate cells in `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Removed a total of 3 cells.
+
+2.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tmr_counter..
+Finding unused cells or wires in module $paramod\maj3\N=s32'00000000000000000000000000010000..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tmr_counter.
+Optimizing module $paramod\maj3\N=s32'00000000000000000000000000010000.
+
+2.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tmr_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\maj3\N=s32'00000000000000000000000000010000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tmr_counter.
+  Optimizing cells in module $paramod\maj3\N=s32'00000000000000000000000000010000.
+Performed a total of 0 changes.
+
+2.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tmr_counter'.
+Computing hashes of 32 cells of `\tmr_counter'.
+Finding duplicate cells in `\tmr_counter'.
+Finding identical cells in module `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Computing hashes of 5 cells of `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Finding duplicate cells in `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Removed a total of 0 cells.
+
+2.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tmr_counter..
+Finding unused cells or wires in module $paramod\maj3\N=s32'00000000000000000000000000010000..
+
+2.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tmr_counter.
+Optimizing module $paramod\maj3\N=s32'00000000000000000000000000010000.
+
+2.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tmr_counter..
+Finding unused cells or wires in module $paramod\maj3\N=s32'00000000000000000000000000010000..
+
+2.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tmr_counter.
+Optimizing module $paramod\maj3\N=s32'00000000000000000000000000010000.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tmr_counter'.
+Computing hashes of 32 cells of `\tmr_counter'.
+Finding duplicate cells in `\tmr_counter'.
+Finding identical cells in module `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Computing hashes of 5 cells of `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Finding duplicate cells in `$paramod\maj3\N=s32'00000000000000000000000000010000'.
+Removed a total of 0 cells.
+
+2.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tmr_counter..
+Finding unused cells or wires in module $paramod\maj3\N=s32'00000000000000000000000000010000..
+
+2.12.4. Finished fast OPT passes.
+
+2.13. Executing SORT pass.
+
+2.14. Printing statistics.
+
+=== $paramod\maj3\N=s32'00000000000000000000000000010000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+      128 wire bits
+        4 public wires
+       64 public wire bits
+        4 ports
+       64 port bits
+        5 cells
+        3   $and
+        2   $or
+
+=== tmr_counter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+      274 wire bits
+       12 public wires
+      147 public wire bits
+        6 ports
+       66 port bits
+       31 cells
+        2   $add
+        4   $check
+        5   $dff
+        3   $eq
+        5   $logic_and
+        4   $logic_not
+        2   $logic_or
+        3   $mux
+        3   $xor
+        1 submodules
+        1   $paramod\maj3\N=s32'00000000000000000000000000010000
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       36 tmr_counter
+        5 $paramod\maj3\N=s32'00000000000000000000000000010000
+
+        +----------Count including submodules.
+        | 
+       42 wires
+      402 wire bits
+       16 public wires
+      211 public wire bits
+       10 ports
+      130 port bits
+        - memories
+        - memory bits
+        - processes
+       36 cells
+        2   $add
+        3   $and
+        4   $check
+        5   $dff
+        3   $eq
+        5   $logic_and
+        4   $logic_not
+        2   $logic_or
+        3   $mux
+        2   $or
+        3   $xor
+        1 submodules
+        1   $paramod\maj3\N=s32'00000000000000000000000000010000
+
+2.15. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\maj3\N=s32'00000000000000000000000000010000...
+Checking module tmr_counter...
+Found and reported 0 problems.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tmr_counter'. Setting top module to tmr_counter.
+
+3.1. Analyzing design hierarchy..
+Top module:  \tmr_counter
+Used module:     $paramod\maj3\N=s32'00000000000000000000000000010000
+
+3.2. Analyzing design hierarchy..
+Top module:  \tmr_counter
+Used module:     $paramod\maj3\N=s32'00000000000000000000000000010000
+Removed 0 unused modules.
+Module tmr_counter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4. Executing jny backend.
+
+5. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+End of script. Logfile hash: 94c508ec66, time: 0.07s, user: 0.08s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 35% 1x prep (0 sec), 29% 6x opt_expr (0 sec), ...

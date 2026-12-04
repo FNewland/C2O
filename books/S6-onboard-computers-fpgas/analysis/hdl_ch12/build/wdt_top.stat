@@ -1,0 +1,19 @@
+
+7. Printing statistics.
+
+=== wdt_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       97 wires
+      138 wire bits
+       97 public wires
+      138 public wire bits
+        5 ports
+        5 port bits
+      123 cells
+        1   $scopeinfo
+       48   SB_CARRY
+       31   SB_DFFSR
+       43   SB_LUT4
+

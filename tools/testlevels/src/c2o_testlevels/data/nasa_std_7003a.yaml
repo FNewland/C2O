@@ -1,0 +1,14 @@
+schema: c2o.testlevels.standard/1
+id: nasa-std-7003
+title: Pyroshock Test Criteria
+document: NASA-STD-7003A, approved 20 December 2011
+url: https://mechanical-engineering.gsfc.nasa.gov/NASA-STD-7003A%20Pyroshock%20Standards.pdf
+licence: US government work
+checked: "2026-12-01 (read for books/S1 SOURCES [NASA-STD-7003])"
+
+shock:
+  q: {value: 10, clause: "SRS with Q = 10", status: V}
+  models:
+    qualification: {margin_db: 3.0, clause: "Table 1 (externally induced: MEFE + 3 dB)", status: V}
+    protoflight: {margin_db: 3.0, clause: "Table 1 (externally induced: MEFE + 3 dB, 1.4 x MEFE)", status: V}
+    acceptance: {margin_db: 0.0, clause: "Table 1 (MEFE) - to confirm", status: C}

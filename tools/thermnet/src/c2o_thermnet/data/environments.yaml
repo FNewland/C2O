@@ -1,0 +1,54 @@
+schema: c2o.thermnet.environments/1
+# Orbital thermal environment sets (S solar flux W/m2, a albedo, OLR W/m2).
+# No value is invented here: each row names where it was read. Status V = the
+# source was read by a C2O volume on the date given (books/S2 SOURCES.md);
+# cfg = EOSAT-1 configuration; cfg-doc = a design note in the C2O tree.
+environments:
+  nominal:
+    solar_flux_w_m2: 1361.0
+    albedo: 0.30
+    olr_w_m2: 237.0
+    source: "sim/configs/eosat1/simulation.yaml tcs.environment (S 1361: Kopp & Lean 2011 TSI; a and OLR: Gilmore ch. 2)"
+    status: cfg
+  hot:
+    solar_flux_w_m2: 1414.0
+    albedo: 0.35
+    olr_w_m2: 261.0
+    source: "docs/plan_2026-11/THERMAL_MODEL.md section 4 (hot case); books/S2 NUMBERS.md pass 0 inputs"
+    status: cfg-doc
+  cold:
+    solar_flux_w_m2: 1322.0
+    albedo: 0.25
+    olr_w_m2: 218.0
+    source: "docs/plan_2026-11/THERMAL_MODEL.md section 4 (cold case); books/S2 NUMBERS.md pass 0 inputs"
+    status: cfg-doc
+  tm90_hot:
+    solar_flux_w_m2: 1407.6
+    albedo: 0.321
+    olr_w_m2: 244.0
+    source: "NASA/TM-2001-211221 Table 4.2.3-3 (high inclination, 90-min combined hot pair) with perihelion S0/(1-e)^2; as transcribed by books/S2 ch02_environment_cases.py"
+    status: V
+    date_checked: 2026-12-01
+  tm90_cold:
+    solar_flux_w_m2: 1316.7
+    albedo: 0.311
+    olr_w_m2: 193.0
+    source: "NASA/TM-2001-211221 Table 4.2.3-3 (high inclination, 90-min minimum-OLR pair) with aphelion S0/(1+e)^2; as transcribed by books/S2"
+    status: V
+    date_checked: 2026-12-01
+  tm896_hot:
+    solar_flux_w_m2: 1407.6
+    albedo: 0.261
+    olr_w_m2: 294.0
+    source: "NASA/TM-2001-211221 Table 4.2.3-3 (high inclination, 896-s maximum-OLR pair); as transcribed by books/S2"
+    status: V
+    date_checked: 2026-12-01
+  tm896_cold:
+    solar_flux_w_m2: 1316.7
+    albedo: 0.381
+    olr_w_m2: 148.0
+    source: "NASA/TM-2001-211221 Table 4.2.3-3 (high inclination, 896-s minimum-OLR pair); as transcribed by books/S2"
+    status: V
+    date_checked: 2026-12-01
+references:
+  TM-2001-211221: "Anderson, B. J., Justus, C. G. & Batts, G. W., Guidelines for the Selection of Near-Earth Thermal Environment Parameters for Spacecraft Design, NASA/TM-2001-211221, NASA MSFC, October 2001. https://ntrs.nasa.gov/citations/20020004360"

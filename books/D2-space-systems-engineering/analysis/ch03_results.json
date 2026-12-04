@@ -1,0 +1,57 @@
+{
+ "matrix_counts": {
+  "M": 22,
+  "A": 9,
+  "N": 1
+ },
+ "app_h": {
+  "FC": 7,
+  "T": 10
+ },
+ "at_pdr": [
+  "Interface requirements document",
+  "System engineering plan",
+  "Technology plan",
+  "Technology readiness status list",
+  "Technology matrix",
+  "Verification plan",
+  "AIT QM/FM plan",
+  "Space debris mitigation plan",
+  "Other related plans (E-ST-10 Annex D)",
+  "Coordinate system document",
+  "Design definition file",
+  "Function tree",
+  "Product tree",
+  "Specification tree",
+  "Technical budget",
+  "TS for next lower level",
+  "DDF for next lower level",
+  "Interface control document",
+  "Design justification file",
+  "Requirements traceability matrix",
+  "Requirement justification file",
+  "Trade-off reports",
+  "Verification control document"
+ ],
+ "final_at_pdr": [
+  "Interface requirements document",
+  "Technology plan",
+  "Technology readiness status list",
+  "Technology matrix",
+  "Function tree",
+  "Product tree",
+  "Specification tree",
+  "TS for next lower level",
+  "Requirements traceability matrix",
+  "Requirement justification file"
+ ],
+ "eos_docs": [
+  "D1 Project plan (PM, SE, PA chapters)",
+  "D2 Requirement baseline (YAML; TS, RTM, RJF, VCD generated)",
+  "D3 Design definition and justification file",
+  "D4 Interface control file (IRD+ICD per interface)",
+  "D5 Technology and readiness file",
+  "D6 Verification and AIT plan",
+  "D7 Budgets (generated margin report)"
+ ]
+}

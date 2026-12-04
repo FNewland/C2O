@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: s3-we52-wing-area-0p1143
+title: EOSAT-1 tracked-wing area for 26.5 W imaging load, EOL, worst beta, eta_ecl 0.94
+method: c2o_powerbal.benchfns:wing_area
+inputs: {p_load: 26.5 W, k: 267.18462671 W/m2, beta: -30.6598 deg, f_ecl: 0.357557, eta_ecl: 0.94, px: 0.060 m2, mx: 0.060 m2, py: 0.030 m2, my: 0.030 m2, pz: 0.018 m2, mz: 0 m2}
+input_dims: {p_load: power, k: irradiance, beta: angle, px: area, mx: area, py: area, my: area, pz: area, mz: area}
+output_unit: m2
+expected: 0.1143
+tolerance: {abs: 5.0e-05}
+citation: consistency with books/S3-spacecraft-power-systems NUMBERS.md N5.22 (0.1143 m2)
+date_checked: '2026-12-04'
+status: consistency

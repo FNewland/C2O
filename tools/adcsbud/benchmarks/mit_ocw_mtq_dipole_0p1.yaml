@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: mit-ocw-16851-mtq-dipole
+title: "Magnetorquer dipole that balances 3e-6 N m in 3e-5 T (inverse of the magnetic-torque case)"
+method: c2o_adcsbud.mtq:dipole_needed
+inputs: {torque: "3e-6 N m", b: 3.0e-5}
+input_dims: {torque: torque}
+output_unit: "A m2"
+expected: 0.1
+tolerance: {rel: 1.0e-9}
+citation: "MIT OpenCourseWare, 16.851 Satellite Engineering, Fall 2003, lecture notes \"Attitude Control Subsystem\" (file l9_acs.pdf), CC BY-NC-SA; values cited, slides not reproduced; slide 'Magnetic Torque' (M = 0.1 A m2, B = 3e-5 T, T = 3e-6 N m), read as a sizing relation D = T / B"
+url: https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/ee22e157539639b68dedef68d5a0c45f_l9_acs.pdf
+date_checked: 2026-12-04
+status: V
+note: "Same published pair as the magnetic-torque case, used in the sizing direction."

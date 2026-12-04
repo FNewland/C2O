@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-powerbal"
+version = "0.1.0"
+description = "C2O tool T7: solar array sizing, energy balance over the year and battery cycling, owned by volume S3."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib", "sgp4"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+pybamm = ["pybamm"]
+
+[project.scripts]
+c2o-powerbal = "c2o_powerbal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_powerbal = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

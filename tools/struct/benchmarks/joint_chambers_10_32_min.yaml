@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: joint-chambers-10-32-pmin-789
+title: "Minimum preload of a #10-32 A-286 bolt, T/KD = 1105 lb, u = 25 %, 5 % relaxation of the minimum"
+method: c2o_struct.joint:bench_preload
+inputs: {p_nom: 1105, variation: 0.25, relaxation: 0.05, which: min, relaxation_model: chambers}
+output_unit: ""
+expected: 789
+tolerance: {abs: 0.5}
+citation: "J. A. Chambers, Preloaded Joint Analysis Methodology for Space Flight Systems, NASA TM-106943, December 1995, Eq. 16 and Table I (#10-32: T/KD 1105 lb, Po,min 789 lb, Po,max 1381 lb)"
+url: "https://ntrs.nasa.gov/api/citations/19960012183/downloads/19960012183.pdf"
+date_checked: 2026-12-04
+status: V
+note: "Read by WebFetch on 2026-12-04. Po,min = 0.75 (T/KD) / 1.05 = 0.714 (T/KD). Force unit lb as printed (the relation is linear)."

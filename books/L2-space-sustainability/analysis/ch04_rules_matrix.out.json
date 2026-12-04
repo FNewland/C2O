@@ -1,0 +1,77 @@
+{
+  "checks": {
+    "Am_to_0_limit_km": 235.0,
+    "total_2yr_matches_prop_yaml_64.1": 64.1
+  },
+  "R1": {
+    "A_over_m_m2_kg": 0.01333,
+    "dH_CR1.2_km": 251.0,
+    "dH_CR1.5_km": 255.0,
+    "P2_dH_Am0.02_CR1.3_km": 261.0,
+    "v_geo_m_s": 3074.7,
+    "dv_hohmann_dH_CR1.5_m_s": 9.26,
+    "dv_linearised_m_s": 9.3,
+    "dv_per_100km_m_s": 3.64,
+    "dv_P2_m_s": 9.47,
+    "prop_kg_Isp290": 9.8,
+    "eosat1_disposal_over_geo_reorbit": 3.71
+  },
+  "R2": {
+    "LEO_region_top_km": 2000,
+    "GEO_alt_km": 35786,
+    "GEO_band_km": [
+      35586,
+      35986
+    ],
+    "GEO_lat_deg": 15,
+    "GEO_band_half_height_at_15deg_km": 10913.0,
+    "EOSAT1_alt_km": 513.0,
+    "EOSAT1_fraction_of_LEO_region_radius": 0.823
+  },
+  "R3": {
+    "natural_mean_yr": 4.95,
+    "natural_solmin_yr": 14.15,
+    "disposal_mean_yr": 1.46,
+    "disposal_solmin_yr": 4.17,
+    "ensemble_natural_p50_yr": 8.26,
+    "ensemble_disposal_p50_yr": 4.6,
+    "ensemble_disposal_p90_yr": 5.41,
+    "ensemble_natural_p90_yr": 16.6,
+    "msis_disposal_F70_yr": 6.59,
+    "Pc_1cm_EOL_disposal_mean": 0.0005296,
+    "Pc_1cm_EOL_disposal_solmin": 0.001512,
+    "Pc_1cm_EOL_natural_solmin": 0.01044,
+    "largest_dimension_m": 0.366,
+    "p_residual_bar": 9.33,
+    "margin_disposal_solmin_vs_5yr_pct": 16.6,
+    "margin_disposal_p50_vs_5yr_pct": 8.0,
+    "natural_solmin_over_5yr": 2.83,
+    "natural_solmin_vs_25yr_margin_pct": 43.4,
+    "limits": {
+      "FCC_ISED_ESA_5yr": 5.0,
+      "IADC_ISO_25yr": 25.0
+    }
+  },
+  "R4": {
+    "Vmag_limit_513km": 6.92,
+    "check_550km": 7.0,
+    "formula_400_700km": [
+      6.65,
+      7.26
+    ]
+  },
+  "R5": {
+    "drag_makeup_m_s_per_yr": 7.56,
+    "deterministic_2yr": 55.5,
+    "total_2yr": 64.1,
+    "deterministic_3yr": 63.06,
+    "total_3yr": 72.8,
+    "capability_mean_isp": 66.9,
+    "margin_2yr_m_s": 2.8,
+    "margin_3yr_m_s": -5.9,
+    "capability_blowdown_integrated": 65.8,
+    "margin_3yr_blowdown_m_s": -7.0,
+    "max_deterministic_to_close": 57.9,
+    "max_third_year_dragmakeup": 2.4
+  }
+}

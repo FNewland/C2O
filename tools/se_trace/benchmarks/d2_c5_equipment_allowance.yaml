@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-c5-eosat1-equipment-allowance
+title: EOSAT-1 equipment maturity allowance over CBE, Phase A/B categories (D2 case C-5)
+method: c2o_se_trace.benchfns:eosat1_budget
+inputs: {file: eosat1_mass.yaml, review: PDR, key: maturity_allowance_pct}
+output_unit: "%"
+expected: 10.1
+tolerance: {abs: 0.05}
+citation: "consistency with books/D2 NUMBERS.md 1.4 and Appendix C case C-5 (10.1 %)"
+date_checked: 2026-12-04
+status: consistency

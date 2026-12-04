@@ -200,6 +200,8 @@ vm() {
     # Course-video narration reviewers who are not instructors (VIDEO_REVIEWERS):
     # vm-bootstrap.sh writes SMO_VIDEO_REVIEWERS for the welcome page.
     md="$md,c2o-video-reviewers=$video_rev"
+    # Draft-book reviewers who are not instructors (DRAFT_REVIEWERS): /drafts.
+    md="$md,c2o-draft-reviewers=$draft_rev"
     # Voice loops: the ground VM's MCS signs LiveKit tokens (vm-bootstrap.sh
     # writes sim/docker/voice.env from these).
     if [ "$CREATE_VOICE_VM" = yes ]; then
@@ -235,6 +237,13 @@ for v in $(printf '%s' "$VIDEO_REVIEWERS" | tr ',;' '  '); do
     case "$v" in *@*) ;; *) v="$v@$DOMAIN" ;; esac
     case "$v" in *[!A-Za-z0-9._%+@-]*) die "VIDEO_REVIEWERS: '$v' is not an email address" ;; esac
     video_rev="${video_rev:+$video_rev }$(printf '%s' "$v" | tr '[:upper:]' '[:lower:]')"
+done
+# DRAFT_REVIEWERS -> the same normalised, space-separated form.
+draft_rev=""
+for v in $(printf '%s' "$DRAFT_REVIEWERS" | tr ',;' '  '); do
+    case "$v" in *@*) ;; *) v="$v@$DOMAIN" ;; esac
+    case "$v" in *[!A-Za-z0-9._%+@-]*) die "DRAFT_REVIEWERS: '$v' is not an email address" ;; esac
+    draft_rev="${draft_rev:+$draft_rev }$(printf '%s' "$v" | tr '[:upper:]' '[:lower:]')"
 done
 log "VMs"
 vm "$VM_GROUND" ground "$GROUND_MACHINE_TYPE" "$GROUND_IP" "$TAG_GROUND" "$SA_GROUND_EMAIL"

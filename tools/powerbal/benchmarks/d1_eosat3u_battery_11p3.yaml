@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d1-eosat3u-battery-11p3
+title: D1 EOSat-3U battery energy, 4.5 W x 35.8 min, DoD 0.25, eta_dis 0.95
+method: c2o_powerbal.benchfns:battery_energy
+inputs: {p_ecl: 4.5 W, t_ecl: 35.8 min, dod: 0.25, eta_dis: 0.95}
+input_dims: {p_ecl: power, t_ecl: time}
+output_unit: Wh
+expected: 11.3
+tolerance: {abs: 0.05}
+citation: Newland, F., Concurrent Spacecraft Design (open space book series D1, CC BY 4.0), ch. 9 §9.2 worked example battery sizing Step 1; books/D1-concurrent-spacecraft-design/chapters/09_power_and_thermal.md
+  (11.3 Wh)
+date_checked: '2026-12-04'
+status: consistency

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: random-miles-closed-form
+title: Miles' equation, 100 Hz, Q 10, 0.04 g2/Hz = sqrt(pi/2 x 100 x 10 x 0.04)
+method: c2o_struct.randvib:bench_miles
+inputs: {fn: 100.0, q: 10.0, asd: 0.04}
+output_unit: ""
+expected: 7.926654595212022
+tolerance: {abs: 1.0e-9}
+citation: "closed form: Miles (1954) G_rms = sqrt(pi/2 fn Q W); the direct integral over 0..inf is Miles x sqrt(1 + 1/Q^2) (tests)"
+date_checked: 2026-12-04
+status: closed form

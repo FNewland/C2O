@@ -1,0 +1,10 @@
+frame 1115 B, data field 1107 B, interleave depth I = 5
+RS block 1275 B, CADU with ASM 1279 B, conv stream 20464 bits/frame
+channel bits per info bit: RS only 1.1554, concat 2.3107
+NUMBERS S1 factor (no ASM): 1.1518 / 2.3035; ASM adds 0.31 %
+encoder run: {'frame': 1115, 'rs': 1275, 'cadu': 1279, 'conv_bytes_with_flush': 2560, 'conv_bytes_expected_with_flush': 2560}
+transition density idle 0.040 -> randomised 0.498
+HK channel 1587.7 bit/s (S1 factor), 1592.7 with ASM
+SAFE    1000 b/s BPSK CONV_RS  sym 2310.7 (S1 2303.5) sym/s  BW 3.12 (S1 3.11) kHz  frame 8.856 s
+LOW    16000 b/s BPSK CONV_RS  sym 36972.0 (S1 36856.4) sym/s  BW 49.91 (S1 49.76) kHz  frame 0.553 s
+HIGH  128000 b/s QPSK RS       sym 73944.0 (S1 73712.7) sym/s  BW 99.82 (S1 99.51) kHz  frame 0.069 s

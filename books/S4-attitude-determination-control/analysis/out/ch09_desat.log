@@ -1,0 +1,17 @@
+inertial field-direction sweep rate: mean 2.223e-03 rad/s (2.01 n), min 1.66e-03, max 3.33e-03; 2n = 2.207e-03
+planar [2n]: k_opt = 4.41e-03 1/s (e-fold 453 s); config k = 0.002: rate 1.00e-03 1/s, 20->5 1386 s, 20->1 2996 s; k/2n = 0.91
+planar [measured]: k_opt = 4.45e-03 1/s (e-fold 450 s); config k = 0.002: rate 1.00e-03 1/s, 20->5 1386 s, 20->1 2996 s; k/2n = 0.91
+instantaneous-torque bound 20 mN m s at 30 uT: 417 s
+k 2.5e-04 (k/2n   0.11): 20->5 mean 9213.166666666666 s, (12/12 reached 5), 20->1 mean None (4/12 reached), mean max-rod 0.04 A m2; planar 20->5 11090 s
+k 5.0e-04 (k/2n   0.23): 20->5 mean 4569.583333333333 s, (12/12 reached 5), 20->1 mean 10025.25 (12/12 reached), mean max-rod 0.06 A m2; planar 20->5 5545 s
+k 1.0e-03 (k/2n   0.45): 20->5 mean 2259.6666666666665 s, (12/12 reached 5), 20->1 mean 5036.666666666667 (12/12 reached), mean max-rod 0.13 A m2; planar 20->5 2773 s
+k 2.0e-03 (k/2n   0.91): 20->5 mean 1163.25 s, (12/12 reached 5), 20->1 mean 2531.1666666666665 (12/12 reached), mean max-rod 0.26 A m2; planar 20->5 1386 s
+k 3.0e-03 (k/2n   1.36): 20->5 mean 993.3333333333334 s, (12/12 reached 5), 20->1 mean 1906.3333333333333 (12/12 reached), mean max-rod 0.39 A m2; planar 20->5 924 s
+k 4.4e-03 (k/2n   1.99): 20->5 mean 999.5 s, (12/12 reached 5), 20->1 mean 1730.3333333333333 (12/12 reached), mean max-rod 0.52 A m2; planar 20->5 630 s
+k 7.0e-03 (k/2n   3.17): 20->5 mean 1239.6666666666667 s, (12/12 reached 5), 20->1 mean 2303.3333333333335 (12/12 reached), mean max-rod 0.60 A m2; planar 20->5 1769 s
+k 1.0e-02 (k/2n   4.53): 20->5 mean 1440.8333333333333 s, (12/12 reached 5), 20->1 mean 3445.4166666666665 (12/12 reached), mean max-rod 0.63 A m2; planar 20->5 2699 s
+k 3.0e-02 (k/2n  13.59): 20->5 mean 3092.0833333333335 s, (12/12 reached 5), 20->1 mean 9408.75 (12/12 reached), mean max-rod 0.71 A m2; planar 20->5 8489 s
+k 1.0e-01 (k/2n  45.30): 20->5 mean 3529.0 s, (8/12 reached 5), 20->1 mean None (4/12 reached), mean max-rod 0.85 A m2; planar 20->5 28439 s
+k 1.0e+00 (k/2n 453.04): 20->5 mean 234.16666666666666 s, (6/12 reached 5), 20->1 mean None (4/12 reached), mean max-rod 0.95 A m2; planar 20->5 284530 s
+bang-bang k 0.002: reached 5 mN m s in 6/12 cases within 3 orbits; t5 values [None, 216, None, 221, 298, 188, 294, 188, None, None, None, None]
+bang-bang k 1.0: reached 5 mN m s in 6/12 cases within 3 orbits; t5 values [None, 216, None, 221, 298, 188, 294, 188, None, None, None, None]

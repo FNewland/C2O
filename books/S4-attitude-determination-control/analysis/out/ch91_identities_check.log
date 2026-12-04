@@ -1,0 +1,24 @@
+Euler 30/20/10 quaternion: [0.038135 0.189308 0.239298 0.951549] (Chapter 2 Problem 2.1: [0.038135, 0.189308, 0.239298, 0.951549])
+A.1 product vs smo_common.quat_mult                        2.22e-16
+A.2 C(q) vs smo_common.quat_to_dcm                         5.55e-16
+A.3 C C^T = I                                              1.22e-15
+A.3 det C = 1                                              1.55e-15
+A.4 C(-q) = C(q)                                           0.00e+00
+A.5 q (x) q^-1 = identity                                  5.55e-16
+A.6 C(p (x) q) = C(q) C(p)                                 5.55e-16
+A.7 axis-angle DCM                                         7.77e-16
+A.8 Shepperd round trip                                    3.72e-16
+A.8 smo_common.dcm_to_quat round trip                      3.51e-16
+A.9 v_B = q^* (x) v (x) q                                  1.33e-15
+A.10 log(exp(phi)) = phi (|phi| < pi)                      4.44e-16
+A.11 MRP DCM                                               8.88e-16
+A.12 MRP shadow set same DCM                               1.11e-15
+A.19 MRP kinematics (central difference)                   2.02e-10
+A.13 qdot = 1/2 Xi(q) w                                    2.78e-17
+A.14 Cdot = -[w x] C (from qdot)                           2.55e-10
+A.15 2 dq_v vs smo_common.quat_error_vec (1e-4 rad)        3.75e-16
+A.15 2 dq_v - dtheta (1e-4 rad, third order)               2.65e-12
+A.16 C(dq) ~ I - [dth x] (first order)                     7.96e-08
+A.17 3-2-1 Euler: q_yaw (x) q_pitch (x) q_roll             1.15e-16
+A.18 averaging: eigenvector vs truth (50 x 1 mrad, sign-mixed) 1.95e+01
+A.18 is in arcsec (noise-limited, expected ~ 1 mrad/sqrt(50) = 29 arcsec per axis); all others are pure residuals

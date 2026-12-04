@@ -1,0 +1,87 @@
+
+3. Printing statistics.
+
+=== cnt_gtmr ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       12 wires
+      162 wire bits
+       12 public wires
+      162 public wire bits
+        3 ports
+       18 port bits
+       10 submodules
+        3   inc16
+        4   maj3
+        3   reg16
+
+=== inc16 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       49 wire bits
+        4 public wires
+       49 public wire bits
+        3 ports
+       33 port bits
+       30 cells
+       14   SB_CARRY
+       16   SB_LUT4
+
+=== maj3 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       64 wire bits
+        4 public wires
+       64 public wire bits
+        4 ports
+       64 port bits
+       16 cells
+       16   SB_LUT4
+
+=== reg16 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        3 wires
+       33 wire bits
+        3 public wires
+       33 public wire bits
+        3 ports
+       33 port bits
+       16 cells
+       16   SB_DFF
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      202 cnt_gtmr
+       30 inc16
+       16 maj3
+       16 reg16
+
+        +----------Count including submodules.
+        | 
+       49 wires
+      664 wire bits
+       49 public wires
+      664 public wire bits
+       37 ports
+      472 port bits
+        - memories
+        - memory bits
+        - processes
+      202 cells
+       42   SB_CARRY
+       48   SB_DFF
+      112   SB_LUT4
+       10 submodules
+        3   inc16
+        4   maj3
+        3   reg16
+

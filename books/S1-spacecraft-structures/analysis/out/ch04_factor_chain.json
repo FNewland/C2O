@@ -1,0 +1,245 @@
+{
+  "chain": {
+    "phaseB_test": {
+      "KQ": 1.25,
+      "KP": 1.0,
+      "KM": 1.2,
+      "DLL_factor": 1.5,
+      "yield": 1.6500000000000001,
+      "ult": 1.875
+    },
+    "correlated_test": {
+      "KQ": 1.25,
+      "KP": 1.0,
+      "KM": 1.0,
+      "DLL_factor": 1.25,
+      "yield": 1.375,
+      "ult": 1.5625
+    },
+    "phaseB_analysis_only": {
+      "KQ": 1.25,
+      "KP": 1.0,
+      "KM": 1.2,
+      "DLL_factor": 1.5,
+      "yield": 1.875,
+      "ult": 3.0
+    },
+    "correlated_analysis_only": {
+      "KQ": 1.25,
+      "KP": 1.0,
+      "KM": 1.0,
+      "DLL_factor": 1.25,
+      "yield": 1.5625,
+      "ult": 2.5
+    }
+  },
+  "gevs": {
+    "test_factor": 1.25,
+    "yield": 1.25,
+    "ult": 1.4,
+    "ao_yield": 2.0,
+    "ao_ult": 2.6
+  },
+  "nasa5001": {
+    "test_factor": 1.2,
+    "yield": 1.25,
+    "ult": 1.4
+  },
+  "d1_teaching": {
+    "yield": 1.25,
+    "ult": 1.5
+  },
+  "WE4_2": {
+    "ECSS_phaseB": {
+      "yield_N": 165.0,
+      "ult_N": 187.5,
+      "test_N": 125.0
+    },
+    "ECSS_correlated": {
+      "yield_N": 137.5,
+      "ult_N": 156.25
+    },
+    "GEVS": {
+      "yield_N": 125.0,
+      "ult_N": 140.0,
+      "test_N": 125.0
+    },
+    "NASA5001": {
+      "yield_N": 125.0,
+      "ult_N": 140.0,
+      "test_N": 120.0
+    },
+    "D1": {
+      "yield_N": 125.0,
+      "ult_N": 150.0
+    },
+    "ratio_ecssB_to_gevs_yield": 1.32,
+    "ratio_ecssB_to_gevs_ult": 1.3392857142857144,
+    "test_margin_over_yield_ecss_B": 0.7575757575757576
+  },
+  "WE4_3": {
+    "F_N": 1216.0246,
+    "F_per_end_N": 304.00615,
+    "sigma_MPa": 7.195411834319527,
+    "MoS": {
+      "phaseB_test": {
+        "MoS_y": 35.63950996924359,
+        "MoS_u": 36.431260299613456
+      },
+      "correlated_test": {
+        "MoS_y": 42.9674119630923,
+        "MoS_u": 43.91751235953615
+      },
+      "phaseB_analysis_only": {
+        "MoS_y": 31.24276877293436,
+        "MoS_u": 22.39453768725841
+      },
+      "correlated_analysis_only": {
+        "MoS_y": 37.69132252752123,
+        "MoS_u": 27.07344522471009
+      }
+    },
+    "MoS_y_T6_phaseB": 41.367065550642586,
+    "MoS_y_gevs": 47.36415315940154,
+    "MoS_u_gevs": 49.131152186982305,
+    "sigma_allowable_at_MoS0_phaseB_y_MPa": 263.6363636363636
+  },
+  "WE4_4": {
+    "rows": [
+      {
+        "item": "Structure (frame, decks, harness, fasteners)",
+        "cbe": 3.2,
+        "margin": 0.2,
+        "mev": 3.84
+      },
+      {
+        "item": "Body panels",
+        "cbe": 1.49,
+        "margin": 0.1,
+        "mev": 1.639
+      },
+      {
+        "item": "Solar wings (2)",
+        "cbe": 2.14,
+        "margin": 0.05,
+        "mev": 2.2470000000000003
+      },
+      {
+        "item": "Imager",
+        "cbe": 1.1,
+        "margin": 0.05,
+        "mev": 1.1550000000000002
+      },
+      {
+        "item": "Propulsion module (dry)",
+        "cbe": 1.15,
+        "margin": 0.1,
+        "mev": 1.265
+      },
+      {
+        "item": "AOCS suite",
+        "cbe": 0.9,
+        "margin": 0.05,
+        "mev": 0.9450000000000001
+      },
+      {
+        "item": "Battery",
+        "cbe": 0.6,
+        "margin": 0.05,
+        "mev": 0.63
+      },
+      {
+        "item": "OBC stack",
+        "cbe": 0.35,
+        "margin": 0.05,
+        "mev": 0.3675
+      },
+      {
+        "item": "TT&C",
+        "cbe": 0.3,
+        "margin": 0.05,
+        "mev": 0.315
+      }
+    ],
+    "CBE_kg": 11.23,
+    "MEV_kg": 12.403500000000001,
+    "equipment_margin_kg": 1.1735000000000007,
+    "system_margin_kg": 0.6201750000000001,
+    "dry_predicted_kg": 13.023675000000003,
+    "wet_predicted_kg": 13.423675000000003,
+    "config_dry_kg": 12.0,
+    "unallocated_kg": 0.7699999999999996,
+    "margins_needed_kg": 1.7936750000000021,
+    "shortfall_vs_config_dry_kg": 1.0236750000000026,
+    "margin_to_6UXL_pct": 16.102031249999982,
+    "margin_to_6U_pct": 4.116607142857122,
+    "over_cds_kg": 1.423675000000003,
+    "E14": {
+      "CBE_kg": 11.39,
+      "MEV_kg": 12.5715,
+      "dry_predicted_kg": 13.200075000000002,
+      "wet_predicted_kg": 13.600075000000002,
+      "margin_to_6UXL_pct": 14.99953124999999,
+      "config_wet_margin_6UXL_pct": 21.499999999999996
+    }
+  },
+  "checks": {
+    "ecss_corr_over_gevs_yield": 1.1,
+    "ecss_corr_over_gevs_ult": 1.1160714285714286,
+    "sigma_MoS0_over_actual": 36.63950996924359,
+    "unallocated_share_of_margins_pct": 42.92862419334599,
+    "structure_maturity_margin_kg": 0.6399999999999997,
+    "KQ_cubed": 1.953125,
+    "imager_LL_N": 107.87315,
+    "imager_DLL_DYL_DUL_N": [
+      161.809725,
+      177.9906975,
+      202.26215625
+    ],
+    "imager_DUL_analysis_only_N": 323.61945,
+    "imager_test_N": 134.84143749999998,
+    "dry_allocation_6UXL_kg": 15.6
+  },
+  "P1": {
+    "test": {
+      "DLL_N": 600.0,
+      "DYL_N": 792.0,
+      "DUL_N": 900.0
+    },
+    "analysis_only": {
+      "DLL_N": 600.0,
+      "DYL_N": 900.0,
+      "DUL_N": 1440.0
+    }
+  },
+  "P3": {
+    "ecss_y": 1.875,
+    "ecss_u": 3.0,
+    "ecss_corr_y": 1.5625,
+    "ecss_corr_u": 2.5,
+    "gevs_y": 2.0,
+    "gevs_u": 2.6
+  },
+  "P4": {
+    "on_limit_kN": 1.923076923076923,
+    "with_phaseB_DLL_kN": 2.8846153846153846
+  },
+  "P6": {
+    "wet_kg": 12.56,
+    "margin_pct": 21.499999999999996,
+    "baseline_pct": 22.5
+  },
+  "P7": {
+    "panel_47p6_vs_40": 0.18999999999999995,
+    "panel_47p6_vs_100": -0.524,
+    "f_required_with_10pct_uncertainty_Hz": 44.44444444444444
+  },
+  "interaction": {
+    "Ra": 0.35,
+    "Rb": 0.4,
+    "MoS_linear": 0.33333333333333326,
+    "Rs": 0.5,
+    "Rt": 0.6,
+    "MoS_quadratic": 0.28036879932895986
+  }
+}

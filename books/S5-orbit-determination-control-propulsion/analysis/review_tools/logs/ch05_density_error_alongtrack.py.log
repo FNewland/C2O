@@ -1,0 +1,10 @@
+E1 B=77.9: da/dt = -37.49 m/day, per orbit -2.470 m
+E2 B=77.9: 20 % density error, s(24 h) closed form = 536.3 m
+E2 B=77.9: 20 % density error, s(72 h) closed form = 4826.5 m
+E3 B=77.9: numerical 24 h along-track separation = 536.2 m
+E1 B=21.29: da/dt = -137.19 m/day, per orbit -9.040 m
+E2 B=21.29: 20 % density error, s(24 h) closed form = 1962.2 m
+E2 B=21.29: 20 % density error, s(72 h) closed form = 17660.1 m
+E3 B=21.29: numerical 24 h along-track separation = 1961.9 m
+E4 storm x1.51 for 2 days, B=77.9: extra da = -38.2 m, along-track shift after 2 days = 5470 m
+E4 same with B=21.29: extra da = -139.9 m, shift = 20015 m

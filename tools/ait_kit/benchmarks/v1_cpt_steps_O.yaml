@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: v1-cpt-steps_O
+title: "Commissioning cards COM-001 to COM-013 as the CPT: steps_O (V1 C8.12)"
+method: c2o_ait_kit.benchfns:coverage_count
+inputs: {case: cpt_commissioning_coverage.yaml, quantity: steps_O}
+output_unit: ""
+expected: 8
+tolerance: {abs: 0}
+citation: "consistency with books/V1-assembly-integration-test NUMBERS.md C8.12 (analysis/ch08_electrical.py)"
+date_checked: 2026-12-04
+status: consistency

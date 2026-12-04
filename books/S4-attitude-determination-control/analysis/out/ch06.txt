@@ -1,0 +1,157 @@
+
+========================================================================
+WE6.1 Pyramid envelopes
+========================================================================
+  h_wheel_mNms                                   29.95 mN m s
+  h_bias_mNms                                    6.53 mN m s
+  env_X_LP_mNms                                  73.4 mN m s
+  env_X_support_mNms                             73.4 mN m s (closed form)
+  torque_env_X_mNm                               4.90 mN m
+  env_Y_LP_mNms                                  73.4 mN m s
+  env_Y_support_mNms                             73.4 mN m s (closed form)
+  torque_env_Y_mNm                               4.90 mN m
+  env_Z_LP_mNms                                  59.9 mN m s
+  env_Z_support_mNms                             59.9 mN m s (closed form)
+  torque_env_Z_mNm                               4.00 mN m
+  env_min_any_dir_mNms                           46.4 mN m s (inscribed sphere, 4000 directions)
+  env_max_any_dir_mNms                           73.0 mN m s
+  env_min_dir                                    [0.62, 0.01, 0.78] 
+  null_check_norm                                1.2e-16 (A n, must be 0)
+  orbits_to_70pct_Z                              11.4 orbits
+  trig70_bias_X_mNms                             35.3 mN m s (pinv + bias)
+  trig70_nobias_X_mNms                           51.4 mN m s (pinv, no bias)
+  trig70_bias_Y_mNms                             35.3 mN m s (pinv + bias)
+  trig70_nobias_Y_mNms                           51.4 mN m s (pinv, no bias)
+  trig70_bias_Z_mNms                             28.9 mN m s (pinv + bias)
+  trig70_nobias_Z_mNms                           41.9 mN m s (pinv, no bias)
+  trig70_bias_min_mNms                           18.9 mN m s (any direction)
+  orbits_to_trigger_worst                        5.1 orbits at 3.67 mN m s/orbit
+  orbits_to_trigger_Z                            7.9 orbits
+  orbits_to_trigger_aero_only_min                14.5 orbits at 1.30 mN m s/orbit
+  P1_env_X_el20_mNms                             79.6 
+  P1_env_Z_el20_mNms                             41.0 
+  P1_env_min_el20_mNms                           36.4 
+  P1_env_X_el45_mNms                             59.9 
+  P1_env_Z_el45_mNms                             84.7 
+  P1_env_min_el45_mNms                           42.4 
+  el_equal_XZ_deg                                35.3 deg
+
+========================================================================
+WE6.2 Three-of-four subsets
+========================================================================
+  cond_without_RW1                               2.175 
+  env3_without_RW1_XYZ                           [36.7, 36.7, 29.9] mN m s 
+  env3_min_without_RW1                           23.2 mN m s
+  torque3_without_RW1_XYZ                        [2.45, 2.45, 2.00] mN m 
+  cond_without_RW2                               2.175 
+  env3_without_RW2_XYZ                           [36.7, 36.7, 29.9] mN m s 
+  env3_min_without_RW2                           23.2 mN m s
+  torque3_without_RW2_XYZ                        [2.45, 2.45, 2.00] mN m 
+  cond_without_RW3                               2.175 
+  env3_without_RW3_XYZ                           [36.7, 36.7, 29.9] mN m s 
+  env3_min_without_RW3                           23.2 mN m s
+  torque3_without_RW3_XYZ                        [2.45, 2.45, 2.00] mN m 
+  cond_without_RW4                               2.175 
+  env3_without_RW4_XYZ                           [36.7, 36.7, 29.9] mN m s 
+  env3_min_without_RW4                           23.2 mN m s
+  torque3_without_RW4_XYZ                        [2.45, 2.45, 2.00] mN m 
+  cond_4wheel                                    1.225 
+  sv_4wheel                                      [1.225, 1.225, 1.000] 
+  sv_3wheel                                      [1.225, 1.088, 0.563] 
+
+========================================================================
+WE6.3 30 deg slew about body Y
+========================================================================
+  slew_momentum_mNms                             1.31 mN m s
+  slew_accel_time_at_full_torque_s               0.27 s
+  slew_kinematic_time_s                          60 s
+  slew_Kp_Y                                      1.080e-03 N m per rad (2 I wn^2)
+  slew_Kd_Y                                      1.620e-02 N m s per rad
+  slew_rate_cap_from_envelope_dps                28.0 deg/s
+  slew_cmd_accepted                              True 
+  slew_completed_s                               59 s
+  slew_err_at_completion_deg                     0.094 deg
+  slew_peak_wheel_torque_mNm                     0.064 mN m
+  slew_peak_wheel_dh_mNms                        0.59 mN m s
+  slew_peak_body_rate_dps                        0.590 deg/s
+
+========================================================================
+WE6.4 Bearing degradation signature (RW1, magnitude 0.5)
+========================================================================
+  bear_current_pre_A                             0.083 A
+  bear_current_post_A                            0.228 A
+  bear_temp_pre_C                                27.7 degC
+  bear_temp_end_C                                44.0 degC
+  bear_temp_other_end_C                          26.2 degC (RW2)
+  bear_atterr_pre_deg                            0.023 deg
+  bear_atterr_post_deg                           1.748 deg
+  bear_atterr_peak_deg                           2.022 deg (first 300 s)
+  bear_speed_RW1_change_rpm                      -268 rpm
+  bear_excess_coulomb_Nm                         1.00e-05 N m (10 x 0.5 x nominal)
+  bear_excess_momentum_per_orbit_mNms            56.7 mN m s
+  bear_excess_vs_disturbance_ratio               9 x worst-case disturbance sum
+  bear_pd_offset_analytic_deg                    1.78 deg (tau/Kp, Kp = 2 I wn^2)
+  bear_pd_offset_axes_deg                        [0.63, 0.71, 1.51] 
+
+========================================================================
+WE6.5 Magnetorquer authority per body axis, nadir orbit
+========================================================================
+  mtq_mB_min_uNm                                 39.6 uN m (one rod perpendicular to B)
+  mtq_mB_max_uNm                                 79.1 uN m
+  mtq_tau_X_min_uNm                              1.6 uN m
+  mtq_tau_X_mean_uNm                             51.9 uN m
+  mtq_frac_B_within20_X                          11.3 % of orbit
+  mtq_tau_Y_min_uNm                              39.6 uN m
+  mtq_tau_Y_mean_uNm                             75.5 uN m
+  mtq_frac_B_within20_Y                          0.0 % of orbit
+  mtq_tau_Z_min_uNm                              1.1 uN m
+  mtq_tau_Z_mean_uNm                             26.9 uN m
+  mtq_frac_B_within20_Z                          39.7 % of orbit
+  mag_lat_incl70_deg                             53.9 deg (tan I = 2 tan lat)
+  mtq_mean_over_dist_min                         24.0 (Z mean / 1.12 uN m)
+  mtq_mean_over_dist_max                         67.4 (Y mean / 1.12 uN m)
+  rod_field_frac_of_B                            0.24 .. 0.48 (11.9 uT over 49.5 .. 24.7 uT) 
+
+========================================================================
+Friction, power and problem answers
+========================================================================
+  fric_torque_200rpm_uNm                         2.21 uN m
+  fric_power_200rpm_mW                           0.046 mW
+  fric_torque_1200rpm_uNm                        3.26 uN m
+  fric_power_1200rpm_mW                          0.409 mW
+  fric_torque_4000rpm_uNm                        6.19 uN m
+  fric_power_4000rpm_mW                          2.592 mW
+  fric_torque_5500rpm_uNm                        7.76 uN m
+  fric_power_5500rpm_mW                          4.469 mW
+  fric_coulomb_eq_viscous_rpm                    1910 rpm
+  thr_impulse_per_burn_Ns                        70.1 N s (m dv, independent of thrust)
+  thr_torque_1mm_BOL_uNm                         330 uN m
+  thr_torque_1mm_EOL_uNm                         140 uN m
+  thr_H_per_mm_mNms                              70.1 mN m s per mm of offset per burn
+  thr_offset_max_envZ_mm                         0.85 mm (full Z envelope)
+  thr_offset_max_envY_mm                         1.05 mm (full Y envelope)
+  thr_offset_max_trigZ_mm                        0.41 mm (70 % trigger, bias)
+  thr_offset_max_trigY_mm                        0.50 mm (70 % trigger, bias)
+  thr_rod_vs_thrust_torque_ratio                 0.57 (best rod torque / EOL thrust torque at 1 mm)
+  P3_spinup_time_s                               3.27 s
+  P3_body_inertia_about_RW1_axis                 0.1390 kg m2
+  P3_body_rate_dps                               2.69 deg/s
+  P5_rod_dipole_Am2                              0.235 A m2
+  P6_wheel_freq_Hz                               20 Hz
+  P6_force_N                                     1.579e-03 N
+  P6_torque_Nm_at_0p1m                           1.579e-04 N m
+  P6_angle_amp_arcsec                            0.0138 arcsec (rigid body, about Y)
+  P6_disp_amp_m                                  8.33e-09 m
+  P7_h_mNms                                      27.23 mN m s
+  P7_body_rate_dps                               11.22 deg/s (uncontrolled, about RW1 axis)
+  P7_three_wheel_absorb_max_mNms                 27.23 mN m s on one wheel
+  P8_RWp015_envZ_mNms                            30.0 
+  P8_RWp015_orbits_to_70                         5.7 orbits
+  P8_RWp015_cluster_mass_kg                      0.52 kg
+  P8_RWp050_envZ_mNms                            100.0 
+  P8_RWp050_orbits_to_70                         19.1 orbits
+  P8_RWp050_cluster_mass_kg                      0.96 kg
+  P8_RWp100_envZ_mNms                            200.0 
+  P8_RWp100_orbits_to_70                         38.1 orbits
+  P8_RWp100_cluster_mass_kg                      1.32 kg
+  P8_cfg_cluster_mass_kg                         0.74 kg (aocs.yaml anchor 185 g)

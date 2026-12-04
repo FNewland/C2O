@@ -1,0 +1,591 @@
+{
+ "R.env_grms": {
+  "value": 8.188900853928331,
+  "unit": "grms",
+  "inputs": "max(2 x RPUG MPE, GEVS 2.4-4)",
+  "check": "closed form on dense break points 8.189; NUMBERS H1.5 8.19",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.wm_band_lo_hz": {
+  "value": 59.928029198688876,
+  "unit": "Hz",
+  "inputs": "crossing",
+  "check": "H1.6 59.9 Hz",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "R.wm_band_hi_hz": {
+  "value": 667.3136302770521,
+  "unit": "Hz",
+  "inputs": "crossing",
+  "check": "H1.6 667 Hz",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "R.wm_band_share_pct": {
+  "value": 34.71410113483111,
+  "unit": "%",
+  "inputs": "integral of envelope inside 59.9-667 Hz / total",
+  "check": "between 0 and 100",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "R.env_asd_100hz": {
+  "value": 0.04000000000000001,
+  "unit": "g2/Hz",
+  "inputs": "envelope",
+  "check": "read off profile",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "R.env_asd_200hz": {
+  "value": 0.04000000000000001,
+  "unit": "g2/Hz",
+  "inputs": "envelope",
+  "check": "read off profile",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "R.env_asd_300hz": {
+  "value": 0.04000000000000001,
+  "unit": "g2/Hz",
+  "inputs": "envelope",
+  "check": "read off profile",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "R.env_asd_2000hz": {
+  "value": 0.01288,
+  "unit": "g2/Hz",
+  "inputs": "envelope",
+  "check": "read off profile",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "R.tol_grms_lo": {
+  "value": 7.370010768535498,
+  "unit": "grms",
+  "inputs": "-10 % (GEVS 1.13)",
+  "check": "rms band",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.tol_grms_hi": {
+  "value": 9.007790939321165,
+  "unit": "grms",
+  "inputs": "+10 % (GEVS 1.13)",
+  "check": "rms band",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.tol_3db_factor": {
+  "value": 1.9952623149688795,
+  "unit": "-",
+  "inputs": "+3 dB on ASD",
+  "check": "x1.995, i.e. x sqrt(2) on grms",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "R.abort_6db_grms_if_whole_band": {
+  "value": 16.339005274859677,
+  "unit": "grms",
+  "inputs": "[ASSUMPTION] abort line +6 dB applied over the whole band",
+  "check": "x2.0 in grms",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "R.runup_12db_grms": {
+  "value": 2.056958894395979,
+  "unit": "grms",
+  "inputs": "-12 dB level",
+  "check": "grms scales by 10^(dB/20)",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.runup_6db_grms": {
+  "value": 4.104172565428348,
+  "unit": "grms",
+  "inputs": "-6 dB level",
+  "check": "grms scales by 10^(dB/20)",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.runup_3db_grms": {
+  "value": 5.797297838278229,
+  "unit": "grms",
+  "inputs": "-3 dB level",
+  "check": "grms scales by 10^(dB/20)",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.runup_0db_grms": {
+  "value": 8.188900853928331,
+  "unit": "grms",
+  "inputs": "0 dB level",
+  "check": "grms scales by 10^(dB/20)",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.input_disp_rms_mm": {
+  "value": 0.24513171304907536,
+  "unit": "mm rms",
+  "inputs": "sqrt(int ASD/(2 pi f)^4) x g0",
+  "check": "dominated by 20 Hz end",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "R.input_disp_3sig_pp_mm": {
+  "value": 1.4707902782944522,
+  "unit": "mm p-p",
+  "inputs": "2 x 3 sigma",
+  "check": "far below a 25.4 mm stroke",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.input_disp_check_20hz_mm": {
+  "value": 0.39276333878016634,
+  "unit": "mm rms",
+  "inputs": "ASD(20) x 20 Hz band lumped at 20 Hz",
+  "check": "same order as integral",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "R.miles_100hz_q10_grms": {
+  "value": 7.926654595212023,
+  "unit": "grms",
+  "inputs": "Miles, fn=100 Hz, Q=10",
+  "check": "numerical SDOF 7.84 grms (-1.0 %)",
+  "label": "calculated",
+  "fmt": "{:.1f}",
+  "numeric": 7.843563623891478
+ },
+ "R.miles_100hz_q10_3sig_g": {
+  "value": 23.77996378563607,
+  "unit": "g",
+  "inputs": "3 x Miles",
+  "check": "Gaussian 99.73 %",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "R.miles_100hz_q25_grms": {
+  "value": 12.533141373155004,
+  "unit": "grms",
+  "inputs": "Miles, fn=100 Hz, Q=25",
+  "check": "numerical SDOF 12.47 grms (-0.5 %)",
+  "label": "calculated",
+  "fmt": "{:.1f}",
+  "numeric": 12.465540434324017
+ },
+ "R.miles_100hz_q25_3sig_g": {
+  "value": 37.59942411946501,
+  "unit": "g",
+  "inputs": "3 x Miles",
+  "check": "Gaussian 99.73 %",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "R.miles_200hz_q10_grms": {
+  "value": 11.209982432795858,
+  "unit": "grms",
+  "inputs": "Miles, fn=200 Hz, Q=10",
+  "check": "numerical SDOF 11.20 grms (-0.1 %)",
+  "label": "calculated",
+  "fmt": "{:.1f}",
+  "numeric": 11.197615659214206
+ },
+ "R.miles_200hz_q10_3sig_g": {
+  "value": 33.62994729838758,
+  "unit": "g",
+  "inputs": "3 x Miles",
+  "check": "Gaussian 99.73 %",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "R.miles_300hz_q10_grms": {
+  "value": 13.729368492956537,
+  "unit": "grms",
+  "inputs": "Miles, fn=300 Hz, Q=10",
+  "check": "numerical SDOF 13.74 grms (+0.1 %)",
+  "label": "calculated",
+  "fmt": "{:.1f}",
+  "numeric": 13.740794765667474
+ },
+ "R.miles_300hz_q10_3sig_g": {
+  "value": 41.18810547886961,
+  "unit": "g",
+  "inputs": "3 x Miles",
+  "check": "Gaussian 99.73 %",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "R.miles_300hz_q25_grms": {
+  "value": 21.70803763674803,
+  "unit": "grms",
+  "inputs": "Miles, fn=300 Hz, Q=25",
+  "check": "numerical SDOF 21.69 grms (-0.1 %)",
+  "label": "calculated",
+  "fmt": "{:.1f}",
+  "numeric": 21.689628318740777
+ },
+ "R.miles_300hz_q25_3sig_g": {
+  "value": 65.1241129102441,
+  "unit": "g",
+  "inputs": "3 x Miles",
+  "check": "Gaussian 99.73 %",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "R.rel_disp_100hz_3sig_mm": {
+  "value": 0.5907070141349037,
+  "unit": "mm 0-pk",
+  "inputs": "3 x grms g0/(2 pi f)^2",
+  "check": "pseudo-static",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.qs_lateral_test_g": {
+  "value": 21.25,
+  "unit": "g",
+  "inputs": "1.25 x 17 g (EOSAT1_SERIES_BASELINE)",
+  "check": "protoflight factor GEVS Table 2.2-2",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.shaker_force_random_kN": {
+  "value": 6.02292634193822,
+  "unit": "kN",
+  "inputs": "25 kg x 3 sigma input",
+  "check": "H1.8 and V1-X14 6 kN",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "R.cycles_100hz_60s": {
+  "value": 6000,
+  "unit": "cycles",
+  "inputs": "fn x 60 s",
+  "check": "fatigue exposure per axis",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "S.pf_level_lat_g": {
+  "value": 1.875,
+  "unit": "g",
+  "inputs": "1.25 x 1.5 g lateral (RPUG Table 4-2)",
+  "check": "GEVS Table 2.2-2 factor",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "S.pf_level_ax_g": {
+  "value": 1.75,
+  "unit": "g",
+  "inputs": "1.25 x 1.4 g axial",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "S.sweep_min": {
+  "value": 1.0804820237218407,
+  "unit": "min",
+  "inputs": "5-100 Hz at 4 oct/min",
+  "check": "4.322 oct; H2.1",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "S.disp_5hz_mm": {
+  "value": 18.63040097936497,
+  "unit": "mm 0-pk",
+  "inputs": "a/(2 pi f)^2",
+  "check": "v/omega route 18.63 mm",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "S.vel_5hz_m_s": {
+  "value": 0.5852913085020508,
+  "unit": "m/s 0-pk",
+  "inputs": "a/omega",
+  "check": "typical shaker limit ~1-2 m/s",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "S.crossover_hz": {
+  "value": 6.055907667386888,
+  "unit": "Hz",
+  "inputs": "12.7 mm 0-pk [ASSUMPTION stroke]",
+  "check": "d(fc) = 12.70 mm",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "S.gevs_limit_f1_hz": {
+  "value": 150.0,
+  "unit": "Hz",
+  "inputs": "1.5 x 100 Hz (GEVS App. B 2.4.3)",
+  "check": "H2.4",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "S.s1_goal_f1_hz": {
+  "value": 100.0,
+  "unit": "Hz",
+  "inputs": "S1 E-07 design goal",
+  "check": "below 150 Hz => sine test planned",
+  "label": "read (S1)",
+  "fmt": "{:.0f}"
+ },
+ "S.resp_100hz_q10_g": {
+  "value": 18.75,
+  "unit": "g",
+  "inputs": "Q x 1.875 g",
+  "check": "exact transmissibility 18.84 g",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "S.notch_q10_db": {
+  "value": 0.0,
+  "unit": "dB",
+  "inputs": "limit 21.25 g",
+  "check": "0 if no notch needed",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "S.resp_100hz_q25_g": {
+  "value": 46.875,
+  "unit": "g",
+  "inputs": "Q x 1.875 g",
+  "check": "exact transmissibility 46.91 g",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "S.notch_q25_db": {
+  "value": -6.8785900856524425,
+  "unit": "dB",
+  "inputs": "limit 21.25 g",
+  "check": "0 if no notch needed",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "S.sweep_6oct_min": {
+  "value": 0.7203213491478938,
+  "unit": "min",
+  "inputs": "5-100 Hz at 6 oct/min",
+  "check": "faster sweep lowers overstress",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "S.t_halfpower_4oct_s": {
+  "value": 2.062552856249025,
+  "unit": "s",
+  "inputs": "log2(1+1/Q)/rate",
+  "check": "206 cycles at 100 Hz",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "G.sweep_5_2000_2oct_min": {
+  "value": 4.321928094887363,
+  "unit": "min",
+  "inputs": "5-2000 Hz at 2 oct/min, 0.1 g [V1-X04 <=3 oct/min]",
+  "check": "8.64 oct",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "G.sweep_5_2000_3oct_min": {
+  "value": 2.8812853965915752,
+  "unit": "min",
+  "inputs": "at 3 oct/min",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "G.t_halfpower_2oct_s": {
+  "value": 4.12510571249805,
+  "unit": "s",
+  "inputs": "time in half-power band, Q=10, 2 oct/min",
+  "check": "413 cycles at 100 Hz",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "G.criterion_freq_100hz_hz": {
+  "value": 10.0,
+  "unit": "Hz",
+  "inputs": "10 % of 100 Hz (RPUG Table 6-3)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "G.synth_pre_peak_hz": {
+  "value": 99.7539256571552,
+  "unit": "Hz",
+  "inputs": "synthetic SDOF 100 Hz, Q 10",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.synth_post_peak_hz": {
+  "value": 91.64947798569126,
+  "unit": "Hz",
+  "inputs": "synthetic SDOF 92 Hz, Q 8",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.synth_freq_shift_pct": {
+  "value": -8.124439833393776,
+  "unit": "%",
+  "inputs": "peak frequency change",
+  "check": "pass if |.| < 10 %",
+  "label": "calculated",
+  "fmt": "{:+.1f}"
+ },
+ "G.synth_amp_shift_pct": {
+  "value": -19.723754416792854,
+  "unit": "%",
+  "inputs": "peak amplitude change",
+  "check": "pass if |.| < 30 %",
+  "label": "calculated",
+  "fmt": "{:+.1f}"
+ },
+ "G.stiffness_loss_8pct_pct": {
+  "value": 15.359999999999996,
+  "unit": "%",
+  "inputs": "f ~ sqrt(k): 1 - 0.92^2",
+  "check": "a mass gain gives the same shift",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.stiffness_loss_12pct_pct": {
+  "value": 22.560000000000002,
+  "unit": "%",
+  "inputs": "f1 down 12 %",
+  "check": "fails 10 % criterion",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.mass_gain_for_8pct_pct": {
+  "value": 18.14744801512287,
+  "unit": "%",
+  "inputs": "f ~ 1/sqrt(m)",
+  "check": "same shift as the 15.4 % stiffness loss",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "K.srs_eq_100hz_g": {
+  "value": 23.77996378563607,
+  "unit": "g",
+  "inputs": "3 x Miles(fn, Q=10) of the protoflight envelope",
+  "check": "LSP note 3 compares with the qual shock SRS",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "K.srs_eq_500hz_g": {
+  "value": 53.17361552716548,
+  "unit": "g",
+  "inputs": "3 x Miles(fn, Q=10) of the protoflight envelope",
+  "check": "LSP note 3 compares with the qual shock SRS",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "K.srs_eq_1000hz_g": {
+  "value": 85.20723217747246,
+  "unit": "g",
+  "inputs": "3 x Miles(fn, Q=10) of the protoflight envelope",
+  "check": "LSP note 3 compares with the qual shock SRS",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "K.srs_eq_2000hz_g": {
+  "value": 60.34678288062494,
+  "unit": "g",
+  "inputs": "3 x Miles(fn, Q=10) of the protoflight envelope",
+  "check": "LSP note 3 compares with the qual shock SRS",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "K.lsp_above2k_limit_2000hz_g": {
+  "value": 1600.0,
+  "unit": "g",
+  "inputs": "0.8 x f (LSP note 3, 50 in/s)",
+  "check": "applies above 2000 Hz",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.stiffness_loss_10pct_pct": {
+  "value": 18.999999999999993,
+  "unit": "%",
+  "inputs": "f down 10 %",
+  "check": "limit of the SPX criterion",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.mass_gain_12pct_pct": {
+  "value": 29.132231404958688,
+  "unit": "%",
+  "inputs": "f down 12 %",
+  "check": "Problem 3",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.input_5hz_disp_limited_g": {
+  "value": 1.27815284418058,
+  "unit": "g",
+  "inputs": "12.7 mm at 5 Hz",
+  "check": "below crossover",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.gauss_exceed_3sig_pct": {
+  "value": 0.26997960632601914,
+  "unit": "%",
+  "inputs": "two-sided P(|x| > 3 sigma)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.halfpower_oct_q10": {
+  "value": 0.13750352374993502,
+  "unit": "oct",
+  "inputs": "log2(1 + 1/Q)",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "P.p2_T_at_100hz": {
+  "value": 2.1925390794681414,
+  "unit": "-",
+  "inputs": "135 Hz mode, Q 10, r = 0.741",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.p2_resp_g": {
+  "value": 4.111010774002765,
+  "unit": "g",
+  "inputs": "x 1.875 g",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p4_apparent_mass_kg": {
+  "value": 124.0,
+  "unit": "kg",
+  "inputs": "Q x 12.4 kg",
+  "check": "upper bound",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.p5_srs_qual_1000hz_g": {
+  "value": 130.24822582048816,
+  "unit": "g",
+  "inputs": "3 Miles with 4 x 0.03 g2/Hz",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.p7_runup_share_pct": {
+  "value": 7.903670875083733,
+  "unit": "%",
+  "inputs": "damage ~ G^4 t",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ }
+}

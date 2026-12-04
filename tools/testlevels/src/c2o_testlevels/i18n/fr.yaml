@@ -1,0 +1,11 @@
+testlevels.checks: Vérifications
+testlevels.pass: conforme
+testlevels.fail: ÉCHEC
+testlevels.result: Résultat
+testlevels.to_confirm: "[À CONFIRMER] une ligne du fichier de norme a le statut C : vérifier la clause avant qu'un volume ne cite cette valeur"
+testlevels.numbers_written: "Lignes NUMBERS écrites dans {path}"
+testlevels.figure_written: "figure écrite dans {path}"
+testlevels.axis.frequency: Fréquence (Hz)
+testlevels.axis.asd: DSP (g²/Hz)
+testlevels.axis.srs: SRC (g crête)
+testlevels.legend.mpe: MPE (niveau limite)

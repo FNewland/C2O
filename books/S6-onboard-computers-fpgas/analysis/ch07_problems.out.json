@@ -1,0 +1,62 @@
+{
+ "P7.1 5 krad in Gy": {
+  "value": 50.0,
+  "unit": "Gy",
+  "check": ""
+ },
+ "P7.1 LET 37 in pC/um": {
+  "value": 0.3835124,
+  "unit": "pC/um",
+  "check": ""
+ },
+ "P7.1 0.1 pC/um in LET": {
+  "value": 9.647667194072474,
+  "unit": "MeV cm2/mg",
+  "check": ""
+ },
+ "P7.2 dose 3.0 mm 3 yr": {
+  "value": 5.633454820708491,
+  "unit": "krad",
+  "check": ""
+ },
+ "P7.2 dose 5.0 mm 3 yr": {
+  "value": 1.9531848343325384,
+  "unit": "krad",
+  "check": ""
+ },
+ "P7.3 crude bound 0.5*sigma*F(>1)": {
+  "value": 3.282121728e-06,
+  "unit": "/bit/day",
+  "check": ""
+ },
+ "P7.4 SAA rate factor vs mean": {
+  "value": 5.962692307692308,
+  "unit": "",
+  "check": ""
+ },
+ "P7.4 share of daily upsets in SAA": {
+  "value": 38.7575,
+  "unit": "%",
+  "check": ""
+ },
+ "P7.5 RDM 20 krad at 2.5 mm": {
+  "value": 2.9321127925149026,
+  "unit": "",
+  "check": ""
+ },
+ "P7.5 RDM 20 krad at 1 mm": {
+  "value": 0.8168166205845957,
+  "unit": "",
+  "check": ""
+ },
+ "P7.6 threshold window": {
+  "value": "65-200",
+  "unit": "mA",
+  "check": ""
+ },
+ "P7.8 device cross section from bit": {
+  "value": 0.006914048000000001,
+  "unit": "cm2",
+  "check": "paper: 6.6e-3 cm2/device"
+ }
+}

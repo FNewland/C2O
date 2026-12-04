@@ -1,0 +1,118 @@
+  sigma_v_rad_rts                                  1.745e-05 rad/sqrt(s)
+  sigma_u_rad_s_rts                                1.629e-08 rad/s/sqrt(s)
+  Q_cross_over_arw_ratio                           4.4e-07 (omitted Q_theta-b term relative to ARW term, h = 1 s)
+  R_bias_arcsec                                    15.30 arcsec (sqrt(3^2+15^2))
+
+========================================================================
+WE8.1 Steady-state knowledge
+========================================================================
+  NOMINAL_meas_sigma_cross_arcsec                  16.43 arcsec per fix
+  NOMINAL_meas_sigma_roll_arcsec                   42.83 arcsec per fix
+  NOMINAL_closed_cross_arcsec                      7.71 arcsec (continuous limit)
+  NOMINAL_closed_roll_arcsec                       12.48 arcsec
+  NOMINAL_dare_post_cross_arcsec                   7.29 arcsec (after update)
+  NOMINAL_dare_prior_cross_arcsec                  8.13 arcsec (before update)
+  NOMINAL_dare_post_roll_arcsec                    12.19 arcsec
+  NOMINAL_mekf6_post_sigma_xyz_arcsec              [8.13, 8.13, 12.72] 
+  NOMINAL_mekf6_knowledge_3sig_deg                 0.0143 deg (3 sqrt(trace P_att), after propagate)
+  NOMINAL_dare_knowledge_3sig_deg                  0.0143 deg (prior, same definition)
+  NOMINAL_bias_sigma_deg_h                         0.0831 deg/h (steady-state bias knowledge)
+  FINE_meas_sigma_cross_arcsec                     15.59 arcsec per fix
+  FINE_meas_sigma_roll_arcsec                      25.18 arcsec per fix
+  FINE_closed_cross_arcsec                         7.51 arcsec (continuous limit)
+  FINE_closed_roll_arcsec                          9.55 arcsec
+  FINE_dare_post_cross_arcsec                      7.08 arcsec (after update)
+  FINE_dare_prior_cross_arcsec                     7.95 arcsec (before update)
+  FINE_dare_post_roll_arcsec                       9.20 arcsec
+  FINE_mekf6_post_sigma_xyz_arcsec                 [7.95, 7.95, 9.89] 
+  FINE_mekf6_knowledge_3sig_deg                    0.0125 deg (3 sqrt(trace P_att), after propagate)
+  FINE_dare_knowledge_3sig_deg                     0.0125 deg (prior, same definition)
+  FINE_bias_sigma_deg_h                            0.0831 deg/h (steady-state bias knowledge)
+  sim_knowledge_3sig_median_deg                    0.0143 deg (reported, full model)
+  sim_actual_err_rms_deg                           0.0090 deg (|q_est vs q_true|)
+  sim_actual_err_p997_deg                          0.0171 deg
+  sim_axis_err_mean_arcsec                         [-15.8, 17.4, -7.3] 
+  sim_axis_err_std_arcsec                          [9.6, 10.0, 16.0] 
+  sim_frac_outside_3sig_pct                        15.0 % of axis samples
+  sim_st_aiding_frac_pct                           100.0 % of ticks
+  k3_with_consider_floor_deg                       0.0263 deg (filter P plus 15.3 arcsec per axis not averaged)
+  st1_misalign_vector_norm_arcsec                  19.3 arcsec (aocs_basic._st_misalign_vec[0])
+
+========================================================================
+WE8.2 Coast without a tracker
+========================================================================
+  coast_k3_start_deg                               0.0143 deg
+  coast_k3_300s_deg                                0.0982 deg (test: > 3x start)
+  coast_ratio_300s                                 6.9 
+  coast_k3_blind_21p5min_deg                       0.236 deg
+  coast_k3_ecl_35p2min_deg                         0.321 deg
+  coast_rw_axis_sigma_deg                          0.0851 deg per axis (random-walk bias bound)
+  coast_rw_k3_deg                                  0.442 deg (3 axes, random-walk bound)
+  coast_closedGM_axis_sigma_deg                    0.0647 deg per axis (cross axis P0)
+  coast_closedGM_k3_deg                            0.337 deg (3 axes, compare MEKF6)
+  coast_terms_arw_deg                              0.0460 deg (ARW term)
+  coast_terms_rrw_deg                              0.0523 deg (bias walk term)
+  coast_terms_bias0_deg                            0.0487 deg (initial bias knowledge x t)
+  coast_k3_ecl_datasheet_deg                       1.374 deg (bias 0.8 deg/h GM, tau 1800 s)
+  coast_k3_blind_datasheet_deg                     0.805 deg
+  coast_k3_ecl_arw1p5_deg                          0.418 deg (ARW 0.0015 deg/sqrt(s))
+  knowledge_budget_deg                             0.05 deg 3-sigma (manual 02_aocs.md section 7)
+  coast_t_to_budget_cfg_s                          81 s
+  coast_t_to_budget_ds_s                           75 s
+  coast_k3_60s_deg                                 0.0435 deg (manual: gyro-only up to 60 s)
+
+========================================================================
+WE8.3 Monte Carlo NEES of MEKF6
+========================================================================
+  nees_band_lo                                     2.36 (95 % band for the 50-run mean, 3 dof)
+  nees_band_hi                                     3.72 
+  nees_A_matched_mean                              2.99 
+  nees_A_matched_in_band                           True 
+  nees_B_as_coded_mean                             10.45 
+  nees_B_as_coded_in_band                          False 
+  nees_C_no_floor_mean                             9.00 
+  nees_C_no_floor_in_band                          False 
+  nees_D_floor_only_mean                           4.49 
+  nees_D_floor_only_in_band                        False 
+  nees_ratio_cross_axis_arw1p5                     1.44 (true/filter variance, cross axis, NEA only)
+
+========================================================================
+WE8.4 Innovation gate
+========================================================================
+  gate_md2_wild_45deg                              7.67e+07 
+  gate_md2_0p01deg                                 3.86 
+  gate_md2_0p02deg                                 15.4 
+  gate_threshold                                   27 (3^2 x 3, aocs_estimator.update_st)
+  gate_false_reject_prob                           5.89e-06 (chi2, 3 dof)
+  gate_1pct_threshold                              11.34 
+  gate_1pct_x_axis_arcsec                          61.8 arcsec (single-axis error that reaches the 1 % gate)
+  gate_27_x_axis_arcsec                            95.3 arcsec
+  test_bogus_fix_angle_deg                         45.8 deg (test uses sin(0.4), cos(0.4))
+
+========================================================================
+WE8.5 Vector-update check (MEKF6.update_vector)
+========================================================================
+  uv_single_as_coded_correction_deg                [0.000, 1.000, 0.000] 
+  uv_single_as_coded_residual_deg                  1.414 deg (true error 1 deg about X)
+  uv_single_fixed_correction_deg                   [1.000, 0.000, 0.000] 
+  uv_single_fixed_residual_deg                     0.000 deg (true error 1 deg about X)
+  uv_static_as_coded_err_t600_deg                  137.286 deg (start 4.4 deg)
+  uv_static_as_coded_rejects                       1107 
+  uv_static_fixed_err_t600_deg                     0.022 deg (start 4.4 deg)
+  uv_static_fixed_rejects                          0 
+  cs_as_coded_sunlit_rms_deg                       1.90 deg
+  cs_as_coded_eclipse_rms_deg                      37.14 deg
+  cs_as_coded_max_deg                              57.9 deg
+  cs_as_coded_rejects                              1281 
+  cs_fixed_sunlit_rms_deg                          1.90 deg
+  cs_fixed_eclipse_rms_deg                         1.05 deg
+  cs_fixed_max_deg                                 13.4 deg
+  cs_fixed_rejects                                 0 
+
+========================================================================
+Problem answers
+========================================================================
+  P5_timetag_50ms_arcsec                           11.4 arcsec at the nadir pitch rate
+  P5_nadir_rate_dps                                0.0632 deg/s
+  P1_F2h2_over_Fh                                  5.52e-04 (ratio of the attitude-block terms)
+  P3_eclipse_k3_datasheet_deg                      1.374 deg

@@ -1,0 +1,219 @@
+{
+ "modes": [
+  {
+   "id": 0,
+   "name": "OFF",
+   "dwell": 0.0,
+   "power": 1.0,
+   "sigma": null,
+   "wn": null,
+   "zeta": null
+  },
+  {
+   "id": 1,
+   "name": "SAFE_BOOT",
+   "dwell": 5.0,
+   "power": 2.5,
+   "sigma": null,
+   "wn": null,
+   "zeta": null
+  },
+  {
+   "id": 2,
+   "name": "DETUMBLE",
+   "dwell": 10.0,
+   "power": 4.0,
+   "sigma": null,
+   "wn": null,
+   "zeta": null
+  },
+  {
+   "id": 3,
+   "name": "COARSE_SUN",
+   "dwell": 20.0,
+   "power": 4.0,
+   "sigma": 1.5,
+   "wn": null,
+   "zeta": null
+  },
+  {
+   "id": 4,
+   "name": "NOMINAL",
+   "dwell": 10.0,
+   "power": 9.0,
+   "sigma": 0.02,
+   "wn": 0.04,
+   "zeta": 0.7
+  },
+  {
+   "id": 5,
+   "name": "FINE_POINT",
+   "dwell": 10.0,
+   "power": 15.0,
+   "sigma": 0.007,
+   "wn": 0.08,
+   "zeta": 0.75
+  },
+  {
+   "id": 6,
+   "name": "SLEW",
+   "dwell": 0.0,
+   "power": 12.0,
+   "sigma": 0.1,
+   "wn": 0.06,
+   "zeta": 0.9
+  },
+  {
+   "id": 7,
+   "name": "DESAT",
+   "dwell": 10.0,
+   "power": 6.0,
+   "sigma": 0.05,
+   "wn": 0.02,
+   "zeta": 0.7
+  },
+  {
+   "id": 8,
+   "name": "ECLIPSE",
+   "dwell": 5.0,
+   "power": 7.0,
+   "sigma": 0.05,
+   "wn": 0.04,
+   "zeta": 0.7
+  },
+  {
+   "id": 9,
+   "name": "INERTIAL",
+   "dwell": 10.0,
+   "power": 9.0,
+   "sigma": 0.02,
+   "wn": 0.04,
+   "zeta": 0.7
+  }
+ ],
+ "transitions": {
+  "safe_boot_init_s": 30.0,
+  "detumble_exit_rate_dps": 0.5,
+  "detumble_exit_hold_s": 30.0,
+  "coarse_sun_error_deg": 15.0,
+  "coarse_sun_hold_s": 60.0,
+  "eclipse_entry_debounce_s": 5.0,
+  "desat_exit_hold_s": 10.0
+ },
+ "fdir": [
+  {
+   "parameter": "aocs.att_error",
+   "condition": "> 5",
+   "level": 2,
+   "action": "safe_mode_aocs",
+   "persist": 420.0,
+   "min_phase": 6
+  },
+  {
+   "parameter": "aocs.rw1_temp",
+   "condition": "> 65",
+   "level": 1,
+   "action": "disable_rw1",
+   "persist": null,
+   "min_phase": null
+  },
+  {
+   "parameter": "aocs.rw2_temp",
+   "condition": "> 65",
+   "level": 1,
+   "action": "disable_rw2",
+   "persist": null,
+   "min_phase": null
+  },
+  {
+   "parameter": "aocs.rw3_temp",
+   "condition": "> 65",
+   "level": 1,
+   "action": "disable_rw3",
+   "persist": null,
+   "min_phase": null
+  },
+  {
+   "parameter": "aocs.rw4_temp",
+   "condition": "> 65",
+   "level": 1,
+   "action": "disable_rw4",
+   "persist": null,
+   "min_phase": null
+  },
+  {
+   "parameter": "eps.bus_voltage",
+   "condition": "<",
+   "level": 2,
+   "action": "safe_mode_aocs",
+   "persist": null,
+   "min_phase": null
+  },
+  {
+   "parameter": "aocs.wheels_enabled",
+   "condition": "< 2",
+   "level": 2,
+   "action": "safe_mode_aocs",
+   "persist": null,
+   "min_phase": 6
+  }
+ ],
+ "transient_s": {
+  "120.0": 230.0,
+  "166.0": 322.0,
+  "180.0": 350.0
+ },
+ "false_alarm": {
+  "1.0": 226.15200000000002,
+  "5.0": 8.208,
+  "10.0": 0.43200000000000005,
+  "30.0": 0.0
+ },
+ "power": {
+  "OFF": 1.0,
+  "SAFE_BOOT": 2.5,
+  "DETUMBLE": 4.0,
+  "COARSE_SUN": 4.0,
+  "NOMINAL": 9.0,
+  "FINE_POINT": 15.0,
+  "SLEW": 12.0,
+  "DESAT": 6.0,
+  "ECLIPSE": 7.0,
+  "INERTIAL": 9.0
+ },
+ "debris": {
+  "rows": 16001,
+  "channels": 38,
+  "changes": [
+   [
+    3000.0,
+    "NORMAL",
+    "SAFE"
+   ],
+   [
+    5180.0,
+    "SAFE",
+    "RECOVERY"
+   ],
+   [
+    5247.0,
+    "RECOVERY",
+    "SAFE"
+   ]
+  ],
+  "t_impact": 3000.0,
+  "tum_before": 0.08393660195679346,
+  "tum_after": 1.8511969252150156,
+  "t_big": 5219.0,
+  "big_before": 7.5096881942261815,
+  "big_after": 25.656519588269298,
+  "tum_end": 3.2096087882169706,
+  "recovery": {
+   "t": 5180.0,
+   "tcx": 0.07350276514587778,
+   "tcy": 0.002720090320849841,
+   "hx_max": 0.020202811120243518,
+   "hy_max": 0.025786516021446108
+  }
+ }
+}

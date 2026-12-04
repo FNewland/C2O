@@ -1,0 +1,116 @@
+{
+ "cells": {
+  "cnt_simplex": {
+   "SB_CARRY": 14,
+   "SB_DFF": 16,
+   "SB_LUT4": 16
+  },
+  "cnt_ltmr": {
+   "SB_CARRY": 14,
+   "SB_DFF": 48,
+   "SB_LUT4": 32
+  },
+  "cnt_gtmr": {
+   "SB_CARRY": 42,
+   "SB_DFF": 48,
+   "SB_LUT4": 112
+  }
+ },
+ "estimate": {
+  "cnt_ltmr": {
+   "SB_DFF": 48,
+   "SB_LUT4": 32,
+   "SB_CARRY": 14
+  },
+  "cnt_gtmr": {
+   "SB_DFF": 48,
+   "SB_LUT4": 112,
+   "SB_CARRY": 42
+  }
+ },
+ "ratios": {
+  "cnt_simplex": {
+   "SB_CARRY": 1.0,
+   "SB_DFF": 1.0,
+   "SB_LUT4": 1.0
+  },
+  "cnt_ltmr": {
+   "SB_CARRY": 1.0,
+   "SB_DFF": 3.0,
+   "SB_LUT4": 2.0
+  },
+  "cnt_gtmr": {
+   "SB_CARRY": 3.0,
+   "SB_DFF": 3.0,
+   "SB_LUT4": 7.0
+  }
+ },
+ "estimate_matches": {
+  "cnt_ltmr": true,
+  "cnt_gtmr": true
+ },
+ "pnr": {
+  "cnt_simplex": {
+   "fmax_MHz_seeds": [
+    102.46,
+    102.46,
+    102.46,
+    102.46,
+    102.46
+   ],
+   "fmax_MHz_median": 102.46,
+   "logic_cells": 19
+  },
+  "cnt_ltmr": {
+   "fmax_MHz_seeds": [
+    52.67,
+    56.2,
+    58.68,
+    63.09,
+    63.09
+   ],
+   "fmax_MHz_median": 58.68,
+   "logic_cells": 83
+  },
+  "cnt_gtmr": {
+   "fmax_MHz_seeds": [
+    71.45,
+    71.45,
+    71.45,
+    71.99,
+    73.53
+   ],
+   "fmax_MHz_median": 71.45,
+   "logic_cells": 117
+  }
+ },
+ "pnr_ratio_fmax": {
+  "cnt_simplex": 1.0,
+  "cnt_ltmr": 0.5727113019715011,
+  "cnt_gtmr": 0.6973453054850675
+ },
+ "pnr_ratio_lc": {
+  "cnt_simplex": 1.0,
+  "cnt_ltmr": 4.368421052631579,
+  "cnt_gtmr": 6.157894736842105
+ },
+ "fault_injection": {
+  "cnt_simplex": {
+   "masked": 0.061,
+   "corrected": 0.0,
+   "failure": 0.939
+  },
+  "cnt_ltmr": {
+   "masked": 0.049,
+   "corrected": 0.59625,
+   "failure": 0.35475
+  },
+  "cnt_gtmr": {
+   "masked": 0.074,
+   "corrected": 0.8415,
+   "failure": 0.0845
+  }
+ },
+ "fault_injection_n": 4000,
+ "checks": "golden count reproduced; single-domain FF upset corrected in both TMR forms"
+}

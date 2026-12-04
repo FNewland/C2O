@@ -1,0 +1,58 @@
+| Quantity | Value | Unit | Inputs | Check |
+|---|---|---|---|---|
+| 503 km: nadir GSD | 32.74 | m | h p/f | manual 06 Sec. 2.2 |
+| 503 km: swath flat / spherical | 268.2 / 269.0 | km |  | manual: 268/273/283 (flat) |
+| 503 km: edge GSD cross / along (spherical) | 35.4 / 34.0 | m |  | flat 35.1 / 33.9 |
+| 503 km: edge slant range | 522.0 | km | law of sines | law of cosines 522.0 |
+| 503 km: view zenith at edge | 16.14 | deg |  | > nadir angle 14.928 (curvature) |
+| 513 km: nadir GSD | 33.39 | m | h p/f | manual 06 Sec. 2.2 |
+| 513 km: swath flat / spherical | 273.5 / 274.3 | km |  | manual: 268/273/283 (flat) |
+| 513 km: edge GSD cross / along (spherical) | 36.1 / 34.7 | m |  | flat 35.8 / 34.6 |
+| 513 km: edge slant range | 532.4 | km | law of sines | law of cosines 532.4 |
+| 513 km: view zenith at edge | 16.16 | deg |  | > nadir angle 14.928 (curvature) |
+| 530 km: nadir GSD | 34.50 | m | h p/f | manual 06 Sec. 2.2 |
+| 530 km: swath flat / spherical | 282.6 / 283.5 | km |  | manual: 268/273/283 (flat) |
+| 530 km: edge GSD cross / along (spherical) | 37.3 / 35.8 | m |  | flat 36.9 / 35.7 |
+| 530 km: edge slant range | 550.1 | km | law of sines | law of cosines 550.1 |
+| 530 km: view zenith at edge | 16.20 | deg |  | > nadir angle 14.928 (curvature) |
+| P1: 40 deg FOV edge GSD cross / along | 38.4 / 35.7 | m |  | flat cross 37.8 |
+| P1: 40 deg FOV swath (spherical) | 375.5 | km |  |  |
+| Ground speed (non-rotating) | 7.0423 | km/s | sqrt(mu/r) Re/r | NUMBERS H2 |
+| Matched line rate | 210.9 | Hz |  |  |
+| Oversampling at 244 Hz | 1.157 |  |  |  |
+| Along-track sample spacing at 244 Hz | 28.9 | m |  |  |
+| Image motion during one 4.098 ms line | 0.864 | px |  | = 1/oversampling |
+| Matched line rate at 503 km | 215.6 | Hz |  |  |
+| Matched line rate at 530 km | 203.4 | Hz |  |  |
+| lat 0 deg: v_rel / crab / matched rate | 7.1170 / 3.71 / 213.1 | km/s / deg / Hz | ascending pass | speed change +1.06 % |
+| lat 15 deg: v_rel / crab / matched rate | 7.1160 / 3.58 / 213.1 | km/s / deg / Hz | ascending pass | speed change +1.05 % |
+| lat 30 deg: v_rel / crab / matched rate | 7.1132 / 3.21 / 213.0 | km/s / deg / Hz | ascending pass | speed change +1.01 % |
+| lat 45 deg: v_rel / crab / matched rate | 7.1094 / 2.60 / 212.9 | km/s / deg / Hz | ascending pass | speed change +0.95 % |
+| lat 60 deg: v_rel / crab / matched rate | 7.1056 / 1.81 / 212.8 | km/s / deg / Hz | ascending pass | speed change +0.90 % |
+| lat 75 deg: v_rel / crab / matched rate | 7.1028 / 0.84 / 212.7 | km/s / deg / Hz | ascending pass | speed change +0.86 % |
+| Equator crab, closed form atan(we Re sin i / (vg - we Re cos i)) | 3.71 | deg |  | vector result above |
+| 100 um line spacing: delay / cross offset at equator | 85.3 / 1.18 | ms / px | 18.18 lines | 39.4 m |
+| 500 um line spacing: delay / cross offset at equator | 426.5 / 5.90 | ms / px | 90.91 lines | 196.9 m |
+| P2: altitude for square pixels at 244 Hz | 449.6 | km | bisection | payload.yaml sized at 450 km |
+| P6: roll to double accessible width | 12.93 | deg | far-edge nadir angle 27.86 | planner max_off_nadir 14.928 |
+| P6: far-edge GSD cross / along | 44.3 / 38.2 | m |  |  |
+| Geolocation from FINE_POINT control error 0.007 deg | 62.7 | m | aocs.yaml | 1.88 GSD |
+| Knowledge term: ST noise across boresight (6 arcsec) | 14.9 | m | aocs.yaml star_tracker |  |
+| Knowledge term: ST noise about boresight (40 arcsec) at swath edge | 26.6 | m | aocs.yaml star_tracker |  |
+| Knowledge term: ST low-frequency bias (3 arcsec) | 7.5 | m | aocs.yaml star_tracker |  |
+| Knowledge term: Imager-to-tracker alignment, uncalibrated (15 arcsec) | 37.3 | m | aocs.yaml star_tracker |  |
+| Knowledge term: Orbit position knowledge (assumed 10 m) | 10.0 | m | ASSUMPTION |  |
+| Knowledge term: Time-tag error (assumed 1 ms, GPS-disciplined) | 7.0 | m | ASSUMPTION |  |
+| Knowledge RSS (with alignment) | 50.3 | m |  | 1.51 GSD |
+| Knowledge RSS after in-flight alignment calibration | 33.7 | m |  | 1.01 GSD |
+| Free-running clock drift (12 ppm) per day | 1.04 | s | obdh.yaml clock_drift_ppm_nominal | 7.3 km along track |
+| P7: pointing knowledge for 1 km | 0.112 | deg |  | 402 arcsec |
+| Image displacement for 0.1 deg | 895 | m | manual 06 Sec. 2.4 | 26.8 GSD |
+| Earth rotation rate 2 pi / sidereal day | 7.2921e-05 | rad/s |  |  |
+| Equatorial surface speed | 465 | m/s |  |  |
+| Flat-Earth cross-track growth 1/cos^2 at 15 deg | 1.07 |  |  |  |
+| Flat-Earth cross-track growth 1/cos^2 at 30 deg | 1.33 |  |  |  |
+| Flat-Earth cross-track growth 1/cos^2 at 45 deg | 2.00 |  |  |  |
+| Edge/nadir GSD growth cross / along (513 km) | 1.081 / 1.038 |  |  |  |
+| P8: time error equal to 1 GSD along track | 4.74 | ms | GSD / v_g |  |
+| P8: time for 12 ppm drift to reach it | 395 | s |  | 6.6 min |

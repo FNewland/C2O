@@ -1,0 +1,25 @@
+{'check': 'slant range 5 deg (km)', 'book': 2110.8, 'recomputed': 2110.8401, 'tol': 0.05, 'status': 'PASS', 'route': 'root of |station + d*u| = R+h (Brent), vs closed-form quadratic'}
+{'check': 'FSPL 2200 MHz 5 deg (dB)', 'book': 165.79, 'recomputed': 165.7853, 'tol': 0.01, 'status': 'PASS', 'route': '(4*pi*d/lambda)^2 in SI, vs 32.45 + 20log f + 20log d'}
+{'check': 'HIGH Troll 5 deg margin (dB)', 'book': 26.0, 'recomputed': 25.9733, 'tol': 0.05, 'status': 'PASS', 'route': 'linear C/N0 = EIRP*G/T/(L*k), Boltzmann in SI'}
+{'check': 'uplink margin 5 deg (dB)', 'book': 39.7, 'recomputed': 39.7138, 'tol': 0.1, 'status': 'PASS', 'route': 'linear power ratios; same loss set as N3'}
+{'check': 'max range rate above 5 deg (m/s)', 'book': 7016, 'recomputed': 7015.51, 'tol': 3, 'status': 'PASS', 'route': 'finite-difference d|r|/dt along a circular overhead pass'}
+{'check': 'max uplink Doppler 2025 MHz (kHz)', 'book': 47.4, 'recomputed': 47.3875, 'tol': 0.05, 'status': 'PASS', 'route': 'f*rdot/c from numerical rdot'}
+{'check': 'Tsys at receiver input (K)', 'book': 649, 'recomputed': 649.2291, 'tol': 1, 'status': 'PASS', 'route': 'antenna temp attenuated by loss + loss noise + LNA, per Friis'}
+{'check': 'sensitivity 4 kbit/s, 9.6 dB (dBm)', 'book': -124.9, 'recomputed': -124.8546, 'tol': 0.05, 'status': 'PASS', 'route': 'kTB in SI then +Eb/N0'}
+{'check': 'noise floor in 4 kHz (dBm)', 'book': -134.5, 'recomputed': -134.4546, 'tol': 0.05, 'status': 'PASS', 'route': 'kTB in SI'}
+{'check': 'desense at I/N = -10 dB (dB)', 'book': 0.41, 'recomputed': 0.4139, 'tol': 0.005, 'status': 'PASS', 'route': 'linear noise addition'}
+{'check': 'HIGH coded symbol rate (sym/s)', 'book': 73713, 'recomputed': 73712.7371, 'tol': 1, 'status': 'PASS', 'route': 'frames per second x coded bits per frame / 2'}
+{'check': 'HIGH occupied BW (kHz)', 'book': 99.51, 'recomputed': 99.5122, 'tol': 0.01, 'status': 'PASS', 'route': '(1+alpha) Rs'}
+{'check': 'uniform hemisphere gain (dBi)', 'book': 3.01, 'recomputed': 3.0103, 'tol': 0.005, 'status': 'PASS', 'route': 'numerical solid-angle integral, q = 0 limit'}
+{'check': 'cos^q exponent for 6.5 dBi', 'book': 1.23, 'recomputed': 1.2334, 'tol': 0.01, 'status': 'PASS', 'route': 'root of numerical directivity = 6.5 dBi'}
+{'check': '3.0 dBi cone half-angle (deg)', 'book': 58.6, 'recomputed': 58.6491, 'tol': 0.15, 'status': 'PASS', 'route': 'root of pattern = 3.0 dBi'}
+{'check': 'half-wave dipole R_rad (ohm)', 'book': 73.1, 'recomputed': 73.079, 'tol': 0.05, 'status': 'PASS', 'route': 'Poynting integral, vs Cin(2pi)/4pi*eta'}
+{'check': 'half-wave dipole directivity', 'book': 1.64, 'recomputed': 1.6409, 'tol': 0.005, 'status': 'PASS', 'route': '4pi U_max / P from same integral'}
+{'check': 'RS(255,223) hard-decision gain at 1e-5 (dB)', 'book': 3.43, 'recomputed': 3.4284, 'tol': 0.1, 'status': 'PASS', 'route': 'binomial tail, bit errors from symbol errors'}
+{'check': 'PFD excess over -144 dB(W/m2/4kHz), SAFE nadir (dB)', 'book': 24.8, 'recomputed': 24.8056, 'tol': 0.05, 'status': 'PASS', 'route': 'EIRP/(4 pi d^2), SAFE 3.11 kHz < 4 kHz'}
+{'check': 'patch width W (mm)', 'book': 45.2, 'recomputed': 45.1728, 'tol': 0.05, 'status': 'PASS', 'route': 'c/(2f) sqrt(2/(er+1))'}
+{'check': 'PA chain efficiency (%)', 'book': 18.2, 'recomputed': 18.1818, 'tol': 0.05, 'status': 'PASS', 'route': 'P_RF / P_DC'}
+{'check': 'heat into TT&C node (W)', 'book': 9.0, 'recomputed': 9.0, 'tol': 0.01, 'status': 'PASS', 'route': 'energy balance'}
+{'check': 'RR Ap.3 spurious attenuation, S-band 2 W (dBc)', 'recomputed': 46.01, 'status': 'INFO', 'route': '43 + 10 log P (W), capped at 60 dBc (less stringent of the two)'}
+{'check': 'RR Ap.3 spurious attenuation, UHF beacon 1 W (dBc)', 'recomputed': 43.0, 'status': 'INFO', 'route': '43 + 10 log P (W), capped at 60 dBc (less stringent of the two)'}
+22 PASS of 22

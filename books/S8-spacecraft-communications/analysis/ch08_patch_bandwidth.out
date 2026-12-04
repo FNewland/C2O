@@ -1,0 +1,17 @@
+eps_eff                          3.351
+z0_line                          6.176
+f0_mhz                        2219.955
+R_edge_ohm                     179.295
+f0_offset_from_2200_pct          0.907
+bw_vswr2_mhz                    34.595
+bw_frac_pct                      1.558
+vswr_ul                         73.350
+ml_ul_db                        12.751
+vswr_dl                          2.232
+ml_dl_db                         0.682
+span_needed_pct                  8.284
+uplink_margin_after_ml_db       26.949
+   {'h_mm': 1.524, 'L_mm': np.float64(36.15), 'f0_mhz': np.float64(2198.95), 'bw_frac_pct': np.float64(1.543)}
+   {'h_mm': 3.048, 'L_mm': np.float64(36.2), 'f0_mhz': np.float64(2200.26), 'bw_frac_pct': np.float64(2.914)}
+   {'h_mm': 3.175, 'L_mm': np.float64(36.2), 'f0_mhz': np.float64(2200.57), 'bw_frac_pct': np.float64(3.022)}
+   {'h_mm': 6.35, 'L_mm': np.float64(36.3), 'f0_mhz': np.float64(2201.42), 'bw_frac_pct': np.float64(5.476)}

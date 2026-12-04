@@ -1,0 +1,13 @@
+{
+ "energy_per_attempt_J": 120.0,
+ "energy_worst_J": 240.0,
+ "energy_worst_Wh": 0.06666666666666667,
+ "fraction_of_battery_pct": 0.06666666666666667,
+ "wing_energy_each_J": 1728.0,
+ "antenna_vs_two_wings_ratio": 0.06944444444444445,
+ "knife_current_A": 0.6324555320336759,
+ "knife_voltage_V": 3.1622776601683795,
+ "deploy_time_vs_cds_min": 0.0,
+ "first_tx_min": 31.166666666666668,
+ "first_tx_short_of_cds_min": 13.833333333333332
+}

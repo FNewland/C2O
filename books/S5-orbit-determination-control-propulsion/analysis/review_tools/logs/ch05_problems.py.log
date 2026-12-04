@@ -1,0 +1,18 @@
+P5.1 B = 60.6 kg/m2; scale-height estimate 1.41 yr; numerical 1.30 yr
+P5.2 B = 155.8: lifetime (exp mean) 9.90 yr vs 4.95 yr; ratio 2.000
+P5.3 quiet decay 30.79 m/day; storm extra da over 2 days 31.4 m; along-track shift at end of storm 4492 m
+P5.4 30 % density error: along-track after 12 h = 201 m
+P5.4 30 % density error: along-track after 24 h = 804 m
+P5.5 C_D 2.0: B 85.7 kg/m2, lifetime 5.45 yr
+P5.5 C_D 2.6: B 65.9 kg/m2, lifetime 4.19 yr
+P5.6 B face-on 15.29, feathered 68.14; differential decay 148.2 m/day; time to 180 deg separation 45.2 days (altitude loss of the face-on one 8.6 km)
+P5.7 feathered: B 68.1, lifetime from 513 km 9.04 yr
+P5.7 tracking: B 21.3, lifetime from 513 km 3.30 yr
+T  P5.4 age for 500 m with a 30 % error: 18.9 h
+T  P5.5 spread: +10.1 % / -15.4 % (from rounded lifetimes)
+T  body face / configured area: 1.181; B ratio 77.9/21.29 = 3.66
+T  scale-height / integration (mean): 1.068; eccentric circular limit / circular: 1.0009
+T  20 % density error / X3 1 km: 54 %; geometric: 1.96 x
+T  storm shift as time at 7605 m/s: 0.72 s (B 77.9), 2.63 s (B 21.3)
+T  pymsis F200/F70 ratio at 300 km 4.4, at 600 km 22.3
+P5.8 density ratio at 513 km F140/F70 = 6.64; lifetimes 29.23 vs 5.45 yr (ch05_lifetime L3)

@@ -1,0 +1,15 @@
+P6.1 d rho / d r = [-1. -0. -0.] ; d rho / d(c dt) = 1
+P6.2 zenith + 3 at 30 deg elevation: PDOP 2.67, TDOP 1.53, GDOP 3.07
+P6.2 zenith + 3 at 0 deg elevation: PDOP 1.63, TDOP 0.58, GDOP 1.73
+P6.3 20 kHz tone: ambiguity 7.49 km
+P6.4 one-way at 2200 MHz 52.0 kHz; two-way coherent, 2025 MHz uplink 95.6 kHz; a 1 ppm oscillator offset on one-way gives a 2.2 kHz bias, equivalent to a range-rate error of 299.8 m/s
+P6.5 f 2025 MHz: vertical 1.966 m, mapping 2.79, slant one-way 5.48 m
+P6.5 f 2200 MHz: vertical 1.665 m, mapping 2.79, slant one-way 4.64 m
+P6.5 two-way range error (uplink 2025 + downlink 2200 MHz, halved for range) 5.06 m
+P6.7 12 ppm over 60 s: 0.72 ms -> along-track equivalent 5 m
+P6.7 12 ppm over 5669 s: 68.03 ms -> along-track equivalent 517 m
+P6.7 12 ppm over 86400 s: 1036.80 ms -> along-track equivalent 7885 m
+T round trip at 2153 km: 14.4 ms; spacecraft motion 109 m
+T worst PDOP 10 deg / 0 deg mask: 4.37
+T sigma ratio simulator/budget at PDOP 1.8: 2.26
+T 95 % -> 1 sigma: 7.0/1.96 = 3.57 m; zero AOD 3.8/1.96 = 1.94 m; any AOD 9.7/1.96 = 4.95 m

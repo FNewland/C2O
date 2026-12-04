@@ -1,0 +1,14 @@
+[options]
+mode prove
+depth 40
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal wdt_mut.v
+chparam -set TIMEOUT 30 -set WINDOW 5 wdt
+prep -top wdt
+
+[files]
+wdt_mut.v

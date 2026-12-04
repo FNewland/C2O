@@ -1,0 +1,126 @@
+{
+  "C5.1": {
+    "mean_motion_rev_day": 15.24,
+    "period_min": 94.49,
+    "period_check_kepler_min": 94.49,
+    "a_kepler_km": 6871.9,
+    "a_minus_RE_km": 493.8,
+    "inclination_deg": 97.39,
+    "tle_eccentricity": 0.00012,
+    "filed_apogee_km": 530.0,
+    "filed_perigee_km": 503.0,
+    "config_mean_altitude_km": 513.0,
+    "revs_per_day": 15.24
+  },
+  "C5.2": {
+    "occupied_bw_Hz": {
+      "S-band SAFE": 3110.0,
+      "S-band LOW": 49756.0,
+      "S-band HIGH": 99512.0
+    },
+    "widest_Hz": 99512.0,
+    "widest_pct_of_band": 0.111,
+    "widest_pct_of_5MHz": 1.99,
+    "ratio_5MHz_to_widest": 50.2,
+    "suggested_filed_bandwidth_kHz": 100.0,
+    "designators": {
+      "S-band SAFE": "3K11G1D",
+      "S-band LOW": "49K8G1D",
+      "S-band HIGH": "99K5G1D",
+      "UHF beacon": "3K11G1D"
+    },
+    "bits_per_Hz": {
+      "S-band SAFE": 0.32,
+      "S-band LOW": 0.32,
+      "S-band HIGH": 1.29
+    },
+    "doppler_max_kHz_5deg": 51.5,
+    "range_rate_max_km_s_5deg": 7.01,
+    "check_doppler_limit_zenith_horizon_kHz": 51.7
+  },
+  "C5.3": {
+    "limit_years": 3.0,
+    "limit_sats": 10,
+    "design_life_yr": 3.0,
+    "active_phase_yr": 2.0,
+    "n_sats": 1,
+    "years_margin_active": 1.0,
+    "years_margin_design_life": 0.0,
+    "bands_not_subject_to_section_II": true,
+    "eligible_on_numbers": true,
+    "note": "design life sits exactly at the 3-year limit: no room for an extension"
+  },
+  "C5.4": {
+    "T0": "2026-08-20",
+    "API_earliest_RR9.1": "2019-08-20",
+    "API_preferably_by_RR9.1": "2024-08-20",
+    "notification_earliest_RR11.25": "2023-08-20",
+    "RES32_notification_latest_(2 months after BIU)": "2026-10-20",
+    "ISED_licence_operational_by_N2": "2026-06-21",
+    "ISED_application_by_CPC": "2026-02-15",
+    "ITU_filing_via_ISED_not_before": "2025-08-16",
+    "RSSSA_complete_application_by": "2025-12-23",
+    "RSSSA_launch_report_by_(s.22, 45 d)": "2026-07-06",
+    "ISED_decommissioning_notice_(6 months before)": "2028-02-20",
+    "BIU_deadline_RR11.44_(7 yr from API)": "2031-08-20",
+    "end_of_active_phase": "2028-08-20",
+    "checks": {
+      "days_T0_minus_API_pref": 730,
+      "days_T0_minus_ISED_app": 186,
+      "days_T0_minus_ITU_window": 369,
+      "ordinal_check_ISED_app": "2026-02-15"
+    },
+    "ITU_to_ISED_window_days": 183,
+    "ISED_application_by_if_API_on_preferred_date": "2025-02-19",
+    "days_earlier_than_service_standard_date": 361,
+    "API_lead_if_filed_at_latest_coupled_date_yr": 1.01,
+    "D19_binding_from": {
+      "header": "2028-04-01",
+      "metadata": "2028-06-23"
+    },
+    "EOSAT1_bound_by_D19": false
+  },
+  "C5.5": {
+    "T0_slipped": "2028-02-20",
+    "API_filed": "2024-08-20",
+    "BIU_deadline_11.44": "2031-08-20",
+    "years_used_of_7": 3.5,
+    "years_left_after_slip": 3.5,
+    "new_ISED_application_by": "2027-08-18",
+    "new_ISED_operational_by": "2027-12-22",
+    "new_RSSSA_application_by": "2027-06-25",
+    "bound_by_D19_header_date": false,
+    "days_before_D19_header": 41,
+    "max_slip_before_D19_months_header": 19
+  },
+  "C5.6": {
+    "2027-03-15": {
+      "API_earliest": "2020-03-15",
+      "API_preferably_by": "2025-03-15",
+      "notification_earliest": "2024-03-15",
+      "ISED_application_by": "2026-09-10",
+      "bound_by_D19": false
+    },
+    "2028-11-30": {
+      "API_earliest": "2021-11-30",
+      "API_preferably_by": "2026-11-30",
+      "notification_earliest": "2025-11-30",
+      "ISED_application_by": "2028-05-28",
+      "bound_by_D19": true
+    }
+  },
+  "API_PFD": {
+    "max_pfd_nominal_SAFE_nadir_dBWm2_4kHz": -119.2,
+    "E5_caps_W": {
+      "S-band SAFE": 0.0066,
+      "S-band LOW": 0.0604,
+      "S-band HIGH": 0.1205
+    },
+    "E5_caps_dBW": {
+      "S-band SAFE": -21.8,
+      "S-band LOW": -12.2,
+      "S-band HIGH": -9.2
+    },
+    "worst_excess_dB": 28.8
+  }
+}

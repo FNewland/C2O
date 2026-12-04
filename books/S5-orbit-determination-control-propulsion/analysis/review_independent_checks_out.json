@@ -1,0 +1,191 @@
+{
+ "1_period_min": {
+  "independent": 94.48818897658019,
+  "book": 94.49,
+  "rel_diff": -1.916629717223801e-05,
+  "pass": true,
+  "route": "two-body integration timed to one revolution (book: 1440/n)"
+ },
+ "1_a_km": {
+  "independent": 6871.926883215785,
+  "book": 6871.93,
+  "rel_diff": -4.535529633317196e-07,
+  "pass": true,
+  "route": "a from n; consistent with integrated period"
+ },
+ "2a_dv_mean_isp": {
+  "independent": 66.88412972531356,
+  "book": 66.9,
+  "rel_diff": -0.00023722383686770093,
+  "pass": true,
+  "route": "closed form, mean Isp"
+ },
+ "2b_dv_blowdown_time_domain": {
+  "independent": 65.78723321573368,
+  "book": 65.8,
+  "rel_diff": -0.00019402407699572354,
+  "pass": true,
+  "route": "time-domain ODE of the blowdown burn (book: mass-domain quadrature)"
+ },
+ "2c_total_firing_time_s": {
+  "independent": 4055.2242013744253,
+  "book": 4055,
+  "rel_diff": 5.529010466715659e-05,
+  "pass": true,
+  "route": "same ODE, time to empty tank"
+ },
+ "2d_end_pressure_bar": {
+  "independent": 9.327188940092165,
+  "book": 9.33,
+  "rel_diff": -0.00030129259462321437,
+  "pass": true,
+  "route": "Boyle's law on the ullage"
+ },
+ "3_drag_makeup_m_s_yr": {
+  "independent": 7.556825440856816,
+  "book": 7.557,
+  "rel_diff": -2.3099000024419523e-05,
+  "pass": true,
+  "route": "numerical two-body+drag decay over 1 day, converted by v/2a"
+ },
+ "3b_decay_m_day": {
+  "independent": 37.492689877615014,
+  "book": 37.49,
+  "rel_diff": 7.174920285441284e-05,
+  "pass": true,
+  "route": "same integration"
+ },
+ "4_disposal_dv_m_s": {
+  "independent": 34.32038068443821,
+  "book": 34.32,
+  "rel_diff": 1.1092203910623465e-05,
+  "pass": true,
+  "route": "shooting on numerically propagated post-burn orbit (book: vis-viva)"
+ },
+ "5_sep_one_orbit_m": {
+  "independent": 500.03762710745747,
+  "book": 500.0,
+  "rel_diff": 7.52542149149349e-05,
+  "pass": true,
+  "route": "exact period change from vis-viva (book: CW 3*dv*t and numerical)"
+ },
+ "6_node_rate_deg_day": {
+  "independent": 0.9871998433732613,
+  "book": 0.987,
+  "rel_diff": 0.0002024755554825614,
+  "pass": true,
+  "route": "orbit-averaged Gauss equation with the J2 cross-track force (book: secular formula)"
+ },
+ "7_sso_incl_deg": {
+  "independent": 97.3783134572324,
+  "book": 97.378,
+  "rel_diff": 3.218973817437188e-06,
+  "pass": true,
+  "route": "root of the quadrature node rate = Sun rate"
+ },
+ "8_ltan_drift_min_yr": {
+  "independent": 19.406347608344593,
+  "book": 19.4,
+  "rel_diff": 0.00032719630642237817,
+  "pass": true,
+  "route": "finite difference of the quadrature node rate (book: tan(i) derivative)"
+ },
+ "9_pc_isotropic": {
+  "independent": 9.135817398848897e-06,
+  "book": 9.1358e-06,
+  "rel_diff": 1.9044691102106214e-06,
+  "pass": true,
+  "route": "noncentral chi-square CDF (book: polar grid and series)"
+ },
+ "9b_pc_max_formula": {
+  "independent": 9.196986029286058e-06,
+  "book": 9.196986029286058e-06,
+  "rel_diff": 0.0,
+  "pass": true,
+  "route": "R^2/(e d^2), identity"
+ },
+ "10a_nees_lo": {
+  "independent": 4.719380616116116,
+  "book": 4.72,
+  "rel_diff": -0.00013122539912800032,
+  "pass": true,
+  "route": "chi-square quantile, 150 dof / 25"
+ },
+ "10b_nees_hi": {
+  "independent": 7.43201788015173,
+  "book": 7.43,
+  "rel_diff": 0.0002715854847551204,
+  "pass": true,
+  "route": "chi-square quantile, 150 dof / 25"
+ },
+ "11a_Me_g120": {
+  "independent": 4.890029771571689,
+  "book": 4.89,
+  "rel_diff": 6.088255969265306e-06,
+  "pass": true,
+  "route": "area-Mach root"
+ },
+ "11b_CF_g120": {
+  "independent": 1.9522298164444067,
+  "book": 1.952,
+  "rel_diff": 0.00011773383422478636,
+  "pass": true,
+  "route": "thrust coefficient with pressure term"
+ },
+ "11c_CF_g125": {
+  "independent": 1.8894101245524995,
+  "book": 1.889,
+  "rel_diff": 0.00021711199179430746,
+  "pass": true,
+  "route": "thrust coefficient with pressure term"
+ },
+ "12_tank_P_50C_bar": {
+  "independent": 24.75594403228786,
+  "book": 24.76,
+  "rel_diff": -0.00016381129693621908,
+  "pass": true,
+  "route": "gas law on shrinking ullage"
+ },
+ "13_spiral_dv": {
+  "independent": 39.05353737678888,
+  "book": 39.06,
+  "rel_diff": -0.00016545374324426263,
+  "pass": true,
+  "route": "difference of circular speeds (Edelbaum coplanar limit)"
+ },
+ "14_CL_thrust_density": {
+  "independent": 7.870389166933333,
+  "book": 7.87,
+  "rel_diff": 4.944941973737349e-05,
+  "pass": true,
+  "route": "(8/9) eps0 E^2"
+ },
+ "15_v_xe_km_s": {
+  "independent": 38.33803251316742,
+  "book": 38.3,
+  "rel_diff": 0.00099301600959328,
+  "pass": true,
+  "route": "energy balance qV = mv^2/2"
+ },
+ "16_offset_H_mNms": {
+  "independent": 52.7,
+  "book": 52.7,
+  "rel_diff": 0.0,
+  "pass": true,
+  "route": "H = d m dv"
+ },
+ "17_alongtrack_7d_km": {
+  "independent": 126.82561036351423,
+  "book": 126.8,
+  "rel_diff": 0.0002019744756642934,
+  "pass": true,
+  "route": "(3/4) n adot t^2"
+ },
+ "18_osc_a_halfamp_km": {
+  "independent": 9.454404636623448,
+  "book": 9.459,
+  "rel_diff": -0.0004858191538801233,
+  "pass": true,
+  "route": "first-order J2 short-period amplitude 3/2 J2 R^2/a sin^2 i"
+ }
+}

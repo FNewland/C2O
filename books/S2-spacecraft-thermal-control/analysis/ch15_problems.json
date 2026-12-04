@@ -1,0 +1,94 @@
+{
+ "P1": {
+  "imager_aft": [
+   -10,
+   50
+  ],
+  "red": [
+   -5,
+   45
+  ],
+  "yellow": [
+   0,
+   40
+  ]
+ },
+ "P2": {
+  "battery_hot": {
+   "yellow": 23.490813648293962,
+   "red": 33.59580052493438,
+   "hazard": 85.56430446194226
+  },
+  "battery_nominal": {
+   "yellow": 113.254593175853,
+   "red": 316.2729658792651,
+   "hazard": null
+  }
+ },
+ "P3": {
+  "from_+8.0C": {
+   "tau_s": 1199.0407673860911,
+   "T_inf_C": 295.76978417266184,
+   "t_min": 20.001916769824952,
+   "energy_Wh": 4.000383353964991
+  },
+  "from_-11.7C": {
+   "tau_s": 1199.0407673860911,
+   "T_inf_C": 276.06978417266185,
+   "t_min": 24.120751176784587,
+   "energy_Wh": 4.8241502353569174
+  }
+ },
+ "P5": {
+  "season_my_K": 0.7131588879891524,
+  "sens_my_per_0p01": 0.13887588911396165,
+  "sens_mz_per_0p01": 0.19546107001752944,
+  "dalpha_0p05_my_K": 0.6943794455698082,
+  "dalpha_0p05_mz_K": 0.9773053500876472,
+  "dalpha_0p05_py_K": 0.5580854874763475
+ },
+ "P6": {
+  "battery": {
+   "P_W": 8.0,
+   "C_J_per_K": 540.0,
+   "rate_K_per_min": 0.888888888888889,
+   "rate_monitor_fires": false
+  },
+  "obc": {
+   "P_W": 4.0,
+   "C_J_per_K": 315.0,
+   "rate_K_per_min": 0.7619047619047619,
+   "rate_monitor_fires": false
+  },
+  "thruster": {
+   "P_W": 12.0,
+   "C_J_per_K": 50.0,
+   "rate_K_per_min": 14.399999999999999,
+   "rate_monitor_fires": true
+  }
+ },
+ "P7": {
+  "mcs_yellow_high": 12.5,
+  "mcs_red_high": 14.0,
+  "s12_high": [
+   24.5
+  ],
+  "installed_W": 24.0,
+  "battery_plus_catbed_W": 20.0
+ },
+ "fpa": {
+  "hot_dmax_hold": 0.027734375,
+  "hot_dmax_ready": 0.18320312500000002,
+  "nominal_dmax_hold": 0.15546875000000004,
+  "nominal_dmax_ready": 0.33320312499999993,
+  "period_min": 94.48818897637794,
+  "sink_max_hold_C": 16.51362101632896,
+  "sink_max_ready_C": 21.82848770379897,
+  "minutes": {
+   "hot_dmax_hold": 2.620570866141732,
+   "hot_dmax_ready": 17.310531496062993,
+   "nominal_dmax_hold": 14.689960629921263,
+   "nominal_dmax_ready": 31.483759842519675
+  }
+ }
+}

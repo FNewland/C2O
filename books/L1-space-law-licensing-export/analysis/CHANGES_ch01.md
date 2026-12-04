@@ -1,0 +1,7 @@
+# L1 — Changes, Chapter 1 (drafting pass L1a, 2026-12-01)
+
+- Wrote `chapters/01_regulation_engineering_input.md` (≈8 400 words): outcomes; §1.1 authorities (Table 1.1); §1.2 hierarchy (Fig 1.1); §1.3 reading documents (SMSE-013-24 vs SMSE-009-26, Table 1.2; SMSE-005-26/009-26 numbering; 83-day D19 window); §1.4 obligations as requirements (Table 1.3, REG-DC-01..04); §1.5 lifecycle (Table 1.4); §1.6 worked example, authorisation map and calendar (Table 1.5, Fig 1.2); §1.7 limits (Table 1.6); summary; 8 problems with answers.
+- Script `analysis/ch01_authorisation_map.py` (new; reproduces H5 dates, asserted); `NUMBERS_ch01.md`; figures `fig_L1_01_1_hierarchy.py`, `fig_L1_01_2_phase_map.py` (PNG 200 dpi in figures/out).
+- Plan deviation: the plan's `03_reg_calendar.py` is implemented as `ch01_authorisation_map.py`; Ch 14 may reuse its JSON. Uses D2's X-07 review schedule instead of inventing one.
+- **Finding L1-DR-01 (provisional):** RR No. 9.1's preferred API date (T-0 − 2 yr, 2024-08-20) and CPC-2-6-02 s. 5.2's six-month application window force the ISED application by 2025-02-19 (547 d before launch, 26 d before CDR); following the 126-day service standard to the last day (2026-02-15) delays the ITU filing to ≥2025-08-16 (12.1 months before BIU). Options: plan A, plan B, or freeze the radio baseline at PDR (recommended). Open, to the author.
+- Sources: ISED CPC-2-6-02, N2, SMSE-009-26, SMSE-013-24 re-fetched and read; N2 condition numbers recorded (SOURCES_ch01.md).

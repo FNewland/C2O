@@ -1,0 +1,64 @@
+schema: c2o.se_trace.budget/1
+budget: mass
+kind: allocation
+title: EOSAT-1 mass budget by review, SRR to AR (D2 Chapter 7, 7A; Appendix C cases C-1 to C-5)
+unit: kg
+policy: d1_table_8_4
+allocation:
+  value: "12.00 kg"
+  source: "CubeSat Design Specification Rev 14.1 Table 1, 6U typical maximum (SR-MASS-001; D2 X-02)"
+propellant:
+  value: {eosat1: "subsystems/prop.yaml:propellant_mass_kg"}
+  source: prop.yaml propellant_mass_kg
+note: >-
+  Items are the thermal-network nodes of subsystems/tcs.yaml, the only place the configuration
+  splits the 12.0 kg dry mass. Categories are D2's proposal X-03 (ESA SRE-PA/2011.097 classes),
+  one letter per phase. [ASSUMPTION D2 X-01] the 0.77 kg the nodes do not account for is an
+  explicit unallocated line, category D. The battery and propulsion-module masses are recovered
+  from their stated heat capacities (tcs.yaml comments).
+snapshots:
+  - {review: SRR, phase: A}
+  - {review: PDR, phase: B}
+  - {review: CDR, phase: C}
+  - {review: AR, phase: D, measured: true}
+items:
+  - name: primary structure (frame, decks, brackets, harness)
+    cbe: {eosat1: "subsystems/tcs.yaml:network.nodes.structure.mass_kg"}
+    category: {A: C, B: C, C: C, D: C}
+  - name: body panels +X/-X/+Y/-Y/+Z/-Z
+    cbe: {sum: [{eosat1: "subsystems/tcs.yaml:network.nodes.panel_px.mass_kg"},
+                {eosat1: "subsystems/tcs.yaml:network.nodes.panel_mx.mass_kg"},
+                {eosat1: "subsystems/tcs.yaml:network.nodes.panel_py.mass_kg"},
+                {eosat1: "subsystems/tcs.yaml:network.nodes.panel_my.mass_kg"},
+                {eosat1: "subsystems/tcs.yaml:network.nodes.panel_pz.mass_kg"},
+                {eosat1: "subsystems/tcs.yaml:network.nodes.panel_mz.mass_kg"}]}
+    category: {A: C, B: C, C: C, D: C}
+  - name: deployable wings x2
+    cbe: {sum: [{eosat1: "subsystems/tcs.yaml:network.nodes.wing_py.mass_kg"},
+                {eosat1: "subsystems/tcs.yaml:network.nodes.wing_my.mass_kg"}]}
+    category: {A: A, B: A, C: A, D: A}
+  - name: OBC / avionics stack
+    cbe: {eosat1: "subsystems/tcs.yaml:network.nodes.obc.mass_kg"}
+    category: {A: B, B: B, C: A, D: A}
+  - name: battery (BPX class) + bracket
+    cbe: "0.6 kg"
+    source: "tcs.yaml battery node 540 J/K = 0.5 kg x 900 + 0.1 kg Al x 896 J/kg/K (tcs.yaml comment)"
+    category: {A: A, B: A, C: A, D: A}
+  - name: S-band transponder + patch
+    cbe: {eosat1: "subsystems/tcs.yaml:network.nodes.ttc.mass_kg"}
+    category: {A: A, B: A, C: A, D: A}
+  - name: imager (custom pushbroom, cooled FPA)
+    cbe: {eosat1: "subsystems/tcs.yaml:network.nodes.payload.mass_kg"}
+    category: {A: D, B: D, C: C, D: C}
+  - name: AOCS suite
+    cbe: {eosat1: "subsystems/tcs.yaml:network.nodes.aocs.mass_kg"}
+    category: {A: C, B: C, C: B, D: B}
+  - name: propulsion module dry
+    cbe: {derive: "(cap - mp * 2000) / 896",
+          refs: {cap: "subsystems/tcs.yaml:network.nodes.prop.capacitance_j_per_k",
+                 mp: "subsystems/prop.yaml:propellant_mass_kg"},
+          source: "tcs.yaml prop node: 1.15 kg dry x 896 + 0.4 kg propellant x 2000 J/kg/K (comment)"}
+    category: {A: C, B: C, C: B, D: B}
+  - name: unallocated (X-01)
+    cbe: {remainder_of: {eosat1: "subsystems/prop.yaml:sc_dry_mass_kg"}}
+    category: {A: D, B: D, C: D, D: D}

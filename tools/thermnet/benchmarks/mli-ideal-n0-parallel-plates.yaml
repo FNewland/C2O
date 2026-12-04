@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: mli-ideal-n0-parallel-plates
+title: Ideal MLI with no shields equals two parallel plates, eps 0.03
+method: c2o_thermnet.viewfactor:mli_ideal
+inputs:
+  n_shields: 0
+  eps: 0.03
+output_unit: ''
+expected: 0.015228426
+tolerance:
+  abs: 1.0e-09
+citation: closed form 1/(1/e1 + 1/e2 - 1) (books/S2 NUMBERS H7)
+status: closed form
+date_checked: '2026-12-04'

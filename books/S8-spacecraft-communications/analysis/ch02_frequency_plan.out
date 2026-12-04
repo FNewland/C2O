@@ -1,0 +1,88 @@
+{
+  "turnaround": {
+    "dl_from_ul_mhz": 2199.0950226244345,
+    "ul_for_dl_mhz": 2025.8333333333333,
+    "offset_khz": -904.9773755655224,
+    "ratio_configured": 1.0864197530864197,
+    "ratio_221_240": 1.085972850678733
+  },
+  "bandwidth": {
+    "SAFE": {
+      "coded_symbol_rate_sps": 2303.5230352303524,
+      "occupied_1plusalpha_khz": 3.1097560975609757,
+      "power99_khz": 2.687428184281843,
+      "spectral_eff_bit_per_hz": 0.32156862745098036
+    },
+    "LOW": {
+      "coded_symbol_rate_sps": 36856.36856368564,
+      "occupied_1plusalpha_khz": 49.75609756097561,
+      "power99_khz": 42.998850948509485,
+      "spectral_eff_bit_per_hz": 0.32156862745098036
+    },
+    "HIGH": {
+      "coded_symbol_rate_sps": 73712.73712737128,
+      "occupied_1plusalpha_khz": 99.51219512195122,
+      "power99_khz": 85.99770189701897,
+      "spectral_eff_bit_per_hz": 1.2862745098039214
+    },
+    "TC": {
+      "coded_symbol_rate_sps": 4000.0,
+      "occupied_1plusalpha_khz": 5.4,
+      "power99_khz": 4.66664
+    }
+  },
+  "bandwidth_check_99pct_over_1plusalpha": 0.8641925925925925,
+  "edges": {
+    "dl_lower_edge_clearance_khz": -49.75609756097561,
+    "dl_lower_edge_with_tcxo_khz": -54.15609756097561,
+    "dl_fraction_of_power_below_2200": 0.5,
+    "ul_lower_edge_clearance_khz": -2.7,
+    "ul_lower_edge_with_doppler_khz": -50.57152673369454,
+    "beacon_lower_edge_clearance_khz": 2497.5701219512193,
+    "beacon_upper_edge_clearance_khz": 497.5701219512195
+  },
+  "candidate_pair": {
+    "dl_mhz": 2205.0,
+    "ul_mhz": 2030.4375,
+    "dl_edge_clearance_khz": 4945.833902439024,
+    "ul_edge_clearance_khz": 5386.928473266305,
+    "fspl_change_dl_db": 0.0197182596330215,
+    "fspl_change_ul_db": 0.023291964533493567
+  },
+  "oscillator": {
+    "tcxo_ul_khz": 4.05,
+    "tcxo_dl_khz": 4.3999999999999995,
+    "ageing_eol_ppm": 3.0,
+    "rx_offset_bol_khz": 51.921526733694535,
+    "rx_offset_eol_khz": 57.99652673369454,
+    "rx_margin_bol_khz": 8.078473266305465,
+    "rx_margin_eol_khz": 2.0034732663054626,
+    "ground_rx_search_bol_khz": 56.40857225389036,
+    "ground_rx_search_eol_khz": 63.008572253890364,
+    "acq_range_khz": 60.0,
+    "obc_clock_drift_ppm_not_rf": 12.0,
+    "ageing_ul_khz": 6.075,
+    "ageing_dl_khz": 6.6
+  },
+  "beacon_move": {
+    "400.5": 0.7675107387615117,
+    "401.5": 0.7458501548726454
+  },
+  "doppler_ref": {
+    "ul_khz": 47.87152673369454,
+    "dl_khz": 52.008572253890364,
+    "uhf_khz": 10.342613800489563,
+    "dl_rate_hz_s": 790.4378186738973
+  },
+  "high_fraction_of_90mhz_pct": 0.11056910569105692,
+  "problems": {
+    "p2_2_xband_doppler_khz": 191.8901029853672,
+    "p2_2_xband_rate_hz_s": 2857.1921078393107,
+    "p2_3_uhf_search_khz": 11.217613800489563,
+    "p2_4_ul_for_2245_mhz": 2067.2708333333335,
+    "p2_5_rs_msps": 1.0,
+    "p2_5_occ_mhz": 1.35,
+    "p2_5_99_mhz": 1.16666,
+    "uhf_vs_s_fspl_db": 14.028892469277483
+  }
+}

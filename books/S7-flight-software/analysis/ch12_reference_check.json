@@ -1,0 +1,162 @@
+{
+ "crc_check_bitwise": {
+  "value": "0x29B1",
+  "note": "LFSR, one bit per step"
+ },
+ "crc_check_table": {
+  "value": "0x29B1",
+  "note": "byte table, second route"
+ },
+ "crc_check_sim": {
+  "value": "0x29B1",
+  "note": "smo_common.protocol.ecss_packet.crc16_ccitt"
+ },
+ "crc_check_expected": {
+  "value": "0x29B1",
+  "note": "CRC-16/CCITT-FALSE check value"
+ },
+ "crc_random_agree": {
+  "value": true,
+  "note": "500 random messages, three implementations"
+ },
+ "crc_residue": {
+  "value": "0x0000",
+  "note": "CRC over message+CRC is zero"
+ },
+ "rand_first5": {
+  "value": "FF480EC09A",
+  "note": "reference implementation"
+ },
+ "rand_matches_standard": {
+  "value": true,
+  "note": "CCSDS 131.0-B-5 \u00a710.4.3 Note 2"
+ },
+ "rand_period_255": {
+  "value": true,
+  "note": "period"
+ },
+ "rand_sim_first5": {
+  "value": "FF5AEAB269",
+  "note": "smo_rfsim.ccsds.scrambler"
+ },
+ "rand_sim_agree": {
+  "value": false,
+  "note": ""
+ },
+ "rand_sim_first_diff_octet": {
+  "value": 1,
+  "note": ""
+ },
+ "rand17_printed_offset": {
+  "value": 2,
+  "note": "printed bits = a_(k+offset) of the recurrence a_(k+17) = a_(k+14) xor a_k from the initial state"
+ },
+ "bch_ref_zero": {
+  "value": "0xFE",
+  "note": "all-zero information: parity 0x7F complemented, filler 0"
+ },
+ "bch_sim_zero": {
+  "value": "0x01",
+  "note": "simulator"
+ },
+ "bch_agree_of_1000": {
+  "value": 0,
+  "note": "random codeblocks"
+ },
+ "bch_sim_is_uncomplemented": {
+  "value": true,
+  "note": "the simulator omits the complement; its filler bit is not held at 0"
+ },
+ "bch_divisible_check": {
+  "value": true,
+  "note": "c(x) = i(x)x^7 + r(x) is a multiple of g(x)"
+ },
+ "rs_g_degree": {
+  "value": 32,
+  "note": ""
+ },
+ "rs_g_palindromic": {
+  "value": true,
+  "note": "g_i = g_(32-i)"
+ },
+ "rs_distinct_nonunit_taps": {
+  "value": 15,
+  "note": "constant multipliers needed with sharing"
+ },
+ "rs_roots_zero": {
+  "value": true,
+  "note": "codeword vanishes at all 32 roots (second method)"
+ },
+ "rs_xor_mult_shared": {
+  "value": 316,
+  "note": "2-input XORs, 15 shared constant multipliers"
+ },
+ "rs_xor_mult_unshared": {
+  "value": 668,
+  "note": "2-input XORs, one multiplier per tap"
+ },
+ "rs_xor_adders": {
+  "value": 248,
+  "note": "register-to-register additions"
+ },
+ "rs_ff": {
+  "value": 256,
+  "note": "parity register flip-flops"
+ },
+ "rs_xor_feedback": {
+  "value": 8,
+  "note": "message + register-0 addition"
+ },
+ "rs_sim_agree": {
+  "value": false,
+  "note": "simulator codec (reedsolo default field 0x11D, no dual basis)"
+ },
+ "rs_sim_roots": {
+  "value": false,
+  "note": "does the simulator codeword satisfy the CCSDS code?"
+ },
+ "ghdl_version": {
+  "value": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+  "note": ""
+ },
+ "ghdl_pass": {
+  "value": true,
+  "note": ""
+ },
+ "ghdl_log": {
+  "value": [
+   "CRC16 = 29B1",
+   "RAND octet = FF",
+   "RAND octet = 48",
+   "RAND octet = 0E",
+   "RAND octet = C0",
+   "RAND octet = 9A",
+   "ALL CHECKS PASSED"
+  ],
+  "note": ""
+ },
+ "ghdl_wd_pass": {
+  "value": true,
+  "note": ""
+ },
+ "ghdl_wd_log": {
+  "value": [
+   "valid kicks: no reset",
+   "wrong key: reset",
+   "three resets: unit switch, resets = 3",
+   "WATCHDOG CHECKS PASSED"
+  ],
+  "note": ""
+ },
+ "iverilog_log": {
+  "value": [
+   "VERILOG CRC16 = 29b1 PASS",
+   "tb.v:13: $finish called at 526 (1s)"
+  ],
+  "note": ""
+ },
+ "iverilog_pass": {
+  "value": true,
+  "note": "Icarus Verilog run of the Verilog twin"
+ }
+}

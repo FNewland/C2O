@@ -1,0 +1,4300 @@
+{
+  "creator": "Next Generation Place and Route (Version nextpnr-0.11.1)",
+  "modules": {
+    "top": {
+      "settings": {
+        "route": "00000000000000000000000000000001",
+        "router/tmg_ripup": "0 ",
+        "router1/useEstimate": "1 ",
+        "router1/fullCleanupReroute": "1 ",
+        "router1/cleanupReroute": "1 ",
+        "router1/maxIterCnt": "200",
+        "place": "00000000000000000000000000000001",
+        "placer1/startTemp": "1.000000",
+        "placer1/minBelsForGridPick": "64",
+        "placer1/netShareWeight": "0.000000",
+        "placer1/constraintWeight": "10.000000",
+        "placerHeap/cellPlacementTimeout": "8",
+        "placerHeap/noCtrlSet": "0 ",
+        "placerHeap/netShareWeight": "0.000000",
+        "placerHeap/parallelRefine": "0 ",
+        "pack": "00000000000000000000000000000001",
+        "synth": "00000000000000000000000000000001",
+        "placerHeap/timingWeight": "10 ",
+        "placerHeap/criticalityExponent": "2",
+        "placerHeap/beta": "0.900000",
+        "placerHeap/alpha": "0.100000",
+        "seed": "0000100000011111110100000010000100001110101100100101111000000000",
+        "arch.type": "up5k",
+        "arch.name": "ice40",
+        "router": "router1",
+        "placer": "heap",
+        "auto_freq": "00000000000000000000000000000000",
+        "timing_driven": "00000000000000000000000000000001",
+        "target_freq": "12000000.000000",
+        "pcf_allow_unconstrained": "1",
+        "arch.package": "sg48"
+      },
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "bench.v:5.1-7.10"
+      },
+      "ports": {
+        "rst": {
+          "direction": "input",
+          "bits": [ 689 ]
+        },
+        "kick": {
+          "direction": "input",
+          "bits": [ 688 ]
+        },
+        "early": {
+          "direction": "output",
+          "bits": [ 687 ]
+        },
+        "clk": {
+          "direction": "input",
+          "bits": [ 686 ]
+        },
+        "bite": {
+          "direction": "output",
+          "bits": [ 685 ]
+        }
+      },
+      "cells": {
+        "$nextpnr_ICESTORM_LC_2": {
+          "hide_name": 1,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "1",
+            "CIN_CONST": "1",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc0"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1278 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 733 ],
+            "I0": [  ]
+          }
+        },
+        "$nextpnr_ICESTORM_LC_1": {
+          "hide_name": 1,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "1111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc6"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1276 ],
+            "O": [ 767 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 1275 ],
+            "I3": [ 1275 ],
+            "I2": [  ],
+            "I1": [ 1193 ],
+            "I0": [  ]
+          }
+        },
+        "$nextpnr_ICESTORM_LC_0": {
+          "hide_name": 1,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "1",
+            "CIN_CONST": "1",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc0"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1273 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 728 ],
+            "I0": [  ]
+          }
+        },
+        "$gbuf_clk$SB_IO_IN_$glb_clk": {
+          "hide_name": 1,
+          "type": "SB_GB",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X6/Y0/gb"
+          },
+          "port_directions": {
+            "GLOBAL_BUFFER_OUTPUT": "output",
+            "USER_SIGNAL_TO_GLOBAL_BUFFER": "input"
+          },
+          "connections": {
+            "GLOBAL_BUFFER_OUTPUT": [ 1271 ],
+            "USER_SIGNAL_TO_GLOBAL_BUFFER": [ 1201 ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc1"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 845 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 1273 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 729 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc5"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1275 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 769 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 746 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc4"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 769 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 773 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 745 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc3"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 773 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 777 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 744 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc2"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 777 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 781 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 711 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc1"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 781 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 785 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 743 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc0"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 785 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 789 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 709 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc7"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 789 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 793 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 718 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc6"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 793 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 797 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 717 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc5"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 797 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 801 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 716 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc4"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 801 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 805 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 715 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc3"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 805 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 809 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 741 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc2"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 809 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 813 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 740 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc1"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 813 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 817 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 739 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y28/lc0"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 817 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 821 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 738 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc7"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 821 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 825 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 751 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc6"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 825 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 829 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 750 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc5"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 829 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 833 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 749 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc4"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 833 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 837 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 748 ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc3"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 837 ],
+            "O": [  ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 841 ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [ 731 ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_1_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y29/lc3",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1160 ],
+            "O": [ 745 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 971 ],
+            "I3": [ 971 ],
+            "I2": [ 745 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_19_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc1",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 941 ],
+            "O": [ 730 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 952 ],
+            "I3": [ 952 ],
+            "I2": [ 730 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_2_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y29/lc2",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 971 ],
+            "O": [ 744 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 973 ],
+            "I3": [ 973 ],
+            "I2": [ 744 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.early_SB_DFFSR_Q_R_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "1111000011111111"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y30/lc4",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:17.34-18.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 1167 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 1196 ],
+            "I2": [ 1205 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_18_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc2",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 930 ],
+            "O": [ 731 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 941 ],
+            "I3": [ 941 ],
+            "I2": [ 731 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_7_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc5",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1109 ],
+            "O": [ 717 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1120 ],
+            "I3": [ 1120 ],
+            "I2": [ 717 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_28_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000011111111"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y26/lc4",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 733 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [  ],
+            "I3": [ 733 ],
+            "I2": [  ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_17_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc3",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 919 ],
+            "O": [ 748 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 930 ],
+            "I3": [ 930 ],
+            "I2": [ 748 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y29/lc4",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 746 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [  ],
+            "I3": [ 1160 ],
+            "I2": [ 746 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_27_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc1",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1041 ],
+            "O": [ 721 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1278 ],
+            "I3": [ 733 ],
+            "I2": [ 721 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_16_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc4",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 908 ],
+            "O": [ 749 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 919 ],
+            "I3": [ 919 ],
+            "I2": [ 749 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_15_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc5",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 897 ],
+            "O": [ 750 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 908 ],
+            "I3": [ 908 ],
+            "I2": [ 750 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_3_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y29/lc1",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 973 ],
+            "O": [ 711 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1076 ],
+            "I3": [ 1076 ],
+            "I2": [ 711 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "$PACKER_GND": {
+          "hide_name": 1,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2/Y22/lc6"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 1191 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [  ],
+            "I2": [  ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_26_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc2",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1030 ],
+            "O": [ 734 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1041 ],
+            "I3": [ 1041 ],
+            "I2": [ 734 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_14_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc6",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 886 ],
+            "O": [ 751 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 897 ],
+            "I3": [ 897 ],
+            "I2": [ 751 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_6_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc6",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1098 ],
+            "O": [ 718 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1109 ],
+            "I3": [ 1109 ],
+            "I2": [ 718 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_13_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc7",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 875 ],
+            "O": [ 738 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 886 ],
+            "I3": [ 886 ],
+            "I2": [ 738 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_25_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc3",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1019 ],
+            "O": [ 723 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1030 ],
+            "I3": [ 1030 ],
+            "I2": [ 723 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_12_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 864 ],
+            "O": [ 739 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 875 ],
+            "I3": [ 875 ],
+            "I2": [ 739 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_11_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc1",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 862 ],
+            "O": [ 740 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 864 ],
+            "I3": [ 864 ],
+            "I2": [ 740 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_9_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc3",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1131 ],
+            "O": [ 715 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1142 ],
+            "I3": [ 1142 ],
+            "I2": [ 715 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_24_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc4",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1008 ],
+            "O": [ 735 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1019 ],
+            "I3": [ 1019 ],
+            "I2": [ 735 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_10_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc2",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1142 ],
+            "O": [ 741 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 862 ],
+            "I3": [ 862 ],
+            "I2": [ 741 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_5_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc7",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1087 ],
+            "O": [ 709 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1098 ],
+            "I3": [ 1098 ],
+            "I2": [ 709 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_23_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc5",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 997 ],
+            "O": [ 736 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1008 ],
+            "I3": [ 1008 ],
+            "I2": [ 736 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.early_SB_DFFSR_Q_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000011111111"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y30/lc7",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 1198 ],
+            "LO": [  ],
+            "SR": [ 1167 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [  ],
+            "I3": [ 767 ],
+            "I2": [  ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_22_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc6",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 986 ],
+            "O": [ 725 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 997 ],
+            "I3": [ 997 ],
+            "I2": [ 725 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_4_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y29/lc0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1076 ],
+            "O": [ 743 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1087 ],
+            "I3": [ 1087 ],
+            "I2": [ 743 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_21_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y26/lc7",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 963 ],
+            "O": [ 728 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 986 ],
+            "I3": [ 986 ],
+            "I2": [ 728 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000001100001111"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y29/lc7",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 1203 ],
+            "LO": [  ],
+            "SR": [ 1205 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [  ],
+            "I3": [ 1276 ],
+            "I2": [ 700 ],
+            "I1": [ 1196 ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_8_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y28/lc4",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 1120 ],
+            "O": [ 716 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 1131 ],
+            "I3": [ 1131 ],
+            "I2": [ 716 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_20_D_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "1",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0110100110010110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y27/lc0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "wdt.v:21.5-35.8|/share/ice40/ff_map.v:19.59-19.105"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 952 ],
+            "O": [ 729 ],
+            "LO": [  ],
+            "SR": [ 758 ],
+            "CEN": [  ],
+            "CLK": [ 1271 ],
+            "CIN": [ 963 ],
+            "I3": [ 963 ],
+            "I2": [ 729 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "1",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000001010101"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y27/lc2"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [ 841 ],
+            "O": [ 1193 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [ 845 ],
+            "I3": [  ],
+            "I2": [ 1193 ],
+            "I1": [ 730 ],
+            "I0": [  ]
+          }
+        },
+        "rst_SB_LUT4_I2_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "1111000011111111"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y27/lc1",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:17.34-18.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 758 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 700 ],
+            "I2": [ 1205 ],
+            "I1": [  ],
+            "I0": [  ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3_SB_LUT4_O_3_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000100000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y27/lc2",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 706 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 751 ],
+            "I2": [ 750 ],
+            "I1": [ 749 ],
+            "I0": [ 748 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3_SB_LUT4_O_2_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000100000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y29/lc7",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 703 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 746 ],
+            "I2": [ 745 ],
+            "I1": [ 744 ],
+            "I0": [ 743 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3_SB_LUT4_O_1_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000010000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y28/lc7",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 704 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 741 ],
+            "I2": [ 740 ],
+            "I1": [ 739 ],
+            "I0": [ 738 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "1000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y26/lc2",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 705 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 736 ],
+            "I2": [ 735 ],
+            "I1": [ 734 ],
+            "I0": [ 733 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000000000001000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y27/lc3",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 726 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 731 ],
+            "I2": [ 730 ],
+            "I1": [ 729 ],
+            "I0": [ 728 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "1000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y27/lc4",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 713 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 726 ],
+            "I2": [ 725 ],
+            "I1": [ 723 ],
+            "I0": [ 721 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0100000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y28/lc2",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 712 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 718 ],
+            "I2": [ 717 ],
+            "I1": [ 716 ],
+            "I0": [ 715 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0001000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y28/lc5",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 699 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 713 ],
+            "I2": [ 712 ],
+            "I1": [ 711 ],
+            "I0": [ 709 ]
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "1000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y28/lc6",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:26.33-27.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 698 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 706 ],
+            "I2": [ 705 ],
+            "I1": [ 704 ],
+            "I0": [ 703 ]
+          }
+        },
+        "kick$sb_io": {
+          "hide_name": 0,
+          "type": "SB_IO",
+          "parameters": {
+            "IO_STANDARD": "SB_LVCMOS",
+            "NEG_TRIGGER": "0",
+            "PULLUP": "0",
+            "PIN_TYPE": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y31/io1",
+            "hdlname": "u kick",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "wdt.v:16.25-16.29"
+          },
+          "port_directions": {
+            "D_IN_1": "output",
+            "D_IN_0": "output",
+            "D_OUT_1": "input",
+            "D_OUT_0": "input",
+            "OUTPUT_ENABLE": "input",
+            "OUTPUT_CLK": "input",
+            "INPUT_CLK": "input",
+            "CLOCK_ENABLE": "input",
+            "LATCH_INPUT_VALUE": "input",
+            "PACKAGE_PIN": "inout"
+          },
+          "connections": {
+            "D_IN_1": [  ],
+            "D_IN_0": [ 1196 ],
+            "D_OUT_1": [  ],
+            "D_OUT_0": [  ],
+            "OUTPUT_ENABLE": [  ],
+            "OUTPUT_CLK": [  ],
+            "INPUT_CLK": [  ],
+            "CLOCK_ENABLE": [  ],
+            "LATCH_INPUT_VALUE": [  ],
+            "PACKAGE_PIN": [ 688 ]
+          }
+        },
+        "early$sb_io": {
+          "hide_name": 0,
+          "type": "SB_IO",
+          "parameters": {
+            "IO_STANDARD": "SB_LVCMOS",
+            "NEG_TRIGGER": "0",
+            "PULLUP": "0",
+            "PIN_TYPE": "00000000000000000000000000011001"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X8/Y0/io0",
+            "hdlname": "u early",
+            "src": "wdt.v:18.25-18.30"
+          },
+          "port_directions": {
+            "D_IN_1": "output",
+            "D_IN_0": "output",
+            "D_OUT_1": "input",
+            "D_OUT_0": "input",
+            "OUTPUT_ENABLE": "input",
+            "OUTPUT_CLK": "input",
+            "INPUT_CLK": "input",
+            "CLOCK_ENABLE": "input",
+            "LATCH_INPUT_VALUE": "input",
+            "PACKAGE_PIN": "inout"
+          },
+          "connections": {
+            "D_IN_1": [  ],
+            "D_IN_0": [  ],
+            "D_OUT_1": [  ],
+            "D_OUT_0": [ 1198 ],
+            "OUTPUT_ENABLE": [  ],
+            "OUTPUT_CLK": [  ],
+            "INPUT_CLK": [  ],
+            "CLOCK_ENABLE": [  ],
+            "LATCH_INPUT_VALUE": [  ],
+            "PACKAGE_PIN": [ 687 ]
+          }
+        },
+        "clk$sb_io": {
+          "hide_name": 0,
+          "type": "SB_IO",
+          "parameters": {
+            "IO_STANDARD": "SB_LVCMOS",
+            "NEG_TRIGGER": "0",
+            "PULLUP": "0",
+            "PIN_TYPE": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X6/Y0/io0",
+            "hdlname": "u clk",
+            "src": "wdt.v:14.25-14.28"
+          },
+          "port_directions": {
+            "D_IN_1": "output",
+            "D_IN_0": "output",
+            "D_OUT_1": "input",
+            "D_OUT_0": "input",
+            "OUTPUT_ENABLE": "input",
+            "OUTPUT_CLK": "input",
+            "INPUT_CLK": "input",
+            "CLOCK_ENABLE": "input",
+            "LATCH_INPUT_VALUE": "input",
+            "PACKAGE_PIN": "inout"
+          },
+          "connections": {
+            "D_IN_1": [  ],
+            "D_IN_0": [ 1201 ],
+            "D_OUT_1": [  ],
+            "D_OUT_0": [  ],
+            "OUTPUT_ENABLE": [  ],
+            "OUTPUT_CLK": [  ],
+            "INPUT_CLK": [  ],
+            "CLOCK_ENABLE": [  ],
+            "LATCH_INPUT_VALUE": [  ],
+            "PACKAGE_PIN": [ 686 ]
+          }
+        },
+        "bite$sb_io": {
+          "hide_name": 0,
+          "type": "SB_IO",
+          "parameters": {
+            "IO_STANDARD": "SB_LVCMOS",
+            "NEG_TRIGGER": "0",
+            "PULLUP": "0",
+            "PIN_TYPE": "00000000000000000000000000011001"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y31/io1",
+            "hdlname": "u bite",
+            "src": "wdt.v:17.25-17.29"
+          },
+          "port_directions": {
+            "D_IN_1": "output",
+            "D_IN_0": "output",
+            "D_OUT_1": "input",
+            "D_OUT_0": "input",
+            "OUTPUT_ENABLE": "input",
+            "OUTPUT_CLK": "input",
+            "INPUT_CLK": "input",
+            "CLOCK_ENABLE": "input",
+            "LATCH_INPUT_VALUE": "input",
+            "PACKAGE_PIN": "inout"
+          },
+          "connections": {
+            "D_IN_1": [  ],
+            "D_IN_0": [  ],
+            "D_OUT_1": [  ],
+            "D_OUT_0": [ 1203 ],
+            "OUTPUT_ENABLE": [  ],
+            "OUTPUT_CLK": [  ],
+            "INPUT_CLK": [  ],
+            "CLOCK_ENABLE": [  ],
+            "LATCH_INPUT_VALUE": [  ],
+            "PACKAGE_PIN": [ 685 ]
+          }
+        },
+        "kick_SB_LUT4_I1_LC": {
+          "hide_name": 0,
+          "type": "ICESTORM_LC",
+          "parameters": {
+            "CIN_SET": "0",
+            "CIN_CONST": "0",
+            "ASYNC_SR": "0",
+            "SET_NORESET": "0",
+            "DFF_ENABLE": "0",
+            "CARRY_ENABLE": "0",
+            "NEG_CLK": "0",
+            "LUT_INIT": "0000001100110011"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X7/Y28/lc0",
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:22.34-23.52"
+          },
+          "port_directions": {
+            "COUT": "output",
+            "O": "output",
+            "LO": "output",
+            "SR": "input",
+            "CEN": "input",
+            "CLK": "input",
+            "CIN": "input",
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "COUT": [  ],
+            "O": [ 700 ],
+            "LO": [  ],
+            "SR": [  ],
+            "CEN": [  ],
+            "CLK": [  ],
+            "CIN": [  ],
+            "I3": [ 699 ],
+            "I2": [ 698 ],
+            "I1": [ 1196 ],
+            "I0": [  ]
+          }
+        },
+        "rst$sb_io": {
+          "hide_name": 0,
+          "type": "SB_IO",
+          "parameters": {
+            "IO_STANDARD": "SB_LVCMOS",
+            "NEG_TRIGGER": "0",
+            "PULLUP": "0",
+            "PIN_TYPE": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X9/Y31/io0",
+            "hdlname": "u rst",
+            "src": "wdt.v:15.25-15.28"
+          },
+          "port_directions": {
+            "D_IN_1": "output",
+            "D_IN_0": "output",
+            "D_OUT_1": "input",
+            "D_OUT_0": "input",
+            "OUTPUT_ENABLE": "input",
+            "OUTPUT_CLK": "input",
+            "INPUT_CLK": "input",
+            "CLOCK_ENABLE": "input",
+            "LATCH_INPUT_VALUE": "input",
+            "PACKAGE_PIN": "inout"
+          },
+          "connections": {
+            "D_IN_1": [  ],
+            "D_IN_0": [ 1205 ],
+            "D_OUT_1": [  ],
+            "D_OUT_0": [  ],
+            "OUTPUT_ENABLE": [  ],
+            "OUTPUT_CLK": [  ],
+            "INPUT_CLK": [  ],
+            "CLOCK_ENABLE": [  ],
+            "LATCH_INPUT_VALUE": [  ],
+            "PACKAGE_PIN": [ 689 ]
+          }
+        }
+      },
+      "netnames": {
+        "$nextpnr_ICESTORM_LC_2$O": {
+          "hide_name": 1,
+          "bits": [ 1278 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_0:cout;;1"
+          }
+        },
+        "$nextpnr_ICESTORM_LC_1$COUT": {
+          "hide_name": 1,
+          "bits": [ 1276 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_6:cout;;1;X9/Y29/lutff_7:in_3;X9/Y29/9.29.lutff_6:cout.->.9.29.lutff_7:in_3;1;X9/Y29/lutff_7:in_3_lut;X9/Y29/9.29.lutff_7:in_3.->.9.29.lutff_7:in_3_lut;1"
+          }
+        },
+        "$nextpnr_ICESTORM_LC_1$I3": {
+          "hide_name": 1,
+          "bits": [ 1275 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_5:cout;;1;X9/Y29/lutff_6:in_3;X9/Y29/9.29.lutff_5:cout.->.9.29.lutff_6:in_3;1;X9/Y29/lutff_6:in_3_lut;X9/Y29/9.29.lutff_6:in_3.->.9.29.lutff_6:in_3_lut;1"
+          }
+        },
+        "$nextpnr_ICESTORM_LC_0$O": {
+          "hide_name": 1,
+          "bits": [ 1273 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_0:cout;;1"
+          }
+        },
+        "clk$SB_IO_IN_$glb_clk": {
+          "hide_name": 0,
+          "bits": [ 1271 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_global:clk;X8/Y28/0.1.glb_netwk_6.->.8.28.lutff_global:clk;1;X8/Y26/lutff_global:clk;X8/Y26/0.1.glb_netwk_6.->.8.26.lutff_global:clk;1;X8/Y27/lutff_global:clk;X8/Y27/0.1.glb_netwk_6.->.8.27.lutff_global:clk;1;X8/Y30/lutff_global:clk;X8/Y30/0.1.glb_netwk_6.->.8.30.lutff_global:clk;1;X9/Y29/lutff_global:clk;X9/Y29/0.1.glb_netwk_6.->.9.29.lutff_global:clk;1;X7/Y26/lutff_global:clk;X7/Y26/0.1.glb_netwk_6.->.7.26.lutff_global:clk;1;X0/Y1/glb_netwk_6;;1;X8/Y29/lutff_global:clk;X8/Y29/0.1.glb_netwk_6.->.8.29.lutff_global:clk;1"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_7_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1120 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_5:in_3;X8/Y28/8.28.lutff_4:cout.->.8.28.lutff_5:in_3;1;X8/Y28/lutff_5:in_3_lut;X8/Y28/8.28.lutff_5:in_3.->.8.28.lutff_5:in_3_lut;1;X8/Y28/lutff_4:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_23_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1008 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_5:in_3;X8/Y26/8.26.lutff_4:cout.->.8.26.lutff_5:in_3;1;X8/Y26/lutff_5:in_3_lut;X8/Y26/8.26.lutff_5:in_3.->.8.26.lutff_5:in_3_lut;1;X8/Y26/lutff_4:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "kick": {
+          "hide_name": 0,
+          "bits": [ 688 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_11_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 864 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_1:in_3;X8/Y28/8.28.lutff_0:cout.->.8.28.lutff_1:in_3;1;X8/Y28/lutff_1:in_3_lut;X8/Y28/8.28.lutff_1:in_3.->.8.28.lutff_1:in_3_lut;1;X8/Y28/lutff_0:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_10_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 862 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_2:in_3;X8/Y28/8.28.lutff_1:cout.->.8.28.lutff_2:in_3;1;X8/Y28/lutff_2:in_3_lut;X8/Y28/8.28.lutff_2:in_3.->.8.28.lutff_2:in_3_lut;1;X8/Y28/lutff_1:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_21_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 986 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_7:in_3;X8/Y26/8.26.lutff_6:cout.->.8.26.lutff_7:in_3;1;X8/Y26/lutff_7:in_3_lut;X8/Y26/8.26.lutff_7:in_3.->.8.26.lutff_7:in_3_lut;1;X8/Y26/lutff_6:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.early_SB_DFFSR_Q_R": {
+          "hide_name": 0,
+          "bits": [ 1167 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y30/lutff_4:out;;1;X8/Y30/local_g2_4;X8/Y30/8.30.lutff_4:out.->.8.30.local_g2_4;1;X8/Y30/lutff_global:s_r;X8/Y30/8.30.local_g2_4.->.8.30.lutff_global:s_r;1"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_9_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1142 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_3:in_3;X8/Y28/8.28.lutff_2:cout.->.8.28.lutff_3:in_3;1;X8/Y28/lutff_3:in_3_lut;X8/Y28/8.28.lutff_3:in_3.->.8.28.lutff_3:in_3_lut;1;X8/Y28/lutff_2:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "rst": {
+          "hide_name": 0,
+          "bits": [ 689 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_16_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 919 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_4:in_3;X8/Y27/8.27.lutff_3:cout.->.8.27.lutff_4:in_3;1;X8/Y27/lutff_4:in_3_lut;X8/Y27/8.27.lutff_4:in_3.->.8.27.lutff_4:in_3_lut;1;X8/Y27/lutff_3:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_12_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 875 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_0:in_3;X8/Y28/8.28.carry_in_mux.->.8.28.lutff_0:in_3;1;X8/Y28/lutff_0:in_3_lut;X8/Y28/8.28.lutff_0:in_3.->.8.28.lutff_0:in_3_lut;1;X8/Y27/lutff_7:cout;;1;X8/Y28/carry_in_mux;X8/Y28/8.27.lutff_7:cout.->.8.28.carry_in_mux;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_6_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1109 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_6:in_3;X8/Y28/8.28.lutff_5:cout.->.8.28.lutff_6:in_3;1;X8/Y28/lutff_6:in_3_lut;X8/Y28/8.28.lutff_6:in_3.->.8.28.lutff_6:in_3_lut;1;X8/Y28/lutff_5:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 845 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_1:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 686 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 841 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_2:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_14_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 897 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_6:in_3;X8/Y27/8.27.lutff_5:cout.->.8.27.lutff_6:in_3;1;X8/Y27/lutff_6:in_3_lut;X8/Y27/8.27.lutff_6:in_3.->.8.27.lutff_6:in_3_lut;1;X8/Y27/lutff_5:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 837 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_3:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_2_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 973 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_2:in_3;X8/Y29/8.29.lutff_1:cout.->.8.29.lutff_2:in_3;1;X8/Y29/lutff_2:in_3_lut;X8/Y29/8.29.lutff_2:in_3.->.8.29.lutff_2:in_3_lut;1;X8/Y29/lutff_1:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 833 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_4:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_1_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 971 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_3:in_3;X8/Y29/8.29.lutff_2:cout.->.8.29.lutff_3:in_3;1;X8/Y29/lutff_3:in_3_lut;X8/Y29/8.29.lutff_3:in_3.->.8.29.lutff_3:in_3_lut;1;X8/Y29/lutff_2:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 829 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_5:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_15_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 908 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_5:in_3;X8/Y27/8.27.lutff_4:cout.->.8.27.lutff_5:in_3;1;X8/Y27/lutff_5:in_3_lut;X8/Y27/8.27.lutff_5:in_3.->.8.27.lutff_5:in_3_lut;1;X8/Y27/lutff_4:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 825 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_6:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "early$SB_IO_OUT": {
+          "hide_name": 0,
+          "bits": [ 1198 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y30/lutff_7:out;;1;X8/Y31/span12_vert_13;X8/Y30/8.30.lutff_7:out.->.8.31.span12_vert_13;1;X8/Y25/sp12_v_b_1;X8/Y25/8.31.span12_vert_13.->.8.25.sp12_v_b_1;1;X8/Y13/sp12_v_b_1;X8/Y13/8.25.sp12_v_b_1.->.8.13.sp12_v_b_1;1;X8/Y4/sp4_v_b_11;X8/Y3/8.13.sp12_v_b_1.->.8.4.sp4_v_b_11;1;X8/Y0/local_g0_6;X8/Y0/8.4.sp4_v_b_11.->.8.0.local_g0_6;1;X8/Y0/io_0:D_OUT_0;X8/Y0/8.0.local_g0_6.->.8.0.io_0:D_OUT_0;1",
+            "hdlname": "u early",
+            "src": "wdt.v:18.25-18.30"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 821 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_7:cout;;1;X9/Y28/carry_in_mux;X9/Y28/9.27.lutff_7:cout.->.9.28.carry_in_mux;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_5_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1098 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_7:in_3;X8/Y28/8.28.lutff_6:cout.->.8.28.lutff_7:in_3;1;X8/Y28/lutff_7:in_3_lut;X8/Y28/8.28.lutff_7:in_3.->.8.28.lutff_7:in_3_lut;1;X8/Y28/lutff_6:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 817 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_0:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_20_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 963 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_0:in_3;X8/Y27/8.27.carry_in_mux.->.8.27.lutff_0:in_3;1;X8/Y27/lutff_0:in_3_lut;X8/Y27/8.27.lutff_0:in_3.->.8.27.lutff_0:in_3_lut;1;X8/Y26/lutff_7:cout;;1;X8/Y27/carry_in_mux;X8/Y27/8.26.lutff_7:cout.->.8.27.carry_in_mux;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 813 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_1:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_24_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1019 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_4:in_3;X8/Y26/8.26.lutff_3:cout.->.8.26.lutff_4:in_3;1;X8/Y26/lutff_4:in_3_lut;X8/Y26/8.26.lutff_4:in_3.->.8.26.lutff_4:in_3_lut;1;X8/Y26/lutff_3:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 809 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_2:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_8_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1131 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/lutff_4:in_3;X8/Y28/8.28.lutff_3:cout.->.8.28.lutff_4:in_3;1;X8/Y28/lutff_4:in_3_lut;X8/Y28/8.28.lutff_4:in_3.->.8.28.lutff_4:in_3_lut;1;X8/Y28/lutff_3:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 805 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_3:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "bite": {
+          "hide_name": 0,
+          "bits": [ 685 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 801 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_4:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_26_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1041 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_2:in_3;X8/Y26/8.26.lutff_1:cout.->.8.26.lutff_2:in_3;1;X8/Y26/lutff_2:in_3_lut;X8/Y26/8.26.lutff_2:in_3.->.8.26.lutff_2:in_3_lut;1;X8/Y26/lutff_1:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 797 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_5:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_19_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 952 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_1:in_3;X8/Y27/8.27.lutff_0:cout.->.8.27.lutff_1:in_3;1;X8/Y27/lutff_1:in_3_lut;X8/Y27/8.27.lutff_1:in_3.->.8.27.lutff_1:in_3_lut;1;X8/Y27/lutff_0:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 793 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_6:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_13_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 886 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_7:in_3;X8/Y27/8.27.lutff_6:cout.->.8.27.lutff_7:in_3;1;X8/Y27/lutff_7:in_3_lut;X8/Y27/8.27.lutff_7:in_3.->.8.27.lutff_7:in_3_lut;1;X8/Y27/lutff_6:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 789 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y28/lutff_7:cout;;1;X9/Y29/carry_in_mux;X9/Y29/9.28.lutff_7:cout.->.9.29.carry_in_mux;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_22_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 997 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_6:in_3;X8/Y26/8.26.lutff_5:cout.->.8.26.lutff_6:in_3;1;X8/Y26/lutff_6:in_3_lut;X8/Y26/8.26.lutff_6:in_3.->.8.26.lutff_6:in_3_lut;1;X8/Y26/lutff_5:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 785 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_0:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "early": {
+          "hide_name": 0,
+          "bits": [ 687 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 781 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_1:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_3_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1076 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_1:in_3;X8/Y29/8.29.lutff_0:cout.->.8.29.lutff_1:in_3;1;X8/Y29/lutff_1:in_3_lut;X8/Y29/8.29.lutff_1:in_3.->.8.29.lutff_1:in_3_lut;1;X8/Y29/lutff_0:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 777 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_2:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_18_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 941 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_2:in_3;X8/Y27/8.27.lutff_1:cout.->.8.27.lutff_2:in_3;1;X8/Y27/lutff_2:in_3_lut;X8/Y27/8.27.lutff_2:in_3.->.8.27.lutff_2:in_3_lut;1;X8/Y27/lutff_1:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 773 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_3:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "$PACKER_GND_NET": {
+          "hide_name": 1,
+          "bits": [ 1191 ] ,
+          "attributes": {
+            "ROUTING": " "
+          }
+        },
+        "u.bite_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI": {
+          "hide_name": 0,
+          "bits": [ 769 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_4:cout;;1",
+            "src": "wdt.v:28.21-28.33|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_O[2]": {
+          "hide_name": 0,
+          "bits": [ 767 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_6:out;;1;X8/Y30/local_g0_6;X8/Y30/9.29.lutff_6:out.->.8.30.local_g0_6;1;X8/Y30/lutff_7:in_1;X8/Y30/8.30.local_g0_6.->.8.30.lutff_7:in_1;1;X8/Y30/lutff_7:in_3_lut;X8/Y30/8.30.lutff_7:in_1.->.8.30.lutff_7:in_3_lut;1",
+            "single_bit_vector": "00000000000000000000000000000001",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_25_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1030 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_3:in_3;X8/Y26/8.26.lutff_2:cout.->.8.26.lutff_3:in_3;1;X8/Y26/lutff_3:in_3_lut;X8/Y26/8.26.lutff_3:in_3.->.8.26.lutff_3:in_3_lut;1;X8/Y26/lutff_2:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "bite$SB_IO_OUT": {
+          "hide_name": 0,
+          "bits": [ 1203 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/lutff_7:out;;1;X9/Y31/span4_vert_22;X9/Y29/9.29.lutff_7:out.->.9.31.span4_vert_22;1;X9/Y31/local_g1_6;X9/Y31/9.31.span4_vert_22.->.9.31.local_g1_6;1;X9/Y31/io_1:D_OUT_0;X9/Y31/9.31.local_g1_6.->.9.31.io_1:D_OUT_0;1",
+            "hdlname": "u bite",
+            "src": "wdt.v:17.25-17.29"
+          }
+        },
+        "$PACKER_VCC_NET": {
+          "hide_name": 1,
+          "bits": [ 1193 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y27/lutff_7:in_1;X9/Y27/9.27.local_g2_2.->.9.27.lutff_7:in_1;1;X9/Y27/lutff_7:in_2_lut;X9/Y27/9.27.lutff_7:in_1.->.9.27.lutff_7:in_2_lut;1;X9/Y27/lutff_2:in_2;X9/Y27/9.27.local_g2_2.->.9.27.lutff_2:in_2;1;X9/Y27/lutff_2:in_2_lut;X9/Y27/9.27.lutff_2:in_2.->.9.27.lutff_2:in_2_lut;1;X9/Y29/lutff_4:in_2;X9/Y29/9.29.local_g0_4.->.9.29.lutff_4:in_2;1;X9/Y29/lutff_4:in_2_lut;X9/Y29/9.29.lutff_4:in_2.->.9.29.lutff_4:in_2_lut;1;X9/Y29/lutff_0:in_2;X9/Y29/9.29.local_g0_4.->.9.29.lutff_0:in_2;1;X9/Y29/lutff_0:in_2_lut;X9/Y29/9.29.lutff_0:in_2.->.9.29.lutff_0:in_2_lut;1;X9/Y29/lutff_6:in_2;X9/Y29/9.29.local_g0_4.->.9.29.lutff_6:in_2;1;X9/Y29/lutff_6:in_1_lut;X9/Y29/9.29.lutff_6:in_2.->.9.29.lutff_6:in_1_lut;1;X9/Y29/lutff_5:in_1;X9/Y29/9.29.local_g0_4.->.9.29.lutff_5:in_1;1;X9/Y29/lutff_5:in_2_lut;X9/Y29/9.29.lutff_5:in_1.->.9.29.lutff_5:in_2_lut;1;X9/Y27/local_g3_2;X9/Y27/9.27.lutff_2:out.->.9.27.local_g3_2;1;X9/Y27/lutff_6:in_1;X9/Y27/9.27.local_g3_2.->.9.27.lutff_6:in_1;1;X9/Y27/lutff_6:in_2_lut;X9/Y27/9.27.lutff_6:in_1.->.9.27.lutff_6:in_2_lut;1;X9/Y29/lutff_1:in_1;X9/Y29/9.29.local_g0_4.->.9.29.lutff_1:in_1;1;X9/Y29/lutff_1:in_2_lut;X9/Y29/9.29.lutff_1:in_1.->.9.29.lutff_1:in_2_lut;1;X9/Y27/local_g2_2;X9/Y27/9.27.lutff_2:out.->.9.27.local_g2_2;1;X9/Y27/lutff_5:in_1;X9/Y27/9.27.local_g2_2.->.9.27.lutff_5:in_1;1;X9/Y27/lutff_5:in_2_lut;X9/Y27/9.27.lutff_5:in_1.->.9.27.lutff_5:in_2_lut;1;X9/Y28/lutff_3:in_2_lut;X9/Y28/9.28.lutff_3:in_1.->.9.28.lutff_3:in_2_lut;1;X9/Y28/lutff_3:in_1;X9/Y28/9.28.local_g0_2.->.9.28.lutff_3:in_1;1;X9/Y29/lutff_3:in_1;X9/Y29/9.29.local_g0_4.->.9.29.lutff_3:in_1;1;X9/Y29/lutff_3:in_2_lut;X9/Y29/9.29.lutff_3:in_1.->.9.29.lutff_3:in_2_lut;1;X9/Y28/local_g0_2;X9/Y28/9.27.lutff_2:out.->.9.28.local_g0_2;1;X9/Y28/lutff_6:in_2;X9/Y28/9.28.local_g0_2.->.9.28.lutff_6:in_2;1;X9/Y28/lutff_6:in_2_lut;X9/Y28/9.28.lutff_6:in_2.->.9.28.lutff_6:in_2_lut;1;X9/Y27/lutff_2:out;;1;X9/Y30/sp4_v_b_1;X9/Y27/9.27.lutff_2:out.->.9.30.sp4_v_b_1;1;X9/Y29/local_g0_4;X9/Y29/9.30.sp4_v_b_1.->.9.29.local_g0_4;1;X9/Y29/lutff_2:in_2;X9/Y29/9.29.local_g0_4.->.9.29.lutff_2:in_2;1;X9/Y29/lutff_2:in_2_lut;X9/Y29/9.29.lutff_2:in_2.->.9.29.lutff_2:in_2_lut;1"
+          }
+        },
+        "clk$SB_IO_IN": {
+          "hide_name": 0,
+          "bits": [ 1201 ] ,
+          "attributes": {
+            "ROUTING": "X6/Y0/io_0:D_IN_0;;1;X5/Y0/span4_horz_r_0;X6/Y0/6.0.io_0:D_IN_0.->.5.0.span4_horz_r_0;1;X6/Y0/local_g1_4;X6/Y0/5.0.span4_horz_r_0.->.6.0.local_g1_4;1;X6/Y0/fabout;X6/Y0/6.0.local_g1_4.->.6.0.fabout;1",
+            "hdlname": "u clk",
+            "src": "wdt.v:14.25-14.28"
+          }
+        },
+        "rst_SB_LUT4_I2_O": {
+          "hide_name": 0,
+          "bits": [ 758 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/sp4_v_b_7;X7/Y27/7.27.lutff_1:out.->.7.28.sp4_v_b_7;1;X7/Y28/sp4_h_r_1;X7/Y28/7.28.sp4_v_b_7.->.7.28.sp4_h_r_1;1;X8/Y28/local_g0_4;X8/Y28/7.28.sp4_h_r_1.->.8.28.local_g0_4;1;X8/Y28/lutff_global:s_r;X8/Y28/8.28.local_g0_4.->.8.28.lutff_global:s_r;1;X7/Y27/sp4_v_b_2;X7/Y27/7.27.lutff_1:out.->.7.27.sp4_v_b_2;1;X7/Y27/sp4_h_r_8;X7/Y27/7.27.sp4_v_b_2.->.7.27.sp4_h_r_8;1;X8/Y27/local_g1_5;X8/Y27/7.27.sp4_h_r_8.->.8.27.local_g1_5;1;X8/Y27/lutff_global:s_r;X8/Y27/8.27.local_g1_5.->.8.27.lutff_global:s_r;1;X5/Y27/sp4_h_r_10;X7/Y27/7.27.lutff_1:out.->.5.27.sp4_h_r_10;1;X9/Y27/sp4_h_r_1;X9/Y27/5.27.sp4_h_r_10.->.9.27.sp4_h_r_1;1;X9/Y27/sp4_v_b_1;X9/Y27/9.27.sp4_h_r_1.->.9.27.sp4_v_b_1;1;X8/Y26/local_g2_4;X8/Y26/9.27.sp4_v_b_1.->.8.26.local_g2_4;1;X8/Y26/lutff_global:s_r;X8/Y26/8.26.local_g2_4.->.8.26.lutff_global:s_r;1;X7/Y28/sp12_v_b_1;X7/Y27/7.27.lutff_1:out.->.7.28.sp12_v_b_1;1;X7/Y26/local_g3_5;X7/Y26/7.28.sp12_v_b_1.->.7.26.local_g3_5;1;X7/Y26/lutff_global:s_r;X7/Y26/7.26.local_g3_5.->.7.26.lutff_global:s_r;1;X7/Y27/lutff_1:out;;1;X8/Y29/sp4_v_b_11;X7/Y27/7.27.lutff_1:out.->.8.29.sp4_v_b_11;1;X8/Y29/sp4_h_r_5;X8/Y29/8.29.sp4_v_b_11.->.8.29.sp4_h_r_5;1;X8/Y29/local_g1_5;X8/Y29/8.29.sp4_h_r_5.->.8.29.local_g1_5;1;X8/Y29/lutff_global:s_r;X8/Y29/8.29.local_g1_5.->.8.29.lutff_global:s_r;1"
+          }
+        },
+        "rst$SB_IO_IN": {
+          "hide_name": 0,
+          "bits": [ 1205 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y30/local_g2_0;X8/Y30/9.31.io_0:D_IN_0.->.8.30.local_g2_0;1;X8/Y30/lutff_4:in_0;X8/Y30/8.30.local_g2_0.->.8.30.lutff_4:in_0;1;X8/Y30/lutff_4:in_2_lut;X8/Y30/8.30.lutff_4:in_0.->.8.30.lutff_4:in_2_lut;1;X9/Y31/span12_vert_16;X9/Y31/9.31.io_0:D_IN_0.->.9.31.span12_vert_16;1;X9/Y29/local_g2_4;X9/Y29/9.31.span12_vert_16.->.9.29.local_g2_4;1;X9/Y29/lutff_global:s_r;X9/Y29/9.29.local_g2_4.->.9.29.lutff_global:s_r;1;X9/Y31/io_0:D_IN_0;;1;X9/Y31/span4_vert_0;X9/Y31/9.31.io_0:D_IN_0.->.9.31.span4_vert_0;1;X5/Y27/sp4_h_r_6;X9/Y27/9.31.span4_vert_0.->.5.27.sp4_h_r_6;1;X7/Y27/local_g2_6;X7/Y27/5.27.sp4_h_r_6.->.7.27.local_g2_6;1;X7/Y27/lutff_1:in_3;X7/Y27/7.27.local_g2_6.->.7.27.lutff_1:in_3;1;X7/Y27/lutff_1:in_2_lut;X7/Y27/7.27.lutff_1:in_3.->.7.27.lutff_1:in_2_lut;1",
+            "hdlname": "u rst",
+            "src": "wdt.v:15.25-15.28"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1160 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_3:cout;;1;X8/Y29/lutff_4:in_3;X8/Y29/8.29.lutff_3:cout.->.8.29.lutff_4:in_3;1;X8/Y29/lutff_4:in_3_lut;X8/Y29/8.29.lutff_4:in_3.->.8.29.lutff_4:in_3_lut;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_4_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 1087 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_0:in_3;X8/Y29/8.29.carry_in_mux.->.8.29.lutff_0:in_3;1;X8/Y29/lutff_0:in_3_lut;X8/Y29/8.29.lutff_0:in_3.->.8.29.lutff_0:in_3_lut;1;X8/Y28/lutff_7:cout;;1;X8/Y29/carry_in_mux;X8/Y29/8.28.lutff_7:cout.->.8.29.carry_in_mux;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt[14]": {
+          "hide_name": 0,
+          "bits": [ 751 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g3_6;X8/Y27/8.27.lutff_6:out.->.8.27.local_g3_6;1;X8/Y27/lutff_6:in_1;X8/Y27/8.27.local_g3_6.->.8.27.lutff_6:in_1;1;X8/Y27/lutff_6:in_2_lut;X8/Y27/8.27.lutff_6:in_1.->.8.27.lutff_6:in_2_lut;1;X9/Y27/local_g1_6;X9/Y27/8.27.lutff_6:out.->.9.27.local_g1_6;1;X9/Y27/lutff_7:in_2;X9/Y27/9.27.local_g1_6.->.9.27.lutff_7:in_2;1;X9/Y27/lutff_7:in_1_lut;X9/Y27/9.27.lutff_7:in_2.->.9.27.lutff_7:in_1_lut;1;X8/Y27/lutff_6:out;;1;X7/Y27/local_g3_6;X7/Y27/8.27.lutff_6:out.->.7.27.local_g3_6;1;X7/Y27/lutff_2:in_1;X7/Y27/7.27.local_g3_6.->.7.27.lutff_2:in_1;1;X7/Y27/lutff_2:in_3_lut;X7/Y27/7.27.lutff_2:in_1.->.7.27.lutff_2:in_3_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[13]": {
+          "hide_name": 0,
+          "bits": [ 750 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g0_5;X8/Y27/8.27.lutff_5:out.->.8.27.local_g0_5;1;X8/Y27/lutff_5:in_2;X8/Y27/8.27.local_g0_5.->.8.27.lutff_5:in_2;1;X8/Y27/lutff_5:in_2_lut;X8/Y27/8.27.lutff_5:in_2.->.8.27.lutff_5:in_2_lut;1;X9/Y27/local_g1_5;X9/Y27/8.27.lutff_5:out.->.9.27.local_g1_5;1;X9/Y27/lutff_6:in_2;X9/Y27/9.27.local_g1_5.->.9.27.lutff_6:in_2;1;X9/Y27/lutff_6:in_1_lut;X9/Y27/9.27.lutff_6:in_2.->.9.27.lutff_6:in_1_lut;1;X8/Y27/lutff_5:out;;1;X7/Y27/local_g3_5;X7/Y27/8.27.lutff_5:out.->.7.27.local_g3_5;1;X7/Y27/lutff_2:in_0;X7/Y27/7.27.local_g3_5.->.7.27.lutff_2:in_0;1;X7/Y27/lutff_2:in_2_lut;X7/Y27/7.27.lutff_2:in_0.->.7.27.lutff_2:in_2_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[12]": {
+          "hide_name": 0,
+          "bits": [ 749 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g0_4;X8/Y27/8.27.lutff_4:out.->.8.27.local_g0_4;1;X8/Y27/lutff_4:in_2;X8/Y27/8.27.local_g0_4.->.8.27.lutff_4:in_2;1;X8/Y27/lutff_4:in_2_lut;X8/Y27/8.27.lutff_4:in_2.->.8.27.lutff_4:in_2_lut;1;X9/Y27/local_g1_4;X9/Y27/8.27.lutff_4:out.->.9.27.local_g1_4;1;X9/Y27/lutff_5:in_2;X9/Y27/9.27.local_g1_4.->.9.27.lutff_5:in_2;1;X9/Y27/lutff_5:in_1_lut;X9/Y27/9.27.lutff_5:in_2.->.9.27.lutff_5:in_1_lut;1;X8/Y27/lutff_4:out;;1;X7/Y27/local_g2_4;X7/Y27/8.27.lutff_4:out.->.7.27.local_g2_4;1;X7/Y27/lutff_2:in_2;X7/Y27/7.27.local_g2_4.->.7.27.lutff_2:in_2;1;X7/Y27/lutff_2:in_1_lut;X7/Y27/7.27.lutff_2:in_2.->.7.27.lutff_2:in_1_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[11]": {
+          "hide_name": 0,
+          "bits": [ 748 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g3_3;X8/Y27/8.27.lutff_3:out.->.8.27.local_g3_3;1;X8/Y27/lutff_3:in_1;X8/Y27/8.27.local_g3_3.->.8.27.lutff_3:in_1;1;X8/Y27/lutff_3:in_2_lut;X8/Y27/8.27.lutff_3:in_1.->.8.27.lutff_3:in_2_lut;1;X9/Y27/local_g0_3;X9/Y27/8.27.lutff_3:out.->.9.27.local_g0_3;1;X9/Y27/lutff_4:in_1;X9/Y27/9.27.local_g0_3.->.9.27.lutff_4:in_1;1;X9/Y27/lutff_4:in_1_lut;X9/Y27/9.27.lutff_4:in_1.->.9.27.lutff_4:in_1_lut;1;X8/Y27/lutff_3:out;;1;X7/Y27/local_g2_3;X7/Y27/8.27.lutff_3:out.->.7.27.local_g2_3;1;X7/Y27/lutff_2:in_3;X7/Y27/7.27.local_g2_3.->.7.27.lutff_2:in_3;1;X7/Y27/lutff_2:in_0_lut;X7/Y27/7.27.lutff_2:in_3.->.7.27.lutff_2:in_0_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[28]": {
+          "hide_name": 0,
+          "bits": [ 746 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/local_g1_4;X9/Y29/8.29.lutff_4:out.->.9.29.local_g1_4;1;X9/Y29/lutff_5:in_2;X9/Y29/9.29.local_g1_4.->.9.29.lutff_5:in_2;1;X9/Y29/lutff_5:in_1_lut;X9/Y29/9.29.lutff_5:in_2.->.9.29.lutff_5:in_1_lut;1;X8/Y29/lutff_4:in_2_lut;X8/Y29/8.29.lutff_4:in_1.->.8.29.lutff_4:in_2_lut;1;X8/Y29/lutff_4:in_1;X8/Y29/8.29.local_g3_4.->.8.29.lutff_4:in_1;1;X8/Y29/lutff_4:out;;1;X8/Y29/local_g3_4;X8/Y29/8.29.lutff_4:out.->.8.29.local_g3_4;1;X8/Y29/lutff_7:in_0;X8/Y29/8.29.local_g3_4.->.8.29.lutff_7:in_0;1;X8/Y29/lutff_7:in_3_lut;X8/Y29/8.29.lutff_7:in_0.->.8.29.lutff_7:in_3_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[27]": {
+          "hide_name": 0,
+          "bits": [ 745 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_3:in_1;X8/Y29/8.29.local_g1_3.->.8.29.lutff_3:in_1;1;X8/Y29/lutff_3:in_2_lut;X8/Y29/8.29.lutff_3:in_1.->.8.29.lutff_3:in_2_lut;1;X9/Y29/local_g0_3;X9/Y29/8.29.lutff_3:out.->.9.29.local_g0_3;1;X9/Y29/lutff_4:in_1;X9/Y29/9.29.local_g0_3.->.9.29.lutff_4:in_1;1;X9/Y29/lutff_4:in_1_lut;X9/Y29/9.29.lutff_4:in_1.->.9.29.lutff_4:in_1_lut;1;X8/Y29/lutff_3:out;;1;X8/Y29/local_g1_3;X8/Y29/8.29.lutff_3:out.->.8.29.local_g1_3;1;X8/Y29/lutff_7:in_3;X8/Y29/8.29.local_g1_3.->.8.29.lutff_7:in_3;1;X8/Y29/lutff_7:in_2_lut;X8/Y29/8.29.lutff_7:in_3.->.8.29.lutff_7:in_2_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[26]": {
+          "hide_name": 0,
+          "bits": [ 744 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_2:in_1;X8/Y29/8.29.local_g3_2.->.8.29.lutff_2:in_1;1;X8/Y29/lutff_2:in_2_lut;X8/Y29/8.29.lutff_2:in_1.->.8.29.lutff_2:in_2_lut;1;X9/Y29/local_g1_2;X9/Y29/8.29.lutff_2:out.->.9.29.local_g1_2;1;X9/Y29/lutff_3:in_2;X9/Y29/9.29.local_g1_2.->.9.29.lutff_3:in_2;1;X9/Y29/lutff_3:in_1_lut;X9/Y29/9.29.lutff_3:in_2.->.9.29.lutff_3:in_1_lut;1;X8/Y29/lutff_2:out;;1;X8/Y29/local_g3_2;X8/Y29/8.29.lutff_2:out.->.8.29.local_g3_2;1;X8/Y29/lutff_7:in_2;X8/Y29/8.29.local_g3_2.->.8.29.lutff_7:in_2;1;X8/Y29/lutff_7:in_1_lut;X8/Y29/8.29.lutff_7:in_2.->.8.29.lutff_7:in_1_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[24]": {
+          "hide_name": 0,
+          "bits": [ 743 ] ,
+          "attributes": {
+            "ROUTING": "X9/Y29/local_g1_0;X9/Y29/8.29.lutff_0:out.->.9.29.local_g1_0;1;X9/Y29/lutff_1:in_2;X9/Y29/9.29.local_g1_0.->.9.29.lutff_1:in_2;1;X9/Y29/lutff_1:in_1_lut;X9/Y29/9.29.lutff_1:in_2.->.9.29.lutff_1:in_1_lut;1;X8/Y29/lutff_0:in_2_lut;X8/Y29/8.29.lutff_0:in_2.->.8.29.lutff_0:in_2_lut;1;X8/Y29/lutff_0:in_2;X8/Y29/8.29.local_g2_0.->.8.29.lutff_0:in_2;1;X8/Y29/lutff_0:out;;1;X8/Y29/local_g2_0;X8/Y29/8.29.lutff_0:out.->.8.29.local_g2_0;1;X8/Y29/lutff_7:in_1;X8/Y29/8.29.local_g2_0.->.8.29.lutff_7:in_1;1;X8/Y29/lutff_7:in_0_lut;X8/Y29/8.29.lutff_7:in_1.->.8.29.lutff_7:in_0_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[18]": {
+          "hide_name": 0,
+          "bits": [ 741 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/local_g1_2;X8/Y28/8.28.lutff_2:out.->.8.28.local_g1_2;1;X8/Y28/lutff_2:in_1;X8/Y28/8.28.local_g1_2.->.8.28.lutff_2:in_1;1;X8/Y28/lutff_2:in_2_lut;X8/Y28/8.28.lutff_2:in_1.->.8.28.lutff_2:in_2_lut;1;X9/Y28/local_g1_2;X9/Y28/8.28.lutff_2:out.->.9.28.local_g1_2;1;X9/Y28/lutff_3:in_2;X9/Y28/9.28.local_g1_2.->.9.28.lutff_3:in_2;1;X9/Y28/lutff_3:in_1_lut;X9/Y28/9.28.lutff_3:in_2.->.9.28.lutff_3:in_1_lut;1;X8/Y28/lutff_2:out;;1;X7/Y28/local_g2_2;X7/Y28/8.28.lutff_2:out.->.7.28.local_g2_2;1;X7/Y28/lutff_7:in_3;X7/Y28/7.28.local_g2_2.->.7.28.lutff_7:in_3;1;X7/Y28/lutff_7:in_3_lut;X7/Y28/7.28.lutff_7:in_3.->.7.28.lutff_7:in_3_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[17]": {
+          "hide_name": 0,
+          "bits": [ 740 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/local_g2_1;X7/Y28/8.28.lutff_1:out.->.7.28.local_g2_1;1;X7/Y28/lutff_7:in_2;X7/Y28/7.28.local_g2_1.->.7.28.lutff_7:in_2;1;X7/Y28/lutff_7:in_2_lut;X7/Y28/7.28.lutff_7:in_2.->.7.28.lutff_7:in_2_lut;1;X9/Y28/local_g1_1;X9/Y28/8.28.lutff_1:out.->.9.28.local_g1_1;1;X9/Y28/lutff_2:in_2;X9/Y28/9.28.local_g1_1.->.9.28.lutff_2:in_2;1;X9/Y28/lutff_2:in_1_lut;X9/Y28/9.28.lutff_2:in_2.->.9.28.lutff_2:in_1_lut;1;X8/Y28/lutff_1:out;;1;X8/Y28/local_g2_1;X8/Y28/8.28.lutff_1:out.->.8.28.local_g2_1;1;X8/Y28/lutff_1:in_2;X8/Y28/8.28.local_g2_1.->.8.28.lutff_1:in_2;1;X8/Y28/lutff_1:in_2_lut;X8/Y28/8.28.lutff_1:in_2.->.8.28.lutff_1:in_2_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[16]": {
+          "hide_name": 0,
+          "bits": [ 739 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/local_g3_0;X8/Y28/8.28.lutff_0:out.->.8.28.local_g3_0;1;X8/Y28/lutff_0:in_1;X8/Y28/8.28.local_g3_0.->.8.28.lutff_0:in_1;1;X8/Y28/lutff_0:in_2_lut;X8/Y28/8.28.lutff_0:in_1.->.8.28.lutff_0:in_2_lut;1;X9/Y28/local_g0_0;X9/Y28/8.28.lutff_0:out.->.9.28.local_g0_0;1;X9/Y28/lutff_1:in_1;X9/Y28/9.28.local_g0_0.->.9.28.lutff_1:in_1;1;X9/Y28/lutff_1:in_1_lut;X9/Y28/9.28.lutff_1:in_1.->.9.28.lutff_1:in_1_lut;1;X8/Y28/lutff_0:out;;1;X7/Y28/local_g2_0;X7/Y28/8.28.lutff_0:out.->.7.28.local_g2_0;1;X7/Y28/lutff_7:in_1;X7/Y28/7.28.local_g2_0.->.7.28.lutff_7:in_1;1;X7/Y28/lutff_7:in_1_lut;X7/Y28/7.28.lutff_7:in_1.->.7.28.lutff_7:in_1_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[15]": {
+          "hide_name": 0,
+          "bits": [ 738 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g2_7;X8/Y27/8.27.lutff_7:out.->.8.27.local_g2_7;1;X8/Y27/lutff_7:in_2;X8/Y27/8.27.local_g2_7.->.8.27.lutff_7:in_2;1;X8/Y27/lutff_7:in_2_lut;X8/Y27/8.27.lutff_7:in_2.->.8.27.lutff_7:in_2_lut;1;X9/Y28/local_g3_7;X9/Y28/8.27.lutff_7:out.->.9.28.local_g3_7;1;X9/Y28/lutff_0:in_2;X9/Y28/9.28.local_g3_7.->.9.28.lutff_0:in_2;1;X9/Y28/lutff_0:in_1_lut;X9/Y28/9.28.lutff_0:in_2.->.9.28.lutff_0:in_1_lut;1;X8/Y27/lutff_7:out;;1;X7/Y28/local_g0_7;X7/Y28/8.27.lutff_7:out.->.7.28.local_g0_7;1;X7/Y28/lutff_7:in_0;X7/Y28/7.28.local_g0_7.->.7.28.lutff_7:in_0;1;X7/Y28/lutff_7:in_0_lut;X7/Y28/7.28.lutff_7:in_0.->.7.28.lutff_7:in_0_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[5]": {
+          "hide_name": 0,
+          "bits": [ 736 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/local_g2_5;X8/Y26/8.26.lutff_5:out.->.8.26.local_g2_5;1;X8/Y26/lutff_5:in_2;X8/Y26/8.26.local_g2_5.->.8.26.lutff_5:in_2;1;X8/Y26/lutff_5:in_2_lut;X8/Y26/8.26.lutff_5:in_2.->.8.26.lutff_5:in_2_lut;1;X8/Y26/lutff_5:out;;1;X7/Y26/local_g2_5;X7/Y26/8.26.lutff_5:out.->.7.26.local_g2_5;1;X7/Y26/lutff_2:in_1;X7/Y26/7.26.local_g2_5.->.7.26.lutff_2:in_1;1;X7/Y26/lutff_2:in_3_lut;X7/Y26/7.26.lutff_2:in_1.->.7.26.lutff_2:in_3_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[4]": {
+          "hide_name": 0,
+          "bits": [ 735 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/local_g3_4;X8/Y26/8.26.lutff_4:out.->.8.26.local_g3_4;1;X8/Y26/lutff_4:in_1;X8/Y26/8.26.local_g3_4.->.8.26.lutff_4:in_1;1;X8/Y26/lutff_4:in_2_lut;X8/Y26/8.26.lutff_4:in_1.->.8.26.lutff_4:in_2_lut;1;X8/Y26/lutff_4:out;;1;X7/Y26/local_g2_4;X7/Y26/8.26.lutff_4:out.->.7.26.local_g2_4;1;X7/Y26/lutff_2:in_2;X7/Y26/7.26.local_g2_4.->.7.26.lutff_2:in_2;1;X7/Y26/lutff_2:in_2_lut;X7/Y26/7.26.lutff_2:in_2.->.7.26.lutff_2:in_2_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[2]": {
+          "hide_name": 0,
+          "bits": [ 734 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/local_g0_2;X8/Y26/8.26.lutff_2:out.->.8.26.local_g0_2;1;X8/Y26/lutff_2:in_2;X8/Y26/8.26.local_g0_2.->.8.26.lutff_2:in_2;1;X8/Y26/lutff_2:in_2_lut;X8/Y26/8.26.lutff_2:in_2.->.8.26.lutff_2:in_2_lut;1;X8/Y26/lutff_2:out;;1;X7/Y26/local_g2_2;X7/Y26/8.26.lutff_2:out.->.7.26.local_g2_2;1;X7/Y26/lutff_2:in_0;X7/Y26/7.26.local_g2_2.->.7.26.lutff_2:in_0;1;X7/Y26/lutff_2:in_1_lut;X7/Y26/7.26.lutff_2:in_0.->.7.26.lutff_2:in_1_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[0]": {
+          "hide_name": 0,
+          "bits": [ 733 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/lutff_1:in_3;X8/Y26/8.26.local_g0_4.->.8.26.lutff_1:in_3;1;X8/Y26/lutff_1:in_3_lut;X8/Y26/8.26.lutff_1:in_3.->.8.26.lutff_1:in_3_lut;1;X7/Y26/lutff_4:in_3;X7/Y26/7.26.local_g3_4.->.7.26.lutff_4:in_3;1;X7/Y26/lutff_4:in_3_lut;X7/Y26/7.26.lutff_4:in_3.->.7.26.lutff_4:in_3_lut;1;X8/Y26/local_g0_4;X8/Y26/7.26.lutff_4:out.->.8.26.local_g0_4;1;X8/Y26/lutff_0:in_2;X8/Y26/8.26.local_g0_4.->.8.26.lutff_0:in_2;1;X8/Y26/lutff_0:in_1_lut;X8/Y26/8.26.lutff_0:in_2.->.8.26.lutff_0:in_1_lut;1;X7/Y26/lutff_4:out;;1;X7/Y26/local_g3_4;X7/Y26/7.26.lutff_4:out.->.7.26.local_g3_4;1;X7/Y26/lutff_2:in_3;X7/Y26/7.26.local_g3_4.->.7.26.lutff_2:in_3;1;X7/Y26/lutff_2:in_0_lut;X7/Y26/7.26.lutff_2:in_3.->.7.26.lutff_2:in_0_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[10]": {
+          "hide_name": 0,
+          "bits": [ 731 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g3_2;X8/Y27/8.27.lutff_2:out.->.8.27.local_g3_2;1;X8/Y27/lutff_2:in_1;X8/Y27/8.27.local_g3_2.->.8.27.lutff_2:in_1;1;X8/Y27/lutff_2:in_2_lut;X8/Y27/8.27.lutff_2:in_1.->.8.27.lutff_2:in_2_lut;1;X9/Y27/local_g1_2;X9/Y27/8.27.lutff_2:out.->.9.27.local_g1_2;1;X9/Y27/lutff_3:in_2;X9/Y27/9.27.local_g1_2.->.9.27.lutff_3:in_2;1;X9/Y27/lutff_3:in_1_lut;X9/Y27/9.27.lutff_3:in_2.->.9.27.lutff_3:in_1_lut;1;X8/Y27/lutff_2:out;;1;X7/Y27/local_g2_2;X7/Y27/8.27.lutff_2:out.->.7.27.local_g2_2;1;X7/Y27/lutff_3:in_3;X7/Y27/7.27.local_g2_2.->.7.27.lutff_3:in_3;1;X7/Y27/lutff_3:in_3_lut;X7/Y27/7.27.lutff_3:in_3.->.7.27.lutff_3:in_3_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[9]": {
+          "hide_name": 0,
+          "bits": [ 730 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g1_1;X8/Y27/8.27.lutff_1:out.->.8.27.local_g1_1;1;X8/Y27/lutff_1:in_1;X8/Y27/8.27.local_g1_1.->.8.27.lutff_1:in_1;1;X8/Y27/lutff_1:in_2_lut;X8/Y27/8.27.lutff_1:in_1.->.8.27.lutff_1:in_2_lut;1;X9/Y27/local_g0_1;X9/Y27/8.27.lutff_1:out.->.9.27.local_g0_1;1;X9/Y27/lutff_2:in_1;X9/Y27/9.27.local_g0_1.->.9.27.lutff_2:in_1;1;X9/Y27/lutff_2:in_1_lut;X9/Y27/9.27.lutff_2:in_1.->.9.27.lutff_2:in_1_lut;1;X8/Y27/lutff_1:out;;1;X7/Y27/local_g2_1;X7/Y27/8.27.lutff_1:out.->.7.27.local_g2_1;1;X7/Y27/lutff_3:in_2;X7/Y27/7.27.local_g2_1.->.7.27.lutff_3:in_2;1;X7/Y27/lutff_3:in_2_lut;X7/Y27/7.27.lutff_3:in_2.->.7.27.lutff_3:in_2_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[8]": {
+          "hide_name": 0,
+          "bits": [ 729 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/local_g3_0;X8/Y27/8.27.lutff_0:out.->.8.27.local_g3_0;1;X8/Y27/lutff_0:in_1;X8/Y27/8.27.local_g3_0.->.8.27.lutff_0:in_1;1;X8/Y27/lutff_0:in_2_lut;X8/Y27/8.27.lutff_0:in_1.->.8.27.lutff_0:in_2_lut;1;X9/Y27/local_g0_0;X9/Y27/8.27.lutff_0:out.->.9.27.local_g0_0;1;X9/Y27/lutff_1:in_1;X9/Y27/9.27.local_g0_0.->.9.27.lutff_1:in_1;1;X9/Y27/lutff_1:in_1_lut;X9/Y27/9.27.lutff_1:in_1.->.9.27.lutff_1:in_1_lut;1;X8/Y27/lutff_0:out;;1;X7/Y27/local_g3_0;X7/Y27/8.27.lutff_0:out.->.7.27.local_g3_0;1;X7/Y27/lutff_3:in_0;X7/Y27/7.27.local_g3_0.->.7.27.lutff_3:in_0;1;X7/Y27/lutff_3:in_1_lut;X7/Y27/7.27.lutff_3:in_0.->.7.27.lutff_3:in_1_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[7]": {
+          "hide_name": 0,
+          "bits": [ 728 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/local_g0_7;X8/Y26/8.26.lutff_7:out.->.8.26.local_g0_7;1;X8/Y26/lutff_7:in_2;X8/Y26/8.26.local_g0_7.->.8.26.lutff_7:in_2;1;X8/Y26/lutff_7:in_2_lut;X8/Y26/8.26.lutff_7:in_2.->.8.26.lutff_7:in_2_lut;1;X9/Y27/local_g3_7;X9/Y27/8.26.lutff_7:out.->.9.27.local_g3_7;1;X9/Y27/lutff_0:in_2;X9/Y27/9.27.local_g3_7.->.9.27.lutff_0:in_2;1;X9/Y27/lutff_0:in_1_lut;X9/Y27/9.27.lutff_0:in_2.->.9.27.lutff_0:in_1_lut;1;X8/Y26/lutff_7:out;;1;X7/Y27/local_g1_7;X7/Y27/8.26.lutff_7:out.->.7.27.local_g1_7;1;X7/Y27/lutff_3:in_1;X7/Y27/7.27.local_g1_7.->.7.27.lutff_3:in_1;1;X7/Y27/lutff_3:in_0_lut;X7/Y27/7.27.lutff_3:in_1.->.7.27.lutff_3:in_0_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_I3[3]": {
+          "hide_name": 0,
+          "bits": [ 726 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y27/lutff_3:out;;1;X7/Y27/local_g0_3;X7/Y27/7.27.lutff_3:out.->.7.27.local_g0_3;1;X7/Y27/lutff_4:in_1;X7/Y27/7.27.local_g0_3.->.7.27.lutff_4:in_1;1;X7/Y27/lutff_4:in_3_lut;X7/Y27/7.27.lutff_4:in_1.->.7.27.lutff_4:in_3_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_I3[2]": {
+          "hide_name": 0,
+          "bits": [ 725 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/local_g2_6;X8/Y26/8.26.lutff_6:out.->.8.26.local_g2_6;1;X8/Y26/lutff_6:in_2;X8/Y26/8.26.local_g2_6.->.8.26.lutff_6:in_2;1;X8/Y26/lutff_6:in_2_lut;X8/Y26/8.26.lutff_6:in_2.->.8.26.lutff_6:in_2_lut;1;X8/Y26/lutff_6:out;;1;X7/Y27/local_g1_6;X7/Y27/8.26.lutff_6:out.->.7.27.local_g1_6;1;X7/Y27/lutff_4:in_3;X7/Y27/7.27.local_g1_6.->.7.27.lutff_4:in_3;1;X7/Y27/lutff_4:in_2_lut;X7/Y27/7.27.lutff_4:in_3.->.7.27.lutff_4:in_2_lut;1",
+            "hdlname": "u cnt",
+            "src": "wdt.v:20.17-20.20",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_I3[1]": {
+          "hide_name": 0,
+          "bits": [ 723 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/local_g1_3;X8/Y26/8.26.lutff_3:out.->.8.26.local_g1_3;1;X8/Y26/lutff_3:in_1;X8/Y26/8.26.local_g1_3.->.8.26.lutff_3:in_1;1;X8/Y26/lutff_3:in_2_lut;X8/Y26/8.26.lutff_3:in_1.->.8.26.lutff_3:in_2_lut;1;X8/Y26/lutff_3:out;;1;X7/Y27/local_g1_3;X7/Y27/8.26.lutff_3:out.->.7.27.local_g1_3;1;X7/Y27/lutff_4:in_2;X7/Y27/7.27.local_g1_3.->.7.27.lutff_4:in_2;1;X7/Y27/lutff_4:in_1_lut;X7/Y27/7.27.lutff_4:in_2.->.7.27.lutff_4:in_1_lut;1",
+            "hdlname": "u cnt",
+            "src": "wdt.v:20.17-20.20",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_I3[0]": {
+          "hide_name": 0,
+          "bits": [ 721 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y26/local_g0_1;X8/Y26/8.26.lutff_1:out.->.8.26.local_g0_1;1;X8/Y26/lutff_1:in_2;X8/Y26/8.26.local_g0_1.->.8.26.lutff_1:in_2;1;X8/Y26/lutff_1:in_2_lut;X8/Y26/8.26.lutff_1:in_2.->.8.26.lutff_1:in_2_lut;1;X8/Y26/lutff_1:out;;1;X7/Y27/local_g1_1;X7/Y27/8.26.lutff_1:out.->.7.27.local_g1_1;1;X7/Y27/lutff_4:in_0;X7/Y27/7.27.local_g1_1.->.7.27.lutff_4:in_0;1;X7/Y27/lutff_4:in_0_lut;X7/Y27/7.27.lutff_4:in_0.->.7.27.lutff_4:in_0_lut;1",
+            "hdlname": "u cnt",
+            "src": "wdt.v:20.17-20.20",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "u.cnt[22]": {
+          "hide_name": 0,
+          "bits": [ 718 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/local_g2_6;X8/Y28/8.28.lutff_6:out.->.8.28.local_g2_6;1;X8/Y28/lutff_6:in_2;X8/Y28/8.28.local_g2_6.->.8.28.lutff_6:in_2;1;X8/Y28/lutff_6:in_2_lut;X8/Y28/8.28.lutff_6:in_2.->.8.28.lutff_6:in_2_lut;1;X9/Y28/local_g0_6;X9/Y28/8.28.lutff_6:out.->.9.28.local_g0_6;1;X9/Y28/lutff_7:in_1;X9/Y28/9.28.local_g0_6.->.9.28.lutff_7:in_1;1;X9/Y28/lutff_7:in_1_lut;X9/Y28/9.28.lutff_7:in_1.->.9.28.lutff_7:in_1_lut;1;X8/Y28/lutff_6:out;;1;X7/Y28/local_g2_6;X7/Y28/8.28.lutff_6:out.->.7.28.local_g2_6;1;X7/Y28/lutff_2:in_2;X7/Y28/7.28.local_g2_6.->.7.28.lutff_2:in_2;1;X7/Y28/lutff_2:in_3_lut;X7/Y28/7.28.lutff_2:in_2.->.7.28.lutff_2:in_3_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[21]": {
+          "hide_name": 0,
+          "bits": [ 717 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/local_g2_5;X8/Y28/8.28.lutff_5:out.->.8.28.local_g2_5;1;X8/Y28/lutff_5:in_2;X8/Y28/8.28.local_g2_5.->.8.28.lutff_5:in_2;1;X8/Y28/lutff_5:in_2_lut;X8/Y28/8.28.lutff_5:in_2.->.8.28.lutff_5:in_2_lut;1;X9/Y28/local_g0_5;X9/Y28/8.28.lutff_5:out.->.9.28.local_g0_5;1;X9/Y28/lutff_6:in_1;X9/Y28/9.28.local_g0_5.->.9.28.lutff_6:in_1;1;X9/Y28/lutff_6:in_1_lut;X9/Y28/9.28.lutff_6:in_1.->.9.28.lutff_6:in_1_lut;1;X8/Y28/lutff_5:out;;1;X7/Y28/local_g3_5;X7/Y28/8.28.lutff_5:out.->.7.28.local_g3_5;1;X7/Y28/lutff_2:in_0;X7/Y28/7.28.local_g3_5.->.7.28.lutff_2:in_0;1;X7/Y28/lutff_2:in_2_lut;X7/Y28/7.28.lutff_2:in_0.->.7.28.lutff_2:in_2_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[20]": {
+          "hide_name": 0,
+          "bits": [ 716 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/local_g1_4;X8/Y28/8.28.lutff_4:out.->.8.28.local_g1_4;1;X8/Y28/lutff_4:in_1;X8/Y28/8.28.local_g1_4.->.8.28.lutff_4:in_1;1;X8/Y28/lutff_4:in_2_lut;X8/Y28/8.28.lutff_4:in_1.->.8.28.lutff_4:in_2_lut;1;X9/Y28/local_g0_4;X9/Y28/8.28.lutff_4:out.->.9.28.local_g0_4;1;X9/Y28/lutff_5:in_1;X9/Y28/9.28.local_g0_4.->.9.28.lutff_5:in_1;1;X9/Y28/lutff_5:in_1_lut;X9/Y28/9.28.lutff_5:in_1.->.9.28.lutff_5:in_1_lut;1;X8/Y28/lutff_4:out;;1;X7/Y28/local_g3_4;X7/Y28/8.28.lutff_4:out.->.7.28.local_g3_4;1;X7/Y28/lutff_2:in_1;X7/Y28/7.28.local_g3_4.->.7.28.lutff_2:in_1;1;X7/Y28/lutff_2:in_1_lut;X7/Y28/7.28.lutff_2:in_1.->.7.28.lutff_2:in_1_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "u.cnt[19]": {
+          "hide_name": 0,
+          "bits": [ 715 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y28/local_g1_3;X8/Y28/8.28.lutff_3:out.->.8.28.local_g1_3;1;X8/Y28/lutff_3:in_1;X8/Y28/8.28.local_g1_3.->.8.28.lutff_3:in_1;1;X8/Y28/lutff_3:in_2_lut;X8/Y28/8.28.lutff_3:in_1.->.8.28.lutff_3:in_2_lut;1;X9/Y28/local_g0_3;X9/Y28/8.28.lutff_3:out.->.9.28.local_g0_3;1;X9/Y28/lutff_4:in_1;X9/Y28/9.28.local_g0_3.->.9.28.lutff_4:in_1;1;X9/Y28/lutff_4:in_1_lut;X9/Y28/9.28.lutff_4:in_1.->.9.28.lutff_4:in_1_lut;1;X8/Y28/lutff_3:out;;1;X7/Y28/local_g2_3;X7/Y28/8.28.lutff_3:out.->.7.28.local_g2_3;1;X7/Y28/lutff_2:in_3;X7/Y28/7.28.local_g2_3.->.7.28.lutff_2:in_3;1;X7/Y28/lutff_2:in_0_lut;X7/Y28/7.28.lutff_2:in_3.->.7.28.lutff_2:in_0_lut;1",
+            "src": "wdt.v:20.17-20.20",
+            "hdlname": "u cnt"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3[3]": {
+          "hide_name": 0,
+          "bits": [ 713 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y27/lutff_4:out;;1;X7/Y28/local_g0_4;X7/Y28/7.27.lutff_4:out.->.7.28.local_g0_4;1;X7/Y28/lutff_5:in_1;X7/Y28/7.28.local_g0_4.->.7.28.lutff_5:in_1;1;X7/Y28/lutff_5:in_3_lut;X7/Y28/7.28.lutff_5:in_1.->.7.28.lutff_5:in_3_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3[2]": {
+          "hide_name": 0,
+          "bits": [ 712 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/lutff_2:out;;1;X7/Y28/local_g3_2;X7/Y28/7.28.lutff_2:out.->.7.28.local_g3_2;1;X7/Y28/lutff_5:in_2;X7/Y28/7.28.local_g3_2.->.7.28.lutff_5:in_2;1;X7/Y28/lutff_5:in_2_lut;X7/Y28/7.28.lutff_5:in_2.->.7.28.lutff_5:in_2_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3[1]": {
+          "hide_name": 0,
+          "bits": [ 711 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/local_g3_1;X7/Y28/8.29.lutff_1:out.->.7.28.local_g3_1;1;X7/Y28/lutff_5:in_3;X7/Y28/7.28.local_g3_1.->.7.28.lutff_5:in_3;1;X7/Y28/lutff_5:in_1_lut;X7/Y28/7.28.lutff_5:in_3.->.7.28.lutff_5:in_1_lut;1;X9/Y29/local_g0_1;X9/Y29/8.29.lutff_1:out.->.9.29.local_g0_1;1;X9/Y29/lutff_2:in_1;X9/Y29/9.29.local_g0_1.->.9.29.lutff_2:in_1;1;X9/Y29/lutff_2:in_1_lut;X9/Y29/9.29.lutff_2:in_1.->.9.29.lutff_2:in_1_lut;1;X8/Y29/lutff_1:out;;1;X8/Y29/local_g1_1;X8/Y29/8.29.lutff_1:out.->.8.29.local_g1_1;1;X8/Y29/lutff_1:in_1;X8/Y29/8.29.local_g1_1.->.8.29.lutff_1:in_1;1;X8/Y29/lutff_1:in_2_lut;X8/Y29/8.29.lutff_1:in_1.->.8.29.lutff_1:in_2_lut;1",
+            "hdlname": "u cnt",
+            "src": "wdt.v:20.17-20.20",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_1_I3[0]": {
+          "hide_name": 0,
+          "bits": [ 709 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/local_g2_7;X7/Y28/8.28.lutff_7:out.->.7.28.local_g2_7;1;X7/Y28/lutff_5:in_0;X7/Y28/7.28.local_g2_7.->.7.28.lutff_5:in_0;1;X7/Y28/lutff_5:in_0_lut;X7/Y28/7.28.lutff_5:in_0.->.7.28.lutff_5:in_0_lut;1;X9/Y29/local_g2_7;X9/Y29/8.28.lutff_7:out.->.9.29.local_g2_7;1;X9/Y29/lutff_0:in_1;X9/Y29/9.29.local_g2_7.->.9.29.lutff_0:in_1;1;X9/Y29/lutff_0:in_1_lut;X9/Y29/9.29.lutff_0:in_1.->.9.29.lutff_0:in_1_lut;1;X8/Y28/lutff_7:out;;1;X8/Y28/lutff_7:in_2_lut;X8/Y28/8.28.lutff_7:in_2.->.8.28.lutff_7:in_2_lut;1;X8/Y28/lutff_7:in_2;X8/Y28/8.28.local_g0_7.->.8.28.lutff_7:in_2;1;X8/Y28/local_g0_7;X8/Y28/8.28.lutff_7:out.->.8.28.local_g0_7;1",
+            "hdlname": "u cnt",
+            "src": "wdt.v:20.17-20.20",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3[3]": {
+          "hide_name": 0,
+          "bits": [ 706 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y27/lutff_2:out;;1;X7/Y28/local_g1_2;X7/Y28/7.27.lutff_2:out.->.7.28.local_g1_2;1;X7/Y28/lutff_6:in_3;X7/Y28/7.28.local_g1_2.->.7.28.lutff_6:in_3;1;X7/Y28/lutff_6:in_3_lut;X7/Y28/7.28.lutff_6:in_3.->.7.28.lutff_6:in_3_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3[2]": {
+          "hide_name": 0,
+          "bits": [ 705 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y26/lutff_2:out;;1;X8/Y29/sp4_v_b_0;X7/Y26/7.26.lutff_2:out.->.8.29.sp4_v_b_0;1;X7/Y28/local_g2_5;X7/Y28/8.29.sp4_v_b_0.->.7.28.local_g2_5;1;X7/Y28/lutff_6:in_1;X7/Y28/7.28.local_g2_5.->.7.28.lutff_6:in_1;1;X7/Y28/lutff_6:in_2_lut;X7/Y28/7.28.lutff_6:in_1.->.7.28.lutff_6:in_2_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3[1]": {
+          "hide_name": 0,
+          "bits": [ 704 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/lutff_7:out;;1;X7/Y28/local_g1_7;X7/Y28/7.28.lutff_7:out.->.7.28.local_g1_7;1;X7/Y28/lutff_6:in_0;X7/Y28/7.28.local_g1_7.->.7.28.lutff_6:in_0;1;X7/Y28/lutff_6:in_1_lut;X7/Y28/7.28.lutff_6:in_0.->.7.28.lutff_6:in_1_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3_SB_LUT4_O_I3[0]": {
+          "hide_name": 0,
+          "bits": [ 703 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/lutff_7:out;;1;X7/Y28/local_g3_7;X7/Y28/8.29.lutff_7:out.->.7.28.local_g3_7;1;X7/Y28/lutff_6:in_2;X7/Y28/7.28.local_g3_7.->.7.28.lutff_6:in_2;1;X7/Y28/lutff_6:in_0_lut;X7/Y28/7.28.lutff_6:in_2.->.7.28.lutff_6:in_0_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_O[1]": {
+          "hide_name": 0,
+          "bits": [ 700 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y29/sp4_v_b_4;X7/Y28/7.28.lutff_0:out.->.8.29.sp4_v_b_4;1;X8/Y29/sp4_h_r_4;X8/Y29/8.29.sp4_v_b_4.->.8.29.sp4_h_r_4;1;X9/Y29/local_g1_1;X9/Y29/8.29.sp4_h_r_4.->.9.29.local_g1_1;1;X9/Y29/lutff_7:in_1;X9/Y29/9.29.local_g1_1.->.9.29.lutff_7:in_1;1;X9/Y29/lutff_7:in_2_lut;X9/Y29/9.29.lutff_7:in_1.->.9.29.lutff_7:in_2_lut;1;X7/Y27/lutff_1:in_3_lut;X7/Y27/7.27.lutff_1:in_1.->.7.27.lutff_1:in_3_lut;1;X7/Y28/lutff_0:out;;1;X7/Y27/lutff_1:in_1;X7/Y27/7.27.local_g0_0.->.7.27.lutff_1:in_1;1;X7/Y27/local_g0_0;X7/Y27/7.28.lutff_0:out.->.7.27.local_g0_0;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3[2]": {
+          "hide_name": 0,
+          "bits": [ 699 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/lutff_5:out;;1;X7/Y28/local_g1_5;X7/Y28/7.28.lutff_5:out.->.7.28.local_g1_5;1;X7/Y28/lutff_0:in_2;X7/Y28/7.28.local_g1_5.->.7.28.lutff_0:in_2;1;X7/Y28/lutff_0:in_3_lut;X7/Y28/7.28.lutff_0:in_2.->.7.28.lutff_0:in_3_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick_SB_LUT4_I1_I3[1]": {
+          "hide_name": 0,
+          "bits": [ 698 ] ,
+          "attributes": {
+            "ROUTING": "X7/Y28/lutff_6:out;;1;X7/Y28/local_g3_6;X7/Y28/7.28.lutff_6:out.->.7.28.local_g3_6;1;X7/Y28/lutff_0:in_1;X7/Y28/7.28.local_g3_6.->.7.28.lutff_0:in_1;1;X7/Y28/lutff_0:in_2_lut;X7/Y28/7.28.lutff_0:in_1.->.7.28.lutff_0:in_2_lut;1",
+            "src": "/share/ice40/cells_map.v:6.21-6.22",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "kick$SB_IO_IN": {
+          "hide_name": 0,
+          "bits": [ 1196 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y31/span4_vert_12;X8/Y31/8.31.io_1:D_IN_0.->.8.31.span4_vert_12;1;X8/Y28/sp4_v_b_1;X8/Y28/8.31.span4_vert_12.->.8.28.sp4_v_b_1;1;X7/Y28/local_g1_1;X7/Y28/8.28.sp4_v_b_1.->.7.28.local_g1_1;1;X7/Y28/lutff_0:in_0;X7/Y28/7.28.local_g1_1.->.7.28.lutff_0:in_0;1;X7/Y28/lutff_0:in_1_lut;X7/Y28/7.28.lutff_0:in_0.->.7.28.lutff_0:in_1_lut;1;X5/Y31/span4_horz_r_2;X8/Y31/8.31.io_1:D_IN_0.->.5.31.span4_horz_r_2;1;X9/Y31/span4_vert_13;X9/Y31/5.31.span4_horz_r_2.->.9.31.span4_vert_13;1;X9/Y29/local_g2_5;X9/Y29/9.31.span4_vert_13.->.9.29.local_g2_5;1;X9/Y29/lutff_7:in_0;X9/Y29/9.29.local_g2_5.->.9.29.lutff_7:in_0;1;X9/Y29/lutff_7:in_1_lut;X9/Y29/9.29.lutff_7:in_0.->.9.29.lutff_7:in_1_lut;1;X8/Y30/lutff_4:in_1;X8/Y30/8.30.local_g1_6.->.8.30.lutff_4:in_1;1;X8/Y31/io_1:D_IN_0;;1;X8/Y30/lutff_4:in_3_lut;X8/Y30/8.30.lutff_4:in_1.->.8.30.lutff_4:in_3_lut;1;X8/Y30/local_g1_6;X8/Y30/8.31.io_1:D_IN_0.->.8.30.local_g1_6;1",
+            "hdlname": "u kick",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "wdt.v:16.25-16.29"
+          }
+        },
+        "u.cnt_SB_DFFSR_Q_17_D_SB_LUT4_O_I3": {
+          "hide_name": 0,
+          "bits": [ 930 ] ,
+          "attributes": {
+            "ROUTING": "X8/Y27/lutff_3:in_3;X8/Y27/8.27.lutff_2:cout.->.8.27.lutff_3:in_3;1;X8/Y27/lutff_3:in_3_lut;X8/Y27/8.27.lutff_3:in_3.->.8.27.lutff_3:in_3_lut;1;X8/Y27/lutff_2:cout;;1",
+            "src": "wdt.v:32.24-32.34|/share/ice40/arith_map.v:62.5-70.4|/share/ice40/abc9_model.v:4.9-4.11",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        }
+      }
+    }
+  }
+}

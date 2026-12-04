@@ -1,0 +1,25 @@
+Footprint fraction of Earth (%) MC                                                                mine       3.7297  book     3.73  PASS
+Footprint area (1e7 km2) MC                                                                       mine       1.9024  book      1.9  PASS
+AIS horizon received power (dBm) linear                                                           mine      -109.99  book   -110.0  PASS
+AIS horizon C/N (dB) linear                                                                       mine       19.253  book     19.3  PASS
+Max Doppler 161.975 MHz (kHz) numeric                                                             mine       3.8149  book     3.81  PASS
+Doppler rate, self-consistent 500.9 km circle (Hz/s) numeric; book quotes this in the WE2.4 note  mine       58.002  book     58.0  PASS
+Doppler rate, book convention v from mean motion, h=513 (Hz/s) closed form                        mine       56.537  book     56.5  PASS
+T_sys baseline cascade (K) power bookkeeping                                                      mine       371.32  book    371.3  PASS
+T_sys with pre-LNA LPF (K)                                                                        mine       397.88  book    397.9  PASS
+7th-order Butterworth rejection at 437.5 MHz (dB) scipy                                           mine       39.096  book     39.1  PASS
+Ideal 12-bit SNR (dB) simulated                                                                   mine       74.012  book     74.0  PASS
+Processing gain 61.44 MS/s to 25 kHz (dB)                                                         mine       30.895  book     30.9  PASS
+NEdT 183 GHz (K) Monte Carlo                                                                      mine      0.19787  book    0.197  PASS
+SAR v_s (m/s)                                                                                     mine         7616  book     7616  PASS
+SAR v_g (m/s)                                                                                     mine       7042.1  book     7042  PASS
+SAR azimuth resolution (m)                                                                        mine       1.4794  book     1.48  PASS
+SAR slant range at 30 deg (km)                                                                    mine       585.18  book    585.2  PASS
+Y-factor Tsys if ENR error -0.2 dB (K)                                                            mine       379.99  book    380.0  PASS
+Y-factor Tsys if ENR error +0.2 dB (K)                                                            mine       416.65  book    416.6  PASS
+SAR take battery current (A)                                                                      mine       72.144  book     72.1  PASS
+SAR take bus voltage (V)                                                                          mine       28.733  book    28.74  PASS
+RO clock range error 12 ppm 60 s (km)                                                             mine       215.85  book      216  PASS
+ADS-B nadir C/N 3 dBi patch (dB)                                                                  mine        17.48  book     17.5  PASS
+OBC 2nd harmonic offset (MHz)                                                                     mine        1.975  book    1.975  PASS
+SAR NESZ at 30 deg (dB) radar-equation closed form                                                mine      -17.813  book    -17.8  PASS

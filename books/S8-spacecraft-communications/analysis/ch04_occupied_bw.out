@@ -1,0 +1,86 @@
+{
+  "alpha": 0.35,
+  "sps": 16,
+  "bpsk_nrz": {
+    "bw99_per_symbol_rate": 20.327,
+    "papr_9999_db": 0.0,
+    "env_min": 1.0,
+    "env_p0p1": 1.0,
+    "bw99_welch_capped_by_fs": 11.1328125
+  },
+  "bpsk": {
+    "bw99_per_symbol_rate": 1.1640625,
+    "papr_9999_db": 3.9798586349029383,
+    "env_min": 0.0,
+    "env_p0p1": 0.002102193697791341
+  },
+  "qpsk": {
+    "bw99_per_symbol_rate": 1.1640625,
+    "papr_9999_db": 3.7501494843651715,
+    "env_min": 5.15769917003702e-17,
+    "env_p0p1": 0.022220677954070046
+  },
+  "oqpsk": {
+    "bw99_per_symbol_rate": 1.1640625,
+    "papr_9999_db": 3.407627295873806,
+    "env_min": 0.42844861323163047,
+    "env_p0p1": 0.4825635788759018
+  },
+  "gmsk": {
+    "bw99_per_symbol_rate": 1.03125,
+    "papr_9999_db": 1.928654933106574e-15,
+    "env_min": 0.9999999999999998,
+    "env_p0p1": 0.9999999999999998
+  },
+  "check_rc_closed_form_bw99": 1.16666,
+  "check_nrz_closed_form_bw99": 20.327,
+  "rungs": {
+    "SAFE": {
+      "coded_symbol_rate_sps": 2303.5230352303524,
+      "occupied_1plusalpha_khz": 3.1097560975609757,
+      "bw99_khz": 2.6814447831978323,
+      "high_as_bpsk_occupied_khz": null,
+      "high_as_gmsk_bw99_khz": null,
+      "bandwidth_ratio_occupied_to_info": 3.1097560975609757
+    },
+    "LOW": {
+      "coded_symbol_rate_sps": 36856.36856368564,
+      "occupied_1plusalpha_khz": 49.75609756097561,
+      "bw99_khz": 42.90311653116532,
+      "high_as_bpsk_occupied_khz": null,
+      "high_as_gmsk_bw99_khz": null,
+      "bandwidth_ratio_occupied_to_info": 3.1097560975609757
+    },
+    "HIGH": {
+      "coded_symbol_rate_sps": 73712.73712737128,
+      "occupied_1plusalpha_khz": 99.51219512195122,
+      "bw99_khz": 85.80623306233063,
+      "high_as_bpsk_occupied_khz": 199.02439024390245,
+      "high_as_gmsk_bw99_khz": 152.03252032520325,
+      "bandwidth_ratio_occupied_to_info": 0.7774390243902439
+    }
+  },
+  "pcm_pm": {
+    "0.8": {
+      "carrier_frac_db": -3.1390001430212355,
+      "data_frac_db": -2.88530419701617
+    },
+    "1.0": {
+      "carrier_frac_db": -5.347263580044432,
+      "data_frac_db": -1.49921709120991
+    },
+    "1.1": {
+      "carrier_frac_db": -6.86661335261477,
+      "data_frac_db": -1.0004247104430817
+    },
+    "1.2": {
+      "carrier_frac_db": -8.817248806390015,
+      "data_frac_db": -0.6113174940372514
+    },
+    "1.3": {
+      "carrier_frac_db": -11.453562308218928,
+      "data_frac_db": -0.3224410982684645
+    }
+  },
+  "ebn0_1e5_bpsk_db": 9.587858346847607
+}

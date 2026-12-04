@@ -1,0 +1,139 @@
+{
+  "C8.1": {
+    "aperture_m": 0.03,
+    "n_bands": 4,
+    "max_band_nm": 865,
+    "min_band_nm": 443,
+    "XV_a7_i_aperture_threshold_m": 0.5,
+    "ratio_to_0.50": 16.7,
+    "9A515_a1_lower_m": 0.35,
+    "ratio_to_0.35": 11.7,
+    "VNIR_upper_nm": 1000,
+    "in_VNIR": true,
+    "hyperspectral_threshold_bands": 40,
+    "is_hyperspectral": false,
+    "XV_e3_fpa_peak_threshold_nm": 900,
+    "longest_band_below_900": true,
+    "gsd_nadir_m": 33.39,
+    "XV_a7_ii_gsd_threshold_m_(hyperspectral only)": 30.0
+  },
+  "C8.2": {
+    "CE90_factor": 2.146,
+    "modes": {
+      "NOMINAL": {
+        "sigma_deg": 0.02,
+        "ground_sigma_m": 179.1,
+        "CE90_m": 384.3
+      },
+      "FINE_POINT": {
+        "sigma_deg": 0.007,
+        "ground_sigma_m": 62.7,
+        "CE90_m": 134.5
+      },
+      "knowledge_calibrated": {
+        "sigma_arcsec": 6.7,
+        "ground_sigma_m": 16.7,
+        "CE90_m": 35.8
+      },
+      "knowledge_uncalibrated": {
+        "sigma_arcsec": 16.4,
+        "ground_sigma_m": 40.9,
+        "CE90_m": 87.7
+      }
+    },
+    "XV_e10_threshold_CE90_m": 5.0,
+    "ratio_best_case_to_threshold": 7.2,
+    "supp1_wording_deg": 0.02,
+    "NOMINAL_better_than_0.02": false,
+    "FINE_better_than_0.02": true,
+    "check_small_angle_nominal_m": 179.1,
+    "sigma_g_for_5m_CE90_m": 2.33,
+    "ratio_uncal_to_threshold": 17.5,
+    "one_arcsec_tracker": {
+      "ground_sigma_m": 2.49,
+      "CE90_m": 5.34
+    },
+    "fpa_cooler_lift_K": 20.0
+  },
+  "C8.3": {
+    "nea_cross_arcsec": 6.0,
+    "nea_roll_arcsec": 40.0,
+    "XV_e16_threshold_arcsec": 1.0,
+    "ECL_1_7_A_4_threshold_arcsec": 20.0,
+    "cross_within_20": true,
+    "roll_within_20": false
+  },
+  "C8.4": {
+    "thrust_N": 0.33,
+    "threshold_N": 667.23,
+    "ratio": 2022.0,
+    "total_impulse_Ns": 816.0,
+    "MT_trigger_Ns": 841000.0,
+    "impulse_ratio": 1031.0,
+    "acceleration_m_s2": 0.0266,
+    "acceleration_g": 0.00271,
+    "supp1_threshold_g": 0.1,
+    "supp1_ratio": 37.0,
+    "check_lbf": 150.0
+  },
+  "C8.5": {
+    "ECL_5504_2_g_TID_rad_Si": 500000.0,
+    "ECL_5504_2_g_doserate_rad_s": 500000000.0,
+    "ECL_neutron_n_cm2": 100000000000000.0,
+    "ECL_SEU_err_bit_day": 1e-07,
+    "EAR_9A515_e1_TID_band_rad": [
+      100000.0,
+      500000.0
+    ],
+    "EAR_9A515_e1_LET": 80,
+    "Gy_per_rad": 0.01,
+    "check_5e5_rad_in_Gy": 5000.0
+  },
+  "C8.6": {
+    "T0": "2026-08-20",
+    "events": [
+      {
+        "event": "Launch services agreement signed; ICD and safety data exchange begin",
+        "days": 365,
+        "date": "2025-08-20"
+      },
+      {
+        "event": "Interface data package and mass/CoM data to broker and launch provider",
+        "days": 270,
+        "date": "2025-11-23"
+      },
+      {
+        "event": "Fit-check of engineering model at dispenser supplier",
+        "days": 180,
+        "date": "2026-02-21"
+      },
+      {
+        "event": "Flight unit shipped to the US integration site",
+        "days": 45,
+        "date": "2026-07-06"
+      },
+      {
+        "event": "Integration into dispenser at the launch site",
+        "days": 30,
+        "date": "2026-07-21"
+      },
+      {
+        "event": "Launch (T-0)",
+        "days": 0,
+        "date": "2026-08-20"
+      },
+      {
+        "event": "Post-launch data exchange (state vectors, separation report)",
+        "days": -7,
+        "date": "2026-08-27"
+      }
+    ]
+  },
+  "C8.7": {
+    "aperture_m": 0.4,
+    "in_9A515_a1_band": true,
+    "above_XV_0.50": false,
+    "SWIR_triggers_9A515_a2": true,
+    "diffraction_ground_m_1600nm": 2.5
+  }
+}

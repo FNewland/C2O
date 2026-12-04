@@ -1,0 +1,207 @@
+{
+ "generated": "2026-12-04T04:32:23+00:00",
+ "checks": [
+  {
+   "check": "natural lifetime 513 km, mean (yr)",
+   "chapter_value": 4.95,
+   "independent": 4.95,
+   "route": "trapezoid quadrature of the circular decay integral",
+   "tolerance": 0.006,
+   "pass": true
+  },
+  {
+   "check": "natural lifetime 513 km, solar min (yr)",
+   "chapter_value": 14.15,
+   "independent": 14.15,
+   "route": "quadrature; also equals mean / 0.35 (time-rescaling limit)",
+   "tolerance": 0.006,
+   "pass": true
+  },
+  {
+   "check": "residual lifetime 513 x 390 km, mean (yr)",
+   "chapter_value": 1.46,
+   "independent": 1.46,
+   "route": "mean-anomaly averaging with Kepler solve, LSODA",
+   "tolerance": 0.011,
+   "pass": true
+  },
+  {
+   "check": "residual lifetime 513 x 390 km, solar min (yr)",
+   "chapter_value": 4.17,
+   "independent": 4.17,
+   "route": "as above",
+   "tolerance": 0.011,
+   "pass": true
+  },
+  {
+   "check": "disposal dv (m/s)",
+   "chapter_value": 34.32,
+   "independent": 34.32,
+   "route": "specific orbital energy of the 513 x 390 km ellipse",
+   "tolerance": 0.006,
+   "pass": true
+  },
+  {
+   "check": "period from mean motion (min)",
+   "chapter_value": 94.49,
+   "independent": 94.49,
+   "route": "round trip through Kepler's third law",
+   "tolerance": 0.006,
+   "pass": true
+  },
+  {
+   "check": "GSD at nadir (m)",
+   "chapter_value": 33.39,
+   "independent": 33.39,
+   "route": "h x IFOV, IFOV = pitch / focal length",
+   "tolerance": 0.006,
+   "pass": true
+  },
+  {
+   "check": "swath, flat Earth (km)",
+   "chapter_value": 273.5,
+   "independent": 273.5,
+   "route": "2 h tan(FOV/2)",
+   "tolerance": 0.06,
+   "pass": true
+  },
+  {
+   "check": "swath, spherical Earth (km)",
+   "chapter_value": 274.3,
+   "independent": 274.3,
+   "route": "central angle from the law of sines",
+   "tolerance": 0.06,
+   "pass": true
+  },
+  {
+   "check": "diffraction-limited ground resolution 865 nm (m)",
+   "chapter_value": 18.0,
+   "independent": 18.0,
+   "route": "Rayleigh 1.22 lambda / D x h",
+   "tolerance": 0.06,
+   "pass": true
+  },
+  {
+   "check": "Article 21 excess at nadir, SAFE at 2 W (dB)",
+   "chapter_value": 24.8,
+   "independent": 24.8,
+   "route": "EIRP - 10log(4 pi h^2) + 10log(4 kHz / Rs), limit -144 dB(W/m2)/4 kHz",
+   "tolerance": 0.06,
+   "pass": true
+  },
+  {
+   "check": "necessary bandwidth SAFE (Hz)",
+   "chapter_value": 3110,
+   "independent": 3110,
+   "route": "(1 + alpha) Rs from the coding chain",
+   "tolerance": 2,
+   "pass": true
+  },
+  {
+   "check": "Article 21 excess at nadir, LOW at 2 W (dB)",
+   "chapter_value": 15.2,
+   "independent": 15.2,
+   "route": "EIRP - 10log(4 pi h^2) + 10log(4 kHz / Rs), limit -144 dB(W/m2)/4 kHz",
+   "tolerance": 0.06,
+   "pass": true
+  },
+  {
+   "check": "necessary bandwidth LOW (Hz)",
+   "chapter_value": 49756,
+   "independent": 49756,
+   "route": "(1 + alpha) Rs from the coding chain",
+   "tolerance": 2,
+   "pass": true
+  },
+  {
+   "check": "Article 21 excess at nadir, HIGH at 2 W (dB)",
+   "chapter_value": 12.2,
+   "independent": 12.2,
+   "route": "EIRP - 10log(4 pi h^2) + 10log(4 kHz / Rs), limit -144 dB(W/m2)/4 kHz",
+   "tolerance": 0.06,
+   "pass": true
+  },
+  {
+   "check": "necessary bandwidth HIGH (Hz)",
+   "chapter_value": 99512,
+   "independent": 99512,
+   "route": "(1 + alpha) Rs from the coding chain",
+   "tolerance": 2,
+   "pass": true
+  },
+  {
+   "check": "slant range at 5 deg (km)",
+   "chapter_value": 2111.7,
+   "independent": 2111.7,
+   "route": "law of sines in the Earth-centre triangle",
+   "tolerance": 0.06,
+   "pass": true
+  },
+  {
+   "check": "days T-0 minus API preferred date",
+   "chapter_value": 730,
+   "independent": 730,
+   "route": "ordinal days",
+   "tolerance": 0,
+   "pass": true
+  },
+  {
+   "check": "latest ISED application",
+   "chapter_value": "2026-02-15",
+   "independent": "2026-02-15",
+   "route": "ordinal days: T-0 - 60 - 126",
+   "tolerance": 0,
+   "pass": true
+  },
+  {
+   "check": "P(N>=2) Poisson (x1e-10)",
+   "chapter_value": 5.245,
+   "independent": 5.245,
+   "route": "1 - e^-l (1 + l), exact Poisson tail",
+   "tolerance": 0.002,
+   "pass": true
+  },
+  {
+   "check": "probability of successful disposal (Monte Carlo, 4e5 trials)",
+   "chapter_value": 0.8552,
+   "independent": 0.8549,
+   "route": "Monte Carlo over unit states; 1-sigma 0.0006",
+   "tolerance": 0.002,
+   "pass": true
+  },
+  {
+   "check": "150 lbf in N",
+   "chapter_value": 667.23,
+   "independent": 667.23,
+   "route": "exact lbf definition",
+   "tolerance": 0.006,
+   "pass": true
+  },
+  {
+   "check": "total impulse capacity (N s)",
+   "chapter_value": 816,
+   "independent": 816,
+   "route": "m Isp g0 with mean Isp 208 s",
+   "tolerance": 1,
+   "pass": true
+  },
+  {
+   "check": "maximum latitude of the ground track (deg)",
+   "chapter_value": 82.61,
+   "independent": 82.61,
+   "route": "180 - i for a retrograde orbit",
+   "tolerance": 0.006,
+   "pass": true
+  },
+  {
+   "check": "B from m / (C_D A) (kg/m2)",
+   "chapter_value": 77.9,
+   "independent": 77.9,
+   "route": "12.0 kg, C_D 2.2, A 0.07 m2",
+   "tolerance": 0.06,
+   "pass": true
+  }
+ ],
+ "n_checks": 25,
+ "n_pass": 25
+}

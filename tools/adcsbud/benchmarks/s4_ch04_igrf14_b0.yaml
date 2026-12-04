@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: s4-ch04-igrf14-dipole-b0
+title: "IGRF-14 centred-dipole strength sqrt(g10^2 + g11^2 + h11^2) at 2026.634"
+method: c2o_adcsbud.benchfns:igrf_dipole_b0
+inputs: {year: 2026.634}
+output_unit: ""
+expected: 29.707
+tolerance: {abs: 0.001}
+citation: "consistency with books/S4-attitude-determination-control/analysis/NUMBERS_ch04.md WE4.2 (29.707 uT), coefficients from NOAA igrf14coeffs.txt"
+url: https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt
+date_checked: 2026-12-04
+status: consistency
+note: "Value in microtesla."

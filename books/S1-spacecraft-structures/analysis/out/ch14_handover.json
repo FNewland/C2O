@@ -1,0 +1,13 @@
+{
+  "alpha_max_z_rad_s2": 0.012686330478908972,
+  "M_root_Nm": 0.0011111755999577125,
+  "k_hinge_Nm_rad": 5.0,
+  "theta_static_mrad": 0.2222351199915425,
+  "f_wing_deployed_Hz": 1.359166184510148,
+  "f_aocs_Hz": 0.012732395447351628,
+  "separation_decades": 2.0283624422953377,
+  "zeta_assumed": 0.01,
+  "tau_s": 11.709748587458844,
+  "settle_3tau_s": 35.12924576237653,
+  "Izz_deployed": 0.3153
+}

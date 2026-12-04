@@ -1,0 +1,22 @@
+{
+  "e_frozen_kepler": 0.0010766149439551777,
+  "e_frozen_brouwer": 0.0010770917940141006,
+  "tle_e": 0.00012,
+  "tle_argp_deg": 90.0,
+  "cowell_centre_ex": 5.1608767900805885e-09,
+  "cowell_centre_ey": 0.001080177108768052,
+  "cowell_radius": 0.00012020302721919286,
+  "cowell_circulation_period_day": 102.36452188029668,
+  "cowell_e_min": 0.0009587955356163719,
+  "cowell_e_max": 0.001201564530620006,
+  "sgp4_centre_ex": -3.5145970719940494e-07,
+  "sgp4_centre_ey": 0.001081510676162199,
+  "sgp4_radius": 0.00012158060476683897,
+  "sgp4_circulation_period_day": 102.40236116501288,
+  "sgp4_e_min": 0.0009543545189605602,
+  "sgp4_e_max": 0.0012071576482219164,
+  "alt_excursion_frozen_km": 7.398419176237445,
+  "dv_to_remove_tle_e_m_s": 0.45696282776070857,
+  "dv_per_1e-4_m_s": 0.3808023564672572,
+  "v_m_s": 7616.047129345143
+}

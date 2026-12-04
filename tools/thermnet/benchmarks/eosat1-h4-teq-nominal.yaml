@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: eosat1-h4-teq-nominal
+title: EOSAT-1 single-node body equilibrium, nominal, beta -31.2 deg, P_int 23.7 W
+method: c2o_thermnet.benchcases:eosat1_body_t_eq
+inputs:
+  beta: -31.2 deg
+  P_int: 23.7 W
+input_dims:
+  beta: angle
+  P_int: power
+output_unit: degC
+expected: 7.053
+tolerance:
+  abs: 0.001
+citation: consistency with books/S2 NUMBERS H4 (+7.1 C; 00_baseline_check.json 7.0533)
+status: consistency
+date_checked: '2026-12-04'

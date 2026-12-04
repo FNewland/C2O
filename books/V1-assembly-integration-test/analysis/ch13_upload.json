@@ -1,0 +1,33 @@
+{
+ "image_bytes": 524288,
+ "image_kib": 512.0,
+ "tc_rate_bps": 4000.0,
+ "data_per_packet_B": 200,
+ "packet_B": 218,
+ "frame_B": 225,
+ "codeblocks": 33,
+ "cltu_B": 274,
+ "efficiency": 0.7299270072992701,
+ "efficiency_check": 0.7299270072992702,
+ "n_packets": 2622,
+ "uplink_time_s": 1436.856,
+ "uplink_time_min": 23.9476,
+ "mean_pass_s": 441.873786407767,
+ "n_passes_48h_all": 103,
+ "passes_per_day_all": 51.5,
+ "usable_s_per_pass": 353.4990291262136,
+ "passes_needed": 4.064667457649462,
+ "passes_needed_int": 5,
+ "mem_check_max_len_B": 65535,
+ "crc_block_B": 32768,
+ "n_crc_checks": 16,
+ "ttc_yaml_quoted_mean_pass_s": 448.0,
+ "variants": {
+  "400": {
+   "cltu_B": 498,
+   "efficiency": 0.8032128514056225,
+   "uplink_time_s": 1305.756,
+   "passes_needed": 3.6938036385208624
+  }
+ }
+}

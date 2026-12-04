@@ -1,0 +1,7 @@
+v 4
+file / "/home/claude/fnewland/c2o/books/S7-flight-software/analysis/ch13_tb_bch.vhd" "14c5b8c89635b5df1e9982f36aad679329b68ac7" "20261204040636.116":
+  entity tb_bch at 6( 386) + 0 on 13;
+  architecture sim of tb_bch at 16( 593) + 0 on 14;
+file / "/home/claude/fnewland/c2o/books/S7-flight-software/analysis/ch13_bch_enc.vhd" "dcc286b4ca6b1a63c70ec81d8096115c5753d139" "20261204040636.073":
+  entity bch_enc at 7( 475) + 0 on 11;
+  architecture rtl of bch_enc at 22( 812) + 0 on 12;

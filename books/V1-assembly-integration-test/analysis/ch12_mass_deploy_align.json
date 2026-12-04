@@ -1,0 +1,554 @@
+{
+ "W.wet_kg": {
+  "value": 12.4,
+  "unit": "kg",
+  "inputs": "prop.yaml 12.0 + 0.400",
+  "check": "H6.1",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "W.over_cds_kg": {
+  "value": 0.40000000000000036,
+  "unit": "kg",
+  "inputs": "CDS-14.1 Table 1 6U 12.00 kg",
+  "check": "3.3 %",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "W.over_cds_pct": {
+  "value": 3.333333333333336,
+  "unit": "%",
+  "inputs": "",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "W.node_masses_kg": {
+  "value": 9.48,
+  "unit": "kg",
+  "inputs": "tcs.yaml nodes with mass_kg",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "W.rollup_dry_kg": {
+  "value": 11.23,
+  "unit": "kg",
+  "inputs": "+ battery 0.5 + bracket 0.1 + prop module dry 1.15 (tcs.yaml comments)",
+  "check": "EOSAT1_SERIES_BASELINE 11.23 kg",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "W.unallocated_kg": {
+  "value": 0.7699999999999996,
+  "unit": "kg",
+  "inputs": "12.0 - roll-up",
+  "check": "series baseline 0.77 kg",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "W.catbed_est_kg": {
+  "value": 0.05555555555555555,
+  "unit": "kg",
+  "inputs": "50 J/K / 900 J/(kg K)",
+  "check": "explains H6.3 11.29 vs 11.23",
+  "label": "estimated",
+  "fmt": "{:.2f}"
+ },
+ "W.imager_delta_kg": {
+  "value": 0.15999999999999992,
+  "unit": "kg",
+  "inputs": "TriScape100 product page 1.26 vs configured 1.10 (S1 E-14)",
+  "check": "21 % of the unallocated mass",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "W.gevs_tol_g": {
+  "value": 24.800000000000004,
+  "unit": "g",
+  "inputs": "GEVS 1.13 weight +/-0.2 %",
+  "check": "V1-X12 asks +/-5 g",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.layout_dry_kg": {
+  "value": 12.0,
+  "unit": "kg",
+  "inputs": "S1 E-10 items incl. 0.77 kg unallocated at centre",
+  "check": "= 12.00 kg",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "G.cg_wet_mm": {
+  "value": "(0.0, -5.1, 0.4)",
+  "unit": "mm",
+  "inputs": "body axes, origin geometric centre",
+  "check": "S1 E-10 (0.0, -5.1, +0.4)",
+  "label": "calculated",
+  "fmt": null
+ },
+ "G.cg_dry_mm": {
+  "value": "(0.0, -5.3, -1.3)",
+  "unit": "mm",
+  "inputs": "body axes",
+  "check": "S1 E-10 (0.0, -5.3, -1.3)",
+  "label": "calculated",
+  "fmt": null
+ },
+ "G.margin_cds_X_mm": {
+  "value": 39.858870967741936,
+  "unit": "mm",
+  "inputs": "CDS X (body Y): limit +/-45 mm",
+  "check": "used 11 % of the half-width",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.margin_cds_Y_mm": {
+  "value": 20.0,
+  "unit": "mm",
+  "inputs": "CDS Y (body X): limit +/-20 mm",
+  "check": "used 0 % of the half-width",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.margin_cds_Z_mm": {
+  "value": 69.58790322580646,
+  "unit": "mm",
+  "inputs": "CDS Z (body Z): limit +/-70 mm",
+  "check": "used 1 % of the half-width",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "G.prop_shift_x_mm": {
+  "value": -1.2903225806451613,
+  "unit": "mm",
+  "inputs": "0.400 kg moved 40 mm towards -X",
+  "check": "CDS Y limit +/-20 mm",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "G.loadcell_err_mm": {
+  "value": 0.025179278268539735,
+  "unit": "mm",
+  "inputs": "sqrt(sum x_i^2) dF / W, 3 cells at 0.25 m, dF 0.01 N",
+  "check": "negligible against fixture datum error",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "G.cg_budget_mm": {
+  "value": 0.7681145747868608,
+  "unit": "mm",
+  "inputs": "RSS: datum transfer 0.5, table axis 0.3, fixture tare 0.5 mm [ASSUMPTIONS]",
+  "check": "V1-X12 +/-1 mm; GEVS 1.13 +/-1.5 mm",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "I.stowed_diag": {
+  "value": "0.180, 0.150, 0.060",
+  "unit": "kg m2",
+  "inputs": "aocs.yaml tensor (stowed per S1 E-15 / S4 E1)",
+  "check": "uniform 12 kg box 0.185, 0.144, 0.061 (S1)",
+  "label": "calculated",
+  "fmt": null
+ },
+ "I.k_Nm_rad": {
+  "value": 0.3509192675942883,
+  "unit": "N m/rad",
+  "inputs": "4 pi^2 (I_s + I_f)/T^2, T = 3 s",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.4f}"
+ },
+ "I.T_fixture_s": {
+  "value": 1.5,
+  "unit": "s",
+  "inputs": "fixture alone",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "I.err_timing_pct": {
+  "value": 0.0049690399499995345,
+  "unit": "%",
+  "inputs": "20 periods timed to 1 ms",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "I.err_total_pct": {
+  "value": 0.5000246907483916,
+  "unit": "%",
+  "inputs": "RSS timing + 0.5 % stiffness calibration",
+  "check": "GEVS 1.13 +/-1.5 %; V1-X12 +/-5 %",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "I.axis_offset_1mm_pct": {
+  "value": 0.020666666666666667,
+  "unit": "%",
+  "inputs": "m d^2 / I_zz for d = 1 mm",
+  "check": "rotation axis must pass through the CG",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "I.axis_offset_5mm_pct": {
+  "value": 0.5166666666666667,
+  "unit": "%",
+  "inputs": "m d^2 / I_zz for d = 5 mm",
+  "check": "rotation axis must pass through the CG",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "I.deployed_diag": {
+  "value": "0.40, 0.15, 0.28",
+  "unit": "kg m2",
+  "inputs": "stowed - stowed wings + deployed wings (thin plates)",
+  "check": "S4 E1 0.43, 0.14, 0.30",
+  "label": "calculated",
+  "fmt": null
+ },
+ "I.deployed_vs_S4_pct": {
+  "value": "-7, +7, -6",
+  "unit": "%",
+  "inputs": "difference from S4 E1",
+  "check": "S4 owns the value",
+  "label": "calculated",
+  "fmt": null
+ },
+ "D.gravity_torque_Nm": {
+  "value": 0.5482652848749999,
+  "unit": "N m",
+  "inputs": "0.535 kg panel x g x 0.105 m (hinge axis horizontal)",
+  "check": "S1 H4.2 panel mass",
+  "label": "calculated",
+  "fmt": "{:.3f}"
+ },
+ "D.offload_friction_mNm": {
+  "value": 1.0965305697499999,
+  "unit": "mN m",
+  "inputs": "mu 0.002 x panel weight x 0.105 m",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "D.offload_level_mNm": {
+  "value": 0.9569029537296545,
+  "unit": "mN m",
+  "inputs": "0.1 deg out of level",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "D.TM_ambient": {
+  "value": 0.9047619047619047,
+  "unit": "-",
+  "inputs": "Tavail 60, Tknown 5, Tvar 12 mN m (illustrative)",
+  "check": "> 0 required (GEVS 2.4.5.3)",
+  "label": "calculated (assumed inputs)",
+  "fmt": "{:.2f}"
+ },
+ "D.TM_cold": {
+  "value": 0.18343195266272172,
+  "unit": "-",
+  "inputs": "Tvar x 1.8 at the cold predicted temperature",
+  "check": "still > 0",
+  "label": "calculated (assumed inputs)",
+  "fmt": "{:.2f}"
+ },
+ "D.Tvar_at_TM0_mNm": {
+  "value": 26.25,
+  "unit": "mN m",
+  "inputs": "variable torque at which TM = 0",
+  "check": "2.2 x the ambient value",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "D.sep_timer_min": {
+  "value": 30.0,
+  "unit": "min",
+  "inputs": "simulation.yaml phases.separation_timer_s",
+  "check": "CDS 2.4.4 deployables >= 30 min",
+  "label": "read",
+  "fmt": "{:.0f}"
+ },
+ "D.beacon_start_min": {
+  "value": 31.0,
+  "unit": "min",
+  "inputs": "O1 Ch. 14 (timer + boot)",
+  "check": "CDS 2.4.5 >= 45 min",
+  "label": "read (O1)",
+  "fmt": "{:.0f}"
+ },
+ "D.rf_deficit_min": {
+  "value": 14.0,
+  "unit": "min",
+  "inputs": "45 - 31",
+  "check": "V1-X16 deviation",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "D.wing_deploy_s": {
+  "value": 30.0,
+  "unit": "s",
+  "inputs": "eps.yaml wing_deploy_time_s",
+  "check": "LEOP-004 verifies 0x0144 = 0x03 within 45 s",
+  "label": "read",
+  "fmt": "{:.0f}"
+ },
+ "D.wing_burn_energy_Wh": {
+  "value": 0.96,
+  "unit": "Wh",
+  "inputs": "2 wings x ~2 A x 28.8 V x 30 s (LEOP-004 note)",
+  "check": "1.0 % of 100 Wh",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "A.ifov_urad": {
+  "value": 65.0887573964497,
+  "unit": "urad",
+  "inputs": "5.5 um / 84.5 mm",
+  "check": "13.4 arcsec",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "A.ifov_arcsec": {
+  "value": 13.425519933242958,
+  "unit": "arcsec",
+  "inputs": "",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "A.gsd_m": {
+  "value": 33.390532544378694,
+  "unit": "m",
+  "inputs": "IFOV x 513 km at nadir",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "A.m_per_arcsec": {
+  "value": 2.4870941840919194,
+  "unit": "m",
+  "inputs": "513 km x 1 arcsec",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "A.nominal_sigma_arcsec": {
+  "value": 72.0,
+  "unit": "arcsec",
+  "inputs": "aocs.yaml NOMINAL pointing_sigma_deg 0.020",
+  "check": "",
+  "label": "read",
+  "fmt": "{:.0f}"
+ },
+ "A.nominal_sigma_m": {
+  "value": 179.0707812546182,
+  "unit": "m",
+  "inputs": "at nadir",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "A.term_theodolite": {
+  "value": 7.0710678118654755,
+  "unit": "arcsec",
+  "inputs": "theodolite measurement (each of 2 cubes)",
+  "check": "",
+  "label": "assumed",
+  "fmt": "{:.1f}"
+ },
+ "A.term_st_cube": {
+  "value": 10.0,
+  "unit": "arcsec",
+  "inputs": "ST cube to ST frame",
+  "check": "",
+  "label": "assumed",
+  "fmt": "{:.1f}"
+ },
+ "A.term_imager_cube": {
+  "value": 10.0,
+  "unit": "arcsec",
+  "inputs": "imager cube to imager boresight",
+  "check": "",
+  "label": "assumed",
+  "fmt": "{:.1f}"
+ },
+ "A.term_shift": {
+  "value": 15.0,
+  "unit": "arcsec",
+  "inputs": "post-launch and thermoelastic shift",
+  "check": "",
+  "label": "assumed",
+  "fmt": "{:.1f}"
+ },
+ "A.budget_rss_arcsec": {
+  "value": 21.79449471770337,
+  "unit": "arcsec",
+  "inputs": "RSS of the four terms",
+  "check": "30 % of the 72 arcsec pointing sigma",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "A.budget_geoloc_m": {
+  "value": 54.204961057622114,
+  "unit": "m",
+  "inputs": "at nadir",
+  "check": "1.6 GSD",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "A.budget_gsd": {
+  "value": 1.6233631789364058,
+  "unit": "GSD",
+  "inputs": "",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "A.st_misalign_cfg_arcsec": {
+  "value": 15.0,
+  "unit": "arcsec",
+  "inputs": "aocs.yaml star_tracker.misalign_arcsec",
+  "check": "simulated after calibration",
+  "label": "read",
+  "fmt": "{:.0f}"
+ },
+ "P.gravity_over_spring": {
+  "value": 9.137754747916667,
+  "unit": "-",
+  "inputs": "0.548 N m / 60 mN m",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.residuals_pct_spring": {
+  "value": 3.4223892057994236,
+  "unit": "%",
+  "inputs": "(friction + level) / 60 mN m",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.residual_each_max_pct": {
+  "value": 1.827550949583333,
+  "unit": "%",
+  "inputs": "largest single residual / spring",
+  "check": "under 2 %",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p2_friction_mu002_mNm": {
+  "value": 10.9653056975,
+  "unit": "mN m",
+  "inputs": "mu 0.02",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p2_friction_mu002_pct": {
+  "value": 18.275509495833333,
+  "unit": "%",
+  "inputs": "of 60 mN m",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.tvar_cold_mNm": {
+  "value": 21.6,
+  "unit": "mN m",
+  "inputs": "12 x 1.8",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.unalloc_pct_wet": {
+  "value": 6.209677419354839,
+  "unit": "%",
+  "inputs": "0.77 / 12.40",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.unalloc_cg_shift_mm": {
+  "value": 2.794354838709677,
+  "unit": "mm",
+  "inputs": "0.77 kg at 45 mm",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p1_pct_halfwidth": {
+  "value": 6.45,
+  "unit": "%",
+  "inputs": "1.29 / 20 mm",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.budget_no_shift_arcsec": {
+  "value": 15.811388300841896,
+  "unit": "arcsec",
+  "inputs": "RSS without the 15 arcsec shift",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.threshold_arcsec": {
+  "value": 7.266666666666667,
+  "unit": "arcsec",
+  "inputs": "a third of the budget",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ },
+ "P.p3_third_sigma_arcsec": {
+  "value": 24.0,
+  "unit": "arcsec",
+  "inputs": "72 / 3",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.0f}"
+ },
+ "P.p6_timing_10ms_pct": {
+  "value": 0.04968767119594935,
+  "unit": "%",
+  "inputs": "10 ms over 20 periods",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.p7_unalloc_left_kg": {
+  "value": 0.61,
+  "unit": "kg",
+  "inputs": "0.77 - 0.16",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.p7_dry_kg": {
+  "value": 12.16,
+  "unit": "kg",
+  "inputs": "12.0 + 0.16",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.p7_wet_kg": {
+  "value": 12.56,
+  "unit": "kg",
+  "inputs": "+ 0.400 propellant",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.2f}"
+ },
+ "P.p7_over_cds_pct": {
+  "value": 4.6666666666666705,
+  "unit": "%",
+  "inputs": "",
+  "check": "",
+  "label": "calculated",
+  "fmt": "{:.1f}"
+ }
+}

@@ -1,0 +1,28 @@
+A px rate 1.999 Mpx/s/band, 7.995 total; raw 95.9 Mbit/s (matched 82.9; 16-bit words 127.9); SpW needed 119.9 / 159.9 Mbit/s; line 49152 B; frame 100.66 MB; 4 MiB readout 0.350 s; focal/HIGH 750
+B raw frames in store 199; courseware images 5000
+C open ocean: H_unit 5.79 b (ratio 2.07); Rice 6.10 b (ratio 1.97); H_3d 5.58 b (ratio 2.15)
+   near-lossless (north DPCM): m=0: H 5.92 b, ratio 2.03, max err 0, rmse 0.00; m=1: H 4.34 b, ratio 2.76, max err 1, rmse 0.82; m=2: H 3.61 b, ratio 3.32, max err 2, rmse 1.41; m=4: H 2.80 b, ratio 4.29, max err 4, rmse 2.58; m=8: H 1.98 b, ratio 6.06, max err 8, rmse 4.88
+   per band: 443: mean 1165 DN sat 0 % Hu 6.04 R 6.35 H3 5.83; 560: mean 1839 DN sat 0 % Hu 6.35 R 6.67 H3 6.14; 665: mean 854 DN sat 0 % Hu 5.82 R 6.13 H3 5.61; 865: mean 209 DN sat 0 % Hu 4.95 R 5.27 H3 4.75
+C ocean front: H_unit 5.79 b (ratio 2.07); Rice 6.10 b (ratio 1.97); H_3d 5.58 b (ratio 2.15)
+   near-lossless (north DPCM): m=0: H 5.92 b, ratio 2.03, max err 0, rmse 0.00; m=1: H 4.34 b, ratio 2.76, max err 1, rmse 0.82; m=2: H 3.62 b, ratio 3.32, max err 2, rmse 1.41; m=4: H 2.80 b, ratio 4.29, max err 4, rmse 2.58; m=8: H 1.98 b, ratio 6.06, max err 8, rmse 4.89
+   per band: 443: mean 1161 DN sat 0 % Hu 6.03 R 6.34 H3 5.82; 560: mean 1845 DN sat 0 % Hu 6.35 R 6.67 H3 6.15; 665: mean 856 DN sat 0 % Hu 5.83 R 6.14 H3 5.62; 865: mean 209 DN sat 0 % Hu 4.95 R 5.27 H3 4.75
+C coast and land: H_unit 7.68 b (ratio 1.56); Rice 7.69 b (ratio 1.56); H_3d 7.22 b (ratio 1.66)
+   near-lossless (north DPCM): m=0: H 7.89 b, ratio 1.52, max err 0, rmse 0.00; m=1: H 6.35 b, ratio 1.89, max err 1, rmse 0.80; m=2: H 5.63 b, ratio 2.13, max err 2, rmse 1.38; m=4: H 4.81 b, ratio 2.49, max err 4, rmse 2.52; m=8: H 3.95 b, ratio 3.04, max err 8, rmse 4.78
+   per band: 443: mean 819 DN sat 0 % Hu 6.88 R 7.02 H3 6.49; 560: mean 2454 DN sat 10 % Hu 8.24 R 8.25 H3 7.93; 665: mean 1613 DN sat 1 % Hu 8.30 R 8.04 H3 6.90; 865: mean 1846 DN sat 17 % Hu 7.31 R 7.45 H3 7.56
+C broken cloud: H_unit 3.29 b (ratio 3.64); Rice 4.19 b (ratio 2.87); H_3d 3.50 b (ratio 3.43)
+   near-lossless (north DPCM): m=0: H 3.36 b, ratio 3.58, max err 0, rmse 0.00; m=1: H 2.60 b, ratio 4.62, max err 1, rmse 0.57; m=2: H 2.21 b, ratio 5.42, max err 2, rmse 0.98; m=4: H 1.75 b, ratio 6.85, max err 4, rmse 1.80; m=8: H 1.27 b, ratio 9.46, max err 8, rmse 3.44
+   per band: 443: mean 2923 DN sat 60 % Hu 3.41 R 4.25 H3 3.37; 560: mean 3193 DN sat 60 % Hu 3.55 R 4.31 H3 3.70; 665: mean 2798 DN sat 60 % Hu 3.31 R 4.21 H3 3.59; 865: mean 2541 DN sat 60 % Hu 2.91 R 3.97 H3 3.32
+   gauss check 443: sigma 11.22 DN, H_gauss 6.04, H_sim 6.04
+   gauss check 560: sigma 13.95 DN, H_gauss 6.35, H_sim 6.35
+   gauss check 665: sigma 9.69 DN, H_gauss 5.82, H_sim 5.82
+   gauss check 865: sigma 5.29 DN, H_gauss 4.95, H_sim 4.95
+   read noise 2.56 DN
+D 4 MiB = 85.3 full-res lines = 2.46 km; ROI 836 px square = 27.9 km
+  agg_300m: bin 9, 910 px, 7280 B/line, 576 lines x 260 m = 150 km x 273 km
+  agg_1000m: bin 30, 273 px, 2184 B/line, 1920 lines x 866 m = 1663 km x 273 km
+E standard_day: 33.6 MB/day -> strips raw 0.33, lossless ocean 0.72, near-lossless m=1 0.92
+E every_10deg_pass: 178.3 MB/day -> strips raw 1.77, lossless ocean 3.81, near-lossless m=1 4.90
+E all_contact_at_HIGH: 258.0 MB/day -> strips raw 2.56, lossless ocean 5.51, near-lossless m=1 7.09
+  raw frame dump 2.18 h; one frame per orbit generates 1534 MB/day
+F 25000 packets x (6+1024) B, user 1000 B -> overhead 3.00 %; dump 1609 s raw channel, planning 1953 s
+P snr_loss_pct_m1_443 0.264; snr_loss_pct_m1_865 1.171; snr_loss_pct_m2_443 0.786; snr_loss_pct_m2_865 3.392; snr_loss_pct_m8_443 8.315; snr_loss_pct_m8_865 26.521; p1_1000_agg_lines_16bit_MB 7.280; p1_1000_agg_lines_12bit_MB 5.460; p3_half_read_noise_dn 1.280; p3_gain_m1_over_m0 1.364; p7_days_to_fill_store_one_frame_per_orbit 13.037; generated_over_upper_bound 5.945; sim_ocean_ratio_model 3.500; courseware_frames_per_raw 24.000; F_link_MB 25.750; F_pure_channel_s 1562.500; F_allowance_s 390.625; F_packet_share_of_allowance 0.120; mix_agg300_MB 83.886; mix_crop_MB 41.943; mix_rest_MB 52.429; mix_raw_m1_MB 36.414; mix_total_MB 178.258; mix_track_km 2993.136; agg300_scenes_per_day 42.500; std_day_share_of_mix 0.188; along_m_per_ms 7.042; along_px_per_ms 0.211

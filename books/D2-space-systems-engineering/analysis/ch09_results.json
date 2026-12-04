@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-01",
+ "intervals_days": {
+  "KO_phaseB->SRR": 70,
+  "SRR->PDR": 119,
+  "PDR->CDR": 245,
+  "CDR->QR": 308,
+  "QR->AR": 112,
+  "AR->ORR": 42,
+  "ORR->FRR": 35,
+  "FRR->LRR": 22,
+  "LRR->T0": 2,
+  "T0->CRR": 28,
+  "CRR->ELR": 704,
+  "ELR->MCR": 56
+ },
+ "9A_margins": {
+  "mass": {
+   "wet_pdr": 14.94729910714286,
+   "margin_pct": -24.560825892857157,
+   "need": 14.94729910714286,
+   "cds": 12.0
+  },
+  "power_pct": 41.24168514412417,
+  "gsfc_B": 15,
+  "dv_cap": 66.88412972531356,
+  "dv_req_eosat": 64.10249999999999,
+  "dv_margin_eosat": 2.7816297253135644,
+  "dv_margin_eosat_pct": 4.339346710835872,
+  "dv_req_esa": 74.045,
+  "dv_margin_esa": -7.160870274686445
+ },
+ "9A_req": {
+  "n": 205,
+  "by_level": {
+   "MR": 10,
+   "SR": 50,
+   "SSR": 100,
+   "IR": 25,
+   "OR": 20
+  },
+  "sr_alloc_pct": 88.0,
+  "method_pct": 95.60975609756098,
+  "tbd": 11,
+  "tbc": 7,
+  "tbx_pct": 8.780487804878048
+ },
+ "9A_risks": {
+  "n_critical": 1,
+  "n_high": 3
+ },
+ "9A_score": {
+  "must_fail": 1,
+  "must_partial": 2,
+  "outcome": "GO WITH ACTIONS"
+ },
+ "rid": {
+  "raised": 64,
+  "withdrawn": 5,
+  "rejected": 4,
+  "valid": 55,
+  "major": 8,
+  "minor": 47,
+  "closed_at_collocation": 21,
+  "with_action": 34,
+  "to_board": 3,
+  "tau_minor": 6.0,
+  "tau_major": 14.0,
+  "pdr_cdr_wk": 35.0,
+  "open_at_cdr": 0.7328157810564633,
+  "open_at_cdr_mc": 0.7353,
+  "t90_wk": 18.29,
+  "p_major_open_cdr": 0.4960125287931434
+ },
+ "depth": {
+  "gen_min_per_chart": 1.6216216216216217,
+  "pages": 820,
+  "min_per_page": 6,
+  "reviewers": 6,
+  "days": 15,
+  "hours": 82.0,
+  "hours_double": 164.0,
+  "h_per_reviewer": 13.666666666666666,
+  "h_per_reviewer_double": 27.333333333333332,
+  "h_per_day_double": 1.8222222222222222
+ },
+ "9B": {
+  "ncr": {
+   "raised": 27,
+   "major": 5,
+   "minor": 22,
+   "major_closed_qr": 2,
+   "minor_closed_qr": 14,
+   "major_closed_ar": 3,
+   "minor_closed_ar": 18
+  },
+  "ncr_open_qr": 11,
+  "ncr_open_ar": 6,
+  "vcd": {
+   "n": 30,
+   "planned_qr": 10,
+   "closed_qr": 8,
+   "planned_ar": 20,
+   "closed_ar": 14,
+   "open_ncr": [
+    "SR-THM-001",
+    "SR-WDG-001",
+    "SR-CLK-001",
+    "SR-ITU-001",
+    "SR-CDS-001",
+    "SR-DRAG-001"
+   ],
+   "open_iov": [
+    "MR-001",
+    "SR-AOCS-001",
+    "SR-PL-001"
+   ],
+   "status_ar": {
+    "open-IOV": 3,
+    "closed": 19,
+    "closed-RFD": 1,
+    "closed-OPS": 1,
+    "open-NCR": 6
+   }
+  }
+ },
+ "9C": {
+  "crr_days": 28,
+  "earliest": 15,
+  "latest": 31,
+  "slack_worst": -3
+ },
+ "problems": {
+  "p_single_major_open": 0.0820849986238988,
+  "P2_hours": 280.0,
+  "P2_days": 22.4,
+  "P3_open": 0.1584941237922906,
+  "P3_pmaj": 0.14389601493824578,
+  "P5_margin_pct": 5.930967809364531,
+  "P7_hours": 90.0,
+  "P8": [
+   3,
+   6.700000000000003
+  ]
+ }
+}

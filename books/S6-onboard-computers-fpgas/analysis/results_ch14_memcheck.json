@@ -1,0 +1,28 @@
+{
+ "limits": {
+  "max_load_bytes": 512,
+  "max_dump_bytes": 1024,
+  "max_check_bytes": 1048576
+ },
+ "crc_spacecraft": "0x578A",
+ "crc_ground": "0x578A",
+ "match": true,
+ "crc_ground_one_bit_flipped": "0xCFE6",
+ "max_length_uint16": 65535,
+ "requests_512KiB_uint16": 9,
+ "requests_512KiB_if_1MiB_allowed": 1,
+ "max_check_bytes_reachable": false,
+ "primitive_factor": "0xf01f",
+ "order_of_x_mod_p": 32767,
+ "max_bits_HD4": 32751,
+ "max_bytes_HD4": 4093,
+ "two_bit_errors_apart_bits": 32767,
+ "crc_two_bit_errors": "0x578A",
+ "two_bit_error_undetected": true,
+ "block_bits": 524280,
+ "pairs_undetected_in_block": 3932168,
+ "pairs_total_in_block": 137434497060,
+ "fraction_double_undetected": 2.8611215408918236e-05,
+ "loads_512KiB_at_max_load": 1024,
+ "crc32_detects_same_pair": true
+}

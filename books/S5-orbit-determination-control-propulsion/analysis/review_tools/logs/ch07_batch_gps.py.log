@@ -1,0 +1,30 @@
+B1-B3 arc 6.0 h: 2701 fixes, 3 iterations; post-fit RMS per axis [6.71 7.57 7.28] m; normalised RMS 1.202
+B1-B3   formal 1-sigma RIC at epoch [0.08 0.34 0.15] m (3D 0.38); actual [-6.82  1.71 -0.51] m (3D 7.04)
+B1-B3   formal 1-sigma RIC at arc end [0.08 0.35 0.15] m (3D 0.39); actual [-5.2  -2.16 -1.39] m (3D 5.80)
+B1-B3   velocity 1-sigma RIC at epoch [0.36 0.08 0.17] mm/s
+B1-B3   drag scale k = 0.032 +/- 0.008 (B implied 2465 kg/m2)
+B2 X3 requirement 20 m 3D (1 sigma): formal 0.38 m
+B8 actual velocity error RIC at arc end [-3.32 13.31 -0.89] mm/s
+B8 prediction +24 h after arc end: actual RIC [ -8.  -28.7  -9.9] m; formal 1-sigma [ 0.4 28.6  0.1] m
+B8 prediction +72 h after arc end: actual RIC [  -6.4 -195.    22.6] m; formal 1-sigma [7.000e-01 2.206e+02 2.000e-01] m
+B4 (with 3 m Gauss-Markov) arc 6.0 h: 2701 fixes, 3 iterations; post-fit RMS per axis [7.06 7.84 7.98] m; normalised RMS 1.282
+B4 (with 3 m Gauss-Markov)   formal 1-sigma RIC at epoch [0.08 0.34 0.15] m (3D 0.38); actual [-6.45  5.3   0.75] m (3D 8.38)
+B4 (with 3 m Gauss-Markov)   formal 1-sigma RIC at arc end [0.08 0.35 0.15] m (3D 0.39); actual [-5.83 -0.12 -0.86] m (3D 5.89)
+B4 (with 3 m Gauss-Markov)   velocity 1-sigma RIC at epoch [0.36 0.08 0.17] mm/s
+B4 (with 3 m Gauss-Markov)   drag scale k = 0.106 +/- 0.008 (B implied 738 kg/m2)
+B5 arc 2.0 h: 901 fixes, 3 iterations; post-fit RMS per axis [6.57 7.32 7.17] m; normalised RMS 1.190
+B5   formal 1-sigma RIC at epoch [0.38 0.58 0.27] m (3D 0.75); actual [-4.73  6.72 -0.21] m (3D 8.22)
+B5   formal 1-sigma RIC at arc end [0.36 0.59 0.26] m (3D 0.75); actual [-1.59 -3.29 -0.66] m (3D 3.71)
+B5   velocity 1-sigma RIC at epoch [0.74 0.28 0.29] mm/s
+B5   drag scale k = 0.454 +/- 0.163 (B implied 172 kg/m2)
+B5 arc 12.0 h: 5401 fixes, 3 iterations; post-fit RMS per axis [6.71 7.58 7.23] m; normalised RMS 1.198
+B5   formal 1-sigma RIC at epoch [0.05 0.25 0.11] m (3D 0.27); actual [-6.82  2.1   0.56] m (3D 7.16)
+B5   formal 1-sigma RIC at arc end [0.05 0.25 0.1 ] m (3D 0.27); actual [-4.9   0.13  0.51] m (3D 4.92)
+B5   velocity 1-sigma RIC at epoch [0.26 0.06 0.12] mm/s
+B5   drag scale k = 0.038 +/- 0.001 (B implied 2039 kg/m2)
+B6 STM check over 1 h: max |Phi_var - Phi_fd| / max|Phi| = 4.38e-09
+B7 (WGS-72 constants) arc 6.0 h: 2701 fixes, 3 iterations; post-fit RMS per axis [6.47 6.98 6.64] m; normalised RMS 1.106
+B7 (WGS-72 constants)   formal 1-sigma RIC at epoch [0.08 0.34 0.15] m (3D 0.38); actual [-4.92  1.21 -1.43] m (3D 5.26)
+B7 (WGS-72 constants)   formal 1-sigma RIC at arc end [0.08 0.35 0.15] m (3D 0.39); actual [-2.98 -1.64 -1.08] m (3D 3.57)
+B7 (WGS-72 constants)   velocity 1-sigma RIC at epoch [0.36 0.08 0.17] mm/s
+B7 (WGS-72 constants)   drag scale k = 0.028 +/- 0.008 (B implied 2763 kg/m2)

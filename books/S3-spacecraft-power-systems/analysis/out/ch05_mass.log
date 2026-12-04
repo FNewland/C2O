@@ -1,0 +1,14 @@
+wings_P_BOL_normal                       69.89 W      
+wings_P_EOL_normal                       64.12 W      
+wings_mass                                2.14 kg     
+spec_power_BOL                           32.66 W/kg   
+spec_power_EOL                           29.96 W/kg   
+areal_density_geo                        7.483 kg/m2  assembly incl. hinges and HDRM
+packing_factor_wing                     0.8392        
+wings_orbit_avg_EOL_worst                35.44 W      
+spec_power_orbit_avg_EOL                 16.56 W/kg   
+endurosat_wing_P_LEO                      38.4 W      2 x 19.2 W
+endurosat_spec_power                     36.06 W/kg   
+eosat_vs_endurosat_P                     0.835        one wing EOL normal / product 'in LEO'
+D1_mass_range_lo                        0.4145 kg     
+D1_mass_range_hi                         0.886 kg     

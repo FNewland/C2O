@@ -1,0 +1,57 @@
+{
+ "S-band patch alone": {
+  "D_m": 0.057660038154687336,
+  "lambda_m": 0.1362692990909091,
+  "reactive_nf_m": 0.023254396149101582,
+  "fraunhofer_m": 0.048795730545029246,
+  "ten_lambda_m": 1.362692990909091,
+  "ten_D_m": 0.5766003815468733,
+  "practical_m": 1.362692990909091,
+  "phase_err_at_fraunhofer_deg": 20.818880965872474,
+  "governing": "10 lambda"
+ },
+ "S-band patch on its +-Z face": {
+  "D_m": 0.24713559031430501,
+  "lambda_m": 0.1362692990909091,
+  "reactive_nf_m": 0.2063457927165438,
+  "fraunhofer_m": 0.8964014698461829,
+  "ten_lambda_m": 1.362692990909091,
+  "ten_D_m": 2.47135590314305,
+  "practical_m": 2.47135590314305,
+  "phase_err_at_fraunhofer_deg": 22.39411588568354,
+  "governing": "10 D"
+ },
+ "S-band patch on the whole 6U": {
+  "D_m": 0.4416242746951304,
+  "lambda_m": 0.1362692990909091,
+  "reactive_nf_m": 0.4929150564629485,
+  "fraunhofer_m": 2.8624495950461832,
+  "ten_lambda_m": 1.362692990909091,
+  "ten_D_m": 4.416242746951304,
+  "practical_m": 4.416242746951304,
+  "phase_err_at_fraunhofer_deg": 22.466626373317844,
+  "governing": "10 D"
+ },
+ "UHF dipole tip to tip": {
+  "D_m": 0.34,
+  "lambda_m": 0.685239904,
+  "reactive_nf_m": 0.14848710576234705,
+  "fraunhofer_m": 0.33740008229293084,
+  "ten_lambda_m": 6.85239904,
+  "ten_D_m": 3.4000000000000004,
+  "practical_m": 6.85239904,
+  "phase_err_at_fraunhofer_deg": 21.228794845812025,
+  "governing": "10 lambda"
+ },
+ "UHF dipole on the whole 6U": {
+  "D_m": 0.4416242746951304,
+  "lambda_m": 0.685239904,
+  "reactive_nf_m": 0.21981117737570277,
+  "fraunhofer_m": 0.5692371353785024,
+  "ten_lambda_m": 6.85239904,
+  "ten_D_m": 4.416242746951304,
+  "practical_m": 6.85239904,
+  "phase_err_at_fraunhofer_deg": 21.71184711580868,
+  "governing": "10 lambda"
+ }
+}

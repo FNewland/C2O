@@ -1,0 +1,217 @@
+{
+ "generated": "2026-12-01T23:11:01+00:00",
+ "config_dir": "sim/configs/eosat1",
+ "H1.period_min": {
+  "value": 94.48818897637794,
+  "unit": "min",
+  "inputs": "TLE mean motion 15.24 rev/day",
+  "check": "Kepler with a=R_eq+513.0 km gives 94.88 min (difference = mean vs osculating/altitude convention)"
+ },
+ "H1.semi_major_axis_km": {
+  "value": 6871.926883215788,
+  "unit": "km",
+  "inputs": "from mean motion",
+  "check": "altitude 493.8 km above R_eq vs orbit.yaml 513 km"
+ },
+ "H1.raan_rate_deg_day": {
+  "value": 0.9872028707358216,
+  "unit": "deg/day",
+  "inputs": "J2, i=97.39",
+  "check": "Sun-synchronous rate = 0.9856 deg/day"
+ },
+ "H1.LTAN_h": {
+  "value": 10.020905533391016,
+  "unit": "h",
+  "inputs": "RAAN 120 deg at TLE epoch, solar RA",
+  "check": "mission statement: LTAN about 10:00"
+ },
+ "H1.beta_abs_range_deg": {
+  "value": [
+   20.622904517713444,
+   30.660130542618607
+  ],
+  "unit": "deg",
+  "inputs": "analytic SSO + solar ephemeris, 1 year",
+  "check": "simulator SGP4 sweep (20.8, 31.2)"
+ },
+ "H1.beta_sign": {
+  "value": "negative all year",
+  "unit": "",
+  "inputs": "sign of beta",
+  "check": "manual 01_eps.md: EOSAT-1 flies negative beta"
+ },
+ "H1.eclipse_fraction_range": {
+  "value": [
+   0.35755688515649575,
+   0.36980601106333644
+  ],
+  "unit": "",
+  "inputs": "cylindrical shadow",
+  "check": "simulator (conical, SGP4) (0.351, 0.372)"
+ },
+ "H1.eclipse_min_range": {
+  "value": [
+   33.78490253447204,
+   34.94230025795305
+  ],
+  "unit": "min",
+  "inputs": "fraction x period",
+  "check": "O1 number log 33.2-35.2 min"
+ },
+ "H2.K_BOL_W_m2": {
+  "value": 291.20940241175003,
+  "unit": "W/m2",
+  "inputs": "1361 x 0.295 x 0.85 x temp x 0.97 x 0.95",
+  "check": "eps.yaml comment and manual: 292 W/m2 BOL"
+ },
+ "H2.age_factor_EOL": {
+  "value": 0.9175,
+  "unit": "",
+  "inputs": "1 - 0.0275 x 3 (linear law in eps_basic)",
+  "check": "compounded (1-0.0275)^3 = 0.9197"
+ },
+ "H2.K_EOL_W_m2": {
+  "value": 267.18462671278064,
+  "unit": "W/m2",
+  "inputs": "K_BOL x age",
+  "check": "Endurosat 19.2 W from 0.0715 m2 = 268.5 W/m2 (POWER_SIZING.md)"
+ },
+ "H3.gen_BOL_worst_beta_W": {
+  "value": 49.775496623638865,
+  "unit": "W",
+  "inputs": "beta -30.7 deg, f_ecl 0.358, K 291.2",
+  "check": "numeric quadrature 49.77 W; simulator 49.1 W (+1.4 %)"
+ },
+ "H3.gen_EOL_worst_beta_W": {
+  "value": 45.669018152188656,
+  "unit": "W",
+  "inputs": "beta -30.7 deg, f_ecl 0.358, K 267.2",
+  "check": "numeric quadrature 45.67 W; simulator 45.1 W (+1.3 %)"
+ },
+ "H3.gen_BOL_max_eclipse_W": {
+  "value": 51.99820164075142,
+  "unit": "W",
+  "inputs": "beta -20.6 deg, f_ecl 0.370, K 291.2",
+  "check": "numeric quadrature 52.00 W; simulator 51.2 W (+1.6 %)"
+ },
+ "H3.gen_EOL_max_eclipse_W": {
+  "value": 47.70835000538943,
+  "unit": "W",
+  "inputs": "beta -20.6 deg, f_ecl 0.370, K 267.2",
+  "check": "numeric quadrature 47.71 W; simulator 47.0 W (+1.5 %)"
+ },
+ "H3.wings_BOL_beta0_W": {
+  "value": 69.89025657882,
+  "unit": "W",
+  "inputs": "2 x 0.120 m2 x K_BOL",
+  "check": "MMA eHaWK 6U+ class 'starts at 72 W' (POWER_SIZING.md); manual 70 W"
+ },
+ "H4.fixed_loads_W": {
+  "value": 18.9,
+  "unit": "W",
+  "inputs": "OBC 6 + RX 1.5 + AOCS NOMINAL 9 + payload standby 2.4",
+  "check": "simulator line averages obc+ttc_rx+aocs+payload = 18.90 W"
+ },
+ "H4.tx_duty": {
+  "value": 0.499,
+  "unit": "",
+  "inputs": "pass duty 0.332 incl. hold + 25 % commanding of the rest",
+  "check": "power_budget.py COMMANDING_DUTY convention"
+ },
+ "H4.tx_avg_LOW_only_W": {
+  "value": 2.495,
+  "unit": "W",
+  "inputs": "5 W x duty (no HIGH-tier passes)",
+  "check": "simulator ttc_tx average 3.6 W incl. 11 W HIGH-tier dumps"
+ },
+ "H4.load_nominal_W": {
+  "value": 22.87,
+  "unit": "W",
+  "inputs": "fixed + simulator TX + heater line averages",
+  "check": "simulator total 22.9 W (difference = noise term); manual 01_eps.md mode table still quotes ~29 W (stale)"
+ },
+ "H5.eclipse_energy_Wh": {
+  "value": 13.336311265118747,
+  "unit": "Wh",
+  "inputs": "22.9 W x 34.9 min",
+  "check": "O1 ch.17: about 13 Wh per 35-min eclipse"
+ },
+ "H5.DoD_nameplate": {
+  "value": 0.13336311265118747,
+  "unit": "",
+  "inputs": "E_ecl / 100 Wh",
+  "check": "manual limit: max 35 % DoD in nominal ops"
+ },
+ "H5.DoD_datasheet_window": {
+  "value": 0.15329093408182468,
+  "unit": "",
+  "inputs": "E_ecl / 87 Wh (GomSpace window)",
+  "check": "same energy against the usable window of the reference part"
+ },
+ "H5.cycles_per_year": {
+  "value": 5566.41,
+  "unit": "1/yr",
+  "inputs": "15.24 orbits/day x 365.25",
+  "check": "GomSpace DS 1076871 lifetime projection assumes 5500 cycles/yr"
+ },
+ "H5.NMC_cycle_life_at_DoD": {
+  "value": 27284.833970135627,
+  "unit": "cycles",
+  "inputs": "D1 fit N = 618 DoD^-1.88 at DoD 0.133",
+  "check": "required 3-yr cycles 16699; ratio 1.63"
+ },
+ "H5.OCV_at_eclipse_end_from_90pct": {
+  "value": 31.359714118548602,
+  "unit": "V",
+  "inputs": "linear OCV, start of eclipse at the 90 % CV-taper knee",
+  "check": "stays above UV flag 28.4 V"
+ },
+ "H6.margin_Wh_per_orbit_EOL_worst_beta": {
+  "value": 35.856721499509696,
+  "unit": "Wh",
+  "inputs": "(gen 45.7 - load 22.9) x T",
+  "check": "simulator 35.0 Wh (worst beta)"
+ },
+ "H6.power_margin_GSFC_def_worst_beta": {
+  "value": 0.49856596601907605,
+  "unit": "",
+  "inputs": "(available - estimated)/available, GSFC-STD-1000I Table 1.06-1",
+  "check": "Phase D/launch threshold > 5 %; Pre-Phase A > 25 %"
+ },
+ "H6.margin_Wh_per_orbit_EOL_max_eclipse": {
+  "value": 39.06826772502272,
+  "unit": "Wh",
+  "inputs": "(gen 47.7 - load 22.9) x T",
+  "check": "simulator +37.9 Wh (max eclipse)"
+ },
+ "H6.power_margin_GSFC_def_max_eclipse": {
+  "value": 0.5200001677397547,
+  "unit": "",
+  "inputs": "(available - estimated)/available, GSFC-STD-1000I Table 1.06-1",
+  "check": "Phase D/launch threshold > 5 %; Pre-Phase A > 25 %"
+ },
+ "H7.series_cells": {
+  "value": 8.0,
+  "unit": "",
+  "inputs": "28.8 V / 3.6 V per cell",
+  "check": "BPX 8S-1P"
+ },
+ "H7.bus_full_charge_one_cell_shorted_V": {
+  "value": 29.400000000000002,
+  "unit": "V",
+  "inputs": "7 x 4.20 V",
+  "check": "UV flag 28.4 V, EPS safe 27.7 V: full charge only +1.0 V from UV"
+ },
+ "H7.bus_recommended_EOCV_one_cell_shorted_V": {
+  "value": 28.0,
+  "unit": "V",
+  "inputs": "7 x 4.0 V",
+  "check": "below UV flag 28.4 V -> permanent shed/safe; simulator models the cell loss as -3.7 V"
+ },
+ "H7.SoC_at_UV_flag_8S": {
+  "value": 0.4583333333333331,
+  "unit": "",
+  "inputs": "linear OCV",
+  "check": "simulation.yaml comment: 45.8 %"
+ }
+}

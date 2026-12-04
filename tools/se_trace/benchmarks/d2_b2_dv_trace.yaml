@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d2-b2-sr-dv-001-trace
+title: SR-DV-001 configuration trace, mean-Isp delta-V capability from prop.yaml (D2 case B-2)
+method: c2o_se_trace.benchfns:eosat1_trace_value
+inputs: {requirement: SR-DV-001}
+output_unit: ""
+expected: 66.9
+tolerance: {abs: 0.05}
+citation: "consistency with books/D2 NUMBERS.md 3.1 and analysis/NUMBERS_ch02.md 2.20 (66.9 m/s)"
+date_checked: 2026-12-04
+status: consistency

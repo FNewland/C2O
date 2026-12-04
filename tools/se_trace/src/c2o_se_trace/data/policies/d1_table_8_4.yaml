@@ -1,0 +1,17 @@
+schema: c2o.margin_policy/1
+name: d1_table_8_4
+source: >-
+  Concurrent Spacecraft Design (books/D1, CC BY 4.0) Table 8.4: equipment maturity margins
+  5/10/20 % (ESA SRE-PA/2011.097 Iss.1 Rev.3, R-M1-4 / R-M2-4, categories A/B, C, D) and system
+  margin by phase 20 % (Phase 0/A, ESA SRE-PA/2011.097 R-M1-1), 10 % (B, at PDR), 5 % (C, at CDR),
+  0 % (D, masses measured) from NASA GSFC-STD-1000 Rev I Table 1.06-1; propellant residual 2 %
+  (ESA SRE-PA/2011.097 R-M1-6). Used by D2 Chapter 7 and Appendix C (cases C-1 to C-5).
+note: >-
+  ESA convention: the system margin is added to the summed MEV, total = MEV (1 + s). GSFC states
+  its mass margin as (allowable - predicted) / basic; D1 notes the difference is small at CubeSat scale.
+budgets:
+  mass:
+    contingency: {A: 0.05, B: 0.05, C: 0.10, D: 0.20}
+    system_margin: {"0": 0.20, A: 0.20, B: 0.10, C: 0.05, D: 0.0}
+    propellant_residual: 0.02
+    measured_phases: [D]

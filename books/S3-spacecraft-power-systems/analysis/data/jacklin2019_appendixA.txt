@@ -1,0 +1,1380 @@
+ Appendix A: Small Satellite Missions That Partially or Totally Failed
+
+     Year   Mass      Small Satellite                Partial Mission Failure            Total Mission Failure
+
+     2000    .5 kg    Artemis Picosats: Thelma -                                        Launched from OPAL mother
+                      0.5 kg, Louise - 0.5 kg, and                                      satellite, but no signals
+                      JAK - 0.2 kg                                                      received for any of these
+                                                                                        satellites.
+                      Santa Clara University, USA
+
+     2000   5.9 kg    ASUSat-1                                                          A problem with the power
+                                                                                        system prevented solar arrays
+                      Arizona State University                                          from charging the batteries.
+                                                                                        Satellite lost power 15 hours
+                                                                                        after deployment in orbit.
+
+     2000   52 kg     FalconSat-1                                                       The FalconSat-1 spacecraft
+                                                                                        failed on-orbit soon after
+                      US Air Force Academy                                              deployment because the
+                                                                                        power system was unable to
+                                                                                        charge the batteries.
+
+     2000   0.24 kg   StenSat                                                           Successfully released from
+                                                                                        OPAL but no signals were
+                      Launched from OPAL                                                received.
+                      satellite.
+
+     2000   12 kg     UniSat-1                                                          Presumed mission failure.
+                                                                                        Many papers written in years
+                      University of Rome                                                preceding launch, but no
+                                                                                        papers or articles were
+                                                                                        written post launch.
+
+     2001   92 kg     BIRD                           Failure of 3 of 4 reaction
+                                                     wheels occurred, plus failure
+                      DLR                            of the gyroscope. New control
+                                                     software was uploaded to use
+                                                     magnetic torque coil control
+                                                     as a back-up to enable the
+                                                     mission to continue with
+                                                     suboptimal direction control.
+                                                     Solar panels not always
+                                                     aligned to sun, leading to
+                                                     incomplete charging of power
+                                                     system.
+
+     2001   20.5 kg   Kolibri-2000                   Successfully launched into
+                                                     orbit and contact maintained
+                      Moscow State University        with ground station for 711
+                      and Australia Knox and         Earth orbits. Carried a fluxgate
+                      Ravenswood Schools             magnetometer and particle
+                                                     analyzer but insufficient
+
+
+18
+Year   Mass     Small Satellite               Partial Mission Failure            Total Mission Failure
+
+                                              amount of data collected to be
+                                              useful for analysis.
+
+2001   47 kg    Maroc-Tubsat                  Satellite reported to operate
+                                              nominally, yet frequently in
+                CRTS, TU-Berlin               hibernation mode.
+
+2001   250 kg   Odin                          Odin lost control of one
+                                              reaction wheel mid-mission,
+                Space agencies of Sweden,     but a redundant wheel
+                Canada, France, and Finland   allowed mission to continue
+                as partners                   without loss of performance.
+
+2001   52 kg    SimpleSat                                                        After deployment, no contact
+                                                                                 could be established.
+                NASA Goddard                                                     Suspected transmitter failure.
+
+2002   89 kg    DASH                                                             Satellite likely did not
+                                                                                 separate from main satellite
+                ISAS & NASDA, Japan                                              after launch. No was contact
+                                                                                 established.
+
+2002   1.5 kg   MEPSI 1A and 1B                                                  Successful launched tethered
+                                                                                 pair of satellites from ISS, but
+                The Aerospace Corporation                                        presumed mission failure as
+                                                                                 no papers or articles were
+                                                                                 written post launch.
+
+2002   12 kg    UniSat-2                                                         Presumed mission failure.
+                                                                                 Many papers written in years
+                University of Rome                                               preceding launch, but no
+                                                                                 papers or articles were
+                                                                                 written post launch.
+
+2002   33 kg    VEP 3                         Did not deploy a small satellite
+                                              it carried.
+                NASDA, Japan
+
+2003    1 kg    AAU-CubeSat-1                                                    Satellite deployed into orbit,
+                                                                                 but no signals were received.
+                Aalborg University,
+                Denmark
+
+2003    1 kg    CanX-1                                                           Satellite deployed into orbit,
+                                                                                 but no signals were received.
+                University of Toronto,
+                Canada
+
+2003    1U      DTUSat 1                                                         Successfully launched, but
+                                                                                 two-way contact with the
+                Denmark Technical                                                satellite was never
+                University                                                       established.
+     Year   Mass     Small Satellite               Partial Mission Failure             Total Mission Failure
+
+     2003   66 kg    MIMOSA                        Never became fully functional
+                                                   due to accelerometer proof
+                     Academy of Sciences of the    mass being able to move
+                     Czech Republic                freely in only two axes.
+
+     2003    3U      QuakeSat, 3U CubeSat,         6 months into launch, both
+                     Stanford University           batteries were lost, allowing
+                                                   the mission to continue on
+                                                   solar power only. Loss of
+                                                   batteries thought due to high
+                                                   battery temperatures (120
+                                                   degrees Fahrenheit) which
+                                                   may have caused the
+                                                   electrolyte to bake out since
+                                                   the batteries were not sealed
+                                                   beyond the normal factory
+                                                   packaging.
+
+     2003    1 kg    XI-4                                                              Presumed mission failure.
+                                                                                       Many papers written in years
+                     University of Tokyo                                               preceding launch, but no
+                                                                                       papers or articles were
+                                                                                       written post launch.
+
+     2004   12 kg    UniSat-3                      Magnetometer had a z-axis
+                                                   failure the first year in orbit.
+                     University of Rome
+
+     2005   360 kg   DART                          Objective to rendezvous with
+                                                   target satellite was successful,
+                     NASA – Orbital Sciences       but DART actually hit the
+                     Corporation                   satellite and then placed itself
+                                                   in retirement phase before
+                                                   completing all mission
+                                                   operations.
+
+     2005   50 kg    Mozhayets 5                                                       Failed to separate from
+            (est.)                                                                     launch vehicle.
+                     Mozhaisky military academy
+
+     2005    1 kg    Ncube 2                                                           Launched on the SSETI-
+                                                                                       Express satellite, but was
+                     Norwegian Student Satellite                                       most likely not deployed.
+                     Project
+
+     2005    1U      UWE-1                         Successful mission at first, but
+                                                   contact with satellite lost after
+                     University of Würzburg and    two weeks.
+                     Fachhochschule
+                     Weingarten, Germany
+
+     2005    1 kg    XI-5                                                              Presumed mission failure.
+                                                                                       Many papers written in years
+
+20
+Year   Mass     Small Satellite                  Partial Mission Failure           Total Mission Failure
+
+                University of Tokyo                                                preceding launch, but no
+                                                                                   papers or articles were
+                                                                                   written post launch.
+
+2006   85 kg    COMPASS-2                                                          The COMPASS-2 spacecraft
+                                                                                   lost communication after
+                Russian Academy of                                                 launch due to a stabilization
+                Sciences                                                           problem. The spacecraft did
+                                                                                   not respond to ground
+                Note: COMPASS-2 launched
+                                                                                   commands for six months.
+                before COMPASS-1 because
+                two satellite makers chose                                         Although communications
+                the same acronym.                                                  with the satellite were
+                                                                                   restored, a failure with the
+                                                                                   power system allowed only a
+                                                                                   very limited amount of data
+                                                                                   to be transmitted.
+
+2007    1 kg    AeroCube-2                       Almost immediate failure after
+                                                 launch due to failure of solar
+                The Aerospace Corporation        power system. However, the
+                                                 camera was able to take the
+                                                 first picture of another
+                                                 satellite.
+
+2007    1 kg    CAPE 1                                                             Presumed mission failure.
+                                                                                   Many papers written in years
+                University of Louisiana                                            preceding launch, but no
+                                                                                   papers or articles were
+                                                                                   written post launch.
+
+2007   163 kg   CFESat                           Overall, a successful mission,
+                                                 but there were some
+                Los Alamos National              problems. Only one of three
+                Laboratory                       antennae masts inflated
+                                                 correctly. Attitude instability
+                                                 and underperformance of
+                                                 power system. Numerous
+                                                 computer crashes loss of
+                                                 attitude control allowed
+                                                 camera to operate only in
+                                                 daylight.
+
+2007    1 kg    CP3                                                                Satellite deployed into orbit,
+                                                                                   but no signals were received.
+                Cal Poly Picosatellite Project
+
+2007   160 kg   EgyptSat 1                       After 3 years of successful
+                                                 operation, the S-band control
+                                                 communication link was lost,
+     Year   Mass     Small Satellite            Partial Mission Failure        Total Mission Failure
+
+                     National Authority for     ending operations of a
+                     Remote Sensing and Space   planned 5-year mission.
+                     Sciences, Egypt
+
+     2007    1U      Libertad 1                                                Satellite deployed into orbit,
+                                                                               but no signals were received.
+                     Universidad Sergio
+                     Arboleda, Columbia
+
+     2007   1U x 3   MAST                                                      Sought to deploy a 1,000 m
+                                                                               tether, but deployed only 1 m
+                     Tethers Unlimited and                                     before “Ted” satellite lost
+                     Stanford University                                       battery power.
+                                                                               Communication with only one
+                                                                               satellite was achieved.
+
+     2008    1 kg    AAU-CubeSat-2                                             Operating system
+                                                                               malfunction. Rebooted 10-14
+                     Aalborg University,                                       times daily caused by timing
+                     Denmark                                                   errors on the bus. Flight plan
+                                                                               erased and de-tumbling
+                                                                               inactivated with every reboot.
+                                                                               Some data received showing
+                                                                               tumbling above 2 Hz.
+
+     2008    1 kg    COMPASS-1                                                 Initial problems with signal
+                                                                               transmission and reception.
+                     University of Applied                                     Hard reset put satellite into
+                     Science at Aachen,                                        emergency mode for several
+                     Germany.                                                  days, causing heater to fail.
+                                                                               Images from camera of poor
+                                                                               quality due to faulty
+                                                                               exposure. GPS receiver
+                                                                               failure due to improper
+                                                                               antenna installation.
+
+     2008    2 kg    CUTE-1.7+APD                                              Failures in the communication
+                                                                               system after launch made it
+                     Tokyo Tech Engineering                                    impossible to conduct any
+                     Satellite                                                 experiments. A single event
+                                                                               latch-up (SEL) is suspected as
+                                                                               the cause.
+
+     2008    3 kg    Delfi-C3                   The radio transponder failed
+                                                after 9 months. One of two
+                     Delft University of        sun sensors failed, but one
+                     Technology, The            was enough for mission
+                     Netherlands.               success.
+
+                                                The CDHS design has an
+                                                inherent flaw that often
+                                                prevented data transmission
+
+22
+Year   Mass     Small Satellite              Partial Mission Failure          Total Mission Failure
+
+                                             on the bus, leading to either
+                                             insertion of zero’s in the
+                                             telemetry data, arbitrary
+                                             switch off of subsystems, a
+                                             reset of the computer or even
+                                             a fall back to a very limited
+                                             back-up mode.
+
+2008   115 kg   Orbcomm 1-5 (5 satellites)                                    All satellites had problems
+                                                                              with their reaction wheels.
+                OHB-System, PO Polyot, and                                    Some had initial problems
+                Orbital Sciences Corp                                         with on-board computer
+                                                                              software. Eventually, all
+                                                                              satellites failed.
+
+2008   6.5 kg   PSSCT                                                         Loss of spin stabilization
+                                                                              caused by eddy currents in
+                The Aerospace Corporation                                     aluminum hull prevented
+                                                                              desired solar cell
+                                                                              performance data to be
+                                                                              obtained.
+
+2009    1 kg    AeroCube-3                   After 205 days on orbit, the
+                                             satellite radio could not
+                The Aerospace Corporation    acknowledge that the ground
+                                             station was talking to it and
+                                             could not accept commands.
+
+                                             A balloon meant to test as de-
+                                             orbiting device was ejected
+                                             but did not inflate.
+
+2009   3.5 kg   AggieSat 2                                                    Launched from shuttle, but
+                                                                              failed to separate from BEVO
+                Texas A&M University                                          1 satellite.
+
+2009   50 kg    ANDE 2 (AA, PA)              Although the two satellites
+                                             were successfully placed into
+                NASA, JSC                    orbit and temperature
+                                             measurements were obtained,
+                                             no papers reporting results of
+                                             planned density of LEO
+                                             atmosphere have been
+                                             published.
+
+2009   3.5 kg   BEVO 1                                                        Launched from shuttle, but
+                                                                              failed to separate from
+                Texas A&M University                                          AggieSat 2 satellite.
+
+2009    6 kg    BLITS                                                         Hit by debris from Chinese
+                                                                              missile test.
+     Year   Mass     Small Satellite                  Partial Mission Failure         Total Mission Failure
+
+                     Federal State Unitary
+                     Enterprise - Institute for
+                     Precision Engineering, R&D
+                     center, Moscow, Russia
+
+     2009    1 kg    CP 6                                                             Presumed mission failure.
+                                                                                      Many papers written in years
+                     Cal Poly Picosatellite Project                                   preceding launch, but no
+                                                                                      papers or articles were
+                                                                                      written post launch.
+
+     2009    1U      HawkSat 1                                                        Satellite deployed into orbit,
+                                                                                      but no signals were received.
+                     Hawk Institute for Space
+                     Sciences (HISS)
+
+     2009    1U      ITÜ-pSat 1                                                       Satellite deployed into orbit,
+                                                                                      but on-board modem failed
+                     Istanbul Technical University                                    after launch. Therefore only
+                     (ITÜ)                                                            beacon signal could be sent.
+                                                                                      No data received from on-
+                                                                                      board camera.
+
+     2009   20 kg    Kagayaki (SORUNSAT 1)                                            Satellite deployed into orbit,
+                                                                                      but no signals were received.
+                     Sorun Corporation, Japan
+
+     2009    3 kg    KKS 1                                                            Laser ignition of
+                                                                                      microthrusters could not be
+                     Tokyo Metropolitan College                                       executed due to undisclosed
+                     of Industrial Technology                                         problems with the satellite.
+
+     2009   100 kg   SDS-1                            All objectives of the mission
+                                                      were demonstrated, but radio
+                     JAXA                             frequency interference in
+                                                      critical phases caused some
+                                                      loss of satellite control.
+
+     2009   50 kg    SpriteSat (Rising)                                               Several problems prevented
+                                                                                      operation. The battery
+                     Tohoku University of Sendai,                                     charging system allowed the
+                     Japan                                                            temperature of the battery to
+                                                                                      reach critical levels. The
+                                                                                      boom obscured the solar
+                                                                                      panels causing temporary low
+                                                                                      voltages, which in turn caused
+                                                                                      the main controller logic to
+                                                                                      malfunction. The uplink radio
+                                                                                      and the signal modulation to
+                                                                                      the downlink radio were
+                                                                                      disabled as a result.
+
+
+
+24
+Year   Mass     Small Satellite               Partial Mission Failure         Total Mission Failure
+
+2009   4.2 kg   STARS 1                                                       Deployment of tether
+                                                                              between mother and
+       3.8 kg   Kagawa University and                                         daughter satellites of only 20
+                Takamatsu National College                                    cm of possible 350 m.
+                of Technology, Japan.
+
+2009   160 kg   Sterkh 1 and 2                                                Sterkh 1 suffered a failure of
+                                                                              the flight control system that
+                PO Polyot, Russia                                             prevented it from aligning the
+                                                                              solar cells. Sterkh 2 suffered
+                                                                              a deployment failure of its
+                                                                              stabilization boom.
+
+2009   82 kg    SumbandilaSat                 The satellite suffered a
+                                              permanent loss of the Z-axis
+                University of Stellenbosch,   reaction wheel early during
+                South Africa                  commissioning. However, the
+                                              control algorithms were
+                                              adapted to allow for
+                                              controlled imaging with the
+                                              remaining two wheels. Also,
+                                              due to a power system
+                                              anomaly, one of the two,
+                                              three-color CCD control
+                                              boards was lost. After 22
+                                              months of operation,
+                                              SumbandilaSat stopped
+                                              working due to a solar storm.
+
+2009    1U      SwissCube                     Over time, the computer data
+                                              bus hung, but it was possible
+                Swiss Federal Institute of    to reset the system by
+                Technology, Sweden            draining the batteries, this
+                                              allowing the mission to
+                                              continue.
+
+2009   30 kg    Tatiana-2                     Ceased operation after 3
+                                              months of successful
+                National Cheng Kung           operation due to failure of
+                University, Taiwan, and       attitude control system.
+                Moscow State University,
+                Russia
+
+2009   35 kg    UGATUSAT                                                      Presumed mission failure.
+                                                                              Many papers written in years
+                Ufimskiy Gosudarstvenniy                                      preceding launch, but no
+                Aviatsionniy Tekhnicheskiy                                    papers or articles were
+                Universitet                                                   written post launch.
+
+2009   98 kg    Universitetsky 2              After three months of
+                                              successful operation, an
+                                              attitude control problem
+     Year   Mass     Small Satellite               Partial Mission Failure          Total Mission Failure
+
+                     Moscow State University       ended the intended 1-year
+                                                   mission. Still, a successful
+                                                   mission overall.
+
+     2009    1U      UWE-2                                                          Satellite deployed into orbit,
+                                                                                    but no signals were received.
+                     University of Würzburg and
+                     Fachhochschule
+                     Weingarten, Germany
+
+     2010   1.2 kg   Waseda-SAT2                                                    Contact with the satellite was
+                                                                                    not established after launch.
+                     Waseda University, Japan
+
+     2010    3U      Colony-1                      Mission life only 30 days due
+                                                   to deployment in lower orbit
+                     NRO                           than planned.
+
+
+
+
+     2010   180 kg   FalconSat-5                                                    Mission could not be
+                                                                                    completed due to failure of
+                     US Air Force Academy                                           electrical power system.
+
+
+
+     2010   15 kg    FASTRAC 1 and 2               The two satellites were
+                                                   commanded to separate on
+                     University of Texas           March 14, but did not
+                                                   separate until March 21.
+                                                   Relative navigation objective
+                                                   not achieved due to failure of
+                                                   a microcontroller on one
+                                                   satellite. Otherwise, a
+                                                   successful mission.
+
+     2010   1.5 kg   Hayato                                                         Satellite deployed into orbit,
+                                                                                    but no signals were received.
+                     Kagoshima University, Japan
+
+     2010    1U      KSAT                                                           Contact with the satellite was
+                                                                                    not established after launch.
+                     Kagoshima University, Japan
+
+     2010    3U      Mayflower-Caerus                                               Satellite deployed into orbit,
+                                                                                    but no signals were received.
+                     Northrop Grumman and the
+                     University of Southern
+                     California
+
+     2010    1 kg    Negai-Star                                                     The mission was to make the
+                                                                                    satellite into a visible
+                     Soka University                                                shooting star. No reports of
+
+
+26
+Year   Mass     Small Satellite               Partial Mission Failure           Total Mission Failure
+
+                                                                                anyone seeing this shooting
+                                                                                star were reported.
+
+2010   480 kg   Planet C                      Satellite failed to enter orbit
+                                              around Venus the first
+                JAXA                          attempt due to engine fuel
+                                              problems. Attempts to enter
+                                              in 2015 using RCS thrusters
+                                              was successful, but orbit not
+                                              optimal.
+
+2010    3 kg    RAX-1                         The RAX-1 electrical power
+                                              system created electro-
+                University of Michigan        magnetic interference at the
+                                              same frequency as the UHF
+                                              communication when the
+                                              solar panels were illuminated.
+                                              The mission ended
+                                              prematurely after more than
+                                              60 days of operation due to
+                                              the problem with the solar
+                                              panels.
+
+2010    1 kg    STUDSat                                                         Successfully deployed into
+                                                                                orbit, but no signals were
+                Indian Engineering Colleges                                     received.
+                of Hyderabad and Bangalore
+
+2010    1 kg    TISat 1                       Successfully placed into orbit
+                                              for several years. However, no
+                SUPSI-DTI                     data appears to have been
+                                              received from the Atomic
+                Switzerland
+                                              Oxygen Measurement (AOM)
+                                              apparatus. Beacon
+                                              transmissions received with
+                                              the help of ham radio
+                                              operators.
+
+2010   20 kg    UNITEC-1                                                        Contact lost shortly after
+                                                                                launch, but received
+                University Space                                                intermittently later, then
+                Engineering Consortium,                                         finally lost.
+                Japan
+
+2011    1 kg    E1P-2 / HRBE                  Two of the three satellites
+                                              thought to be accidentally
+                Montana State University      conjoined by their antennae.
+                                              Some objectives of mission
+                                              were accomplished.
+
+2011   10 kg    EDUSAT                                                          Presumed mission failure.
+                                                                                Many papers written in years
+     Year   Mass     Small Satellite             Partial Mission Failure           Total Mission Failure
+
+                     GAUSS, Rome                                                   preceding launch, but no
+                                                                                   papers or articles were
+                                                                                   written post launch.
+
+     2011    1U      Explorer-1 Prime                                              Satellite thought to be
+                                                                                   magnetically conjoined to
+                     Montana State University                                      other small satellite on
+                                                                                   deployment.
+
+     2011   52 kg    FalconSat-4                                                   Initial contact lost for several
+                                                                                   weeks. After a year and a
+                     US Air Force Academy                                          half, the satellite was
+                                                                                   stabilized with gravity boom.
+                                                                                   Magnetorquers and
+                                                                                   magnetometers interferred
+                                                                                   with each other. Payload
+                                                                                   inoperative. Non-working sun
+                                                                                   sensors. Improper time-
+                                                                                   stamping of telemetry data.
+
+     2011   4 kg     Jugnu                                                         Presumed mission failure.
+                                                                                   Many papers written in years
+                     Indian Institute of                                           preceding launch, but no
+                     Technology                                                    papers or articles were
+                                                                                   written post launch.
+
+     2011   1 kg     M3 / M-Cubed                                                  There was no separation
+                                                                                   between the two CubeSats
+                     University of Michigan                                        MCubed and HRBE (Hiscock
+                                                                                   Radiation Belt Explorer) after
+                                                                                   on-orbit deployment. The
+                                                                                   single permanent magnet of
+                                                                                   the CubeSat used as a passive
+                                                                                   earth-alignment control
+                                                                                   system likely stuck the
+                                                                                   satellite together.
+
+     2011   3.7 kg   PSSCT-2                     Troubleshooting RF-
+                                                 interference problems with
+                     The Aerospace Corporation   the satellite’s secondary radio
+                                                 system and testing attitude
+                                                 control algorithms on-orbit
+                                                 with a single ground station
+                                                 consumed most of the mission
+                                                 time. The communication link
+                                                 was degraded by terrestrial
+                                                 radio frequency interference
+                                                 and non-optimum satellite
+                                                 orientation, making in-flight
+                                                 re-programming difficult.
+                                                 Three solid rocket motors
+
+28
+Year   Mass     Small Satellite                  Partial Mission Failure            Total Mission Failure
+
+                                                 carried on the satellite failed
+                                                 to ignite.
+
+2011    3U      RAX-2                            SD card used by main
+                                                 computer failed during
+                University of Michigan           mission. MHX and UHF radios
+                                                 also failed near the end of the
+                                                 mission.
+
+2011   169 kg   Sich 2                           Battery failure caused satellite
+                                                 to stop operating after 1 year
+                Yuzhnoye, NKAU                   of planned 5 year remote
+                                                 Earth sensing mission.
+
+2011   11 kg    SRMSAT                                                              Probable mission failure.
+                                                                                    Successfully placed into orbit
+                SRM University, India                                               to monitor greenhouse gases,
+                                                                                    but, complaints found on web
+                                                                                    asking why no data was made
+                                                                                    available.
+
+2012    1 kg    AeroCube-4A                                                         Despite having reaction
+                                                                                    wheels and torque coils, the
+                The Aerospace Corporation                                           satellite could not be made to
+                                                                                    stop tumbling. Contact lost
+                                                                                    after wing-close command
+                                                                                    issued. (Note: AeroCubes 4B
+                                                                                    and 4C launched with 4A
+                                                                                    were successful.)
+
+2012   12 kg    ALMASat-1                                                           A few days into operation,
+                                                                                    contact lost due to suspected
+                University of Bologna, Italy                                        power failure.
+
+2012    3U      CINEMA-1                         Command uplink issue caused
+                                                 by interference between the
+                University of California,        UHF receiver onboard and
+                Berkeley, Imperial College       other spacecraft systems.
+                London, Kyung Hee                Partially solved by increasing
+                University, and NASA Ames        the antenna gain used on the
+                Research Center.                 ground station. Also
+                                                 experienced lockup of the
+                                                 primary data storage SD card.
+
+2012    1 kg    CP5                                                                 Presumed mission failure.
+                                                                                    Many papers written in years
+                Cal Poly Picosatellite Project                                      preceding launch, but no
+                                                                                    papers or articles were
+                                                                                    written post launch.
+
+2012    3U      CSSWE                            Communication with the
+                                                 satellite was lost 6 months
+     Year   Mass     Small Satellite                Partial Mission Failure           Total Mission Failure
+
+                     University of Colorado,        after commissioning due to a
+                     Boulder, CO                    latch up event in the radio.
+                                                    Fortunately, a battery draining
+                                                    anomaly 3 months later
+                                                    caused the entire system to
+                                                    power cycle. This cleared the
+                                                    latch up in the radio and
+                                                    communications were
+                                                    reestablished.
+
+     2012   2.6 kg   CXBN                                                             The SNR (Signal-to-Noise
+                                                                                      Ratio) was too low on most
+                     Morehead State University,                                       passes to allow the project to
+                     KY                                                               download a significant
+                                                                                      amount of data.
+
+     2012    1U      E-ST@R                                                           Mission terminated by
+                                                                                      unexpected, uncontrollable
+                     Politecnico di Torino, Italy                                     tumbling of the satellite.
+
+     2012    1 kg    F-1                                                              Successfully deployed from
+                                                                                      the ISS, but no signal were
+                     FPT Technology Research                                          received.
+                     Institute, Hanoi, Vietnam
+
+     2012   1.3 kg   GOLIAT                                                           The satellite could not be
+                                                                                      stabilized in orbit.
+                     Bucharest University and
+                     Bucharest Polytechnic
+                     University sponsored by the
+                     Romanian Space Agency
+                     (ROSA).
+
+     2012   7.1 kg   HORYU-2                        The HORYU-2 nanosatellite
+                                                    suffered an anomaly due to a
+                     Kyushu Institute of            single event latchup event for
+                     Technology (KIT), Fukuoka,     one month, during which no
+                     Japan                          experimentation could be
+                                                    done. It is believed a single
+                                                    event latch-up (SEL) due to
+                                                    radiation was the most
+                                                    probable cause for both
+                                                    microprocessors.
+
+     2012   160 kg   HummerSat 1 and 1A                                               Intended to demonstrate
+                                                                                      formation flying, but
+            30 kg    SAST, China                                                      daughter satellite did not
+                                                                                      deploy from mother satellite.
+
+     2012   15 kg    PROITERES                                                        Could not respond to any
+                                                                                      ground commands due to a
+
+
+
+30
+Year   Mass     Small Satellite              Partial Mission Failure          Total Mission Failure
+
+                Osaka Institute of                                            design error in the flight
+                Technology, Japan                                             computer boot loop.
+
+2012    1U      PW-Sat                       The PW-Sat CubeSat’s power
+                                             consumption was higher than
+                Warsaw University of         expected. Mission turned
+                Technology                   silent on Dec. 23, 2012 due to
+                                             power budget problems after
+                                             a few months of operation.
+
+2012   30 kg    ROBUSTA                                                       The Robusta satellite emitted
+                                                                              a weak signal at the beginning
+                CNES                                                          of the mission, then failed. A
+                                                                              fabrication defect prevented
+                                                                              the CubeSat’s batteries from
+                                                                              being charged.
+
+2012    4 kg    STARE-A                                                       Communication issues
+                                                                              prevented any operations to
+                Lawrence Livermore                                            be performed.
+                National Laboratory
+
+2012   120 kg   TET-1                        The temperature within the
+                                             satellite was higher than
+                DLR                          predicted, causing the battery
+                                             voltage to be slightly
+                                             exceeded. Re-orienting the
+                                             attitude of the satellite
+                                             remedied this problem.
+
+2012    1U      UniCubeSat-GG                                                 After launch, the CubeSat
+                                                                              began tumbling very rapidly,
+                University of Rome                                            preventing communications
+                                                                              from being established.
+
+2012    1U      WE WISH                                                       Successfully deployed from
+                                                                              the ISS, but no signal were
+                Meisei Electric Co., Japan                                    received.
+
+2012    1U      Xatcobeo                     Operations were disturbed by
+                                             unexpected tumbling.
+                University of Vigo and the
+                National Institute for
+                Aerospace Technology,
+                Madrid, Spain.
+
+2012   156 kg   Zond-PP                                                       Mission loss due to
+                                                                              undisclosed software failure
+                Lavochkin                                                     in orbit.
+
+                Roskosmos, Russia
+     Year   Mass    Small Satellite                Partial Mission Failure   Total Mission Failure
+
+     2013   1 kg    ArduSat 1 and X                                          Primary mission was to
+                                                                             provide a bank of Arduino
+                                                                             processors on which students
+                                                                             could run code. No reports of
+                                                                             any student doing this are
+                                                                             found in the literature nor on
+                                                                             the Arduino web page.
+
+     2013   1 kg    BeeSat-3                                                 Satellite deployed into orbit,
+                                                                             but no signals were received.
+                    Technical University, Berlin
+
+     2013   1 kg    Black Knight 1 (BK 1)                                    Satellite deployed into orbit,
+                                                                             but no signals were received.
+                    West Point Military
+                    Academy
+
+     2013   1 kg    CAPE 2                                                   Presumed mission failure.
+                                                                             Many papers written in years
+                    University of Louisiana                                  preceding launch, but no
+                                                                             papers or articles were
+                                                                             written post launch.
+
+     2013    1U     ChargerSat-1                                             Satellite deployed into orbit,
+                                                                             but no signals were received.
+                    University of Alabama
+
+     2013    3U     CINEMA-2                                                 Satellite deployed into orbit,
+                                                                             but no signals were received.
+                    University of California,
+                    Berkeley, Imperial College
+                    London, Kyung Hee
+                    University, and NASA Ames
+                    Research Center.
+
+     2013    3U     CINEMA-3                                                 Satellite deployed into orbit,
+                                                                             but no signals were received.
+                    University of California,
+                    Berkeley, Imperial College
+                    London, Kyung Hee
+                    University, and NASA Ames
+                    Research Center.
+
+     2013   2 kg    Cubebug-1                                                Presumed mission failure.
+                                                                             May have been hit by space
+                                                                             debris from Soviet rocket
+                                                                             booster. No papers or articles
+                                                                             were written post launch.
+
+     2013   25 kg   CUSat (Nanosat 4)                                        As a package of two, identical
+                                                                             satellites launched together,
+                    Cornell University                                       one was supposed to inspect
+                                                                             the other in orbit. One
+
+32
+Year   Mass     Small Satellite                Partial Mission Failure           Total Mission Failure
+
+                                                                                 satellite was damaged during
+                                                                                 testing. Test plan for
+                                                                                 remaining satellite re-scoped,
+                                                                                 but no mission results
+                                                                                 reported.
+
+2013   1.3U     COPPER                                                           Satellite deployed into orbit,
+                                                                                 but no signals were received.
+                Space Systems Research
+                Laboratory
+
+2013   50 kg    DANDE                                                            Communication was lost after
+                                                                                 two months before drag
+                University of Colorado,                                          experiment could be
+                Boulder                                                          completed.
+
+2013   5.8 kg   DOVE-1, DOVE-2                 DOVE-1 mission ended after
+                                               six days due to deploying in
+                Planet Labs                    too low an orbit.
+
+2013   1 kg     DragonSat 1                                                      Satellite deployed into orbit,
+                                                                                 but no signals were received.
+                Drexel University and US
+                Naval Academy
+
+2013    1U      ESTCube-1                                                        The primary mission was to
+                                                                                 deploy a tether to see if it
+                University of Tartu, Estonia                                     would act as a space sail
+                                                                                 when charged. The team was
+                                                                                 able to successfully control
+                                                                                 the attitude of the satellite,
+                                                                                 but before the tether could
+                                                                                 be deployed, problems with
+                                                                                 solar panel degradation and
+                                                                                 electromagnetic disturbances
+                                                                                 inside the satellite prevented
+                                                                                 the tether from being
+                                                                                 extended.
+
+2013    2U      GOMX-1                         The satellite residual dipole
+                                               moment was much higher
+                Aalborg University,            than anticipated and caused 3-
+                Denmark                        axis control mode problems.
+                                               The satellite could only
+                                               achieve two-axis stabilization,
+                                               meaning that the antenna did
+                                               not always point downward.
+                                               Magnetization of the helix
+                                               antenna was likely root cause.
+     Year   Mass     Small Satellite             Partial Mission Failure            Total Mission Failure
+
+     2013    1U      HiNCube                                                        Satellite deployed into orbit,
+                                                                                    but no signals were received.
+                     Høgskolen i Narvik (HiN)
+
+     2013   3.5 kg   Ho’oponopono 2                                                 Satellite deployed into orbit,
+                                                                                    but no signals were received.
+                     University of Hawaii and
+                     USAF
+
+     2013    1U      ICube-1                                                        Satellite deployed into orbit,
+                                                                                    but no signals were received.
+                     Institute of Space
+                     Technology, Islamabad,
+                     Pakistan.
+
+     2013    1U      KySat-2                     Two months after
+                                                 deployment, KySat-2
+                     Kentucky Space Consortium   encountered a radiation-
+                                                 induced latchup that drained
+                                                 the batteries. The loss of
+                                                 power caused a reset of the
+                                                 C&DH and radio every hour.
+                                                 This ended the nominal
+                                                 operation of the satellite.
+
+     2013    1U      NEE-01 Pegasus                                                 Experienced uncontrolled
+                                                                                    rotation due to the collision
+                     Ecuadorian Civilian Space                                      with debris in orbit. The
+                     Agency                                                         satellite could not point its
+                                                                                    antenna correctly, making the
+                                                                                    signal undecipherable.
+
+     2013   72 kg    NEOS Sat                    Computer algorithms
+                                                 controlling the fine pointing of
+                     CSA                         the cameras to find space
+                                                 debris had problems. The
+                                                 uploading of software fixes
+                                                 were not successful.
+
+     2013   1 kg     NPS-SCAT                                                       Presumed mission failure.
+                                                                                    Many papers written in years
+                     Naval Postgraduate School                                      preceding launch, but no
+                                                                                    papers or articles were
+                                                                                    written post launch.
+
+     2013   4 kg     ORSES                                                          Satellite deployed
+                                                                                    successfully, but general
+                     US Army SMDC                                                   system failures prevented
+                                                                                    operational success.
+
+     2013    1U      OSSI 1                                                         Satellite deployed into orbit,
+                                                                                    but no signals were received.
+
+
+34
+Year   Mass   Small Satellite                Partial Mission Failure           Total Mission Failure
+
+              Open Source Satellite
+              Initiative, South Korea
+
+2013    1U    PicoDragon                                                       Presumed mission failure.
+                                                                               Many papers written in years
+              Vietnam National Satellite                                       preceding launch, but no
+              Center                                                           papers or articles were
+                                                                               written post launch.
+
+2013    3U    SENSE SV-1                                                       Bi-fold solar array failed to
+                                                                               completely deploy after
+              US Air Force                                                     launch. Vehicle somewhat
+                                                                               stabilized after six months,
+                                                                               but continued to tumble.
+
+
+
+
+2013    3U    SENSE SV-2                                                       Bi-fold and tri-fold solar
+                                                                               arrays failed to deploy as
+              US Air Force                                                     planned 30 minutes after
+                                                                               launch. Spacecraft tumbling
+                                                                               due to control system unable
+                                                                               to control the partially
+                                                                               deployed configuration.
+
+2013   1 kg   SOMP                                                             Placed into orbit, but there
+                                                                               are no reports about the
+              Techniche Universitat                                            satellites ability to measure
+              Dresden                                                          oxygen in the upper
+                                                                               atmosphere.
+
+2013   4 kg   STARE-B                                                          Successfully deployed into
+                                                                               orbit, but no signals were
+              Lawrence Livermore                                               received.
+              National Laboratory
+
+2013    3U    STRaND-1                       A geomagnetic storm cause
+                                             the satellite to stop operation
+              Surrey Satellite Technology    27 days into the mission.
+              Limited and the University
+              of Surrey Space Centre, UK.
+
+2013    1U    SwampSat                                                         Satellite deployed into orbit,
+                                                                               but no signals were received.
+              University of Florida
+
+2013    1U    TJ3Sat                                                           Satellite deployed into orbit,
+                                                                               but no signals were received.
+              Thomas Jefferson High
+              School, Alexandria, Virginia
+     Year   Mass     Small Satellite            Partial Mission Failure     Total Mission Failure
+
+     2013    1U      Trailblazer 1 (SPA-1                                   Satellite deployed into orbit,
+                     Trailblazer)                                           but no signals were received.
+
+                     COSMIAC at University of
+                     New Mexico
+
+     2013    3U      TurkSat-3USat                                          TurkSat-3USAT transmitted
+                                                                            signals for one day, and then
+                     Istanbul Technical                                     turned silent.
+                     University, Turkey
+
+     2014   59 kg    PROCYON                    Planned asteroid flyby
+                                                missions could not be
+                     JAXA, Japan                performed due to partial
+                                                failure of ion thrusters.
+
+     2014    4 kg    ALL-STAR/THEIA                                         Satellite deployed into orbit,
+                                                                            but no signals were received.
+                     Colorado Space Grant
+                     Consortium (CoSGC) and
+                     Lockheed Martin
+
+     2014    2 kg    ArduSat 2                                              Deployed from space shuttle
+                                                                            successfully, but no signals
+                     NanoSatisfi Inc.                                       were received.
+
+     2014   10 kg    BRITE-CA 2 (CanX 3F)                                   Failed to separate from the
+                                                                            Dnepr launch vehicle.
+                     University of Toronto,
+                     Canada
+
+     2014    1U      CHASQUI-1                                              Satellite deployed into orbit
+                                                                            from ISS, but no signals were
+                     SWSU, Peru                                             received.
+
+     2014   50 kg    ChubuSat 1                                             Although satellite was
+                                                                            launched into orbit and
+                     Nagoya University                                      beacon signal was received,
+                     consortium, Japan                                      the satellite could not be
+                                                                            commanded to take any
+                                                                            pictures of Earth or space
+                                                                            debris as intended.
+
+     2014   27 kg    DX 1                                                   Presumed mission failure.
+                                                                            Many papers written in years
+                     Dauria Aerospace                                       preceding launch, but no
+                                                                            papers or articles were
+                                                                            written post launch.
+
+     2014   110 kg   Flying Laptop                                          Satellite placed into orbit, but
+                                                                            no data received.
+
+
+
+
+36
+Year   Mass      Small Satellite                   Partial Mission Failure           Total Mission Failure
+
+                 Institute of Space Systems
+                 (IRS), University of Stuttgart.
+
+2014   1.5 U     Invader (ArtSat 1)                                                  Presumed mission failure.
+                                                                                     Many papers written in years
+                 Tama Art University                                                 preceding launch, but no
+                                                                                     papers or articles were
+                                                                                     written post launch.
+
+2014     1U      ITF 1                                                               Satellite deployed into orbit,
+                                                                                     but no signals were received.
+                 University of Tsukuba, Japan
+
+2014    3U +     KickSat                                                             The 104 Sprite femtosatellites
+        104                                                                          were not released due to the
+       sprites   Cornell University                                                  release timer being
+                                                                                     accidentally reset by the
+                                                                                     watchdog processor.
+
+2014   1.5 kg    KSAT 2                                                              Presumed mission failure.
+                                                                                     Many papers written in years
+                                                                                     preceding launch, but no
+                                                                                     papers or articles were
+                                                                                     written post launch.
+
+2014     3U      LambdaSat                                                           Satellite deployed into orbit,
+                                                                                     but no signals were received.
+                 Lambda Student Team at
+                 San Jose State University
+
+2014     1U      Lituanica-Sat 1                   Satellite released from ISS and
+                                                   began to experience battery
+                 Innovative Engineering            power loss due to negative
+                 Projects, Jonava, Lithuania       power budget. EPS prevented
+                                                   critical failure. Camera took
+                                                   some pictures of Earth.
+
+2014     3U      MicroMAS-1                                                          Deployed from ISS but a
+                                                                                     transmitter fault prevented
+                 Massachusetts Institute of                                          any data from being
+                 Technology/Lincoln                                                  downloaded.
+                 Laboratory
+
+2014     1U      NanoSatC-Br1                      Experienced low voltage
+                                                   problems 3 months into
+                 CRS/CCR/INPE-MCT, Brazil          mission. Battery failed after 5
+                                                   months, but four months of
+                                                   useful data obtained.
+
+2014   1.4 kg    OPUSAT                                                              Presumed mission failure. No
+                                                                                     papers describing test data
+                 Osaka Prefecture University                                         published after launch.
+     Year   Mass     Small Satellite              Partial Mission Failure           Total Mission Failure
+
+     2014    2 kg    PACE                                                           Satellite deployed into orbit,
+                                                                                    but no signals were received.
+                     National Cheng Kung
+                     University
+
+     2014    1U      PhoneSat 2.4                 Solar flares cause software to
+                                                  reset multiple times and
+                     NASA Ames Research Center    eventually to fail.
+
+     2014    1U      PhoneSat 2.5                                                   Placed into orbit on Minotaur
+                                                                                    rocket, but no reported
+                     NASA Ames Research Center                                      results or publications.
+
+     2014   250 kg   Relek                        Although planned to have a 3-
+                                                  year life, the satellite ceased
+                     Lavochkin (Russia)           communication with the
+                                                  ground station after 5 months.
+
+     2014   15 kg    Shin’en                                                        Presumed mission failure.
+                                                                                    Many papers written in years
+                     Kagoshima University                                           preceding launch, but no
+                                                                                    papers or articles were
+                                                                                    written post launch.
+
+     2014   35 kg    ShindaiSat                   Infrequent operation of the
+                                                  optical transmitter impaired
+                     Shinshu University, Japan    demonstration of the
+                                                  technology.
+
+     2014    1U      SkyCube                                                        Successfully deployed from
+                                                                                    ISS, but no signals were
+                     Southern Stars Group LLC                                       received.
+
+     2014    5 kg    SporeSat                                                       Placed into orbit but no data
+                                                                                    collected due to possible
+                     NASA Ames Research Center                                      failure of life support
+                                                                                    systems.
+
+     2014   7.1 kg   SPROUT                                                         No data received.
+
+                     Nihon University, Japan
+
+     2014    5 kg    STARS 2                      Mother-daughter tethered
+                                                  satellite experiment
+             4 kg    Kagawa University and        conducted before daughter
+                     Takamatsu National College   and mother satellites became
+                     of Technology, Japan.        unstable due to electrical
+                                                  power shortage caused by
+                                                  solar paddle extension failure.
+
+     2014   20 kg    TeikyoSat-3                                                    No signals received from
+                                                                                    spacecraft.
+
+
+38
+Year   Mass     Small Satellite               Partial Mission Failure           Total Mission Failure
+
+                Teikyo University, Tochigi,
+                Japan
+
+2014   3 kg     TigriSat                                                        Presumed mission failure.
+                                                                                Many papers written in years
+                La Sapienza University of                                       preceding launch, but no
+                Rome                                                            papers or articles were
+                                                                                written post launch.
+
+2014   49 kg    TSUBAME                                                         Stopped receiving uplink
+                                                                                commands during the initial
+                Tokyo Institute of                                              checkout phase. Failed
+                Technology, Japan                                               communication circuit
+                                                                                suspected.
+
+2014    1U      UAPSat 1                                                        Deployed from nanorack
+                                                                                deployer on ISS, but no signal
+                Universidad Alas Peruanas,                                      received.
+                Peru
+
+2014   4.3 kg   VELOX-1, VELOX P3             Ground contact established
+                                              successfully. The satellite was
+                Nanyang Technological         detumbled was placed in sun
+                University, Singapore         pointing mode. All
+                                              deployment mechanisms
+                                              successfully activated
+                                              including the solar panels,
+                                              antennas, and optics.
+                                              However intersatellite
+                                              communication and Earth
+                                              observation not successful.
+
+2014   2 kg     ANTELSat                                                        Presumed mission failure.
+                                                                                Many papers written in years
+                FING, Uruguay                                                   preceding launch, but no
+                                                                                papers or articles were
+                                                                                written post launch.
+
+2015   1.5 kg   AeroCube-5                                                      Presumed mission failure.
+                                                                                Many papers written in years
+                The Aerospace Corporation                                       preceding launch, but no
+                                                                                papers or articles were
+                                                                                written post launch.
+
+2015   1 kg     AESP-14                                                         Satellite deployed from ISS,
+                                                                                but no signals were received.
+                ITA, INPE Brazil
+
+2015   1 kg     ARC 1                                                           Satellite deployed into orbit,
+                                                                                but no signals were received.
+                University of Alaska,
+                Fairbanks
+     Year   Mass     Small Satellite               Partial Mission Failure   Total Mission Failure
+
+     2015    4 kg    Arkyd 3                                                 Presumed mission failure.
+                                                                             Successfully launched from
+                     Planetary Resources                                     ISS, but no papers or articles
+                                                                             were written post launch.
+
+     2015   1.9 kg   BRICSat-P                                               Issues with the power system
+                                                                             prevented consistent
+                     US Naval Academy and                                    communication from being
+                     George Washington                                       established.
+                     University
+
+     2015    3U      CADRE                                                   Successfully deployed from
+                                                                             ISS, but no signals were
+                     University of Michigan and                              received.
+                     NRL
+
+     2015   447 kg   DMC 3 3A and 3C                                         Images of Earth could not be
+                                                                             captured due to downlink
+                     Surrey Satellite Technology                             failure on both of these
+                     Ltd.                                                    satellites.
+
+     2015    3U      DOS (DeOrbitSail)                                       High initial spin rate made
+                                                                             satellite difficult to de-
+                     UK, USA, France, Germany,                               tumble, but eventually
+                     South Africa, Greece,                                   brought under control.
+                     Turkey, The Netherlands                                 Despite many attempts, the
+                                                                             de-orbit sail could not be
+                                                                             deployed.
+
+     2015    3U      ExoCube                                                 Satellite transmitter power
+                                                                             too low to be useful. Antenna
+                     California Polytechnic                                  failed to deploy.
+                     University
+
+     2015    5 kg    LMRSTSat                                                Satellite deployed into orbit,
+                                                                             but no signals were received.
+                     Jet Propulsion Lab
+
+     2015    3 kg    OCSD-A (AeroCube 7)                                     Attitude control failure.
+                                                                             Software upload to the
+                     The Aerospace Corporation                               attitude control processor
+                                                                             rendered inoperative, which
+                                                                             also controlled the downlink
+                                                                             processor. Could not recover.
+
+     2015    1 kg    PropCube 1 and 3                                        Presumed mission failure.
+                                                                             Many papers written in years
+                     Naval Postgrad School                                   preceding launch, but no
+                                                                             papers or articles were
+                                                                             written post launch.
+
+     2015    4 kg    S-CUBE (S3)                                             Presumed mission failure.
+                                                                             Many papers written in years
+
+40
+Year   Mass   Small Satellite              Partial Mission Failure   Total Mission Failure
+
+              PERC/Chitech, Tohoku                                   preceding launch, but no
+              University, Japan                                      papers or articles were
+                                                                     written post launch.
+
+2015   4 kg   SERPENS                                                Probable mission failure.
+                                                                     Satellite built and placed into
+              Brazilian University                                   orbit from ISS. Beacon
+              Consortium                                             received, but no technical
+                                                                     papers describing data
+                                                                     obtained can be found.
+
+2015   2 kg   SINOD-D 1,2,3                                          Presumed mission failure.
+                                                                     Many papers written in years
+              SRI International                                      preceding launch, but no
+                                                                     papers or articles were
+                                                                     written post launch.
+
+2015   5 kg   SNaP 3 Alice unit                                      Alice cubesat failed to send
+                                                                     telemetry data during the
+              US Army SMDC                                           checkout period and could
+                                                                     not be used. (Other two
+                                                                     satellites successful and are
+                                                                     listed in Appendix B.
+
+2015   1 kg   STMSat 1                                               Successfully deployed into
+                                                                     orbit, but no signals were
+              St Thomas More Cathedral                               received.
+              School
+
+2015   5 kg   USS Langley                                            Presumed mission failure.
+                                                                     Many papers written in years
+              US Naval Academy                                       preceding launch, but no
+                                                                     papers or articles were
+                                                                     written post launch.
+
+2016   4 kg   AISat 1N                                               Presumed mission failure.
+                                                                     Many papers written in years
+              Algerian Space Agency and                              preceding launch, but no
+              the UK Space Agency                                    papers or articles were
+                                                                     written post launch.
+
+2016   7 kg   3 CAT 2                                                Presumed mission failure.
+                                                                     Many papers written in years
+              Universidad Politecnica de                             preceding launch, but no
+              Cataluna (UPC), Spain                                  papers or articles were
+                                                                     written post launch.
+
+2016   4 kg   EGG                                                    Presumed mission failure.
+                                                                     Many papers written in years
+              University of Tokyo                                    preceding launch, but no
+     Year   Mass      Small Satellite                Partial Mission Failure   Total Mission Failure
+
+                                                                               papers or articles were
+                                                                               written post launch.
+
+     2016     1U      E-ST@R 2                                                 Satellite deployed into orbit,
+                                                                               but no signals were received.
+                      Politecnico di Torino, Italy
+
+     2016     3U      HARP                                                     Presumed mission failure.
+                                                                               Many papers written in years
+                      NASA/ESTO                                                preceding launch, but no
+                                                                               papers or articles were
+                                                                               written post launch.
+
+     2016    4kg      Lemur-2 13                                               Failed to deploy.
+
+                      SPIRE (USA)
+
+     2016   0.75 kg   OSNSAT                                                   Successfully launched from
+                                                                               the ISS, but no papers or
+                      Interorbital Systems,                                    articles were written post
+                      California                                               launch.
+
+     2016    5 kg     PISat                                                    Presumed mission failure.
+                                                                               Many papers written in years
+                      Indian Space Research                                    preceding launch, but no
+                      Organization                                             papers or articles were
+                                                                               written post launch.
+
+     2016   10 kg     Pratham                                                  Ground station could not
+                                                                               receive satellite downlink,
+                      Dept of Aerospace, IIT                                   thereby preventing any
+                      Bombay                                                   measurement data from
+                                                                               being acquired.
+
+     2016   1.5 kg    SathyabamaSat                                            Presumed mission failure.
+                                                                               Many papers written in years
+                      Sathyabama University,                                   preceding launch, but no
+                      Chennai, India                                           papers or articles were
+                                                                               written post launch.
+
+     2016    1 kg     SWAYAM                                                   Presumed mission failure.
+                                                                               Many papers written in years
+                      College of Engineering, Pune                             preceding launch, but no
+                      and Indian Space Research                                papers or articles were
+                      Organization (ISRO)                                      written post launch.
+
+
+
+     2016    5 kg     Waseda-SAT3                                              Waseda-SAT3 never
+                                                                               transmitted any signals.
+                      Waseda University, Japan
+
+
+
+
+42

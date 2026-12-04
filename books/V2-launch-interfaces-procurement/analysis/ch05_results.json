@@ -1,0 +1,190 @@
+{
+  "ICD.rows": {
+    "value": 29,
+    "unit": "lines",
+    "note": ""
+  },
+  "ICD.TBD": {
+    "value": 4,
+    "unit": "items",
+    "note": ""
+  },
+  "ICD.TBC": {
+    "value": 6,
+    "unit": "items",
+    "note": ""
+  },
+  "ICD.non_compliant": {
+    "value": 1,
+    "unit": "items",
+    "note": ""
+  },
+  "ICD.mass": {
+    "value": 12.4,
+    "unit": "kg",
+    "note": ""
+  },
+  "ICD.battery_Ah": {
+    "value": 3.47,
+    "unit": "Ah",
+    "note": "100 Wh / 28.8 V"
+  },
+  "ICD.EIRP_low_nom_high": {
+    "value": [
+      3.0,
+      6.0,
+      10.0
+    ],
+    "unit": "dBW",
+    "note": ""
+  },
+  "ICD.EIRP_beacon": {
+    "value": 0.0,
+    "unit": "dBW",
+    "note": ""
+  },
+  "ICD.check.EIRP_nom_W": {
+    "value": 3.99,
+    "unit": "W",
+    "note": "10 log10 = 6.01 dBW"
+  },
+  "ICD.check.cell_voltages": {
+    "value": [
+      3.0,
+      4.2
+    ],
+    "unit": "V/cell",
+    "note": "8S: 3.00-4.20 V per 18650 cell, the usual Li-ion window"
+  },
+  "deliverables": {
+    "value": [
+      [
+        "Launch service agreement signed; technical POCs",
+        -15,
+        "A"
+      ],
+      [
+        "Mission integration kick-off; export questionnaire",
+        -14,
+        "A"
+      ],
+      [
+        "Mission integration analysis inputs (CAD, mass properties +/-15 %, pinout, test approach)",
+        -8,
+        "A"
+      ],
+      [
+        "Range safety: hazardous systems declaration + 91-710 compliance letter",
+        -6,
+        "RPUG G-3"
+      ],
+      [
+        "Orbit selection",
+        -5,
+        "RPUG G-3"
+      ],
+      [
+        "Final mass properties, environmental verification report",
+        -3,
+        "A"
+      ],
+      [
+        "Ground operations plan and hazardous procedures",
+        -2,
+        "RPUG G-3"
+      ],
+      [
+        "Licensing certification letter (App. F); 18 SDS registration",
+        -2,
+        "RPUG G-3 / 9.5.7"
+      ],
+      [
+        "Ship to integrator (X7: L-60 d)",
+        -1.97,
+        "X7"
+      ],
+      [
+        "Final charge and dispenser close-out (X7: L-45 to L-30 d)",
+        -1.48,
+        "X7"
+      ],
+      [
+        "As-measured mass; readiness certificates",
+        -1,
+        "A"
+      ]
+    ],
+    "unit": "months",
+    "note": ""
+  },
+  "TBD.closure_rate": {
+    "value": 1.67,
+    "unit": "items/month",
+    "note": "10 items in 6 months"
+  },
+  "P5.2.EIRP": {
+    "value": -3.0,
+    "unit": "dBW",
+    "note": ""
+  },
+  "P5.3.new_mass": {
+    "value": 12.65,
+    "unit": "kg",
+    "note": ""
+  },
+  "P5.3.margin_6UXL": {
+    "value": 3.35,
+    "unit": "kg",
+    "note": ""
+  },
+  "P5.3.margin_CDS": {
+    "value": -0.65,
+    "unit": "kg",
+    "note": ""
+  },
+  "P5.3.RPUG_final_tolerance": {
+    "value": 0.124,
+    "unit": "kg",
+    "note": "+/-1 % for flyaway mass >= 10 kg (RPUG Table G-3)"
+  },
+  "P5.3.ratio_change_to_tol": {
+    "value": 2.0,
+    "unit": "-",
+    "note": ""
+  },
+  "P5.5.months_to_zero": {
+    "value": 12,
+    "unit": "months",
+    "note": "[24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 0]"
+  },
+  "P5.5.rate_for_9_months": {
+    "value": 4.67,
+    "unit": "items/month",
+    "note": "closure needed with 2 new/month"
+  },
+  "P5.5.open_after_3": {
+    "value": 18,
+    "unit": "items",
+    "note": ""
+  },
+  "P5.5.target_after_3_of_9": {
+    "value": 16.0,
+    "unit": "items",
+    "note": "straight line to zero at 9 months"
+  },
+  "P5.6.days_before[L-6M]": {
+    "value": 183,
+    "unit": "days",
+    "note": ""
+  },
+  "P5.6.days_before[L-2M]": {
+    "value": 61,
+    "unit": "days",
+    "note": ""
+  },
+  "P5.6.days_before[L-60d]": {
+    "value": 60,
+    "unit": "days",
+    "note": ""
+  }
+}

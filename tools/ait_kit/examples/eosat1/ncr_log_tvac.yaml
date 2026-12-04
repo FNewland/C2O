@@ -1,0 +1,28 @@
+schema: c2o.ait_kit.ncr_log/1
+project: EOSAT-1
+company: "[TO BE COMPLETED]"
+note: >
+  NCR-017 is the worked example of V1 Appendix C.4 / Chapter 14 (watchdog reset at the TVAC cold
+  plateau), entered in the ECSS-Q-ST-10-09C Annex A fields. It is closed in the book's example;
+  fields the book does not give are left empty, so the completeness check lists them.
+ncrs:
+  - ncr_no: NCR-017
+    status: closed
+    project: EOSAT-1
+    nc_item: OBC, s/n 002, installed
+    procedure_no: TVAC-01 v3.1, step 5.4
+    nc_observation: cycle 2 of system TVAC
+    activity: system thermal-vacuum test, cold plateau
+    description: Watchdog reset at cold plateau, OBC -25.0 C, CPU load < 40 %
+    initiator: test conductor
+    failure_report: AR-031
+    cause: Cracked solder fillet on crystal oscillator; dropout reproduced on bench at -20 C
+    classification: major
+    internal_nrb: Plateau held; OBC rebooted per CTG-010; no power cycle
+    customer_nrb_dispositions: Repair to approved procedure
+    disposition: repair
+    retest: "9 unit TVAC cycles, single-axis workmanship random 6.8 grms 1 min, CPT, 3 system TVAC cycles (option C)"
+    customer_corrective_action: Supplier inspection criterion for the oscillator package
+    request_for_waiver: "no"
+    vcd_effect: R23 reopened until retest; OBC rework recorded
+    close_out: Inspection, vibration, unit TVAC and system TVAC reports

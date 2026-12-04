@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s4-h3-gravity-gradient
+title: "EOSAT-1 worst-case gravity gradient at R_E + 513 km, configured inertia"
+method: c2o_adcsbud.benchfns:example_value
+inputs: {case: eosat1_disturbances.yaml, path: gravity_gradient}
+output_unit: "N m"
+expected: 2.198e-7
+tolerance: {abs: 5.0e-11}
+citation: "consistency with books/S4-attitude-determination-control/NUMBERS.md H3 (2.20e-7 N m; brute-force search 2.198e-7)"
+date_checked: 2026-12-04
+status: consistency

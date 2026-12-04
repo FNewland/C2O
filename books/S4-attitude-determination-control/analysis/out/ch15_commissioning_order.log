@@ -1,0 +1,29 @@
+card chain: LEOP-001 -> LEOP-002 -> LEOP-004 -> LEOP-007 -> LEOP-005 -> LEOP-006 -> LEOP-003 -> COM-001 -> COM-002 -> COM-004 -> COM-003 -> COM-005 -> COM-006 -> COM-007 -> COM-008 -> COM-009 -> COM-010 -> COM-012 -> COM-011 -> COM-013
+dependency edges violated by the chain: none
+manual section 8 step -> owning card:
+   1 Sensor power-on and health check     LEOP-007
+   2 Magnetometer calibration             NO CARD
+   3 CSS verification (all 6 heads)       LEOP-005
+   4 Star camera commissioning            COM-003
+   5 Gyro bias calibration                COM-003
+   6 Attitude determination validation    COM-003
+   7 Actuator power-on                    COM-004
+   8 Magnetorquer sign check              NO CARD
+   9 Reaction wheel spin-up test          COM-004
+  10 Control gain verification            COM-005
+  11 Rate damping test                    LEOP-005
+  12 Active attitude control              COM-005
+manual step pairs whose owning cards fly in the opposite order: 12
+    ('Star camera commissioning', 'COM-003', 'Actuator power-on', 'COM-004')
+    ('Star camera commissioning', 'COM-003', 'Reaction wheel spin-up test', 'COM-004')
+    ('Star camera commissioning', 'COM-003', 'Rate damping test', 'LEOP-005')
+    ('Gyro bias calibration', 'COM-003', 'Actuator power-on', 'COM-004')
+    ('Gyro bias calibration', 'COM-003', 'Reaction wheel spin-up test', 'COM-004')
+    ('Gyro bias calibration', 'COM-003', 'Rate damping test', 'LEOP-005')
+    ('Attitude determination validation', 'COM-003', 'Actuator power-on', 'COM-004')
+    ('Attitude determination validation', 'COM-003', 'Reaction wheel spin-up test', 'COM-004')
+statement found in manual/02_aocs.md: 'lets COM-003 calibrate before COM-004': YES
+statement found in subsystems/aocs.yaml: 'COM-003 flies a': YES
+statement found in procedures/leop/sun_acquisition.md: 'brings the trackers up (COM-003)': YES
+statement found in procedures/commissioning/aocs_actuator_checkout.md: 'Desaturation may take 5-10 minutes': YES
+statement found in manual/02_aocs.md: 'Magnetometer calibration': YES

@@ -1,0 +1,10 @@
+numpy
+pyyaml
+matplotlib
+
+[sgp4]
+sgp4>=2.20
+
+[test]
+pytest
+sgp4>=2.20

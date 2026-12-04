@@ -1,0 +1,54 @@
+
+============================================================================
+8A  Product tree and CI numbering
+============================================================================
+  level-2 elements 8, level-3 items 31, total nodes 40
+
+============================================================================
+8B  Disposal trade
+============================================================================
+  B natural 77.9 kg/m2 (check 77.9); with sail A_eff 1.59 m2 -> B 3.66 kg/m2; ratio 0.0470
+  lifetime natural {'mean': 5.0, 'min': 14.2}; propulsive {'mean': 1.5, 'min': 4.2}; sail {'mean': 0.23, 'min': 0.67} yr
+  propulsive compliance margin at solar min: 16 % below the 5 yr limit; GSD headroom to 35 m: 1.6 m
+  SR-EOL-001 screen (< 5 yr at solar minimum): {'Propulsive (34.3 m/s burn)': True, 'Drag sail': True, 'Natural decay': False}
+  weighted score Propulsive (34.3 m/s burn)   3.05  (passes must: True)
+  weighted score Drag sail                    3.60  (passes must: True)
+  weighted score Natural decay                4.00  (passes must: False)
+  among feasible options: winner Drag sail by 0.55 over Propulsive (34.3 m/s burn)
+    Compliance margin at solar minimum         lead at x0.8 +0.474, x1.2 +0.619
+    Launch-mass impact (R-01)                  lead at x0.8 +0.740, x1.2 +0.375
+    Delta-V / propellant impact                lead at x0.8 +0.443, x1.2 +0.650
+    Dependence on spacecraft health at EOL     lead at x0.8 +0.505, x1.2 +0.592
+    Readiness (TRL of the added function)      lead at x0.8 +0.582, x1.2 +0.520
+    Operations effort and risk                 lead at x0.8 +0.520, x1.2 +0.578
+    Cost and volume                            lead at x0.8 +0.586, x1.2 +0.515
+  winner changes under a single +/-20 % weight change: no
+  launch-mass weight at which the decision flips: 0.297 (baseline 0.20)
+  wet mass: propulsive 12.40 kg (no change), sail 13.20 kg
+  sail module mass at which solar-min life reaches 5 yr: 83.9 kg (never binding)
+  smallest sail area meeting 5 yr at solar min: 0.374 m2 deployed
+  propulsive option uses 34.3 of 66.9 m/s (51 %) and 211 g of 400 g; without it the dV margin would be +42.4 m/s
+  area-time product at solar minimum (m2 yr): prop 0.29, sail 1.06, natural 0.99
+
+============================================================================
+8C  TPM values by review
+============================================================================
+  SRR: MEV wet 13.63 kg (with system margin 16.27) | power 23.8 % | dV +10.6 m/s | link 26.7 dB | GSD 9.0 m
+  PDR: MEV wet 13.63 kg (with system margin 14.95) | power 23.8 % | dV +42.4 m/s | link 26.0 dB | GSD 33.4 m
+  CDR: MEV wet 13.41 kg (with system margin 14.06) | power 41.2 % | dV +42.4 m/s | link 26.0 dB | GSD 33.4 m
+  QR : MEV wet 13.41 kg (with system margin 14.06) | power 41.2 % | dV +2.8 m/s | link 26.0 dB | GSD 33.4 m
+  AR : MEV wet 12.41 kg (with system margin 12.41) | power 41.2 % | dV +2.8 m/s | link 26.0 dB | GSD 33.4 m
+  power alarm 10.0: SRR:WATCH, PDR:ok, CDR:ok, QR:ok, AR:ok
+  dv    alarm 3.2: SRR:ok, PDR:ok, CDR:ok, QR:WATCH, AR:WATCH
+  link  alarm 6.0: SRR:ok, PDR:ok, CDR:ok, QR:ok, AR:ok
+  gsd   alarm 33.0: SRR:ok, PDR:WATCH, CDR:WATCH, QR:WATCH, AR:WATCH
+
+============================================================================
+Problem answers
+============================================================================
+  P3 operations lead  prop 2.65  sail 3.85  natural 4.20 (natural infeasible)
+  P3 launch/mass lead prop 3.65  sail 2.90  natural 4.20 (natural infeasible)
+  P3 regulator view   prop 2.85  sail 4.25  natural 3.00 (natural infeasible)
+  P4 power TPM series: first WATCH at CDR, first RED at AR
+
+wrote ch08_results.json
