@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-tmr-keep-ff
+title: "Yosys synth_ice40: TMR counter with preserved copies keeps 3 x 16 flip-flops"
+method: c2o_fpga_flow.benchfns:synth_count
+inputs: {design: tmr.v, top: tmr_keep16, resource: ff}
+expected: 48
+tolerance: {abs: 0}
+citation: "closed form 3 x 16; consistency with books/S6 Appendix C Table C.2 (48 flip-flops)"
+date_checked: 2026-12-04
+status: closed form

@@ -140,7 +140,7 @@ Table 14.5 gives the main items of EOSAT-1's index.
 | ITU and ISED filing data, calendar | `ch05_filing.py`; Appendix E | Ch 5 | R08–R10, R14 | Plan not ruled (L1-DR-01) |
 | Beacon service analysis and trade | `ch06_beacon.py` | Ch 6 | R03, R06, R07 | Three findings (L1-DR-05 to 07) |
 | Resolution statement, data volumes, RSSSA calendar | `ch07_rsssa.py`; Appendix E | Ch 7 | R27, R28, R30 | Two findings (L1-DR-08, 09) |
-| Classification records | `ch08_export.py`; Ch 8 decision tree | Ch 8 | R35–R37 | Origins unverified (L1-DR-10, 11) |
+| Classification records | `ch08_export.py`; Ch 8 decision tree | Ch 8 | R35–R37 | Origins unverified (L1-DR-11); cooler and propulsion closed (L1-DR-10, 21) |
 | Regime comparison and provider evidence package | `ch09_regimes.py` | Ch 9 | R39 | Current |
 | Casualty screening and expected loss | `ch10_insurance_mpl.py`, `ch12_debris.py` | Ch 10, 12 | R29, R42 | Screening only (L1-DR-13) |
 | Compliance plan, RACI, release reviews | `ch11_compliance.py` | Ch 11 | R38, R43 | Simulator review missing (L1-DR-14) |
@@ -165,14 +165,14 @@ Not every finding is a design problem. A useful test asks three questions of eac
 2. **Is there an operational or documentary fix?** Some problems can be closed by a flight rule, a procedure, a better analysis or a written interpretation from the regulator. If such a fix exists and is cheaper than a design change, it is preferred.
 3. **What does a change cost now, and what will it cost later?** A design change at PDR changes a drawing; at CDR it changes a qualified design; after AR it changes flight hardware. A regulatory problem that will need a design change should be decided at the earliest gate at which it is known.
 
-Applying the test to the 20 findings of the volume sorts them into four groups (Table 14.6; Appendix F gives each finding in full).
+Applying the test to the 21 findings of the volume sorts them into four groups (Table 14.6; Appendix F gives each finding in full).
 
 **Table 14.6** — The volume's design-review findings sorted by the kind of resolution they need.
 
 | Resolution | Findings | Why |
 |---|---|---|
-| Design change (blocks an authorisation; no operational fix) | L1-DR-03 Article 21 PFD; L1-DR-05 beacon service; L1-DR-06 beacon on at boot; L1-DR-07 single beacon cessation path | Each blocks the ISED application or breaks a radio-regulation duty that operations cannot meet; Chapter 13 shows no PA setting complies |
-| Analysis or data (blocks an application until done) | L1-DR-13 casualty expectation; L1-DR-15 lifetime margin vs model spread; L1-DR-16 disposal reliability; L1-DR-11 part origins; L1-DR-10 cooler type; L1-DR-08 swath; L1-DR-09 image size | The rule can probably be met, but the evidence does not exist or rests on assumptions |
+| Design change (blocks an authorisation; no operational fix) | L1-DR-03 Article 21 PFD; L1-DR-05 beacon service; L1-DR-06 beacon on at boot; L1-DR-07 single beacon cessation path; L1-DR-21 monopropellant module a controlled good (closed by the change to an iodine thruster) | Each blocks the ISED application or breaks a radio-regulation duty that operations cannot meet; Chapter 13 shows no PA setting complies |
+| Analysis or data (blocks an application until done) | L1-DR-13 casualty expectation; L1-DR-15 lifetime margin vs model spread; L1-DR-16 disposal reliability; L1-DR-11 part origins; L1-DR-10 cooler type (closed: thermoelectric); L1-DR-08 swath; L1-DR-09 image size | The rule can probably be met, but the evidence does not exist or rests on assumptions |
 | Interpretation by the regulator or counsel | L1-DR-17 "controlled re-entry"; L1-DR-18 minimum dimension at the limit; L1-DR-12 FCC streamlined route (only if US-licensed); L1-DR-14 simulator release (GAC advisory opinion) | The engineering is clear; the reading of the rule is not |
 | Process or documentation | L1-DR-01 filing plan; L1-DR-02 altitude method; L1-DR-04 bandwidth comment; L1-DR-19 review gates; L1-DR-20 close-out retention | Fixed by a decision, a procedure or a corrected document |
 

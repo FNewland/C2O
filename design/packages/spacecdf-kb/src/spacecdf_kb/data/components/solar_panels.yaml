@@ -7,6 +7,7 @@ components:
     name: 1U Solar Panel (body-mounted)
     manufacturer: Endurosat
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.050
     dimensions_mm: [98, 82, 2]
     cost_keur: 3
@@ -26,6 +27,7 @@ components:
     name: 1U Deployable Solar Panel
     manufacturer: Endurosat
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.150
     dimensions_mm: [98, 82, 5]
     cost_keur: 8
@@ -43,6 +45,7 @@ components:
     name: NanoPower P110
     manufacturer: GomSpace
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.026              # P110A/B; 0.029 C; 0.057 UA/UB (with magnetorquer); 0.065 UC
     dimensions_mm: [98, 82, 2]
     cost_keur: 4
@@ -65,6 +68,7 @@ components:
     name: CSA 3U Deployable Array
     manufacturer: DHV Technology
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.300
     dimensions_mm: [340, 98, 8]
     cost_keur: 15
@@ -83,6 +87,7 @@ components:
     name: HaWK 6U Solar Array
     manufacturer: MMA Design
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.450
     dimensions_mm: [340, 226, 10]
     cost_keur: 25
@@ -101,6 +106,7 @@ components:
     name: 1U Solar Panel
     manufacturer: ISISPACE
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.050
     dimensions_mm: [98, 82, 2]
     cost_keur: 3
@@ -118,6 +124,7 @@ components:
     name: 3rd Gen 3U Deployable Array
     manufacturer: AAC Clyde Space
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.280
     dimensions_mm: [340, 98, 6]
     cost_keur: 12
@@ -136,6 +143,7 @@ components:
     name: 3U Solar Panel (body-mounted)
     manufacturer: Endurosat
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.147
     dimensions_mm: [326, 82, 2]     # (est.) 3U long-face panel envelope
     cost_keur: 5.9                  # USD 6,900 list
@@ -157,6 +165,7 @@ components:
     name: 3U Deployable Solar Array (single)
     manufacturer: Endurosat
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.300                  # 285-315 g
     dimensions_mm: [335, 84, 7.68]  # stowed
     cost_keur: 12                   # (est.)
@@ -177,6 +186,7 @@ components:
     name: 3U Double Deployable Solar Array
     manufacturer: Endurosat
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.453                  # 438-468 g
     dimensions_mm: [335, 87, 8.5]   # stowed
     cost_keur: 18                   # (est.)
@@ -197,6 +207,7 @@ components:
     name: DMSA 3U/A Deployable Multifunction Solar Array
     manufacturer: EXA (Ecuadorian Space Agency)
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.250                  # (est.) per wing; no 3U mass published
     dimensions_mm: [340, 98, 6.25]  # (est.) length/width; 6.25 mm folded thickness is published
     cost_keur: 13.6                 # (est.) published list range EUR 4.4-45k
@@ -224,6 +235,7 @@ components:
     name: Photon 3U SIDE (body-mounted)
     manufacturer: AAC Clyde Space
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.135
     dimensions_mm: [326, 82, 3.5]   # (est.) length/width; 3.5 mm stowed height published
     cost_keur: 6                    # (est.)
@@ -245,6 +257,7 @@ components:
     name: 3U(XL) Solar Panel
     manufacturer: ISISPACE
     category: solar_panel
+    cgp: {status: not_listed}
     mass_kg: 0.150
     dimensions_mm: [326, 82, 2]     # (est.)
     cost_keur: 6                    # (est.)

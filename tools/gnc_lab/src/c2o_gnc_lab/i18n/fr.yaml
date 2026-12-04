@@ -1,0 +1,116 @@
+gnc_lab.checks: Vérifications
+gnc_lab.pass: conforme
+gnc_lab.fail: ÉCHEC
+gnc_lab.result: Résultat
+gnc_lab.method_status: Statut des méthodes
+gnc_lab.status.benchmarked: validée sur cas publié
+gnc_lab.status.estimate: estimation d'ingénierie
+gnc_lab.numbers_written: "Lignes NUMBERS écrites dans {path}"
+gnc_lab.figure_written: "figure écrite dans {path}"
+gnc_lab.axis.time_min: Temps (min)
+gnc_lab.axis.rate_dps: Vitesse angulaire (deg/s)
+gnc_lab.title.attitude: Détermination d'attitude par observations vectorielles
+gnc_lab.title.estimator: Estimateur d'attitude (MEKF)
+gnc_lab.title.magcal: Étalonnage du magnétomètre
+gnc_lab.title.control: Conception du contrôle d'attitude
+gnc_lab.title.closed_loop: Simulation en boucle fermée
+gnc_lab.title.od: Détermination d'orbite
+gnc_lab.title.export: Exportation de la configuration du simulateur
+gnc_lab.t.covariance: Covariance d'attitude et Monte-Carlo
+gnc_lab.t.triad: Covariance TRIAD
+gnc_lab.t.trackers: Fusion des senseurs stellaires
+gnc_lab.t.steady: Filtre en régime permanent (Riccati sur un axe)
+gnc_lab.t.coast: Propagation sans senseur stellaire
+gnc_lab.t.rw: Cas de référence à biais en marche aléatoire
+gnc_lab.t.magcal: Biais du magnétomètre
+gnc_lab.t.loops: Boucles de contrôle par mode
+gnc_lab.t.bdot: Amortissement des vitesses par loi B-dot
+gnc_lab.t.closed_loop: Erreurs en boucle fermée sur les tirages Monte-Carlo (arcsec)
+gnc_lab.t.batch: Moindres carrés par lots à l'époque (m)
+gnc_lab.h.axis: Axe
+gnc_lab.h.var_arcsec2: Variance (arcsec²)
+gnc_lab.h.sigma_arcsec: 1 sigma (arcsec)
+gnc_lab.h.case: Cas
+gnc_lab.h.separation_deg: Séparation (deg)
+gnc_lab.h.rss_deg: Somme quadratique (deg)
+gnc_lab.h.about_b1_deg: Autour du premier vecteur (deg)
+gnc_lab.h.mc_rss_deg: Somme quadratique Monte-Carlo (deg)
+gnc_lab.h.meas_sigma: Sigma par mesure (arcsec)
+gnc_lab.h.prior: Avant mise à jour (arcsec)
+gnc_lab.h.post: Après mise à jour (arcsec)
+gnc_lab.h.prior_roll: Roulis avant mise à jour (arcsec)
+gnc_lab.h.k3_deg: Connaissance 3 sigma (deg)
+gnc_lab.h.bias_deg_h: Biais 1 sigma (deg/h)
+gnc_lab.h.time_s: Temps (s)
+gnc_lab.h.sigma_axis_deg: 1 sigma par axe (deg)
+gnc_lab.h.dt_s: Intervalle de mise à jour (s)
+gnc_lab.h.true_nT: Injecté (nT)
+gnc_lab.h.est_nT: Estimé (nT)
+gnc_lab.h.sigma_nT: 1 sigma (nT)
+gnc_lab.h.mode: Mode
+gnc_lab.h.weff: Pulsation propre effective (rad/s)
+gnc_lab.h.zeff: Amortissement effectif
+gnc_lab.h.overshoot: Dépassement (%)
+gnc_lab.h.settle: Temps de réponse à 2 % (s)
+gnc_lab.h.wc: Pulsation de coupure (rad/s)
+gnc_lab.h.pm: Marge de phase avec retard (deg)
+gnc_lab.h.dm: Marge de retard (s)
+gnc_lab.h.offset: Écart dû aux perturbations (deg)
+gnc_lab.h.lag: Traînage sans anticipation (deg)
+gnc_lab.h.quantity: Grandeur
+gnc_lab.h.value: Valeur
+gnc_lab.h.ctrl_sigma: Erreur de contrôle 1 sigma
+gnc_lab.h.ctrl_mean: Plus grande erreur de contrôle moyenne
+gnc_lab.h.know_sigma: Erreur de connaissance 1 sigma
+gnc_lab.h.point_sigma: Erreur de pointage 1 sigma
+gnc_lab.r.wsat: Vitesse de saturation des magnétocoupleurs
+gnc_lab.r.tsat: Phase saturée
+gnc_lab.r.tau: Constante de temps linéaire
+gnc_lab.r.tlin: Phase linéaire
+gnc_lab.r.tcf: Total par la formule analytique
+gnc_lab.r.tsim: Simulation du corps rigide (critère de sortie)
+gnc_lab.r.formal: 1 sigma formel
+gnc_lab.r.actual: Erreur réelle
+gnc_lab.n.att_sigma: "Attitude 1 sigma autour de {axis} ({name})"
+gnc_lab.n.triad: "Erreur TRIAD en somme quadratique ({name})"
+gnc_lab.n.fused: "1 sigma des senseurs stellaires fusionnés autour de {axis}"
+gnc_lab.n.prior_cross: "Connaissance transversale avant mise à jour ({name})"
+gnc_lab.n.k3: "Connaissance 3 sigma ({name})"
+gnc_lab.n.nees: NEES d'attitude moyen sur les tirages Monte-Carlo
+gnc_lab.n.magcal: "Biais du magnétomètre 1 sigma, {axis}"
+gnc_lab.n.kp: "Gain proportionnel autour de Y ({mode})"
+gnc_lab.n.pm: "Marge de phase avec retard autour de Y ({mode})"
+gnc_lab.n.bdot_cf: Durée de l'amortissement des vitesses B-dot, formule analytique
+gnc_lab.n.bdot_sim: Durée de l'amortissement des vitesses B-dot, simulation du corps rigide
+gnc_lab.n.dump: Durée de désaturation, modèle plan
+gnc_lab.n.ctrl_sigma: "Erreur de contrôle 1 sigma autour de {axis} ({mode})"
+gnc_lab.n.batch_3d: 1 sigma formel de position par lots à l'époque (3D)
+gnc_lab.n.ekf_nis: Carré moyen normalisé des innovations du filtre de Kalman étendu
+gnc_lab.n.dv: Delta-v total de la correction du demi-grand axe
+gnc_lab.c.bdot_sim: "Corps rigide RK4, sortie quand |w| reste sous le seuil pendant la durée de maintien"
+gnc_lab.c.mc: "{n} tirages, graine maîtresse {seed}"
+gnc_lab.c.nis: la valeur attendue est égale à la dimension de la mesure
+gnc_lab.k.mc_vs_cov: "La somme quadratique Monte-Carlo concorde avec la covariance prédite ({solver})"
+gnc_lab.k.cov_published: La covariance est égale à la valeur publiée
+gnc_lab.k.knowledge: "Connaissance 3 sigma dans la limite ({name})"
+gnc_lab.k.expected: "Le régime permanent est égal à la valeur attendue ({name})"
+gnc_lab.k.nees: NEES d'attitude dans l'intervalle du khi carré
+gnc_lab.k.magcal_z: Biais estimé à moins des sigmas annoncés du biais injecté
+gnc_lab.k.magcal_cov: Les sigmas formels concordent avec la dispersion Monte-Carlo
+gnc_lab.k.pm: "Marge de phase avec retard ({mode})"
+gnc_lab.k.dm: "Marge de retard ({mode})"
+gnc_lab.k.detumble: Amortissement des vitesses dans le temps alloué
+gnc_lab.k.dump: Désaturation dans le temps alloué
+gnc_lab.k.ctrl_sigma: Erreur de contrôle transversale dans la limite
+gnc_lab.k.know_sigma: Erreur de connaissance transversale dans la limite
+gnc_lab.k.budget: "Budget du S4 avec l'erreur de contrôle Monte-Carlo : {name}"
+gnc_lab.k.empirical: Percentile de l'erreur de pointage simulée sur la ligne de visée dans l'exigence APE
+gnc_lab.k.nrms: Moyenne quadratique normalisée des résidus par lots
+gnc_lab.k.pos: Erreur de position par lots dans la limite
+gnc_lab.k.od_nees: NEES par lots sur les tirages Monte-Carlo dans l'intervalle du khi carré
+gnc_lab.k.schema: La surcouche n'utilise que des clés acceptées par le simulateur
+gnc_lab.k.sim_loads: Le schéma du simulateur charge le fichier aocs.yaml exporté
+gnc_lab.k.sil_detumble: Durée de l'amortissement des vitesses, gnc_lab contre le simulateur
+gnc_lab.ok.schema: toutes les clés sont connues
+gnc_lab.ok.loaded: chargé
+gnc_lab.sil.not_run: "sources du simulateur introuvables; seule la prédiction de gnc_lab a été faite"

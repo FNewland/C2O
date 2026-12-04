@@ -1,0 +1,26 @@
+schema: c2o.review_pack.rid_fields/1
+source: >-
+  ECSS-M-ST-10-01C (Organization and conduct of reviews, 15 November 2008) Annex B, minimum content
+  of a review item discrepancy, as listed in books/D2 Chapter 9 Table 9.1. The column keys are this
+  tool's; the first four columns identify the RID and are added for a usable sheet.
+status: V
+date_checked: 2026-12-04
+note: >-
+  Classification follows ECSS-M-ST-10-01C §5.6b as D2 §9.2.1 quotes it: major if the issue affects
+  an objective of the review, minor if it is part of normal work. End states (D2 §9.2.1): withdrawn,
+  rejected, closed at collocation, accepted with an action, to the review authority.
+columns:
+  - {key: id, heading: RID}
+  - {key: review, heading: Review}
+  - {key: originator, heading: Originator}
+  - {key: reference, heading: "Issue and reference (document, page, paragraph)"}
+  - {key: title, heading: Issue}
+  - {key: recommendation, heading: Recommendation}
+  - {key: severity, heading: "Classification (major/minor)"}
+  - {key: endorsement, heading: Review team endorsement}
+  - {key: response, heading: Supplier response}
+  - {key: concurrence, heading: Review team concurrence}
+  - {key: actions, heading: "Actions (owner, date)"}
+  - {key: status, heading: Status or close-out reference}
+  - {key: attachments, heading: Attachments}
+rid_states: [open, withdrawn, rejected, closed-collocation, accepted-action, to-board, closed]

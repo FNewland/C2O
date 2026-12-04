@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: msfc-awg22-n10-200c
+title: MSFC derated current, 22 AWG, N = 10, 200 C wire (A)
+method: c2o_harness.benchfns:msfc_derated
+inputs:
+  awg: 22
+  n: 10
+  rating_c: 200
+output_unit: ''
+expected: 4.410714
+tolerance:
+  abs: 1.0e-06
+citation: MSFC-STD-3012A (14 February 2012), Appendix A, Wire and Cable, p. 127-128
+url: https://nepp.nasa.gov/files/26094/MSFC-STD-3012A.pdf
+date_checked: '2026-12-04'
+status: V
+note: 6.5 A x (29 - 10)/28, by hand

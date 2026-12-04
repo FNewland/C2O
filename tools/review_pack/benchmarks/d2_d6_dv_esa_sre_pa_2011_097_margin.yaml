@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d2_d6_dv_esa_sre_pa_2011_097_margin
+title: 'EOSAT-1 PDR pack: dV margin, ESA rule, m/s (D2 Appendix D, D-6)'
+method: c2o_review_pack.benchfns:eosat1_pdr_margin
+inputs:
+  budget: dv
+  policy: esa_sre_pa_2011_097
+  field: margin
+expected: -7.2
+tolerance:
+  abs: 0.05
+citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3
+date_checked: '2026-12-04'
+status: consistency

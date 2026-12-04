@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: s7-sid11-beacon-crc
+title: "EOSAT-1 beacon TM[3,25] SID 11, APID 2, seq 1, CUC 849312000.5, 29.6 V, 63.4 % -> CRC 0x3D15"
+method: c2o_fsw_sil.benchfns:hk_crc
+inputs:
+  sid: 11
+  apid: 2
+  seq: 1
+  obt: 849312000.5
+  values: {"0x0100": 29.6, "0x0101": 63.4, "0x0300": 0, "0x030A": 2, "0x0311": 0, "0x030C": 0, "0x0516": 1}
+output_unit: ""
+expected: 15637
+tolerance: {abs: 0}
+citation: "consistency with books/S7-flight-software NUMBERS.md 5-27 (29-octet dump 08 02 C0 01 00 16 10 03 19 32 9F 79 00 80 00 00 0B 0B 90 18 C4 00 00 02 00 00 01 3D 15, built by the simulator's TMBuilder)"
+date_checked: 2026-12-04
+status: consistency
+note: "Parameter values other than voltage and SoC read back from the published octets (mode 0, reboot count 2, bootloader image, OBC A, PA on)."

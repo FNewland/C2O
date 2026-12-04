@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: markley-2000-bias-dt1
+title: "Steady-state drift-bias sigma, random-walk bias, star tracker every 1 s (rad/s)"
+method: c2o_gnc_lab.benchfns:rw_bias_sigma
+inputs: {sigma_v: 7.27e-6, sigma_u: 3.0e-10, sigma_meas: 15.0e-6, dt: 1}
+output_unit: ""
+expected: 4.675e-8
+tolerance: {abs: 0.6e-10}
+citation: "Markley, F. L., Analytic Steady-State Accuracy of a Spacecraft Attitude Estimator, NASA GSFC preprint, 2000, NTRS 20000086664, Numerical Example, Eqs. (56a)-(56d): steady-state drift bias sigma between 0.0467 and 0.0468 urad/s for star-tracker update times 0.01-100 s"
+url: https://ntrs.nasa.gov/citations/20000086664
+date_checked: 2026-12-04
+status: V
+note: "sigma_v 0.025 deg/rt(h) = 7.27 urad/rt(s), sigma_u 3e-4 urad/s^1.5, star tracker 15 urad; exact discrete Q of the random-walk model. Band 0.0467-0.0468 urad/s written as 0.04675 +- 0.00006. The angle white noise sigma_e of the paper is not modelled; the paper states the bias result holds with or without it."

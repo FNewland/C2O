@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: eosat1-prop-yaml-cira-mean
+title: "EOSAT-1 natural decay from 513 km, CIRA-72 mean, B 77.9 kg/m2 (prop.yaml method)"
+method: c2o_orbenv.benchfns:eosat1_cira_lifetime
+inputs: {h0: "513 km", B: 77.9, scale: 1.0, dh_step: "0.2 km"}
+input_dims: {h0: length, dh_step: length}
+output_unit: ""
+expected: 4.95
+tolerance: {abs: 0.01}
+citation: "consistency with books/D3 NUMBERS H3 (4.95 yr) and sim/configs/eosat1/subsystems/prop.yaml (5.0 yr, rounded)"
+date_checked: 2026-12-04
+status: consistency

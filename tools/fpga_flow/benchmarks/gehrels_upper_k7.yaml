@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: gehrels-upper-95-k7
+title: Poisson 95 % upper limit, seven events (S6 Problem 11.7)
+method: c2o_fpga_flow.benchfns:poisson_upper
+inputs: {k: 7, conf: 0.95}
+expected: 13.15
+tolerance: {abs: 0.005}
+citation: 'N. Gehrels, "Confidence Limits for Small Numbers of Events in Astrophysical Data", The Astrophysical Journal 303, 1986, pp. 336-346, Table 1 (single-sided upper limits, CL 0.95)'
+url: https://articles.adsabs.harvard.edu/pdf/1986ApJ...303..336G
+date_checked: 2026-12-04
+status: V

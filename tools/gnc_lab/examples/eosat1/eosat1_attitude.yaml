@@ -1,0 +1,25 @@
+schema: c2o.gnc_lab.attitude/1
+title: EOSAT-1 attitude from vector observations (books/S4 Chapter 7)
+note: >
+  observations: one EOSAT-1 star tracker (NEA 6 arcsec cross-boresight, aocs.yaml) tracking the
+  five-star field of Markley and Mortari (2000), first scenario, boresight on body +X; the
+  covariance must equal their Eq. (88) scaled by the NEA (the published case uses 6 arcsec too).
+  triad: books/S4 Table 7.1 (2 deg on both vectors [ASSUMPTION of the volume]).
+  trackers: the dual NST fit of books/S4 WE7.3 (ST1 +Z, ST2 canted 45 deg towards +Y).
+observations:
+  name: NST five-star field
+  body: [[1, 0, 0], [0.997121, 0.07584, 0], [0.997121, 0, 0.07584], [0.997121, -0.07584, 0], [0.997121, 0, -0.07584]]
+  sigma: {eosat1: aocs.sensors.star_tracker.nea_cross_arcsec}
+monte_carlo: {runs: 1000, seed: 707, solvers: [q_method, quest, svd], noise_on: reference}
+triad:
+  - {name: "90 deg", separation: "90 deg", sigma1: "2 deg", sigma2: "2 deg", mc_runs: 20000, seed: 71}
+  - {name: "30 deg", separation: "30 deg", sigma1: "2 deg", sigma2: "2 deg", mc_runs: 20000, seed: 72}
+  - {name: "10 deg", separation: "10 deg", sigma1: "2 deg", sigma2: "2 deg", mc_runs: 20000, seed: 73}
+trackers:
+  boresights: [[0, 0, 1], [0, 0.7071067811865476, 0.7071067811865476]]
+  nea_cross: {eosat1: aocs.sensors.star_tracker.nea_cross_arcsec}
+  nea_roll: {eosat1: aocs.sensors.star_tracker.nea_roll_arcsec}
+checks:
+  predicted_sigma_arcsec: [39.5570, 2.68637, 2.68637]
+  predicted_tol_pct: 0.1
+  mc_tol_pct: 8

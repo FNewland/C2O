@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s6-we11-1-tmr-life-60s
+title: SRAM FPGA alternative, P(TMR defeated over 3 years), 60-s scrub, one partition
+method: c2o_fpga_flow.benchfns:p_tmr_config_life
+inputs: {n_bits: 1.0e+8, fe: 0.10, lam_bit_per_day: 1.25e-9, period_s: 60, partitions: 1, life_years: 3}
+expected: 3.96e-5
+tolerance: {rel: 0.005}
+citation: "consistency with books/S6 analysis/NUMBERS_ch11.md (P_tmr_fail_life_T60_G1 3.96e-5)"
+date_checked: 2026-12-04
+status: consistency
+note: "Engineering estimate: no published case checks the L_e^2 T / (3G) law."

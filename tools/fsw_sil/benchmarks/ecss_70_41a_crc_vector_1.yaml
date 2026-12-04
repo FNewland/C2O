@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: ecss-70-41a-crc-1
+title: "CRC-16 verification sequence 1 (data 00 00 -> 0x1D0F)"
+method: c2o_fsw_sil.benchfns:crc16_hex
+inputs: {data_hex: "0000"}
+output_unit: ""
+expected: 7439
+tolerance: {abs: 0}
+citation: "ECSS-E-70-41A (30 January 2003), Annex A.1.5 verification data: 00 00 -> CRC 1D0F (polynomial x^16+x^12+x^5+1, preset all ones)"
+url: "https://redmine.oas.inaf.it/attachments/download/416/ECSS-E-70-41A(30Jan2003)-PUS.pdf"
+date_checked: 2026-12-04
+status: V
+note: "Expected value is 0x1D0F written as a decimal integer."

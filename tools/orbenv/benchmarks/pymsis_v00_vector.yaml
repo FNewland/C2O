@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: pymsis-nrlmsise00-test-vector
+title: "NRLMSISE-00 mass density, same point (classical comparison model, pymsis version 0)"
+method: c2o_orbenv.benchfns:msis_point
+inputs: {date: "2010-01-01T12:00", lon_deg: 0.0, lat_deg: 0.0, alt_km: 200.0, f107: 150.0, f107a: 150.0, ap: 3.0, version: 0, variable: rho}
+output_unit: ""
+expected: 2.790941e-10
+tolerance: {rel: 1.0e-5}
+citation: "pymsis (SWxTREC), tests/test_msis.py, expected_output00 of test_calculate_version00 (NRLMSISE-00; Picone et al. 2002, JGR 107, doi:10.1029/2002JA009430), kg/m3"
+url: https://github.com/SWxTREC/pymsis/blob/main/tests/test_msis.py
+date_checked: 2026-12-04
+status: V

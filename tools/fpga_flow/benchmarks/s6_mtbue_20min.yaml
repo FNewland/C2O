@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: s6-h3d-mtbue-20min
+title: EOSAT-1 SDRAM, simulator upset rate 1.5e-4 /s, 2^26 words, 20-min scrub, mean time between uncorrectable words
+method: c2o_fpga_flow.benchfns:mtbue_years
+inputs: {rate_per_s: 1.5e-4, words: 67108864, period_s: 1200}
+expected: 1.58e+5
+tolerance: {rel: 0.005}
+citation: "consistency with books/S6 NUMBERS H3d (1.58e5 yr) and analysis/ch08_mitigation.py (1.575e5 yr)"
+date_checked: 2026-12-04
+status: consistency

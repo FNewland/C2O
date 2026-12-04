@@ -7,6 +7,7 @@ components:
     name: NST-1
     manufacturer: Berlin Space Technologies
     category: star_tracker
+    cgp: {status: not_listed}
     mass_kg: 0.034
     power_w: 0.5
     cost_keur: 35
@@ -26,6 +27,7 @@ components:
     name: Sagitta
     manufacturer: Hyperion Technologies
     category: star_tracker
+    cgp: {status: not_listed}
     mass_kg: 0.035
     power_w: 0.5
     cost_keur: 40
@@ -45,6 +47,7 @@ components:
     name: Nano Star Tracker
     manufacturer: Blue Canyon Technologies
     category: star_tracker
+    cgp: {status: not_listed, note: "US origin; 6 arcsec, coarser than USML XV(e)(16) (1 arcsec)"}
     mass_kg: 0.350
     power_w: 1.5
     cost_keur: 80
@@ -64,6 +67,7 @@ components:
     name: HE-5AS
     manufacturer: Terma
     category: star_tracker
+    cgp: {status: not_listed}
     mass_kg: 0.900
     power_w: 5.0
     cost_keur: 180
@@ -84,6 +88,7 @@ components:
     name: ASTRO APS
     manufacturer: Jena-Optronik
     category: star_tracker
+    cgp: {status: not_listed, note: "ECL 1-7.A.4 (Group 1, export only); XV(e)(16) concerns US-origin units"}
     mass_kg: 2.2
     power_w: 8.0
     cost_keur: 250
@@ -104,6 +109,7 @@ components:
     name: ST-16RT2
     manufacturer: Sinclair Interplanetary (Rocket Lab)
     category: star_tracker
+    cgp: {status: not_listed, note: "8 arcsec, coarser than USML XV(e)(16)"}
     mass_kg: 0.180
     power_w: 1.0
     cost_keur: 55
@@ -123,6 +129,7 @@ components:
     name: CubeStar
     manufacturer: CubeSpace
     category: star_tracker
+    cgp: {status: not_listed}
     mass_kg: 0.047
     dimensions_mm: [35, 49, 24]
     cost_keur: 15.1             # Gen 1 add-on USD 15,390 (USD 17,600 bundle with Earth sensor)
@@ -150,6 +157,7 @@ components:
     name: Twinkle
     manufacturer: arcsec
     category: star_tracker
+    cgp: {status: not_listed}
     mass_kg: 0.035
     power_w: 1.0              # "<1 W" nominal
     cost_keur: 25             # (est.)

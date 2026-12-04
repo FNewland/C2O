@@ -1,0 +1,11 @@
+schema: c2o.review_pack.items/1
+title: EOSAT-1 PFM campaign nonconformances and deviations at the AR
+source: books/D2 Chapter 9 Worked Example 9B (E9-3 NCR teaching data set); Chapter 13 VCD sample
+kind: assumed
+basis: "[ASSUMPTION D2 E9-3] NCR counts of the PFM campaign"
+items:
+  - {id: RFD-001, type: RFD, severity: major, status: closed, review: PDR, closed_at: QR, requirements: [SR-MASS-001],
+     title: "Wet mass above 12.00 kg; mission-specific allocation agreed (X-02)"}
+tallies:
+  - {type: NCR, review: QR, raised: 27, major: 5,
+     closed: {QR: {major: 2, minor: 14}, AR: {major: 3, minor: 18}}}

@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: apm_2010_es_period2
+title: Earned schedule ES at AT = 2 (PV 105, 200; EV 180)
+method: c2o_review_pack.benchfns:earned_schedule_table
+inputs:
+  pv:
+  - 105
+  - 200
+  ev: 180
+expected: 1.789
+tolerance:
+  abs: 0.0005
+citation: 'Davis, A. and Higgins, M. (APM Earned Value Management SIG), Earned Schedule: an emerging earned value
+  technique, Association for Project Management, January 2010, Appendix B second data point'
+url: https://www.apm.org.uk/media/50znutfj/earned-schedule.pdf
+date_checked: '2026-12-04'
+status: V
+note: The guide prints I = 75/95 = 0.789 and ES = 1.789 periods; behind schedule by 0.211 periods.

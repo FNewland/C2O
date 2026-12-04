@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: msfc-awg24-n18-150c
+title: MSFC derated current, 24 AWG, N = 18, 150 C wire (A)
+method: c2o_harness.benchfns:msfc_derated
+inputs:
+  awg: 24
+  n: 18
+  rating_c: 150
+output_unit: ''
+expected: 1.5275
+tolerance:
+  abs: 1.0e-09
+citation: MSFC-STD-3012A (14 February 2012), Appendix A, Wire and Cable, p. 127-128;
+  books/D4 NUMBERS ch. 13 (1.53 A)
+url: https://nepp.nasa.gov/files/26094/MSFC-STD-3012A.pdf
+date_checked: '2026-12-04'
+status: V
+note: 4.7 A x 0.65 x 0.5, by hand

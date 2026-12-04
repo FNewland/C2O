@@ -43,7 +43,7 @@
   "Contact time (union of stations)": "Temps de contact (union des stations)",
   "Contact time of {{station}}": "Temps de contact de {{station}}",
   "Contact windows per day": "Fenêtres de contact par jour",
-  "Controlled parts (SWIR camera, encryption, GNSS) and actions": "Pièces contrôlées (caméra SWIR, chiffrement, GNSS) et actions",
+  "Controlled parts (SWIR camera, encryption, GNSS, controlled goods) and actions": "Pièces contrôlées (caméra SWIR, chiffrement, GNSS, marchandises contrôlées) et actions",
   "Could not load the change proposals ({{status}})": "Impossible de charger les propositions de modification ({{status}})",
   "Could not load the licensing record ({{status}})": "Impossible de charger le dossier de licence ({{status}})",
   "Country": "Pays",

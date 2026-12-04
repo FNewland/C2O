@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d2_d7_vcd_closed
+title: 'EOSAT-1 AR pack: VCD lines closed (D2 Appendix D, D-7)'
+method: c2o_review_pack.benchfns:eosat1_ar_vcd
+inputs:
+  field: closed
+expected: 14
+tolerance:
+  abs: 0
+citation: consistency with books/D2-space-systems-engineering analysis/ch13_verification.py (13A) and ch09_reviews.py
+  (9B)
+date_checked: '2026-12-04'
+status: consistency

@@ -1,0 +1,263 @@
+review_pack.title: "{project} {review} data pack"
+review_pack.header: "**{name}.** {objective}."
+review_pack.pass: pass
+review_pack.fail: FAIL
+review_pack.yes: "yes"
+review_pack.no: "no"
+review_pack.acceptable: acceptable
+review_pack.unacceptable: unacceptable
+review_pack.source: "Source: {source}"
+review_pack.engineering_estimate: engineering estimate
+review_pack.numbers_written: "NUMBERS rows written to {path}"
+review_pack.figure_written: "figure written to {path}"
+review_pack.pack_written: "{n} pack files written to {path}"
+review_pack.validation_written: "VALIDATION.md written to {path}"
+review_pack.stamped: "input hashes recorded for {n} results: {ids}"
+review_pack.unit.months: months
+review_pack.axis.month: Months from kick-off
+review_pack.axis.cost: "Cumulative cost ({unit})"
+
+review_pack.meta.baseline: Baseline (configuration tag)
+review_pack.meta.date: Date
+review_pack.meta.phase: Phase for margins
+review_pack.meta.nasa: Nearest NASA review
+review_pack.meta.tool: Tool
+review_pack.meta.inputs_sha: SHA-256 of the pack inputs
+
+review_pack.h.questions: The five questions every review asks
+review_pack.h.gates: Gate criteria and recommended outcome
+review_pack.h.requirements: Requirement status
+review_pack.h.margins: "Budgets and margins at the {review} (phase {phase})"
+review_pack.h.vcd: "Verification control document at the {at}"
+review_pack.h.risks: "Risk register at the {review}"
+review_pack.h.items: "Open items at the {review}"
+review_pack.h.evm: "Earned value at month {month}"
+review_pack.h.results: Results and stale list
+review_pack.h.inputs: Inputs
+review_pack.h.assumptions: Assumed data sets
+review_pack.h.findings: Findings while building the pack
+review_pack.h.checks: Checks
+
+review_pack.q.Q1: Is the baseline under review identified?
+review_pack.q.Q2: Do the requirements still hold?
+review_pack.q.Q3: Do the budgets close with the margins this phase requires?
+review_pack.q.Q4: What has been verified, and what remains?
+review_pack.q.Q5: What could still go wrong, and who owns it?
+review_pack.ans.baseline: "baseline {baseline}; {n} input files, SHA-256 {sha}"
+review_pack.ans.requirements: "{n} requirements; {method} % with a verification method; {tbx} TBD/TBC open"
+review_pack.ans.margins: "{n} budget evaluations, {fail} below policy ({names})"
+review_pack.ans.vcd: "{closed} of {due} lines due by the {at} closed; {open} open; {iov} left to in-orbit verification"
+review_pack.ans.risks: "{n} risks ({counts}); sum of scores {sum}"
+review_pack.ans.none: not in this pack
+
+review_pack.col.q: Q
+review_pack.col.question: Question
+review_pack.col.answer: Answer in this pack
+review_pack.col.id: Id
+review_pack.col.criterion: Criterion
+review_pack.col.priority: Priority
+review_pack.col.status: Status
+review_pack.col.evidence: Evidence
+review_pack.col.disposition: Disposition
+review_pack.col.quantity: Quantity
+review_pack.col.value: Value
+review_pack.col.unit: Unit
+review_pack.col.budget: Budget
+review_pack.col.policy: Margin policy
+review_pack.col.estimate: Estimate or capability
+review_pack.col.limit: Allocation or requirement
+review_pack.col.margin: Margin
+review_pack.col.margin_pct: Margin (%)
+review_pack.col.notes: Notes
+review_pack.col.review: Review
+review_pack.col.method: Method
+review_pack.col.level_stage: Level / stage
+review_pack.col.compliance: Compliance
+review_pack.col.documents: Documents
+review_pack.col.risk: Risk
+review_pack.col.score: Score
+review_pack.col.band: Band
+review_pack.col.mitigation: Mitigation or disposition
+review_pack.col.type: Type
+review_pack.col.element: Element
+review_pack.col.tool: Tool
+review_pack.col.produced: Produced
+review_pack.col.changed: Changed inputs
+review_pack.col.requirements: Requirements resting on it
+review_pack.col.result: Result
+review_pack.col.file: File
+
+review_pack.status.P: pass
+review_pack.status.PA: partial
+review_pack.status.F: FAIL
+review_pack.status.open: open
+review_pack.prio.must: must
+review_pack.prio.should: should
+review_pack.outcome.go: GO
+review_pack.outcome.go_with_actions: GO WITH ACTIONS
+review_pack.outcome.no_go: NO GO
+review_pack.outcome.not_ready: NOT READY (a must-pass criterion is not assessed)
+
+review_pack.gates.source: "Criteria: {title} ({source})."
+review_pack.gates.counts: "(must-pass criteria {must}: failed {fail}, partial {part}, not assessed {open})"
+review_pack.gates.undisposed: "Failed must-pass criteria without a disposition in the change process: {ids}."
+review_pack.gates.actions: "Actions for the board's list: {ids}."
+review_pack.gates.rule: "Rule (D2 §9.2.2): NO GO when more than {max} must-pass criterion fails or when a failed one has no disposition (disposition required: {disp}); GO WITH ACTIONS when a must-pass criterion fails with a disposition or is partial; GO when all pass. The board decides; the pack recommends."
+review_pack.gates.manual_only: "Outcome from the reviewers' statuses alone (auto checks need a pack): {outcome}."
+
+review_pack.req.n: Requirements
+review_pack.req.level: "Level {level}"
+review_pack.req.sr_allocated_pct: System requirements allocated to a child (%)
+review_pack.req.method_pct: With a verification method (%)
+review_pack.req.upward_pct: Traced to a parent (%)
+review_pack.req.verification_pct: With a method and a closure stage (%)
+review_pack.req.tbx_open: TBD and TBC open
+review_pack.req.tbx_pct: TBD and TBC open (% of the set)
+
+review_pack.margins.zero_alloc: "allocation for zero margin {v} {u}"
+review_pack.margins.threshold: "policy minimum {v} %"
+review_pack.margins.note: "Margins computed by tool T1 (c2o_se_trace) from the budget files under each named policy; this pack repeats no margin arithmetic."
+
+review_pack.vcd.n: Lines in the VCD
+review_pack.vcd.due: "Lines due by the {at}"
+review_pack.vcd.closed: Of those, closed
+review_pack.vcd.open_due: Due and still open
+review_pack.vcd.open_iov: Left to in-orbit verification
+review_pack.vcd.rfd: Closed with a deviation or waiver
+review_pack.vcd.ops: Closed by an operating constraint
+review_pack.vcd.planned: Planned closures (cumulative)
+review_pack.vcd.achieved: Achieved closures (cumulative)
+
+review_pack.risks.scheme: "Scoring scheme: {name}."
+review_pack.risks.compare: "Cell in {scheme}"
+review_pack.risks.counts: "Counts by band: {counts}. Sum of scores {sum}. Unacceptable under the scheme: {unacc}."
+review_pack.risks.blocking: "Risks in a blocking band with no mitigation or disposition: {ids}."
+review_pack.risks.sum: Sum of scores
+review_pack.risks.no_blocking: No blocking risk without a mitigation
+
+review_pack.items.listed: Listed
+review_pack.items.open: Open
+review_pack.items.open_major: Open, major
+review_pack.items.open_ids: Open items
+review_pack.items.tally: "{type} tally ({review})"
+review_pack.tally.raised: Raised
+review_pack.tally.withdrawn: Withdrawn
+review_pack.tally.rejected: Rejected
+review_pack.tally.valid: Valid
+review_pack.tally.major: Major
+review_pack.tally.minor: Minor
+review_pack.tally.closed_collocation: Closed at collocation, no action
+review_pack.tally.with_action: Accepted with an action
+review_pack.tally.to_board: To the review authority
+review_pack.tally.open_at: "Open at the {review}"
+review_pack.tally.major_n: "{n} major"
+
+review_pack.rid.title: RID action closure forecast (exponential model, D2 §9.2)
+review_pack.rid.actions: Actions
+review_pack.rid.expected_open: "Expected open after {h} {u}"
+review_pack.rid.t90: Time to close 90 % of the actions
+review_pack.rid.p_major: "Probability a major action is open after {h} {u}"
+review_pack.rid.col.id: RID
+review_pack.rid.col.review: Review
+review_pack.rid.col.originator: Originator
+review_pack.rid.col.reference: Issue and reference (document, page, paragraph)
+review_pack.rid.col.title: Issue
+review_pack.rid.col.recommendation: Recommendation
+review_pack.rid.col.severity: Classification (major/minor)
+review_pack.rid.col.endorsement: Review team endorsement
+review_pack.rid.col.response: Supplier response
+review_pack.rid.col.concurrence: Review team concurrence
+review_pack.rid.col.actions: Actions (owner, date)
+review_pack.rid.col.status: Status or close-out reference
+review_pack.rid.col.attachments: Attachments
+
+review_pack.evm.forecast_spi: Schedule forecast T / SPI
+review_pack.evm.forecast_es: Schedule forecast by earned schedule, T / SPI(t)
+review_pack.evm.months: "{v} months (slip {slip})"
+review_pack.evm.es: Earned schedule ES
+review_pack.evm.es_v: "{es} months at AT = {at}"
+review_pack.evm.identity: "Identity AC + (BAC - EV)/CPI = BAC/CPI holds"
+
+review_pack.stale.current: current
+review_pack.stale.stale: STALE
+review_pack.stale.unstamped: not stamped
+review_pack.stale.missing-file: result file missing
+review_pack.stale.missing-input: input missing
+review_pack.stale.ci: run in CI
+review_pack.stale.none: No stale, unstamped or missing result
+
+review_pack.title.evm: "{title}: earned value at month {month}"
+review_pack.title.risks: "{title}: risk register at {review}"
+review_pack.title.items: "Open items at {review}"
+review_pack.title.stale: "Results against the configuration {root}"
+review_pack.title.gates: "{review} gate criteria: {title}"
+
+review_pack.gates.outcome: "Recommended outcome: {outcome}"
+review_pack.margins.detail_alloc: "{budget} under {policy}: total {total} {unit} against {alloc} {unit}, margin {margin} {unit} ({pct} %)"
+review_pack.margins.detail_cap: "{budget} under {policy}: capability {cap} {unit}, required {req} {unit}, margin {margin} {unit}; (C - D)/C = {cd} %{thr}"
+review_pack.margins.detail_thr: " against {v} %"
+review_pack.check.margin: "margin {name} at the {review}"
+review_pack.check.outcome: "board outcome"
+review_pack.check.outcome_detail: "{outcome}: must-pass failed {fail}, partial {part}, not assessed {open}"
+review_pack.check.stale: "no stale results"
+review_pack.check.stale_ok: "{n} results current"
+review_pack.finding.disposition: "{id}: disposition {disp} is not in the pack's item list"
+review_pack.auto.no_budget: "no budget evaluated"
+review_pack.auto.metric: "{metric} = {v}"
+review_pack.auto.metric_na: "{metric} not available"
+review_pack.auto.no_vcd: "no VCD in the pack"
+review_pack.auto.vcd: "{closed} of {due} lines due by the {at} closed ({pct} %)"
+review_pack.auto.no_risks: "no risk register in the pack"
+review_pack.auto.no_mitigation: "no mitigation"
+review_pack.auto.no_blocking: "no risk in a blocking band"
+review_pack.auto.no_items: "no item list in the pack"
+review_pack.auto.tally: "{n} {type} open (tally at the {at})"
+review_pack.auto.tally_major: "{n} major {type} open (tally at the {at})"
+review_pack.auto.none_open: "none open"
+review_pack.auto.no_manifest: "no results manifest in the pack"
+review_pack.auto.all_current: "all results current"
+review_pack.review.MDR.name: "Mission definition review"
+review_pack.review.MDR.objective: "Mission statement and need confirmed; mission requirements released"
+review_pack.review.MDR.nasa: "Mission concept review (KDP A)"
+review_pack.review.PRR.name: "Preliminary requirements review"
+review_pack.review.PRR.objective: "Concept feasible; preliminary technical specification and plans; concepts, model philosophy and verification approach selected"
+review_pack.review.PRR.nasa: "System requirements review (end of NASA Phase A)"
+review_pack.review.SRR.name: "System requirements review"
+review_pack.review.SRR.objective: "Updated technical specification released; preliminary design and verification programme assessed"
+review_pack.review.SRR.nasa: "Mission or system definition review (G-5)"
+review_pack.review.PDR.name: "Preliminary design review"
+review_pack.review.PDR.objective: "Preliminary design verified against requirements; plans, product tree, WBS, specification tree and verification plan released"
+review_pack.review.PDR.nasa: "PDR (G-6); KDP C follows"
+review_pack.review.CDR.name: "Critical design review"
+review_pack.review.CDR.objective: "Design final; qualification status of critical processes; AIT and manufacturing planning released"
+review_pack.review.CDR.nasa: "CDR (G-7); production readiness review (G-8) for series"
+review_pack.review.QR.name: "Qualification review"
+review_pack.review.QR.objective: "Verification shows design meets requirements with margin; waivers acceptable"
+review_pack.review.QR.nasa: "No direct equivalent; system integration (G-9) and test readiness (G-10) reviews cover parts"
+review_pack.review.AR.name: "Acceptance review"
+review_pack.review.AR.objective: "Product free of workmanship errors; acceptance data complete; delivery authorised"
+review_pack.review.AR.nasa: "System acceptance review (G-11)"
+review_pack.review.ORR.name: "Operational readiness review"
+review_pack.review.ORR.objective: "Operations procedures validated; teams ready; ground segment accepted"
+review_pack.review.ORR.nasa: "ORR (G-12)"
+review_pack.review.FRR.name: "Flight readiness review"
+review_pack.review.FRR.objective: "Flight and ground segments ready for launch"
+review_pack.review.FRR.nasa: "Flight readiness review (G-13)"
+review_pack.review.LRR.name: "Launch readiness review"
+review_pack.review.LRR.objective: "Readiness of launcher, space and ground segments declared; launch authorised"
+review_pack.review.LRR.nasa: "Part of FRR and the launch provider's process"
+review_pack.review.CRR.name: "Commissioning results review"
+review_pack.review.CRR.objective: "Routine operations may start"
+review_pack.review.CRR.nasa: "Post-launch assessment review (G-14)"
+review_pack.review.ELR.name: "End-of-life review"
+review_pack.review.ELR.objective: "Useful mission complete; disposal ready"
+review_pack.review.ELR.nasa: "Decommissioning review (G-17)"
+review_pack.review.MCR.name: "Mission close-out review"
+review_pack.review.MCR.objective: "Disposal activities complete"
+review_pack.review.MCR.nasa: "Disposal readiness review (G-18) comes before disposal; no NASA review after it"
+"review_pack.band.critical": "critical"
+"review_pack.band.high": "high"
+"review_pack.band.medium": "medium"
+"review_pack.band.low": "low"
+"review_pack.band.very high": "very high"
+"review_pack.band.very low": "very low"

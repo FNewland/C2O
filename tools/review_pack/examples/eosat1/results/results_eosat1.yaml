@@ -1,0 +1,27 @@
+schema: c2o.review_pack.results/1
+title: EOSAT-1 analysis results used as verification evidence
+note: RES-PWR-001 is the cached run of sim/tools/power_budget.py that D2 Chapter 13 (13B) and the se_trace
+  evidence record EV-PWR-0007 use. Its inputs are the files power_budget.py reads (load_configs). Run
+  "c2o-review_pack stamp --input results_eosat1.yaml" after re-running a result.
+config_root: ../../../../../sim/configs/eosat1
+results:
+- id: RES-PWR-001
+  file: ../../../../../books/D2-space-systems-engineering/analysis/ch13_power_budget_run.json
+  tool: sim/tools/power_budget.py
+  produced: '2026-12-01'
+  inputs:
+  - orbit.yaml
+  - simulation.yaml
+  - subsystems/eps.yaml
+  - subsystems/tcs.yaml
+  - subsystems/ttc.yaml
+  supports:
+  - SR-PWR-001
+  - SR-PWR-002
+  input_shas:
+    orbit.yaml: 3c54c94fefdc5688a0ff27c55e53aa42995ecf68
+    simulation.yaml: b5fe69ad5814674d72e8f3dfce333822d9fa8262
+    subsystems/eps.yaml: 97407f70343904f5ac6c29489126e51eca54a0f1
+    subsystems/tcs.yaml: 8957abe764028a0159f7fde1f3907cd24aad476d
+    subsystems/ttc.yaml: 79958acc3eedcddcf184be9e1c1df897610981e7
+  inputs_sha: 3fcc17a7f147b470a27c07562e598b5e480881795438eeeb1beaf7ed6e17c3af

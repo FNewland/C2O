@@ -1,0 +1,17 @@
+schema: c2o.gnc_lab.sim_aocs_keys/1
+# The keys of the EOSAT-1 simulator's aocs.yaml that a gnc_lab export may set, read as data
+# from the simulator's configuration schema (sim/packages/smo-common/src/smo_common/config/
+# schemas.py: AOCSModeControlConfig, AOCSTransitionGuardsConfig, AOCSControlConfig._known_modes,
+# 2026-11) and from the shipped sim/configs/eosat1/subsystems/aocs.yaml. No simulator code is
+# copied. The simulator forbids unknown keys (StrictModel, extra="forbid"), so an export that
+# uses a key outside this list would stop the simulator at load time; gnc_lab refuses it first.
+source: "sim/packages/smo-common/src/smo_common/config/schemas.py (read 2026-12-04); sim/configs/eosat1/subsystems/aocs.yaml"
+modes: [OFF, SAFE_BOOT, DETUMBLE, COARSE_SUN, NOMINAL, FINE_POINT, SLEW, DESAT, ECLIPSE, INERTIAL]
+mode_keys: [omega_n_rad_s, zeta, min_dwell_s, power_w, pointing_sigma_deg]
+transition_keys: [safe_boot_init_s, detumble_exit_rate_dps, detumble_exit_hold_s,
+                  coarse_sun_error_deg, coarse_sun_hold_s, eclipse_entry_debounce_s,
+                  desat_exit_hold_s]
+# free-form blocks (typed dict[str, Any] in the schema; their inner keys are owned by the
+# model): only keys already present in the shipped aocs.yaml may be exported
+free_form_blocks: [magnetorquers, sensors]
+top_level_scalars: [attitude_error_deadband_deg]

@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: misse2-fep-yield
+title: "FEP Teflon erosion yield, MISSE 2 PEACE"
+method: c2o_orbenv.benchfns:erosion_yield_1e24
+inputs: {material: FEP Teflon, yield_set: misse2}
+output_unit: ""
+expected: 0.200
+tolerance: {abs: 1.0e-9}
+citation: "Banks, Backus and de Groh 2008, NASA/TM-2008-215490, Table I (2.00e-25 cm3/atom)"
+url: https://ntrs.nasa.gov/citations/20090011780
+date_checked: 2026-12-04
+status: V
+note: "books/D3 uses 0.037e-24 (BANKS2004, LDEF-era value); see README 'Findings'."

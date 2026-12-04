@@ -1,0 +1,31 @@
+schema: c2o.review_pack.risk_scheme/1
+id: ecss_m_st_80c_example
+name: ECSS-M-ST-80C example risk index (likelihood A-E x severity 1-5)
+source: >-
+  ECSS-M-ST-80C, Space project management - Risk management, 31 July 2008, Figure 5-4 (example
+  likelihood scheme A to E), Figure 5-5 (example risk index scheme) and Figure 5-6 (example
+  magnitude designations and proposed actions: very high, high and medium unacceptable; low and
+  very low acceptable). The standard calls these schemes examples; a project sets its own.
+url: https://ecss.nl/wp-content/uploads/standards/ecss-m/ECSS-M-ST-80C31July2008.pdf
+status: V
+date_checked: 2026-12-04
+kind: matrix
+likelihood_levels: 5
+consequence_levels: 5
+# likelihood level n (1..5) is shown with the letter "ABCDE"[n-1]; D2 Chapter 10 maps D1's levels
+# onto the letters only for illustration.
+likelihood_letters: [A, B, C, D, E]
+# rows: likelihood letter; columns: severity 1..5
+matrix:
+  E: [low, medium, high, very high, very high]
+  D: [low, low, medium, high, very high]
+  C: [very low, low, low, medium, high]
+  B: [very low, very low, low, low, medium]
+  A: [very low, very low, very low, very low, low]
+bands:
+  - {name: very high, acceptable: false}
+  - {name: high, acceptable: false}
+  - {name: medium, acceptable: false}
+  - {name: low, acceptable: true}
+  - {name: very low, acceptable: true}
+blocking_bands: [very high]

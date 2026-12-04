@@ -1,0 +1,31 @@
+schema: c2o.mmod.model/1
+id: cour-palais
+title: Cour-Palais single-wall ballistic limit equation for aluminium plates
+document: "Christiansen, E. L., et al., Handbook for Designing MMOD Protection, NASA JSC-64399 Version A, NASA/TM-2009-214785, 2009, section 4.1.1, eqs. (4-1) to (4-6), Table 4-1 (https://ntrs.nasa.gov/citations/20090010053, read 2026-12-04)"
+status: V
+# P_inf = 5.24 d^(19/18) BHN^-0.25 (rho_p/rho_t)^beta (V cos(theta)/C_t)^(2/3)   (cm, km/s, g/cm3)
+coefficient: 5.24
+d_exponent: 1.0555555555555556     # 19/18
+bhn_exponent: -0.25
+velocity_exponent: 0.6666666666666666
+density_ratio_split: 1.5           # beta = 1/2 below, 2/3 at or above
+beta_low: 0.5
+beta_high: 0.6666666666666666
+k:                                 # damage threshold t >= k P_inf
+  perforation: 1.8                 # eq. (4-5)
+  detached_spall: 2.2              # eq. (4-4)
+  incipient_spall: 3.0             # eq. (4-3)
+validity:                          # Table 4-1
+  velocity_km_s_max: 8.0
+  angle_deg_note: 45.0             # over-predicts penetration slightly above 45 deg
+materials:
+  al6061-t6:
+    density_g_cm3: 2.70
+    bhn: 95.0
+    sound_speed_km_s: 5.1
+    source: "[ASSUMPTION] handbook properties as used by books/D3 Ch. 15 (NUMBERS_ch15 header)"
+  al1100-h14:
+    density_g_cm3: 2.71
+    bhn: 32.0
+    sound_speed_km_s: 5.1
+    source: "[ASSUMPTION] typical handbook values (ASM) for 1100-H14; used only to show the conservatism of the JSC-64399 Figure 4-2 comparison"

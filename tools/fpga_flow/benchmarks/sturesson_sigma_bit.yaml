@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: sturesson-gr712rc-sigma-bit
+title: GR712RC SRAM saturation cross section per bit from the device value (6.6e-3 cm2 over 432 128 bits)
+method: c2o_fpga_flow.benchfns:sigma_per_bit
+inputs: {sigma_device_cm2: 6.6e-3, n_bits: 432128}
+expected: 1.6e-8
+tolerance: {abs: 0.1e-8}
+citation: 'F. Sturesson, J. Gaisler, R. Ginosar and T. Liran, "Radiation Characterization of a Dual Core LEON3-FT Processor", RADECS 2011 proceedings, IU test (6.6e-3 cm2/device, Fig. 2; 432 128 SRAM bits including check bits; "a SRAM bit saturation cross section 1.6e-8 cm2/bit")'
+url: https://www.ee.technion.ac.il/~ran/papers/RADECS2011RadiationGR712RC.pdf
+date_checked: 2026-12-04
+status: V
+note: "Computed 1.527e-8; the paper rounds to 1.6e-8. Checks the per-bit step of lambda = sigma_bit N Phi only; the paper gives no flux to close the whole rate."

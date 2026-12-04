@@ -1,0 +1,25 @@
+schema: c2o.orbenv.ao/1
+title: EOSAT-1 atomic-oxygen flux, fluence and erosion over the 2-year active phase (books/D3 Ch. 10)
+note: >
+  NRLMSIS 2.1 on the 24 h SGP4 track of the TLE from t0_epoch (2026-08-20), 30 s steps, read from the
+  NRLMSIS output file shipped beside this case (made with pymsis by c2o_orbenv.generate). Ap 15.
+  Erosion yields: the BANKS2004 set that D3 uses. The forecast uses the global-mean table (no
+  pymsis needed); set forecast.source: pymsis to repeat D3's seasonal method exactly.
+track: {orbit: eosat1, hours: 24, step: "30 s"}
+duration: "2 yr"
+source: file
+file: eosat1_msis_track.csv
+ap: 15
+f107: [70, 140, 200]
+wings: true
+forecast:
+  swpc: [predicted_f10.7, high75_f10.7, low75_f10.7]
+  start: "2026-08"
+  months: 24
+  source: table
+materials: [Kapton H, polyethylene, Mylar D, FEP Teflon]
+yield_set: banks2004
+thickness: "25 um"
+cira_check: {altitude: "513 km", o_mass_fraction: 0.9, f107: 140}
+limits:
+  - {material: Kapton H, face: "+X (ram)", f107: 140, max: "25 um"}   # 1 mil Kapton outer layer

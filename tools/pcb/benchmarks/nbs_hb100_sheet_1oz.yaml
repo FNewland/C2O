@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: nbs-hb100-sheet-1oz
+title: Sheet resistance of 35 um copper at 20 degC from the IACS resistivity
+method: c2o_pcb.benchfns:sheet_resistance_mohm
+inputs: {thickness_m: "35 um"}
+input_dims: {thickness_m: length}
+output_unit: ""
+expected: 0.49260
+tolerance: {abs: 0.00001}
+citation: "NBS Handbook 100, Copper Wire Tables, 1966: IACS resistivity 0.017 241 ohm mm2/m at 20 degC (1/58), temperature coefficient 0.00393 /degC; R_sq = rho / t (closed form), in mohm per square"
+url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+date_checked: 2026-12-04
+status: V
+note: "0.017241e-6 / 35e-6 = 0.49260 mohm/sq."

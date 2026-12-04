@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: d2_rid_open_at_cdr
+title: RID actions expected open at CDR (26 minor tau 6 wk, 8 major tau 14 wk, 35 wk)
+method: c2o_review_pack.benchfns:rid_expected_open
+inputs:
+  n_minor: 26
+  tau_minor: 6
+  n_major: 8
+  tau_major: 14
+  t: 35
+expected: 0.733
+tolerance:
+  abs: 0.0005
+citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (E9-2 RID model, open_at_cdr
+  0.7328)
+date_checked: '2026-12-04'
+status: consistency
+note: No published case exists for this planning model; the method is labelled engineering estimate.

@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: nist-r-awg24-75c
+title: Copper resistance, AWG 24 at 75 C (ohm/km)
+method: c2o_harness.benchfns:resistance_ohm_per_km
+inputs:
+  awg: 24
+  temp_c: 75
+output_unit: ''
+expected: 102
+tolerance:
+  abs: 0.5
+citation: 'NIST Handbook 100, Copper Wire Tables (1966), Table 11 (ohms per kilometer,
+  AWG 24, 75 C: 102)'
+url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+date_checked: '2026-12-04'
+status: V
+note: "ASTM B258 diameter (AWG law rounded to 0.1 mil, NIST HB100 \xA73) and annealed-copper\
+  \ resistivity 1.7241e-8 ohm m with 0.00393 /K; tolerance = rounding of the printed\
+  \ value"

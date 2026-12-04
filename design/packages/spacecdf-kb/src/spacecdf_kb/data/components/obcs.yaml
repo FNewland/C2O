@@ -7,6 +7,7 @@ components:
     name: NanoMind A3200
     manufacturer: GomSpace
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.024              # 24 g (datasheet)
     dimensions_mm: [65, 40, 7.1]
     form_factor: GomSpace 65x40 module   # mounts in a P60 dock slot (X3) or a NanoDock (PC/104)
@@ -37,6 +38,7 @@ components:
     name: iOBC
     manufacturer: ISISPACE
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.060
     dimensions_mm: [96, 90, 12]
     form_factor: PC/104
@@ -59,6 +61,7 @@ components:
     name: OBC
     manufacturer: Endurosat
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.055
     dimensions_mm: [96, 90, 10]
     form_factor: PC/104
@@ -81,6 +84,7 @@ components:
     name: iX5-100
     manufacturer: Unibap
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.300
     dimensions_mm: [96, 90, 30]
     form_factor: PC/104
@@ -104,6 +108,7 @@ components:
     name: CubeComputer
     manufacturer: CubeSpace
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.050
     dimensions_mm: [96, 90, 10]
     form_factor: PC/104
@@ -126,6 +131,7 @@ components:
     name: SatBus OBC
     manufacturer: NanoAvionics
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.075
     dimensions_mm: [96, 90, 12]
     form_factor: PC/104
@@ -148,6 +154,7 @@ components:
     name: NanoMind HP MK3
     manufacturer: GomSpace
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.240
     dimensions_mm: [95, 95, 31.5]
     cost_keur: 45
@@ -167,6 +174,7 @@ components:
     name: OBC Type I
     manufacturer: Endurosat
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.058
     form_factor: PC/104
     cost_keur: 10
@@ -186,6 +194,7 @@ components:
     name: NanoMind Z7000
     manufacturer: GomSpace
     category: obc
+    cgp: {status: not_listed}
     mass_kg: 0.077        # 76.8 g PCB + shield (28.7 g PCB only)
     dimensions_mm: [65, 40, 6.5]
     cost_keur: 20         # (est.) not published

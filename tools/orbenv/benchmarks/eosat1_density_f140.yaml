@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: eosat1-density-513-f140
+title: "Global-mean density at 513 km, F10.7 140, Ap 15 (shipped table)"
+method: c2o_orbenv.benchfns:table_density
+inputs: {h: "513 km", f107: 140.0}
+input_dims: {h: length}
+output_unit: ""
+expected: 5.54e-13
+tolerance: {rel: 0.001}
+citation: "consistency with books/D3 NUMBERS R14.1 and N10-05 (5.536e-13 kg/m3)"
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: lyons-tmr-optimum-modules-1000
+title: Partitioned TMR with imperfect voters (R0 = e^-1, Rv = 0.999), optimum number of modules
+method: c2o_fpga_flow.benchfns:tmr_partitioned_optimum
+inputs: {r0: 0.36787944117144233, r_voter: 0.999, output: modules}
+expected: 1000
+tolerance: {rel: 0.01}
+citation: 'R. E. Lyons and W. Vanderkulk, "The Use of Triple-Modular Redundancy to Improve Computer Reliability", IBM Journal of Research and Development 6(2), April 1962, pp. 200-209, text after Eq. (7) (optimum m = 1000)'
+url: https://course.ccs.neu.edu/csg712/resources/Lyons-Vanderkulk-62.pdf
+date_checked: 2026-12-04
+status: V
+note: "The paper gives the optimum to one significant figure; direct search gives 996 (the maximum is flat)."

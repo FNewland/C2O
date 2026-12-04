@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: markley-mortari-2000-cov-cross
+title: "QUEST covariance across the boresight, five-star tracker scenario (arcsec2)"
+method: c2o_gnc_lab.benchfns:star_tracker_covariance
+inputs: {c: 0.997121, s: 0.07584, sigma: "6 arcsec", axis: 1}
+input_dims: {sigma: angle}
+output_unit: ""
+expected: 7.2
+tolerance: {abs: 0.05}
+citation: "Markley, F. L. and Mortari, D., New Developments in Quaternion Estimation from Vector Observations, Richard H. Battin Astrodynamics Symposium, College Station TX, 20-21 March 2000, NASA preprint NTRS 20000034107, Eq. (88) (star-tracker scenario, Eq. (87) vectors, 6 arcsec per axis)"
+url: https://ntrs.nasa.gov/citations/20000034107
+date_checked: 2026-12-04
+status: V
+note: "The tool gives 7.217 arcsec2; published to one decimal."

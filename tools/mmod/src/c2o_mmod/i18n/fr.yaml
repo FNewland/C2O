@@ -1,0 +1,114 @@
+mmod.checks: Vérifications
+mmod.pass: conforme
+mmod.fail: ÉCHEC
+mmod.result: Résultat
+mmod.notes: Remarques
+mmod.numbers_written: "Lignes NUMBERS écrites dans {path}"
+mmod.figure_written: "figure écrite dans {path}"
+mmod.title.flux: Flux de météoroïdes et de débris
+mmod.title.ble: Diamètres critiques d'une paroi simple
+mmod.title.risk: Risque d'impact MMOD
+mmod.table.flux: Flux cumulé
+mmod.table.faces: Facteurs par face
+mmod.table.ble: Diamètres critiques
+mmod.table.risk: Nombre attendu de perforations et probabilité de non-perforation
+mmod.table.risk_faces: Nombre attendu de perforations par face
+mmod.col.d_mm: d (mm)
+mmod.col.debris_tumbling: "débris, plaque en culbute (m⁻² an⁻¹)"
+mmod.col.debris_normal: "débris, normal au flux (m⁻² an⁻¹)"
+mmod.col.grun_plate: "Grün, plaque à 1 UA (m⁻² an⁻¹)"
+mmod.col.grun_corrected: "Grün × G × ξ (m⁻² an⁻¹)"
+mmod.col.face: face
+mmod.col.area_m2: aire (m²)
+mmod.col.unblocked: fraction non masquée (météoroïdes)
+mmod.col.debris_factor: facteur de face (débris)
+mmod.col.wall_mm: paroi (mm)
+mmod.col.dc_debris: d_c débris, incidence normale (mm)
+mmod.col.dc_met: d_c météoroïde, incidence normale (mm)
+mmod.col.n_debris: N débris
+mmod.col.n_met: N météoroïdes
+mmod.col.n_total: N total
+mmod.col.pnp: P_NP
+mmod.col.dc_proj: "{name}, {mode} (mm)"
+mmod.mode.perforation: perforation
+mmod.mode.detached_spall: écaillage détaché
+mmod.mode.incipient_spall: écaillage naissant
+mmod.row.G: Facteur de focalisation gravitationnelle G des météoroïdes
+mmod.row.xi: Facteur moyen d'écrantage terrestre ξ
+mmod.row.debris_flux: "Flux de débris, plaque en culbute, d ≥ {d} mm"
+mmod.row.grun_flux: "Flux de météoroïdes de Grün, plaque à 1 UA, d ≥ {d} mm"
+mmod.row.pib: "Flux normal « particule dans une boîte », d > {d} mm"
+mmod.row.dcrit: "Diamètre critique, {mode}, {name}, {t} mm {material}"
+mmod.row.n: "Nombre attendu d'événements ({mode}), paroi de {t} mm"
+mmod.row.pnp: "P_NP, paroi de {t} mm"
+mmod.row.t_pnp: "Épaisseur de paroi pour P_NP {p}"
+mmod.row.wing: "Impacts sur les ailes d ≥ {d} mm (deux ailes, deux faces)"
+mmod.row.p_impact: "P(impact de débris d ≥ {d} mm) sur la durée d'exposition"
+mmod.check.pib: flux « particule dans une boîte » à moins d'un facteur 3 du modèle de débris
+mmod.check.pnp_min: "P_NP à {t} mm ≥ {value}"
+mmod.check.p_impact_max: "P(impact de débris d ≥ {d} mm) ≤ {value}"
+mmod.note.screening: "[TRI] estimation d'ingénierie NASA-90 : utiliser ORDEM 3.x ou MASTER-8 pour clore une exigence"
+mmod.note.bfly: "Table d'azimut ORDEM BFLY : élévation regroupée, arrivées prises dans le plan horizontal local"
+mmod.note.speed: "la vitesse de {v} km/s dépasse les 8 km/s validés pour l'équation de Cour-Palais (JSC-64399, tableau 4-1) : extrapolation"
+mmod.note.angle: "angles d'impact supérieurs à 45° : l'équation surestime légèrement la pénétration (JSC-64399, tableau 4-1)"
+mmod.axis.diameter: Diamètre de la particule (mm)
+mmod.axis.flux: Flux cumulé (m⁻² an⁻¹)
+mmod.axis.thickness: Épaisseur de paroi (mm)
+mmod.axis.pnp: Probabilité de non-perforation
+mmod.legend.debris: débris, normal au flux
+mmod.legend.met: météoroïdes, avec focalisation et écrantage
+mmod.import.summary: "{source} : {n} lignes, de {d0:.3g} à {d1:.3g} m"
+mmod.validate.title: Cas de validation de c2o_mmod
+mmod.validate.generated: "Produit par `c2o-mmod validate --report md --write` (c2o_mmod {version}) le {date} avec Python {py}, numpy {np}. Ne pas modifier à la main : relancer la commande."
+mmod.validate.status_legend: "Colonne d'état : **V** = page source lue à la date indiquée; **closed form** = résultat analytique; **consistency** = accord avec une valeur publiée par books/D3 (calculée indépendamment par ses scripts d'analyse)."
+mmod.validate.benchmarks: Fichiers de référence (benchmarks/*.yaml)
+mmod.validate.methods: État des méthodes
+mmod.validate.method: Méthode
+mmod.validate.cases: Cas de référence
+mmod.validate.status: État
+mmod.validate.routes: Vérifications par une voie indépendante (tests)
+mmod.validate.findings: Constats, points ouverts et sources non reproduites
+mmod.status.validated: "validée ({ids})"
+mmod.status.estimate: estimation d'ingénierie
+mmod.data.ok: "{name} : SHA-256 conforme"
+mmod.data.bad: "{name} : SHA-256 NON CONFORME"
+mmod.validate.quantity: Grandeur
+mmod.validate.second_route: Seconde voie
+mmod.validate.test: Essai
+mmod.route.1.q: Flux de Grün
+mmod.route.1.r: tableau J-5 de l'ECSS aux 30 masses, à l'arrondi à 3 chiffres près; diamètres à 2,5 g/cm3
+mmod.route.2.q: Fraction non masquée par face
+mmod.route.2.r: facteur de forme plaque-sphère (c2o_core.orbit, forme fermée) comparé à la grille 400 x 800 de books/D3; limites 1 (zénith) et cos² η (nadir); la moyenne sur des normales aléatoires vaut (1 + cos η)/2
+mmod.route.3.q: Masse et diamètre
+mmod.route.3.r: aller-retour; l'intervalle sans densité cohérente entre 2,67 et 3,37 mm est traité comme dans books/D3
+mmod.route.4.q: NASA-90
+mmod.route.4.r: forme de H(d) du TM-4527 (0,637², racine carrée à l'extérieur) comparée à la forme SPENVIS; fonction du script du livre sur 41 tailles x 3 altitudes x 3 années
+mmod.route.5.q: Facteur 4 de la plaque en culbute
+mmod.route.5.r: aire projetée moyenne d'une plaque à une face orientée au hasard (A/4) par Monte-Carlo
+mmod.route.6.q: Particule dans une boîte
+mmod.route.6.r: '1,2 million d''objets > 1 cm de l''ESA-SER2025 entre 200 et 2000 km comparés à NASA-90 à 1 cm (D3, tableau C.5 M3 : rapport 1,74, à moins d''un facteur 3)'
+mmod.route.7.q: Cour-Palais
+mmod.route.7.r: aller-retour de l'inversion k P∞(d_c) = t pour trois modes d'endommagement; lois d'échelle t^(18/19) et (V cos θ)^(-12/19); branche du rapport de densités; les propriétés de l'Al 1100 donnent un t/d conservateur
+mmod.route.8.q: Sommes par face
+mmod.route.8.r: 'ch15_mmod.out.json et ch15_problems.out.json de books/D3 : chaque face, chaque épaisseur, ailes, A_eff, probabilités (5e-6 en relatif)'
+mmod.route.9.q: Poisson
+mmod.route.9.r: exp(-N) plus la somme des termes de Poisson k ≥ 1 vaut 1; limite pour N petit 1 - P ≈ N
+mmod.route.10.q: Angles des météoroïdes, conjoint et séparable
+mmod.route.10.r: identiques sur la face zénith; face nadir comparée à une quadrature en θ sur [η, π/2]
+mmod.route.11.q: Importation ORDEM
+mmod.route.11.r: des fichiers SIZEFLUX et BFLY synthétiques écrits à partir de NASA-90 redonnent le N analytique à 0,5 % et 1 % près; lecteur vérifié sur les lignes imprimées dans le guide d'utilisation d'ORDEM 3.1
+mmod.route.12.q: Altitude géodésique moyenne
+mmod.route.12.r: 'trace SGP4 du TLE d''EOSAT-1, 24 h au pas de 30 s : 505,76 km (D3 NUMBERS H1 : 505,8 km)'
+mmod.route.13.q: Cas limite de la phase A de SpaceCDF
+mmod.route.13.r: densité de spacecdf-common physics/debris.py entre 400 et 600 km convertie en flux et comparée à NASA-90 (constat 8)
+mmod.finding.1: '**Angles des météoroïdes traités séparément (books/D3 ch15_mmod.py).** D3 multiplie le flux moyenné sur l''hémisphère au-dessus du diamètre critique par la fraction non masquée de chaque face. L''intégrale conjointe exacte (option par défaut de l''outil, `angle: joint`) donne 6,8 % de perforations par météoroïdes de plus à 1,5 mm (faces latérales +9 %, face nadir -92 %). Le N total augmente de 0,6 % (4 mm) à 2,2 % (0,5 mm) : P_NP 0,937 au lieu de 0,938 à 1,5 mm, 0,324 au lieu de 0,332 à 0,5 mm, 3,12 mm au lieu de 3,11 mm pour P_NP 0,99. C''est peu devant l''incertitude des modèles de tri, mais cela change le troisième chiffre imprimé dans le livre. L''exemple EOSAT-1 fixe `angle: separable` pour reproduire le livre.'
+mmod.finding.2: '**Facteur K du mouvement du véhicule omis.** L''équation C-15 de l''ECSS multiplie le flux de météoroïdes par K (1,09 à 400 km, 1,08 à 800 km, tableau J-6) et utilise le G_bar pondéré par les vitesses (2 % au-dessus de la forme fermée de SPENVIS). D3 suit SPENVIS (G en forme fermée, sans K), soit 10 % sous l''ECSS pour les météoroïdes à 505,8 km. L''option `focusing: ecss_table` applique le tableau J-6.'
+mmod.finding.3: '**Masse volumique des météoroïdes.** L''annexe J de l''ECSS convertit les masses avec 2,5 g/cm3; D3 utilise la masse volumique par morceaux de SPENVIS (2,0 / 1,0 / 0,5 g/cm3) qui, aux tailles perforantes (1,0 g/cm3), met 2,5 fois moins de masse dans un diamètre donné. Les deux sont publiées; le fichier de cas choisit (`mass_density`).'
+mmod.finding.4: '**Vérification par la figure 4-2 du JSC-64399 (D3, tableau C.5 M2).** Les photographies portent sur des cibles en Al 1100; D3 et le cas de référence utilisent les propriétés de l''Al 6061-T6 (BHN 95), qui donnent t/d = 3,2 à la perforation et 3,9 à l''écaillage détaché, en accord avec les photographies. Avec les propriétés de l''Al 1100-H14 (BHN 32), l''équation donne t/d = 4,2 : conservatrice, comme doit l''être une équation de conception. Le cas de référence montre que la mise en œuvre est juste; l''accord à BHN 95 est en partie fortuit.'
+mmod.finding.5: '**Facteur d''écrantage du tableau J-6 de l''ECSS.** Les équations C-13/C-14 telles qu''imprimées donnent 0,647 à 400 km et 0,715 à 800 km; le tableau imprime 0,63 et 0,70. L''outil applique les équations; l''écart de 0,015 à 0,017 est [À CONFIRMER] dans l''ECSS-E-ST-10-04C Rev.1.'
+mmod.finding.6: '**Rayon terrestre et grille.** D3 utilise 6378,137 km dans G et η alors que SPENVIS et l''ECSS définissent 6378 km (effet inférieur à 5e-6 en relatif), et sa grille 400 x 800 donne 0,1147 pour la fraction non masquée de la face nadir alors que la forme fermée cos² η donne 0,1144 (D3 R15.2 imprime 0,115).'
+mmod.finding.7: '**Altitude.** D3 calcule à 505,8 km, altitude géodésique WGS-84 moyenne de la trace du TLE (NUMBERS H1); orbit.yaml indique 513 km par rapport à une sphère de 6371 km. L''option `altitude_from_tle: true` recalcule 505,76 km.'
+mmod.finding.8: '**Densité de débris de la phase A de SpaceCDF.** `physics/debris.py` de spacecdf-common donne 5e-8 objets/km3 entre 400 et 600 km, étiquetés « > 1 cm (MASTER-8) ». Converti en flux à 10 km/s, cela donne 1,6e-5 m-2 an-1, à moins d''un facteur 1,3 de NASA-90 à 10 cm (1,9e-5) et 11 fois sous NASA-90 à 1 cm (1,7e-4). L''étiquette devrait vraisemblablement indiquer > 10 cm.'
+mmod.finding.9: '**NASA-90 n''a pas de cas de référence ouvert réussi.** Les valeurs publiées de NASA-90 n''existent que sous forme de figures (TM-100471 fig. 2, TM-4527 fig. 7-2). Par rapport à MASTER-2005 (ECSS, tableaux J-2 et J-3), l''écart va d''un facteur 0,07 à 16 selon la taille et l''orbite (1,1 à 1 cm, 800 km). Chaque résultat NASA-90 porte la mention [TRI] et ses lignes NUMBERS sont de type `estimated`.'
+mmod.finding.10: '**Points ouverts (impossibles à exécuter ici).** Cas d''exemple d''ORDEM 3.1 (Vavrin et al., 2019; entente d''utilisation) et exécution d''exemple de MASTER-8 (licence ESA SDUP) : D3, tableau C.5 M4, M5. Les lecteurs ORDEM suivent les figures 3-1 et 3-3 du guide d''utilisation et ont été vérifiés sur les lignes imprimées dans ces figures et sur des fichiers synthétiques de même présentation, jamais sur un fichier écrit par ORDEM. Importation de NASA MEM 3 : non réalisée.'
+mmod.status.consistency: "cohérente avec books/D3 (pas de cas de référence ouvert; l'entrée de débris est NASA-90, une estimation d'ingénierie)"

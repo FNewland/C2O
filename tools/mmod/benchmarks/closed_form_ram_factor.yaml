@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: closed-form-ram-factor
+title: 'Ram-face debris factor, azimuth uniform within +-90 deg: 2/pi'
+method: c2o_mmod.benchfns:face_factor_ram
+inputs:
+  half_width_rad: 90 deg
+input_dims:
+  half_width_rad: angle
+output_unit: ''
+expected: 0.6366197723675814
+tolerance:
+  abs: 0.0005
+citation: 'closed form: (1/pi) int cos a da over [-pi/2, pi/2] = 2/pi'
+date_checked: '2026-12-04'
+status: closed form
+note: Grid mean on D3's 3601-point inclusive grid (0.636443).

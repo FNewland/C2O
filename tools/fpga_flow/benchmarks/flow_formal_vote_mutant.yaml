@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-formal-voter-mutant-fail
+title: "SymbiYosys: voter without the (b & c) term is refuted (0 = FAIL)"
+method: c2o_fpga_flow.benchfns:formal_pass
+inputs: {sby: vote.sby, task: mutant}
+expected: 0
+tolerance: {abs: 0}
+citation: "closed form: a = x, b = c = y with x != y gives y on a correct voter, (x & y) on the mutant"
+date_checked: 2026-12-04
+status: closed form

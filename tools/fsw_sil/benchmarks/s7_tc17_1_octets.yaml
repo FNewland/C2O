@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s7-tc17-1-octets
+title: "EOSAT-1 TC[17,1] length"
+method: c2o_fsw_sil.benchfns:tc_octets
+inputs: {apid: 1, service: 17, subtype: 1, seq: 1, profile: eosat1}
+output_unit: ""
+expected: 11
+tolerance: {abs: 0}
+citation: "consistency with books/S7-flight-software NUMBERS.md 5-1 (11 octets)"
+date_checked: 2026-12-04
+status: consistency

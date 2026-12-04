@@ -1,0 +1,31 @@
+# Closed-form fits to the IPC-2152 (2009) trace current/temperature charts.
+# dT [K] = K * I[A]^a * W[mil]^b * Th[mil]^c
+# Only the published coefficients are held here; the IPC-2152 charts (copyright IPC) are not.
+schema: c2o.pcb.fits/1
+document: "Brooks, D. G. and Adam, J., Trace Currents and Temperatures Revisited, UltraCAD Design, April 2015 (edited 2015-07-20)"
+url: https://mathscinotes.com/wp-content/uploads/2016/06/pcbtempr.pdf
+date_checked: 2026-12-04
+units: "dT in K (degC rise), I in A, W and Th in mil; Th of 1 oz = 1.378 mil (the paper's worked
+  example, 2 oz external 100 mil 10 A 'just under 40' degC, is reproduced with that thickness)"
+note: "Status V = coefficient read in the paper on the date above. Status C = the paper prints two
+  different values (Table 3-1 against Appendix 6) or a range; the tool uses the value stated in
+  'used' and flags every result [TO CONFIRM]."
+fits:
+  - {environment: external, K: 215.3, a: 2.0, b: -1.15, c: -1.0, clause: "Eq. 3-2", status: V}
+  - {environment: internal, weight_oz: 0.5, width_mil: 20, K: 130, a: 2.0, b: -1.10, c: -1.52, clause: "Table 3-1, App. 6", status: V}
+  - {environment: internal, weight_oz: 0.5, width_mil: 50, K: 125, a: 2.0, b: -1.10, c: -1.52, clause: "Table 3-1, App. 6", status: V}
+  - {environment: internal, weight_oz: 0.5, width_mil: 100, K: 110, a: 2.0, b: -1.10, c: -1.52, clause: "Table 3-1, App. 6", status: V}
+  - {environment: internal, weight_oz: 1.0, K: 200, a: 1.9, b: -1.10, c: -1.52, clause: "Table 3-1", status: V}
+  - {environment: internal, weight_oz: 2.0, K: 300.3, a: 2.0, b: -1.15, c: -1.52, clause: "Table 3-1, App. 6", status: V}
+  # 3 oz internal: Table 3-1 prints K 225-300 and App. 6 a width-dependent K from 200 to 300;
+  # used: 300 (the largest, hottest).
+  - {environment: internal, weight_oz: 3.0, K: 300, a: 1.9, b: -1.15, c: -1.52, clause: "Table 3-1 (K 225-300)", status: C}
+  # Vacuum: Table 3-1 prints the thickness exponent as +1.52, App. 6 as -1.52; used: -1.52.
+  # IPC-2152 has no 1 oz vacuum data; 1 oz is bracketed by 0.5 and 2 oz (hotter result kept).
+  - {environment: vacuum, weight_oz: 0.5, width_mil: 100, K: 210, a: 1.9, b: -1.10, c: -1.52, clause: "Table 3-1, App. 6", status: C}
+  - {environment: vacuum, weight_oz: 0.5, width_mil: 150, K: 215, a: 1.9, b: -1.10, c: -1.52, clause: "App. 6", status: C}
+  - {environment: vacuum, weight_oz: 0.5, width_mil: 200, K: 225, a: 1.9, b: -1.10, c: -1.52, clause: "App. 6", status: C}
+  - {environment: vacuum, weight_oz: 0.5, width_mil: 500, K: 235, a: 1.9, b: -1.10, c: -1.52, clause: "App. 6", status: C}
+  - {environment: vacuum, weight_oz: 2.0, K: 480, a: 1.9, b: -1.10, c: -1.52, clause: "Table 3-1, App. 6", status: C}
+  # 3 oz vacuum: Table 3-1 width exponent -1.15, App. 6 -1.10; used: -1.15 (hotter for W > 1 mil).
+  - {environment: vacuum, weight_oz: 3.0, K: 460, a: 1.95, b: -1.15, c: -1.52, clause: "Table 3-1", status: C}

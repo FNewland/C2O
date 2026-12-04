@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-gnc_lab"
+version = "0.1.0"
+description = "C2O tool T24: attitude and orbit determination and control software design and test (estimators, control laws, orbit determination, closed-loop and Monte Carlo simulation, simulator export) for volumes S4 and S5."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "c2o-adcsbud", "numpy", "scipy", "pyyaml", "matplotlib", "sgp4"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+basilisk = ["bsk>=2.12"]
+
+[project.scripts]
+c2o-gnc_lab = "c2o_gnc_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_gnc_lab = ["data/*.yaml", "data/*.txt", "data/*.dat", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

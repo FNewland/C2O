@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: d2_rid_t90
+title: Weeks to close 90 % of the PDR RID actions
+method: c2o_review_pack.benchfns:rid_t90
+inputs:
+  n_minor: 26
+  tau_minor: 6
+  n_major: 8
+  tau_major: 14
+expected: 18.29
+tolerance:
+  abs: 0.01
+citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (t90 18.29 weeks on a 0.01-week
+  grid)
+date_checked: '2026-12-04'
+status: consistency

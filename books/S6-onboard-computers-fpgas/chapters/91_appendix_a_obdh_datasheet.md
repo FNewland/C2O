@@ -101,7 +101,7 @@ This appendix collects every configuration value S6 uses for EOSAT-1's on-board 
 | SEE parameters | GR712RC SRAM σsat 1.6 × 10⁻⁸ cm²/bit; physics rate per Chapter 7 | [EXTENSION E5]; [Sturesson-2011] | 7, 8 |
 | Buses | dual CAN 1 Mbit/s, ECSS-E-ST-50-15C; RS-422 2 Mbit/s to payload; no SpaceWire | [EXTENSION E6], E6-a…c | 6 |
 | Oscillator | TCXO, 12 ppm nominal, ±4 ppm (1σ) | [EXTENSION E7]; obdh.yaml | 9 |
-| Payload-interface FPGA | flash FPGA, RTG4 class; 95.94 Mbit/s focal-plane stream | [EXTENSION E8], refined in Ch 10 | 10, 11 |
+| Payload-interface FPGA | flash FPGA, RTG4 class (US origin; TID > 100 krad(Si), below ECL 5504.2.g; record the maker's ECCN before procurement); 95.94 Mbit/s focal-plane stream | [EXTENSION E8], refined in Ch 10; [RTG4] | 10, 11 |
 | Lab target | Lattice iCE40 UP5K (not flight) | [EXTENSION E9] | 12 |
 | Board | 8-layer PC/104-style board; core supply switched (LDO would exceed 3 W); unit rating −40…+85 °C | [EXTENSION E10, E10-a…d] | 13 |
 | Power tree and latch-up protection | per-branch protection below the rail switch | [EXTENSION E11] | 8, 13 |

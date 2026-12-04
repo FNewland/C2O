@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d4-t10-2-prop-0p536
+title: EOSAT-1 prop line worst steady current at its 26.1 V shed level (D4 Table 10.2)
+method: c2o_pcb.benchfns:pdm_line_worst_current_a
+inputs: {line: prop}
+output_unit: ""
+expected: 0.536
+tolerance: {abs: 0.0005}
+citation: "consistency with books/D4-product-assurance-reliability Ch. 10 Table 10.2 (prop 14.0 W at 26.1 V, 0.536 A; trip ratio 1.49), via examples/eosat1/pdm_powertree.yaml"
+date_checked: 2026-12-04
+status: consistency

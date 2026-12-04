@@ -1,0 +1,15 @@
+schema: c2o.fsw_sil.budget/1
+title: "EOSAT-1 boot-set HK (SIDs 1, 11) at the packet layer: EOSAT-1 dialect vs full PUS-C headers"
+source: >-
+  hk_structures.yaml (SID 1 every 1 s, SID 11 every 30 s); simulation.yaml default_enabled_sids [1, 11];
+  ttc.yaml tm_rate_tiers (SAFE 1 kbit/s, LOW 16 kbit/s).
+sids: [1, 11]
+profiles: [eosat1, pus-c]
+tier_bps: 1000
+tier_name: SAFE
+checks: {max_fraction_of_tier: 1.0}
+expected:
+  sid1_eosat1_octets: {value: 105, source: "S7 NUMBERS per-SID sizes"}
+  sid11_eosat1_octets: {value: 29, source: "S7 NUMBERS 5-27"}
+  sid1_eosat1_bps: {value: 840, tol: 1.0e-9, source: "S7 NUMBERS SID 1 share 840 bit/s"}
+  total_eosat1_bps: {value: 847.7, tol: 0.05, source: "S7 NUMBERS H1b 847.7 bit/s"}

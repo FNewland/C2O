@@ -1,0 +1,34 @@
+schema: c2o.orbenv.erosion_yields/1
+# Atomic-oxygen erosion yields E_y (volume lost per incident O atom) in 1e-24 cm^3/atom.
+# Two sets. "misse2" is the newer flight measurement and the default of the tool;
+# "banks2004" holds the values books/D3 Chapter 10 uses, so that the volume's numbers
+# are reproduced exactly. They differ most for FEP (0.037 vs 0.200).
+unit: "1e-24 cm3/atom"
+sets:
+  misse2:
+    source: "Banks, B. A., Backus, J. A., de Groh, K. K., Atomic Oxygen Erosion Yield Predictive Tool for Spacecraft Polymers in Low Earth Orbit, NASA/TM-2008-215490, December 2008, Table I (MISSE 2 PEACE, 3.95 yr on the ISS, fluence 8.43e21 atoms/cm2) and Table II (densities)"
+    url: https://ntrs.nasa.gov/citations/20090011780
+    checked: 2026-12-04
+    status: V
+    note: "'>' entries in Table I (sample eroded through) are lower bounds; flagged lower_bound: true."
+    materials:
+      Kapton H:      {ey: 3.00, density_g_cm3: 1.4273}
+      Kapton HN:     {ey: 2.81}
+      polyimide CP1: {ey: 1.91}
+      Upilex-S:      {ey: 0.922}
+      PMR-15:        {ey: 3.02, lower_bound: true}
+      polyethylene:  {ey: 3.74, lower_bound: true}
+      Mylar:         {ey: 3.01, density_g_cm3: 1.3925}
+      FEP Teflon:    {ey: 0.200, density_g_cm3: 2.1443}
+      PTFE:          {ey: 0.142}
+  banks2004:
+    source: "Banks, B. A., de Groh, K. K., Miller, S. K., Low Earth Orbital Atomic Oxygen Interactions with Spacecraft Materials, NASA/TM-2004-213400, 2004, Table 1 (as read by books/D3 SOURCES.md BANKS2004)"
+    url: https://ntrs.nasa.gov/citations/20040191331
+    checked: 2026-12-01
+    status: V
+    note: "Values as used by books/D3 analysis/ch10_ao_fluence.py (EY); checked against Table 1 of the report by books/D3 (SOURCES.md entries 44 and the Ch. 10 verification note: Kapton H 3.0, Mylar D 3.0, polyethylene 3.97, FEP 0.03-0.05 and 0.037). Not re-read for this tool."
+    materials:
+      Kapton H:     {ey: 3.0}
+      polyethylene: {ey: 3.97}
+      Mylar D:      {ey: 3.0}
+      FEP Teflon:   {ey: 0.037}

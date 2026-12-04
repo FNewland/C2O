@@ -1,0 +1,22 @@
+schema: c2o.pcb.traces/1
+title: EOSAT-1 PDM-A trace widths and net classes, 10 K rise in vacuum
+note: >
+  Design currents come from pdm_powertree.yaml (every load at its own worst case, D4 Ch. 10
+  Table 10.2 method). Track lengths are a first layout estimate [ASSUMPTION A-PCB-7]. The
+  ambient of the conductor is the +60 degC OBC/PDM alarm limit (tcs.yaml, D4 assumption A9-1).
+  Drop limit 50 mV per path [ASSUMPTION A-PCB-8: 0.2 % of the 24.0 V minimum bus]; minimum
+  track 0.15 mm [ASSUMPTION A-PCB-11: a conservative class for a space PCB supplier].
+stackup: pdm_stackup.yaml
+powertree: pdm_powertree.yaml
+dt: "10 K"
+environment: vacuum
+ambient: "60 degC"
+via: {hole: "0.4 mm", plating: "25 um", diameter: "0.8 mm"}
+nets:
+  - {net: VBUS_IN, layer: L1, length: "15 mm", class: PWR_IN, clearance: "0.5 mm", max_drop: "50 mV"}
+  - {net: VBUS_PDM, layer: L6, length: "40 mm", class: PWR_BUS, clearance: "0.5 mm", max_drop: "50 mV"}
+  - {net: L_OBC, layer: L1, length: "60 mm", class: LINE_OBC, max_drop: "50 mV"}
+  - {net: L_TTC_TX, layer: L1, length: "60 mm", class: LINE_TTC_TX, max_drop: "50 mV"}
+  - {net: L_FPA_COOLER, layer: L6, length: "60 mm", class: LINE_FPA_COOLER, max_drop: "50 mV"}
+  - {net: L_PROP, layer: L6, length: "60 mm", class: LINE_PROP, max_drop: "50 mV"}
+  - {net: L_HTR_BAT, layer: L6, length: "60 mm", class: LINE_HTR_BAT, max_drop: "50 mV"}

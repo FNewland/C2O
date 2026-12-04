@@ -1,0 +1,48 @@
+schema: c2o.fpga_flow.devices/1
+# FPGA families and devices the flow wrapper knows. The code holds no device data:
+# cell names for counting resources and device capacities are read from here.
+# Status: V = read in the cited source on the date; C = to confirm; consistency =
+# equal to a value the place-and-route tool itself reports (nextpnr "available").
+families:
+  ice40:
+    synth: synth_ice40
+    pnr: nextpnr-ice40
+    pack: icepack
+    timing: icetime
+    cells:
+      lut4: [SB_LUT4]
+      ff: ["SB_DFF*"]
+      carry: [SB_CARRY]
+      bram: [SB_RAM40_4K]
+      spram: [SB_SPRAM256KA]
+      dsp: [SB_MAC16]
+    pnr_logic_resource: ICESTORM_LC
+devices:
+  up5k:
+    family: ice40
+    nextpnr_flag: --up5k
+    icetime_device: up5k
+    packages: {sg48: {user_io: 39}, uwg30: {user_io: 21}}
+    logic_cells: 5280
+    bram_4kbit: 30
+    spram_256kbit: 4
+    source: "Lattice Semiconductor, iCE40 UltraPlus Family Data Sheet, FPGA-DS-02008; S6 EXTENSION E9 (lab target); logic cells also reported by nextpnr-ice40 as ICESTORM_LC available"
+    status: consistency
+  hx8k:
+    family: ice40
+    nextpnr_flag: --hx8k
+    icetime_device: hx8k
+    packages: {ct256: {user_io: 206}}
+    logic_cells: 7680
+    bram_4kbit: 32
+    source: "Lattice Semiconductor, iCE40 LP/HX Family Data Sheet, FPGA-DS-02029"
+    status: C
+  hx1k:
+    family: ice40
+    nextpnr_flag: --hx1k
+    icetime_device: hx1k
+    packages: {tq144: {user_io: 95}}
+    logic_cells: 1280
+    bram_4kbit: 16
+    source: "Lattice Semiconductor, iCE40 LP/HX Family Data Sheet, FPGA-DS-02029"
+    status: C

@@ -14,6 +14,7 @@ components:
     name: ARTICA Deorbiting Sail
     manufacturer: NPC Spacemind
     category: deorbit_device
+    cgp: {status: not_listed}
     mass_kg: 0.210            # brochure 05/2025; web configs A 0.300 / B 0.260 / C 0.230
     dimensions_mm: [96, 90, 35]   # (est.) from 0.35U and PC/104 compatibility
     form_factor: 0.35U
@@ -52,6 +53,7 @@ components:
     name: ADEO-P
     manufacturer: HPS GmbH
     category: deorbit_device
+    cgp: {status: not_listed}
     mass_kg: 0.45
     dimensions_mm: [98, 98, 36]
     form_factor: 0.36U
@@ -79,6 +81,7 @@ components:
     name: ADEO-C
     manufacturer: HPS GmbH
     category: deorbit_device
+    cgp: {status: not_listed}
     mass_kg: 0.8
     dimensions_mm: [95, 95, 72]
     form_factor: 0.72U
@@ -104,6 +107,7 @@ components:
     name: CubeSat Terminator Tape
     manufacturer: Tethers Unlimited
     category: deorbit_device
+    cgp: {status: not_listed}
     mass_kg: 0.083
     dimensions_mm: [100, 83, 6.5]
     form_factor: end_plate
@@ -129,6 +133,7 @@ components:
     name: Spinnaker (2.4 m2 variant)
     manufacturer: Vestigo Aerospace
     category: deorbit_device
+    cgp: {status: not_listed}
     mass_kg: null
     power_w: null
     cost_keur: null
@@ -146,6 +151,7 @@ components:
     name: CanX-7 Drag Sail (reference, not for sale)
     manufacturer: UTIAS Space Flight Laboratory
     category: deorbit_device
+    cgp: {status: not_listed}
     mass_kg: null
     form_factor: 4 modules within a 3U bus
     power_w: null

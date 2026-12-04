@@ -1,0 +1,38 @@
+schema: c2o.harness.data/1
+# Harness test levels (handed to ait_kit as c2o.harness.ait_tests/1).
+
+nasa_std_8739_4a:
+  document: "NASA-STD-8739.4A, Workmanship Standard for Crimping, Interconnecting Cables, Harnesses, and Wiring, 30 June 2016, Change 4, 13 April 2022, Chapter 18"
+  url: https://standards.nasa.gov/sites/default/files/standards/NASA/A/4/nasa-std-87394a_w_change_4_0.pdf
+  checked: 2026-12-04
+  status: V
+  order:
+    clause: "18.3.2: order of tests continuity, DWV, IR"
+    value: [continuity, dwv, ir]
+  continuity:
+    clause: "18.3.3: point-to-point electrical continuity"
+  dwv:
+    clause: "18.3.4a-e: 1050 +/- 50 V rms 60 Hz, 1500 +/- 75 V dc, or the DWV of the connector, cable or wire datasheet, whichever is least; at least 5 s at no less than 500 V/s; leakage <= 1 mA; between each conductor and all others, each connector body, the shield, between shields, shield to connector body unless connected"
+    ac_rms_V: 1050.0
+    dc_V: 1500.0
+    dwell_s: 5.0
+    ramp_V_per_s: 500.0
+    leakage_max_A: 1.0e-3
+    note_dc_for_shielded: "18.3.4 note: harnesses with large capacitance (long runs, shielding) should use the dc option"
+  ir:
+    clause: "18.3.5: 500 +50/-0 V dc until a stabilised reading, not over 1 min; IR > 100 Mohm between each conductor and all others, the shield, each connector body, between shields, shield to connector body unless connected"
+    test_V: 500.0
+    min_ohm: 1.0e8
+    max_time_s: 60.0
+
+v1_x19:
+  document: "books/V1-assembly-integration-test EOSAT1_EXTENSIONS.md V1-X19 (bonding and isolation criteria, proposed) and Table 8.3"
+  status: project
+  bond_max_ohm: 0.010
+  isolation_min_ohm: 1.0e6
+  isolation_test_max_V: 50.0
+  single_point_closed_max_ohm: 0.010
+
+v1_table_8_1:
+  document: "books/V1 Chapter 8, Table 8.1: continuity below the conductor resistance plus contact allowance (C8.7: 0.5 m of AWG 24 gives 42 mohm)"
+  status: project

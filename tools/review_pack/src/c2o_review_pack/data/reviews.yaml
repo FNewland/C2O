@@ -1,0 +1,58 @@
+schema: c2o.review_pack.reviews/1
+source: >-
+  books/D2-space-systems-engineering Appendix E, Table E.2 (ECSS reviews from Phase 0 to Phase F,
+  objective in brief, nearest NASA review), which cites ECSS-M-ST-10C Rev.1 §4.4.3 and
+  NPR 7123.1D Appendix G. Objectives are D2's wording (CC BY 4.0).
+status: V
+date_checked: 2026-12-04
+note: >-
+  margin_phase is the phase letter under which a margin policy is read at the review. It follows
+  D2 Chapter 7 (SRR uses the Phase A system margin, PDR B, CDR C, AR D) and the se_trace EOSAT-1
+  budgets; a pack file may override it with phase:. The five questions are D2 Appendix E.4 ("what
+  every review asks of systems engineering"); every pack answers them in its first section.
+questions:
+  - {id: Q1, text: "Is the baseline under review identified?", section: baseline}
+  - {id: Q2, text: "Do the requirements still hold?", section: requirements}
+  - {id: Q3, text: "Do the budgets close with the margins this phase requires?", section: margins}
+  - {id: Q4, text: "What has been verified, and what remains?", section: vcd}
+  - {id: Q5, text: "What could still go wrong, and who owns it?", section: risks}
+reviews:
+  - {id: MDR, name: Mission definition review, phase: "end of 0", margin_phase: "0",
+     nasa: "Mission concept review (KDP A)",
+     objective: "Mission statement and need confirmed; mission requirements released"}
+  - {id: PRR, name: Preliminary requirements review, phase: "end of A", margin_phase: A,
+     nasa: "System requirements review (end of NASA Phase A)",
+     objective: "Concept feasible; preliminary technical specification and plans; concepts, model philosophy and verification approach selected"}
+  - {id: SRR, name: System requirements review, phase: "during B", margin_phase: A,
+     nasa: "Mission or system definition review (G-5)",
+     objective: "Updated technical specification released; preliminary design and verification programme assessed"}
+  - {id: PDR, name: Preliminary design review, phase: "end of B", margin_phase: B,
+     nasa: "PDR (G-6); KDP C follows",
+     objective: "Preliminary design verified against requirements; plans, product tree, WBS, specification tree and verification plan released"}
+  - {id: CDR, name: Critical design review, phase: "end of C", margin_phase: C,
+     nasa: "CDR (G-7); production readiness review (G-8) for series",
+     objective: "Design final; qualification status of critical processes; AIT and manufacturing planning released"}
+  - {id: QR, name: Qualification review, phase: "during D", margin_phase: D,
+     nasa: "No direct equivalent; system integration (G-9) and test readiness (G-10) reviews cover parts",
+     objective: "Verification shows design meets requirements with margin; waivers acceptable"}
+  - {id: AR, name: Acceptance review, phase: "end of D", margin_phase: D,
+     nasa: "System acceptance review (G-11)",
+     objective: "Product free of workmanship errors; acceptance data complete; delivery authorised"}
+  - {id: ORR, name: Operational readiness review, phase: "end of D", margin_phase: D,
+     nasa: "ORR (G-12)",
+     objective: "Operations procedures validated; teams ready; ground segment accepted"}
+  - {id: FRR, name: Flight readiness review, phase: "E, before launch", margin_phase: D,
+     nasa: "Flight readiness review (G-13)",
+     objective: "Flight and ground segments ready for launch"}
+  - {id: LRR, name: Launch readiness review, phase: "E, just before launch", margin_phase: D,
+     nasa: "Part of FRR and the launch provider's process",
+     objective: "Readiness of launcher, space and ground segments declared; launch authorised"}
+  - {id: CRR, name: Commissioning results review, phase: "E, after commissioning", margin_phase: E,
+     nasa: "Post-launch assessment review (G-14)",
+     objective: "Routine operations may start"}
+  - {id: ELR, name: End-of-life review, phase: "E, end of mission", margin_phase: E,
+     nasa: "Decommissioning review (G-17)",
+     objective: "Useful mission complete; disposal ready"}
+  - {id: MCR, name: Mission close-out review, phase: "end of F", margin_phase: E,
+     nasa: "Disposal readiness review (G-18) comes before disposal; no NASA review after it",
+     objective: "Disposal activities complete"}

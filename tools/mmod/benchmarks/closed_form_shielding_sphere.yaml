@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: closed-form-shielding-sphere
+title: Sphere-average visible fraction on a grid minus (1 + cos eta)/2 at 505.8 km (books/D3 Table C.5 M1)
+method: c2o_mmod.benchfns:shielding_sphere_grid_minus_closed
+inputs:
+  alt_m: 505.8 km
+input_dims:
+  alt_m: length
+output_unit: ''
+expected: 0.0
+tolerance:
+  abs: 1.0e-05
+citation: 'closed form: fraction of the sphere outside a cone of half-angle eta = (1 + cos eta)/2'
+date_checked: '2026-12-04'
+status: closed form

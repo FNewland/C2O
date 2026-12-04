@@ -10,8 +10,9 @@ Sections
   C8.2  Pointing and geolocation against USML XV(e)(10) (5 m CE90 from LEO) and the
         "0.02 deg per axis" wording of ITAR Supp. No. 1 to Part 126
   C8.3  Star tracker against USML XV(e)(16) (1 arcsec, 3 deg/s) and ECL 1-7.A.4.a (20 arcsec)
-  C8.4  Thruster and propulsion against XV(e)(12) / 9A515.h (667.23 N), the MT total-impulse
-        trigger (8.41e5 N s) and the Supp. No. 1 acceleration wording (0.1 g)
+  C8.4  Iodine electric thruster against USML XV(e)(11)(iv) (300 mN and 1500 s, or 15 kW) and the
+        Supp. No. 1 acceleration wording (0.1 g); C8.4m the earlier monopropellant against
+        XV(e)(12) / 9A515.h (667.23 N) and the MT total-impulse trigger (8.41e5 N s)
   C8.5  Rad-hard thresholds (ECL 5504.2.g; 9A515.d/.e) stated for comparison
   C8.6  Export-event timeline for the launch campaign [ASSUMPTION dates, from T-0]
   C8.7  Problem 8.4 (0.40 m SWIR imager) numbers
@@ -105,16 +106,44 @@ out["C8.3"] = {"nea_cross_arcsec": st["nea_cross_arcsec"], "nea_roll_arcsec": st
                "cross_within_20": st["nea_cross_arcsec"] <= 20.0, "roll_within_20": st["nea_roll_arcsec"] <= 20.0}
 
 # ------------------------------------------------------------- C8.4 thruster
-F = prop["thrust_bol_n"]
+# 2026-12-04: the baseline is an iodine gridded-ion thruster (L1-DR-21; S5 and prop.yaml).
+# Electric propulsion is checked against USML XV(e)(11)(iv): thrust > 300 mN AND Isp > 1500 s,
+# or input power > 15 kW. Both the EOSAT-1 operating point (prop.yaml) and the unit's published
+# maxima (ThrustMe NPT30-I2-1U brochure, read 2026-12-04, via docs/compliance/
+# EOSAT1_IODINE_BASELINE.md: 1.1 mN, 2400 s, 65 W) are compared. 9A515.h (mono/bipropellant
+# thrusters) does not apply.
+F = prop["thrust_n"]
+isp = prop["isp_s"]
+P_fire = prop["firing_power_w"]
+UNIT_MAX = {"thrust_N": 1.1e-3, "isp_s": 2400.0, "power_W": 65.0}          # [DS]
 m_wet = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
-isp_mean = (prop["isp_bol_s"] + prop["isp_eol_s"]) / 2
-I_tot = prop["propellant_mass_kg"] * isp_mean * G0
-acc = F / m_wet
-out["C8.4"] = {"thrust_N": F, "threshold_N": 667.23, "ratio": round(667.23 / F, 0),
-               "total_impulse_Ns": round(I_tot, 0), "MT_trigger_Ns": 8.41e5,
-               "impulse_ratio": round(8.41e5 / I_tot, 0),
-               "acceleration_m_s2": round(acc, 4), "acceleration_g": round(acc / G0, 5),
-               "supp1_threshold_g": 0.1, "supp1_ratio": round(0.1 / (acc / G0), 0), "check_lbf": round(667.23 / 4.448222, 2)}
+acc = UNIT_MAX["thrust_N"] / m_wet
+out["C8.4"] = {"propellant": prop.get("propellant"), "thrust_N": F, "isp_s": isp, "firing_power_W": P_fire,
+               "unit_max": UNIT_MAX,
+               "XV_e11_iv_thrust_N": 0.300, "XV_e11_iv_isp_s": 1500.0, "XV_e11_iv_power_W": 15000.0,
+               "thrust_ratio_unit_max": round(0.300 / UNIT_MAX["thrust_N"], 0),
+               "thrust_ratio_operating": round(0.300 / F, 0),
+               "isp_above_1500_unit_max": UNIT_MAX["isp_s"] > 1500.0,
+               "meets_thrust_and_isp": UNIT_MAX["thrust_N"] > 0.300 and UNIT_MAX["isp_s"] > 1500.0,
+               "power_ratio_unit_max": round(15000.0 / UNIT_MAX["power_W"], 0),
+               "meets_XV_e11_iv": (UNIT_MAX["thrust_N"] > 0.300 and UNIT_MAX["isp_s"] > 1500.0)
+                                  or UNIT_MAX["power_W"] > 15000.0,
+               "wet_mass_kg": round(m_wet, 3),
+               "acceleration_m_s2_unit_max": float(f"{acc:.3e}"), "acceleration_g_unit_max": float(f"{acc / G0:.3e}"),
+               "supp1_threshold_g": 0.1, "supp1_ratio": round(0.1 / (acc / G0), -2)}
+
+# C8.4m: the earlier monopropellant baseline (frozen inputs of 2026-12-01, prop.yaml before L1-DR-21),
+# kept for the worked case in section 8.7.1.
+F_m, mp_m, dry_m, isp_bol_m, isp_eol_m = 0.33, 0.400, 12.0, 220.0, 196.0
+isp_mean = (isp_bol_m + isp_eol_m) / 2
+I_tot = mp_m * isp_mean * G0
+acc_m = F_m / (dry_m + mp_m)
+out["C8.4m"] = {"thrust_N": F_m, "threshold_N": 667.23, "ratio": round(667.23 / F_m, 0),
+                "total_impulse_Ns": round(I_tot, 0), "MT_trigger_Ns": 8.41e5,
+                "impulse_ratio": round(8.41e5 / I_tot, 0),
+                "acceleration_m_s2": round(acc_m, 4), "acceleration_g": round(acc_m / G0, 5),
+                "supp1_threshold_g": 0.1, "supp1_ratio": round(0.1 / (acc_m / G0), 0),
+                "check_lbf": round(667.23 / 4.448222, 2)}
 
 # ------------------------------------------------------------- C8.5 rad-hard
 out["C8.5"] = {"ECL_5504_2_g_TID_rad_Si": 5e5, "ECL_5504_2_g_doserate_rad_s": 5e8, "ECL_neutron_n_cm2": 1e14,

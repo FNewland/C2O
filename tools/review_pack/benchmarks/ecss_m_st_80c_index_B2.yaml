@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: ecss_m_st_80c_index_B2
+title: ECSS-M-ST-80C example risk index, cell B2 very low (rank 1 very low to 5 very high)
+method: c2o_review_pack.benchfns:ecss_index_rank
+inputs:
+  likelihood: 2
+  severity: 2
+expected: 1
+tolerance:
+  abs: 0
+citation: ECSS-M-ST-80C, Space project management - Risk management, 31 July 2008, Figure 5-5 (example risk index
+  scheme) and Figure 5-6
+url: https://ecss.nl/wp-content/uploads/standards/ecss-m/ECSS-M-ST-80C31July2008.pdf
+date_checked: '2026-12-04'
+status: V

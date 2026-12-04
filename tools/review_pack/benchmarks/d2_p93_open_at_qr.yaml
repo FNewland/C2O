@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: d2_p93_open_at_qr
+title: 'D2 Problem 9.3(a): 34 minor (5 wk) and 6 major (12 wk) actions, open after 44 weeks'
+method: c2o_review_pack.benchfns:rid_expected_open
+inputs:
+  n_minor: 34
+  tau_minor: 5
+  n_major: 6
+  tau_major: 12
+  t: 44
+expected: 0.16
+tolerance:
+  abs: 0.005
+citation: consistency with books/D2-space-systems-engineering Chapter 9 Problem 9.3 answer (0.16)
+date_checked: '2026-12-04'
+status: consistency

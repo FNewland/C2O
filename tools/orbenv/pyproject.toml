@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-orbenv"
+version = "0.1.0"
+description = "C2O tool T11: neutral density, atomic-oxygen fluence and erosion, and drag lifetime, owned by volume D3."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib", "sgp4"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# NRLMSIS 2.x through pymsis (MIT wrapper; the NRLMSIS source it downloads is NRL's,
+# non-commercial use). Needed only to regenerate tables or run NRLMSIS on a track.
+msis = ["pymsis>=0.13"]
+# SpaceCDF comparison routes: install design/packages/spacecdf-common from the checkout.
+
+[project.scripts]
+c2o-orbenv = "c2o_orbenv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_orbenv = ["data/*.yaml", "data/*.csv", "data/*.json", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

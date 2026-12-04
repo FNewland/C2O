@@ -1,0 +1,57 @@
+orbenv.checks: Checks
+orbenv.pass: pass
+orbenv.fail: FAIL
+orbenv.result: Result
+orbenv.estimate: Engineering estimate
+orbenv.estimate.cira72: "CIRA-72 exponential atmosphere: classical comparison only, no published benchmark in this tool; do not close a verification item with it"
+orbenv.estimate.ao_table_density: "AO along the track from the global-mean table: no latitude, local-time or season dependence (for EOSAT-1 it gives 1.32-1.40 x the NRLMSIS track flux); use source pymsis or file for a verification number"
+orbenv.estimate.ao_forecast_table: "forecast fluence from the global-mean table: F10.7 changes month by month but season and local time do not"
+orbenv.numbers_written: "NUMBERS rows written to {path}"
+orbenv.figure_written: "figure written to {path}"
+orbenv.refreshed: "{name} regenerated; new SHA-256 {sha} (update data/MANIFEST.yaml by hand)"
+orbenv.table.density: Density, temperature and composition
+orbenv.table.track_density: Mean density along the track
+orbenv.table.ao_flux: Atomic-oxygen flux and fluence per face
+orbenv.table.ao_forecast: Ram fluence along the F10.7 forecast
+orbenv.table.erosion: Erosion depth on the ram face
+orbenv.table.lifetime: Natural decay lifetime
+orbenv.table.targets: Start height for a target lifetime
+orbenv.table.makeup: Decay rate and drag make-up delta-v
+orbenv.col.h_km: Height (km)
+orbenv.col.f107: F10.7 (sfu)
+orbenv.col.rho: Density (kg/m³)
+orbenv.col.H_km: Scale height (km)
+orbenv.col.T_K: Temperature (K)
+orbenv.col.nO: O number density (m⁻³)
+orbenv.col.O_mass_fraction: O mass fraction
+orbenv.col.rho_track: Track mean (kg/m³)
+orbenv.col.rho_gm: Global mean at mean height (kg/m³)
+orbenv.col.ratio: Ratio
+orbenv.col.source: Source
+orbenv.col.face: Face
+orbenv.col.flux: Flux (cm⁻² s⁻¹)
+orbenv.col.ratio_ram: Flux / ram
+orbenv.col.fluence: Fluence (cm⁻²)
+orbenv.col.scenario: Scenario
+orbenv.col.mean_f107: Mean F10.7 (sfu)
+orbenv.col.erosion: Erosion (µm)
+orbenv.col.material: Material
+orbenv.col.ey: Erosion yield (10⁻²⁴ cm³/atom)
+orbenv.col.recession: Recession (µm)
+orbenv.col.h0_km: Start height (km)
+orbenv.col.B: B (kg/m²)
+orbenv.col.life_yr: Lifetime (yr)
+orbenv.col.quad_yr: Quadrature check (yr)
+orbenv.col.description: Activity
+orbenv.col.decay_km_yr: Decay rate (km/yr)
+orbenv.col.aD: Drag acceleration (m/s²)
+orbenv.col.dv_yr: Make-up delta-v (m/s per yr)
+orbenv.check.density: "density at {h} km, F10.7 {f}, reproduces the reference"
+orbenv.check.recession: "{material} recession on {face} at F10.7 {f} within the limit"
+orbenv.check.lifetime: "lifetime {case} within the limit"
+orbenv.axis.rho: Density (kg/m³)
+orbenv.axis.h: Height (km)
+orbenv.axis.month: Month from start
+orbenv.axis.fluence: Cumulative ram fluence (cm⁻²)
+orbenv.axis.life: Lifetime (yr)
+orbenv.validation.not_run: "not run ({reason})"

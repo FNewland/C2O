@@ -1,0 +1,31 @@
+schema: c2o.review_pack.evm/1
+title: EOSAT-1 Phase B to D (D2 X-11)
+source: >-
+  books/D2-space-systems-engineering analysis/d2_extensions.yaml (bottom_up lines, evm block) as
+  used by 00_baseline_check.py (H5) and ch11_cpm.py (11D)
+kind: assumed
+basis: "[ASSUMPTION D2 X-11] teaching status at month 15 of 31: PV 55 %, EV 48 %, AC 56 % of BAC"
+unit: kCAD
+duration_months: 31
+status_month: 15
+note: >-
+  BAC is the sum of the twelve Phase B-D lines of the bottom-up estimate (launch, ground and
+  operations excluded). The planned value curve is the regularised incomplete beta function with
+  a = 2 and b fitted so that PV is 55 % of BAC at month 15, as ch11_cpm.py builds it for the
+  earned-schedule forecast.
+elements:
+  - {wbs: "2.1.1", name: structure, bac: 20}
+  - {wbs: "2.1.2", name: EPS, bac: 110}
+  - {wbs: "2.1.3", name: OBDH, bac: 38}
+  - {wbs: "2.1.4", name: AOCS, bac: 185}
+  - {wbs: "2.1.5", name: TT&C, bac: 71}
+  - {wbs: "2.1.6", name: thermal, bac: 8}
+  - {wbs: "2.1.7", name: harness, bac: 12}
+  - {wbs: "2.2", name: payload (imager), bac: 300}
+  - {wbs: "2.1.8", name: propulsion, bac: 200}
+  - {wbs: "2.3", name: flight software, bac: 76}
+  - {wbs: "2.4", name: AIT, bac: 113}
+  - {wbs: "1", name: "PM, SE, PA", bac: 123}
+pv: {curve: beta, a: 2, fit_month: 15, fit_fraction: 0.55}
+ev: {fraction: 0.48}
+ac: {fraction: 0.56}

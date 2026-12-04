@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: ecss_m_st_80c_unacceptable_cells
+title: 'ECSS-M-ST-80C example index: cells rated medium or above (unacceptable, Figure 5-6)'
+method: c2o_review_pack.benchfns:ecss_unacceptable_cells
+inputs: {}
+expected: 10
+tolerance:
+  abs: 0
+citation: ECSS-M-ST-80C, Space project management - Risk management, 31 July 2008, Figure 5-5 (example risk index
+  scheme) and Figure 5-6
+url: https://ecss.nl/wp-content/uploads/standards/ecss-m/ECSS-M-ST-80C31July2008.pdf
+date_checked: '2026-12-04'
+status: V
+note: Figure 5-5 has 3 very high, 3 high and 4 medium cells.

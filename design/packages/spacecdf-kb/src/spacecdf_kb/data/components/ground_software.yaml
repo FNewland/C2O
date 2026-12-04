@@ -8,6 +8,7 @@ components:
     name: COSMOS
     manufacturer: Ball Aerospace
     category: ground_software
+    cgp: {status: not_listed}
     mass_kg: 0
     power_w: 0
     cost_keur: 0
@@ -28,6 +29,7 @@ components:
     name: OpenC3 (COSMOS successor)
     manufacturer: OpenC3 Inc.
     category: ground_software
+    cgp: {status: not_listed}
     mass_kg: 0
     power_w: 0
     cost_keur: 0
@@ -50,6 +52,7 @@ components:
     name: Yamcs Mission Control
     manufacturer: Space Applications Services
     category: ground_software
+    cgp: {status: not_listed}
     mass_kg: 0
     power_w: 0
     cost_keur: 0
@@ -72,6 +75,7 @@ components:
     name: SCOS-2000
     manufacturer: ESA / Telespazio
     category: ground_software
+    cgp: {status: not_listed}
     mass_kg: 0
     power_w: 0
     cost_keur: 0
@@ -93,6 +97,7 @@ components:
     name: Bright Ascension GSSC (Generation-S)
     manufacturer: Bright Ascension
     category: ground_software
+    cgp: {status: not_listed}
     mass_kg: 0
     power_w: 0
     cost_keur: 50
@@ -114,6 +119,7 @@ components:
     name: SatNOGS Network
     manufacturer: Libre Space Foundation
     category: ground_software
+    cgp: {status: not_listed}
     mass_kg: 0
     power_w: 0
     cost_keur: 0

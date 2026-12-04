@@ -1,0 +1,18 @@
+schema: c2o.gnc_lab.export/1
+title: EOSAT-1 AOCS controller and estimator export for the simulator
+note: >
+  The design values of the control example (the EOSAT-1 baseline) written as an aocs.yaml
+  overlay, checked against the simulator's schema keys, merged with the shipped file and,
+  for the software-in-the-loop route, loaded and flown by the simulator's AOCS model in a
+  separate process (detumble from 14 deg/s, orbit phase 0, seed 1).
+modes:
+  NOMINAL: {omega_n_rad_s: 0.040, zeta: 0.70, pointing_sigma_deg: 0.020}
+  FINE_POINT: {omega_n_rad_s: 0.080, zeta: 0.75, pointing_sigma_deg: 0.007}
+transitions: {detumble_exit_rate_dps: 0.5, detumble_exit_hold_s: 30.0}
+bdot_gain_am2_per_tps: 5.0e+5
+desaturation: {gain_per_s: 0.002, deadband_nms: 5.0e-4}
+sensors:
+  gyro: {arw_dps_rtsec: 0.001, bias_tau_s: 1800.0, bias_ss_dps: 2.8e-5}
+  star_tracker: {nea_cross_arcsec: 6.0, nea_roll_arcsec: 40.0}
+sil:
+  detumble: {omega0_dps: 14.0, phase0_deg: 0.0, gmst0_deg: 0.0, seed: 1, tolerance_pct: 30}

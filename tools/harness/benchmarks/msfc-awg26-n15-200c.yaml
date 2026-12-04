@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: msfc-awg26-n15-200c
+title: MSFC derated current, 26 AWG, N = 15 (boundary of the bundle rule) (A)
+method: c2o_harness.benchfns:msfc_derated
+inputs:
+  awg: 26
+  n: 15
+  rating_c: 200
+output_unit: ''
+expected: 1.7
+tolerance:
+  abs: 1.0e-09
+citation: MSFC-STD-3012A (14 February 2012), Appendix A, Wire and Cable, p. 127-128
+url: https://nepp.nasa.gov/files/26094/MSFC-STD-3012A.pdf
+date_checked: '2026-12-04'
+status: V
+note: '3.4 x (29 - 15)/28 = 3.4 x 0.5: both branches agree at N = 15'

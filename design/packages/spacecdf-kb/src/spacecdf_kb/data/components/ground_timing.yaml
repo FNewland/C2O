@@ -8,6 +8,7 @@ components:
     name: GPS-Disciplined Oscillator
     manufacturer: Microsemi (Microchip) / Trimble
     category: ground_timing
+    cgp: {status: not_listed}
     mass_kg: 2
     power_w: 15
     cost_keur: 3
@@ -30,6 +31,7 @@ components:
     name: Rubidium Frequency Standard
     manufacturer: Stanford Research Systems (SRS) / Microsemi
     category: ground_timing
+    cgp: {status: not_listed}
     mass_kg: 4
     power_w: 40
     cost_keur: 8
@@ -52,6 +54,7 @@ components:
     name: NTP Time Server (Stratum 1)
     manufacturer: Meinberg / Galleon Systems
     category: ground_timing
+    cgp: {status: not_listed}
     mass_kg: 1
     power_w: 10
     cost_keur: 1

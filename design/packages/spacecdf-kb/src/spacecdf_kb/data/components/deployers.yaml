@@ -7,6 +7,7 @@ components:
     name: ISIPOD
     manufacturer: ISISPACE
     category: deployer
+    cgp: {status: not_listed}
     mass_kg: 1.200
     dimensions_mm: [116, 116, 135]
     form_factor: 1U_deployer
@@ -24,6 +25,7 @@ components:
     name: QuadPack
     manufacturer: ISISPACE
     category: deployer
+    cgp: {status: not_listed}
     mass_kg: 4.000
     dimensions_mm: [240, 240, 140]
     form_factor: multi_deployer
@@ -40,6 +42,7 @@ components:
     name: EXApod
     manufacturer: Exolaunch
     category: deployer
+    cgp: {status: not_listed}
     mass_kg: 1.500
     dimensions_mm: [120, 120, 140]
     form_factor: 3U_deployer
@@ -56,6 +59,7 @@ components:
     name: NRCSD
     manufacturer: NanoRacks
     category: deployer
+    cgp: {status: not_listed}
     mass_kg: 0.0
     form_factor: ISS_deployer
     cost_keur: 40
@@ -72,6 +76,7 @@ components:
     name: ION Deployer
     manufacturer: D-Orbit
     category: deployer
+    cgp: {status: not_listed}
     mass_kg: 0.0
     form_factor: orbital_transfer
     cost_keur: 50

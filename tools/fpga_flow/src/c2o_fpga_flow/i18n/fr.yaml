@@ -1,0 +1,187 @@
+# Chaînes de c2o_fpga_flow (français canadien). Les clés restent en anglais.
+fpga_flow.title.flow: Chaîne FPGA libre
+fpga_flow.title.seu: Bilan des basculements de la mémoire de configuration et de son nettoyage
+fpga_flow.title.edac: EDAC et nettoyage de la mémoire
+fpga_flow.title.tmr: Fiabilité de la TMR
+fpga_flow.title.campaign: Planification des campagnes d'injection de fautes et des essais sous faisceau
+fpga_flow.label.estimate: estimation d'ingénierie
+fpga_flow.label.incomplete: "incomplet : certains programmes externes ne sont pas installés"
+fpga_flow.word.early: précoce
+fpga_flow.skip.step: "{step} omis : {reason}"
+fpga_flow.skip.ratio: "rapport {name} omis : ses données n'ont pas été calculées"
+fpga_flow.err.unknown_keys: "{where} : clés inconnues {keys}"
+fpga_flow.err.mapping: "{path} : un fichier de cas doit être un dictionnaire"
+fpga_flow.err.schema: "{path} : le schéma {schema!r} n'est pas un cas fpga_flow"
+fpga_flow.err.model_kind: "{name} : le type de modèle doit être watchdog, secded ou scrub_campaign"
+# colonnes
+fpga_flow.col.design: conception
+fpga_flow.col.carry: retenue
+fpga_flow.col.logic_cells: cellules logiques
+fpga_flow.col.slack: "marge à {f} MHz (ns)"
+fpga_flow.col.proof: preuve
+fpga_flow.col.status: statut
+fpga_flow.col.failed_at: échec à
+fpga_flow.col.case: cas
+fpga_flow.col.days_between: jours entre deux
+fpga_flow.col.p_orbit: P(interruption) par orbite
+fpga_flow.col.interrupts_life: interruptions sur la durée de vie
+fpga_flow.col.p_none_life: P(aucune sur la durée de vie)
+fpga_flow.col.scrub_period: période de nettoyage
+fpga_flow.col.outage: indisponibilité (s/an)
+fpga_flow.col.p_tmr_life: "P(TMR mise en défaut, durée de vie), G = {G}"
+fpga_flow.col.scrub: nettoyage
+fpga_flow.col.upsets_day: basculements par jour
+fpga_flow.col.ue_year: mots non corrigeables par an
+fpga_flow.col.mtbue: MTBUE (an)
+fpga_flow.col.program: programme
+fpga_flow.col.build: version compilée
+fpga_flow.col.version: version
+fpga_flow.col.licence: licence
+# vérifications
+fpga_flow.check.icetime: "{name} : la Fmax de nextpnr et l'estimation d'icetime concordent à 25 % près"
+fpga_flow.check.wdt_ff: "{name} : bascules = largeur du compteur + {extra}"
+fpga_flow.check.sim_exit: "{name} : code de sortie du simulateur"
+fpga_flow.check.formal: "{name} : {status}"
+fpga_flow.check.basecase: "{name} : contre-exemple dans le cas de base = {v}"
+fpga_flow.check.wdt_model: "{name} : les cycles de déclenchement égalent ceux du modèle Python au cycle près"
+fpga_flow.check.codeword: "{name} : le mot de code de {w} égale celui du modèle Python"
+fpga_flow.check.secded_single: "{name} : erreurs simples corrigées comme dans le modèle Python"
+fpga_flow.check.secded_double: "{name} : erreurs doubles signalées comme dans le modèle Python"
+fpga_flow.check.secded_fail: "{name} : aucune défaillance du décodeur"
+fpga_flow.check.campaign: "{name} : mots non corrigeables à moins de {k} sigma de l'espérance exacte"
+fpga_flow.check.u_limit: indisponibilité du système simple dans la limite
+fpga_flow.check.p_tmr_limit: "P(TMR mise en défaut sur la durée de vie), G = {G}, dans la limite"
+fpga_flow.check.ue_limit: "mots non corrigeables par an ({case}) dans la limite"
+fpga_flow.check.r_min: la fiabilité de la TMR avec voteur satisfait l'exigence
+fpga_flow.det.synth_vs_analytic: "synthèse {a}, analytique {b}"
+fpga_flow.det.sim_model: "simulation {a} ; modèle {b}"
+fpga_flow.det.campaign: "HDL {unc}, exacte {ex}, Monte-Carlo {mc}, borne en forme fermée {cf} (z = {z})"
+fpga_flow.det.campaign_short: "exacte {ex}, Monte-Carlo {mc}, borne en forme fermée {cf}"
+fpga_flow.det.mc_tmr: "P = {mc} contre {an}, erreur type {se} ; formule du premier ordre"
+# lignes NUMBERS
+fpga_flow.row.cells: "{name} LUT4 / bascules / retenue / BRAM"
+fpga_flow.row.fmax: "{name} Fmax (médiane de {n} germes)"
+fpga_flow.row.wdt_timeout: Délai du chien de garde en cycles
+fpga_flow.row.wdt_window: Fenêtre du chien de garde en cycles
+fpga_flow.row.wdt_bits: Largeur du compteur du chien de garde
+fpga_flow.row.bites: "{name} cycles de déclenchement"
+fpga_flow.row.codeword: "Mot de code SEC-DED de {w}"
+fpga_flow.row.secded_counts: "SEC-DED simples corrigées / doubles signalées / défaillances (HDL)"
+fpga_flow.row.campaign: "{name} mots non corrigeables"
+fpga_flow.row.le: "Taux de basculements essentiels ({case})"
+fpga_flow.row.cfg_upsets: "Basculements de configuration par jour ({case})"
+fpga_flow.row.u_simplex: "Indisponibilité du système simple, nettoyage {T}"
+fpga_flow.row.p_tmr_life: "P(TMR mise en défaut sur la durée de vie), nettoyage {T}, G = {G}"
+fpga_flow.row.period_target: "Période de nettoyage pour {k}"
+fpga_flow.row.pass_port: Relecture complète de la configuration (port de configuration)
+fpga_flow.row.pass_blind_scrub: Nettoyage aveugle complet depuis la mémoire externe
+fpga_flow.row.mc_tmr: Loi de la TMR, Monte-Carlo sur analytique
+fpga_flow.row.ue_year: "Mots non corrigeables par an, {case}, nettoyage {T}"
+fpga_flow.row.mtbue: "Temps moyen entre mots non corrigeables, {case}, nettoyage {T}"
+fpga_flow.row.no_scrub: "Mots non corrigeables attendus sans nettoyage, {case}, {d}"
+fpga_flow.row.max_period: "Période de nettoyage maximale pour {target} ({case})"
+fpga_flow.row.event: "Mots non corrigeables attendus pendant {ev}, nettoyage {T}"
+fpga_flow.row.symbol_year: "{code} mots non corrigeables par an, {case}, nettoyage {T}"
+fpga_flow.row.symbol_event: "{code} mots non corrigeables pendant {ev}, nettoyage {T}"
+fpga_flow.row.engine_pass: Passage complet minimal du moteur de nettoyage
+fpga_flow.row.engine_gap: Intervalle du moteur de nettoyage pour la période
+fpga_flow.row.engine_duty: Taux d'occupation du moteur de nettoyage
+fpga_flow.row.engine_bw: Débit de nettoyage
+fpga_flow.row.mbe: Taux d'erreurs multibits (modèle de Poisson par mot)
+fpga_flow.row.mc_p2: "P(≥ 2) par Monte-Carlo à x = {x}"
+fpga_flow.row.R_simplex: Fiabilité du système simple
+fpga_flow.row.R_tmr: Fiabilité de la TMR (voteur parfait)
+fpga_flow.row.R_tmr_voter: Fiabilité de la TMR avec voteur
+fpga_flow.row.crossover: Durée de croisement de la TMR
+fpga_flow.row.voter_even: Taux de défaillance du voteur qui annule le gain de la TMR
+fpga_flow.row.unrel_ratio: Rapport des non-fiabilités, système simple sur TMR
+fpga_flow.row.beta: "Fiabilité de la TMR, cause commune bêta = {b}"
+fpga_flow.row.register: Taux de défaillance d'un registre TMR voté à chaque cycle d'horloge
+fpga_flow.row.zero_fail: "Injections sans défaillance, p = {p}, {c}"
+fpga_flow.row.prop_n: "Injections pour ±{h} à {c}"
+fpga_flow.row.prop_h: "Demi-largeur à n = {n}, {c}"
+fpga_flow.row.poisson_upper: "Limite supérieure de Poisson, k = {k}, {c}"
+fpga_flow.row.beam_fluence: Fluence sous faisceau pour le nombre visé (section efficace par bit)
+fpga_flow.row.beam_flux: Flux limite du faisceau
+fpga_flow.row.beam_design_days: Durée sous faisceau pour la section efficace de la conception
+fpga_flow.row.exhaustive: Campagne d'injection exhaustive
+fpga_flow.chk.cells: "{yosys} ; nombre de registres vérifié lorsqu'une attente est donnée"
+fpga_flow.chk.fmax: "nextpnr {device} {package} ; contrainte {f} MHz"
+fpga_flow.chk.times_clock: durée × fréquence d'horloge
+fpga_flow.chk.model_same: identique au modèle Python au cycle près
+fpga_flow.chk.model_differs: DIFFÈRE du modèle Python au cycle près
+fpga_flow.chk.inversion: inversion en forme fermée
+fpga_flow.chk.t2_law: taux × durée avec T = durée (loi en T²)
+fpga_flow.chk.rate_x_duration: taux non corrigeable × durée
+fpga_flow.chk.binomial: loi binomiale sur les symboles ; taux par bit tiré du modèle par mot
+fpga_flow.chk.beta: bêta = 1 redonne le système simple
+fpga_flow.chk.flux: limite de basculements / (sigma N t_relecture)
+# rapport Markdown
+fpga_flow.md.checks: Vérifications
+fpga_flow.md.pass: conforme
+fpga_flow.md.fail: ÉCHEC
+fpga_flow.md.skipped: Étapes omises
+fpga_flow.md.numbers: Lignes NUMBERS
+fpga_flow.md.result: Résultat
+# ligne de commande
+fpga_flow.cli.description: Chaîne FPGA libre et bilan des SEU (outil C2O T17)
+fpga_flow.cli.eosat1: racine de la configuration d'EOSAT-1 (par défaut sim/configs/eosat1)
+fpga_flow.cli.out: écrire ici le résultat et NUMBERS.md (et les fichiers de travail de la chaîne sous work/)
+fpga_flow.cli.plot: écrire une figure (cas seu)
+fpga_flow.cli.toolchain: "préférer la version native ou la version YoWASP de Yosys, nextpnr, IceStorm et SymbiYosys"
+fpga_flow.cli.cmd.flow: étapes de synthèse, de placement-routage, de simulation et de preuve formelle d'un cas de chaîne
+fpga_flow.cli.cmd.seu: bilan des basculements de la mémoire de configuration et de son nettoyage
+fpga_flow.cli.cmd.edac: EDAC et nettoyage de la mémoire
+fpga_flow.cli.cmd.tmr: fiabilité de la TMR
+fpga_flow.cli.cmd.campaign: planification des campagnes d'injection de fautes et des essais sous faisceau
+fpga_flow.cli.cmd.run: tout fichier de cas (aiguillage selon sa ligne de schéma)
+fpga_flow.cli.cmd.tools: lister les programmes externes trouvés et leurs versions
+fpga_flow.cli.cmd.secded: mot de code SEC-DED (39,32) d'un mot de 32 bits
+fpga_flow.cli.cmd.validate: exécuter les cas de référence
+fpga_flow.cli.wrong_schema: "la commande {cmd} demande un cas c2o.fpga_flow.{cmd}/1 (ce fichier a {schema})"
+fpga_flow.cli.numbers_written: "Lignes NUMBERS écrites dans {path}"
+fpga_flow.cli.figure_written: "figure écrite dans {path}"
+fpga_flow.cli.skipped: "omis : {what}"
+fpga_flow.plot.u_simplex: indisponibilité du système simple
+fpga_flow.plot.p_tmr: "P(TMR mise en défaut sur la durée de vie), G = {G}"
+fpga_flow.plot.scrub_period: période de nettoyage (s)
+fpga_flow.plot.probability: probabilité
+# rapport de validation
+fpga_flow.val.title: Cas de validation de c2o_fpga_flow
+fpga_flow.val.intro: "Produit par `c2o-fpga_flow validate --report md` le {date} (Python {py}, c2o_fpga_flow {version}) : {n} cas de référence, {passed} conformes, {skipped} omis parce qu'un programme externe n'est pas installé."
+fpga_flow.val.status_legend: "Colonne de statut : **V** = source lue et confirmée à la date indiquée (lecture du document ouvert); **closed form** = forme fermée, aucune source externe requise; **consistency** = accord avec une valeur que le volume S6 publie déjà. Une méthode est *validée* lorsqu'un cas V est conforme; sinon ses résultats portent la mention *estimation d'ingénierie* (principe 6 de TOOL_MAP)."
+fpga_flow.val.s1: Fichiers de référence (benchmarks/*.yaml)
+fpga_flow.val.s2: Statut de chaque méthode
+fpga_flow.val.s3: Seconde voie indépendante dans les essais (principe 7 de TOOL_MAP)
+fpga_flow.val.s4: Programmes externes utilisés pour ce rapport
+fpga_flow.val.s5: Références non vérifiées
+fpga_flow.val.unverified: "ECSS-E-HB-10-12A (l'exemple de calcul de taux de SEU nommé dans la carte des outils) exige un compte ECSS et n'a pas pu être lu; aucun cas n'en dépend. Les fiches techniques Lattice FPGA-DS-02008 et FPGA-DS-02029 n'ont pas été relues : le nombre de cellules logiques de l'UP5K est vérifié par la base de données de nextpnr, les lignes HX de data/devices.yaml portent le statut C."
+fpga_flow.val.skipped: omis (programme non installé)
+fpga_flow.val.col.case: Cas
+fpga_flow.val.col.expected: Attendu
+fpga_flow.val.col.computed: Calculé
+fpga_flow.val.col.tolerance: Tolérance
+fpga_flow.val.col.result: Résultat
+fpga_flow.val.col.source: Source (statut, vérification)
+fpga_flow.val.col.method: Méthode
+fpga_flow.val.col.functions: Fonctions
+fpga_flow.val.col.benchmarks: Cas de référence
+fpga_flow.val.col.status: Statut
+fpga_flow.val.st.validated: validée (un cas publié est conforme)
+fpga_flow.val.st.estimate: estimation d'ingénierie (aucun cas publié)
+fpga_flow.val.st.checked: sortie d'outil, vérifiée par formes fermées et cas de S6 (aucun cas publié)
+fpga_flow.val.st.not run: non exécutée (programmes non installés)
+fpga_flow.val.st.FAIL: ÉCHEC
+fpga_flow.method.tmr: Fiabilité de la TMR, croisement et MTTF
+fpga_flow.method.tmr_partitioned: TMR partitionnée avec voteurs imparfaits
+fpga_flow.method.edac_word: Modèle SEC-DED par mot avec nettoyage, taux d'erreurs multibits
+fpga_flow.method.upset_rate: Taux de basculement lambda = sigma N Phi
+fpga_flow.method.scrub_laws: Lois du nettoyage de la configuration (U du système simple, partitions TMR)
+fpga_flow.method.symbol_code: EDAC par code à symboles (Reed-Solomon)
+fpga_flow.method.stats: Statistiques de comptage pour les campagnes
+fpga_flow.method.secded_model: Codec de référence SEC-DED (39,32)
+fpga_flow.method.watchdog_model: Modèle du chien de garde au cycle près
+fpga_flow.method.synth: Enveloppe de synthèse (Yosys)
+fpga_flow.method.pnr: Placement-routage, train de bits, synchronisation (nextpnr, IceStorm)
+fpga_flow.method.simulate: Enveloppe de simulation (Icarus, GHDL, Verilator)
+fpga_flow.method.formal: Enveloppe de preuve formelle (SymbiYosys)

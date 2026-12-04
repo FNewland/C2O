@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: eosat1-d3-p-ge1mm
+title: EOSAT-1 probability of a debris impact >= 1 mm in 2 yr (books/D3 R15.10, finding D3-DR-14)
+method: c2o_mmod.benchfns:eosat1_d3_p_impact
+inputs:
+  d_m: 1 mm
+input_dims:
+  d_m: length
+output_unit: ''
+expected: 0.0151
+tolerance:
+  abs: 5.0e-05
+citation: consistency with books/D3 NUMBERS R15.10 (0.0151) and P15.7 (0.01509)
+date_checked: '2026-12-04'
+status: consistency

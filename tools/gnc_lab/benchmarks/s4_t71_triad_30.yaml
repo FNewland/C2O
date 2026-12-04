@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: s4-t71-triad-30deg
+title: TRIAD RSS error, 30 deg separation, 2 deg on both vectors
+method: c2o_gnc_lab.benchfns:triad_rss
+inputs:
+  separation: 30 deg
+  sigma1: 2 deg
+  sigma2: 2 deg
+input_dims:
+  separation: angle
+  sigma1: angle
+  sigma2: angle
+output_unit: deg
+expected: 6.0
+tolerance:
+  abs: 0.005
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md Chapter 7 Table 7.1 (6.00 deg formula, 5.94 deg Monte Carlo)
+date_checked: '2026-12-04'
+status: consistency

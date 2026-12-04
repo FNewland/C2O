@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: nist-r-awg20-100c
+title: Copper resistance, AWG 20 at 100 C (ohm/km)
+method: c2o_harness.benchfns:resistance_ohm_per_km
+inputs:
+  awg: 20
+  temp_c: 100
+output_unit: ''
+expected: 43.7
+tolerance:
+  abs: 0.05
+citation: 'NIST Handbook 100, Copper Wire Tables (1966), Table 11 (ohms per kilometer,
+  AWG 20, 100 C: 43.7)'
+url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+date_checked: '2026-12-04'
+status: V
+note: "ASTM B258 diameter (AWG law rounded to 0.1 mil, NIST HB100 \xA73) and annealed-copper\
+  \ resistivity 1.7241e-8 ohm m with 0.00393 /K; tolerance = rounding of the printed\
+  \ value"

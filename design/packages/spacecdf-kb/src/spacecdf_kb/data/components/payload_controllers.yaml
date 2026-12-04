@@ -10,6 +10,7 @@ components:
     name: Raspberry Pi Compute Module 4 (on custom carrier)
     manufacturer: Raspberry Pi Ltd
     category: payload_controller
+    cgp: {status: not_listed}
     mass_kg: 0.08            # (est.) module + minimal carrier
     dimensions_mm: [55, 40, 4.7]   # module only
     form_factor: SoM (carrier required)
@@ -40,6 +41,7 @@ components:
     name: Raspberry Pi Compute Module 5 (on custom carrier)
     manufacturer: Raspberry Pi Ltd
     category: payload_controller
+    cgp: {status: not_listed}
     mass_kg: 0.08            # (est.)
     dimensions_mm: [55, 40, 4.7]
     form_factor: SoM (carrier required)
@@ -66,6 +68,7 @@ components:
     name: Jetson Orin Nano 8GB module
     manufacturer: NVIDIA
     category: payload_controller
+    cgp: {status: not_listed}
     mass_kg: 0.10            # (est.) module + carrier, no heatsink
     dimensions_mm: [69.6, 45, 5]   # height (est.)
     form_factor: SoM (carrier required)
@@ -94,6 +97,7 @@ components:
     name: Q8S processor card (flight model of Q8)
     manufacturer: Xiphos Systems
     category: payload_controller
+    cgp: {status: not_listed}
     mass_kg: 0.056
     dimensions_mm: [80, 80, 11.2]
     form_factor: Q-Card
@@ -123,6 +127,7 @@ components:
     name: Q8 Camera Board (daughterboard)
     manufacturer: Xiphos Systems
     category: payload_controller
+    cgp: {status: not_listed}
     mass_kg: 0.098
     dimensions_mm: [150, 110, 10]
     form_factor: daughterboard to Q8

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: bourassa-gillis-o-mean-speed-1000k
+title: "Mean thermal speed of atomic oxygen at 1000 K"
+method: c2o_orbenv.benchfns:mean_speed
+inputs: {T: "1000 K"}
+input_dims: {T: temperature}
+output_unit: km/s
+expected: 1.15
+tolerance: {abs: 0.005}
+citation: "Bourassa, R. J., Gillis, J. R., Atomic Oxygen Exposure of LDEF Experiment Trays, NASA CR-189627, Boeing, May 1992: 'At 1000 K, the average molecular speed of atomic oxygen is 1.15 km/sec' (flux formula Eq. 8)"
+url: https://ntrs.nasa.gov/citations/19920016713
+date_checked: 2026-12-04
+status: V
+note: "<c> = sqrt(8kT/(pi m)); the tool's flux uses c = sqrt(2kT/m) = (sqrt(pi)/2) <c>."

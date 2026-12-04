@@ -1,0 +1,26 @@
+schema: c2o.harness.lines/1
+title: "books/D4 §13.7: PDM line currents, trip ratios and 24 AWG bundle derating (Table 13.4)"
+note: >
+  Reproduces D4 Table 13.4 and the derated currents of Table 13.2 with the D4 conventions:
+  electronic loads at their load-shed level, heaters resistive with the worst case at the
+  34.0 V over-voltage flag, AOCS line at 12 W (simulation.yaml line_power_w), one bundle of
+  N = 18 conductors of 24 AWG, MSFC-STD-3012A derating, 0.5 m one-way run.
+source: eosat1
+lines: eosat1
+current_model: d4
+aocs_power: line
+length: "0.5 m"
+awg: [24]
+harness_temp: "20 degC"
+drop_allocation: "1 %"
+awg_diameter: formula    # the books use the unrounded AWG law
+bundle: {n: 18, awg: 24, standard: msfc, ratings_c: [200, 150]}
+checks: {trip_coordination: report}
+expected:
+  fpa_cooler.current_A: {value: 0.540, tol: 0.0005, source: "books/D4 Table 13.4"}
+  htr_bat.current_A: {value: 0.328, tol: 0.0005, source: "books/D4 Table 13.4"}
+  payload.trip_over_ref: {value: 12.73, tol: 0.005, source: "books/D4 Table 13.4"}
+  prop.trip_over_worst: {value: 1.49, tol: 0.005, source: "books/D4 Table 13.4"}
+  htr_bat.trip_over_worst: {value: 1.52, tol: 0.005, source: "books/D4 Table 13.4"}
+  bundle.derated_A_200C: {value: 2.35, tol: 0.0005, source: "books/D4 Table 13.2 (4.7 x 0.5)"}
+  bundle.derated_A_150C: {value: 1.5275, tol: 0.00005, source: "books/D4 NUMBERS ch. 13 (4.7 x 0.65 x 0.5)"}

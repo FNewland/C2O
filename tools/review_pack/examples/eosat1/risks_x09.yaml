@@ -1,0 +1,30 @@
+schema: c2o.review_pack.risks/1
+title: EOSAT-1 risk register (D2 X-09)
+source: >-
+  books/D2-space-systems-engineering Chapter 10 Table 10.2 and analysis/ch10_risk_reserve.py (10A):
+  scores at PDR (X-09) and at CDR (E10-1) on D1's 5 x 5 scale; ECSS-M-ST-80C example index for
+  comparison (likelihood levels 1-5 mapped to A-E for illustration only, as D2 does).
+kind: assumed
+basis: "[ASSUMPTION D2 X-09, E10-1] teaching register of the volume"
+scheme: d1_5x5
+compare_scheme: ecss_m_st_80c_example
+risks:
+  - {id: R-01, title: "Phase B mass growth -> wet mass exceeds launch allocation -> no launch slot without deviation",
+     owner: systems lead, scores: {PDR: [5, 4], CDR: [2, 3]}, status: open,
+     mitigation: "request for deviation on SR-MASS-001 and a mission-specific allocation (X-02)", disposition: RFD-001}
+  - {id: R-02, title: "Drag above design case -> drag make-up uses dV margin -> disposal reserve eroded",
+     owner: mission analysis, scores: {PDR: [3, 4], CDR: [3, 4]}, status: open,
+     mitigation: "S5 ruling on drag area (D2-DR-11); 38 m/s reserve rule in prop.yaml"}
+  - {id: R-03, title: "Low solar activity -> slower decay after disposal -> residual life > 5 yr",
+     owner: mission analysis, scores: {PDR: [3, 3], CDR: [3, 3]}, status: open}
+  - {id: R-04, title: "Imager at TRL 5 at PDR -> EM test failure -> CDR slip",
+     owner: payload lead, scores: {PDR: [3, 4], CDR: [2, 3]}, status: open,
+     mitigation: "EM thermal-vacuum and imaging test before CDR"}
+  - {id: R-05, title: "Single-string magnetometer, gyros, propulsion -> unit failure -> loss of capability",
+     owner: AOCS lead, scores: {PDR: [2, 4], CDR: [2, 4]}, status: open}
+  - {id: R-06, title: "Operator commands continuous imaging at worst beta -> battery drained -> safe mode, lost data",
+     owner: operations lead, scores: {PDR: [2, 3], CDR: [2, 3]}, status: open,
+     mitigation: "imaging duty rule in the flight operations manual (SR-PWR-002)"}
+  - {id: R-07, title: "On-board parameter changed without verification -> wrong control response -> loss of spacecraft (Hitomi pattern)",
+     owner: flight software lead, scores: {PDR: [2, 5], CDR: [2, 5]}, status: open,
+     mitigation: "in-flight change procedure (D2 Chapter 14), verified at the ORR"}

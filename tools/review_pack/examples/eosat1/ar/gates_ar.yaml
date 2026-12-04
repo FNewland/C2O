@@ -1,0 +1,23 @@
+schema: c2o.review_pack.gates/1
+review: AR
+title: Acceptance review criteria for the EOSAT-1 PFM
+source: >-
+  ECSS AR objectives as books/D2 Appendix E Table E.2 states them and D2 Worked Example 9B applies them;
+  SpaceCDF configs/gate_exit_criteria.yaml phase_d_ar (AR-RR-01 to AR-RR-04) for the review-record items
+note: >-
+  AR-03 has no disposition on purpose: D2 9B advises proposing a postponement of the AR rather than a
+  conditional acceptance while two major NCRs are open, so the pack recommends NO GO until the two
+  requests for waiver are approved.
+criteria:
+  - {id: AR-01, question: "Are the RIDs and actions of the earlier reviews closed?", priority: must,
+     auto: {check: items_closed, types: [RID, action]}}
+  - {id: AR-02, question: "Has the flight model passed its acceptance tests?", priority: must, status: P,
+     evidence: "PFM protoflight campaign (V1); functional tests after environment"}
+  - {id: AR-03, question: "Are the nonconformances of the campaign closed or waived?", priority: must,
+     auto: {check: no_open_major, types: [NCR, RFW]}}
+  - {id: AR-04, question: "Are the VCD lines due by the AR closed?", priority: must,
+     auto: {check: vcd_due_closed, partial_at: 50}}
+  - {id: AR-05, question: "Is the evidence current against the baseline?", priority: must,
+     auto: {check: no_stale_results}}
+  - {id: AR-06, question: "Does the measured mass close against the allocation?", priority: should,
+     auto: {check: budgets_close}}

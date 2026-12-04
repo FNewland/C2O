@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: flow-parity32-lut4
+title: "Yosys synth_ice40 (default script): 32-bit parity in LUT4 (bound 11)"
+method: c2o_fpga_flow.benchfns:synth_count
+inputs: {design: parity.v, top: parity32, resource: lut4}
+expected: 12
+tolerance: {abs: 1}
+citation: "analytic bound ceil(31/3) = 11; consistency with books/S6 Appendix C Table C.2 (12 LUT4 with Yosys 0.71, tolerance across versions)"
+date_checked: 2026-12-04
+status: consistency
+note: "Yosys 0.33 (Ubuntu 24.04) gives 11, Yosys 0.71 (YoWASP) gives 12."

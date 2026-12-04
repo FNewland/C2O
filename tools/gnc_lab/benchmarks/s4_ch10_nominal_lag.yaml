@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: s4-ch10-nominal-lag
+title: 'NOMINAL loop about Y: ramp_lag_rad'
+method: c2o_gnc_lab.benchfns:loop_value
+inputs:
+  inertia: 0.15
+  omega_n: 0.04
+  zeta: 0.7
+  field: ramp_lag_rad
+  orbit_rate: 0.0011037
+input_dims: {}
+output_unit: deg
+expected: 1.107
+tolerance:
+  abs: 0.0005
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md Chapter 10 (lag without rate feed-forward 1.107 deg)
+note: I_yy 0.150 kg m2, omega_n 0.040 rad/s, zeta 0.70 (aocs.yaml NOMINAL); error = 2 q_v
+date_checked: '2026-12-04'
+status: consistency

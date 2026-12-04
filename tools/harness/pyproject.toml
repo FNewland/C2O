@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-harness"
+version = "0.1.0"
+description = "C2O tool T22: spacecraft wire harness - electrical ICD, pin allocation, routing, gauge and derating, mass, grounding, WireViz drawings, wiring list and AIT harness test tables."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# WireViz (GPL-3.0) is NOT a dependency: it is run as an external program when found on PATH
+# (pip install wireviz, plus Graphviz `dot`), TOOL_MAP principle 8.
+
+[project.scripts]
+c2o-harness = "c2o_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_harness = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,59 @@
+# Derating rules: ECSS-Q-ST-30-11C Rev.2, Space product assurance - Derating - EEE components,
+# 23 June 2021. Only the rows read by the C2O volumes are held here (status V: as read for
+# books/D4 Ch. 10 section 10.2.1 and books/S6 Ch. 13 WE13.1, sources recorded in
+# books/D4-product-assurance-reliability/SOURCES.md). The code holds no derating value.
+#
+# Rule forms
+#   ratio: r                         load ratio (applied / rating) not above r
+#   curve: [[T1, r1], [T2, r2], ...] r1 at or below T1, linear between points; above the last
+#                                    point: 'above' (0 = no use)
+#   tj: {abs: Tmax, below_max: dT, max_fraction: f}   junction limit min(Tmax, Tjmax - dT, f Tjmax) in degC
+#   max_recommended: true            applied value not above the manufacturer's maximum
+#                                    recommended operating value (the rating given)
+schema: c2o.pcb.derating/1
+id: ecss
+short: "ECSS-Q-ST-30-11C Rev.2"
+document: "ECSS-Q-ST-30-11C Rev.2, Derating - EEE components, 23 June 2021"
+url: https://ecss.nl/standard/ecss-q-st-30-11c-rev-2-derating-eee-components-23-june-2021/
+temperature: case
+date_checked: 2026-12-01
+families:
+  capacitor_ceramic:
+    clause: "Table 6-1"
+    status: V
+    rules:
+      voltage: {curve: [[85, 0.60], [110, 0.40]], above: 0.0, note: "DC plus peak AC"}
+  capacitor_tantalum_solid:
+    clause: "Table 6-2"
+    status: V
+    rules:
+      voltage: {curve: [[85, 0.60], [110, 0.40]], above: 0.0, note: "DC plus peak AC; 100 % surge-current screening of SMD parts"}
+  resistor_chip:
+    clause: "Table 6-30"
+    status: V
+    rules:
+      voltage: {ratio: 0.80}
+      power: {curve: [[85, 0.50], [125, 0.0]], above: 0.0}
+  transistor_mosfet:
+    clause: "Table 6-36"
+    status: V
+    rules:
+      vds: {ratio: 0.80, note: "or the single-event safe operating area, whichever is lower"}
+      vgs: {ratio: 0.75}
+      id: {ratio: 0.75}
+      power: {ratio: 0.65}
+      tj: {tj: {abs: 110, below_max: 40}, note: "125 degC allowed for evaluated parts with Tjmax >= 150 degC"}
+  ic_digital:
+    clause: "Table 6-19"
+    status: V
+    rules:
+      supply: {max_recommended: true}
+      output_current: {ratio: 0.80}
+      tj: {tj: {abs: 110, below_max: 40}}
+  ic_linear:
+    clause: "Table 6-19 rule set as applied to linear and mixed-signal ICs in books/S6 Ch. 13 WE13.1"
+    status: V
+    rules:
+      supply: {max_recommended: true}
+      input_cm: {max_recommended: true}
+      tj: {tj: {abs: 110, below_max: 40}}

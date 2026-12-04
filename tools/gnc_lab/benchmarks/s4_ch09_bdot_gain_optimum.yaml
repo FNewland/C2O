@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: s4-ch09-bdot-gain-optimum
+title: Planar B-dot gain optimum k* = 2 omega_B I_max / B^2
+method: c2o_gnc_lab.benchfns:bdot_gain_optimum
+inputs:
+  inertia: 0.18
+  b_rms: 3.9e-05
+  omega_b: 0.0022074
+output_unit: ''
+expected: 522000.0
+tolerance:
+  rel: 0.002
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md Chapter 9 (k* = 5.22e5 A m2 (T/s)^-1 with I 0.180 kg m2, B_rms 39.0 uT, omega_B = 2 n)
+date_checked: '2026-12-04'
+status: consistency

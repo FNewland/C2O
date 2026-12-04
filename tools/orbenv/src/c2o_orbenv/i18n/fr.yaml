@@ -1,0 +1,57 @@
+orbenv.checks: Vérifications
+orbenv.pass: conforme
+orbenv.fail: ÉCHEC
+orbenv.result: Résultat
+orbenv.estimate: Estimation d'ingénierie
+orbenv.estimate.cira72: "atmosphère exponentielle CIRA-72 : comparaison classique seulement, sans cas de référence publié dans cet outil; ne pas s'en servir pour clore un point de vérification"
+orbenv.estimate.ao_table_density: "OA le long de la trace tiré de la table de moyenne globale : aucune dépendance en latitude, heure locale ni saison (pour EOSAT-1, 1,32 à 1,40 fois le flux NRLMSIS sur la trace); utiliser la source pymsis ou file pour une valeur de vérification"
+orbenv.estimate.ao_forecast_table: "fluence de la prévision tirée de la table de moyenne globale : le F10.7 change d'un mois à l'autre, mais ni la saison ni l'heure locale"
+orbenv.numbers_written: "Lignes NUMBERS écrites dans {path}"
+orbenv.figure_written: "figure écrite dans {path}"
+orbenv.refreshed: "{name} régénéré; nouvelle empreinte SHA-256 {sha} (mettre à jour data/MANIFEST.yaml à la main)"
+orbenv.table.density: Masse volumique, température et composition
+orbenv.table.track_density: Masse volumique moyenne le long de la trace
+orbenv.table.ao_flux: Flux et fluence d'oxygène atomique par face
+orbenv.table.ao_forecast: Fluence sur la face avant selon la prévision du F10.7
+orbenv.table.erosion: Profondeur d'érosion sur la face avant
+orbenv.table.lifetime: Durée de vie orbitale (décroissance naturelle)
+orbenv.table.targets: Altitude initiale pour une durée de vie visée
+orbenv.table.makeup: Taux de décroissance et delta-v de compensation de la traînée
+orbenv.col.h_km: Altitude (km)
+orbenv.col.f107: F10.7 (sfu)
+orbenv.col.rho: Masse volumique (kg/m³)
+orbenv.col.H_km: Hauteur d'échelle (km)
+orbenv.col.T_K: Température (K)
+orbenv.col.nO: Densité numérique de O (m⁻³)
+orbenv.col.O_mass_fraction: Fraction massique de O
+orbenv.col.rho_track: Moyenne sur la trace (kg/m³)
+orbenv.col.rho_gm: Moyenne globale à l'altitude moyenne (kg/m³)
+orbenv.col.ratio: Rapport
+orbenv.col.source: Source
+orbenv.col.face: Face
+orbenv.col.flux: Flux (cm⁻² s⁻¹)
+orbenv.col.ratio_ram: Flux / face avant
+orbenv.col.fluence: Fluence (cm⁻²)
+orbenv.col.scenario: Scénario
+orbenv.col.mean_f107: F10.7 moyen (sfu)
+orbenv.col.erosion: Érosion (µm)
+orbenv.col.material: Matériau
+orbenv.col.ey: Rendement d'érosion (10⁻²⁴ cm³/atome)
+orbenv.col.recession: Récession (µm)
+orbenv.col.h0_km: Altitude initiale (km)
+orbenv.col.B: B (kg/m²)
+orbenv.col.life_yr: Durée de vie (années)
+orbenv.col.quad_yr: Vérification par quadrature (années)
+orbenv.col.description: Activité solaire
+orbenv.col.decay_km_yr: Taux de décroissance (km/an)
+orbenv.col.aD: Accélération de traînée (m/s²)
+orbenv.col.dv_yr: Delta-v de compensation (m/s par an)
+orbenv.check.density: "la masse volumique à {h} km, F10.7 {f}, reproduit la valeur de référence"
+orbenv.check.recession: "récession de {material} sur {face} à F10.7 {f} sous la limite"
+orbenv.check.lifetime: "durée de vie {case} sous la limite"
+orbenv.axis.rho: Masse volumique (kg/m³)
+orbenv.axis.h: Altitude (km)
+orbenv.axis.month: Mois depuis le début
+orbenv.axis.fluence: Fluence cumulée sur la face avant (cm⁻²)
+orbenv.axis.life: Durée de vie (années)
+orbenv.validation.not_run: "non exécuté ({reason})"

@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: ipc2221-internal-50x2mil-1p86
+title: IPC-2221 chart fit, internal trace 50 x 2 mil, 10 K rise (half the external value)
+method: c2o_pcb.benchfns:ipc2221_current_a
+inputs: {width_mil: 50, thickness_mil: 2, dt_k: 10, internal: true}
+output_unit: ""
+expected: 1.86
+tolerance: {rel: 0.005}
+citation: "Advanced Circuits, Trace Width Calculator (IPC-2221 internal k 0.024); worked case: pcb-toolkit 0.2.1, src/current.rs test (1.86 A, 0.5 %)"
+url: https://www.advancedpcb.com/en-us/tools/trace-width-calculator/
+date_checked: 2026-12-04
+status: V

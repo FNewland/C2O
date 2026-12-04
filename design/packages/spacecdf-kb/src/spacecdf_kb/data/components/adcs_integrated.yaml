@@ -10,6 +10,7 @@ components:
     name: CubeADCS 3-Axis (Small configuration, Gen 1)
     manufacturer: CubeSpace
     category: adcs_integrated
+    cgp: {status: not_listed}
     mass_kg: 0.500              # "<500 g" excluding CubeStar/FSS options
     dimensions_mm: [90, 96, 57] # with actuators; 90x96x32 mm without
     form_factor: PC/104
@@ -46,6 +47,7 @@ components:
     name: CubeADCS Gen 2 (Core + 3x CW0017 + CubeStar), 3U build
     manufacturer: CubeSpace
     category: adcs_integrated
+    cgp: {status: not_listed}
     mass_kg: 0.500              # (est.) build-up
     dimensions_mm: [96, 90, 60] # (est.)
     form_factor: PC/104
@@ -81,6 +83,7 @@ components:
     name: iADCS200
     manufacturer: AAC Clyde Space (Hyperion)
     category: adcs_integrated
+    cgp: {status: not_listed}
     mass_kg: 0.435              # 400/435/470 g by configuration
     dimensions_mm: [95, 90, 32]
     form_factor: PC/104
@@ -109,6 +112,7 @@ components:
     name: XACT-15
     manufacturer: Blue Canyon Technologies
     category: adcs_integrated
+    cgp: {status: to_verify, note: "US origin: confirm the star tracker is not USML XV(e)(16) (1 arcsec or better and 3 deg/s) and the system not XV(e)(10)"}
     mass_kg: 1.10
     dimensions_mm: [100, 100, 50]
     form_factor: 0.5U

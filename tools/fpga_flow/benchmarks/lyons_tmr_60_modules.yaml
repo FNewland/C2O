@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: lyons-tmr-60-modules-0p95
+title: TMR computer split into 60 modules, perfect voting, R0 = e^-1 (t = MTF)
+method: c2o_fpga_flow.benchfns:tmr_partitioned
+inputs: {r0: 0.36787944117144233, m: 60, r_voter: 1.0}
+expected: 0.95
+tolerance: {abs: 0.005}
+citation: 'R. E. Lyons and W. Vanderkulk, "The Use of Triple-Modular Redundancy to Improve Computer Reliability", IBM Journal of Research and Development 6(2), April 1962, pp. 200-209, Fig. 3 and text ("a TMR reliability of 0.95 can be achieved by breaking this computer into 60 modules")'
+url: https://course.ccs.neu.edu/csg712/resources/Lyons-Vanderkulk-62.pdf
+date_checked: 2026-12-04
+status: V
+note: "Read from the paper's figure, hence the tolerance. Computed 0.9525."

@@ -1,0 +1,279 @@
+diff -ruN a/packages/smo-simulator/src/smo_simulator/engine.py b/packages/smo-simulator/src/smo_simulator/engine.py
+--- a/packages/smo-simulator/src/smo_simulator/engine.py	2026-12-04 16:24:51.989021485 -0500
++++ b/packages/smo-simulator/src/smo_simulator/engine.py	2026-12-04 16:25:37.997045625 -0500
+@@ -115,6 +115,9 @@
+         # Thread-safe queues
+         self.tm_queue: queue.Queue = queue.Queue(maxsize=2000)
+         self.tc_queue: queue.Queue = queue.Queue(maxsize=500)
++        # External OBSW bridge (C2O fsw_sil); set by the server when
++        # --obsw-bus-port is given. None = the built-in on-board model only.
++        self.obsw_bridge = None
+         self.instr_queue: queue.Queue = queue.Queue(maxsize=200)
+         self.event_queue: queue.Queue = queue.Queue(maxsize=500)
+         # Inbound channel for events generated *inside* subsystem models
+@@ -2501,6 +2504,8 @@
+             # subsystem ticks, causing S1 ACKs to be silently dropped
+             # because downlink_active read stale link-status values.
+             self._drain_tc_queue()
++            if self.obsw_bridge is not None:
++                self.obsw_bridge.tick()
+ 
+             # Execute time-tagged commands from scheduler
+             # S11 is an ONBOARD schedule: it fires on the OBC's own clock, so
+@@ -2894,6 +2899,12 @@
+                             "lock); the telecommand was not accepted")
+                         self._enqueue_tm(rej)
+                     continue
++                bridge = self.obsw_bridge
++                if bridge is not None and bridge.connected:
++                    # The external OBSW is the TC acceptor: it executes what it
++                    # owns and hands the rest back as "dispatch" messages.
++                    bridge.forward_tc(raw)
++                    continue
+                 self._dispatch_tc(raw)
+             except queue.Empty:
+                 break
+@@ -3498,9 +3509,12 @@
+             6: None,            # TTC RX — always on (TX gated separately on link)
+             11: None,           # Beacon
+         }
++        bridge = self.obsw_bridge
+         for sid, interval in self._hk_intervals.items():
+             if not self._hk_enabled.get(sid, True):
+                 continue
++            if bridge is not None and bridge.owns_sid(sid):
++                continue    # the external OBSW reports this SID
+             if sw_image == 0 and sid not in (10, 11):
+                 continue
+             if bus_blocked and sid in self._BUS_GATED_SIDS:
+@@ -3655,6 +3669,9 @@
+             event_id=event_id, severity=severity,
+             aux_text=description, params=self.params,
+         )
++        bridge = self.obsw_bridge
++        if pkt and bridge is not None and bridge.owns_event(event_id):
++            pkt = None      # the external OBSW's FDIR reports this event
+         if pkt:
+             self._enqueue_tm(pkt)
+             # Alarm store: duplicate any ALARM/CRITICAL (severity >= 2) event
+diff -ruN a/packages/smo-simulator/src/smo_simulator/obsw_bridge.py b/packages/smo-simulator/src/smo_simulator/obsw_bridge.py
+--- a/packages/smo-simulator/src/smo_simulator/obsw_bridge.py	1969-12-31 19:00:00.000000000 -0500
++++ b/packages/smo-simulator/src/smo_simulator/obsw_bridge.py	2026-12-04 16:28:20.402197884 -0500
+@@ -0,0 +1,156 @@
++"""External on-board software bridge (C2O T23 fsw_sil, proposed patch).
++
++Lets an external OBSW process replace the simulator's on-board service model
++for the telecommands, HK structures and events it declares, while the simulator
++keeps the environment, the equipment models, the link gates and the ground ports.
++
++Protocol ``c2o.fsw_sil.bus/1``: newline-delimited JSON on one TCP connection; the
++simulator listens on ``--obsw-bus-port`` and serves one OBSW at a time.
++
++    simulator -> OBSW   hello, sensors (every tick), tc (every TC past the uplink gate)
++    OBSW -> simulator   hello (suppress sids/events), tm, dispatch, actuate
++
++Threading: the socket lives on the server's asyncio loop; the engine's tick
++thread calls :meth:`tick`. Inbound messages cross on a ``queue.Queue``;
++outbound lines are handed to the loop with ``call_soon_threadsafe``.
++While no OBSW is connected the engine behaves exactly as without the bridge.
++"""
++from __future__ import annotations
++
++import asyncio
++import json
++import logging
++import queue
++from typing import Optional
++
++logger = logging.getLogger(__name__)
++
++SCHEMA = "c2o.fsw_sil.bus/1"
++
++
++class ObswBridge:
++    def __init__(self, engine, host: str, port: int):
++        self.engine = engine
++        self.host, self.port = host, int(port)
++        self._loop: Optional[asyncio.AbstractEventLoop] = None
++        self._writer: Optional[asyncio.StreamWriter] = None
++        self._inbound: "queue.Queue[dict]" = queue.Queue(maxsize=10000)
++        self.suppress_sids: set[int] = set()
++        self.suppress_events: list[tuple[int, int]] = []
++        self.counters = {"tc_out": 0, "tm_in": 0, "dispatch_in": 0, "actuate_in": 0,
++                         "sensor_frames": 0, "bad": 0}
++
++    # ------------------------------------------------------------ state
++    @property
++    def connected(self) -> bool:
++        return self._writer is not None and not self._writer.is_closing()
++
++    def owns_sid(self, sid: int) -> bool:
++        return self.connected and int(sid) in self.suppress_sids
++
++    def owns_event(self, event_id: int) -> bool:
++        return self.connected and any(lo <= int(event_id) <= hi for lo, hi in self.suppress_events)
++
++    # ------------------------------------------------------------ asyncio side
++    async def start(self) -> asyncio.base_events.Server:
++        self._loop = asyncio.get_running_loop()
++        srv = await asyncio.start_server(self._client, self.host, self.port)
++        logger.info("OBSW bridge listening on %s:%d (%s)", self.host, self.port, SCHEMA)
++        return srv
++
++    async def _client(self, reader, writer) -> None:
++        if self.connected:
++            logger.warning("OBSW bridge: a second OBSW was refused")
++            writer.close()
++            return
++        self._writer = writer
++        self._send({"type": "hello", "schema": SCHEMA, "speed": float(getattr(self.engine, "speed", 1.0)),
++                    "obt": float(self.engine._get_cuc_time()),
++                    "sim": {"config": str(getattr(self.engine, "_config_dir", ""))}})
++        logger.info("OBSW connected: %s", writer.get_extra_info("peername"))
++        try:
++            while True:
++                line = await reader.readline()
++                if not line:
++                    break
++                try:
++                    msg = json.loads(line)
++                except ValueError:
++                    self.counters["bad"] += 1
++                    continue
++                if msg.get("type") == "hello":
++                    sup = msg.get("suppress") or {}
++                    self.suppress_sids = {int(s) for s in sup.get("sids", [])}
++                    self.suppress_events = [(int(a), int(b)) for a, b in sup.get("events", [])]
++                    logger.info("OBSW %s owns SIDs %s, events %s", msg.get("obsw"),
++                                sorted(self.suppress_sids), self.suppress_events)
++                    continue
++                try:
++                    self._inbound.put_nowait(msg)
++                except queue.Full:
++                    self.counters["bad"] += 1
++        finally:
++            self._writer = None
++            self.suppress_sids, self.suppress_events = set(), []
++            writer.close()
++            logger.info("OBSW disconnected; the simulator's own on-board model is back in charge")
++
++    def _send(self, msg: dict) -> None:
++        w = self._writer
++        if w is None or w.is_closing():
++            return
++        data = (json.dumps(msg, separators=(",", ":")) + "\n").encode("utf-8")
++        try:
++            running = asyncio.get_running_loop()
++        except RuntimeError:
++            running = None
++        if running is self._loop:
++            w.write(data)
++        elif self._loop is not None:
++            self._loop.call_soon_threadsafe(w.write, data)
++
++    # ------------------------------------------------------------ engine (tick thread) side
++    def forward_tc(self, raw: bytes) -> None:
++        """A telecommand that passed the uplink gate goes to the OBSW instead of the dispatcher."""
++        self.counters["tc_out"] += 1
++        self._send({"type": "tc", "hex": bytes(raw).hex()})
++
++    def tick(self) -> None:
++        """Once per engine tick, after the TC drain: apply OBSW output, publish sensors."""
++        if not self.connected:
++            return
++        eng = self.engine
++        while True:
++            try:
++                msg = self._inbound.get_nowait()
++            except queue.Empty:
++                break
++            t = msg.get("type")
++            try:
++                if t == "tm":
++                    self.counters["tm_in"] += 1
++                    eng._enqueue_tm(bytes.fromhex(msg["hex"]))
++                elif t == "dispatch":
++                    self.counters["dispatch_in"] += 1
++                    eng._dispatch_tc(bytes.fromhex(msg["hex"]))
++                elif t == "actuate":
++                    self.counters["actuate_in"] += 1
++                    res = eng._dispatcher.dispatch(int(msg["service"]), int(msg["subtype"]),
++                                                   bytes.fromhex(msg.get("data_hex", "")), None)
++                    ok = not getattr(res, "failure_kind", "")
++                    self._send({"type": "ack", "ref": msg.get("ref"), "ok": ok,
++                                "reason": getattr(res, "reason", "") or ""})
++                else:
++                    self.counters["bad"] += 1
++            except Exception as e:  # noqa: BLE001 - a bad OBSW message must not stop the tick
++                self.counters["bad"] += 1
++                logger.warning("OBSW bridge: %s message failed: %s", t, e)
++        params = {}
++        for k, v in list(eng.params.items()):
++            if isinstance(v, bool):
++                v = int(v)
++            if isinstance(v, (int, float)):
++                params[str(int(k))] = float(v)
++        self.counters["sensor_frames"] += 1
++        self._send({"type": "sensors", "obt": float(eng._get_cuc_time()),
++                    "tick": int(getattr(eng, "_tick_count", 0)), "params": params})
+diff -ruN a/packages/smo-simulator/src/smo_simulator/server.py b/packages/smo-simulator/src/smo_simulator/server.py
+--- a/packages/smo-simulator/src/smo_simulator/server.py	2026-12-04 16:24:51.986190431 -0500
++++ b/packages/smo-simulator/src/smo_simulator/server.py	2026-12-04 16:25:37.972899353 -0500
+@@ -54,6 +54,17 @@
+             self._handle_tc_client, self._bind_host, self._tc_port)
+         tm_server = await asyncio.start_server(
+             self._handle_tm_client, self._bind_host, self._tm_port)
++        servers = [tc_server.serve_forever(), tm_server.serve_forever()]
++
++        # External OBSW bridge (C2O T23 fsw_sil): an OBSW process that connects
++        # here replaces the on-board service model for what it declares.
++        obsw_port = self._config.get("obsw_bus_port")
++        if obsw_port:
++            from smo_simulator.obsw_bridge import ObswBridge
++            bridge = ObswBridge(self.engine, self._bind_host, int(obsw_port))
++            bus_server = await bridge.start()
++            self.engine.obsw_bridge = bridge
++            servers.append(bus_server.serve_forever())
+ 
+         # Start HTTP/WS server using instructor app (serves UI + all APIs).
+         # ui_mode plumb-through only (design_2026-08 plan §1.2): resolution
+@@ -79,8 +90,7 @@
+ 
+         # Run TM broadcast loop
+         await asyncio.gather(
+-            tc_server.serve_forever(),
+-            tm_server.serve_forever(),
++            *servers,
+             self._tm_broadcast_loop(),
+             self._ws_broadcast_loop(),
+         )
+@@ -243,6 +253,14 @@
+                         help="VR bridge WebSocket port (default "
+                              "$SMO_VR_WS_PORT or mission.yaml "
+                              "network.vr_ws_port, 8101)")
++    parser.add_argument("--tc-port", type=int, default=None,
++                        help="TC port (default $SMO_SIM_TC_PORT or 8001)")
++    parser.add_argument("--tm-port", type=int, default=None,
++                        help="TM port (default $SMO_SIM_TM_PORT or 8002)")
++    parser.add_argument("--obsw-bus-port", type=int, default=None,
++                        help="Listen for an external on-board software on this "
++                             "port (C2O fsw_sil bus, c2o.fsw_sil.bus/1); default "
++                             "$SMO_OBSW_BUS_PORT, off when unset")
+     parser.add_argument("--ui", default=None, choices=["classic", "modern"],
+                         help="Instructor console generation served at '/': "
+                              "'classic' or 'modern'. Overrides SMO_UI env. "
+@@ -305,8 +323,13 @@
+ 
+     engine = SimulationEngine(config_dir=args.config, speed=args.speed)
+     network = getattr(getattr(engine, "_mission_cfg", None), "network", None)
++    env = os.environ
++    obsw_port = args.obsw_bus_port or (int(env["SMO_OBSW_BUS_PORT"])
++                                       if env.get("SMO_OBSW_BUS_PORT") else None)
+     server = SimulatorServer(engine, config={
+-        "tc_port": 8001, "tm_port": 8002, "http_port": http_port,
++        "tc_port": args.tc_port or int(env.get("SMO_SIM_TC_PORT") or 8001),
++        "tm_port": args.tm_port or int(env.get("SMO_SIM_TM_PORT") or 8002),
++        "obsw_bus_port": obsw_port, "http_port": http_port,
+         "bind_host": args.host, "ui_mode": args.ui,
+         "vr": resolve_vr_config(args, network),
+     })

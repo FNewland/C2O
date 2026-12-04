@@ -1,0 +1,27 @@
+schema: c2o.fpga_flow.seu/1
+title: "WE11.1: scrub period for an SRAM alternative to the EOSAT-1 payload FPGA (S6 Ch 11)"
+note: >
+  Analysis-only values of S6 EXTENSION E14-b (N_c, f_e, port); per-bit rates from S6 NUMBERS
+  H3b (D1 rule 1-10 upsets/day/GB and the simulator's training rate) and Chapter 7 WE7.2.
+  The flight payload FPGA (E8) is flash based and needs no configuration scrubbing.
+config_bits: 1.0e+8                 # [ASSUMPTION A10.1]
+essential_fraction: 0.10            # [ASSUMPTION A11.1]
+essential_fraction_range: [0.05, 0.30]
+upset_rates:
+  D1_low: "1.25e-10 /day"
+  D1_high: "1.25e-9 /day"
+  simulator: "4.95e-9 /day"
+  ch7_sdram: "3.2549e-9 /day"
+  ch7_gr712_sram: "4.15e-7 /day"
+central: D1_high
+orbit_period: eosat1                # from the TLE mean motion in sim/configs/eosat1/orbit.yaml
+life: {eosat1: "subsystems/eps.yaml:array_losses.design_life_years"}
+scrub_periods: ["1 s", "10 s", "60 s", "600 s", "3600 s", "86400 s"]
+partitions: [1, 100]
+targets:
+  unavailability: [1.0e-5, 1.0e-6]
+  tmr_life_probability: [1.0e-3]
+port: {width_bits: 32, clock: "100 MHz"}          # [ASSUMPTION A11.2]
+blind_scrub: {width_bits: 4, clock: "50 MHz"}     # [ASSUMPTION A11.3] quad SPI
+monte_carlo: {rate: "1e-3 /s", scrub_period: "50 s", partitions: 4, horizon: "2e4 s", runs: 20000, seed: 1111}
+checks: {scrub_period: "60 s", max_unavailability: 1.0e-5, max_tmr_life_probability: 1.0e-3, partitions: 1}

@@ -1,0 +1,104 @@
+schema: c2o.harness.data/1
+# Signal types. "class" decides which unit connector a conductor lands on (power, signal, rf).
+# roles: conductor roles of one net (a pair is twisted together); "power" marks contacts that
+# the ECSS-Q-ST-30-11C 6.11.3a separation rule treats as power or return.
+# shield_both_ends: what ECSS-E-ST-50-14C asks for the interface; a project rule may differ
+# (the tool reports the difference, it does not decide it).
+
+ecss_e_st_50_14c:
+  document: "ECSS-E-ST-50-14C, Space engineering - Spacecraft discrete interfaces, 31 July 2008"
+  url: https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-ST-50-14C31July2008.pdf
+  checked: 2026-12-04
+  status: V
+
+types:
+  power:
+    class: power
+    roles: [supply, return]
+    power_roles: {supply: supply, return: return}
+    twisted: true
+    shielded: false
+    source: "books/S3 §10.4: dedicated return per line to the PDM (hybrid ground)"
+  heater:
+    class: power
+    roles: [supply, return]
+    power_roles: {supply: supply, return: return}
+    twisted: true
+    shielded: false
+    resistive: true
+    source: "books/S3 §10.4; books/D4 §13.7.3 (heaters are resistive)"
+  hpc:
+    class: power
+    roles: [cmd, rtn]
+    power_roles: {cmd: supply, rtn: return}
+    twisted: true
+    shielded: false
+    shield_both_ends: true
+    source: "ECSS-E-ST-50-14C 7.1 high power command; 7.1.6 wiring: twisted n-tuples or twisted shielded n-tuples, shield to structure on source and receiver side"
+  can:
+    class: signal
+    roles: [H, L]
+    twisted: true
+    shielded: true
+    impedance_ohm: 120
+    bus: true
+    source: "books/S6 extension E6 (dual CAN, 1 Mbit/s, ECSS-E-ST-50-15C); twisted shielded pair, 120 ohm"
+  rs422:
+    class: signal
+    roles: [A, B]
+    twisted: true
+    shielded: true
+    impedance_ohm: 120
+    max_length_m: 16.0
+    source: "ECSS-E-ST-50-14C 8.8.2 note 2: RS-422 compatible circuits, up to 1 MHz, up to 16 m, twisted shielded pair 120 ohm"
+  tsm:
+    class: signal
+    roles: [sig, rtn]
+    twisted: true
+    shielded: false
+    cap_core_core_max_F: 1.0e-9
+    source: "ECSS-E-ST-50-14C 5.3.5.1.5: twisted n-tuple; core-to-core capacitance <= 1 nF"
+  bsm:
+    class: signal
+    roles: [sig, rtn]
+    twisted: true
+    shielded: false
+    cap_core_core_max_F: 1.0e-9
+    source: "ECSS-E-ST-50-14C 6.2.2.3: twisted n-tuple; core-to-core capacitance <= 1 nF"
+  bdm:
+    class: signal
+    roles: [sig, rtn]
+    twisted: true
+    shielded: false
+    shield_both_ends: true
+    cap_core_core_max_F: 1.0e-9
+    cap_core_shield_max_F: 2.0e-9
+    source: "ECSS-E-ST-50-14C 6.1.2.3: twisted pair or twisted shielded pair; shields to structure on source and receiver side; Ccs <= 2 nF, Ccc <= 1 nF"
+  asm:
+    class: signal
+    roles: [sig, rtn]
+    twisted: true
+    shielded: true
+    shield_both_ends: true
+    cap_core_shield_max_F: 2.0e-9
+    source: "ECSS-E-ST-50-14C 5.2.2.3: twisted shielded lines; shield to structure on source and receiver sides; core-to-shield capacitance < 2 nF"
+  rf:
+    class: rf
+    roles: [core]
+    coax: true
+    shielded: true
+    source: "books/S8 extension E10: 0.086-in low-loss coax, SMA on S-band, MMCX on the UHF dipole board"
+
+colours:
+  # Project colour code (not from a standard): two-letter codes as WireViz writes them.
+  supply: RD
+  return: BK
+  cmd: OG
+  rtn: BK
+  H: WH
+  L: BU
+  A: WH
+  B: YE
+  sig: WH
+  core: BN
+  default: GY

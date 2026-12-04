@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: tmr-crossover-r-half
+title: TMR equals simplex at module reliability 1/2 (3R^2 - 2R^3 = R)
+method: c2o_fpga_flow.benchfns:tmr_r
+inputs: {r: 0.5}
+expected: 0.5
+tolerance: {abs: 1.0e-12}
+citation: 'R. E. Lyons and W. Vanderkulk, "The Use of Triple-Modular Redundancy to Improve Computer Reliability", IBM Journal of Research and Development 6(2), April 1962, pp. 200-209, Eq. (1) discussion ("triple redundancy does not help when the nonredundant reliability is below 0.5")'
+url: https://course.ccs.neu.edu/csg712/resources/Lyons-Vanderkulk-62.pdf
+date_checked: 2026-12-04
+status: V

@@ -64,6 +64,31 @@
     "roll_within_20": false
   },
   "C8.4": {
+    "propellant": "iodine (solid)",
+    "thrust_N": 0.0008,
+    "isp_s": 1165.0,
+    "firing_power_W": 60.0,
+    "unit_max": {
+      "thrust_N": 0.0011,
+      "isp_s": 2400.0,
+      "power_W": 65.0
+    },
+    "XV_e11_iv_thrust_N": 0.3,
+    "XV_e11_iv_isp_s": 1500.0,
+    "XV_e11_iv_power_W": 15000.0,
+    "thrust_ratio_unit_max": 273.0,
+    "thrust_ratio_operating": 375.0,
+    "isp_above_1500_unit_max": true,
+    "meets_thrust_and_isp": false,
+    "power_ratio_unit_max": 231.0,
+    "meets_XV_e11_iv": false,
+    "wet_mass_kg": 12.378,
+    "acceleration_m_s2_unit_max": 8.887e-05,
+    "acceleration_g_unit_max": 9.062e-06,
+    "supp1_threshold_g": 0.1,
+    "supp1_ratio": 11000.0
+  },
+  "C8.4m": {
     "thrust_N": 0.33,
     "threshold_N": 667.23,
     "ratio": 2022.0,

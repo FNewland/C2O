@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: s3-we10-2-total-loss-w-awg28
+title: 'EOSAT-1 PDM harness, books/S3 WE 10.2: total_loss_W_awg28'
+method: c2o_harness.benchfns:s3_we10_2
+inputs:
+  quantity: total_loss_W_awg28
+output_unit: ''
+expected: 0.245
+tolerance:
+  abs: 0.0005
+citation: consistency with books/S3 NUMBERS N10.11
+date_checked: '2026-12-04'
+status: consistency
+note: examples/eosat1/s3_we10_2_drop.yaml (S3 lengths and conventions)

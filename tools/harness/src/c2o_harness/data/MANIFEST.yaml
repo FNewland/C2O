@@ -1,0 +1,14 @@
+schema: c2o.harness.data/1
+note: SHA-256 of each data file; refresh with python -c 'from c2o_harness import data;
+  data.write_manifest()'
+files:
+  derating.yaml:
+    sha256: 038a50e89ecc1dbf63d22be70154d90f0693914ef33ab66406122632c54d7dde
+  tests.yaml:
+    sha256: 901cf8063f0fec04f5344551d2f62e2c662059ccc992a56e3c9cd2c94ebdc05b
+  signals.yaml:
+    sha256: 3d3b4a44aa089f2dbb376100ee41967ab62b66624be622a067cbbc17f309ae75
+  parts.yaml:
+    sha256: 1d4b5f6eadb2ad4ca6bf8205d8b61f307263005f19538608539a6459237b0151
+  eosat1_map.yaml:
+    sha256: da27216cb138839639d08520bb95e68688b56b962c54ac24a2fb516c083b1ef4

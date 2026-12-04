@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: canx7-decay-tool-route
+title: "CanX-7 decay after drag-sail deployment (4 May 2017 to 21 April 2022), tool RK4 + NRLMSIS 2.1 table + observed F10.7"
+method: c2o_orbenv.benchfns:canx7_lifetime
+inputs: {h0: "681.5 km", mass_kg: 3.75, sail_m2: 4.0, bus_m2: 0.05, sail_fraction: 0.38, cd: 2.2, start: "2017-05-04", route: tool}
+input_dims: {h0: length}
+output_unit: ""
+expected: 4.96
+tolerance: {rel: 0.10}
+citation: "Scott, CanX-7 re-entry, UN COPUOS STSC 60th session technical presentation, 9 Feb 2023: 3.75 kg 3U, SSO 703 x 660 km, 4 m2 sail deployed 4 May 2017, re-entered 21 April 2022 (1813 d = 4.96 yr)"
+url: https://www.unoosa.org/documents/pdf/copuos/stsc/2023/TPs/thursday-9feb-pm/Canada_CanX-7_Reentry_Scott_STSC_60.pdf
+date_checked: 2026-12-04
+status: V
+note: "Start height = mean of 703 x 660 km. The effective area 0.38 x sail + 0.05 m2 is SpaceCDF's calibration on this same flight, so the case checks the decay chain (table, F10.7 history, integrator), not an independent prediction. Tool gives 4.88 yr (-1.6 %)."

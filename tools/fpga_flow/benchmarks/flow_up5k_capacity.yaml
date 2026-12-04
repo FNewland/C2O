@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-up5k-logic-cells
+title: "nextpnr-ice40: iCE40 UP5K logic-cell capacity equals data/devices.yaml"
+method: c2o_fpga_flow.benchfns:pnr_available_logic_cells
+inputs: {device: up5k, package: sg48}
+expected: 5280
+tolerance: {abs: 0}
+citation: "Lattice Semiconductor, iCE40 UltraPlus Family Data Sheet FPGA-DS-02008 (5 280 LUTs); books/S6 analysis/ch12_fpga_flow.py up5k_capacity"
+date_checked: 2026-12-04
+status: consistency

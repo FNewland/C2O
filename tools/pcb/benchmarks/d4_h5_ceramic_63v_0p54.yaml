@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d4-h5-ceramic-63v-0p54
+title: Bus ceramic capacitor, 63 V part at the 34.0 V worst-case bus, stress ratio (D4 H5)
+method: c2o_pcb.benchfns:stress_ratio
+inputs: {applied: 34.0, rating: 63.0}
+output_unit: ""
+expected: 0.54
+tolerance: {abs: 0.005}
+citation: "consistency with books/D4-product-assurance-reliability NUMBERS.md H5 (minimum rating 56.7 V, selected 63 V, stress 0.54) and Ch. 10.3.3"
+date_checked: 2026-12-04
+status: consistency

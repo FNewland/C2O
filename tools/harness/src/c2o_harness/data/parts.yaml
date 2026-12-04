@@ -1,0 +1,97 @@
+schema: c2o.harness.data/1
+# Connector families and wire constructions. Masses are engineering estimates unless a
+# source is given; the mass roll-up labels its result "engineering estimate" for that reason.
+
+connectors:
+  micro-d:
+    standard: MIL-DTL-83513
+    layout: d_type
+    sizes: [9, 15, 21, 25, 31, 37, 51]
+    contact_rating_A:
+      value: 3.0
+      status: V
+      source: "Glenair, MIL-DTL-83513 Micro-D specification summary, 3.1.5: 3.0 A continuous, -55 C to +150 C"
+      url: https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf
+      checked: 2026-12-04
+    dwv:
+      value: 600.0
+      form: ac_rms
+      status: V
+      source: "same document, 3.1.2.1: 600 V ac rms 60 Hz at sea level"
+    ir_min_ohm:
+      value: 5.0e9
+      status: V
+      source: "same document, 3.1.1: 5000 Mohm minimum"
+    contact_resistance_ohm:
+      value: 0.008
+      status: V
+      source: "same document, 3.1.3.2: mated pair voltage drop <= 8 mV at 1 A"
+    working_voltage_V:
+      value: null
+      status: C
+      source: "not given in the specification summary; the 25 % DWV rule alone applies"
+    max_wire_awg:
+      value: 24
+      status: C
+      source: "typical largest wire for Micro-D crimp contacts; confirm with the contact part number"
+    mass_kg_by_size:
+      status: estimate
+      source: "engineering estimate, harness-side plug with backshell"
+      values: {9: 0.003, 15: 0.0038, 21: 0.0045, 25: 0.005, 31: 0.0058, 37: 0.0066, 51: 0.0085}
+  d-sub:
+    standard: MIL-DTL-24308
+    layout: d_type
+    sizes: [9, 15, 25, 37, 50]
+    contact_rating_A: {value: 5.0, status: C, source: "typical size 20 contact rating; confirm"}
+    dwv: {value: 1000.0, form: ac_rms, status: C, source: "typical; confirm"}
+    ir_min_ohm: {value: 5.0e9, status: C, source: "typical; confirm"}
+    contact_resistance_ohm: {value: 0.010, status: C, source: "typical; confirm"}
+    working_voltage_V: {value: null, status: C, source: "not set"}
+    max_wire_awg: {value: 20, status: C, source: "size 20 contact"}
+    mass_kg_by_size:
+      status: estimate
+      source: "engineering estimate"
+      values: {9: 0.010, 15: 0.013, 25: 0.018, 37: 0.025, 50: 0.032}
+  sma:
+    layout: coax
+    sizes: [1]
+    contact_rating_A: {value: 1.0, status: C, source: "not relevant for RF; placeholder"}
+    dwv: {value: 750.0, form: ac_rms, status: C, source: "typical SMA; confirm"}
+    ir_min_ohm: {value: 5.0e9, status: C, source: "typical; confirm"}
+    contact_resistance_ohm: {value: 0.003, status: C, source: "typical; confirm"}
+    working_voltage_V: {value: null, status: C, source: "not set"}
+    insertion_loss_db:
+      value: 0.1
+      status: project
+      source: "books/S8 Ch. 12 assumption (SMA 0.1 dB), extension E4"
+    mass_kg_by_size: {status: estimate, source: "engineering estimate", values: {1: 0.003}}
+  mmcx:
+    layout: coax
+    sizes: [1]
+    contact_rating_A: {value: 1.0, status: C, source: "placeholder"}
+    dwv: {value: 500.0, form: ac_rms, status: C, source: "typical MMCX; confirm"}
+    ir_min_ohm: {value: 1.0e9, status: C, source: "typical; confirm"}
+    contact_resistance_ohm: {value: 0.005, status: C, source: "typical; confirm"}
+    working_voltage_V: {value: null, status: C, source: "not set"}
+    insertion_loss_db: {value: 0.1, status: project, source: "books/S8 Ch. 12 assumption, applied to MMCX"}
+    mass_kg_by_size: {status: estimate, source: "engineering estimate", values: {1: 0.001}}
+
+wire:
+  # Hook-up wire for the mass roll-up. Conductor mass is computed from the AWG law and the
+  # copper density (NIST HB100 Table 12 route); insulation is an annulus out to the ECSS
+  # Table C-1 minimum outer diameter (conservative low) with this density.
+  insulation_density_kg_m3: {value: 1700.0, status: estimate, source: "ETFE class insulation, engineering estimate"}
+  stranding_factor: {value: 1.03, status: V, source: "NIST HB100 Table 12 note 2: stranded conductor values 2 to 5 % above a solid rod; 3 % used"}
+  rating_C: {value: 200.0, status: project, source: "ESCC 3901 / SAE AS22759 class 200 C wire; the user selects 150 C or 135 C in the case"}
+  voltage_rating_V: {value: 600.0, status: C, source: "typical 600 V rated hook-up wire; confirm against the selected wire specification"}
+  dwv_V: {value: 1500.0, form: ac_rms, status: C, source: "typical wire DWV; confirm"}
+
+cables:
+  # Per-metre extras for twisted and shielded cable.
+  twist_takeup: {value: 1.04, status: estimate, source: "engineering estimate (lay length about 10 x pair diameter)"}
+  shield_mass_kg_per_m: {value: 0.004, status: estimate, source: "engineering estimate, braid plus thin jacket on a 26 AWG pair"}
+  coax_mass_kg_per_m: {value: 0.012, status: estimate, source: "engineering estimate, 0.086-in flexible low-loss coax"}
+  coax_loss_db_per_m: {value: 1.0, status: project, source: "books/S8 Ch. 12 assumption (coax 1.0 dB/m at S-band)"}
+  capacitance_core_core_F_per_m: {value: 1.0e-10, status: estimate, source: "engineering estimate, 100 pF/m for a twisted pair"}
+  capacitance_core_shield_F_per_m: {value: 1.8e-10, status: estimate, source: "engineering estimate, 180 pF/m core to shield"}
+  ties_and_sleeving_fraction: {value: 0.10, status: estimate, source: "engineering estimate: lacing, ties, sleeving, labels, 10 % of wire and connector mass"}

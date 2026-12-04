@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: ipc2221-external-50x2mil-3p73
+title: IPC-2221 chart fit, external trace 50 x 2 mil (100 mil2), 10 K rise
+method: c2o_pcb.benchfns:ipc2221_current_a
+inputs: {width_mil: 50, thickness_mil: 2, dt_k: 10, internal: false}
+output_unit: ""
+expected: 3.73
+tolerance: {rel: 0.005}
+citation: "Formula and constants: Advanced Circuits, Trace Width Calculator, notes (Area = (I/(k dT^b))^(1/c), k 0.048 external, 0.024 internal, b 0.44, c 0.725; Width = Area / (1.378 mil/oz x oz)); worked case: pcb-toolkit 0.2.1, src/current.rs test (3.73 A, 0.5 %)"
+url: https://www.advancedpcb.com/en-us/tools/trace-width-calculator/
+date_checked: 2026-12-04
+status: V
+note: "Second source of the case: https://docs.rs/crate/pcb-toolkit/latest/source/src/current.rs (read 2026-12-04)."

@@ -1,0 +1,125 @@
+schema: c2o.pcb.board/1
+title: EOSAT-1 PDM-A board netlist (books/D4 Ch. 9 PDM, nine lines)
+note: >
+  Parts and their DCL lines follow books/D4 analysis/data/ch09_pdm_dcl.yaml. Pin numbers,
+  footprints and the passive values are illustrative [ASSUMPTION A-PCB-12: replaced by the KiCad
+  symbols and the circuit design of the selected parts]. U18 is the D4 'TBD' line-command
+  interface. U19 is not in the D4 DCL [ASSUMPTION A-PCB-4]: the INA901-SP monitors and U18 need
+  a low-voltage housekeeping rail (V_HK) that the DCL does not yet supply - a finding for the
+  D4 PDM design review.
+name: PDM-A
+dcl: ../../../../books/D4-product-assurance-reliability/analysis/data/ch09_pdm_dcl.yaml
+powertree: pdm_powertree.yaml
+parts:
+  # ---- connectors
+  - {ref: J1, value: "Micro-D 9", footprint: "c2o:MicroD_9", part: "Micro-D connector, solder termination", dcl: J1-J2,
+     pins: {1: VBUS_IN, 2: VBUS_IN, 3: GND, 4: GND, 5: CAN_H, 6: CAN_L, 7: NC, 8: NC, 9: NC}}
+  - ref: J2
+    value: "Micro-D 25"
+    footprint: "c2o:MicroD_25"
+    part: "Micro-D connector, solder termination"
+    dcl: J1-J2
+    pins: {1: L_OBC, 2: L_TTC_RX, 3: L_TTC_TX, 4: L_PAYLOAD, 5: L_FPA_COOLER, 6: L_HTR_BAT, 7: L_HTR_OBC,
+           8: L_AOCS_WHEELS, 9: L_PROP, 10: GND, 11: GND, 12: GND, 13: GND, 14: GND, 15: GND, 16: GND,
+           17: GND, 18: GND, 19: NC, 20: NC, 21: NC, 22: NC, 23: NC, 24: NC, 25: NC}
+  # ---- input path: hot-swap controller and pass MOSFET between VBUS_IN and VBUS_PDM. The
+  # LM5069 current-sense resistor is not in the D4 DCL either; it is not drawn here.
+  - {ref: U1, value: LM5069, footprint: "Package_SO:MSOP-10", part: LM5069, mfr: Texas Instruments, dcl: U1,
+     pins: {1: VBUS_IN, 2: VBUS_IN, 3: UVLO, 4: OVLO, 5: GND, 6: TIMER, 7: PWR_LIM, 8: PGOOD, 9: VBUS_PDM, 10: Q1_GATE}}
+  - {ref: Q1, value: CSD19534Q5A, footprint: "Package_SON:VSON-8", part: CSD19534Q5A, mfr: Texas Instruments, dcl: Q1,
+     pins: {1: VBUS_PDM, 2: VBUS_PDM, 3: VBUS_PDM, 4: Q1_GATE, 5: VBUS_IN, 6: VBUS_IN, 7: VBUS_IN, 8: VBUS_IN}}
+  - {ref: R1, value: 470k, footprint: "c2o:R_1206", part: "thick-film chip resistor, RM style", dcl: R1-R40, pins: {1: VBUS_IN, 2: UVLO}}
+  - {ref: R2, value: 22k, footprint: "c2o:R_1206", part: "thick-film chip resistor, RM style", dcl: R1-R40, pins: {1: UVLO, 2: OVLO}}
+  - {ref: R3, value: 18k, footprint: "c2o:R_1206", part: "thick-film chip resistor, RM style", dcl: R1-R40, pins: {1: OVLO, 2: GND}}
+  - {ref: R4, value: 100k, footprint: "c2o:R_1206", part: "thick-film chip resistor, RM style", dcl: R1-R40, pins: {1: PWR_LIM, 2: GND}}
+  - {ref: R5, value: 100k, footprint: "c2o:R_1206", part: "thick-film chip resistor, RM style", dcl: R1-R40, pins: {1: TIMER, 2: GND}}
+  - {ref: R6, value: 10k, footprint: "c2o:R_1206", part: "thick-film chip resistor, RM style", dcl: R1-R40, pins: {1: PGOOD, 2: V_HK}}
+  - {ref: R7, value: "120", footprint: "c2o:R_1206", part: "thick-film chip resistor, RM style", dcl: R1-R40, pins: {1: CAN_H, 2: CAN_L}}
+  - {ref: C1, value: 1u 63V, footprint: "c2o:C_1210", part: "MLCC 1 uF 63 V X7R 1210", dcl: C1-C20, pins: {1: VBUS_IN, 2: GND}}
+  - {ref: C2, value: 1u 63V, footprint: "c2o:C_1210", part: "MLCC 1 uF 63 V X7R 1210", dcl: C1-C20, pins: {1: VBUS_PDM, 2: GND}}
+  - {ref: C3, value: 1u 63V, footprint: "c2o:C_1210", part: "MLCC 1 uF 63 V X7R 1210", dcl: C1-C20, pins: {1: V_HK, 2: GND}}
+  - {ref: C4, value: 1u 63V, footprint: "c2o:C_1210", part: "MLCC 1 uF 63 V X7R 1210", dcl: C1-C20, pins: {1: V_HK, 2: GND}}
+  # ---- per line: shunt, current monitor, output decoupling (lines 0-8)
+  - for_each: &lines
+      - {n: 1, line: obc, src: VBUS_PDM, out: L_OBC, mon: 9, c: 5, r: 8}
+      - {n: 2, line: ttc_rx, src: VBUS_PDM, out: L_TTC_RX, mon: 10, c: 6, r: 9}
+      - {n: 3, line: ttc_tx, src: F_TTC_TX, out: L_TTC_TX, mon: 11, c: 7, r: 10}
+      - {n: 4, line: payload, src: F_PAYLOAD, out: L_PAYLOAD, mon: 12, c: 8, r: 11}
+      - {n: 5, line: fpa_cooler, src: F_FPA_COOLER, out: L_FPA_COOLER, mon: 13, c: 9, r: 12}
+      - {n: 6, line: htr_bat, src: F_HTR_BAT, out: L_HTR_BAT, mon: 14, c: 10, r: 13}
+      - {n: 7, line: htr_obc, src: F_HTR_OBC, out: L_HTR_OBC, mon: 15, c: 11, r: 14}
+      - {n: 8, line: aocs_wheels, src: F_AOCS_WHEELS, out: L_AOCS_WHEELS, mon: 16, c: 12, r: 15}
+      - {n: 9, line: prop, src: F_PROP, out: L_PROP, mon: 17, c: 13, r: 16}
+    ref: "RS{n}"
+    value: 20m 1W
+    footprint: "c2o:R_2512"
+    part: "metal-strip current-sense resistor 20 mohm 1 W"
+    dcl: RS1-RS9
+    pins: {1: "{src}", 2: "{out}"}
+  - for_each: *lines
+    ref: "U{mon}"
+    value: INA901-SP
+    footprint: "c2o:CFP-8"
+    part: INA901-SP
+    mfr: Texas Instruments
+    dcl: U9-U17
+    pins: {1: "{src}", 2: "{out}", 3: GND, 4: V_HK, 5: "TM_{line}", 6: GND, 7: NC, 8: NC}
+  - for_each: *lines
+    ref: "C{c}"
+    value: 1u 63V
+    footprint: "c2o:C_1210"
+    part: "MLCC 1 uF 63 V X7R 1210"
+    dcl: C1-C20
+    pins: {1: "{out}", 2: GND}
+  - for_each: *lines
+    ref: "R{r}"
+    value: 1k
+    footprint: "c2o:R_1206"
+    part: "thick-film chip resistor, RM style"
+    dcl: R1-R40
+    pins: {1: "TM_{line}", 2: "ADC_{line}"}
+  # ---- eFuses on the switchable lines 2-8, with current-limit resistor and input capacitor
+  - for_each: &sw
+      - {u: 2, line: ttc_tx, f: F_TTC_TX, c: 14, r: 17}
+      - {u: 3, line: payload, f: F_PAYLOAD, c: 15, r: 18}
+      - {u: 4, line: fpa_cooler, f: F_FPA_COOLER, c: 16, r: 19}
+      - {u: 5, line: htr_bat, f: F_HTR_BAT, c: 17, r: 20}
+      - {u: 6, line: htr_obc, f: F_HTR_OBC, c: 18, r: 21}
+      - {u: 7, line: aocs_wheels, f: F_AOCS_WHEELS, c: 19, r: 22}
+      - {u: 8, line: prop, f: F_PROP, c: 20, r: 23}
+    ref: "U{u}"
+    value: TPS2663
+    footprint: "c2o:HTSSOP-24"
+    part: TPS2663
+    mfr: Texas Instruments
+    dcl: U2-U8
+    pins: {1: VBUS_PDM, 2: VBUS_PDM, 3: "{f}", 4: "{f}", 5: GND, 6: "ILIM_{line}", 7: "EN_{line}", 8: NC}
+  - for_each: *sw
+    ref: "R{r}"
+    value: 4k7
+    footprint: "c2o:R_1206"
+    part: "thick-film chip resistor, RM style"
+    dcl: R1-R40
+    pins: {1: "ILIM_{line}", 2: GND}
+  - for_each: *sw
+    ref: "C{c}"
+    value: 1u 63V
+    footprint: "c2o:C_1210"
+    part: "MLCC 1 uF 63 V X7R 1210"
+    dcl: C1-C20
+    pins: {1: "{f}", 2: GND}
+  # ---- line-command interface (D4 'TBD') and the housekeeping regulator missing from the DCL
+  - ref: U18
+    value: TBD interface
+    footprint: "c2o:TBD_32"
+    part: "PDM line-command interface to the OBC (CAN or discrete)"
+    dcl: U18
+    pins: {1: ADC_obc, 2: ADC_ttc_rx, 3: ADC_ttc_tx, 4: ADC_payload, 5: ADC_fpa_cooler, 6: ADC_htr_bat,
+           7: ADC_htr_obc, 8: ADC_aocs_wheels, 9: ADC_prop, 10: EN_ttc_tx, 11: EN_payload, 12: EN_fpa_cooler,
+           13: EN_htr_bat, 14: EN_htr_obc, 15: EN_aocs_wheels, 16: EN_prop, 17: PGOOD, 18: CAN_H, 19: CAN_L,
+           20: V_HK, 21: GND, 22: NC, 23: NC, 24: NC}
+  - ref: U19
+    value: HK regulator
+    footprint: "c2o:SOT-23-5"
+    part: "housekeeping regulator, VBUS_PDM to V_HK [ASSUMPTION A-PCB-4: not in the D4 DCL]"
+    pins: {1: VBUS_PDM, 2: GND, 3: VBUS_PDM, 4: NC, 5: V_HK}

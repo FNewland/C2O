@@ -36,5 +36,7 @@ Each project has `python3 -m tools.i18n status|check` (run inside `sim/` or `des
 ## Licences
 See [LICENSE.md](LICENSE.md): the simulator is GPL-3.0, SpaceCDF is MIT, and the books are CC BY 4.0.
 
+Every file in this repository is published without restriction on further dissemination. That is the basis on which the platform's technology and software count as "in the public domain" for Canada's Export Control List and stay outside the *Defence Production Act* schedule (Controlled Goods Program); see the screening in [`docs/compliance/CGP_EXPORT_REVIEW.md`](docs/compliance/CGP_EXPORT_REVIEW.md). Contributors, people and agents alike, follow [`docs/compliance/CONTRIBUTOR_RULES.md`](docs/compliance/CONTRIBUTOR_RULES.md): no restrictive markings, no ITAR or other non-public controlled data, and no design meant to be built that would contain a controlled good.
+
 ## History
 This repository joins two earlier projects, both with their full history: SpaceMissionSimulator (now `sim/`) and SpaceCDF (now `design/`).

@@ -1,0 +1,21 @@
+schema: c2o.benchmark/1
+id: v1-c8-8-drop
+title: Round-trip drop, 0.5 m AWG 24 pair, 0.458 A (TX HIGH at 24.0 V) (mV)
+method: c2o_harness.benchfns:pair_drop_mV
+inputs:
+  awg: 24
+  length_m: 0.5
+  current_a: 0.458
+  temp_c: 20
+  rho20: 1.72e-08
+  rounded: false
+output_unit: ''
+expected: 38.5
+tolerance:
+  abs: 0.05
+citation: consistency with books/V1 NUMBERS C8.7 and C8.8 (I R from V1's own 84.0
+  mohm/m)
+date_checked: '2026-12-04'
+status: consistency
+note: '0.458 A x 84.0 mohm/m x 1.0 m = 38.5 mV; V1 prints 39 mV (rounded up): see
+  VALIDATION.md findings'

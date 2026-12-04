@@ -1,0 +1,13 @@
+schema: c2o.fpga_flow.campaign/1
+title: "Fault-injection and beam-test planning for the payload FPGA (S6 Ch 11 and 14)"
+zero_failure: {p: [0.01, 0.001], conf: 0.95}
+proportion: {halfwidth: 0.01, n: 4000, conf: 0.95, p: 0.5}
+poisson_upper: {k: [0, 7], conf: 0.95}
+beam:
+  n_events: 100
+  sigma_bit: "1.6e-8 cm2"          # GR712RC SRAM saturation, Sturesson et al. 2011 (order of magnitude)
+  bits: 1.0e+8
+  readback_time: "31.25 ms"        # 12.5 MB through the 400 MB/s port of A11.2
+  max_upsets_per_readback: 0.1
+  sigma_design: "1e-6 cm2"         # [ASSUMPTION A11.5]
+exhaustive: {targets: 1.0e+7, rate: "1000 /s"}   # [ASSUMPTION A11.4]

@@ -1,0 +1,75 @@
+schema: c2o.fpga_flow.flow/1
+title: "EOSAT-1 OBC lab blocks: simulation against reference models and formal proofs (S6 Ch 12)"
+note: >
+  Reproduces S6 analysis/ch12_fpga_flow.py parts 1, 2, 3 (with an MIT testbench in place of
+  the cocotb one), 4 (Verilator only) and 6 on the volume's HDL, read in place.
+sources_root: ../../../../books/S6-onboard-computers-fpgas/analysis/hdl_ch12
+simulations:
+  - name: ghdl_wdt
+    simulator: ghdl
+    std: "08"
+    sources: [wdt.vhd, tb_wdt.vhd]
+    top: tb_wdt
+    extract:
+      bites: {regex: "bite at cycle (\\d+) early='(\\d)'", all: true}
+    model: {kind: watchdog, timeout: 30, window: 5, kicks: [12, 22, 32, 42, 106], cycles: 130}
+  - name: secded_check
+    simulator: iverilog
+    sources: [secded.v, "case:hdl/tb_secded_check.v"]
+    top: tb_secded_check
+    params: {N_SINGLE: 201, N_DOUBLE: 20, SEED: 5}
+    extract:
+      single: "single=(\\d+)"
+      double: "double=(\\d+)"
+      failures: "failures=(\\d+)"
+      codeword: {regex: "codeword0=0x([0-9A-Fa-f]+)", type: str}
+    model: {kind: secded, words: 201, double_words: 20, word: 0x0801C000}
+  - name: secded_verilator
+    simulator: verilator
+    sources: [secded.v, tb_secded_speed.v]
+    top: tb_secded_speed
+    extract: {vectors: "RESULT N=(\\d+)", errors: "errors=(\\d+)"}
+    expect: {vectors: 1000000, errors: 0}
+  - name: scrub_A
+    simulator: iverilog
+    sources: [secded.v, scrub.v, tb_scrub.v]
+    top: tb_scrub
+    params: {GAP: 0, P_PPM: 12500, CYCLES: 1000000, SEED: 11}
+    extract: &scrub_extract
+      injected: "injected=(\\d+)"
+      visits: "visits=(\\d+)"
+      corrected: "corrected=(\\d+)"
+      uncorrectable: "uncorrectable=(\\d+)"
+    model: {kind: scrub_campaign, depth: 256, gap: 0, p_ppm: 12500}
+  - name: scrub_B
+    simulator: iverilog
+    sources: [secded.v, scrub.v, tb_scrub.v]
+    top: tb_scrub
+    params: {GAP: 4, P_PPM: 12500, CYCLES: 1000000, SEED: 11}
+    extract: *scrub_extract
+    model: {kind: scrub_campaign, depth: 256, gap: 4, p_ppm: 12500}
+  - name: scrub_C
+    simulator: iverilog
+    sources: [secded.v, scrub.v, tb_scrub.v]
+    top: tb_scrub
+    params: {GAP: 0, P_PPM: 25000, CYCLES: 1000000, SEED: 11}
+    extract: *scrub_extract
+    model: {kind: scrub_campaign, depth: 256, gap: 0, p_ppm: 25000}
+formal:
+  - {name: wdt_small_prove, sby: wdt_small.sby, task: prove, sources: [wdt.v, wdt_small.sby], expect: PASS}
+  - {name: wdt_small_cover, sby: wdt_small.sby, task: cover, sources: [wdt.v, wdt_small.sby], expect: PASS}
+  - {name: wdt_full_prove, sby: wdt_full.sby, task: prove, sources: [wdt.v, wdt_full.sby], expect: PASS}
+  - name: wdt_mutant_prove
+    sby: wdt_mut.sby
+    task: prove
+    sources: [wdt.v, wdt_small.sby]
+    derive:
+      - {name: wdt_mut.v, from: wdt.v, replace: [["end else if (cnt == TIMEOUT - 1) begin", "end else if (cnt == TIMEOUT) begin"]]}
+      - {name: wdt_mut.sby, from: wdt_small.sby, replace: [["wdt.v", "wdt_mut.v"], ["prove: depth 4", "prove: depth 40"]]}
+    expect: FAIL
+    expect_basecase: true
+  - {name: tmr_single_event, sby: tmr_single.sby, sources: [tmr.v, tmr_single.sby], expect: PASS}
+  - {name: tmr_two_copies, sby: tmr_two.sby, sources: [tmr.v, tmr_two.sby], expect: FAIL, expect_basecase: true}
+ratios:
+  - {name: "Uncorrectable per visit, B over A (m^2 law: 4)", num: scrub_B.uncorrectable/scrub_B.visits, den: scrub_A.uncorrectable/scrub_A.visits, expect: [3.6, 4.4]}
+  - {name: "Uncorrectable per unit time, B over A (T law: 2)", num: scrub_B.uncorrectable, den: scrub_A.uncorrectable, expect: [1.8, 2.2]}

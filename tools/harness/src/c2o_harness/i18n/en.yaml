@@ -1,0 +1,186 @@
+# c2o_harness: user-facing strings (English).
+harness.checks: Checks
+harness.findings: Findings
+harness.result: Result
+harness.pass: pass
+harness.fail: FAIL
+harness.note: note
+harness.written: "written: {path}"
+harness.wireviz.ran: "WireViz run ({version}), exit status {rc}"
+harness.wireviz.missing: "WireViz or Graphviz not found on PATH: the WireViz YAML was written, no drawing was made (pip install wireviz; apt install graphviz)"
+harness.to_confirm: "[TO CONFIRM] a value of status C is used: confirm it before a volume cites the result"
+harness.engineering_estimate: engineering estimate
+
+harness.axis.x: "X body (m)"
+harness.axis.y: "Y body (m)"
+harness.axis.z: "Z body (m)"
+harness.axis.title: "Harness trunk and units (line width grows with the bundle count)"
+
+harness.table.icd: Electrical interface control (nets)
+harness.table.connectors: Connectors
+harness.table.pins: Pin allocation
+harness.table.wiring: Wiring list (pin to pin)
+harness.table.nets: Gauge, drop, loss and derating per net
+harness.table.mass: Mass roll-up
+harness.table.bundles: Bundle count per trunk edge
+harness.table.lines: Power distribution lines
+harness.table.resistance: Copper resistance per metre
+harness.table.bundle: Bundle derating
+harness.table.ait: Harness test table
+
+harness.col.net: Net
+harness.col.type: Type
+harness.col.ends: Ends
+harness.col.class: Class
+harness.col.i_worst_A: Worst-case current (A)
+harness.col.trip_A: Trip (A)
+harness.col.contacts_per_role: Contacts per conductor role
+harness.col.twisted: Twisted
+harness.col.shielded: Shielded
+harness.col.source: Source
+harness.col.connector: Connector
+harness.col.family: Family
+harness.col.contacts: Contacts
+harness.col.used: Used
+harness.col.spare: Spare
+harness.col.keepout: Keep-out
+harness.col.status: Status
+harness.col.pin: Pin
+harness.col.role: Role
+harness.col.wire: Wire
+harness.col.from: From
+harness.col.to: To
+harness.col.awg: AWG
+harness.col.colour: Colour
+harness.col.length_m: Length (m)
+harness.col.bundle_n: Bundle N
+harness.col.pair_shield: Pair / shield
+harness.col.governs: Set by
+harness.col.i_wire_A: Current per wire (A)
+harness.col.derated_A: Derated (A)
+harness.col.drop_mV: Drop (mV)
+harness.col.alloc_mV: Allocation (mV)
+harness.col.loss_mW: Loss (mW)
+harness.col.loss_dB: Loss (dB)
+harness.col.item: Item
+harness.col.kg: kg
+harness.col.edge: Trunk edge
+harness.col.conductors: Conductors
+harness.col.line: Line
+harness.col.power_W: Power (W)
+harness.col.v_worst_V: Worst-case bus (V)
+harness.col.i_28V_A: Current at 28 V (A)
+harness.col.trip_over_i28: Trip / I at 28 V
+harness.col.trip_over_worst: Trip / worst-case I
+harness.col.drop_mV_awg: "Drop AWG {awg} (mV)"
+harness.col.mohm_per_m_T: "mohm/m at {t} C"
+harness.col.case: Case
+harness.col.single_A: Single wire (A)
+harness.col.bundle_factor: Bundle factor
+harness.col.rating_factor: Rating factor
+harness.col.trips_above: Trips above the derated current
+harness.col.id: Id
+harness.col.kind: Test
+harness.col.limit: Limit
+harness.col.unit: Unit
+harness.col.method: Method
+harness.col.clause: Clause
+
+harness.gov.max_awg: the thinnest gauge allowed
+harness.gov.current: current derating
+harness.gov.drop: voltage drop
+harness.gov.coax: coax
+harness.gov.NONE: nothing (no candidate gauge passes)
+harness.term.both_ends: both ends
+harness.term.single_end: one end
+
+harness.chk.rf_loss: "{net}: feed loss within the allocation"
+harness.chk.rf_loss.d: "{loss} dB <= {alloc} dB ({len} m of coax and two connectors)"
+harness.chk.gauge: "{net}: gauge found ({awg} AWG, set by {governs})"
+harness.chk.gauge.d: "current per wire {i} A, derated {der} A, bundle N {n}"
+harness.chk.drop: "{net}: round-trip drop within the allocation"
+harness.chk.drop.d: "{drop} mV <= {alloc} mV"
+harness.chk.trip: "{net}: trip {trip} A coordinated with the wire"
+harness.chk.trip.d: "derated current {der} A ({std}, {rating} C wire, bundle N {n})"
+harness.chk.wire_v: "{net}: wire voltage derating ({std})"
+harness.chk.wire_v_msfc.d: "wire DWV {got} V >= {need} V (2 x {v} V) [TO CONFIRM wire rating]"
+harness.chk.wire_v_ecss.d: "{v} V <= {lim} V (50 % of {rating} V) [TO CONFIRM wire rating]"
+harness.chk.length: "{net}: length within the interface limit"
+harness.chk.length.d: "{len} m <= {lim} m"
+harness.chk.pins: "{ref}: pin allocation ({fam} {size})"
+harness.chk.pins.d: "{used} used, {spare} spare, {ko} keep-out"
+harness.chk.pins_bad.d: "{problems}"
+harness.chk.sep: "{ref}: power and return separated (ECSS-Q-ST-30-11C 6.11.3a), pairs on touching contacts"
+harness.chk.sep.d: "no supply contact touches a return contact; every pair on touching contacts"
+harness.chk.sep_bad.d: "{problems}"
+harness.chk.contact_v: "{ref}: contact working voltage"
+harness.chk.contact_v.d: "{v} V <= {lim} V (25 % of the DWV {dwv} V)"
+harness.chk.contact_i: "{ref}: contact current derating"
+harness.chk.contact_i_ecss.d: "{i} A <= {lim} A (ECSS-Q-ST-30-11C Rev.2 Table 6-10: 50 % of {rating} A)"
+harness.chk.contact_i_msfc.d: "{i} A <= {lim} A (MSFC-STD-3012A App. A: the lesser of the wire derating and the {rating} A contact rating)"
+harness.chk.contact_awg: "{ref}: wire size accepted by the contact"
+harness.chk.contact_awg.d: "thickest wire {awg} AWG, contact takes up to {max} AWG [TO CONFIRM contact part number]"
+harness.chk.cap_cc: "{net}: core-to-core capacitance (ECSS-E-ST-50-14C)"
+harness.chk.cap_cs: "{net}: core-to-shield capacitance (ECSS-E-ST-50-14C)"
+harness.chk.cap.d: "{c} pF <= {lim} pF ({len} m x {cp} pF/m, engineering estimate)"
+harness.chk.spg: "Single-point ground: exactly one return-to-chassis link"
+harness.chk.spg.d: "ground link at {units} (books/S3 §10.4, hybrid scheme)"
+harness.chk.iso: "Every other unit keeps its power return isolated from its case"
+harness.chk.iso.d: "{n} units isolated (books/S3 §10.4.2)"
+harness.chk.iso_bad.d: "not isolated: {units}"
+harness.chk.ret: "{net}: dedicated return wire to the source"
+harness.chk.ret.d: "supply and return run as one pair between the same connectors"
+harness.chk.mass: "Harness mass within the stated maximum"
+harness.chk.mass.d: "{m} kg <= {max} kg"
+harness.chk.expected: "Agrees with the expected value of {name}"
+harness.chk.expected.d: "{got} against {want} (tolerance {tol}) {src}"
+harness.chk.drop_all: "Every line within the drop allocation at the thinnest gauge"
+harness.chk.drop_all.d: "{worst} mV <= {alloc} mV ({awg} AWG)"
+harness.chk.trips_wire: "Trip levels at or below the derated wire current ({rating} C wire)"
+harness.chk.trips_wire.d: "above {der} A: {lines} ({clause})"
+
+harness.pb.coax_many: "a coax connector carries one conductor, {n} requested"
+harness.pb.no_legal: "{net}.{role}: no legal contact left"
+harness.pb.pair_roles: "{net}: a pair needs two roles"
+harness.pb.no_pair: "{net}: no two touching free contacts left"
+harness.pb.no_contact: "{net}.{role}: no contact left"
+harness.pb.spare: "{have} spare contacts, {need} required"
+harness.pb.touch: "contacts {p} and {q}: power and return touch"
+harness.pb.pair_apart: "contacts {p} and {q}: pair not on touching contacts"
+
+harness.f.trip: "{net}: the trip of {trip} A is above the derated current {der} A of its {awg} AWG conductor in a bundle of {n}; a fault current between the two is not cleared (books/D4 finding D4-DR-13)."
+harness.f.rf: "{net}: the feed loss {loss} dB over {len} m of coax and two connectors exceeds the {alloc} dB allocation (books/S8 extensions E4, E10: runs under 0.3 m); move the transceiver or the antenna, or re-allocate the loss."
+harness.f.shield: "{net} ({type}): the project rule terminates shields at {rule}; ECSS-E-ST-50-14C asks for both ends to structure on this interface ({source})."
+harness.note.bus: "{n} nodes daisy-chained, total bus length {len} m, 120 ohm termination at both ends"
+
+harness.ait.heading: "Harness test table: {name}"
+harness.ait.why.std: "NASA-STD-8739.4A 18.3.4a {v} V {form}"
+harness.ait.why.conn: "DWV of the {fam} connector {v} V {form}{conv}"
+harness.ait.why.wire: "wire DWV {v} V {form}{conv}"
+harness.ait.why.conv: " (from the ac rms rating x sqrt 2)"
+harness.ait.u.ohm_max: ohm max
+harness.ait.u.ohm_min: ohm min
+harness.ait.u.A_max: A max
+harness.ait.u.continuity: continuity
+harness.ait.title: Harness test table
+harness.ait.order: "Order of harness tests (NASA-STD-8739.4A 18.3.2): {order}"
+harness.ait.dwv: "DWV test levels (number of rows): {v}{form}"
+harness.ait.note: "Rows continuity, DWV and IR are run on the unmated harness; bond and isolation rows after integration (books/V1 §8.2) and again after vibration and thermal cycling."
+harness.ait.kind.continuity: continuity
+harness.ait.kind.dwv: DWV
+harness.ait.kind.ir: insulation resistance
+harness.ait.kind.bond: bond
+harness.ait.kind.isolation: isolation
+harness.ait.m.continuity: "4-wire resistance through break-out boxes at both ends"
+harness.ait.m.shield: "shield to backshell at the termination end(s)"
+harness.ait.m.dwv: "{v} V {form}, ramp >= {ramp} V/s, >= {dwell} s (limited by {why})"
+harness.ait.m.ir: "{v} V dc, stabilised reading, <= {t} s"
+harness.ait.m.bond: "4-wire milliohmmeter"
+harness.ait.m.iso: "insulation tester, <= {v} V"
+harness.ait.t.rest: "all other conductors, shields and connector bodies"
+harness.ait.t.structure: structure
+harness.ait.i.shield: "{id} shield"
+harness.ait.i.case: "{u} case"
+harness.ait.i.ret_case: "{u} power return to case"
+harness.ait.i.spg_open: "primary return to structure, single-point link open"
+harness.ait.i.spg_closed: "single-point ground link closed"

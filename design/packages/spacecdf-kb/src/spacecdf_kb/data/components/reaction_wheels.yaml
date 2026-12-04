@@ -7,6 +7,7 @@ components:
     name: CubeWheel Small
     manufacturer: CubeSpace
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.060
     power_w: 0.75
     cost_keur: 15
@@ -24,6 +25,7 @@ components:
     name: CubeWheel Medium
     manufacturer: CubeSpace
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.130
     power_w: 1.5
     cost_keur: 22
@@ -41,6 +43,7 @@ components:
     name: CubeWheel Large
     manufacturer: CubeSpace
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.225
     power_w: 2.5
     cost_keur: 30
@@ -57,6 +60,7 @@ components:
     name: RWP050
     manufacturer: Blue Canyon Technologies
     category: reaction_wheel
+    cgp: {status: not_listed, note: "US origin; a reaction wheel is not a CMG (USML XV(e)(13))"}
     mass_kg: 0.130
     power_w: 1.0
     cost_keur: 25
@@ -74,6 +78,7 @@ components:
     name: RWP100
     manufacturer: Blue Canyon Technologies
     category: reaction_wheel
+    cgp: {status: not_listed, note: "US origin; a reaction wheel is not a CMG (USML XV(e)(13))"}
     mass_kg: 0.240
     power_w: 2.5
     cost_keur: 35
@@ -91,6 +96,7 @@ components:
     name: SatBus 4RW0
     manufacturer: NanoAvionics
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.155
     power_w: 1.8
     cost_keur: 20
@@ -108,6 +114,7 @@ components:
     name: RW-0.060
     manufacturer: Sinclair Interplanetary (Rocket Lab)
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.185
     power_w: 1.0
     cost_keur: 28
@@ -126,6 +133,7 @@ components:
     name: RW1
     manufacturer: NewSpace Systems
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.350
     power_w: 3.0
     cost_keur: 40
@@ -143,6 +151,7 @@ components:
     name: CubeWheel Small
     manufacturer: CubeSpace
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.060
     dimensions_mm: [28, 26, 28]
     cost_keur: 4.4              # CW0017 USD 5,170
@@ -165,6 +174,7 @@ components:
     name: CubeWheel Medium (Gen 2 CW0057)
     manufacturer: CubeSpace
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.115
     dimensions_mm: [35, 24, 35]
     cost_keur: 6.2              # USD 7,220
@@ -185,6 +195,7 @@ components:
     name: CubeWheel Large (Gen 2 CW0162)
     manufacturer: CubeSpace
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.144
     dimensions_mm: [46, 24, 46]
     cost_keur: 7.7              # USD 8,950
@@ -205,6 +216,7 @@ components:
     name: NanoTorque GSW-600
     manufacturer: GomSpace
     category: reaction_wheel
+    cgp: {status: not_listed}
     mass_kg: 0.235
     dimensions_mm: [95, 95, 62]
     cost_keur: 20

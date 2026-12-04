@@ -1,0 +1,116 @@
+schema: c2o.harness.data/1
+# Wire, connector and copper data used by c2o_harness. The code holds no number from a
+# standard: every value is here with its clause, URL, the date it was read and a status
+#   V  = read in the source document on the date given
+#   C  = to confirm (outputs that rest on it are flagged [TO CONFIRM])
+#   project = a choice recorded in a C2O volume (book, extension number)
+
+copper:
+  rho20_ohm_m:
+    value: 1.7241e-8
+    status: V
+    source: "NIST Handbook 100, Copper Wire Tables (1966), Table 2, International Annealed Copper Standard (0.153 28 ohm g/m2 at 20 C, density 8.89)"
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+    checked: 2026-12-04
+  alpha20_per_K:
+    value: 0.00393
+    status: V
+    source: "NIST Handbook 100, Table 2, temperature coefficient at 20 C, column 8 (0.003 93)"
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+    checked: 2026-12-04
+  density_kg_m3:
+    value: 8890.0
+    status: V
+    source: "NIST Handbook 100, Table 2 (8.89 g/cm3)"
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+    checked: 2026-12-04
+  awg_diameter:
+    note: "d_n = 0.127 mm x 92^((36 - n)/39), the American Wire Gage law used by NIST HB100 Table 1 and books/S3 Ch. 10"
+    status: V
+
+msfc_std_3012a:
+  document: "NASA MSFC, MSFC-STD-3012 Rev. A, EEE Parts Management and Control Requirements for MSFC Space Flight Hardware, 14 February 2012, Appendix A"
+  url: https://nepp.nasa.gov/files/26094/MSFC-STD-3012A.pdf
+  checked: 2026-12-04
+  status: V
+  single_wire_vacuum_A:
+    clause: "Appendix A, Wire and Cable, p. 127, vacuum (< 4.3 psia) column; 200 C rated wire at 94 C ambient (note 2), maximum wire temperature 147 C (note 4)"
+    values: {26: 3.4, 24: 4.7, 22: 6.5, 20: 8.8, 18: 11.6, 16: 13.3, 14: 18.0, 12: 25.0, 10: 34.8, 8: 56.0, 6: 80.0, 4: 110.0, 2: 150.5}
+  bundle:
+    clause: "Appendix A, p. 128, note 1: I_BW = I_SW (29 - N)/28 for N < 15; I_BW = 0.5 I_SW for N > 15 (both give 0.5 at N = 15)"
+    n_limit: 15
+    floor: 0.5
+  rating_factor_vacuum:
+    clause: "Appendix A, p. 128, note 3: 150 C wire 65 %, 135 C wire 45 % of the vacuum value"
+    values: {200: 1.0, 150: 0.65, 135: 0.45}
+  dwv_factor:
+    clause: "Appendix A, p. 127: dielectric withstanding voltage rating at least two times the highest application voltage"
+    value: 2.0
+  connector:
+    clause: "Appendix A, Connectors, p. 110: contact current <= wire derating or contact rating, whichever is less; voltage <= 75 % of rated working voltage or 25 % of DWV at sea level, whichever is less"
+    working_voltage_factor: 0.75
+    dwv_factor: 0.25
+
+ecss_q_st_30_11c_rev2:
+  document: "ECSS-Q-ST-30-11C Rev.2, Space product assurance - Derating - EEE components, 23 June 2021"
+  url: "https://ecss.nl/wp-content/uploads/2022/07/ECSS-Q-ST-30-11C-Rev.2(23June2021).pdf"
+  checked: 2026-12-04
+  status: V
+  wire:
+    clause: "6.32.4a: voltage 50 %; wire surface temperature 50 C below the manufacturer's maximum rating"
+    voltage_factor: 0.5
+    surface_margin_K: 50.0
+  single_wire_formula:
+    clause: "6.32.4b (radiative balance in vacuum): I_SW^2 R_Tref (1 + Ct (Tw - Tref)) = eps sigma pi D (Tw^4 - Tenv^4). The printed formula is an image in the PDF; this form is rebuilt from the clause's variable list and reproduces all 17 values of Annex C Tables C-3 and C-4 (benchmarks)."
+    sigma: 5.67e-8
+  annex_c:
+    clause: "Annex C (informative), C.2 typical conservative parameters: emissivity 0.75, Ct 0.00396 /K copper, 0.004 /K aluminium, Tref 293.15 K; Table C-1 (copper), Table C-2 (aluminium); Table C-3 at Tenv 70 C, Twire 150 C"
+    emissivity: 0.75
+    ct_copper: 0.00396
+    ct_aluminium: 0.004
+    tref_K: 293.15
+    copper:            # AWG: [resistance at 20 C (mohm/m), minimum outer diameter (mm)]
+      28: [242, 0.6]
+      26: [148, 0.7]
+      24: [105, 0.8]
+      22: [50.9, 1.0]
+      20: [32.2, 1.2]
+      18: [20.6, 1.45]
+      16: [14.3, 1.77]
+      14: [10.1, 2.07]
+      12: [6.03, 2.68]
+    aluminium:
+      22: [92, 0.88]
+      20: [52, 1.13]
+      18: [33, 1.38]
+      16: [23, 1.73]
+      14: [17, 2.1]
+      12: [10.3, 2.7]
+      10: [6.4, 3.45]
+      8: [3.6, 4.85]
+  bundle_k:
+    clause: "6.32.5.1a, Table 6-41: derating factor for fully loaded bundles; I_BW = I_SW x K"
+    counts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 25, 50, 100, 200, 300]
+    k: [1, 0.9, 0.81, 0.76, 0.71, 0.66, 0.62, 0.6, 0.59, 0.57, 0.49, 0.4, 0.29, 0.21, 0.15, 0.12]
+    between_counts: "Table 6-41 gives no rule between the listed counts; the tool takes the next larger listed count (conservative)"
+  bundle_l:
+    clause: "6.32.5.2a, Table 6-42: additional factor for partially loaded bundles, I_BW = I_SW x K x L"
+    fraction_edges: [0.25, 0.5]
+    l: [1.2, 1.1, 1.0]
+  connector:
+    clause: "6.11.2, Table 6-10: current 50 %; working voltage 25 % of DWV or 75 % of rated working voltage, whichever is lower; temperature 30 C below the maximum rating"
+    current_factor: 0.5
+    working_voltage_factor: 0.75
+    dwv_factor: 0.25
+    temperature_margin_K: 30.0
+  connector_rules:
+    power_return_separation:
+      clause: "6.11.3a: for power connectors, power and return lines separated by at least one unassigned contact"
+    mating_cycles:
+      clause: "6.11.3e: maximum mating and de-mating cycles limited to 50"
+      value: 50
+
+eee_inst_002:
+  document: "NASA GSFC EEE-INST-002, NASA/TP-2003-212242 (2003), Table 4 section W1 (wire and cable)"
+  status: C
+  note: "The W1 table was not read for this tool (the copy at the cited URL could not be downloaded on 2026-12-04). No value from it is used; select msfc or ecss."

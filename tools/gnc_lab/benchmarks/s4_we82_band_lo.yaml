@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: s4-we82-nees-band-low
+title: 'NEES acceptance band, 3 dof, 50 runs, 95 %: lower edge'
+method: c2o_gnc_lab.benchfns:chi2_band_edge
+inputs:
+  dof: 3
+  runs: 50
+  edge: 0
+output_unit: ''
+expected: 2.36
+tolerance:
+  abs: 0.005
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md WE8.2 (band 2.36-3.72 from chi2(150)/50)
+date_checked: '2026-12-04'
+status: consistency

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s6-we13-2-buck-2p49
+title: EOSAT-1 OBC board input, buck core (S6 WE13.2 option B), 28.8 V
+method: c2o_pcb.benchfns:obc_board_input_w
+inputs: {option: B}
+output_unit: ""
+expected: 2.4948
+tolerance: {abs: 0.0001}
+citation: "consistency with books/S6-onboard-computers-fpgas analysis/results_ch13_derating.json optB_board_input_W 2.4948 (NUMBERS: 2.49 W), via examples/eosat1/obc_powertree_buck.yaml"
+date_checked: 2026-12-04
+status: consistency

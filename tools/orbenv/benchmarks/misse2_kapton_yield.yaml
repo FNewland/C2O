@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: misse2-kapton-h-yield
+title: "Kapton H erosion yield, MISSE 2 PEACE (reference calibration material)"
+method: c2o_orbenv.benchfns:erosion_yield_1e24
+inputs: {material: Kapton H, yield_set: misse2}
+output_unit: ""
+expected: 3.00
+tolerance: {abs: 1.0e-9}
+citation: "Banks, B. A., Backus, J. A., de Groh, K. K., Atomic Oxygen Erosion Yield Predictive Tool for Spacecraft Polymers in Low Earth Orbit, NASA/TM-2008-215490, 2008, Table I (1e-24 cm3/atom; fluence 8.43e21 atoms/cm2 from Kapton H witnesses)"
+url: https://ntrs.nasa.gov/citations/20090011780
+date_checked: 2026-12-04
+status: V

@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: doe_acme_stairway_cpi
+title: EVM CPI of the ACME element 'stairway' (PV 5961, EV 2981, AC 3100 $)
+method: c2o_review_pack.benchfns:evm_indicator
+inputs:
+  bac: 5961
+  pv: 5961
+  ev: 2981
+  ac: 3100
+  name: cpi
+expected: 0.96
+tolerance:
+  abs: 0.005
+citation: 'Booz Allen Hamilton for the US Department of Energy, Earned Value Management Tutorial, Module 6: Metrics,
+  Performance Measurements and Forecasting, ACME Home Building status as of 1/31 (no date printed)'
+url: https://www.energy.gov/sites/default/files/maprod/documents/EVMModule6.pdf
+date_checked: '2026-12-04'
+status: V
+note: Element BAC is not printed in the table; it does not enter CV, SV, CPI or SPI (set to PV here).

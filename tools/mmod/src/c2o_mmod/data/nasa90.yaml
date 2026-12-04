@@ -1,0 +1,21 @@
+schema: c2o.mmod.model/1
+id: nasa90
+title: NASA-90 orbital debris engineering model (Kessler), cumulative flux on a randomly tumbling plate
+document: "Anderson, B. J. (ed.), Smith, R. E., Natural Orbital Environment Definition Guidelines for Use in Aerospace Vehicle Development, NASA TM-4527, 1994, section 7.2.2, eq. (7-7) (https://ntrs.nasa.gov/citations/19940031668, read 2026-12-04); same formulas in SPENVIS-METDEB section 2.2.1 (https://spenvis.oma.be/help/background/metdeb/metdeb.html, read 2026-12-04)"
+original: "Kessler, D. J., Reynolds, R. C., Anz-Meador, P. D., Orbital Debris Environment for Spacecraft Designed to Operate in Low Earth Orbit, NASA TM-100471, 1989 (https://ntrs.nasa.gov/citations/19890013267)"
+status: V
+screening: true        # an engineering estimate: superseded by ORDEM 3.x / MASTER-8 for design
+# F = H(d) Phi(h,S) Psi(i) [F1(d) g1(t) + F2(d) g2(t)]   impacts m^-2 yr^-1, d in cm, h in km
+H: {centre: 0.78, width2: 0.406}     # H = 10^(0.5 exp(-(log10 d - 0.78)^2 / 0.406)); TM-4527 writes 0.637^2
+phi1: {h_scale_km: 200.0, s_scale: 140.0, offset: 1.5}
+F1: {a: 1.22e-5, e: -2.5}
+F2: {a: 8.1e+10, c: 700.0, e: -6.0}
+growth: {base_year: 1988, p: 0.05, q: 0.02, q_after: 0.04, q_switch_year: 2011}
+psi_table:             # inclination (deg) -> Psi; linear interpolation, clamped at the ends
+  inclination_deg: [28.5, 30, 40, 50, 60, 70, 80, 90, 100, 120]
+  psi:             [0.91, 0.92, 0.96, 1.02, 1.09, 1.26, 1.71, 1.37, 1.78, 1.18]
+valid: {d_cm: [1.0e-4, 500.0], h_km_max: 2000.0}
+# A randomly tumbling one-sided plate presents a mean projected area of A/4, so the flux per unit
+# area normal to the stream is 4 x the tumbling-plate flux (TM-100471 section I: k = 4 for a
+# surface normal to a monodirectional flux).
+stream_normal_factor: 4.0

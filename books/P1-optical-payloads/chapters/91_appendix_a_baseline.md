@@ -26,6 +26,7 @@ Table A.1 lists them with their source files.
 | Default capture; default integration time | 2048 lines; 2.0 ms per band | manual 06, commandable settings |
 | Imager power, imaging / standby | 5.5 W / 2.4 W | `subsystems/eps.yaml` |
 | Cooler input | 15 W | `payload.yaml`, `tcs.yaml: fpa_cooler_power_w` |
+| Cooler technology (hardware) | thermoelectric, single stage (since 2026-12-04; closes L1-DR-10) | `payload.yaml: fpa_cooler_type` |
 | Cooler Carnot fraction; imaging load; maximum lift | 0.23; 2.0 W; 40 K | `tcs.yaml` |
 | FPA zone heat capacity and time constant | 100 J/K; 120 s (UA = 0.833 W/K) | `tcs.yaml: zones` |
 | FPA setpoint; command range | −15 °C; −20 to 0 °C | `tcs.yaml: fpa_envelope` |

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d4-ina226-cm-0p944
+title: INA226-Q1 common-mode stress at 34.0 V, 36 V maximum (D4 Table 10.1)
+method: c2o_pcb.benchfns:stress_ratio
+inputs: {applied: 34.0, rating: 36.0}
+output_unit: ""
+expected: 0.944
+tolerance: {abs: 0.0005}
+citation: "consistency with books/D4-product-assurance-reliability Ch. 10 Table 10.1 (stress 0.944, fails the EEE-INST-002 linear 0.8 factor)"
+date_checked: 2026-12-04
+status: consistency

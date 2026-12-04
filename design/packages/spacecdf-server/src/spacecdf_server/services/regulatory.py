@@ -1053,6 +1053,21 @@ def generate_eol_report(
 # ---------------------------------------------------------------------------
 # Priority 5 — Export Control Assessment
 # ---------------------------------------------------------------------------
+# Thresholds and readings as in L1, *Space Law, Licensing and Export Control*, Chapter 8 (USML
+# Category XV, ECCN 9A515, ECL Groups 1, 5 and 6, the Defence Production Act schedule) and
+# docs/compliance/CGP_EXPORT_REVIEW.md (2026-12-04). Controlled Goods Program rules: services/cgp.py.
+
+#: USML XV(a)(7)(i): EO/IR remote sensing with fewer than 40 bands and a clear aperture above 0.50 m.
+USML_APERTURE_M = 0.50
+#: ECCN 9A515.a.1: clear aperture above 0.35 m and up to 0.50 m.
+EAR_9A515A1_APERTURE_M = 0.35
+#: VNIR upper limit (nm); beyond it 9A515.a.2 (SWIR, MWIR, LWIR) applies to a US-origin spacecraft.
+VNIR_MAX_NM = 1000.0
+#: Hyperspectral: 40 bands or more; XV(a)(7)(ii) with GSD below 30 m in VNIR / SWIR.
+HYPERSPECTRAL_BANDS = 40
+HYPERSPECTRAL_GSD_M = 30.0
+_AUTH_ONLY = ("authentication", "authentication_only", "integrity", "mac", "hmac", "cmac", "signature")
+
 
 def generate_export_assessment(
     *,
@@ -1073,101 +1088,260 @@ def generate_export_assessment(
     design_params: dict[str, Any] | None = None,
     # The study's elements (W5.05 per-part export-control flags from bom_generator)
     elements: list[dict[str, Any]] | None = None,
+    # Imager (USML XV(a)(7), ECCN 9A515.a.1/.a.2)
+    aperture_m: float | None = None,
+    spectral_max_nm: float | None = None,
+    n_bands: int | None = None,
+    # Encryption mode: "authentication" (MAC / signature only) or "confidentiality"
+    encryption_mode: str | None = None,
+    # Propulsion (Controlled Goods Program: ECL 1-9.A.5 / 1-9.A.6.f, Group 6; USML XV(e)(11), (e)(12))
+    propellant: str | None = None,
+    propellant_storage: str | None = None,
+    has_propellant_management: bool | None = None,
+    thrust_n: float | None = None,
+    propulsion_power_w: float | None = None,
+    propulsion_type: str | None = None,
+    propulsion_us_origin: bool = False,
 ) -> dict[str, Any]:
-    """Generate export control classification assessment.
+    """Generate an export-control and controlled-goods screening of a design.
 
-    Automatically flags potential controlled technologies based on
-    design parameters and component origins. With ``elements`` (the study's product tree), the
-    per-part flags of ``bom_generator.export_assessment_flags`` are added (InGaAs/SWIR camera
-    6A003, encrypted radio 5A002, GNSS receiver, parts marked controlled in their export-control
-    data) and listed under ``per_part``.
+    Flags, each with the US and Canadian entries it rests on:
+
+    * imaging by clear aperture (> 0.50 m USML XV(a)(7)(i); > 0.35 m ECCN 9A515.a.1), spectral range
+      beyond 1 000 nm (9A515.a.2) and hyperspectral band count with GSD (XV(a)(7)(ii)); GSD alone
+      decides nothing for a multispectral imager;
+    * encryption for confidentiality with keys above 56 bits (ECL Group 1, Category 5 Part 2,
+      1-5.A.2; ECCN 5A002); authentication-only schemes are outside 1-5.A.2.a;
+    * propulsion against the Controlled Goods Program (``services/cgp.py``): liquid propellant with
+      propellant management (1-9.A.5 via 1-9.A.6.f, DPA s. 4(2)(a)), Group 6 propellants and their
+      tanks (DPA s. 5), and US-origin thrusters above USML XV(e)(11)(iv) or XV(e)(12) (DPA s. 2);
+    * parts with a total dose of 5 × 10⁵ rad(Si) or more (5504.2.g, to verify) and ITAR (USML)
+      parts (a controlled good under DPA s. 2);
+    * US-origin parts (EAR re-export rules).
+
+    With ``elements`` (the study's product tree), the per-part flags of
+    ``bom_generator.export_assessment_flags`` are added and listed under ``per_part``. Screening
+    only: a classification is made by the exporter's compliance office.
     """
+    from . import cgp as _cgp
+
     dp = design_params or {}
     comps = components_origin or dp.get("components_origin", [])
-    _gsd = gsd_m or dp.get("gsd_m")
+    _gsd = gsd_m if gsd_m is not None else dp.get("gsd_m")
+    _ap = aperture_m if aperture_m is not None else dp.get("aperture_m")
+    _smax = spectral_max_nm if spectral_max_nm is not None else dp.get("spectral_max_nm")
+    _nb = n_bands if n_bands is not None else dp.get("n_bands")
     _enc = has_encryption or dp.get("has_encryption", False)
     _enc_bits = encryption_bits or dp.get("encryption_bits")
+    _enc_mode = str(encryption_mode or dp.get("encryption_mode") or "").strip().lower()
     _has_prop = has_propulsion or dp.get("has_propulsion", False)
     _isp = isp_s or dp.get("isp_s")
+    _prop = propellant or dp.get("propellant")
+    _store = propellant_storage or dp.get("propellant_storage")
+    _pmd = has_propellant_management if has_propellant_management is not None else dp.get("has_propellant_management")
+    _thrust = thrust_n if thrust_n is not None else dp.get("thrust_n")
+    _ppow = propulsion_power_w if propulsion_power_w is not None else dp.get("propulsion_power_w")
+    _ptype = propulsion_type or dp.get("propulsion_type")
+    _pus = propulsion_us_origin or bool(dp.get("propulsion_us_origin", False))
     _kb = kb_components or dp.get("kb_components", [])
+    if _prop:
+        _has_prop = True
 
-    # --- Automatic flags ---
     flags: list[dict[str, Any]] = []
+    cgp_triggers: list[dict[str, Any]] = []
+    cgp_to_verify: list[dict[str, Any]] = []
 
-    # GSD < 2m → potential controlled technology
-    if _gsd is not None and _gsd < 2.0:
-        severity = "HIGH" if _gsd < 0.5 else "MEDIUM"
+    # --- Imaging ---
+    if _ap is not None and _ap > USML_APERTURE_M and not (_nb and _nb >= HYPERSPECTRAL_BANDS):
         flags.append({
-            "flag": "HIGH_RESOLUTION_IMAGING",
-            "severity": severity,
-            "parameter": f"GSD = {_gsd} m",
-            "detail": (
-                f"Ground sample distance < 2 m ({_gsd} m) may constitute controlled "
-                f"remote sensing technology"
-            ),
-            "us_regime": (
-                "USML Category XV (ITAR)" if _gsd < 0.5
-                else "EAR ECCN 9A515 / 6A002"
-            ),
-            "canadian_regime": "Canadian Controlled Goods List, Group 6",
-            "action": (
-                "Obtain DDTC classification determination"
-                if _gsd < 0.5
-                else "Request BIS commodity classification"
-            ),
+            "flag": "IMAGER_APERTURE_USML", "severity": "HIGH", "parameter": f"Clear aperture = {_ap} m",
+            "detail": "Electro-optical remote sensing with a clear aperture above 0.50 m and fewer than 40 bands",
+            "us_regime": "USML Category XV(a)(7)(i) (ITAR) if the spacecraft is US-origin; optics XV(e)(2)",
+            "canadian_regime": ("ECL 1-9.A.4.b spacecraft and 5504.2.d payload for export; a payload is not a "
+                                "controlled good (DPA schedule s. 4 excludes 5504.2.d) unless it is a US ITAR article"),
+            "action": "Obtain a classification for the spacecraft and the optics before any US part or data is used",
+            "auto_populated": True,
+        })
+    elif _ap is not None and _ap > EAR_9A515A1_APERTURE_M:
+        flags.append({
+            "flag": "IMAGER_APERTURE_9A515", "severity": "MEDIUM", "parameter": f"Clear aperture = {_ap} m",
+            "detail": "Electro-optical remote sensing with a clear aperture above 0.35 m and up to 0.50 m",
+            "us_regime": "ECCN 9A515.a.1 if the spacecraft is US-origin (licence for all but AU, CA, UK); optics XV(e)(2) if active",
+            "canadian_regime": "ECL 1-9.A.4.b and 5504.2.d for export; not a controlled good",
+            "action": "Record the aperture and the classification of the optics; check the GAC handbook for the destination",
+            "auto_populated": True,
+        })
+    if _smax is not None and _smax > VNIR_MAX_NM:
+        flags.append({
+            "flag": "IMAGER_BEYOND_NIR", "severity": "MEDIUM", "parameter": f"Spectral range to {_smax} nm",
+            "detail": "Remote sensing beyond the near infrared (SWIR, MWIR or LWIR)",
+            "us_regime": "ECCN 9A515.a.2 if the spacecraft is US-origin; a US focal plane peaking above 900 nm is USML XV(e)(3)",
+            "canadian_regime": ("ECL 1-6.A.2 / 1-6.A.3 for the detector or camera (Group 1, export only); a US-origin "
+                                "XV(e)(3) focal plane would be a controlled good under DPA s. 2"),
+            "action": "Ask the detector or camera maker for its classification (ECCN / ECL item) in writing",
+            "auto_populated": True,
+        })
+    if _nb is not None and _nb >= HYPERSPECTRAL_BANDS:
+        hi = _gsd is not None and _gsd < HYPERSPECTRAL_GSD_M
+        flags.append({
+            "flag": "HYPERSPECTRAL", "severity": "HIGH" if hi else "MEDIUM",
+            "parameter": f"{_nb} bands" + (f", GSD = {_gsd} m" if _gsd is not None else ""),
+            "detail": ("Hyperspectral sensing (40 bands or more); USML XV(a)(7)(ii) applies in VNIR / SWIR "
+                       "below 30 m GSD (with the entry's spectral-bandwidth conditions)"),
+            "us_regime": "USML Category XV(a)(7)(ii)-(iv) if US-origin",
+            "canadian_regime": "ECL 1-9.A.4.b and 5504.2.d for export; payloads are outside the DPA schedule",
+            "action": "Check the band widths and GSD against XV(a)(7)(ii)-(iv) before any US involvement",
             "auto_populated": True,
         })
 
-    # Encryption > 56-bit → EAR Category 5
-    if _enc and _enc_bits and _enc_bits > 56:
+    # --- Encryption ---
+    if _enc and any(w in _enc_mode for w in _AUTH_ONLY) and "confidential" not in _enc_mode:
         flags.append({
-            "flag": "ENCRYPTION_CONTROLLED",
-            "severity": "MEDIUM",
+            "flag": "AUTHENTICATION_ONLY", "severity": "LOW",
+            "parameter": f"Cryptography for {_enc_mode}",
+            "detail": ("Authentication, digital signature and data integrity are excluded from 'cryptography for "
+                       "data confidentiality' (1-5.A.2.a, Technical Note 1); not controlled on that ground"),
+            "us_regime": "Not 5A002 for authentication-only functions",
+            "canadian_regime": "Outside ECL Group 1, Category 5 Part 2 (1-5.A.2.a); Group 1 is not in the DPA schedule",
+            "action": "Record that no confidentiality mode is implemented",
+            "auto_populated": True,
+        })
+    elif _enc and _enc_bits and _enc_bits > 56:
+        flags.append({
+            "flag": "ENCRYPTION_CONTROLLED", "severity": "MEDIUM",
             "parameter": f"Encryption = {_enc_bits}-bit",
-            "detail": (
-                f"Encryption exceeding 56-bit key length ({_enc_bits}-bit) is "
-                f"controlled under Wassenaar Arrangement Category 5 Part 2"
-            ),
+            "detail": (f"Cryptography for data confidentiality with a key above 56 bits ({_enc_bits}-bit) is "
+                       f"controlled under Wassenaar Category 5 Part 2"),
             "us_regime": "EAR ECCN 5A002 / 5D002",
-            "canadian_regime": "ECL Group 5, Category 5-A.2",
-            "action": "File ENC classification request with BIS; License Exception ENC may apply",
+            "canadian_regime": ("ECL Group 1, Category 5 Part 2 (1-5.A.2), export only; Group 1 is not in the DPA "
+                                "schedule (2-11.a.8 covers cryptographic equipment for military use only)"),
+            "action": ("Check the Cryptography Note (Note 3 to Category 5 Part 2); a GAC permit or general export "
+                       "permit for export; file an ENC classification with BIS if the item is US-origin"),
             "auto_populated": True,
         })
     elif _enc:
         flags.append({
-            "flag": "ENCRYPTION_PRESENT",
-            "severity": "LOW",
-            "parameter": "Encryption present (key length unknown)",
-            "detail": "Encryption capability detected — determine key length for classification",
-            "action": "Determine encryption key length and algorithm for proper classification",
+            "flag": "ENCRYPTION_PRESENT", "severity": "LOW",
+            "parameter": "Encryption present (key length or mode unknown)",
+            "detail": "Cryptography detected: state whether it provides confidentiality or only authentication, and the key length",
+            "action": "Determine the mode, algorithm and key length for classification (1-5.A.2 / 5A002)",
             "auto_populated": True,
         })
 
-    # Propulsion Isp > 250s → potential controlled
-    if _has_prop and _isp and _isp > 250:
-        flags.append({
-            "flag": "HIGH_ISP_PROPULSION",
-            "severity": "MEDIUM",
-            "parameter": f"Isp = {_isp} s",
-            "detail": (
-                f"Propulsion system with Isp > 250 s ({_isp} s) may be "
-                f"controlled under missile technology export controls"
-            ),
-            "us_regime": "EAR ECCN 9A515 / USML Category IV (if ITAR)",
-            "canadian_regime": "ECL Group 9 / MTCR Annex",
-            "action": "Verify propulsion system classification with vendor",
-            "auto_populated": True,
-        })
+    # --- Propulsion (Controlled Goods Program) ---
+    prop = None
+    if _has_prop:
+        prop = _cgp.propulsion(propellant=_prop, storage=_store, propellant_management=_pmd, us_origin=_pus,
+                               thrust_n=_thrust, isp_s=_isp, power_w=_ppow, kind=_ptype)
+        if "EC-CGP-PROP" in prop["rules"]:
+            cgp_triggers.append({"item": "Propulsion module", "schedule": "s. 4(2)(a)", "ecl": "1-9.A.5 / 1-9.A.6.f"})
+            flags.append({
+                "flag": "CGP_PROPULSION_MODULE", "severity": "HIGH",
+                "parameter": f"Propellant {_prop or 'unknown'}, stored as a liquid with propellant management",
+                "detail": ("Liquid rocket propulsion system containing capillary or positive-expulsion propellant "
+                           "storage: ECL 1-9.A.5 via 1-9.A.6.f, kept in the Defence Production Act schedule by "
+                           "s. 4(2)(a) with no thrust threshold. A controlled good in Canada"),
+                "us_regime": "ECCN 9A515.h for a US-origin mono- or bipropellant thruster up to 667.23 N",
+                "canadian_regime": "DPA schedule s. 4(2)(a); ECL 1-9.A.5, 1-9.A.6.f (Controlled Goods Program)",
+                "action": ("Register with the Controlled Goods Program (PSPC) before anyone examines, possesses or "
+                           "transfers the module, or choose propulsion outside the schedule (gas- or solid-stored "
+                           "propellant, electric propulsion below USML XV(e)(11)(iv), or a drag device)"),
+                "auto_populated": True,
+            })
+        if "EC-CGP-PROPELLANT" in prop["rules"]:
+            pc = _cgp.classify_propellant(_prop)
+            cgp_triggers.append({"item": f"Propellant ({_prop}) and its tank", "schedule": "s. 5",
+                                 "ecl": f"{pc['ecl']}; 6-3.A.8"})
+            flags.append({
+                "flag": "CGP_PROPELLANT", "severity": "HIGH",
+                "parameter": f"Propellant {_prop} ({pc['ecl']})",
+                "detail": (f"{pc['label']} is an ECL Group 6 propellant kept in the Defence Production Act schedule "
+                           f"by s. 5, and a tank specially designed for it is 6-3.A.8. Controlled goods in Canada"),
+                "us_regime": "Check the propellant's own US classification before any import",
+                "canadian_regime": f"DPA schedule s. 5; ECL {pc['ecl']} and 6-3.A.8 (Controlled Goods Program)",
+                "action": "Register with the Controlled Goods Program (PSPC) before holding the propellant or the tank",
+                "auto_populated": True,
+            })
+        if "EC-CGP-ITAR" in prop["rules"]:
+            cgp_triggers.append({"item": "US-origin thruster above a USML threshold", "schedule": "s. 2",
+                                 "ecl": prop["ecl"]})
+            flags.append({
+                "flag": "CGP_ITAR_PROPULSION", "severity": "HIGH",
+                "parameter": f"Thrust {_thrust} N, Isp {_isp} s, power {_ppow} W",
+                "detail": prop["note"],
+                "us_regime": prop["ecl"],
+                "canadian_regime": "Controlled good under DPA schedule s. 2 (US ITAR defence article)",
+                "action": "Register with the Controlled Goods Program (PSPC); DDTC licence or §126.5 check",
+                "auto_populated": True,
+            })
+        if prop["status"] == "to_verify":
+            cgp_to_verify.append({"item": "Propulsion", "note": prop["note"]})
+            flags.append({
+                "flag": "CGP_PROPULSION_TO_VERIFY", "severity": "MEDIUM",
+                "parameter": f"Propellant {_prop or 'unknown'}, storage {_store or 'unknown'}",
+                "detail": prop["note"],
+                "canadian_regime": "DPA schedule s. 4(2)(a) / s. 5 (Controlled Goods Program)",
+                "action": "State the propellant and its storage; ask PSPC if the system stores a liquefied gas",
+                "auto_populated": True,
+            })
 
-    # Per-part flags (W5.05): ECCN, origin and permit stored per element or in the KB part
+    # --- Per-part flags (W5.05): ECCN, origin, permit and CGP status per element or KB part ---
     _els = elements if elements is not None else dp.get("elements")
     part_flags: list[dict[str, Any]] = []
     if _els:
-        from .bom_generator import export_assessment_flags
+        from .bom_generator import export_assessment_flags, export_control_of
         part_flags = export_assessment_flags([e for e in _els if isinstance(e, dict)])
         flags.extend(part_flags)
+        by_id = {e.get("id"): e for e in _els if isinstance(e, dict)}
+        for e in by_id.values():
+            if e.get("element_type") != "component" or e.get("deleted_at"):
+                continue
+            c = export_control_of(e, by_id.get(e.get("parent_id")))["cgp"]
+            if c["status"] == "controlled_good":
+                cgp_triggers.append({"item": e.get("name", ""), "schedule": c["schedule"], "ecl": c["ecl"]})
+            elif c["status"] == "to_verify":
+                cgp_to_verify.append({"item": e.get("name", ""), "note": c["note"] or c["ecl"]})
 
-    # US-origin components from KB → flag for EAR review
+    # --- KB parts: radiation-hardened microcircuits (5504.2.g) and ITAR (USML) parts ---
+    itar_parts: list[dict[str, Any]] = []
+    rad_parts: list[dict[str, Any]] = []
+    for comp in list(_kb) + list(comps):
+        name = comp.get("name", comp.get("component_id", comp.get("component", "unknown")))
+        ec = comp.get("export_control") or (comp.get("performance") or {}).get("export_control")
+        stored = _cgp.normalise(comp.get("cgp") or (comp.get("performance") or {}).get("cgp"))
+        if comp.get("itar") or _cgp.is_itar(ec) or "EC-CGP-ITAR" in _cgp.rules_for(stored):
+            itar_parts.append({"component": name, "manufacturer": comp.get("manufacturer", ""), "auto_populated": True})
+        tid = _cgp.tid_krad(comp)
+        if tid is not None and tid >= _cgp.TID_5504G_KRAD:
+            rad_parts.append({"component": name, "tid_krad": tid, "auto_populated": True})
+    if itar_parts:
+        cgp_triggers += [{"item": p["component"], "schedule": "s. 2", "ecl": "USML"} for p in itar_parts]
+        flags.append({
+            "flag": "CGP_ITAR_PARTS", "severity": "HIGH",
+            "parameter": f"{len(itar_parts)} ITAR (USML) part(s)",
+            "detail": "US-origin ITAR defence articles are controlled goods in Canada under Defence Production Act s. 2",
+            "us_regime": "USML (ITAR, 22 CFR 121.1); §126.5 Canadian exemption and its Category XV exclusions",
+            "canadian_regime": "DPA schedule s. 2 (Controlled Goods Program)",
+            "components": itar_parts,
+            "action": "Register with the Controlled Goods Program (PSPC) before receiving the parts or their data; DDTC approval for any re-export",
+            "auto_populated": True,
+        })
+    if rad_parts:
+        cgp_to_verify += [{"item": p["component"], "note": f"{p['tid_krad']:g} krad(Si): check all five 5504.2.g thresholds"}
+                          for p in rad_parts]
+        flags.append({
+            "flag": "CGP_5504G_CANDIDATE", "severity": "MEDIUM",
+            "parameter": f"{len(rad_parts)} part(s) rated at 500 krad(Si) or more",
+            "detail": ("5504.2.g needs all of: 5 × 10⁵ rad(Si) total dose, 5 × 10⁸ rad(Si)/s dose-rate upset, "
+                       "10¹⁴ n/cm², ≤ 10⁻⁷ errors/bit/day and latch-up immunity. If met, a controlled good (DPA s. 4)"),
+            "us_regime": "ECCN 9A515.d if specially designed for 9A515 items (US-origin)",
+            "canadian_regime": "ECL 5504.2.g; DPA schedule s. 4 (Controlled Goods Program)",
+            "components": rad_parts,
+            "action": "Obtain the maker's data for all five thresholds and its classification",
+            "auto_populated": True,
+        })
+
+    # --- US-origin parts: EAR re-export rules ---
     us_components: list[dict[str, Any]] = []
     for comp in _kb:
         origin = (comp.get("country_of_origin", "") or comp.get("origin", "")).upper()
@@ -1179,75 +1353,84 @@ def generate_export_assessment(
                 "type": comp.get("type", "unknown"),
                 "auto_populated": True,
             })
-
-    if us_components:
-        flags.append({
-            "flag": "US_ORIGIN_COMPONENTS",
-            "severity": "HIGH",
-            "parameter": f"{len(us_components)} US-origin component(s) detected",
-            "detail": (
-                "US-origin components subject to EAR re-export controls. "
-                "Satellite containing US parts requires BIS licence for launch "
-                "from non-Wassenaar countries."
-            ),
-            "us_regime": "EAR 15 CFR 734.3 — de minimis / direct product rules",
-            "components": us_components,
-            "action": "Request ECCN classification from each US vendor; assess de minimis percentage",
-            "auto_populated": True,
-        })
-
     for comp in comps:
         origin = (comp.get("origin", "")).upper()
         if origin in ("US", "USA", "UNITED STATES"):
-            # Check if already covered by KB
-            if not any(
-                uc["component"] == comp.get("name", comp.get("component", ""))
-                for uc in us_components
-            ):
+            if not any(uc["component"] == comp.get("name", comp.get("component", "")) for uc in us_components):
                 us_components.append({
                     "component": comp.get("name", comp.get("component", "unknown")),
                     "manufacturer": comp.get("manufacturer", "unknown"),
                     "type": comp.get("type", ""),
                     "auto_populated": True,
                 })
-
-    # --- Build classifications ---
-    classifications: list[dict[str, Any]] = []
-
-    if any(f["flag"] == "US_ORIGIN_COMPONENTS" for f in flags) or any(
-        c.get("origin", "").upper() in ("US", "USA", "UNITED STATES") for c in comps
-    ):
-        if _gsd is not None and _gsd < 0.5:
-            classifications.append({
-                "regime": "ITAR",
-                "category": "USML Category XV",
-                "reason": f"Sub-metre GSD ({_gsd} m) with US-origin components — likely ITAR-controlled",
-                "action": "Consult DDTC for classification. State Department licence required.",
-                "auto_populated": True,
-            })
-        else:
-            classifications.append({
-                "regime": "EAR",
-                "eccn": "9A515.x",
-                "reason": "Spacecraft with US-origin components",
-                "action": "BIS classification request recommended. License Exception STA/CSA may apply for Wassenaar countries.",
-                "auto_populated": True,
-            })
-
-    if country_of_origin == "Canada":
-        classifications.append({
-            "regime": "Canadian CGP",
-            "category": "Item 5504",
-            "reason": "Satellite systems are controlled goods under Canadian regulations",
-            "action": "Register with Controlled Goods Directorate (CGD) if handling US-origin controlled components.",
+    if us_components:
+        flags.append({
+            "flag": "US_ORIGIN_COMPONENTS",
+            "severity": "MEDIUM",
+            "parameter": f"{len(us_components)} US-origin component(s) detected",
+            "detail": ("US-origin parts keep their US classification. EAR parts are governed on re-export of the "
+                       "spacecraft by the EAR's rules for foreign items with US content (de minimis); an ITAR part "
+                       "is a controlled good in Canada and needs DDTC approval for re-export (§126.5(d))"),
+            "us_regime": "EAR 15 CFR 734 (de minimis, Supp. No. 2 to Part 734); ITAR §126.5 for USML parts",
+            "canadian_regime": "Controlled good under DPA s. 2 only if the part is a USML article",
+            "components": us_components,
+            "action": "Request the ECCN or USML category from each US vendor; assess US content before any re-export",
             "auto_populated": True,
         })
 
-    if launch_country == "USA":
+    # --- Classifications ---
+    classifications: list[dict[str, Any]] = []
+    if itar_parts:
         classifications.append({
-            "regime": "EAR (launch services)",
-            "reason": "Any satellite launching from US soil must comply with EAR regardless of nationality",
-            "action": "Ensure all satellite components classified before integration at US launch site.",
+            "regime": "ITAR",
+            "category": "USML (parts)",
+            "reason": "The design carries US ITAR parts; each keeps its USML classification and the §126.5 exclusions apply",
+            "action": "Obtain DDTC authorisation or confirm the §126.5 exemption for each part before it is shipped to Canada",
+            "auto_populated": True,
+        })
+    elif us_components:
+        classifications.append({
+            "regime": "EAR",
+            "eccn": "per part (9A515.x, 7A004, 5A002 ...)",
+            "reason": "US-origin EAR parts in a non-US spacecraft",
+            "action": "Record each vendor's ECCN; check de minimis before re-export to a third country",
+            "auto_populated": True,
+        })
+
+    if country_of_origin == "Canada":
+        classifications.append({
+            "regime": "ECL (Export and Import Permits Act)",
+            "category": "1-9.A.4.b spacecraft; 5504.2.a.ii",
+            "reason": ("Every spacecraft is ECL 1-9.A.4.b; item 5504 adds a permit requirement for all destinations "
+                       "except the United States. Published technology and software are released"),
+            "action": "Check the permit need for each export event (GAC Export and brokering controls handbook, Section D.5 for the US)",
+            "auto_populated": True,
+        })
+        n = len(cgp_triggers)
+        classifications.append({
+            "regime": "Controlled Goods Program (PSPC)",
+            "category": "Defence Production Act schedule",
+            "controlled_goods": n > 0,
+            "reason": (f"{n} controlled good(s): " + "; ".join(f"{t['item']} ({t['schedule']}: {t['ecl']})" for t in cgp_triggers)
+                       if n else
+                       "No controlled goods found: spacecraft, buses, payloads and ground stations are outside the schedule "
+                       "(s. 4 reads 1-9.A.4 as launch vehicles only and excludes 5504.2.d-f); no ITAR parts, no 5504.2.g "
+                       "microcircuits and no propulsion caught by 1-9.A.5 or Group 6 were found"),
+            "action": ("Register with the Controlled Goods Program (PSPC) before anyone examines, possesses or transfers "
+                       "these items, or change the design to remove them" if n else
+                       "Record a written non-registration determination and re-check it when a part or the propulsion changes"),
+            "auto_populated": True,
+        })
+
+    if launch_country in ("USA", "US", "United States"):
+        classifications.append({
+            "regime": "ITAR (launch integration services)",
+            "reason": ("Services to integrate any satellite with a US launch vehicle are ITAR defence services whatever "
+                       "the satellite's origin (related-controls note to ECCN 9A515); the launch provider needs DDTC "
+                       "authorisation to support the team. A Canadian satellite shipped to a US site needs a Canadian "
+                       "permit check, and its US-origin parts keep their own classifications"),
+            "action": ("Ask the launch provider which DDTC authorisation covers integration support; check the GAC "
+                       "handbook's Section D.5 for the shipment"),
             "auto_populated": True,
         })
 
@@ -1270,43 +1453,55 @@ def generate_export_assessment(
                 "flags": [f["flag"] for f in part_flags],
                 "components": [c for f in part_flags for c in (f.get("components") or [])],
             },
+            "cgp_assessment": {
+                "controlled_goods": _field(len(cgp_triggers) > 0),
+                "items": cgp_triggers,
+                "to_verify": cgp_to_verify,
+                "basis": _field("Defence Production Act schedule ss. 2, 4, 5 (as read in L1 §8.3.4, 2026-12-04)"),
+            },
             "us_origin_components": {
                 "count": _field(len(us_components)),
                 "components": us_components,
                 "de_minimis_note": _field(
-                    "If US-origin content < 25% by value, de minimis exception MAY apply "
-                    "(but NOT for ITAR items, and NOT for certain EAR items to embargoed destinations)"
+                    "EAR de minimis rules decide whether a foreign-made item with US content is subject to the EAR on "
+                    "re-export; they never apply to ITAR items"
                 ),
             },
             "encryption_assessment": {
                 "has_encryption": _field(_enc),
+                "mode": _field(_enc_mode or "N/A") if _enc_mode or not _enc else _manual("[confidentiality or authentication only]"),
                 "key_length_bits": _field(_enc_bits) if _enc_bits else _manual("[Specify key length]") if _enc else _field("N/A"),
-                "algorithm": _manual("[e.g. AES-256, RSA-2048]") if _enc else _field("N/A"),
+                "algorithm": _manual("[e.g. AES-256, HMAC-SHA256]") if _enc else _field("N/A"),
                 "wassenaar_cat5": _field(
-                    _enc and (_enc_bits is not None and _enc_bits > 56)
+                    bool(_enc) and not any(w in _enc_mode for w in _AUTH_ONLY) and (_enc_bits is not None and _enc_bits > 56)
                 ),
             },
             "propulsion_assessment": {
                 "has_propulsion": _field(_has_prop),
+                "propellant": _field(_prop) if _prop else (_manual("[Propellant and storage]") if _has_prop else _field("N/A")),
                 "isp_s": _field(_isp) if _isp else _field("N/A"),
-                "mtcr_concern": _field(
-                    _has_prop and _isp is not None and _isp > 250
-                ),
+                "cgp_status": _field(prop["status"] if prop else "N/A"),
+                "ecl": _field(prop["ecl"] if prop else ""),
+                "note": _field(prop["note"] if prop else ""),
             },
             "imaging_assessment": {
-                "gsd_m": _field(_gsd) if _gsd else _manual("[GSD not available]"),
-                "controlled": _field(_gsd is not None and _gsd < 2.0),
-                "itar_threshold": _field("< 0.5 m (USML Cat XV)"),
-                "ear_threshold": _field("< 2.0 m (ECCN 6A002 / 9A515)"),
+                "gsd_m": _field(_gsd) if _gsd is not None else _manual("[GSD not available]"),
+                "aperture_m": _field(_ap) if _ap is not None else _manual("[Clear aperture (m)]"),
+                "controlled": _field(any(f["flag"].startswith(("IMAGER_", "HYPERSPECTRAL")) for f in flags)),
+                "itar_threshold": _field("> 0.50 m clear aperture, fewer than 40 bands (USML XV(a)(7)(i)); "
+                                         "hyperspectral by GSD (XV(a)(7)(ii)-(iv))"),
+                "ear_threshold": _field("> 0.35 m clear aperture (ECCN 9A515.a.1); beyond 1 000 nm (9A515.a.2)"),
             },
         },
         "recommendations": [
-            "Classify all components BEFORE procurement (request vendor ECCN/USML classification)",
-            "Apply for necessary export licences at least 6 months before hardware delivery",
+            "Classify all components BEFORE procurement (request the vendor's ECCN or USML category in writing)",
+            "Apply for necessary export permits and licences at least 6 months before hardware delivery",
             "Maintain records of all component classifications for audit purposes",
-            "Consult with export control counsel if any component origin is uncertain",
-            "For Canadian entities: register with Controlled Goods Directorate if handling ITAR items",
-            "Review Wassenaar Arrangement dual-use list for all subsystem technologies",
+            "Consult the university's export control office if any component origin or classification is uncertain",
+            ("Controlled Goods Program (PSPC): register before examining, possessing or transferring ITAR parts, "
+             "5504.2.g microcircuits, liquid rocket propulsion with propellant management, or Group 6 propellants "
+             "and their tanks; otherwise record a written non-registration determination"),
+            "Review the ECL (January 2026 Guide) and the Wassenaar dual-use list for all subsystem technologies",
         ],
         "notes": [
             "This assessment is auto-generated and does NOT constitute legal advice",
@@ -1317,14 +1512,17 @@ def generate_export_assessment(
 
 
 def _is_likely_us_manufacturer(name: str) -> bool:
-    """Heuristic check for known US space component manufacturers."""
+    """Heuristic check for known US space component manufacturers.
+
+    2026-12-04: GomSpace (DK), EnduroSat (BG), AAC Clyde Space (UK/SE), ISISPACE / Innovative Solutions
+    in Space (NL) and NanoAvionics (LT) were removed; they are not US makers.
+    """
     us_names = {
-        "aerojet", "ball aerospace", "bae", "blue canyon", "clyde space",
-        "endurosat", "gomspace", "honeywell", "l3harris", "lockheed",
+        "aerojet", "ball aerospace", "blue canyon", "honeywell", "l3harris", "lockheed",
         "northrop", "raytheon", "rocket lab", "spacex", "tyvak",
         "virgin orbit", "general dynamics", "boeing", "maxar",
-        "collins aerospace", "moog", "pumpkin", "innovative solutions",
-        "isi", "cubesat pro", "nanoavionics",
+        "collins aerospace", "moog", "pumpkin", "busek", "vacco", "innoflight", "caes",
+        "tethers unlimited", "spectrolab", "solaero", "microlink", "mma design", "phase four",
     }
     lower = name.lower()
     return any(n in lower for n in us_names)

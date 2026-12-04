@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: s4-ch09-desat-planar
+title: Cross-product dump 20 -> 5 mN m s, planar model, k = 0.002 1/s
+method: c2o_gnc_lab.benchfns:desat_planar_time
+inputs:
+  k: 0.002
+  h0: 20 mN m s
+  h1: 5 mN m s
+input_dims:
+  h0: angular_momentum
+  h1: angular_momentum
+output_unit: s
+expected: 1386
+tolerance:
+  abs: 0.5
+citation: 'consistency with books/S4-attitude-determination-control/NUMBERS.md Chapter 9 (planar, configured k 0.002: 20 -> 5 in 1386 s)'
+date_checked: '2026-12-04'
+status: consistency

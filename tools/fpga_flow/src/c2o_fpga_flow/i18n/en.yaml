@@ -1,0 +1,187 @@
+# c2o_fpga_flow user-facing strings (English). Keys stay English; see fr.yaml.
+fpga_flow.title.flow: Open FPGA flow
+fpga_flow.title.seu: Configuration-memory upset and scrub budget
+fpga_flow.title.edac: Memory EDAC and scrubbing
+fpga_flow.title.tmr: TMR reliability
+fpga_flow.title.campaign: Fault-injection and beam-test planning
+fpga_flow.label.estimate: engineering estimate
+fpga_flow.label.incomplete: "incomplete: some external programs are not installed"
+fpga_flow.word.early: early
+fpga_flow.skip.step: "{step} skipped: {reason}"
+fpga_flow.skip.ratio: "ratio {name} skipped: its inputs were not computed"
+fpga_flow.err.unknown_keys: "{where}: unknown keys {keys}"
+fpga_flow.err.mapping: "{path}: a case file must be a mapping"
+fpga_flow.err.schema: "{path}: schema {schema!r} is not an fpga_flow case"
+fpga_flow.err.model_kind: "{name}: model kind must be watchdog, secded or scrub_campaign"
+# table columns
+fpga_flow.col.design: design
+fpga_flow.col.carry: carry
+fpga_flow.col.logic_cells: logic cells
+fpga_flow.col.slack: "slack at {f} MHz (ns)"
+fpga_flow.col.proof: proof
+fpga_flow.col.status: status
+fpga_flow.col.failed_at: failed at
+fpga_flow.col.case: case
+fpga_flow.col.days_between: days between
+fpga_flow.col.p_orbit: P(interrupt) per orbit
+fpga_flow.col.interrupts_life: interrupts over life
+fpga_flow.col.p_none_life: P(none over life)
+fpga_flow.col.scrub_period: scrub period
+fpga_flow.col.outage: outage (s/yr)
+fpga_flow.col.p_tmr_life: "P(TMR defeated, life), G = {G}"
+fpga_flow.col.scrub: scrub
+fpga_flow.col.upsets_day: upsets per day
+fpga_flow.col.ue_year: uncorrectable words per year
+fpga_flow.col.mtbue: MTBUE (yr)
+fpga_flow.col.program: program
+fpga_flow.col.build: build
+fpga_flow.col.version: version
+fpga_flow.col.licence: licence
+# checks
+fpga_flow.check.icetime: "{name}: nextpnr Fmax and the icetime estimate agree within 25 %"
+fpga_flow.check.wdt_ff: "{name}: flip-flops = counter width + {extra}"
+fpga_flow.check.sim_exit: "{name}: simulator exit status"
+fpga_flow.check.formal: "{name}: {status}"
+fpga_flow.check.basecase: "{name}: counterexample in the base case = {v}"
+fpga_flow.check.wdt_model: "{name}: bite cycles equal the Python cycle model"
+fpga_flow.check.codeword: "{name}: codeword of {w} equals the Python model"
+fpga_flow.check.secded_single: "{name}: single errors corrected as in the Python model"
+fpga_flow.check.secded_double: "{name}: double errors flagged as in the Python model"
+fpga_flow.check.secded_fail: "{name}: no decoder failure"
+fpga_flow.check.campaign: "{name}: uncorrectable words within {k} sigma of the exact expectation"
+fpga_flow.check.u_limit: simplex unavailability within the limit
+fpga_flow.check.p_tmr_limit: "P(TMR defeated over life), G = {G}, within the limit"
+fpga_flow.check.ue_limit: "uncorrectable words per year ({case}) within the limit"
+fpga_flow.check.r_min: TMR reliability with voter meets the requirement
+fpga_flow.det.synth_vs_analytic: "synthesis {a}, analytic {b}"
+fpga_flow.det.sim_model: "simulation {a}; model {b}"
+fpga_flow.det.campaign: "HDL {unc}, exact {ex}, Monte Carlo {mc}, closed-form bound {cf} (z = {z})"
+fpga_flow.det.campaign_short: "exact {ex}, Monte Carlo {mc}, closed-form bound {cf}"
+fpga_flow.det.mc_tmr: "P = {mc} against {an}, standard error {se}; first-order formula"
+# NUMBERS rows
+fpga_flow.row.cells: "{name} LUT4 / FF / carry / BRAM"
+fpga_flow.row.fmax: "{name} Fmax (median of {n} seeds)"
+fpga_flow.row.wdt_timeout: Watchdog timeout in cycles
+fpga_flow.row.wdt_window: Watchdog window in cycles
+fpga_flow.row.wdt_bits: Watchdog counter width
+fpga_flow.row.bites: "{name} bite cycles"
+fpga_flow.row.codeword: "SEC-DED codeword of {w}"
+fpga_flow.row.secded_counts: "SEC-DED single corrected / double flagged / failures (HDL)"
+fpga_flow.row.campaign: "{name} uncorrectable words"
+fpga_flow.row.le: "Essential-upset rate ({case})"
+fpga_flow.row.cfg_upsets: "Configuration upsets per day ({case})"
+fpga_flow.row.u_simplex: "Simplex unavailability, scrub {T}"
+fpga_flow.row.p_tmr_life: "P(TMR defeated over life), scrub {T}, G = {G}"
+fpga_flow.row.period_target: "Scrub period for {k}"
+fpga_flow.row.pass_port: Full configuration readback (configuration port)
+fpga_flow.row.pass_blind_scrub: Full blind scrub from external memory
+fpga_flow.row.mc_tmr: TMR law, Monte Carlo over analytic
+fpga_flow.row.ue_year: "Uncorrectable words per year, {case}, scrub {T}"
+fpga_flow.row.mtbue: "Mean time between uncorrectable words, {case}, scrub {T}"
+fpga_flow.row.no_scrub: "Expected uncorrectable words without scrubbing, {case}, {d}"
+fpga_flow.row.max_period: "Longest scrub period for {target} ({case})"
+fpga_flow.row.event: "Expected uncorrectable words during {ev}, scrub {T}"
+fpga_flow.row.symbol_year: "{code} uncorrectable words per year, {case}, scrub {T}"
+fpga_flow.row.symbol_event: "{code} uncorrectable words during {ev}, scrub {T}"
+fpga_flow.row.engine_pass: Scrub engine minimum full pass
+fpga_flow.row.engine_gap: Scrub engine gap for the period
+fpga_flow.row.engine_duty: Scrub engine duty
+fpga_flow.row.engine_bw: Scrub bandwidth
+fpga_flow.row.mbe: Multiple-bit error rate (Poisson word model)
+fpga_flow.row.mc_p2: "P(>=2) by Monte Carlo at x = {x}"
+fpga_flow.row.R_simplex: Simplex reliability
+fpga_flow.row.R_tmr: TMR reliability (perfect voter)
+fpga_flow.row.R_tmr_voter: TMR reliability with voter
+fpga_flow.row.crossover: TMR crossover time
+fpga_flow.row.voter_even: Voter failure rate that cancels the TMR gain
+fpga_flow.row.unrel_ratio: Unreliability, simplex over TMR
+fpga_flow.row.beta: "TMR reliability, common-cause beta = {b}"
+fpga_flow.row.register: TMR register failure rate, voted every clock
+fpga_flow.row.zero_fail: "Zero-failure injections, p = {p}, {c}"
+fpga_flow.row.prop_n: "Injections for +/-{h} at {c}"
+fpga_flow.row.prop_h: "Half-width at n = {n}, {c}"
+fpga_flow.row.poisson_upper: "Poisson upper limit, k = {k}, {c}"
+fpga_flow.row.beam_fluence: Beam fluence for the target count (bit cross section)
+fpga_flow.row.beam_flux: Beam flux limit
+fpga_flow.row.beam_design_days: Beam time for the design-level cross section
+fpga_flow.row.exhaustive: Exhaustive injection campaign
+fpga_flow.chk.cells: "{yosys}; register count checked where an expectation is given"
+fpga_flow.chk.fmax: "nextpnr {device} {package}; constraint {f} MHz"
+fpga_flow.chk.times_clock: time x clock frequency
+fpga_flow.chk.model_same: identical to the Python cycle model
+fpga_flow.chk.model_differs: DIFFERS from the Python cycle model
+fpga_flow.chk.inversion: closed-form inversion
+fpga_flow.chk.t2_law: rate x duration with T = duration (T^2 law)
+fpga_flow.chk.rate_x_duration: uncorrectable rate x duration
+fpga_flow.chk.binomial: binomial over symbols; per-bit rate from the word model
+fpga_flow.chk.beta: beta = 1 returns simplex
+fpga_flow.chk.flux: upset limit / (sigma N t_readback)
+# Markdown report
+fpga_flow.md.checks: Checks
+fpga_flow.md.pass: pass
+fpga_flow.md.fail: FAIL
+fpga_flow.md.skipped: Skipped steps
+fpga_flow.md.numbers: NUMBERS rows
+fpga_flow.md.result: Result
+# command line
+fpga_flow.cli.description: Open FPGA flow and SEU budget (C2O tool T17)
+fpga_flow.cli.eosat1: EOSAT-1 configuration root (default sim/configs/eosat1)
+fpga_flow.cli.out: write the result and NUMBERS.md here (and the flow's working files under work/)
+fpga_flow.cli.plot: write a figure (seu cases)
+fpga_flow.cli.toolchain: "prefer the native or the YoWASP build of Yosys, nextpnr, IceStorm and SymbiYosys"
+fpga_flow.cli.cmd.flow: synthesis, place and route, simulation and formal steps of a flow case
+fpga_flow.cli.cmd.seu: configuration-memory upset and scrub budget
+fpga_flow.cli.cmd.edac: memory EDAC and scrubbing
+fpga_flow.cli.cmd.tmr: TMR reliability
+fpga_flow.cli.cmd.campaign: fault-injection and beam-test planning
+fpga_flow.cli.cmd.run: any case file (dispatch on its schema line)
+fpga_flow.cli.cmd.tools: list the external programs found and their versions
+fpga_flow.cli.cmd.secded: SEC-DED (39,32) codeword of a 32-bit word
+fpga_flow.cli.cmd.validate: run the benchmark cases
+fpga_flow.cli.wrong_schema: "the {cmd} command needs a c2o.fpga_flow.{cmd}/1 case (this file has {schema})"
+fpga_flow.cli.numbers_written: "NUMBERS rows written to {path}"
+fpga_flow.cli.figure_written: "figure written to {path}"
+fpga_flow.cli.skipped: "skipped: {what}"
+fpga_flow.plot.u_simplex: simplex unavailability
+fpga_flow.plot.p_tmr: "P(TMR defeated over life), G = {G}"
+fpga_flow.plot.scrub_period: scrub period (s)
+fpga_flow.plot.probability: probability
+# validation report
+fpga_flow.val.title: c2o_fpga_flow validation cases
+fpga_flow.val.intro: "Generated by `c2o-fpga_flow validate --report md` on {date} (Python {py}, c2o_fpga_flow {version}): {n} benchmarks, {passed} pass, {skipped} skipped because an external program is not installed."
+fpga_flow.val.status_legend: "Status column: **V** = source read and confirmed on the date given (WebFetch of the open document); **closed form** = no external source needed; **consistency** = agreement with a number volume S6 already publishes. A method is *validated* when a V case passes; otherwise its results carry the label *engineering estimate* (TOOL_MAP principle 6)."
+fpga_flow.val.s1: Benchmark files (benchmarks/*.yaml)
+fpga_flow.val.s2: Status of each method
+fpga_flow.val.s3: Independent second routes in the tests (TOOL_MAP principle 7)
+fpga_flow.val.s4: External programs used for this report
+fpga_flow.val.s5: References not verified
+fpga_flow.val.unverified: "ECSS-E-HB-10-12A (the SEU-rate worked example named in the tool map) needs an ECSS account and could not be read; no case rests on it. Lattice data sheets FPGA-DS-02008 and FPGA-DS-02029 were not re-read: the UP5K logic-cell count is checked against nextpnr's own device database, the HX rows of data/devices.yaml carry status C."
+fpga_flow.val.skipped: skipped (program not installed)
+fpga_flow.val.col.case: Case
+fpga_flow.val.col.expected: Expected
+fpga_flow.val.col.computed: Computed
+fpga_flow.val.col.tolerance: Tolerance
+fpga_flow.val.col.result: Result
+fpga_flow.val.col.source: Source (status, checked)
+fpga_flow.val.col.method: Method
+fpga_flow.val.col.functions: Functions
+fpga_flow.val.col.benchmarks: Benchmarks
+fpga_flow.val.col.status: Status
+fpga_flow.val.st.validated: validated (published case passes)
+fpga_flow.val.st.estimate: engineering estimate (no published case)
+fpga_flow.val.st.checked: tool output, checked against closed-form and S6 cases (no published case)
+fpga_flow.val.st.not run: not run (programs not installed)
+fpga_flow.val.st.FAIL: FAIL
+fpga_flow.method.tmr: TMR reliability, crossover and MTTF
+fpga_flow.method.tmr_partitioned: Partitioned TMR with imperfect voters
+fpga_flow.method.edac_word: SEC-DED word model with scrubbing, MBE rate
+fpga_flow.method.upset_rate: Upset rate lambda = sigma N Phi
+fpga_flow.method.scrub_laws: Configuration scrub laws (simplex U, TMR partitions)
+fpga_flow.method.symbol_code: Symbol-code (Reed-Solomon) EDAC
+fpga_flow.method.stats: Counting statistics for campaigns
+fpga_flow.method.secded_model: SEC-DED (39,32) reference codec
+fpga_flow.method.watchdog_model: Watchdog cycle model
+fpga_flow.method.synth: Synthesis wrapper (Yosys)
+fpga_flow.method.pnr: Place and route, bitstream, timing (nextpnr, IceStorm)
+fpga_flow.method.simulate: Simulation wrapper (Icarus, GHDL, Verilator)
+fpga_flow.method.formal: Formal wrapper (SymbiYosys)

@@ -9,6 +9,7 @@ components:
     name: TRXVU
     manufacturer: ISIS (Innovative Solutions in Space)
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: UHF/VHF
     mass_kg: 0.085
     power_w: 3.5
@@ -28,6 +29,7 @@ components:
     name: S-Band Transmitter
     manufacturer: EnduroSat
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: S-band
     mass_kg: 0.140
     power_w: 8.0
@@ -46,6 +48,7 @@ components:
     name: SDR-400
     manufacturer: CAES (Cobham Advanced)
     category: transponder
+    cgp: {status: to_verify, note: "US origin: confirm the maker's ECCN or USML category; a USML article is a controlled good under DPA s. 2"}
     frequency_band: S-band
     mass_kg: 1.5
     power_w: 15.0
@@ -65,6 +68,7 @@ components:
     name: HDR-S
     manufacturer: Syrlinks
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: S-band
     mass_kg: 0.400
     power_w: 12.0
@@ -85,6 +89,7 @@ components:
     name: EWC27-X
     manufacturer: Syrlinks
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: X-band
     mass_kg: 0.350
     power_w: 18.0
@@ -104,6 +109,7 @@ components:
     name: Frontier-X SDR
     manufacturer: CAES
     category: transponder
+    cgp: {status: to_verify, note: "US origin: confirm the maker's ECCN or USML category; a USML article is a controlled good under DPA s. 2"}
     frequency_band: X-band
     mass_kg: 3.2
     power_w: 35.0
@@ -123,6 +129,7 @@ components:
     name: X-Link
     manufacturer: Thales Alenia Space
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: X-band
     mass_kg: 5.5
     power_w: 65.0
@@ -142,6 +149,7 @@ components:
     name: SCT-X4
     manufacturer: Innoflight
     category: transponder
+    cgp: {status: to_verify, note: "US origin: confirm the maker's ECCN or USML category; a USML article is a controlled good under DPA s. 2"}
     frequency_band: X-band
     mass_kg: 0.650
     power_w: 22.0
@@ -161,6 +169,7 @@ components:
     name: SDPT-KA
     manufacturer: Kongsberg Satellite Services
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: Ka-band
     mass_kg: 2.5
     power_w: 40.0
@@ -179,6 +188,7 @@ components:
     name: Ka-Band HDT
     manufacturer: General Dynamics Mission Systems
     category: transponder
+    cgp: {status: to_verify, note: "US origin: confirm the maker's ECCN or USML category; a USML article is a controlled good under DPA s. 2"}
     frequency_band: Ka-band
     mass_kg: 6.0
     power_w: 80.0
@@ -198,6 +208,7 @@ components:
     name: CONDOR Mk3
     manufacturer: Mynaric
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: optical (1550nm)
     mass_kg: 8.0
     power_w: 50.0
@@ -216,6 +227,7 @@ components:
     name: CubeLCT
     manufacturer: Tesat-Spacecom
     category: transponder
+    cgp: {status: not_listed}
     frequency_band: optical (1064nm)
     mass_kg: 0.350
     power_w: 8.0
@@ -234,6 +246,7 @@ components:
     name: NanoCom AX100
     manufacturer: GomSpace
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.025
     dimensions_mm: [65, 40, 6.5]
     cost_keur: 5
@@ -260,6 +273,7 @@ components:
     name: NanoCom Link S
     manufacturer: GomSpace
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.112
     cost_keur: 25
     trl: 9
@@ -275,6 +289,7 @@ components:
     name: NanoCom Link X
     manufacturer: GomSpace
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.150
     cost_keur: 40
     trl: 9
@@ -291,6 +306,7 @@ components:
     name: TRXVU VHF/UHF
     manufacturer: ISISPACE
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.080
     form_factor: PC/104
     cost_keur: 10
@@ -314,6 +330,7 @@ components:
     name: TxS S-Band Transmitter
     manufacturer: ISISPACE
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.200
     form_factor: PC/104
     cost_keur: 15
@@ -330,6 +347,7 @@ components:
     name: UHF Transceiver II
     manufacturer: Endurosat
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.200
     dimensions_mm: [89, 95, 23.2]
     cost_keur: 5.4              # USD 6,300 list
@@ -354,6 +372,7 @@ components:
     name: S-Band Transceiver
     manufacturer: Endurosat
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.246
     cost_keur: 20
     trl: 9
@@ -369,6 +388,7 @@ components:
     name: X-Band Transmitter
     manufacturer: Endurosat
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.270
     cost_keur: 30
     trl: 9
@@ -386,6 +406,7 @@ components:
     name: TRX-U UHF Transceiver
     manufacturer: AAC Clyde Space (SpaceQuest)
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.125
     dimensions_mm: [83, 57, 16]
     cost_keur: 15          # (est.) not published
@@ -414,6 +435,7 @@ components:
     name: Murgas VHF/UHF Transceiver
     manufacturer: Spacemanic
     category: transponder
+    cgp: {status: not_listed, note: "5A002 / ECL 1-5.A.2 with encryption enabled (Group 1, export only)"}
     mass_kg: 0.025
     dimensions_mm: [67, 42, 7]
     cost_keur: 8           # (est.) not published
@@ -442,6 +464,7 @@ components:
     name: NanoCom AX100UL
     manufacturer: GomSpace
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.0245
     dimensions_mm: [65, 40, 6.5]
     cost_keur: 5           # same class as AX100 KB entry (est.)
@@ -467,6 +490,7 @@ components:
     name: R0405 UHF Telecommand Receiver
     manufacturer: STT-Systemtechnik
     category: transponder
+    cgp: {status: not_listed}
     mass_kg: 0.200
     dimensions_mm: [120, 60, 22]
     cost_keur: 15          # (est.)

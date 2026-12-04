@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-fpga_flow"
+version = "0.1.0"
+description = "C2O tool T17: open FPGA flow (Yosys, nextpnr, IceStorm, SymbiYosys, GHDL, Icarus, Verilator as external programs) and SEU, scrub, EDAC and TMR budgets for volume S6."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# The open FPGA programs are external executables, never imported. The YoWASP builds are
+# the ones S6 Chapter 12 used (ISC); GHDL, Icarus Verilog and Verilator come from the
+# distribution (GPL-2.0 / LGPL-3.0) and are only run as programs.
+yowasp = ["yowasp-yosys", "yowasp-nextpnr-ice40"]
+
+[project.scripts]
+c2o-fpga_flow = "c2o_fpga_flow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_fpga_flow = ["data/*.yaml", "i18n/*.yaml", "hdl/*.v", "hdl/*.vhd", "hdl/*.sby"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

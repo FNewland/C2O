@@ -42,7 +42,8 @@ TITLES = {
                         "Canada, for transmission to the UN Secretary-General (UNOOSA)",
                         "Convention on Registration of Objects Launched into Outer Space (1975), Article IV"),
     "export-control": ("Export-control summary", "Global Affairs Canada (Export Controls)",
-                       "Export and Import Permits Act; Export Control List (Wassenaar categories 5, 6, 7, 9)"),
+                       "Export and Import Permits Act; Export Control List (Groups 1, 5 and 6); Defence Production Act "
+                       "schedule (Controlled Goods Program)"),
     "status": ("Licensing status and timeline", "Project", "Filing tracker of the Licensing tab"),
 }
 
@@ -638,12 +639,15 @@ def export_control(sx) -> dict:
     els = [e for e in (sx.elements or {}).get("items") or [] if not e.get("deleted_at")]
     by_id = {e.get("id"): e for e in els}
     items = []
+    cgp_items: list[str] = []
     for e in els:
         if (e.get("segment") or "space") != "space" or e.get("element_type") != "component":
             continue
         ec = export_control_of(e, by_id.get(e.get("parent_id")))
         if not (ec["controlled"] or [r for r in ec["rules"] if r != "EC-US-ORIGIN"] or ec["eccn"]):
             continue
+        if ec["cgp"]["status"] == "controlled_good":
+            cgp_items.append(f"{e.get('name') or ''} ({ec['cgp']['schedule']}: {ec['cgp']['ecl']})")
         basis = ", ".join(r.replace("EC-", "") for r in ec["rules"]) or "export-control data"
         items.append([str(e.get("name") or ""), ec["eccn"] or "to classify", ec["origin"] or "",
                       ec["permit"] or "", basis])
@@ -654,8 +658,13 @@ def export_control(sx) -> dict:
         _sec("2", "Flags", table={"columns": ["Flag", "Severity", "Parts", "Basis", "Action"],
                                   "rows": [[f["flag"], f["severity"], f["parameter"], f["detail"], f["action"]]
                                            for f in flags]}),
-        _sec("3", "Spacecraft", [_row("Complete spacecraft", "Export Control List Group 2/9 spacecraft item (to be "
-                                      "confirmed); a permit is needed to export to a foreign launch site", "tbc")]),
+        _sec("3", "Spacecraft", [
+            _row("Complete spacecraft", "Export Control List item 1-9.A.4.b (spacecraft) and 5504.2.a.ii; check the "
+                 "permit need for the launch site (GAC handbook Section D.5 for the United States)", "tbc"),
+            _row("Controlled Goods Program", (
+                "controlled goods in the design: " + "; ".join(cgp_items) + " (register with PSPC)") if cgp_items else (
+                "no controlled goods found in the parts (spacecraft, payloads and ground stations are outside the "
+                "Defence Production Act schedule); record a written non-registration determination"), "tbc")]),
         _sec("4", "Actions", paragraphs=[
             "Ask the SWIR camera vendor for its ECCN and the export authorisation it ships under before ordering the "
             "engineering model; re-export of the camera or of the satellite needs a Canadian export permit.",

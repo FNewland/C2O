@@ -1,0 +1,22 @@
+schema: c2o.fpga_flow.flow/1
+title: "WE11.2: TMR overhead of a 16-bit counter on iCE40 UP5K (S6 Ch 11)"
+note: >
+  Reproduces S6 analysis/ch11_tmr_overhead.py part 1 on the volume's HDL, read in place:
+  synth_ice40 -noabc, nextpnr seeds 1-5 at 12 MHz, median Fmax. The structural estimate
+  (3 x registers, one voter LUT per voted bit) fixes the expected register and carry counts.
+sources_root: ../../../../books/S6-onboard-computers-fpgas/analysis/hdl_ch11
+target: {device: up5k, package: sg48, freq: "12 MHz"}
+designs:
+  - {name: cnt_simplex, top: cnt_simplex, sources: [tmr_counter.v], options: ["-noabc"], seeds: [1, 2, 3, 4, 5],
+     expect: {ff: 16, lut4: 16, carry: 14}}
+  - {name: cnt_ltmr, top: cnt_ltmr, sources: [tmr_counter.v], options: ["-noabc"], seeds: [1, 2, 3, 4, 5],
+     expect: {ff: 48, lut4: 32, carry: 14}}       # local TMR: 16 + 16 LUT, carry 14
+  - {name: cnt_gtmr, top: cnt_gtmr, sources: [tmr_counter.v], options: ["-noabc"], seeds: [1, 2, 3, 4, 5],
+     expect: {ff: 48, lut4: 112, carry: 42}}      # global TMR: 3 x 16 + 4 x 16 LUT, carry 3 x 14
+ratios:
+  - {name: "Local TMR / simplex, LUT4", num: cnt_ltmr.lut4, den: cnt_simplex.lut4, expect: 2.0}
+  - {name: "Global TMR / simplex, LUT4", num: cnt_gtmr.lut4, den: cnt_simplex.lut4, expect: 7.0}
+  - {name: "Local TMR / simplex, logic cells", num: cnt_ltmr.logic_cells, den: cnt_simplex.logic_cells}
+  - {name: "Global TMR / simplex, logic cells", num: cnt_gtmr.logic_cells, den: cnt_simplex.logic_cells}
+  - {name: "Local TMR / simplex, median Fmax", num: cnt_ltmr.fmax_mhz, den: cnt_simplex.fmax_mhz, expect: {max: 1.0}}
+  - {name: "Global TMR / simplex, median Fmax", num: cnt_gtmr.fmax_mhz, den: cnt_simplex.fmax_mhz, expect: {max: 1.0}}

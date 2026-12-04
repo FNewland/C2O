@@ -1,0 +1,37 @@
+schema: c2o.pcb.thermal/1
+title: EOSAT-1 OBC board, GR712RC and 3.3 V buck on the eight-layer board (books/S6 Ch. 13)
+note: >
+  Board: PC/104 outline 90.17 x 95.89 mm [ASSUMPTION A-PCB-9], clamped to the stack rails on
+  its two 95.89 mm edges, rails at the +70 degC red-high board limit S6 WE13.3 uses as the
+  bounding case. Processor 1.5 W [GR712RC], CQFP-240 body 32 mm square [ASSUMPTION], theta_jc
+  4 K/W, Tjmax 150 degC (S6 WE13.3). Conductive pad 2 K/W, then a copper pad and via field under the body: 20 x 20 mm pad,
+  0.3 mm vias with 25 um plating [ASSUMPTION]; S6 E10-c assumes theta_cb about 8 K/W. 3.3 V
+  buck 0.52 W loss (S6 WE13.2 option A at 28.8 V), theta_jb 30 K/W (S6). The rest of the
+  3 W board allocation, 0.98 W, is spread over the board. No radiation (emissivity 0):
+  conduction to the rails only, the conservative case.
+stackup: obc_stackup.yaml
+board: {length: "90.17 mm", width: "95.89 mm", clamped: [left, right], edge_temperature: "70 degC"}
+emissivity: 0.0
+uniform_power: "0.98 W"
+parts:
+  - name: GR712RC
+    power: "1.5 W"
+    x: "45.085 mm"
+    y: "47.945 mm"
+    size: ["32 mm", "32 mm"]
+    theta_jc: "4 K/W"
+    via_field: {n: 100, hole: "0.3 mm", plating: "25 um", pad: ["20 mm", "20 mm"], target: "8 K/W"}
+    theta_interface: "2 K/W"       # [ASSUMPTION A-PCB-10] conductive pad between the CQFP body and the board copper
+    tjmax: "150 degC"
+    family: ic_digital
+    standard: ecss
+  - name: buck33
+    power: "0.52 W"
+    x: "12 mm"
+    y: "20 mm"
+    size: ["4 mm", "4 mm"]
+    theta_jc: "30 K/W"
+    theta_cb: "0 K/W"
+    tjmax: "150 degC"
+    family: ic_linear
+    standard: ecss

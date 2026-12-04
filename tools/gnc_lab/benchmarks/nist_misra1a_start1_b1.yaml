@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: nist-misra1a-start1-b1
+title: "Gauss-Newton batch solver, NIST Misra1a from start 1: b1"
+method: c2o_gnc_lab.benchfns:misra1a
+inputs: {start: 1, output: b1}
+output_unit: ""
+expected: 2.3894212918E+02
+tolerance: {rel: 1.0e-7}
+citation: "NIST/ITL Statistical Reference Datasets (StRD), nonlinear regression, Misra1a (Misra, D., NIST 1978), certified values"
+url: https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/Misra1a.dat
+date_checked: 2026-12-04
+status: V
+note: "Data shipped in data/nist_misra1a.dat (public domain); certified values read from the NIST file Misra1a.dat downloaded 2026-12-04."

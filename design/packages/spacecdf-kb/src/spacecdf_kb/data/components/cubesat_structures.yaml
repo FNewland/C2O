@@ -8,6 +8,7 @@ components:
     name: 1U CubeSat Structure
     manufacturer: ISISPACE
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.200
     dimensions_mm: [100, 100, 113.5]
     form_factor: 1U
@@ -28,6 +29,7 @@ components:
     name: 2U CubeSat Structure
     manufacturer: ISISPACE
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.300
     dimensions_mm: [100, 100, 227]
     form_factor: 2U
@@ -45,6 +47,7 @@ components:
     name: 3U CubeSat Structure
     manufacturer: ISISPACE
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.304              # primary 0.243 + secondary
     dimensions_mm: [100, 100, 340.5]
     form_factor: 3U
@@ -70,6 +73,7 @@ components:
     name: 6U CubeSat Structure
     manufacturer: ISISPACE
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.700
     dimensions_mm: [226.3, 100, 366.0]   # CDS rev 14.1 App. B 6U envelope (F1)
     form_factor: 6U
@@ -87,6 +91,7 @@ components:
     name: 1U CubeSat Structure
     manufacturer: Endurosat
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.180
     dimensions_mm: [100, 100, 113.5]
     form_factor: 1U
@@ -104,6 +109,7 @@ components:
     name: 3U CubeSat Structure
     manufacturer: Endurosat
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.285              # 3U Structure II
     dimensions_mm: [100, 100, 340.5]
     form_factor: 3U
@@ -125,6 +131,7 @@ components:
     name: 6U CubeSat Structure
     manufacturer: Endurosat
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.650
     dimensions_mm: [226.3, 100, 366.0]   # CDS rev 14.1 App. B 6U envelope (F1)
     form_factor: 6U
@@ -142,6 +149,7 @@ components:
     name: Supernova 6U
     manufacturer: Pumpkin
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.900
     dimensions_mm: [226.3, 100, 366.0]   # CDS rev 14.1 App. B 6U envelope (F1)
     form_factor: 6U
@@ -162,6 +170,7 @@ components:
     name: 3U Structure
     manufacturer: AAC Clyde Space
     category: cubesat_structure
+    cgp: {status: not_listed}
     mass_kg: 0.394
     dimensions_mm: [100, 100, 340.5]
     form_factor: 3U

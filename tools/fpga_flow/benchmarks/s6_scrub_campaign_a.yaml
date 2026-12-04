@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s6-scrub-campaign-a-closed-form
+title: Scrub-engine campaign A (256 words, 12 500 upsets per 1e6 cycles, no gap), closed-form uncorrectable words
+method: c2o_fpga_flow.benchfns:scrub_campaign_closed_form
+inputs: {depth: 256, gap: 0, p_ppm: 12500, visits: 250000}
+expected: 302.3
+tolerance: {abs: 0.5}
+citation: "consistency with books/S6 analysis/NUMBERS_ch12.md (campaign A, 302.3 closed form)"
+date_checked: 2026-12-04
+status: consistency
+note: "visits = 250 000 as counted by the HDL engine in 1e6 cycles (results_ch12.json)."

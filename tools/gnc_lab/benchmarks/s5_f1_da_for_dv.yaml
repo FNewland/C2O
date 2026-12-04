@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: s5-f1-da-for-dv
+title: Semi-major-axis change for a 0.85 m/s along-track impulse, 2 a dv / v
+method: c2o_gnc_lab.benchfns:da_for_dv
+inputs:
+  a: 6871.9289 km
+  dv: 0.85 m/s
+input_dims:
+  a: length
+  dv: velocity
+output_unit: m
+expected: 1533.9
+tolerance:
+  abs: 0.05
+citation: consistency with books/S5-orbit-determination-control-propulsion/NUMBERS.md Chapter 8 F1 (2 a dv / v = 1533.9 m)
+date_checked: '2026-12-04'
+status: consistency

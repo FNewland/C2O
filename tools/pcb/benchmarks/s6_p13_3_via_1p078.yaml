@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: s6-p13-3-via-1p078
+title: Plated via 0.3 mm hole, 25 um plating, 1.6 mm long, rho 1.72e-8 ohm m (S6 problem 13.3)
+method: c2o_pcb.benchfns:via_resistance_mohm
+inputs: {hole_m: "0.3 mm", plating_m: "25 um", length_m: "1.6 mm", rho: 1.72e-8}
+input_dims: {hole_m: length, plating_m: length, length_m: length}
+output_unit: ""
+expected: 1.0781
+tolerance: {abs: 0.0001}
+citation: "consistency with books/S6-onboard-computers-fpgas analysis/results_ch13_problems.json (13.3_R_mohm 1.0781, ch13_problems.py), in mohm"
+date_checked: 2026-12-04
+status: consistency
+note: "Copper ring from the 0.15 mm hole radius outwards: A = pi t (d + t) = 0.02553 mm2."

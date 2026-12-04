@@ -1,0 +1,20 @@
+schema: c2o.benchmark/1
+id: s4-ch10-nominal-offset
+title: 'NOMINAL loop about Y: disturbance_offset_rad'
+method: c2o_gnc_lab.benchfns:loop_value
+inputs:
+  inertia: 0.15
+  omega_n: 0.04
+  zeta: 0.7
+  field: disturbance_offset_rad
+  disturbance: 6.48e-7 N m
+input_dims:
+  disturbance: torque
+output_unit: deg
+expected: 0.0773
+tolerance:
+  abs: 5.0e-05
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md Chapter 10 (disturbance offset 0.0773 deg (RSS torque, Y))
+note: I_yy 0.150 kg m2, omega_n 0.040 rad/s, zeta 0.70 (aocs.yaml NOMINAL); error = 2 q_v
+date_checked: '2026-12-04'
+status: consistency

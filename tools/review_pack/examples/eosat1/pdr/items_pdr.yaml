@@ -1,0 +1,10 @@
+schema: c2o.review_pack.items/1
+title: EOSAT-1 PDR open items
+source: books/D2 Chapter 9 (E9-2 RID teaching data set; RFD on SR-MASS-001, Worked Example 9A)
+kind: assumed
+basis: "[ASSUMPTION D2 E9-2] RID counts of the PDR teaching data set"
+items:
+  - {id: RFD-001, type: RFD, severity: major, status: open, review: PDR, requirements: [SR-MASS-001],
+     title: "Wet mass above the CDS 6U typical maximum of 12.00 kg; mission-specific allocation requested (X-02)"}
+tallies:
+  - {type: RID, review: PDR, raised: 64, withdrawn: 5, rejected: 4, major: 8, closed_collocation: 21, to_board: 3}

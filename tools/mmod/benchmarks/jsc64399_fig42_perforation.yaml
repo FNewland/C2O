@@ -1,0 +1,21 @@
+schema: c2o.benchmark/1
+id: jsc64399-fig42-perforation
+title: 'Cour-Palais t/d at perforation, glass 2.5 g/cm3 at 5.9 km/s, normal (JSC-64399 Fig. 4-2: perforated at t/d = 3)'
+method: c2o_mmod.benchfns:td_threshold
+inputs:
+  rho_p_kg_m3: 2500 kg/m3
+  v_m_s: 5.9 km/s
+  mode: perforation
+input_dims:
+  rho_p_kg_m3: density
+  v_m_s: velocity
+output_unit: ''
+expected: 3.0
+tolerance:
+  rel: 0.1
+citation: 'Christiansen, E. L., et al., Handbook for Designing MMOD Protection, NASA JSC-64399 Version A (NASA/TM-2009-214785), 2009, Figure 4-2 (soda-lime glass on Al 1100 at 5.9 km/s: t/d = 3.4 detached
+  spall, t/d = 3 perforation) and eqs. (4-2)-(4-6)'
+url: https://ntrs.nasa.gov/citations/20090010053
+date_checked: '2026-12-04'
+status: V
+note: Computed with Al 6061-T6 properties (BHN 95) as books/D3 Table C.5 M2 does; the test targets were Al 1100, for which the equation gives t/d = 4.2 (conservative). See VALIDATION.md section 4.

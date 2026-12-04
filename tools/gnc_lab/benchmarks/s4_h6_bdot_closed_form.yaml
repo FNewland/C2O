@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: s4-h6-bdot-closed-form
+title: B-dot detumble time, closed form (stowed inertia)
+method: c2o_gnc_lab.benchfns:bdot_closed_form_total
+inputs:
+  i_max: 0.180204
+  k: 500000.0
+  m_max: 1.6
+  field: 3.0e-05
+  omega0: 14 deg/s
+  omega_exit: 0.5 deg/s
+input_dims:
+  omega0: angular_rate
+  omega_exit: angular_rate
+output_unit: s
+expected: 2279
+tolerance:
+  abs: 1.0
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md H6 (2279 s, 0.40 orbit)
+note: I_max is the largest principal moment of the configured tensor (0.180204 kg m2)
+date_checked: '2026-12-04'
+status: consistency

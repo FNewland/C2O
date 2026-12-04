@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: brooks-adam-external-2oz-100mil-10a
+title: Brooks-Adam fit to IPC-2152, external 2 oz trace 100 mil wide at 10 A
+method: c2o_pcb.benchfns:brooks_adam_dt_k
+inputs: {current_a: 10, width_mil: 100, weight_oz: 2, environment: external}
+output_unit: ""
+expected: 39.0
+tolerance: {abs: 1.0}
+citation: "Brooks, D. G. and Adam, J., Trace Currents and Temperatures Revisited, UltraCAD, April 2015 (ed. 2015-07-20): Eq. 3-2 and the worked example 'just under 40' degC (external 2 oz, 100 mil, 10 A)"
+url: https://mathscinotes.com/wp-content/uploads/2016/06/pcbtempr.pdf
+date_checked: 2026-12-04
+status: V
+note: "The paper gives 'just under 40'; the benchmark takes 39 +- 1 K. Computed 39.15 K with 2 oz = 2.756 mil."

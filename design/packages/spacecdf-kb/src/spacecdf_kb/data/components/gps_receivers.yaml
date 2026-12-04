@@ -7,6 +7,7 @@ components:
     name: picoStar
     manufacturer: SkyFox Labs
     category: gps_receiver
+    cgp: {status: not_listed}
     mass_kg: 0.020
     dimensions_mm: [45, 30, 8]
     cost_keur: 15
@@ -28,6 +29,7 @@ components:
     name: SGR-05U
     manufacturer: SSTL (Surrey)
     category: gps_receiver
+    cgp: {status: not_listed}
     mass_kg: 0.020
     dimensions_mm: [72, 46, 11]
     cost_keur: 25
@@ -49,6 +51,7 @@ components:
     name: OEM719
     manufacturer: NovAtel
     category: gps_receiver
+    cgp: {status: not_listed}
     mass_kg: 0.031
     dimensions_mm: [46, 71, 11]
     cost_keur: 10
@@ -76,6 +79,7 @@ components:
     name: MAX-M10S
     manufacturer: u-blox
     category: gps_receiver
+    cgp: {status: not_listed}
     mass_kg: 0.002
     dimensions_mm: [10, 10, 2]
     cost_keur: 0.5
@@ -97,6 +101,7 @@ components:
     name: NanoSense GPS Kit
     manufacturer: GomSpace
     category: gps_receiver
+    cgp: {status: not_listed}
     mass_kg: 0.057              # kit 54-57 g by cable length; receiver 31 g
     dimensions_mm: [72, 46, 11]
     cost_keur: 20               # (est.) get a quote
@@ -123,6 +128,7 @@ components:
     name: piNAV-NG
     manufacturer: SkyFox Labs
     category: gps_receiver
+    cgp: {status: not_listed}
     mass_kg: 0.024
     dimensions_mm: [71.1, 45.7, 11]
     cost_keur: 10           # (est.)

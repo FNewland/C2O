@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: ecss-j6-shielding-800km
+title: 'Mean Earth shielding at 800 km: (1 + cos eta)/2 (ECSS eq. C-13/C-14) against ECSS Table J-6 sf'
+method: c2o_mmod.benchfns:shielding_spenvis
+inputs:
+  alt_m: 800 km
+input_dims:
+  alt_m: length
+output_unit: ''
+expected: 0.7
+tolerance:
+  abs: 0.02
+citation: ECSS-E-ST-10-04C (15 Nov 2008), Annex J, Table J-6 (weighted mean G_bar and sf for circular Earth orbits); SPENVIS online edition
+url: https://www.spenvis.oma.be/ecss/e_st_10_04c/ecss_21_05_06.htm
+date_checked: '2026-12-04'
+status: V
+note: ECSS eqs. C-13/C-14 (R_E 6378 km, 100 km atmosphere) give 0.647 / 0.715; Table J-6 prints 0.63 / 0.70. The table is 0.015-0.017 lower at every altitude above 200 km; cause not identified [TO CONFIRM].

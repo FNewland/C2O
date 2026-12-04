@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructor · mission spaces · C2O mockup</title><style>:root{--s-0:#0B0D10;--s-1:#14171C;--s-2:#1C2129;--s-3:#262C36;--line-base:#2B313A;--line-strong:#3B4450;--t-value:#F5F7FA;--t-primary:#E9EDF2;--t-secondary:#C0C9D4;--t-tertiary:#9BA7B4;--t-disabled:#5D6672;--acc-base:#5CC6EB;--acc-wash:#1E3039;--acc-onFill:#0B0D10;--st-ok:#00C896;--st-okWash:#0E2A23;--st-caution:#F0B429;--st-cautionWash:#2E2410;--st-alarm:#FF7B72;--st-alarmWash:#33191A;--st-shelved:#A79BF8;--st-stale:#7E8697;--cat-1:#7FA7C9;--cat-2:#9C8FD1;--cat-3:#6FB7A8;--cat-4:#B7A07A;--cat-5:#8FA3B8;--cat-6:#C2879E;--cat-7:#7FB38A;--cat-8:#A7A7A7;--gfx:#7F8A98;--overlay:rgba(0, 0, 0, 0.6);color-scheme:dark}[data-theme=light]{--s-0:#F4F5F7;--s-1:#FFFFFF;--s-2:#EEF0F3;--s-3:#E3E6EA;--line-base:#D5D9DE;--line-strong:#B8BEC6;--t-value:#0B0D10;--t-primary:#141619;--t-secondary:#383C42;--t-tertiary:#4A4F56;--t-disabled:#8A9099;--acc-base:#0B5577;--acc-wash:#E7EEF1;--acc-onFill:#FFFFFF;--st-ok:#0B5A42;--st-okWash:#E0F1EA;--st-caution:#6E4300;--st-cautionWash:#FBF1DE;--st-alarm:#8F1D12;--st-alarmWash:#FBE7E4;--st-shelved:#453A96;--st-stale:#53575D;--cat-1:#3F6A8F;--cat-2:#5E5596;--cat-3:#2F6E64;--cat-4:#6A5F45;--cat-5:#4F6276;--cat-6:#85506A;--cat-7:#4A6B57;--cat-8:#5B5F66;--gfx:#7A818B;--overlay:rgba(11, 13, 16, 0.45);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--s-0);color:var(--t-primary);font:13px/1.4 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.mono,code,.v{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+a{color:var(--acc-base)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc-base);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--s-1);padding:8px;z-index:9}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1{font-size:20px;font-weight:600;margin:0}
+h2{font-size:15px;font-weight:600;margin:0}
+h3{font-size:13px;font-weight:600;margin:0}
+.lbl{font-size:12px;color:var(--t-tertiary)}
+.sec{color:var(--t-secondary)}
+.btn{background:var(--s-2);border:1px solid var(--line-strong);border-radius:3px;padding:5px 10px;cursor:pointer}
+.btn:hover{background:var(--s-3)}
+.btn.primary{background:var(--acc-base);color:var(--acc-onFill);border-color:var(--acc-base);font-weight:600}
+.btn.small{padding:2px 8px;font-size:12px}
+.btn[aria-disabled=true]{color:var(--t-disabled);cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:3px 9px;cursor:pointer;font-size:12px}
+.seg button[aria-pressed=true]{background:var(--acc-wash);color:var(--acc-base);font-weight:600}
+.panel{background:var(--s-1);border:1px solid var(--line-base);border-radius:3px}
+.panel>header{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line-base);gap:12px}
+.panel>.body{padding:12px 14px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;border:1px solid var(--line-strong);border-radius:2px;padding:0 6px;line-height:18px;white-space:nowrap}
+.chip.ok{color:var(--st-ok);border-color:var(--st-ok);background:var(--st-okWash)}
+.chip.caution{color:var(--st-caution);border-color:var(--st-caution);background:var(--st-cautionWash)}
+.chip.alarm{color:var(--st-alarm);border-color:var(--st-alarm);background:var(--st-alarmWash)}
+.chip.acc{color:var(--acc-base);border-color:var(--acc-base);background:var(--acc-wash)}
+.chip.okq{border-color:transparent;padding-left:0}.chip.okq::first-letter{color:var(--st-ok)}
+.chip.stale{color:var(--t-tertiary);border-style:dashed;font-style:italic}
+.badge{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:2px;font:600 11px/1 "IBM Plex Mono",monospace;color:var(--s-0);flex:none}
+.c1{background:var(--cat-1)}.c2{background:var(--cat-2)}.c3{background:var(--cat-3)}.c4{background:var(--cat-4)}
+.c5{background:var(--cat-5)}.c6{background:var(--cat-6)}.c7{background:var(--cat-7)}.c8{background:var(--cat-8)}
+.cg{background:var(--t-tertiary)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;font-weight:500;color:var(--t-tertiary);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line-strong)}
+td{padding:6px 8px;border-bottom:1px solid var(--line-base);vertical-align:top}
+/* ---------- app bar + context bar ---------- */
+.appbar{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-bottom:1px solid var(--line-base);background:var(--s-1)}
+.mark{font:600 13px "IBM Plex Mono",monospace;border:1px solid var(--line-strong);padding:1px 5px;border-radius:2px}
+.appbar .app{font-weight:600;font-size:15px}
+.appbar .grow{flex:1}
+.space-sel{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:3px;padding:3px 8px;background:var(--s-2);cursor:pointer}
+.space-sel .lbl{margin-right:2px}
+.role{font-size:12px;color:var(--t-secondary)}
+.ctx{display:grid;grid-template-columns:1.25fr 1.6fr 1.05fr 1.3fr;border-bottom:1px solid var(--line-base);background:var(--s-1)}
+.ctx>div{padding:7px 16px 8px;border-right:1px solid var(--line-base);min-width:0}
+.ctx>div:last-child{border-right:0}
+.ctx .q{font-size:12px;color:var(--t-tertiary);display:flex;justify-content:space-between;gap:8px}
+.ctx .q a{font-size:12px}
+.ctx .a{font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx .a strong{font-weight:600}
+.ctx .sub{font-size:12px;color:var(--t-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb{display:flex;gap:4px;align-items:center;flex-wrap:nowrap;margin:0;padding:0;list-style:none;overflow:hidden}
+.crumb li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.crumb li+li::before{content:"\203A";color:var(--t-tertiary)}
+.crumb a{color:var(--t-primary);text-decoration:none;border-bottom:1px dotted var(--t-tertiary)}
+.crumb [aria-current]{font-weight:600}
+.phasebar{display:flex;gap:2px;margin-top:4px}
+.phasebar span{flex:1;height:4px;background:var(--s-3);border-radius:1px}
+.phasebar span.done{background:var(--gfx)}
+.phasebar span.now{background:var(--acc-base)}
+/* ---------- tree ---------- */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:16px}
+.tree [role=treeitem]>.row{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:2px;cursor:pointer;white-space:nowrap}
+.tree [role=treeitem]>.row:hover{background:var(--s-2)}
+.tree [role=treeitem][aria-selected=true]>.row{background:var(--acc-wash);box-shadow:inset 2px 0 0 var(--acc-base)}
+.tree .tw{width:12px;color:var(--t-tertiary);font-size:11px;text-align:center}
+.tree [aria-expanded=false]>ul{display:none}
+.tree [aria-expanded]>.row .tw::before{content:"\25B8"}.tree [aria-expanded=true]>.row .tw::before{content:"\25BE"}
+.tree .id{font-family:"IBM Plex Mono",monospace;color:var(--t-tertiary);font-size:12px}
+.tree .st{margin-left:auto;font-size:11px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;border:1px solid var(--t-tertiary)}
+.dot.ok{background:var(--st-ok);border-color:var(--st-ok)}
+.dot.work{background:var(--acc-base);border-color:var(--acc-base)}
+.dot.rev{background:var(--st-caution);border-color:var(--st-caution)}
+.dot.stale{border-style:dashed}
+/* ---------- dialog ---------- */
+dialog{border:1px solid var(--line-strong);background:var(--s-1);color:var(--t-primary);border-radius:4px;padding:0;max-width:560px;width:92vw}
+dialog::backdrop{background:var(--overlay)}
+dialog header{padding:12px 16px;border-bottom:1px solid var(--line-base)}
+dialog .body{padding:12px 16px}
+dialog footer{padding:10px 16px;border-top:1px solid var(--line-base);display:flex;gap:8px;justify-content:flex-end}
+textarea,input[type=text],select.f{background:var(--s-2);border:1px solid var(--line-strong);border-radius:3px;padding:5px 8px;width:100%}
+.note-fr{font-size:12px;color:var(--t-tertiary);border-top:1px dashed var(--line-strong);margin-top:24px;padding:8px 16px}
+@media (max-width:720px){.appbar{flex-wrap:wrap;height:auto;padding:6px 10px;gap:8px}.appbar .role{display:none}.ctx{grid-template-columns:1fr}.ctx>div{border-right:0;border-bottom:1px solid var(--line-base)}}
+@media (prefers-reduced-motion:no-preference){.btn,.tree .row{transition:background 140ms cubic-bezier(.2,0,0,1)}}
+
+.ctx3{grid-template-columns:1fr 1fr 1fr 1fr}
+.wrap{padding:16px;display:flex;flex-direction:column;gap:16px}
+.acts{display:flex;gap:8px}
+.panel header p{margin:2px 0 0}
+th[scope=row]{font-weight:400;color:var(--t-primary);font-size:13px}
+tr.ex{background:var(--s-2)}
+.mini{display:inline-flex;gap:2px;vertical-align:middle;margin-right:6px}.mini span{width:10px;height:6px;background:var(--s-3)}
+.mini span.done{background:var(--gfx)}.mini span.now{background:var(--acc-base)}
+.drop{border:1px dashed var(--line-strong);border-radius:3px;padding:12px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.apply{display:flex;gap:8px;align-items:center;margin-top:12px}.apply p{flex:1;margin:0}
+</style><script>
+(function(){
+ const q=new URLSearchParams(location.search);
+ const th=q.get('theme')||localStorage.getItem('c2o-mock-theme')||'dark';
+ document.documentElement.dataset.theme=th;
+ function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('c2o-mock-theme',t);
+   document.querySelectorAll('[data-theme-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeBtn===t));}
+ function setLang(l){document.documentElement.lang=l;
+   document.querySelectorAll('[data-fr]').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=l==='fr'?el.dataset.fr:el.dataset.en;});
+   document.querySelectorAll('[data-lang-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.langBtn===l));}
+ window.addEventListener('DOMContentLoaded',()=>{
+  setTheme(th); setLang(q.get('lang')||'en');
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeBtn));
+  document.querySelectorAll('[data-lang-btn]').forEach(b=>b.onclick=()=>setLang(b.dataset.langBtn));
+  // tree: click toggles / selects; arrow keys per WAI-ARIA tree pattern (simplified)
+  document.querySelectorAll('.tree').forEach(tree=>{
+   const items=()=>[...tree.querySelectorAll('[role=treeitem]')].filter(i=>i.offsetParent!==null);
+   tree.querySelectorAll('[role=treeitem]').forEach((it,i)=>{it.tabIndex=it.getAttribute('aria-selected')==='true'?0:-1;});
+   if(!tree.querySelector('[tabindex="0"]')){const f=tree.querySelector('[role=treeitem]');if(f)f.tabIndex=0;}
+   function select(it){tree.querySelectorAll('[role=treeitem]').forEach(x=>{x.setAttribute('aria-selected','false');x.tabIndex=-1;});
+     it.setAttribute('aria-selected','true');it.tabIndex=0;it.focus();
+     document.dispatchEvent(new CustomEvent('c2o-select',{detail:{id:it.dataset.id,name:it.dataset.name,path:it.dataset.path}}));}
+   tree.addEventListener('click',e=>{const row=e.target.closest('.row');if(!row)return;const it=row.parentElement;
+     if(e.target.closest('.tw')&&it.hasAttribute('aria-expanded')){it.setAttribute('aria-expanded',it.getAttribute('aria-expanded')!=='true');return;}
+     select(it);});
+   tree.addEventListener('keydown',e=>{const it=e.target.closest('[role=treeitem]');if(!it)return;const list=items();const i=list.indexOf(it);
+     if(e.key==='ArrowDown'&&list[i+1]){list[i+1].focus();e.preventDefault();}
+     else if(e.key==='ArrowUp'&&list[i-1]){list[i-1].focus();e.preventDefault();}
+     else if(e.key==='ArrowRight'&&it.getAttribute('aria-expanded')==='false'){it.setAttribute('aria-expanded','true');e.preventDefault();}
+     else if(e.key==='ArrowLeft'&&it.getAttribute('aria-expanded')==='true'){it.setAttribute('aria-expanded','false');e.preventDefault();}
+     else if(e.key==='Enter'||e.key===' '){select(it);e.preventDefault();}});
+  });
+  document.addEventListener('c2o-select',e=>{
+    const c=document.querySelector('#ctx-crumb');if(!c||!e.detail.path)return;
+    const parts=e.detail.path.split('|');
+    c.innerHTML=parts.map((p,i)=>i===parts.length-1?`<li aria-current="location">${p}</li>`:`<li><a href="navigator.html">${p}</a></li>`).join('');
+  });
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+ });
+})();
+</script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="appbar"><span class="mark">C2O</span><span class="app" data-fr="Enseignant · espaces de mission">Instructor · mission spaces</span>
+<span class="grow"></span><span class="role">Instructor · fnewland@c2o.live</span>
+<button class="btn small" type="button">Logbook <span class="mono">3</span></button>
+<span class="seg" role="group" aria-label="Theme"><button data-theme-btn="dark" aria-pressed="true">Dark</button><button data-theme-btn="light" aria-pressed="false">Light</button></span>
+<span class="seg" role="group" aria-label="Language"><button data-lang-btn="en" aria-pressed="true" lang="en">EN</button><button data-lang-btn="fr" aria-pressed="false" lang="fr">FR</button></span></header>
+<nav class="ctx ctx3" aria-label="Course context"><div><div class="q">Course</div><div class="a"><strong>GNG 3100 / SYS 5186 · fall 2026</strong></div><div class="sub">5 team spaces · 31 students · 2 instructors</div></div>
+<div><div class="q">Accounts</div><div class="a"><strong>38 of 50 Cloud Identity seats used</strong></div><div class="sub">alumni 4 · suspended 0 · request an increase before 50</div></div>
+<div><div class="q">Simulator</div><div class="a"><strong>Off · next slot Tue 14:00 Team Polaris</strong></div><div class="sub"><a href="timetable.html">Timetable</a> · 9 slots this week · about CAD 2.10 of VM time</div></div>
+<div><div class="q">Needs you</div><div class="a"><strong>3 gate reviews requested</strong></div><div class="sub">Polaris PRR · Inukshuk MDR · 1 instructor-only approval</div></div></nav>
+<main id="main" class="wrap">
+<section class="panel" aria-labelledby="h-sp"><header><h2 id="h-sp">Mission spaces</h2><div class="acts"><button class="btn" type="button">New space from EOSAT-1</button><button class="btn" type="button">New blank space</button><button class="btn" type="button">Archive at course end</button></div></header>
+<div class="body"><table><thead><tr><th>Space</th><th>Members</th><th>Phase</th><th>Next gate · must-pass met</th><th>Waiting approval</th><th>Blocked</th><th>Last activity</th><th>Next sim slot</th><th><span class="vh">Action</span></th></tr></thead><tbody><tr><th scope="row"><a href="space_dashboard.html">Équipe Boréale</a><br><span class="mono lbl">BOREAL-1</span></th><td class="v">7</td><td><span class="mini" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="now"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></span> <span class="mono">Phase B</span></td><td>PDR 15 Jan · 9/14</td><td class="v">4</td><td><span class="chip caution">&#9888; 2</span></td><td class="lbl">2 h ago</td><td>Thu 14:00</td><td><button class="btn small" type="button">Manage</button></td></tr><tr><th scope="row"><a href="space_dashboard.html">Équipe Aurore</a><br><span class="mono lbl">AURORE</span></th><td class="v">6</td><td><span class="mini" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="now"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></span> <span class="mono">Phase B</span></td><td>PDR 15 Jan · 6/14</td><td class="v">1</td><td><span class="chip caution">&#9888; 4</span></td><td class="lbl">1 day ago</td><td>Fri 10:00</td><td><button class="btn small" type="button">Manage</button></td></tr><tr><th scope="row"><a href="space_dashboard.html">Team Polaris</a><br><span class="mono lbl">POLARIS-SAT</span></th><td class="v">7</td><td><span class="mini" aria-hidden="true"><span class="done"></span><span class="now"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></span> <span class="mono">Phase A</span></td><td>PRR 18 Dec · 10/12</td><td class="v">2</td><td><span class=lbl>0</span></td><td class="lbl">20 min ago</td><td>Tue 14:00</td><td><button class="btn small" type="button">Manage</button></td></tr><tr><th scope="row"><a href="space_dashboard.html">Team Taiga</a><br><span class="mono lbl">TAIGA-1</span></th><td class="v">5</td><td><span class="mini" aria-hidden="true"><span class="done"></span><span class="now"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></span> <span class="mono">Phase A</span></td><td>PRR 18 Dec · 4/12</td><td class="v">0</td><td><span class="chip caution">&#9888; 1</span></td><td class="lbl">6 days ago</td><td>none booked</td><td><button class="btn small" type="button">Manage</button></td></tr><tr><th scope="row"><a href="space_dashboard.html">Team Inukshuk</a><br><span class="mono lbl">INUK-1</span></th><td class="v">6</td><td><span class="mini" aria-hidden="true"><span class="now"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></span> <span class="mono">Phase 0</span></td><td>MDR 11 Dec · 7/9</td><td class="v">0</td><td><span class=lbl>0</span></td><td class="lbl">3 h ago</td><td>Wed 09:00</td><td><button class="btn small" type="button">Manage</button></td></tr><tr class=ex><th scope="row"><a href="space_dashboard.html">EOSAT-1 worked example</a><br><span class="mono lbl">EOSAT-1</span></th><td class="v">all</td><td><span class="mini" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span><span class=""></span></span> <span class="mono">Phase E</span></td><td>read-only reference</td><td class="v">0</td><td><span class=lbl>0</span></td><td class="lbl"></td><td>open to all</td><td><button class="btn small" type="button">Open</button></td></tr></tbody></table></div></section>
+
+<section class="panel" aria-labelledby="h-ro"><header><div><h2 id="h-ro">Add students from a class list</h2><p class="lbl">CSV: email,first,last,role,space[,contact]. The first four columns are the format of <span class="mono">c2o users import</span>; space and contact are new. A bare name becomes name@c2o.live.</p></div>
+<div class="acts"><button class="btn" type="button">Download template</button></div></header>
+<div class="body"><div class="drop" role="group" aria-label="Upload a class list"><strong>class_gng3100_f26.csv</strong> <span class="lbl">7 lines read · 4 new accounts · 1 existing · 1 to check · 1 error</span> <button class="btn small" type="button">Choose another file</button></div>
+<table><thead><tr><th>Account</th><th>Name</th><th>Role</th><th>Space</th><th>Contact for the first password</th><th>Check</th></tr></thead><tbody><tr><td class="mono">lchen@c2o.live</td><td>Li Chen</td><td>student</td><td class="mono">boreale</td><td class="mono">l.chen@uottawa.ca</td><td><span class="chip acc">new account</span> <span class="lbl"></span></td></tr><tr><td class="mono">amartin@c2o.live</td><td>Alix Martin</td><td>student</td><td class="mono">boreale</td><td class="mono">a.martin@uottawa.ca</td><td><span class="chip okq"><span class=okc>&#10003;</span> exists</span> <span class="lbl">already in group C2O Students</span></td></tr><tr><td class="mono">jokafor@c2o.live</td><td>Jide Okafor</td><td>student</td><td class="mono">boreale</td><td class="mono">j.okafor@uottawa.ca</td><td><span class="chip acc">new account</span> <span class="lbl"></span></td></tr><tr><td class="mono">mtremblay@c2o.live</td><td>Marie Tremblay</td><td>student</td><td class="mono">aurore</td><td class="mono">m.tremblay@uottawa.ca</td><td><span class="chip acc">new account</span> <span class="lbl"></span></td></tr><tr><td class="mono">sgupta@c2o.live</td><td>Sana Gupta</td><td>student</td><td class="mono">aurore</td><td class="mono"></td><td><span class="chip caution">&#9888; check</span> <span class="lbl">no contact address: the password must be handed over in class</span></td></tr><tr><td class="mono">p.roy@c2o.live</td><td>Paul Roy</td><td>student</td><td class="mono">nanuk</td><td class="mono">p.roy@uottawa.ca</td><td><span class="chip alarm">&#9888; error</span> <span class="lbl">space 'nanuk' does not exist: create it or fix the line</span></td></tr><tr><td class="mono">kfrost@c2o.live</td><td>Kim Frost</td><td>instructor</td><td class="mono">(all)</td><td class="mono">k.frost@uottawa.ca</td><td><span class="chip acc">new account</span> <span class="lbl">teaching assistant: sees all spaces</span></td></tr></tbody></table>
+<div class="apply"><p class="lbl">Applying creates the accounts (Cloud Identity, 2-step verification enforced), adds them to C2O Students or C2O Instructors, adds each student to the seat list of their space, and writes the passwords file for you to send. Lines with errors are skipped. Seats after applying: 43 of 50.</p>
+<button class="btn" type="button">Dry run again</button><button class="btn primary" type="button">Apply 5 lines</button></div></div></section>
+</main><p class="note-fr">Mockup for review; no product code was changed. Elements marked in the page switch with EN | FR; the other French strings are in WORKFLOW_AND_NAVIGATION.md section 10. </p></body></html>

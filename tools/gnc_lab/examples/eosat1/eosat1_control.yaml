@@ -1,0 +1,37 @@
+schema: c2o.gnc_lab.control/1
+title: EOSAT-1 attitude control design (books/S4 Chapters 9 and 10)
+note: >
+  Mode bandwidths and damping are read from aocs.yaml control.modes. Loop delay 0.75 s
+  (1 s sensor hold / 2 + 0.5 s integration step / 2, books/S4 NUMBERS_ch10). Disturbance: the
+  worst-case RSS torque 6.48e-7 N m of books/S4 H3. B-dot from a 14 deg/s separation tumble split
+  equally over the body axes [books/S4 ASSUMPTION]; the simulation is the ideal B-dot (field
+  differenced every 0.5 s step), circular 513 km, 97.39 deg, simulator tilted dipole, Earth
+  rotation, no disturbances. Momentum dump: configured gain, 20 -> 5 mN m s.
+inertia_kgm2: {eosat1: aocs.mass_properties.inertia_kgm2}
+modes_from_eosat1: true
+delay: "0.75 s"
+disturbance: "6.48e-7 N m"
+altitude: {eosat1: orbit.altitude_km}
+rate_cap: "0.5 deg/s"
+bdot:
+  gain_am2_per_tps: {eosat1: aocs.magnetorquers.bdot_gain_am2_per_tps}
+  max_dipole_am2: {eosat1: aocs.magnetorquers.max_dipole_am2}
+  field: "30 uT"
+  omega0: "14 deg/s"
+  omega_exit: {eosat1: aocs.control.transitions.detumble_exit_rate_dps}
+  b_rms: "39.0 uT"
+  simulate:
+    orbit: {altitude: {eosat1: orbit.altitude_km}, inclination: {eosat1: orbit.inclination_deg}}
+    h: "0.5 s"
+    duration: "28345 s"
+    exit_hold: {eosat1: aocs.control.transitions.detumble_exit_hold_s}
+desat:
+  gain_per_s: {eosat1: aocs.magnetorquers.desaturation.gain_per_s}
+  h0: "20 mN m s"
+  h1: "5 mN m s"
+  simulate: true
+checks:
+  min_phase_margin_deg: 30
+  min_delay_margin: "2 s"
+  max_detumble_time: "3 h"
+  max_dump_time: "3600 s"

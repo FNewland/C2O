@@ -11,6 +11,7 @@ components:
     name: Compact RGB imager (0.5U class)
     manufacturer: Generic
     category: payload_imager
+    cgp: {status: not_listed}
     mass_kg: 0.45
     dimensions_mm: [98, 98, 55]
     cost_keur: 60
@@ -37,6 +38,7 @@ components:
     name: Multispectral pushbroom imager (1U class)
     manufacturer: Generic
     category: payload_imager
+    cgp: {status: not_listed}
     mass_kg: 1.0
     dimensions_mm: [98, 98, 110]
     cost_keur: 150
@@ -63,6 +65,7 @@ components:
     name: EOSAT-1 pushbroom imager (2U)
     manufacturer: C2O reference
     category: payload_imager
+    cgp: {status: not_listed}
     mass_kg: 1.1
     dimensions_mm: [98, 98, 200]
     cost_keur: 250
@@ -91,6 +94,7 @@ components:
     name: Alvium 1800 C-530 VSWIR (Sony IMX992 InGaAs), with 35 mm f/1.4 SWIR lens
     manufacturer: Allied Vision
     category: payload_imager
+    cgp: {status: not_listed, note: "InGaAs camera: ECL 1-6.A.3 (Group 1, export only); payloads are outside the DPA schedule"}
     mass_kg: 0.19            # 0.040 camera + 0.130 lens (Kowa LM35HC-SW) + ~0.020 filter in mount (est.)
     dimensions_mm: [43, 43, 74]   # lens dia x lens dia x (26 body + 43 lens + 5 filter)
     cost_keur: 20.6          # (est.) no public price for the camera; lens/filter est. 0.8
@@ -155,6 +159,7 @@ components:
     name: Alvium 1800 C-1620m (Sony IMX542 mono), with 50 mm f/2.4 NIR lens
     manufacturer: Allied Vision
     category: payload_imager
+    cgp: {status: not_listed}
     mass_kg: 0.13            # 0.040 camera + 0.070 lens (Kowa LM50EC-IR) + ~0.020 filter (est.)
     dimensions_mm: [33, 33, 82]   # lens dia x lens dia x (26 body + 50.8 lens + 5 filter)
     cost_keur: 2.7           # camera ~1.6 (Edmund EU list for USB3 U-1620m, EUR 1,570) + lens/filter est. 1.1
@@ -211,6 +216,7 @@ components:
     name: Owl 640 M VIS-SWIR camera (TEC-less InGaAs), with 35 mm lens
     manufacturer: Raptor Photonics
     category: payload_imager
+    cgp: {status: not_listed, note: "InGaAs camera: check ECL 1-6.A.3 for export; not US origin"}
     mass_kg: 0.17
     dimensions_mm: [62, 42, 42]
     cost_keur: 25            # (est.) price not public
@@ -247,6 +253,7 @@ components:
     name: Chameleon SWIR imager
     manufacturer: Dragonfly Aerospace
     category: payload_imager
+    cgp: {status: not_listed, note: "SWIR imager: check ECL 1-6.A.2 / 1-6.A.3 for export; payloads are outside the DPA schedule"}
     mass_kg: 1.6
     dimensions_mm: [98, 98, 250]   # 2.5U per catalogue; mm envelope (est.)
     cost_keur: 300           # (est.) price not public
@@ -282,6 +289,7 @@ components:
     name: Gecko imager (RGB)
     manufacturer: Dragonfly Aerospace
     category: payload_imager
+    cgp: {status: not_listed}
     mass_kg: 0.5
     dimensions_mm: [65, 90, 105]
     cost_keur: 60            # (est.) price not public
@@ -312,6 +320,7 @@ components:
     name: MultiScape100 CIS (VNIR multispectral, TDI)
     manufacturer: Simera Sense
     category: payload_imager
+    cgp: {status: not_listed}
     mass_kg: 1.1
     dimensions_mm: [98.3, 98.3, 176.5]
     cost_keur: 200           # (est.) price not public

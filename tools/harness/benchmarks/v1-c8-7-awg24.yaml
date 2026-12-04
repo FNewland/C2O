@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: v1-c8-7-awg24
+title: AWG 24 copper resistance with rho = 1.72e-8 ohm m (ohm/km)
+method: c2o_harness.benchfns:resistance_ohm_per_km
+inputs:
+  awg: 24
+  temp_c: 20
+  rho20: 1.72e-08
+  rounded: false
+output_unit: ''
+expected: 84.0
+tolerance:
+  abs: 0.05
+citation: consistency with books/V1 NUMBERS C8.7 (84.0 mohm/m)
+date_checked: '2026-12-04'
+status: consistency
+note: V1 uses 1.72e-8 ohm m and the unrounded AWG law

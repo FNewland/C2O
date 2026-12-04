@@ -36,7 +36,7 @@ export function regulatoryDocs(t: TFunction): Array<{ kind: string; label: strin
     { kind: 'itu-api', label: t('ITU advance publication (API)'), description: t('Space operation service; RR No. 9.21 for 449.75-450.25 MHz') },
     { kind: 'debris', label: t('Space debris mitigation plan'), description: t('ISED conditions, drag sail, solar-cycle lifetimes, reliability, collision probability') },
     { kind: 'un-registration', label: t('UN registration (Article IV)'), description: t('Registration Convention data items') },
-    { kind: 'export-control', label: t('Export-control summary'), description: t('Controlled parts (SWIR camera, encryption, GNSS) and actions') },
+    { kind: 'export-control', label: t('Export-control summary'), description: t('Controlled parts (SWIR camera, encryption, GNSS, controlled goods) and actions') },
     { kind: 'status', label: t('Licensing status and timeline'), description: t('The six filings with their status and dates') },
   ]
 }

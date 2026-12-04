@@ -1,0 +1,11 @@
+schema: c2o.data_manifest/1
+# Every data file shipped with c2o_fpga_flow: file, description, source, licence, SHA-256.
+# The tool never downloads data at run time (TOOL_MAP principle 9).
+tables:
+  devices:
+    file: devices.yaml
+    description: FPGA families (Yosys/nextpnr commands, primitive cell names per resource class) and device capacities
+    source: "Lattice iCE40 data sheets FPGA-DS-02008 and FPGA-DS-02029 (status per row); cell names from the Yosys synth_ice40 primitive library"
+    licence: MIT (facts compiled for this package)
+    sha256: 3b889db7af5f275264289e5d7557261fda400c5b4d52beb909bdaa67f5ec724e
+    date: 2026-12-04

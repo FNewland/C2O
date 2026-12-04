@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-tmr-naive-merged
+title: "Yosys synth_ice40: unpreserved TMR copies are merged back to 16 flip-flops"
+method: c2o_fpga_flow.benchfns:synth_count
+inputs: {design: tmr.v, top: tmr_naive16, resource: ff}
+expected: 16
+tolerance: {abs: 0}
+citation: "consistency with books/S6 Appendix C Table C.2 (the merge of unpreserved copies must be detected: 16 flip-flops)"
+date_checked: 2026-12-04
+status: consistency

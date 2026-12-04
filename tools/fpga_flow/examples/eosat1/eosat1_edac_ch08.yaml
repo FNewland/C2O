@@ -1,0 +1,28 @@
+schema: c2o.fpga_flow.edac/1
+title: "EOSAT-1 OBC SDRAM: EDAC with scrubbing (S6 Ch 8, WE8.1)"
+note: >
+  256 MiB of SDRAM as 2^26 words of 39 bits (S6 EXTENSION E2, SEC-DED teaching case);
+  the flight code is the GR712RC Reed-Solomon (12,8) over 4-bit symbols. Upset rates over
+  the 39-bit codeword: the simulator's training rate (obdh_basic.py, 1.5e-4 /s) and D3's
+  physics rates scaled by 39/32 (S6 analysis/ch07_radiation.out.json).
+memory: {words: 67108864, word_bits: 39, data_bits: 32}
+rates:
+  simulator: "1.5e-4 /s"
+  physics_quiet_LIS: "12.998093388643127 /day"
+  physics_quiet_FF400: "6.327537339986103 /day"
+  physics_worst_week: "302.7147718377115 /day"
+scrub_periods: ["20 min", "24 h"]
+durations: ["2 yr", "3 yr"]
+target: {ue_rate: "1e-3 /yr", rate: physics_worst_week}
+events:
+  worst_week: {rate: physics_worst_week, duration: "7 d"}
+symbol_code: {name: "RS(12,8) GF(16)", symbols: 12, symbol_bits: 4, correctable: 2, rate_word_bits: 39}
+scrub_engine:
+  cycles_per_visit: 4
+  clock: "80 MHz"                  # S6 EXTENSION E1
+  period: "20 min"
+  data_bytes: "268435456 B"        # 256 MiB
+  bus_peak_rate: "2560 Mbps"       # 320 MB/s
+mbe: {seu_rate: "5.8e-7 /s", words: 34816, t_access: "0.5 s"}    # Sturesson et al. 2011, Table III
+monte_carlo: {x: 1.0e-2, words: 200000, trials: 400, seed: 11}
+checks: {rate: simulator, scrub_period: "20 min", max_ue_per_year: "1e-3 /yr"}

@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: ecss-j5-diameter-m1em6g
+title: Diameter of a 1e-6 g meteoroid at 2.5 g/cm3 (ECSS Table J-5 column 2)
+method: c2o_mmod.benchfns:diameter_cm
+inputs:
+  m_kg: 1e-6 gram
+  rho_kg_m3: 2500 kg/m3
+input_dims:
+  m_kg: mass
+  rho_kg_m3: density
+output_unit: ''
+expected: 0.00914
+tolerance:
+  rel: 0.005
+citation: ECSS-E-ST-10-04C (15 Nov 2008), Annex J, Table J-5 (Grün model of cl. 10.2.4.1, randomly oriented plate, no focusing or shielding); SPENVIS online edition
+url: https://www.spenvis.oma.be/ecss/e_st_10_04c/ecss_21_05_05.htm
+date_checked: '2026-12-04'
+status: V
+note: cm

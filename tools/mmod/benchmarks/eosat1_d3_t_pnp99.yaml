@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: eosat1-d3-t-pnp99
+title: EOSAT-1 wall thickness for P_NP 0.99 over 2 yr (books/D3 R15.8)
+method: c2o_mmod.benchfns:eosat1_d3_thickness_mm
+inputs:
+  pnp: 0.99
+output_unit: ''
+expected: 3.11
+tolerance:
+  abs: 0.005
+citation: consistency with books/D3 NUMBERS R15.8 (3.11 mm) and P15.2 (3.113 mm)
+date_checked: '2026-12-04'
+status: consistency

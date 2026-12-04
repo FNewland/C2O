@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: canx7-decay-spacecdf-route
+title: "CanX-7 decay after drag-sail deployment, SpaceCDF decay_lifetime_years (imported)"
+method: c2o_orbenv.benchfns:canx7_lifetime
+inputs: {h0: "681.5 km", mass_kg: 3.75, sail_m2: 4.0, bus_m2: 0.05, sail_fraction: 0.38, cd: 2.2, start: "2017-05-04", route: spacecdf}
+input_dims: {h0: length}
+output_unit: ""
+expected: 4.96
+tolerance: {rel: 0.10}
+citation: "Scott, CanX-7 re-entry, UN COPUOS STSC 60 (2023), as above"
+url: https://www.unoosa.org/documents/pdf/copuos/stsc/2023/TPs/thursday-9feb-pm/Canada_CanX-7_Reentry_Scott_STSC_60.pdf
+date_checked: 2026-12-04
+status: V
+note: "Needs spacecdf-common. SpaceCDF uses a Hathaway shape for 2017-2022 activity, not the observed F10.7; it gives 4.70 yr (-5 %)."

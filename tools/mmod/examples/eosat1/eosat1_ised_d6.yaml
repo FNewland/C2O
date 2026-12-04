@@ -1,0 +1,20 @@
+schema: c2o.mmod.risk/1
+title: EOSAT-1 small-debris collision probability against ISED D6 (finding D3-DR-14)
+note: >
+  Exits 1 on purpose: on the NASA-90 screening flux the probability of being struck by
+  debris of 1 mm or larger in the two-year active phase is 0.0151, above the 0.01 limit
+  if ISED's "debris smaller than 10 cm" is read down to 1 mm (books/D3 15.6.6).
+orbit:
+  altitude_from_tle: true              # 505.76 km mean WGS-84 geodetic altitude, SGP4 track
+  inclination: {eosat1: "orbit.yaml:inclination_deg"}
+  year: 2027
+  solar_flux_sfu: 139.31898734177216
+exposure: "2 yr"
+geometry: eosat1
+wall: {material: al6061-t6, thickness: "1.88 mm"}
+debris: {model: nasa90, speed: "10 km/s", density: "2.8 g/cm3"}
+meteoroids: {angle: joint}
+outputs:
+  impact_thresholds: ["1 mm", "1 cm", "10 cm"]
+checks:
+  p_impact_max: {value: 0.01, min_size: "1 mm", source: "ISED SMSE-009-26 D6, lower size bound [TO CONFIRM]"}

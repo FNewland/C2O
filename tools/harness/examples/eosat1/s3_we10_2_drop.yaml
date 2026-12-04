@@ -1,0 +1,25 @@
+schema: c2o.harness.lines/1
+title: "books/S3 Worked example 10.2: harness drop and loss per PDM line (Table 10.2)"
+note: >
+  Reproduces S3 Table 10.2 with the S3 conventions: every line at its worst-case power at the
+  24.0 V minimum bus, AOCS at the FINE_POINT 15 W, one-way lengths assumed by S3, copper at a
+  60 C hot case, allocation 1 % of 24.0 V round trip.
+source: eosat1
+lines: eosat1
+current_model: s3
+aocs_power: max_mode
+lengths: {obc: "0.15 m", ttc_rx: "0.25 m", ttc_tx: "0.25 m", payload: "0.35 m", fpa_cooler: "0.35 m",
+          htr_bat: "0.20 m", htr_obc: "0.15 m", aocs_wheels: "0.30 m", prop: "0.40 m"}
+awg: [28, 26, 24]
+harness_temp: "60 degC"
+drop_allocation: "1 %"
+awg_diameter: formula    # the books use the unrounded AWG law
+expected:
+  prop.drop_mV_awg28: {value: 115.0, tol: 0.05, source: "books/S3 Table 10.2, NUMBERS N10.10"}
+  prop.drop_mV_awg26: {value: 72.3, tol: 0.05, source: "books/S3 Table 10.2"}
+  fpa_cooler.drop_mV_awg28: {value: 107.8, tol: 0.05, source: "books/S3 Table 10.2"}
+  ttc_tx.loss_mW_awg26: {value: 16.28, tol: 0.005, source: "books/S3 Table 10.2"}
+  total_loss_W_awg26: {value: 0.154, tol: 0.0005, source: "books/S3 NUMBERS N10.11"}
+  total_loss_W_awg28: {value: 0.245, tol: 0.0005, source: "books/S3 NUMBERS N10.11"}
+  prop.trip_over_worst: {value: 1.37, tol: 0.005, source: "books/S3 NUMBERS N10.1"}
+  aocs_wheels.trip_over_worst: {value: 1.28, tol: 0.005, source: "books/S3 NUMBERS N10.1"}

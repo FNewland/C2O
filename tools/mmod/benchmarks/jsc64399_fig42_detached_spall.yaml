@@ -1,0 +1,21 @@
+schema: c2o.benchmark/1
+id: jsc64399-fig42-detached-spall
+title: 'Cour-Palais t/d at detached spall (k = 2.2), same impact: Fig. 4-2 shows detached spall at 3.4, attached at 4'
+method: c2o_mmod.benchfns:td_threshold
+inputs:
+  rho_p_kg_m3: 2500 kg/m3
+  v_m_s: 5.9 km/s
+  mode: detached_spall
+input_dims:
+  rho_p_kg_m3: density
+  v_m_s: velocity
+output_unit: ''
+expected: 3.7
+tolerance:
+  abs: 0.3
+citation: 'Christiansen, E. L., et al., Handbook for Designing MMOD Protection, NASA JSC-64399 Version A (NASA/TM-2009-214785), 2009, Figure 4-2 (soda-lime glass on Al 1100 at 5.9 km/s: t/d = 3.4 detached
+  spall, t/d = 3 perforation) and eqs. (4-2)-(4-6)'
+url: https://ntrs.nasa.gov/citations/20090010053
+date_checked: '2026-12-04'
+status: V
+note: 'The threshold must fall between the detached-spall (3.4) and attached-spall (4.0) photographs: expected is the midpoint, tolerance the half-gap.'

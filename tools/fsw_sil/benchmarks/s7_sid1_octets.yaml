@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s7-sid1-octets
+title: "EOSAT-1 HK_EPS TM[3,25] SID 1 packet length"
+method: c2o_fsw_sil.benchfns:hk_octets
+inputs: {sid: 1, profile: eosat1}
+output_unit: ""
+expected: 105
+tolerance: {abs: 0}
+citation: "consistency with books/S7-flight-software NUMBERS.md (per-SID packet sizes: SID 1 105 octets every 1 s)"
+date_checked: 2026-12-04
+status: consistency

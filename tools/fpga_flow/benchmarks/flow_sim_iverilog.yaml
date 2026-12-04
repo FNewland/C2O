@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-sim-iverilog-counter
+title: "Icarus Verilog: 16-bit counter counts 1000 cycles"
+method: c2o_fpga_flow.benchfns:sim_counter
+inputs: {simulator: iverilog, n: 1000}
+expected: 1000
+tolerance: {abs: 0}
+citation: "closed form (smoke test of the simulation wrapper)"
+date_checked: 2026-12-04
+status: closed form

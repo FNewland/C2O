@@ -7,6 +7,7 @@ components:
     name: NanoPower P31us
     manufacturer: GomSpace
     category: eps_board
+    cgp: {status: not_listed}
     mass_kg: 0.100
     power_w: 0.16      # own consumption, P31u datasheet (160 mW; 260 mW for the 16 V version)
     dimensions_mm: [89.3, 92.9, 15.3]
@@ -35,6 +36,7 @@ components:
     name: NanoPower P60
     manufacturer: GomSpace
     category: eps_board
+    cgp: {status: not_listed}
     mass_kg: 0.181              # Dock 80 g + 1 ACU 54 g + 1 PDU 47 g; +54 g per extra ACU, +47 g per extra PDU
     power_w: 0.6       # system standby consumption, P60 ACU-200 datasheet § 7 (600 mW)
     dimensions_mm: [92, 88.9, 28.9]   # 19.9-28.9 mm by module count
@@ -69,6 +71,7 @@ components:
     name: EPS I Plus
     manufacturer: Endurosat
     category: eps_board
+    cgp: {status: not_listed}
     mass_kg: 0.100
     dimensions_mm: [96, 90, 10]
     form_factor: PC/104
@@ -91,6 +94,7 @@ components:
     name: 3rd Gen EPS
     manufacturer: AAC Clyde Space
     category: eps_board
+    cgp: {status: not_listed}
     mass_kg: 0.120
     dimensions_mm: [96, 90, 15]
     form_factor: PC/104
@@ -113,6 +117,7 @@ components:
     name: EPSS
     manufacturer: NanoAvionics
     category: eps_board
+    cgp: {status: not_listed}
     mass_kg: 0.110
     dimensions_mm: [96, 90, 12]
     form_factor: PC/104
@@ -135,6 +140,7 @@ components:
     name: iEPS NXT
     manufacturer: Stratos (formerly ISIS)
     category: eps_board
+    cgp: {status: not_listed}
     mass_kg: 0.130
     dimensions_mm: [96, 90, 14]
     form_factor: PC/104

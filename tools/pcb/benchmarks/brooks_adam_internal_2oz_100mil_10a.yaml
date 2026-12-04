@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: brooks-adam-internal-2oz-100mil-10a
+title: Brooks-Adam fit to IPC-2152, internal 2 oz trace 100 mil wide at 10 A
+method: c2o_pcb.benchfns:brooks_adam_dt_k
+inputs: {current_a: 10, width_mil: 100, weight_oz: 2, environment: internal}
+output_unit: ""
+expected: 33.0
+tolerance: {abs: 1.0}
+citation: "Brooks, D. G. and Adam, J., Trace Currents and Temperatures Revisited, UltraCAD, April 2015: Table 3-1 (internal 2 oz K 300.3, I^2, W^-1.15, Th^-1.52) and the worked example 'only 33' degC for the same trace inside the board"
+url: https://mathscinotes.com/wp-content/uploads/2016/06/pcbtempr.pdf
+date_checked: 2026-12-04
+status: V
+note: "Computed 32.2 K; the paper's own calculator prints about 33."

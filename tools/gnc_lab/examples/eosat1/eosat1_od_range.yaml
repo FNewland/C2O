@@ -1,0 +1,12 @@
+schema: c2o.gnc_lab.orbit_determination/1
+title: EOSAT-1 orbit determination from two-way ranging over the five-station network
+note: >
+  Two-way range every 10 s from the five orbit.yaml stations above their 5 deg masks over 12 h,
+  1 m 1 sigma [ASSUMPTION]; light time ignored as in books/S5 Ch 7. Matched dynamics (J2..J4).
+orbit: {tle: eosat1}
+truth: {zonals: 4}
+measurements: {kind: range, sigma: "1 m", step: "10 s", duration: "12 h", stations: eosat1}
+seed: 21
+initial_error: {position: "500 m", velocity: "0.5 m/s"}
+batch: {zonals: 4}
+checks: {max_position_error: "20 m", max_nrms: 1.1}

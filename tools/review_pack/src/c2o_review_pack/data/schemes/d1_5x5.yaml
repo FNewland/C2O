@@ -1,0 +1,22 @@
+schema: c2o.review_pack.risk_scheme/1
+id: d1_5x5
+name: D1 5 x 5 risk matrix (score = likelihood x consequence, four bands)
+source: >-
+  books/D1 (Concurrent Spacecraft Design) §15.2 as quoted in books/D2 Chapter 10 §10.1: likelihood
+  levels 1 to 5 from remote (below 5 %) to almost certain (above 80 %), consequence levels 1 to 5
+  from negligible to catastrophic, bands low 1-4, medium 5-9, high 10-15, critical 16-25.
+status: V
+date_checked: 2026-12-04
+kind: score
+likelihood_levels: 5
+consequence_levels: 5
+# lowest score of each band, highest band first
+bands:
+  - {name: critical, min_score: 16, acceptable: false}
+  - {name: high, min_score: 10, acceptable: false}
+  - {name: medium, min_score: 5, acceptable: true}
+  - {name: low, min_score: 1, acceptable: true}
+# D2 Chapter 10 Table 10.2 and §10.3: high risks need active mitigation; a critical risk blocks
+# a review unless it is mitigated or covered by an accepted deviation.
+blocking_bands: [critical]
+likelihood_midpoint: {1: 0.025, 2: 0.125, 3: 0.35, 4: 0.65, 5: 0.90}

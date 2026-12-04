@@ -1,0 +1,12 @@
+schema: c2o.orbenv.lifetime/1
+title: EOSAT-1 decay by the method recorded in prop.yaml (CIRA-72 exponential), classical comparison
+note: >
+  prop.yaml: circular decay, B 77.9 kg/m2, Vallado CIRA-72 exponential table, integrated to 120 km,
+  R = WGS-84 equatorial + h; solar minimum by CIRA x 0.35. D3 H3 reproduces 4.95 and 14.15 yr.
+start: "2026-08-20T12:00:00Z"
+h0: ["513 km"]
+ballistic_coefficients_kg_m2: [77.9]
+r_ref: wgs84
+density: cira72
+dh_step: "0.2 km"
+scenarios: {mean: 0}

@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: s7-sid1-rate
+title: "EOSAT-1 HK_EPS SID 1 packet rate at 1 s"
+method: c2o_fsw_sil.benchfns:hk_rate_bps
+inputs: {sid: 1, profile: eosat1}
+output_unit: ""
+expected: 840
+tolerance: {abs: 1.0e-9}
+citation: "consistency with books/S7-flight-software NUMBERS.md (SID 1 share of total: 840 / 1755.4 bit/s)"
+date_checked: 2026-12-04
+status: consistency
+note: "bit/s at the packet layer (no frame or coding overhead)."

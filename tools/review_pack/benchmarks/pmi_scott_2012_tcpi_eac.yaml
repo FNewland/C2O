@@ -1,0 +1,20 @@
+schema: c2o.benchmark/1
+id: pmi_scott_2012_tcpi_eac
+title: 'EVM TCPI_EAC: BAC 575 000, EV 230 000, AC 252 000, EAC 602000'
+method: c2o_review_pack.benchfns:evm_indicator
+inputs:
+  bac: 575000
+  pv: 230000
+  ev: 230000
+  ac: 252000
+  name: tcpi_eac
+  eac: 602000
+expected: 0.986
+tolerance:
+  abs: 0.0005
+citation: 'Scott, W. J., ''TCPI: the tower of power'', PMI Global Congress 2012 - North America, Vancouver, 23 October
+  2012, Project Management Institute (scenarios 3A and 3B)'
+url: https://www.pmi.org/learning/library/to-complete-performance-index-tcpi-6009
+date_checked: '2026-12-04'
+status: V
+note: PV is not given in the scenario; it does not enter CPI or TCPI (set equal to EV here).

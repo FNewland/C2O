@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-counter16-ff
+title: "Yosys synth_ice40: 16-bit counter has 16 flip-flops"
+method: c2o_fpga_flow.benchfns:synth_count
+inputs: {design: counter.v, top: counter16, resource: ff}
+expected: 16
+tolerance: {abs: 0}
+citation: "closed form: one flip-flop per state bit"
+date_checked: 2026-12-04
+status: closed form

@@ -108,6 +108,7 @@ def generate_bom_from_elements(
         line.update({
             "export_control": ec["summary"], "eccn": ec["eccn"], "origin": ec["origin"],
             "permit": ec["permit"], "export_controlled": ec["controlled"], "export_rules": ec["rules"],
+            "cgp": ec["cgp"]["status"], "cgp_basis": "; ".join(x for x in (ec["cgp"]["schedule"], ec["cgp"]["ecl"]) if x),
             "lead_time_weeks": lt["max_weeks"], "lead_time_min_weeks": lt["min_weeks"],
             "lead_time_source": lt["source"], "allowance": False,
         })
@@ -168,6 +169,8 @@ def generate_bom_from_elements(
     itar_items = [l for l in lines if l["export_control"] in ("ITAR", "EAR")
                   or str(l["export_control"]).startswith("EAR")]
     controlled = [l for l in lines if l.get("export_controlled")]
+    cgp_goods = [l for l in lines if l.get("cgp") == "controlled_good"]
+    cgp_verify = [l for l in lines if l.get("cgp") == "to_verify"]
     low_trl = [l for l in lines if l["trl"] < 7 and l["trl"] > 0]
     real = [l for l in lines if not l.get("allowance")]
     space_lines = [l for l in real if l.get("segment", "space") == "space"]
@@ -194,13 +197,15 @@ def generate_bom_from_elements(
             "critical_path_weeks": max_lead,
             "itar_items": len(itar_items),
             "export_controlled_items": len(controlled),
+            "controlled_goods_items": len(cgp_goods),
+            "cgp_to_verify_items": len(cgp_verify),
             "space_mass_kg": round(sum(l["total_mass_kg"] for l in space_lines), 3),
             "space_cost_keur": round(sum(l["total_cost_keur"] for l in space_lines), 1),
             "allowance_lines": len([l for l in lines if l.get("allowance")]),
             "low_trl_items": len(low_trl),
             "mean_trl": round(sum(l["trl"] for l in lines if l["trl"] > 0) / max(len([l for l in lines if l["trl"] > 0]), 1), 1),
         },
-        "procurement_notes": _procurement_notes(real or lines, [], itar_items, controlled),
+        "procurement_notes": _procurement_notes(real or lines, [], itar_items, controlled, cgp_goods + cgp_verify),
         "segment_totals": _segment_totals(real or lines),
         "export_control": [{"line": l["line"], "name": l["name"], "manufacturer": l["manufacturer"],
                             "eccn": l["eccn"], "origin": l["origin"], "permit": l["permit"],
@@ -220,7 +225,7 @@ def bom_to_csv(bom: dict[str, Any]) -> str:
         "Unit Mass (kg)", "Total Mass (kg)", "Unit Power (W)", "Total Power (W)",
         "Unit Cost (kEUR)", "Total Cost (kEUR)", "TRL", "Manufacturer",
         "Model Level", "Procurement", "Export Control", "Lead Time (wk)", "Criticality",
-        "ECCN", "Origin", "Permit",
+        "ECCN", "Origin", "Permit", "CGP (Canada)",
     ])
     for line in bom.get("lines", []):
         writer.writerow([
@@ -233,6 +238,7 @@ def bom_to_csv(bom: dict[str, Any]) -> str:
             line["model_level"], line["procurement_status"],
             line["export_control"], line["lead_time_weeks"], line["criticality"],
             line.get("eccn", ""), line.get("origin", ""), line.get("permit", ""),
+            (line.get("cgp") or "") + (f" ({line['cgp_basis']})" if line.get("cgp_basis") else ""),
         ])
     return output.getvalue()
 
@@ -499,7 +505,10 @@ def _estimate_lead_time(comp: dict) -> int:
 
 def _assess_export(comp: dict) -> str:
     manufacturer = (comp.get("manufacturer") or "").lower()
-    us_manufacturers = {"mma design", "pumpkin", "blue canyon", "busek", "phase four", "novatel"}
+    # US makers in the KB. NovAtel (Calgary) is Canadian and was wrongly listed here before 2026-12-04.
+    us_manufacturers = {"mma design", "pumpkin", "blue canyon", "busek", "phase four", "aerojet", "vacco",
+                        "moog", "innoflight", "caes", "tethers unlimited", "general dynamics", "l3harris",
+                        "spectrolab", "solaero", "microlink"}
     if any(m in manufacturer for m in us_manufacturers):
         return "EAR"
     return "none"
@@ -520,7 +529,8 @@ def _standard_hardware(form_factor: str) -> list[dict]:
     ]
 
 
-def _procurement_notes(lines: list, missing: list, itar: list, controlled: list | None = None) -> list[str]:
+def _procurement_notes(lines: list, missing: list, itar: list, controlled: list | None = None,
+                       cgp: list | None = None) -> list[str]:
     notes = []
     if missing:
         notes.append(f"WARNING: {len(missing)} categories not yet selected: {', '.join(missing)}")
@@ -529,6 +539,13 @@ def _procurement_notes(lines: list, missing: list, itar: list, controlled: list 
     for l in controlled or []:
         notes.append(f"EXPORT CONTROL: {l['name']} — ECCN {l.get('eccn') or 'to classify'}"
                      + (f"; permit: {l['permit']}" if l.get("permit") else "") + " — get the vendor's classification in writing")
+    for l in cgp or []:
+        if l.get("cgp") == "controlled_good":
+            notes.append(f"CONTROLLED GOODS: {l['name']} is a controlled good in Canada ({l.get('cgp_basis') or 'DPA schedule'})"
+                         " — register with the Controlled Goods Program (PSPC) before ordering, or choose a part outside the schedule")
+        else:
+            notes.append(f"CONTROLLED GOODS: {l['name']} — to verify against the DPA schedule"
+                         + (f" ({l['cgp_basis']})" if l.get("cgp_basis") else "") + " before ordering")
     max_lt = max((l["lead_time_weeks"] for l in lines), default=0)
     if max_lt > 12:
         notes.append(f"SCHEDULE: Critical path component has {max_lt}-week lead time — order immediately")
@@ -554,7 +571,36 @@ EXPORT_RULES: list[dict[str, Any]] = [
     {"id": "EC-GNSS", "eccn": "7A994 / 7A105",
      "label": "GNSS receiver: 7A105 (MTCR) when the COCOM speed and altitude limits are removed, else 7A994",
      "permit": "confirm the firmware limits with the vendor; space use needs the limits removed"},
+    # Controlled Goods Program (Canada): the Defence Production Act schedule, read as in L1 §8.3.4 and
+    # docs/compliance/CGP_EXPORT_REVIEW.md (services/cgp.py). A hit is a controlled good in Canada.
+    {"id": "EC-CGP-PROP", "eccn": "",
+     "label": ("Liquid rocket propulsion with capillary or positive-expulsion propellant storage: ECL 1-9.A.5 "
+               "via 1-9.A.6.f, kept in the Defence Production Act schedule by s. 4(2)(a); a controlled good "
+               "whatever its thrust"),
+     "permit": ("register with the Controlled Goods Program (PSPC) before anyone examines, possesses or "
+                "transfers it; export permit for 1-9.A.5"),
+     "canadian_regime": "Defence Production Act schedule s. 4(2)(a) (Controlled Goods Program)", "severity": "HIGH"},
+    {"id": "EC-CGP-PROPELLANT", "eccn": "",
+     "label": ("Group 6 propellant (hydrazine, MMH, UDMH, DMAZ, MON, ADN, HNF: 6-4.C.2.a/b/g, 6-4.C.4.a.1, "
+               "a.3-a.6, b.2, b.4) or a tank specially designed for it (6-3.A.8), kept in the Defence "
+               "Production Act schedule by s. 5; a controlled good"),
+     "permit": "register with the Controlled Goods Program (PSPC) before holding it; export permit (Group 6)",
+     "canadian_regime": "Defence Production Act schedule s. 5 (Controlled Goods Program)", "severity": "HIGH"},
+    {"id": "EC-CGP-5504G", "eccn": "5504.2.g",
+     "label": ("Microcircuit rated at 5 x 10^5 rad(Si) total dose or more: check the other four 5504.2.g "
+               "thresholds (dose-rate upset, neutrons, SEU rate, latch-up); if all are met it is a "
+               "controlled good (Defence Production Act schedule s. 4)"),
+     "permit": "obtain the maker's classification; CGP registration if 5504.2.g is met",
+     "canadian_regime": "ECL 5504.2.g; Defence Production Act schedule s. 4", "severity": "MEDIUM"},
+    {"id": "EC-CGP-ITAR", "eccn": "USML",
+     "label": "US-origin ITAR defence article (USML): a controlled good in Canada under Defence Production Act s. 2",
+     "permit": ("register with the Controlled Goods Program (PSPC); the ITAR §126.5 exemption and its "
+                "exclusions decide the US licence; re-export needs DDTC approval (§126.5(d))"),
+     "us_regime": "USML (ITAR, 22 CFR 121.1)",
+     "canadian_regime": "Defence Production Act schedule s. 2 (Controlled Goods Program)", "severity": "HIGH"},
 ]
+
+_CGP_RULES = ("EC-CGP-PROP", "EC-CGP-PROPELLANT", "EC-CGP-5504G", "EC-CGP-ITAR")
 
 _SWIR_WORDS = ("ingaas", "swir", "vswir")
 _STRONG_CRYPTO = ("aes", "aes-128", "aes-192", "aes-256", "3des", "rsa")
@@ -573,13 +619,58 @@ def _perf(d: dict | None) -> dict:
     return p if isinstance(p, dict) else {}
 
 
+def cgp_of(comp: dict, kb: dict | None = None) -> dict[str, Any]:
+    """Controlled Goods Program status of one part: ``{status, schedule, ecl, note, source, rules}``.
+
+    Sources, first hit wins: the element's ``performance.cgp`` (what the team entered), the KB
+    part's ``cgp`` (top level or in ``performance``), then the rules of ``services/cgp.py``
+    (propellant and storage of a thruster, total dose against 5504.2.g, ITAR jurisdiction in the
+    export-control data). ``status`` is ``not_listed``, ``controlled_good``, ``to_verify`` or ``""``
+    when nothing is known.
+    """
+    from . import cgp as _cgp
+    kb = kb if kb is not None else _kb_part(comp)
+    for source, val in (("element", _perf(comp).get("cgp")), ("kb", kb.get("cgp")),
+                        ("kb", _perf(kb).get("cgp"))):
+        n = _cgp.normalise(val)
+        if n:
+            return {**n, "source": source, "rules": _cgp.rules_for(n)}
+    cat = str(kb.get("category") or (comp.get("kb_spec") or {}).get("category") or "").lower()
+    perf = {**_perf(kb), **_perf(comp)}
+    if cat in ("thruster", "thrusters") or perf.get("propellant"):
+        us = _assess_export(comp) == "EAR" or _assess_export(kb) == "EAR"
+        thrust = perf.get("thrust_n")
+        if thrust is None and isinstance(perf.get("thrust_mn"), (int, float)):
+            thrust = perf["thrust_mn"] / 1000.0
+        r = _cgp.propulsion(propellant=perf.get("propellant"), storage=perf.get("propellant_storage"),
+                            propellant_management=perf.get("propellant_management"), us_origin=us,
+                            thrust_n=thrust, isp_s=perf.get("isp_s"),
+                            power_w=comp.get("power_w") or kb.get("power_w"),
+                            kind=str(kb.get("type") or comp.get("type") or ""))
+        return {**r, "source": "rule"}
+    ec = {**(kb.get("export_control") if isinstance(kb.get("export_control"), dict) else {}),
+          **(_perf(kb).get("export_control") if isinstance(_perf(kb).get("export_control"), dict) else {}),
+          **(_perf(comp).get("export_control") if isinstance(_perf(comp).get("export_control"), dict) else {})}
+    if _cgp.is_itar(ec):
+        return {"status": "controlled_good", "schedule": "s. 2", "ecl": "USML", "source": "rule",
+                "note": "export-control data names the ITAR / USML", "rules": ["EC-CGP-ITAR"]}
+    tid = _cgp.tid_krad(comp) or _cgp.tid_krad(kb)
+    if tid is not None and tid >= _cgp.TID_5504G_KRAD:
+        return {"status": "to_verify", "schedule": "s. 4", "ecl": "5504.2.g", "source": "rule",
+                "note": f"total dose {tid:g} krad(Si) meets the first 5504.2.g threshold", "rules": ["EC-CGP-5504G"]}
+    return {"status": "", "schedule": "", "ecl": "", "note": "", "source": "", "rules": []}
+
+
 def export_control_of(comp: dict, parent: dict | None = None) -> dict[str, Any]:
-    """Export classification of one part: ``{eccn, origin, permit, controlled, rules, summary}``.
+    """Export classification of one part: ``{eccn, origin, permit, controlled, rules, summary, cgp,
+    cgp_controlled}``.
 
     Sources, first hit wins per field: the element's ``performance.export_control`` (what the
     team entered), the KB part's ``performance.export_control`` (the KB default), then the rules
-    in ``EXPORT_RULES`` (InGaAs/SWIR cameras 6A003, encrypted radios 5A002, GNSS receivers). The
-    radio rule also reads the encryption of the parent subsystem (the Communications properties).
+    in ``EXPORT_RULES`` (InGaAs/SWIR cameras 6A003, encrypted radios 5A002, GNSS receivers, and the
+    Controlled Goods Program rules EC-CGP-PROP, EC-CGP-PROPELLANT, EC-CGP-5504G and EC-CGP-ITAR,
+    which read the part's ``cgp`` field through ``cgp_of``). The radio rule also reads the
+    encryption of the parent subsystem (the Communications properties).
     """
     kb = _kb_part(comp)
     own = _perf(comp).get("export_control") if isinstance(_perf(comp).get("export_control"), dict) else {}
@@ -610,13 +701,16 @@ def export_control_of(comp: dict, parent: dict | None = None) -> dict[str, Any]:
         rules.append("EC-5A002")
     if cat in ("gps_receiver", "gps_receivers") or any(w in text for w in ("gnss", "gps")):
         rules.append("EC-GNSS")
+    cgp = cgp_of(comp, kb)
+    rules += [r for r in cgp.pop("rules") if r not in rules]
 
     by_id = {r["id"]: r for r in EXPORT_RULES}
     for rid in rules:
         r = by_id[rid]
-        if rid in ("EC-6A003", "EC-5A002"):
+        if rid in ("EC-6A003", "EC-5A002") or (rid in _CGP_RULES and rid != "EC-CGP-5504G"
+                                               and cgp["status"] == "controlled_good"):
             controlled = True
-            if r["eccn"] not in eccn:
+            if r["eccn"] and r["eccn"] not in eccn:
                 eccn = f"{r['eccn']} ({eccn})" if eccn else r["eccn"]
         elif not eccn:
             eccn = r["eccn"]
@@ -628,7 +722,7 @@ def export_control_of(comp: dict, parent: dict | None = None) -> dict[str, Any]:
     summary = (eccn or "to classify") if (controlled or [r for r in rules if r != "EC-US-ORIGIN"]) \
         else ("EAR" if us else "none")
     return {"eccn": eccn, "origin": origin, "permit": permit, "controlled": controlled, "rules": rules,
-            "summary": summary}
+            "summary": summary, "cgp": cgp, "cgp_controlled": cgp["status"] == "controlled_good"}
 
 
 def lead_time_of(comp: dict) -> dict[str, Any]:
@@ -683,17 +777,19 @@ def export_assessment_flags(elements: list[dict]) -> list[dict[str, Any]]:
         for rid in ec["rules"] or (["EC-PART"] if ec["controlled"] else []):
             hits.setdefault(rid, []).append({"component": e.get("name", ""), "manufacturer": e.get("manufacturer") or "",
                                              "eccn": ec["eccn"], "origin": ec["origin"], "permit": ec["permit"],
-                                             "auto_populated": True})
+                                             "cgp": ec["cgp"]["status"], "auto_populated": True})
     rules = {r["id"]: r for r in EXPORT_RULES}
     out = []
     for rid, comps in hits.items():
         r = rules.get(rid, {"label": "Part flagged as controlled in its export-control data", "eccn": "",
                             "permit": "classify before procurement"})
         out.append({
-            "flag": rid.replace("EC-", "PART_"), "severity": "MEDIUM" if rid in ("EC-6A003", "EC-5A002") else "LOW",
+            "flag": rid.replace("EC-", "PART_").replace("-", "_"),
+            "severity": r.get("severity") or ("MEDIUM" if rid in ("EC-6A003", "EC-5A002") else "LOW"),
             "parameter": f"{len(comps)} part(s): " + ", ".join(c["component"] for c in comps),
-            "detail": r["label"], "us_regime": f"ECCN {r['eccn']}" if r.get("eccn") else "",
-            "canadian_regime": "Export Control List (Canada), same Wassenaar category",
+            "detail": r["label"],
+            "us_regime": r.get("us_regime") or (f"ECCN {r['eccn']}" if r.get("eccn") and rid not in _CGP_RULES else ""),
+            "canadian_regime": r.get("canadian_regime") or "Export Control List (Canada), same Wassenaar category",
             "action": r["permit"], "components": comps, "auto_populated": True,
         })
     return out

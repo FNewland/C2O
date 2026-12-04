@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: closed-form-wing-factor
+title: 'Sun-tracking wing, both sides, debris within +-90 deg: (2/pi)^2'
+method: c2o_mmod.benchfns:wing_factor_grid
+inputs:
+  half_width_rad: 90 deg
+input_dims:
+  half_width_rad: angle
+output_unit: ''
+expected: 0.40528473456935116
+tolerance:
+  abs: 0.0005
+citation: 'closed form: mean |cos phi| x mean |cos a| = (2/pi)(2/pi)'
+date_checked: '2026-12-04'
+status: closed form

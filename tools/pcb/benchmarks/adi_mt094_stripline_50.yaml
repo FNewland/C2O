@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: adi-mt094-stripline-50
+title: Symmetric stripline, plane spacing B = 2.1 W, er 4.0, thin strip -> about 50 ohm
+method: c2o_pcb.benchfns:stripline_cohn_ohm
+inputs: {b_over_w: 2.1, er: 4.0}
+output_unit: ""
+expected: 50.0
+tolerance: {rel: 0.05}
+citation: "Analog Devices, MT-094 Microstrip and Stripline Design, Rev. 0, 01/09: symmetric stripline rule, er 4.0 and B 2 to 2.2 times W gives about 50 ohm (T neglected); Cohn's exact zero-thickness solution"
+url: https://www.analog.com/media/en/training-seminars/tutorials/MT-094.pdf
+date_checked: 2026-12-04
+status: V
+note: "Cohn exact: 51.6 ohm at B/W 2.1 (53.0 at 2.2, 50.2 at 2.0)."

@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: doe_acme_total_cv
+title: EVM CV of the ACME home-building project total (PV 38 269, EV 33 149, AC 32 400 $)
+method: c2o_review_pack.benchfns:evm_indicator
+inputs:
+  bac: 165467
+  pv: 38269
+  ev: 33149
+  ac: 32400
+  name: cv
+expected: 749
+tolerance:
+  abs: 0.5
+citation: 'Booz Allen Hamilton for the US Department of Energy, Earned Value Management Tutorial, Module 6: Metrics,
+  Performance Measurements and Forecasting, ACME Home Building status as of 1/31 (no date printed)'
+url: https://www.energy.gov/sites/default/files/maprod/documents/EVMModule6.pdf
+date_checked: '2026-12-04'
+status: V

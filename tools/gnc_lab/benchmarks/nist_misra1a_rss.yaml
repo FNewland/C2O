@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: nist-misra1a-rss
+title: "Gauss-Newton batch solver, NIST Misra1a: certified rss (covariance scaled by the residual variance)"
+method: c2o_gnc_lab.benchfns:misra1a
+inputs: {start: 1, output: rss}
+output_unit: ""
+expected: 1.2455138894E-01
+tolerance: {rel: 1.0e-6}
+citation: "NIST/ITL Statistical Reference Datasets (StRD), nonlinear regression, Misra1a (Misra, D., NIST 1978), certified values"
+url: https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/Misra1a.dat
+date_checked: 2026-12-04
+status: V
+note: "Standard deviations are sqrt(diag(s^2 (J^T J)^-1)) with s^2 = RSS / (n - p), as NIST defines them."

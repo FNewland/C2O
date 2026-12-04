@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d2_evm_es
+title: 'EOSAT-1 EVM at month 15: earned schedule ES months (D2 Appendix D, D-1 to D-4)'
+method: c2o_review_pack.benchfns:eosat1_evm
+inputs:
+  name: es
+expected: 13.62
+tolerance:
+  abs: 0.005
+citation: consistency with books/D2-space-systems-engineering NUMBERS H5 and analysis/ch11_cpm.py (11D); Appendix
+  D Table D.1
+date_checked: '2026-12-04'
+status: consistency

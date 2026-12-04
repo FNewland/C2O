@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-formal-voter-pass
+title: "SymbiYosys: majority voter property proved (1 = PASS)"
+method: c2o_fpga_flow.benchfns:formal_pass
+inputs: {sby: vote.sby, task: good}
+expected: 1
+tolerance: {abs: 0}
+citation: "closed form: (a&b)|(a&c)|(b&c) equals any value two inputs share"
+date_checked: 2026-12-04
+status: closed form

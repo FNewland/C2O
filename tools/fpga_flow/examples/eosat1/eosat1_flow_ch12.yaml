@@ -1,0 +1,61 @@
+schema: c2o.fpga_flow.flow/1
+title: "EOSAT-1 OBC lab blocks on the open flow: synthesis, place and route, bitstream (S6 Ch 10 and 12)"
+note: >
+  Reproduces S6 analysis/ch12_fpga_flow.py part 5 and the Ch 10 parity example on the
+  volume's own HDL, read in place (never copied into tools/). Target: the iCE40 UP5K lab
+  board of S6 EXTENSION E9, 12 MHz clock, seed 1. Resource counts depend on the Yosys
+  version (S6 Appendix C); flip-flop and BRAM counts and the 12 MHz closure do not.
+toolchain: auto
+sources_root: ../../../../books/S6-onboard-computers-fpgas/analysis/hdl_ch12
+target: {device: up5k, package: sg48, freq: "12 MHz"}
+designs:
+  - name: wdt_top
+    top: wdt_top
+    sources: [wdt.v, secded.v, tmr.v, scrub.v, bench.v]
+    seeds: [1]
+    bitstream: true
+    icetime: true
+    expect: {ff: 31, bram: 0, fmax_mhz: {min: 12}}
+  - name: secded_bist
+    top: secded_bist
+    sources: [wdt.v, secded.v, tmr.v, scrub.v, bench.v]
+    expect: {ff: 182, fmax_mhz: {min: 12}}
+  - name: simplex_top
+    top: simplex_top
+    sources: [wdt.v, secded.v, tmr.v, scrub.v, bench.v]
+    expect: {ff: 16, lut4: 16, carry: 14, fmax_mhz: {min: 12}}
+  - name: tmr_top
+    top: tmr_top
+    sources: [wdt.v, secded.v, tmr.v, scrub.v, bench.v]
+    expect: {ff: 16}          # copies merged by opt_merge: the redundancy is gone
+  - name: tmr_keep_top
+    top: tmr_keep_top
+    sources: [wdt.v, secded.v, tmr.v, scrub.v, bench.v]
+    expect: {ff: 48, fmax_mhz: {min: 12}}
+  - name: scrub_top
+    top: scrub_top
+    sources: [wdt.v, secded.v, tmr.v, scrub.v, bench.v]
+    expect: {ff: 117, bram: 3, fmax_mhz: {min: 12}}
+  - name: parity32_default
+    top: parity32
+    sources: [../hdl_ch10/parity32.v]
+    pnr: false
+    expect: {lut4: [11, 14]}   # bound ceil(31/3) = 11; S6 Table C.2: 12 with Yosys 0.71
+  - name: parity32_noabc
+    top: parity32
+    sources: [../hdl_ch10/parity32.v]
+    options: ["-noabc"]
+    pnr: false
+    expect: {lut4: {min: 11}}
+watchdog_sizing:
+  timeout_ticks: {eosat1: obdh.watchdog_period_ticks}   # 30 ticks of the 1 Hz OBC tick
+  tick: "1 s"
+  window: "0.5 s"                                      # [ASSUMPTION] S6 NUMBERS_ch12
+  clock: "12 MHz"                                      # S6 EXTENSION E9
+  design: wdt_top
+  extra_registers: 2                                   # bite and early
+ratios:
+  - {name: "TMR overhead, flip-flops (preserved copies / simplex)", num: tmr_keep_top.ff, den: simplex_top.ff, expect: 3.0}
+  - {name: "TMR overhead, LUT4 (preserved copies / simplex)", num: tmr_keep_top.lut4, den: simplex_top.lut4}
+  - {name: "TMR overhead, logic cells", num: tmr_keep_top.logic_cells, den: simplex_top.logic_cells}
+  - {name: "TMR Fmax ratio", num: tmr_keep_top.fmax_mhz, den: simplex_top.fmax_mhz, expect: {max: 1.0}}

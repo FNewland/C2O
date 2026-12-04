@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: s4-ch10-nominal-settling
+title: 'NOMINAL loop about Y: settling_2pct_s'
+method: c2o_gnc_lab.benchfns:loop_value
+inputs:
+  inertia: 0.15
+  omega_n: 0.04
+  zeta: 0.7
+  field: settling_2pct_s
+input_dims: {}
+output_unit: s
+expected: 143
+tolerance:
+  abs: 0.5
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md Chapter 10 (2 % settling 143 s)
+note: I_yy 0.150 kg m2, omega_n 0.040 rad/s, zeta 0.70 (aocs.yaml NOMINAL); error = 2 q_v
+date_checked: '2026-12-04'
+status: consistency

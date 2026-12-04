@@ -1,0 +1,20 @@
+schema: c2o.benchmark/1
+id: s4-ch10-nominal-pm_delay
+title: 'NOMINAL loop about Y: phase_margin_delay_deg'
+method: c2o_gnc_lab.benchfns:loop_value
+inputs:
+  inertia: 0.15
+  omega_n: 0.04
+  zeta: 0.7
+  field: phase_margin_delay_deg
+  delay: 0.75 s
+input_dims:
+  delay: time
+output_unit: ''
+expected: 48.3
+tolerance:
+  abs: 0.05
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md Chapter 10 (phase margin 48.3 deg with 0.75 s delay)
+note: I_yy 0.150 kg m2, omega_n 0.040 rad/s, zeta 0.70 (aocs.yaml NOMINAL); error = 2 q_v
+date_checked: '2026-12-04'
+status: consistency

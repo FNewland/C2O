@@ -7,6 +7,7 @@ components:
     name: UHF Dipole Antenna
     manufacturer: Endurosat
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.040
     dimensions_mm: [98, 98, 7]
     cost_keur: 2
@@ -26,6 +27,7 @@ components:
     name: S-Band Patch Antenna
     manufacturer: Endurosat
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.045
     dimensions_mm: [98, 98, 5]
     cost_keur: 3
@@ -43,6 +45,7 @@ components:
     name: X-Band Patch Antenna
     manufacturer: Endurosat
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.050
     dimensions_mm: [98, 98, 6]
     cost_keur: 5
@@ -60,6 +63,7 @@ components:
     name: UHF Deployable Antenna System
     manufacturer: ISISPACE
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.089              # typical; < 100 g
     dimensions_mm: [98, 98, 7]
     cost_keur: 3
@@ -85,6 +89,7 @@ components:
     name: UHF Monopole Antenna
     manufacturer: Generic
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.010
     dimensions_mm: [98, 10, 10]
     cost_keur: 1
@@ -104,6 +109,7 @@ components:
     name: CubeSat S-Band Antenna
     manufacturer: Anywaves
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.030
     dimensions_mm: [80, 80, 5]
     cost_keur: 4
@@ -121,6 +127,7 @@ components:
     name: CubeSat X-Band Antenna
     manufacturer: Anywaves
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.060
     dimensions_mm: [80, 80, 8]
     cost_keur: 8
@@ -140,6 +147,7 @@ components:
     name: UHF Antenna III
     manufacturer: Endurosat
     category: antenna
+    cgp: {status: not_listed}
     mass_kg: 0.210
     dimensions_mm: [98, 98, 7]      # (est.) end-plate form, not on product page
     cost_keur: 4                    # (est.)

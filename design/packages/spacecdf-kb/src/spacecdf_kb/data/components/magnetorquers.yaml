@@ -7,6 +7,7 @@ components:
     name: MT0.1-1
     manufacturer: ZARM Technik
     category: magnetorquer
+    cgp: {status: not_listed}
     mass_kg: 0.028
     dimensions_mm: [70, 9, 9]
     cost_keur: 3
@@ -25,6 +26,7 @@ components:
     name: MT0.2-1
     manufacturer: ZARM Technik
     category: magnetorquer
+    cgp: {status: not_listed}
     mass_kg: 0.050
     dimensions_mm: [70, 9, 9]
     cost_keur: 4
@@ -43,6 +45,7 @@ components:
     name: CubeTorquer
     manufacturer: CubeSpace
     category: magnetorquer
+    cgp: {status: not_listed}
     mass_kg: 0.090
     dimensions_mm: [96, 90, 8]
     form_factor: PC/104
@@ -62,6 +65,7 @@ components:
     name: iMTQ
     manufacturer: ISISPACE
     category: magnetorquer
+    cgp: {status: not_listed}
     mass_kg: 0.196
     dimensions_mm: [96, 90, 18]
     form_factor: PC/104
@@ -82,6 +86,7 @@ components:
     name: NCTR-M012
     manufacturer: NewSpace Systems
     category: magnetorquer
+    cgp: {status: not_listed}
     mass_kg: 0.030
     dimensions_mm: [70, 9, 9]
     cost_keur: 3
@@ -100,6 +105,7 @@ components:
     name: NanoTorque GST-600
     manufacturer: GomSpace
     category: magnetorquer
+    cgp: {status: not_listed}
     mass_kg: 0.156
     cost_keur: 10
     trl: 9

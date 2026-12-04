@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-pcb"
+version = "0.1.0"
+description = "C2O tool T21: printed circuit board design checks for spacecraft electronics (stack-up, impedance, trace current, power tree, copper spreading, derating, KiCad netlist and fabrication outputs)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# SKiDL (MIT) builds the same netlist by a second route; never required.
+skidl = ["skidl>=2.0"]
+
+[project.scripts]
+c2o-pcb = "c2o_pcb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_pcb = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

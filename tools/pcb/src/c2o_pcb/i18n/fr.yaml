@@ -1,0 +1,141 @@
+pcb.pass: conforme
+pcb.fail: ÉCHEC
+pcb.checks: Vérifications
+pcb.result: Résultat
+pcb.methods: Méthodes
+pcb.notes: Notes
+pcb.status.benchmarked: validée par cas de référence (voir VALIDATION.md)
+pcb.status.estimate: estimation d'ingénierie
+pcb.estimate_note: "Estimation d'ingénierie : cette méthode n'a pas de cas de référence ouvert réussi. Ses valeurs ne peuvent pas servir à clore un élément de vérification."
+pcb.numbers_written: "Lignes NUMBERS écrites dans {path}"
+pcb.files_written: "fichiers écrits dans {path}"
+pcb.figure_written: "figure écrite dans {path}"
+pcb.fab_written: "fichiers de fabrication écrits dans {path} (kicad-cli {version})"
+pcb.kicad_missing: "kicad-cli non disponible : {why}"
+pcb.title.stackup: empilement de la carte
+pcb.title.powertree: arbre d'alimentation
+pcb.title.traces: largeurs de piste et classes d'équipotentielles
+pcb.title.derating: analyse des contraintes sur les composants
+pcb.title.thermal: étalement thermique dans le cuivre et températures de jonction
+pcb.title.board: liste de connexions et nomenclature de la carte
+pcb.hdr.layer: couche
+pcb.hdr.type: type
+pcb.hdr.thickness_um: épaisseur um
+pcb.hdr.role_er: rôle / er
+pcb.hdr.class: classe
+pcb.hdr.line: ligne
+pcb.hdr.target_ohm: cible ohm
+pcb.hdr.width_mm: largeur mm
+pcb.hdr.fs_ohm: solveur de champ ohm
+pcb.hdr.delay: délai ps/mm
+pcb.hdr.refs: plans de référence
+pcb.hdr.corner: coin
+pcb.hdr.v_source: source V
+pcb.hdr.i_in: entrée A
+pcb.hdr.p_in: entrée W
+pcb.hdr.p_loss: pertes W
+pcb.hdr.efficiency: rendement
+pcb.hdr.load: charge
+pcb.hdr.net: équipotentielle
+pcb.hdr.model: modèle
+pcb.hdr.at_v: pire cas à V
+pcb.hdr.i_worst: courant pire cas A
+pcb.hdr.trip: seuil de déclenchement A
+pcb.hdr.trip_ratio: seuil / pire cas
+pcb.hdr.i_design: courant de conception A
+pcb.hdr.governs: détermine
+pcb.hdr.drop_mv: chute mV
+pcb.hdr.vias: vias pour 5 mV
+pcb.hdr.ref: repère
+pcb.hdr.param: paramètre
+pcb.hdr.applied: appliqué
+pcb.hdr.rating: valeur nominale
+pcb.hdr.stress: taux de contrainte
+pcb.hdr.allowed: "admissible ({stds})"
+pcb.hdr.result: "résultat ({stds_short})"
+pcb.hdr.part: composant
+pcb.hdr.rise_mean: échauffement moyen de la carte K
+pcb.hdr.rise_peak: échauffement maximal de la carte K
+pcb.hdr.radial: estimation radiale K
+pcb.hdr.tj_limit: limite Tj degC
+pcb.hdr.dcl_line: ligne de la DCL
+pcb.hdr.dcl_qty: quantité DCL
+pcb.hdr.board_qty: quantité sur la carte
+pcb.row.thickness: "épaisseur finie de {name} (cuivre et diélectrique)"
+pcb.row.gs: "conductance dans le plan de {name}, somme(k t)"
+pcb.row.width_z: "largeur de {name} pour {z} ohm sur {layer}"
+pcb.row.i_in: "courant d'entrée, coin {corner} ({v} V), toutes les charges en marche"
+pcb.row.p_in: "puissance d'entrée, coin {corner}"
+pcb.row.load_i: "courant pire cas de la charge {name}"
+pcb.row.budget_margin: "marge sur l'allocation de puissance au coin {at}"
+pcb.row.width: "largeur requise pour {net} sur {layer}"
+pcb.row.stress: "taux de contrainte {ref} {p}"
+pcb.row.tj: "température de jonction de {name}"
+pcb.row.rise: "échauffement de la carte sous {name} (moyenne sur l'empreinte)"
+pcb.row.parts: "composants sur la carte {name}"
+pcb.chk.sum_layers: somme des épaisseurs des couches, vernis épargne exclu
+pcb.chk.gs: k du cuivre = 390 W/m/K fois le taux de remplissage, plus les diélectriques
+pcb.chk.fs: "solveur de champ par volumes finis : {z} ohm à cette largeur"
+pcb.chk.i_in: "P_entrée {p} W / {v} V"
+pcb.chk.p_in: "charges {pl} W + pertes {pd} W"
+pcb.chk.load_i: "à {v} V, charge {model}"
+pcb.chk.budget: "P_entrée {p} W contre {a} W"
+pcb.chk.width: "IPC-2221 {a} mm, Brooks-Adam {b} mm ({fit}), chute de tension {c} mm"
+pcb.chk.stress: "{a} / {b} {u}"
+pcb.chk.tj: "bord {edge} degC + carte {b} K + P x {th} K/W"
+pcb.chk.rise: "forme fermée radiale {r} K"
+pcb.chk.parts: nombre d'entrées de composants après expansion
+pcb.basis.fill: "[HYPOTHÈSE : taux de remplissage du cuivre 0,9 pour les plans, 0,3 pour les couches de signal, sauf indication contraire]"
+pcb.basis.estimate: estimation d'ingénierie (aucun cas de référence ouvert pour l'étalement dans le cuivre)
+pcb.check.thickness: épaisseur finie sous le maximum
+pcb.check.symmetric: empilement symétrique par rapport à son plan médian
+pcb.check.agree: "{name} : la forme fermée et le solveur de champ concordent"
+pcb.check.trip: "chaque seuil de déclenchement vaut au moins {r} fois le courant permanent pire cas de sa ligne"
+pcb.check.rating: "{name} sous son courant nominal"
+pcb.check.budget: "puissance d'entrée sous l'allocation au coin {at}"
+pcb.check.drop: "chute de tension de {net} sous la limite"
+pcb.check.board_tracks: "pistes de {board} au moins aussi larges que l'exige leur classe"
+pcb.check.derate: "{ref} {p} dans les limites du déclassement"
+pcb.check.derate_all: "tous les paramètres dans les limites du déclassement ({std})"
+pcb.check.tj: "jonction de {name} sous sa limite déclassée"
+pcb.check.erc: vérifications de connectivité (ERC sur la liste de connexions)
+pcb.det.trip: "le plus faible : {name} {r}"
+pcb.det.derate: "contrainte {s} contre {lim} ({std})"
+pcb.det.erc: "{p} composants, {n} équipotentielles, aucune erreur"
+pcb.src.case: fichier de cas
+pcb.src.tree: courant de conception de l'arbre d'alimentation
+pcb.note.env: "Les largeurs de piste utilisent les données {env} (les cartes d'un engin spatial fonctionnent sous vide)."
+pcb.note.to_confirm: "[À CONFIRMER] les coefficients Brooks-Adam sous vide et à 3 oz ont le statut C : l'article donne deux valeurs; à confirmer avant qu'un volume cite une largeur qui en dépend."
+pcb.note.dru: "Produit par {tool} {v} : largeurs de piste minimales tirées du cas des largeurs"
+pcb.note.estimate: "Les résultats d'étalement dans le cuivre et de champ de vias sont des estimations d'ingénierie : ils servent à comparer des implantations et à dimensionner des champs de vias, mais ne peuvent pas clore un élément de vérification."
+pcb.note.dcl: "La liste des composants déclarés compte {n} composants; le fichier de carte en place {m}."
+pcb.note.no_dcl: "liste des composants déclarés {path} introuvable; comparaison omise"
+pcb.err.mapping: "{path} : un fichier de cas est un dictionnaire"
+pcb.err.schema: "{path} : le schéma est {got!r}, {want} attendu"
+pcb.err.schema_any: "{path} : schéma inconnu {got!r} (c2o.pcb.stackup/1, powertree/1, traces/1, derating/1, thermal/1 ou board/1)"
+pcb.err.unknown: "{path} : clés inconnues {keys}"
+pcb.err.ref_unit: "{key} : la clé EOSAT-1 {ref} n'a pas de suffixe d'unité; ajoutez unit: à côté de eosat1:"
+pcb.err.layer_type: "couche {name} : le type {type!r} doit être copper, prepreg, core ou mask"
+pcb.err.no_copper: "{path} : l'empilement n'a aucune couche de cuivre"
+pcb.err.el_type: "élément {name} : le type {type!r} doit être load, series, buck ou ldo"
+pcb.err.v_rated: "élément {name} : une charge résistive exige v_rated"
+pcb.err.no_current: "équipotentielle {net} : donnez current: ou un arbre d'alimentation qui l'alimente"
+pcb.err.not_copper: "la couche {layer} n'est pas une couche de cuivre"
+pcb.err.param: "{ref} : paramètre inconnu {p}"
+pcb.err.gs: "donnez stackup: ou g_s:"
+pcb.err.board_thickness: "{name} : le champ de vias exige board_thickness ou un empilement"
+pcb.validate.title: "Cas de validation de c2o_pcb"
+pcb.validate.bench: Fichiers de cas de référence
+pcb.validate.methods: Statut des méthodes
+pcb.validate.routes: Vérifications par une voie indépendante (tests)
+pcb.validate.eosat1: Résultats EOSAT-1
+pcb.validate.external: Programmes externes
+pcb.hdr.drop_width: largeur pour la chute mm
+pcb.hdr.rise_k: échauffement K
+pcb.check.rise: "échauffement de {net} sous la limite à la largeur retenue"
+pcb.axis.rise: échauffement au-dessus des bords bridés (K)
+pcb.axis.x: x (mm)
+pcb.axis.y: y (mm)
+pcb.env.vacuum: sous vide
+pcb.env.air: en air calme
+pcb.err.env: "environnement {env!r} : vacuum ou air attendu"

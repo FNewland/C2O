@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: zero-failure-299
+title: Zero-failure demonstration of p < 0.01 at 95 % confidence
+method: c2o_fpga_flow.benchfns:zero_failure_trials
+inputs: {p: 0.01, conf: 0.95}
+expected: 299
+tolerance: {abs: 0}
+citation: "closed form n = ceil(ln 0.05 / ln 0.99); consistency with S6 Appendix C Table C.4 (299 trials)"
+date_checked: 2026-12-04
+status: closed form

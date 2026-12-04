@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d4-ecss-ceramic-95c-65p4
+title: Ceramic capacitor minimum rating at 95 degC case, ECSS Table 6-1 curve (D4 10.3.3)
+method: c2o_pcb.benchfns:ecss_ceramic_min_rating_v
+inputs: {applied_v: 34.0, t_case_c: 95.0}
+output_unit: ""
+expected: 65.4
+tolerance: {abs: 0.05}
+citation: "consistency with books/D4-product-assurance-reliability Ch. 10.3.3 (ECSS load ratio 0.52 at 95 degC case, minimum rating 65.4 V); ECSS-Q-ST-30-11C Rev.2 Table 6-1 as read by D4"
+date_checked: 2026-12-04
+status: consistency

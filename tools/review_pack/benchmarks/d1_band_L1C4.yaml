@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d1_band_L1C4
+title: D1 5 x 5 band of L1 C4 (low; rank 1 low to 4 critical)
+method: c2o_review_pack.benchfns:d1_band_rank
+inputs:
+  likelihood: 1
+  consequence: 4
+expected: 1
+tolerance:
+  abs: 0
+citation: books/D2-space-systems-engineering Chapter 10 §10.1 (D1 bands low 1-4, medium 5-9, high 10-15, critical
+  16-25) and Table 10.2
+date_checked: '2026-12-04'
+status: V

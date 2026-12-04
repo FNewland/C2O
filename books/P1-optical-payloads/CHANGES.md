@@ -514,3 +514,7 @@ agree; final finding IDs P1-DR-01…17 applied in all chapters; worked examples 
 "Sources cited" sections added to every chapter; three sources added (RD50-NIEL, IAU-B3, ECSS-E-ST-70-41);
 per-chapter NUMBERS, SOURCES, EXTENSIONS and CHANGES merged; PLAN.md updated to the book as written; style scan
 59 → 41 hits (remainder factual counts and proper names); technical corrections listed in REVIEW.md §8.
+
+## 2026-12-04 — Cooler technology specified (closes L1-DR-10)
+
+`sim/configs/eosat1/subsystems/payload.yaml` now states `fpa_cooler_type: thermoelectric` (edit E8 of `docs/compliance/CGP_EXPORT_REVIEW.md`). This adopts the cooler class of P1-DR-15 option (b) for the hardware and keeps the 15 W, 23 %-of-Carnot law of `tcs.yaml` as the simulator's teaching abstraction. A US-origin mechanical cryocooler would have been USML XV(e)(4) and so a controlled good in Canada. Edited: Chapter 5 §5.4.2 (one paragraph), Chapter 12 P1-DR-15 (status line), Appendix A (new row), Appendix F (P1-DR-15 status). No number changed; `book.md` was not rebuilt.

@@ -1,0 +1,30 @@
+schema: c2o.pcb.stackup/1
+title: EOSAT-1 PDM-A board stack-up, six layers [ASSUMPTION A-PCB-5]
+note: >
+  A representative stack-up for the D4 Ch. 9 PDM: heavy (2 oz) outer layers for the line
+  outputs and the parts, a 2 oz bus plane pair in the centre, solid ground planes beside each
+  outer layer, polyimide laminate (ECSS-Q-ST-70-12C Rev.1 qualified family). Symmetric about
+  its centre. The CAN pair to the OBC runs on L1 over the L2 ground plane.
+name: PDM-A
+finish: ENIG
+layers:
+  - {name: F.Mask, type: mask, thickness: "25 um", er: 3.8}
+  - {name: L1, type: copper, thickness: "2 oz", role: signal}
+  - {name: PP1, type: prepreg, thickness: "0.18 mm", er: 4.3, tan_d: 0.012, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L2, type: copper, thickness: "1 oz", role: plane, net: GND}
+  - {name: C1, type: core, thickness: "0.30 mm", er: 4.3, tan_d: 0.012, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L3, type: copper, thickness: "2 oz", role: plane, net: VBUS_PDM}
+  - {name: PP2, type: prepreg, thickness: "0.30 mm", er: 4.3, tan_d: 0.012, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L4, type: copper, thickness: "2 oz", role: plane, net: GND}
+  - {name: C2, type: core, thickness: "0.30 mm", er: 4.3, tan_d: 0.012, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L5, type: copper, thickness: "1 oz", role: plane, net: GND}
+  - {name: PP3, type: prepreg, thickness: "0.18 mm", er: 4.3, tan_d: 0.012, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L6, type: copper, thickness: "2 oz", role: signal}
+  - {name: B.Mask, type: mask, thickness: "25 um", er: 3.8}
+controlled:
+  - {name: CAN_120, layer: L1, target: "120 ohm", pair: true, spacing: "0.30 mm"}
+  - {name: SE_50, layer: L1, target: "50 ohm"}
+checks:
+  max_thickness: "1.70 mm"
+  symmetric: true
+  agreement_pct: 3.0

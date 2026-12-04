@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s6-we13-2-ldo-3p46
+title: EOSAT-1 OBC board input, LDO core (S6 WE13.2 option A), 28.8 V
+method: c2o_pcb.benchfns:obc_board_input_w
+inputs: {option: A}
+output_unit: ""
+expected: 3.4608
+tolerance: {abs: 0.0001}
+citation: "consistency with books/S6-onboard-computers-fpgas analysis/results_ch13_derating.json optA_board_input_W 3.4608 (NUMBERS: 3.46 W), via examples/eosat1/obc_powertree.yaml"
+date_checked: 2026-12-04
+status: consistency

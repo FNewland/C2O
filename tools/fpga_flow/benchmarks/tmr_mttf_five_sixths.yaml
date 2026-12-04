@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: tmr-mttf-five-sixths
+title: MTTF of TMR over MTTF of simplex, exponential modules, perfect voter
+method: c2o_fpga_flow.benchfns:tmr_mttf_ratio
+inputs: {lam: 5.555555555555556e-10}
+expected: 0.8333333333
+tolerance: {abs: 1.0e-9}
+citation: "closed form: integral of 3 e^(-2 lam t) - 2 e^(-3 lam t) dt = 5/(6 lam)"
+date_checked: 2026-12-04
+status: closed form
+note: "lam = 2000 FIT. The tests also integrate R_TMR(t) numerically."

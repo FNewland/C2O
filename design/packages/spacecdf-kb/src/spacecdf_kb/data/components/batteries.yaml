@@ -7,6 +7,7 @@ components:
     name: NanoPower P31u
     manufacturer: GomSpace
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (18650)
     mass_kg: 0.065
     cost_keur: 5
@@ -29,6 +30,7 @@ components:
     name: NanoPower BPX
     manufacturer: GomSpace
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (18650)     # 8x 18650 3000 mAh
     mass_kg: 0.500
     dimensions_mm: [93, 86, 41]
@@ -56,6 +58,7 @@ components:
     name: 3rd Gen Optimus
     manufacturer: AAC Clyde Space
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (pouch)
     mass_kg: 0.150
     cost_keur: 8
@@ -78,6 +81,7 @@ components:
     name: EP-2000
     manufacturer: Enpersion
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (pouch)
     mass_kg: 0.530
     cost_keur: 18
@@ -99,6 +103,7 @@ components:
     name: VL48E
     manufacturer: Saft
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (cylindrical)
     mass_kg: 1.04
     cost_keur: 45
@@ -122,6 +127,7 @@ components:
     name: VL51ES
     manufacturer: Saft
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (cylindrical)
     mass_kg: 1.10
     cost_keur: 50
@@ -144,6 +150,7 @@ components:
     name: LSB-50
     manufacturer: GS Yuasa
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (prismatic)
     mass_kg: 1.35
     cost_keur: 55
@@ -167,6 +174,7 @@ components:
     name: ABSL 18650HC
     manufacturer: EnerSys (ABSL)
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (18650)
     mass_kg: 0.045
     cost_keur: 3
@@ -190,6 +198,7 @@ components:
     name: NanoPower BP4
     manufacturer: GomSpace
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (18650)
     mass_kg: 0.258
     dimensions_mm: [94, 84, 23]
@@ -218,6 +227,7 @@ components:
     name: NanoPower BP8
     manufacturer: GomSpace
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (18650)
     mass_kg: 0.564
     dimensions_mm: [94, 84, 40]
@@ -237,6 +247,7 @@ components:
     name: NanoPower BPX 100Wh
     manufacturer: GomSpace
     category: battery
+    cgp: {status: not_listed}
     chemistry: Li-ion (high-density)
     mass_kg: 0.500
     dimensions_mm: [93, 86, 41]

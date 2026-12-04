@@ -1,0 +1,26 @@
+schema: c2o.harness.data/1
+# Where each EOSAT-1 PDM line takes its numbers from (sim/configs/eosat1, read as data).
+# Worst-case current conventions:
+#   s3  constant power at the minimum bus (books/S3 Ch. 10, analysis/ch10_harness.py)
+#   d4  books/D4 §13.7.3: electronic loads constant power at their load-shed level
+#       (minimum bus if never shed); heaters resistive, rated at the nominal bus, worst
+#       case at the over-voltage flag.
+bus:
+  v_min: subsystems/eps.yaml:battery.soc_0_v
+  v_nom: subsystems/eps.yaml:battery.voltage_nom
+  v_max_ocv: subsystems/eps.yaml:battery.soc_100_v
+  v_ov: simulation.yaml:eps.bus_protection.ov_v
+  shed_levels: simulation.yaml:eps.load_shed.levels_v
+  trips: simulation.yaml:eps.overcurrent.thresholds_a
+  trip_time: simulation.yaml:eps.overcurrent.trip_time_s
+  lines: subsystems/eps.yaml:power_lines
+lines:
+  obc:         {power: subsystems/eps.yaml:obc_power_w, type: power, switchable: false}
+  ttc_rx:      {power: subsystems/eps.yaml:transponder_rx_power_w, type: power, switchable: false}
+  ttc_tx:      {power: subsystems/eps.yaml:transponder_hi_power_w, type: power}
+  payload:     {power: subsystems/eps.yaml:payload_power_w, type: power}
+  fpa_cooler:  {power: subsystems/eps.yaml:fpa_cooler_power_w, type: power}
+  htr_bat:     {power: simulation.yaml:eps.line_power_w.htr_bat, type: heater}
+  htr_obc:     {power: simulation.yaml:eps.line_power_w.htr_obc, type: heater}
+  aocs_wheels: {power: simulation.yaml:eps.line_power_w.aocs_wheels, power_max_mode: subsystems/aocs.yaml:control.modes, type: power}
+  prop:        {power: simulation.yaml:eps.line_power_w.prop, type: power}

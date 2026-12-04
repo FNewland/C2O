@@ -1,0 +1,6 @@
+schema: c2o.mmod.model/1
+id: projectiles
+title: Default projectile assumptions (books/D3 Ch. 15)
+status: project
+debris: {speed_km_s: 10.0, density_g_cm3: 2.8, note: "[ASSUMPTION] mean relative speed (SPENVIS-METDEB); aluminium density used by NASA for risk assessment (JSC-64399)"}
+meteoroid: {speed_km_s: 20.0, density_g_cm3: 1.0, note: "[ASSUMPTION] mean speed 20 km/s; 1.0 g/cm3 for the sizes that perforate (SPENVIS piecewise density)"}

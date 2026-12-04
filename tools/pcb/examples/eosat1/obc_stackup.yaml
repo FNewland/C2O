@@ -1,0 +1,34 @@
+schema: c2o.pcb.stackup/1
+title: EOSAT-1 OBC board stack-up, eight layers (books/S6 Ch. 13 Figure 13.3, EXTENSION E10-d)
+note: >
+  Layer order and thicknesses as drawn in books/S6-onboard-computers-fpgas/figures/scripts/
+  fig_S6_13_3_stackup.py [ASSUMPTION there: representative]. Dielectric er and thermal
+  conductivity are not given by S6 [ASSUMPTION A-PCB-6: polyimide, er 4.3, 0.35 W/m/K].
+  L3 (SDRAM bus) runs between the L2 ground plane and the L4 power plane; L6 (CAN, RS-422)
+  between L5 ground and L7 ground.
+name: OBC
+finish: ENIG
+layers:
+  - {name: L1, type: copper, thickness: "35 um", role: signal}
+  - {name: PP1, type: prepreg, thickness: "0.10 mm", er: 4.3, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L2, type: copper, thickness: "35 um", role: plane, net: GND}
+  - {name: C1, type: core, thickness: "0.20 mm", er: 4.3, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L3, type: copper, thickness: "18 um", role: signal}
+  - {name: PP2, type: prepreg, thickness: "0.15 mm", er: 4.3, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L4, type: copper, thickness: "35 um", role: plane, net: "3V3/1V8"}
+  - {name: C2, type: core, thickness: "0.20 mm", er: 4.3, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L5, type: copper, thickness: "35 um", role: plane, net: GND}
+  - {name: PP3, type: prepreg, thickness: "0.15 mm", er: 4.3, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L6, type: copper, thickness: "18 um", role: signal}
+  - {name: C3, type: core, thickness: "0.20 mm", er: 4.3, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L7, type: copper, thickness: "70 um", role: plane, net: GND}
+  - {name: PP4, type: prepreg, thickness: "0.10 mm", er: 4.3, material: polyimide, k: "0.35 W/m/K"}
+  - {name: L8, type: copper, thickness: "35 um", role: signal}
+controlled:
+  - {name: SDRAM_50, layer: L3, target: "50 ohm"}
+  - {name: L1_50, layer: L1, target: "50 ohm"}
+  - {name: RS422_100, layer: L6, target: "100 ohm", pair: true, spacing: "0.15 mm"}
+  - {name: CAN_120, layer: L6, target: "120 ohm", pair: true, spacing: "0.30 mm"}
+checks:
+  symmetric: true        # S6 13.4.1 states the design is symmetrical about its centre
+  agreement_pct: 3.0

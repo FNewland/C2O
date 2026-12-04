@@ -1,0 +1,10 @@
+schema: c2o.gnc_lab.data_manifest/1
+files:
+- name: nist_misra1a.dat
+  source: NIST/ITL Statistical Reference Datasets, Misra1a.dat lines 61-74 (https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/Misra1a.dat), downloaded 2026-12-04
+  licence: US Government work, public domain
+  sha256: f187f7b598af4ba65e431fecdaf9a70e9a5aee6f92b8a9f4205998f93579e986
+- name: sim_aocs_keys.yaml
+  source: key names read from sim/packages/smo-common/src/smo_common/config/schemas.py and sim/configs/eosat1/subsystems/aocs.yaml (data only, no code)
+  licence: MIT (this tool); key names are facts of the simulator interface
+  sha256: 4691b2666c130b27c2e25149932fa0d217e71f8ae7bf314bc7983d35503da9f0

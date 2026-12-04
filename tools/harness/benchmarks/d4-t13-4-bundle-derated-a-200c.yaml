@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d4-t13-4-bundle-derated-a-200c
+title: 'EOSAT-1 PDM lines, books/D4 §13.7: bundle.derated_A_200C'
+method: c2o_harness.benchfns:d4_table_13_4
+inputs:
+  quantity: bundle.derated_A_200C
+output_unit: ''
+expected: 2.35
+tolerance:
+  abs: 0.0005
+citation: consistency with books/D4 Table 13.2
+date_checked: '2026-12-04'
+status: consistency
+note: examples/eosat1/d4_pdm_bundle.yaml (D4 conventions)

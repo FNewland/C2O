@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d4-pdm-input-24v-3p21
+title: EOSAT-1 PDM all nine lines on at 24.0 V, lines as constant power, no drops
+method: c2o_pcb.benchfns:pdm_all_on_current_a
+inputs: {v_bus: "24.0 V"}
+input_dims: {v_bus: voltage}
+output_unit: ""
+expected: 3.21
+tolerance: {abs: 0.005}
+citation: "consistency with books/D4-product-assurance-reliability NUMBERS.md (PDM input current all lines on 3.21 A at 24.0 V = 77.0 W / 24.0 V), via examples/eosat1/pdm_powertree.yaml"
+date_checked: 2026-12-04
+status: consistency
+note: "With the heaters resistive and the series drops the example gives 3.07 A (finding F-PCB-1)."

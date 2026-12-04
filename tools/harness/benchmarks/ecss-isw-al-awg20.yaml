@@ -1,0 +1,21 @@
+schema: c2o.benchmark/1
+id: ecss-isw-al-awg20
+title: ECSS single-wire current, aluminium AWG 20, 70 C environment, 100 C wire (A)
+method: c2o_harness.benchfns:ecss_single_wire
+inputs:
+  awg: 20
+  t_env_c: 70
+  t_wire_c: 100
+  metal: aluminium
+output_unit: ''
+expected: 3.45
+tolerance:
+  abs: 0.05
+citation: ECSS-Q-ST-30-11C Rev.2 (23 June 2021), Annex C, Table C-4 (3.4 A), parameters
+  of Table C-2 and C.2
+url: https://ecss.nl/wp-content/uploads/2022/07/ECSS-Q-ST-30-11C-Rev.2(23June2021).pdf
+date_checked: '2026-12-04'
+status: V
+note: 'clause 6.32.4b radiative balance. The table prints values cut (not rounded)
+  to 0.1 A: the computed value must lie in [3.4, 3.4+0.1), so expected is 3.4+0.05
+  with +-0.05'

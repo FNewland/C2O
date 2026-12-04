@@ -12,6 +12,7 @@ components:
     name: LM35HC-SW 35 mm SWIR lens
     manufacturer: Kowa
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.130
     dimensions_mm: [43, 43, 43]
     cost_keur: 2.5           # (est.) quote only
@@ -37,6 +38,7 @@ components:
     name: 35 mm FL SWIR fixed focal length lens (#68-689)
     manufacturer: Edmund Optics
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.135
     dimensions_mm: [42, 42, 43]
     cost_keur: 2.29
@@ -58,6 +60,7 @@ components:
     name: 35 mm C Series SWIR lens (#23-223)
     manufacturer: Edmund Optics
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.072
     dimensions_mm: [33, 33, 41]
     cost_keur: 0.44
@@ -80,6 +83,7 @@ components:
     name: M3518-APVSW ViSWIR Hyper-APO 35 mm (Edmund #74-627)
     manufacturer: Computar (CBC)
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.199
     dimensions_mm: [41, 41, 67]
     cost_keur: 4.28          # NT$147,735 x 0.029
@@ -104,6 +108,7 @@ components:
     name: LM35HC-VIS-SW 35 mm VIS-SWIR lens
     manufacturer: Kowa
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.150
     dimensions_mm: [39, 39, 56.4]
     cost_keur: 3.23          # USD 3,509 x 0.92
@@ -125,6 +130,7 @@ components:
     name: LM50EC-IR 50 mm IR-corrected lens (fixed aperture plates)
     manufacturer: Kowa
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.070
     dimensions_mm: [33, 33, 50.8]
     cost_keur: 0.8           # (est.) quote only
@@ -150,6 +156,7 @@ components:
     name: 875 nm CWL, 50 nm FWHM, 25 mm hard-coated OD4 bandpass filter (#86-958)
     manufacturer: Edmund Optics
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.008           # (est.)
     dimensions_mm: [25, 25, 5]
     cost_keur: 0.28          # GBP 236 x 1.17
@@ -173,6 +180,7 @@ components:
     name: 850 nm CWL, 50 nm FWHM, 25 mm hard-coated OD4 bandpass filter (#84-790)
     manufacturer: Edmund Optics
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.008           # (est.)
     dimensions_mm: [25, 25, 5]
     cost_keur: 0.30
@@ -196,6 +204,7 @@ components:
     name: 1550 nm CWL, 50 nm FWHM, 25 mm hard-coated OD4 bandpass filter (#85-903)
     manufacturer: Edmund Optics
     category: payload_optic
+    cgp: {status: not_listed}
     mass_kg: 0.008           # (est.)
     dimensions_mm: [25, 25, 3.5]
     cost_keur: 0.36

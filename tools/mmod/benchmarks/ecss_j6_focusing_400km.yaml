@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: ecss-j6-focusing-400km
+title: 'Focusing factor at 400 km: SPENVIS closed form 1 + (R+100)/(R+h) against ECSS Table J-6 G_bar'
+method: c2o_mmod.benchfns:focusing_spenvis
+inputs:
+  alt_m: 400 km
+input_dims:
+  alt_m: length
+output_unit: ''
+expected: 2.0
+tolerance:
+  rel: 0.03
+citation: ECSS-E-ST-10-04C (15 Nov 2008), Annex J, Table J-6 (weighted mean G_bar and sf for circular Earth orbits); SPENVIS online edition
+url: https://www.spenvis.oma.be/ecss/e_st_10_04c/ecss_21_05_06.htm
+date_checked: '2026-12-04'
+status: V
+note: 'Two published routes: the closed form (single velocity) is 2 % below the velocity-weighted G_bar. SPENVIS-METDEB 2.1.3.2 gives the closed form (https://spenvis.oma.be/help/background/metdeb/metdeb.html).'

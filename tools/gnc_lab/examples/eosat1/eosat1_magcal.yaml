@@ -1,0 +1,19 @@
+schema: c2o.gnc_lab.magcal/1
+title: EOSAT-1 magnetometer bias from one nadir orbit (books/S4 WE5.1)
+note: >
+  Injected bias (300, -200, 150) nT is the volume's [ASSUMPTION]; noise 50 nT per axis is the
+  simulator's magnetometer model; 10 s sampling; simulator tilted dipole. Over one nadir orbit
+  the body Y field stays small, so the Y bias is the poorly observed one (WE5.1: 65 nT).
+  Geometry: TLE RAAN 120 deg, argument of latitude 0 at the epoch, Earth rotation angle
+  148.84 deg at the TLE epoch 2026-08-20T12:00Z (GMST, IAU 1982).
+orbit: {altitude: {eosat1: orbit.altitude_km}, inclination: {eosat1: orbit.inclination_deg}, raan: "120 deg", u0: "0 deg", gmst0: "148.84 deg"}
+field_model: sim_tilted_dipole
+attitude: {kind: nadir}
+duration: "5669 s"
+step: "10 s"
+bias: ["300 nT", "-200 nT", "150 nT"]
+sigma: "50 nT"
+seed: 505
+estimate_scale: false
+monte_carlo: {runs: 40, seed: 5050}
+checks: {max_z: 3.0, mc_sigma_tol_pct: 30}

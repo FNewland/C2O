@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: s6-secded-codeword-0801c000
+title: SEC-DED (39,32) codeword of 0x0801C000 (TM primary header, APID 1)
+method: c2o_fpga_flow.benchfns:secded_codeword
+inputs: {word: 0x0801C000}
+expected: 0x0500710012
+tolerance: {abs: 0}
+citation: "consistency with books/S6 Ch 5 (analysis/ch05_secded.py) and Appendix C Table C.2 (0x0500710012); construction of R. W. Hamming, Bell System Technical Journal 29(2), 1950"
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-fsw_sil"
+version = "0.1.0"
+description = "C2O tool T23: flight software in the loop with the EOSAT-1 simulator (P1: interface design, minimal external OBSW for PUS 1/3/5/17/20 and EPS housekeeping, SIL harness, PUS compatibility tests)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "pyyaml"]
+
+[project.optional-dependencies]
+# spacepackets (Apache-2.0) is the independent PUS-C codec used by the compatibility tests.
+compat = ["spacepackets>=0.24"]
+# c2o-ait_kit (MIT, tools/ait_kit) parses the operations cards; found in the checkout if not installed.
+cards = ["c2o-ait_kit"]
+test = ["pytest"]
+
+[project.scripts]
+c2o-fsw_sil = "c2o_fsw_sil.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_fsw_sil = ["i18n/*.yaml", "data/*.yaml", "data/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

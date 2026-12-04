@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: bourassa-gillis-side-face-4pct
+title: "AO flux on a surface parallel to ram over head-on flux, 7.24 km/s, 1000 K"
+method: c2o_orbenv.benchfns:side_face_ratio
+inputs: {V: "7.24 km/s", T: "1000 K"}
+input_dims: {V: velocity, T: temperature}
+output_unit: ""
+expected: 0.04
+tolerance: {abs: 0.005}
+citation: "Bourassa and Gillis 1992, NASA CR-189627: with 7.24 km/s at 400 km and 1000 K, 'surfaces parallel to the ram direction receive approximately four percent of the head-on flux'"
+url: https://ntrs.nasa.gov/citations/19920016713
+date_checked: 2026-12-04
+status: V
+note: "The report states 'approximately'; the tolerance +-0.005 is that rounding. Exact value with the drifting-Maxwellian formula: 0.0397."

@@ -1,0 +1,18 @@
+[tasks]
+good
+mutant
+
+[options]
+mode prove
+depth 3
+
+[engines]
+smtbmc z3
+
+[script]
+good: read -formal vote_formal.v
+mutant: read -formal -DMUTANT vote_formal.v
+prep -top vote_formal
+
+[files]
+vote_formal.v

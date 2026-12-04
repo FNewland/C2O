@@ -1,0 +1,10 @@
+schema: c2o.benchmark/1
+id: flow-counter-360e6-ff
+title: "Yosys synth_ice40: 360 000 000-state counter (30 s at 12 MHz) has 29 flip-flops"
+method: c2o_fpga_flow.benchfns:synth_count
+inputs: {design: counter.v, top: counter_30s_12mhz, resource: ff}
+expected: 29
+tolerance: {abs: 0}
+citation: "closed form ceil(log2(3.6e8)) = 29; consistency with books/S6 NUMBERS_ch12 (watchdog counter width 29)"
+date_checked: 2026-12-04
+status: closed form

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: markley-mortari-2000-cov-boresight
+title: "QUEST covariance about the boresight, five-star tracker scenario (arcsec2)"
+method: c2o_gnc_lab.benchfns:star_tracker_covariance
+inputs: {c: 0.997121, s: 0.07584, sigma: "6 arcsec", axis: 0}
+input_dims: {sigma: angle}
+output_unit: ""
+expected: 1565
+tolerance: {abs: 1.0}
+citation: "Markley, F. L. and Mortari, D., New Developments in Quaternion Estimation from Vector Observations, Richard H. Battin Astrodynamics Symposium, College Station TX, 20-21 March 2000, NASA preprint NTRS 20000034107, Eq. (88) (star-tracker scenario, Eq. (87) vectors, 6 arcsec per axis)"
+url: https://ntrs.nasa.gov/citations/20000034107
+date_checked: 2026-12-04
+status: V
+note: "P = (6 arcsec)^2 [5 I - sum b b^T]^-1 = diag[1565, 7.2, 7.2] arcsec2; the tool gives 1564.76. Published value rounded to the unit."

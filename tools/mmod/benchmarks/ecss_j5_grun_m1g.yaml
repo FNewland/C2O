@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: ecss-j5-grun-m1g
+title: Grün flux at 1 AU, mass >= 1 g (ECSS Table J-5)
+method: c2o_mmod.benchfns:grun_per_year
+inputs:
+  m_kg: 1 gram
+input_dims:
+  m_kg: mass
+output_unit: ''
+expected: 7.02e-08
+tolerance:
+  rel: 0.005
+citation: ECSS-E-ST-10-04C (15 Nov 2008), Annex J, Table J-5 (Grün model of cl. 10.2.4.1, randomly oriented plate, no focusing or shielding); SPENVIS online edition
+url: https://www.spenvis.oma.be/ecss/e_st_10_04c/ecss_21_05_05.htm
+date_checked: '2026-12-04'
+status: V
+note: Table values printed to 3 significant figures (impacts m^-2 yr^-1); tolerance is the rounding.

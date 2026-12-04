@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d2_d6_power_gsfc_std_1000_rev_i_margin_vs_capability_pct
+title: 'EOSAT-1 PDR pack: power (C - D)/C % (D2 Appendix D, D-6)'
+method: c2o_review_pack.benchfns:eosat1_pdr_margin
+inputs:
+  budget: power
+  policy: gsfc_std_1000_rev_i
+  field: margin_vs_capability_pct
+expected: 41.2
+tolerance:
+  abs: 0.05
+citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3
+date_checked: '2026-12-04'
+status: consistency

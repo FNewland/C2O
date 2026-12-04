@@ -91,7 +91,7 @@ REG = [
     ("R32", "RSSSA", "Launch report (45 d before), operational report (21 d after), incident reports (21 d)", "CA-RSSSR ss.15, 22, 23", "2026", "LRR", "Flight director", f"{(T0 - D(days=45)).isoformat()}; {c13['events'][4]['date']}", "Calendar set", "planned"),
     ("R33", "RSSSA", "Records 1 year; raw data held 15 months; notice before disposal", "CA-RSSSR ss.16, 17", "2026", "ORR", "Ground segment lead", "Archive design", "Close-out card omits it", F),
     ("R34", "RSSSA", "Disposal plan reviewed regularly; notice of discontinuation without delay", "CA-RSSSR s.12(d), (f)", "2026", "ELR", "Mission manager", "Annual review record", "Calendar set", "planned"),
-    ("R35", "Export", "Classify spacecraft, BOM, ground software and technology (ECL 1-9.A.4, 5504; USML XV / 9A515)", "GAC-ECL-GUIDE-26; US-ITAR; US-EAR", "Jan 2026 / Oct 2026", "PDR", "Compliance engineer + export office", "Classification records (Ch 8)", "E-4 origins unverified; cooler type open", "open"),
+    ("R35", "Export", "Classify spacecraft, BOM, ground software and technology (ECL 1-9.A.4, 5504; USML XV / 9A515)", "GAC-ECL-GUIDE-26; US-ITAR; US-EAR", "Jan 2026 / Oct 2026", "PDR", "Compliance engineer + export office", "Classification records (Ch 8)", "E-4 origins unverified; cooler (thermoelectric) and propulsion (iodine) closed", "open"),
     ("R36", "Export", "Export permit or exemption for shipment to the US launch site", "CA-EIPA; GAC-EBC-HB D.5", "2026", "AR", "Export office", "Permit / exemption record", "Before shipment", "planned"),
     ("R37", "Export", "US-origin content: ITAR §126.5 / EAR re-export conditions", "US-ITAR §126.5; US-EAR", "Oct 2026", "CDR", "Procurement", "Supplier classifications", "Depends on E-4", "open"),
     ("R38", "Export", "Technology releases: team members, visitors, publications, open simulator", "GAC-ECL-GUIDE-26 GTN/GSN; US-EAR Part 734", "2026", "Continuous", "Compliance engineer", "Release reviews (Ch 11)", "Simulator repository not reviewed", "planned"),
@@ -105,7 +105,7 @@ REG = [
 DR = {"R03": "L1-DR-05", "R04": "L1-DR-04", "R05": "L1-DR-03", "R06": "L1-DR-07", "R07": "L1-DR-06",
       "R08": "L1-DR-01", "R10": "L1-DR-03", "R21": "L1-DR-18", "R22": "L1-DR-15; L1-DR-17", "R23": "L1-DR-16",
       "R26": "L1-DR-19", "R27": "L1-DR-09", "R28": "L1-DR-08", "R29": "L1-DR-13", "R33": "L1-DR-20",
-      "R35": "L1-DR-10; L1-DR-11", "R38": "L1-DR-14", "R41": "L1-DR-02", "R39": "L1-DR-12"}
+      "R35": "L1-DR-10; L1-DR-11; L1-DR-21", "R38": "L1-DR-14", "R41": "L1-DR-02", "R39": "L1-DR-12"}
 FIND_CLASS = {"R06", "R07", "R08", "R21", "R27", "R28", "R29", "R35", "R38", "R41"}
 cols = ["id", "area", "obligation", "source", "as_of", "gate", "owner", "evidence", "eosat1_status", "class"]
 rows = [dict(zip(cols, r)) for r in REG]

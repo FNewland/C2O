@@ -1,0 +1,19 @@
+schema: c2o.review_pack.pack/1
+project: EOSAT-1
+review: AR
+baseline: d2-ar-2026-05-11
+date: 2026-05-11
+note: >-
+  D2 Worked Example 9B and Chapter 13 (Appendix D case D-7): the 30-line VCD sample of tool T1 at
+  the AR, its evidence records, the PFM nonconformance log (teaching counts), measured mass and EOL
+  power, and the stale-result list for the cached power-budget run.
+gates: gates_ar.yaml
+vcd: ../../../../se_trace/examples/eosat1/vcd/eosat1_vcd_ar_sample.yaml
+evidence: [../../../../se_trace/examples/eosat1/evidence/eosat1_evidence.yaml]
+budgets:
+  - ../../../../se_trace/examples/eosat1/budgets/eosat1_mass.yaml
+  - ../../../../se_trace/examples/eosat1/budgets/eosat1_power.yaml
+risks: ../risks_x09.yaml
+items: [items_ar.yaml]
+results: ../results/results_eosat1.yaml
+fail_on: [stale, outcome]

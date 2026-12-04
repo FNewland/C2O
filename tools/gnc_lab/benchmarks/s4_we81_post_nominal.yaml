@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: s4-we81-post-nominal
+title: EOSAT-1 MEKF cross-boresight sigma after update, NOMINAL
+method: c2o_gnc_lab.benchfns:gm_post_angle
+inputs:
+  arw: 1.7453292519943296e-05
+  bias_sigma: 4.886921905584123e-07
+  tau: 1800.0
+  nea: 6 arcsec
+  floor: 15.297058540778355 arcsec
+  n_average: 1
+input_dims:
+  nea: angle
+  floor: angle
+  nea_cross: angle
+  nea_roll: angle
+output_unit: arcsec
+expected: 7.29
+tolerance:
+  abs: 0.005
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md WE8.1 Table 8.1 (DARE posterior 7.29 arcsec)
+date_checked: '2026-12-04'
+status: consistency

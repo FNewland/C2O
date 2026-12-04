@@ -1,0 +1,33 @@
+schema: c2o.gnc_lab.estimator/1
+title: EOSAT-1 MEKF steady state, coast and consistency (books/S4 Chapter 8)
+note: >
+  Gyro and star-tracker models from aocs.yaml. The measurement floor is the root sum square of
+  the tracker low-frequency error and the mounting misalignment (15.30 arcsec), as the
+  simulator's MEKF and books/S4 Table 8.1 inflate R. NOMINAL uses one fix per second, FINE the
+  average of four. Knowledge limit 0.05 deg is extension E2 (AKE) of books/S4.
+gyro:
+  arw_dps_rtsec: {eosat1: aocs.sensors.gyro.arw_dps_rtsec}
+  bias_ss_dps: {eosat1: aocs.sensors.gyro.bias_ss_dps}
+  bias_tau_s: {eosat1: aocs.sensors.gyro.bias_tau_s}
+star_tracker:
+  nea_cross_arcsec: {eosat1: aocs.sensors.star_tracker.nea_cross_arcsec}
+  nea_roll_arcsec: {eosat1: aocs.sensors.star_tracker.nea_roll_arcsec}
+  lf_bias_arcsec: {eosat1: aocs.sensors.star_tracker.lf_bias_arcsec}
+  misalign_arcsec: {eosat1: aocs.sensors.star_tracker.misalign_arcsec}
+dt: "1 s"
+cases:
+  - {name: NOMINAL, n_average: 1}
+  - {name: FINE_POINT, n_average: 4}
+coast:
+  from_case: NOMINAL
+  durations: ["60 s", "300 s", "21.5 min", "35.2 min"]
+nees:
+  runs: 50
+  seed: 800
+  duration: "1200 s"
+  rate: ["0 deg/s", "0.0632 deg/s", "0 deg/s"]
+  from_case: NOMINAL
+checks:
+  max_knowledge_3sigma: "0.05 deg"
+  expected_prior_cross_arcsec: {NOMINAL: 8.13, FINE_POINT: 7.95}
+  expected_tol_pct: 0.1

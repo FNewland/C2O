@@ -8,6 +8,7 @@ components:
     name: UHF Yagi Antenna (10-element)
     manufacturer: M2 Antenna Systems
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 3
     power_w: 0
     cost_keur: 0.5
@@ -30,6 +31,7 @@ components:
     name: UHF Cross-Yagi with Rotator
     manufacturer: Wimo / SatNOGS community
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 8
     power_w: 50
     cost_keur: 2
@@ -52,6 +54,7 @@ components:
     name: VHF/UHF Turnstile (Eggbeater) Antenna
     manufacturer: M2 Antenna Systems / homebrew
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 2
     power_w: 0
     cost_keur: 0.3
@@ -74,6 +77,7 @@ components:
     name: 2.4m S-band Dish
     manufacturer: ATLAS Space Operations / RF Design
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 120
     power_w: 100
     cost_keur: 60
@@ -96,6 +100,7 @@ components:
     name: 3.7m S-band Antenna
     manufacturer: Vertex Antennentechnik
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 500
     power_w: 200
     cost_keur: 150
@@ -118,6 +123,7 @@ components:
     name: 3.7m X-band Antenna
     manufacturer: General Dynamics SATCOM
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 600
     power_w: 300
     cost_keur: 200
@@ -142,6 +148,7 @@ components:
     name: 5.4m X-band Antenna
     manufacturer: ViaSat
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 1200
     power_w: 500
     cost_keur: 400
@@ -165,6 +172,7 @@ components:
     name: 4.5m S/X Dual-Band Antenna
     manufacturer: ViaSat / Cobham
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 800
     power_w: 400
     cost_keur: 300
@@ -188,6 +196,7 @@ components:
     name: 2.4m Ka-band Antenna
     manufacturer: Viasat / EM Solutions
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 150
     power_w: 150
     cost_keur: 120
@@ -213,6 +222,7 @@ components:
     name: M2 400CP24 Circular-Polarised Yagi (395-405 MHz)
     manufacturer: M2 Antenna Systems
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 3.2
     power_w: 0
     cost_keur: 0.81          # USD 875 list
@@ -240,6 +250,7 @@ components:
     name: M2 401CP14 Circular-Polarised Yagi (400-415 MHz)
     manufacturer: M2 Antenna Systems
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 1.8
     power_w: 0
     cost_keur: 0.5           # unverified estimate
@@ -265,6 +276,7 @@ components:
     name: M2 CP Yagi for 450 MHz uplink (custom, 466CP42-class)
     manufacturer: M2 Antenna Systems
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 5.9
     power_w: 0
     cost_keur: 1.0           # unverified estimate for a custom-frequency build
@@ -294,6 +306,7 @@ components:
     name: M2 436CP42UG Circular-Polarised Yagi (430-438 MHz)
     manufacturer: M2 Antenna Systems
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 3.4
     power_w: 0
     cost_keur: 0.84          # USD 910.95 (M2) / GBP 699 (UK dealer)
@@ -321,6 +334,7 @@ components:
     name: WiMo X-Quad 70 cm (18 element, switchable polarisation)
     manufacturer: WiMo
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 1.6
     power_w: 0
     cost_keur: 0.28          # GBP 239.99
@@ -346,6 +360,7 @@ components:
     name: Yaesu G-5500DC Az/El Rotator
     manufacturer: Yaesu
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 9
     power_w: 60
     cost_keur: 0.76          # GBP 650
@@ -369,6 +384,7 @@ components:
     name: SPID RAS Az/El Rotator
     manufacturer: SPID Elektronik
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 13
     power_w: 100
     cost_keur: 1.24
@@ -394,6 +410,7 @@ components:
     name: SPID BIG-RAS Az/El Rotator (heavy duty)
     manufacturer: SPID Elektronik
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 20
     power_w: 150
     cost_keur: 1.6
@@ -415,6 +432,7 @@ components:
     name: SatNOGS Rotator v3 (open hardware)
     manufacturer: Libre Space Foundation (open source, self-built)
     category: ground_antennas
+    cgp: {status: not_listed}
     mass_kg: 5
     power_w: 30
     cost_keur: 0.4           # 300-500 USD for a v3 station (vendor FAQ estimate)

@@ -1,0 +1,11 @@
+schema: c2o.pcb.derating/1
+title: Current monitors on the 34.0 V worst-case bus (books/D4 Ch. 10 Table 10.1); fails on purpose
+note: >
+  D4 Table 10.1: the automotive INA226-Q1 (36 V common-mode maximum) fails the EEE-INST-002
+  linear 0.8 factor at 34.0 V; the INA228-Q1 (85 V) and INA901-SP (65 V) pass. This case exits 1.
+standards: [eee-inst-002, ecss]
+policy: [eee-inst-002]
+parts:
+  - {ref: INA226-Q1, family: ic_linear, ratings: {input_cm: "36 V"}, applied: {input_cm: "34.0 V"}}
+  - {ref: INA228-Q1, family: ic_linear, ratings: {input_cm: "85 V"}, applied: {input_cm: "34.0 V"}}
+  - {ref: INA901-SP, family: ic_linear, ratings: {input_cm: "65 V"}, applied: {input_cm: "34.0 V"}}

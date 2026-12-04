@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: eosat1-d3-pnp-2p5
+title: EOSAT-1 body P_NP over 2 yr, 2.5 mm Al 6061-T6 (books/D3 Table 15.2)
+method: c2o_mmod.benchfns:eosat1_d3_pnp
+inputs:
+  t_m: 2.5 mm
+input_dims:
+  t_m: length
+output_unit: ''
+expected: 0.983
+tolerance:
+  abs: 0.0005
+citation: consistency with books/D3-space-environment Ch. 15 Table 15.2 and NUMBERS R15.T (NASA-90 + Grün, D3 inputs)
+date_checked: '2026-12-04'
+status: consistency

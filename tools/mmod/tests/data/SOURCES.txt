@@ -1,0 +1,6 @@
+# Test fixtures
+
+`SIZEFLUX_SC_userguide_fig3-1.OUT` and `BFLY_SC_userguide_fig3-3.OUT` reproduce the visible rows of
+Figures 3-1 and 3-3 of Vavrin, A. B., et al., *NASA ORDEM 3.1 Software User Guide*, NASA, 2019
+(https://ntrs.nasa.gov/citations/20190033393, read 2026-12-04), typed in from the figures to test the
+readers. They are not complete ORDEM output files. US Government work.

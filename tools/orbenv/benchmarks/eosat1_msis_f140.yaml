@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: eosat1-msis-f140-513
+title: "EOSAT-1 lifetime from 513 km, NRLMSIS 2.1 global mean, sustained F10.7 140, B 77.9, r_ref 6366.1 km"
+method: c2o_orbenv.benchfns:eosat1_msis_lifetime
+inputs: {h0: "513 km", B: 77.9, f107: 140.0, r_ref: "6366.1 km"}
+input_dims: {h0: length, r_ref: length}
+output_unit: ""
+expected: 5.28
+tolerance: {abs: 0.005}
+citation: "consistency with books/D3 NUMBERS R14.12 (5.28 yr; ch14_lifetime.out.json 5.2843)"
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,188 @@
+# c2o_harness : chaînes destinées à l'utilisateur (français, usage canadien, terminologie de la
+# collection : harnais, toron, conducteur, connecteur, broche, télémesure, télécommande,
+# détarage, seuil de déclenchement, délestage, masse, blindage, métallisation, isolement).
+harness.checks: Vérifications
+harness.findings: Constats
+harness.result: Résultat
+harness.pass: conforme
+harness.fail: ÉCHEC
+harness.note: remarque
+harness.written: "écrit : {path}"
+harness.wireviz.ran: "WireViz exécuté ({version}), code de sortie {rc}"
+harness.wireviz.missing: "WireViz ou Graphviz introuvable dans le PATH : le fichier YAML de WireViz est écrit, aucun dessin n'est produit (pip install wireviz; apt install graphviz)"
+harness.to_confirm: "[À CONFIRMER] une valeur de statut C est utilisée : la confirmer avant qu'un volume ne cite le résultat"
+harness.engineering_estimate: estimation d'ingénierie
+
+harness.axis.x: "X corps (m)"
+harness.axis.y: "Y corps (m)"
+harness.axis.z: "Z corps (m)"
+harness.axis.title: "Tronc du harnais et équipements (l'épaisseur du trait croît avec le nombre de conducteurs du toron)"
+
+harness.table.icd: Contrôle des interfaces électriques (signaux)
+harness.table.connectors: Connecteurs
+harness.table.pins: Affectation des broches
+harness.table.wiring: Liste de câblage (broche à broche)
+harness.table.nets: Calibre, chute de tension, pertes et détarage par signal
+harness.table.mass: Bilan de masse
+harness.table.bundles: Nombre de conducteurs par tronçon du tronc
+harness.table.lines: Lignes de distribution de puissance
+harness.table.resistance: Résistance du cuivre par mètre
+harness.table.bundle: Détarage en toron
+harness.table.ait: Tableau d'essais du harnais
+
+harness.col.net: Signal
+harness.col.type: Type
+harness.col.ends: Extrémités
+harness.col.class: Classe
+harness.col.i_worst_A: Courant au pire cas (A)
+harness.col.trip_A: Déclenchement (A)
+harness.col.contacts_per_role: Contacts par rôle de conducteur
+harness.col.twisted: Torsadé
+harness.col.shielded: Blindé
+harness.col.source: Source
+harness.col.connector: Connecteur
+harness.col.family: Famille
+harness.col.contacts: Contacts
+harness.col.used: Utilisés
+harness.col.spare: De réserve
+harness.col.keepout: Laissés libres
+harness.col.status: État
+harness.col.pin: Broche
+harness.col.role: Rôle
+harness.col.wire: Fil
+harness.col.from: De
+harness.col.to: À
+harness.col.awg: AWG
+harness.col.colour: Couleur
+harness.col.length_m: Longueur (m)
+harness.col.bundle_n: N du toron
+harness.col.pair_shield: Paire / blindage
+harness.col.governs: Fixé par
+harness.col.i_wire_A: Courant par fil (A)
+harness.col.derated_A: Détaré (A)
+harness.col.drop_mV: Chute (mV)
+harness.col.alloc_mV: Allocation (mV)
+harness.col.loss_mW: Pertes (mW)
+harness.col.loss_dB: Pertes (dB)
+harness.col.item: Élément
+harness.col.kg: kg
+harness.col.edge: Tronçon du tronc
+harness.col.conductors: Conducteurs
+harness.col.line: Ligne
+harness.col.power_W: Puissance (W)
+harness.col.v_worst_V: Bus au pire cas (V)
+harness.col.i_28V_A: Courant à 28 V (A)
+harness.col.trip_over_i28: Déclenchement / I à 28 V
+harness.col.trip_over_worst: Déclenchement / I au pire cas
+harness.col.drop_mV_awg: "Chute AWG {awg} (mV)"
+harness.col.mohm_per_m_T: "mΩ/m à {t} °C"
+harness.col.case: Cas
+harness.col.single_A: Fil seul (A)
+harness.col.bundle_factor: Facteur de toron
+harness.col.rating_factor: Facteur de classe thermique
+harness.col.trips_above: Déclenchements au-dessus du courant détaré
+harness.col.id: Identifiant
+harness.col.kind: Essai
+harness.col.limit: Limite
+harness.col.unit: Unité
+harness.col.method: Méthode
+harness.col.clause: Clause
+
+harness.gov.max_awg: le calibre le plus fin admis
+harness.gov.current: le détarage en courant
+harness.gov.drop: la chute de tension
+harness.gov.coax: câble coaxial
+harness.gov.NONE: rien (aucun calibre candidat ne convient)
+harness.term.both_ends: aux deux extrémités
+harness.term.single_end: à une extrémité
+
+harness.chk.rf_loss: "{net} : pertes de la liaison RF dans l'allocation"
+harness.chk.rf_loss.d: "{loss} dB <= {alloc} dB ({len} m de câble coaxial et deux connecteurs)"
+harness.chk.gauge: "{net} : calibre trouvé ({awg} AWG, fixé par {governs})"
+harness.chk.gauge.d: "courant par fil {i} A, détaré {der} A, N du toron {n}"
+harness.chk.drop: "{net} : chute de tension aller-retour dans l'allocation"
+harness.chk.drop.d: "{drop} mV <= {alloc} mV"
+harness.chk.trip: "{net} : seuil de déclenchement de {trip} A coordonné avec le fil"
+harness.chk.trip.d: "courant détaré {der} A ({std}, fil de classe {rating} °C, N du toron {n})"
+harness.chk.wire_v: "{net} : détarage en tension du fil ({std})"
+harness.chk.wire_v_msfc.d: "tenue diélectrique du fil {got} V >= {need} V (2 x {v} V) [À CONFIRMER : caractéristiques du fil]"
+harness.chk.wire_v_ecss.d: "{v} V <= {lim} V (50 % de {rating} V) [À CONFIRMER : caractéristiques du fil]"
+harness.chk.length: "{net} : longueur dans la limite de l'interface"
+harness.chk.length.d: "{len} m <= {lim} m"
+harness.chk.pins: "{ref} : affectation des broches ({fam} {size})"
+harness.chk.pins.d: "{used} utilisés, {spare} de réserve, {ko} laissés libres"
+harness.chk.pins_bad.d: "{problems}"
+harness.chk.sep: "{ref} : alimentation et retour séparés (ECSS-Q-ST-30-11C 6.11.3a), paires sur des contacts voisins"
+harness.chk.sep.d: "aucun contact d'alimentation ne touche un contact de retour; chaque paire est sur des contacts voisins"
+harness.chk.sep_bad.d: "{problems}"
+harness.chk.contact_v: "{ref} : tension de service des contacts"
+harness.chk.contact_v.d: "{v} V <= {lim} V (25 % de la tenue diélectrique de {dwv} V)"
+harness.chk.contact_i: "{ref} : détarage en courant des contacts"
+harness.chk.contact_i_ecss.d: "{i} A <= {lim} A (ECSS-Q-ST-30-11C Rev.2, tableau 6-10 : 50 % de {rating} A)"
+harness.chk.contact_i_msfc.d: "{i} A <= {lim} A (MSFC-STD-3012A, annexe A : le plus faible du détarage du fil et du courant assigné de {rating} A du contact)"
+harness.chk.contact_awg: "{ref} : calibre de fil accepté par le contact"
+harness.chk.contact_awg.d: "fil le plus gros {awg} AWG, le contact accepte jusqu'à {max} AWG [À CONFIRMER : référence du contact]"
+harness.chk.cap_cc: "{net} : capacité entre conducteurs (ECSS-E-ST-50-14C)"
+harness.chk.cap_cs: "{net} : capacité conducteur-blindage (ECSS-E-ST-50-14C)"
+harness.chk.cap.d: "{c} pF <= {lim} pF ({len} m x {cp} pF/m, estimation d'ingénierie)"
+harness.chk.spg: "Masse en un point unique : une seule liaison du retour à la structure"
+harness.chk.spg.d: "liaison de masse sur {units} (livre S3 §10.4, schéma hybride)"
+harness.chk.iso: "Chaque autre équipement garde son retour d'alimentation isolé de son boîtier"
+harness.chk.iso.d: "{n} équipements isolés (livre S3 §10.4.2)"
+harness.chk.iso_bad.d: "non isolés : {units}"
+harness.chk.ret: "{net} : fil de retour dédié jusqu'à la source"
+harness.chk.ret.d: "l'alimentation et le retour forment une paire entre les mêmes connecteurs"
+harness.chk.mass: "Masse du harnais sous le maximum fixé"
+harness.chk.mass.d: "{m} kg <= {max} kg"
+harness.chk.expected: "Concorde avec la valeur attendue de {name}"
+harness.chk.expected.d: "{got} contre {want} (tolérance {tol}) {src}"
+harness.chk.drop_all: "Chaque ligne dans l'allocation de chute de tension au calibre le plus fin"
+harness.chk.drop_all.d: "{worst} mV <= {alloc} mV ({awg} AWG)"
+harness.chk.trips_wire: "Seuils de déclenchement au plus égaux au courant détaré du fil (fil de classe {rating} °C)"
+harness.chk.trips_wire.d: "au-dessus de {der} A : {lines} ({clause})"
+
+harness.pb.coax_many: "un connecteur coaxial porte un seul conducteur, {n} demandés"
+harness.pb.no_legal: "{net}.{role} : plus aucun contact admissible"
+harness.pb.pair_roles: "{net} : une paire demande deux rôles"
+harness.pb.no_pair: "{net} : plus deux contacts libres voisins"
+harness.pb.no_contact: "{net}.{role} : plus aucun contact libre"
+harness.pb.spare: "{have} contacts de réserve, {need} exigés"
+harness.pb.touch: "contacts {p} et {q} : alimentation et retour se touchent"
+harness.pb.pair_apart: "contacts {p} et {q} : paire sur des contacts non voisins"
+
+harness.f.trip: "{net} : le seuil de déclenchement de {trip} A dépasse le courant détaré de {der} A de son conducteur de {awg} AWG dans un toron de {n}; un courant de défaut entre les deux n'est pas éliminé (livre D4, constat D4-DR-13)."
+harness.f.rf: "{net} : les pertes de {loss} dB sur {len} m de câble coaxial et deux connecteurs dépassent l'allocation de {alloc} dB (livre S8, extensions E4 et E10 : parcours de moins de 0.3 m); déplacer l'émetteur-récepteur ou l'antenne, ou revoir l'allocation."
+harness.f.shield: "{net} ({type}) : la règle du projet raccorde les blindages {rule}; ECSS-E-ST-50-14C demande les deux extrémités à la structure pour cette interface ({source})."
+harness.note.bus: "{n} nœuds en guirlande, longueur totale du bus {len} m, terminaison de 120 ohms aux deux bouts"
+
+harness.ait.heading: "Tableau d'essais du harnais : {name}"
+harness.ait.why.std: "NASA-STD-8739.4A 18.3.4a {v} V {form}"
+harness.ait.why.conn: "tenue diélectrique du connecteur {fam} {v} V {form}{conv}"
+harness.ait.why.wire: "tenue diélectrique du fil {v} V {form}{conv}"
+harness.ait.why.conv: " (déduite de la valeur assignée en ca efficace x racine de 2)"
+harness.ait.u.ohm_max: ohm max.
+harness.ait.u.ohm_min: ohm min.
+harness.ait.u.A_max: A max.
+harness.ait.u.continuity: continuité
+harness.ait.title: Tableau d'essais du harnais
+harness.ait.order: "Ordre des essais du harnais (NASA-STD-8739.4A 18.3.2) : {order}"
+harness.ait.dwv: "Niveaux d'essai de tenue diélectrique (nombre de lignes) : {v}{form}"
+harness.ait.note: "Les essais de continuité, de tenue diélectrique et de résistance d'isolement se font sur le harnais non accouplé; les essais de métallisation et d'isolement après l'intégration (livre V1 §8.2), puis de nouveau après les essais de vibration et de cyclage thermique."
+harness.ait.kind.continuity: continuité
+harness.ait.kind.dwv: tenue diélectrique
+harness.ait.kind.ir: résistance d'isolement
+harness.ait.kind.bond: métallisation
+harness.ait.kind.isolation: isolement
+harness.ait.m.continuity: "résistance en quatre fils par boîtiers d'éclatement aux deux extrémités"
+harness.ait.m.shield: "blindage au capot arrière à l'extrémité ou aux extrémités de raccordement"
+harness.ait.m.dwv: "{v} V {form}, montée >= {ramp} V/s, >= {dwell} s (limité par {why})"
+harness.ait.m.ir: "{v} V cc, lecture stabilisée, <= {t} s"
+harness.ait.m.bond: "milliohmmètre en quatre fils"
+harness.ait.m.iso: "mégohmmètre, <= {v} V"
+harness.ait.t.rest: "tous les autres conducteurs, blindages et corps de connecteurs"
+harness.ait.t.structure: structure
+harness.ait.i.shield: "blindage {id}"
+harness.ait.i.case: "boîtier de {u}"
+harness.ait.i.ret_case: "retour d'alimentation de {u} au boîtier"
+harness.ait.i.spg_open: "retour primaire à la structure, liaison de masse ouverte"
+harness.ait.i.spg_closed: "liaison de masse en un point unique fermée"

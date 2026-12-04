@@ -1,0 +1,19 @@
+schema: c2o.pcb.powertree/1
+title: EOSAT-1 OBC board power tree, core regulator options (books/S6 Ch. 13 WE13.2)
+note: >
+  S6 WE13.2 [ASSUMPTION there: a representative point-of-load chain]: bus buck to 3.3 V at
+  85 %, then the GR712RC 1.8 V core by an LDO (option A, this file) or a second buck (option B,
+  obc_powertree_buck.yaml). Core 15 mW/MHz x 80 MHz + 50 mW static = 1.25 W; 3.3 V rail I/O
+  0.25 W and memories and transceivers 0.40 W. Board allocation 3 W (tcs.yaml / eps.yaml).
+source:
+  net: VBUS
+  min: {eosat1: "subsystems/eps.yaml:battery.soc_0_v"}
+  nom: {eosat1: "subsystems/eps.yaml:battery.voltage_nom", unit: V}
+  max: {eosat1: "simulation.yaml:eps.bus_protection.ov_v"}
+elements:
+  - {name: buck33, type: buck, from: VBUS, to: V3V3, v_out: "3.3 V", efficiency: 0.85}
+  - {name: io, type: load, from: V3V3, power: "0.25 W", note: "GR712RC I/O"}
+  - {name: mem_xcvr, type: load, from: V3V3, power: "0.40 W", note: "SDRAM, PROM, transceivers"}
+  - {name: ldo18, type: ldo, from: V3V3, to: V1V8, v_out: "1.8 V", i_rating: "1.5 A"}
+  - {name: core, type: load, from: V1V8, power: "1.25 W", note: "GR712RC core at 80 MHz"}
+budget: {input_power: "3.0 W", at: nom}

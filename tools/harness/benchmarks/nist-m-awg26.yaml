@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: nist-m-awg26
+title: Copper mass, AWG 26 (kg/km)
+method: c2o_harness.benchfns:copper_kg_per_km
+inputs:
+  awg: 26
+output_unit: ''
+expected: 1.14
+tolerance:
+  abs: 0.005
+citation: 'NIST Handbook 100, Copper Wire Tables (1966), Table 12 (kilograms per kilometer,
+  AWG 26: 1.14)'
+url: https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+date_checked: '2026-12-04'
+status: V
+note: density 8.89 g/cm3 x AWG area; tolerance = rounding

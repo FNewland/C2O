@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: sturesson-gr712rc-mbe-4e-13
+title: GR712RC register file and cache multiple-bit error rate, GEO (SEU 5.8e-7 /device/s, 34 816 words, 0.5 s)
+method: c2o_fpga_flow.benchfns:mbe_per_day
+inputs: {seu_rate_per_s: 5.8e-7, words: 34816, t_access_s: 0.5, convention: pair_bound}
+expected: 4.0e-13
+tolerance: {abs: 0.5e-13}
+citation: 'F. Sturesson, J. Gaisler, R. Ginosar and T. Liran, "Radiation Characterization of a Dual Core LEON3-FT Processor", RADECS 2011 proceedings, Eq. (1) and Table III (predicted MBE rate 4e-13 errors/device/day)'
+url: https://www.ee.technion.ac.il/~ran/papers/RADECS2011RadiationGR712RC.pdf
+date_checked: 2026-12-04
+status: V
+note: "Computed 4.17e-13 with the paper's bound SEU^2 t_acc / N. The tool's Poisson word model (convention poisson) gives 2.09e-13, half of it: the paper omits the 1/2 of the pair term (S6 Ch 8 section 8.2 says the same)."

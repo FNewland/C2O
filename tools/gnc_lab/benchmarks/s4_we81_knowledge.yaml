@@ -1,0 +1,24 @@
+schema: c2o.benchmark/1
+id: s4-we81-knowledge-3sigma
+title: EOSAT-1 knowledge 3 sqrt(tr P), NOMINAL (deg)
+method: c2o_gnc_lab.benchfns:gm_knowledge_3sigma
+inputs:
+  arw: 1.7453292519943296e-05
+  bias_sigma: 4.886921905584123e-07
+  tau: 1800.0
+  nea_cross: 6 arcsec
+  nea_roll: 40 arcsec
+  n_average: 1
+  floor: 15.297058540778355 arcsec
+input_dims:
+  nea: angle
+  floor: angle
+  nea_cross: angle
+  nea_roll: angle
+output_unit: deg
+expected: 0.0143
+tolerance:
+  abs: 5.0e-05
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md WE8.1 (knowledge 3 sigma 0.0143 deg; simulator manual ~0.015 deg)
+date_checked: '2026-12-04'
+status: consistency

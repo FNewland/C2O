@@ -1,0 +1,20 @@
+schema: c2o.data_manifest/1
+note: Data files of c2o_review_pack. tests/test_review_pack_cases_cli.py checks these hashes; regenerate them only
+  together with a deliberate change of the file.
+files:
+- file: reviews.yaml
+  source: "books/D2 Appendix E Table E.2 (ECSS-M-ST-10C Rev.1 \xA74.4.3; NPR 7123.1D App. G)"
+  licence: CC BY 4.0 (D2 text) / MIT
+  sha256: e9d30c17f4c4e94cc94e4cb970c6da1d5c31936bab1447b6378cdc17a0e46975
+- file: rid_fields.yaml
+  source: ECSS-M-ST-10-01C Annex B as listed in books/D2 Chapter 9 Table 9.1
+  licence: MIT (field names cited; no table reproduced)
+  sha256: 308204649ad6817f18d4034cb608a71c599ff51329c2b54022496f6ef2ae2f49
+- file: schemes/d1_5x5.yaml
+  source: "books/D1 \xA715.2 bands as quoted in books/D2 Chapter 10"
+  licence: MIT
+  sha256: 6e7bca0295ccd65243105e240792e5e1253535a6929bc07fc5b21c572f6675dc
+- file: schemes/ecss_m_st_80c_example.yaml
+  source: ECSS-M-ST-80C (31 July 2008) Figures 5-4 to 5-6
+  licence: MIT (example scheme cited)
+  sha256: 15aff15779b3e7f072bc47c59474dff02dc8069fbc20d56b9abede29beedd428

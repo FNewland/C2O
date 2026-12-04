@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: s7-tc17-1-crc
+title: "EOSAT-1 TC[17,1], APID 1, seq 1 -> 18 01 C0 01 00 04 20 11 01 7A 41 (CRC 0x7A41)"
+method: c2o_fsw_sil.benchfns:tc_crc
+inputs: {apid: 1, service: 17, subtype: 1, seq: 1, profile: eosat1}
+output_unit: ""
+expected: 31297
+tolerance: {abs: 0}
+citation: "consistency with books/S7-flight-software NUMBERS.md 5-1 (octets from the simulator's build_tc_packet)"
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,35 @@
+schema: c2o.mmod.risk/1
+title: EOSAT-1 MMOD risk, books/D3 Ch. 15 worked example (section 15.6)
+note: >
+  Reproduces D3 Tables 15.1 and 15.2, R15.8-R15.10 with D3's inputs and method
+  (separable meteoroid angles, per-face shielding on D3's grid). Altitude is the mean
+  WGS-84 geodetic altitude of the TLE track (D3 NUMBERS H1); S is the 13-month mean
+  F10.7 observed 2025-08..2026-08 from the GFZ file (D3 R15.4).
+orbit:
+  altitude: "505.8 km"
+  inclination: {eosat1: "orbit.yaml:inclination_deg"}
+  year: 2027
+  solar_flux_sfu: 139.31898734177216
+exposure: "2 yr"                       # active phase, prop.yaml
+geometry: eosat1                       # geometry.yaml, NOMINAL attitude: +X ram, -Z nadir
+wall:
+  material: al6061-t6                  # [ASSUMPTION] rho 2.70 g/cm3, BHN 95, C_t 5.1 km/s
+  thickness: ["0.5 mm", "1 mm", "1.5 mm", "1.88 mm", "2 mm", "2.5 mm", "3 mm", "4 mm"]
+debris:
+  model: nasa90
+  speed: "10 km/s"                     # [ASSUMPTION] mean relative speed
+  density: "2.8 g/cm3"
+  azimuth_half_width: "90 deg"         # [ASSUMPTION] horizontal, uniform within +-90 deg of ram
+meteoroids:
+  speed: "20 km/s"
+  density: "1.0 g/cm3"
+  mass_density: spenvis_piecewise
+  focusing: spenvis
+  angle: separable                     # D3's method; 'joint' (default) is exact, +1.5 % N at 1.5 mm
+  shielding: grid
+outputs:
+  pnp_target: 0.99
+  wing_thresholds: ["0.1 mm", "1 mm"]
+  impact_thresholds: ["1 mm", "1 cm", "10 cm"]
+checks:
+  pnp_min: {value: 0.9, thickness: "1.5 mm"}

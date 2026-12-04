@@ -1,0 +1,36 @@
+schema: c2o.fsw_sil.compat/1
+title: "EOSAT-1 PUS dialect: published vectors, the two profiles, spacepackets cross-check"
+source: >-
+  S7 NUMBERS 5-1 and 5-27 (octets from the simulator's own builders); spacepackets documentation examples
+  (PUS-C ping TC and reply); ECSS-E-ST-70-41C 7.4.3.1 / 7.4.4.1 for the PUS-C header layout.
+spacepackets: true
+findings: true
+vectors:
+  - name: "TC[17,1] EOSAT-1 (S7 5-1)"
+    build: {tc: CONNECTION_TEST, apid: 1, seq: 1, profile: eosat1}
+    expect_hex: "18 01 C0 01 00 04 20 11 01 7A 41"
+  - name: "TM[3,25] SID 11 beacon (S7 5-27)"
+    build: {kind: hk, sid: 11, apid: 2, seq: 1, obt: 849312000.5, profile: eosat1,
+            values: {0x0100: 29.6, 0x0101: 63.4, 0x0300: 0, 0x030A: 2, 0x0311: 0, 0x030C: 0, 0x0516: 1}}
+    expect_hex: "08 02 C0 01 00 16 10 03 19 32 9F 79 00 80 00 00 0B 0B 90 18 C4 00 00 02 00 00 01 3D 15"
+  - name: "TC[17,1] PUS-C (spacepackets example)"
+    build: {kind: tc, service: 17, subtype: 1, apid: 1, seq: 0, profile: pus-c}
+    expect_hex: "18 01 C0 00 00 06 2F 11 01 00 00 16 1D"
+  - name: "TM[17,2] PUS-C, no time (spacepackets example)"
+    build: {kind: tm, service: 17, subtype: 2, apid: 1, seq: 0, profile: pus-c-notime}
+    expect_hex: "08 01 C0 00 00 08 20 11 02 00 00 00 00 86 D7"
+  - name: "TM[1,1] for TC seq 100 (EOSAT-1)"
+    build: {kind: s1, subtype: 1, tc_apid: 1, tc_seq: 100, apid: 1, seq: 7, obt: 838137600.0, profile: eosat1}
+    expect_len: 21
+    expect: {service: 1, subtype: 1}
+  - name: "HK_REQUEST(sid=1) EOSAT-1"
+    build: {tc: HK_REQUEST, args: {sid: 1}, apid: 1, seq: 2, profile: eosat1}
+    expect_len: 13
+  - name: "EOSAT-1 TM read with the PUS-C profile shows PUS-01"
+    parse_hex: "08 02 C0 01 00 16 10 03 19 32 9F 79 00 80 00 00 0B 0B 90 18 C4 00 00 02 00 00 01 3D 15"
+    profile: pus-c
+    expect_problems: ["TM PUS version 1, profile pus-c expects 2"]
+  - name: "Corrupted CRC is detected"
+    parse_hex: "18 01 C3 F0 00 04 20 11 01 00 00"
+    profile: eosat1
+    expect_problems: ["CRC mismatch"]

@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: ecss-70-41a-crc-4
+title: "CRC-16 verification sequence 4 (data 14 56 F8 9A 00 01 -> 0x7FD5)"
+method: c2o_fsw_sil.benchfns:crc16_hex
+inputs: {data_hex: "1456f89a0001"}
+output_unit: ""
+expected: 32725
+tolerance: {abs: 0}
+citation: "ECSS-E-70-41A (30 January 2003), Annex A.1.5 verification data: 14 56 F8 9A 00 01 -> CRC 7FD5 (polynomial x^16+x^12+x^5+1, preset all ones)"
+url: "https://redmine.oas.inaf.it/attachments/download/416/ECSS-E-70-41A(30Jan2003)-PUS.pdf"
+date_checked: 2026-12-04
+status: V
+note: "Expected value is 0x7FD5 written as a decimal integer."

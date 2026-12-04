@@ -1,0 +1,27 @@
+schema: c2o.review_pack.pack/1
+project: EOSAT-1
+review: PDR
+baseline: d2-pdr-2024-07-15
+date: 2024-07-15
+note: >-
+  D2 Chapter 9 Worked Example 9A (Appendix D case D-6). Margins are evaluated from tool T1's EOSAT-1
+  budget files at Phase B; the requirement status is D2's E9-1 teaching data set (205 requirements),
+  which exists only as counts.
+gates: gates_pdr_d1.yaml
+requirement_status:
+  source: "books/D2 analysis/ch09_reviews.py (9A), E9-1"
+  kind: assumed
+  basis: "[ASSUMPTION D2 E9-1] requirement status at PDR"
+  n: 205
+  by_level: {MR: 10, SR: 50, SSR: 100, IR: 25, OR: 20}
+  sr_without_child: 6
+  without_method: 9
+  tbd: 11
+  tbc: 7
+budgets:
+  - ../../../../se_trace/examples/eosat1/budgets/eosat1_mass.yaml
+  - ../../../../se_trace/examples/eosat1/budgets/eosat1_power.yaml
+  - ../../../../se_trace/examples/eosat1/budgets/eosat1_dv.yaml
+risks: ../risks_x09.yaml
+items: [items_pdr.yaml]
+rid_closure: {tau_minor: 6, tau_major: 14, horizon: 35, unit: weeks}

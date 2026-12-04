@@ -1,0 +1,37 @@
+schema: c2o.orbenv.lifetime/1
+title: EOSAT-1 natural decay lifetime and drag make-up (books/D3 Ch. 14)
+note: >
+  B = m/(C_D A) = 77.9 kg/m2 from the decay-method comment of subsystems/prop.yaml; 21 kg/m2 is the
+  S5 orbit-mean case with Sun-tracking wings (S5 NUMBERS finding 1). r_ref = a - h_mean =
+  6871.9 - 505.8 km maps geodetic height to semi-major axis (D3 Ch. 14). Ap 15 [ASSUMPTION].
+  Cycle 26 = Cycle 24 observed shifted +22 yr [ASSUMPTION, D3].
+start: "2026-08-20T12:00:00Z"
+h0: ["513 km", "505.8 km"]
+ballistic_coefficients_kg_m2: [77.9, 21.0]
+r_ref: "6366.1 km"
+density: table
+h_end: "120 km"
+dh_step: "0.5 km"
+scenarios:
+  F70: 70
+  F140: 140
+  F200: 200
+  pred: {swpc: predicted_f10.7, after: analogue}
+  high75: {swpc: high75_f10.7, after: analogue}
+  low75: {swpc: low75_f10.7, after: analogue}
+  pred_weak26: {swpc: predicted_f10.7, after: 70}
+closed_form: {altitude: "505.8 km", f107: 140, ballistic_coefficient_kg_m2: 77.9}
+targets:
+  - {lifetime: "5 yr", scenario: F70}
+  - {lifetime: "25 yr", scenario: F70}
+  - {lifetime: "5 yr", scenario: F140}
+makeup:
+  track: {orbit: eosat1, hours: 24, step: "30 s"}
+  source: file
+  file: eosat1_msis_track.csv
+  f107: [70, 140, 200]
+  a: "6871.9 km"
+spacecdf: {mass: "12.4 kg", area: "0.07235 m2", cd: 2.2, scenarios: [nominal, weak]}   # B = 77.9 kg/m2; SpaceCDF uses R = WGS-84 + h, Ap 12, to 150 km
+checks:
+  max_lifetime: "25 yr"           # ISO 24113 / IADC 25-year guideline, natural decay
+  scenarios: [pred, high75, low75]

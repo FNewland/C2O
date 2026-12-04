@@ -3,6 +3,7 @@ components:
     name: M3 Fastener Kit (stainless, 50pc)
     manufacturer: Bossard
     category: mechanical_hardware
+    cgp: {status: not_listed}
     mass_kg: 0.030
     power_w: 0.0
     cost_keur: 0.1
@@ -14,6 +15,7 @@ components:
     name: M2.5 Fastener Kit (50pc)
     manufacturer: Bossard
     category: mechanical_hardware
+    cgp: {status: not_listed}
     mass_kg: 0.015
     power_w: 0.0
     cost_keur: 0.1
@@ -25,6 +27,7 @@ components:
     name: PCB Standoff Kit (aluminum, 20pc)
     manufacturer: RAF Electronic
     category: mechanical_hardware
+    cgp: {status: not_listed}
     mass_kg: 0.020
     power_w: 0.0
     cost_keur: 0.2
@@ -36,6 +39,7 @@ components:
     name: Reaction Wheel Vibration Isolator Set
     manufacturer: Moog CSA
     category: mechanical_hardware
+    cgp: {status: not_listed, note: "passive isolator; active vibration suppression would be USML XV(e)(5) if US-origin"}
     mass_kg: 0.040
     power_w: 0.0
     cost_keur: 5
@@ -50,6 +54,7 @@ components:
     name: Antenna Deployment Hinge
     manufacturer: Haigh-Farr
     category: mechanical_hardware
+    cgp: {status: not_listed}
     mass_kg: 0.015
     power_w: 0.0
     cost_keur: 2
@@ -61,6 +66,7 @@ components:
     name: Solar Panel Deployment Hinge
     manufacturer: Glenair
     category: mechanical_hardware
+    cgp: {status: not_listed}
     mass_kg: 0.030
     power_w: 0.0
     cost_keur: 4
@@ -72,6 +78,7 @@ components:
     name: Burn Wire Release Mechanism
     manufacturer: TiNi Aerospace
     category: mechanical_hardware
+    cgp: {status: not_listed}
     mass_kg: 0.005
     power_w: 0.0
     cost_keur: 1.5

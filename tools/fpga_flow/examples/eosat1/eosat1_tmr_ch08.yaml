@@ -1,0 +1,10 @@
+schema: c2o.fpga_flow.tmr/1
+title: "TMR of OBC modules and registers (S6 Ch 8)"
+note: "Module and voter rates are the placeholders of S6 EXTENSION E12 [ASSUMPTION], to be replaced by D4's parts count."
+module_rate: "2000 FIT"
+voter_rate: "100 FIT"
+mission: {eosat1: "subsystems/eps.yaml:array_losses.design_life_years"}
+betas: [0.01, 0.05, 0.1]
+register: {upset_rate_per_bit: "4.15e-7 /day", clock: "80 MHz"}
+partitioned: {r0: 0.36787944117144233, modules: [1, 60, 67, 1000], voter_reliability: 0.999, target: 0.95}
+monte_carlo: {runs: 400000, seed: 7}

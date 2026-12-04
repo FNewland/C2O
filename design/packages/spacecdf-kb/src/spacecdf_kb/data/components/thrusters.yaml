@@ -8,6 +8,7 @@ components:
     name: MiPS (Micro Propulsion System)
     manufacturer: VACCO Industries
     category: thruster
+    cgp: {status: to_verify, note: "R-236fa stored as a liquid: 1-9.A.6.f may apply (CGP review question C2); US origin, cold gas, not 9A515.h"}
     type: cold_gas
     mass_kg: 0.480
     power_w: 1.0
@@ -26,6 +27,7 @@ components:
     name: NanoProp 3U
     manufacturer: GomSpace
     category: thruster
+    cgp: {status: to_verify, note: "butane stored as a liquid: 1-9.A.6.f may apply (CGP review question C2)"}
     type: cold_gas
     mass_kg: 0.310
     power_w: 2.0
@@ -40,29 +42,37 @@ components:
       propellant: butane
     notes: Four-thruster butane cold gas system for CubeSats
 
+  # Corrected 2026-12-04 (controlled-goods screening): this entry was typed cold_gas with nitrogen
+  # propellant, 1.2 kg, 0.010 N and 65 s, which matches no HPGP product. HPGP is ECAPS's ADN-based
+  # LMP-103S family. Values below are ECAPS's 100 mN HPGP thruster as listed on SatNow
+  # (https://satnow.com/products/thrusters/ecaps/36-1262-100mn-hpgp, read 2026-12-04): thrust
+  # 0.03-0.1 N, Isp 196-209 s, thruster mass 0.040 kg, 6.3-8 W, 9 V; TRL 9 per satsearch
+  # (https://satsearch.co/products/ecaps-100-m-n-hpgp-thruster). Total impulse and heritage are not
+  # published there (null / empty). The id is kept so existing studies still resolve.
   - id: thr-bradford-hpgp01
-    name: HPGP-01
-    manufacturer: Bradford Space
+    name: 100 mN HPGP
+    manufacturer: ECAPS (Oak Universe; formerly Bradford ECAPS)
     category: thruster
-    type: cold_gas
-    mass_kg: 1.2
-    power_w: 5.0
+    cgp: {status: controlled_good, schedule: "s. 5; s. 4(2)(a)", ecl: "6-4.C.4.b.2 (ADN, LMP-103S); 6-3.A.8 (tank); 1-9.A.5 / 1-9.A.6.f (module with propellant management)"}
+    type: monopropellant
+    mass_kg: 0.040
+    power_w: 8.0
     cost_keur: 75
-    trl: 8
-    heritage_missions:
-      - PRISMA
+    trl: 9
+    heritage_missions: []
     performance:
-      isp_s: 65
-      thrust_n: 0.010
-      total_impulse_ns: 120
-      propellant: nitrogen
-    notes: SmallSat cold-gas thruster
+      isp_s: 209
+      thrust_n: 0.100
+      total_impulse_ns: null
+      propellant: LMP-103S (ADN-based)
+    notes: ECAPS 100 mN HPGP green monopropellant thruster (thrust 0.03-0.1 N, Isp 196-209 s); thruster only, no tank or valves. Cost is an estimate
 
   # --- Monopropellant ---
   - id: thr-aerojet-mr103
     name: MR-103G
     manufacturer: Aerojet Rocketdyne
     category: thruster
+    cgp: {status: controlled_good, schedule: "s. 5; s. 4(2)(a)", ecl: "6-4.C.2.a (hydrazine); 6-3.A.8 (tank); 1-9.A.5 / 1-9.A.6.f (module with propellant management)", note: "US origin, below 667.23 N: ECCN 9A515.h, not USML XV(e)(12)"}
     type: monopropellant
     mass_kg: 0.33
     power_w: 12.0
@@ -83,6 +93,7 @@ components:
     name: MR-111G
     manufacturer: Aerojet Rocketdyne
     category: thruster
+    cgp: {status: controlled_good, schedule: "s. 5; s. 4(2)(a)", ecl: "6-4.C.2.a (hydrazine); 6-3.A.8 (tank); 1-9.A.5 / 1-9.A.6.f (module with propellant management)", note: "US origin, below 667.23 N: ECCN 9A515.h, not USML XV(e)(12)"}
     type: monopropellant
     mass_kg: 0.37
     power_w: 13.0
@@ -102,6 +113,7 @@ components:
     name: 1N HPGP
     manufacturer: Bradford Space (Nammo heritage)
     category: thruster
+    cgp: {status: controlled_good, schedule: "s. 5; s. 4(2)(a)", ecl: "6-4.C.4.b.2 (ADN, LMP-103S class); 6-3.A.8 (tank); 1-9.A.5 / 1-9.A.6.f (module with propellant management)"}
     type: monopropellant
     mass_kg: 0.42
     power_w: 15.0
@@ -121,6 +133,7 @@ components:
     name: MONARC-22
     manufacturer: Moog
     category: thruster
+    cgp: {status: controlled_good, schedule: "s. 5; s. 4(2)(a)", ecl: "6-4.C.2.a (hydrazine); 6-3.A.8 (tank); 1-9.A.5 / 1-9.A.6.f (module with propellant management)", note: "US origin, below 667.23 N: ECCN 9A515.h, not USML XV(e)(12)"}
     type: monopropellant
     mass_kg: 0.70
     power_w: 14.0
@@ -141,6 +154,7 @@ components:
     name: NANO R3
     manufacturer: Enpulsion
     category: thruster
+    cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: electric_field_emission
     mass_kg: 0.670
     power_w: 40.0
@@ -160,6 +174,7 @@ components:
     name: ExoHall-S (ExoMG-S)
     manufacturer: Exotrail
     category: thruster
+    cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: electric_hall
     mass_kg: 5.3
     power_w: 300
@@ -178,6 +193,7 @@ components:
     name: BHT-200
     manufacturer: Busek
     category: thruster
+    cgp: {status: not_listed, note: "US origin; solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: electric_hall
     mass_kg: 1.0
     power_w: 200
@@ -198,6 +214,7 @@ components:
     name: T5 Ion Thruster
     manufacturer: QinetiQ
     category: thruster
+    cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: electric_gridded_ion
     mass_kg: 1.8
     power_w: 600
@@ -217,6 +234,7 @@ components:
     name: ENPULSION NANO R3
     manufacturer: Enpulsion
     category: thruster
+    cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: feep_ion
     mass_kg: 0.670
     wet_mass_kg: 0.900
@@ -238,6 +256,7 @@ components:
     name: NPT30-I2 1U
     manufacturer: ThrustMe
     category: thruster
+    cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: gridded_ion
     mass_kg: 1.200
     wet_mass_kg: 1.300
@@ -259,6 +278,7 @@ components:
     name: NPT30-I2 1.5U
     manufacturer: ThrustMe
     category: thruster
+    cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: gridded_ion
     mass_kg: 1.500
     wet_mass_kg: 1.700
@@ -280,6 +300,7 @@ components:
     name: EPSS Green Monopropellant
     manufacturer: NanoAvionics
     category: thruster
+    cgp: {status: controlled_good, schedule: "s. 5; s. 4(2)(a)", ecl: "6-4.C.4.b.2 (ADN, LMP-103S class); 6-3.A.8 (tank); 1-9.A.5 / 1-9.A.6.f (module with propellant management)"}
     type: monoprop_green
     mass_kg: 0.800
     wet_mass_kg: 1.200
@@ -301,6 +322,7 @@ components:
   - id: thr-busek-bit3
     name: BIT-3 Gridded Ion
     manufacturer: Busek
+    cgp: {status: not_listed, note: "US origin; solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     mass_kg: 1.4
     power_w: 80
     cost_keur: 150
@@ -316,6 +338,7 @@ components:
   - id: thr-phasefour-maxwell
     name: Maxwell Block 2 Hall
     manufacturer: Phase Four
+    cgp: {status: not_listed, note: "US origin; solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     mass_kg: 1.5
     power_w: 200
     cost_keur: 120

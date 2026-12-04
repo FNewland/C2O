@@ -1,0 +1,52 @@
+schema: c2o.gnc_lab.closed_loop/1
+title: EOSAT-1 FINE_POINT closed loop, Monte Carlo and S4 pointing verification
+note: >
+  Stowed inertia, four-wheel pyramid (30 deg, RW-0.03 class, bias 1200 rpm [+,-,+,-]) and the
+  disturbance set of aocs.yaml with adcsbud's 'sim' preset (arms and field as the simulator
+  codes them). MEKF on gyro + ST1 (+Z) at 1 Hz; the FINE integral term is on. Each run draws the
+  orbit phase and Earth rotation angle, a 0.01 deg initial attitude error and 0.001 deg/s rate
+  error, and +-5 % on each principal inertia. The control error replaces the configured
+  "Control error (FINE_POINT)" line of the S4 budget (adcsbud example) and the budget is
+  evaluated by adcsbud against extension E2 (APE 0.10 deg).
+spacecraft:
+  inertia_kgm2: {eosat1: aocs.mass_properties.inertia_kgm2}
+  max_dipole_am2: {eosat1: aocs.magnetorquers.max_dipole_am2}
+  wheels:
+    elevation: "30 deg"
+    rotor_inertia_kgm2: {eosat1: aocs.reaction_wheels.rotor_inertia_kgm2}
+    bias_rpm: {eosat1: aocs.reaction_wheels.nominal_speed_rpm}
+    bias_signs: [1, -1, 1, -1]
+    max_torque_nm: {eosat1: aocs.reaction_wheels.max_torque_nm}
+orbit: {altitude: {eosat1: orbit.altitude_km}, inclination: {eosat1: orbit.inclination_deg}, beta: "-20.8 deg"}
+environment:
+  disturbances: sim
+  rho_kgm3: {eosat1: aocs.disturbances.rho_kgm3}
+  cd: {eosat1: aocs.disturbances.cd}
+  drag_area_m2: {eosat1: aocs.disturbances.drag_area_m2}
+  cp_cg_offset_m: {eosat1: aocs.disturbances.cp_cg_offset_m}
+  srp_area_m2: {eosat1: aocs.disturbances.srp_area_m2}
+  cr: {eosat1: aocs.disturbances.cr}
+  residual_dipole_am2: {eosat1: aocs.disturbances.residual_dipole_am2}
+sensors:
+  arw_dps_rtsec: {eosat1: aocs.sensors.gyro.arw_dps_rtsec}
+  bias_ss_dps: {eosat1: aocs.sensors.gyro.bias_ss_dps}
+  bias_tau_s: {eosat1: aocs.sensors.gyro.bias_tau_s}
+  boresights: [[0, 0, 1]]
+  nea_cross_arcsec: {eosat1: aocs.sensors.star_tracker.nea_cross_arcsec}
+  nea_roll_arcsec: {eosat1: aocs.sensors.star_tracker.nea_roll_arcsec}
+mode:
+  name: FINE_POINT
+  omega_n_rad_s: {eosat1: aocs.control.modes.FINE_POINT.omega_n_rad_s}
+  zeta: {eosat1: aocs.control.modes.FINE_POINT.zeta}
+  estimator: mekf
+  integral: true
+run: {duration: "1200 s", h: "0.5 s", ctrl_dt: "1 s", settle: "400 s"}
+monte_carlo: {runs: 8, seed: 2026, inertia_pct: 5, phase: true, attitude_error: "0.01 deg", rate_error: "0.001 deg/s"}
+verification:
+  pointing_case: ../../../adcsbud/examples/eosat1/eosat1_pointing.yaml
+  budget: FINE cross-boresight
+  replace: "Control error"
+  requirement_ape: "0.10 deg"
+checks:
+  max_control_sigma: "25 arcsec"
+  max_knowledge_sigma: "10 arcsec"

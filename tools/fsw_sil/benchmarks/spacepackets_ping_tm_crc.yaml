@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: spacepackets-ping-tm-crc
+title: "PUS-C ping reply TM[17,2], APID 1, seq 0, empty time field -> CRC 0x86D7 (pus-c-notime profile)"
+method: c2o_fsw_sil.benchfns:tm_crc
+inputs: {apid: 1, service: 17, subtype: 2, seq: 0, profile: pus-c-notime}
+output_unit: ""
+expected: 34519
+tolerance: {abs: 0}
+citation: "spacepackets (Apache-2.0) documentation, Examples, ECSS PUS packets: ping reply [17,2] packs to [08,01,c0,00,00,08,20,11,02,00,00,00,00,86,d7]"
+url: "https://spacepackets.readthedocs.io/en/latest/examples.html"
+date_checked: 2026-12-04
+status: V
+note: "Message type counter and destination ID present (zero), no time stamp, as in the published example."

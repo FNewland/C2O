@@ -1,0 +1,27 @@
+schema: c2o.fsw_sil.sil_test/1
+title: "S7 WE15.3 at P1 scale: COM-001 steps 1, 2, 7 and S17 with the external OBSW, compared with the simulator's own model"
+source: >-
+  books/S7-flight-software Chapter 15 WE15.3 (method: run twice, compare the verification reports and the
+  checked telemetry). Card: sim/configs/eosat1/procedures/commissioning/eps_checkout.md (COM-001 rev 2.0).
+obsw: obsw_eps.yaml
+mode: proxy
+sim:
+  speed: 4
+  warmup_s: 3
+card: commissioning/eps_checkout.md
+card_steps: ["1", "2", "7"]
+grammar: lenient
+steps:
+  - name: "S17 connection test"
+    tc: CONNECTION_TEST
+    expect: {reports: [[17, 2]]}
+  - name: "S3 one-shot SID 1"
+    tc: HK_REQUEST
+    args: {sid: 1}
+    expect: {reports: [[3, 25]]}
+  - name: "S20 report eps.bat_soc"
+    tc: GET_PARAM
+    args: {param_id: 0x0101}
+    expect: {reports: [[20, 2]]}
+compare_with_reference: true
+checks: {max_failed_steps: 0}

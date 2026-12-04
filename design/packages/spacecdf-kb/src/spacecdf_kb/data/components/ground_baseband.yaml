@@ -8,6 +8,7 @@ components:
     name: Cortex CRT-II
     manufacturer: L3Harris (formerly Zodiac Data Systems)
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 10
     power_w: 100
     cost_keur: 80
@@ -30,6 +31,7 @@ components:
     name: Amergint softFEP
     manufacturer: Amergint Technologies
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 5
     power_w: 200
     cost_keur: 40
@@ -51,6 +53,7 @@ components:
     name: R&S GNSS100/STTC Baseband
     manufacturer: Rohde & Schwarz
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 8
     power_w: 80
     cost_keur: 60
@@ -73,6 +76,7 @@ components:
     name: Innoflight SCR-106 Ground SDR
     manufacturer: Innoflight
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 2
     power_w: 30
     cost_keur: 15
@@ -94,6 +98,7 @@ components:
     name: NanoCom GS100 Ground Modem
     manufacturer: GomSpace
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 1
     power_w: 15
     cost_keur: 8
@@ -115,6 +120,7 @@ components:
     name: GNU Radio + USRP SDR Platform
     manufacturer: Ettus Research (NI) / open-source community
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 3
     power_w: 30
     cost_keur: 5
@@ -139,6 +145,7 @@ components:
     name: Ettus USRP B210 (board)
     manufacturer: Ettus Research (NI/Emerson)
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 0.35
     power_w: 6
     cost_keur: 2.2           # USD 2,387 (Ettus); CAD 3,505 (RobotShop)
@@ -163,6 +170,7 @@ components:
     name: Analog Devices ADALM-PLUTO (PlutoSDR)
     manufacturer: Analog Devices
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 0.12
     power_w: 2.5
     cost_keur: 0.14          # USD 149 at launch; current price higher, verify
@@ -186,6 +194,7 @@ components:
     name: Lime Microsystems LimeSDR Mini 2.0
     manufacturer: Lime Microsystems
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 0.05
     power_w: 3
     cost_keur: 0.37          # USD 399 (CrowdSupply)
@@ -210,6 +219,7 @@ components:
     name: Airspy R2 (receive-only SDR)
     manufacturer: Airspy
     category: ground_baseband
+    cgp: {status: not_listed}
     mass_kg: 0.065
     power_w: 1.5
     cost_keur: 0.17          # unverified (~USD 169-199 typical)

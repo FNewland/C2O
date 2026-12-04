@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: doe_acme_foundation_cv
+title: EVM CV of the ACME element 'foundation' (PV 15394, EV 15394, AC 15850 $)
+method: c2o_review_pack.benchfns:evm_indicator
+inputs:
+  bac: 15394
+  pv: 15394
+  ev: 15394
+  ac: 15850
+  name: cv
+expected: -456
+tolerance:
+  abs: 0.5
+citation: 'Booz Allen Hamilton for the US Department of Energy, Earned Value Management Tutorial, Module 6: Metrics,
+  Performance Measurements and Forecasting, ACME Home Building status as of 1/31 (no date printed)'
+url: https://www.energy.gov/sites/default/files/maprod/documents/EVMModule6.pdf
+date_checked: '2026-12-04'
+status: V
+note: Element BAC is not printed in the table; it does not enter CV, SV, CPI or SPI (set to PV here).

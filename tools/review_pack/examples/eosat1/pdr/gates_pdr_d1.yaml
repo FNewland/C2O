@@ -1,0 +1,24 @@
+schema: c2o.review_pack.gates/1
+review: PDR
+title: PDR gate criteria (D1 Table 16.5.2) as D2 scores them
+source: books/D2 Chapter 9 Worked Example 9A, Table 9.4; analysis/ch09_reviews.py (9A)
+note: >-
+  Statuses of criteria 2, 4, 5, 8, 9 and 10 are the reviewers' (D2 Table 9.4). Criteria 1, 3, 6 and 7
+  are evaluated by the pack. The partial thresholds (50 %) are this example's choice: D2 states only
+  that 88 % allocation and 95.6 % method coverage are partial.
+outcome_rule: {max_must_fail: 1, fail_needs_disposition: true}
+criteria:
+  - {id: PDR-01, question: All requirements allocated, priority: must,
+     auto: {check: metric, metric: sr_allocated_pct, pass_at: 100, partial_at: 50}}
+  - {id: PDR-02, question: Preliminary design complete, priority: must, status: P,
+     evidence: "DDF issue 1, all subsystems"}
+  - {id: PDR-03, question: Budgets close with Phase B margin, priority: must,
+     auto: {check: budgets_close}, disposition: RFD-001}
+  - {id: PDR-04, question: Equipment selected (BOM), priority: must, status: P, evidence: "BOM with TRL (X-05)"}
+  - {id: PDR-05, question: "Interfaces defined (N2, ICDs)", priority: must, status: P, evidence: "ICD set issue 1 (Ch 5)"}
+  - {id: PDR-06, question: Verification matrix with methods, priority: must,
+     auto: {check: metric, metric: method_pct, pass_at: 100, partial_at: 50}}
+  - {id: PDR-07, question: No critical risk unmitigated, priority: must, auto: {check: no_blocking_risk}}
+  - {id: PDR-08, question: Test plan outline, priority: should, status: P, evidence: AIT plan outline}
+  - {id: PDR-09, question: Software architecture, priority: should, status: P, evidence: SW architecture doc}
+  - {id: PDR-10, question: Bottom-up cost updated, priority: must, status: P, evidence: X-06 bottom-up}

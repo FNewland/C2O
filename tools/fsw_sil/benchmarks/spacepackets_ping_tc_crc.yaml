@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: spacepackets-ping-tc-crc
+title: "PUS-C ping TC[17,1], APID 1, seq 0, all ack flags -> CRC 0x161D (pus-c profile)"
+method: c2o_fsw_sil.benchfns:tc_crc
+inputs: {apid: 1, service: 17, subtype: 1, seq: 0, profile: pus-c}
+output_unit: ""
+expected: 5661
+tolerance: {abs: 0}
+citation: "spacepackets (Apache-2.0) documentation, Examples, ECSS PUS packets: PusTc(service=17, subservice=1, apid=0x01) packs to [18,01,c0,00,00,06,2f,11,01,00,00,16,1d]"
+url: "https://spacepackets.readthedocs.io/en/latest/examples.html"
+date_checked: 2026-12-04
+status: V
+note: "All 13 octets are reproduced (test_fsw_sil_packets.py); the CRC covers every preceding octet."

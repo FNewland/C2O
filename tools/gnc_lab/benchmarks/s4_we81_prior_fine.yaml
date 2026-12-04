@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: s4-we81-prior-fine
+title: EOSAT-1 MEKF cross-boresight sigma before update, FINE (4 fixes averaged)
+method: c2o_gnc_lab.benchfns:gm_prior_angle
+inputs:
+  arw: 1.7453292519943296e-05
+  bias_sigma: 4.886921905584123e-07
+  tau: 1800.0
+  nea: 6 arcsec
+  floor: 15.297058540778355 arcsec
+  n_average: 4
+input_dims:
+  nea: angle
+  floor: angle
+  nea_cross: angle
+  nea_roll: angle
+output_unit: arcsec
+expected: 7.95
+tolerance:
+  abs: 0.005
+citation: consistency with books/S4-attitude-determination-control/NUMBERS.md WE8.1 Table 8.1 (7.95 arcsec)
+date_checked: '2026-12-04'
+status: consistency

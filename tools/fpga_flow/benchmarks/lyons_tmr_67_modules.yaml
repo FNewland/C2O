@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: lyons-tmr-67-modules-voter
+title: TMR computer split into 67 modules with Rv = 0.999 voters, R0 = e^-1
+method: c2o_fpga_flow.benchfns:tmr_partitioned
+inputs: {r0: 0.36787944117144233, m: 67, r_voter: 0.999}
+expected: 0.95
+tolerance: {abs: 0.005}
+citation: 'R. E. Lyons and W. Vanderkulk, "The Use of Triple-Modular Redundancy to Improve Computer Reliability", IBM Journal of Research and Development 6(2), April 1962, pp. 200-209, imperfect-voting example ("m = 0.0674 m0 = 67 modules" to reach 0.95; size 3.20 times the simplex computer)'
+url: https://course.ccs.neu.edu/csg712/resources/Lyons-Vanderkulk-62.pdf
+date_checked: 2026-12-04
+status: V
+note: "Computed 0.9515; the exact smallest m reaching 0.95 is 65 (the paper used an approximation)."

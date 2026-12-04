@@ -1,0 +1,134 @@
+# c2o_orbenv validation cases
+
+Generated on 2026-12-04 by `c2o-orbenv validate --report md --write VALIDATION.md` (c2o-orbenv 0.1.0, Python 3.13.18, numpy 2.5.3, scipy 1.18.1, pymsis 0.13.0). Do not edit by hand.
+
+Status column: **V** = source read and confirmed on the date shown (WebFetch of the cited page or PDF); **consistency** = agreement with a number EOSAT-1's configuration or books/D3 already publishes. Cases that need an optional package are listed as not run when it is missing.
+
+## 1. Benchmark files (`benchmarks/*.yaml`)
+
+| Case | Expected | Computed | Tolerance | Result | Source (status, checked) |
+|---|---|---|---|---|---|
+| Mean thermal speed of atomic oxygen at 1000 K | 1.15 km/s | 1.15038 km/s | ±0.005 km/s | pass | Bourassa, R. J., Gillis, J. R., Atomic Oxygen Exposure of LDEF Experiment Trays, NASA CR-189627, Boeing, May 1992: 'At 1000 K, the average molecular speed of atomic oxygen is 1.15 km/sec' (flux formula Eq. 8) (V, 2026-12-04) <https://ntrs.nasa.gov/citations/19920016713> |
+| AO flux on a surface parallel to ram over head-on flux, 7.24 km/s, 1000 K | 0.04 | 0.039723 | ±0.005 | pass | Bourassa and Gillis 1992, NASA CR-189627: with 7.24 km/s at 400 km and 1000 K, 'surfaces parallel to the ram direction receive approximately four percent of the head-on flux' (V, 2026-12-04) <https://ntrs.nasa.gov/citations/19920016713> |
+| CanX-7 decay after drag-sail deployment, SpaceCDF decay_lifetime_years (imported) | 4.96 | 4.70226 | ±10 % | pass | Scott, CanX-7 re-entry, UN COPUOS STSC 60 (2023), as above (V, 2026-12-04) <https://www.unoosa.org/documents/pdf/copuos/stsc/2023/TPs/thursday-9feb-pm/Canada_CanX-7_Reentry_Scott_STSC_60.pdf> |
+| CanX-7 decay after drag-sail deployment (4 May 2017 to 21 April 2022), tool RK4 + NRLMSIS 2.1 table + observed F10.7 | 4.96 | 4.87897 | ±10 % | pass | Scott, CanX-7 re-entry, UN COPUOS STSC 60th session technical presentation, 9 Feb 2023: 3.75 kg 3U, SSO 703 x 660 km, 4 m2 sail deployed 4 May 2017, re-entered 21 April 2022 (1813 d = 4.96 yr) (V, 2026-12-04) <https://www.unoosa.org/documents/pdf/copuos/stsc/2023/TPs/thursday-9feb-pm/Canada_CanX-7_Reentry_Scott_STSC_60.pdf> |
+| Global-mean density at 513 km, F10.7 140, Ap 15 (shipped table) | 5.54e-13 | 5.53555e-13 | ±0.1 % | pass | consistency with books/D3 NUMBERS R14.1 and N10-05 (5.536e-13 kg/m3) (consistency, 2026-12-04) |
+| EOSAT-1 lifetime from 513 km, NRLMSIS 2.1 global mean, sustained F10.7 140, B 77.9, r_ref 6366.1 km | 5.28 | 5.28432 | ±0.005 | pass | consistency with books/D3 NUMBERS R14.12 (5.28 yr; ch14_lifetime.out.json 5.2843) (consistency, 2026-12-04) |
+| EOSAT-1 natural decay from 513 km, CIRA-72 mean, B 77.9 kg/m2 (prop.yaml method) | 4.95 | 4.95084 | ±0.01 | pass | consistency with books/D3 NUMBERS H3 (4.95 yr) and sim/configs/eosat1/subsystems/prop.yaml (5.0 yr, rounded) (consistency, 2026-12-04) |
+| EOSAT-1 natural decay from 513 km, CIRA-72 x 0.35 (solar minimum), B 77.9 kg/m2 | 14.15 | 14.1452 | ±0.01 | pass | consistency with books/D3 NUMBERS H3 (14.15 yr) and prop.yaml (14.2 yr, rounded) (consistency, 2026-12-04) |
+| FEP Teflon erosion yield, MISSE 2 PEACE | 0.2 | 0.2 | ±1e-09 | pass | Banks, Backus and de Groh 2008, NASA/TM-2008-215490, Table I (2.00e-25 cm3/atom) (V, 2026-12-04) <https://ntrs.nasa.gov/citations/20090011780> |
+| Kapton H erosion yield, MISSE 2 PEACE (reference calibration material) | 3 | 3 | ±1e-09 | pass | Banks, B. A., Backus, J. A., de Groh, K. K., Atomic Oxygen Erosion Yield Predictive Tool for Spacecraft Polymers in Low Earth Orbit, NASA/TM-2008-215490, 2008, Table I (1e-24 cm3/atom; fluence 8.43e21 atoms/cm2 from Kapton H witnesses) (V, 2026-12-04) <https://ntrs.nasa.gov/citations/20090011780> |
+| NRLMSISE-00 mass density, same point (classical comparison model, pymsis version 0) | 2.79094e-10 | 2.79094e-10 | ±0.001 % | pass | pymsis (SWxTREC), tests/test_msis.py, expected_output00 of test_calculate_version00 (NRLMSISE-00; Picone et al. 2002, JGR 107, doi:10.1029/2002JA009430), kg/m3 (V, 2026-12-04) <https://github.com/SWxTREC/pymsis/blob/main/tests/test_msis.py> |
+| NRLMSIS 2.1 mass density, 2010-01-01 12 UT, 0 N 0 E, 200 km, F10.7 150, Ap 3 (pymsis route) | 2.46644e-10 | 2.46644e-10 | ±0.001 % | pass | pymsis (SWxTREC), tests/test_msis.py, expected_output of test_calculate_single_point (NRLMSIS 2.1; Emmert et al. 2021, Earth and Space Science 8, doi:10.1029/2020EA001321), kg/m3 (V, 2026-12-04) <https://github.com/SWxTREC/pymsis/blob/main/tests/test_msis.py> |
+| NRLMSIS 2.1 atomic-oxygen number density, same point as above (pymsis route) | 3.84577e+15 | 3.84578e+15 | ±0.001 % | pass | pymsis (SWxTREC), tests/test_msis.py, expected_output (O column, m-3) (V, 2026-12-04) <https://github.com/SWxTREC/pymsis/blob/main/tests/test_msis.py> |
+
+## 2. Method status
+
+| Method | Benchmark | Status |
+|---|---|---|
+| NRLMSIS 2.1 / NRLMSISE-00 point (pymsis route) | pymsis published test vectors | validated |
+| Global-mean density table | generated by the pymsis route above; regeneration test; D3 consistency | validated through its generator |
+| SpaceCDF density (imported) | none in this tool (SpaceCDF owns it) | comparison only |
+| CIRA-72 exponential | prop.yaml consistency only | engineering estimate |
+| Drifting-Maxwellian AO flux | Bourassa and Gillis 1992 (mean speed, side-face 4 %) | validated |
+| AO along a track with the global-mean table | none (1.32-1.40 x track NRLMSIS for EOSAT-1) | engineering estimate |
+| Erosion depth E_y F and yield table | MISSE 2 yields (Banks, Backus, de Groh 2008) | validated (data) |
+| RK4 circular decay with the table and observed F10.7 | CanX-7 re-entry (-1.6 %) | validated, see note |
+| SpaceCDF decay_lifetime_years (imported) | CanX-7 re-entry (-5 %) | validated, see note |
+
+Note on CanX-7: the sail effective-area factor 0.38 is SpaceCDF's calibration on the same flight, so the case checks the decay chain (density table, F10.7 history, integrator) rather than the area model. No published lifetime case independent of a calibration was found in this pass.
+
+## 3. EOSAT-1 numbers of books/D3 reproduced through the tool API
+
+Example cases in `examples/eosat1/` run by this command; `tests/test_orbenv_eosat1.py` asserts every row.
+
+| D3 id | Quantity | D3 | Tool | Unit | Diff % | Tol % | Result |
+|---|---|---|---|---|---|---|---|
+| N10-01 | rho 505.8 km, F10.7 70 | 9.902e-14 | 9.90239e-14 | kg/m3 | +0.004 | 0.1 | pass |
+| N10-02 | rho 505.8 km, F10.7 140 | 6.175e-13 | 6.17452e-13 | kg/m3 | -0.008 | 0.1 | pass |
+| N10-03 | rho 505.8 km, F10.7 200 | 1.532e-12 | 1.53205e-12 | kg/m3 | +0.003 | 0.1 | pass |
+| R14.1 | rho 513 km, F10.7 70 | 8.69e-14 | 8.68611e-14 | kg/m3 | -0.045 | 0.2 | pass |
+| R14.1 | rho 513 km, F10.7 140 | 5.54e-13 | 5.53555e-13 | kg/m3 | -0.080 | 0.2 | pass |
+| R14.1 | rho 513 km, F10.7 200 | 1.39e-12 | 1.39082e-12 | kg/m3 | +0.059 | 0.2 | pass |
+| N10-04 | n_O 505.8 km, F10.7 140 | 2.111e+13 | 2.11135e+13 | m-3 | +0.017 | 0.1 | pass |
+| N10-06 | O number fraction 505.8 km, F10.7 70 | 0.5989 | 0.598867 | - | -0.006 | 0.1 | pass |
+| N10-07 | He number fraction 505.8 km, F10.7 70 | 0.3316 | 0.331581 | - | -0.006 | 0.1 | pass |
+| N10-08 | O mass fraction 505.8 km, F10.7 70 | 0.8445 | 0.844458 | - | -0.005 | 0.1 | pass |
+| N10-09 | O mass fraction 505.8 km, F10.7 140 | 0.9093 | 0.909267 | - | -0.004 | 0.1 | pass |
+| R14.6 | scale height 505.8 km, F10.7 140 | 65.7 | 65.6939 | km | -0.009 | 0.1 | pass |
+| R14.20 | track-mean rho, F10.7 70 | 7.62e-14 | 7.62341e-14 | kg/m3 | +0.045 | 0.2 | pass |
+| R14.21 | track-mean rho, F10.7 140 | 4.69e-13 | 4.68851e-13 | kg/m3 | -0.032 | 0.2 | pass |
+| R14.22 | track-mean rho, F10.7 200 | 1.11e-12 | 1.11385e-12 | kg/m3 | +0.347 | 0.5 | pass |
+| N10-13 | ram AO flux, F10.7 70 | 1.855e+12 | 1.85478e+12 | cm-2 s-1 | -0.012 | 0.1 | pass |
+| N10-14 | ram AO flux, F10.7 140 | 1.227e+13 | 1.22706e+13 | cm-2 s-1 | +0.005 | 0.1 | pass |
+| N10-15 | ram AO flux, F10.7 200 | 2.862e+13 | 2.86163e+13 | cm-2 s-1 | -0.013 | 0.1 | pass |
+| N10-16 | +Y / ram, F10.7 140 | 0.04788 | 0.0478788 | - | -0.003 | 0.1 | pass |
+| N10-17 | -Y / ram, F10.7 140 | 0.03736 | 0.0373585 | - | -0.004 | 0.1 | pass |
+| N10-18 | -Z / ram, F10.7 140 | 0.03812 | 0.038121 | - | +0.003 | 0.1 | pass |
+| N10-19 | wing back / ram, F10.7 140 | 0.3354 | 0.335431 | - | +0.009 | 0.1 | pass |
+| N10-19 | wing front / ram, F10.7 140 | 0.273 | 0.272862 | - | -0.051 | 0.2 | pass |
+| N10-27 | 2-yr ram fluence, F10.7 70 | 1.171e+20 | 1.17065e+20 | cm-2 | -0.030 | 0.1 | pass |
+| N10-28 | 2-yr ram fluence, F10.7 140 | 7.745e+20 | 7.74462e+20 | cm-2 | -0.005 | 0.1 | pass |
+| N10-29 | 2-yr ram fluence, F10.7 200 | 1.806e+21 | 1.80612e+21 | cm-2 | +0.007 | 0.1 | pass |
+| N10-30 | 2-yr wing-back fluence, F10.7 140 | 2.598e+20 | 2.59779e+20 | cm-2 | -0.008 | 0.1 | pass |
+| N10-32 | 2-yr -Z fluence, F10.7 140 | 2.952e+19 | 2.95233e+19 | cm-2 | +0.011 | 0.1 | pass |
+| N10-33 | 2-yr ram fluence, SWPC predicted (table route) | 5.432e+20 | 5.39944e+20 | cm-2 | -0.599 | 2 | pass |
+| N10-35 | 2-yr ram fluence, SWPC high75 (table route) | 7.621e+20 | 7.63495e+20 | cm-2 | +0.183 | 2 | pass |
+| N10-36 | 2-yr ram fluence, SWPC low75 (table route) | 3.594e+20 | 3.54256e+20 | cm-2 | -1.431 | 2 | pass |
+| N10-34 | forecast mean F10.7, 2026-08..2028-07 | 109 | 108.987 | sfu | -0.011 | 0.1 | pass |
+| N10-38b | CIRA-72 x 0.9 / m_O route over model ram flux | 1.206 | 1.20581 | - | -0.016 | 0.1 | pass |
+| N10-39 | Kapton H recession, ram, F10.7 70 | 3.512 | 3.51195 | um | -0.001 | 0.1 | pass |
+| N10-40 | Kapton H recession, ram, F10.7 140 | 23.23 | 23.2338 | um | +0.017 | 0.1 | pass |
+| N10-41 | Kapton H recession, ram, F10.7 200 | 54.18 | 54.1837 | um | +0.007 | 0.1 | pass |
+| N10-42 | polyethylene recession, ram, F10.7 140 | 30.75 | 30.7461 | um | -0.013 | 0.1 | pass |
+| N10-43 | FEP recession, ram, F10.7 140 | 0.2866 | 0.286551 | um | -0.017 | 0.1 | pass |
+| N10-44 | days to erode 25 um Kapton, F10.7 140 | 786 | 786.03 | d | +0.004 | 0.1 | pass |
+| R14.11 | life F70, 513 km, B 77.9 | 27.76 | 27.7587 | yr | -0.005 | 0.1 | pass |
+| R14.11 | life F70, 505.8 km, B 77.9 | 24.09 | 24.0943 | yr | +0.018 | 0.1 | pass |
+| R14.11 | life F70, 505.8 km, B 21 | 6.5 | 6.49525 | yr | -0.073 | 0.1 | pass |
+| R14.12 | life F140, 513 km, B 77.9 | 5.28 | 5.28432 | yr | +0.082 | 0.1 | pass |
+| R14.12 | life F140, 505.8 km, B 77.9 | 4.7 | 4.70326 | yr | +0.069 | 0.1 | pass |
+| R14.12 | life F140, 505.8 km, B 21 | 1.27 | 1.26789 | yr | -0.166 | 0.2 | pass |
+| R14.13 | life F200, 513 km, B 77.9 | 2.35 | 2.35356 | yr | +0.152 | 0.2 | pass |
+| R14.13 | life F200, 505.8 km, B 77.9 | 2.12 | 2.12087 | yr | +0.041 | 0.2 | pass |
+| R14.13 | life F200, 505.8 km, B 21 | 0.57 | 0.571737 | yr | +0.305 | 0.5 | pass |
+| R14.F.pred | life forecast median, 513 km, B 77.9 | 10.52 | 10.5169 | yr | -0.029 | 0.1 | pass |
+| R14.F.pred | life forecast median, 505.8 km, B 77.9 | 9.91 | 9.91136 | yr | +0.014 | 0.1 | pass |
+| R14.F.pred | life forecast median, 505.8 km, B 21 | 2.37 | 2.36957 | yr | -0.018 | 0.1 | pass |
+| R14.F.high75 | life forecast high75, 513 km, B 77.9 | 9.8 | 9.799 | yr | -0.010 | 0.1 | pass |
+| R14.F.high75 | life forecast high75, 505.8 km, B 21 | 1.51 | 1.51359 | yr | +0.238 | 0.3 | pass |
+| R14.F.low75 | life forecast low75, 513 km, B 77.9 | 11.15 | 11.1522 | yr | +0.020 | 0.1 | pass |
+| R14.F.low75 | life forecast low75, 505.8 km, B 21 | 4.35 | 4.34739 | yr | -0.060 | 0.1 | pass |
+| R14.F.pred_weak26 | life median then F70, 513 km, B 77.9 | 22.71 | 22.7088 | yr | -0.005 | 0.1 | pass |
+| R14.F.pred_weak26 | life median then F70, 505.8 km, B 77.9 | 19.15 | 19.1544 | yr | +0.023 | 0.1 | pass |
+| R14.6 | closed-form tau, 505.8 km, F10.7 140 | 5.02 | 5.01819 | yr | -0.036 | 0.1 | pass |
+| R14.6 | closed form vs integration | 6.7 | 6.69619 | % | -0.057 | 1 | pass |
+| R14.18 | height for 5 yr at F70 | 430.5 | 430.464 | km | -0.008 | 0.01 | pass |
+| R14.18 | height for 25 yr at F70 | 507.7 | 507.669 | km | -0.006 | 0.01 | pass |
+| R14.18 | height for 5 yr at F140 | 509.6 | 509.575 | km | -0.005 | 0.01 | pass |
+| R14.20 | decay rate F70, B 77.9 | 1.62 | 1.6163 | km/yr | -0.228 | 0.3 | pass |
+| R14.21 | decay rate F140, B 77.9 | 9.94 | 9.94051 | km/yr | +0.005 | 0.1 | pass |
+| R14.22 | decay rate F200, B 77.9 | 23.6 | 23.6157 | km/yr | +0.066 | 0.2 | pass |
+| R14.21 | make-up dv/yr F140, B 77.9 | 5.61 | 5.60906 | m/s | -0.017 | 0.1 | pass |
+| R14.21 | make-up dv/yr F140, B 21 | 20.81 | 20.8069 | m/s | -0.015 | 0.1 | pass |
+| R14.22 | make-up dv/yr F200, B 77.9 | 13.33 | 13.3254 | m/s | -0.034 | 0.1 | pass |
+| H3 | CIRA-72 mean, prop.yaml method | 4.95 | 4.95084 | yr | +0.017 | 0.2 | pass |
+
+## 4. Independent-route checks (tests)
+
+| Quantity | Second route | Agreement | Test |
+|---|---|---|---|
+| Global-mean table | regenerated with pymsis and compared cell by cell; also equals the D3 cache ch14_density_table.npz | 5e-11 in ln rho | `test_orbenv_density.py::test_table_matches_book_cache, ::test_table_regenerates_with_pymsis` |
+| Global-mean table vs SpaceCDF table (Ap 12) | two NRLMSIS 2.1 global means with different Ap and grids | within 10 % at 300-700 km | `test_orbenv_density.py::test_table_vs_spacecdf` |
+| Scale height | central difference on the table vs an exponential atmosphere with known H | exact for the exponential | `test_orbenv_density.py::test_scale_height_exponential` |
+| NRLMSIS 2.1 / NRLMSISE-00 at 505.8 km | second model through pymsis (D3 R14.4) | 0.894 / 0.893 | `test_orbenv_density.py::test_msis21_over_msise00` |
+| Drifting-Maxwellian flux | Monte Carlo of sampled velocities (2e6, seed 3) | < 0.3 % at cos 1, 0.5, 0 | `test_orbenv_ao.py::test_flux_monte_carlo` |
+| Flux limits | s -> inf gives n V max(cos,0); s -> 0 gives n <c>/4; tumbling plate -> n V/4 | 1e-6 | `test_orbenv_ao.py::test_flux_limits` |
+| Ram fluence | cold-beam n V t by hand from the track means | 0.2 % (thermal term) | `test_orbenv_ao.py::test_fluence_hand` |
+| Ram AO flux, second atmosphere | CIRA-72 x O mass fraction 0.9 / m_O x V (D3 H4 route) | 1.21 (D3 N10-38b) | `test_orbenv_ao.py::test_cira_route` |
+| Forecast fluence | pymsis month-by-month with seasonal date shift (D3 method) vs table route | pymsis route = D3 to 1e-6; table route -0.6 % | `test_orbenv_ao.py::test_forecast_pymsis` |
+| RK4 lifetime | adaptive quadrature of B dh / (sqrt(mu a) rho) at constant activity | < 1e-4 relative | `test_orbenv_lifetime.py::test_rk4_vs_quadrature` |
+| RK4 lifetime | closed form tau = H B/(rho sqrt(mu a)) for a pure exponential atmosphere with constant sqrt(a) | < 0.1 % | `test_orbenv_lifetime.py::test_exponential_closed_form` |
+| RK4 vs SpaceCDF (Phase A limiting case) | same density, F10.7 and stop height as decay_lifetime_years | < 0.5 % | `test_orbenv_lifetime.py::test_spacecdf_limiting_case` |
+| Make-up delta-v | v da/(2a) from the decay rate, times (v_rel/v_circ)^2 | 1e-9 | `test_orbenv_lifetime.py::test_makeup_two_routes` |
+| D3 scripts | book functions imported read-only and run on the same inputs | 1e-9 to 1e-6 | `test_orbenv_book.py` |

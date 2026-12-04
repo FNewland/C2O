@@ -7,6 +7,7 @@ components:
     name: 3G30A
     manufacturer: Azur Space
     category: solar_cell
+    cgp: {status: not_listed}
     technology: GaInP/GaAs/Ge triple-junction
     mass_kg_per_m2: 0.84
     cost_keur_per_m2: 120
@@ -28,6 +29,7 @@ components:
     name: 4G32C
     manufacturer: Azur Space
     category: solar_cell
+    cgp: {status: not_listed}
     technology: AlGaInP/AlGaAs/GaAs/GaInNAs four-junction
     mass_kg_per_m2: 0.86
     cost_keur_per_m2: 180
@@ -47,6 +49,7 @@ components:
     name: XTJ Prime
     manufacturer: Spectrolab (Boeing)
     category: solar_cell
+    cgp: {status: not_listed}
     technology: InGaP/InGaAs/Ge triple-junction
     mass_kg_per_m2: 0.84
     cost_keur_per_m2: 130
@@ -68,6 +71,7 @@ components:
     name: XTJ-HPA
     manufacturer: Spectrolab (Boeing)
     category: solar_cell
+    cgp: {status: not_listed}
     technology: Multi-junction inverted metamorphic
     mass_kg_per_m2: 0.85
     cost_keur_per_m2: 200
@@ -87,6 +91,7 @@ components:
     name: CTJ-30
     manufacturer: CESI
     category: solar_cell
+    cgp: {status: not_listed}
     technology: InGaP/GaAs/Ge triple-junction
     mass_kg_per_m2: 0.84
     cost_keur_per_m2: 115
@@ -107,6 +112,7 @@ components:
     name: ZTJ
     manufacturer: SolAero Technologies
     category: solar_cell
+    cgp: {status: not_listed}
     technology: InGaP/InGaAs/Ge triple-junction
     mass_kg_per_m2: 0.84
     cost_keur_per_m2: 125
@@ -128,6 +134,7 @@ components:
     name: IMM4J-Alpha
     manufacturer: SolAero Technologies
     category: solar_cell
+    cgp: {status: not_listed}
     technology: Four-junction inverted metamorphic
     mass_kg_per_m2: 0.42
     cost_keur_per_m2: 250
@@ -146,6 +153,7 @@ components:
     name: 3J-28
     manufacturer: Sharp (JAXA heritage)
     category: solar_cell
+    cgp: {status: not_listed}
     technology: InGaP/GaAs/Ge triple-junction
     mass_kg_per_m2: 0.84
     cost_keur_per_m2: 110
@@ -166,6 +174,7 @@ components:
     name: ELF
     manufacturer: MicroLink Devices
     category: solar_cell
+    cgp: {status: not_listed}
     technology: Epitaxial liftoff triple-junction
     mass_kg_per_m2: 0.17
     cost_keur_per_m2: 300

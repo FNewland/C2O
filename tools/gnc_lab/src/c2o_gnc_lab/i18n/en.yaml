@@ -1,0 +1,116 @@
+gnc_lab.checks: Checks
+gnc_lab.pass: pass
+gnc_lab.fail: FAIL
+gnc_lab.result: Result
+gnc_lab.method_status: Method status
+gnc_lab.status.benchmarked: benchmarked
+gnc_lab.status.estimate: engineering estimate
+gnc_lab.numbers_written: "NUMBERS rows written to {path}"
+gnc_lab.figure_written: "figure written to {path}"
+gnc_lab.axis.time_min: Time (min)
+gnc_lab.axis.rate_dps: Body rate (deg/s)
+gnc_lab.title.attitude: Attitude from vector observations
+gnc_lab.title.estimator: Attitude estimator (MEKF)
+gnc_lab.title.magcal: Magnetometer calibration
+gnc_lab.title.control: Attitude control design
+gnc_lab.title.closed_loop: Closed-loop simulation
+gnc_lab.title.od: Orbit determination
+gnc_lab.title.export: Simulator configuration export
+gnc_lab.t.covariance: Attitude covariance and Monte Carlo
+gnc_lab.t.triad: TRIAD covariance
+gnc_lab.t.trackers: Star tracker fusion
+gnc_lab.t.steady: Steady-state filter (single-axis Riccati)
+gnc_lab.t.coast: Coast without star tracker
+gnc_lab.t.rw: Random-walk bias benchmark
+gnc_lab.t.magcal: Magnetometer bias
+gnc_lab.t.loops: Control loops per mode
+gnc_lab.t.bdot: B-dot detumble
+gnc_lab.t.closed_loop: Closed-loop errors over the Monte Carlo runs (arcsec)
+gnc_lab.t.batch: Batch least squares at epoch (m)
+gnc_lab.h.axis: Axis
+gnc_lab.h.var_arcsec2: Variance (arcsec²)
+gnc_lab.h.sigma_arcsec: 1 sigma (arcsec)
+gnc_lab.h.case: Case
+gnc_lab.h.separation_deg: Separation (deg)
+gnc_lab.h.rss_deg: RSS (deg)
+gnc_lab.h.about_b1_deg: About first vector (deg)
+gnc_lab.h.mc_rss_deg: Monte Carlo RSS (deg)
+gnc_lab.h.meas_sigma: Fix sigma (arcsec)
+gnc_lab.h.prior: Before update (arcsec)
+gnc_lab.h.post: After update (arcsec)
+gnc_lab.h.prior_roll: Roll before update (arcsec)
+gnc_lab.h.k3_deg: Knowledge 3 sigma (deg)
+gnc_lab.h.bias_deg_h: Bias 1 sigma (deg/h)
+gnc_lab.h.time_s: Time (s)
+gnc_lab.h.sigma_axis_deg: 1 sigma per axis (deg)
+gnc_lab.h.dt_s: Update interval (s)
+gnc_lab.h.true_nT: Injected (nT)
+gnc_lab.h.est_nT: Estimate (nT)
+gnc_lab.h.sigma_nT: 1 sigma (nT)
+gnc_lab.h.mode: Mode
+gnc_lab.h.weff: Effective wn (rad/s)
+gnc_lab.h.zeff: Effective damping
+gnc_lab.h.overshoot: Overshoot (%)
+gnc_lab.h.settle: 2 % settling (s)
+gnc_lab.h.wc: Crossover (rad/s)
+gnc_lab.h.pm: Phase margin with delay (deg)
+gnc_lab.h.dm: Delay margin (s)
+gnc_lab.h.offset: Disturbance offset (deg)
+gnc_lab.h.lag: Lag without feed-forward (deg)
+gnc_lab.h.quantity: Quantity
+gnc_lab.h.value: Value
+gnc_lab.h.ctrl_sigma: Control error 1 sigma
+gnc_lab.h.ctrl_mean: Largest mean control error
+gnc_lab.h.know_sigma: Knowledge error 1 sigma
+gnc_lab.h.point_sigma: Pointing error 1 sigma
+gnc_lab.r.wsat: Rod saturation rate
+gnc_lab.r.tsat: Saturated phase
+gnc_lab.r.tau: Linear time constant
+gnc_lab.r.tlin: Linear phase
+gnc_lab.r.tcf: Closed-form total
+gnc_lab.r.tsim: Rigid-body simulation (exit guard)
+gnc_lab.r.formal: Formal 1 sigma
+gnc_lab.r.actual: Actual error
+gnc_lab.n.att_sigma: "Attitude 1 sigma about {axis} ({name})"
+gnc_lab.n.triad: "TRIAD RSS error ({name})"
+gnc_lab.n.fused: "Fused star tracker 1 sigma about {axis}"
+gnc_lab.n.prior_cross: "Cross-boresight knowledge before update ({name})"
+gnc_lab.n.k3: "Knowledge 3 sigma ({name})"
+gnc_lab.n.nees: Mean attitude NEES over the Monte Carlo runs
+gnc_lab.n.magcal: "Magnetometer bias 1 sigma, {axis}"
+gnc_lab.n.kp: "Proportional gain about Y ({mode})"
+gnc_lab.n.pm: "Phase margin with delay about Y ({mode})"
+gnc_lab.n.bdot_cf: B-dot detumble time, closed form
+gnc_lab.n.bdot_sim: B-dot detumble time, rigid-body simulation
+gnc_lab.n.dump: Momentum dump time, planar model
+gnc_lab.n.ctrl_sigma: "Control error 1 sigma about {axis} ({mode})"
+gnc_lab.n.batch_3d: Batch position formal 1 sigma at epoch (3D)
+gnc_lab.n.ekf_nis: EKF mean normalised innovation squared
+gnc_lab.n.dv: Total Delta-v of the semi-major-axis correction
+gnc_lab.c.bdot_sim: "RK4 rigid body, exit guard |w| below the limit for the hold time"
+gnc_lab.c.mc: "{n} runs, master seed {seed}"
+gnc_lab.c.nis: expected value equals the measurement dimension
+gnc_lab.k.mc_vs_cov: "Monte Carlo RSS agrees with the predicted covariance ({solver})"
+gnc_lab.k.cov_published: Covariance equals the published value
+gnc_lab.k.knowledge: "Knowledge 3 sigma within the limit ({name})"
+gnc_lab.k.expected: "Steady state equals the expected value ({name})"
+gnc_lab.k.nees: Attitude NEES inside the chi-square band
+gnc_lab.k.magcal_z: Bias estimate within the stated sigmas of the injected bias
+gnc_lab.k.magcal_cov: Formal sigmas agree with the Monte Carlo scatter
+gnc_lab.k.pm: "Phase margin with delay ({mode})"
+gnc_lab.k.dm: "Delay margin ({mode})"
+gnc_lab.k.detumble: Detumble within the allowed time
+gnc_lab.k.dump: Momentum dump within the allowed time
+gnc_lab.k.ctrl_sigma: Cross-boresight control error within the limit
+gnc_lab.k.know_sigma: Cross-boresight knowledge error within the limit
+gnc_lab.k.budget: "S4 budget with the Monte Carlo control error: {name}"
+gnc_lab.k.empirical: Simulated line-of-sight pointing error percentile within the APE requirement
+gnc_lab.k.nrms: Batch normalised residual RMS
+gnc_lab.k.pos: Batch position error within the limit
+gnc_lab.k.od_nees: Batch NEES over the Monte Carlo runs inside the chi-square band
+gnc_lab.k.schema: Overlay uses only keys the simulator accepts
+gnc_lab.k.sim_loads: The simulator's own schema loads the exported aocs.yaml
+gnc_lab.k.sil_detumble: Detumble time, gnc_lab against the simulator
+gnc_lab.ok.schema: all keys known
+gnc_lab.ok.loaded: loaded
+gnc_lab.sil.not_run: "simulator sources not found; only the gnc_lab prediction was made"

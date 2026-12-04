@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: reveng-crc16-ibm3740-check
+title: "CRC-16/IBM-3740 (alias CCITT-FALSE) check value over \"123456789\" -> 0x29B1"
+method: c2o_fsw_sil.benchfns:crc16_ascii
+inputs: {text: "123456789"}
+output_unit: ""
+expected: 10673
+tolerance: {abs: 0}
+citation: "G. Cook, Catalogue of parametrised CRC algorithms, CRC-16/IBM-3740: width=16 poly=0x1021 init=0xffff refin=false refout=false xorout=0x0000 check=0x29b1"
+url: "https://reveng.sourceforge.io/crc-catalogue/16.htm"
+date_checked: 2026-12-04
+status: V
+note: "Expected 0x29B1. The same algorithm as ECSS-E-70-41A Annex A.1 (the catalogue does not name ECSS)."

@@ -3,6 +3,7 @@ components:
     name: PC/104 Stack Connector Set
     manufacturer: Samtec
     category: harnesses
+    cgp: {status: not_listed}
     mass_kg: 0.015
     power_w: 0.0
     cost_keur: 0.5
@@ -16,6 +17,7 @@ components:
     name: Power Harness (3U CubeSat)
     manufacturer: Custom
     category: harnesses
+    cgp: {status: not_listed}
     mass_kg: 0.08
     power_w: 0.0
     cost_keur: 2
@@ -31,6 +33,7 @@ components:
     name: Power Harness (6U CubeSat)
     manufacturer: Custom
     category: harnesses
+    cgp: {status: not_listed}
     mass_kg: 0.15
     power_w: 0.0
     cost_keur: 3
@@ -42,6 +45,7 @@ components:
     name: RF Cable Assembly (SMA-SMA, 15cm)
     manufacturer: Huber+Suhner
     category: harnesses
+    cgp: {status: not_listed}
     mass_kg: 0.010
     power_w: 0.0
     cost_keur: 0.3
@@ -57,6 +61,7 @@ components:
     name: Flex Ribbon Cable (FPC, 20-pin)
     manufacturer: Molex
     category: harnesses
+    cgp: {status: not_listed}
     mass_kg: 0.005
     power_w: 0.0
     cost_keur: 0.2
@@ -69,6 +74,7 @@ components:
     name: Deployment Switch Harness
     manufacturer: Custom
     category: harnesses
+    cgp: {status: not_listed}
     mass_kg: 0.020
     power_w: 0.0
     cost_keur: 0.5
@@ -80,6 +86,7 @@ components:
     name: Separation Connector (Umbilical)
     manufacturer: Omnetics
     category: harnesses
+    cgp: {status: not_listed}
     mass_kg: 0.025
     power_w: 0.0
     cost_keur: 3

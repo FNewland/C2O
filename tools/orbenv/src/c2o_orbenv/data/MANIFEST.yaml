@@ -1,0 +1,45 @@
+schema: c2o.data_manifest/1
+# Every table shipped with c2o_orbenv: file, source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9). Derived tables are
+# remade only by `c2o-orbenv data refresh <name>` (developer command); the SHA-256
+# below is then updated by hand.
+tables:
+  nrlmsis21_global_mean_ap15:
+    file: nrlmsis21_global_mean_ap15.csv
+    columns: [alt_km, f107, rho, O, N2, O2, He, H, N, T]
+    description: "NRLMSIS 2.1 global-mean mass density (kg/m3), number densities (m-3) and temperature (K), 100-810 km every 10 km, F10.7 = 65-260 sfu (15 values), Ap 15; cos-latitude weighted over 5 deg x 15 deg and four 2026 dates (equinoxes and solstices, 12 UT). Same grid and method as books/D3 analysis/ch14_lifetime.py (its cache ch14_density_table.npz agrees to 5e-11 in ln rho)."
+    source: "Derived with pymsis 0.13.0 (NRLMSIS 2.1; Emmert et al. 2021, Earth and Space Science 8, doi:10.1029/2020EA001321) by c2o_orbenv.generate.global_mean_table"
+    licence: "Derived model output (MIT, this package). The NRLMSIS 2.x source itself carries NRL's non-commercial clause and is not shipped (TOOL_MAP section 5 item 5: shipping a derived density table is within its terms)."
+    generator: "c2o_orbenv.generate:global_mean_table"
+    sha256: eef29a529146c1e72b1e80c7241f5d8507c46e61cb6fd81c41bd536fe5c339c3
+    date: 2026-12-04
+  swpc_predicted_solar_cycle:
+    file: swpc_predicted_solar_cycle.json
+    description: "NOAA SWPC Cycle 25 prediction, monthly SSN and F10.7 (predicted, 25/50/75 % bounds), 2026-05 to 2030-12"
+    source: "NOAA Space Weather Prediction Center, Solar Cycle Progression, predicted_solar_cycle.json (https://www.spaceweather.gov/products/solar-cycle-progression), byte-identical copy of the file books/D3 cached in analysis/data on 2026-12-01 (D3 SOURCES SWPC-CYCLE)"
+    licence: "US Government work (NOAA), public domain"
+    sha256: 8fdebb1e57447640fd71b9fe218a8074cbfc6b640c32308e989a97afd41c4f6e
+    date: 2026-12-01
+  f107_monthly_obs:
+    file: f107_monthly_obs_gfz.csv
+    columns: [year, month, f107obs_mean, n_days]
+    description: "Monthly mean of daily observed F10.7 (sfu), 1947 to 2026; used for the Cycle 26 analogue (Cycle 24 shifted +22 yr) of books/D3 Chapter 14"
+    source: "Derived from the GFZ Kp/ap/Ap/SN/F10.7 file (GFZ Potsdam; Matzka et al. 2021, Space Weather, doi:10.1029/2020SW002641; https://kp.gfz.de/en/) as cached by books/D3 analysis/data on 2026-12-01; c2o_orbenv.generate.f107_monthly_obs"
+    licence: "CC BY 4.0 (GFZ); attribution above"
+    generator: "c2o_orbenv.generate:f107_monthly_obs"
+    sha256: 978caa24fc7d8063ed4753719fc75c3e14a6eeb8e8883b87cc746d5a765a17ef
+    date: 2026-12-04
+  erosion_yields:
+    file: erosion_yields.yaml
+    description: "Atomic-oxygen erosion yields of spacecraft polymers: MISSE 2 set (default) and the BANKS2004 set used by books/D3"
+    source: "Banks, Backus and de Groh 2008, NASA/TM-2008-215490, Table I; Banks, de Groh and Miller 2004, NASA/TM-2004-213400, Table 1"
+    licence: "US Government work (NASA), public; values cited"
+    sha256: 7f3ff029dad8c9677832c1129841cf6900323e09d06d988e0c58de95b54204ad
+    date: 2026-12-04
+  cira72_exponential:
+    file: cira72_exponential.yaml
+    description: "Exponential atmosphere fitted to CIRA-72, 100-800 km (base altitude, base density, scale height)"
+    source: "Vallado, Fundamentals of Astrodynamics and Applications, Table 8-4, as recorded by EOSAT-1 subsystems/prop.yaml and books/D3 analysis/00_baseline_check.py"
+    licence: "Values cited for method reproduction"
+    sha256: 827411e89d66f5c5b908b7ec9ee9313ebcfa4b9d813697a93e3c35434bc980be
+    date: 2026-12-04

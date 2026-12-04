@@ -1,0 +1,263 @@
+review_pack.title: "Dossier de revue {review}, projet {project}"
+review_pack.header: "**{name}.** {objective}."
+review_pack.pass: conforme
+review_pack.fail: ÉCHEC
+review_pack.yes: oui
+review_pack.no: non
+review_pack.acceptable: acceptable
+review_pack.unacceptable: inacceptable
+review_pack.source: "Source : {source}"
+review_pack.engineering_estimate: estimation d'ingénierie
+review_pack.numbers_written: "Lignes NUMBERS écrites dans {path}"
+review_pack.figure_written: "Figure écrite dans {path}"
+review_pack.pack_written: "{n} fichiers du dossier écrits dans {path}"
+review_pack.validation_written: "VALIDATION.md écrit dans {path}"
+review_pack.stamped: "Empreintes des entrées enregistrées pour {n} résultats : {ids}"
+review_pack.unit.months: mois
+review_pack.axis.month: Mois depuis le lancement du projet
+review_pack.axis.cost: "Coût cumulé ({unit})"
+
+review_pack.meta.baseline: Configuration de référence (étiquette)
+review_pack.meta.date: Date
+review_pack.meta.phase: Phase retenue pour les marges
+review_pack.meta.nasa: Revue NASA la plus proche
+review_pack.meta.tool: Outil
+review_pack.meta.inputs_sha: SHA-256 des entrées du dossier
+
+review_pack.h.questions: Les cinq questions de toute revue
+review_pack.h.gates: Critères de passage et décision recommandée
+review_pack.h.requirements: État des exigences
+review_pack.h.margins: "Bilans et marges à la {review} (phase {phase})"
+review_pack.h.vcd: "Document de contrôle de la vérification à la {at}"
+review_pack.h.risks: "Registre des risques à la {review}"
+review_pack.h.items: "Points ouverts à la {review}"
+review_pack.h.evm: "Valeur acquise au mois {month}"
+review_pack.h.results: Résultats et liste des résultats périmés
+review_pack.h.inputs: Entrées
+review_pack.h.assumptions: Jeux de données supposés
+review_pack.h.findings: Constats faits en assemblant le dossier
+review_pack.h.checks: Vérifications
+
+review_pack.q.Q1: La configuration de référence examinée est-elle identifiée?
+review_pack.q.Q2: Les exigences tiennent-elles toujours?
+review_pack.q.Q3: Les bilans se ferment-ils avec les marges exigées à cette phase?
+review_pack.q.Q4: Qu'est-ce qui a été vérifié, et que reste-t-il?
+review_pack.q.Q5: Qu'est-ce qui peut encore mal tourner, et qui en est responsable?
+review_pack.ans.baseline: "configuration {baseline}; {n} fichiers d'entrée, SHA-256 {sha}"
+review_pack.ans.requirements: "{n} exigences; {method} % avec une méthode de vérification; {tbx} TBD/TBC ouverts"
+review_pack.ans.margins: "{n} évaluations de bilan, {fail} sous la politique ({names})"
+review_pack.ans.vcd: "{closed} des {due} lignes prévues avant la {at} fermées; {open} ouvertes; {iov} laissées à la vérification en orbite"
+review_pack.ans.risks: "{n} risques ({counts}); somme des cotes {sum}"
+review_pack.ans.none: absent de ce dossier
+
+review_pack.col.q: Q
+review_pack.col.question: Question
+review_pack.col.answer: Réponse dans ce dossier
+review_pack.col.id: Identifiant
+review_pack.col.criterion: Critère
+review_pack.col.priority: Priorité
+review_pack.col.status: Statut
+review_pack.col.evidence: Preuve
+review_pack.col.disposition: Décision de traitement
+review_pack.col.quantity: Grandeur
+review_pack.col.value: Valeur
+review_pack.col.unit: Unité
+review_pack.col.budget: Bilan
+review_pack.col.policy: Politique de marges
+review_pack.col.estimate: Estimation ou capacité
+review_pack.col.limit: Allocation ou besoin
+review_pack.col.margin: Marge
+review_pack.col.margin_pct: Marge (%)
+review_pack.col.notes: Remarques
+review_pack.col.review: Revue
+review_pack.col.method: Méthode
+review_pack.col.level_stage: Niveau / étape
+review_pack.col.compliance: Conformité
+review_pack.col.documents: Documents
+review_pack.col.risk: Risque
+review_pack.col.score: Cote
+review_pack.col.band: Classe
+review_pack.col.mitigation: Atténuation ou décision
+review_pack.col.type: Type
+review_pack.col.element: Élément
+review_pack.col.tool: Outil
+review_pack.col.produced: Produit le
+review_pack.col.changed: Entrées modifiées
+review_pack.col.requirements: Exigences qui en dépendent
+review_pack.col.result: Résultat
+review_pack.col.file: Fichier
+
+review_pack.status.P: conforme
+review_pack.status.PA: partiel
+review_pack.status.F: ÉCHEC
+review_pack.status.open: ouvert
+review_pack.prio.must: obligatoire
+review_pack.prio.should: souhaitable
+review_pack.outcome.go: GO
+review_pack.outcome.go_with_actions: GO AVEC ACTIONS
+review_pack.outcome.no_go: NO GO
+review_pack.outcome.not_ready: PAS PRÊT (un critère obligatoire n'est pas évalué)
+
+review_pack.gates.source: "Critères : {title} ({source})."
+review_pack.gates.counts: "(critères obligatoires {must} : en échec {fail}, partiels {part}, non évalués {open})"
+review_pack.gates.undisposed: "Critères obligatoires en échec sans décision dans le processus de modification : {ids}."
+review_pack.gates.actions: "Actions pour la liste du comité : {ids}."
+review_pack.gates.rule: "Règle (D2 §9.2.2) : NO GO quand plus de {max} critère obligatoire échoue ou qu'un critère en échec n'a pas de décision de traitement (décision exigée : {disp}); GO AVEC ACTIONS quand un critère obligatoire échoue avec une décision ou est partiel; GO quand tous sont conformes. Le comité décide; le dossier recommande."
+review_pack.gates.manual_only: "Décision tirée des seuls statuts des examinateurs (les vérifications automatiques demandent un dossier) : {outcome}."
+
+review_pack.req.n: Exigences
+review_pack.req.level: "Niveau {level}"
+review_pack.req.sr_allocated_pct: Exigences système allouées à une exigence fille (%)
+review_pack.req.method_pct: Avec une méthode de vérification (%)
+review_pack.req.upward_pct: Rattachées à une exigence mère (%)
+review_pack.req.verification_pct: Avec une méthode et une étape de fermeture (%)
+review_pack.req.tbx_open: TBD et TBC ouverts
+review_pack.req.tbx_pct: TBD et TBC ouverts (% de l'ensemble)
+
+review_pack.margins.zero_alloc: "allocation pour une marge nulle {v} {u}"
+review_pack.margins.threshold: "minimum de la politique {v} %"
+review_pack.margins.note: "Marges calculées par l'outil T1 (c2o_se_trace) à partir des fichiers de bilan, selon chaque politique nommée; ce dossier ne refait aucun calcul de marge."
+
+review_pack.vcd.n: Lignes du VCD
+review_pack.vcd.due: "Lignes prévues avant la {at}"
+review_pack.vcd.closed: Dont fermées
+review_pack.vcd.open_due: Prévues et encore ouvertes
+review_pack.vcd.open_iov: Laissées à la vérification en orbite
+review_pack.vcd.rfd: Fermées par une dérogation ou une renonciation
+review_pack.vcd.ops: Fermées par une contrainte d'exploitation
+review_pack.vcd.planned: Fermetures prévues (cumul)
+review_pack.vcd.achieved: Fermetures obtenues (cumul)
+
+review_pack.risks.scheme: "Barème de cotation : {name}."
+review_pack.risks.compare: "Case dans {scheme}"
+review_pack.risks.counts: "Effectifs par classe : {counts}. Somme des cotes {sum}. Inacceptables selon le barème : {unacc}."
+review_pack.risks.blocking: "Risques d'une classe bloquante sans atténuation ni décision : {ids}."
+review_pack.risks.sum: Somme des cotes
+review_pack.risks.no_blocking: Aucun risque bloquant sans atténuation
+
+review_pack.items.listed: Inscrits
+review_pack.items.open: Ouverts
+review_pack.items.open_major: Ouverts, majeurs
+review_pack.items.open_ids: Points ouverts
+review_pack.items.tally: "Décompte {type} ({review})"
+review_pack.tally.raised: Émis
+review_pack.tally.withdrawn: Retirés
+review_pack.tally.rejected: Rejetés
+review_pack.tally.valid: Valides
+review_pack.tally.major: Majeurs
+review_pack.tally.minor: Mineurs
+review_pack.tally.closed_collocation: Fermés à la réunion de colocalisation, sans action
+review_pack.tally.with_action: Acceptés avec une action
+review_pack.tally.to_board: Renvoyés à l'autorité de revue
+review_pack.tally.open_at: "Ouverts à la {review}"
+review_pack.tally.major_n: "{n} majeurs"
+
+review_pack.rid.title: Prévision de fermeture des actions issues des RID (modèle exponentiel, D2 §9.2)
+review_pack.rid.actions: Actions
+review_pack.rid.expected_open: "Nombre attendu encore ouvert après {h} {u}"
+review_pack.rid.t90: Délai de fermeture de 90 % des actions
+review_pack.rid.p_major: "Probabilité qu'une action majeure soit ouverte après {h} {u}"
+review_pack.rid.col.id: RID
+review_pack.rid.col.review: Revue
+review_pack.rid.col.originator: Émetteur
+review_pack.rid.col.reference: Point et référence (document, page, paragraphe)
+review_pack.rid.col.title: Point soulevé
+review_pack.rid.col.recommendation: Recommandation
+review_pack.rid.col.severity: Classement (majeur/mineur)
+review_pack.rid.col.endorsement: Approbation de l'équipe de revue
+review_pack.rid.col.response: Réponse du fournisseur
+review_pack.rid.col.concurrence: Accord de l'équipe de revue
+review_pack.rid.col.actions: Actions (responsable, date)
+review_pack.rid.col.status: Statut ou référence de fermeture
+review_pack.rid.col.attachments: Pièces jointes
+
+review_pack.evm.forecast_spi: Prévision de durée T / SPI
+review_pack.evm.forecast_es: Prévision de durée par le calendrier acquis, T / SPI(t)
+review_pack.evm.months: "{v} mois (retard {slip})"
+review_pack.evm.es: Calendrier acquis ES
+review_pack.evm.es_v: "{es} mois à AT = {at}"
+review_pack.evm.identity: "L'identité AC + (BAC - EV)/CPI = BAC/CPI est vérifiée"
+
+review_pack.stale.current: à jour
+review_pack.stale.stale: PÉRIMÉ
+review_pack.stale.unstamped: sans empreinte
+review_pack.stale.missing-file: fichier de résultat absent
+review_pack.stale.missing-input: entrée absente
+review_pack.stale.ci: exécuté en intégration continue
+review_pack.stale.none: Aucun résultat périmé, sans empreinte ou absent
+
+review_pack.title.evm: "{title} : valeur acquise au mois {month}"
+review_pack.title.risks: "{title} : registre des risques à la {review}"
+review_pack.title.items: "Points ouverts à la {review}"
+review_pack.title.stale: "Résultats par rapport à la configuration {root}"
+review_pack.title.gates: "Critères de passage de la {review} : {title}"
+
+review_pack.gates.outcome: "Décision recommandée : {outcome}"
+review_pack.margins.detail_alloc: "{budget} selon {policy} : total {total} {unit} pour {alloc} {unit} alloués, marge {margin} {unit} ({pct} %)"
+review_pack.margins.detail_cap: "{budget} selon {policy} : capacité {cap} {unit}, besoin {req} {unit}, marge {margin} {unit}; (C - D)/C = {cd} %{thr}"
+review_pack.margins.detail_thr: " pour un minimum de {v} %"
+review_pack.check.margin: "marge {name} à la {review}"
+review_pack.check.outcome: "décision du comité"
+review_pack.check.outcome_detail: "{outcome} : critères obligatoires en échec {fail}, partiels {part}, non évalués {open}"
+review_pack.check.stale: "aucun résultat périmé"
+review_pack.check.stale_ok: "{n} résultats à jour"
+review_pack.finding.disposition: "{id} : la décision {disp} ne figure pas dans la liste des points du dossier"
+review_pack.auto.no_budget: "aucun bilan évalué"
+review_pack.auto.metric: "{metric} = {v}"
+review_pack.auto.metric_na: "{metric} non disponible"
+review_pack.auto.no_vcd: "aucun VCD dans le dossier"
+review_pack.auto.vcd: "{closed} des {due} lignes prévues avant la {at} fermées ({pct} %)"
+review_pack.auto.no_risks: "aucun registre des risques dans le dossier"
+review_pack.auto.no_mitigation: "aucune atténuation"
+review_pack.auto.no_blocking: "aucun risque dans une classe bloquante"
+review_pack.auto.no_items: "aucune liste de points dans le dossier"
+review_pack.auto.tally: "{n} {type} ouverts (décompte à la {at})"
+review_pack.auto.tally_major: "{n} {type} majeurs ouverts (décompte à la {at})"
+review_pack.auto.none_open: "aucun point ouvert"
+review_pack.auto.no_manifest: "aucun registre de résultats dans le dossier"
+review_pack.auto.all_current: "tous les résultats sont à jour"
+review_pack.review.MDR.name: "Revue de définition de la mission"
+review_pack.review.MDR.objective: "Énoncé et besoin de la mission confirmés; exigences de mission publiées"
+review_pack.review.MDR.nasa: "Revue de concept de mission (KDP A)"
+review_pack.review.PRR.name: "Revue des exigences préliminaires"
+review_pack.review.PRR.objective: "Concept faisable; spécification technique et plans préliminaires; concepts, philosophie des modèles et approche de vérification retenus"
+review_pack.review.PRR.nasa: "Revue des exigences système (fin de la phase A de la NASA)"
+review_pack.review.SRR.name: "Revue des exigences système"
+review_pack.review.SRR.objective: "Spécification technique mise à jour publiée; conception préliminaire et programme de vérification évalués"
+review_pack.review.SRR.nasa: "Revue de définition de la mission ou du système (G-5)"
+review_pack.review.PDR.name: "Revue de conception préliminaire"
+review_pack.review.PDR.objective: "Conception préliminaire vérifiée par rapport aux exigences; plans, arbre produit, SDP (structure de découpage du projet), arbre des spécifications et plan de vérification publiés"
+review_pack.review.PDR.nasa: "PDR (G-6); le KDP C suit"
+review_pack.review.CDR.name: "Revue critique de conception"
+review_pack.review.CDR.objective: "Conception définitive; état de qualification des procédés critiques; planification de l'AIT et de la fabrication publiée"
+review_pack.review.CDR.nasa: "CDR (G-7); revue d'aptitude à la production (G-8) pour une série"
+review_pack.review.QR.name: "Revue de qualification"
+review_pack.review.QR.objective: "La vérification montre que la conception satisfait aux exigences avec marge; renonciations acceptables"
+review_pack.review.QR.nasa: "Pas d'équivalent direct; les revues d'intégration système (G-9) et d'aptitude aux essais (G-10) en couvrent une partie"
+review_pack.review.AR.name: "Revue d'acceptation"
+review_pack.review.AR.objective: "Produit exempt d'erreurs de fabrication; données d'acceptation complètes; livraison autorisée"
+review_pack.review.AR.nasa: "Revue d'acceptation du système (G-11)"
+review_pack.review.ORR.name: "Revue d'aptitude opérationnelle"
+review_pack.review.ORR.objective: "Procédures d'exploitation validées; équipes prêtes; segment sol accepté"
+review_pack.review.ORR.nasa: "ORR (G-12)"
+review_pack.review.FRR.name: "Revue d'aptitude au vol"
+review_pack.review.FRR.objective: "Segments spatial et sol prêts pour le lancement"
+review_pack.review.FRR.nasa: "Revue d'aptitude au vol (G-13)"
+review_pack.review.LRR.name: "Revue d'aptitude au lancement"
+review_pack.review.LRR.objective: "Aptitude du lanceur et des segments spatial et sol déclarée; lancement autorisé"
+review_pack.review.LRR.nasa: "Fait partie de la FRR et du processus du fournisseur de lancement"
+review_pack.review.CRR.name: "Revue des résultats de mise en service"
+review_pack.review.CRR.objective: "L'exploitation de routine peut commencer"
+review_pack.review.CRR.nasa: "Revue d'évaluation après lancement (G-14)"
+review_pack.review.ELR.name: "Revue de fin de vie"
+review_pack.review.ELR.objective: "Mission utile terminée; retrait de service prêt"
+review_pack.review.ELR.nasa: "Revue de mise hors service (G-17)"
+review_pack.review.MCR.name: "Revue de clôture de la mission"
+review_pack.review.MCR.objective: "Activités de retrait de service terminées"
+review_pack.review.MCR.nasa: "La revue d'aptitude au retrait (G-18) précède le retrait; aucune revue NASA après elle"
+"review_pack.band.critical": "critique"
+"review_pack.band.high": "élevé"
+"review_pack.band.medium": "moyen"
+"review_pack.band.low": "faible"
+"review_pack.band.very high": "très élevé"
+"review_pack.band.very low": "très faible"
