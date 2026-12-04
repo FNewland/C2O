@@ -1,0 +1,11 @@
+schema: c2o.optpay.radiometry/1
+title: EOSAT-1 signal, SNR and saturation at IOCCG-13 radiances (P1 H3, Ch. 6)
+instrument: eosat1_instrument.yaml
+levels: [typ, max]
+integration_times: ["2 ms"]          # the simulator's commanded default (X-07 reduced dwell)
+aggregate_cells: ["300 m", "1 km"]
+checks:
+  snr_spec: true
+  # Exits 1 on purpose: at the nominal dwell every band saturates at IOCCG Lmax
+  # (2.7-8.5 x full well; P1 H3 finding, open question Q3, X-08 dynamic-range policy).
+  no_saturation: [max]

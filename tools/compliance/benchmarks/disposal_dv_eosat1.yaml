@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: disposal-dv-eosat1
+title: "EOSAT-1 disposal delta-v, perigee 513 -> 390 km (vis-viva)"
+kind: consistency
+method: c2o_compliance.benchfns:disposal_dv
+inputs: {altitude_m: "513 km", perigee_m: "390 km"}
+input_dims: {altitude_m: length, perigee_m: length}
+output_unit: ""
+expected: 34.32
+tolerance: {abs: 0.005}
+citation: "consistency with books/L2-space-sustainability/NUMBERS.md H2 (34.32 m/s) and prop.yaml (34.3 m/s)"
+date_checked: 2026-12-04
+status: consistency

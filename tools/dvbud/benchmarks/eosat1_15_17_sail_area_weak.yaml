@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: eosat1_15_17_sail_area_weak
+title: "EOSAT-1 what-if sail area for 5 yr, weak cycle 26, factor 0.5 (m2)"
+method: c2o_dvbud.benchfns:eosat1_value
+inputs: {case: eosat1_disposal.yaml, path: "sail/area_for_target_m2/cycle_weak"}
+output_unit: ""
+expected: 0.50
+tolerance: {abs: 0.005}
+citation: "consistency with books/S5 NUMBERS 15-17 (0.50 m2)"
+date_checked: 2026-12-04
+status: consistency

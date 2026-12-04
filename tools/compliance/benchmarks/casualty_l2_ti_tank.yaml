@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: casualty-l2-ti-tank
+title: "EOSAT-1 titanium tank variant: 560 cm3 sphere, 1.0 mm Ti-6Al-4V wall, survives with 20.6 J (books/L2 WE 8.3)"
+kind: consistency
+method: c2o_compliance.benchfns:ti_tank_casualty_area
+inputs: {volume_m3: 5.6e-4, wall_m: "1 mm", material_density: "4430 kg/m^3"}
+input_dims: {wall_m: length, material_density: density}
+output_unit: ""
+expected: 0.477
+tolerance: {abs: 0.0005}
+citation: "consistency with books/L2-space-sustainability/NUMBERS.md Chapter 8, WE 8.3 (A_c 0.477 m2, E_c 7.67e-6)"
+date_checked: 2026-12-04
+status: consistency

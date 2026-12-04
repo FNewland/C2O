@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d4-obc-cold-pair-0p999167
+title: EOSAT-1 OBC cold pair, d = 0.1, R(3 y)
+method: c2o_dependability.benchfns:case_number
+inputs:
+  case: eosat1_rbd_obc_pair.yaml
+  key: R@3 yr
+expected: 0.999167
+tolerance:
+  abs: 5.0e-07
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md H2 (0.99917; quadrature 0.999167; Monte Carlo
+  0.99917 +/- 0.00001)
+status: consistency
+date_checked: '2026-12-04'

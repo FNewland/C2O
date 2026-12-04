@@ -1,0 +1,21 @@
+schema: c2o.compliance.lifetime/1
+title: EOSAT-1 orbital lifetime, natural decay and the 513 x 390 km disposal orbit
+note: >-
+  The configuration's method (prop.yaml header): CIRA-72 exponential table, x0.35 at solar
+  minimum, B = 77.9 kg/m^2 (prop.yaml comment; manual/07_orbit_ops.md: 12.0 kg / (2.2 x 0.07 m^2)),
+  re-entry at 120 km. Reproduces books/L2 NUMBERS.md H1a, H1b, H2 and H3a, H3b.
+ballistic_coefficient: "77.9 kg/m^2"
+orbits:
+  - {name: natural, altitude: {eosat1: "orbit.yaml:altitude_km"}}
+  - {name: disposal, apogee: {eosat1: "orbit.yaml:altitude_km"}, perigee: "390 km"}
+reentry_altitude: "120 km"
+activity:
+  - {name: mean, model: cira72, scale: 1.0}
+  - {name: solar minimum, model: cira72, scale: 0.35}
+reproduce:
+  - {path: lifetime_yr.natural.mean, value: 4.95, abs: 0.005, source: "L2 NUMBERS H1a"}
+  - {path: lifetime_yr.natural.solar minimum, value: 14.15, abs: 0.005, source: "L2 NUMBERS H1b"}
+  - {path: lifetime_yr.disposal.mean, value: 1.46, abs: 0.005, source: "L2 NUMBERS H3a"}
+  - {path: lifetime_yr.disposal.solar minimum, value: 4.17, abs: 0.005, source: "L2 NUMBERS H3b"}
+  - {path: disposal_dv.disposal.dv_m_s, value: 34.32, abs: 0.005, source: "L2 NUMBERS H2"}
+  - {path: disposal_dv.disposal.perigee_sensitivity_km_per_m_s, value: 3.58, abs: 0.005, source: "L2 NUMBERS H2b"}

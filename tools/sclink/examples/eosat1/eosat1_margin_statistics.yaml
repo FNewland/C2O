@@ -1,0 +1,15 @@
+schema: c2o.sclink.stats/1
+title: EOSAT-1 HIGH at Troll, 5 deg, statistical margin (books/S8 Ch. 3 WE 3.5)
+note: Tolerances are the [ASSUMPTION] values of S8 Table 3.4; JPL 82-76 method; mean - 2 sigma for telemetry (E13).
+from_budget: {case: eosat1_downlink_ladder.yaml, station: Troll, tier: HIGH, elevation: "5 deg"}
+n_sigma: 2
+samples: 1000000
+seed: 1
+tolerances:
+  - {line: "PA output power (temperature, supply)", favourable_db: 0.5, adverse_db: -1.0, distribution: uniform}
+  - {line: "Feed and implementation loss", favourable_db: 0.3, adverse_db: -0.5, distribution: triangular}
+  - {line: "Spacecraft antenna gain toward station", favourable_db: 1.0, adverse_db: -1.5, distribution: uniform}
+  - {line: "Atmospheric and polarisation loss", favourable_db: 0.3, adverse_db: -0.5, distribution: triangular}
+  - {line: "Ground station G/T", favourable_db: 0.75, adverse_db: -0.75, distribution: gaussian}
+  - {line: "Ground antenna pointing", favourable_db: 0.0, adverse_db: -0.3, distribution: uniform}
+  - {line: "Demodulator implementation (required Eb/N0)", favourable_db: 0.3, adverse_db: -0.7, distribution: triangular}

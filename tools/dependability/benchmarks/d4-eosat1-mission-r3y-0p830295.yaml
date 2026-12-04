@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d4-eosat1-mission-r3y-0p830295
+title: EOSAT-1 18-block mission-success RBD, R(3 y)
+method: c2o_dependability.benchfns:case_number
+inputs:
+  case: eosat1_rbd_mission.yaml
+  key: R@3 yr
+expected: 0.830295
+tolerance:
+  abs: 5.0e-07
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md H1 (0.830295; Monte Carlo 0.8300 +/- 0.0006)
+status: consistency
+date_checked: '2026-12-04'

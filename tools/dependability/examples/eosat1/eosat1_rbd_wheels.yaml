@@ -1,0 +1,19 @@
+schema: c2o.dependability.rbd/1
+title: EOSAT-1 reaction wheels, 3 of 4 (books/D4 Chapter 3 section 3C, Chapter 6 problem)
+note: Four wheels in a pyramid, any three span the torque space (aocs.yaml comment); 1500 FIT each (D4 X2).
+mission_time: "3 yr"
+times: ["1 yr", "5 yr"]
+rates: ../../../../design/configs/reliability_rates.yaml
+single_string: true
+root:
+  name: reaction wheels (3 of 4)
+  type: k_of_n
+  k: 3
+  n: {eosat1: subsystems/aocs.yaml:reaction_wheels.count}
+  unit: reaction_wheel
+variants:
+  - {name: beta 0.10, set: {reaction wheels (3 of 4): {beta: 0.10}}}
+expect:
+  - {key: R@3 yr, value: 0.99148, abs: 5.0e-6, source: "D4 NUMBERS 3.12 (unreliability 0.0085) and 6 (0.00852)"}
+  - {key: R_single_string@3 yr, value: 0.8884, abs: 5.0e-5, source: "D4 NUMBERS 3.12 (series unreliability 0.1116)"}
+  - {key: "variant:beta 0.10@3 yr", value: 0.98913, abs: 5.0e-6, source: "D4 NUMBERS ch. 6 (Q 0.01087 with beta 0.10)"}

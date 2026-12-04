@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: nasa-fth-pressure-tank-importance-k2
+title: 'NASA FTH pressure tank: importance of K2 (cut-set share)'
+method: c2o_dependability.benchfns:pressure_tank
+inputs:
+  quantity: fv_rare:K2
+expected: 0.86
+tolerance:
+  abs: 0.005
+citation: Stamatelatos, M. et al., Fault Tree Handbook with Aerospace Applications, NASA Office of Safety and Mission Assurance,
+  August 2002, section 10.2 pressure tank example, Table 10-1 and pp. 125-126 (K2 86 %)
+url: https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf
+status: V
+note: The handbook prints P(E1) = 3.4e-5; its Table 10-1 values sum to 3.50e-5 (the tool), and its 86 % / 14 % shares follow
+  from 3.50e-5.
+date_checked: '2026-12-04'

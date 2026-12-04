@@ -1,0 +1,21 @@
+schema: c2o.benchmark/1
+id: itu-p525-fspl-2200mhz-1000km
+title: Free-space loss, 2200 MHz over 1000 km, ITU-R P.525-4 eq. (4)
+method: c2o_sclink.benchfns:fspl
+inputs:
+  d: 1000 km
+  f: 2200 MHz
+input_dims:
+  d: length
+  f: frequency
+output_unit: ''
+expected: 159.248
+tolerance:
+  abs: 0.05
+citation: 'ITU-R Recommendation P.525-4 (08/2019), Calculation of free-space attenuation, eq. (4): L_bf = 32.4 + 20 log f(MHz)
+  + 20 log d(km)'
+url: https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-4-201908-I!!PDF-E.pdf
+status: V
+note: P.525 rounds the constant 20 log10(4 pi 1e9 / c) = 32.448 to 32.4; the tool uses the exact form, 0.048 dB above the
+  rounded equation.
+date_checked: '2026-12-04'

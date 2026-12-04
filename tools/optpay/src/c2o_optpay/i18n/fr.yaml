@@ -1,0 +1,178 @@
+optpay.checks: Vérifications
+optpay.pass: conforme
+optpay.fail: ÉCHEC
+optpay.result: Résultat
+optpay.instrument: Instrument
+optpay.findings: Constats
+optpay.methods: Méthodes et état de validation
+optpay.numbers_written: "Lignes NUMBERS écrites dans {path}"
+optpay.figure_written: "figure écrite dans {path}"
+optpay.estimate_basis: "estimation d'ingénierie : la méthode {method} n'a aucun cas de référence publié ou analytique réussi, ou repose sur une allocation"
+optpay.estimate_note: "Les valeurs issues d'une méthode marquée estimation d'ingénierie sont écrites comme lignes NUMBERS estimées et ne peuvent pas clore un élément de vérification (principe 6 de TOOL_MAP)."
+optpay.status.validated: validée (cas publié)
+optpay.status.closed form: validée (forme analytique)
+optpay.status.engineering estimate: estimation d'ingénierie
+optpay.method.geometry.nadir: GSD, IFOV, champ de vue et fauchée en Terre plate
+optpay.method.geometry.spherical: fauchée en Terre sphérique, distance oblique, angle zénithal de visée et taille d'échantillon hors nadir
+optpay.method.geometry.line_rate: vitesse au sol, fréquence de ligne adaptée, pas d'échantillonnage le long de la trace et filé
+optpay.method.geometry.geolocation: erreur de géolocalisation due à une erreur de pointage
+optpay.method.radiometry.photons: photons à partir de l'éclairement (EMVA 1288 éq. 3 et 4)
+optpay.method.radiometry.camera_equation: éclairement au plan focal et électrons de signal (étendue, cône exact, intégrale spectrale)
+optpay.method.radiometry.snr: modèle de bruit linéaire EMVA 1288, RSB, seuil et RSB au puits plein
+optpay.method.mtf.diffraction: FTM de diffraction d'une pupille circulaire
+optpay.method.mtf.detector: FTM de l'empreinte du détecteur
+optpay.method.mtf.smear: FTM du filé linéaire
+optpay.method.mtf.jitter: FTM de la gigue gaussienne et sinusoïdale
+optpay.method.mtf.system: FTM du système (produit des composantes, avec l'allocation d'aberration)
+optpay.method.datavol.raw: débit brut, taille de trame, durée de liaison descendante et capacité quotidienne
+optpay.method.datavol.compressed: volumes compressés à partir d'un taux de compression donné
+optpay.table.geometry: Géométrie de prise de vue et échantillonnage le long de la trace
+optpay.table.vs_altitude: Géométrie en fonction de l'altitude (Terre sphérique au bord de la fauchée)
+optpay.table.rotation: Vitesse au sol avec la rotation de la Terre
+optpay.table.geolocation: Erreur de géolocalisation au nadir
+optpay.table.radiometry: Signal et RSB par bande
+optpay.table.mtf: Budget de FTM par bande
+optpay.table.datavol: Débit et volume de données
+optpay.col.quantity: Grandeur
+optpay.col.value: Valeur
+optpay.col.unit: Unité
+optpay.col.alt_km: Altitude (km)
+optpay.col.gsd_m: GSD (m)
+optpay.col.swath_flat_km: Fauchée Terre plate (km)
+optpay.col.swath_sph_km: Fauchée Terre sphérique (km)
+optpay.col.edge_cross_m: Échantillon au bord, transversal (m)
+optpay.col.edge_along_m: Échantillon au bord, le long de la trace (m)
+optpay.col.lat_deg: Latitude (°)
+optpay.col.v_ground: Vitesse au sol (km/s)
+optpay.col.line_matched: Fréquence de ligne adaptée (Hz)
+optpay.col.change_pct: Écart (%)
+optpay.col.angle_deg: Erreur de pointage (°)
+optpay.col.ground_m: Déplacement au sol (m)
+optpay.col.in_gsd: En GSD
+optpay.col.in_ifov: En IFOV
+optpay.col.band: Bande
+optpay.col.level: Niveau
+optpay.col.radiance: Luminance (W m-2 µm-1 sr-1)
+optpay.col.signal: Signal (e-)
+optpay.col.snr_full: RSB pleine résolution
+optpay.col.snr_agg: "RSB {cell} m"
+optpay.col.nedl: NEdL (W m-2 µm-1 sr-1)
+optpay.col.fill: Remplissage du puits
+optpay.col.nu_px: Fréquence (cycles/pixel)
+optpay.col.diffraction: Diffraction
+optpay.col.numeric: Diffraction (numérique)
+optpay.col.detector: Détecteur
+optpay.col.smear: Filé
+optpay.col.jitter: Gigue
+optpay.col.aberration: Aberration (allocation)
+optpay.col.across: Système, transversal
+optpay.col.along: Système, le long de la trace
+optpay.col.method: Méthode
+optpay.col.status: État
+optpay.col.benchmarks: Cas de référence
+optpay.q.ifov: IFOV
+optpay.q.gsd: GSD au nadir
+optpay.q.fov: Champ de vue total
+optpay.q.swath_flat: Fauchée, Terre plate
+optpay.q.swath_sph: Fauchée, Terre sphérique
+optpay.q.edge_sample: Échantillon au bord, transversal / le long de la trace
+optpay.q.v_ground: Vitesse au sol
+optpay.q.line_matched: Fréquence de ligne adaptée à la vitesse
+optpay.q.line_rate: Fréquence de ligne configurée
+optpay.q.oversampling: Suréchantillonnage le long de la trace
+optpay.q.smear: Filé pendant le temps d'intégration
+optpay.row.ifov: IFOV p/f
+optpay.row.gsd: GSD au nadir h p/f
+optpay.row.fov: Champ de vue total 2 atan(Np/2f)
+optpay.row.swath_flat: Fauchée, Terre plate 2 h tan(FOV/2)
+optpay.row.swath_sph: Fauchée, Terre sphérique
+optpay.row.edge_cross: Échantillon transversal au bord de la fauchée
+optpay.row.edge_along: Échantillon le long de la trace au bord de la fauchée
+optpay.row.v_ground: Vitesse du point sous-satellite (Terre sans rotation)
+optpay.row.line_matched: Fréquence de ligne adaptée à la vitesse
+optpay.row.oversampling: Suréchantillonnage le long de la trace (fréquence de ligne / fréquence adaptée)
+optpay.row.smear: Filé le long de la trace pendant un temps d'intégration
+optpay.row.strip: Longueur de bande d'une trame
+optpay.row.geolocation: Erreur de géolocalisation au nadir due à l'erreur de pointage
+optpay.row.signal: "Électrons de signal, bande {band}, {level}"
+optpay.row.snr: "RSB pleine résolution, bande {band}, {level}"
+optpay.row.snr_agg: "RSB agrégé à {cell} m, bande {band}, {level}"
+optpay.row.mtf_diff: "FTM de diffraction à Nyquist, bande {band}"
+optpay.row.mtf_across: "FTM du système à Nyquist, transversale, bande {band}"
+optpay.row.mtf_along: "FTM du système à Nyquist, le long de la trace, bande {band}"
+optpay.row.raw_rate: Débit brut à la fréquence de ligne configurée
+optpay.row.raw_rate_matched: Débit brut à la fréquence de ligne adaptée
+optpay.row.frame: Taille d'une trame brute
+optpay.row.frame_dump: Durée de liaison descendante d'une trame brute
+optpay.row.image_dump: Durée de liaison descendante d'une image stockée
+optpay.row.capacity: Capacité quotidienne de liaison descendante
+optpay.row.generated: Données stockées par jour
+optpay.check.swath_min_flat: La fauchée (Terre plate) atteint le minimum
+optpay.check.swath_min_spherical: La fauchée (Terre sphérique) atteint le minimum
+optpay.check.gsd_max: La GSD au nadir ne dépasse pas le maximum
+optpay.check.oversampling_max: Le suréchantillonnage le long de la trace ne dépasse pas le maximum
+optpay.check.snr_spec: "Bande {band} : le RSB agrégé respecte la spécification"
+optpay.check.no_saturation: "Bande {band} : pas de saturation à la luminance {level}"
+optpay.check.snr_min_full: "Bande {band} : le RSB pleine résolution atteint le minimum"
+optpay.check.mtf_across: "Bande {band} : la FTM du système à Nyquist, transversale, atteint le minimum"
+optpay.check.mtf_along: "Bande {band} : la FTM du système à Nyquist, le long de la trace, atteint le minimum"
+optpay.check.downlink: La capacité quotidienne de liaison descendante écoule les données stockées par jour
+optpay.check.storage: La mémoire de masse ne se remplit pas avant le nombre de jours requis
+optpay.finding.swath_ruling: "La géométrie donne une fauchée de {swath} km à {alt} km, et non les {ruling} km de la décision. Retrouver {ruling} km à {alt} km demande un champ de vue de {fov}°, une focale de {focal} mm avec le même détecteur, et donne une GSD de {gsd} m."
+optpay.dv.bytes_per_line: Octets par ligne (toutes bandes)
+optpay.dv.n_bands: Bandes
+optpay.dv.raw_rate_mbps: Débit brut à la fréquence de ligne configurée (Mbit/s)
+optpay.dv.raw_rate_matched_mbps: Débit brut à la fréquence de ligne adaptée (Mbit/s)
+optpay.dv.frame_MB: Trame brute (Mo)
+optpay.dv.lines_per_frame: Lignes par trame
+optpay.dv.frame_readout_s: Durée de lecture d'une trame (s)
+optpay.dv.image_MB: Taille d'une image stockée (Mo)
+optpay.dv.image_lines: Lignes dans une image stockée
+optpay.dv.image_strip_km: Longueur de bande d'une image stockée (km)
+optpay.dv.image_readout_s: Durée de lecture d'une image stockée (s)
+optpay.dv.frame_to_image: Trame brute / image stockée
+optpay.dv.downlink_rate_bps: Débit de liaison descendante (bit/s)
+optpay.dv.downlink_efficiency: Rendement de liaison descendante
+optpay.dv.frame_downlink_s: Durée de liaison descendante d'une trame brute (s)
+optpay.dv.image_downlink_s: Durée de liaison descendante d'une image stockée (s)
+optpay.dv.storage_MB: Mémoire de masse (Mo)
+optpay.dv.raw_frames_in_store: Trames brutes dans la mémoire de masse
+optpay.dv.images_in_store: Images stockées dans la mémoire de masse
+optpay.dv.compression_ratio: Taux de compression (donnée d'entrée)
+optpay.dv.frame_compressed_MB: Trame compressée (Mo)
+optpay.dv.frame_compressed_downlink_s: Durée de liaison descendante d'une trame compressée (s)
+optpay.dv.compressed_frames_in_store: Trames compressées dans la mémoire de masse
+optpay.dv.capacity_MB_per_day: Capacité quotidienne de liaison descendante (Mo/jour)
+optpay.dv.generated_raw_MB_per_day: Données brutes produites par jour (Mo/jour)
+optpay.dv.generated_stored_MB_per_day: Données stockées par jour (Mo/jour)
+optpay.dv.days_to_fill_no_downlink: Jours avant remplissage de la mémoire, sans liaison descendante
+optpay.dv.days_to_fill_with_downlink: Jours avant remplissage de la mémoire, avec liaison descendante
+optpay.dv.downlink_margin_pct: Marge de liaison descendante (%)
+optpay.axis.nu_px: Fréquence spatiale (cycles/pixel)
+optpay.axis.mtf: FTM
+optpay.legend.across: "{band}, transversale"
+optpay.legend.along: "{band}, le long de la trace"
+optpay.val.title: Cas de validation de c2o_optpay
+optpay.val.intro: "Produit par `c2o-optpay validate --report md` le {date} avec Python {python}, numpy {numpy}, scipy {scipy}. État : V = source ouverte publiée, lue à la date indiquée ; forme analytique = identité exacte ou cas limite ; cohérence = accord avec une valeur qu'un autre document C2O publie déjà (un cas de cohérence ne valide pas une méthode)."
+optpay.val.benchmarks: 1. Fichiers de cas de référence (`benchmarks/*.yaml`)
+optpay.val.methods: 2. État des méthodes
+optpay.val.routes: 3. Vérifications par une seconde voie indépendante (tests)
+optpay.val.notes: 4. Remarques sur les cas publiés
+optpay.val.all_pass: "Les {n} cas de référence sont conformes."
+optpay.val.some_fail: "{n} cas de référence en ÉCHEC."
+optpay.val.route.1: "Fauchée Terre plate = N × GSD à l'arrondi près (tan(atan x) = x) ; la voie sphérique tend vers la voie plate quand R tend vers l'infini (R = 1e9 km). `test_optpay_geometry.py`"
+optpay.val.route.2: "Distance oblique en Terre sphérique par la loi des sinus contre la loi des cosinus ; échantillon transversal au bord contre R × IFOV × d(lambda)/d(eta) par différence finie centrée ; aire du pixel MODIS au bord 2,0 × 4,8 km (facteur ~10 de Sayer et al. 2015). `test_optpay_geometry.py`"
+optpay.val.route.3: "Vitesse au sol : 2 pi R / v_g égale `c2o_core.orbit.period` ; vitesse avec rotation de la Terre contre un calcul vectoriel dans un repère lié à la Terre à plusieurs latitudes ; `ground_speed_km_s` de SpaceCDF. `test_optpay_geometry.py`"
+optpay.val.route.4: "Signal : voie de l'étendue = voie paraxiale pi/(4N^2) (identité, 1e-12) ; cône exact / paraxial = 4N^2/(1+4N^2) ; intégrale spectrale de courbes plates = valeur de la bande rectangulaire ; courbes non plates contre une méthode des trapèzes faite à la main ; calcul manuel à 443 nm de l'exemple P1 6.2 pas à pas. `test_optpay_radiometry.py`"
+optpay.val.route.5: "RSB : une simulation de Monte-Carlo à graine fixe (signal et courant d'obscurité de Poisson, bruit de lecture gaussien, quantification sur 12 bits) donne le RSB analytique à 1 % près ; cas limites (sans bruit de lecture ni d'obscurité -> racine de S) ; RSB = 1 au seuil de l'éq. 26 d'EMVA. `test_optpay_radiometry.py`"
+optpay.val.route.6: "Agrégation : la moyenne de n échantillons simulés donne un RSB multiplié par racine de n à 2 % près. `test_optpay_radiometry.py`"
+optpay.val.route.7: "FTM de diffraction : forme analytique contre l'autocorrélation numérique d'une pupille circulaire échantillonnée (écart < 2e-3 en 512 × 512, < 5e-4 en 1024 × 1024). `test_optpay_mtf.py`"
+optpay.val.route.8: "FTM du détecteur et du filé : la transformée de Fourier numérique d'une fonction porte (quadrature directe) égale le sinus cardinal. Gigue gaussienne : la fonction caractéristique de déplacements gaussiens échantillonnés (quadrature) égale la forme analytique. Gigue sinusoïdale : la FTO moyennée dans le temps sur de nombreuses périodes (méthode M4 du chapitre 7 de P1) tend vers J0. `test_optpay_mtf.py`"
+optpay.val.route.9: "Données : trame = débit brut × lignes / fréquence de ligne ; durée de liaison descendante × débit × rendement = volume ; image de 4 Mio et trame de 100,66 Mo contre O1 et payload.yaml. `test_optpay_datavol.py`"
+optpay.val.route.10: "Scripts du volume : les sorties d'analyse de P1 `00_baseline_check.json`, `ch02_geometry.json`, `ch06_radiometry.json`, `ch07_mtf_budget.json` et `ch11_data_chain.json` sont reproduites par les fichiers de cas et les fonctions de l'outil (tolérances dans le test). `test_optpay_eosat1_book.py`"
+optpay.val.route.11: "Cas limite de la phase A de SpaceCDF : `payload_sizing.native_gsd_m`, la fauchée de `camera_geometry` et `ground_speed_km_s` concordent avec l'outil. `test_optpay_eosat1_book.py`"
+optpay.val.route.12: "Chargeur EOSAT-1 : la fauchée et la GSD de l'outil égalent le constat `payload-swath` de `c2o_core.eosat1.check_consistency`. `test_optpay_eosat1_book.py`"
+optpay.val.note.1: "TriScape100 : h p / f donne 4,741 m contre 4,75 m publiés (0,2 %) et une fauchée de 19,42 km contre 19,4 km ; la tolérance (0,5 %) couvre l'arrondi à trois chiffres de la page."
+optpay.val.note.2: "MODIS : la voie sphérique donne 2330,1 km pour un balayage de ±55° à 705 km (R = 6371 km) contre 2330 km publiés ; la formule en Terre plate donnerait 2014 km. L'angle zénithal de visée au bord vaut 65,5° contre ~65° publié."
+optpay.val.note.3: "FLIR BFS-U3-17S7 (IMX425) : la fiche technique donne le RSB maximal par l'éq. 55 d'EMVA (racine de la capacité de saturation, sans bruit d'obscurité) et le seuil par sigma_d + 1/2. L'outil garde le bruit d'obscurité dans le RSB au puits plein et résout l'éq. 26 exactement ; il retrouve donc le RSB maximal à gain élevé (42,908 contre 42,91 dB) et le seuil à gain faible (23,495 contre 23,49 e-) à l'arrondi près, mais pas le RSB maximal à gain faible (49,918 contre 49,94 dB, terme de bruit d'obscurité) ni le seuil à gain élevé (5,217 contre 5,19 e-, terme en 1/(8 sigma) de l'approximation). Ces deux valeurs ne servent pas de cas de référence ; l'écart tient à la définition, ce n'est pas une erreur."
+optpay.val.note.4: "Non vérifié dans cette passe : Morfitt et al. 2015 (RSB de l'OLI de Landsat 8) n'est pas utilisé, car l'article ne publie pas toutes les données nécessaires pour recalculer son RSB ; prysm et rayoptics n'étaient pas installés, le contrôle croisé par prysm prévu dans TOOL_MAP n'est donc pas branché (l'autocorrélation numérique de la pupille sert de seconde voie) ; le cas de période de TU Delft a été lu par c2o_core le 2026-12-01 et n'a pas été relu ici."

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: umd-enae483-drag-broadside
+title: "Drag force, 200 km, rho 1.3109e-10 kg/m3, v 7784 m/s, C_D 8/3, A 450 m2"
+method: c2o_dvbud.benchfns:drag_force
+inputs: {rho: "1.3109e-10 kg/m3", v: "7784 m/s", cd: 2.6666666666666665, area: "450 m2"}
+input_dims: {rho: density, v: velocity, area: area}
+output_unit: N
+expected: 4.776
+tolerance: {rel: 0.005}
+citation: "Akin, D. L., ENAE 483/788D Principles of Space Systems Design, University of Maryland, Fall 2024, Lecture 05 (Space Environment) problem solutions, Problem 1 (D = 4.776 N); values cited"
+url: https://spacecraft.ssl.umd.edu/academics/483F24/483F24L05.environ/483F24L05.probs_solns.pdf
+date_checked: 2026-12-04
+status: V
+note: "Checks the drag acceleration that the make-up formula multiplies by time. The tool gives 4.7657 N from the printed inputs (-0.2 %); the printed value carries the unrounded density. Tolerance 0.5 %."

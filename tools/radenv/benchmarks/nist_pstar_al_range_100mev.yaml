@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: nist-pstar-al-range-100mev
+title: CSDA range of 100 MeV protons in aluminium, g/cm2 (NIST PSTAR)
+method: c2o_radenv.validation:csda_range
+inputs: {prog: pstar, mat: Al, E_mev: 100.0}
+expected: 10.01
+tolerance: {rel: 0.001}
+citation: "Berger, M. J., Coursey, J. S., Zucker, M. A., Chang, J., ESTAR, PSTAR and ASTAR (NIST SRD 124), PSTAR aluminium (material 013): CSDA range 1.001E+01 g/cm2 at 100 MeV"
+url: https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+date_checked: 2026-12-01
+status: V
+note: "Value read from the NIST program output cached by books/D3 on 2026-12-01; the NIST form refused an automated re-query on 2026-12-04."

@@ -1,0 +1,10 @@
+schema: c2o.radenv.dose/1
+title: EOSAT-1 solid-sphere dose-depth (books/D3 Ch. 6, NUMBERS 6-14 to 6-22)
+environment: {t0_year: 2026.64, proton_model: AP8MIN, electron_model: AE8MAX}
+cases:
+  - {years: {eosat1: subsystems/eps.yaml:array_losses.design_life_years}, confidence: 0.95}
+  - {years: "2 yr", confidence: 0.95}
+  - {years: "3 yr", confidence: 0.90}
+method: csda
+report_depth: "2.5 mm Al"          # EOSAT1_EXTENSIONS X-1 reference wall
+tid: {rdm_required: 2}             # ECSS-E-ST-10-12C 5.2 / D3 X-2: rating needed = 2 x dose

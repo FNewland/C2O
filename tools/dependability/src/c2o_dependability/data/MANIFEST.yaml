@@ -1,0 +1,25 @@
+schema: c2o.data_manifest/1
+# Every table shipped with c2o_dependability: file, source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9).
+tables:
+  ecss_q_st_30_02c:
+    file: ecss_q_st_30_02c.yaml
+    description: 'FMECA scheme: severity numbers (Table 5-1), example probability levels (Table 5-2), criticality and process-FMECA thresholds (clauses 4.3a, 5.2n, 5.3a, 8.3-8.4)'
+    source: ECSS-Q-ST-30-02C, 6 March 2009, as read by books/D4 Chapter 5 (2026-12-01); identifier confirmed on ecss.nl 2026-12-04
+    licence: numbers and clause references only; ECSS standards are free to download after registration
+    sha256: 9a4543aea33196fd0854aa1e6bd3069202a04edde972c31c4e51d9b23f519883
+    date: '2026-12-04'
+  derating_eee_inst_002:
+    file: derating_eee_inst_002.yaml
+    description: Derating factors by part family (Table 4 sections C1, M3, R2, S1) and catalogue voltage ratings
+    source: EEE-INST-002 (NASA/TP-2003-212242), May 2003, Addendum 1 April 2008, Table 4; C1 rows fetched 2026-12-04, other rows as read by books/D4 SOURCES_ch10 (2026-12-01)
+    licence: US Government work (NASA), public
+    sha256: 996f8cd24779551748469ba3bd7cd281b5605b511bd56c4152e06465a47c7641
+    date: '2026-12-04'
+  derating_ecss_q_st_30_11c_r2:
+    file: derating_ecss_q_st_30_11c_r2.yaml
+    description: Load ratios by part family (Tables 6-1, 6-2, 6-19, 6-30, 6-36) and catalogue voltage ratings
+    source: ECSS-Q-ST-30-11C Rev.2, 23 June 2021, as read by books/D4 SOURCES_ch10 (2026-12-01); identifier confirmed on ecss.nl 2026-12-04
+    licence: numbers and table references only; ECSS standards are free to download after registration
+    sha256: 5acbd0b3583fe94dc7ca5f986e9dedfcf5b6228443efc86b072c71ebfb3d2b18
+    date: '2026-12-04'

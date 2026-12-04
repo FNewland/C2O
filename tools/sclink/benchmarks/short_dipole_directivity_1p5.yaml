@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: short-dipole-directivity-1p5
+title: Short (Hertzian) dipole directivity
+method: c2o_sclink.benchfns:short_dipole_directivity
+inputs: {}
+output_unit: ''
+expected: 1.5
+tolerance:
+  abs: 0.001
+citation: 'Wikipedia contributors, ''Dipole antenna'', Wikipedia (CC BY-SA 4.0), sections on the half-wave and short dipole:
+  ''1.50 (1.76 dBi or -0.39 dBd) for a short dipole'''
+url: https://en.wikipedia.org/wiki/Dipole_antenna
+status: V
+date_checked: '2026-12-04'

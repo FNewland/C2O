@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: standby-d1-equals-hot
+title: Cold pair with dormant ratio 1 equals hot parallel 1 - (1 - e^-x)^2, 1500 FIT, 26 298 h
+method: c2o_dependability.benchfns:standby
+inputs:
+  fit: 1500
+  t: 26298 h
+  n: 2
+  d: 1.0
+  c: 1.0
+input_dims:
+  t: time
+expected: 0.9985039274280567
+tolerance:
+  abs: 1.0e-12
+citation: closed-form identity (D4 Appendix C, C-RBD-4)
+status: closed form
+date_checked: '2026-12-04'

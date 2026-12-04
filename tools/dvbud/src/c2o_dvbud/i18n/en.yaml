@@ -1,0 +1,93 @@
+dvbud.checks: Checks
+dvbud.pass: pass
+dvbud.fail: FAIL
+dvbud.result: Result
+dvbud.notes: Notes
+dvbud.numbers_written: "NUMBERS rows written to {path}"
+dvbud.figure_written: "figure written to {path}"
+dvbud.note.blowdown_estimate: "Blow-down results (Isp(P), F(P), capability, burn durations) are an engineering estimate: the model reproduces the EOSAT-1 configuration but no published open case. Do not close a verification item on them alone."
+dvbud.note.cam_estimate: "Collision-avoidance sizing uses the Clohessy-Wiltshire secular term; it is checked against a numerical integration but has no published open case (engineering estimate)."
+dvbud.title.budget: dv budget
+dvbud.title.blowdown: Blow-down propulsion system
+dvbud.title.disposal: Disposal options
+dvbud.table.lines: Budget lines
+dvbud.table.rollup: Margins and capability
+dvbud.table.system: Propulsion system
+dvbud.table.sequence: Burn sequence
+dvbud.table.burn_times: Burn durations
+dvbud.table.gas: Pressurant gas
+dvbud.table.options: Disposal options
+dvbud.table.partial: Partial disposal
+dvbud.col.line: Line
+dvbud.col.dv_m_s: dv (m/s)
+dvbud.col.dv_with_margin_m_s: dv with margins (m/s)
+dvbud.col.propellant_g: Propellant (g)
+dvbud.col.burns: Burns
+dvbud.col.longest_burn_s: Longest burn (s)
+dvbud.col.finite_loss_m_s: Finite-burn loss (m/s)
+dvbud.col.status: Method status
+dvbud.col.basis: Basis
+dvbud.col.item: Item
+dvbud.col.value: Value
+dvbud.col.burn: Burn
+dvbud.col.p_before_bar: Tank pressure before (bar)
+dvbud.col.thrust_before_N: Thrust before (N)
+dvbud.col.isp_mean_s: Mean Isp (s)
+dvbud.col.t_s: Duration (s)
+dvbud.col.used_g: Used (g)
+dvbud.col.left_g: Left (g)
+dvbud.col.name: Manoeuvre
+dvbud.col.start_propellant_g: Propellant at start (g)
+dvbud.col.t_constant_mass_s: "t, m dv/F (s)"
+dvbud.col.t_constant_thrust_s: "t, constant thrust (s)"
+dvbud.col.t_blowdown_s: "t, blow-down (s)"
+dvbud.col.option: Option
+dvbud.col.mass_kg: Mass (kg)
+dvbud.col.burns_done: Burns done
+dvbud.col.perigee_km: Perigee (km)
+dvbud.col.life: "Lifetime, {model} (yr)"
+dvbud.status.benchmarked: benchmarked
+dvbud.status.engineering_estimate: engineering estimate
+dvbud.status.input: input
+dvbud.row.subtotal: Deterministic subtotal
+dvbud.row.total: Total required
+dvbud.row.margin_step: "{name} ({pct} % of the {base})"
+dvbud.row.base_subtotal: subtotal
+dvbud.row.base_running: running sum
+dvbud.row.capability_mean_isp: Capability, rocket equation at mean Isp
+dvbud.row.capability_blowdown: Capability, blow-down integrated
+dvbud.row.capability_blowdown_floor: Capability, blow-down to the propellant floor
+dvbud.row.capability_value: "{cap} (margin {margin} m/s, {pct} %)"
+dvbud.row.volumes: Propellant / ullage volume (cm3)
+dvbud.row.blowdown_ratio: Blow-down ratio
+dvbud.row.p_end: Tank pressure at depletion (bar)
+dvbud.row.p_end_value: "{p} (stated {stated})"
+dvbud.row.dv_isp: dv at BOL / mean / EOL Isp (m/s)
+dvbud.row.dv_blowdown: dv, blow-down integrated (m/s)
+dvbud.row.dv_floor: "dv, blow-down to the {floor} g floor (m/s)"
+dvbud.row.impulse: Total impulse, mean Isp / blow-down (N s)
+dvbud.row.firing: Firing time (s); mean thrust (N)
+dvbud.row.isp_avg: Mass-averaged Isp (s)
+dvbud.row.gas_mass: Pressurant mass (g)
+dvbud.row.gas_energy: Stored gas energy, BOL / at depletion (J)
+dvbud.row.ad_p: Adiabatic end pressure (bar)
+dvbud.row.ad_t: Adiabatic end gas temperature (°C)
+dvbud.row.ad_f: Adiabatic end thrust (N)
+dvbud.row.natural: Natural decay
+dvbud.row.propulsive: "Propulsive, perigee {hp} km ({n} burns)"
+dvbud.row.sail: "Drag sail {area} m2, area factor {fac}"
+dvbud.row.option_propulsive: propulsive disposal
+dvbud.row.option_natural: natural decay
+dvbud.row.option_sail: drag sail
+dvbud.check.margin: "dv margin ({basis}) at least {min} m/s"
+dvbud.check.propellant_lasts: Propellant lasts through the budget, margins included
+dvbud.check.left_floor: "{left} g left (floor {floor} g)"
+dvbud.check.sequence_fits: The burn sequence fits in the propellant
+dvbud.check.ran_out: the propellant ran out
+dvbud.check.left: "{left} g left"
+dvbud.check.reentry: "{option}: re-entry within {years} yr ({model})"
+dvbud.axis.dv: dv (m/s)
+dvbud.axis.firing_time: Cumulative firing time (s)
+dvbud.axis.pressure: Tank pressure (bar)
+dvbud.axis.perigee: Perigee altitude (km)
+dvbud.axis.lifetime: Residual lifetime (yr)

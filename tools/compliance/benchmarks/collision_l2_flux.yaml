@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: collision-l2-catalogued-flux
+title: "Catalogued encounter flux at 513 km: S 5e-8 per km3 x 7.6 km/s (per km2 per yr)"
+kind: consistency
+method: c2o_compliance.benchfns:catalogued_flux_per_km2_yr
+inputs: {spatial_density_per_km3: 5.0e-8, v_rel_m_s: "7.6 km/s"}
+input_dims: {v_rel_m_s: velocity}
+output_unit: ""
+expected: 11.99
+tolerance: {abs: 0.005}
+citation: "consistency with books/L2-space-sustainability/NUMBERS.md Chapter 9, C2a (11.99 per km2 per yr); density and speed from books/O3 Chapter 5"
+date_checked: 2026-12-04
+status: consistency

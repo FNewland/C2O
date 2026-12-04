@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: eosat1_10_11_left_after_margins
+title: "EOSAT-1 propellant left after the disposal and its margin share"
+method: c2o_dvbud.benchfns:eosat1_value
+inputs: {case: eosat1_budget.yaml, path: "propellant_check/left_kg"}
+output_unit: "kg"
+expected: 0.0103
+tolerance: {abs: 0.00005}
+citation: "consistency with prop.yaml (0.011 kg) and books/S5 NUMBERS 10-11 (0.0103 kg)"
+date_checked: 2026-12-04
+status: consistency

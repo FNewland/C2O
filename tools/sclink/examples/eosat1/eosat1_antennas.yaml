@@ -1,0 +1,22 @@
+schema: c2o.sclink.antenna/1
+title: EOSAT-1 antennas (books/S8 NUMBERS N6, Ch. 8, Ch. 10; extensions E1, E2, E8)
+note: >
+  UHF beacon dipole: geometry.yaml length_m 0.17 m read as one arm (E8), 0.343 m tip to tip
+  at 437.5 MHz. S-band patch E1 on RO4003C. E2 cos^q pattern with 6.5 dBi boresight and a
+  -10 dBi floor; the switched zenith/nadir pair from ttc.yaml / geometry.yaml boresights;
+  antenna temperature of the nadir patch over a 290 K Earth and a 10 K sky (WE 3.2).
+antennas:
+  - {name: uhf_dipole, kind: dipole, length_over_lambda: 0.5}
+  - {name: short_dipole, kind: short_dipole}
+  - {name: hemisphere, kind: hemisphere}
+  - {name: patch_e2, kind: cosq, boresight_dbi: 6.5, floor_dbi: -10.0}
+  - {name: patch_e1, kind: patch, frequency: "2200 MHz", eps_r: 3.55, thickness: "1.524 mm"}
+thresholds_dbi: [3.0, 0.0]
+pair: {antenna: patch_e2, from_eosat1: true, combine: switch}
+antenna_temperature:
+  antenna: patch_e2
+  altitude: {eosat1: orbit.yaml:altitude_km}
+  earth_radius: {eosat1: orbit.yaml:earth_radius_km}
+  t_earth: "290 K"
+  t_sky: "10 K"
+  boresight: nadir

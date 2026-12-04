@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: eosat1-geolocation-fine-point
+title: EOSAT-1 geolocation error at nadir for the FINE_POINT 0.007 deg (1 sigma)
+method: c2o_optpay.benchfns:geolocation_m
+inputs:
+  alt_m: 513 km
+  angle_rad: 0.007 deg
+input_dims:
+  alt_m: length
+  angle_rad: angle
+output_unit: m
+expected: 62.7
+tolerance:
+  abs: 0.05
+citation: consistency with books/P1-optical-payloads/NUMBERS.md H6 (62.7 m)
+date_checked: '2026-12-04'
+status: consistency

@@ -1,0 +1,81 @@
+sclink.checks: Checks
+sclink.pass: pass
+sclink.fail: FAIL
+sclink.result: Result
+sclink.methods: Methods used
+sclink.status.benchmarked: benchmarked (see VALIDATION.md)
+sclink.status.estimate: engineering estimate (no passing open benchmark yet)
+sclink.estimate_note: "Engineering estimate: the methods {methods} have no passing open benchmark; their numbers may not close a verification item."
+sclink.engineering_estimate: "engineering estimate: method without a passing benchmark"
+sclink.numbers_written: "NUMBERS rows written to {path}"
+sclink.figure_written: "figure written to {path}"
+sclink.title.budget: Link budget
+sclink.title.antenna: Antenna patterns
+sclink.title.volume: Contacts and data volume
+sclink.title.stats: Statistical link margin
+sclink.h.elevation: Elevation (deg)
+sclink.h.station: Station
+sclink.h.range: Slant range (km)
+sclink.h.line: "Design-control table: {station}, {tier}, {el} deg"
+sclink.h.value: Value
+sclink.h.unit: Unit
+sclink.h.antenna: Antenna
+sclink.h.kind: Kind
+sclink.h.d_num: Directivity, numerical (dBi)
+sclink.h.d_closed: Directivity, closed form (dBi)
+sclink.h.hpbw: Half-power beamwidth (deg)
+sclink.h.rr: Radiation resistance (ohm)
+sclink.h.threshold: Gain threshold (dBi)
+sclink.h.fraction: Fraction of the sphere below
+sclink.h.min_gain: Minimum gain (dBi)
+sclink.h.passes: Complete passes
+sclink.h.mean_pass: Mean pass (s)
+sclink.h.max_el: Highest elevation (deg)
+sclink.h.mb_day: Volume (MB/day)
+sclink.h.quantity: Quantity
+sclink.h.value_db: Margin (dB)
+sclink.dct.eirp: EIRP
+sclink.dct.range: Slant range
+sclink.dct.fspl: Free-space path loss
+sclink.dct.atm: Atmospheric loss
+sclink.dct.pol: Polarisation loss
+sclink.dct.point: Pointing loss
+sclink.dct.impl: Implementation loss
+sclink.dct.gt: Receive G/T
+sclink.dct.k: Boltzmann's constant (-k)
+sclink.dct.cn0: C/N0
+sclink.dct.rate: Data rate
+sclink.dct.ebn0: Eb/N0
+sclink.dct.req: Required Eb/N0 (after coding gain)
+sclink.dct.margin: Margin
+sclink.dct.prx: Received power at the antenna port
+sclink.s.design: Design margin
+sclink.s.worst: Worst case (all adverse tolerances)
+sclink.s.rss: Design minus RSS of adverse tolerances
+sclink.s.mean: Mean
+sclink.s.sigma: Standard deviation
+sclink.s.mean_n: "Mean minus {n} sigma"
+sclink.s.mc: "Monte Carlo percentile at {n} sigma"
+sclink.chk.min_margin: "every station, rung and elevation keeps at least {req} dB"
+sclink.chk.min_margin_detail: "worst {m} dB ({s}, {tier}, {el} deg)"
+sclink.chk.published: "published margin reproduced: {st}, {tier}, {el}"
+sclink.chk.published_detail: "{got} dB against {ref} dB (tolerance {tol} dB; {src})"
+sclink.chk.passes: number of complete passes reproduced
+sclink.chk.passes_detail: "{got} against {ref} ({src})"
+sclink.chk.volume: daily volume meets the need
+sclink.chk.volume_detail: "{got} MB per day against {need} MB"
+sclink.chk.criterion: "statistical criterion: mean minus {n} sigma is at least 0 dB"
+sclink.err.unit: "{key}: give a unit (for example \"{value} MHz\", \"{value} W\", \"{value} deg\")"
+sclink.err.link_missing: "the link needs {keys}, or from_eosat1"
+sclink.err.uplink_inputs: "from_eosat1: uplink needs uplink: {ground_eirp_dbw: ..., tsys: \"... K\"}; neither is in sim/configs/eosat1 (manual/05_ttc.md section 3.1 gives 53 dBW and 800 K)"
+sclink.err.orbit: "give orbit: {altitude: \"... km\"} or from_eosat1"
+sclink.err.tiers: "give tiers: [{name, rate, coding_gain_db}] or from_eosat1"
+sclink.err.volume_eosat1: "a volume case needs from_eosat1 (the TLE and the station geometry come from sim/configs/eosat1)"
+sclink.err.stats_design: "give design_margin_db or from_budget"
+sclink.axis.elevation: Elevation (deg)
+sclink.axis.margin: Link margin (dB)
+sclink.axis.theta: Angle from the antenna axis (deg)
+sclink.axis.gain: Gain (dBi)
+sclink.h.tier: Rung
+sclink.h.gain: Gain toward the station (dBi)
+sclink.h.margin: Margin with the pattern (dB)

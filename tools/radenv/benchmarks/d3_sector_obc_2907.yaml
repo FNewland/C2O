@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d3-sector-obc-2907
+title: EOSAT-1 OBC sector dose, 3 yr, ESP 95 %, rad(Si) (books/D3 6-27)
+method: c2o_radenv.validation:eosat1_case_value
+inputs: {case: eosat1_sector_obc.yaml, key: 3yr_0.95/sector_dose_rad}
+expected: 2907
+tolerance: {rel: 0.005}
+citation: "consistency with books/D3 NUMBERS 6-27 (2 907 rad) and EOSAT1_EXTENSIONS X-1 status change"
+url: ""
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,9 @@
+schema: c2o.radenv.dose/1
+title: EOSAT-1 dose-depth, D3 CSDA method against SHIELDOSE-2 (Appendix C case R7)
+# SHIELDOSE-2 runs through IRBEM when the irbem extra is installed; otherwise the shipped
+# table data/eosat1_shieldose2.csv (same spectra) is used.
+environment: {t0_year: 2026.64}
+cases:
+  - {years: "3 yr", confidence: 0.95}
+method: both
+report_depth: "2.5 mm Al"

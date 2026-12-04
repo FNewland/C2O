@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: nasa-fth-pressure-tank-cut-sets
+title: 'NASA FTH pressure tank: minimal cut sets'
+method: c2o_dependability.benchfns:pressure_tank
+inputs:
+  quantity: n_cut_sets
+expected: 5
+tolerance:
+  abs: 0
+citation: Stamatelatos, M. et al., Fault Tree Handbook with Aerospace Applications, NASA Office of Safety and Mission Assurance,
+  August 2002, section 10.2 pressure tank example, Table 10-1 and pp. 125-126 ('five minimal cut sets - two singles and three
+  doubles')
+url: https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf
+status: V
+note: Tree rebuilt from the published cut sets K2, T, S.S1, S.K1, S.R. Fetched 2026-12-04.
+date_checked: '2026-12-04'

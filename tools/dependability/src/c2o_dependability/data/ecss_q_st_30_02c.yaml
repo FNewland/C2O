@@ -1,0 +1,55 @@
+schema: c2o.dependability.fmeca_scheme/1
+id: ecss-q-st-30-02c
+title: Space product assurance - Failure modes, effects (and criticality) analysis (FMEA/FMECA)
+document: ECSS-Q-ST-30-02C, ECSS Secretariat, ESA-ESTEC, 6 March 2009
+url: https://ecss.nl/standard/ecss-q-st-30-02c-failure-modes-effects-and-criticality-analysis-fmeafmeca/
+licence: "ECSS standards are free to download after registration; this file holds only the numbers needed to score a worksheet (severity numbers, probability levels, criticality thresholds), with clause references, not the standard's text"
+checked: "2026-12-01 (read for books/D4 SOURCES.md and Chapter 5; status V means as read by D4)"
+
+# Table 5-1: severity categories and severity numbers (SN)
+severity:
+  clause: "Table 5-1"
+  status: V
+  categories:
+    1: {name: catastrophic, sn: 4}
+    2: {name: critical, sn: 3}
+    3: {name: major, sn: 2}
+    4: {name: minor or negligible, sn: 1}
+
+# Table 5-2: example probability levels and probability numbers (PN). The standard gives
+# these as an example that a project may tailor (clause 5.2g NOTE 2).
+probability:
+  clause: "Table 5-2 (example levels), clause 5.2g (tailoring)"
+  status: V
+  levels:              # PN when P is above the bound (checked from the top)
+    - {above: 1.0e-1, pn: 4, name: probable}
+    - {above: 1.0e-3, pn: 3, name: occasional}
+    - {above: 1.0e-5, pn: 2, name: remote}
+    - {above: 0.0, pn: 1, name: extremely remote}
+
+# Clause 5.2n: criticality number CN = SN x PN. Clause 5.3a: an item is a critical item when
+# its failure mode is catastrophic, or when CN >= 6 (the threshold used by D4 Chapter 5 and
+# summarised in D1 section 15.4.3).
+criticality:
+  clause: "clauses 5.2n and 5.3a"
+  status: V
+  cn_min: 6
+  always_critical_severity: [1]
+
+# Clause 4.3a: in an FMEA (no criticality number) an item is critical when a failure mode is a
+# single-point failure with catastrophic, critical or major consequence, or is catastrophic.
+fmea_critical:
+  clause: "clause 4.3a"
+  status: V
+  spf_max_severity: 3
+  always_critical_severity: [1]
+
+# Clause 8 (process FMECA): CN = SN x PN x DN; a process failure mode is critical when
+# SN >= 3, PN = 4, DN = 4 or CN >= 12 (as applied in D4 Chapter 5, process FMECA of a crimp).
+process:
+  clause: "clauses 8.3-8.4 (process FMECA)"
+  status: V
+  sn_min: 3
+  pn_max_level: 4
+  dn_max_level: 4
+  cn_min: 12

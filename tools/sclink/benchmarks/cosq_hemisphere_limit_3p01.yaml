@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: cosq-hemisphere-limit-3p01
+title: cos^q pattern with q = 0 is the uniform hemisphere, 10 log 2 dBi
+method: c2o_sclink.benchfns:cosq_directivity_dbi
+inputs:
+  q: 0.0
+output_unit: ''
+expected: 3.0103
+tolerance:
+  abs: 0.001
+citation: closed form D = 4 pi / 2 pi = 2; S8 NUMBERS N6 check (2)
+status: closed form
+date_checked: '2026-12-04'

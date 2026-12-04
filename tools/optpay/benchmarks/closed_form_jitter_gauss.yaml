@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: closed-form-jitter-gauss
+title: 'Gaussian jitter 1/(pi sqrt 2) px rms at 1 cy/px: MTF = exp(-1)'
+method: c2o_optpay.benchfns:mtf_jitter
+inputs:
+  nu_px: 1.0
+  sigma_px: 0.22507907903927651
+output_unit: ''
+expected: 0.36787944117144233
+tolerance:
+  abs: 1.0e-12
+citation: 'closed form: the Fourier transform of a Gaussian of rms sigma is exp(-2 pi^2 sigma^2 nu^2)'
+date_checked: '2026-12-04'
+status: closed form

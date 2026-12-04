@@ -1,0 +1,18 @@
+schema: c2o.dvbud.blowdown/1
+title: EOSAT-1 blow-down module, disposal burn sequence and burn durations (books/S5 Ch 9, 12, 13)
+propulsion: eosat1
+polytropic_n: 1.0                                   # isothermal, as prop.yaml
+propellant_floor_g: {eosat1: subsystems/prop.yaml:interlocks.prop_min_g}
+sequence:                                           # S5 ch09_finite_burn.py disposal burns
+  start_propellant: "0.255 kg"                      # 0.400 kg - 0.145 kg active phase (prop.yaml)
+  burns:
+    - {dv: "5.72 m/s", repeat: 6}
+burn_times:
+  - {name: "a + 1 km, single tangential burn", dv: "0.5517 m/s"}
+  - {name: "planner default burn", dv: "0.85 m/s"}
+  - {name: "collision avoidance, 500 m after one orbit", dv: "0.0294 m/s"}
+  - {name: "a + 1 km near depletion", dv: "0.5517 m/s", start_propellant: "0.010 kg"}
+gas:
+  gamma: 1.40                                       # N2 pressurant
+  load_temperature: "20 degC"                       # [ASSUMPTION] S5 X-ch13-1
+  molar_mass_kg_mol: 0.0280134

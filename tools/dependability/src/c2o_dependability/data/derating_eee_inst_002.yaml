@@ -1,0 +1,71 @@
+schema: c2o.dependability.derating/1
+id: eee-inst-002
+title: Instructions for EEE Parts Selection, Screening, Qualification, and Derating
+document: "NASA/TP-2003-212242 (EEE-INST-002), NASA Goddard Space Flight Center, May 2003 (with Addendum 1, April 2008), Table 4 (derating)"
+url: https://everyspec.com/NASA/NASA-General/NASA-TP-2003-212242_9495/
+licence: US government work, approved for public release
+checked: "2026-12-01 (Table 4 sections C1, M3, M4, R2, S1, W1 read for books/D4 SOURCES_ch10.md)"
+# Rule semantics:
+#   factor            maximum applied/rated ratio, any temperature up to max_temperature_c
+#   curve             [[T degC, factor], ...]: constant below the first point, linear between
+#                     points, not allowed above the last point
+#   temperature_ref   which temperature the curve is stated against (ambient or case)
+#   junction          Tj limit = min(abs_c, Tjmax - below_max_c, frac x Tjmax [degC])
+# status: V = read by a C2O volume on the date in 'checked'; C = to confirm.
+
+families:
+  capacitor_ceramic:
+    clause: "Table 4, C1 (CCR, CKS, CKR, CDR)"
+    status: V
+    temperature_ref: ambient
+    parameters:
+      voltage: {curve: [[110, 0.60]], applies_to: "DC + peak AC ripple"}
+    note: "Styles CCR, CKR, CDR in low-voltage use (< 10 V DC) to be rated at least 100 V (not checked by the tool)."
+  capacitor_tantalum_solid:
+    clause: "Table 4, C1 (solid tantalum)"
+    status: V
+    temperature_ref: ambient
+    parameters:
+      voltage: {curve: [[70, 0.50], [110, 0.30]], applies_to: "DC + peak AC ripple"}
+  resistor_chip_rm:
+    clause: "Table 4, R2 (RM chip resistors)"
+    status: V
+    temperature_ref: ambient
+    parameters:
+      power: {curve: [[70, 0.60], [118, 0.0]]}
+      voltage: {factor: 0.80}
+  transistor_bipolar:
+    clause: "Table 4, S1 (transistors)"
+    status: V
+    parameters:
+      power: {factor: 0.60}
+      current: {factor: 0.75}
+      voltage: {factor: 0.75}
+    junction: {abs_c: 125, below_max_c: 40}
+  mosfet_power:
+    clause: "Table 4, S1 (power MOSFET)"
+    status: V
+    parameters:
+      vds: {factor: 0.75}
+      vgs: {factor: 0.60}
+      current: {factor: 0.75}
+      power: {factor: 0.60}
+    junction: {abs_c: 125, below_max_c: 40}
+    note: "Power MOSFETs are susceptible to single-event burnout and gate rupture (Chapter 11)."
+  microcircuit_linear:
+    clause: "Table 4, M3 (monolithic microcircuits, linear)"
+    status: V
+    parameters:
+      voltage: {factor: 0.80, applies_to: "supply or input voltage"}
+      power: {factor: 0.75}
+    junction: {abs_c: 110, below_max_c: 40, frac: 0.75}
+  microcircuit_digital:
+    clause: "Table 4, M3 (monolithic microcircuits, digital)"
+    status: V
+    parameters:
+      voltage: {factor: 0.90, applies_to: "supply or input voltage"}
+      power: {factor: 0.80}
+    junction: {abs_c: 110, below_max_c: 40, frac: 0.80}
+
+voltage_ratings_v: [6.3, 10, 16, 25, 35, 50, 63, 100, 200, 250, 500]
+voltage_ratings_note: "Common catalogue voltage ratings of ceramic and tantalum capacitors (the list used by books/D4 analysis/ch10_derating.py)"

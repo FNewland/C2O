@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: pol-linear-circular-3p01
+title: Polarisation loss, linear against circular
+method: c2o_sclink.benchfns:polloss
+inputs:
+  ar1_db: .inf
+  ar2_db: 0.0
+output_unit: ''
+expected: 3.0103
+tolerance:
+  abs: 0.0001
+citation: closed form 10 log 2; ttc.yaml beacon polarization_loss_db 3.0 rests on it
+status: closed form
+date_checked: '2026-12-04'

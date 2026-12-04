@@ -1,0 +1,103 @@
+dep.title.rbd: Diagramme de fiabilité
+dep.title.fta: Arbre de défaillances
+dep.title.fmeca: Feuille d'AMDEC
+dep.title.partscount: Prévision par comptage des composants
+dep.title.derate: Vérification de la réduction de contraintes (derating)
+dep.checks: Vérifications
+dep.notes: Remarques
+dep.result: Résultat
+dep.methods: Méthodes utilisées
+dep.status.benchmarked: validée par un cas de référence (voir VALIDATION.md)
+dep.status.engineering_estimate: estimation d'ingénierie (aucun cas de référence réussi)
+dep.engineering_estimate: "Estimation d'ingénierie : la ou les méthodes {methods} n'ont aucun cas de référence réussi ; ces résultats ne peuvent pas clore un élément de vérification."
+dep.to_confirm: "[À CONFIRMER] une ligne de la table de réduction de contraintes a le statut C : vérifier la clause avant qu'un volume ne cite cette valeur"
+dep.pass: conforme
+dep.fail: ÉCHEC
+dep.yes: oui
+dep.no: non
+dep.numbers_written: "Lignes NUMBERS écrites dans {path}"
+dep.figure_written: "figure écrite dans {path}"
+dep.all_resolved: "les {n} références de détection sont toutes résolues"
+dep.check.reproduces: "{key} reproduit {source}"
+dep.check.requirement: "R >= {R} à {t}"
+dep.check.mc: La simulation de Monte-Carlo de la même logique concorde avec la forme fermée
+dep.check.bounds: "somme des événements rares >= borne supérieure des coupes minimales >= valeur exacte"
+dep.check.refs_exist: chaque référence de détection de bord existe dans la configuration d'EOSAT-1
+dep.check.fdir_cited: chaque règle FDIR est citée par au moins une ligne
+dep.check.onboard: "les lignes de gravité {sev} ont une détection de bord"
+dep.check.fit_max: "taux de défaillance total <= {fit} FIT"
+dep.check.stress: "{ref} {par} dans sa limite de réduction de contraintes"
+dep.check.tj: "température de jonction de {ref} dans sa limite de réduction de contraintes"
+dep.note.rates_unverified: "La table de taux {file} est marquée non vérifiée (valeurs de planification) : la remplacer par les données du fournisseur avant toute déclaration de clôture."
+dep.note.rpn: "Comparaison avec l'IPR : corrélation des rangs de Spearman entre CN et IPR = {rho}. L'IPR n'est donné qu'à titre de comparaison ; l'ECSS-Q-ST-30-02C classe selon le CN."
+dep.note.fdir_uncited: "{n} des {total} règles FDIR ne sont citées par aucune ligne (liste dans le résultat)."
+dep.note.sev12: "Lignes de gravité 1 ou 2 sans détection de bord : {rows}."
+dep.ft.cut_sets: Coupes minimales (par ordre)
+dep.ft.exact: Événement redouté, valeur exacte
+dep.ft.rare: Événement redouté, approximation des événements rares
+dep.ft.mcub: Événement redouté, borne supérieure des coupes minimales
+dep.ft.dynamic: "Événement redouté selon le diagramme de fiabilité (secours froids, couverture)"
+dep.col.block: Bloc
+dep.col.arrangement: Configuration
+dep.col.rate_source: Source du taux
+dep.col.time: Durée
+dep.col.time_h: Durée (h)
+dep.col.R: R
+dep.col.R_single_string: R sans redondance
+dep.col.birnbaum: Birnbaum
+dep.col.improvement: Potentiel d'amélioration
+dep.col.criticality: Facteur d'importance critique
+dep.col.variant: Variante
+dep.col.delta_R: Variation de R
+dep.col.note: Remarque
+dep.col.quantity: Grandeur
+dep.col.value: Valeur
+dep.col.cut_set: Coupe
+dep.col.order: Ordre
+dep.col.probability: Probabilité
+dep.col.event: Événement
+dep.col.q: q
+dep.col.fv: Fussell-Vesely
+dep.col.fv_rare: Fussell-Vesely (événements rares)
+dep.col.raw: RAW
+dep.col.Q_exact: Q exacte
+dep.col.Q_rare: Q événements rares
+dep.col.id: Identifiant
+dep.col.item: Élément
+dep.col.failure_mode: Mode de défaillance
+dep.col.severity: Gravité
+dep.col.P: P (période)
+dep.col.PN: PN
+dep.col.SN: SN
+dep.col.DN: DN
+dep.col.CN: CN
+dep.col.critical: Critique
+dep.col.spf: Point de défaillance unique
+dep.col.detection: Détection
+dep.col.compensation: Disposition compensatoire
+dep.col.step: Étape du procédé
+dep.col.part: Composant
+dep.col.group: Groupe
+dep.col.fit_each: FIT par unité
+dep.col.pi: Facteurs pi
+dep.col.fit: FIT
+dep.col.share: Part
+dep.col.source: Source
+dep.col.family: Famille
+dep.col.parameter: Paramètre
+dep.col.applied: Appliqué
+dep.col.rated: Nominal
+dep.col.ratio: Taux de charge
+dep.col.allowed_ratio: Taux admissible
+dep.col.allowed_applied: Valeur appliquée admissible
+dep.col.result: Résultat
+dep.col.name: Nom
+dep.col.temperature_c: Température (°C)
+dep.col.min_rating: Valeur nominale minimale
+dep.col.selected: Valeur nominale retenue
+dep.axis.time_years: Durée (années)
+dep.axis.reliability: Fiabilité R(t)
+dep.axis.pn: Indice de probabilité PN
+dep.axis.severity: Catégorie de gravité
+dep.legend.redundant: Architecture redondante
+dep.legend.single_string: Sans redondance

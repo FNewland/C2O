@@ -1,0 +1,69 @@
+schema: c2o.compliance.rules/1
+id: ised
+document: >-
+  Innovation, Science and Economic Development Canada, Decision on Changes to Licensing
+  Requirements and Conditions of Licence for Space Debris Mitigation, SMSE-009-26, April 2026
+url: https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486
+note: >-
+  Decision number SMSE-009-26 read on the ISED page on 2026-12-04 (title, April 2026, decisions
+  D4-D6, D9-D11, D15). SpaceCDF's disposal.py still flags the number as SMSE-009-26 or
+  SMSE-005-26 "to be confirmed"; the page settles it as SMSE-009-26. Applies to NGSO licensees in
+  LEO. The updated conditions apply to satellites launched two years after publication
+  (books/L2 SOURCES.md, 2026-12-03).
+rules:
+  - id: ISED-D10
+    clause: D10
+    measure: lifetime_post_mission
+    statistic: worst
+    comparator: "<="
+    limit: "5 yr"
+    requirement: De-orbit as soon as practicable and no later than five years after the end of operational life
+    requirement_fr: Désorbitation dès que possible, au plus tard cinq ans après la fin de la vie opérationnelle
+    status: V
+    checked: 2026-12-04
+  - id: ISED-D11
+    clause: D11
+    measure: disposal_probability
+    comparator: ">="
+    limit: 0.90
+    requirement: Probability of successful post-mission disposal at least 0.90 (0.99 encouraged)
+    requirement_fr: Probabilité de réussite de l'élimination en fin de mission d'au moins 0,90 (0,99 encouragée)
+    status: V
+    checked: 2026-12-04
+  - id: ISED-D6-L
+    clause: D6
+    measure: collision_probability_large_ops
+    comparator: "<"
+    limit: 1.0e-3
+    requirement: Probability of collision with large objects (10 cm and above) over the operational life below 0.001
+    requirement_fr: Probabilité de collision avec de gros objets (10 cm et plus) pendant la vie opérationnelle inférieure à 0,001
+    status: V
+    checked: 2026-12-04
+  - id: ISED-D6-S
+    clause: D6
+    measure: collision_probability_small_ops
+    comparator: "<"
+    limit: 1.0e-2
+    requirement: Probability of collision with small debris (below 10 cm) over the operational life below 0.01
+    requirement_fr: Probabilité de collision avec de petits débris (moins de 10 cm) pendant la vie opérationnelle inférieure à 0,01
+    status: V
+    checked: 2026-12-04
+  - id: ISED-D9
+    clause: D9
+    measure: smallest_dimension
+    comparator: ">="
+    limit: "10 cm"
+    requirement: Smallest dimension of a LEO satellite 10 cm or larger (trackability)
+    requirement_fr: Plus petite dimension d'un satellite en orbite basse d'au moins 10 cm (traçabilité)
+    status: V
+    checked: 2026-12-04
+  - id: ISED-D15
+    clause: D15
+    measure: collision_avoidance_capability
+    comparator: "=="
+    limit: true
+    applies_if: {measure: apogee, comparator: ">", limit: "600 km"}
+    requirement: Capability to perform collision-avoidance manoeuvres when the apogee is above 600 km
+    requirement_fr: Capacité d'effectuer des manœuvres d'évitement de collision lorsque l'apogée dépasse 600 km
+    status: V
+    checked: 2026-12-04

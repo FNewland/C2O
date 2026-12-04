@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: lifetime-eosat1-natural-solmin
+title: "EOSAT-1 lifetime 513 km x 513 km, CIRA-72 x0.35, B 77.9 kg/m2, re-entry 120 km"
+kind: consistency
+method: c2o_compliance.benchfns:cira72_lifetime_years
+inputs: {apogee_m: "513 km", perigee_m: "513 km", B: "77.9 kg/m^2", scale: 0.35, reentry_m: "120 km"}
+input_dims: {apogee_m: length, perigee_m: length, B: areal_density, reentry_m: length}
+output_unit: ""
+expected: 14.15
+tolerance: {abs: 0.005}
+citation: "consistency with books/L2-space-sustainability/NUMBERS.md H1b (00_baseline_check.py, run 2026-12-01)"
+date_checked: 2026-12-04
+status: consistency

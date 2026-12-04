@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d4-command-link-cut-sets-7
+title: 'EOSAT-1 command-link fault tree: minimal cut sets'
+method: c2o_dependability.benchfns:case_number
+inputs:
+  case: eosat1_fta_command_link.yaml
+  key: n_cut_sets
+expected: 7
+tolerance:
+  abs: 0
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md ch. 6 (7 minimal cut sets, hand expansion in
+  section 6.7.2)
+status: consistency
+date_checked: '2026-12-04'

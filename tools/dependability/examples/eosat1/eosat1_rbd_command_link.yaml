@@ -1,0 +1,38 @@
+schema: c2o.dependability.rbd/1
+title: EOSAT-1 command link, dynamic (cold spares) value of the Chapter 6 fault tree (books/D4 Chapter 6)
+note: >
+  Top event "no telecommand can be accepted for longer than 48 h" up to the design life:
+  transponder cold pair (command-loss toggle), OBC A/B cold pair, PDM A/B cold pair (power to
+  the non-switchable obc and ttc_rx lines). The variants are the Table 6.2 coverage and
+  beta-factor grid and the hidden single points (a switchover that needs the lost command path).
+mission_time: {eosat1: subsystems/eps.yaml:array_losses.design_life_years}
+rates: ../../../../design/configs/reliability_rates.yaml
+fault_tree: true
+monte_carlo: {n: 1000000, seed: 20261206}
+root:
+  name: command link
+  type: series
+  blocks:
+    - {name: transponders, type: standby, n: 2, unit: transceiver}
+    - {name: OBC A/B, type: standby, n: 2, unit: obc}
+    - {name: PDM A/B, type: standby, n: 2, fit: 750, source: "eps 1500 FIT split equally (D4 X2)"}
+variants:
+  - {name: "beta 0.00, c 0.95", set: {transponders: {coverage: 0.95}}}
+  - {name: "beta 0.00, c 0.90", set: {transponders: {coverage: 0.90}}}
+  - {name: "beta 0.05, c 1.00", set: {transponders: {beta: 0.05}}}
+  - {name: "beta 0.05, c 0.95", set: {transponders: {beta: 0.05, coverage: 0.95}}}
+  - {name: "beta 0.05, c 0.90", set: {transponders: {beta: 0.05, coverage: 0.90}}}
+  - {name: "beta 0.10, c 1.00", set: {transponders: {beta: 0.10}}}
+  - {name: "beta 0.10, c 0.95", set: {transponders: {beta: 0.10, coverage: 0.95}}}
+  - {name: "beta 0.10, c 0.90", set: {transponders: {beta: 0.10, coverage: 0.90}}}
+  - {name: OBC switchover needs command, set: {OBC A/B: {coverage: 0.0}}}
+  - {name: PDM switchover needs command, set: {PDM A/B: {coverage: 0.0}}}
+  - {name: both switchovers need command, set: {OBC A/B: {coverage: 0.0}, PDM A/B: {coverage: 0.0}}}
+expect:
+  - {key: Q_dynamic, value: 2.508503e-3, abs: 5.0e-10, source: "D4 NUMBERS ch. 6 (dynamic exact)"}
+  - {key: Q_static_exact, value: 4.497212e-3, abs: 5.0e-10, source: "D4 NUMBERS ch. 6 (static exact)"}
+  - {key: Q_static_rare, value: 4.502710e-3, abs: 5.0e-10, source: "D4 NUMBERS ch. 6 (static rare-event)"}
+  - {key: "variant:beta 0.10, c 0.90@3 yr", value: 0.98806, abs: 5.0e-6, source: "D4 NUMBERS ch. 6 (worst of Table 6.2, Q 0.01194)"}
+  - {key: "variant:OBC switchover needs command@3 yr", value: 0.95971, abs: 5.0e-6, source: "D4 NUMBERS ch. 6 (hidden SPF, Q 0.04029)"}
+  - {key: "variant:PDM switchover needs command@3 yr", value: 0.97822, abs: 5.0e-6, source: "D4 NUMBERS ch. 6 (hidden SPF, Q 0.02178)"}
+  - {key: "variant:both switchovers need command@3 yr", value: 0.94116, abs: 5.0e-6, source: "D4 NUMBERS ch. 6 (hidden SPF, Q 0.05884)"}

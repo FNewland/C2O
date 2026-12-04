@@ -1,0 +1,93 @@
+dvbud.checks: Vérifications
+dvbud.pass: conforme
+dvbud.fail: ÉCHEC
+dvbud.result: Résultat
+dvbud.notes: Remarques
+dvbud.numbers_written: "Lignes NUMBERS écrites dans {path}"
+dvbud.figure_written: "figure écrite dans {path}"
+dvbud.note.blowdown_estimate: "Les résultats du modèle de détente (Isp(P), F(P), capacité, durées de poussée) sont une estimation d'ingénierie : le modèle reproduit la configuration d'EOSAT-1, mais aucun cas ouvert publié. Ne fermez pas un point de vérification sur eux seuls."
+dvbud.note.cam_estimate: "Le dimensionnement de l'évitement de collision utilise le terme séculaire de Clohessy-Wiltshire; il est vérifié par une intégration numérique, mais n'a aucun cas ouvert publié (estimation d'ingénierie)."
+dvbud.title.budget: Bilan de Δv
+dvbud.title.blowdown: Système de propulsion à détente
+dvbud.title.disposal: Options de fin de vie
+dvbud.table.lines: Lignes du bilan
+dvbud.table.rollup: Marges et capacité
+dvbud.table.system: Système de propulsion
+dvbud.table.sequence: Séquence de poussées
+dvbud.table.burn_times: Durées de poussée
+dvbud.table.gas: Gaz de pressurisation
+dvbud.table.options: Options de fin de vie
+dvbud.table.partial: Désorbitation partielle
+dvbud.col.line: Ligne
+dvbud.col.dv_m_s: Δv (m/s)
+dvbud.col.dv_with_margin_m_s: Δv avec marges (m/s)
+dvbud.col.propellant_g: Ergols (g)
+dvbud.col.burns: Poussées
+dvbud.col.longest_burn_s: Poussée la plus longue (s)
+dvbud.col.finite_loss_m_s: Perte de poussée finie (m/s)
+dvbud.col.status: Statut de la méthode
+dvbud.col.basis: Fondement
+dvbud.col.item: Élément
+dvbud.col.value: Valeur
+dvbud.col.burn: Poussée
+dvbud.col.p_before_bar: Pression du réservoir avant (bar)
+dvbud.col.thrust_before_N: Poussée avant (N)
+dvbud.col.isp_mean_s: Isp moyenne (s)
+dvbud.col.t_s: Durée (s)
+dvbud.col.used_g: Consommé (g)
+dvbud.col.left_g: Restant (g)
+dvbud.col.name: Manœuvre
+dvbud.col.start_propellant_g: Ergols au départ (g)
+dvbud.col.t_constant_mass_s: "t, m Δv/F (s)"
+dvbud.col.t_constant_thrust_s: "t, poussée constante (s)"
+dvbud.col.t_blowdown_s: "t, détente (s)"
+dvbud.col.option: Option
+dvbud.col.mass_kg: Masse (kg)
+dvbud.col.burns_done: Poussées effectuées
+dvbud.col.perigee_km: Périgée (km)
+dvbud.col.life: "Durée de vie, {model} (ans)"
+dvbud.status.benchmarked: validée
+dvbud.status.engineering_estimate: estimation d'ingénierie
+dvbud.status.input: donnée d'entrée
+dvbud.row.subtotal: Sous-total déterministe
+dvbud.row.total: Total requis
+dvbud.row.margin_step: "{name} ({pct} % du {base})"
+dvbud.row.base_subtotal: sous-total
+dvbud.row.base_running: cumul
+dvbud.row.capability_mean_isp: Capacité, équation de Tsiolkovski à l'Isp moyenne
+dvbud.row.capability_blowdown: Capacité, détente intégrée
+dvbud.row.capability_blowdown_floor: Capacité, détente jusqu'au plancher d'ergols
+dvbud.row.capability_value: "{cap} (marge {margin} m/s, {pct} %)"
+dvbud.row.volumes: Volume d'ergols / de gaz (cm3)
+dvbud.row.blowdown_ratio: Rapport de détente
+dvbud.row.p_end: Pression du réservoir à l'épuisement (bar)
+dvbud.row.p_end_value: "{p} (valeur déclarée {stated})"
+dvbud.row.dv_isp: Δv à l'Isp de début de vie / moyenne / de fin de vie (m/s)
+dvbud.row.dv_blowdown: Δv, détente intégrée (m/s)
+dvbud.row.dv_floor: "Δv, détente jusqu'au plancher de {floor} g (m/s)"
+dvbud.row.impulse: Impulsion totale, Isp moyenne / détente (N s)
+dvbud.row.firing: Durée de poussée totale (s); poussée moyenne (N)
+dvbud.row.isp_avg: Isp moyennée sur la masse (s)
+dvbud.row.gas_mass: Masse du gaz de pressurisation (g)
+dvbud.row.gas_energy: Énergie stockée du gaz, début de vie / à l'épuisement (J)
+dvbud.row.ad_p: Pression finale adiabatique (bar)
+dvbud.row.ad_t: Température finale adiabatique du gaz (°C)
+dvbud.row.ad_f: Poussée finale adiabatique (N)
+dvbud.row.natural: Décroissance naturelle
+dvbud.row.propulsive: "Propulsive, périgée {hp} km ({n} poussées)"
+dvbud.row.sail: "Voile de traînée {area} m2, facteur de surface {fac}"
+dvbud.row.option_propulsive: désorbitation propulsive
+dvbud.row.option_natural: décroissance naturelle
+dvbud.row.option_sail: voile de traînée
+dvbud.check.margin: "marge de Δv ({basis}) d'au moins {min} m/s"
+dvbud.check.propellant_lasts: Les ergols suffisent pour tout le bilan, marges comprises
+dvbud.check.left_floor: "{left} g restants (plancher {floor} g)"
+dvbud.check.sequence_fits: La séquence de poussées tient dans les ergols
+dvbud.check.ran_out: les ergols sont épuisés
+dvbud.check.left: "{left} g restants"
+dvbud.check.reentry: "{option} : rentrée en moins de {years} ans ({model})"
+dvbud.axis.dv: Δv (m/s)
+dvbud.axis.firing_time: Durée de poussée cumulée (s)
+dvbud.axis.pressure: Pression du réservoir (bar)
+dvbud.axis.perigee: Altitude du périgée (km)
+dvbud.axis.lifetime: Durée de vie résiduelle (ans)

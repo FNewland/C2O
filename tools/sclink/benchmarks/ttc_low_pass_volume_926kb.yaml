@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: ttc-low-pass-volume-926kb
+title: LOW rung playback in a 514 s pass after 1588 bit/s of real-time housekeeping
+method: c2o_sclink.benchfns:pass_volume_after_realtime
+inputs:
+  rate: 16 kbps
+  duration: 514 s
+  realtime_rate: 1588 bps
+input_dims:
+  rate: data_rate
+  duration: time
+  realtime_rate: data_rate
+output_unit: B
+expected: 926000
+tolerance:
+  abs: 500
+citation: consistency with sim/configs/eosat1/subsystems/ttc.yaml LOW rung comment (926 kB in a 514 s pass)
+status: consistency
+date_checked: '2026-12-04'

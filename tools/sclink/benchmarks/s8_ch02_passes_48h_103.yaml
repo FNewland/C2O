@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: s8-ch02-passes-48h-103
+title: Complete passes above 5 deg at the five stations in 48 h from the TLE epoch (SGP4, 2 s)
+method: c2o_sclink.benchfns:passes_48h
+inputs: {}
+output_unit: ''
+expected: 103
+tolerance:
+  abs: 0
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md ch. 2
+  WE 2.2 (103 passes; ch02_doppler.py)
+status: consistency
+date_checked: '2026-12-04'

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: s8-ch03-mean-2sigma-23p18
+title: Statistical margin, HIGH at Troll 5 deg, mean - 2 sigma (S8 Table 3.4 tolerances)
+method: c2o_sclink.benchfns:stats_mean_minus_2sigma
+inputs:
+  design_db: 25.9733
+output_unit: ''
+expected: 23.18
+tolerance:
+  abs: 0.005
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md ch. 3
+  WE 3.5 (23.18 dB), method of JPL Publication 82-76 ch. 1
+status: consistency
+date_checked: '2026-12-04'

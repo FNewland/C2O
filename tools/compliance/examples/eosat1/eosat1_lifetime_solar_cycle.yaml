@@ -1,0 +1,34 @@
+schema: c2o.compliance.lifetime/1
+title: EOSAT-1 probabilistic lifetime over a solar cycle (ESSB-ST-U-007 6.2 f-g)
+note: >-
+  11 yearly start phases of a 70-200 sfu sinusoidal cycle, two density models (CIRA-72 scaled
+  log-linearly through prop.yaml's anchors, and SpaceCDF's NRLMSIS 2.1 global-mean table),
+  B = 77.9 kg/m^2. Reproduces books/L2 Chapter 5 (ch05_lifetime_compliance.py). Takes about a
+  minute.
+ballistic_coefficient: "77.9 kg/m^2"
+orbits:
+  - {name: natural, altitude: {eosat1: "orbit.yaml:altitude_km"}}
+  - {name: disposal, apogee: {eosat1: "orbit.yaml:altitude_km"}, perigee: "390 km"}
+reentry_altitude: "120 km"
+activity:
+  - {name: mean, model: cira72, scale: 1.0}
+  - {name: solar minimum, model: cira72, scale: 0.35}
+probabilistic:
+  orbits: [natural, disposal]
+  models: [cira72_f107, nrlmsis_table]
+  phases: 11
+  b_multipliers: [1.0]
+  cycle: {mean: 135, amplitude: 65, period: "11 yr"}
+  limit: "5 yr"
+second_route: false
+disposal_dv: false
+reproduce:
+  - {path: probabilistic.natural.p50_yr, value: 4.83, abs: 0.005, source: "L2 Chapter 5, core p50"}
+  - {path: probabilistic.natural.p90_yr, value: 7.22, abs: 0.005, source: "L2 Chapter 5, core p90"}
+  - {path: probabilistic.natural.p50_cira72_f107_yr, value: 4.71, abs: 0.005, source: "L2 Chapter 5, model A p50"}
+  - {path: probabilistic.natural.p50_nrlmsis_table_yr, value: 5.43, abs: 0.005, source: "L2 Chapter 5, model B p50"}
+  - {path: probabilistic.natural.share_over_limit, value: 0.45, abs: 0.005, source: "L2 Chapter 5, share > 5 yr"}
+  - {path: probabilistic.disposal.p50_yr, value: 1.63, abs: 0.005, source: "L2 Chapter 5, disposal p50"}
+  - {path: probabilistic.disposal.p90_yr, value: 3.49, abs: 0.005, source: "L2 Chapter 5, disposal p90"}
+  - {path: probabilistic.disposal.min_yr, value: 0.62, abs: 0.005, source: "L2 Chapter 5, disposal range"}
+  - {path: probabilistic.disposal.max_yr, value: 4.39, abs: 0.005, source: "L2 Chapter 5, disposal range"}

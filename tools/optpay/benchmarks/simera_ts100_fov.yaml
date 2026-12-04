@@ -1,0 +1,21 @@
+schema: c2o.benchmark/1
+id: simera-ts100-fov
+title: TriScape100 across-track FOV (4096 x 5.5 um on 580 mm)
+method: c2o_optpay.benchfns:fov_rad
+inputs:
+  n_px: 4096
+  pitch_m: 5.5 um
+  focal_m: 580 mm
+input_dims:
+  pitch_m: length
+  focal_m: length
+output_unit: deg
+expected: 2.22
+tolerance:
+  abs: 0.01
+citation: Simera Sense, TriScape100 product page (580 mm focal length, 4096 x 3072 px at 5.5 um, 4.75 m GSD and
+  19.4 km swath at 500 km, FOV 2.22 x 1.66 deg)
+url: https://simera-sense.com/products/triscape100/
+date_checked: '2026-12-04'
+status: V
+note: 2 atan(Np/2f) = 2.225 deg; printed 2.22 deg.

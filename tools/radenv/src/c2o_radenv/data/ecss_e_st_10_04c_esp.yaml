@@ -1,0 +1,45 @@
+schema: c2o.radenv.esp/1
+document: "ECSS-E-ST-10-04C Rev.1 (15 June 2020), Space engineering - Space environment"
+url: https://ecss.nl/standard/ecss-e-st-10-04c-rev-1-space-environment-15-june-2020/
+status: V   # read by books/D3 (PDF from ecss.nl, MD5 1e96f645a5e7806ca4b2c978ac2b38f2), values as transcribed in D3 ch06_orbit_spectra.py
+clauses:
+  esp_model: "Annex B.6 (ESP model, Xapsos et al.), lognormal total fluence in T active years"
+  table_b8: "Table B-8: ESP model parameters, >E (MeV): mean fluence per active year (cm^-2) and Phi_RV"
+  table_b9: "Table B-9: scale factors on Phi(>100 MeV) for 125-300 MeV"
+  active_years: "Annex B.1: solar maximum year eq. B-1, active period from -2.5 to +4.5 yr around it"
+  cutoff: "eq. B-14: vertical cutoff Pc = 16/L^2 GV; eq. B-15 storm: dPc/Pc = 0.54 exp(-Pc/2.9)"
+# >E MeV: [mean fluence cm^-2 per active year, Phi_RV]
+table_b8:
+  1: [8.877e10, 0.940]
+  3: [3.297e10, 3.038]
+  5: [1.973e10, 5.250]
+  7: [1.371e10, 7.575]
+  10: [9.089e9, 11.239]
+  15: [5.476e9, 17.675]
+  20: [3.707e9, 24.351]
+  25: [2.687e9, 31.126]
+  30: [2.034e9, 37.889]
+  35: [1.589e9, 44.572]
+  40: [1.273e9, 51.130]
+  45: [1.038e9, 57.504]
+  50: [8.602e8, 63.674]
+  55: [7.215e8, 69.642]
+  60: [6.117e8, 75.368]
+  70: [4.518e8, 86.122]
+  80: [3.431e8, 95.852]
+  90: [2.665e8, 104.635]
+  100: [2.109e8, 112.465]
+table_b9: {125: 0.603, 150: 0.390, 175: 0.267, 200: 0.191, 225: 0.141, 250: 0.107, 275: 0.0823, 300: 0.0647}
+# eq. B-1: year of solar maximum of cycle n = 2013.5 + 11 (n - 24); active period [max - 2.5, max + 4.5]
+cycle_max: {ref_cycle: 24, ref_year: 2013.5, period_yr: 11.0, active_before_yr: 2.5, active_after_yr: 4.5}
+stormer: {constant_gv: 16.0, storm_a: 0.54, storm_b_gv: 2.9}
+# Table I-4 (>E MeV, confidence %, years) -> fluence cm^-2, the published check of the model
+table_i4:
+  - [10, 90, 1, 1.97e10]
+  - [10, 90, 2, 4.11e10]
+  - [10, 90, 3, 6.19e10]
+  - [10, 95, 2, 6.78e10]
+  - [30, 95, 3, 2.36e10]
+  - [100, 90, 2, 7.34e8]
+  - [1, 50, 1, 6.37e10]
+  - [100, 99, 3, 8.69e9]

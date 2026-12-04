@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: eosat1_h4a_disposal_dv
+title: "EOSAT-1 disposal burn 513 km -> 390 km perigee"
+method: c2o_dvbud.benchfns:eosat1_value
+inputs: {case: eosat1_disposal.yaml, path: "propulsive/dv_m_s"}
+output_unit: "m/s"
+expected: 34.32
+tolerance: {abs: 0.005}
+citation: "consistency with prop.yaml (34.3 m/s) and books/S5 NUMBERS H4a / 15-1 (34.32 m/s)"
+date_checked: 2026-12-04
+status: consistency

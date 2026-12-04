@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: bpsk-ber-9p6db
+title: Uncoded BPSK bit error rate at Eb/N0 = 9.6 dB (x 1e6)
+method: c2o_sclink.benchfns:ber_bpsk
+inputs:
+  ebn0_db: 9.6
+output_unit: ''
+expected: 9.7
+tolerance:
+  abs: 0.05
+citation: closed form P_b = 1/2 erfc(sqrt(Eb/N0)); the 9.6 dB at 1e-5 design point of ttc.yaml; S8 NUMBERS N2 check (3) (9.7e-6)
+status: closed form
+note: 'Test route 2: numerical integral of the Gaussian tail.'
+date_checked: '2026-12-04'

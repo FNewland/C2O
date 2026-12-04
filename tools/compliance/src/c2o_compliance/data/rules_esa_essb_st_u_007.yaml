@@ -1,0 +1,78 @@
+schema: c2o.compliance.rules/1
+id: esa
+document: >-
+  ESA, ESA Space Debris Mitigation Requirements, ESSB-ST-U-007, Issue 1 Rev. 0, 30 October 2023;
+  re-entry casualty per ESA Re-entry Safety Requirements, ESSB-ST-U-004, Issue 1 Rev. 0, 4 December 2017
+url: https://technology.esa.int/upload/media/DGHKMZ_6542582e18e33.pdf
+note: >-
+  Clauses as read for books/L2-space-sustainability (SOURCES.md entries ESSBSTU007 and
+  ESSBSTU004, status V, 2026-12-01). Issue 1 Rev. 1 (23 October 2025) is listed by ESA but was
+  not opened: check its change log before a filing quotes these clauses. The lifetime is the
+  median (p50) of a probabilistic assessment over a solar cycle when e < 0.3 (6.2 f-g); the
+  natural-decay condition of 5.3.3.3 h is judged on the same statistic (a C2O reading).
+rules:
+  - id: ESA-5.4.2.3a1
+    clause: ESSB-ST-U-007 5.4.2.3 a.1; 6.2 f-g
+    measure: lifetime_post_mission
+    statistic: p50
+    comparator: "<"
+    limit: "5 yr"
+    requirement: Orbital lifetime after end of life below 5 years, median of a probabilistic assessment over a solar cycle
+    requirement_fr: Durée de vie orbitale après la fin de vie inférieure à 5 ans, médiane d'une évaluation probabiliste sur un cycle solaire
+    status: V
+    checked: 2026-12-01
+  - id: ESA-5.4.2.3a2
+    clause: ESSB-ST-U-007 5.4.2.3 a.2
+    measure: cumulative_pc_1cm_post_eol
+    comparator: "<"
+    limit: 1.0e-3
+    requirement: Cumulative collision probability with objects larger than 1 cm after end of life below 0.001
+    requirement_fr: Probabilité cumulée de collision avec des objets de plus de 1 cm après la fin de vie inférieure à 0,001
+    status: V
+    checked: 2026-12-01
+  - id: ESA-5.4.1.1
+    clause: ESSB-ST-U-007 5.4.1.1
+    measure: disposal_probability
+    comparator: ">"
+    limit: 0.90
+    requirement: Probability of successful disposal above 0.9, impacts included, kept to end of life
+    requirement_fr: Probabilité de réussite de l'élimination supérieure à 0,9, impacts compris, maintenue jusqu'à la fin de vie
+    status: V
+    checked: 2026-12-01
+  - id: ESA-5.3.2.2
+    clause: ESSB-ST-U-007 5.3.2.2
+    measure: passivation_probability
+    comparator: ">="
+    limit: 0.90
+    requirement: Probability of successful passivation at least 0.90 (0.95 when natural decay exceeds 25 years)
+    requirement_fr: Probabilité de réussite de la passivation d'au moins 0,90 (0,95 si la décroissance naturelle dépasse 25 ans)
+    status: V
+    checked: 2026-12-01
+  - id: ESA-5.5
+    clause: ESSB-ST-U-007 5.5; ESSB-ST-U-004
+    measure: casualty_expectation
+    comparator: "<"
+    limit: 1.0e-4
+    requirement: Casualty risk of an uncontrolled re-entry below 1e-4 (fragments of 15 J or more, 0.36 m2 human cross-section)
+    requirement_fr: Risque de victimes d'une rentrée non contrôlée inférieur à 1e-4 (fragments de 15 J ou plus, section humaine de 0,36 m²)
+    status: V
+    checked: 2026-12-01
+  - id: ESA-5.3.3.5
+    clause: ESSB-ST-U-007 5.3.3.5
+    measure: smallest_dimension
+    comparator: ">="
+    limit: "10 cm"
+    requirement: Trackable from the ground (10 cm guideline in LEO)
+    requirement_fr: Traçable depuis le sol (repère de 10 cm en orbite basse)
+    status: V
+    checked: 2026-12-01
+  - id: ESA-5.3.3.3h
+    clause: ESSB-ST-U-007 5.3.3.3 h
+    measure: collision_avoidance_capability
+    comparator: "=="
+    limit: true
+    applies_if: {measure: lifetime_natural, statistic: p50, comparator: ">", limit: "5 yr"}
+    requirement: Collision-avoidance manoeuvre capability (within two days) when natural decay exceeds 5 years
+    requirement_fr: Capacité de manœuvre d'évitement de collision (en deux jours) si la décroissance naturelle dépasse 5 ans
+    status: V
+    checked: 2026-12-01

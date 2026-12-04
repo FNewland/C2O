@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-sclink"
+version = "0.1.0"
+description = "C2O tool T14: spacecraft-side link budget, rate ladder, pass data volume and antenna patterns (volume S8; also P2, O2)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib", "sgp4"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# ITU-R P.676 / P.618 losses are imported from SpaceCDF's MIT package when installed
+itu = ["spacecdf-common"]
+
+[project.scripts]
+c2o-sclink = "c2o_sclink.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_sclink = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

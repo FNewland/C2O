@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: eosat1-line-rate-450-payload-yaml
+title: EOSAT-1 velocity-matched line rate at the retired 450 km (payload.yaml derivation)
+method: c2o_optpay.benchfns:matched_line_rate_hz
+inputs:
+  alt_m: 450 km
+  pitch_m: 5.5 um
+  focal_m: 84.5 mm
+  r_earth_m: 6371 km
+input_dims:
+  alt_m: length
+  pitch_m: length
+  focal_m: length
+  r_earth_m: length
+output_unit: Hz
+expected: 243.8
+tolerance:
+  abs: 0.05
+citation: consistency with sim/configs/eosat1/subsystems/payload.yaml comment (7140 m/s / 29.29 m = 243.8 Hz ->
+  244 Hz)
+date_checked: '2026-12-04'
+status: consistency

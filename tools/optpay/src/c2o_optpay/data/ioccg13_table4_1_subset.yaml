@@ -1,0 +1,13 @@
+# IOCCG Report 13 (C. R. McClain and G. Meister (eds.), Mission Requirements for Future
+# Ocean-Colour Sensors, IOCCG, Dartmouth, Canada, 2012), Table 4.1: top-of-atmosphere
+# radiances (W m-2 um-1 sr-1) and SNR specification at Ltyp for a 1 km product.
+# Subset for the four bands of EOSAT-1 as transcribed by books/P1-optical-payloads
+# analysis/00_baseline_check.py and ch06_radiometry.py (source verified in P1 SOURCES.md,
+# 2026-12-01). EOSAT-1's 560 nm band uses the 555 nm row.
+source: "IOCCG Report 13 (2012) Table 4.1; https://ioccg.org/wp-content/uploads/2022/07/ioccg_report_13_2012.pdf"
+unit: W/m2/um/sr
+bands:
+  443: {min: 42.0, typ: 70.2, high: 101.0, max: 664.0, snr_spec_1km: 1000}
+  555: {min: 19.0, typ: 33.9, high: 52.0, max: 643.0, snr_spec_1km: 1000}
+  665: {min: 10.0, typ: 16.0, high: 38.0, max: 536.0, snr_spec_1km: 1000}
+  865: {min: 2.2, typ: 4.5, high: 16.0, max: 333.0, snr_spec_1km: 600}

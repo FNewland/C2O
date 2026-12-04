@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: d3-trapped-seu
+title: EOSAT-1 OBC SDRAM trapped-proton upset rate, per bit per day (books/D3 7-4)
+method: c2o_radenv.validation:eosat1_case_value
+inputs: {case: eosat1_see_sdram.yaml, key: trapped_proton/rate_per_bit_day}
+expected: 1.71e-9
+tolerance: {rel: 0.005}
+citation: "consistency with books/D3 NUMBERS 7-4 (1.71e-9 bit^-1 day^-1)"
+url: ""
+date_checked: 2026-12-04
+status: consistency

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: ecss-hb-niel-gaas-e-1mev
+title: NIEL of 1 MeV electrons in GaAs, MeV cm2/g (denominator of the 1 MeV equivalent fluence)
+method: c2o_radenv.validation:niel_value
+inputs: {particle: e, material: GaAs, E_mev: 1.0}
+expected: 2.40e-5
+tolerance: {rel: 1.0e-9}
+citation: "ECSS-E-HB-10-12A (2010), NIEL tables (Tables 8-10), worst-case column; as transcribed by books/D3 ch08_ddd_solar.py"
+url: https://ecss.nl/hbstms/ecss-e-hb-10-12a-calculation-of-radiation-and-its-effects-and-margin-policy-handbook/
+date_checked: 2026-12-01
+status: V

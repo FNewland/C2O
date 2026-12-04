@@ -1,0 +1,68 @@
+schema: c2o.radenv.reference/1
+# EOSAT-1 numbers that books/D3-space-environment prints (NUMBERS.md, merged chapter logs, run
+# 2026-12-01) and the example case + result path that reproduces each through c2o_radenv.
+# rel_tol is the rounding of the printed value unless stated. Read by
+# tests/test_radenv_eosat1.py and by `c2o-radenv validate` (VALIDATION.md section 4).
+numbers:
+  - {id: "3 / 6-1", label: "AP-8 MIN orbit-average flux > 10 MeV (cm^-2 s^-1)", value: 25.09, rel_tol: 0.001, case: eosat1_spectra.yaml, key: orbit_average/AP8MIN/10}
+  - {id: "3 / 6-1", label: "AP-8 MIN orbit-average flux > 100 MeV", value: 8.69, rel_tol: 0.001, case: eosat1_spectra.yaml, key: orbit_average/AP8MIN/100}
+  - {id: "3", label: "AP-8 MAX orbit-average flux > 10 MeV", value: 15.75, rel_tol: 0.001, case: eosat1_spectra.yaml, key: orbit_average/AP8MAX/10}
+  - {id: "3 / 6-2", label: "AE-8 MAX orbit-average flux > 1 MeV", value: 2465, rel_tol: 0.001, case: eosat1_spectra.yaml, key: orbit_average/AE8MAX/1}
+  - {id: "3", label: "AE-8 MIN orbit-average flux > 1 MeV", value: 1339.5, rel_tol: 0.001, case: eosat1_spectra.yaml, key: orbit_average/AE8MIN/1}
+  - {id: "6-3", label: "3-yr trapped fluence p > 10 MeV (cm^-2)", value: 2.38e+9, rel_tol: 0.005, case: eosat1_spectra.yaml, key: 3yr_0.95/trapped_p_fluence/10}
+  - {id: "6-3", label: "3-yr trapped fluence e > 1 MeV (cm^-2)", value: 2.33e+11, rel_tol: 0.005, case: eosat1_spectra.yaml, key: 3yr_0.95/trapped_e_fluence/1}
+  - {id: "6-8", label: "Years of high activity, 3-yr design life", value: 2.36, rel_tol: 0.001, case: eosat1_spectra.yaml, key: 3yr_0.95/active_years}
+  - {id: "6-10", label: "ESP > 10 MeV, 2.36 active yr, 95 % (cm^-2)", value: 7.88e+10, rel_tol: 0.005, case: eosat1_spectra.yaml, key: 3yr_0.95/esp_fluence/10}
+  - {id: "6-10", label: "ESP > 100 MeV, 2.36 active yr, 95 %", value: 1.83e+9, rel_tol: 0.005, case: eosat1_spectra.yaml, key: 3yr_0.95/esp_fluence/100}
+  - {id: "4", label: "ESP > 10 MeV, 2 yr, 90 % (Table I-4 4.11e10)", value: 4.11e+10, rel_tol: 0.005, case: eosat1_spectra.yaml, key: 2yr_0.9/esp_fluence/10}
+  - {id: "6-11", label: "Orbit-average transmission at 10 MeV", value: 0.141, rel_tol: 0.005, case: eosat1_spectra.yaml, key: transmission/10}
+  - {id: "6-11", label: "Orbit-average transmission at 100 MeV", value: 0.240, rel_tol: 0.005, case: eosat1_spectra.yaml, key: transmission/100}
+  - {id: "6-12", label: "Storm-time transmission at 10 MeV", value: 0.192, rel_tol: 0.005, case: eosat1_spectra.yaml, key: transmission_storm/10}
+  - {id: "6-7", label: "Fraction of time at L > 5", value: 0.277, rel_tol: 0.005, case: eosat1_spectra.yaml, key: fraction_L_gt_5}
+  - {id: "6-14", label: "Solid sphere 1 mm Al, 3 yr ESP 95 %, total (rad)", value: 24485, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/total/5}
+  - {id: "6-15", label: "Solid sphere 2.5 mm Al, total (rad)", value: 6821, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/at_report_depth/total}
+  - {id: "6-15", label: "Solid sphere 2.5 mm Al, trapped protons (rad)", value: 296, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/at_report_depth/p}
+  - {id: "6-15", label: "Solid sphere 2.5 mm Al, trapped electrons (rad)", value: 4924, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/at_report_depth/e}
+  - {id: "6-15", label: "Solid sphere 2.5 mm Al, solar protons (rad)", value: 1599, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/at_report_depth/s}
+  - {id: "6-15", label: "Semi-infinite slab 2.5 mm Al (rad)", value: 1283, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/at_report_depth/slab_semi}
+  - {id: "6-16", label: "Solid sphere 5 mm Al, total (rad)", value: 1953, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/total/11}
+  - {id: "6-17", label: "Solid sphere 10 mm Al, total (rad)", value: 542, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/csda/total/14}
+  - {id: "6-18", label: "Proton term second route: N x mean S (rad)", value: 296, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.95/proton_check/dose_rad}
+  - {id: "6-21", label: "Solid sphere 2.5 mm Al, 2 yr ESP 95 % (0.710 x 6821)", value: 4846, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 2yr_0.95/csda/at_report_depth/total}
+  - {id: "6-22", label: "Solid sphere 2.5 mm Al, 3 yr ESP 90 % (0.903 x 6821)", value: 6158, rel_tol: 0.002, case: eosat1_dose_sphere.yaml, key: 3yr_0.9/csda/at_report_depth/total}
+  - {id: "6-23", label: "+X wall areal density (g/cm^2)", value: 0.508, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: face_g_cm2/px}
+  - {id: "6-24", label: "Modelled mass (kg)", value: 5.84, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: modelled_mass_kg}
+  - {id: "6-26", label: "Rays below 2.5 mm Al-eq (fraction)", value: 0.247, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/frac_rays_below_threshold}
+  - {id: "6-26", label: "Their dose share", value: 0.756, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/dose_share_below_threshold}
+  - {id: "6-27", label: "Sector dose at the OBC, 3 yr ESP 95 % (rad)", value: 2907, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/sector_dose_rad}
+  - {id: "6-27", label: "Solid sphere at the minimum wall (rad)", value: 10613, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/sphere_at_min_rad}
+  - {id: "6-27", label: "1800-ray sector dose (rad)", value: 2914, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/converge_1800_rays_rad}
+  - {id: "6-28", label: "Walls only (rad)", value: 6414, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/walls_only_rad}
+  - {id: "6-28", label: "Six-face hand estimate, normal thicknesses (rad)", value: 10306, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/six_face_hand_rad}
+  - {id: "6-29", label: "Sector dose, 2 yr ESP 95 % (rad)", value: 2070, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 2yr_0.95/sector_dose_rad}
+  - {id: "6-29", label: "Sector dose, 3 yr ESP 90 % (rad)", value: 2613, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.9/sector_dose_rad}
+  - {id: "6-30", label: "Dose share by exit face +X", value: 0.559, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/share_by_face/px}
+  - {id: "6-33", label: "Option A: all walls to 2.5 mm, dose (rad)", value: 1919, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/dose_walls_at_threshold_rad}
+  - {id: "6-33", label: "Option A: added mass (kg)", value: 0.43, rel_tol: 0.01, case: eosat1_sector_obc.yaml, key: 3yr_0.95/mass_to_threshold_total_kg}
+  - {id: "6-34", label: "Option B: OBC enclosure dose (rad)", value: 2029, rel_tol: 0.001, case: eosat1_sector_obc.yaml, key: 3yr_0.95/enclosure/dose_rad}
+  - {id: "6-34", label: "Option B: enclosure mass (kg)", value: 0.066, rel_tol: 0.01, case: eosat1_sector_obc.yaml, key: 3yr_0.95/enclosure/mass_kg}
+  - {id: "7-4", label: "Trapped-proton upset rate (bit^-1 day^-1)", value: 1.71e-9, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: trapped_proton/rate_per_bit_day}
+  - {id: "7-6", label: "GCR LIS upset rate (bit^-1 day^-1)", value: 3.25e-9, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "heavy_ion/GCR LIS (upper bound)/rate_per_bit_day"}
+  - {id: "7-6", label: "GCR force-field 400 MV upset rate", value: 7.06e-10, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "heavy_ion/GCR force field 400 MV/rate_per_bit_day"}
+  - {id: "7-7", label: "GCR LET flux > 1 MeV cm2/mg behind the OBC shield (cm^-2 s^-1)", value: 4.75e-3, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "heavy_ion/GCR LIS (upper bound)/flux_LET_gt_1"}
+  - {id: "7-11", label: "Upsets per day, 256 MB, LIS", value: 10.7, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "heavy_ion/GCR LIS (upper bound)/upsets_per_day"}
+  - {id: "7-11", label: "Upsets per day, 256 MB, FF400", value: 5.19, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "heavy_ion/GCR force field 400 MV/upsets_per_day"}
+  - {id: "7-12", label: "Simulator / LIS ratio", value: 1.22, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "heavy_ion/GCR LIS (upper bound)/ratio_reference_over_this"}
+  - {id: "7-18", label: "SEL rate, two devices, LIS (day^-1)", value: 6.19e-5, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "heavy_ion/GCR LIS (upper bound)/sel_rate_per_day"}
+  - {id: "7-19", label: "EDAC uncorrectable words per year, LIS, 24 h scrub", value: 3.10e-4, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "edac/per_year/GCR LIS (upper bound)/24 h"}
+  - {id: "7-19", label: "EDAC, LIS, no scrub over 2 yr", value: 0.452, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "edac/per_year/GCR LIS (upper bound)/no_scrub_2yr"}
+  - {id: "7-19", label: "EDAC, LIS, scrub period for 1e-3 per yr (h)", value: 77.5, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "edac/per_year/GCR LIS (upper bound)/scrub_h_for_target"}
+  - {id: "7-21", label: "EDAC, simulator rate, 24 h scrub", value: 4.57e-4, rel_tol: 0.005, case: eosat1_see_sdram.yaml, key: "edac/per_year/simulator/24 h"}
+  - {id: "8-4", label: "DDD in GaAs, 3 yr ESP 95 %, rear 0.625 (MeV/g)", value: 1.26e+8, rel_tol: 0.005, case: eosat1_ddd_cell.yaml, key: 3yr_0.95/cell/DDD_MeV_g}
+  - {id: "8-6", label: "Equivalent 1 MeV electron fluence (cm^-2)", value: 5.26e+12, rel_tol: 0.005, case: eosat1_ddd_cell.yaml, key: 3yr_0.95/cell/phi_1MeV_eq_cm2}
+  - {id: "8-7", label: "Cell remaining factor, 3 yr", value: 0.9961, rel_tol: 0.0001, case: eosat1_ddd_cell.yaml, key: 3yr_0.95/cell/remaining_factor}
+  - {id: "8-7", label: "Cell remaining factor, 2 yr", value: 0.9968, rel_tol: 0.0001, case: eosat1_ddd_cell.yaml, key: 2yr_0.95/cell/remaining_factor}
+  - {id: "8-2", label: "Data-sheet log fit C", value: 0.308, rel_tol: 0.002, case: eosat1_ddd_cell.yaml, key: datasheet_fit/C}
+  - {id: "8-16", label: "CCD 10 MeV-equivalent proton fluence, 2 yr, 2.5 mm (cm^-2)", value: 3.74e+9, rel_tol: 0.005, case: eosat1_ddd_cell.yaml, key: "2yr_0.95/detector/2.5 mm Al/DDEF_10MeV_p_cm2"}
+  - {id: "8-17", label: "Same, 3 yr, 2.5 mm", value: 4.63e+9, rel_tol: 0.005, case: eosat1_ddd_cell.yaml, key: "3yr_0.95/detector/2.5 mm Al/DDEF_10MeV_p_cm2"}
+  - {id: "8-19", label: "CCD 50 MeV-equivalent fluence, 3 yr, 2.5 mm (cm^-2)", value: 1.15e+10, rel_tol: 0.005, case: eosat1_ddd_cell.yaml, key: "3yr_0.95/detector/2.5 mm Al/DDEF_50MeV_p_cm2"}

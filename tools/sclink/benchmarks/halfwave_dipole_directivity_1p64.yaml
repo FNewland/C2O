@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: halfwave-dipole-directivity-1p64
+title: Half-wave dipole directivity (numerical integration of the pattern)
+method: c2o_sclink.benchfns:dipole_directivity
+inputs:
+  l_over_lambda: 0.5
+output_unit: ''
+expected: 1.64
+tolerance:
+  abs: 0.005
+citation: 'Wikipedia contributors, ''Dipole antenna'', Wikipedia (CC BY-SA 4.0), sections on the half-wave and short dipole:
+  ''we find the directive gain to be 1.64 (2.15 dBi)'''
+url: https://en.wikipedia.org/wiki/Dipole_antenna
+status: V
+note: Closed form 4/Cin(2 pi) = 1.6409 in the tests. TOOL_MAP asks for NEC2 as the independent route; no NEC2 is installed
+  here (see README).
+date_checked: '2026-12-04'

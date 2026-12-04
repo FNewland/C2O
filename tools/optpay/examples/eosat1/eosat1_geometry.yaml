@@ -1,0 +1,10 @@
+schema: c2o.optpay.geometry/1
+title: EOSAT-1 imaging geometry and along-track sampling (P1 H1, H2, H6; Ch. 2)
+instrument: eosat1_instrument.yaml
+altitudes: ["503 km", "513 km", "530 km"]      # orbit.yaml comment range; manual 06 sec. 2.2
+pointing_angles: ["0.02 deg", "0.1 deg", "0.5 deg", "1 deg"]   # manual 06 sec. 2.4 attitude-quality table
+latitudes: ["0 deg", "45 deg", "70 deg"]
+swath_ruling: {swath: "240 km", altitude: "450 km", note: "payload.yaml owner ruling (2026-08) made at the retired 450 km"}
+checks:
+  swath_min: "240 km"
+  swath_model: flat

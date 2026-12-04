@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: nf-3db-288p6k
+title: Noise temperature of a 3.0 dB noise figure
+method: c2o_sclink.benchfns:nf_temp
+inputs:
+  nf_db: 3.0
+output_unit: ''
+expected: 288.63
+tolerance:
+  abs: 0.01
+citation: closed form T_e = T0 (F - 1), T0 = 290 K (IEEE definition of noise figure)
+status: closed form
+date_checked: '2026-12-04'

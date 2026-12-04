@@ -1,0 +1,9 @@
+schema: c2o.optpay.mtf/1
+title: EOSAT-1 MTF budget at the detector Nyquist frequency (P1 H4, Ch. 7)
+instrument: eosat1_instrument.yaml
+frequencies_px: [0.25, 0.5, 0.75]
+integration_times: ["2 ms"]
+numeric_check: true
+curve_points: 51
+checks:
+  along_min: 0.2

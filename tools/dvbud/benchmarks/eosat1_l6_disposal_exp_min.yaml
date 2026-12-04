@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: eosat1_l6_disposal_exp_min
+title: "EOSAT-1 residual lifetime of the 513 x 390 km disposal orbit, solar minimum (yr)"
+method: c2o_dvbud.benchfns:eosat1_value
+inputs: {case: eosat1_natural_decay.yaml, path: "propulsive/residual_lifetime_yr/exp_min"}
+output_unit: ""
+expected: 4.17
+tolerance: {abs: 0.01}
+citation: "consistency with prop.yaml (4.2 yr) and books/S5 NUMBERS Ch 5 L6 (4.17 yr)"
+date_checked: 2026-12-04
+status: consistency

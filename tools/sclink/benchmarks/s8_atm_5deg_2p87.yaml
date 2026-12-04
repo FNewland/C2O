@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: s8-atm-5deg-2p87
+title: 'Atmospheric loss at 5 deg: 0.5 dB zenith, sin 30 deg / sin e below 30 deg'
+method: c2o_sclink.benchfns:atm_cosec
+inputs:
+  el: 5 deg
+  zenith_db: 0.5
+  ref_el: 30 deg
+input_dims:
+  el: angle
+  ref_el: angle
+output_unit: ''
+expected: 2.87
+tolerance:
+  abs: 0.005
+citation: consistency with sim/configs/eosat1/subsystems/ttc.yaml comment ('giving 2.87 dB at 5 deg') and S8 NUMBERS ch. 3
+status: consistency
+date_checked: '2026-12-04'

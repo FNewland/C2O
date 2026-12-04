@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: eosat1-diffraction-865-nyquist
+title: EOSAT-1 diffraction MTF at Nyquist, 865 nm, N = 2.8
+method: c2o_optpay.benchfns:mtf_diffraction_nyquist
+inputs:
+  wl_m: 865 nm
+  f_number: 2.8
+  pitch_m: 5.5 um
+input_dims:
+  wl_m: length
+  pitch_m: length
+output_unit: ''
+expected: 0.7219
+tolerance:
+  abs: 5.0e-05
+citation: consistency with books/P1-optical-payloads/NUMBERS.md H4 (0.7219; numerical pupil autocorrelation 0.7220)
+date_checked: '2026-12-04'
+status: consistency

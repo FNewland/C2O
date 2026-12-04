@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: closed-form-finite-burn-sma-32s
+title: "Finite-burn loss in a, inertially fixed thrust, 32.2 s burn at 513 km: 1 - sinc(n t/2)"
+method: c2o_dvbud.benchfns:sma_loss_pct
+inputs: {t: "32.2 s", alt: "513 km", law: inertial}
+input_dims: {t: time, alt: length}
+output_unit: ""
+expected: 0.0052621
+tolerance: {abs: 1.0e-6}
+citation: "closed form (books/S5 Ch 9, ch09_finite_burn.py): efficiency sin(theta/2)/(theta/2); Cowell integration with thrust and mass flow gives 0.0053 % (S5 NUMBERS 9-18) and the tests repeat that integration"
+date_checked: 2026-12-04
+status: closed form

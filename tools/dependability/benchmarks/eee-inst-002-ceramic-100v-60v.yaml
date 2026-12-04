@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: eee-inst-002-ceramic-100v-60v
+title: 'EEE-INST-002 ceramic capacitor: a 100 V part may see 60 V (25 C ambient)'
+method: c2o_dependability.benchfns:allowed_applied
+inputs:
+  standard: eee-inst-002
+  family: capacitor_ceramic
+  parameter: voltage
+  rated: 100
+  temp_c: 25
+expected: 60.0
+tolerance:
+  abs: 1.0e-09
+citation: NASA GSFC, EEE-INST-002 (NASA/TP-2003-212242), May 2003, Addendum 1 April 2008, Table 4 section C1 (ceramic CCR/CKS/CKR/CDR
+  0.60 to 110 C; solid tantalum 0.50 at 70 C, 0.30 at 110 C)
+url: https://nepp.nasa.gov/docuploads/FFB52B88-36AE-4378-A05B2C084B5EE2CC/EEE-INST-002_add1.pdf
+status: V
+note: Table 4 rows fetched 2026-12-04.
+date_checked: '2026-12-04'

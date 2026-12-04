@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: closed-form-detector-nyquist
+title: Square-pixel detector MTF at Nyquist (0.5 cy/px) = 2/pi
+method: c2o_optpay.benchfns:mtf_detector
+inputs:
+  nu_px: 0.5
+output_unit: ''
+expected: 0.6366197723675814
+tolerance:
+  abs: 1.0e-12
+citation: 'closed form: sinc(1/2) = sin(pi/2)/(pi/2) = 2/pi'
+date_checked: '2026-12-04'
+status: closed form

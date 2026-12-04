@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: eosat1-raw-rate-244
+title: EOSAT-1 raw rate at the configured 244 Hz
+method: c2o_optpay.benchfns:raw_rate_bps
+inputs:
+  n_px: 8192
+  n_bands: 4
+  bits: 12
+  line_rate_hz: 244 Hz
+input_dims:
+  line_rate_hz: frequency
+output_unit: Mbps
+expected: 95.9
+tolerance:
+  abs: 0.05
+citation: 'consistency with sim/configs/eosat1/subsystems/payload.yaml (95.9 -> data_rate_mbps: 96) and books/P1-optical-payloads/NUMBERS.md
+  H2'
+date_checked: '2026-12-04'
+status: consistency

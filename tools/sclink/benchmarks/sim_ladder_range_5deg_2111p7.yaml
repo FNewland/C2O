@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: sim-ladder-range-5deg-2111p7
+title: Slant range at 5 deg with the simulator's Earth radius 6378.137 km
+method: c2o_sclink.benchfns:slant_range
+inputs:
+  el: 5 deg
+  alt: 513 km
+  r_earth: 6378.137 km
+input_dims:
+  el: angle
+  alt: length
+  r_earth: length
+output_unit: km
+expected: 2111.7
+tolerance:
+  abs: 0.05
+citation: consistency with sim/tools/link_budget_ladder.py output (2111.7 km), run 2026-12-04
+status: consistency
+date_checked: '2026-12-04'

@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: d4-star-hot-beta005-u0p00332
+title: 'Hot star-camera pair, 1500 FIT, beta 0.05: unreliability at 3 y'
+method: c2o_dependability.benchfns:hot_pair_beta_unreliability
+inputs:
+  fit: 1500
+  t: 26298 h
+  beta: 0.05
+input_dims:
+  t: time
+expected: 0.00332
+tolerance:
+  abs: 5.0e-06
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md 3.20 (0.00332)
+status: consistency
+date_checked: '2026-12-04'

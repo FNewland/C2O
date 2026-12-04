@@ -1,0 +1,57 @@
+schema: c2o.dependability.fta/1
+title: EOSAT-1 command-link fault tree, static (books/D4 Chapter 6)
+note: >
+  The tree of D4 analysis/ch06_fta.py. Basic events at the design life with spares treated as
+  hot (static quantification, conservative); the dynamic cold-spare value is in
+  eosat1_rbd_command_link.yaml. Baseline: perfect switching (SW_* = 0) and no common cause
+  (CCF_X = 0), D4 extension X4.
+mission_time: {eosat1: subsystems/eps.yaml:array_losses.design_life_years}
+rates: ../../../../design/configs/reliability_rates.yaml
+top: TOP
+events:
+  XP: {unit: transceiver, source: "prime transponder"}
+  XR: {unit: transceiver, source: "redundant transponder"}
+  SW_X: {q: 0.0, source: "command-loss toggle fails (1 - c_x)"}
+  CCF_X: {q: 0.0, source: "common cause on the transponders (beta 0)"}
+  OA: {unit: obc}
+  OB: {unit: obc}
+  SW_O: {q: 0.0, source: "OBC switchover fails"}
+  PA: {fit: 750, source: "PDM path A, eps 1500 FIT split equally (D4 X2)"}
+  PB: {fit: 750, source: "PDM path B"}
+  SW_P: {q: 0.0, source: "PDM switchover fails"}
+gates:
+  TOP: {type: or, inputs: [G_X, CCF_X, G_O, G_P]}
+  G_X: {type: or, inputs: [G_X1, G_X2]}
+  G_X1: {type: and, inputs: [XP, XR]}
+  G_X2: {type: and, inputs: [XP, SW_X]}
+  G_O: {type: or, inputs: [G_O1, G_O2]}
+  G_O1: {type: and, inputs: [OA, OB]}
+  G_O2: {type: and, inputs: [OA, SW_O]}
+  G_P: {type: or, inputs: [G_P1, G_P2]}
+  G_P1: {type: and, inputs: [PA, PB]}
+  G_P2: {type: and, inputs: [PA, SW_P]}
+importance: true
+variants:
+  - name: beta 0.05, c_x 0.95
+    note: Fussell-Vesely case of D4 Chapter 6
+    importance: true
+    set:
+      XP: {unit: transceiver, scale: 0.95}
+      XR: {unit: transceiver, scale: 0.95}
+      CCF_X: {unit: transceiver, scale: 0.05}
+      SW_X: {q: 0.05}
+expect:
+  - {key: n_cut_sets, value: 7, source: "D4 NUMBERS ch. 6 (7 minimal cut sets)"}
+  - {key: "q:XP", value: 0.051237, abs: 5.0e-7, source: "D4 NUMBERS ch. 6"}
+  - {key: "q:OA", value: 0.038679, abs: 5.0e-7, source: "D4 NUMBERS ch. 6"}
+  - {key: "q:PA", value: 0.019530, abs: 5.0e-7, source: "D4 NUMBERS ch. 6"}
+  - {key: Q_rare, value: 4.502710e-3, abs: 5.0e-10, source: "D4 NUMBERS ch. 6 (static rare-event)"}
+  - {key: Q_mcub, value: 4.497212e-3, abs: 5.0e-10, source: "D4 NUMBERS ch. 6 (static MCUB)"}
+  - {key: Q_exact, value: 4.497212e-3, abs: 5.0e-10, source: "D4 NUMBERS ch. 6 (static exact)"}
+  - {key: "variant:beta 0.05, c_x 0.95:Q_exact", value: 0.00917, abs: 5.0e-6, source: "D4 NUMBERS ch. 6 (FV case Q)"}
+  - {key: "variant:beta 0.05, c_x 0.95:fv_rare:XP", value: 0.525, abs: 5.0e-4, source: "D4 NUMBERS ch. 6 (Fussell-Vesely)"}
+  - {key: "variant:beta 0.05, c_x 0.95:fv_rare:CCF_X", value: 0.286, abs: 5.0e-4, source: "D4 NUMBERS ch. 6"}
+  - {key: "variant:beta 0.05, c_x 0.95:fv_rare:SW_X", value: 0.266, abs: 5.0e-4, source: "D4 NUMBERS ch. 6"}
+  - {key: "variant:beta 0.05, c_x 0.95:fv_rare:XR", value: 0.259, abs: 5.0e-4, source: "D4 NUMBERS ch. 6"}
+  - {key: "variant:beta 0.05, c_x 0.95:fv_rare:OA", value: 0.163, abs: 5.0e-4, source: "D4 NUMBERS ch. 6"}
+  - {key: "variant:beta 0.05, c_x 0.95:fv_rare:PA", value: 0.042, abs: 5.0e-4, source: "D4 NUMBERS ch. 6"}

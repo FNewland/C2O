@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: collision-l2-pc-ops-2yr
+title: "EOSAT-1 probability of an impact above 1 cm in 2 years of operations, flux calibrated on ESA's 6U curve"
+kind: consistency
+method: c2o_compliance.benchfns:pc_ops_from_esa_curve
+inputs: {p_ref: 1.2e-4, am_ref_m2_kg: 0.0112, m_ref_kg: 10.0, cd: 2.2, area_m2: "0.214 m^2", duration_s: "2 yr", altitude_m: "513 km"}
+input_dims: {area_m2: area, duration_s: time, altitude_m: length}
+output_unit: ""
+expected: 1.78e-4
+tolerance: {rel: 0.003}
+citation: "consistency with books/L2-space-sustainability/NUMBERS.md Chapter 9, C4g (1.78e-4); reference curve ESA-TECQI-HO-2025-003724 slide 16 as read by L2"
+date_checked: 2026-12-04
+status: consistency

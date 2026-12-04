@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: eosat1_10_9_active_propellant
+title: "EOSAT-1 propellant left for the disposal after the active-phase lines with margins (24.50 m/s)"
+method: c2o_dvbud.benchfns:eosat1_value
+inputs: {case: eosat1_budget.yaml, path: "propellant_check/burns/5/m_p_before_kg"}
+output_unit: kg
+expected: 0.2549
+tolerance: {abs: 0.0001}
+citation: "consistency with prop.yaml (active phase uses 0.145 kg, tank to 14.7 bar) and books/S5 NUMBERS 10-9 (0.145 kg): 0.400 - 0.145 = 0.255 kg"
+date_checked: 2026-12-04
+status: consistency

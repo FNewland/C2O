@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-radenv"
+version = "0.1.0"
+description = "C2O tool T10: radiation environment (trapped and solar spectra), dose-depth, sector dose, SEE rates and displacement damage for volume D3 (also S3, S6, D4, P1)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# IRBEM (LGPL-3.0-or-later) through SpacePy, loaded dynamically at call time only:
+# AE-8/AP-8 along any orbit, McIlwain L, SHIELDOSE-2. Never imported by default.
+irbem = ["spacepy>=0.7", "sgp4"]
+
+[project.scripts]
+c2o-radenv = "c2o_radenv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_radenv = ["data/*.yaml", "data/*.csv", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

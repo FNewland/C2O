@@ -1,0 +1,15 @@
+schema: c2o.compliance.evidence/1
+# Template for an imported result of a standard tool. Copy it, run the tool yourself (DRAMA/OSCAR,
+# ARES or SARA; NASA DAS; MASTER or ORDEM), and type its numbers here. The tool's own output file
+# is named in "file" and is not parsed. Then list this file under "evidence:" in a report case.
+# No result below is real: the list is empty on purpose.
+tool: DRAMA
+version: ""
+date: ""
+file: ""
+note: "fill in from your own run"
+results: []
+# results:
+#   - {measure: lifetime_post_mission, statistic: p50, value: "<years> yr"}
+#   - {measure: casualty_expectation, value: <number>}
+#   - {measure: cumulative_pc_1cm_post_eol, value: <number>}

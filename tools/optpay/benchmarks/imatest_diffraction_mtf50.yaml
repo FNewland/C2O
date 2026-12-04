@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: imatest-diffraction-mtf50
+title: Diffraction MTF of a circular aperture at f50 = 0.404 / (lambda N)
+method: c2o_optpay.benchfns:mtf_diffraction_s
+inputs:
+  s: 0.404
+output_unit: ''
+expected: 0.5
+tolerance:
+  abs: 0.002
+citation: Imatest, 'Diffraction and optimum aperture' (MTF_diffraction(s) = (2/pi)(acos s - s sqrt(1 - s^2)), s
+  = f lambda N; f50 = 0.404/(lambda N))
+url: https://www.imatest.com/docs/diffraction-and-optimum-aperture/
+date_checked: '2026-12-04'
+status: V
+note: Computed 0.4998 at s = 0.404 (the page prints s to three figures).

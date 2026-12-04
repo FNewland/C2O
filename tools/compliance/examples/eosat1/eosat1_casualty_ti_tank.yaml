@@ -1,0 +1,14 @@
+schema: c2o.compliance.casualty/1
+title: "EOSAT-1 worked example 8.3: a titanium propellant tank survives (books/L2 Chapter 8)"
+note: >-
+  Ti-6Al-4V sphere of the configuration's tank volume (prop.yaml tank_volume_cm3 560, so
+  r = 51.133 mm) with a 1.0 mm wall [ASSUMPTION of L2 WE 8.3]: 4430 x 4 pi r^2 x 1 mm = 0.14555 kg.
+inclination: {eosat1: "orbit.yaml:inclination_deg"}
+population: {model: world_mean}
+fragments:
+  - {name: titanium tank, n: 1, mass: "0.14555 kg", shape: sphere_shell, radius: "51.133 mm"}
+reproduce:
+  - {path: casualty_area_m2, value: 0.477, abs: 0.0005, source: "L2 Chapter 8, WE 8.3 A_c"}
+  - {path: casualty_expectation, value: 7.67e-6, rel: 0.002, source: "L2 Chapter 8, WE 8.3 E_c"}
+  - {path: fragments.titanium tank.impact_energy_j, value: 20.6, abs: 0.05, source: "L2 Chapter 8, WE 8.3 KE"}
+  - {path: fragments.titanium tank.impact_speed_m_s, value: 16.8, abs: 0.05, source: "L2 Chapter 8, WE 8.3 v_t"}

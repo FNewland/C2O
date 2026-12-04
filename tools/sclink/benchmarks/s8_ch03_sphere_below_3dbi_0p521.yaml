@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: s8-ch03-sphere-below-3dbi-0p521
+title: 'Switched E2 patch pair: fraction of the sphere below 3.0 dBi'
+method: c2o_sclink.benchfns:sphere_fraction_below
+inputs:
+  boresight_dbi: 6.5
+  floor_dbi: -10.0
+  threshold_dbi: 3.0
+output_unit: ''
+expected: 0.521
+tolerance:
+  abs: 0.001
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md ch. 3
+  WE 3.4 (0.521)
+status: consistency
+date_checked: '2026-12-04'

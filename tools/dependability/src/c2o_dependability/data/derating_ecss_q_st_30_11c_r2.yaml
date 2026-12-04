@@ -1,0 +1,49 @@
+schema: c2o.dependability.derating/1
+id: ecss-q-st-30-11c-r2
+title: Space product assurance - Derating - EEE components
+document: "ECSS-Q-ST-30-11C Rev.2, ECSS Secretariat, ESA-ESTEC, 23 June 2021"
+url: https://ecss.nl/standard/ecss-q-st-30-11c-rev-2-derating-eee-components-23-june-2021/
+licence: "ECSS standards are free to download after registration; this file holds load ratios with table references, not the standard's text"
+checked: "2026-12-01 (Tables 6-1, 6-2, 6-19, 6-30, 6-36 read from the PDF for books/D4 SOURCES_ch10.md)"
+
+families:
+  capacitor_ceramic:
+    clause: "Table 6-1"
+    status: V
+    temperature_ref: case
+    parameters:
+      voltage: {curve: [[85, 0.60], [110, 0.40]], applies_to: "DC + AC peak"}
+  capacitor_tantalum_solid:
+    clause: "Table 6-2"
+    status: V
+    temperature_ref: case
+    parameters:
+      voltage: {curve: [[85, 0.60], [110, 0.40]], applies_to: "DC + AC peak"}
+    note: "100 % surge-current screening of surface-mount types; polymer tantalum may need more derating (not checked by the tool)."
+  resistor_chip:
+    clause: "Table 6-30"
+    status: V
+    temperature_ref: case
+    parameters:
+      voltage: {factor: 0.80}
+      power: {curve: [[85, 0.50], [125, 0.0]]}
+  mosfet_power:
+    clause: "Table 6-36"
+    status: V
+    parameters:
+      vds: {factor: 0.80, applies_to: "or the single-event safe operating area, whichever is lower"}
+      vgs: {factor: 0.75}
+      current: {factor: 0.75}
+      power: {factor: 0.65}
+    junction: {abs_c: 110, below_max_c: 40}
+    note: "Exception up to 125 C for evaluated parts with Tjmax >= 150 C is not applied by the tool."
+  microcircuit_logic:
+    clause: "Table 6-19"
+    status: V
+    parameters:
+      output_current: {factor: 0.80}
+      voltage: {factor: 1.0, applies_to: "supply voltage against the manufacturer's maximum recommended value (give that value as the rating)"}
+    junction: {abs_c: 110, below_max_c: 40}
+
+voltage_ratings_v: [6.3, 10, 16, 25, 35, 50, 63, 100, 200, 250, 500]
+voltage_ratings_note: "Common catalogue voltage ratings of ceramic and tantalum capacitors (the list used by books/D4 analysis/ch10_derating.py)"

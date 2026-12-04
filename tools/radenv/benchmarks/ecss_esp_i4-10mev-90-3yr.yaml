@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: ecss-esp-i4-10mev-90-3yr
+title: ESP fluence > 10 MeV, 90 % confidence, 3 active yr, cm^-2 (ECSS Table I-4)
+method: c2o_radenv.validation:esp
+inputs: {E_mev: 10, cl: 0.90, years: 3}
+expected: 61900000000.0
+tolerance: {rel: 0.01}
+citation: "ECSS-E-ST-10-04C Rev.1 (15 June 2020), Table I-4 (ESP model with the Table B-8 parameters): 6.19e10 cm^-2"
+url: https://ecss.nl/standard/ecss-e-st-10-04c-rev-1-space-environment-15-june-2020/
+date_checked: 2026-12-04
+status: V
+note: "Table I-4 value read from the ECSS PDF on 2026-12-04; Table B-8 rows > 1, 10, 30, 100 MeV checked the same day. Tolerance 1 % covers the 3-figure rounding of the table."

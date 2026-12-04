@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: closed-form-six-face
+title: Solid angles of the six walls of the EOSAT-1 bus from its centre sum to 4 pi
+method: c2o_radenv.validation:six_face_sum
+inputs: {hx: 0.050, hy: 0.113, hz: 0.183}
+expected: 1.0
+tolerance: {abs: 1.0e-12}
+citation: "closed form: rectangle solid angle 4 asin(ab / sqrt((a^2 + 4d^2)(b^2 + 4d^2))); books/D3 NUMBERS 6-35"
+url: ""
+date_checked: 2026-12-04
+status: closed form

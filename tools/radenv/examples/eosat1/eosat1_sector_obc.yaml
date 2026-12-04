@@ -1,0 +1,27 @@
+schema: c2o.radenv.sector/1
+title: EOSAT-1 sector dose at the OBC (books/D3 Ch. 6, NUMBERS 6-23 to 6-34)
+environment: {t0_year: 2026.64}
+cases:
+  - {years: "3 yr", confidence: 0.95}
+  - {years: "2 yr", confidence: 0.95}
+  - {years: "3 yr", confidence: 0.90}
+bus_size: {eosat1: geometry.yaml:bus.size_m}
+panels:                              # wall areal density = node mass / face area (tcs.yaml)
+  px: {eosat1: subsystems/tcs.yaml:network.nodes.panel_px.mass_kg}
+  mx: {eosat1: subsystems/tcs.yaml:network.nodes.panel_mx.mass_kg}
+  py: {eosat1: subsystems/tcs.yaml:network.nodes.panel_py.mass_kg}
+  my: {eosat1: subsystems/tcs.yaml:network.nodes.panel_my.mass_kg}
+  pz: {eosat1: subsystems/tcs.yaml:network.nodes.panel_pz.mass_kg}
+  mz: {eosat1: subsystems/tcs.yaml:network.nodes.panel_mz.mass_kg}
+# [ASSUMPTION D3 Table 6.3] internal layout; masses from tcs.yaml / prop.yaml; positions in m
+boxes:
+  - {name: "payload (imager)", mass_kg: 1.10, x: [-0.045, 0.045], y: [-0.050, 0.050], z: [-0.183, -0.083]}
+  - {name: "AOCS (wheels, MTQ)", mass_kg: 0.90, x: [-0.045, 0.045], y: [-0.050, 0.050], z: [-0.083, -0.043]}
+  - {name: "propulsion + propellant", mass_kg: 1.55, x: [-0.050, -0.020], y: [-0.100, 0.100], z: [-0.050, 0.050]}
+  - {name: "battery (BPX)", mass_kg: 0.50, x: [-0.0465, 0.0465], y: [-0.043, 0.043], z: [0.040, 0.081]}
+  - {name: "TT&C", mass_kg: 0.30, x: [-0.045, 0.045], y: [-0.045, 0.045], z: [0.120, 0.150]}
+point: [0.0, 0.0, 0.0]               # OBC centroid at the bus centre [EXTENSION X-1]
+n_rays: 10000
+threshold: "2.5 mm Al"
+enclosure: {to_threshold: true, size_m: [0.096, 0.090, 0.060]}   # D3 option B, OBC board stack
+tid: {rating: "20 krad", rdm_required: 2}   # [ASSUMPTION] a 20 krad COTS part (D3 6-32 lists RDM 6.9)

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: lifetime-exponential-closed-form-513-450
+title: "Lifetime, one exponential layer 513 -> 450 km (B 77.9 kg/m2, CIRA-72 500 km layer): numerical / closed form"
+kind: closed form
+method: c2o_compliance.benchfns:exponential_numeric_over_closed_form
+inputs: {h0_m: "513 km", h1_m: "450 km", B: "77.9 kg/m^2", rho_base: 6.967e-13, h_base_m: "500 km", H_m: "63.822 km"}
+input_dims: {h0_m: length, h1_m: length, B: areal_density, h_base_m: length, H_m: length}
+output_unit: ""
+expected: 1.0
+tolerance: {abs: 0.005}
+citation: "closed form t = H B / (rho0 sqrt(mu a0)) (1 - exp(-dh/H)) with sqrt(a) frozen at a0 (books/D1 7.3.3; books/L2 Appendix C case V1, tolerance 0.5 %)"
+date_checked: 2026-12-04
+status: closed form
+note: "The residual (-0.19 %) is the sqrt(a) variation the closed form neglects; books/L2 Table C.2 reports 3.3183 vs 3.3247 yr."

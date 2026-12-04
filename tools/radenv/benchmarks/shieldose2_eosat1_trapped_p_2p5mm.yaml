@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: shieldose2-eosat1-trapped-p-2p5mm
+title: CSDA trapped-proton dose, solid sphere 2.5 mm Al, EOSAT-1 3 yr, rad(Si), against SHIELDOSE-2
+method: c2o_radenv.validation:eosat1_dose
+inputs: {component: p, depth_mm: 2.5, years: 3.0, cl: 0.95, method: csda}
+expected: 309.2
+tolerance: {rel: 0.10}
+citation: "SHIELDOSE-2 v2.10 (Seltzer, NISTIR 5477, 1994) run through IRBEM on the same AP-8 MIN spectrum (INUC = 1, sphere column x 2): 309.2 rad"
+url: https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5477.pdf
+date_checked: 2026-12-04
+status: program
+note: "D3 method 295.8 rad (-4.3 %). Open reference program, not a printed case: NISTIR 5477 gives no numerical dose table."

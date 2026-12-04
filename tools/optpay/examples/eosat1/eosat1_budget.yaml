@@ -1,0 +1,15 @@
+schema: c2o.optpay.budget/1
+title: EOSAT-1 optical payload budget (all four budgets, passing checks only)
+instrument: eosat1_instrument.yaml
+geometry:
+  altitudes: ["503 km", "513 km", "530 km"]
+  swath_ruling: {swath: "240 km", altitude: "450 km"}
+  checks: {swath_min: "240 km"}
+radiometry:
+  levels: [typ]
+  checks: {snr_spec: true}
+mtf:
+  checks: {along_min: 0.2}
+datavol:
+  frames_per_day: 1
+  checks: {downlink_closes: true}

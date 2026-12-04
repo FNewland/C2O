@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: eosat1-frame-bytes
+title: EOSAT-1 raw frame, 2048 lines x 8192 px x 4 bands x 12 bit
+method: c2o_optpay.benchfns:frame_bits
+inputs:
+  n_px: 8192
+  n_bands: 4
+  bits: 12
+  lines: 2048
+output_unit: MB
+expected: 100.66
+tolerance:
+  abs: 0.005
+citation: consistency with payload.yaml comment (100.7 MB) and books/P1-optical-payloads/NUMBERS.md H2 (100.66 MB)
+date_checked: '2026-12-04'
+status: consistency

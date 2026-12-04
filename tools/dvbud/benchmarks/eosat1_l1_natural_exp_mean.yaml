@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: eosat1_l1_natural_exp_mean
+title: "EOSAT-1 natural lifetime from 513 km, B 77.9, CIRA-72 exponential, mean (yr)"
+method: c2o_dvbud.benchfns:eosat1_value
+inputs: {case: eosat1_natural_decay.yaml, path: "natural/lifetime_yr/exp_mean"}
+output_unit: ""
+expected: 4.95
+tolerance: {abs: 0.01}
+citation: "consistency with prop.yaml (5.0 yr) and books/S5 NUMBERS Ch 5 L1 (4.95 yr)"
+date_checked: 2026-12-04
+status: consistency

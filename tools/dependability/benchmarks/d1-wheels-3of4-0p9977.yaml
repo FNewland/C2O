@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: d1-wheels-3of4-0p9977
+title: Three of four wheels, R = 0.98 each
+method: c2o_dependability.benchfns:kofn
+inputs:
+  r: 0.98
+  k: 3
+  n: 4
+expected: 0.9977
+tolerance:
+  abs: 5.0e-05
+citation: Newland, F., Concurrent Spacecraft Design (open space book series D1, CC BY 4.0), ch. 15 section 15.4.6 worked example
+  'reaction-wheel redundancy'; books/D1-concurrent-spacecraft-design/chapters/15_risk_interfaces_fmeca.md (0.9977)
+status: V
+date_checked: '2026-12-04'

@@ -1,0 +1,24 @@
+schema: c2o.benchmark/1
+id: s8-ta-nadir-patch-245p8
+title: 'Antenna temperature of the nadir E2 patch: 290 K Earth disc, 10 K sky, 513 km'
+method: c2o_sclink.benchfns:antenna_temperature
+inputs:
+  boresight_dbi: 6.5
+  floor_dbi: -10.0
+  alt: 513 km
+  r_earth: 6371 km
+  t_earth: 290 K
+  t_sky: 10 K
+input_dims:
+  alt: length
+  r_earth: length
+  t_earth: temperature
+  t_sky: temperature
+output_unit: ''
+expected: 245.8
+tolerance:
+  abs: 0.05
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md ch. 3
+  WE 3.2 (245.8 K)
+status: consistency
+date_checked: '2026-12-04'

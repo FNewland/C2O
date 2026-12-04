@@ -1,0 +1,20 @@
+schema: c2o.benchmark/1
+id: gsfc-weibull-median-vs-km-110d
+title: GSFC CubeSat Weibull (beta 0.54, eta 200.25 d) median against the published Kaplan-Meier median
+method: c2o_dependability.benchfns:weibull_median
+inputs:
+  beta: 0.54
+  eta: 200.25 d
+input_dims:
+  eta: time
+output_unit: d
+expected: 110.0
+tolerance:
+  rel: 0.1
+citation: Kaminskiy, M., CubeSat Data Analysis, NASA GSFC Code 371 (ARES Corporation), November 2015, section 6.3.1 (Kaplan-Meier
+  median life 110 d) and section 6.3.2 / Fig. 6-2 (Weibull beta 0.54, eta 200.25 d)
+url: https://sma.nasa.gov/docs/default-source/News-Documents/cubesat-data-analysis.pdf?sfvrsn=0
+status: V
+note: Weibull median 101.6 d; the report's own fit quality (R2 0.92) allows the 8 % gap (D4 Appendix C, C-LIFE-5). Fetched
+  2026-12-04.
+date_checked: '2026-12-04'

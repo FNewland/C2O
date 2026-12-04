@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: halfwave-dipole-resistance-73
+title: Half-wave dipole radiation resistance
+method: c2o_sclink.benchfns:dipole_resistance
+inputs:
+  l_over_lambda: 0.5
+output_unit: ''
+expected: 73.0
+tolerance:
+  abs: 0.15
+citation: 'Wikipedia contributors, ''Dipole antenna'', Wikipedia (CC BY-SA 4.0), sections on the half-wave and short dipole:
+  ''a feedpoint impedance consisting of 73 ohm resistance and +43 ohm reactance'''
+url: https://en.wikipedia.org/wiki/Dipole_antenna
+status: V
+note: 'Tool: 73.08 ohm with eta0 = 376.73 ohm; closed form 30 Cin(2 pi) in the tests.'
+date_checked: '2026-12-04'

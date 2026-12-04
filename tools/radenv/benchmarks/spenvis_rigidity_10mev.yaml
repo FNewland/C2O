@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: spenvis-rigidity-10mev
+title: Rigidity of a 10 MeV proton, GV
+method: c2o_radenv.validation:rigidity_gv
+inputs: {E_mev: 10.0}
+expected: 0.137
+tolerance: {abs: 0.0005}
+citation: "SPENVIS help, solar proton background and geomagnetic shielding: R = sqrt(E (E + 2 m c^2))/1000 GV; books/D3 NUMBERS ch. 4 (0.137 GV at 10 MeV)"
+url: https://www.spenvis.oma.be/help/background/flare/flare.html
+date_checked: 2026-12-01
+status: V
+note: "Status as recorded by books/D3 (SOURCES_ch04); the page was not re-read for this tool."

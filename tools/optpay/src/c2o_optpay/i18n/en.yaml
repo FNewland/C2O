@@ -1,0 +1,178 @@
+optpay.checks: Checks
+optpay.pass: pass
+optpay.fail: FAIL
+optpay.result: Result
+optpay.instrument: Instrument
+optpay.findings: Findings
+optpay.methods: Methods and validation status
+optpay.numbers_written: "NUMBERS rows written to {path}"
+optpay.figure_written: "figure written to {path}"
+optpay.estimate_basis: "engineering estimate: method {method} has no passing published or closed-form benchmark, or rests on an allocation"
+optpay.estimate_note: "Numbers from a method marked engineering estimate are written as estimated NUMBERS rows and may not close a verification item (TOOL_MAP principle 6)."
+optpay.status.validated: validated (published case)
+optpay.status.closed form: validated (closed form)
+optpay.status.engineering estimate: engineering estimate
+optpay.method.geometry.nadir: GSD, IFOV, FOV and flat-Earth swath
+optpay.method.geometry.spherical: spherical-Earth swath, slant range, view zenith and off-nadir sample size
+optpay.method.geometry.line_rate: ground speed, matched line rate, along-track spacing and smear
+optpay.method.geometry.geolocation: geolocation error from a pointing error
+optpay.method.radiometry.photons: photons from irradiance (EMVA 1288 Eq. 3/4)
+optpay.method.radiometry.camera_equation: focal-plane irradiance and signal electrons (etendue, exact cone, spectral integral)
+optpay.method.radiometry.snr: EMVA 1288 linear noise model, SNR, threshold and SNR at full well
+optpay.method.mtf.diffraction: diffraction MTF of a circular pupil
+optpay.method.mtf.detector: detector footprint MTF
+optpay.method.mtf.smear: linear smear MTF
+optpay.method.mtf.jitter: Gaussian and sinusoidal jitter MTF
+optpay.method.mtf.system: system MTF (product of components, includes the aberration allocation)
+optpay.method.datavol.raw: raw data rate, frame size, downlink time and daily capacity
+optpay.method.datavol.compressed: compressed volumes from an input compression ratio
+optpay.table.geometry: Imaging geometry and along-track sampling
+optpay.table.vs_altitude: Geometry against altitude (spherical Earth at the swath edge)
+optpay.table.rotation: Ground speed with Earth rotation
+optpay.table.geolocation: Geolocation error at nadir
+optpay.table.radiometry: Signal and SNR per band
+optpay.table.mtf: MTF budget per band
+optpay.table.datavol: Data rate and volume
+optpay.col.quantity: Quantity
+optpay.col.value: Value
+optpay.col.unit: Unit
+optpay.col.alt_km: Altitude (km)
+optpay.col.gsd_m: GSD (m)
+optpay.col.swath_flat_km: Swath flat (km)
+optpay.col.swath_sph_km: Swath spherical (km)
+optpay.col.edge_cross_m: Edge sample cross-track (m)
+optpay.col.edge_along_m: Edge sample along-track (m)
+optpay.col.lat_deg: Latitude (deg)
+optpay.col.v_ground: Ground speed (km/s)
+optpay.col.line_matched: Matched line rate (Hz)
+optpay.col.change_pct: Change (%)
+optpay.col.angle_deg: Pointing error (deg)
+optpay.col.ground_m: Ground displacement (m)
+optpay.col.in_gsd: In GSD
+optpay.col.in_ifov: In IFOV
+optpay.col.band: Band
+optpay.col.level: Level
+optpay.col.radiance: Radiance (W m-2 um-1 sr-1)
+optpay.col.signal: Signal (e-)
+optpay.col.snr_full: SNR full resolution
+optpay.col.snr_agg: "SNR {cell} m"
+optpay.col.nedl: NEdL (W m-2 um-1 sr-1)
+optpay.col.fill: Well fill
+optpay.col.nu_px: Frequency (cy/px)
+optpay.col.diffraction: Diffraction
+optpay.col.numeric: Diffraction (numerical)
+optpay.col.detector: Detector
+optpay.col.smear: Smear
+optpay.col.jitter: Jitter
+optpay.col.aberration: Aberration (allocation)
+optpay.col.across: System across track
+optpay.col.along: System along track
+optpay.col.method: Method
+optpay.col.status: Status
+optpay.col.benchmarks: Benchmarks
+optpay.q.ifov: IFOV
+optpay.q.gsd: GSD at nadir
+optpay.q.fov: Full FOV
+optpay.q.swath_flat: Swath, flat Earth
+optpay.q.swath_sph: Swath, spherical Earth
+optpay.q.edge_sample: Edge sample cross / along track
+optpay.q.v_ground: Ground speed
+optpay.q.line_matched: Velocity-matched line rate
+optpay.q.line_rate: Configured line rate
+optpay.q.oversampling: Along-track oversampling
+optpay.q.smear: Smear during the integration time
+optpay.row.ifov: IFOV p/f
+optpay.row.gsd: GSD at nadir h p/f
+optpay.row.fov: Full FOV 2 atan(Np/2f)
+optpay.row.swath_flat: Swath, flat Earth 2 h tan(FOV/2)
+optpay.row.swath_sph: Swath, spherical Earth
+optpay.row.edge_cross: Cross-track sample at the swath edge
+optpay.row.edge_along: Along-track sample at the swath edge
+optpay.row.v_ground: Sub-satellite ground speed (non-rotating Earth)
+optpay.row.line_matched: Velocity-matched line rate
+optpay.row.oversampling: Along-track oversampling (line rate / matched rate)
+optpay.row.smear: Along-track smear in one integration time
+optpay.row.strip: Strip length of one frame
+optpay.row.geolocation: Geolocation error at nadir from the pointing error
+optpay.row.signal: "Signal electrons, band {band}, {level}"
+optpay.row.snr: "SNR full resolution, band {band}, {level}"
+optpay.row.snr_agg: "SNR aggregated to {cell} m, band {band}, {level}"
+optpay.row.mtf_diff: "Diffraction MTF at Nyquist, band {band}"
+optpay.row.mtf_across: "System MTF at Nyquist across track, band {band}"
+optpay.row.mtf_along: "System MTF at Nyquist along track, band {band}"
+optpay.row.raw_rate: Raw data rate at the configured line rate
+optpay.row.raw_rate_matched: Raw data rate at the matched line rate
+optpay.row.frame: Raw frame size
+optpay.row.frame_dump: Downlink time of one raw frame
+optpay.row.image_dump: Downlink time of one stored image
+optpay.row.capacity: Daily downlink capacity
+optpay.row.generated: Data stored per day
+optpay.check.swath_min_flat: Swath (flat Earth) meets the minimum
+optpay.check.swath_min_spherical: Swath (spherical Earth) meets the minimum
+optpay.check.gsd_max: GSD at nadir within the maximum
+optpay.check.oversampling_max: Along-track oversampling within the maximum
+optpay.check.snr_spec: "Band {band}: aggregated SNR meets the specification"
+optpay.check.no_saturation: "Band {band}: no saturation at the {level} radiance"
+optpay.check.snr_min_full: "Band {band}: full-resolution SNR meets the minimum"
+optpay.check.mtf_across: "Band {band}: system MTF at Nyquist across track meets the minimum"
+optpay.check.mtf_along: "Band {band}: system MTF at Nyquist along track meets the minimum"
+optpay.check.downlink: Daily downlink capacity carries the data stored per day
+optpay.check.storage: Store does not fill before the required number of days
+optpay.finding.swath_ruling: "The geometry gives a {swath} km swath at {alt} km, not the {ruling} km ruling. Restoring {ruling} km at {alt} km needs a {fov} deg FOV, a {focal} mm focal length with the same detector, and gives a {gsd} m GSD."
+optpay.dv.bytes_per_line: Bytes per line (all bands)
+optpay.dv.n_bands: Bands
+optpay.dv.raw_rate_mbps: Raw rate at the configured line rate (Mbit/s)
+optpay.dv.raw_rate_matched_mbps: Raw rate at the matched line rate (Mbit/s)
+optpay.dv.frame_MB: Raw frame (MB)
+optpay.dv.lines_per_frame: Lines per frame
+optpay.dv.frame_readout_s: Frame read-out time (s)
+optpay.dv.image_MB: Stored image size (MB)
+optpay.dv.image_lines: Lines in one stored image
+optpay.dv.image_strip_km: Strip length of one stored image (km)
+optpay.dv.image_readout_s: Stored-image read-out time (s)
+optpay.dv.frame_to_image: Raw frame / stored image
+optpay.dv.downlink_rate_bps: Downlink rate (bit/s)
+optpay.dv.downlink_efficiency: Downlink efficiency
+optpay.dv.frame_downlink_s: Downlink time of a raw frame (s)
+optpay.dv.image_downlink_s: Downlink time of a stored image (s)
+optpay.dv.storage_MB: Store (MB)
+optpay.dv.raw_frames_in_store: Raw frames in the store
+optpay.dv.images_in_store: Stored images in the store
+optpay.dv.compression_ratio: Compression ratio (input)
+optpay.dv.frame_compressed_MB: Compressed frame (MB)
+optpay.dv.frame_compressed_downlink_s: Downlink time of a compressed frame (s)
+optpay.dv.compressed_frames_in_store: Compressed frames in the store
+optpay.dv.capacity_MB_per_day: Daily downlink capacity (MB/day)
+optpay.dv.generated_raw_MB_per_day: Raw data generated per day (MB/day)
+optpay.dv.generated_stored_MB_per_day: Data stored per day (MB/day)
+optpay.dv.days_to_fill_no_downlink: Days to fill the store, no downlink
+optpay.dv.days_to_fill_with_downlink: Days to fill the store, with downlink
+optpay.dv.downlink_margin_pct: Downlink margin (%)
+optpay.axis.nu_px: Spatial frequency (cycles/pixel)
+optpay.axis.mtf: MTF
+optpay.legend.across: "{band}, across track"
+optpay.legend.along: "{band}, along track"
+optpay.val.title: c2o_optpay validation cases
+optpay.val.intro: "Generated by `c2o-optpay validate --report md` on {date} with Python {python}, numpy {numpy}, scipy {scipy}. Status: V = published open source read on the date shown; closed form = exact identity or limit; consistency = agreement with a number another C2O document already publishes (consistency cases do not validate a method)."
+optpay.val.benchmarks: 1. Benchmark files (`benchmarks/*.yaml`)
+optpay.val.methods: 2. Method status
+optpay.val.routes: 3. Independent-route checks (tests)
+optpay.val.notes: 4. Notes on the published cases
+optpay.val.all_pass: "All {n} benchmarks pass."
+optpay.val.some_fail: "{n} benchmark(s) FAIL."
+optpay.val.route.1: "Flat swath = N x GSD to rounding (tan(atan x) = x); the spherical route tends to the flat one as R -> infinity (R = 1e9 km). `test_optpay_geometry.py`"
+optpay.val.route.2: "Spherical slant range by the law of sines against the law of cosines; cross-track edge sample against R x IFOV x d(lambda)/d(eta) by central finite difference; MODIS edge pixel area 2.0 x 4.8 km (factor ~10 of Sayer et al. 2015). `test_optpay_geometry.py`"
+optpay.val.route.3: "Ground speed: 2 pi R / v_g equals `c2o_core.orbit.period`; the rotating-Earth speed against a vector computation in an Earth-fixed frame at several latitudes; SpaceCDF `ground_speed_km_s`. `test_optpay_geometry.py`"
+optpay.val.route.4: "Signal: etendue route = paraxial pi/(4N^2) route (identity, 1e-12); exact cone / paraxial = 4N^2/(1+4N^2); spectral integral of flat curves = top-hat value; non-flat curves against a hand trapezoid; the 443 nm hand calculation of P1 WE 6.2 step by step. `test_optpay_radiometry.py`"
+optpay.val.route.5: "SNR: a seeded Monte Carlo of Poisson signal + Poisson dark + Gaussian read noise + 12-bit quantisation gives the closed-form SNR within 1 %; limits (no read/dark noise -> sqrt(S)); SNR = 1 at the threshold of EMVA Eq. 26. `test_optpay_radiometry.py`"
+optpay.val.route.6: "Aggregation: averaging n simulated samples gives SNR sqrt(n) within 2 %. `test_optpay_radiometry.py`"
+optpay.val.route.7: "Diffraction MTF: closed form against the numerical autocorrelation of a sampled circular pupil (|difference| < 2e-3 at 512 x 512, < 5e-4 at 1024 x 1024). `test_optpay_mtf.py`"
+optpay.val.route.8: "Detector and smear MTF: numerical Fourier transform of a rect (direct quadrature) equals the sinc. Gaussian jitter: the characteristic function of sampled Gaussian displacements (quadrature) equals the closed form. Sinusoidal jitter: the time-averaged OTF over many periods (P1 ch07 M4 method) tends to J0. `test_optpay_mtf.py`"
+optpay.val.route.9: "Data: frame = raw rate x lines / line rate; downlink time x rate x efficiency = volume; the 4 MiB image and the 100.66 MB frame against O1 and payload.yaml. `test_optpay_datavol.py`"
+optpay.val.route.10: "Book scripts: the P1 analysis outputs `00_baseline_check.json`, `ch02_geometry.json`, `ch06_radiometry.json`, `ch07_mtf_budget.json` and `ch11_data_chain.json` are reproduced through the tool's case files and functions (tolerances in the test). `test_optpay_eosat1_book.py`"
+optpay.val.route.11: "SpaceCDF Phase A limiting case: `payload_sizing.native_gsd_m`, `camera_geometry` swath and `ground_speed_km_s` agree with the tool. `test_optpay_eosat1_book.py`"
+optpay.val.route.12: "EOSAT-1 loader: the tool's swath and GSD equal the `payload-swath` finding of `c2o_core.eosat1.check_consistency`. `test_optpay_eosat1_book.py`"
+optpay.val.note.1: "TriScape100: h p / f gives 4.741 m against the printed 4.75 m (0.2 %) and the swath 19.42 km against 19.4 km; the tolerance (0.5 %) covers the page's three-figure rounding."
+optpay.val.note.2: "MODIS: the spherical route gives 2330.1 km for +-55 deg at 705 km (R = 6371 km) against the published 2330 km; the flat-Earth formula would give 2014 km. The edge view zenith angle is 65.5 deg against the published ~65 deg."
+optpay.val.note.3: "FLIR BFS-U3-17S7 (IMX425): the datasheet prints SNR max from EMVA Eq. 55 (sqrt of the saturation capacity, no dark noise) and the threshold as sigma_d + 1/2. The tool keeps the dark noise in the SNR at full well and solves Eq. 26 exactly, so it matches the high-gain SNR max (42.908 against 42.91 dB) and the low-gain threshold (23.495 against 23.49 e-) to the printed rounding, but not the low-gain SNR max (49.918 against 49.94 dB, the dark-noise term) or the high-gain threshold (5.217 against 5.19 e-, the 1/(8 sigma) term of the approximation). Those two rows are not used as benchmarks; the difference is definitional, not an error."
+optpay.val.note.4: "Not verified in this pass: Morfitt et al. 2015 (Landsat-8 OLI SNR) is not used because the paper does not publish every input needed to recompute its SNR; prysm and rayoptics were not installed, so the TOOL_MAP prysm cross-check is not wired (the numerical pupil autocorrelation is the independent route); the TU Delft period case was read by c2o_core on 2026-12-01 and not fetched again."

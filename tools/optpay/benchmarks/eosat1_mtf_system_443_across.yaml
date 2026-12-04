@@ -1,0 +1,28 @@
+schema: c2o.benchmark/1
+id: eosat1-mtf-system-443-across
+title: EOSAT-1 system MTF at Nyquist, 443 nm, across track
+method: c2o_optpay.benchfns:mtf_system
+inputs:
+  wl_m: 443 nm
+  f_number: 2.8
+  pitch_m: 5.5 um
+  focal_m: 84.5 mm
+  alt_m: 513 km
+  r_earth_m: 6371 km
+  t_s: 0.004098360655737705
+  jitter_px: 0.1
+  aberration_nyq: 0.75
+  along: false
+input_dims:
+  wl_m: length
+  pitch_m: length
+  focal_m: length
+  alt_m: length
+  r_earth_m: length
+output_unit: ''
+expected: 0.389
+tolerance:
+  abs: 0.0005
+citation: consistency with books/P1-optical-payloads/NUMBERS.md H4 (0.389)
+date_checked: '2026-12-04'
+status: consistency

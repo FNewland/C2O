@@ -1,0 +1,14 @@
+schema: c2o.sclink.budget/1
+title: EOSAT-1 S-band telecommand uplink (books/S8 NUMBERS N3, Ch. 3 WE 3.6)
+note: >
+  Ground EIRP 53 dBW and spacecraft T_sys 800 K are from manual/05_ttc.md section 3.1;
+  they are not in sim/configs/eosat1. The second case file eosat1_uplink_e5.yaml uses
+  the E5 noise-figure chain instead of 800 K.
+from_eosat1: uplink
+uplink: {ground_eirp_dbw: 53.0, tsys: "800 K"}
+elevations: ["5 deg", "90 deg"]
+checks:
+  min_margin_db: 6.0
+  published:
+    - {elevation: "5 deg", tier: TC, margin_db: 39.71, tol_db: 0.005, source: "S8 NUMBERS ch. 3 WE 3.6"}
+    - {elevation: "90 deg", tier: TC, margin_db: 54.37, tol_db: 0.005, source: "S8 NUMBERS ch. 3 WE 3.6"}

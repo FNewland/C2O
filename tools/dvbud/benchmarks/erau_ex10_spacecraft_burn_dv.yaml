@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: erau-ex10-burn-dv
+title: "Rocket equation: 10 000 kg spacecraft, 50 kN, Isp 250 s, 100 s burn -> dv"
+method: c2o_dvbud.benchfns:dv_constant_thrust
+inputs: {m0: "10000 kg", thrust: "50000 N", isp_s: 250, t: "100 s"}
+input_dims: {m0: mass, thrust: force, t: time}
+output_unit: m/s
+expected: 559.2
+tolerance: {abs: 0.1}
+citation: "Leishman, J. G., Introduction to Aerospace Flight Vehicles, Embry-Riddle Aeronautical University (Eagle Pubs), open textbook CC BY-NC-ND 4.0, chapter 'Worked Examples: Rockets and Spacecraft Performance'; values cited, text not reproduced, Example 10 (engine burn on a spacecraft: dv 559.2 m/s)"
+url: https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/spacecraft-performance/
+date_checked: 2026-12-04
+status: V
+note: "The tool gives 559.19 m/s. Tolerance is the rounding of the printed value."

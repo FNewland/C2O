@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: fta-vote-2of3-cut-sets
+title: '2-of-3 voting gate: number of minimal cut sets'
+method: c2o_dependability.benchfns:vote_cut_sets
+inputs:
+  q: 0.01
+  k: 2
+  m: 3
+expected: 3
+tolerance:
+  abs: 0
+citation: 'closed form: C(3, 2) pairs (D4 Chapter 6 problem)'
+status: closed form
+date_checked: '2026-12-04'

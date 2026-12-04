@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-dvbud"
+version = "0.1.0"
+description = "C2O tool T9: delta-v and propellant budgets, blow-down propulsion, finite-burn losses, disposal and drag-sail sizing (volume S5, also L2 and V2)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# SpaceCDF's disposal model (MIT, design/packages/spacecdf-common) for the NRLMSIS 2.1
+# global-mean density and solar-cycle scenarios. Found in a C2O checkout without installing.
+spacecdf = ["spacecdf-common"]
+
+[project.scripts]
+c2o-dvbud = "c2o_dvbud.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_dvbud = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: ccsds-conv-rs-gain-vs-ttc-7p5
+title: Concatenated conv(7,1/2) + RS(255,223) coding gain at BER 1e-5 against ttc.yaml's 7.5 dB
+method: c2o_sclink.benchfns:coding_gain
+inputs:
+  code: CONV_RS
+output_unit: ''
+expected: 7.5
+tolerance:
+  abs: 0.01
+citation: 'CCSDS 130.1-G-3 (June 2020, EC1 Oct. 2024) section 3.3.3: conv. code about 5.5 dB, concatenation an additional
+  2.0 dB; equals ttc.yaml coding_gain_db 7.5 for SAFE and LOW'
+url: https://public.ccsds.org/Pubs/130x1g3e1.pdf
+status: V
+note: The green book gives no RS-only gain in the text read; ttc.yaml's 6.0 dB for RS alone is not covered (S8 ch. 5 computes
+  3.43 dB, finding S8-DR-50).
+date_checked: '2026-12-04'

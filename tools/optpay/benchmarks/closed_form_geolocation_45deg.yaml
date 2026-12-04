@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: closed-form-geolocation-45deg
+title: Ground displacement for a 45 deg pointing error equals the altitude
+method: c2o_optpay.benchfns:geolocation_m
+inputs:
+  alt_m: 500 km
+  angle_rad: 45 deg
+input_dims:
+  alt_m: length
+  angle_rad: angle
+output_unit: km
+expected: 500.0
+tolerance:
+  abs: 1.0e-09
+citation: 'closed form: h tan(45 deg) = h'
+date_checked: '2026-12-04'
+status: closed form

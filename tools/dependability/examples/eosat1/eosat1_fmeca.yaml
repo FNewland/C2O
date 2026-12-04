@@ -1,0 +1,325 @@
+schema: c2o.dependability.fmeca/1
+title: EOSAT-1 FMECA (books/D4 Chapter 5, Appendix B Table B.1)
+note: >
+  The 27 rows of D4 analysis/ch05_fmeca.py. Unit rates: C2O planning table (D4 X2); mode
+  fractions are D4 [ASSUMPTION]s (EXTENSIONS X5-a); severity convention X5-c (redundant
+  architecture credited, FDIR and operator actions recorded as compensating provisions and
+  not credited). Detection references are checked against the EOSAT-1 configuration.
+mission_time: {eosat1: subsystems/eps.yaml:array_losses.design_life_years}
+rates: ../../../../design/configs/reliability_rates.yaml
+eosat1_checks: true
+compare_scale:
+  # tailored levels anchored to the X1 unreliability budget 0.20 (clause 5.2g NOTE 2), D4 Chapter 5
+  tailored: [[2.0e-2, 4], [2.0e-3, 3], [2.0e-4, 2], [0.0, 1]]
+rpn:
+  # SpaceCDF-style 1-5 scales; the mapping is the D4 Chapter 5 [ASSUMPTION]
+  severity: {1: 5, 2: 4, 3: 3, 4: 1}
+  occurrence: {1: 1, 2: 2, 3: 3, 4: 5}
+  detection: {onboard: 1, ground: 3, none: 5}
+  threshold: 30
+  catastrophic_tiebreak: true
+rows:
+  - id: EPS-01
+    item: Battery (8S1P)
+    mode: One cell shorted
+    cause: Latent cell defect, dendrite
+    phase: All
+    end_effect: Pack loses one cell (8S to 7S); FDIR voltage thresholds no longer match SoC
+    severity: 3
+    probability: {unit: battery, fraction: 0.30}
+    detection: [{fdir: [eps.bus_voltage, 27.7]}, {s12: 0x0105}]
+    compensation: Protection board; ground re-baselines thresholds (S3 owns the finding)
+  - id: EPS-02
+    item: Battery (8S1P)
+    mode: Cell open circuit
+    cause: Tab weld or CID open
+    phase: All
+    end_effect: No energy storage; bus collapses at first eclipse; loss of mission
+    severity: 2
+    probability: {unit: battery, fraction: 0.20}
+    detection: [{ground: "0x0109 battery current zero; bus collapse"}]
+    compensation: None (single string)
+    spf: true
+  - id: EPS-03
+    item: Battery (8S1P)
+    mode: Capacity fade beyond prediction
+    cause: Cycling wear, temperature
+    phase: Routine
+    end_effect: Shorter eclipse support; load-shed ladder entered more often
+    severity: 3
+    probability: {unit: battery, fraction: 0.40}
+    detection: [{fdir: [eps.bat_soc, 20.0]}, {s12: 0x0101}]
+    compensation: Load-shed ladder; operations re-plan (O1)
+  - id: EPS-04
+    item: Battery (8S1P)
+    mode: Overtemperature leading to thermal runaway
+    cause: Heater stuck on, overcharge, internal short
+    phase: All
+    end_effect: Cell venting; damage propagates to adjacent units
+    severity: 1
+    probability: {unit: battery, fraction: 0.10}
+    detection: [{fdir: [tcs.temp_battery, 42.0]}, {fdir: [tcs.temp_battery, 50.0]}, {s19: 3002}, {prop: tcs_battery_overtemp}]
+    compensation: Heater thermostat; FDIR heater off; charge protection
+  - id: TCS-01
+    item: Battery heater
+    mode: Thermostat fails closed (heater stuck on)
+    cause: Contact weld
+    phase: All
+    end_effect: Battery driven above its qualified temperature; cells damaged; loss of mission
+    severity: 2
+    probability: {unit: thermal, fraction: 0.5}
+    detection: [{fdir: [tcs.temp_battery, 42.0]}]
+    compensation: FDIR forces heater line off; returns it to thermostat on clear
+  - id: TCS-02
+    item: Battery heater
+    mode: Heater open circuit
+    cause: Element or lead break
+    phase: Eclipse, safe
+    end_effect: Battery below 0 C; charging degrades cells
+    severity: 3
+    probability: {unit: thermal, fraction: 0.5}
+    detection: [{s12: 0x0102}]
+    compensation: "Ground: attitude/thermal re-plan (FDIR <1 C rule cannot help)"
+  - id: EPS-05
+    item: EPS control/MPPT
+    mode: No charge regulation output
+    cause: Controller failure
+    phase: All
+    end_effect: Array power not delivered; battery drains; loss of mission
+    severity: 2
+    probability: {fit: 750, fraction: 0.5}
+    detection: [{fdir: [eps.bat_soc, 15.0]}, {fdir: [eps.bus_voltage, 27.7]}]
+    compensation: None (single string)
+    spf: true
+  - id: EPS-06
+    item: PDM path A
+    mode: Distribution path open
+    cause: Switch or FET failure
+    phase: All
+    end_effect: Loads on path lost until PDM B selected
+    severity: 4
+    probability: {fit: 750, fraction: 0.5}
+    detection: [{prop: eps_undervoltage}, {s12: 0x0105}]
+    compensation: PDM B, cold, by ground command
+  - id: EPS-07
+    item: Non-switchable lines (obc, ttc_rx)
+    mode: Short to return
+    cause: Harness chafe, capacitor short
+    phase: All
+    end_effect: No overcurrent trip on these lines; fault can load the main bus
+    severity: 1
+    probability: {unit: eps, fraction: 0.05}
+    detection: []
+    compensation: Not defined in configs (D4-DR-52)
+  - id: EPS-08
+    item: Solar wing (one of two)
+    mode: Fails to deploy
+    cause: Burn wire or hinge jam
+    phase: LEOP
+    end_effect: About 60 % of peak generation; nominal profile still positive
+    severity: 3
+    probability: {one_shot: solar_array}
+    detection: [{ground: "0x0113 wing deployed flag; 0x014C/0x014D string yield"}, {s12: 0x014C}]
+    compensation: 1-of-2 wings; payload duty reduced
+  - id: TTC-01
+    item: S-band transponder (selected)
+    mode: Receiver chain deaf (no TC accepted)
+    cause: LNA or demodulator failure
+    phase: All
+    end_effect: No commanding until the other unit is selected
+    severity: 4
+    probability: {unit: transceiver, fraction: 0.6}
+    detection: [{ttc: cmd_loss_switch_timeout_s}, {s19: 4003}]
+    compensation: Command-loss timer toggles to the other unit every 24 h
+  - id: TTC-02
+    item: S-band transponder (selected)
+    mode: Transmitter or PA dead (TC still accepted)
+    cause: PA failure
+    phase: All
+    end_effect: No telemetry; commanding still possible
+    severity: 4
+    probability: {unit: transceiver, fraction: 0.4}
+    detection: [{ground: "no carrier; 0x050F PA temperature"}]
+    compensation: Ground sends TTC_SWITCH_REDUNDANT (command path intact)
+  - id: TTC-03
+    item: S-band PA
+    mode: Overtemperature
+    cause: 5 W level latched, poor sink
+    phase: Passes
+    end_effect: PA life consumed; possible PA loss
+    severity: 4
+    probability: {given: 0.05, basis: "[ASSUMPTION] operational event, 5 % over life"}
+    detection: [{fdir: [ttc.pa_temp, 75.0]}, {s19: 4002}, {s12: 0x050F}]
+    compensation: PA off at 60 C (ea 4002), backstop at 75 C
+  - id: TTC-04
+    item: S-band patches (burn-wire release)
+    mode: Release fails
+    cause: Restraint not severed, hinge jam
+    phase: LEOP
+    end_effect: HIGH rung refused; image return limited to LOW (1/8 of the rate)
+    severity: 2
+    probability: {one_shot: antenna}
+    detection: [{ground: "0x0520 antenna_deployed microswitch; RSSI step"}]
+    compensation: Redundant burn-wire circuit (same mechanism)
+    spf: true
+  - id: OBDH-01
+    item: OBC A
+    mode: Hard failure (no boot)
+    cause: Processor or memory failure
+    phase: All
+    end_effect: Repeated resets; spacecraft emergency; OBC B needed
+    severity: 4
+    probability: {unit: obc, fraction: 0.7}
+    detection: [{fdir: [obdh.reboot_count, 4.0]}, {s12: 0x030A}]
+    compensation: OBC B cold; switchover by ground command (D4-DR-51)
+  - id: OBDH-02
+    item: OBC A
+    mode: Software hang or SEFI
+    cause: Radiation, software fault
+    phase: All
+    end_effect: Watchdog reset; 10 s in bootloader then application
+    severity: 4
+    probability: {given: 0.5, basis: "[ASSUMPTION] at least one reset over 3 y is likely"}
+    detection: [{ground: "hardware watchdog; 0x030A reboot_count"}, {s19: 5001}]
+    compensation: Watchdog, auto-boot
+  - id: OBDH-03
+    item: CAN bus (active of A/B)
+    mode: Bus failure
+    cause: Transceiver or stub short
+    phase: All
+    end_effect: Subsystems unreachable; emergency latched
+    severity: 4
+    probability: {unit: harness, fraction: 1.0}
+    detection: [{fdir: [obdh.can_bus_status, 1.0]}, {s19: 5002}]
+    compensation: Bus B via OBC_SELECT_BUS
+  - id: AOCS-01
+    item: Magnetometer (single string)
+    mode: No output
+    cause: Fluxgate or electronics failure
+    phase: All
+    end_effect: No B-dot, no magnetic desaturation; wheels saturate; loss of mission
+    severity: 2
+    probability: {unit: magnetometer, fraction: 1.0}
+    detection: [{ground: "0x025C mag_enabled, 0x0277 field magnitude (ground only)"}]
+    compensation: None (single string)
+    spf: true
+  - id: AOCS-02
+    item: Magnetometer boom
+    mode: Fails to deploy
+    cause: Hinge or release jam
+    phase: LEOP
+    end_effect: Field measured near spacecraft dipole; degraded desaturation
+    severity: 3
+    probability: {one_shot: antenna}
+    detection: [{ground: "field magnitude against IGRF (ground only)"}]
+    compensation: Ground calibration of residual dipole
+  - id: AOCS-03
+    item: Reaction wheel (one of four)
+    mode: Bearing seizure
+    cause: Lubricant loss
+    phase: All
+    end_effect: Three wheels remain; full 3-axis control
+    severity: 4
+    probability: {unit: reaction_wheel, fraction: 0.5}
+    detection: [{fdir: [aocs.rw1_temp, 65.0]}, {s12: 0x0207}]
+    compensation: 3-of-4 pyramid
+  - id: AOCS-04
+    item: Gyro unit (3 FOG axes)
+    mode: Rate output lost or biased
+    cause: Source or electronics failure
+    phase: All
+    end_effect: No rate measurement for fine pointing; loss of mission
+    severity: 2
+    probability: {unit: gyro, fraction: 1.0}
+    detection: [{s12: 0x0270}]
+    compensation: None (single unit)
+    spf: true
+  - id: AOCS-05
+    item: Star camera ST1
+    mode: Blind or failed
+    cause: Sun/Earth intrusion, detector
+    phase: Imaging
+    end_effect: Switch to ST2
+    severity: 4
+    probability: {unit: star_tracker, fraction: 1.0}
+    detection: [{s12: 0x0240}, {s19: 2002}]
+    compensation: ST2 (hot)
+  - id: AOCS-06
+    item: CSS head (one of six)
+    mode: Open circuit
+    cause: Cell or lead break
+    phase: Safe mode
+    end_effect: Five heads remain; Sun vector still valid with two lit
+    severity: 4
+    probability: {unit: sun_sensor, fraction: 0.16666666666666666}
+    detection: [{ground: "0x027A-0x027F head currents (ground)"}]
+    compensation: Six-head geometry
+  - id: PLD-01
+    item: Imager detector chain
+    mode: No valid image data
+    cause: Detector or readout failure
+    phase: Imaging
+    end_effect: No ocean-colour data; loss of mission
+    severity: 2
+    probability: {unit: payload, fraction: 0.5}
+    detection: [{s12: 0x0609}]
+    compensation: None (single string)
+    spf: true
+  - id: PLD-02
+    item: FPA cooler
+    mode: Cooler fails on, FPA overheats
+    cause: Controller failure
+    phase: Imaging
+    end_effect: Imager powered off; imaging lost until recovered
+    severity: 3
+    probability: {unit: payload, fraction: 0.2}
+    detection: [{s12: 0x0408}, {s19: 3001}]
+    compensation: Payload line off (ea 3001)
+  - id: PROP-01
+    item: Propellant feed (latch valves)
+    mode: External leak
+    cause: Seat or seal degradation
+    phase: Routine
+    end_effect: Disposal delta-v lost
+    severity: 3
+    probability: {unit: thruster, fraction: 0.25}
+    detection: [{s12: 0x0B01}]
+    compensation: Series latch valves A and B
+  - id: PROP-02
+    item: Propellant tank
+    mode: Rupture
+    cause: Overpressure, flaw growth
+    phase: Ground, launch
+    end_effect: Fragments and toxic propellant release (hazard report, Ch. 8)
+    severity: 1
+    probability: {given: 1.0e-6, basis: "[ASSUMPTION] design for minimum risk, not quantified"}
+    detection: [{s12: 0x0B01}]
+    compensation: Design for minimum risk; proof test
+process_rows:            # D4 Chapter 5 process FMECA of a crimp step; scores are D4 [ASSUMPTION]s
+  - {step: Wrong die or tool setting (under-crimp), sn: 3, pn: 2, dn: 3}
+  - {step: Strands cut during stripping, sn: 2, pn: 3, dn: 3}
+  - {step: Insulation trapped in barrel, sn: 3, pn: 2, dn: 2}
+  - {step: Contact not seated in connector, sn: 3, pn: 2, dn: 1}
+  - {step: Wrong contact part number, sn: 2, pn: 1, dn: 1}
+  - {step: Bellmouth missing, sn: 1, pn: 2, dn: 2}
+expect:
+  - {key: n_rows, value: 27, source: "D4 NUMBERS ch. 5"}
+  - {key: n_critical, value: 17, source: "D4 NUMBERS ch. 5 (critical items)"}
+  - {key: n_spf, value: 6, source: "D4 NUMBERS ch. 5 (single-point failures)"}
+  - {key: spf, value: [EPS-02, EPS-05, TTC-04, AOCS-01, AOCS-04, PLD-01], source: "D4 NUMBERS ch. 5"}
+  - {key: n_catastrophic, value: 3, source: "D4 NUMBERS Appendix B (3 catastrophic)"}
+  - {key: n_PN3, value: 25, source: "D4 NUMBERS ch. 5 (25 of 27 at PN 3)"}
+  - {key: "n_critical[tailored]", value: 16, source: "D4 NUMBERS ch. 5 (tailored scale, TCS-02 drops)"}
+  - {key: sev12_without_onboard_detection, value: [EPS-02, EPS-07, TTC-04, AOCS-01], source: "D4 NUMBERS ch. 5"}
+  - {key: missing_refs, value: [], source: "D4 NUMBERS ch. 5 (0 missing references)"}
+  - {key: spearman_CN_RPN, value: 0.90, abs: 0.005, source: "D4 NUMBERS ch. 5"}
+  - {key: rpn_top5, value: [EPS-07, EPS-02, TTC-04, AOCS-01, AOCS-02], source: "D4 NUMBERS ch. 5"}
+  - {key: "RPN:PROP-02", value: 5, source: "D4 NUMBERS ch. 5"}
+  - {key: "P:EPS-02", value: 4.20e-3, abs: 5.0e-6, source: "D4 NUMBERS ch. 5"}
+  - {key: "P:EPS-04", value: 2.10e-3, abs: 5.0e-6, source: "D4 NUMBERS ch. 5"}
+  - {key: "P:EPS-07", value: 1.97e-3, abs: 5.0e-6, source: "D4 NUMBERS ch. 5"}
+  - {key: "P:TTC-01", value: 3.11e-2, abs: 5.0e-5, source: "D4 NUMBERS ch. 5"}
+  - {key: "P:TTC-04", value: 2.00e-2, abs: 5.0e-5, source: "D4 NUMBERS ch. 5"}
+  - {key: "P:AOCS-01", value: 2.60e-2, abs: 5.0e-5, source: "D4 NUMBERS ch. 5"}
+  - {key: "P:PLD-01", value: 1.31e-2, abs: 5.0e-5, source: "D4 NUMBERS ch. 5"}
+  - {key: process_CN, value: [18, 18, 12, 6, 2, 4], source: "D4 NUMBERS ch. 5 (process FMECA)"}

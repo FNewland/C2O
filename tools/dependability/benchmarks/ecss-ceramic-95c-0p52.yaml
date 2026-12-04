@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: ecss-ceramic-95c-0p52
+title: ECSS-Q-ST-30-11C Rev.2 ceramic capacitor load ratio at 95 C case
+method: c2o_dependability.benchfns:allowed_ratio
+inputs:
+  standard: ecss-q-st-30-11c-r2
+  family: capacitor_ceramic
+  parameter: voltage
+  temp_c: 95
+expected: 0.52
+tolerance:
+  abs: 1.0e-12
+citation: 'ECSS-Q-ST-30-11C Rev.2, 23 June 2021, Table 6-1 (ceramic: 60 % to 85 C case, linear to 40 % at 110 C), as read
+  by books/D4 SOURCES_ch10 on 2026-12-01; D4 NUMBERS ch. 10 (0.52)'
+url: https://ecss.nl/standard/ecss-q-st-30-11c-rev-2-derating-eee-components-23-june-2021/
+status: C
+note: Identifier and date confirmed on ecss.nl 2026-12-04; the table needs registration and was not re-read for this tool.
+date_checked: '2026-12-04'

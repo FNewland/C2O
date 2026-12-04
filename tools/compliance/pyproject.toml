@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-compliance"
+version = "0.1.0"
+description = "C2O tool T20: debris-mitigation compliance evidence (lifetime, casualty, collision, ISED/ESA/IADC/FCC rules) for volume L2."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+spacecdf = ["spacecdf-common"]
+test = ["pytest"]
+
+[project.scripts]
+c2o-compliance = "c2o_compliance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_compliance = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

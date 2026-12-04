@@ -1,0 +1,103 @@
+dep.title.rbd: Reliability block diagram
+dep.title.fta: Fault tree
+dep.title.fmeca: FMECA worksheet
+dep.title.partscount: Parts-count prediction
+dep.title.derate: Derating check
+dep.checks: Checks
+dep.notes: Notes
+dep.result: Result
+dep.methods: Methods used
+dep.status.benchmarked: benchmarked (see VALIDATION.md)
+dep.status.engineering_estimate: engineering estimate (no passing benchmark)
+dep.engineering_estimate: "Engineering estimate: the method(s) {methods} have no passing benchmark; these outputs may not close a verification item."
+dep.to_confirm: "[TO CONFIRM] a row of the derating table has status C: confirm the clause before a volume cites this value"
+dep.pass: pass
+dep.fail: FAIL
+dep.yes: "yes"
+dep.no: "no"
+dep.numbers_written: "NUMBERS rows written to {path}"
+dep.figure_written: "figure written to {path}"
+dep.all_resolved: "all {n} detection references resolved"
+dep.check.reproduces: "{key} reproduces {source}"
+dep.check.requirement: "R >= {R} at {t}"
+dep.check.mc: Monte Carlo of the same logic agrees with the closed form
+dep.check.bounds: "rare-event sum >= min-cut upper bound >= exact"
+dep.check.refs_exist: every on-board detection reference exists in the EOSAT-1 configuration
+dep.check.fdir_cited: every FDIR rule is cited by at least one row
+dep.check.onboard: "rows of severity {sev} have an on-board detection"
+dep.check.fit_max: "total failure rate <= {fit} FIT"
+dep.check.stress: "{ref} {par} within its derating limit"
+dep.check.tj: "{ref} junction temperature within its derating limit"
+dep.note.rates_unverified: "The rate table {file} is marked unverified (planning values): replace with supplier data before a closure claim."
+dep.note.rpn: "RPN comparison: Spearman rank correlation between CN and RPN = {rho}. The RPN is shown for comparison only; ECSS-Q-ST-30-02C ranks by CN."
+dep.note.fdir_uncited: "{n} of {total} FDIR rules are not cited by any row (listed in the result)."
+dep.note.sev12: "Severity 1-2 rows with no on-board detection: {rows}."
+dep.ft.cut_sets: Minimal cut sets (by order)
+dep.ft.exact: Top event, exact
+dep.ft.rare: Top event, rare-event approximation
+dep.ft.mcub: Top event, min-cut upper bound
+dep.ft.dynamic: "Top event from the RBD (cold spares, coverage)"
+dep.col.block: Block
+dep.col.arrangement: Arrangement
+dep.col.rate_source: Rate source
+dep.col.time: Time
+dep.col.time_h: Time (h)
+dep.col.R: R
+dep.col.R_single_string: R single string
+dep.col.birnbaum: Birnbaum
+dep.col.improvement: Improvement potential
+dep.col.criticality: Criticality importance
+dep.col.variant: Variant
+dep.col.delta_R: Change in R
+dep.col.note: Note
+dep.col.quantity: Quantity
+dep.col.value: Value
+dep.col.cut_set: Cut set
+dep.col.order: Order
+dep.col.probability: Probability
+dep.col.event: Event
+dep.col.q: q
+dep.col.fv: Fussell-Vesely
+dep.col.fv_rare: Fussell-Vesely (rare-event)
+dep.col.raw: RAW
+dep.col.Q_exact: Q exact
+dep.col.Q_rare: Q rare-event
+dep.col.id: ID
+dep.col.item: Item
+dep.col.failure_mode: Failure mode
+dep.col.severity: Severity
+dep.col.P: P (period)
+dep.col.PN: PN
+dep.col.SN: SN
+dep.col.DN: DN
+dep.col.CN: CN
+dep.col.critical: Critical
+dep.col.spf: SPF
+dep.col.detection: Detection
+dep.col.compensation: Compensating provision
+dep.col.step: Process step
+dep.col.part: Part
+dep.col.group: Group
+dep.col.fit_each: FIT each
+dep.col.pi: Pi factors
+dep.col.fit: FIT
+dep.col.share: Share
+dep.col.source: Source
+dep.col.family: Family
+dep.col.parameter: Parameter
+dep.col.applied: Applied
+dep.col.rated: Rated
+dep.col.ratio: Stress ratio
+dep.col.allowed_ratio: Allowed ratio
+dep.col.allowed_applied: Allowed applied
+dep.col.result: Result
+dep.col.name: Name
+dep.col.temperature_c: Temperature (degC)
+dep.col.min_rating: Minimum rating
+dep.col.selected: Selected rating
+dep.axis.time_years: Time (years)
+dep.axis.reliability: Reliability R(t)
+dep.axis.pn: Probability number PN
+dep.axis.severity: Severity category
+dep.legend.redundant: Redundant architecture
+dep.legend.single_string: Single string

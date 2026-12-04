@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: ecss-stormer-cutoff-l4
+title: Vertical cutoff rigidity at L = 4, GV (Pc = 16/L^2)
+method: c2o_radenv.validation:cutoff_gv
+inputs: {L: 4.0}
+expected: 1.0
+tolerance: {abs: 1.0e-12}
+citation: "ECSS-E-ST-10-04C Rev.1 (15 June 2020), Annex B, eq. B-14 (Pc = 16/L^2 GV); books/D3 NUMBERS ch. 4 (Pc at L = 4: 1.0 GV)"
+url: https://ecss.nl/standard/ecss-e-st-10-04c-rev-1-space-environment-15-june-2020/
+date_checked: 2026-12-01
+status: V

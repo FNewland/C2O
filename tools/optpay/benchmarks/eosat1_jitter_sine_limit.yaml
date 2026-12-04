@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: eosat1-jitter-sine-limit
+title: 'Sinusoidal jitter 0.2 px amplitude, high-frequency limit at Nyquist: J0(0.2 pi)'
+method: c2o_optpay.benchfns:mtf_jitter_sine
+inputs:
+  nu_px: 0.5
+  amplitude_px: 0.2
+output_unit: ''
+expected: 0.9037
+tolerance:
+  abs: 5.0e-05
+citation: consistency with books/P1-optical-payloads analysis/ch07_mtf_budget.py M4 (J0 limit 0.9037; time-averaged
+  OTF 0.904 at 5000 Hz)
+date_checked: '2026-12-04'
+status: consistency

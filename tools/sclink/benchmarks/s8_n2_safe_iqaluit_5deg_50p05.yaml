@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: s8-n2-safe-iqaluit-5deg-50p05
+title: EOSAT-1 SAFE (1 kbit/s) at Iqaluit, 5 deg, R 6371 km
+method: c2o_sclink.benchfns:eosat1_margin
+inputs:
+  el: 5 deg
+  station: Iqaluit
+  tier: SAFE
+input_dims:
+  el: angle
+output_unit: ''
+expected: 50.05
+tolerance:
+  abs: 0.005
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md ch. 3
+  WE 3.3 (50.05 dB)
+status: consistency
+date_checked: '2026-12-04'

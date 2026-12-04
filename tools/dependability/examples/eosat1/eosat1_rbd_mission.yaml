@@ -1,0 +1,77 @@
+schema: c2o.dependability.rbd/1
+title: EOSAT-1 mission-success RBD (books/D4 H1, Chapter 3 sections 3A and 3G)
+note: >
+  The 18-block baseline of books/D4 analysis/00_baseline_check.py and ch03_rbd_eosat1.py.
+  Rates: C2O planning table (D4 extension X2, marked unverified in that file); dormant ratio
+  0.1 (X3); perfect switching and no common cause in the baseline (X4). Block assumptions as
+  in D4 NUMBERS.md: EPS 1500 FIT split 750 + 750, magnetometer and gyro at default_fit 1000,
+  star cameras hot 1-of-2, wings 1-of-2, UHF beacon, GPS and propulsion outside the chain.
+mission_time: {eosat1: subsystems/eps.yaml:array_losses.design_life_years}    # 3.0 y = 26 298 h
+times: ["1 yr"]
+rates: ../../../../design/configs/reliability_rates.yaml
+single_string: true
+importance: true
+fault_tree: true
+monte_carlo: {n: 400000, seed: 20261201}
+curve: {to: "10 yr", points: 81}
+requirement: {R_min: 0.80, at: "3 yr"}            # D4 extension X1
+root:
+  name: EOSAT-1 mission success
+  type: series
+  blocks:
+    - {name: structure, unit: structure}
+    - {name: harness, unit: harness}
+    - {name: EPS control/MPPT, fit: 750, source: "eps 1500 FIT split equally (D4 X2)"}
+    - {name: PDM A/B, type: standby, n: 2, fit: 750, source: "eps 1500 FIT split equally (D4 X2)"}
+    - {name: battery, unit: battery}
+    - {name: solar wings (1 of 2), type: k_of_n, k: 1, n: 2, unit: solar_array}
+    - {name: body panels, unit: solar_array, one_shot: 1.0}
+    - {name: OBC A/B, type: standby, n: 2, unit: obc}
+    - {name: S-band transponder P/R, type: standby, n: 2, unit: transceiver}
+    - {name: S-band patch release, unit: antenna}
+    - {name: reaction wheels (3 of 4), type: k_of_n, k: 3, n: {eosat1: subsystems/aocs.yaml:reaction_wheels.count}, unit: reaction_wheel}
+    - {name: star cameras (1 of 2), type: k_of_n, k: 1, n: 2, unit: star_tracker}
+    - {name: magnetometer, unit: magnetometer}           # no C2O type: default_fit
+    - {name: magnetorquers (3), type: series, n: 3, unit: magnetorquer}
+    - {name: gyro unit, unit: gyro}                     # no C2O type: default_fit
+    - {name: CSS assembly, unit: sun_sensor}
+    - {name: thermal hardware, unit: thermal}
+    - {name: payload imager, unit: payload}
+variants:                                             # D4 Chapter 3 section 3G and 3E
+  - {name: magnetometer out, remove: [magnetometer]}
+  - name: GPS in the chain
+    add: [{name: GPS receiver, unit: gnss}]
+  - name: EPS single block 1500 FIT
+    remove: [PDM A/B]
+    set: {EPS control/MPPT: {replace: {name: EPS (one block), fit: 1500}}}
+  - name: magnetometer duplicated (cold)
+    set: {magnetometer: {replace: {name: magnetometer A/B (cold), type: standby, n: 2, unit: magnetometer}}}
+  - {name: wings 2 of 2, set: {solar wings (1 of 2): {k: 2}}, times: ["1 yr"]}
+  - {name: "wings 2 of 2, one-shot 0.995", set: {solar wings (1 of 2): {k: 2, one_shot: 0.995}}}
+  - {name: transponder beta 0.05, set: {S-band transponder P/R: {beta: 0.05}}}
+  - name: OBC and PDM switchover coverage 0 (D4-DR-06)
+    note: each pair counts as its primary alone
+    set:
+      OBC A/B: {replace: {name: OBC A (c = 0), unit: obc}}
+      PDM A/B: {replace: {name: PDM A (c = 0), fit: 750}}
+    times: ["1 yr"]
+expect:
+  - {key: R@3 yr, value: 0.830295, abs: 5.0e-7, source: "D4 NUMBERS H1 / 3.1"}
+  - {key: R@1 yr, value: 0.929808, abs: 5.0e-7, source: "D4 NUMBERS H1 / 3.1"}
+  - {key: R_single_string@3 yr, value: 0.629318, abs: 5.0e-7, source: "D4 NUMBERS H1 / 3.2"}
+  - {key: R_single_string@1 yr, value: 0.839842, abs: 5.0e-7, source: "D4 NUMBERS 3.2"}
+  - {key: sum_block_unreliability, value: 0.1841, abs: 5.0e-5, source: "D4 NUMBERS 3.4"}
+  - {key: "block:S-band patch release@3 yr", value: 0.97743, abs: 5.0e-6, source: "D4 NUMBERS 3.5"}
+  - {key: "improvement:magnetometer", value: 0.0221, abs: 5.0e-5, source: "D4 NUMBERS 3.6"}
+  - {key: "improvement:S-band patch release", value: 0.0192, abs: 5.0e-5, source: "D4 NUMBERS 3.6"}
+  - {key: "improvement:battery", value: 0.0177, abs: 5.0e-5, source: "D4 NUMBERS 3.6"}
+  - {key: "variant:magnetometer out@3 yr", value: 0.8524, abs: 5.0e-5, source: "D4 NUMBERS 3.24"}
+  - {key: "variant:GPS in the chain@3 yr", value: 0.8087, abs: 5.0e-5, source: "D4 NUMBERS 3.24"}
+  - {key: "variant:EPS single block 1500 FIT@3 yr", value: 0.8143, abs: 5.0e-5, source: "D4 NUMBERS 3.24"}
+  - {key: "variant:magnetometer duplicated (cold)@3 yr", value: 0.8521, abs: 5.0e-5, source: "D4 NUMBERS 3.25"}
+  - {key: "variant:wings 2 of 2@3 yr", value: 0.7972, abs: 5.0e-5, source: "D4 NUMBERS 3.26"}
+  - {key: "variant:wings 2 of 2@1 yr", value: 0.9051, abs: 5.0e-5, source: "D4 NUMBERS 3.26"}
+  - {key: "variant:wings 2 of 2, one-shot 0.995@3 yr", value: 0.8052, abs: 5.0e-5, source: "D4 NUMBERS 3.27"}
+  - {key: "variant:transponder beta 0.05@3 yr", value: 0.8282, abs: 5.0e-5, source: "D4 NUMBERS 3.19"}
+  - {key: "variant:OBC and PDM switchover coverage 0 (D4-DR-06)@3 yr", value: 0.7834, abs: 5.0e-5, source: "D4 NUMBERS ch. 3 review note"}
+  - {key: "variant:OBC and PDM switchover coverage 0 (D4-DR-06)@1 yr", value: 0.9118, abs: 5.0e-5, source: "D4 NUMBERS ch. 3 review note"}

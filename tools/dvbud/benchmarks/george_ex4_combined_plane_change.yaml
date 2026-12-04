@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: george-ex4-combined-28deg
+title: "Hohmann 6570 -> 42 160 km with the 28 deg plane change combined into the second burn"
+method: c2o_dvbud.benchfns:combined_at_apogee
+inputs: {r1: "6570 km", r2: "42160 km", di: "28 deg", mu: 3.986e+14}
+input_dims: {r1: length, r2: length, di: angle}
+output_unit: km/s
+expected: 1.826
+tolerance: {abs: 0.0005}
+citation: "George, L. E., Introduction to Orbital Mechanics, open textbook (Pressbooks) CC BY-NC 4.0, Chapter 7 'Maneuvering', Example 4 (combined burn 1.826 km/s)"
+url: https://oer.pressbooks.pub/lynnanegeorge/chapter/chapter-7-manuvering/
+date_checked: 2026-12-04
+status: V
+note: "The tool gives 1.82598 km/s."

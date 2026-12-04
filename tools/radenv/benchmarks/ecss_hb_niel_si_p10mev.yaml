@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: ecss-hb-niel-si-p-10mev
+title: NIEL of 10 MeV protons in Si, MeV cm2/g (DDEF reference)
+method: c2o_radenv.validation:niel_value
+inputs: {particle: p, material: Si, E_mev: 10.0}
+expected: 0.00962
+tolerance: {rel: 1.0e-9}
+citation: "ECSS-E-HB-10-12A (2010), NIEL tables (Tables 8-10), worst-case column; as transcribed by books/D3 ch08_ddd_solar.py"
+url: https://ecss.nl/hbstms/ecss-e-hb-10-12a-calculation-of-radiation-and-its-effects-and-margin-policy-handbook/
+date_checked: 2026-12-01
+status: V

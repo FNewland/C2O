@@ -1,0 +1,24 @@
+schema: c2o.benchmark/1
+id: modis-edge-view-zenith
+title: MODIS view zenith angle at the scan edge (55 deg nadir angle, 705 km)
+method: c2o_optpay.benchfns:edge_view_zenith_rad
+inputs:
+  alt_m: 705 km
+  half_scan_rad: 55 deg
+  r_earth_m: 6371 km
+input_dims:
+  alt_m: length
+  half_scan_rad: angle
+  r_earth_m: length
+output_unit: deg
+expected: 65.0
+tolerance:
+  abs: 1.0
+citation: A. M. Sayer, N. C. Hsu, C. Bettenhausen, 'Implications of MODIS bow-tie distortion on aerosol optical
+  depth retrievals, and techniques for mitigation', Atmos. Meas. Tech. 8, 5277-5288, 2015, doi:10.5194/amt-8-5277-2015
+  ('to the scan edge (VZA ~65 deg)')
+url: https://amt.copernicus.org/articles/8/5277/2015/
+date_checked: '2026-12-04'
+status: V
+note: Computed 65.47 deg; the paper gives ~65 deg, so the tolerance is 1 deg. The same paper says the edge pixel
+  area grows by 'almost a factor of 10'; the tool gives 2.01 x 4.83 = 9.7 (tested in test_optpay_geometry.py).

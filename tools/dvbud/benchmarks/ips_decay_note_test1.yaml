@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: ips-kennewell-test1-46d
+title: "Decay of a 100 kg, 1 m2 (effective) satellite from 300 km to 180 km, F10.7 70, Ap 0"
+method: c2o_dvbud.benchfns:ips_lifetime
+inputs: {alt: "300 km", stop_alt: "180 km", mass: "100 kg", effective_area: "1 m2", f107: 70, ap: 0}
+input_dims: {alt: length, stop_alt: length, mass: mass, effective_area: area}
+output_unit: d
+expected: 46
+tolerance: {rel: 0.05}
+citation: "Kennewell, J., Satellite Orbital Decay Calculations, IPS Radio and Space Services (Australian Space Weather Agency), 1999, sample run Test-1 (re-entry after 46 days, 0.13 years); method and density model cited"
+url: https://www.sws.bom.gov.au/Category/Educational/Space%20Weather/Space%20Weather%20Effects/SatelliteOrbitalDecayCalculations.pdf
+date_checked: 2026-12-04
+status: V
+note: "Runs the tool's circular decay integrator with the note's own density model (IpsKennewell). The note's program uses the entered area as the effective area A C_D, so B = 100 kg/m2. The tool gives 46.9 d; the note's program steps in mean motion and prints 45.7 d at 179.5 km and 46 d overall (2 % apart). The note itself states a 10 % irreducible error; tolerance 5 %."

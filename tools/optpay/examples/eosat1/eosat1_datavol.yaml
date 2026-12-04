@@ -1,0 +1,6 @@
+schema: c2o.optpay.datavol/1
+title: EOSAT-1 data rate and volume against the store and the S-band downlink (P1 H2, Ch. 11)
+instrument: eosat1_instrument.yaml
+frames_per_day: 1                    # one default 2048-line capture per day
+checks:
+  downlink_closes: true

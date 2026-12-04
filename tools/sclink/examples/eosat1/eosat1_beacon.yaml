@@ -1,0 +1,9 @@
+schema: c2o.sclink.budget/1
+title: EOSAT-1 UHF beacon budget (books/S8 NUMBERS N4, Ch. 3 WE 3.7)
+note: ttc.yaml beacon block (437.5 MHz, 1 W, 0 dBi, -8 dB/K station, 1 kbit/s); the S-band G/T de-rate is applied as ttc_basic does.
+from_eosat1: beacon
+elevations: ["5 deg", "10 deg", "30 deg", "90 deg"]
+checks:
+  min_margin_db: 3.0
+  published:
+    - {elevation: "5 deg", tier: BEACON, margin_db: 29.10, tol_db: 0.005, source: "S8 NUMBERS N4 / WE 3.7"}

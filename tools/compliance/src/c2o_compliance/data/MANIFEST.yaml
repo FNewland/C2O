@@ -1,0 +1,39 @@
+schema: c2o.data_manifest/1
+# Every data file of c2o_compliance: source, licence, SHA-256 (TOOL_MAP principle 9).
+# The code holds no rule limits: they are in the rules_*.yaml files listed here.
+files:
+  cira72_exponential:
+    file: cira72_exponential.yaml
+    description: "CIRA-72 exponential atmosphere, mean activity (base altitude, density, scale height)"
+    source: "Vallado, Fundamentals of Astrodynamics and Applications, 4th ed. (2013), Table 8-4, from CIRA-72; value-for-value the table of sim/configs/eosat1/subsystems/prop.yaml's method and books/L2 analysis/00_baseline_check.py"
+    licence: "Physical data quoted from a closed textbook (coefficients only, no table layout reproduced); MIT for this file"
+    sha256: 0edce5ba87a07f72773991ed39eff1315f33c28bdba25ff2a1887c4f00792c39
+    date: 2026-12-04
+  rules_ised:
+    file: rules_ised_smse_009_26.yaml
+    description: "ISED SMSE-009-26 debris-mitigation decisions D6, D9, D10, D11, D15"
+    source: "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486 (read 2026-12-04)"
+    licence: "Limits quoted from a Government of Canada decision; MIT for this file"
+    sha256: 1039767e4ddc904c902af47d4b774dbb30d44ab976cbef67da95e45861cadd47
+    date: 2026-12-04
+  rules_esa:
+    file: rules_esa_essb_st_u_007.yaml
+    description: "ESA ESSB-ST-U-007 Issue 1 Rev. 0 and ESSB-ST-U-004 limits"
+    source: "https://technology.esa.int/upload/media/DGHKMZ_6542582e18e33.pdf (as read for books/L2 SOURCES.md, 2026-12-01)"
+    licence: "Limits quoted from an open ESA standard; MIT for this file"
+    sha256: 21f4a5162a0c58031213b5b1d37b1e0017223bb173f35a2e43641dc9e50ea16a
+    date: 2026-12-04
+  rules_iadc:
+    file: rules_iadc_2025.yaml
+    description: "IADC-02-01 Rev. 4 (2025) LEO limits"
+    source: "UN A/AC.105/C.1/2025/CRP.9 (as read for books/L2 SOURCES.md, 2026-12-01)"
+    licence: "Limits quoted from open guidelines; MIT for this file"
+    sha256: 7e059d142794a2eb7e2bd8a6309193fbed23586943da1ea4260fbfc03f033b47
+    date: 2026-12-04
+  rules_fcc:
+    file: rules_fcc_22_74.yaml
+    description: "FCC 22-74 five-year rule (47 CFR 25.283(e))"
+    source: "https://docs.fcc.gov/public/attachments/FCC-22-74A1_Rcd.pdf (as read for books/L2 SOURCES.md, 2026-12-01)"
+    licence: "Limit quoted from a US Government order; MIT for this file"
+    sha256: 3f3b6eb67183066af6c1e8c668046a3fc660e0e7c1da9bf9117d3a580f378bd4
+    date: 2026-12-04

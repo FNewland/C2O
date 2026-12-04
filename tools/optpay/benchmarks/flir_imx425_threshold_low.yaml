@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: flir-imx425-threshold-low
+title: FLIR BFS-U3-17S7 absolute sensitivity threshold, low gain (dark noise 22.99 e-)
+method: c2o_optpay.benchfns:threshold_e
+inputs:
+  read_noise_e: 22.99
+output_unit: ''
+expected: 23.49
+tolerance:
+  abs: 0.01
+citation: Teledyne FLIR, Blackfly S BFS-U3-17S7 EMVA 1288 table (absolute sensitivity threshold 23.49 e-); EMVA
+  1288 Release 4.0 Linear Eq. (26)
+url: https://softwareservices.flir.com/BFS-U3-17S7/latest/EMVA/EMVA.html
+date_checked: '2026-12-04'
+status: V
+note: Eq. 26 gives 1/2 + sqrt(sigma_d^2 + 1/4) = 23.495 e-; the datasheet prints sigma_d + 1/2 = 23.49 e-.

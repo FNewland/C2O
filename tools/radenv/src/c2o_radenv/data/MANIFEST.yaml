@@ -1,0 +1,271 @@
+# Every table shipped with c2o_radenv: file, columns, source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9). Regenerate a generated
+# table with `c2o-radenv data refresh NAME` (IRBEM tables need the irbem extra).
+schema: c2o.data_manifest/1
+tables:
+  nist_astar_013:
+    file: nist_astar_013.csv
+    columns: &id001
+    - T_MeV
+    - S_el
+    - S_nuc
+    - S_tot
+    - R_csda_g_cm2
+    - R_proj_g_cm2
+    - detour
+    description: NIST ASTAR stopping powers (MeV cm2/g) and ranges (g/cm2), aluminium (material 013), default energy
+      grid
+    source: NIST ASTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/astar_013.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ASTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: 393e913aad091b060c313788266be143dd83f485c877958939c3b8088ea85397
+    date: '2026-12-04'
+  nist_astar_014:
+    file: nist_astar_014.csv
+    columns: *id001
+    description: NIST ASTAR stopping powers (MeV cm2/g) and ranges (g/cm2), silicon (material 014), default energy
+      grid
+    source: NIST ASTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/astar_014.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ASTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: f8287e8e34133d790ee9aa3674ce20fdc1547c741bb07607e26ef7f500baae0e
+    date: '2026-12-04'
+  nist_estar_013:
+    file: nist_estar_013.csv
+    columns: &id002
+    - T_MeV
+    - S_col
+    - S_rad
+    - S_tot
+    - R_csda_g_cm2
+    - rad_yield
+    - density_effect
+    description: NIST ESTAR stopping powers (MeV cm2/g) and ranges (g/cm2), aluminium (material 013), default energy
+      grid
+    source: NIST ESTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/estar_013.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ESTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: b5ee65cbc2744e00c9ee3432603b55e61426cc082454feeea2e563bf03cec27f
+    date: '2026-12-04'
+  nist_estar_014:
+    file: nist_estar_014.csv
+    columns: *id002
+    description: NIST ESTAR stopping powers (MeV cm2/g) and ranges (g/cm2), silicon (material 014), default energy
+      grid
+    source: NIST ESTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/estar_014.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ESTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: b27d2356cecc3d9d27d12b13d1ee963b3ef2f99f2b7068b7813f1c1d0c55dd24
+    date: '2026-12-04'
+  nist_estar_073:
+    file: nist_estar_073.csv
+    columns: *id002
+    description: NIST ESTAR stopping powers (MeV cm2/g) and ranges (g/cm2), tantalum (material 073), default energy
+      grid
+    source: NIST ESTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/estar_073.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ESTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: f95e833d49dfd7851fc0a42c11516b7e14bc4c13db7c3dc7f124e766ecf0c19d
+    date: '2026-12-04'
+  nist_estar_074:
+    file: nist_estar_074.csv
+    columns: *id002
+    description: NIST ESTAR stopping powers (MeV cm2/g) and ranges (g/cm2), tungsten (material 074), default energy
+      grid
+    source: NIST ESTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/estar_074.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ESTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: d317c420f52c6f0bfa72af5e3b3f1c349ce3b26db6b21b3de3c6a1ae9f211c27
+    date: '2026-12-04'
+  nist_estar_167:
+    file: nist_estar_167.csv
+    columns: *id002
+    description: NIST ESTAR stopping powers (MeV cm2/g) and ranges (g/cm2), gallium arsenide (material 167), default
+      energy grid
+    source: NIST ESTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/estar_167.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ESTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: 9935f146dd1726fbf0eb04c6e3bb71160b4188489a184102825144c634d3c0be
+    date: '2026-12-04'
+  nist_estar_169:
+    file: nist_estar_169.csv
+    columns: *id002
+    description: NIST ESTAR stopping powers (MeV cm2/g) and ranges (g/cm2), glass, Pyrex (material 169), default
+      energy grid
+    source: NIST ESTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/estar_169.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/ESTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: a5a79572b5fd16e44652ea3b84b76bd01ea3aaf134f0af4c52646c6eb71a3122
+    date: '2026-12-04'
+  nist_pstar_013:
+    file: nist_pstar_013.csv
+    columns: &id003
+    - T_MeV
+    - S_el
+    - S_nuc
+    - S_tot
+    - R_csda_g_cm2
+    - R_proj_g_cm2
+    - detour
+    description: NIST PSTAR stopping powers (MeV cm2/g) and ranges (g/cm2), aluminium (material 013), default energy
+      grid
+    source: NIST PSTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/pstar_013.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: 5e6b492a8dff43ce58db107c37957d8bb9d86f98a5dfceaff8ee6d8a4d1aa8f3
+    date: '2026-12-04'
+  nist_pstar_014:
+    file: nist_pstar_014.csv
+    columns: *id003
+    description: NIST PSTAR stopping powers (MeV cm2/g) and ranges (g/cm2), silicon (material 014), default energy
+      grid
+    source: NIST PSTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/pstar_014.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: 49e24afcf067392e0395fe4fdb39d1c952b71ff8c61c781499b78ec7764bbf75
+    date: '2026-12-04'
+  nist_pstar_074:
+    file: nist_pstar_074.csv
+    columns: *id003
+    description: NIST PSTAR stopping powers (MeV cm2/g) and ranges (g/cm2), tungsten (material 074), default energy
+      grid
+    source: NIST PSTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/pstar_074.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: c841c4f521f2f0659f7f3bad59d494612bade5257a8ac60c614942d9a4a61986
+    date: '2026-12-04'
+  nist_pstar_169:
+    file: nist_pstar_169.csv
+    columns: *id003
+    description: NIST PSTAR stopping powers (MeV cm2/g) and ranges (g/cm2), glass, Pyrex (material 169), default
+      energy grid
+    source: NIST PSTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/pstar_169.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: 7436848123efa6b88ed6f79d806af81b6faff8ba0feb4e78b03b492ab19bb77b
+    date: '2026-12-04'
+  nist_pstar_221:
+    file: nist_pstar_221.csv
+    columns: *id003
+    description: NIST PSTAR stopping powers (MeV cm2/g) and ranges (g/cm2), polyethylene (material 221), default
+      energy grid
+    source: NIST PSTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/pstar_221.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: d0ad6481dec4f7d6cd908be46346013c00e5325c612cd7a1bca91852be3e1fe6
+    date: '2026-12-04'
+  nist_pstar_245:
+    file: nist_pstar_245.csv
+    columns: *id003
+    description: NIST PSTAR stopping powers (MeV cm2/g) and ranges (g/cm2), silicon dioxide (material 245), default
+      energy grid
+    source: NIST PSTAR web program output fetched 2026-12-01 by books/D3 (analysis/data/nist/pstar_245.html), converted
+      by c2o_radenv.data.convert_nist; https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+    licence: NIST Standard Reference Database 124 (Berger, Coursey, Zucker, Chang); free access, values cited with
+      attribution; redistribution status under the Standard Reference Data Act to confirm (README, open questions)
+    sha256: cebfe9c0b756d1000689ffc572713b1f6391ba8dd822bae561e2de7d7b47bb8b
+    date: '2026-12-04'
+  nist_xray_z14:
+    file: nist_xray_z14.csv
+    columns:
+    - E_MeV
+    - mu_rho_cm2_g
+    - mu_en_rho_cm2_g
+    description: NIST X-ray mass attenuation and energy-absorption coefficients, silicon (Z = 14)
+    source: Hubbell and Seltzer, NIST Standard Reference Database 126, https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z14.html
+      (cached by books/D3 as xray_z14.html, converted by c2o_radenv.data.convert_nist)
+    licence: NIST SRD 126, free access with attribution (status as above)
+    sha256: 84fe3d4e0e6dc84a66481ab532b6eb903dd008d6226a1dedb7b29f035d332a5f
+    date: '2026-12-04'
+  eosat1_ap8:
+    file: eosat1_ap8.csv
+    columns:
+    - E_MeV
+    - AP8MIN
+    - AP8MAX
+    description: AP8 MIN and MAX orbit-average integral flux >E (cm^-2 s^-1) for the EOSAT-1 TLE
+    source: Generated with IRBEM fly_in_nasa_aeap1 (via SpacePy 0.7.0) on the SGP4 track of sim/configs/eosat1/orbit.yaml,
+      7 d at 60 s, SAA translation 0.3 deg/yr since 1960 (ECSS-E-ST-10-04C 9.2.1.1e); reproduces books/D3 analysis/data/ch06_spectra.json
+      to 1e-9
+    licence: Model output (AE-8/AP-8 maps, NASA NSSDC; IRBEM LGPL-3.0 program used to compute, not shipped); numbers
+      MIT
+    generator: c2o_radenv.data:generate_eosat1_trapped
+    sha256: d087922f8765e2b70a707c08b72c14ab7382d75c1752605bbe60ffaaf8bb3502
+    date: '2026-12-04'
+  eosat1_ae8:
+    file: eosat1_ae8.csv
+    columns:
+    - E_MeV
+    - AE8MIN
+    - AE8MAX
+    description: AE8 MIN and MAX orbit-average integral flux >E (cm^-2 s^-1) for the EOSAT-1 TLE
+    source: Generated with IRBEM fly_in_nasa_aeap1 (via SpacePy 0.7.0) on the SGP4 track of sim/configs/eosat1/orbit.yaml,
+      7 d at 60 s, SAA translation 0.3 deg/yr since 1960 (ECSS-E-ST-10-04C 9.2.1.1e); reproduces books/D3 analysis/data/ch06_spectra.json
+      to 1e-9
+    licence: Model output (AE-8/AP-8 maps, NASA NSSDC; IRBEM LGPL-3.0 program used to compute, not shipped); numbers
+      MIT
+    generator: c2o_radenv.data:generate_eosat1_trapped
+    sha256: 0bfdcb75502fab09de35a0e56ec6374dc008ab72b600b58e958160b7e4da4b5b
+    date: '2026-12-04'
+  eosat1_lshell:
+    file: eosat1_lshell.csv
+    columns:
+    - L
+    description: McIlwain L at 10 080 samples (7 d at 60 s) of the EOSAT-1 track; 999 = open field line
+    source: Generated with IRBEM get_Lm (IGRF, no external field) via SpacePy 0.7.0, every 5th sample, interpolated
+      on 1/L (books/D3 ch06_orbit_spectra.py method)
+    licence: Model output; numbers MIT
+    generator: c2o_radenv.data:generate_eosat1_lshell
+    sha256: 2717ebb84c6cb129d8b31718445fba63f8f87761b309f9b5707aa9e60e813767
+    date: '2026-12-04'
+  eosat1_shieldose2:
+    file: eosat1_shieldose2.csv
+    columns:
+    - case_years
+    - cl
+    - depth_mm_al
+    - geometry
+    - solar
+    - p
+    - e
+    - brem
+    - total
+    description: 'SHIELDOSE-2 dose in Si (rad) for the EOSAT-1 baseline environment: semi-infinite slab, finite
+      slab, solid sphere (full 4 pi)'
+    source: Generated with IRBEM shieldose2 (SHIELDOSE-2 v2.10, Seltzer 1994, NISTIR 5477) on the tool spectra;
+      INUC = 1
+    licence: Program output (IRBEM LGPL-3.0 not shipped); numbers MIT
+    generator: c2o_radenv.data:generate_eosat1_shieldose2
+    sha256: 5236ad786c879664702c0e2260947c3facdf9ab41be457c692e2974cc0044fcb
+    date: '2026-12-04'
+  ecss_e_st_10_04c_esp:
+    file: ecss_e_st_10_04c_esp.yaml
+    description: ESP solar-proton model parameters (Tables B-8, B-9), eq. B-1, Stormer eq. B-14/B-15, Table I-4
+      check values
+    source: ECSS-E-ST-10-04C Rev.1 (15 June 2020), Space engineering - Space environment; https://ecss.nl/standard/ecss-e-st-10-04c-rev-1-space-environment-15-june-2020/
+    licence: Values cited from an ECSS standard (free download with registration); tables not reproduced in full
+      layout
+    sha256: bf7b3acc8efbe4c44b2c2baef4710c9b8fae64085c64d26586fb0b0c9692b616
+    date: '2026-12-04'
+  ecss_e_hb_10_12a_niel:
+    file: ecss_e_hb_10_12a_niel.yaml
+    description: NIEL worst-case columns, protons and electrons, Si and GaAs (Tables 8-10)
+    source: ECSS-E-HB-10-12A (17 December 2010), Calculation of radiation and its effects and margin policy handbook;
+      https://ecss.nl/hbstms/ecss-e-hb-10-12a-calculation-of-radiation-and-its-effects-and-margin-policy-handbook/
+    licence: Values cited from an ECSS standard (free download with registration); tables not reproduced in full
+      layout
+    sha256: 157a182db0afe0f569d2283823fec8845c289f579b7e4a24e67c7f5c9f687304
+    date: '2026-12-04'

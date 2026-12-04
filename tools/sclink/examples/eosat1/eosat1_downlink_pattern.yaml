@@ -1,0 +1,14 @@
+schema: c2o.sclink.budget/1
+title: EOSAT-1 HIGH rung at Troll with the E2 patch pattern, nadir attitude (books/S8 WE 3.4)
+note: >
+  S8 extension E2: each S-band patch is 6.5 dBic cos^q (q = 1.233) with a -10 dBi floor;
+  extension E3: an RF switch selects the zenith or nadir patch. The spacecraft points -Z
+  at nadir, so the station is seen at the nadir angle of each elevation.
+from_eosat1: downlink
+stations: [Troll]
+tiers:
+  - {name: HIGH, rate: "128 kbps", coding_gain_db: 6.0, modulation: QPSK, coding: RS}
+elevations: ["5 deg", "10 deg", "20 deg", "30 deg", "45 deg", "60 deg", "90 deg"]
+pattern: {kind: cosq, boresight_dbi: 6.5, floor_dbi: -10.0, combine: switch, boresights: [[0, 0, -1], [0, 0, 1]]}
+checks:
+  min_margin_db: 3.0

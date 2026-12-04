@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: balanis-ex14-1-patch-width-11p86
+title: Rectangular patch width, eps_r 2.2, h 1.588 mm, 10 GHz
+method: c2o_sclink.benchfns:patch_width
+inputs:
+  f: 10 GHz
+  eps_r: 2.2
+  h: 1.588 mm
+input_dims:
+  f: frequency
+  h: length
+output_unit: mm
+expected: 11.86
+tolerance:
+  abs: 0.02
+citation: 'Balanis, C. A., Antenna Theory: Analysis and Design, Example 14.1 (RT/Duroid 5880, eps_r 2.2, h 0.1588 cm, 10 GHz:
+  W = 1.186 cm, L = 0.906 cm), as quoted in Rumpf, R. C., ''Microstrip Patch Antennas'', EE-4382/5306 Antenna Engineering
+  lecture slides (slides 25 and 36), EMPossible'
+url: https://empossible.net/wp-content/uploads/2018/03/Topic-5-Microstrip-Patch-Antenna.pdf
+status: V
+note: Balanis uses c = 3e8 m/s (11.86 mm); the tool uses the exact c (11.85 mm). The book itself was not read; the slide deck
+  was.
+date_checked: '2026-12-04'

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: nasa-fth-pressure-tank-importance-t
+title: 'NASA FTH pressure tank: importance of T (cut-set share)'
+method: c2o_dependability.benchfns:pressure_tank
+inputs:
+  quantity: fv_rare:T
+expected: 0.14
+tolerance:
+  abs: 0.005
+citation: Stamatelatos, M. et al., Fault Tree Handbook with Aerospace Applications, NASA Office of Safety and Mission Assurance,
+  August 2002, section 10.2 pressure tank example, Table 10-1 and pp. 125-126 (T 14 %)
+url: https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf
+status: V
+date_checked: '2026-12-04'

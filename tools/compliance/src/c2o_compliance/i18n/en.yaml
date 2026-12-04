@@ -1,0 +1,85 @@
+compliance.title.lifetime: Orbital lifetime and disposal
+compliance.title.casualty: Re-entry casualty area and expectation
+compliance.title.collision: Collision exposure
+compliance.title.report: Debris-mitigation compliance evidence
+compliance.table.lifetime: Lifetime by orbit and solar-activity case
+compliance.table.probabilistic: Probabilistic lifetime over a solar cycle (ESSB-ST-U-007 6.2)
+compliance.table.fragments: Surviving fragments
+compliance.table.collision: Collision exposure by phase
+compliance.table.evidence: Evidence table
+compliance.col.orbit: Orbit
+compliance.col.orbit_km: Apogee x perigee (km)
+compliance.col.e: e
+compliance.col.activity: Activity case
+compliance.col.model: Density model
+compliance.col.lifetime_yr: Lifetime (yr)
+compliance.col.members: Members
+compliance.col.p50_yr: p50 (yr)
+compliance.col.p90_yr: p90 (yr)
+compliance.col.range_yr: Range (yr)
+compliance.col.share_over: Share above limit
+compliance.col.fragment: Fragment
+compliance.col.n: "n"
+compliance.col.mass_kg: Mass each (kg)
+compliance.col.area_m2: Area (m²)
+compliance.col.speed_m_s: Impact speed (m/s)
+compliance.col.energy_j: Impact energy (J)
+compliance.col.counted: Counted (>= 15 J)
+compliance.col.casualty_area_m2: Casualty area (m²)
+compliance.col.phase: Phase
+compliance.col.measure: Measure
+compliance.col.flux_m2_yr: Flux (1/m²/yr)
+compliance.col.years: Duration (yr)
+compliance.col.expected: Expected impacts
+compliance.col.probability: Probability
+compliance.col.rule: Rule
+compliance.col.clause: Clause
+compliance.col.requirement: Requirement
+compliance.col.limit: Limit
+compliance.col.value: Value
+compliance.col.statistic: Statistic
+compliance.col.method: Method
+compliance.col.imported: Imported result
+compliance.col.verdict: Verdict
+compliance.col.status: Source status
+compliance.verdict.pass: pass
+compliance.verdict.fail: FAIL
+compliance.verdict.open: open
+compliance.verdict.na: not applicable
+compliance.yes: "yes"
+compliance.no: "no"
+compliance.stat.worst: worst case
+compliance.stat.worst_of: "worst case ({case})"
+compliance.stat.p50: median (p50)
+compliance.stat.p90: p90
+compliance.stat.value: value
+compliance.method.lifetime: "lifetime case, orbit {orbit}"
+compliance.method.lifetime_ensemble: "lifetime case, orbit {orbit} (activity cases and solar-cycle ensemble)"
+compliance.method.mission: mission definition
+compliance.method.casualty: "casualty area {dca} m² x population {density} per km²"
+compliance.method.collision: "flux x area x time, phase {phase}"
+compliance.method.declared: "declared: {source}"
+compliance.method.condition_open: "condition on {measure} not evaluated"
+compliance.method.condition_false: "{measure} = {value}, not {limit}"
+compliance.method.stat_missing: "{stat} not computed; available: {available}"
+compliance.check.reproduce: "reproduces {path} = {value}"
+compliance.check.bracket: "{orbit}, {case}: eccentric lifetime inside its circular brackets"
+compliance.check.percentile: "{orbit}: percentile computed two ways agrees"
+compliance.check.rule: "{rule}: {measure} {limit}"
+compliance.check.analysis: "{analysis} analysis checks pass"
+compliance.note.spacecdf_casualty: "SpaceCDF reentry_casualty screen (material rules, inclination band): casualty area {dca} m², expectation {ec}."
+compliance.note.disagree: "{rule}: the imported {tool} result and the computed value give different verdicts; the filing quotes the standard tool and explains the difference."
+compliance.note.spacecdf_beside: "SpaceCDF assess_disposal (Phase A screening, ISED checks) is listed in the result beside this table; a licence application quotes DRAMA/OSCAR or DAS."
+compliance.note.imported: "Imported result: {tool} {version} ({date})."
+compliance.status.lifetime: "validated: closed form (exponential layer) and a published re-entry (CanX-7, SpaceCDF route); EOSAT-1 consistency with books/L2. No observed decay has been fitted on the CIRA-72 route yet."
+compliance.status.casualty: "validated: closed form (point-fragment limit 0.36 m²) and a published order-of-magnitude case (HST, NASA-HDBK-8719.14). The survivor list itself is an engineering estimate unless it comes from DAS or DRAMA/SARA."
+compliance.status.collision: "validated against closed forms only (Poisson, kinetic flux); no published numerical case yet. Fluxes are inputs (ORDEM/MASTER output or a calibrated screening value)."
+compliance.status.disposal_dv: "engineering estimate: vis-viva with a first-order check; consistency with prop.yaml and books/L2 only."
+compliance.status.report: "evidence table: limits come from rule files with clause and status; a verdict is only as good as its evidence row."
+compliance.numbers_written: "NUMBERS rows written to {path}"
+compliance.figure_written: "figure written to {path}"
+compliance.legend.five_years: 5-year limit
+compliance.axis.lifetime: Lifetime (yr)
+compliance.axis.probability: Probability of collision
+compliance.applies_if: applies if
+compliance.kind: Kind

@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: standby-d0-erlang-n3
+title: 'Cold standby 1+2, no dormant failures: Markov chain vs e^-x (1 + x + x^2/2), 1500 FIT, 26 298 h'
+method: c2o_dependability.benchfns:standby
+inputs:
+  fit: 1500
+  t: 26298 h
+  n: 3
+  d: 0.0
+  c: 1.0
+input_dims:
+  t: time
+expected: 0.9999900675890981
+tolerance:
+  abs: 1.0e-12
+citation: 'closed form: Poisson count of failures, P(N(t) <= 2)'
+status: closed form
+date_checked: '2026-12-04'

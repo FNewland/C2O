@@ -1,0 +1,20 @@
+schema: c2o.compliance.lifetime/1
+title: EOSAT-1 lifetime with NRLMSIS 2.1 (global mean) at constant F10.7, against prop.yaml's quoted values
+note: >-
+  prop.yaml quotes 4.7 yr (F10.7 140), 33 yr (sustained 70) and 7.2 yr (disposal orbit,
+  sustained 70) from NRLMSIS 2.1. SpaceCDF's global-mean NRLMSIS 2.1 table (Ap 12) gives 5.45,
+  29.23 and 6.58 yr, as books/L2 Chapters 3 and 5 and S5 found independently; the
+  configuration's figures are not reproduced (L2 NUMBERS N-3).
+ballistic_coefficient: "77.9 kg/m^2"
+orbits:
+  - {name: natural, altitude: {eosat1: "orbit.yaml:altitude_km"}}
+  - {name: disposal, apogee: {eosat1: "orbit.yaml:altitude_km"}, perigee: "390 km"}
+reentry_altitude: "120 km"
+activity:
+  - {name: F140, model: nrlmsis_table, f107: 140}
+  - {name: F70, model: nrlmsis_table, f107: 70}
+disposal_dv: false
+reproduce:
+  - {path: lifetime_yr.natural.F140, value: 5.45, abs: 0.005, source: "L2 Chapter 5 checks.modelB_natural_F140_yr"}
+  - {path: lifetime_yr.natural.F70, value: 29.23, abs: 0.005, source: "L2 Chapter 5 checks.modelB_natural_F70_yr"}
+  - {path: lifetime_yr.disposal.F70, value: 6.58, abs: 0.005, source: "L2 Chapter 5 checks.modelB_disposal_F70_yr"}

@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d4-eosat1-ceramic-56p7v
+title: EOSAT-1 bus ceramic capacitor minimum rating, 34.0 V / 0.60
+method: c2o_dependability.benchfns:case_number
+inputs:
+  case: eosat1_derating.yaml
+  key: min_rating:bus ceramic (EEE-INST-002)
+expected: 56.67
+tolerance:
+  abs: 0.005
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md H5 (56.7 V; selected 63 V at stress ratio 0.54)
+status: consistency
+date_checked: '2026-12-04'

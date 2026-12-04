@@ -1,0 +1,20 @@
+schema: c2o.benchmark/1
+id: uncertainty-single-unit-median
+title: 'Rate uncertainty, one unit 1500 FIT, error factor 3, 26 298 h: median of R equals R at the median rate'
+method: c2o_dependability.benchfns:uncertainty_quantile
+inputs:
+  fit: 1500
+  t: 26298 h
+  ef: 3.0
+  q: 0.5
+  n: 100000
+  seed: 20261201
+input_dims:
+  t: time
+expected: 0.9613209026482872
+tolerance:
+  abs: 0.002
+citation: 'closed form: R is monotone in lambda, so a quantile of R is R at the opposite quantile of the lognormal rate (EF
+  = q95/q50); tolerance covers the 100 000-sample quantile error'
+date_checked: '2026-12-04'
+status: closed form

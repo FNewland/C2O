@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: emva1288-eq4-photons
+title: 'EMVA 1288 Eq. 4: photons for A = 1 um2, t = 1 ms, lambda = 1 um, E = 1 uW/cm2'
+method: c2o_optpay.benchfns:photons_emva
+inputs:
+  e_w_m2: 0.01
+  area_m2: 1.0e-12
+  t_s: 1 ms
+  wl_m: 1 um
+input_dims:
+  t_s: time
+  wl_m: length
+output_unit: ''
+expected: 50.34
+tolerance:
+  abs: 0.005
+citation: 'European Machine Vision Association, EMVA Standard 1288 Release 4.0 Linear, 16 June 2021, Eq. (4): mu_p
+  = 50.34 A[um2] t_exp[ms] lambda[um] E[uW/cm2]'
+url: https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf
+date_checked: '2026-12-04'
+status: V
+note: 1 uW/cm2 = 0.01 W/m2. Computed 50.341 photons.

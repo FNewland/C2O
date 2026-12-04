@@ -1,0 +1,21 @@
+schema: c2o.compliance.rules/1
+id: fcc
+document: >-
+  Federal Communications Commission, Space Innovation; Mitigation of Orbital Debris in the New
+  Space Age, Second Report and Order, FCC 22-74, adopted 29 September 2022
+url: https://docs.fcc.gov/public/attachments/FCC-22-74A1_Rcd.pdf
+note: >-
+  47 CFR 25.283(e) and 25.114(d)(14)(vii)(D)(1) as read for books/L2-space-sustainability
+  (SOURCES.md FCC2274, status V, 2026-12-01). Applies to satellites launched after
+  29 September 2024 below 2 000 km.
+rules:
+  - id: FCC-25.283e
+    clause: 47 CFR 25.283(e)
+    measure: lifetime_post_mission
+    statistic: worst
+    comparator: "<="
+    limit: "5 yr"
+    requirement: Post-mission disposal within five years after the end of the mission (LEO below 2 000 km)
+    requirement_fr: Élimination dans les cinq ans suivant la fin de la mission (orbite basse sous 2 000 km)
+    status: V
+    checked: 2026-12-01

@@ -1,0 +1,36 @@
+schema: c2o.compliance.rules/1
+id: iadc
+document: >-
+  Inter-Agency Space Debris Coordination Committee, IADC Space Debris Mitigation Guidelines,
+  IADC-02-01 Rev. 4, January 2025 (UN document A/AC.105/C.1/2025/CRP.9)
+url: https://www.unoosa.org/res/oosadoc/data/documents/2025/aac_105c_12025crp/aac_105c_12025crp_9_0_html/AC105_C1_2025_CRP09E.pdf
+note: Clauses as read for books/L2-space-sustainability (SOURCES.md IADC2025, status V, 2026-12-01). Guidelines, not law.
+rules:
+  - id: IADC-5.3.2-LT
+    clause: "5.3.2"
+    measure: lifetime_post_mission
+    statistic: worst
+    comparator: "<="
+    limit: "25 yr"
+    requirement: LEO post-mission lifetime 25 years or less, as short as practicable
+    requirement_fr: Durée de vie après la mission en orbite basse de 25 ans au plus, aussi courte que possible
+    status: V
+    checked: 2026-12-01
+  - id: IADC-5.3.2-PD
+    clause: "5.3.2"
+    measure: disposal_probability
+    comparator: ">="
+    limit: 0.90
+    requirement: Probability of successful disposal at least 0.90 (goal 0.99)
+    requirement_fr: Probabilité de réussite de l'élimination d'au moins 0,90 (objectif 0,99)
+    status: V
+    checked: 2026-12-01
+  - id: IADC-5.3.2-CAS
+    clause: "5.3.2"
+    measure: casualty_expectation
+    comparator: "<="
+    limit: 1.0e-4
+    requirement: Re-entry casualty risk 1e-4 or less (recommended)
+    requirement_fr: Risque de victimes à la rentrée de 1e-4 au plus (recommandé)
+    status: V
+    checked: 2026-12-01

@@ -1,0 +1,11 @@
+schema: c2o.data_manifest/1
+# Every table shipped with c2o_optpay: file, source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9).
+tables:
+  ioccg13_table4_1_subset:
+    file: ioccg13_table4_1_subset.yaml
+    description: IOCCG-13 Table 4.1 Lmin, Ltyp, Lhigh, Lmax and SNR specification at 443, 555, 665 and 865 nm
+    source: "McClain, C. R. and Meister, G. (eds.), Mission Requirements for Future Ocean-Colour Sensors, Reports of the IOCCG No. 13, 2012, Table 4.1; https://ioccg.org/wp-content/uploads/2022/07/ioccg_report_13_2012.pdf (read for books/P1 SOURCES.md on 2026-12-01). Values as transcribed by books/P1 analysis/ch06_radiometry.py."
+    licence: "Factual values cited from an openly published report (IOCCG); table not reproduced in full"
+    sha256: c926493db70186ef03ccd66a845cac8b5fe166f7258409bce719492101a1e4d2
+    date: 2026-12-04

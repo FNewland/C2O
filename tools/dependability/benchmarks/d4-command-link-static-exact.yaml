@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d4-command-link-static-exact
+title: 'EOSAT-1 command-link fault tree: static exact top event'
+method: c2o_dependability.benchfns:case_number
+inputs:
+  case: eosat1_fta_command_link.yaml
+  key: Q_exact
+expected: 0.004497212
+tolerance:
+  abs: 5.0e-10
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md ch. 6 (4.497212e-3, 2^10 enumeration)
+status: consistency
+date_checked: '2026-12-04'

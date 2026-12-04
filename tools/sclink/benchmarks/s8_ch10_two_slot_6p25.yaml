@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: s8-ch10-two-slot-6p25
+title: Two-slot directivity of the 35.98 mm square patch on RO4003C at 2200 MHz
+method: c2o_sclink.benchfns:patch_directivity_dbi
+inputs:
+  f: 2200 MHz
+  eps_r: 3.55
+  h: 1.524 mm
+  side: 35.98 mm
+input_dims:
+  f: frequency
+  h: length
+  side: length
+output_unit: ''
+expected: 6.25
+tolerance:
+  abs: 0.02
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md ch. 10
+  (two-slot D 6.25 dBi, ch10_patch_design.py)
+status: consistency
+note: Same two-slot model on an independent grid; the tool also keeps the substrate-height factor (0.01 dB).
+date_checked: '2026-12-04'

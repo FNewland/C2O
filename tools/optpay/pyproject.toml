@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-optpay"
+version = "0.1.0"
+description = "C2O tool T15: optical payload budgets (imaging geometry, along-track sampling, radiometry and SNR, MTF at Nyquist, data rate and volume) for volume P1 and volumes S4 and S6."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# Optional numerical cross-checks named in TOOL_MAP T15 (both run in-process; MIT / BSD-3).
+# Not needed by any function of this package; the tests use them when installed.
+mtf = ["prysm"]
+optics = ["rayoptics"]
+
+[project.scripts]
+c2o-optpay = "c2o_optpay.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_optpay = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

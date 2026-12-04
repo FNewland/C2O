@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: canx7-sail-reentry
+title: "CanX-7 drag sail: 3.6 kg, 4 m2 sail deployed May 2017 at 688 km, re-entry April 2022 (4.92 yr)"
+method: c2o_dvbud.benchfns:canx7_lifetime
+inputs: {alt: "688 km", start_year: 2017.375, mass: "3.6 kg", sail_area: "4 m2", factor: 0.38, bus_area: "0.05 m2", cd: 2.2, scenario: nominal, stop_alt: "150 km"}
+input_dims: {alt: length, mass: mass, sail_area: area, bus_area: area, stop_alt: length}
+output_unit: yr
+expected: 4.92
+tolerance: {rel: 0.05}
+citation: "NASA Small Spacecraft Systems Virtual Institute, State-of-the-Art of Small Spacecraft Technology, Chapter 13 Deorbit Systems, section 13.3.1 and Table 13-2 (CanX-7: 3U, 3.6 kg, 4 x 1 m2 sail, 688 km 98 deg, sail deployed May 2017, re-entered April 2022)"
+url: https://www.nasa.gov/smallsat-institute/sst-soa/deorbit-systems/
+date_checked: 2026-12-04
+status: V
+note: "Calibration case, not an independent check: SpaceCDF's 0.38 sail factor was fitted to this re-entry (spacecdf-common disposal.py, which records 3.75 kg and 4.97 yr where SST-SOA gives 3.6 kg and April 2022). The tool's adaptive integrator with SpaceCDF's NRLMSIS 2.1 table gives 4.72 yr (-4 %); SpaceCDF's own routine 4.73 yr. Tolerance 5 %."

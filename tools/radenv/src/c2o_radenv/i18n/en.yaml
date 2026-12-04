@@ -1,0 +1,74 @@
+radenv.checks: Checks
+radenv.pass: pass
+radenv.fail: FAIL
+radenv.result: Result
+radenv.methods: Methods and validation status
+radenv.status.validated: validated
+radenv.status.engineering estimate: engineering estimate
+radenv.status.reference code: reference code
+radenv.estimate_note: "Rows from a method marked 'engineering estimate' have no passing published benchmark yet and may not close a verification item (TOOL_MAP principle 6)."
+radenv.numbers_written: "NUMBERS rows written to {path}"
+radenv.figure_written: "figure written to {path}"
+radenv.validation_written: "VALIDATION.md written to {path}"
+radenv.irbem_missing: "IRBEM is not installed (pip install c2o-radenv[irbem]); {what} needs it."
+radenv.data.ok: checksum ok
+radenv.data.bad: CHECKSUM MISMATCH
+radenv.data.refreshed: "{name} regenerated; new SHA-256 {sha} (update MANIFEST.yaml by hand)"
+radenv.check.esp_i4: "ESP model reproduces ECSS-E-ST-10-04C Rev.1 Table I-4"
+radenv.check.esp_i4.detail: "largest error {err} % (tolerance {tol} %)"
+radenv.check.rdm: "RDM >= {rdm_req} for a {rating_krad} krad part ({what})"
+radenv.check.rdm.detail: "RDM {rdm} = {rating} / {dose} rad (ECSS-E-ST-10-12C 5.2)"
+radenv.check.sector_bound: "{case}: sector dose below the solid sphere at the thinnest path"
+radenv.check.sector_bound.detail: "{sector} <= {bound} rad"
+radenv.check.sector_rays: "{case}: 1800-ray result within 1 % of {n} rays"
+radenv.check.sector_rays.detail: "{d1800} vs {dn} rad"
+radenv.check.ratio_band: "{ref} / {this} within [{lo}, {hi}]"
+radenv.check.ratio_band.detail: "{ref_v} / {v} = {ratio}"
+radenv.col.case: case
+radenv.col.basis: basis
+radenv.col.values: values
+radenv.col.method: method
+radenv.col.depth_mm: depth (mm Al)
+radenv.col.trapped_p_rad: trapped p (rad)
+radenv.col.trapped_e_rad: trapped e (rad)
+radenv.col.solar_p_rad: solar p (rad)
+radenv.col.brems_rad: bremsstrahlung (rad)
+radenv.col.sphere_total_rad: solid sphere total (rad)
+radenv.col.slab_rad: semi-infinite slab (rad)
+radenv.col.sector_rad: sector dose (rad)
+radenv.col.walls_rad: walls only (rad)
+radenv.col.sphere_min_rad: sphere at thinnest path (rad)
+radenv.col.min_path_mm: thinnest path (mm Al)
+radenv.col.rays_below: "rays below threshold (%) / their dose (%)"
+radenv.col.rays_1800_rad: 1800 rays (rad)
+radenv.col.term: term
+radenv.col.spectrum: spectrum
+radenv.col.rate_bit_day: rate (bit^-1 day^-1)
+radenv.col.upsets_day: upsets per day
+radenv.col.item: item
+radenv.col.ddd_mev_g: DDD or TNID (MeV/g)
+radenv.col.phi_1mev: 1 MeV electron fluence (cm^-2)
+radenv.col.remaining: remaining power factor
+radenv.col.configured: configured factor
+radenv.axis.depth: Aluminium depth (mm)
+radenv.axis.dose: Dose in Si (rad)
+radenv.axis.energy: Energy (MeV)
+radenv.axis.flux: Integral flux > E (cm⁻² s⁻¹)
+radenv.legend.total: total
+radenv.legend.p: trapped protons
+radenv.legend.e: trapped electrons
+radenv.legend.s: solar protons
+radenv.legend.brem: bremsstrahlung
+radenv.range.title: "CSDA range and threshold"
+radenv.esp.title: "ESP solar-proton fluence"
+radenv.basis.range_energy: "NIST PSTAR/ESTAR published tables (benchmarks nist_*)"
+radenv.basis.let_charge: "ECSS-E-HB-10-12A eq. 15, 22.5 MeV/pC"
+radenv.basis.trapped_spectra: "AP-8/AE-8 model output through IRBEM; SPENVIS comparison (D3 Appendix C R2) open"
+radenv.basis.esp: "ECSS-E-ST-10-04C Rev.1 Table I-4"
+radenv.basis.cutoff: "ECSS-E-ST-10-04C Rev.1 eq. B-14 and the SPENVIS rigidity formula"
+radenv.basis.dose_csda_protons: "SHIELDOSE-2 v2.10 run on the same spectra, within 10 %"
+radenv.basis.dose_csda_total: "electron term conservative: CSDA total 1.35 x SHIELDOSE-2 at 2.5 mm Al (VALIDATION.md)"
+radenv.basis.dose_shieldose2: "SHIELDOSE-2 v2.10 (Seltzer 1994) through IRBEM; no published numerical case"
+radenv.basis.sector: "limiting cases only (solid angles, uniform shell, ray-count convergence)"
+radenv.basis.see: "closed-form step cross section and Monte Carlo only; CREME96/OMERE case (D3 R13) open"
+radenv.basis.ddd: "NIEL tables reproduced; OMERE solar-cell case (D3 R15) open"

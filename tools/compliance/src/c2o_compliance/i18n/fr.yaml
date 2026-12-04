@@ -1,0 +1,85 @@
+compliance.title.lifetime: Durée de vie orbitale et élimination
+compliance.title.casualty: Surface et espérance de victimes à la rentrée
+compliance.title.collision: Exposition aux collisions
+compliance.title.report: Preuves de conformité à la réduction des débris
+compliance.table.lifetime: Durée de vie par orbite et par cas d'activité solaire
+compliance.table.probabilistic: Durée de vie probabiliste sur un cycle solaire (ESSB-ST-U-007 6.2)
+compliance.table.fragments: Fragments survivants
+compliance.table.collision: Exposition aux collisions par phase
+compliance.table.evidence: Tableau des preuves
+compliance.col.orbit: Orbite
+compliance.col.orbit_km: Apogée x périgée (km)
+compliance.col.e: e
+compliance.col.activity: Cas d'activité
+compliance.col.model: Modèle de densité
+compliance.col.lifetime_yr: Durée de vie (ans)
+compliance.col.members: Membres
+compliance.col.p50_yr: p50 (ans)
+compliance.col.p90_yr: p90 (ans)
+compliance.col.range_yr: Plage (ans)
+compliance.col.share_over: Part au-delà de la limite
+compliance.col.fragment: Fragment
+compliance.col.n: "n"
+compliance.col.mass_kg: Masse unitaire (kg)
+compliance.col.area_m2: Surface (m²)
+compliance.col.speed_m_s: Vitesse d'impact (m/s)
+compliance.col.energy_j: Énergie d'impact (J)
+compliance.col.counted: Compté (>= 15 J)
+compliance.col.casualty_area_m2: Surface de risque (m²)
+compliance.col.phase: Phase
+compliance.col.measure: Grandeur
+compliance.col.flux_m2_yr: Flux (1/m²/an)
+compliance.col.years: Durée (ans)
+compliance.col.expected: Impacts attendus
+compliance.col.probability: Probabilité
+compliance.col.rule: Règle
+compliance.col.clause: Article
+compliance.col.requirement: Exigence
+compliance.col.limit: Limite
+compliance.col.value: Valeur
+compliance.col.statistic: Statistique
+compliance.col.method: Méthode
+compliance.col.imported: Résultat importé
+compliance.col.verdict: Verdict
+compliance.col.status: Statut de la source
+compliance.verdict.pass: conforme
+compliance.verdict.fail: NON CONFORME
+compliance.verdict.open: ouvert
+compliance.verdict.na: sans objet
+compliance.yes: oui
+compliance.no: non
+compliance.stat.worst: cas le plus défavorable
+compliance.stat.worst_of: "cas le plus défavorable ({case})"
+compliance.stat.p50: médiane (p50)
+compliance.stat.p90: p90
+compliance.stat.value: valeur
+compliance.method.lifetime: "cas de durée de vie, orbite {orbit}"
+compliance.method.lifetime_ensemble: "cas de durée de vie, orbite {orbit} (cas d'activité et ensemble sur un cycle solaire)"
+compliance.method.mission: définition de la mission
+compliance.method.casualty: "surface de risque {dca} m² x population {density} par km²"
+compliance.method.collision: "flux x surface x durée, phase {phase}"
+compliance.method.declared: "déclaré : {source}"
+compliance.method.condition_open: "condition sur {measure} non évaluée"
+compliance.method.condition_false: "{measure} = {value}, pas {limit}"
+compliance.method.stat_missing: "{stat} non calculé; disponible : {available}"
+compliance.check.reproduce: "reproduit {path} = {value}"
+compliance.check.bracket: "{orbit}, {case} : durée de vie excentrique comprise entre ses bornes circulaires"
+compliance.check.percentile: "{orbit} : le centile calculé de deux façons concorde"
+compliance.check.rule: "{rule} : {measure} {limit}"
+compliance.check.analysis: "vérifications de l'analyse {analysis} conformes"
+compliance.note.spacecdf_casualty: "Criblage reentry_casualty de SpaceCDF (règles par matériau, bande d'inclinaison) : surface de risque {dca} m², espérance {ec}."
+compliance.note.disagree: "{rule} : le résultat importé de {tool} et la valeur calculée donnent des verdicts différents; le dossier cite l'outil de référence et explique l'écart."
+compliance.note.spacecdf_beside: "Le résultat assess_disposal de SpaceCDF (criblage de phase A, vérifications ISDE) figure dans le résultat à côté de ce tableau; une demande de licence cite DRAMA/OSCAR ou DAS."
+compliance.note.imported: "Résultat importé : {tool} {version} ({date})."
+compliance.status.lifetime: "validée : forme fermée (couche exponentielle) et rentrée publiée (CanX-7, voie SpaceCDF); cohérence EOSAT-1 avec books/L2. Aucune décroissance observée n'a encore été ajustée sur la voie CIRA-72."
+compliance.status.casualty: "validée : forme fermée (limite du fragment ponctuel 0,36 m²) et cas publié en ordre de grandeur (HST, NASA-HDBK-8719.14). La liste des survivants reste une estimation d'ingénierie si elle ne vient pas de DAS ou de DRAMA/SARA."
+compliance.status.collision: "validée par des formes fermées seulement (Poisson, flux cinétique); pas encore de cas numérique publié. Les flux sont des entrées (sortie ORDEM/MASTER ou valeur de criblage étalonnée)."
+compliance.status.disposal_dv: "estimation d'ingénierie : vis-viva avec une vérification au premier ordre; cohérence avec prop.yaml et books/L2 seulement."
+compliance.status.report: "tableau des preuves : les limites proviennent de fichiers de règles avec article et statut; un verdict ne vaut que la ligne de preuve qui le porte."
+compliance.numbers_written: "Lignes NUMBERS écrites dans {path}"
+compliance.figure_written: "figure écrite dans {path}"
+compliance.legend.five_years: limite de 5 ans
+compliance.axis.lifetime: Durée de vie (ans)
+compliance.axis.probability: Probabilité de collision
+compliance.applies_if: s'applique si
+compliance.kind: Type

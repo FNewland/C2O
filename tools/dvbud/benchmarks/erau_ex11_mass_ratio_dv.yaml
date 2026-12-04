@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: erau-ex11-mass-ratio-dv
+title: "Rocket equation: payload 200 kg, propellant 3000 kg, structure 400 kg, Isp 300 s"
+method: c2o_dvbud.benchfns:dv_mass_ratio
+inputs: {m_payload: "200 kg", m_prop: "3000 kg", m_struct: "400 kg", isp_s: 300}
+input_dims: {m_payload: mass, m_prop: mass, m_struct: mass}
+output_unit: m/s
+expected: 5273
+tolerance: {abs: 3}
+citation: "Leishman, J. G., Introduction to Aerospace Flight Vehicles, Embry-Riddle Aeronautical University (Eagle Pubs), open textbook CC BY-NC-ND 4.0, chapter 'Worked Examples: Rockets and Spacecraft Performance'; values cited, text not reproduced, Example 11 (structural-mass sensitivity: dv 5,273 m/s)"
+url: https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/spacecraft-performance/
+date_checked: 2026-12-04
+status: V
+note: "The tool gives 5271.3 m/s with g0 = 9.80665 m/s2; the printed 5273 m/s follows from g0 = 9.81 (0.03 %). Tolerance 3 m/s covers that choice of g0."

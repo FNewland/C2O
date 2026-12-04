@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: ecss-fmeca-hand-rows-6
+title: ECSS-Q-ST-30-02C criticality rule on six hand-scored rows (rows correct)
+method: c2o_dependability.benchfns:fmeca_hand_rows
+inputs: {}
+expected: 6
+tolerance:
+  abs: 0
+citation: hand computation of clause 5.3a (catastrophic or CN >= 6), books/D4 Appendix C case C-FMECA-1
+status: closed form
+date_checked: '2026-12-04'

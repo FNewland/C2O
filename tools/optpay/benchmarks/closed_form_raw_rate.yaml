@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: closed-form-raw-rate
+title: Raw rate of a 1000 px, 3-band, 10-bit pushbroom at 100 Hz (definition N b n f)
+method: c2o_optpay.benchfns:raw_rate_bps
+inputs:
+  n_px: 1000
+  n_bands: 3
+  bits: 10
+  line_rate_hz: 100.0
+output_unit: ''
+expected: 3000000.0
+tolerance:
+  abs: 1.0e-06
+citation: 'closed form: packed samples, no headers'
+date_checked: '2026-12-04'
+status: closed form

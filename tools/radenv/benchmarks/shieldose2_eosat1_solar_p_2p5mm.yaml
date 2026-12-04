@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: shieldose2-eosat1-solar-p-2p5mm
+title: CSDA solar-proton dose, solid sphere 2.5 mm Al, EOSAT-1 3 yr ESP 95 %, rad(Si), against SHIELDOSE-2
+method: c2o_radenv.validation:eosat1_dose
+inputs: {component: s, depth_mm: 2.5, years: 3.0, cl: 0.95, method: csda}
+expected: 1730.0
+tolerance: {rel: 0.10}
+citation: "SHIELDOSE-2 v2.10 (Seltzer, NISTIR 5477, 1994) run through IRBEM on the same transmitted ESP spectrum: 1730 rad"
+url: https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5477.pdf
+date_checked: 2026-12-04
+status: program
+note: "D3 method 1599 rad (-7.6 %)."

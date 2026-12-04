@@ -1,0 +1,72 @@
+schema: c2o.dependability.derate/1
+title: EOSAT-1 part stress on the unregulated bus (books/D4 H5 and Chapter 10)
+note: >
+  Derating input: the highest bus voltage any EOSAT-1 config defines, max(full-charge OCV,
+  over-voltage flag). Part ratings from the manufacturers' product pages as cited in D4
+  SOURCES_ch10 (TI INA226-Q1, INA228-Q1, INA901-SP, CSD19534Q5A; Frontgrade Gaisler GR712RC).
+  Assumptions A10-1 (theta 20 K/W) and A10-2 (GR712RC Tjmax 150 C) are D4's.
+standard: eee-inst-002
+environment:
+  bus_v_max:
+    dim: voltage
+    max: [{eosat1: subsystems/eps.yaml:battery.soc_100_v}, {eosat1: simulation.yaml:eps.bus_protection.ov_v}]
+  obc_alarm_hot:
+    dim: temperature
+    unit: degC
+    value: {eosat1: "subsystems/tcs.yaml:event_thresholds.temperature_alarm.obc[1]"}
+parts:
+  - ref: C-bus (63 V ceramic)
+    family: capacitor_ceramic
+    temperature: {ambient: "@obc_alarm_hot"}
+    rating: {voltage: "63 V"}
+    applied: {voltage: "@bus_v_max"}
+  - ref: INA226-Q1
+    family: microcircuit_linear
+    rating: {voltage: "36 V"}
+    applied: {voltage: "@bus_v_max"}
+    note: common-mode input on the bus; expected to fail (D4 Table 10.1)
+  - ref: INA228-Q1
+    family: microcircuit_linear
+    rating: {voltage: "85 V"}
+    applied: {voltage: "@bus_v_max"}
+  - ref: INA901-SP
+    family: microcircuit_linear
+    rating: {voltage: "65 V"}
+    applied: {voltage: "@bus_v_max"}
+  - ref: CSD19534Q5A heater switch
+    family: mosfet_power
+    rating: {vds: "100 V"}
+    applied: {vds: "@bus_v_max"}
+  - ref: GR712RC
+    family: microcircuit_digital
+    junction: {t_ref: "@obc_alarm_hot", power: "1.5 W", theta: "20 K/W", tjmax: "150 degC"}
+  - ref: CSD19534Q5A (ECSS)
+    standard: ecss-q-st-30-11c-r2
+    family: mosfet_power
+    rating: {vds: "100 V"}
+    applied: {vds: "@bus_v_max"}
+select:
+  - {name: bus ceramic (EEE-INST-002), family: capacitor_ceramic, applied: "@bus_v_max", temperature: {ambient: "60 degC"}}
+  - {name: bus ceramic (ECSS 60 C case), standard: ecss-q-st-30-11c-r2, family: capacitor_ceramic, applied: "@bus_v_max", temperature: {case: "60 degC"}}
+  - {name: bus ceramic (ECSS 95 C case), standard: ecss-q-st-30-11c-r2, family: capacitor_ceramic, applied: "@bus_v_max", temperature: {case: "95 degC"}}
+  - {name: bus ceramic (ECSS 105 C case), standard: ecss-q-st-30-11c-r2, family: capacitor_ceramic, applied: "@bus_v_max", temperature: {case: "105 degC"}}
+  - {name: bus tantalum at OBC alarm (EEE-INST-002), family: capacitor_tantalum_solid, applied: "@bus_v_max", temperature: {ambient: "@obc_alarm_hot"}}
+expect:
+  - {key: "env:bus_v_max", value: 34.0, abs: 1.0e-9, source: "D4 NUMBERS H5 (max(33.6, 34.0))"}
+  - {key: "min_rating:bus ceramic (EEE-INST-002)", value: 56.67, abs: 0.005, source: "D4 NUMBERS H5 (34.0 / 0.60)"}
+  - {key: "selected:bus ceramic (EEE-INST-002)", value: 63, abs: 0, source: "D4 NUMBERS H5"}
+  - {key: "ratio:bus ceramic (EEE-INST-002)", value: 0.54, abs: 0.005, source: "D4 NUMBERS H5 (stress ratio)"}
+  - {key: "allowed:bus ceramic (ECSS 95 C case)", value: 0.52, abs: 1.0e-9, source: "D4 NUMBERS ch. 10"}
+  - {key: "min_rating:bus ceramic (ECSS 95 C case)", value: 65.4, abs: 0.05, source: "D4 NUMBERS ch. 10"}
+  - {key: "selected:bus ceramic (ECSS 95 C case)", value: 100, abs: 0, source: "D4 NUMBERS ch. 10"}
+  - {key: "allowed:bus ceramic (ECSS 105 C case)", value: 0.44, abs: 1.0e-9, source: "D4 NUMBERS ch. 10"}
+  - {key: "min_rating:bus ceramic (ECSS 105 C case)", value: 77.3, abs: 0.05, source: "D4 NUMBERS ch. 10"}
+  - {key: "allowed:bus tantalum at OBC alarm (EEE-INST-002)", value: 0.50, abs: 1.0e-9, source: "D4 NUMBERS ch. 10"}
+  - {key: "min_rating:bus tantalum at OBC alarm (EEE-INST-002)", value: 68.0, abs: 0.05, source: "D4 NUMBERS ch. 10"}
+  - {key: "ratio:INA226-Q1:voltage", value: 0.944, abs: 5.0e-4, source: "D4 NUMBERS ch. 10 (Table 10.1)"}
+  - {key: "ratio:INA228-Q1:voltage", value: 0.400, abs: 5.0e-4, source: "D4 NUMBERS ch. 10 (Table 10.1)"}
+  - {key: "ratio:INA901-SP:voltage", value: 0.523, abs: 5.0e-4, source: "D4 NUMBERS ch. 10 (Table 10.1)"}
+  - {key: "ratio:CSD19534Q5A heater switch:vds", value: 0.34, abs: 0.005, source: "D4 NUMBERS ch. 10"}
+  - {key: "tj:GR712RC", value: 90.0, abs: 1.0e-9, source: "D4 NUMBERS ch. 10 (Tj at the 60 C alarm)"}
+  - {key: "tj_limit:GR712RC", value: 110.0, abs: 1.0e-9, source: "D4 NUMBERS ch. 10"}
+  - {key: "theta_max:GR712RC", value: 33.3, abs: 0.05, source: "D4 NUMBERS ch. 10"}

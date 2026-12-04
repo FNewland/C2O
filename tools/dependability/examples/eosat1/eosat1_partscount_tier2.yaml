@@ -1,0 +1,20 @@
+schema: c2o.dependability.partscount/1
+title: SpaceCDF Tier-2 heritage chain for EOSAT-1 (books/D4 Chapter 4 section 4D)
+note: >
+  The subsystem-level heritage rates of design/packages/spacecdf-agents/.../tier2/reliability.py
+  as copied by D4 analysis/ch04_prediction.py, summed as a parts count (one row per
+  subsystem). D4 uses it to show where a parametric shortcut departs from the block model.
+mission_time: {eosat1: subsystems/eps.yaml:array_losses.design_life_years}
+parts:
+  - {part: EPS, group: bus, lambda_per_1e6h: 2.5, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+  - {part: AOCS, group: bus, lambda_per_1e6h: 3.0, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+  - {part: TT&C, group: bus, lambda_per_1e6h: 1.5, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+  - {part: OBDH, group: bus, lambda_per_1e6h: 2.0, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+  - {part: TCS, group: bus, lambda_per_1e6h: 0.5, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+  - {part: propulsion, group: bus, lambda_per_1e6h: 4.0, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+  - {part: structure, group: bus, lambda_per_1e6h: 0.1, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+  - {part: payload, group: payload, lambda_per_1e6h: 3.0, source: "SpaceCDF tier2/reliability.py heritage rate (via D4 ch04 4D)"}
+expect:
+  - {key: per_1e6h, value: 16.6, abs: 1.0e-9, source: "D4 NUMBERS 4.12"}
+  - {key: mtbf_h, value: 60241, abs: 0.5, source: "D4 NUMBERS 4.12"}
+  - {key: R@3 yr, value: 0.646, abs: 5.0e-4, source: "D4 NUMBERS 4.12"}

@@ -1,0 +1,13 @@
+schema: c2o.data_manifest/1
+# Every table shipped with c2o_dvbud: file, source, licence, SHA-256 (TOOL_MAP principle 9).
+# The tool never downloads data at run time; a test checks every SHA-256 below.
+# The NRLMSIS 2.1 global-mean table and the solar-cycle model are not shipped here: they are
+# imported from SpaceCDF (design/packages/spacecdf-common, MIT) so both tools give one answer.
+tables:
+  exponential_cira72:
+    file: exponential_cira72.yaml
+    description: Piecewise exponential atmosphere 100-1000 km (base altitude, base density, scale height), mean solar activity, with the EOSAT-1 configuration's scale factors (mean 1.0, solar minimum 0.35, design 1.136)
+    source: "Vallado, Fundamentals of Astrodynamics and Applications, 4th ed. (2013), Table 8-4 (CIRA-72 / US Standard Atmosphere 1976 based); the values books/S5 analysis/ch05_lifetime.py carries; status C (book not open, not re-read in this pass)"
+    licence: "numerical values of a physical model, cited (facts); file MIT (this package)"
+    sha256: 1cc65364dcc50b8cef35ff53b85c86467374b5ed9f9679721d8f8a955a68d555
+    date: 2026-12-04

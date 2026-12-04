@@ -1,0 +1,34 @@
+schema: c2o.benchmark/1
+id: s8-n3-uplink-5deg-39p7
+title: 'EOSAT-1 uplink at 5 deg: 53 dBW ground EIRP, 3 dBi, T_sys 800 K, 4 kbit/s'
+method: c2o_sclink.benchfns:margin
+inputs:
+  el: 5 deg
+  freq: 2025 MHz
+  tx_power_dbw: 53.0
+  tx_gain_dbi: 0.0
+  g_t_dbk: null
+  rx_gain_dbi: 3.0
+  tsys: 800 K
+  alt: 513 km
+  r_earth: 6371 km
+  atm_zenith_db: 0.5
+  pol_db: 0.3
+  impl_db: 2.0
+  rate: 4 kbps
+  coding_gain_db: 0.0
+input_dims:
+  el: angle
+  freq: frequency
+  tsys: temperature
+  alt: length
+  r_earth: length
+  rate: data_rate
+output_unit: ''
+expected: 39.71
+tolerance:
+  abs: 0.005
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md N3 and
+  ch. 3 WE 3.6 (39.71 dB)
+status: consistency
+date_checked: '2026-12-04'

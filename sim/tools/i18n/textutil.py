@@ -38,7 +38,7 @@ IDENT_RE = re.compile(r"(?<![\w-])[A-Z][A-Z0-9_]{2,}(?![\w])")
 
 
 def identifiers(text: str, strong_only: bool = True) -> set[str]:
-    """Strong identifiers contain a digit or underscore (AOCS_SET_MODE, RW3, S15, GNG1103).
+    """Strong identifiers contain a digit or underscore (AOCS_SET_MODE, RW3, S15, ABC1234).
     Pure capitals (AOCS, SAFE) may be legitimately rendered (SCAO), so they are weak."""
     toks = set(IDENT_RE.findall(text or ""))
     strong = {t for t in toks if re.search(r"[\d_]", t)}

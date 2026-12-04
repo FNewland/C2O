@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: nist-pstar-al-threshold-2p5mm
+title: Proton energy that just crosses 2.5 mm Al (0.675 g/cm2), MeV, by inverting the PSTAR range (D3 5-5)
+method: c2o_radenv.validation:threshold_energy
+inputs: {prog: pstar, mat: Al, t_g_cm2: 0.675}
+expected: 21.9
+tolerance: {abs: 0.05}
+citation: "Berger, M. J., Coursey, J. S., Zucker, M. A., Chang, J., ESTAR, PSTAR and ASTAR (NIST SRD 124), PSTAR aluminium; consistency with books/D3 NUMBERS 5-5 (21.9 MeV, checked there by integrating dE/dx)"
+url: https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+date_checked: 2026-12-01
+status: V

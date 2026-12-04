@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: erau-ex10-burn-final-mass
+title: "Rocket equation: same burn, final mass (mass flow 20.39 kg/s)"
+method: c2o_dvbud.benchfns:final_mass_constant_thrust
+inputs: {m0: "10000 kg", thrust: "50000 N", isp_s: 250, t: "100 s"}
+input_dims: {m0: mass, thrust: force, t: time}
+output_unit: kg
+expected: 7961
+tolerance: {abs: 1}
+citation: "Leishman, J. G., Introduction to Aerospace Flight Vehicles, Embry-Riddle Aeronautical University (Eagle Pubs), open textbook CC BY-NC-ND 4.0, chapter 'Worked Examples: Rockets and Spacecraft Performance'; values cited, text not reproduced, Example 10 (final mass 7,961 kg)"
+url: https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/spacecraft-performance/
+date_checked: 2026-12-04
+status: V
+note: "The tool gives 7960.6 kg."

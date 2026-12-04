@@ -1,0 +1,26 @@
+schema: c2o.compliance.casualty/1
+title: EOSAT-1 re-entry casualty, survivors of the heating x0.6 sensitivity case (books/L2 Chapter 8)
+note: >-
+  At nominal heating no EOSAT-1 part survives L2's demise screen (casualty expectation 0).
+  With the heat input x0.6 the four steel flywheels survive (X-5: 0.10 kg each, radius from
+  aocs.yaml rotor_inertia_kgm2 5.2e-5 = m r^2 / 2, so r = 32.249 mm). This case carries those
+  survivors as the conservative evidence row. The survivor list is an engineering estimate
+  until DAS or DRAMA/SARA is run.
+inclination: {eosat1: "orbit.yaml:inclination_deg"}
+population: {model: world_mean}
+fragments:
+  - name: reaction-wheel flywheel X-5
+    n: 4
+    mass: "0.10 kg"
+    shape: disc
+    radius: "32.249 mm"
+    material_density: "7900 kg/m^3"
+spacecdf_components:
+  - {name: "reaction wheel (steel flywheel)", mass_kg: 0.10, quantity: 4}
+  - {name: "propellant tank (aluminium)", mass_kg: 0.18, quantity: 1}
+  - {name: "magnetorquer", mass_kg: 0.03, quantity: 3}
+reproduce:
+  - {path: casualty_area_m2, value: 1.6526, abs: 0.00005, source: "L2 Chapter 8, heating x0.6 A_c"}
+  - {path: casualty_expectation, value: 2.66e-5, rel: 0.002, source: "L2 Chapter 8, heating x0.6 E_c"}
+  - {path: "fragments.reaction-wheel flywheel X-5.impact_energy_j", value: 43.7, abs: 0.05, source: "L2 Chapter 8, 43.7 J"}
+  - {path: population_density_km2, value: 16.08, abs: 0.005, source: "L2 Chapter 8 population assumption"}

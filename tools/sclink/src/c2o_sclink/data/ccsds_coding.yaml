@@ -1,0 +1,20 @@
+schema: c2o.sclink.coding_table/1
+# Coding gains at a decoded bit error rate of 1e-5 against uncoded BPSK/QPSK on the AWGN
+# channel, as CCSDS states them. Gains, not absolute Eb/N0: the tool subtracts them from the
+# uncoded requirement (9.59 dB by the closed form at 1e-5). Values are cited, not derived.
+document: "CCSDS 130.1-G-3, TM Synchronization and Channel Coding - Summary of Concept and Rationale, Green Book, Issue 3, June 2020 (Editorial Change 1, October 2024)"
+url: https://public.ccsds.org/Pubs/130x1g3e1.pdf
+date_checked: 2026-12-04
+codes:
+  NONE:
+    gain_db: 0.0
+    source: "uncoded"
+    status: V
+  CONV:
+    gain_db: 5.5
+    source: "CCSDS 130.1-G-3 section 3.3.3: the r = 1/2, K = 7 convolutional code 'offers a coding gain of about 5.5 dB over an uncoded system at decoded BER of 10^-5'"
+    status: V
+  CONV_RS:
+    gain_db: 7.5
+    source: "CCSDS 130.1-G-3 section 3.3.3: concatenation with RS(255,223) 'results in an additional 2.0 dB of coding gain' (5.5 + 2.0 dB)"
+    status: V

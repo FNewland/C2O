@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: s8-e5-sensitivity-124p86
+title: 'E5 receiver sensitivity: T_A 290 K, 0.5 dB feed, NF 3.5 dB, 4 kbit/s, 9.6 dB'
+method: c2o_sclink.benchfns:sensitivity
+inputs:
+  t_ant: 290 K
+  feed_loss_db: 0.5
+  nf_db: 3.5
+  rate: 4 kbps
+  ebn0_db: 9.6
+input_dims:
+  t_ant: temperature
+  rate: data_rate
+output_unit: ''
+expected: -124.86
+tolerance:
+  abs: 0.01
+citation: consistency with Newland, F., Spacecraft Communications (open space book series S8, CC BY 4.0), NUMBERS.md ch. 6
+  (-124.86 dBm) and EOSAT1_EXTENSIONS E5
+status: consistency
+date_checked: '2026-12-04'
+note: S8 uses k = -228.6 dBW/(K Hz); the tool uses the exact -228.5991, 0.0009 dB higher (-124.855 dBm against the book's
+  -124.856).

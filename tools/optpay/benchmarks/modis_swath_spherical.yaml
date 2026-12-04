@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: modis-swath-spherical
+title: MODIS swath, +-55 deg scan from 705 km, spherical Earth R = 6371 km
+method: c2o_optpay.benchfns:swath_spherical_scan_m
+inputs:
+  alt_m: 705 km
+  half_scan_rad: 55 deg
+  r_earth_m: 6371 km
+input_dims:
+  alt_m: length
+  half_scan_rad: angle
+  r_earth_m: length
+output_unit: km
+expected: 2330.0
+tolerance:
+  rel: 0.005
+citation: 'NASA GSFC, MODIS Design page: ''A +-55-degree scanning pattern at the EOS orbit of 705 km achieves a
+  2,330-km swath''; MODIS Specifications page (2330 km cross track, 705 km)'
+url: https://modis.gsfc.nasa.gov/about/design.php
+date_checked: '2026-12-04'
+status: V
+note: Spherical route gives 2328.5 km; the flat-Earth formula would give 2014 km, so this case separates the two.
+  Tolerance 0.5 % covers the 10 km rounding and the Earth-radius choice.

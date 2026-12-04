@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: vswr-2-mismatch-0p512
+title: Mismatch loss at VSWR 2.0
+method: c2o_sclink.benchfns:mismatch
+inputs:
+  vswr: 2.0
+output_unit: ''
+expected: 0.512
+tolerance:
+  abs: 0.001
+citation: closed form -10 log(1 - |Gamma|^2), |Gamma| = 1/3; S8 NUMBERS ch. 8 (0.512 dB)
+status: closed form
+date_checked: '2026-12-04'

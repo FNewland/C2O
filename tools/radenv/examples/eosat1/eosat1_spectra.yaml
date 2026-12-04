@@ -1,0 +1,16 @@
+schema: c2o.radenv.spectra/1
+title: EOSAT-1 trapped and solar-proton environment (books/D3 Ch. 3, 4 and 6)
+# Orbit: the TLE of sim/configs/eosat1/orbit.yaml (shipped AP-8/AE-8 and L tables).
+environment:
+  t0_year: 2026.64            # TLE epoch 2026-08-20 as a decimal year (D3 Ch. 3, 6)
+  proton_model: AP8MIN
+  electron_model: AE8MAX
+cases:
+  - {years: {eosat1: subsystems/eps.yaml:array_losses.design_life_years}, confidence: 0.95}   # 3-yr design life
+  - {years: "2 yr", confidence: 0.95}     # active phase (prop.yaml dV budget comment)
+  - {years: "2 yr", confidence: 0.90}
+models: [AP8MIN, AP8MAX, AE8MIN, AE8MAX]
+report_energies_p: ["1 MeV", "10 MeV", "30 MeV", "50 MeV", "100 MeV", "200 MeV", "300 MeV"]
+report_energies_e: ["0.1 MeV", "0.5 MeV", "1 MeV", "2 MeV", "3 MeV", "5 MeV"]
+report_energies_solar: ["1 MeV", "10 MeV", "30 MeV", "50 MeV", "100 MeV", "300 MeV"]
+checks: {table_i4_tol_pct: 1.0}

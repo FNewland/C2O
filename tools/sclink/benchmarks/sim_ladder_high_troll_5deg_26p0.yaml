@@ -1,0 +1,21 @@
+schema: c2o.benchmark/1
+id: sim-ladder-high-troll-5deg-26p0
+title: EOSAT-1 HIGH (128 kbit/s) at Troll, 5 deg, Earth radius 6378.137 km
+method: c2o_sclink.benchfns:eosat1_margin
+inputs:
+  el: 5 deg
+  station: Troll
+  tier: HIGH
+  earth_radius: 6378.137 km
+input_dims:
+  el: angle
+  earth_radius: length
+output_unit: ''
+expected: 26.0
+tolerance:
+  abs: 0.05
+citation: consistency with sim/tools/link_budget_ladder.py (26.0 dB worst case), sim/docs/LINK_BUDGET_AND_RATES.md and manual/05_ttc.md
+  section 3.2; all 60 printed values are compared by c2o-sclink crosscheck
+status: consistency
+note: The simulator prints one decimal; the tolerance is that rounding.
+date_checked: '2026-12-04'

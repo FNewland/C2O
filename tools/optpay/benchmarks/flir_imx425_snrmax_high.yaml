@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: flir-imx425-snrmax-high
+title: FLIR BFS-U3-17S7 (Sony IMX425) EMVA 1288 SNRmax, high gain (saturation 19557.10 e-, dark noise 4.69 e-)
+method: c2o_optpay.benchfns:snr_max_db
+inputs:
+  full_well_e: 19557.1
+  read_noise_e: 4.69
+output_unit: ''
+expected: 42.91
+tolerance:
+  abs: 0.01
+citation: 'Teledyne FLIR, Blackfly S BFS-U3-17S7 EMVA 1288 Imaging Performance table (mono, high gain: saturation
+  capacity 19557.10 e-, temporal dark noise 4.69 e-, SNR max 42.91 dB)'
+url: https://softwareservices.flir.com/BFS-U3-17S7/latest/EMVA/EMVA.html
+date_checked: '2026-12-04'
+status: V
+note: The tool's SNR at full well with the dark noise included is 42.908 dB; EMVA Eq. 55 (sqrt of the saturation
+  capacity) gives 42.913 dB.

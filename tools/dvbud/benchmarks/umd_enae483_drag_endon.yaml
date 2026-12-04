@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: umd-enae483-drag-endon
+title: "Drag force, same orbit, C_D 4, A 63.617 m2 (end-on cylinder)"
+method: c2o_dvbud.benchfns:drag_force
+inputs: {rho: "1.3109e-10 kg/m3", v: "7784 m/s", cd: 4.0, area: "63.617 m2"}
+input_dims: {rho: density, v: velocity, area: area}
+output_unit: N
+expected: 1.011
+tolerance: {rel: 0.005}
+citation: "Akin, D. L., ENAE 483/788D, University of Maryland, Fall 2024, Lecture 05 problem solutions, Problem 2 (D = 1.011 N); values cited"
+url: https://spacecraft.ssl.umd.edu/academics/483F24/483F24L05.environ/483F24L05.probs_solns.pdf
+date_checked: 2026-12-04
+status: V
+note: "The tool gives 1.0106 N."

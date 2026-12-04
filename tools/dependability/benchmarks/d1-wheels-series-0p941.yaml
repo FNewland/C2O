@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: d1-wheels-series-0p941
+title: Three wheels in series, R = 0.98 each
+method: c2o_dependability.benchfns:series_identical
+inputs:
+  r: 0.98
+  n: 3
+expected: 0.941
+tolerance:
+  abs: 0.0005
+citation: Newland, F., Concurrent Spacecraft Design (open space book series D1, CC BY 4.0), ch. 15 section 15.4.6 worked example
+  'reaction-wheel redundancy'; books/D1-concurrent-spacecraft-design/chapters/15_risk_interfaces_fmeca.md (0.941)
+status: V
+note: Published to three decimals; computed 0.941192. D1 file read locally 2026-12-04.
+date_checked: '2026-12-04'

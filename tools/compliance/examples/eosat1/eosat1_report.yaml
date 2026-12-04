@@ -1,0 +1,29 @@
+schema: c2o.compliance.report/1
+title: EOSAT-1 debris-mitigation compliance evidence (ISED, ESA, IADC, FCC)
+note: >-
+  The evidence table books/L2 Table 4.2 and L1 (ISED filing) need. Lifetime: disposal orbit
+  513 x 390 km after the NOM-014 burns, deterministic cases and the solar-cycle ensemble.
+  Casualty: the conservative heating x0.6 survivors. Collision: books/L2 Chapter 9 fluxes.
+  Passivation probability is not declared, so its row stays open (L2 Table 4.2).
+mission:
+  name: EOSAT-1
+  apogee: {eosat1: "orbit.yaml:altitude_km"}
+  operations: "2 yr"
+rule_sets: [ised, esa, iadc, fcc]
+lifetime: {case: eosat1_lifetime_solar_cycle.yaml, orbit: disposal, natural_orbit: natural}
+casualty: {case: eosat1_casualty.yaml}
+collision: {case: eosat1_collision.yaml}
+declared:
+  disposal_probability: {value: 0.92, source: "books/L2 EOSAT1_EXTENSIONS X-6 [EXTENSION], pending D4 FMECA"}
+  smallest_dimension: {value: {eosat1: "geometry.yaml:bus.size_m[0]"}, source: "geometry.yaml bus.size_m (0.100 m)"}
+  collision_avoidance_capability: {value: true, source: "prop.yaml monopropellant thruster (LMP-103S/ADN class); CAM allocation 0.6 m/s"}
+spacecdf:
+  altitude: {eosat1: "orbit.yaml:altitude_km"}
+  mass: {eosat1: "subsystems/prop.yaml:sc_dry_mass_kg"}
+  launch_year: 2026.64
+  operations: "2 yr"
+  has_propulsion: true
+  bus_area: "0.07 m^2"
+  smallest_dimension: "10 cm"
+reproduce:
+  - {path: summary.FAIL, value: 0, abs: 0}

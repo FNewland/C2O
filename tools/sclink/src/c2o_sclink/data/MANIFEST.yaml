@@ -1,0 +1,11 @@
+schema: c2o.data_manifest/1
+# Every table shipped with c2o_sclink: file, source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9).
+tables:
+  ccsds_coding:
+    file: ccsds_coding.yaml
+    description: Coding gains at BER 1e-5 against uncoded BPSK for the CCSDS r = 1/2 K = 7 convolutional code and its concatenation with RS(255,223)
+    source: "CCSDS 130.1-G-3 (June 2020, EC1 October 2024) section 3.3.3; https://public.ccsds.org/Pubs/130x1g3e1.pdf (read 2026-12-04)"
+    licence: "CCSDS documents are freely available; two numbers cited, no text or figure reproduced"
+    sha256: 7d5a6b85020c2c31c2c795d2fe211b8fc82d835884914c868d785a9dd3933453
+    date: 2026-12-04

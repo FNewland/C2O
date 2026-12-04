@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: d4-tier2-chain-r3y-0p646
+title: SpaceCDF Tier-2 heritage chain for EOSAT-1, R(3 y)
+method: c2o_dependability.benchfns:case_number
+inputs:
+  case: eosat1_partscount_tier2.yaml
+  key: R@3 yr
+expected: 0.646
+tolerance:
+  abs: 0.0005
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md 4.12 (16.6 per 1e6 h, MTBF 60 241 h, R(3 y) 0.646)
+status: consistency
+date_checked: '2026-12-04'

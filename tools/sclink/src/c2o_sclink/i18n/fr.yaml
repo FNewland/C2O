@@ -1,0 +1,81 @@
+sclink.checks: Vérifications
+sclink.pass: conforme
+sclink.fail: ÉCHEC
+sclink.result: Résultat
+sclink.methods: Méthodes utilisées
+sclink.status.benchmarked: validée par un cas de référence (voir VALIDATION.md)
+sclink.status.estimate: estimation d'ingénierie (aucun cas de référence ouvert réussi pour l'instant)
+sclink.estimate_note: "Estimation d'ingénierie : les méthodes {methods} n'ont aucun cas de référence ouvert réussi; leurs valeurs ne peuvent pas clore un élément de vérification."
+sclink.engineering_estimate: "estimation d'ingénierie : méthode sans cas de référence réussi"
+sclink.numbers_written: "Lignes NUMBERS écrites dans {path}"
+sclink.figure_written: "figure écrite dans {path}"
+sclink.title.budget: Bilan de liaison
+sclink.title.antenna: Diagrammes d'antenne
+sclink.title.volume: Passages et volume de données
+sclink.title.stats: Marge de liaison statistique
+sclink.h.elevation: Élévation (deg)
+sclink.h.station: Station sol
+sclink.h.range: Distance oblique (km)
+sclink.h.line: "Tableau de contrôle du bilan : {station}, {tier}, {el} deg"
+sclink.h.value: Valeur
+sclink.h.unit: Unité
+sclink.h.antenna: Antenne
+sclink.h.kind: Type
+sclink.h.d_num: Directivité, calcul numérique (dBi)
+sclink.h.d_closed: Directivité, forme analytique (dBi)
+sclink.h.hpbw: Ouverture à mi-puissance (deg)
+sclink.h.rr: Résistance de rayonnement (ohm)
+sclink.h.threshold: Seuil de gain (dBi)
+sclink.h.fraction: Fraction de la sphère sous le seuil
+sclink.h.min_gain: Gain minimal (dBi)
+sclink.h.passes: Passages complets
+sclink.h.mean_pass: Passage moyen (s)
+sclink.h.max_el: Élévation maximale (deg)
+sclink.h.mb_day: Volume (Mo/jour)
+sclink.h.quantity: Grandeur
+sclink.h.value_db: Marge (dB)
+sclink.dct.eirp: PIRE
+sclink.dct.range: Distance oblique
+sclink.dct.fspl: Affaiblissement en espace libre
+sclink.dct.atm: Affaiblissement atmosphérique
+sclink.dct.pol: Perte de polarisation
+sclink.dct.point: Perte de pointage
+sclink.dct.impl: Perte de mise en œuvre
+sclink.dct.gt: G/T en réception
+sclink.dct.k: Constante de Boltzmann (-k)
+sclink.dct.cn0: C/N0
+sclink.dct.rate: Débit
+sclink.dct.ebn0: Eb/N0
+sclink.dct.req: Eb/N0 requis (après gain de codage)
+sclink.dct.margin: Marge
+sclink.dct.prx: Puissance reçue à l'accès de l'antenne
+sclink.s.design: Marge nominale
+sclink.s.worst: Pire cas (toutes les tolérances défavorables)
+sclink.s.rss: Marge nominale moins la somme quadratique des tolérances défavorables
+sclink.s.mean: Moyenne
+sclink.s.sigma: Écart type
+sclink.s.mean_n: "Moyenne moins {n} sigma"
+sclink.s.mc: "Centile Monte-Carlo à {n} sigma"
+sclink.chk.min_margin: "chaque station, palier et élévation garde au moins {req} dB"
+sclink.chk.min_margin_detail: "pire cas {m} dB ({s}, {tier}, {el} deg)"
+sclink.chk.published: "marge publiée reproduite : {st}, {tier}, {el}"
+sclink.chk.published_detail: "{got} dB contre {ref} dB (tolérance {tol} dB; {src})"
+sclink.chk.passes: nombre de passages complets reproduit
+sclink.chk.passes_detail: "{got} contre {ref} ({src})"
+sclink.chk.volume: le volume quotidien couvre le besoin
+sclink.chk.volume_detail: "{got} Mo par jour contre {need} Mo"
+sclink.chk.criterion: "critère statistique : la moyenne moins {n} sigma est d'au moins 0 dB"
+sclink.err.unit: "{key} : indiquer une unité (par exemple \"{value} MHz\", \"{value} W\", \"{value} deg\")"
+sclink.err.link_missing: "la liaison exige {keys}, ou from_eosat1"
+sclink.err.uplink_inputs: "from_eosat1: uplink exige uplink: {ground_eirp_dbw: ..., tsys: \"... K\"}; ni l'une ni l'autre ne figure dans sim/configs/eosat1 (manual/05_ttc.md, section 3.1, donne 53 dBW et 800 K)"
+sclink.err.orbit: "indiquer orbit: {altitude: \"... km\"} ou from_eosat1"
+sclink.err.tiers: "indiquer tiers: [{name, rate, coding_gain_db}] ou from_eosat1"
+sclink.err.volume_eosat1: "un cas de volume exige from_eosat1 (le TLE et la géométrie des stations viennent de sim/configs/eosat1)"
+sclink.err.stats_design: "indiquer design_margin_db ou from_budget"
+sclink.axis.elevation: Élévation (deg)
+sclink.axis.margin: Marge de liaison (dB)
+sclink.axis.theta: Angle par rapport à l'axe de l'antenne (deg)
+sclink.axis.gain: Gain (dBi)
+sclink.h.tier: Palier
+sclink.h.gain: Gain vers la station (dBi)
+sclink.h.margin: Marge avec le diagramme (dB)

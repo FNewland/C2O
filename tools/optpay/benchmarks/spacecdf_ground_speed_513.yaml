@@ -1,0 +1,18 @@
+schema: c2o.benchmark/1
+id: spacecdf-ground-speed-513
+title: Sub-satellite ground speed at 513 km against SpaceCDF ground_speed_km_s
+method: c2o_optpay.benchfns:ground_speed_m_s
+inputs:
+  alt_m: 513 km
+  r_earth_m: 6371 km
+input_dims:
+  alt_m: length
+  r_earth_m: length
+output_unit: km/s
+expected: 7.042311002405288
+tolerance:
+  abs: 1.0e-09
+citation: consistency with design/packages/spacecdf-common physics/payload_sizing.py ground_speed_km_s(513) (MIT;
+  same GM and R)
+date_checked: '2026-12-04'
+status: consistency

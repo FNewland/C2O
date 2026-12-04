@@ -1,0 +1,74 @@
+radenv.checks: Vérifications
+radenv.pass: conforme
+radenv.fail: ÉCHEC
+radenv.result: Résultat
+radenv.methods: Méthodes et état de la validation
+radenv.status.validated: validée
+radenv.status.engineering estimate: estimation d'ingénierie
+radenv.status.reference code: code de référence
+radenv.estimate_note: "Les lignes issues d'une méthode marquée « estimation d'ingénierie » n'ont pas encore de cas de référence publié réussi et ne peuvent pas clore un point de vérification (principe 6 de TOOL_MAP)."
+radenv.numbers_written: "Lignes NUMBERS écrites dans {path}"
+radenv.figure_written: "figure écrite dans {path}"
+radenv.validation_written: "VALIDATION.md écrit dans {path}"
+radenv.irbem_missing: "IRBEM n'est pas installé (pip install c2o-radenv[irbem]) ; {what} en a besoin."
+radenv.data.ok: somme de contrôle conforme
+radenv.data.bad: SOMME DE CONTRÔLE DIFFÉRENTE
+radenv.data.refreshed: "{name} régénéré ; nouvelle empreinte SHA-256 {sha} (mettre MANIFEST.yaml à jour à la main)"
+radenv.check.esp_i4: "Le modèle ESP reproduit le tableau I-4 de l'ECSS-E-ST-10-04C Rev.1"
+radenv.check.esp_i4.detail: "écart maximal {err} % (tolérance {tol} %)"
+radenv.check.rdm: "RDM >= {rdm_req} pour un composant de {rating_krad} krad ({what})"
+radenv.check.rdm.detail: "RDM {rdm} = {rating} / {dose} rad (ECSS-E-ST-10-12C 5.2)"
+radenv.check.sector_bound: "{case} : dose sectorielle inférieure à la sphère pleine au trajet le plus mince"
+radenv.check.sector_bound.detail: "{sector} <= {bound} rad"
+radenv.check.sector_rays: "{case} : résultat à 1800 rayons à moins de 1 % du résultat à {n} rayons"
+radenv.check.sector_rays.detail: "{d1800} contre {dn} rad"
+radenv.check.ratio_band: "{ref} / {this} dans [{lo}, {hi}]"
+radenv.check.ratio_band.detail: "{ref_v} / {v} = {ratio}"
+radenv.col.case: cas
+radenv.col.basis: base
+radenv.col.values: valeurs
+radenv.col.method: méthode
+radenv.col.depth_mm: profondeur (mm Al)
+radenv.col.trapped_p_rad: protons piégés (rad)
+radenv.col.trapped_e_rad: électrons piégés (rad)
+radenv.col.solar_p_rad: protons solaires (rad)
+radenv.col.brems_rad: rayonnement de freinage (rad)
+radenv.col.sphere_total_rad: sphère pleine, total (rad)
+radenv.col.slab_rad: plaque semi-infinie (rad)
+radenv.col.sector_rad: dose sectorielle (rad)
+radenv.col.walls_rad: parois seules (rad)
+radenv.col.sphere_min_rad: sphère au trajet le plus mince (rad)
+radenv.col.min_path_mm: trajet le plus mince (mm Al)
+radenv.col.rays_below: "rayons sous le seuil (%) / leur part de dose (%)"
+radenv.col.rays_1800_rad: 1800 rayons (rad)
+radenv.col.term: terme
+radenv.col.spectrum: spectre
+radenv.col.rate_bit_day: taux (bit⁻¹ jour⁻¹)
+radenv.col.upsets_day: basculements par jour
+radenv.col.item: élément
+radenv.col.ddd_mev_g: DDD ou TNID (MeV/g)
+radenv.col.phi_1mev: fluence d'électrons de 1 MeV (cm⁻²)
+radenv.col.remaining: facteur de puissance restante
+radenv.col.configured: facteur de la configuration
+radenv.axis.depth: Profondeur d'aluminium (mm)
+radenv.axis.dose: Dose dans le Si (rad)
+radenv.axis.energy: Énergie (MeV)
+radenv.axis.flux: Flux intégral > E (cm⁻² s⁻¹)
+radenv.legend.total: total
+radenv.legend.p: protons piégés
+radenv.legend.e: électrons piégés
+radenv.legend.s: protons solaires
+radenv.legend.brem: rayonnement de freinage
+radenv.range.title: "Parcours CSDA et seuil"
+radenv.esp.title: "Fluence de protons solaires ESP"
+radenv.basis.range_energy: "tableaux publiés NIST PSTAR/ESTAR (cas de référence nist_*)"
+radenv.basis.let_charge: "ECSS-E-HB-10-12A, éq. 15, 22,5 MeV/pC"
+radenv.basis.trapped_spectra: "sortie des modèles AP-8/AE-8 par IRBEM ; comparaison SPENVIS (cas R2 de l'annexe C de D3) à faire"
+radenv.basis.esp: "ECSS-E-ST-10-04C Rev.1, tableau I-4"
+radenv.basis.cutoff: "ECSS-E-ST-10-04C Rev.1, éq. B-14, et formule de rigidité de SPENVIS"
+radenv.basis.dose_csda_protons: "SHIELDOSE-2 v2.10 exécuté sur les mêmes spectres, à moins de 10 %"
+radenv.basis.dose_csda_total: "terme des électrons prudent : total CSDA = 1,35 x SHIELDOSE-2 à 2,5 mm Al (VALIDATION.md)"
+radenv.basis.dose_shieldose2: "SHIELDOSE-2 v2.10 (Seltzer 1994) par IRBEM ; aucun cas numérique publié"
+radenv.basis.sector: "cas limites seulement (angles solides, coque uniforme, convergence selon le nombre de rayons)"
+radenv.basis.see: "section efficace en échelon (forme fermée) et Monte-Carlo seulement ; cas CREME96/OMERE (R13 de D3) à faire"
+radenv.basis.ddd: "tableaux NIEL reproduits ; cas de cellule solaire OMERE (R15 de D3) à faire"

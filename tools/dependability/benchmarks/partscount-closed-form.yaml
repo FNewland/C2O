@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: partscount-closed-form
+title: 'Parts count: 10 x 1 FIT + 2 x 20 FIT x pi_Q 2 = 90 FIT'
+method: c2o_dependability.benchfns:partscount_fit
+inputs:
+  rows:
+  - part: R
+    quantity: 10
+    fit: 1
+    source: test
+  - part: U
+    quantity: 2
+    fit: 20
+    pi:
+      pi_Q: 2
+    source: test
+expected: 90.0
+tolerance:
+  abs: 1.0e-09
+citation: 'closed form: sum of N lambda pi (MIL-HDBK-217F Notice 2 section 5 form)'
+status: closed form
+date_checked: '2026-12-04'

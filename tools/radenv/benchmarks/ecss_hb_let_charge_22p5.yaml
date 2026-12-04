@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: ecss-hb-let-charge-22p5
+title: Energy per collected charge in Si, MeV/pC (3.6 eV per pair)
+method: c2o_radenv.validation:mev_per_pc
+inputs: {}
+expected: 22.5
+tolerance: {rel: 0.005}
+citation: "ECSS-E-HB-10-12A (17 December 2010), eq. 15: 22.5 MeV/pC; as read by books/D3 (NUMBERS 5-14, Appendix C R6)"
+url: https://ecss.nl/hbstms/ecss-e-hb-10-12a-calculation-of-radiation-and-its-effects-and-margin-policy-handbook/
+date_checked: 2026-12-01
+status: V
+note: "Computed 22.47 MeV/pC."

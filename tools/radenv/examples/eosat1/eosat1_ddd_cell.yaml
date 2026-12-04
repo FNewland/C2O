@@ -1,0 +1,18 @@
+schema: c2o.radenv.ddd/1
+title: EOSAT-1 solar-cell displacement damage and imager DDEF (books/D3 Ch. 8)
+environment: {t0_year: 2026.64}
+cases:
+  - {years: "3 yr", confidence: 0.95}
+  - {years: "2 yr", confidence: 0.95}
+cell:
+  name: AZUR SPACE 3G30-Advanced CIC
+  source: "AZUR data sheet DB 00010893-02 (2026), as read by books/D3 Ch. 8"
+  material: GaAs
+  coverglass: "100 um Pyrex"         # ceria-doped borosilicate stood in by NIST Pyrex [ASSUMPTION D3]
+  rear: "0.625 g/cm2"                # wing substrate, Al-equivalent [ASSUMPTION D3]
+  datasheet:
+    fluence_cm2: [0, 5.0e+13, 2.5e+14, 5.0e+14, 1.0e+15, 1.0e+16]
+    vmp: [2400, 2326, 2287, 2251, 2220, 2117]
+    imp: [1170, 1163, 1161, 1157, 1124, 835]
+compare: {annual_degradation: {eosat1: subsystems/eps.yaml:array_losses.annual_degradation}, label: eps.yaml}
+detector: {material: Si, depths: ["2.5 mm Al", "5 mm Al", "10 mm Al"], reference_energies: [10, 50]}

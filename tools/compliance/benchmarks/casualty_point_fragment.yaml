@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: casualty-point-fragment-limit
+title: "Casualty area of one vanishingly small fragment = human cross-section 0.36 m2"
+kind: closed form
+method: c2o_compliance.benchfns:casualty_area_of
+inputs: {areas_m2: [0.0]}
+output_unit: ""
+expected: 0.36
+tolerance: {abs: 1.0e-12}
+citation: "NASA-HDBK-8719.14 4.8.2.1: A_c = (sqrt(A) + 0.6 m)^2, 0.6 m = sqrt of the 0.36 m2 cross-section of a standing person; ESSB-ST-U-004"
+url: https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/1/nasa-hdbk-871914_baseline_with_change_1.pdf
+date_checked: 2026-12-04
+status: V

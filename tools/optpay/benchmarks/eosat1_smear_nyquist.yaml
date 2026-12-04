@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: eosat1-smear-nyquist
+title: EOSAT-1 smear MTF at Nyquist (4.098 ms at the 513 km matched rate, 0.864 px)
+method: c2o_optpay.benchfns:mtf_smear
+inputs:
+  nu_px: 0.5
+  smear_px: 0.8643746636675164
+output_unit: ''
+expected: 0.72
+tolerance:
+  abs: 0.0005
+citation: consistency with books/P1-optical-payloads/NUMBERS.md H4 (0.864 px -> 0.720)
+date_checked: '2026-12-04'
+status: consistency

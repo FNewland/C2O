@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: collision-poisson-closed-form
+title: "Expected impacts N = F A t = 1 (F 0.01 per m2 per yr, 10 m2, 10 yr): P = 1 - exp(-1)"
+kind: closed form
+method: c2o_compliance.benchfns:poisson_probability
+inputs: {flux_per_m2_yr: 0.01, area_m2: "10 m^2", duration_s: "10 yr"}
+input_dims: {area_m2: area, duration_s: time}
+output_unit: ""
+expected: 0.6321205588
+tolerance: {abs: 1.0e-9}
+citation: "NASA-HDBK-8719.14 4.6.4.1 eq. 4-6-1 (N = sum of flux x area x time over regions); Poisson probability of at least one impact 1 - exp(-N)"
+url: https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/1/nasa-hdbk-871914_baseline_with_change_1.pdf
+date_checked: 2026-12-04
+status: closed form

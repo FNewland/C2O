@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: closed-form-see-step
+title: Thin-plate heavy-ion rate, unit step cross section L0 = 10, beam L = 5 (per unit omni flux)
+method: c2o_radenv.validation:step_rate
+inputs: {L: 5.0, L0: 10.0}
+expected: 0.125
+tolerance: {rel: 1.0e-4}
+citation: "closed form s0/2 (L/L0)^2 for an isotropic flux on a thin plate (ECSS-E-HB-10-12A eq. 16 effective-LET law); books/D3 Appendix C R10"
+url: ""
+date_checked: 2026-12-04
+status: closed form

@@ -1,0 +1,13 @@
+schema: c2o.sclink.budget/1
+title: EOSAT-1 uplink with the E5 receiver noise chain (books/S8 WE 3.2, 3.6; Ch. 6)
+note: >
+  S8 extension E5: antenna temperature 290 K, front-end loss 0.5 dB, receiver noise
+  figure 3.5 dB; T_sys referred to the antenna port (728.4 K) with the 3.0 dBi patch.
+from_eosat1: uplink
+uplink: {ground_eirp_dbw: 53.0, tsys: "800 K"}
+link:
+  rx: {gain_dbi: 3.0, noise: {t_ant: "290 K", feed_loss_db: 0.5, nf_db: 3.5, plane: port}}
+elevations: ["5 deg"]
+checks:
+  published:
+    - {elevation: "5 deg", tier: TC, margin_db: 40.12, tol_db: 0.005, source: "S8 NUMBERS ch. 3 WE 3.6 (E5 T_sys at the port)"}

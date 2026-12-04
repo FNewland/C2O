@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: d4-eosat1-fmeca-critical-17
+title: 'EOSAT-1 FMECA: critical items (27 rows)'
+method: c2o_dependability.benchfns:case_number
+inputs:
+  case: eosat1_fmeca.yaml
+  key: n_critical
+expected: 17
+tolerance:
+  abs: 0
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md ch. 5 (17 critical items) and Appendix B Table
+  B.1
+status: consistency
+date_checked: '2026-12-04'

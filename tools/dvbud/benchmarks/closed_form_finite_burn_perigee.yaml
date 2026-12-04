@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: closed-form-finite-burn-perigee-449s
+title: "Perigee-lowering loss of a 449.5 s tracking burn at 513 km: (1 - sinc)/2"
+method: c2o_dvbud.benchfns:perigee_loss_pct
+inputs: {t: "449.5 s", alt: "513 km"}
+input_dims: {t: time, alt: length}
+output_unit: ""
+expected: 0.51
+tolerance: {abs: 0.005}
+citation: "closed form; books/S5 NUMBERS 9-23 (Cowell integration 0.51 %); the tests repeat the integration"
+date_checked: 2026-12-04
+status: closed form

@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: imatest-diffraction-mtf90
+title: Diffraction MTF of a circular aperture at f90 = 0.0786 / (lambda N)
+method: c2o_optpay.benchfns:mtf_diffraction_s
+inputs:
+  s: 0.0786
+output_unit: ''
+expected: 0.9
+tolerance:
+  abs: 0.002
+citation: Imatest, 'Diffraction and optimum aperture' (f90 = 0.0786/(lambda N))
+url: https://www.imatest.com/docs/diffraction-and-optimum-aperture/
+date_checked: '2026-12-04'
+status: V

@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: casualty-hst-hdbk-8719-14
+title: "Hubble Space Telescope uncontrolled re-entry: casualty area 146 m2, risk of the order of 1:340 (population by inclination band, i = 28.5 deg)"
+kind: published (order of magnitude)
+method: c2o_compliance.benchfns:casualty_expectation_band
+inputs: {dca_m2: 146.0, inclination_deg: 28.5}
+output_unit: ""
+expected: 0.002941
+tolerance: {rel: 0.5}
+citation: "NASA-HDBK-8719.14, Handbook for Limiting Orbital Debris, 30 July 2008 (Change 1, 10 April 2018), 4.8.2: HST total debris casualty area 146 m2, risk 'of the order of 1:340'"
+url: https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/1/nasa-hdbk-871914_baseline_with_change_1.pdf
+date_checked: 2026-12-04
+status: V
+note: >-
+  The handbook gives the casualty area and the rounded risk, not the population density it
+  used; the tool's SpaceCDF band density (25 per km2 for i <= 30 deg, 2030 values) gives
+  3.65e-3 (1:274), 24 % above 1:340. The tolerance is the "order of" wording, so this checks
+  the method and units, not the population model. HST's 28.5 deg inclination is not on the
+  handbook page.

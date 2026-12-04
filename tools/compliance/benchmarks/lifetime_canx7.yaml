@@ -1,0 +1,19 @@
+schema: c2o.benchmark/1
+id: lifetime-canx7-published-reentry
+title: "CanX-7 drag-sail re-entry, 3.75 kg, 4 m2 sail deployed 4 May 2017 near 700 km, re-entered 21 April 2022 (SpaceCDF route)"
+kind: published (calibration)
+method: c2o_compliance.benchfns:canx7_years
+inputs: {altitude_m: "700 km", start_year: 2017.3374, mass_kg: 3.75, sail_area_m2: "4 m^2"}
+input_dims: {altitude_m: length, sail_area_m2: area}
+output_unit: ""
+expected: 4.9637
+tolerance: {rel: 0.05}
+citation: "eoPortal, CanX-7 mission page (ESA): spacecraft mass 3.75 kg (Table 2), launch 26 September 2016 on PSLV-C35 into SCATSat-1's 700 km SSO, drag sail deployed 4 May 2017, re-entry 21 April 2022 (1813 days)"
+url: https://www.eoportal.org/satellite-missions/canx-7
+date_checked: 2026-12-04
+status: V
+note: >-
+  SpaceCDF's 0.38 effective-area factor was fitted to this re-entry with a 4 m2 sail (four ~1 m2
+  sails; eoPortal also says "approximately 5 m2" for the full subassembly), so the case checks
+  that the tool's SpaceCDF route keeps that calibration; it is not independent of it. The start
+  altitude is SCATSat-1's orbit; CanX-7's own altitude at deployment is not on the page.

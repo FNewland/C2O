@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: closed-form-cone-ratio-f2p8
+title: 'Exact-cone to paraxial focal-plane irradiance at N = 2.8: 4N^2/(1+4N^2)'
+method: c2o_optpay.benchfns:cone_ratio
+inputs:
+  f_number: 2.8
+output_unit: ''
+expected: 0.969097651421508
+tolerance:
+  abs: 1.0e-12
+citation: 'closed form: E = pi L tau / (1 + 4 N^2) (exact on-axis cone) against pi L tau / (4 N^2) (paraxial)'
+date_checked: '2026-12-04'
+status: closed form
+note: books/P1-optical-payloads/NUMBERS.md H3 check 1 prints 0.9691.

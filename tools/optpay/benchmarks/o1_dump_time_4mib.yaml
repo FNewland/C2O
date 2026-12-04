@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: o1-dump-time-4mib
+title: Downlink time of the 4 MiB courseware image at 128 kbit/s x 0.8
+method: c2o_optpay.benchfns:downlink_s
+inputs:
+  volume_bits: 33554432.0
+  rate_bps: 128 kbps
+  efficiency: 0.8
+input_dims:
+  rate_bps: data_rate
+output_unit: s
+expected: 327.7
+tolerance:
+  abs: 0.05
+citation: consistency with books/O1 Ch. 8 (327.7 s) and books/P1-optical-payloads/NUMBERS.md H2
+date_checked: '2026-12-04'
+status: consistency

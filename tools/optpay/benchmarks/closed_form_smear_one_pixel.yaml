@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: closed-form-smear-one-pixel
+title: 'Linear smear of 1 px: MTF at Nyquist = 2/pi'
+method: c2o_optpay.benchfns:mtf_smear
+inputs:
+  nu_px: 0.5
+  smear_px: 1.0
+output_unit: ''
+expected: 0.6366197723675814
+tolerance:
+  abs: 1.0e-12
+citation: 'closed form: Fourier transform of a rect of width d is sinc(d nu)'
+date_checked: '2026-12-04'
+status: closed form

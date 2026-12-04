@@ -1,0 +1,26 @@
+schema: c2o.benchmark/1
+id: eosat1-signal-443-hand
+title: EOSAT-1 signal electrons at 443 nm, Ltyp 70.2, 4.098 ms (etendue route)
+method: c2o_optpay.benchfns:signal_e
+inputs:
+  l_w_m2_um_sr: 70.2
+  centre_m: 443 nm
+  width_m: 20 nm
+  transmittance: 0.65
+  qe: 0.45
+  f_number: 2.8
+  focal_m: 84.5 mm
+  pitch_m: 5.5 um
+  t_s: 0.004098360655737705
+input_dims:
+  centre_m: length
+  width_m: length
+  focal_m: length
+  pitch_m: length
+output_unit: ''
+expected: 11374.0
+tolerance:
+  abs: 1.0
+citation: consistency with books/P1-optical-payloads/NUMBERS.md H3 (11 374 e-; hand calculation 11 375 e-)
+date_checked: '2026-12-04'
+status: consistency

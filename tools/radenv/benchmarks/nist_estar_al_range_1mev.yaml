@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: nist-estar-al-range-1mev
+title: CSDA range of 1 MeV electrons in aluminium, g/cm2 (NIST ESTAR)
+method: c2o_radenv.validation:csda_range
+inputs: {prog: estar, mat: Al, E_mev: 1.0}
+expected: 0.5546
+tolerance: {rel: 0.001}
+citation: "Berger, M. J., Coursey, J. S., Zucker, M. A., Chang, J., ESTAR, PSTAR and ASTAR (NIST SRD 124), ESTAR aluminium (material 013): CSDA range 5.546E-01 g/cm2 at 1 MeV"
+url: https://physics.nist.gov/PhysRefData/Star/Text/ESTAR.html
+date_checked: 2026-12-01
+status: V
+note: "Program output cached by books/D3 on 2026-12-01 (not re-queried)."

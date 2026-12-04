@@ -1,0 +1,17 @@
+schema: c2o.benchmark/1
+id: d4-gsfc-weibull-r1y-0p251
+title: GSFC CubeSat Weibull R(365.25 d)
+method: c2o_dependability.benchfns:weibull_R
+inputs:
+  t: 365.25 d
+  beta: 0.54
+  eta: 200.25 d
+input_dims:
+  t: time
+  eta: time
+expected: 0.251
+tolerance:
+  abs: 0.0005
+citation: consistency with books/D4-product-assurance-reliability NUMBERS.md H3 (0.251)
+status: consistency
+date_checked: '2026-12-04'
