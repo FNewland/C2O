@@ -293,10 +293,32 @@ compose() {
     (cd "$SIM_DIR" && SMO_CONFIG_HASH="$(sh docker/config-hash.sh)" \
         docker compose --env-file "docker/$ENV_NAME" -f docker/compose.yaml "${pargs[@]}" "$@")
 }
+# Disk housekeeping. Every update builds images under a new tag (the config
+# hash), and Docker keeps the old images and the build cache, so without this a
+# 30 GB boot disk fills after a handful of updates ("no space left on device").
+# Before a build: drop the build cache if less than 8 GB is free. After a good
+# start: remove every image no container uses (the running ones are kept) and
+# trim the build cache to 3 GB. Data volumes are never touched.
+free_gb() { df -BG --output=avail / | tail -1 | tr -dc '0-9'; }
+tidy_docker() {
+    case "$1" in
+        before)
+            if [ "$(free_gb)" -lt 8 ]; then
+                say "only $(free_gb) GB free: clearing the Docker build cache before building"
+                docker builder prune -af >/dev/null 2>&1 || true
+            fi ;;
+        after)
+            docker image prune -af >/dev/null 2>&1 || true
+            docker builder prune -af --keep-storage 3gb >/dev/null 2>&1 || true
+            say "disk: $(free_gb) GB free after removing unused images" ;;
+    esac
+}
 up() {
     say "docker compose --profile ${PROFILES[*]} up (first build: several minutes)"
+    tidy_docker before
     compose up -d --build --remove-orphans
     compose ps
+    tidy_docker after
 }
 
 # ── Recordings (c2o data list / clean) ──────────────────────────────────
