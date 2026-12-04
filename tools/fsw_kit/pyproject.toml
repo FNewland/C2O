@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-fsw_kit"
+version = "0.1.0"
+description = "C2O tool T18: flight-software analysis helpers (schedulability, priority inversion, TM/TC dictionary diff, PUS-C service coverage) for volume S7."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+dependencies = ["c2o-core", "pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+plot = ["matplotlib"]
+
+[project.scripts]
+c2o-fsw_kit = "c2o_fsw_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_fsw_kit = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

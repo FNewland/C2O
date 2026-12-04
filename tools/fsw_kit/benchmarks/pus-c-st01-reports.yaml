@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: pus-c-st01-reports
+title: 'ECSS-E-ST-70-41C: ST[01] defines 9 report types (TM[1,1] to TM[1,8], TM[1,10])'
+method: c2o_fsw_kit.benchfns:pus_standard_count
+inputs:
+  kind: TM
+  service: 1
+output_unit: ''
+expected: 9
+tolerance:
+  abs: 0
+citation: ECSS-E-ST-70-41C, Space engineering - Telemetry and telecommand packet utilization, 15 April 2016, clauses 8.1.2.1 to 8.1.2.9
+url: https://ecss.nl/wp-content/uploads/2016/06/ECSS-E-ST-70-41C15April2016.pdf
+date_checked: '2026-12-04'
+status: V
+note: A check that the shipped standard file reads clause 8.1.2 completely.

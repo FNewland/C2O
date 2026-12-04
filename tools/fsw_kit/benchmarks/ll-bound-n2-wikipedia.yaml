@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: ll-bound-n2-wikipedia
+title: 'Liu-Layland bound, two tasks: U <= 0.8284'
+method: c2o_fsw_kit.benchfns:ll_bound
+inputs:
+  n: 2
+output_unit: ''
+expected: 0.8284
+tolerance:
+  abs: 5.0e-05
+citation: Wikipedia contributors, 'Rate-monotonic scheduling', Wikipedia (CC BY-SA 4.0), Examples section and Upper bounds
+url: https://en.wikipedia.org/wiki/Rate-monotonic_scheduling
+date_checked: '2026-12-04'
+status: V
+note: Page states 'U <= 0.8284 for two processes'; closed form 2(sqrt 2 - 1) = 0.828427.

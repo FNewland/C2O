@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: s7-we63-hk
+title: 'EOSAT-1 HK structures without an XTCE container: 4 (SIDs 7, 8, 9, 11; S7-DR-14)'
+method: c2o_fsw_kit.benchfns:eosat1_xtce
+inputs:
+  section: hk
+  field: without_container
+output_unit: ''
+expected: 4
+tolerance:
+  abs: 0
+citation: books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63)
+date_checked: '2026-12-04'
+status: consistency

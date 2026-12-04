@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: s7-a1-telecommands
+title: 'EOSAT-1 telecommands in the catalogue: 220'
+method: c2o_fsw_kit.benchfns:pus_total
+inputs:
+  key: telecommands
+output_unit: ''
+expected: 220
+tolerance:
+  abs: 0
+citation: books/S7 Appendix A Table A.1 and NUMBERS.md Ch. 1 (agrees with books/O1 Ch. 3)
+date_checked: '2026-12-04'
+status: consistency

@@ -1,0 +1,25 @@
+schema: c2o.fsw_kit.sched/1
+title: "EOSAT-1 rate groups (S7 extension E-3): utilisation, RTA, sensitivity, watchdog (WE3.2)"
+# Periods from the configuration (aocs.yaml integration step, mission.yaml processing tick);
+# WCETs from S7 E-3 [ASSUMPTION]. Reproduces books/S7 NUMBERS.md Chapter 3 and Appendix C.2.
+extensions: [s7_extensions.yaml]
+order: rm
+tasks:
+  - {name: RG-A, period: {eosat1: subsystems/aocs.yaml:integration.h_s}, wcet: {eosat1: ext:s7.e3.rg_a_wcet}}
+  - {name: RG-1, rate: {eosat1: mission.yaml:network.sim_tick_hz}, wcet: {eosat1: ext:s7.e3.rg_1_wcet}}
+  - {name: RG-S, period: {eosat1: ext:s7.e3.rg_s_period}, wcet: {eosat1: ext:s7.e3.rg_s_wcet}}
+simulate: true
+breakdown: true
+max_wcet:
+  - {task: RG-A, keep: [RG-1]}
+  - {task: RG-A, keep: [RG-S]}
+scale:
+  - {target_utilisation: 0.84}      # P3.5: CPU spike to 90 % with 6 % background
+watchdog:
+  task: RG-1
+  bcet: {eosat1: ext:s7.we3_2.rg_1_bcet}
+  timeout_ticks: {eosat1: subsystems/obdh.yaml:watchdog_period_ticks}
+  tick_rate: {eosat1: mission.yaml:network.sim_tick_hz}
+expect:
+  response: {RG-A: "70 ms", RG-1: "190 ms", RG-S: "490 ms"}
+  utilisation: 0.29

@@ -203,7 +203,7 @@ documents:
     audience: student
     category: guide
     source: sim/configs/eosat1/manual/installation_guide.pdf
-    size: 13118
+    size: 11601
   - id: spacecdf-installation-guide-en
     title: {en: "SpaceCDF installation guide", fr: "Guide d’installation de SpaceCDF"}
     lang: en
@@ -297,7 +297,7 @@ documents:
     audience: instructor
     category: reference
     source: sim/configs/eosat1/manual/software_architecture.pdf
-    size: 51220
+    size: 45083
   - id: smo-code-design-en
     title: {en: "SMO code design document", fr: "Document de conception du code SMO"}
     lang: en
@@ -333,7 +333,6 @@ excluded:
   - {source: design/exports_demo/6U_EO_CubeSat_MRD.pdf, reason: "SpaceCDF export demo, not course material"}
   - {source: design/exports_demo/6U_EO_CubeSat_SRR.pdf, reason: "SpaceCDF export demo, not course material"}
   - {source: design/exports_demo/SpaceCDF_Installation_Guide.pdf, reason: "older copy kept with the export demo"}
-  - {source: "sim/packages/smo-simulator/src/smo_simulator/instructor/static/PD F instructions.pdf", reason: "GNG 1103 deliverable brief, unrelated to this course"}
   # added 2026-12-04: book production files and drafts
   - {source: books/D2-space-systems-engineering/pdf/Space_Systems_Engineering_Through_the_Lifecycle_DRAFT.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}
   - {source: books/D2-space-systems-engineering/pdf/Space_Systems_Engineering_Through_the_Lifecycle_DRAFT_cover_mixam_hardcover_13.95x9.21_wrap0.8.pdf, reason: "first-draft book (served to reviewers at /drafts, not to students)"}

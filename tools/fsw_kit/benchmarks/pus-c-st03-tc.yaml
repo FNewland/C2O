@@ -1,0 +1,15 @@
+schema: c2o.benchmark/1
+id: pus-c-st03-tc
+title: 'ECSS-E-ST-70-41C: ST[03] defines 32 message types in clause 8.3.2 (25 TC)'
+method: c2o_fsw_kit.benchfns:pus_standard_count
+inputs:
+  kind: TC
+  service: 3
+output_unit: ''
+expected: 25
+tolerance:
+  abs: 0
+citation: ECSS-E-ST-70-41C, 15 April 2016, clauses 8.3.2.1 to 8.3.2.32
+url: https://ecss.nl/wp-content/uploads/2016/06/ECSS-E-ST-70-41C15April2016.pdf
+date_checked: '2026-12-04'
+status: V

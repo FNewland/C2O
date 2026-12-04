@@ -1,0 +1,21 @@
+schema: c2o.fsw_kit.inversion/1
+title: "S7 WE3.3: priority inversion in the Mars Pathfinder pattern (illustrative timings [ASSUMPTION])"
+jobs:
+  - name: H
+    priority: 3
+    release: "2 ms"
+    deadline: "10 ms"
+    segments: [[cpu, "1 ms"], [cs, bus_mutex, "2 ms"], [cpu, "1 ms"]]
+  - name: M
+    priority: 2
+    release: "3 ms"
+    segments: [[cpu, "25 ms"]]
+  - name: L
+    priority: 1
+    release: "0 ms"
+    segments: [[cpu, "1 ms"], [cs, bus_mutex, "6 ms"], [cpu, "2 ms"]]
+protocols: [none, pip, ipcp]
+expect:
+  none: {H: "34 ms", M: "25 ms", L: "38 ms"}
+  pip: {H: "9 ms", M: "33 ms", L: "38 ms"}
+  ipcp: {H: "9 ms", M: "33 ms", L: "38 ms"}

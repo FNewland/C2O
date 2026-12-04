@@ -1,0 +1,14 @@
+schema: c2o.benchmark/1
+id: s7-we63-commands
+title: 'EOSAT-1 catalogue against XTCE: 220 commands matched'
+method: c2o_fsw_kit.benchfns:eosat1_xtce
+inputs:
+  section: commands
+  field: matched
+output_unit: ''
+expected: 220
+tolerance:
+  abs: 0
+citation: books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63)
+date_checked: '2026-12-04'
+status: consistency

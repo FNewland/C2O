@@ -1,0 +1,25 @@
+schema: c2o.benchmark/1
+id: bw-set-a-utilisation
+title: 'Burns-Wellings process set A: U = 0.82 fails the 0.78 test'
+method: c2o_fsw_kit.benchfns:utilisation
+inputs:
+  tasks:
+  - - a
+    - 50
+    - 12
+  - - b
+    - 40
+    - 10
+  - - c
+    - 30
+    - 10
+output_unit: ''
+expected: 0.82
+tolerance:
+  abs: 0.005
+citation: Burns, A. and Wellings, A., Real-Time Systems, lecture slides 'Scheduling' (copyright Burns and Wellings 2001), as used in T. Vardanega's Real-Time Systems course, University of Padova, 2009,
+  L03-2
+url: https://www.math.unipd.it/~tullio/RTS/2009/L03-2.pdf
+date_checked: '2026-12-04'
+status: V
+note: Slides print the combined utilisation as 0.82 (exact 0.8233) and say the set fails the utilisation test (threshold 0.78).

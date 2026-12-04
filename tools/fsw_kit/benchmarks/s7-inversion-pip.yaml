@@ -1,0 +1,41 @@
+schema: c2o.benchmark/1
+id: s7-inversion-pip
+title: 'S7 WE3.3: H response with priority inheritance = 9 ms'
+method: c2o_fsw_kit.benchfns:inversion_response
+inputs:
+  jobs:
+  - - H
+    - 3
+    - 2.0
+    - - - cpu
+        - 1.0
+      - - cs
+        - m
+        - 2.0
+      - - cpu
+        - 1.0
+  - - M
+    - 2
+    - 3.0
+    - - - cpu
+        - 25.0
+  - - L
+    - 1
+    - 0.0
+    - - - cpu
+        - 1.0
+      - - cs
+        - m
+        - 6.0
+      - - cpu
+        - 2.0
+  job: H
+  protocol: pip
+output_unit: ''
+expected: 9
+tolerance:
+  abs: 1.0e-09
+citation: books/S7 NUMBERS.md Ch. 3 and Table C.2
+date_checked: '2026-12-04'
+status: consistency
+note: 'Closed form: C_H + B_H = 4 + 5 = 9 ms.'

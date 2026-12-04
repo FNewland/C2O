@@ -1,0 +1,9 @@
+schema: c2o.fsw_kit.dictdiff/1
+title: "S7 WE6.3: EOSAT-1 database (YAML) against its generated XTCE"
+a: {kind: eosat1}
+b: {kind: xtce}
+sections: [commands, telemetry]
+expect:
+  commands: {matched: 220, only_a: 0, only_b: 0, mismatches: 0}
+  telemetry: {matched: 458, only_a: 0, only_b: 13, mismatches: 0}
+  hk_without_container: [7, 8, 9, 11]

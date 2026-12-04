@@ -1,0 +1,69 @@
+fsw.checks: Vérifications
+fsw.pass: conforme
+fsw.fail: ÉCHEC
+fsw.result: Résultat
+fsw.labels: Mentions
+fsw.findings: Constats
+fsw.numbers_written: "Lignes NUMBERS écrites dans {path}"
+fsw.figure_written: "figure écrite dans {path}"
+fsw.exported: "Dictionnaire JSON F Prime écrit dans {path}"
+fsw.estimate: "estimation d'ingénierie : aucun cas de référence publié pour cette méthode; elle ne peut pas clore un élément de vérification"
+fsw.legend_mission: "* sous-type propre à la mission (>= 128); ! sous-type inférieur à 128 que la norme ne définit pas"
+fsw.check.deadlines: "chaque tâche respecte son échéance (analyse du temps de réponse)"
+fsw.check.rta_sim: "le temps de réponse analytique égale le pire cas simulé (seconde méthode)"
+fsw.check.response: "le temps de réponse de {name} reproduit {value}"
+fsw.check.utilisation: "U reproduit {value}"
+fsw.check.inv_response: "{p} : le temps de réponse de {name} reproduit {value}"
+fsw.check.inv_deadline: "{p} : {name} respecte son échéance"
+fsw.check.dict_agree: "les dictionnaires concordent"
+fsw.check.hk_containers: "SID de télémesure de servitude sans conteneur"
+fsw.check.equals: "{what} = {value}"
+fsw.check.tc_per_service: "télécommandes par service"
+fsw.check.tc_subtypes: "sous-types de télécommande par service (annexe A, tableau A.1)"
+fsw.check.findings: "constats"
+fsw.col.task: tâche
+fsw.col.T (ms): T (ms)
+fsw.col.C (ms): C (ms)
+fsw.col.D (ms): D (ms)
+fsw.col.B (ms): B (ms)
+fsw.col.R (ms): R (ms)
+fsw.col.R sim (ms): R simulé (ms)
+fsw.col.schedulable: ordonnançable
+fsw.col.job: travail
+fsw.col.priority: priorité
+fsw.col.release (ms): activation (ms)
+fsw.col.demand (ms): demande (ms)
+fsw.col.R none (ms): R sans protocole (ms)
+fsw.col.R pip (ms): R héritage de priorité (ms)
+fsw.col.R ipcp (ms): R plafond immédiat (ms)
+fsw.col.section: section
+fsw.col.A: A
+fsw.col.B: B
+fsw.col.matched: appariés
+fsw.col.only A: seulement A
+fsw.col.only B: seulement B
+fsw.col.mismatches: écarts
+fsw.col.HK SIDs (A): SID HK (A)
+fsw.col.containers (B): conteneurs (B)
+fsw.col.SIDs without container: SID sans conteneur
+fsw.col.service: service
+fsw.col.label: libellé
+fsw.col.TCs: télécommandes
+fsw.col.TC subtypes: sous-types TC
+fsw.col.TM subtypes (lower bound): sous-types TM (borne inférieure)
+fsw.col.standard TC types used: types TC normalisés utilisés
+fsw.col.capacity: capacité
+fsw.col.subservice: sous-service
+fsw.col.TC types used/defined: types TC utilisés/définis
+fsw.col.TM types used/defined: types TM utilisés/définis
+fsw.col.TC subtypes used: sous-types TC utilisés
+fsw.yes: "oui"
+fsw.no: "NON"
+fsw.axis.time_ms: Temps (ms)
+fsw.axis.task: Tâche
+fsw.title.schedule: "Ordonnancement à priorités fixes depuis une activation synchrone"
+fsw.title.inversion: "Inversion de priorité : {p}"
+fsw.proto.none: sans protocole
+fsw.proto.pip: héritage de priorité
+fsw.proto.ipcp: plafond de priorité immédiat
+fsw.axis.cs_shaded: "barres pâles : en section critique"

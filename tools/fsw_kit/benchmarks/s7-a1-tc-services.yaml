@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: s7-a1-tc-services
+title: 'EOSAT-1 telecommand services: 14 (15 with S1)'
+method: c2o_fsw_kit.benchfns:pus_total
+inputs:
+  key: tc_services
+output_unit: ''
+expected: 14
+tolerance:
+  abs: 0
+citation: books/S7 Appendix A Table A.1 and NUMBERS.md Ch. 1 (agrees with books/O1 Ch. 3)
+date_checked: '2026-12-04'
+status: consistency

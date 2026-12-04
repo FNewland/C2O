@@ -1,0 +1,430 @@
+schema: c2o.fsw_kit.pus_standard/1
+# Message types of ECSS-E-ST-70-41C (15 April 2016), the PUS-C standard: every TC[s,n] and TM[s,n]
+# defined in clauses 8.<s>.2.<k>, with the subservice that specifies it in clause 6.<s>. Titles are the
+# clause headings as printed. Facts read from the standard, which is ESA copyright and is cited, not
+# reproduced. Extracted on 2026-12-04 from the PDF on ecss.nl (pdftotext, then checked by hand).
+id: ecss-e-st-70-41c
+document: "ECSS-E-ST-70-41C, Space engineering - Telemetry and telecommand packet utilization, 15 April 2016"
+url: "https://ecss.nl/wp-content/uploads/2016/06/ECSS-E-ST-70-41C15April2016.pdf"
+date_checked: 2026-12-04
+status: V
+mission_subtype_min: 128
+services:
+  1:
+    name: "request verification"
+    clause: "6.1"
+    subservices: ["routing and reporting", "acceptance and reporting", "execution reporting"]
+    messages:
+      - {kind: TM, subtype: 1, subservice: "acceptance and reporting", clause: "8.1.2.1", spec_clause: "6.1.4", title: "successful acceptance verification report"}
+      - {kind: TM, subtype: 2, subservice: "acceptance and reporting", clause: "8.1.2.2", spec_clause: "6.1.4", title: "failed acceptance verification report"}
+      - {kind: TM, subtype: 3, subservice: "execution reporting", clause: "8.1.2.3", spec_clause: "6.1.5", title: "successful start of execution verification report"}
+      - {kind: TM, subtype: 4, subservice: "execution reporting", clause: "8.1.2.4", spec_clause: "6.1.5", title: "failed start of execution verification report"}
+      - {kind: TM, subtype: 5, subservice: "execution reporting", clause: "8.1.2.5", spec_clause: "6.1.5", title: "successful progress of execution verification report"}
+      - {kind: TM, subtype: 6, subservice: "execution reporting", clause: "8.1.2.6", spec_clause: "6.1.5", title: "failed progress of execution verification report"}
+      - {kind: TM, subtype: 7, subservice: "execution reporting", clause: "8.1.2.7", spec_clause: "6.1.5", title: "successful completion of execution verification report"}
+      - {kind: TM, subtype: 8, subservice: "execution reporting", clause: "8.1.2.8", spec_clause: "6.1.5", title: "failed completion of execution verification report"}
+      - {kind: TM, subtype: 10, subservice: "routing and reporting", clause: "8.1.2.9", spec_clause: "6.1.3", title: "failed routing verification report"}
+  2:
+    name: "device access"
+    clause: "6.2"
+    subservices: ["device access"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "device access", clause: "8.2.2.1", spec_clause: "6.2.4", title: "distribute on/off device commands"}
+      - {kind: TC, subtype: 2, subservice: "device access", clause: "8.2.2.2", spec_clause: "6.2.5", title: "distribute register load commands"}
+      - {kind: TC, subtype: 4, subservice: "device access", clause: "8.2.2.3", spec_clause: "6.2.6", title: "distribute CPDU commands"}
+      - {kind: TC, subtype: 5, subservice: "device access", clause: "8.2.2.4", spec_clause: "6.2.5", title: "distribute register dump commands"}
+      - {kind: TM, subtype: 6, subservice: "device access", clause: "8.2.2.5", spec_clause: "6.2.5", title: "register dump report"}
+      - {kind: TC, subtype: 7, subservice: "device access", clause: "8.2.2.6", spec_clause: "6.2.7", title: "distribute physical device commands"}
+      - {kind: TC, subtype: 8, subservice: "device access", clause: "8.2.2.7", spec_clause: "6.2.7", title: "acquire data from physical devices"}
+      - {kind: TM, subtype: 9, subservice: "device access", clause: "8.2.2.8", spec_clause: "6.2.7", title: "physical device data report"}
+      - {kind: TC, subtype: 10, subservice: "device access", clause: "8.2.2.9", spec_clause: "6.2.7", title: "distribute logical device commands"}
+      - {kind: TC, subtype: 11, subservice: "device access", clause: "8.2.2.10", spec_clause: "6.2.7", title: "acquire data from logical devices"}
+      - {kind: TM, subtype: 12, subservice: "device access", clause: "8.2.2.11", spec_clause: "6.2.7", title: "logical device data report"}
+  3:
+    name: "housekeeping"
+    clause: "6.3"
+    subservices: ["housekeeping reporting", "diagnostic reporting", "parameter functional reporting configuration"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "housekeeping reporting", clause: "8.3.2.1", spec_clause: "6.3.3", title: "create a housekeeping parameter report structure"}
+      - {kind: TC, subtype: 2, subservice: "diagnostic reporting", clause: "8.3.2.2", spec_clause: "6.3.4", title: "create a diagnostic parameter report structure"}
+      - {kind: TC, subtype: 3, subservice: "housekeeping reporting", clause: "8.3.2.3", spec_clause: "6.3.3", title: "delete housekeeping parameter report structures"}
+      - {kind: TC, subtype: 4, subservice: "diagnostic reporting", clause: "8.3.2.4", spec_clause: "6.3.4", title: "delete diagnostic parameter report structures"}
+      - {kind: TC, subtype: 5, subservice: "housekeeping reporting", clause: "8.3.2.5", spec_clause: "6.3.3", title: "enable the periodic generation of housekeeping parameter reports"}
+      - {kind: TC, subtype: 6, subservice: "housekeeping reporting", clause: "8.3.2.6", spec_clause: "6.3.3", title: "disable the periodic generation of housekeeping parameter reports"}
+      - {kind: TC, subtype: 7, subservice: "diagnostic reporting", clause: "8.3.2.7", spec_clause: "6.3.4", title: "enable the periodic generation of diagnostic parameter reports"}
+      - {kind: TC, subtype: 8, subservice: "diagnostic reporting", clause: "8.3.2.8", spec_clause: "6.3.4", title: "disable the periodic generation of diagnostic parameter reports"}
+      - {kind: TC, subtype: 9, subservice: "housekeeping reporting", clause: "8.3.2.9", spec_clause: "6.3.3", title: "report housekeeping parameter report structures"}
+      - {kind: TM, subtype: 10, subservice: "housekeeping reporting", clause: "8.3.2.10", spec_clause: "6.3.3", title: "housekeeping parameter report structure report"}
+      - {kind: TC, subtype: 11, subservice: "diagnostic reporting", clause: "8.3.2.11", spec_clause: "6.3.4", title: "report diagnostic parameter report structures"}
+      - {kind: TM, subtype: 12, subservice: "diagnostic reporting", clause: "8.3.2.12", spec_clause: "6.3.4", title: "diagnostic parameter report structure report"}
+      - {kind: TM, subtype: 25, subservice: "housekeeping reporting", clause: "8.3.2.13", spec_clause: "6.3.3", title: "housekeeping parameter report"}
+      - {kind: TM, subtype: 26, subservice: "diagnostic reporting", clause: "8.3.2.14", spec_clause: "6.3.4", title: "diagnostic parameter report"}
+      - {kind: TC, subtype: 27, subservice: "housekeeping reporting", clause: "8.3.2.15", spec_clause: "6.3.3", title: "generate a one shot report for housekeeping parameter report structures"}
+      - {kind: TC, subtype: 28, subservice: "diagnostic reporting", clause: "8.3.2.16", spec_clause: "6.3.4", title: "generate a one shot report for diagnostic parameter report structures"}
+      - {kind: TC, subtype: 29, subservice: "housekeeping reporting", clause: "8.3.2.17", spec_clause: "6.3.3", title: "append parameters to a housekeeping parameter report structure"}
+      - {kind: TC, subtype: 30, subservice: "diagnostic reporting", clause: "8.3.2.18", spec_clause: "6.3.4", title: "append parameters to a diagnostic parameter report structure"}
+      - {kind: TC, subtype: 31, subservice: "housekeeping reporting", clause: "8.3.2.19", spec_clause: "6.3.3", title: "modify the collection interval of housekeeping parameter report structures"}
+      - {kind: TC, subtype: 32, subservice: "diagnostic reporting", clause: "8.3.2.20", spec_clause: "6.3.4", title: "modify the collection interval of diagnostic parameter report structures"}
+      - {kind: TC, subtype: 33, subservice: "housekeeping reporting", clause: "8.3.2.21", spec_clause: "6.3.3", title: "report the periodic generation properties of housekeeping parameter report structures"}
+      - {kind: TC, subtype: 34, subservice: "diagnostic reporting", clause: "8.3.2.22", spec_clause: "6.3.4", title: "report the periodic generation properties of diagnostic parameter report structures"}
+      - {kind: TM, subtype: 35, subservice: "housekeeping reporting", clause: "8.3.2.23", spec_clause: "6.3.3", title: "housekeeping parameter report periodic generation properties report"}
+      - {kind: TM, subtype: 36, subservice: "diagnostic reporting", clause: "8.3.2.24", spec_clause: "6.3.4", title: "diagnostic parameter report periodic generation properties report"}
+      - {kind: TC, subtype: 37, subservice: "parameter functional reporting configuration", clause: "8.3.2.25", spec_clause: "6.3.5", title: "apply parameter functional reporting configurations"}
+      - {kind: TC, subtype: 38, subservice: "parameter functional reporting configuration", clause: "8.3.2.26", spec_clause: "6.3.5", title: "create a parameter functional reporting definition"}
+      - {kind: TC, subtype: 39, subservice: "parameter functional reporting configuration", clause: "8.3.2.27", spec_clause: "6.3.5", title: "delete parameter functional reporting definitions"}
+      - {kind: TC, subtype: 40, subservice: "parameter functional reporting configuration", clause: "8.3.2.28", spec_clause: "6.3.5", title: "report parameter functional reporting definitions"}
+      - {kind: TM, subtype: 41, subservice: "parameter functional reporting configuration", clause: "8.3.2.29", spec_clause: "6.3.5", title: "parameter functional reporting definition report"}
+      - {kind: TC, subtype: 42, subservice: "parameter functional reporting configuration", clause: "8.3.2.30", spec_clause: "6.3.5", title: "add parameter report definitions to a parameter functional reporting definition"}
+      - {kind: TC, subtype: 43, subservice: "parameter functional reporting configuration", clause: "8.3.2.31", spec_clause: "6.3.5", title: "remove parameter report definitions from a parameter functional reporting definition"}
+      - {kind: TC, subtype: 44, subservice: "parameter functional reporting configuration", clause: "8.3.2.32", spec_clause: "6.3.5", title: "modify the periodic generation properties of parameter report definitions of a parameter functional reporting definition"}
+  4:
+    name: "parameter statistics reporting"
+    clause: "6.4"
+    subservices: ["parameter statistics reporting"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "parameter statistics reporting", clause: "8.4.2.1", spec_clause: "6.4.5", title: "report the parameter statistics"}
+      - {kind: TM, subtype: 2, subservice: "parameter statistics reporting", clause: "8.4.2.2", spec_clause: "6.4.5", title: "parameter statistics report"}
+      - {kind: TC, subtype: 3, subservice: "parameter statistics reporting", clause: "8.4.2.3", spec_clause: "6.4.4", title: "reset the parameter statistics"}
+      - {kind: TC, subtype: 4, subservice: "parameter statistics reporting", clause: "8.4.2.4", spec_clause: "6.4.6", title: "enable the periodic parameter statistics reporting"}
+      - {kind: TC, subtype: 5, subservice: "parameter statistics reporting", clause: "8.4.2.5", spec_clause: "6.4.6", title: "disable the periodic parameter statistics reporting"}
+      - {kind: TC, subtype: 6, subservice: "parameter statistics reporting", clause: "8.4.2.6", spec_clause: "6.4.7", title: "add or update parameter statistics definitions"}
+      - {kind: TC, subtype: 7, subservice: "parameter statistics reporting", clause: "8.4.2.7", spec_clause: "6.4.7", title: "delete parameter statistics definitions"}
+      - {kind: TC, subtype: 8, subservice: "parameter statistics reporting", clause: "8.4.2.8", spec_clause: "6.4.7", title: "report the parameter statistics definitions"}
+      - {kind: TM, subtype: 9, subservice: "parameter statistics reporting", clause: "8.4.2.9", spec_clause: "6.4.7", title: "parameter statistics definition report"}
+  5:
+    name: "event reporting"
+    clause: "6.5"
+    subservices: ["event reporting"]
+    messages:
+      - {kind: TM, subtype: 1, subservice: "event reporting", clause: "8.5.2.1", spec_clause: "6.5.4", title: "informative event report"}
+      - {kind: TM, subtype: 2, subservice: "event reporting", clause: "8.5.2.2", spec_clause: "6.5.4", title: "low severity anomaly report"}
+      - {kind: TM, subtype: 3, subservice: "event reporting", clause: "8.5.2.3", spec_clause: "6.5.4", title: "medium severity anomaly report"}
+      - {kind: TM, subtype: 4, subservice: "event reporting", clause: "8.5.2.4", spec_clause: "6.5.4", title: "High severity anomaly report"}
+      - {kind: TC, subtype: 5, subservice: "event reporting", clause: "8.5.2.5", spec_clause: "6.5.5", title: "enable the report generation of event definitions"}
+      - {kind: TC, subtype: 6, subservice: "event reporting", clause: "8.5.2.6", spec_clause: "6.5.5", title: "disable the report generation of event definitions"}
+      - {kind: TC, subtype: 7, subservice: "event reporting", clause: "8.5.2.7", spec_clause: "6.5.5", title: "report the list of disabled event definitions"}
+      - {kind: TM, subtype: 8, subservice: "event reporting", clause: "8.5.2.8", spec_clause: "6.5.5", title: "disabled event definitions list report"}
+  6:
+    name: "memory management"
+    clause: "6.6"
+    subservices: ["raw data memory management", "structured data memory management", "common memory management", "memory configuration"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "structured data memory management", clause: "8.6.2.1", spec_clause: "6.6.4", title: "load object memory data"}
+      - {kind: TC, subtype: 2, subservice: "raw data memory management", clause: "8.6.2.2", spec_clause: "6.6.3", title: "load raw memory data areas"}
+      - {kind: TC, subtype: 3, subservice: "structured data memory management", clause: "8.6.2.3", spec_clause: "6.6.4", title: "dump object memory data"}
+      - {kind: TM, subtype: 4, subservice: "structured data memory management", clause: "8.6.2.4", spec_clause: "6.6.4", title: "dumped object memory data report"}
+      - {kind: TC, subtype: 5, subservice: "raw data memory management", clause: "8.6.2.5", spec_clause: "6.6.3", title: "dump raw memory data"}
+      - {kind: TM, subtype: 6, subservice: "raw data memory management", clause: "8.6.2.6", spec_clause: "6.6.3", title: "dumped raw memory data report"}
+      - {kind: TC, subtype: 7, subservice: "structured data memory management", clause: "8.6.2.7", spec_clause: "6.6.4", title: "check object memory data"}
+      - {kind: TM, subtype: 8, subservice: "structured data memory management", clause: "8.6.2.8", spec_clause: "6.6.4", title: "checked object memory data report"}
+      - {kind: TC, subtype: 9, subservice: "raw data memory management", clause: "8.6.2.9", spec_clause: "6.6.3", title: "check raw memory data"}
+      - {kind: TM, subtype: 10, subservice: "raw data memory management", clause: "8.6.2.10", spec_clause: "6.6.3", title: "checked raw memory data report"}
+      - {kind: TC, subtype: 11, subservice: "raw data memory management", clause: "8.6.2.11", spec_clause: "6.6.3", title: "load a raw memory atomic data area in a non-interruptible transaction"}
+      - {kind: TC, subtype: 12, subservice: "common memory management", clause: "8.6.2.12", spec_clause: "6.6.5", title: "abort all memory dumps"}
+      - {kind: TC, subtype: 13, subservice: "memory configuration", clause: "8.6.2.13", spec_clause: "6.6.6", title: "enable the scrubbing of a memory"}
+      - {kind: TC, subtype: 14, subservice: "memory configuration", clause: "8.6.2.14", spec_clause: "6.6.6", title: "disable the scrubbing of a memory"}
+      - {kind: TC, subtype: 15, subservice: "memory configuration", clause: "8.6.2.15", spec_clause: "6.6.6", title: "enable the write protection of a memory"}
+      - {kind: TC, subtype: 16, subservice: "memory configuration", clause: "8.6.2.16", spec_clause: "6.6.6", title: "disable the write protection of a memory"}
+      - {kind: TC, subtype: 17, subservice: "structured data memory management", clause: "8.6.2.17", spec_clause: "6.6.4", title: "check an object memory object"}
+      - {kind: TM, subtype: 18, subservice: "structured data memory management", clause: "8.6.2.18", spec_clause: "6.6.4", title: "checked object memory object report"}
+      - {kind: TC, subtype: 19, subservice: "raw data memory management", clause: "8.6.2.19", spec_clause: "6.6.3", title: "load raw memory data areas by reference"}
+      - {kind: TC, subtype: 20, subservice: "raw data memory management", clause: "8.6.2.20", spec_clause: "6.6.3", title: "dump raw memory data areas to file"}
+      - {kind: TC, subtype: 21, subservice: "structured data memory management", clause: "8.6.2.21", spec_clause: "6.6.4", title: "load object memory data areas by reference"}
+      - {kind: TC, subtype: 22, subservice: "structured data memory management", clause: "8.6.2.22", spec_clause: "6.6.4", title: "dump object memory data areas to file"}
+  8:
+    name: "function management"
+    clause: "6.8"
+    subservices: ["function management"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "function management", clause: "8.8.2.1", spec_clause: "6.8.4", title: "perform a function"}
+  9:
+    name: "time management"
+    clause: "6.9"
+    subservices: ["time reporting", "time reporting control"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "time reporting control", clause: "8.9.2.1", spec_clause: "6.9.5", title: "set the time report generation rate"}
+      - {kind: TM, subtype: 2, subservice: "time reporting", clause: "8.9.2.2", spec_clause: "6.9.4", title: "CUC time report"}
+      - {kind: TM, subtype: 3, subservice: "time reporting", clause: "8.9.2.3", spec_clause: "6.9.4", title: "CDS time report"}
+  11:
+    name: "time-based scheduling"
+    clause: "6.11"
+    subservices: ["time-based scheduling"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "time-based scheduling", clause: "8.11.2.1", spec_clause: "6.11.4", title: "enable the time-based schedule execution function"}
+      - {kind: TC, subtype: 2, subservice: "time-based scheduling", clause: "8.11.2.2", spec_clause: "6.11.4", title: "disable the time-based schedule execution function"}
+      - {kind: TC, subtype: 3, subservice: "time-based scheduling", clause: "8.11.2.3", spec_clause: "6.11.4", title: "reset the time-based schedule"}
+      - {kind: TC, subtype: 4, subservice: "time-based scheduling", clause: "8.11.2.4", spec_clause: "6.11.4", title: "insert activities into the time-based schedule"}
+      - {kind: TC, subtype: 5, subservice: "time-based scheduling", clause: "8.11.2.5", spec_clause: "6.11.9", title: "delete time-based scheduled activities identified by request identifier"}
+      - {kind: TC, subtype: 6, subservice: "time-based scheduling", clause: "8.11.2.6", spec_clause: "6.11.9", title: "delete the time-based scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 7, subservice: "time-based scheduling", clause: "8.11.2.7", spec_clause: "6.11.9", title: "time-shift scheduled activities identified by request identifier"}
+      - {kind: TC, subtype: 8, subservice: "time-based scheduling", clause: "8.11.2.8", spec_clause: "6.11.9", title: "time-shift the scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 9, subservice: "time-based scheduling", clause: "8.11.2.9", spec_clause: "6.11.9", title: "detail-report time-based scheduled activities identified by request identifier"}
+      - {kind: TM, subtype: 10, subservice: "time-based scheduling", clause: "8.11.2.10", spec_clause: "6.11.7", title: "time-based schedule detail report"}
+      - {kind: TC, subtype: 11, subservice: "time-based scheduling", clause: "8.11.2.11", spec_clause: "6.11.9", title: "detail-report the time-based scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 12, subservice: "time-based scheduling", clause: "8.11.2.12", spec_clause: "6.11.9", title: "summary-report time-based scheduled activities identified by request identifier"}
+      - {kind: TM, subtype: 13, subservice: "time-based scheduling", clause: "8.11.2.13", spec_clause: "6.11.7", title: "time-based schedule summary report"}
+      - {kind: TC, subtype: 14, subservice: "time-based scheduling", clause: "8.11.2.14", spec_clause: "6.11.9", title: "summary-report the time-based scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 15, subservice: "time-based scheduling", clause: "8.11.2.15", spec_clause: "6.11.8", title: "time-shift all scheduled activities"}
+      - {kind: TC, subtype: 16, subservice: "time-based scheduling", clause: "8.11.2.16", spec_clause: "6.11.8", title: "detail-report all time-based scheduled activities"}
+      - {kind: TC, subtype: 17, subservice: "time-based scheduling", clause: "8.11.2.17", spec_clause: "6.11.8", title: "summary-report all time-based scheduled activities"}
+      - {kind: TC, subtype: 18, subservice: "time-based scheduling", clause: "8.11.2.18", spec_clause: "6.11.5", title: "report the status of each time-based sub-schedule"}
+      - {kind: TM, subtype: 19, subservice: "time-based scheduling", clause: "8.11.2.19", spec_clause: "6.11.5", title: "time-based sub-schedule status report"}
+      - {kind: TC, subtype: 20, subservice: "time-based scheduling", clause: "8.11.2.20", spec_clause: "6.11.5", title: "enable time-based sub-schedules"}
+      - {kind: TC, subtype: 21, subservice: "time-based scheduling", clause: "8.11.2.21", spec_clause: "6.11.5", title: "disable time-based sub-schedules"}
+      - {kind: TC, subtype: 22, subservice: "time-based scheduling", clause: "8.11.2.22", spec_clause: "6.11.6", title: "create time-based scheduling groups"}
+      - {kind: TC, subtype: 23, subservice: "time-based scheduling", clause: "8.11.2.23", spec_clause: "6.11.6", title: "delete time-based scheduling groups"}
+      - {kind: TC, subtype: 24, subservice: "time-based scheduling", clause: "8.11.2.24", spec_clause: "6.11.6", title: "enable time-based scheduling groups"}
+      - {kind: TC, subtype: 25, subservice: "time-based scheduling", clause: "8.11.2.25", spec_clause: "6.11.6", title: "disable time-based scheduling groups"}
+      - {kind: TC, subtype: 26, subservice: "time-based scheduling", clause: "8.11.2.26", spec_clause: "6.11.6", title: "report the status of each time-based scheduling group"}
+      - {kind: TM, subtype: 27, subservice: "time-based scheduling", clause: "8.11.2.27", spec_clause: "6.11.6", title: "time-based scheduling group status report"}
+  12:
+    name: "on-board monitoring"
+    clause: "6.12"
+    subservices: ["parameter monitoring", "functional monitoring"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "parameter monitoring", clause: "8.12.2.1", spec_clause: "6.12.3", title: "enable parameter monitoring definitions"}
+      - {kind: TC, subtype: 2, subservice: "parameter monitoring", clause: "8.12.2.2", spec_clause: "6.12.3", title: "disable parameter monitoring definitions"}
+      - {kind: TC, subtype: 3, subservice: "parameter monitoring", clause: "8.12.2.3", spec_clause: "6.12.3", title: "change the maximum transition reporting delay"}
+      - {kind: TC, subtype: 4, subservice: "parameter monitoring", clause: "8.12.2.4", spec_clause: "6.12.3", title: "delete all parameter monitoring definitions"}
+      - {kind: TC, subtype: 5, subservice: "parameter monitoring", clause: "8.12.2.5", spec_clause: "6.12.3", title: "add parameter monitoring definitions"}
+      - {kind: TC, subtype: 6, subservice: "parameter monitoring", clause: "8.12.2.6", spec_clause: "6.12.3", title: "delete parameter monitoring definitions"}
+      - {kind: TC, subtype: 7, subservice: "parameter monitoring", clause: "8.12.2.7", spec_clause: "6.12.3", title: "modify parameter monitoring definitions"}
+      - {kind: TC, subtype: 8, subservice: "parameter monitoring", clause: "8.12.2.8", spec_clause: "6.12.3", title: "report parameter monitoring definitions"}
+      - {kind: TM, subtype: 9, subservice: "parameter monitoring", clause: "8.12.2.9", spec_clause: "6.12.3", title: "parameter monitoring definition report"}
+      - {kind: TC, subtype: 10, subservice: "parameter monitoring", clause: "8.12.2.10", spec_clause: "6.12.3", title: "report the out-of-limits"}
+      - {kind: TM, subtype: 11, subservice: "parameter monitoring", clause: "8.12.2.11", spec_clause: "6.12.3", title: "out-of-limits report"}
+      - {kind: TM, subtype: 12, subservice: "parameter monitoring", clause: "8.12.2.12", spec_clause: "6.12.3", title: "check transition report"}
+      - {kind: TC, subtype: 13, subservice: "parameter monitoring", clause: "8.12.2.13", spec_clause: "6.12.3", title: "report the status of each parameter monitoring definition"}
+      - {kind: TM, subtype: 14, subservice: "parameter monitoring", clause: "8.12.2.14", spec_clause: "6.12.3", title: "parameter monitoring definition status report"}
+      - {kind: TC, subtype: 15, subservice: "parameter monitoring", clause: "8.12.2.15", spec_clause: "6.12.3", title: "enable the parameter monitoring function"}
+      - {kind: TC, subtype: 16, subservice: "parameter monitoring", clause: "8.12.2.16", spec_clause: "6.12.3", title: "disable the parameter monitoring function"}
+      - {kind: TC, subtype: 17, subservice: "functional monitoring", clause: "8.12.2.17", spec_clause: "6.12.4", title: "enable the functional monitoring function"}
+      - {kind: TC, subtype: 18, subservice: "functional monitoring", clause: "8.12.2.18", spec_clause: "6.12.4", title: "disable the functional monitoring function"}
+      - {kind: TC, subtype: 19, subservice: "functional monitoring", clause: "8.12.2.19", spec_clause: "6.12.4", title: "enable functional monitoring definitions"}
+      - {kind: TC, subtype: 20, subservice: "functional monitoring", clause: "8.12.2.20", spec_clause: "6.12.4", title: "disable functional monitoring definitions"}
+      - {kind: TC, subtype: 21, subservice: "functional monitoring", clause: "8.12.2.21", spec_clause: "6.12.4", title: "protect functional monitoring definitions"}
+      - {kind: TC, subtype: 22, subservice: "functional monitoring", clause: "8.12.2.22", spec_clause: "6.12.4", title: "unprotect functional monitoring definitions"}
+      - {kind: TC, subtype: 23, subservice: "functional monitoring", clause: "8.12.2.23", spec_clause: "6.12.4", title: "add functional monitoring definitions"}
+      - {kind: TC, subtype: 24, subservice: "functional monitoring", clause: "8.12.2.24", spec_clause: "6.12.4", title: "delete functional monitoring definitions"}
+      - {kind: TC, subtype: 25, subservice: "functional monitoring", clause: "8.12.2.25", spec_clause: "6.12.4", title: "report functional monitoring definitions"}
+      - {kind: TM, subtype: 26, subservice: "functional monitoring", clause: "8.12.2.26", spec_clause: "6.12.4", title: "functional monitoring definition report"}
+      - {kind: TC, subtype: 27, subservice: "functional monitoring", clause: "8.12.2.27", spec_clause: "6.12.4", title: "report the status of each functional monitoring definition"}
+      - {kind: TM, subtype: 28, subservice: "functional monitoring", clause: "8.12.2.28", spec_clause: "6.12.4", title: "functional monitoring definition status report"}
+  13:
+    name: "large packet transfer"
+    clause: "6.13"
+    subservices: ["large packet downlink", "large packet uplink"]
+    messages:
+      - {kind: TM, subtype: 1, subservice: "large packet downlink", clause: "8.13.2.1", spec_clause: "6.13.3", title: "first downlink part report"}
+      - {kind: TM, subtype: 2, subservice: "large packet downlink", clause: "8.13.2.2", spec_clause: "6.13.3", title: "intermediate downlink part report"}
+      - {kind: TM, subtype: 3, subservice: "large packet downlink", clause: "8.13.2.3", spec_clause: "6.13.3", title: "last downlink part report"}
+      - {kind: TC, subtype: 9, subservice: "large packet uplink", clause: "8.13.2.4", spec_clause: "6.13.4", title: "uplink the first part"}
+      - {kind: TC, subtype: 10, subservice: "large packet uplink", clause: "8.13.2.5", spec_clause: "6.13.4", title: "uplink an intermediate part"}
+      - {kind: TC, subtype: 11, subservice: "large packet uplink", clause: "8.13.2.6", spec_clause: "6.13.4", title: "uplink the last part"}
+      - {kind: TM, subtype: 16, subservice: "large packet uplink", clause: "8.13.2.7", spec_clause: "6.13.4", title: "large packet uplink abortion report"}
+  14:
+    name: "real-time forwarding control"
+    clause: "6.14"
+    subservices: ["real-time forwarding control"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "real-time forwarding control", clause: "8.14.2.1", spec_clause: "6.14.3", title: "add report types to the application process forward-control configuration"}
+      - {kind: TC, subtype: 2, subservice: "real-time forwarding control", clause: "8.14.2.2", spec_clause: "6.14.3", title: "delete report types from the application process forward-control configuration"}
+      - {kind: TC, subtype: 3, subservice: "real-time forwarding control", clause: "8.14.2.3", spec_clause: "6.14.3", title: "report the content of the application process forward-control configuration"}
+      - {kind: TM, subtype: 4, subservice: "real-time forwarding control", clause: "8.14.2.4", spec_clause: "6.14.3", title: "application process forward-control configuration content report"}
+      - {kind: TC, subtype: 5, subservice: "real-time forwarding control", clause: "8.14.2.5", spec_clause: "6.14.3", title: "add structure identifiers to the housekeeping parameter report forward-control configuration"}
+      - {kind: TC, subtype: 6, subservice: "real-time forwarding control", clause: "8.14.2.6", spec_clause: "6.14.3", title: "delete structure identifiers from the housekeeping parameter report forward-control configuration"}
+      - {kind: TC, subtype: 7, subservice: "real-time forwarding control", clause: "8.14.2.7", spec_clause: "6.14.3", title: "report the content of the housekeeping parameter report forward-control configuration"}
+      - {kind: TM, subtype: 8, subservice: "real-time forwarding control", clause: "8.14.2.8", spec_clause: "6.14.3", title: "housekeeping parameter report forward-control configuration content report"}
+      - {kind: TC, subtype: 9, subservice: "real-time forwarding control", clause: "8.14.2.9", spec_clause: "6.14.3", title: "add structure identifiers to the diagnostic parameter report forward-control configuration"}
+      - {kind: TC, subtype: 10, subservice: "real-time forwarding control", clause: "8.14.2.10", spec_clause: "6.14.3", title: "delete structure identifiers from the diagnostic parameter report forward-control configuration"}
+      - {kind: TC, subtype: 11, subservice: "real-time forwarding control", clause: "8.14.2.11", spec_clause: "6.14.3", title: "report the content of the diagnostic parameter report forward-control configuration"}
+      - {kind: TM, subtype: 12, subservice: "real-time forwarding control", clause: "8.14.2.12", spec_clause: "6.14.3", title: "diagnostic parameter report forward-control configuration content report"}
+      - {kind: TC, subtype: 13, subservice: "real-time forwarding control", clause: "8.14.2.13", spec_clause: "6.14.3", title: "delete event definition identifiers from the event report blocking forward-control configuration"}
+      - {kind: TC, subtype: 14, subservice: "real-time forwarding control", clause: "8.14.2.14", spec_clause: "6.14.3", title: "add event definition identifiers to the event report blocking forward-control configuration"}
+      - {kind: TC, subtype: 15, subservice: "real-time forwarding control", clause: "8.14.2.15", spec_clause: "6.14.3", title: "report the content of the event report blocking forward-control configuration"}
+      - {kind: TM, subtype: 16, subservice: "real-time forwarding control", clause: "8.14.2.16", spec_clause: "6.14.3", title: "event report blocking forward-control configuration content report"}
+  15:
+    name: "on-board storage and retrieval"
+    clause: "6.15"
+    subservices: ["storage and retrieval", "packet selection"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "storage and retrieval", clause: "8.15.2.1", spec_clause: "6.15.3", title: "enable the storage function of packet stores"}
+      - {kind: TC, subtype: 2, subservice: "storage and retrieval", clause: "8.15.2.2", spec_clause: "6.15.3", title: "disable the storage function of packet stores"}
+      - {kind: TC, subtype: 3, subservice: "packet selection", clause: "8.15.2.3", spec_clause: "6.15.4", title: "add report types to the application process storage-control configuration"}
+      - {kind: TC, subtype: 4, subservice: "packet selection", clause: "8.15.2.4", spec_clause: "6.15.4", title: "delete report types from the application process storage-control configuration"}
+      - {kind: TC, subtype: 5, subservice: "packet selection", clause: "8.15.2.5", spec_clause: "6.15.4", title: "report the content of the application process storage-control configuration"}
+      - {kind: TM, subtype: 6, subservice: "packet selection", clause: "8.15.2.6", spec_clause: "6.15.4", title: "application process storage-control configuration content report"}
+      - {kind: TC, subtype: 9, subservice: "storage and retrieval", clause: "8.15.2.7", spec_clause: "6.15.3", title: "start the by-time-range retrieval of packet stores"}
+      - {kind: TC, subtype: 11, subservice: "storage and retrieval", clause: "8.15.2.8", spec_clause: "6.15.3", title: "delete the content of packet stores up to the specified time"}
+      - {kind: TC, subtype: 12, subservice: "storage and retrieval", clause: "8.15.2.9", spec_clause: "6.15.3", title: "summary-report the content of packet stores"}
+      - {kind: TM, subtype: 13, subservice: "storage and retrieval", clause: "8.15.2.10", spec_clause: "6.15.3", title: "packet store content summary report"}
+      - {kind: TC, subtype: 14, subservice: "storage and retrieval", clause: "8.15.2.11", spec_clause: "6.15.3", title: "change the open retrieval start time tag of packet stores"}
+      - {kind: TC, subtype: 15, subservice: "storage and retrieval", clause: "8.15.2.12", spec_clause: "6.15.3", title: "resume the open retrieval of packet stores"}
+      - {kind: TC, subtype: 16, subservice: "storage and retrieval", clause: "8.15.2.13", spec_clause: "6.15.3", title: "suspend the open retrieval of packet stores"}
+      - {kind: TC, subtype: 17, subservice: "storage and retrieval", clause: "8.15.2.14", spec_clause: "6.15.3", title: "abort the by-time-range retrieval of packet stores"}
+      - {kind: TC, subtype: 18, subservice: "storage and retrieval", clause: "8.15.2.15", spec_clause: "6.15.3", title: "report the status of each packet store"}
+      - {kind: TM, subtype: 19, subservice: "storage and retrieval", clause: "8.15.2.16", spec_clause: "6.15.3", title: "packet store status report"}
+      - {kind: TC, subtype: 20, subservice: "storage and retrieval", clause: "8.15.2.17", spec_clause: "6.15.3", title: "create packet stores"}
+      - {kind: TC, subtype: 21, subservice: "storage and retrieval", clause: "8.15.2.18", spec_clause: "6.15.3", title: "delete packet stores"}
+      - {kind: TC, subtype: 22, subservice: "storage and retrieval", clause: "8.15.2.19", spec_clause: "6.15.3", title: "report the configuration of each packet store"}
+      - {kind: TM, subtype: 23, subservice: "storage and retrieval", clause: "8.15.2.20", spec_clause: "6.15.3", title: "packet store configuration report"}
+      - {kind: TC, subtype: 24, subservice: "storage and retrieval", clause: "8.15.2.21", spec_clause: "6.15.3", title: "copy the packets contained in a packet store selected by time window"}
+      - {kind: TC, subtype: 25, subservice: "storage and retrieval", clause: "8.15.2.22", spec_clause: "6.15.3", title: "resize packet stores"}
+      - {kind: TC, subtype: 26, subservice: "storage and retrieval", clause: "8.15.2.23", spec_clause: "6.15.3", title: "change a packet store type to circular"}
+      - {kind: TC, subtype: 27, subservice: "storage and retrieval", clause: "8.15.2.24", spec_clause: "6.15.3", title: "change a packet store type to bounded"}
+      - {kind: TC, subtype: 28, subservice: "storage and retrieval", clause: "8.15.2.25", spec_clause: "6.15.3", title: "change the virtual channel used by a packet store"}
+      - {kind: TC, subtype: 29, subservice: "packet selection", clause: "8.15.2.26", spec_clause: "6.15.4", title: "add structure identifiers to the housekeeping parameter report storage-control configuration"}
+      - {kind: TC, subtype: 30, subservice: "packet selection", clause: "8.15.2.27", spec_clause: "6.15.4", title: "delete structure identifiers from the housekeeping parameter report storage-control configuration"}
+      - {kind: TC, subtype: 31, subservice: "packet selection", clause: "8.15.2.28", spec_clause: "6.15.4", title: "add structure identifiers to the diagnostic parameter report storage-control configuration"}
+      - {kind: TC, subtype: 32, subservice: "packet selection", clause: "8.15.2.29", spec_clause: "6.15.4", title: "delete structure identifiers from the diagnostic parameter report storage-control configuration"}
+      - {kind: TC, subtype: 33, subservice: "packet selection", clause: "8.15.2.30", spec_clause: "6.15.4", title: "delete event definition identifiers from the event report blocking storage-control configuration"}
+      - {kind: TC, subtype: 34, subservice: "packet selection", clause: "8.15.2.31", spec_clause: "6.15.4", title: "add event definition identifiers to the event report blocking storage-control configuration"}
+      - {kind: TC, subtype: 35, subservice: "packet selection", clause: "8.15.2.32", spec_clause: "6.15.4", title: "report the content of the housekeeping parameter report storage-control configuration"}
+      - {kind: TM, subtype: 36, subservice: "packet selection", clause: "8.15.2.33", spec_clause: "6.15.4", title: "housekeeping parameter report storage-control configuration content report"}
+      - {kind: TC, subtype: 37, subservice: "packet selection", clause: "8.15.2.34", spec_clause: "6.15.4", title: "report the content of the diagnostic parameter report storage-control configuration"}
+      - {kind: TM, subtype: 38, subservice: "packet selection", clause: "8.15.2.35", spec_clause: "6.15.4", title: "diagnostic parameter report storage-control configuration content report"}
+      - {kind: TC, subtype: 39, subservice: "packet selection", clause: "8.15.2.36", spec_clause: "6.15.4", title: "report the content of the event report blocking storage-control configuration"}
+      - {kind: TM, subtype: 40, subservice: "packet selection", clause: "8.15.2.37", spec_clause: "6.15.4", title: "event report blocking storage-control configuration content report"}
+  17:
+    name: "test"
+    clause: "6.17"
+    subservices: ["test"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "test", clause: "8.17.2.1", spec_clause: "6.17.3", title: "perform an are-you-alive connection test"}
+      - {kind: TM, subtype: 2, subservice: "test", clause: "8.17.2.2", spec_clause: "6.17.3", title: "are-you-alive connection test report"}
+      - {kind: TC, subtype: 3, subservice: "test", clause: "8.17.2.3", spec_clause: "6.17.4", title: "perform an on-board connection test"}
+      - {kind: TM, subtype: 4, subservice: "test", clause: "8.17.2.4", spec_clause: "6.17.4", title: "on-board connection test report"}
+  18:
+    name: "on-board control procedure"
+    clause: "6.18"
+    subservices: ["OBCP management", "OBCP engine management"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "OBCP management", clause: "8.18.2.1", spec_clause: "6.18.4", title: "direct-load an OBCP"}
+      - {kind: TC, subtype: 2, subservice: "OBCP management", clause: "8.18.2.2", spec_clause: "6.18.4", title: "unload an OBCP"}
+      - {kind: TC, subtype: 3, subservice: "OBCP management", clause: "8.18.2.3", spec_clause: "6.18.4", title: "activate an OBCP"}
+      - {kind: TC, subtype: 4, subservice: "OBCP management", clause: "8.18.2.4", spec_clause: "6.18.4", title: "stop an OBCP"}
+      - {kind: TC, subtype: 5, subservice: "OBCP management", clause: "8.18.2.5", spec_clause: "6.18.4", title: "suspend an OBCP"}
+      - {kind: TC, subtype: 6, subservice: "OBCP management", clause: "8.18.2.6", spec_clause: "6.18.4", title: "resume an OBCP"}
+      - {kind: TC, subtype: 7, subservice: "OBCP management", clause: "8.18.2.7", spec_clause: "6.18.4", title: "communicate parameters to an OBCP"}
+      - {kind: TC, subtype: 8, subservice: "OBCP management", clause: "8.18.2.8", spec_clause: "6.18.4", title: "report the execution status of each OBCP"}
+      - {kind: TM, subtype: 9, subservice: "OBCP management", clause: "8.18.2.9", spec_clause: "6.18.4", title: "OBCP execution status report"}
+      - {kind: TC, subtype: 12, subservice: "OBCP management", clause: "8.18.2.10", spec_clause: "6.18.4", title: "abort an OBCP"}
+      - {kind: TC, subtype: 13, subservice: "OBCP management", clause: "8.18.2.11", spec_clause: "6.18.4", title: "load an OBCP by reference"}
+      - {kind: TC, subtype: 14, subservice: "OBCP management", clause: "8.18.2.12", spec_clause: "6.18.4", title: "activate and execute one OBCP step"}
+      - {kind: TC, subtype: 15, subservice: "OBCP management", clause: "8.18.2.13", spec_clause: "6.18.4", title: "resume and execute one OBCP step"}
+      - {kind: TC, subtype: 16, subservice: "OBCP management", clause: "8.18.2.14", spec_clause: "6.18.4", title: "set the observability level of OBCPs"}
+      - {kind: TC, subtype: 17, subservice: "OBCP management", clause: "8.18.2.15", spec_clause: "6.18.4", title: "abort all OBCPs and report"}
+      - {kind: TM, subtype: 18, subservice: "OBCP management", clause: "8.18.2.16", spec_clause: "6.18.4", title: "aborted OBCP report"}
+      - {kind: TC, subtype: 19, subservice: "OBCP management", clause: "8.18.2.17", spec_clause: "6.18.4", title: "load by reference and activate an OBCP"}
+      - {kind: TC, subtype: 20, subservice: "OBCP management", clause: "8.18.2.18", spec_clause: "6.18.4", title: "stop and unload an OBCP"}
+      - {kind: TC, subtype: 21, subservice: "OBCP engine management", clause: "8.18.2.19", spec_clause: "6.18.5", title: "start the OBCP engine"}
+      - {kind: TC, subtype: 22, subservice: "OBCP engine management", clause: "8.18.2.20", spec_clause: "6.18.5", title: "stop the OBCP engine"}
+  19:
+    name: "event-action"
+    clause: "6.19"
+    subservices: ["event-action"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "event-action", clause: "8.19.2.1", spec_clause: "6.19.8", title: "add event-action definitions"}
+      - {kind: TC, subtype: 2, subservice: "event-action", clause: "8.19.2.2", spec_clause: "6.19.8", title: "delete event-action definitions"}
+      - {kind: TC, subtype: 3, subservice: "event-action", clause: "8.19.2.3", spec_clause: "6.19.8", title: "delete all event-action definitions"}
+      - {kind: TC, subtype: 4, subservice: "event-action", clause: "8.19.2.4", spec_clause: "6.19.7", title: "enable event-action definitions"}
+      - {kind: TC, subtype: 5, subservice: "event-action", clause: "8.19.2.5", spec_clause: "6.19.7", title: "disable event-action definitions"}
+      - {kind: TC, subtype: 6, subservice: "event-action", clause: "8.19.2.6", spec_clause: "6.19.8", title: "report the status of each event-action definition"}
+      - {kind: TM, subtype: 7, subservice: "event-action", clause: "8.19.2.7", spec_clause: "6.19.8", title: "event-action status report"}
+      - {kind: TC, subtype: 8, subservice: "event-action", clause: "8.19.2.8", spec_clause: "6.19.6", title: "enable the event-action function"}
+      - {kind: TC, subtype: 9, subservice: "event-action", clause: "8.19.2.9", spec_clause: "6.19.6", title: "disable the event-action function"}
+      - {kind: TC, subtype: 10, subservice: "event-action", clause: "8.19.2.10", spec_clause: "6.19.8", title: "report event-action definitions"}
+      - {kind: TM, subtype: 11, subservice: "event-action", clause: "8.19.2.11", spec_clause: "6.19.8", title: "event-action definition report"}
+  20:
+    name: "parameter management"
+    clause: "6.20"
+    subservices: ["parameter management"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "parameter management", clause: "8.20.2.1", spec_clause: "6.20.4", title: "report parameter values"}
+      - {kind: TM, subtype: 2, subservice: "parameter management", clause: "8.20.2.2", spec_clause: "6.20.4", title: "parameter value report"}
+      - {kind: TC, subtype: 3, subservice: "parameter management", clause: "8.20.2.3", spec_clause: "6.20.4", title: "set parameter values"}
+      - {kind: TC, subtype: 4, subservice: "parameter management", clause: "8.20.2.4", spec_clause: "6.20.5", title: "change raw memory parameter definitions"}
+      - {kind: TC, subtype: 5, subservice: "parameter management", clause: "8.20.2.5", spec_clause: "6.20.5", title: "change object memory parameter definitions"}
+      - {kind: TC, subtype: 6, subservice: "parameter management", clause: "8.20.2.6", spec_clause: "6.20.5", title: "report parameter definitions"}
+      - {kind: TM, subtype: 7, subservice: "parameter management", clause: "8.20.2.7", spec_clause: "6.20.5", title: "parameter definition report"}
+  21:
+    name: "request sequencing"
+    clause: "6.21"
+    subservices: ["request sequencing"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "request sequencing", clause: "8.21.2.1", spec_clause: "6.21.5", title: "direct-load a request sequence"}
+      - {kind: TC, subtype: 2, subservice: "request sequencing", clause: "8.21.2.2", spec_clause: "6.21.5", title: "load a request sequence by reference"}
+      - {kind: TC, subtype: 3, subservice: "request sequencing", clause: "8.21.2.3", spec_clause: "6.21.5", title: "unload a request sequence"}
+      - {kind: TC, subtype: 4, subservice: "request sequencing", clause: "8.21.2.4", spec_clause: "6.21.5", title: "activate a request sequence"}
+      - {kind: TC, subtype: 5, subservice: "request sequencing", clause: "8.21.2.5", spec_clause: "6.21.5", title: "abort a request sequence"}
+      - {kind: TC, subtype: 6, subservice: "request sequencing", clause: "8.21.2.6", spec_clause: "6.21.6", title: "report the execution status of each request sequence"}
+      - {kind: TM, subtype: 7, subservice: "request sequencing", clause: "8.21.2.7", spec_clause: "6.21.6", title: "request sequence execution status report"}
+      - {kind: TC, subtype: 8, subservice: "request sequencing", clause: "8.21.2.8", spec_clause: "6.21.5", title: "load by reference and activate a request sequence"}
+      - {kind: TC, subtype: 9, subservice: "request sequencing", clause: "8.21.2.9", spec_clause: "6.21.7", title: "checksum a request sequence"}
+      - {kind: TM, subtype: 10, subservice: "request sequencing", clause: "8.21.2.10", spec_clause: "6.21.7", title: "request sequence checksum report"}
+      - {kind: TC, subtype: 11, subservice: "request sequencing", clause: "8.21.2.11", spec_clause: "6.21.8", title: "report the content of a request sequence"}
+      - {kind: TM, subtype: 12, subservice: "request sequencing", clause: "8.21.2.12", spec_clause: "6.21.8", title: "request sequence content report"}
+      - {kind: TC, subtype: 13, subservice: "request sequencing", clause: "8.21.2.13", spec_clause: "6.21.5", title: "abort all request sequences and report"}
+      - {kind: TM, subtype: 14, subservice: "request sequencing", clause: "8.21.2.14", spec_clause: "6.21.5", title: "aborted request sequence report"}
+  22:
+    name: "position-based scheduling"
+    clause: "6.22"
+    subservices: ["position-based scheduling"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "position-based scheduling", clause: "8.22.2.1", spec_clause: "6.22.6", title: "enable the position-based schedule execution function"}
+      - {kind: TC, subtype: 2, subservice: "position-based scheduling", clause: "8.22.2.2", spec_clause: "6.22.6", title: "disable the position-based schedule execution function"}
+      - {kind: TC, subtype: 3, subservice: "position-based scheduling", clause: "8.22.2.3", spec_clause: "6.22.6", title: "reset the position-based schedule"}
+      - {kind: TC, subtype: 4, subservice: "position-based scheduling", clause: "8.22.2.4", spec_clause: "6.22.6", title: "insert activities into the position-based schedule"}
+      - {kind: TC, subtype: 5, subservice: "position-based scheduling", clause: "8.22.2.5", spec_clause: "6.22.9", title: "delete position-based scheduled activities identified by request identifier"}
+      - {kind: TC, subtype: 6, subservice: "position-based scheduling", clause: "8.22.2.6", spec_clause: "6.22.9", title: "delete the position-based scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 7, subservice: "position-based scheduling", clause: "8.22.2.7", spec_clause: "6.22.9", title: "position-shift scheduled activities identified by request identifier"}
+      - {kind: TC, subtype: 8, subservice: "position-based scheduling", clause: "8.22.2.8", spec_clause: "6.22.9", title: "position-shift the scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 9, subservice: "position-based scheduling", clause: "8.22.2.9", spec_clause: "6.22.9", title: "detail-report position-based scheduled activities identified by request identifier"}
+      - {kind: TM, subtype: 10, subservice: "position-based scheduling", clause: "8.22.2.10", spec_clause: "6.22.9", title: "position-based schedule detail report"}
+      - {kind: TC, subtype: 11, subservice: "position-based scheduling", clause: "8.22.2.11", spec_clause: "6.22.9", title: "detail-report the position-based scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 12, subservice: "position-based scheduling", clause: "8.22.2.12", spec_clause: "6.22.9", title: "summary-report position-based scheduled activities identified by request identifier"}
+      - {kind: TM, subtype: 13, subservice: "position-based scheduling", clause: "8.22.2.13", spec_clause: "6.22.9", title: "position-based schedule summary report"}
+      - {kind: TC, subtype: 14, subservice: "position-based scheduling", clause: "8.22.2.14", spec_clause: "6.22.9", title: "summary-report the position-based scheduled activities identified by a filter"}
+      - {kind: TC, subtype: 15, subservice: "position-based scheduling", clause: "8.22.2.15", spec_clause: "6.22.9", title: "position-shift all scheduled activities"}
+      - {kind: TC, subtype: 16, subservice: "position-based scheduling", clause: "8.22.2.16", spec_clause: "6.22.9", title: "detail-report all position-based scheduled activities"}
+      - {kind: TC, subtype: 17, subservice: "position-based scheduling", clause: "8.22.2.17", spec_clause: "6.22.9", title: "summary-report all position-based scheduled activities"}
+      - {kind: TC, subtype: 18, subservice: "position-based scheduling", clause: "8.22.2.18", spec_clause: "6.22.7", title: "report the status of each position-based sub-schedule"}
+      - {kind: TM, subtype: 19, subservice: "position-based scheduling", clause: "8.22.2.19", spec_clause: "6.22.7", title: "position-based sub-schedule status report"}
+      - {kind: TC, subtype: 20, subservice: "position-based scheduling", clause: "8.22.2.20", spec_clause: "6.22.7", title: "enable position-based sub-schedules"}
+      - {kind: TC, subtype: 21, subservice: "position-based scheduling", clause: "8.22.2.21", spec_clause: "6.22.7", title: "disable position-based sub-schedules"}
+      - {kind: TC, subtype: 22, subservice: "position-based scheduling", clause: "8.22.2.22", spec_clause: "6.22.8", title: "create position-based scheduling groups"}
+      - {kind: TC, subtype: 23, subservice: "position-based scheduling", clause: "8.22.2.23", spec_clause: "6.22.8", title: "delete position-based scheduling groups"}
+      - {kind: TC, subtype: 24, subservice: "position-based scheduling", clause: "8.22.2.24", spec_clause: "6.22.8", title: "enable position-based scheduling groups"}
+      - {kind: TC, subtype: 25, subservice: "position-based scheduling", clause: "8.22.2.25", spec_clause: "6.22.8", title: "disable position-based scheduling groups"}
+      - {kind: TC, subtype: 26, subservice: "position-based scheduling", clause: "8.22.2.26", spec_clause: "6.22.8", title: "report the status of each position-based scheduling group"}
+      - {kind: TM, subtype: 27, subservice: "position-based scheduling", clause: "8.22.2.27", spec_clause: "6.22.8", title: "position-based scheduling group status report"}
+      - {kind: TC, subtype: 28, subservice: "position-based scheduling", clause: "8.22.2.28", spec_clause: "6.22.6", title: "set the orbit number"}
+  23:
+    name: "file management"
+    clause: "6.23"
+    subservices: ["file handling", "file copy"]
+    messages:
+      - {kind: TC, subtype: 1, subservice: "file handling", clause: "8.23.2.1", spec_clause: "6.23.4", title: "create a file"}
+      - {kind: TC, subtype: 2, subservice: "file handling", clause: "8.23.2.2", spec_clause: "6.23.4", title: "delete a file"}
+      - {kind: TC, subtype: 3, subservice: "file handling", clause: "8.23.2.3", spec_clause: "6.23.4", title: "report the attributes of a file"}
+      - {kind: TM, subtype: 4, subservice: "file handling", clause: "8.23.2.4", spec_clause: "6.23.4", title: "file attribute report"}
+      - {kind: TC, subtype: 5, subservice: "file handling", clause: "8.23.2.5", spec_clause: "6.23.4", title: "lock a file"}
+      - {kind: TC, subtype: 6, subservice: "file handling", clause: "8.23.2.6", spec_clause: "6.23.4", title: "unlock a file"}
+      - {kind: TC, subtype: 7, subservice: "file handling", clause: "8.23.2.7", spec_clause: "6.23.4", title: "find files"}
+      - {kind: TM, subtype: 8, subservice: "file handling", clause: "8.23.2.8", spec_clause: "6.23.4", title: "found files report"}
+      - {kind: TC, subtype: 9, subservice: "file handling", clause: "8.23.2.9", spec_clause: "6.23.4", title: "create a directory"}
+      - {kind: TC, subtype: 10, subservice: "file handling", clause: "8.23.2.10", spec_clause: "6.23.4", title: "delete a directory"}
+      - {kind: TC, subtype: 11, subservice: "file handling", clause: "8.23.2.11", spec_clause: "6.23.4", title: "rename a directory"}
+      - {kind: TC, subtype: 12, subservice: "file handling", clause: "8.23.2.12", spec_clause: "6.23.4", title: "summary-report the content of a repository"}
+      - {kind: TM, subtype: 13, subservice: "file handling", clause: "8.23.2.13", spec_clause: "6.23.4", title: "repository content summary report"}
+      - {kind: TC, subtype: 14, subservice: "file copy", clause: "8.23.2.14", spec_clause: "6.23.5", title: "copy a file"}
+      - {kind: TC, subtype: 15, subservice: "file copy", clause: "8.23.2.15", spec_clause: "6.23.5", title: "move a file"}
+      - {kind: TC, subtype: 16, subservice: "file copy", clause: "8.23.2.16", spec_clause: "6.23.5", title: "suspend file copy operations"}
+      - {kind: TC, subtype: 17, subservice: "file copy", clause: "8.23.2.17", spec_clause: "6.23.5", title: "resume file copy operations"}
+      - {kind: TC, subtype: 18, subservice: "file copy", clause: "8.23.2.18", spec_clause: "6.23.5", title: "abort file copy operations"}
+      - {kind: TC, subtype: 19, subservice: "file copy", clause: "8.23.2.19", spec_clause: "6.23.5", title: "suspend all file copy operations involving a repository path"}
+      - {kind: TC, subtype: 20, subservice: "file copy", clause: "8.23.2.20", spec_clause: "6.23.5", title: "resume all file copy operations involving a repository path"}
+      - {kind: TC, subtype: 21, subservice: "file copy", clause: "8.23.2.21", spec_clause: "6.23.5", title: "abort all file copy operations involving a repository path"}
+      - {kind: TC, subtype: 22, subservice: "file copy", clause: "8.23.2.22", spec_clause: "6.23.5", title: "enable the periodic reporting of the file copy status"}
+      - {kind: TM, subtype: 23, subservice: "file copy", clause: "8.23.2.23", spec_clause: "6.23.5", title: "file copy status report"}
+      - {kind: TC, subtype: 24, subservice: "file copy", clause: "8.23.2.24", spec_clause: "6.23.5", title: "disable the periodic reporting of the file copy status"}

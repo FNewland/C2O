@@ -1,0 +1,23 @@
+schema: c2o.benchmark/1
+id: s7-e3-rta-rgs
+title: 'EOSAT-1 E-3 rate groups: RTA response of RG-S = 490 ms'
+method: c2o_fsw_kit.benchfns:response
+inputs:
+  tasks:
+  - - RG-A
+    - 500
+    - 70
+  - - RG-1
+    - 1000
+    - 120
+  - - RG-S
+    - 10000
+    - 300
+  task: RG-S
+output_unit: ''
+expected: 490
+tolerance:
+  abs: 1.0e-09
+citation: books/S7-flight-software NUMBERS.md Chapter 3 and Appendix C Table C.2 (70 / 190 / 490 ms)
+date_checked: '2026-12-04'
+status: consistency

@@ -1,0 +1,324 @@
+{
+ "metadata": {
+  "deploymentName": "EOSAT1Ref",
+  "frameworkVersion": "3.5.1",
+  "projectVersion": "0.1.0",
+  "libraryVersions": [],
+  "dictionarySpecVersion": "1.0.0"
+ },
+ "typeDefinitions": [
+  {
+   "kind": "enum",
+   "qualifiedName": "EOSAT1Ref.AocsMode",
+   "representationType": {
+    "name": "U8",
+    "kind": "integer",
+    "size": 8,
+    "signed": false
+   },
+   "enumeratedConstants": [
+    {
+     "name": "OFF",
+     "value": 0
+    },
+    {
+     "name": "SAFE_BOOT",
+     "value": 1
+    },
+    {
+     "name": "DETUMBLE",
+     "value": 2
+    },
+    {
+     "name": "COARSE_SUN",
+     "value": 3
+    },
+    {
+     "name": "NOMINAL",
+     "value": 4
+    },
+    {
+     "name": "FINE_POINT",
+     "value": 5
+    },
+    {
+     "name": "SLEW",
+     "value": 6
+    },
+    {
+     "name": "DESAT",
+     "value": 7
+    },
+    {
+     "name": "ECLIPSE",
+     "value": 8
+    },
+    {
+     "name": "INERTIAL",
+     "value": 9
+    }
+   ],
+   "default": "EOSAT1Ref.AocsMode.NOMINAL"
+  }
+ ],
+ "constants": [],
+ "commands": [
+  {
+   "name": "EOSAT1Ref.cmdDisp.CMD_NO_OP",
+   "commandKind": "async",
+   "opcode": 0,
+   "formalParams": [],
+   "priority": 0,
+   "queueFullBehavior": "assert",
+   "annotation": "No-op command"
+  },
+  {
+   "name": "EOSAT1Ref.aocs.SET_MODE",
+   "commandKind": "async",
+   "opcode": 4096,
+   "formalParams": [
+    {
+     "name": "mode",
+     "type": {
+      "name": "EOSAT1Ref.AocsMode",
+      "kind": "qualifiedIdentifier"
+     },
+     "ref": false
+    }
+   ],
+   "priority": 10,
+   "queueFullBehavior": "assert",
+   "annotation": "Set the AOCS mode"
+  },
+  {
+   "name": "EOSAT1Ref.aocs.SLEW_TO",
+   "commandKind": "async",
+   "opcode": 4097,
+   "formalParams": [
+    {
+     "name": "q_x",
+     "type": {
+      "name": "F32",
+      "kind": "float",
+      "size": 32
+     },
+     "ref": false
+    },
+    {
+     "name": "q_y",
+     "type": {
+      "name": "F32",
+      "kind": "float",
+      "size": 32
+     },
+     "ref": false
+    },
+    {
+     "name": "q_z",
+     "type": {
+      "name": "F32",
+      "kind": "float",
+      "size": 32
+     },
+     "ref": false
+    },
+    {
+     "name": "q_w",
+     "type": {
+      "name": "F32",
+      "kind": "float",
+      "size": 32
+     },
+     "ref": false
+    },
+    {
+     "name": "rate_dps",
+     "type": {
+      "name": "F64",
+      "kind": "float",
+      "size": 64
+     },
+     "ref": false
+    }
+   ],
+   "priority": 10,
+   "queueFullBehavior": "assert",
+   "annotation": "Slew to a target quaternion (rate as F64: a deliberate difference for the example)"
+  },
+  {
+   "name": "EOSAT1Ref.hk.ENABLE_SID",
+   "commandKind": "guarded",
+   "opcode": 8192,
+   "formalParams": [
+    {
+     "name": "sid",
+     "type": {
+      "name": "U16",
+      "kind": "integer",
+      "size": 16,
+      "signed": false
+     },
+     "ref": false
+    }
+   ],
+   "annotation": "Enable a packet set"
+  },
+  {
+   "name": "EOSAT1Ref.hk.DISABLE_SID",
+   "commandKind": "guarded",
+   "opcode": 8193,
+   "formalParams": [
+    {
+     "name": "sid",
+     "type": {
+      "name": "U16",
+      "kind": "integer",
+      "size": 16,
+      "signed": false
+     },
+     "ref": false
+    }
+   ],
+   "annotation": "Disable a packet set"
+  },
+  {
+   "name": "EOSAT1Ref.eps.POWER_ON",
+   "commandKind": "sync",
+   "opcode": 12288,
+   "formalParams": [
+    {
+     "name": "line",
+     "type": {
+      "name": "U8",
+      "kind": "integer",
+      "size": 8,
+      "signed": false
+     },
+     "ref": false
+    }
+   ],
+   "annotation": "Switch a power line on (argument named 'line': a deliberate difference)"
+  },
+  {
+   "name": "EOSAT1Ref.eps.POWER_OFF",
+   "commandKind": "sync",
+   "opcode": 12289,
+   "formalParams": [
+    {
+     "name": "line_index",
+     "type": {
+      "name": "U8",
+      "kind": "integer",
+      "size": 8,
+      "signed": false
+     },
+     "ref": false
+    }
+   ],
+   "annotation": "Switch a power line off"
+  },
+  {
+   "name": "EOSAT1Ref.prmDb.PRM_SAVE_FILE",
+   "commandKind": "async",
+   "opcode": 16384,
+   "formalParams": [],
+   "priority": 5,
+   "queueFullBehavior": "assert",
+   "annotation": "Save the parameter database (F Prime only)"
+  }
+ ],
+ "parameters": [],
+ "events": [
+  {
+   "name": "EOSAT1Ref.comms.Aos",
+   "severity": "ACTIVITY_LO",
+   "formalParams": [],
+   "id": 1,
+   "format": "Acquisition of signal"
+  },
+  {
+   "name": "EOSAT1Ref.comms.Los",
+   "severity": "ACTIVITY_LO",
+   "formalParams": [],
+   "id": 2,
+   "format": "Loss of signal"
+  },
+  {
+   "name": "EOSAT1Ref.eps.SocWarning",
+   "severity": "WARNING_LO",
+   "formalParams": [
+    {
+     "name": "soc",
+     "type": {
+      "name": "F32",
+      "kind": "float",
+      "size": 32
+     },
+     "ref": false
+    }
+   ],
+   "id": 257,
+   "format": "Battery SoC low {f}"
+  }
+ ],
+ "telemetryChannels": [
+  {
+   "name": "EOSAT1Ref.eps.BatVoltage",
+   "type": {
+    "name": "F32",
+    "kind": "float",
+    "size": 32
+   },
+   "id": 256,
+   "telemetryUpdate": "always",
+   "annotation": "Battery voltage, V"
+  },
+  {
+   "name": "EOSAT1Ref.eps.BatSoc",
+   "type": {
+    "name": "F32",
+    "kind": "float",
+    "size": 32
+   },
+   "id": 257,
+   "telemetryUpdate": "always",
+   "annotation": "Battery state of charge, %"
+  },
+  {
+   "name": "EOSAT1Ref.eps.BusVoltage",
+   "type": {
+    "name": "F32",
+    "kind": "float",
+    "size": 32
+   },
+   "id": 261,
+   "telemetryUpdate": "always",
+   "annotation": "Bus voltage, V"
+  },
+  {
+   "name": "EOSAT1Ref.aocs.Mode",
+   "type": {
+    "name": "EOSAT1Ref.AocsMode",
+    "kind": "qualifiedIdentifier"
+   },
+   "id": 527,
+   "telemetryUpdate": "on change",
+   "annotation": "AOCS mode"
+  },
+  {
+   "name": "EOSAT1Ref.rateGroup1.RgMaxTime",
+   "type": {
+    "name": "U32",
+    "kind": "integer",
+    "size": 32,
+    "signed": false
+   },
+   "id": 61440,
+   "telemetryUpdate": "always",
+   "annotation": "Rate group 1 maximum cycle time, us (F Prime only)"
+  }
+ ],
+ "records": [],
+ "containers": [],
+ "telemetryPacketSets": []
+}

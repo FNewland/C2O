@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: ll-bound-limit
+title: Liu-Layland bound at n = 1000 (limit ln 2 = 0.6931)
+method: c2o_fsw_kit.benchfns:ll_bound
+inputs:
+  n: 1000
+output_unit: ''
+expected: 0.6934
+tolerance:
+  abs: 5.0e-05
+citation: 'closed form; books/S7 Appendix C Table C.2 row 2 (n = 1000: 0.6934)'
+date_checked: '2026-12-04'
+status: closed form

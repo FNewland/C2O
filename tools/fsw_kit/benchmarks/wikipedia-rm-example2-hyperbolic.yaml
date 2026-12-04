@@ -1,0 +1,25 @@
+schema: c2o.benchmark/1
+id: wikipedia-rm-example2-hyperbolic
+title: 'Wikipedia RMS example 2: hyperbolic product of (3,16), (2,5), (2,10) <= 2'
+method: c2o_fsw_kit.benchfns:hyperbolic
+inputs:
+  tasks:
+  - - P1
+    - 16
+    - 3
+  - - P2
+    - 5
+    - 2
+  - - P3
+    - 10
+    - 2
+output_unit: ''
+expected: 1.995
+tolerance:
+  abs: 0.0005
+citation: Wikipedia contributors, 'Rate-monotonic scheduling', Wikipedia (CC BY-SA 4.0), Examples section and Upper bounds
+url: https://en.wikipedia.org/wiki/Rate-monotonic_scheduling
+date_checked: '2026-12-04'
+status: V
+note: 'The page concludes: not guaranteed by the Liu-Layland bound (U = 0.7875 > 0.7798), schedulable by the hyperbolic bound. The product 1.1875 x 1.4 x 1.2 = 1.995 is computed here; the fetched page text
+  did not show the number.'

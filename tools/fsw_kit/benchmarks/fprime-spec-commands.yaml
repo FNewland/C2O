@@ -1,0 +1,16 @@
+schema: c2o.benchmark/1
+id: fprime-spec-commands
+title: 'F Prime JSON dictionary specification example: 3 commands'
+method: c2o_fsw_kit.benchfns:fprime_count
+inputs:
+  path: data/fprime_spec_example.json
+  section: commands
+output_unit: ''
+expected: 3
+tolerance:
+  abs: 0
+citation: NASA JPL, F Prime, FPP JSON Dictionary Specification (F Prime devel documentation), complete dictionary example
+url: https://fprime.jpl.nasa.gov/devel/docs/reference/fpp-json-dict
+date_checked: '2026-12-04'
+status: V
+note: benchmarks/data/fprime_spec_example.json is re-typed from the values of the specification's example (Apache-2.0 documentation), not copied byte for byte.

@@ -1,0 +1,22 @@
+schema: c2o.benchmark/1
+id: s7-e3-breakdown
+title: 'EOSAT-1 E-3: breakdown factor 3.448 (harmonic set reaches U = 1)'
+method: c2o_fsw_kit.benchfns:breakdown
+inputs:
+  tasks:
+  - - RG-A
+    - 500
+    - 70
+  - - RG-1
+    - 1000
+    - 120
+  - - RG-S
+    - 10000
+    - 300
+output_unit: ''
+expected: 3.448
+tolerance:
+  abs: 0.001
+citation: books/S7-flight-software NUMBERS.md Chapter 3 and Appendix C Table C.2 (3.448 on a 0.001 grid; exact 1/0.29 = 3.4483)
+date_checked: '2026-12-04'
+status: consistency

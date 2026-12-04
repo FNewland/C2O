@@ -1,0 +1,69 @@
+fsw.checks: Checks
+fsw.pass: pass
+fsw.fail: FAIL
+fsw.result: Result
+fsw.labels: Labels
+fsw.findings: Findings
+fsw.numbers_written: "NUMBERS rows written to {path}"
+fsw.figure_written: "figure written to {path}"
+fsw.exported: "F Prime JSON dictionary written to {path}"
+fsw.estimate: "engineering estimate: no published benchmark for this method; it may not close a verification item"
+fsw.legend_mission: "* mission-specific subtype (>= 128); ! subtype below 128 that the standard does not define"
+fsw.check.deadlines: "every task meets its deadline (RTA)"
+fsw.check.rta_sim: "RTA equals the simulated worst case (second route)"
+fsw.check.response: "response of {name} reproduces {value}"
+fsw.check.utilisation: "U reproduces {value}"
+fsw.check.inv_response: "{p}: response of {name} reproduces {value}"
+fsw.check.inv_deadline: "{p}: {name} meets its deadline"
+fsw.check.dict_agree: "dictionaries agree"
+fsw.check.hk_containers: "HK SIDs without a container"
+fsw.check.equals: "{what} = {value}"
+fsw.check.tc_per_service: "TCs per service"
+fsw.check.tc_subtypes: "TC subtypes per service (Appendix A Table A.1)"
+fsw.check.findings: "findings"
+fsw.col.task: task
+fsw.col.T (ms): T (ms)
+fsw.col.C (ms): C (ms)
+fsw.col.D (ms): D (ms)
+fsw.col.B (ms): B (ms)
+fsw.col.R (ms): R (ms)
+fsw.col.R sim (ms): R sim (ms)
+fsw.col.schedulable: schedulable
+fsw.col.job: job
+fsw.col.priority: priority
+fsw.col.release (ms): release (ms)
+fsw.col.demand (ms): demand (ms)
+fsw.col.R none (ms): R none (ms)
+fsw.col.R pip (ms): R pip (ms)
+fsw.col.R ipcp (ms): R ipcp (ms)
+fsw.col.section: section
+fsw.col.A: A
+fsw.col.B: B
+fsw.col.matched: matched
+fsw.col.only A: only A
+fsw.col.only B: only B
+fsw.col.mismatches: mismatches
+fsw.col.HK SIDs (A): HK SIDs (A)
+fsw.col.containers (B): containers (B)
+fsw.col.SIDs without container: SIDs without container
+fsw.col.service: service
+fsw.col.label: label
+fsw.col.TCs: TCs
+fsw.col.TC subtypes: TC subtypes
+fsw.col.TM subtypes (lower bound): TM subtypes (lower bound)
+fsw.col.standard TC types used: standard TC types used
+fsw.col.capacity: capacity
+fsw.col.subservice: subservice
+fsw.col.TC types used/defined: TC types used/defined
+fsw.col.TM types used/defined: TM types used/defined
+fsw.col.TC subtypes used: TC subtypes used
+fsw.yes: "yes"
+fsw.no: "NO"
+fsw.axis.time_ms: Time (ms)
+fsw.axis.task: Task
+fsw.title.schedule: "Fixed-priority schedule from a synchronous release"
+fsw.title.inversion: "Priority inversion: {p}"
+fsw.proto.none: no protocol
+fsw.proto.pip: priority inheritance
+fsw.proto.ipcp: immediate priority ceiling
+fsw.axis.cs_shaded: "pale bars: inside the critical section"

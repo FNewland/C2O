@@ -1,0 +1,16 @@
+schema: c2o.fsw_kit.sched/1
+title: "S7 WE3.3 task set as periodic tasks: blocking bound under PIP (engineering estimate)"
+# H and L share the bus mutex; M needs none. Periods are illustrative [ASSUMPTION];
+# B_H = the longest critical section of L (6 ms), so R_H <= C_H + B_H = 4 + 6 = 10 ms = D_H.
+order: given
+tasks:
+  - {name: H, priority: 3, period: "50 ms", wcet: "4 ms", deadline: "10 ms"}
+  - {name: M, priority: 2, period: "100 ms", wcet: "25 ms"}
+  - {name: L, priority: 1, period: "200 ms", wcet: "9 ms"}
+critical_sections:
+  - {task: H, resource: bus_mutex, length: "2 ms"}
+  - {task: L, resource: bus_mutex, length: "6 ms"}
+protocol: pip
+simulate: false
+expect:
+  response: {H: "10 ms"}

@@ -1,0 +1,13 @@
+schema: c2o.data_manifest/1
+# Every data file shipped with c2o_fsw_kit: file, source, licence, SHA-256 (TOOL_MAP principle 9).
+# The message-type list is a set of facts read from the ECSS standard (identifiers, clause numbers and
+# clause headings); the standard itself is not reproduced. Update the sha256 after an edit
+# (tests/test_fsw_kit_pus.py checks it).
+tables:
+  ecss_e_st_70_41c:
+    file: ecss_e_st_70_41c.yaml
+    description: "Message types TC[s,n] / TM[s,n] of ECSS-E-ST-70-41C (15 April 2016) clause 8, with the subservice of clause 6 that specifies each; 20 service types (7, 10 and 16 are reserved), 318 message types"
+    source: "https://ecss.nl/wp-content/uploads/2016/06/ECSS-E-ST-70-41C15April2016.pdf"
+    licence: "MIT (this list); the ECSS standard is ESA copyright, cited not reproduced"
+    sha256: 12f94e5c373ef9a574400e8e7be301bfcfe9b43d1f7f2b1e94e82cfc8cc96366
+    date: 2026-12-04

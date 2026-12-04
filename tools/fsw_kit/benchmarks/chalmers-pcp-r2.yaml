@@ -1,0 +1,33 @@
+schema: c2o.benchmark/1
+id: chalmers-pcp-r2
+title: 'Chalmers PCP example: R2 = 9 with B2 = 2 (5 -> 7 -> 9)'
+method: c2o_fsw_kit.benchfns:response
+inputs:
+  tasks:
+  - - t1
+    - 5
+    - 2
+    - 4
+    - 2
+  - - t2
+    - 12
+    - 3
+    - 12
+    - 2
+  - - t3
+    - 24
+    - 8
+    - 24
+    - 0
+  task: t2
+  order: dm
+output_unit: ''
+expected: 9
+tolerance:
+  abs: 1.0e-09
+citation: Chalmers University of Technology and University of Gothenburg, EDA222/DIT161 Real-Time Systems 2010/2011, Solutions to examples, Lecture 14 (5 March 2011), priority ceiling protocol example
+url: https://www.cse.chalmers.se/edu/year/2011/course/EDA222/Documents/Slides/Slides_14_Examples.pdf
+date_checked: '2026-12-04'
+status: V
+note: Task parameters C = 2, 3, 8; T1 = 5, T2 = 12; D = 4, 12, 24; B1 = B2 = 2, as printed in the worked iterations. The extracted task table was garbled; T3 = 24 is inferred (it does not enter any response
+  time).

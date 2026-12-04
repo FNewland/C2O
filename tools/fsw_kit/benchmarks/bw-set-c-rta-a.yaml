@@ -1,0 +1,26 @@
+schema: c2o.benchmark/1
+id: bw-set-c-rta-a
+title: 'Burns-Wellings process set C (U = 1.0): response time of a = 80'
+method: c2o_fsw_kit.benchfns:response
+inputs:
+  tasks:
+  - - a
+    - 80
+    - 40
+  - - b
+    - 40
+    - 10
+  - - c
+    - 20
+    - 5
+  task: a
+output_unit: ''
+expected: 80
+tolerance:
+  abs: 1.0e-09
+citation: Burns, A. and Wellings, A., Real-Time Systems, lecture slides 'Scheduling' (copyright Burns and Wellings 2001), as used in T. Vardanega's Real-Time Systems course, University of Padova, 2009,
+  L03-2
+url: https://www.math.unipd.it/~tullio/RTS/2009/L03-2.pdf
+date_checked: '2026-12-04'
+status: V
+note: 'Slides: R = 80, 15, 5 for a, b, c; the set fails the utilisation test and passes RTA.'

@@ -1,0 +1,10 @@
+schema: c2o.fsw_kit.sched/1
+title: "S7 problem 3.1: four-task set by hand (U = 0.80, bound 0.7568)"
+tasks:
+  - {name: t1, period: "20 ms", wcet: "4 ms"}
+  - {name: t2, period: "50 ms", wcet: "10 ms"}
+  - {name: t3, period: "100 ms", wcet: "25 ms"}
+  - {name: t4, period: "200 ms", wcet: "30 ms"}
+expect:
+  response: {t1: "4 ms", t2: "14 ms", t3: "47 ms", t4: "95 ms"}
+  utilisation: 0.80

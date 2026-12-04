@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: ll-bound-n3-closed-form
+title: Liu-Layland bound, three tasks, 3(2^(1/3) - 1)
+method: c2o_fsw_kit.benchfns:ll_bound
+inputs:
+  n: 3
+output_unit: ''
+expected: 0.7798
+tolerance:
+  abs: 5.0e-05
+citation: closed form; books/S7 Appendix C Table C.2 row 1 (0.7798)
+date_checked: '2026-12-04'
+status: closed form

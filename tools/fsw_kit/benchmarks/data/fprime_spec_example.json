@@ -1,0 +1,50 @@
+{
+ "metadata": {"deploymentName": "M.T", "frameworkVersion": "3.3.2", "projectVersion": "1.0.0",
+              "libraryVersions": [], "dictionarySpecVersion": "1.0.0"},
+ "typeDefinitions": [
+  {"kind": "array", "qualifiedName": "M.StringArray", "size": 2,
+   "elementType": {"name": "string", "kind": "string", "size": 80}, "default": ["A", "B"]},
+  {"kind": "enum", "qualifiedName": "M.StatusEnum",
+   "representationType": {"name": "U8", "kind": "integer", "size": 8, "signed": false},
+   "enumeratedConstants": [{"name": "YES", "value": 0}, {"name": "NO", "value": 1}, {"name": "MAYBE", "value": 2}],
+   "default": "M.StatusEnum.YES"},
+  {"kind": "struct", "qualifiedName": "M.A",
+   "members": {"x": {"type": {"name": "U32", "kind": "integer", "size": 32, "signed": false}, "index": 0},
+               "y": {"type": {"name": "F32", "kind": "float", "size": 32}, "index": 1, "size": 2}},
+   "default": {"x": 1, "y": [1.15, 1.15]}}
+ ],
+ "constants": [],
+ "commands": [
+  {"name": "M.c1.CommandString", "commandKind": "sync", "opcode": 257,
+   "formalParams": [{"name": "arg1", "type": {"name": "M.StringArray", "kind": "qualifiedIdentifier"}, "ref": false}]},
+  {"name": "M.c1.Parameter1_PRM_SET", "commandKind": "set", "opcode": 259,
+   "formalParams": [{"name": "val", "type": {"name": "M.A", "kind": "qualifiedIdentifier"}, "ref": false}]},
+  {"name": "M.c1.Parameter1_PRM_SAVE", "commandKind": "save", "opcode": 260, "formalParams": []}
+ ],
+ "parameters": [
+  {"name": "M.c1.Parameter1", "type": {"name": "M.A", "kind": "qualifiedIdentifier"}, "id": 258,
+   "default": {"x": 1, "y": [1.15, 1.15]}}
+ ],
+ "events": [
+  {"name": "M.c1.Event1", "severity": "ACTIVITY_HI",
+   "formalParams": [{"name": "arg1", "type": {"name": "M.StatusEnum", "kind": "qualifiedIdentifier"}, "ref": false}],
+   "id": 259, "format": "Event 1 occurred, status {}"}
+ ],
+ "telemetryChannels": [
+  {"name": "M.c1.Channel1", "type": {"name": "I32", "kind": "integer", "size": 32, "signed": true}, "id": 260,
+   "telemetryUpdate": "on change",
+   "limit": {"low": {"yellow": -1, "orange": -2, "red": -3}, "high": {"yellow": 1, "orange": 2, "red": 3}}}
+ ],
+ "records": [
+  {"name": "M.c1.Record0", "type": {"name": "F32", "kind": "float", "size": 32}, "array": true, "id": 261},
+  {"name": "M.c1.Record1", "type": {"name": "U32", "kind": "integer", "size": 32, "signed": false}, "array": false, "id": 262}
+ ],
+ "containers": [
+  {"name": "M.c1.Container0", "id": 263},
+  {"name": "M.c1.Container1", "id": 264},
+  {"name": "M.c1.Container2", "id": 265, "defaultPriority": 10}
+ ],
+ "telemetryPacketSets": [
+  {"name": "Packets", "members": [{"name": "P1", "id": 0, "group": 1, "members": ["M.c1.Channel1"]}], "omitted": []}
+ ]
+}

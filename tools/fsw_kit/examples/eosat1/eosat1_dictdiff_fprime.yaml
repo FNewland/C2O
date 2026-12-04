@@ -1,0 +1,11 @@
+schema: c2o.fsw_kit.dictdiff/1
+title: "EOSAT-1 catalogue against a reduced F Prime deployment (illustrative, for T23 fsw_sil)"
+a: {kind: eosat1}
+b: {kind: fprime, path: fprime_eosat1_reduced.json}
+mapping: fprime_eosat1_map.yaml
+scope: {mapped: true}
+compare_ids: true
+expect:
+  commands: {matched: 7, only_a: 0, mismatches: 2}
+  telemetry: {matched: 4, only_a: 0, mismatches: 3}
+  events: {matched: 3, only_a: 0, mismatches: 0}
