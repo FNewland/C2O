@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: static-cantilever-s8r-tip-34p19
+title: Cantilever 366 x 10 x 2 mm 7075, tip deflection under 1 N, S8R strip 20 x 2
+method: c2o_fe_bridge.bench_cases:cantilever
+inputs: {kind: S8R, n_el: 20, out: tip_defl_mm}
+output_unit: ""
+expected: 34.1896
+tolerance: {rel: 0.015}
+citation: "closed form: P L^3 / (3 E I); S1 NUMBERS F10.11 (34.19 mm) and F10.14 (33.76 mm, -1.24 %)"
+date_checked: 2026-12-04
+status: closed form

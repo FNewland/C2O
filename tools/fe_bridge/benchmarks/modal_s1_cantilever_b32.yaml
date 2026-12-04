@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: modal-s1-cantilever-b32-12p46
+title: S1 WE 10.1 B2 cantilever, B32 (10 elements), first bending frequency
+method: c2o_fe_bridge.bench_cases:cantilever
+inputs: {kind: B32, n_el: 10, out: f1_Hz}
+output_unit: Hz
+expected: 12.46
+tolerance: {abs: 0.005}
+citation: "consistency with books/S1-spacecraft-structures NUMBERS F10.12 (12.46 Hz, +2.25 % from Euler-Bernoulli)"
+date_checked: 2026-12-04
+status: consistency

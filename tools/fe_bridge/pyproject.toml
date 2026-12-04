@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2o-fe_bridge"
+version = "0.1.0"
+description = "C2O tool T4: scripted open FE route (Gmsh -> CalculiX) for volume S1, with a CadQuery geometry front end."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Franz Newland" }]
+# Gmsh and CalculiX (GPL) are external programs, not Python dependencies: install them with the
+# system package manager (apt install calculix-ccx gmsh) or from their project sites.
+dependencies = ["c2o-core", "c2o-struct", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+cad = ["cadquery>=2.4"]          # Apache-2.0; the CadQuery geometry front end
+test = ["pytest"]
+
+[project.scripts]
+c2o-fe_bridge = "c2o_fe_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2o_fe_bridge = ["data/*.yaml", "i18n/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,86 @@
+schema: c2o.fe_bridge.reference/1
+# Numbers printed by volume S1 Chapter 10 that this tool reproduces through its own API.
+# Source: books/S1-spacecraft-structures/analysis/NUMBERS_ch10.md (CC BY 4.0), computed by the
+# volume's analysis scripts with Gmsh 4.15.2 and CalculiX ccx 2.21. "printed" is the text of the
+# NUMBERS table cell (a test checks it is still there); "value" is the number compared, "tol" the
+# absolute tolerance (the rounding of the printed value unless a note says otherwise).
+# "key" names the value in report.computed_values(); "run" says which run gives it:
+# we101 (WE 10.1 benchmarks), model (no solver), nx5 / nx10 (EOSAT-1 shell model).
+source: "books/S1-spacecraft-structures/analysis/NUMBERS_ch10.md"
+rows:
+  - {id: F10.1, printed: "47.57 / 86.38", key: plate_closed_f11, value: 47.57, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.1, printed: "47.57 / 86.38", key: plate_closed_f12, value: 86.38, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.2, printed: "123.28 / 56.41 / 48.13 / 47.57", key: plate_S4_4, value: 123.28, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.3, printed: "123.28 / 56.41 / 48.13 / 47.57", key: plate_S4_8, value: 56.41, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.4, printed: "123.28 / 56.41 / 48.13 / 47.57", key: plate_S4_16, value: 48.13, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.5, printed: "123.28 / 56.41 / 48.13 / 47.57", key: plate_S4_32, value: 47.57, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.6, printed: "47.23 / 47.42 / 47.45 / 47.45", key: plate_S8R_4, value: 47.23, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.7, printed: "47.23 / 47.42 / 47.45 / 47.45", key: plate_S8R_8, value: 47.42, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.8, printed: "47.23 / 47.42 / 47.45 / 47.45", key: plate_S8R_16, value: 47.45, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.9, printed: "47.23 / 47.42 / 47.45 / 47.45", key: plate_S8R_32, value: 47.45, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.10, printed: "86.11", key: plate_S8R_32_f2, value: 86.11, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.11, printed: "34.19 mm; 12.18; 76.35; 60.92 Hz", key: cant_closed_defl_mm, value: 34.19, tol: 0.005, unit: mm, run: we101}
+  - {id: F10.11, printed: "34.19 mm; 12.18; 76.35; 60.92 Hz", key: cant_closed_f1, value: 12.18, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.11, printed: "34.19 mm; 12.18; 76.35; 60.92 Hz", key: cant_closed_f2, value: 76.35, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.11, printed: "34.19 mm; 12.18; 76.35; 60.92 Hz", key: cant_closed_stiff, value: 60.92, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.12, printed: "33.06 mm (−3.29 %); 12.46 (+2.25 %); 79.05 Hz (+3.54 %)", key: cant_B32_defl_mm, value: 33.06, tol: 0.005, unit: mm, run: we101}
+  - {id: F10.12, printed: "33.06 mm (−3.29 %); 12.46 (+2.25 %); 79.05 Hz (+3.54 %)", key: cant_B32_f1, value: 12.46, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.12, printed: "33.06 mm (−3.29 %); 12.46 (+2.25 %); 79.05 Hz (+3.54 %)", key: cant_B32_f2, value: 79.05, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.13, printed: "61.35", key: cant_B32_stiff, value: 61.35, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.14, printed: "33.76 mm (−1.24 %); 12.29 (+0.84 %); 76.99 Hz (+0.84 %)", key: cant_S8R_defl_mm, value: 33.76, tol: 0.005, unit: mm, run: we101}
+  - {id: F10.14, printed: "33.76 mm (−1.24 %); 12.29 (+0.84 %); 76.99 Hz (+0.84 %)", key: cant_S8R_f1, value: 12.29, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.14, printed: "33.76 mm (−1.24 %); 12.29 (+0.84 %); 76.99 Hz (+0.84 %)", key: cant_S8R_f2, value: 76.99, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.15, printed: "60.96", key: cant_S8R_stiff, value: 60.96, tol: 0.005, unit: Hz, run: we101}
+  - {id: F10.17, printed: "30 mm²; 0.123 kg", key: rails_kg, value: 0.123, tol: 0.0005, unit: kg, run: model}
+  - {id: F10.17, printed: "Rails: equal-area square 5.48 mm", key: rail_side_mm, value: 5.48, tol: 0.005, unit: mm, run: model}
+  - {id: F10.18, printed: "3.0 mm; 9.56 GPa", key: wall_E_GPa, value: 9.56, tol: 0.005, unit: GPa, run: model}
+  - {id: F10.19, printed: "5.89", key: t_mz_mm, value: 5.89, tol: 0.005, unit: mm, run: model}
+  - {id: F10.19c, printed: "6.92e5; 6.43e6; 1.31e7", key: k_wing, value: 6.92e+5, tol: 5.0e+2, unit: N/m, run: model}
+  - {id: F10.19c, printed: "6.92e5; 6.43e6; 1.31e7", key: k_imager, value: 6.43e+6, tol: 5.0e+3, unit: N/m, run: model}
+  - {id: F10.19c, printed: "6.92e5; 6.43e6; 1.31e7", key: k_prop, value: 1.31e+7, tol: 5.0e+4, unit: N/m, run: model}
+  - {id: F10.19e, printed: "2194 / 9135 / 20 371 nodes; 741 / 3066 / 6822 S8R; 72 / 144 / 216 B32", key: nodes_nx5, value: 2194, tol: 0, unit: "-", run: nx5}
+  - {id: F10.19e, printed: "2194 / 9135 / 20 371 nodes; 741 / 3066 / 6822 S8R; 72 / 144 / 216 B32", key: shells_nx5, value: 741, tol: 0, unit: "-", run: nx5}
+  - {id: F10.19e, printed: "2194 / 9135 / 20 371 nodes; 741 / 3066 / 6822 S8R; 72 / 144 / 216 B32", key: beams_nx5, value: 72, tol: 0, unit: "-", run: nx5}
+  - {id: F10.19e, printed: "2194 / 9135 / 20 371 nodes; 741 / 3066 / 6822 S8R; 72 / 144 / 216 B32", key: nodes, value: 9135, tol: 0, unit: "-", run: nx10}
+  - {id: F10.19e, printed: "2194 / 9135 / 20 371 nodes; 741 / 3066 / 6822 S8R; 72 / 144 / 216 B32", key: shells, value: 3066, tol: 0, unit: "-", run: nx10}
+  - {id: F10.19f, printed: "6 below 1.28 Hz; 0.001 Hz; 127.8 Hz", key: ff_first_elastic, value: 127.8, tol: 0.05, unit: Hz, run: nx10}
+  - {id: F10.19i, printed: "121.602 N = 12.4000 kg", key: unitg_mass_z, value: 12.4000, tol: 0.00005, unit: kg, run: nx10}
+  - {id: F10.19j, printed: "12.4002", key: ff_mass, value: 12.4002, tol: 0.00005, unit: kg, run: nx10}
+  - {id: F10.19k, printed: "(0.00, −5.14, +3.37)", key: cg_y_mm, value: -5.14, tol: 0.005, unit: mm, run: nx10}
+  - {id: F10.19k, printed: "(0.00, −5.14, +3.37)", key: cg_z_mm, value: 3.37, tol: 0.005, unit: mm, run: nx10}
+  - {id: F10.19l, printed: "0.155, 0.124, 0.064", key: ff_Ixx, value: 0.155, tol: 0.0005, unit: kg m2, run: nx10}
+  - {id: F10.19l, printed: "0.155, 0.124, 0.064", key: ff_Iyy, value: 0.124, tol: 0.0005, unit: kg m2, run: nx10}
+  - {id: F10.19l, printed: "0.155, 0.124, 0.064", key: ff_Izz, value: 0.064, tol: 0.0005, unit: kg m2, run: nx10}
+  - {id: F10.19m, printed: "2.31 mm; 19.1 mm³; 9.69 mm; 2.93; 1477 N·m", key: rib_na_mm, value: 2.31, tol: 0.005, unit: mm, run: model}
+  - {id: F10.19m, printed: "2.31 mm; 19.1 mm³; 9.69 mm; 2.93; 1477 N·m", key: rib_Iw_mm3, value: 19.1, tol: 0.05, unit: mm3, run: model}
+  - {id: F10.19m, printed: "2.31 mm; 19.1 mm³; 9.69 mm; 2.93; 1477 N·m", key: rib_c_mm, value: 9.69, tol: 0.005, unit: mm, run: model}
+  - {id: F10.19m, printed: "2.31 mm; 19.1 mm³; 9.69 mm; 2.93; 1477 N·m", key: rib_factor, value: 2.93, tol: 0.005, unit: "-", run: model}
+  - {id: F10.19m, printed: "2.31 mm; 19.1 mm³; 9.69 mm; 2.93; 1477 N·m", key: rib_D, value: 1477, tol: 0.5, unit: N m, run: model}
+  - {id: F10.20, printed: "123.5; 3.163", key: A_f1, value: 123.5, tol: 0.05, unit: Hz, run: nx10}
+  - {id: F10.20, printed: "123.5; 3.163", key: A_meff1_x, value: 3.163, tol: 0.0005, unit: kg, run: nx10}
+  - {id: F10.21, printed: "127.8", key: A_f2, value: 127.8, tol: 0.05, unit: Hz, run: nx10}
+  - {id: F10.24, printed: "191.5 Hz, 0.967 kg Y, 0.182 kg Z", key: A_f7, value: 191.5, tol: 0.05, unit: Hz, run: nx10}
+  - {id: F10.26, printed: "265.6 Hz, 2.180 kg Z", key: A_f9, value: 265.6, tol: 0.05, unit: Hz, run: nx10}
+  - {id: F10.31, printed: "10.99 / 11.41 / 5.83", key: A_meff_sum_x, value: 10.99, tol: 0.005, unit: kg, run: nx10}
+  - {id: F10.31, printed: "10.99 / 11.41 / 5.83", key: A_meff_sum_y, value: 11.41, tol: 0.005, unit: kg, run: nx10}
+  - {id: F10.31, printed: "10.99 / 11.41 / 5.83", key: A_meff_sum_z, value: 5.83, tol: 0.005, unit: kg, run: nx10}
+  - {id: F10.32, printed: "6.75 / 5.33 / 11.10", key: B_meff_sum_x, value: 6.75, tol: 0.005, unit: kg, run: nx10}
+  - {id: F10.34, printed: "127.4; 2.218", key: B_f1, value: 127.4, tol: 0.05, unit: Hz, run: nx10}
+  - {id: F10.36, printed: "123.86 / 123.54 / 123.44", key: A_fx1_nx5, value: 123.86, tol: 0.005, unit: Hz, run: nx5}
+  - {id: F10.36, printed: "123.86 / 123.54 / 123.44", key: A_fx1, value: 123.54, tol: 0.005, unit: Hz, run: nx10}
+  - {id: F10.37, printed: "271.1 / 265.6 / 265.5", key: A_fz1_nx5, value: 271.1, tol: 0.05, unit: Hz, run: nx5}
+  - {id: F10.38, printed: "198.2 / 191.5 / 184.9", key: A_fy1_nx5, value: 198.2, tol: 0.05, unit: Hz, run: nx5}
+  - {id: F10.41, printed: "13.44 g; 13 (307.3 Hz); 9.58 at 307.1 Hz", key: rnd_A_x, value: 13.44, tol: 0.005, unit: g rms, run: nx10}
+  - {id: F10.41, printed: "13.44 g; 13 (307.3 Hz); 9.58 at 307.1 Hz", key: rnd_A_x_peakH, value: 9.58, tol: 0.005, unit: "-", run: nx10}
+  - {id: F10.42, printed: "10.10 g; mode 10 (281.8 Hz)", key: rnd_A_y, value: 10.10, tol: 0.005, unit: g rms, run: nx10}
+  - {id: F10.43, printed: "13.20 g; mode 14 (316.5 Hz)", key: rnd_A_z, value: 13.20, tol: 0.005, unit: g rms, run: nx10}
+  - {id: F10.44–46, printed: "13.38 / 9.63 / 13.84", key: rnd_B_x, value: 13.38, tol: 0.005, unit: g rms, run: nx10}
+  - {id: F10.44–46, printed: "13.38 / 9.63 / 13.84", key: rnd_B_y, value: 9.63, tol: 0.005, unit: g rms, run: nx10}
+  - {id: F10.44–46, printed: "13.38 / 9.63 / 13.84", key: rnd_B_z, value: 13.84, tol: 0.005, unit: g rms, run: nx10}
+  - {id: F10.49, printed: "2.89 / 5.42", key: dm_vm_axial, value: 2.89, tol: 0.005, unit: MPa, run: nx10}
+  - {id: F10.49, printed: "2.89 / 5.42", key: dm_vm_lateral, value: 5.42, tol: 0.005, unit: MPa, run: nx10}
+  - {id: F10.50, printed: "26.2; +8.19", key: dm_design_yield, value: 26.2, tol: 0.05, unit: MPa, run: nx10}
+  - {id: F10.50, printed: "26.2; +8.19", key: dm_mos_y, value: 8.19, tol: 0.005, unit: "-", run: nx10}
+  - {id: F10.51, printed: "3.89 / 13.57", key: d0_vm_axial, value: 3.89, tol: 0.005, unit: MPa, run: nx10}
+  - {id: F10.51, printed: "3.89 / 13.57", key: d0_vm_lateral, value: 13.57, tol: 0.005, unit: MPa, run: nx10}
+  - {id: F10.52, printed: "22.4; +9.76", key: d0_mos_y, value: 9.76, tol: 0.005, unit: "-", run: nx10}

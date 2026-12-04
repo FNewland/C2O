@@ -1,0 +1,10 @@
+schema: c2o.data_manifest/1
+# Every data file shipped with c2o_fe_bridge: source, licence, SHA-256.
+# Tools never download data at run time (TOOL_MAP principle 9).
+files:
+  s1_ch10_reference:
+    file: s1_ch10_reference.yaml
+    description: "Numbers printed in volume S1 Chapter 10 (NUMBERS_ch10.md) that the tool recomputes, with the printed text and the tolerance"
+    licence: "Values cited from books/S1-spacecraft-structures (CC BY 4.0); file MIT"
+    sha256: bc6ce8f13aa59fcf26463e5c457a0d1f9da40058a17cf4b67bee6d0208942495
+    date: 2026-12-04

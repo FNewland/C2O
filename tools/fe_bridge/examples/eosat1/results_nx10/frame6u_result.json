@@ -1,0 +1,621 @@
+{
+ "kind": "frame6u",
+ "title": "EOSAT-1 stowed, 6U shell model (S1 WE 10.2 to 10.4; NUMBERS F10.17 to F10.54)",
+ "tool": "c2o_fe_bridge",
+ "version": "0.1.0",
+ "method_status": "validated",
+ "passed": true,
+ "programs": {
+  "gmsh": "4.15.2",
+  "ccx": "2.21"
+ },
+ "checks": [
+  {
+   "name": "first mode >= 100 Hz (support A)",
+   "passed": true,
+   "detail": "123.54 Hz"
+  },
+  {
+   "name": "unit-g reactions = model mass x g0 (each axis)",
+   "passed": true,
+   "detail": "12.4000 / 12.4000 / 12.4000 kg vs 12.4000 kg"
+  },
+  {
+   "name": "CG from reaction moments = CG of the model's masses (0.1 mm)",
+   "passed": true,
+   "detail": "(0.00, -5.14, 3.37) mm vs (0.00, -5.14, 3.37) mm"
+  },
+  {
+   "name": "model mass = mass budget (0.1 %)",
+   "passed": true,
+   "detail": "12.4000 kg vs 12.4000 kg"
+  },
+  {
+   "name": "free-free: six rigid-body modes near 0 Hz",
+   "passed": true,
+   "detail": "6 below 1.28 Hz; first elastic 127.8 Hz"
+  },
+  {
+   "name": "rigid translation: strain energy <= 1E-3 J (ECSS-E-ST-32-03 typical)",
+   "passed": true,
+   "detail": "max 7.6e-16 J"
+  },
+  {
+   "name": "rigid translation: residual force <= 0.1 N",
+   "passed": true,
+   "detail": "max 8.3e-05 N"
+  },
+  {
+   "name": "rigid rotation scaled to 1 rad: <= 1E-3 J and <= 0.1 N",
+   "passed": true,
+   "detail": "2.3e-18 J, 5.7e-06 N"
+  },
+  {
+   "name": "mass from the free-free run = model mass (0.1 %)",
+   "passed": true,
+   "detail": "12.4002 kg vs 12.4000 kg"
+  },
+  {
+   "name": "dm: MoS >= 0 (yield and ultimate, ecss test KM 1.2)",
+   "passed": true,
+   "detail": "yield +8.19, ultimate +8.73"
+  },
+  {
+   "name": "d0: MoS >= 0 (yield and ultimate, ecss test KM 1.2)",
+   "passed": true,
+   "detail": "yield +9.76, ultimate +10.40"
+  },
+  {
+   "name": "first X mode within 3 % of the T3 stick model",
+   "passed": true,
+   "detail": "FE 123.54 Hz vs c2o_struct 122.46 Hz (+0.88 %)"
+  }
+ ],
+ "notes": [
+  "[TYPICAL, NOT AN ALLOWABLE] Al7075-T6: books/S1 analysis/ch04_factor_chain.py (typical 7075-T6, NUMBERS H6.7) [ASSUMPTION: typical, not an allowable]",
+  "[TYPICAL, NOT AN ALLOWABLE] Al6061-T6: books/S1 analysis/ch05_common.py MAT [ASSUMPTION: typical, not an allowable]",
+  "CG against the budget (E-10): (+0.00, -0.04, +2.97) mm. The budget lumps the structure at the centre; the model places the deck masses at their decks."
+ ],
+ "result": {
+  "model": {
+   "rail_side_m": 0.005477225575051661,
+   "rails_kg": 0.1234152,
+   "wall_t_m": 0.003,
+   "wall_E_Pa": 9560000000.0,
+   "walls_areal_kg_m2": {
+    "my": 17.958131348687516,
+    "px": 17.844489489796857,
+    "py": 17.958131348687516,
+    "mx": 17.844489489796857
+   },
+   "decks": {
+    "dm": {
+     "t_m": 0.005889089017624652,
+     "areal_kg_m2": 12.52212389380531
+    },
+    "d0": {
+     "t_m": 0.003,
+     "areal_kg_m2": 14.756637168141593
+    },
+    "dp": {
+     "t_m": 0.003,
+     "areal_kg_m2": 20.066371681415927
+    }
+   },
+   "window_area_m2": {},
+   "oscillator_k_N_per_m": {
+    "wing_py": [
+     691767.0217850882,
+     null,
+     null
+    ],
+    "wing_my": [
+     691767.0217850882,
+     null,
+     null
+    ],
+    "imager": [
+     6426829.736796544,
+     6426829.736796544,
+     6426829.736796544
+    ],
+    "prop": [
+     13089254.411807226,
+     13089254.411807226,
+     13089254.411807226
+    ]
+   },
+   "materials": {
+    "Al7075-T6": "books/S1 analysis/ch04_factor_chain.py (typical 7075-T6, NUMBERS H6.7) [ASSUMPTION: typical, not an allowable]",
+    "Al6061-T6": "books/S1 analysis/ch05_common.py MAT [ASSUMPTION: typical, not an allowable]"
+   }
+  },
+  "mesh": {
+   "route": "geo",
+   "nx": 10,
+   "order": 2,
+   "n_nodes": 9135,
+   "n_shell": 3066,
+   "n_beam": 144,
+   "spider_snap_mm": {
+    "wing_py": 2.436334909063502,
+    "wing_my": 2.436334909063502,
+    "imager": 0.6086956523255055,
+    "prop": 1.043478260962058,
+    "battery": 1.5000000002332174,
+    "obc": 1.5000000002332174,
+    "ttc": 1.6666666664639922,
+    "aocs": 1.6666666664639922
+   }
+  },
+  "mass_python_kg": 12.4,
+  "cg_python_mm": [
+   0.0,
+   -5.141129032258065,
+   3.3710887096774176
+  ],
+  "modal_A": {
+   "f_Hz": [
+    123.5376,
+    127.7587,
+    150.8697,
+    157.3146,
+    180.0791,
+    186.824,
+    191.461,
+    238.9666,
+    265.5845,
+    281.7786,
+    283.4066,
+    294.1293
+   ],
+   "meff_first12_kg": [
+    [
+     3.16349,
+     8.898343e-11,
+     3.712002e-16
+    ],
+    [
+     5.151781e-21,
+     1.134787e-07,
+     1.721482e-08
+    ],
+    [
+     3.928626e-15,
+     0.001032781,
+     0.04343187
+    ],
+    [
+     0.008731961,
+     1.480497e-07,
+     4.549702e-16
+    ],
+    [
+     1.900268,
+     3.722602e-11,
+     6.044515e-15
+    ],
+    [
+     1.388472e-13,
+     0.10385,
+     0.02877077
+    ],
+    [
+     1.226584e-12,
+     0.9674666,
+     0.1823785
+    ],
+    [
+     1.642161,
+     5.130808e-09,
+     7.414788e-14
+    ],
+    [
+     8.639687e-13,
+     0.02249797,
+     2.180011
+    ],
+    [
+     1.039117e-09,
+     0.07963225,
+     0.0268039
+    ],
+    [
+     3.091245e-09,
+     2.104,
+     0.006207631
+    ],
+    [
+     6.18396e-09,
+     0.3732023,
+     0.00462458
+    ]
+   ],
+   "meff_sum_kg": [
+    10.988602775120366,
+    11.41062670121426,
+    5.829322073989384
+   ],
+   "f_last_Hz": 863.9291,
+   "n_modes": 60,
+   "deck": "frame_nx10_o2_A.inp",
+   "solver": {
+    "program": "/usr/bin/ccx",
+    "version": "2.21",
+    "cmd": [
+     "ccx",
+     "-i",
+     "frame_nx10_o2_A"
+    ],
+    "returncode": 0,
+    "duration_s": 201.209
+   },
+   "first_x": {
+    "mode": 1,
+    "f_Hz": 123.5376,
+    "meff_kg": 3.16349
+   },
+   "first_y": {
+    "mode": 7,
+    "f_Hz": 191.461,
+    "meff_kg": 0.9674666
+   },
+   "first_z": {
+    "mode": 9,
+    "f_Hz": 265.5845,
+    "meff_kg": 2.180011
+   }
+  },
+  "modal_B": {
+   "f_Hz": [
+    127.4418,
+    127.7591,
+    150.9565,
+    157.4856,
+    187.0332,
+    187.2914,
+    193.7403,
+    255.753,
+    265.8597,
+    283.3648,
+    289.9224,
+    298.3965
+   ],
+   "meff_first12_kg": [
+    [
+     2.217721,
+     7.59357e-13,
+     3.437519e-21
+    ],
+    [
+     1.917702e-24,
+     9.753804e-08,
+     1.757502e-08
+    ],
+    [
+     1.54551e-15,
+     0.0008551493,
+     0.04299416
+    ],
+    [
+     0.005644795,
+     1.458421e-07,
+     4.209482e-16
+    ],
+    [
+     1.921745e-12,
+     0.04080414,
+     0.01619405
+    ],
+    [
+     1.316584,
+     7.024896e-11,
+     7.763827e-15
+    ],
+    [
+     6.360087e-12,
+     0.8126931,
+     0.2001402
+    ],
+    [
+     1.61352,
+     1.10175e-08,
+     5.929453e-17
+    ],
+    [
+     2.836921e-13,
+     0.008885259,
+     2.159649
+    ],
+    [
+     9.210102e-10,
+     0.2681104,
+     0.02107901
+    ],
+    [
+     5.734799e-10,
+     0.8072124,
+     0.01517514
+    ],
+    [
+     1.120458e-08,
+     0.5687101,
+     0.000651572
+    ]
+   ],
+   "meff_sum_kg": [
+    6.747107307834517,
+    5.329845131274777,
+    11.099513336963955
+   ],
+   "f_last_Hz": 979.9595,
+   "n_modes": 60,
+   "deck": "frame_nx10_o2_B.inp",
+   "solver": {
+    "program": "/usr/bin/ccx",
+    "version": "2.21",
+    "cmd": [
+     "ccx",
+     "-i",
+     "frame_nx10_o2_B"
+    ],
+    "returncode": 0,
+    "duration_s": 254.59
+   },
+   "first_x": {
+    "mode": 1,
+    "f_Hz": 127.4418,
+    "meff_kg": 2.217721
+   },
+   "first_y": {
+    "mode": 7,
+    "f_Hz": 193.7403,
+    "meff_kg": 0.8126931
+   },
+   "first_z": {
+    "mode": 9,
+    "f_Hz": 265.8597,
+    "meff_kg": 2.159649
+   }
+  },
+  "unitg": {
+   "mass_kg": [
+    12.399997960567571,
+    12.399997960567575,
+    12.400000000000002
+   ],
+   "cg_mm": [
+    0.0,
+    -5.1411183622436525,
+    3.371084330215746
+   ],
+   "reactions": [
+    {
+     "F": [
+      -121.60243999999997,
+      0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      -0.40993208000000037,
+      -0.6251754399999996
+     ]
+    },
+    {
+     "F": [
+      0.0,
+      -121.60244,
+      1.0000000019161348e-06
+     ],
+     "M": [
+      0.40993336700000027,
+      5.000000014021566e-08,
+      0.0
+     ]
+    },
+    {
+     "F": [
+      0.0,
+      0.0,
+      -121.60246000000001
+     ],
+     "M": [
+      0.6251726399999993,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "cg_vs_budget_mm": [
+   0.0,
+   -0.041118362243653186,
+   2.971084330215746
+  ],
+  "model_checks": {
+   "free_free_f": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0005391942,
+    0.001007589,
+    127.7587,
+    137.5136,
+    151.0905,
+    164.6402,
+    187.1971,
+    196.537
+   ],
+   "free_free_total_mass": [
+    12.4002,
+    12.40015,
+    12.40008,
+    0.1551752,
+    0.1238474,
+    0.06373858
+   ],
+   "rigid": {
+    "Tx": {
+     "max_residual_N": 8.264126e-05,
+     "strain_energy_J": 6.132862e-16,
+     "max_ref_dev_m": 2.391566e-12
+    },
+    "Ty": {
+     "max_residual_N": 2.461951e-05,
+     "strain_energy_J": 1.575549e-16,
+     "max_ref_dev_m": 2.544981e-12
+    },
+    "Tz": {
+     "max_residual_N": 5.451991e-05,
+     "strain_energy_J": 7.638016e-16,
+     "max_ref_dev_m": 8.895272e-12
+    },
+    "Rz": {
+     "max_residual_N": 5.706886e-09,
+     "strain_energy_J": 2.25347e-24,
+     "max_ref_dev_m": 4.988901e-16,
+     "scaled_to_1rad": {
+      "energy_J": 2.2534700000000004e-18,
+      "residual_N": 5.706886e-06,
+      "ref_dev_m": 4.988901e-13
+     }
+    }
+   },
+   "decks": [
+    "frame_ff_nx10.inp",
+    "frame_rb_nx10.inp"
+   ]
+  },
+  "random": {
+   "unit": "imager",
+   "q": 10.0,
+   "input_grms": 8.188900853911862,
+   "A": {
+    "x": {
+     "grms": 13.438054525665969,
+     "dominant_mode": 13,
+     "f_dominant_Hz": 307.3369,
+     "peak_H": 9.582303601903035,
+     "f_peak_H_Hz": 307.10012673141364,
+     "miles_at_dominant_grms": 13.896239399327152
+    },
+    "y": {
+     "grms": 10.103067947778051,
+     "dominant_mode": 10,
+     "f_dominant_Hz": 281.7786,
+     "peak_H": 4.183036201208395,
+     "f_peak_H_Hz": 277.5108679008937,
+     "miles_at_dominant_grms": 13.305890272347934
+    },
+    "z": {
+     "grms": 13.195226959340898,
+     "dominant_mode": 14,
+     "f_dominant_Hz": 316.5415,
+     "peak_H": 6.163513861991454,
+     "f_peak_H_Hz": 313.71117953605847,
+     "miles_at_dominant_grms": 14.102797247044954
+    }
+   },
+   "B": {
+    "x": {
+     "grms": 13.382919510439137,
+     "dominant_mode": 13,
+     "f_dominant_Hz": 309.1193,
+     "peak_H": 9.526531744683606,
+     "f_peak_H_Hz": 308.51763651087424,
+     "miles_at_dominant_grms": 13.936476756790574
+    },
+    "y": {
+     "grms": 9.63030754702486,
+     "dominant_mode": 10,
+     "f_dominant_Hz": 283.3648,
+     "peak_H": 4.677977410258817,
+     "f_peak_H_Hz": 278.95233152799864,
+     "miles_at_dominant_grms": 13.343288754770626
+    },
+    "z": {
+     "grms": 13.84309853206409,
+     "dominant_mode": 14,
+     "f_dominant_Hz": 319.6808,
+     "peak_H": 6.49987905803781,
+     "f_peak_H_Hz": 316.97863849222284,
+     "miles_at_dominant_grms": 14.172556951896212
+    }
+   }
+  },
+  "static": {
+   "support": "B",
+   "factors": {
+    "label": "ecss test KM 1.2",
+    "standard": "ecss",
+    "dll": 1.5,
+    "yield": 1.6500000000000001,
+    "ultimate": 1.875,
+    "test": 1.25,
+    "sources": [
+     "ecss Table 4-1 / clause 4.1.4.1 (project factor, 1.0 unless the project sets one)",
+     "ecss Table 4-2 (global flight loads, satellite)",
+     "ecss Table 4-2 (qualification test KQ x limit)",
+     "ecss Table 4-3 (metallic parts)",
+     "ecss clause 4.1.4.2 (typical 1.2 before model correlation)"
+    ]
+   },
+   "parts": {
+    "dm": {
+     "limit_vm_MPa": {
+      "axial": 2.887460058009234,
+      "lateral": 5.421344295448746
+     },
+     "recovery_factor": 2.9331074678492444,
+     "ribs": {
+      "neutral_axis_m": 0.002305555555555556,
+      "I_strip_m4": 5.731406250000001e-10,
+      "c_m": 0.009694444444444445,
+      "Iw_m3": 1.9104687500000006e-08,
+      "t_eq_m": 0.005889089017624652,
+      "factor": 2.9331074678492444,
+      "D_ribbed_Nm": 1477.1776105375384
+     },
+     "governing_case": "lateral",
+     "applied_limit_MPa": 15.901385438762617,
+     "design_yield_MPa": 26.237285973958322,
+     "design_ultimate_MPa": 29.815097697679906,
+     "mos_yield": 8.185401273561727,
+     "mos_ultimate": 8.72661578843549,
+     "material": "Al6061-T6 (S1 Ch. 10)"
+    },
+    "d0": {
+     "limit_vm_MPa": {
+      "axial": 3.88982727159432,
+      "lateral": 13.57083420283621
+     },
+     "recovery_factor": 1.0,
+     "ribs": null,
+     "governing_case": "lateral",
+     "applied_limit_MPa": 13.57083420283621,
+     "design_yield_MPa": 22.391876434679748,
+     "design_ultimate_MPa": 25.445314130317893,
+     "mos_yield": 9.76283181103785,
+     "mos_ultimate": 10.396990365879086,
+     "material": "Al6061-T6 (S1 Ch. 10)"
+    }
+   }
+  },
+  "compare": {
+   "struct_case": "/home/claude/fnewland/c2o/tools/struct/examples/eosat1/eosat1_modal_x.yaml",
+   "f_hand_Hz": 122.46225634230586,
+   "meff_hand_kg": 3.1533900725951773,
+   "f_fe_Hz": 123.5376,
+   "diff_pct": 0.8781021106522235,
+   "rayleigh_hand_Hz": 140.06588017508233
+  },
+  "programs": {
+   "gmsh": "4.15.2",
+   "ccx": "2.21"
+  },
+  "workdir": "(run directory, not kept)"
+ },
+ "note": "Output of `c2o-fe_bridge frame --input examples/eosat1/eosat1_frame_fe.yaml --out DIR --format json` run on 2026-12-04 (Gmsh 4.15.2, CalculiX 2.21, 535 s on two shared cores), with the random-response transfer-function arrays removed. Read by `validate --full --results examples/eosat1/results_nx10`."
+}

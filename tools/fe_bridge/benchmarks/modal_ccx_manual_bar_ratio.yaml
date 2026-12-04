@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: modal-ccx-manual-bar-ratio
+title: CalculiX manual cantilever 1 x 1.5 x 8, ratio of the first two frequencies f2/f1 (density-free)
+method: c2o_fe_bridge.bench_cases:ccx_manual_bar
+inputs: {out: ratio, na: 2, nb: 2, nl: 16}
+output_unit: ""
+expected: 1.47526
+tolerance: {rel: 0.001}
+citation: "G. Dhondt, CalculiX CrunchiX User's Manual (ccx 2.7), 'Frequency calculation of a beam loaded by compressive forces', Table 2 without preload: 19 320 / 13 096 = 1.47526"
+url: "https://web.mit.edu/calculix_v2.7/CalculiX/ccx_2.7/doc/ccx/node8.html"
+date_checked: 2026-12-04
+status: V
+note: "The ratio does not depend on the density the manual leaves out. Computed 1.47584 (+0.04 %)."

@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: modal-ccx-manual-bar-f1-13096
+title: CalculiX manual cantilever 1 x 1.5 x 8, first frequency without preload (C3D20R, 2 x 2 x 16)
+method: c2o_fe_bridge.bench_cases:ccx_manual_bar
+inputs: {out: f1, na: 2, nb: 2, nl: 16}
+output_unit: ""
+expected: 13096
+tolerance: {rel: 0.005}
+citation: "G. Dhondt, CalculiX CrunchiX User's Manual (ccx 2.7), 'Frequency calculation of a beam loaded by compressive forces', Table 2: mode 1 without preload, CalculiX 13 096, ABAQUS 13 096 cycles/s"
+url: "https://web.mit.edu/calculix_v2.7/CalculiX/ccx_2.7/doc/ccx/node8.html"
+date_checked: 2026-12-04
+status: V
+note: "Consistent units mm, N, t (E 210 000 MPa, nu 0.3, previous section of the manual). The page does not print the density; 7.8e-9 t/mm3 (steel) is assumed, so the tolerance (0.5 %) covers the density assumption; the density-free ratio f2/f1 is the tighter benchmark. Computed 13 072 (-0.18 %)."

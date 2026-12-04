@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: static-cantilever-s8r-root-stress
+title: Cantilever strip (S8R 20 x 2), root Gauss-point bending stress / beam theory at the same point
+method: c2o_fe_bridge.bench_cases:cantilever
+inputs: {kind: S8R, n_el: 20, out: root_stress_ratio}
+output_unit: ""
+expected: 1.0
+tolerance: {abs: 0.03}
+citation: "closed form: sigma = P (L - x_ip) z_ip / I at the 2 x 2 x 2 reduced-integration points (+-1/sqrt 3) of the root element"
+date_checked: 2026-12-04
+status: closed form
+note: "Checks the stress reader and the integration-point positions; computed ratio 1.017 (plate-strip Poisson stiffening)."

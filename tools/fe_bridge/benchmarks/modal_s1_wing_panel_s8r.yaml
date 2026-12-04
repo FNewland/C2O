@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: modal-s1-wing-panel-s8r-47p45
+title: S1 WE 10.1 B1, stowed wing panel 209 x 342 x 1.6 mm FR-4, SSSS, S8R 32 across the short side
+method: c2o_fe_bridge.bench_cases:wing_panel
+inputs: {n_short: 32, element: S8R}
+output_unit: Hz
+expected: 47.45
+tolerance: {abs: 0.005}
+citation: "consistency with books/S1-spacecraft-structures NUMBERS F10.9 (47.45 Hz; closed form 47.57 Hz, F10.1)"
+date_checked: 2026-12-04
+status: consistency

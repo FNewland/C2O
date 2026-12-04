@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: modal-eosat1-frame-vs-t3-stick
+title: EOSAT-1 first X mode (FE, nx 5) against the T3 lumped stick model (S1 WE 8.1)
+method: c2o_fe_bridge.bench_cases:eosat1_frame
+inputs: {nx: 5, out: f_x1}
+output_unit: Hz
+expected: 122.5
+tolerance: {rel: 0.02}
+citation: "consistency with books/S1-spacecraft-structures NUMBERS N8 / Ch. 8 lumped model 122.5 Hz, reproduced by tools/struct examples/eosat1/eosat1_modal_x.yaml (122.46 Hz)"
+date_checked: 2026-12-04
+status: consistency
+note: "Independent model (Timoshenko stick with the same masses and local oscillators). S1 Ch. 10 reports +0.8 % at nx 10; nx 5 gives +1.1 %."

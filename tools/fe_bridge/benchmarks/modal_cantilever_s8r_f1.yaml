@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: modal-cantilever-s8r-f1
+title: Cantilever 366 x 10 x 2 mm 7075 (S1 WE 10.1 B2), first bending frequency, S8R strip 20 x 2
+method: c2o_fe_bridge.bench_cases:cantilever
+inputs: {kind: S8R, n_el: 20, out: f1_Hz}
+output_unit: Hz
+expected: 12.1830
+tolerance: {rel: 0.01}
+citation: "closed form (Euler-Bernoulli): f1 = 1.8751^2 / (2 pi) sqrt(E I / (rho A L^4)); S1 NUMBERS F10.11 (12.18 Hz)"
+date_checked: 2026-12-04
+status: closed form
+note: "S1 F10.14 prints 12.29 Hz (+0.84 %): the expanded shell is a little stiffer than the beam."

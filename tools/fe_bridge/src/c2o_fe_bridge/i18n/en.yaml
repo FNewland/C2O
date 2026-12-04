@@ -1,0 +1,72 @@
+fe_bridge.checks: Checks
+fe_bridge.pass: pass
+fe_bridge.fail: FAIL
+fe_bridge.result: Result
+fe_bridge.notes: Notes
+fe_bridge.method_status: "Method status:"
+fe_bridge.programs_used: "External programs: Gmsh {gmsh}, CalculiX ccx {ccx}"
+fe_bridge.status.validated: validated by a published open benchmark
+fe_bridge.status.to_confirm: "validated by a published benchmark whose source is still to be confirmed [TO CONFIRM]"
+fe_bridge.status.estimate: "engineering estimate (no passing published benchmark yet; may not close a verification item)"
+fe_bridge.numbers_written: "NUMBERS rows written to {path}"
+fe_bridge.figure_written: "figure written to {path}"
+fe_bridge.step_written: "STEP file written to {path}"
+fe_bridge.missing: "Gmsh and CalculiX (ccx) are needed on PATH (found: gmsh {gmsh}, ccx {ccx}). Install them (for example apt install calculix-ccx gmsh) or set C2O_GMSH and C2O_CCX."
+fe_bridge.no_cadquery: "The CadQuery front end needs CadQuery: pip install c2o-fe_bridge[cad]"
+fe_bridge.case_error: "Case file error:"
+fe_bridge.table.plate: Plate modes on a mesh series
+fe_bridge.table.beam: Cantilever
+fe_bridge.table.modes: Modes and effective masses
+fe_bridge.table.random: Random response of the unit
+fe_bridge.table.margins: Margins of safety (quasi-static design loads)
+"fe_bridge.col.element": element
+"fe_bridge.col.across short side": across short side
+"fe_bridge.col.elements": elements
+"fe_bridge.col.f1 Hz": f1 Hz
+"fe_bridge.col.error %": error %
+"fe_bridge.col.n": n
+"fe_bridge.col.tip mm": tip mm
+"fe_bridge.col.err %": err. %
+"fe_bridge.col.f2 Hz": f2 Hz
+"fe_bridge.col.stiff-axis f1 Hz": stiff-axis f1 Hz
+"fe_bridge.col.support": support
+"fe_bridge.col.mode": mode
+"fe_bridge.col.f Hz": f Hz
+"fe_bridge.col.m_eff X kg": m_eff X kg
+"fe_bridge.col.m_eff Y kg": m_eff Y kg
+"fe_bridge.col.m_eff Z kg": m_eff Z kg
+"fe_bridge.col.axis": axis
+"fe_bridge.col.g rms": g rms
+"fe_bridge.col.dominant mode": dominant mode
+"fe_bridge.col.peak |H|": "peak |H|"
+"fe_bridge.col.at Hz": at Hz
+"fe_bridge.col.part": part
+"fe_bridge.col.governing case": governing case
+"fe_bridge.col.limit vM MPa": limit von Mises MPa
+"fe_bridge.col.recovery": recovery
+"fe_bridge.col.applied MPa": applied MPa
+"fe_bridge.col.FoS yield / ult.": FoS yield / ult.
+"fe_bridge.col.MoS yield": MoS yield
+"fe_bridge.col.MoS ult.": MoS ult.
+"fe_bridge.col.material": material
+fe_bridge.check.plate_f1: "finest mesh f1 within {tol} % of the reference"
+fe_bridge.check.beam: "{kind}: f1 and tip deflection within {tol} % of Euler-Bernoulli"
+fe_bridge.check.root_stress: "{kind}: root Gauss-point stress within 3 % of P (L - x) z / I"
+fe_bridge.check.first_mode: "first mode >= {fmin} Hz (support {bc})"
+fe_bridge.check.unitg_mass: "unit-g reactions = model mass x g0 (each axis)"
+fe_bridge.check.unitg_cg: "CG from reaction moments = CG of the model's masses (0.1 mm)"
+fe_bridge.check.mass_budget: "model mass = mass budget (0.1 %)"
+fe_bridge.check.free_free: "free-free: six rigid-body modes near 0 Hz"
+fe_bridge.check.rb_energy: "rigid translation: strain energy <= 1E-3 J (ECSS-E-ST-32-03 typical)"
+fe_bridge.check.rb_residual: "rigid translation: residual force <= 0.1 N"
+fe_bridge.check.rb_rotation: "rigid rotation scaled to 1 rad: <= 1E-3 J and <= 0.1 N"
+fe_bridge.check.ff_mass: "mass from the free-free run = model mass (0.1 %)"
+fe_bridge.check.mos: "{part}: MoS >= 0 (yield and ultimate, {factors})"
+fe_bridge.check.t3: "first {axis} mode within {tol} % of the T3 stick model"
+fe_bridge.note.cg_budget: "CG against the budget (E-10): {d} mm. The budget lumps the structure at the centre; the model places the deck masses at their decks."
+fe_bridge.note.windows: "Walls modelled with their windows: the wall material is the case material at the thickness and stiffness fraction given; unit attachment points that fall in a window move to the nearest land (spider_snap_mm)."
+fe_bridge.axis.elements: Elements across the short side
+fe_bridge.axis.f1: First frequency (Hz)
+fe_bridge.axis.frequency: Frequency (Hz)
+fe_bridge.axis.h: "Transmissibility |H| at the {unit}"
+fe_bridge.legend.reference: Closed form

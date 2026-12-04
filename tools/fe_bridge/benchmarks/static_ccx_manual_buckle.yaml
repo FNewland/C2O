@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: static-ccx-manual-buckle-1011p3
+title: CalculiX manual cantilever 1 x 1.5 x 8, buckling load under an axial tip load (*BUCKLE, C3D20R 2 x 2 x 16)
+method: c2o_fe_bridge.bench_cases:ccx_manual_buckle
+inputs: {na: 2, nb: 2, nl: 16}
+output_unit: ""
+expected: 1011.3
+tolerance: {rel: 0.005}
+citation: "G. Dhondt, CalculiX CrunchiX User's Manual (ccx 2.7), 'Frequency calculation of a beam loaded by compressive forces': buckling load 21 x 48.155 = 1011.3 force units, also obtained with *BUCKLE (beamb.inp)"
+url: "https://web.mit.edu/calculix_v2.7/CalculiX/ccx_2.7/doc/ccx/node8.html"
+date_checked: 2026-12-04
+status: V
+note: "Exercises the linear static stiffness and the stress-stiffening (geometric) matrix of the solid route. Closed form pi^2 E I / (2L)^2 = 1012.0. Computed 1009.2 (-0.21 %)."

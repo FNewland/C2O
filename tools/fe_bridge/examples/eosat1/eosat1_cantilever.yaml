@@ -1,0 +1,14 @@
+schema: c2o.fe_bridge.beam/1
+title: "Aluminium cantilever 366 x 10 x 2 mm under 1 N (S1 WE 10.1 B2; NUMBERS F10.11 to F10.15)"
+note: "B32 beams and an S8R strip as in S1, plus a C3D20R solid as a third route."
+length: "366 mm"
+width: "10 mm"
+thickness: "2 mm"
+material: Al7075-T6
+tip_load: "1 N"
+elements:
+  - {type: B32, n: 10}
+  - {type: S8R, n: 20}
+  - {type: C3D20R, n: 20}
+n_modes: 4
+checks: {B32_tol_pct: 3.5, S8R_tol_pct: 1.5, C3D20R_tol_pct: 1.0}

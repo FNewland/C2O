@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: random-sdof-white-noise
+title: One oscillator (300 Hz, Q 10) on white noise 0.04 g2/Hz by modal superposition, wide band
+method: c2o_fe_bridge.bench_cases:sdof_random
+inputs: {fn: 300.0, q: 10.0, asd: 0.04, f_lo: 0.001, f_hi: 1000000.0}
+output_unit: ""
+expected: 13.79784
+tolerance: {rel: 0.001}
+citation: "closed form: exact white-noise response of a base-excited SDOF, sqrt(pi/2 fn Q W) sqrt(1 + 1/Q^2) (Miles' equation with the absolute-acceleration correction)"
+date_checked: 2026-12-04
+status: closed form

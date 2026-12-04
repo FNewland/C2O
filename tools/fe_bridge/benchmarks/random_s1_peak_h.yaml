@@ -1,0 +1,12 @@
+schema: c2o.benchmark/1
+id: random-s1-peak-h-q10
+title: Peak |H| of one oscillator (Q 10) by the modal-superposition route
+method: c2o_fe_bridge.bench_cases:sdof_peak_h
+inputs: {fn: 300.0, q: 10.0}
+output_unit: ""
+expected: 10.0622
+tolerance: {abs: 0.001}
+citation: "closed form: maximum over r of sqrt((1 + (2 z r)^2) / ((1 - r^2)^2 + (2 z r)^2)), z = 0.05, at r = 0.9975"
+date_checked: 2026-12-04
+status: closed form
+note: "books/S1 NUMBERS F10.48 prints 10.05, the value at r = 1 (sqrt(1 + 4 z^2) / 2z); the true peak is 10.06."

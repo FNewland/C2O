@@ -1,0 +1,58 @@
+schema: c2o.eosat1_extensions/1
+# Structural values EOSAT-1 does not define, as proposed in
+# books/S1-spacecraft-structures/EOSAT1_EXTENSIONS.md and used by the S1 Chapter 10 FE model.
+# The loader labels each one [EXTENSION]. Keys match tools/struct/examples/eosat1/s1_extensions.yaml
+# where both tools use the same value.
+volume: S1
+extensions:
+  - key: s1.e02.qs_axial_load_factor
+    value: 10.0
+    reason: "E-02 quasi-static limit load factor at the CG, axial (deployment axis, body Z), in g"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-02 (SpaceX RPUG v11 Table 4-1)"
+  - key: s1.e02.qs_lateral_load_factor
+    value: 17.0
+    reason: "E-02 quasi-static limit load factor at the CG, lateral (RSS), in g"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-02 (SpaceX RPUG v11 Table 4-1)"
+  - key: s1.e07.first_mode_goal
+    value: 100.0
+    unit: Hz
+    reason: "E-07 design goal for the stowed spacecraft fixed at the rails"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-07"
+  - key: s1.e12.q
+    value: 10.0
+    reason: "E-12 amplification Q for random and sine response analysis"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-12"
+  - key: s1.e10.battery_mass
+    value: 0.60
+    unit: kg
+    reason: "E-10 battery mass (the tcs.yaml battery node gives a heat capacity, not a mass)"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-10"
+  - key: s1.e08.frame_and_rails_mass
+    value: 1.20
+    unit: kg
+    reason: "E-08 share of the 3.2 kg structure node: frame and rails"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-08"
+  - key: s1.e08.decks_and_brackets_mass
+    value: 0.80
+    unit: kg
+    reason: "E-08 share of the structure node: internal decks and brackets"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-08"
+  - key: s1.e08.unallocated_mass
+    value: 0.77
+    unit: kg
+    reason: "E-08 / NUMBERS H1.6 dry mass no tcs.yaml node carries (unallocated)"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-08"
+  - key: s1.x5_01.rail_area
+    value: 30.0e-6
+    reason: "S1-X5-01 rail equal angle 8.5 x 8.5 x 2.0 mm, cross-section area in m2"
+    source: "books/S1 EOSAT1_EXTENSIONS.md S1-X5-01"
+  - key: s1.x6_01.mz_deck_mass
+    value: 0.133
+    unit: kg
+    reason: "S1-X6-01 ribbed -Z deck mass"
+    source: "books/S1 EOSAT1_EXTENSIONS.md S1-X6-01"
+  - key: s1.e10.propellant_mass
+    value: 0.400
+    unit: kg
+    reason: "E-10 propellant load used by S1 (1.15 kg dry module + 0.40 kg LMP-103S). prop.yaml now gives 0.378 kg (iodine thruster, commit 5cc6af0 of 2026-12-04); S1 is not yet updated, so the S1 examples pin its value"
+    source: "books/S1 EOSAT1_EXTENSIONS.md E-10"

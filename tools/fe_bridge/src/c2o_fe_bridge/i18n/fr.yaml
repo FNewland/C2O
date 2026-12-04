@@ -1,0 +1,72 @@
+fe_bridge.checks: Vérifications
+fe_bridge.pass: conforme
+fe_bridge.fail: ÉCHEC
+fe_bridge.result: Résultat
+fe_bridge.notes: Remarques
+fe_bridge.method_status: "Statut de la méthode :"
+fe_bridge.programs_used: "Programmes externes : Gmsh {gmsh}, CalculiX ccx {ccx}"
+fe_bridge.status.validated: validée par un cas de référence publié et ouvert
+fe_bridge.status.to_confirm: "validée par un cas de référence publié dont la source reste à confirmer [À CONFIRMER]"
+fe_bridge.status.estimate: "estimation d'ingénierie (aucun cas de référence publié réussi pour l'instant; ne peut pas clore un point de vérification)"
+fe_bridge.numbers_written: "Lignes NUMBERS écrites dans {path}"
+fe_bridge.figure_written: "figure écrite dans {path}"
+fe_bridge.step_written: "fichier STEP écrit dans {path}"
+fe_bridge.missing: "Gmsh et CalculiX (ccx) doivent être accessibles dans le PATH (trouvés : gmsh {gmsh}, ccx {ccx}). Installez-les (par exemple apt install calculix-ccx gmsh) ou définissez C2O_GMSH et C2O_CCX."
+fe_bridge.no_cadquery: "Le module de géométrie CadQuery exige CadQuery : pip install c2o-fe_bridge[cad]"
+fe_bridge.case_error: "Erreur dans le fichier de cas :"
+fe_bridge.table.plate: Modes de la plaque sur une série de maillages
+fe_bridge.table.beam: Poutre en porte-à-faux
+fe_bridge.table.modes: Modes et masses effectives
+fe_bridge.table.random: Réponse aléatoire de l'équipement
+fe_bridge.table.margins: Marges de sécurité (charges quasi statiques de calcul)
+"fe_bridge.col.element": élément
+"fe_bridge.col.across short side": sur le petit côté
+"fe_bridge.col.elements": éléments
+"fe_bridge.col.f1 Hz": f1 Hz
+"fe_bridge.col.error %": écart %
+"fe_bridge.col.n": n
+"fe_bridge.col.tip mm": bout mm
+"fe_bridge.col.err %": écart %
+"fe_bridge.col.f2 Hz": f2 Hz
+"fe_bridge.col.stiff-axis f1 Hz": f1 axe raide Hz
+"fe_bridge.col.support": appui
+"fe_bridge.col.mode": mode
+"fe_bridge.col.f Hz": f Hz
+"fe_bridge.col.m_eff X kg": m_eff X kg
+"fe_bridge.col.m_eff Y kg": m_eff Y kg
+"fe_bridge.col.m_eff Z kg": m_eff Z kg
+"fe_bridge.col.axis": axe
+"fe_bridge.col.g rms": g eff.
+"fe_bridge.col.dominant mode": mode dominant
+"fe_bridge.col.peak |H|": "|H| crête"
+"fe_bridge.col.at Hz": à Hz
+"fe_bridge.col.part": pièce
+"fe_bridge.col.governing case": cas dimensionnant
+"fe_bridge.col.limit vM MPa": von Mises limite MPa
+"fe_bridge.col.recovery": restitution
+"fe_bridge.col.applied MPa": appliquée MPa
+"fe_bridge.col.FoS yield / ult.": CS lim. él. / rupt.
+"fe_bridge.col.MoS yield": MS lim. él.
+"fe_bridge.col.MoS ult.": MS rupt.
+"fe_bridge.col.material": matériau
+fe_bridge.check.plate_f1: "f1 du maillage le plus fin à moins de {tol} % de la référence"
+fe_bridge.check.beam: "{kind} : f1 et flèche en bout à moins de {tol} % d'Euler-Bernoulli"
+fe_bridge.check.root_stress: "{kind} : contrainte aux points de Gauss de l'encastrement à moins de 3 % de P (L - x) z / I"
+fe_bridge.check.first_mode: "premier mode >= {fmin} Hz (appui {bc})"
+fe_bridge.check.unitg_mass: "réactions sous 1 g = masse du modèle x g0 (chaque axe)"
+fe_bridge.check.unitg_cg: "CdG tiré des moments de réaction = CdG des masses du modèle (0,1 mm)"
+fe_bridge.check.mass_budget: "masse du modèle = bilan de masse (0,1 %)"
+fe_bridge.check.free_free: "libre-libre : six modes de corps rigide proches de 0 Hz"
+fe_bridge.check.rb_energy: "translation rigide : énergie de déformation <= 1E-3 J (valeur type ECSS-E-ST-32-03)"
+fe_bridge.check.rb_residual: "translation rigide : force résiduelle <= 0,1 N"
+fe_bridge.check.rb_rotation: "rotation rigide ramenée à 1 rad : <= 1E-3 J et <= 0,1 N"
+fe_bridge.check.ff_mass: "masse du calcul libre-libre = masse du modèle (0,1 %)"
+fe_bridge.check.mos: "{part} : MS >= 0 (limite élastique et rupture, {factors})"
+fe_bridge.check.t3: "premier mode {axis} à moins de {tol} % du modèle poutre T3"
+fe_bridge.note.cg_budget: "CdG par rapport au bilan (E-10) : {d} mm. Le bilan place la structure au centre; le modèle place la masse des plateaux sur leurs plateaux."
+fe_bridge.note.windows: "Parois modélisées avec leurs fenêtres : le matériau de paroi est celui du cas, à l'épaisseur et à la fraction de rigidité données; les points de fixation qui tombent dans une fenêtre passent au nœud le plus proche (spider_snap_mm)."
+fe_bridge.axis.elements: Éléments sur le petit côté
+fe_bridge.axis.f1: Première fréquence (Hz)
+fe_bridge.axis.frequency: Fréquence (Hz)
+fe_bridge.axis.h: "Transmissibilité |H| à l'équipement {unit}"
+fe_bridge.legend.reference: Forme analytique

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: modal-s1-wing-panel-s4-47p57
+title: S1 WE 10.1 B1, stowed wing panel, S4 32 across the short side
+method: c2o_fe_bridge.bench_cases:wing_panel
+inputs: {n_short: 32, element: S4}
+output_unit: Hz
+expected: 47.57
+tolerance: {abs: 0.005}
+citation: "consistency with books/S1-spacecraft-structures NUMBERS F10.5 (47.57 Hz, -0.007 % from the closed form)"
+date_checked: 2026-12-04
+status: consistency

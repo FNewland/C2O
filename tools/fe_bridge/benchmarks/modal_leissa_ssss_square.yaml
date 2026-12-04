@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: modal-leissa-ssss-square-2pi2
+title: Simply supported square plate, frequency parameter omega a^2 sqrt(rho h / D), S8R 16 x 16, a/t = 100
+method: c2o_fe_bridge.bench_cases:plate_lambda
+inputs: {bc: SSSS, aspect: 1.0, n_short: 16, element: S8R}
+output_unit: ""
+expected: 19.7392088
+tolerance: {rel: 0.006}
+citation: "closed form (Navier): lambda_11 = pi^2 (1 + (a/b)^2) = 2 pi^2; A. W. Leissa, Vibration of Plates, NASA SP-160, 1969, Ch. 4"
+url: "https://ntrs.nasa.gov/citations/19700009156"
+date_checked: 2026-12-04
+status: closed form
+note: "S8R (expanded to C3D20R) carries transverse shear and rotary inertia that thin-plate theory leaves out: -0.43 % at a/t = 100."

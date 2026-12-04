@@ -1,0 +1,104 @@
+schema: c2o.fe_bridge.frame6u/1
+title: "EOSAT-1 stowed, 6U shell model (S1 WE 10.2 to 10.4; NUMBERS F10.17 to F10.54)"
+note: >
+  The S1 Chapter 10 idealisation (Section 10.7) from parameters: S1-X5-01 frame, S1-X10-01 wall
+  equivalence, S1-X6-01 ribbed -Z deck, S1-X10-02 mid and +Z decks, E-08 mass shares, E-10 unit
+  layout with the stowed wings on the +-X faces (S1-DR-01). Local frequencies are S1 inputs:
+  wing 127.97 Hz (Ch. 6), imager bracket 384.7 Hz (Ch. 6/8), propulsion strut frame 462.5 Hz (Ch. 5/8).
+  nx 10 is the S1 baseline mesh; the tests run nx 5 and compare with the book's nx 5 column.
+extensions: [fe_s1_extensions.yaml]
+geometry:
+  route: geo
+  size: [{eosat1: "geometry.yaml:bus.size_m[0]"}, {eosat1: "geometry.yaml:bus.size_m[1]"}, {eosat1: "geometry.yaml:bus.size_m[2]"}]
+mesh: {nx: 10, order: 2}
+rails:
+  area: {eosat1: s1.x5_01.rail_area}
+  material: Al7075-T6
+walls:
+  material: Al7075-T6
+  web_thickness: "1.0 mm"          # S1-X5-01
+  stiffness_fraction: 0.40         # S1-X5-01 windowed wall
+  bending_thickness: "3.0 mm"      # S1-X10-01 [ASSUMPTION]
+  frame_mass: {eosat1: s1.e08.frame_and_rails_mass}     # rails' own mass is taken out
+  smeared_mass: ["0.35 kg", "0.60 kg", "0.10 kg", "0.15 kg", {eosat1: s1.e08.unallocated_mass}]   # E-08 fasteners, harness, hinges, balance; unallocated
+  face_mass:
+    px: {eosat1: tcs.network.nodes.panel_px.mass_kg}
+    mx: {eosat1: tcs.network.nodes.panel_mx.mass_kg}
+    py: {eosat1: tcs.network.nodes.panel_py.mass_kg}
+    my: {eosat1: tcs.network.nodes.panel_my.mass_kg}
+decks:
+  - {name: dm, z: "-183 mm", material: Al6061-T6, rigidity: "1316 N m", mass: {eosat1: s1.x6_01.mz_deck_mass},
+     face_mass: {eosat1: tcs.network.nodes.panel_mz.mass_kg}}
+  - {name: d0, z: "0 mm", material: Al6061-T6, thickness: "3.0 mm", mass: "0.3335 kg"}
+  - {name: dp, z: "183 mm", material: Al6061-T6, thickness: "3.0 mm", mass: "0.3335 kg",
+     face_mass: {eosat1: tcs.network.nodes.panel_pz.mass_kg}}
+units:
+  - name: wing_py
+    mass: {eosat1: tcs.network.nodes.wing_py.mass_kg}
+    cg: ["55 mm", "0 mm", "0 mm"]
+    attach: [{x: ["50 mm"], y: ["-80 mm", "80 mm"], z: ["-120 mm", "0 mm", "120 mm"]}]
+    f_local: ["127.97 Hz", null, null]
+  - name: wing_my
+    mass: {eosat1: tcs.network.nodes.wing_my.mass_kg}
+    cg: ["-55 mm", "0 mm", "0 mm"]
+    attach: [{x: ["-50 mm"], y: ["-80 mm", "80 mm"], z: ["-120 mm", "0 mm", "120 mm"]}]
+    f_local: ["127.97 Hz", null, null]
+  - name: imager
+    mass: {eosat1: tcs.network.nodes.payload.mass_kg}
+    cg: ["0 mm", "0 mm", "-95 mm"]
+    attach: [{x: ["-35 mm", "35 mm"], y: ["-35 mm", "35 mm"], z: ["-183 mm"]}]
+    f_local: ["384.7 Hz", "384.7 Hz", "384.7 Hz"]
+  - name: prop
+    mass: ["1.15 kg", {eosat1: s1.e10.propellant_mass}]   # S1 E-10 (prop.yaml now 0.378 kg)
+    cg: ["0 mm", "0 mm", "52 mm"]
+    attach: [{x: ["-30 mm", "30 mm"], y: ["-60 mm", "60 mm"], z: ["0 mm"]}]
+    f_local: ["462.5 Hz", "462.5 Hz", "462.5 Hz"]
+  - name: battery
+    mass: {eosat1: s1.e10.battery_mass}
+    cg: ["0 mm", "-75 mm", "-90 mm"]
+    attach: [{x: ["-30 mm", "30 mm"], y: ["-75 mm"], z: ["-183 mm"]}, {x: ["-30 mm", "30 mm"], y: ["-113 mm"], z: ["-90 mm"]}]
+  - name: obc
+    mass: {eosat1: tcs.network.nodes.obc.mass_kg}
+    cg: ["0 mm", "75 mm", "-90 mm"]
+    attach: [{x: ["-30 mm", "30 mm"], y: ["75 mm"], z: ["-183 mm"]}, {x: ["-30 mm", "30 mm"], y: ["113 mm"], z: ["-90 mm"]}]
+  - name: ttc
+    mass: {eosat1: tcs.network.nodes.ttc.mass_kg}
+    cg: ["0 mm", "75 mm", "100 mm"]
+    attach: [{x: ["-30 mm", "30 mm"], y: ["75 mm"], z: ["183 mm"]}, {x: ["-30 mm", "30 mm"], y: ["113 mm"], z: ["100 mm"]}]
+  - name: aocs
+    mass: {eosat1: tcs.network.nodes.aocs.mass_kg}
+    cg: ["0 mm", "-75 mm", "100 mm"]
+    attach: [{x: ["-30 mm", "30 mm"], y: ["-75 mm"], z: ["183 mm"]}, {x: ["-30 mm", "30 mm"], y: ["-113 mm"], z: ["100 mm"]}]
+analysis:
+  supports: [A, B]
+  n_modes: 60
+  model_checks: true
+  random:
+    unit: imager
+    q: {eosat1: s1.e12.q}
+    spectra:          # S1 E-03 protoflight envelope, 8.19 g rms
+      - name: SpaceX RPUG v11 MPE + 3 dB
+        breakpoints: [[20, 0.01], [50, 0.015], [700, 0.015], [800, 0.03], [925, 0.03], [2000, 0.00644]]
+        factor: 2.0
+      - name: GEVS workmanship (Table 2.4-4)
+        breakpoints: [[20, 0.010047545726038321], [80, 0.04], [500, 0.04], [2000, 0.010047545726038321]]
+  static:
+    support: B
+    load_cases:
+      - {name: axial, axial_g: {eosat1: s1.e02.qs_axial_load_factor}}
+      - {name: lateral, lateral_g: {eosat1: s1.e02.qs_lateral_load_factor}, sweep_deg: 5}
+    factors: {standard: ecss, verification: test, km: early}     # yield 1.65, ultimate 1.875 (S1 H6)
+    parts:
+      - name: dm
+        material: {name: "Al6061-T6 (S1 Ch. 10)", E: "68.9 GPa", nu: 0.33, rho: 2700.0, sy: "241 MPa", su: "290 MPa"}
+        ribs: {pitch: "30 mm", skin: "1.5 mm", width: "1.5 mm", height: "10.5 mm"}     # S1-X6-01
+      - name: d0
+        material: {name: "Al6061-T6 (S1 Ch. 10)", E: "68.9 GPa", nu: 0.33, rho: 2700.0, sy: "241 MPa", su: "290 MPa"}
+requirements:
+  first_mode_min: {eosat1: s1.e07.first_mode_goal}
+  mass: "12.40 kg"                   # NUMBERS H1.1 wet mass budget (E-08, E-10)
+  cg: ["0 mm", "-5.1 mm", "0.4 mm"]   # NUMBERS H1b (E-10), budget with the structure at the centre
+compare:
+  struct_case: ../../../struct/examples/eosat1/eosat1_modal_x.yaml
+  axis: x
+  tol_pct: 3.0

@@ -1,0 +1,11 @@
+schema: c2o.benchmark/1
+id: modal-eosat1-frame-nx5-123p86
+title: EOSAT-1 6U shell model, rail ends fixed (support A), first mode, nx 5
+method: c2o_fe_bridge.bench_cases:eosat1_frame
+inputs: {nx: 5, out: f1}
+output_unit: Hz
+expected: 123.86
+tolerance: {abs: 0.01}
+citation: "consistency with books/S1-spacecraft-structures NUMBERS F10.36 (first X mode 123.86 Hz at nx 5)"
+date_checked: 2026-12-04
+status: consistency

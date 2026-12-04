@@ -1,0 +1,14 @@
+schema: c2o.fe_bridge.plate/1
+title: "Stowed wing panel, SSSS, S4 mesh series (S1 WE 10.1 B1; NUMBERS F10.1, F10.2 to F10.5)"
+note: "E-06 panel: 209 x 342 mm FR-4, 1.6 mm, 0.535 kg (density from the panel mass, as H4)."
+extensions: [fe_s1_extensions.yaml]
+a: {eosat1: "geometry.yaml:wings[0].panel_size_m[0]"}
+b: {eosat1: "geometry.yaml:wings[0].panel_size_m[1]"}
+thickness: "1.6 mm"
+material: FR-4
+mass: "0.535 kg"
+bc: SSSS
+element: S4
+meshes: [4, 8, 16, 32]
+n_modes: 4
+checks: {tol_pct: 0.05}
