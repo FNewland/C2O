@@ -30,4 +30,6 @@ health_baselines:
   "0x0136": { label: "Battery health", value: 100.0, units: "%" }
   "0x0124": { label: "Solar array A degradation factor", value: 1.0, units: "" }
   "0x0125": { label: "Solar array B degradation factor", value: 1.0, units: "" }
-  "0x0B16": { label: "Propellant leak rate", value: 0.0, units: "mg/s", abs_flag: 0.05 }
+  # Iodine thruster: a hot reservoir loses up to ~0.07 mg/s of vapour by design;
+  # the flag sits above that.
+  "0x0B16": { label: "Iodine loss rate outside firing", value: 0.0, units: "mg/s", abs_flag: 0.1 }

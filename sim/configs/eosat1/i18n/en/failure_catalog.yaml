@@ -144,7 +144,7 @@ subsystems:
               - {value: "5", label: "5 — Battery heater"}
               - {value: "6", label: "6 — OBC heater"}
               - {value: "7", label: "7 — Reaction wheels"}
-              - {value: "8", label: "8 — Propulsion (catbed htr + valves)"}
+              - {value: "8", label: "8 — Propulsion (iodine thruster PPU + reservoir htr)"}
       - name: overvoltage
         label: "Overvoltage detection threshold drop"
         effect: "Lowers the OV trip threshold so the OV flag sets at the current bus voltage."
@@ -301,32 +301,27 @@ subsystems:
   - name: prop
     label: "PROP — Propulsion"
     failures:
-      - name: latch_stuck_open
-        label: "Latch valve stuck open"
-        effect: "Selected latch valve reads FAULT and cannot be closed; with a seeping FCV the module loses propellant. Emits PROP_VALVE_FAULT (0x080A)."
+      - name: grid_short
+        label: "Grid short"
+        effect: "A flake bridges the screen and accelerator grids: the high voltage trips at beam start or during firing (abort reason 8, PROP_GRID_SHORT 0x0809) until the short is cleared."
+      - name: leak
+        label: "Iodine loss"
+        effect: "Continuous iodine loss outside firing (degraded reservoir seal): iodine mass (0x0B02) falls and the loss rate (0x0B16) stays above the hot-reservoir figure."
+        params:
+          - name: rate_mg_s
+            label: "Loss rate"
+      - name: neutraliser_failed
+        label: "Neutraliser failed"
+        effect: "Selected filament neutraliser opens: it reads FAILED (0x0B1E/0x0B1F), a firing aborts (reason 8) and arming is refused until PROP_NEUT_SELECT picks the other one. Emits PROP_NEUTRALISER_FAULT (0x080A)."
         params:
           - name: branch
-            label: "Latch valve"
+            label: "Neutraliser"
             values:
-              - {value: "0", label: "Latch A (branch 0)"}
-              - {value: "1", label: "Latch B (branch 1)"}
-          - name: rate_mg_s
-            label: "Resulting leak rate"
-      - name: leak
-        label: "Propellant leak"
-        effect: "Continuous propellant loss: tank mass (0x0B02) falls and blowdown pressure (0x0B01) decays faster than the burn plan predicts."
-        params:
-          - name: rate_mg_s
-            label: "Leak rate"
-      - name: tank_overpressure
-        label: "Tank overpressure"
-        effect: "Pressurant thermal runaway: tank pressure (0x0B01) is forced to 24 bar + 4 bar x magnitude, over the red limit."
-        params:
-          - name: magnitude
-            label: "Overpressure severity"
+              - {value: "0", label: "Neutraliser A"}
+              - {value: "1", label: "Neutraliser B"}
       - name: thrust_degraded
         label: "Thruster underperformance"
-        effect: "Scales delivered thrust (catalyst bed degradation): the burn under-delivers dv. Emits PROP_UNDERPERFORMANCE (0x080C)."
+        effect: "Scales delivered thrust at unchanged iodine flow (grid erosion, low mass utilisation): the arc under-delivers dv and the Isp estimate (0x0B0A) drops. Emits PROP_UNDERPERFORMANCE (0x080C)."
         params:
           - name: magnitude
             label: "Performance factor"
@@ -360,7 +355,7 @@ subsystems:
             values:
               - {value: "battery", label: "Battery heater"}
               - {value: "obc", label: "OBC heater"}
-              - {value: "thruster", label: "Thruster catbed heater"}
+              - {value: "thruster", label: "Iodine reservoir heater"}
       - name: heater_open_circuit
         label: "Heater open circuit"
         effect: "Heater commands are accepted and the status reads ON, but no heat is delivered and no current is drawn — the 'commanded on but still cooling' teaching case."
@@ -370,7 +365,7 @@ subsystems:
             values:
               - {value: "battery", label: "Battery heater"}
               - {value: "obc", label: "OBC heater"}
-              - {value: "thruster", label: "Thruster catbed heater"}
+              - {value: "thruster", label: "Iodine reservoir heater"}
       - name: heater_stuck_on
         label: "Heater stuck ON"
         effect: "Selected heater cannot be commanded off — the zone overheats and heater power stays on the EPS budget."
@@ -380,7 +375,7 @@ subsystems:
             values:
               - {value: "battery", label: "Battery heater"}
               - {value: "obc", label: "OBC heater"}
-              - {value: "thruster", label: "Thruster catbed heater"}
+              - {value: "thruster", label: "Iodine reservoir heater"}
       - name: obc_thermal
         label: "OBC internal heat rise"
         effect: "Extra dissipation inside the OBC box drives temp_obc (0x0406) up toward its red limit."

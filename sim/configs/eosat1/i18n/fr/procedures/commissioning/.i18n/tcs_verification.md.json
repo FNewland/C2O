@@ -49,8 +49,8 @@
   },
   {
    "id": "com-002-tcs-verification/procedure-steps/step-5-test-obc-heater-circuit-establish-state-first",
-   "en_hash": "5edfbe9418b3bf6a",
-   "fr_hash": "f39a7a36c8e40aa1"
+   "en_hash": "d18addfe12760e9b",
+   "fr_hash": "fb128f6c923c5cef"
   },
   {
    "id": "com-002-tcs-verification/procedure-steps/step-6-verify-autonomous-heater-thermostat-settings",
@@ -83,5 +83,5 @@
    "fr_hash": "7984bd73e55c7de5"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

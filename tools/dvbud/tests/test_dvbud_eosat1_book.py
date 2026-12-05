@@ -25,7 +25,8 @@ def test_eosat1_number_reproduced(repo, row):
 
 
 def test_example_checks_pass(repo):
-    for name in ("eosat1_budget.yaml", "eosat1_blowdown.yaml", "eosat1_disposal.yaml",
+    for name in ("eosat1_budget.yaml", "s5_former_monoprop_budget.yaml",
+                 "s5_former_monoprop_blowdown.yaml", "eosat1_disposal.yaml",
                  "eosat1_natural_decay.yaml"):
         res = _case(name)
         assert res.passed, [(str(c.name), str(c.detail)) for c in res.checks if not c.passed]
@@ -34,8 +35,28 @@ def test_example_checks_pass(repo):
     assert d["propulsive"]["residual_lifetime_yr"]["exp_min"] < 5.0
     # but the sustained F10.7 = 70 bound does not (S5 Ch 15 teaching point)
     assert d["propulsive"]["residual_lifetime_yr"]["msis_F70"] > 5.0
-    # partial disposal: six burns land on 390 km (S5 15-10)
+    # partial disposal: the last burn lands on 390 km (S5 15-10, six burns in the former case)
     assert d["propulsive"]["partial"][-1]["perigee_km"] == pytest.approx(390.0, abs=1e-6)
+    df = _case("s5_former_monoprop_disposal.yaml").data
+    assert df["propulsive"]["partial"][-1]["perigee_km"] == pytest.approx(390.0, abs=1e-6)
+
+
+def test_iodine_budget_matches_the_design_note(repo):
+    """docs/compliance/EOSAT1_IODINE_BASELINE.md: 0.8 mN, 1165 s, 378 g of iodine; the arc
+    loss of 460 disposal arcs is 34.32 -> 35.60 m/s; capability ~337 m/s on the usable load."""
+    d = _case("eosat1_budget.yaml").data
+    assert d["system"]["type"].startswith("electric")
+    assert d["system"]["thrust_N"] == pytest.approx(0.8e-3)
+    assert d["system"]["isp_s"] == pytest.approx(1165.0)
+    disp = [b for b in d["propellant_check"]["burns"]
+            if b["line"].startswith("End-of-life") and not b["margin_share"]]
+    assert len(disp) == 460
+    loss = sum(b.get("loss_dv_m_s", 0.0) for b in disp)
+    # (1 - sinc)/2 of each ~1150 s arc: ~3.4 % of 34.32 m/s (the note's 0.964 efficiency)
+    assert loss == pytest.approx(1.2, rel=0.1)
+    assert d["capability"]["blowdown_floor"]["capability_m_s"] == pytest.approx(336.6, abs=1.0)
+    assert d["capability"]["blowdown_floor"]["margin_m_s"] > 200.0
+    assert not d["propellant_check"]["exhausted"]
 
 
 def test_book_blowdown_routines_agree(repo):
@@ -45,7 +66,10 @@ def test_book_blowdown_routines_agree(repo):
         c = load_book_module(str(repo / S5 / "ch09_common.py"), "ch09_common")
     finally:
         sys.path.remove(str(repo / S5))
-    prop = c.prop_cfg()
+    # The book routine models the FORMER monopropellant module; feed it the inline values
+    # the S5 teaching case carries (the current prop.yaml is the iodine thruster).
+    import yaml
+    prop = yaml.safe_load((EXAMPLES / "s5_former_monoprop_budget.yaml").read_text())["propulsion"]
     s = BlowdownSystem.from_prop_yaml(prop)
     for m_p in (0.4, 0.255, 0.1, 0.0):
         p, isp, f = c.blowdown_state(prop, m_p)
@@ -127,5 +151,6 @@ def test_spacecdf_phase_a_limiting_case(repo):
 
 
 def test_examples_exist():
-    assert {p.name for p in EXAMPLES.glob("*.yaml")} >= {"eosat1_budget.yaml", "eosat1_blowdown.yaml",
+    assert {p.name for p in EXAMPLES.glob("*.yaml")} >= {"eosat1_budget.yaml", "s5_former_monoprop_budget.yaml",
+                                                         "s5_former_monoprop_blowdown.yaml",
                                                          "eosat1_disposal.yaml", "eosat1_natural_decay.yaml"}

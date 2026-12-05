@@ -2,7 +2,7 @@ schema: c2o.benchmark/1
 id: eosat1_10_9_active_propellant
 title: "EOSAT-1 propellant left for the disposal after the active-phase lines with margins (24.50 m/s)"
 method: c2o_dvbud.benchfns:eosat1_value
-inputs: {case: eosat1_budget.yaml, path: "propellant_check/burns/5/m_p_before_kg"}
+inputs: {case: s5_former_monoprop_budget.yaml, path: "propellant_check/burns/5/m_p_before_kg"}
 output_unit: kg
 expected: 0.2549
 tolerance: {abs: 0.0001}

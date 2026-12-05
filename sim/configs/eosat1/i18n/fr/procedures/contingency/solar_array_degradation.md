@@ -75,11 +75,11 @@ sécurité, pas le plan.
 **LABEL:** `STEP-5B`
 **Note:** Uniquement si la marge reste insuffisante après le passage en STANDBY.
 **TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 26) — arrêt complet de la charge utile
-**Note:** Le réchauffeur du lit catalytique du propulseur est `HEATER_THRUSTER` (func 42, argument
+**Note:** Le réchauffeur du réservoir d'iode du propulseur est `HEATER_THRUSTER` (func 42, argument
 `on` uniquement — cette commande n'a pas d'argument `circuit`). Ne l'envoyer que si
 aucune manœuvre n'est prévue ; `HEATER_CONTROL` est un alias de HEATER_BATTERY et
 aurait commuté le mauvais circuit.
-**TC:** `HEATER_THRUSTER(on=0)` (Service 8, Subtype 1, func_id 42) — réchauffeur du lit catalytique sur OFF
+**TC:** `HEATER_THRUSTER(on=0)` (Service 8, Subtype 1, func_id 42) — réchauffeur du réservoir sur OFF
 **Verify:** `eps.power_cons` (0x0106) — recalculer la marge avec les charges réduites
 **GO/NO-GO:** Marge de puissance positive avec au moins 3 W de réserve — continuer
 

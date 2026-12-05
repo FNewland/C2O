@@ -12,7 +12,7 @@ Rendre compte du retrait à chaque autorité qui a autorisé ou immatriculé EOS
 
 ## Prérequis
 - [ ] EOL-002 achevée ; heure de la dernière émission consignée
-- [ ] Données de retrait de NOM-014 disponibles : orbite, delta-V consommé, propergol et pression résiduels
+- [ ] Données de retrait de NOM-014 disponibles : orbite, delta-V consommé, arcs réalisés, heures de faisceau et iode restant à bord
 - [ ] Relevés d'EOL-001 et d'EOL-002 disponibles : état de charge final, roues, lignes, actions sur événement
 
 ## Déroulement
@@ -34,7 +34,7 @@ Rendre compte du retrait à chaque autorité qui a autorisé ou immatriculé EOS
 
 ### Étape 4 --- Rapport final de réduction des débris à ISDE
 **Poste :** Directeur de vol
-**Action:** Manœuvres de retrait, reliquat de propergol, état de passivation (batterie, roues, pressurisant), fin des émissions, rentrée prévue, tout risque résiduel.
+**Action:** Manœuvres de retrait, iode restant, état de passivation (batterie, roues, réservoir d'iode non alimenté), fin des émissions, rentrée prévue, tout risque résiduel.
 **Verify:** Soumis dans les 60 jours civils suivant la mise hors service ; référence consignée
 
 ### Étape 5 --- Licence de télédétection et immatriculation

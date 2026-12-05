@@ -738,24 +738,18 @@ class TestFlyTheOrbitManoeuvre:
         flight.fly(seq)
         flight.assert_all_accepted("orbit_manoeuvre")
 
-        # The latch valve was opened (its absence made PROP_ARM refuse
-        # 0x0B09), the bed was hot, the burn was armed and executed, and
-        # thrust was delivered.
-        assert float(flight.p("prop.catbed_temp")) >= 180.0
+        # The iodine reservoir was warm, the arc was armed and executed, and
+        # thrust was delivered (iodine thruster, 2026-12).
+        assert float(flight.p("prop.tank_temp")) >= 75.0
         assert float(flight.p("prop.dv_accum") or 0.0) > dv_before, \
             "PROP_EXECUTE never delivered any impulse"
-        # NOTE: the burn does not run to completion in this model — the
-        # thrust-misalignment torque (prop.yaml thrust_offset_mm 5.0 ->
-        # 1.65 mN.m, against a 2 mN.m wheel) drives aocs.att_error past 1 deg
-        # within ~4 s and S19 rule 8001 aborts autonomously, at ~0.08 of the
-        # commanded 0.85 m/s. That is spacecraft behaviour, not a refused
-        # telecommand, and is reported to the owner separately; what the plan
-        # owns is that every command was accepted and the interlocks were
-        # satisfied.
+        # The 4 uN.m thrust-offset torque of the iodine thruster no longer
+        # trips rule 8001 (the old 1.65 mN.m monopropellant torque did), so
+        # the arc is expected to complete; an abort is still spacecraft
+        # behaviour, not a refused telecommand.
         assert int(flight.p("prop.burn_status")) in (3, 4), \
-            "the burn neither completed nor aborted — it never started"
+            "the arc neither completed nor aborted — it never started"
 
-        # Restoration: safed, valves shut, catbed heater off.
+        # Restoration: safed and the reservoir heater off.
         assert int(flight.p("prop.state")) == 0, "left ARMED or FIRING"
-        assert int(flight.p("prop.latch_a_state")) == 0
-        assert int(flight.p("prop.latch_b_state")) == 0
+        assert int(flight.p("tcs.htr_thruster")) == 0

@@ -84,8 +84,8 @@
   },
   {
    "id": "emg-001-emergency-safe-mode/orbit-by-orbit-recovery-timeline/recovery-orbit-r-3-restore-thruster-heater-and-full-thermal-soc-50-required",
-   "en_hash": "6c3adfd647d707b0",
-   "fr_hash": "e9199bbeb0811a3b"
+   "en_hash": "6a42f854d4c0b153",
+   "fr_hash": "b54ba5588e7b04f8"
   },
   {
    "id": "emg-001-emergency-safe-mode/orbit-by-orbit-recovery-timeline/recovery-orbit-r-4-restore-obc-nominal-mode-soc-55-required",
@@ -118,5 +118,5 @@
    "fr_hash": "8c3ce22130575ca2"
   }
  ],
- "en_commit": "2373ae0"
+ "en_commit": "4e7294f"
 }

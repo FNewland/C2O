@@ -148,5 +148,10 @@ def test_disposal_card_matches_the_prop_budget():
     prop = (CONFIG / "subsystems" / "prop.yaml").read_text("utf-8")
     assert "34.3 m/s" in text and "34.3" in prop
     assert "390 km" in text and "390 km" in prop
-    six = re.findall(r"PROP_SET_BURN\(dv_m_s=([0-9.]+), direction=1", text)
-    assert six and float(six[0]) * 6 == pytest.approx(34.3, abs=0.05)
+    # Iodine thruster (2026-12): ~460 retrograde arcs of 0.078 m/s carry the
+    # 35.6 m/s low-thrust equivalent of the 34.3 m/s impulsive budget.
+    arc = re.findall(r"PROP_SET_BURN\(dv_m_s=([0-9.]+), direction=1", text)
+    assert arc and float(arc[0]) == pytest.approx(0.078)
+    assert "35.6 m/s" in text and "35.60" in prop
+    assert 440 <= 35.6 / float(arc[0]) <= 470
+    assert "~460" in text

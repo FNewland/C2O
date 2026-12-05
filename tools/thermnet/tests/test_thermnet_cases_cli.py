@@ -38,6 +38,7 @@ def test_exit_status_on_failed_margin(tmp_path, repo):
     p = tmp_path / "c.yaml"
     case = yaml.safe_load((EXAMPLES / "eosat1_we63_nominal.yaml").read_text(encoding="utf-8"))
     case.pop("export")
+    case["network"] = str(EXAMPLES / "networks" / "s2_tcs_network.yaml")      # the copy sits in tmp_path
     case["uncertainty"] = "10 K"           # battery min +5 C - 10 K is below 0 C: the case must fail
     p.write_text(yaml.safe_dump(case), encoding="utf-8")
     assert cli.main(["orbit", "--input", str(p)]) == 1
@@ -101,6 +102,11 @@ def test_quick_commands(capsys, repo):
     assert cli.main(["environments"]) == 0
     assert "TM-2001-211221" in capsys.readouterr().out
     assert cli.main(["network", "--format", "json"]) == 0
+    d = json.loads(capsys.readouterr().out)
+    # live tcs.yaml (iodine thruster: prop node 600 J/K on 1.0 W/K) against the network S2 prints
+    assert d["nodes"] == 16 and d["eigen"]["stiffness_ratio"] == pytest.approx(100, abs=1)
+    assert cli.main(["network", "--format", "json", "--input",
+                     str(EXAMPLES / "networks" / "s2_tcs_network.yaml")]) == 0
     d = json.loads(capsys.readouterr().out)
     assert d["nodes"] == 16 and d["eigen"]["stiffness_ratio"] == pytest.approx(111, abs=1)   # S2 S7
     assert cli.main(["export"]) == 0

@@ -2,7 +2,7 @@ schema: c2o.benchmark/1
 id: eosat1_h2a_capability_mean_isp
 title: "EOSAT-1 dv capability, rocket equation at mean Isp 208 s"
 method: c2o_dvbud.benchfns:eosat1_value
-inputs: {case: eosat1_budget.yaml, path: "capability/mean_isp/capability_m_s"}
+inputs: {case: s5_former_monoprop_budget.yaml, path: "capability/mean_isp/capability_m_s"}
 output_unit: "m/s"
 expected: 66.88
 tolerance: {abs: 0.005}

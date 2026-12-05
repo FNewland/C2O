@@ -1054,9 +1054,9 @@ règle mal routée. La règle ea 1001 déclenchait autrefois la func 10
 | 6002 | Surchauffe du FPA, limite haute (paramètre 0x0601) | Charge utile en attente (`PAYLOAD_SET_MODE`, 1) | Protection thermique |
 | 6003 | Erreurs de somme de contrôle (paramètre 0x0609) | Rapport du catalogue d'images (`PAYLOAD_GET_IMAGE_CATALOG`) | Vérification des données |
 | 8001 | Erreur d'attitude pendant une poussée (paramètre 0x0217) | Interruption de la poussée (`PROP_ABORT`) | Sécurité propulsion |
-| 8002 | Pression réservoir hors plage (paramètre 0x0B01) | Interruption de la poussée (`PROP_ABORT`) | Sécurité propulsion |
-| 8003 | Surchauffe du lit catalytique (événement 0x0809) | Interruption de la poussée (`PROP_ABORT`) | Sécurité propulsion |
-| 8004 | Fuite d'ergol (événement 0x080B) | Fermeture des deux branches de vannes à verrouillage (`PROP_ISO_CLOSE`, 2) | Sécurité propulsion |
+| 8002 | Réservoir d'iode hors plage (paramètre 0x0B04) | Interruption de l'arc (`PROP_ABORT`) | Sécurité propulsion |
+| 8003 | Réservoir d'iode trop chaud (événement 0x0807) | Réchauffeur du réservoir coupé (`HEATER_THRUSTER`, 0) | Sécurité propulsion |
+| 8004 | Perte d'iode hors poussée (événement 0x080B) | Inhibition de la propulsion (`PROP_INHIBIT_SET`, 1) | Sécurité propulsion |
 | 8005 | Entrée en mode sûr (événement 0x0F0A) | Désarmement de la propulsion (`PROP_DISARM`) | Sécurité propulsion |
 | 8006 | État de charge batterie critique (événement 0x0102) | Interruption de la poussée (`PROP_ABORT`) | Économie d'énergie |
 

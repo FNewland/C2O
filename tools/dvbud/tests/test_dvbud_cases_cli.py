@@ -28,7 +28,9 @@ def test_budget_cli_json_and_numbers(tmp_path, capsys, repo):
                    "--out", str(tmp_path), "--plot"])
     assert rc == 0
     d = json.loads(capsys.readouterr().out)
-    assert d["passed"] and round(d["result"]["total_m_s"], 2) == 64.14
+    # iodine baseline: impulsive lines + eccentricity at its arc efficiency (the
+    # disposal arc loss is reported in the propellant check)
+    assert d["passed"] and round(d["result"]["total_m_s"], 2) == 64.28
     text = (tmp_path / "NUMBERS.md").read_text(encoding="utf-8")
     assert "dv total with margins" in text and "c2o_dvbud" in text and "engineering estimate" in text
     assert (tmp_path / "budget_result.json").is_file() and (tmp_path / "dvbud_budget.png").is_file()
@@ -36,7 +38,7 @@ def test_budget_cli_json_and_numbers(tmp_path, capsys, repo):
 
 def test_budget_fails_when_margin_negative(tmp_path, repo):
     doc = yaml.safe_load((EXAMPLES / "eosat1_budget.yaml").read_text(encoding="utf-8"))
-    doc["lines"][0]["years"] = "3 yr"                    # one more year of drag make-up
+    doc["checks"]["min_margin_m_s"] = "400 m/s"        # more than the iodine load can give
     p = tmp_path / "b.yaml"
     p.write_text(yaml.safe_dump(doc), encoding="utf-8")
     res = run_case(p)

@@ -1,0 +1,181 @@
+/* c2o-web viz: charts and diagrams for the engineering tools. MIT (tools/LICENSE).
+   Loaded after app.css and uses its surface, text and status tokens (--s1, --tx, --ok ...).
+
+   Series colours: the validated reference palette of the data-viz method, copied here so the
+   site works offline. Checked with validate_palette.js on C2O's chart surfaces (2026-12-04):
+     light #FFFFFF: band, chroma, CVD (worst adjacent 11.8) and normal-vision (20.5) PASS;
+       contrast WARN on slots 2-5 (2.05-2.88:1), relieved by direct labels and the table view;
+     dark  #14171C: every check PASS (CVD 10.1, normal-vision 21.1, contrast >= 3:1);
+     slots 1-3 all-pairs (overlay of mine / example / a third series): PASS in both modes.
+   The C2O UI categorical tokens (--c1..--c8) fail the chroma and CVD checks, so they stay
+   for decoration (stage colours) and never carry series identity.
+   Temperature: two ordinal arms (cold blue, hot red) around a neutral grey, each checked with
+   validate_palette.js --ordinal (monotone lightness, adjacent dL >= 0.06). */
+:root {
+  --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600;
+  --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2; --viz-8: #ec4647;
+  --viz-other: #8a9099;                 /* de-emphasis: the worked example in a comparison */
+  --viz-grid: #e7e7e7; --viz-axis: #b8bec6; --viz-wash: 0.10;
+  --viz-cold-3: #0e3d7e; --viz-cold-2: #2370cd; --viz-cold-1: #84b9f3;
+  --viz-mid: #e3e6ea;
+  --viz-hot-1: #f09a96; --viz-hot-2: #dc3c3d; --viz-hot-3: #8f1d12;
+  --viz-seq-1: #cce3fd; --viz-seq-2: #84b9f3; --viz-seq-3: #338ced; --viz-seq-4: #1b64be; --viz-seq-5: #0e3d7e;
+  --viz-ok-fill: #0aac23; --viz-fail-fill: #dc3c3d; --viz-warn-fill: #fbb315;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-4: #d28e05;
+    --viz-5: #e24d8b; --viz-6: #0aac23; --viz-7: #9887ef; --viz-8: #eb6263;
+    --viz-other: #8b93a0;
+    --viz-grid: #2a2f37; --viz-axis: #4a525e; --viz-wash: 0.16;
+    --viz-cold-3: #b6d5f8; --viz-cold-2: #519ced; --viz-cold-1: #1757ac;
+    --viz-mid: #3a4049;
+    --viz-hot-1: #8f2a24; --viz-hot-2: #dc3c3d; --viz-hot-3: #f7b4ae;
+    --viz-seq-1: #0f4a96; --viz-seq-2: #1b64be; --viz-seq-3: #338ced; --viz-seq-4: #84b9f3; --viz-seq-5: #cce3fd;
+  }
+}
+
+/* ---- lifecycle strip and "what you get" (tool header) ---- */
+.tool-where { display: grid; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+ol.lifecycle { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0; padding: 0; margin: 0; }
+ol.lifecycle > li { display: flex; align-items: center; }
+ol.lifecycle > li + li::before { content: "\2192"; color: var(--tx3); margin: 0 0.35rem; }
+ol.lifecycle .step { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2rem; padding: 0.15rem 0.6rem 0.15rem 0.35rem;
+  background: var(--s1); border: 1px solid var(--line-2); border-bottom: 3px solid var(--st, var(--line-2));
+  border-radius: 4px; color: var(--tx2); font-size: 0.9rem; }
+ol.lifecycle .step .n { font-family: var(--mono); font-size: 0.8rem; min-width: 1.5em; height: 1.5em; display: inline-grid;
+  place-items: center; border: 1px solid var(--line-2); border-radius: 999px; }
+ol.lifecycle .step[aria-current] { color: var(--tx); font-weight: 600; background: var(--accent-wash); border-color: var(--st); }
+ol.lifecycle .step[aria-current] .n { border-color: var(--st); }
+.st-design { --st: var(--c2); } .st-detailed { --st: var(--c1); } .st-build { --st: var(--c4); }
+.st-test { --st: var(--c3); } .st-launch { --st: var(--c6); } .st-operate { --st: var(--c7); } .st-review { --st: var(--c5); }
+.flow-strip { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; }
+.flow-strip .col { display: flex; flex-direction: column; gap: 0.35rem; min-width: 10rem; flex: 1 1 12rem; }
+.flow-strip .col > span.lbl { font-size: 0.85rem; color: var(--tx3); }
+.flow-strip .node { background: var(--s1); border: 1px solid var(--line); border-radius: 3px; padding: 0.35rem 0.6rem; }
+.flow-strip .node.cur { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.flow-strip .arrow { align-self: center; color: var(--tx3); font-size: 1.2rem; }
+.what-you-get { margin: 0.25rem 0 0; padding-left: 1.1rem; color: var(--tx2); }
+@media (max-width: 40rem) { .flow-strip .arrow { display: none; } }
+
+/* ---- verdict tiles ---- */
+.viz-tiles { list-style: none; display: grid; gap: 0.6rem; padding: 0; margin: 0.75rem 0 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.viz-tile { background: var(--s1); border: 1px solid var(--line); border-top: 4px solid var(--line-2);
+  border-radius: 3px; padding: 0.5rem 0.75rem 0.6rem; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.viz-tile.pass { border-top-color: var(--ok); }
+.viz-tile.fail { border-top-color: var(--alarm); }
+.viz-tile .lbl { font-size: 0.85rem; color: var(--tx2); }
+.viz-tile .val { font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--tx); font-variant-numeric: normal; }
+.viz-tile .val.txt { font-size: 1.1rem; }
+.viz-tile .val .u { font-size: 0.95rem; font-weight: 500; color: var(--tx2); margin-left: 0.2rem; }
+.viz-tile .req { font-size: 0.9rem; color: var(--tx2); }
+.viz-tile .say { font-size: 0.9rem; color: var(--tx); }
+.viz-tile .ref { font-size: 0.85rem; color: var(--tx3); }
+
+/* ---- panels ---- */
+.viz-panels { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.viz-pair { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.viz-pair > h5 { grid-column: 1 / -1; margin: 0; }
+figure.viz { position: relative; margin: 0; background: var(--s1); border: 1px solid var(--line); border-radius: 3px;
+  padding: 0.6rem 0.75rem 0.5rem; min-width: 0; }
+figure.viz > figcaption { font-weight: 600; margin: 0 0 0.1rem; }
+figure.viz > figcaption .who { font-weight: 500; color: var(--tx3); margin-left: 0.4rem; font-size: 0.9rem; }
+figure.viz p.say { margin: 0 0 0.4rem; color: var(--tx2); font-size: 0.95rem; }
+figure.viz .viz-body { width: 100%; }
+figure.viz svg { display: block; width: 100%; height: auto; overflow: hidden; }
+figure.viz svg:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+figure.viz svg text { fill: var(--tx2); font: 12px var(--font); }
+figure.viz svg text.tick { font-variant-numeric: tabular-nums; }
+figure.viz svg text.strong { fill: var(--tx); font-weight: 600; }
+figure.viz svg text.axis-title { fill: var(--tx2); }
+figure.viz svg text.on-dark { fill: #ffffff; }
+figure.viz svg text.on-light { fill: #0b0d10; }
+.viz-grid line { stroke: var(--viz-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.viz-axis line, .viz-axis path { stroke: var(--viz-axis); stroke-width: 1; shape-rendering: crispEdges; }
+.viz-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz-wash { stroke: none; }
+.viz-limit { stroke: var(--tx); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.viz-limit-text { fill: var(--tx) !important; font-weight: 600; }
+.viz-zone { fill: var(--ok); opacity: 0.08; }
+.viz-band { fill: url(#viz-hatch); }
+.viz-hatch-bg { fill: var(--tx3); opacity: 0.10; }
+.viz-hatch-line { stroke: var(--tx3); stroke-opacity: 0.55; }
+.viz-leader { stroke: var(--viz-axis); stroke-width: 1; }
+.viz-mark { stroke: var(--tx); fill: none; }
+.viz-cross { stroke: var(--tx3); stroke-width: 1; }
+.viz-dot { stroke: var(--s1); stroke-width: 2; }
+.viz-bar { shape-rendering: geometricPrecision; }
+.viz-bar-track { fill: var(--s3); }
+.viz-hit { fill: transparent; }
+.viz-hit:focus { outline: none; }
+.viz-hit:focus-visible + .viz-focus, g.viz-item:focus-visible .viz-focus { stroke: var(--accent); stroke-width: 3; fill: none; }
+g.viz-item:focus { outline: none; }
+g.viz-item:hover .viz-bar, g.viz-item:focus .viz-bar { filter: brightness(1.12); }
+.c-1 { stroke: var(--viz-1); fill: var(--viz-1); } .c-2 { stroke: var(--viz-2); fill: var(--viz-2); }
+.c-3 { stroke: var(--viz-3); fill: var(--viz-3); } .c-4 { stroke: var(--viz-4); fill: var(--viz-4); }
+.c-5 { stroke: var(--viz-5); fill: var(--viz-5); } .c-6 { stroke: var(--viz-6); fill: var(--viz-6); }
+.c-7 { stroke: var(--viz-7); fill: var(--viz-7); } .c-8 { stroke: var(--viz-8); fill: var(--viz-8); }
+.c-other { stroke: var(--viz-other); fill: var(--viz-other); }
+.viz-line.c-1, .viz-line.c-2, .viz-line.c-3, .viz-line.c-4, .viz-line.c-5, .viz-line.c-6, .viz-line.c-7, .viz-line.c-8, .viz-line.c-other { fill: none; }
+.viz-wash.c-1 { fill: var(--viz-1); opacity: var(--viz-wash); }
+.st-pass { fill: var(--viz-ok-fill); stroke: var(--viz-ok-fill); }
+.st-fail { fill: var(--viz-fail-fill); stroke: var(--viz-fail-fill); }
+.st-info { fill: var(--viz-1); stroke: var(--viz-1); }
+.st-warn { fill: var(--viz-warn-fill); stroke: var(--viz-warn-fill); }
+.t-c3 { fill: var(--viz-cold-3); } .t-c2 { fill: var(--viz-cold-2); } .t-c1 { fill: var(--viz-cold-1); }
+.t-0 { fill: var(--viz-mid); } .t-h1 { fill: var(--viz-hot-1); } .t-h2 { fill: var(--viz-hot-2); } .t-h3 { fill: var(--viz-hot-3); }
+.s-1 { fill: var(--viz-seq-1); } .s-2 { fill: var(--viz-seq-2); } .s-3 { fill: var(--viz-seq-3); } .s-4 { fill: var(--viz-seq-4); } .s-5 { fill: var(--viz-seq-5); }
+.viz-node-box { stroke: var(--s1); stroke-width: 2; }
+.viz-body-outline { fill: none; stroke: var(--viz-axis); stroke-width: 1.5; }
+.viz-earth { fill: var(--viz-seq-1); stroke: var(--viz-seq-3); stroke-width: 1; }
+.viz-orbit { fill: none; stroke: var(--viz-1); stroke-width: 2; }
+.viz-orbit-shadow { fill: none; stroke: var(--tx); stroke-width: 4; stroke-dasharray: 2 3; }
+
+/* status mark inside SVG rows (icon + word, colour only third) */
+.viz-icon { font-family: var(--mono); font-weight: 700; }
+
+/* ---- legend, tooltip, table twin ---- */
+ul.viz-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; padding: 0; margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--tx2); }
+ul.viz-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+ul.viz-legend svg { width: 1.8rem; height: 0.8rem; flex: none; }
+.viz-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--s1); color: var(--tx);
+  border: 1px solid var(--line-2); border-radius: 3px; padding: 0.35rem 0.5rem; font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); max-width: 18rem; }
+.viz-tip[hidden] { display: none; }
+.viz-tip .h { color: var(--tx2); margin-bottom: 0.15rem; }
+.viz-tip .r { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.viz-tip .r b { font-variant-numeric: tabular-nums; }
+.viz-tip .r .k { width: 14px; height: 0; border-top: 2px solid; display: inline-block; flex: none; }
+.viz-tip .r .n { color: var(--tx2); overflow: hidden; text-overflow: ellipsis; }
+figure.viz details.viz-table { margin: 0.4rem 0 0; }
+figure.viz details.viz-table summary { font-size: 0.9rem; color: var(--tx2); }
+figure.viz .table-wrap { max-height: 22rem; overflow: auto; }
+figure.viz table { font-size: 0.85rem; }
+.viz-scale { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--tx2); margin-top: 0.3rem; flex-wrap: wrap; }
+figure.viz .viz-scale svg { width: 10rem; height: 0.9rem; display: inline-block; }
+
+/* comparison */
+.viz-compare-note { color: var(--tx2); font-size: 0.95rem; margin: 0.25rem 0 0.5rem; }
+
+/* input preview beside the editor */
+.viz-preview { margin: 0.5rem 0 0.75rem; }
+.viz-preview figure.viz { max-width: 40rem; }
+
+@media (forced-colors: active) {
+  .viz-line { stroke: CanvasText; }
+  .viz-bar, .viz-node-box { forced-color-adjust: none; }
+}
+@media print { .viz-tip { display: none; } figure.viz { break-inside: avoid; } }
+
+/* status matrix */
+table.viz-matrix td.cell { text-align: center; min-width: 3.2rem; }
+table.viz-matrix td.cell .outcome { font-weight: 600; }
+table.viz-matrix td.m-pass { background: var(--ok-wash); }
+table.viz-matrix td.m-warn { background: var(--warn-wash); }
+table.viz-matrix td.m-fail { background: var(--alarm-wash); }
+.outcome.warn { color: var(--warn); }
+
+/* PCB stack-up */
+.viz-cu { fill: var(--viz-2); stroke: none; }
+.viz-dielectric { fill: var(--viz-seq-1); stroke: var(--viz-axis); stroke-width: 0.5; }

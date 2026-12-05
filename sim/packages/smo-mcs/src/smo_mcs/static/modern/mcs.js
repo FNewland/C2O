@@ -1249,7 +1249,7 @@ function initKeyboard() {
 
 let schematicsDoc = null;   // raw svg text -> symbol innerHTML by id
 const TRACKED_SERIES = ["0x0101", "0x0105", "0x0135", "0x0217", "0x025B", "0x0502",
-  "0x0503", "0x0406", "0x0407", "0x0408", "0x0601", "0x0604", "0x0B01", "0x0302", "0x0312"];
+  "0x0503", "0x0406", "0x0407", "0x0408", "0x0601", "0x0604", "0x0B04", "0x0302", "0x0312"];
 
 async function loadSchematics() {
   try {
@@ -1609,17 +1609,18 @@ const L2 = {
     equipment: [["FPA", "0x0601", "°C"], ["COOLER", "0x0602", "W"], ["STORE", "0x0604", "%"],
       ["IMAGES", "0x0605", ""], ["LAST SCENE", "0x060C", ""], ["FPA READY", "0x0610", ""]] },
   prp: { title: "Propulsion", sym: "sch-prp",
-    // 0x0B16 leak rate is instructor truth; the operator sees a leak in the
-    // 0x0B01 pressure trend (S12 delta monitor).
-    key: ["0x0B01", "0x0B03", "0x0B04", "0x0B05", "0x0B0C", "0x0B02"],
+    // Iodine thruster (2026-12). 0x0B16 iodine loss rate is instructor truth;
+    // the operator sees a loss in the 0x0B02 iodine-mass trend (S12 delta
+    // monitor).
+    key: ["0x0B04", "0x0B1C", "0x0B02", "0x0B03", "0x0B0C", "0x0B20"],
     stepper: () => {
       const st2 = Number(paramVal("0x0B0D"));
       return { label: tText("Burn sequence"), src: "0x0B0D",
-        states: ["IDLE", "ARMED", "BURNING", "COMPLETE"],
+        states: ["IDLE", "ARMED", "FIRING", "COMPLETE"],
         active: Number.isFinite(st2) ? Math.min(st2, 3) : 0 };
     },
-    equipment: [["TANK", "0x0B01", "bar"], ["LATCH A", "0x0B06", ""], ["LATCH B", "0x0B07", ""],
-      ["FCV", "0x0B08", ""], ["CATBED", "0x0B05", "°C"], ["INHIBIT", "0x0B15", ""]] },
+    equipment: [["RESERVOIR", "0x0B04", "°C"], ["VAPOUR", "0x0B1C", "kPa"], ["NEUT A", "0x0B1E", ""],
+      ["NEUT B", "0x0B1F", ""], ["BEAM", "0x0B20", "mA"], ["INHIBIT", "0x0B15", ""]] },
   obd: { title: "On-board data handling", sym: "sch-obd",
     // 0x0307 tm_pkt_count and the TC counters (2026-08c item 7): the packet
     // counters existed in TM but were shown nowhere on the OBDH page.
@@ -1952,7 +1953,7 @@ const DERIVED_BY_PAGE = {
   aocs: ["aocs.time_to_mom_70pct"],
   obd: ["obdh.time_to_buf_full", "obdh.time_offset_ms"],
   ttc: ["ttc.pass_data_capacity_bytes"],
-  prp: ["prop.catbed_ready_eta"],
+  prp: ["prop.reservoir_ready_eta"],
 };
 const FIT_PAGES = ["ttc", "pld"];           // G3 verdict line lives here
 // English text is the i18n key: display via tText(DERIVED_LABELS[name]).
@@ -1963,7 +1964,7 @@ const DERIVED_LABELS = {
   "obdh.time_to_buf_full": "Time to buffer full",
   "obdh.time_offset_ms": "OBC − ground time offset",
   "ttc.pass_data_capacity_bytes": "Pass data capacity",
-  "prop.catbed_ready_eta": "Catbed ready ETA",
+  "prop.reservoir_ready_eta": "Reservoir ready ETA",
   "ttc.pass_fit_ratio": "Pass fit ratio",
 };
 export function derivedEntry(name) {
@@ -5889,8 +5890,8 @@ const _SERVER_REASON_KEYS = [
   "no OBDH buffer-fill telemetry received", "no buffer filling",
   "active TM tier unknown (no ttc.tm_tier telemetry / rate ladder)",
   "no downlink backlog telemetry received (payload.mem_used_mb / S15 store report)",
-  "pass capacity is zero", "no catbed temperature telemetry received",
-  "catbed ready threshold not configured",
+  "pass capacity is zero", "no reservoir temperature telemetry received",
+  "reservoir ready threshold not configured",
   "no on-board clock telemetry received (obdh.obc_time)",
   "TM archive unavailable — no history to project from",
 ];

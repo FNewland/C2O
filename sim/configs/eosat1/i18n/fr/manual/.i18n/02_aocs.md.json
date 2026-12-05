@@ -14,8 +14,8 @@
   },
   {
    "id": "eosat-1-attitude-and-orbit-control-system-aocs/1-overview",
-   "en_hash": "5d5806cfed28c28b",
-   "fr_hash": "8d36ab0c4a14b5b0"
+   "en_hash": "27e666ef66bb4298",
+   "fr_hash": "f2557a134252237c"
   },
   {
    "id": "eosat-1-attitude-and-orbit-control-system-aocs/2-hardware-configuration",
@@ -88,5 +88,5 @@
    "fr_hash": "4518a9fc9f471c99"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

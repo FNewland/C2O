@@ -149,8 +149,8 @@ MANDATORY_U8 = [
     (50, "OBC_SET_MODE", "mode", "0 (nominal)"),
     (54, "OBC_SELECT_BUS", "bus", "0 (Bus A)"),
     (74, "TTC_SET_MODULATION", "mode", "0 (BPSK)"),
-    (113, "PROP_ISO_OPEN", "branch", "2 (BOTH branches OPENED)"),
-    (114, "PROP_ISO_CLOSE", "branch", "2 (both)"),
+    (113, "PROP_NEUT_SELECT", "branch", "0 (neutraliser A)"),
+    (114, "PROP_SET_THRUST_MODE", "mode", "0 (N1)"),
 ]
 
 #: Commands whose multi-octet argument used to fall through a bare

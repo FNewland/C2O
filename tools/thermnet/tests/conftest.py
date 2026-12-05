@@ -31,5 +31,6 @@ def book(repo):
 
 @pytest.fixture(scope="session")
 def net(cfg):
-    from c2o_thermnet.network import from_eosat1
-    return from_eosat1(cfg)
+    # the network books/S2 was computed with; tcs.yaml carries the iodine thruster since 2026-12-04
+    from c2o_thermnet.network import s2_network
+    return s2_network()

@@ -9,6 +9,14 @@ fpa_tau_warming_s: 120.0
 # longer integrates an independent FPA temperature.
 detector_offset_c: -0.5
 fpa_cooler_power_w: 15.0
+# Cooler technology (2026-12-04, closes L1-DR-10; CGP_EXPORT_REVIEW E8): a single-stage
+# bismuth-telluride thermoelectric (Peltier) module, no moving parts. P1 Ch 12 (P1-DR-15)
+# shows that with a physically isolated cold stage (UA about 0.05 W/K) it holds -15 C
+# against a +12 C sink on 4.81 W including its driver. A space-qualified mechanical
+# cryocooler would be USML XV(e)(4) if of US origin, and so a controlled good in Canada.
+# The 15 W figure above and the 23 %-of-Carnot law in tcs.yaml stay as the simulator's
+# teaching abstraction of the cooler's authority; they do not specify a Stirling machine.
+fpa_cooler_type: thermoelectric
 # Size of ONE capture (the raw frame that the capture command produces).
 #
 # 4 MB is the course textbook's figure (pp. 360, 404: "~4 MB per session",

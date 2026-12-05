@@ -2,7 +2,7 @@ schema: c2o.benchmark/1
 id: eosat1_h3a_drag_makeup
 title: "EOSAT-1 drag make-up, rho 6.45e-13 kg/m3, B 77.9 kg/m2, r = R_E + 513 km"
 method: c2o_dvbud.benchfns:eosat1_value
-inputs: {case: eosat1_budget.yaml, path: "drag/makeup_m_s_per_yr"}
+inputs: {case: s5_former_monoprop_budget.yaml, path: "drag/makeup_m_s_per_yr"}
 output_unit: ""
 expected: 7.557
 tolerance: {abs: 0.0005}

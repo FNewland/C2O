@@ -79,9 +79,9 @@ RULE_INTENT = {
     6003: "payload",  # -> Verify Data
     # Phase D propulsion autonomy (funcs 108-118 route to the prop model)
     8001: "prop",     # -> abort burn on attitude error
-    8002: "prop",     # -> abort burn on tank pressure
-    8003: "prop",     # -> abort burn on catbed overtemp
-    8004: "prop",     # -> isolate on leak
+    8002: "prop",     # -> abort the arc on reservoir out of band
+    8003: "tcs",      # -> reservoir heater off on reservoir hot (iodine thruster)
+    8004: "prop",     # -> propulsion inhibit on iodine loss
     8005: "prop",     # -> disarm on safe mode
     8006: "prop",     # -> abort burn on SoC critical
 }

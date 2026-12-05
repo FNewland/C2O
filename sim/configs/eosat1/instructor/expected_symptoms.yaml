@@ -210,15 +210,17 @@ expected_symptoms:
       - {event: 0x060A}                      # BAD_SEGMENT_DETECTED
 
   # ── Propulsion ────────────────────────────────────────────────────────
-  prop.latch_stuck_open:
+  prop.neutraliser_failed:
     symptoms:
-      - {event: 0x080A}                      # PROP_VALVE_FAULT
+      - {event: 0x080A}                      # PROP_NEUTRALISER_FAULT
   prop.leak:
     symptoms:
       - {event: 0x080B}                      # PROP_LEAK_DETECTED
-  prop.tank_overpressure:
+  prop.grid_short:
+    checkable: false
+    reason: "the short shows only when the grid high voltage comes on, at the end of an ignition; the check does not fly an arc"
     symptoms:
-      - {s12: 0x0B01}
+      - {event: 0x0809}                      # PROP_GRID_SHORT
   prop.thrust_degraded:
     symptoms:
       - {event: 0x080C}                      # PROP_UNDERPERFORMANCE

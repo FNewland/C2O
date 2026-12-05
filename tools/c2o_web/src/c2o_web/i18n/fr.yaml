@@ -209,3 +209,146 @@ meta.baseline: Référence de configuration
 meta.seeded_from: Valeur reprise de
 meta.not_enforced: "Le contexte de mission et les valeurs reprises du cas sont consignés tels quels ; ils ne sont pas encore vérifiés par rapport à une référence approuvée."
 index.skipped: "Ces outils sont dans le dépôt mais n'ont pas pu être installés sur ce serveur : {names}."
+
+# exemple traité (worked.py, worked.js)
+wx.worked_example: Exemple traité
+wx.missions_title: Exemples traités
+wx.missions_lead: "Un exemple traité est une mission menée à travers les outils dans l'ordre, le cas de chaque outil partant des résultats approuvés de l'outil précédent. Ouvrez-le dans n'importe quel outil, chargez-en une copie dans votre espace de travail ou comparez-y votre propre cas."
+wx.none: Aucun exemple traité n'est encore installé sur ce serveur.
+wx.refused: Paquets refusés par les contrôles (enseignants seulement)
+wx.thread_tools: "Outils de son fil :"
+wx.version: Version du paquet
+wx.spacecraft: Satellite
+wx.built: Produit le
+wx.mission_help: "Chaque étape ci-dessous est en lecture seule. Le cas de chaque étape a été alimenté par les étapes précédentes et approuvé avant que l'étape suivante ne l'utilise."
+wx.my_workspace: Mon espace de travail
+wx.ws_help_all: "Chargez des copies des cas de toutes les étapes dans votre espace de travail pour partir de l'exemple, ou effacez vos cas de tous les outils du fil pour construire le vôtre. L'exemple lui-même ne change jamais."
+wx.ws_help_tool: "Chargez une copie du cas de l'exemple dans votre espace de travail pour partir de lui, ou effacez vos cas de cet outil pour construire le vôtre. L'exemple lui-même ne change jamais."
+wx.load_tool: Charger l'exemple dans mon espace
+wx.load_all: Charger tout l'exemple dans mon espace
+wx.clear_tool: Effacer mes cas de cet outil
+wx.clear_all: Effacer mes cas de tous les outils du fil
+wx.compare: Comparer mon cas à l'exemple
+wx.compare_short: Comparer
+wx.view: Voir
+wx.view_example: Ouvrir l'exemple traité
+wx.tool_blurb: "Voyez comment cet outil a servi dans l'exemple traité, chargez-le comme point de départ ou comparez-y votre cas :"
+wx.confirm_title: Supprimer vos cas ?
+wx.confirm_text_tool: "Cette action supprime vos propres cas et exécutions de cet outil. Téléchargez d'abord ce que vous voulez garder. L'exemple traité reste tel quel."
+wx.confirm_text_all: "Cette action supprime vos propres cas et exécutions de tous les outils du fil. Téléchargez d'abord ce que vous voulez garder. L'exemple traité reste tel quel."
+wx.confirm_counts: "Cas à supprimer : {cases}. Exécutions à supprimer : {runs}."
+wx.confirm_yes: Supprimer mes cas
+wx.confirm_no: Annuler
+wx.replace_yes: Remplacer mes cas
+wx.replace_no: Garder les miens
+wx.noscript: "Le chargement et l'effacement nécessitent JavaScript. Vous pouvez télécharger les cas de l'exemple ci-dessous et les ouvrir dans l'outil."
+wx.loaded: "{n} fichiers de cas copiés dans votre espace de travail."
+wx.loaded_none: Votre espace de travail contient déjà ces cas, inchangés.
+wx.cleared: "{cases} cas et {runs} exécutions supprimés de votre espace de travail."
+wx.kept: Rien n'a été modifié. Vos propres cas restent tels quels.
+wx.cancelled: Rien n'a été supprimé.
+wx.working: En cours…
+wx.phases: Phases
+wx.phase_empty: Aucune étape dans cette phase.
+wx.no_phase: "Étapes sans phase indiquée :"
+wx.phase_n: "Phase {n}"
+wx.phase.0: Analyse de mission
+wx.phase.A: Faisabilité
+wx.phase.B: Définition préliminaire
+wx.phase.C: Définition détaillée
+wx.phase.D: Qualification et production
+wx.phase.E: Utilisation
+wx.phase.F: Retrait de service
+wx.thread: Le fil, étape par étape
+wx.thread_help: "Les étapes sont dans l'ordre où elles ont été exécutées. Chacune indique les résultats qui l'ont alimentée et les étapes qu'elle alimente."
+wx.step_n: "Étape {n}."
+wx.seeded_from: Alimenté par
+wx.seed_none: Pas alimenté par une autre étape.
+wx.seed_into: dans
+wx.source.spacecdf: Conception préliminaire SpaceCDF
+wx.source.eosat1: Configuration EOSAT-1
+wx.source.standard: une norme
+wx.source.author: le choix de l'auteur
+wx.source.None: une source extérieure
+wx.feeds: Alimente
+wx.feeds_none: Aucune étape ultérieure dans cet exemple.
+wx.approval: Approbation
+wx.no_approval: Aucune approbation enregistrée.
+wx.decision.approved: Approuvé
+wx.decision.approved_with_changes: Approuvé avec modifications
+wx.decision.rejected: Rejeté
+wx.decision.unknown: Décision non reconnue
+wx.ap.decision: Décision
+wx.ap.id: Enregistrement
+wx.ap.ci: Article de configuration
+wx.ap.baseline: Configuration de référence
+wx.ap.version: Version
+wx.ap.phase: Phase
+wx.ap.element: Élément
+wx.ap.decided_by: Décidé par
+wx.ap.rationale: Justification
+wx.ap.changes: Modifications par rapport à la proposition
+wx.ap.evidence: Preuves
+wx.ap.content: Contenu approuvé
+wx.ap.content_ok: correspond aux fichiers de cas
+wx.ap.file: Fichier de l'enregistrement
+wx.cases: Fichiers de cas
+wx.case_text: "Fichier de cas {name}"
+wx.file_changed: "{name} ne correspond plus au manifeste du paquet et n'est pas affiché."
+wx.example_title: "Exemple traité dans {tool}"
+wx.example_lead: "L'étape de cet outil dans l'exemple traité"
+wx.read_only_help: "Les cas et résultats de cette page sont en lecture seule. Pour travailler sur un cas, chargez-en une copie dans votre espace de travail."
+wx.back_tool: "Retour à {tool}"
+wx.where_thread: Place de cette étape
+wx.see_thread: Voir tout le fil
+wx.results: Résultats approuvés
+wx.no_runs: Aucune exécution enregistrée pour cette étape.
+wx.result_of: "Résultat de {name}"
+wx.checks_count: "{n} contrôles réussis sur {total}."
+wx.run_id: "Exécution {id}"
+wx.run_lang: "exécutée en {language}"
+wx.ctx.label: Contexte de mission
+wx.ctx.mission: Exemple traité
+wx.ctx.mode: Accès
+wx.ctx.read_only: "Lecture seule, version du paquet {v}"
+wx.ctx.phases: Phases couvertes
+wx.ctx.where: Outil
+wx.cmp.title: "Comparer à l'exemple traité dans {tool}"
+wx.cmp.crumb: Comparer
+wx.cmp.lead: "Votre cas à côté de celui de l'exemple, champ par champ, puis les sorties de votre dernière exécution à côté de l'exécution approuvée de l'exemple."
+wx.cmp.pick_mine: Mon cas
+wx.cmp.pick_example: Cas de l'exemple
+wx.cmp.only_diff: N'afficher que les lignes qui diffèrent
+wx.cmp.go: Comparer
+wx.cmp.tolerance: "Des nombres à moins de {pct} % l'un de l'autre sont considérés identiques à la tolérance près."
+wx.cmp.no_mine: "Vous n'avez pas encore de cas pour cet outil. Chargez l'exemple pour partir de lui, ou écrivez le vôtre sur la page de l'outil."
+wx.cmp.no_mine_short: Aucun cas choisi.
+wx.cmp.side: Côte à côte
+wx.cmp.mine_case: "Mon cas : {name}"
+wx.cmp.example_case: "Exemple : {name}"
+wx.cmp.edit_mine: Modifier mon cas sur la page de l'outil
+wx.cmp.see_example: Voir l'étape de l'exemple
+wx.cmp.inputs: Entrées, champ par champ
+wx.cmp.outputs: Sorties principales
+wx.cmp.field: Champ
+wx.cmp.output: Sortie
+wx.cmp.mine: Le mien
+wx.cmp.example: Exemple
+wx.cmp.delta: Écart
+wx.cmp.result: Résultat
+wx.cmp.absent: absent
+wx.cmp.no_diff: Toutes les lignes sont identiques ou dans la tolérance.
+wx.cmp.no_example_run: L'exemple n'a pas d'exécution enregistrée pour ce cas.
+wx.cmp.no_mine_run: "Exécutez {name} pour comparer les sorties."
+wx.cmp.go_run: Aller à la page de l'outil pour l'exécuter.
+wx.cmp.runs: "Mon exécution {mine} ; exécution de l'exemple {example}."
+wx.st.same: Identique
+wx.st.close: Identique à la tolérance près
+wx.st.differs: Diffère
+wx.st.unit: Unités différentes
+wx.st.only_mine: Seulement dans le mien
+wx.st.only_example: Seulement dans l'exemple
+wx.err.no_mission: Exemple traité introuvable.
+wx.err.no_step: Cet outil n'a pas d'étape dans l'exemple traité.
+wx.err.exists: "Vous avez déjà des cas portant ces noms avec un contenu différent : {names}."
+wx.err.confirm: La suppression n'a pas été confirmée.

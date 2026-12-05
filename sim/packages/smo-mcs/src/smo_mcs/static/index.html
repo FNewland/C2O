@@ -2328,46 +2328,37 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
     </div>
   </div>
 
-  <!-- ── FEED SYSTEM SCHEMATIC ── -->
-  <div class="panel" role="region" aria-label="Propulsion feed system">
-    <h2 class="panel-hdr">FEED SYSTEM</h2>
+  <!-- ── IODINE THRUSTER SCHEMATIC (2026-12; replaced the blowdown feed system) ── -->
+  <div class="panel" role="region" aria-label="Iodine thruster">
+    <h2 class="panel-hdr">IODINE THRUSTER</h2>
     <div class="panel-body">
       <svg id="prop-diagram" viewBox="0 0 700 150" class="svg-diagram" style="max-height:150px;">
         <defs>
           <pattern id="pr-bg" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.5" fill="rgba(46,46,70,0.7)"/></pattern>
         </defs>
         <rect width="700" height="150" fill="url(#pr-bg)" rx="3"/>
-        <!-- Tank -->
-        <rect id="prop-svg-tank" x="20" y="42" width="120" height="66" rx="10" class="svg-eq-box nominal"/>
-        <text x="80" y="66" class="svg-label" style="font-size:8px;font-weight:700;fill:#6BB3FF;">TANK</text>
-        <text x="80" y="80" class="svg-label-sm" id="prop-svg-p">-- bar</text>
-        <text x="80" y="94" class="svg-label-sm" id="prop-svg-prop">-- g</text>
-        <!-- Feed line to latches -->
-        <line x1="140" y1="75" x2="205" y2="75" stroke="#6BB3FF" stroke-width="1.6"/>
-        <!-- Latch A -->
-        <rect id="prop-svg-latch-a" x="205" y="34" width="96" height="30" rx="4" class="svg-eq-box off"/>
-        <text x="253" y="53" class="svg-label" style="font-size:8px;font-weight:700;">LATCH A</text>
-        <text x="345" y="53" class="svg-label-sm" id="prop-svg-latch-a-lbl" style="text-anchor:start;">--</text>
-        <!-- Latch B -->
-        <rect id="prop-svg-latch-b" x="205" y="86" width="96" height="30" rx="4" class="svg-eq-box off"/>
-        <text x="253" y="105" class="svg-label" style="font-size:8px;font-weight:700;">LATCH B</text>
-        <text x="345" y="105" class="svg-label-sm" id="prop-svg-latch-b-lbl" style="text-anchor:start;">--</text>
-        <line x1="301" y1="49" x2="330" y2="49" stroke="#6BB3FF" stroke-width="1.2"/>
-        <line x1="301" y1="101" x2="330" y2="101" stroke="#6BB3FF" stroke-width="1.2"/>
-        <line x1="400" y1="49" x2="430" y2="49" stroke="#6BB3FF" stroke-width="1.2"/>
-        <line x1="400" y1="101" x2="430" y2="101" stroke="#6BB3FF" stroke-width="1.2"/>
-        <line x1="430" y1="49" x2="430" y2="101" stroke="#6BB3FF" stroke-width="1.2"/>
-        <line x1="430" y1="75" x2="466" y2="75" stroke="#6BB3FF" stroke-width="1.6"/>
-        <!-- FCV -->
-        <rect id="prop-svg-fcv" x="466" y="58" width="80" height="34" rx="4" class="svg-eq-box off"/>
-        <text x="506" y="72" class="svg-label" style="font-size:8px;font-weight:700;">FCV</text>
-        <text x="506" y="85" class="svg-label-sm" id="prop-svg-fcv-lbl">--</text>
-        <line x1="546" y1="75" x2="582" y2="75" stroke="#6BB3FF" stroke-width="1.6"/>
-        <!-- Thruster / catalyst bed -->
-        <rect id="prop-svg-thruster" x="582" y="50" width="96" height="50" rx="4" class="svg-eq-box off"/>
-        <text x="630" y="68" class="svg-label" style="font-size:8px;font-weight:700;fill:#F0B429;">THRUSTER</text>
-        <text x="630" y="81" class="svg-label-sm" id="prop-svg-catbed">-- C</text>
-        <text x="630" y="94" class="svg-label-sm" id="prop-svg-thrust">-- mN</text>
+        <!-- Iodine reservoir -->
+        <rect id="prop-svg-tank" x="20" y="42" width="130" height="66" rx="10" class="svg-eq-box nominal"/>
+        <text x="85" y="62" class="svg-label" style="font-size:8px;font-weight:700;fill:#6BB3FF;">IODINE RESERVOIR</text>
+        <text x="85" y="76" class="svg-label-sm" id="prop-svg-p">-- C</text>
+        <text x="85" y="90" class="svg-label-sm" id="prop-svg-prop">-- g</text>
+        <text x="85" y="103" class="svg-label-sm" id="prop-svg-vap">-- kPa</text>
+        <line x1="150" y1="75" x2="215" y2="75" stroke="#6BB3FF" stroke-width="1.6"/>
+        <!-- Discharge chamber and grids -->
+        <rect id="prop-svg-thruster" x="215" y="40" width="150" height="70" rx="4" class="svg-eq-box off"/>
+        <text x="290" y="58" class="svg-label" style="font-size:8px;font-weight:700;fill:#F0B429;">DISCHARGE + GRIDS</text>
+        <text x="290" y="72" class="svg-label-sm" id="prop-svg-thrust">-- mN</text>
+        <text x="290" y="86" class="svg-label-sm" id="prop-svg-beam">-- mA</text>
+        <text x="290" y="100" class="svg-label-sm" id="prop-svg-grid">-- V</text>
+        <line x1="365" y1="75" x2="420" y2="75" stroke="#F0B429" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <!-- Neutralisers -->
+        <rect id="prop-svg-latch-a" x="430" y="30" width="120" height="34" rx="4" class="svg-eq-box off"/>
+        <text x="490" y="44" class="svg-label" style="font-size:8px;font-weight:700;">NEUTRALISER A</text>
+        <text x="490" y="57" class="svg-label-sm" id="prop-svg-latch-a-lbl">--</text>
+        <rect id="prop-svg-latch-b" x="430" y="86" width="120" height="34" rx="4" class="svg-eq-box off"/>
+        <text x="490" y="100" class="svg-label" style="font-size:8px;font-weight:700;">NEUTRALISER B</text>
+        <text x="490" y="113" class="svg-label-sm" id="prop-svg-latch-b-lbl">--</text>
+        <text x="620" y="78" class="svg-label-sm" id="prop-svg-fcv-lbl">--</text>
       </svg>
     </div>
   </div>
@@ -2436,7 +2427,8 @@ a.kbd-help-btn { text-decoration: none; display: inline-block; line-height: 14px
         <div style="font-size:9px;color:var(--text-tertiary);margin-bottom:5px;line-height:1.5;">
           Two-step arm: <b>SET_BURN</b> (loads dV, publishes the predicted duration at
           0x0B10 for FDS cross-check) &rarr; <b>ARM</b> within 300 s &rarr; <b>EXECUTE</b>.
-          ARM runs every interlock in 0x0B15; the catbed must reach 180 &deg;C first.
+          ARM runs every interlock in 0x0B15; the iodine reservoir must reach 80 &deg;C first
+          (HEATER_THRUSTER, about 12 min). EXECUTE starts a 60 s ignition before the beam.
         </div>
         <div style="font-size:10px;color:var(--text-tertiary);">
           Issue them from the <b>COMMANDING</b> tab &rarr; QUICK COMMANDS &rarr;
@@ -6944,9 +6936,9 @@ function buildEPSLines() {
   }
   // Propulsion is line 8 and its status/current are ON-DEMAND parameters
   // (0x014A / 0x014B) rather than SID 1, so it is shown but marked as such.
-  html += `<tr title="catbed heater 12 W + valve drivers 2 W, armed only; on-demand parameters">`
+  html += `<tr title="iodine thruster: PPU 2 W, ignition 35 W, firing 60 W, reservoir heater 20 W; on-demand parameters">`
     + `<td>8 <span style="color:var(--text-primary);font-weight:600;">prop</span>`
-    + `<div style="color:var(--text-tertiary);font-size:9px;">catbed 12 W + valves 2 W, armed only — on-demand (0x014A/0x014B)</div></td>`
+    + `<div style="color:var(--text-tertiary);font-size:9px;">PPU 2 W / firing 60 W + reservoir heater 20 W — on-demand (0x014A/0x014B)</div></td>`
     + `<td id="eps-line-8-status" style="font-weight:bold;">--</td>`
     + `<td id="eps-line-8-cur">--</td><td id="eps-line-8-w">--</td><td></td></tr>`;
   // The TOTAL row is the check that would have caught the old breakdown
@@ -7089,7 +7081,8 @@ const LIMIT_ELEMENTS = {
   'ttc-symrate': 0x053B,
   // PROP — all five propulsion bands in mcs/limits.yaml were declared and
   // none was rendered anywhere, because propulsion had no display at all.
-  'prop-tank-p': 0x0B01, 'prop-tank-mass': 0x0B02, 'prop-catbed': 0x0B05,
+  'prop-tank-p': 0x0B04, 'prop-tank-mass': 0x0B02, 'prop-vapour': 0x0B1C,
+  'prop-isp': 0x0B0A,
   'prop-thrust': 0x0B09, 'prop-dv-remaining': 0x0B0C, 'prop-dv-rem2': 0x0B0C,
 };
 let limitBands = {};   // hex id -> {yellow_low, yellow_high, red_low, red_high, name, units}
@@ -9164,15 +9157,15 @@ function updatePayload() {
 // 11 commands, its own HK structure, 19 events and an operator position. The
 // console's entire propulsion display was one entry in the TRENDS dropdown.
 
-const PROP_STATES = {0: 'SAFED', 1: 'ARMED', 2: 'FIRING', 3: 'INHIBIT'};
-const PROP_STATE_LED = {0: 'off', 1: 'warn', 2: 'on', 3: 'alarm'};
+const PROP_STATES = {0: 'SAFED', 1: 'ARMED', 2: 'FIRING', 3: 'INHIBIT', 4: 'IGNITION'};
+const PROP_STATE_LED = {0: 'off', 1: 'warn', 2: 'on', 3: 'alarm', 4: 'warn'};
 const PROP_BURN_STATUS = {0: 'IDLE', 1: 'ARMED', 2: 'FIRING', 3: 'COMPLETE', 4: 'ABORTED'};
 const PROP_ABORT_REASONS = {
-  0: 'none', 1: 'attitude error', 2: 'low feed pressure', 3: 'catbed overtemp',
+  0: 'none', 1: 'attitude error', 2: 'low iodine flow', 3: 'reservoir overtemp',
   4: 'low SoC / load shed', 5: 'eclipse', 6: 'ground command', 7: 'watchdog timeout',
-  8: 'valve fault',
+  8: 'beam fault (grid short / neutraliser)',
 };
-const PROP_VALVE_STATES = {0: 'CLOSED', 1: 'OPEN', 2: 'FAULT'};
+const PROP_NEUT_STATES = {0: 'OFF', 1: 'EMITTING', 2: 'FAILED'};
 
 // 0x0B15 prop.arm_inhibit_mask, bit by bit, with the action that clears it.
 // PROP_ARM is refused whenever ANY of these is set and the bit is the ONLY
@@ -9180,15 +9173,15 @@ const PROP_VALVE_STATES = {0: 'CLOSED', 1: 'OPEN', 2: 'FAULT'};
 // asked the operator to decode a bitmask by hand inside a collision-avoidance
 // window. The labels and order mirror parameters.yaml's description of 0x0B15.
 const PROP_INTERLOCK_BITS = [
-  {bit: 0,  label: 'CATBED',      hint: 'Catalyst bed below 180 °C — run the catbed preheat (TCS func 42) and wait'},
-  {bit: 1,  label: 'TANK P',      hint: 'Tank/feed pressure outside the operating band (0x0B01)'},
-  {bit: 2,  label: 'PROPELLANT',  hint: 'Insufficient propellant for the loaded burn (0x0B02 / 0x0B0C)'},
+  {bit: 0,  label: 'RESERVOIR COLD', hint: 'Iodine reservoir below 80 °C — run the warm-up (HEATER_THRUSTER, TCS func 42) and wait about 12 min'},
+  {bit: 1,  label: 'RESERVOIR HOT',  hint: 'Iodine reservoir above 110 °C (0x0B04) — heater off; iodine melts at 113.7 °C'},
+  {bit: 2,  label: 'IODINE',      hint: 'Usable iodine at the 19 g residual (0x0B02 / 0x0B0C)'},
   {bit: 3,  label: 'AOCS MODE',   hint: 'AOCS is not in a mode that can hold the burn attitude'},
   {bit: 4,  label: 'ATT ERROR',   hint: 'Pointing error above the burn limit (0x0217 vs PROP_SET_LIMITS)'},
   {bit: 5,  label: 'BATTERY SoC', hint: 'State of charge too low to fly the burn'},
   {bit: 6,  label: 'MISSION PHASE', hint: 'Propulsion is not permitted in the current mission phase'},
-  {bit: 7,  label: 'ECLIPSE',     hint: 'In eclipse — burns are fenced off'},
-  {bit: 8,  label: 'VALVES',      hint: 'Latch valves not in the required configuration (PROP_ISO_OPEN)'},
+  {bit: 7,  label: 'ECLIPSE',     hint: 'In eclipse — firing is fenced off (60 W would come from the battery)'},
+  {bit: 8,  label: 'NEUTRALISER', hint: 'Selected neutraliser failed — PROP_NEUT_SELECT the other one'},
   {bit: 9,  label: 'INHIBIT LATCHED', hint: 'Ground or FDIR inhibit latched — clear with PROP_INHIBIT_CLR'},
   {bit: 10, label: 'NO BURN LOADED', hint: 'No burn loaded, or PROP_SET_BURN is older than 300 s'},
 ];
@@ -9316,22 +9309,25 @@ function updateProp() {
   const tbody = document.getElementById('prop-tank-tbody');
   if (tbody) {
     const rows = [
-      ['Tank pressure', 0x0B01, 2, 'bar', 'prop-tank-p'],
-      ['Propellant', 0x0B02, 1, 'g', 'prop-tank-mass'],
-      ['Tank temperature', 0x0B04, 1, '°C', null],
-      ['Catbed temperature', 0x0B05, 1, '°C', 'prop-catbed'],
-      ['Thrust estimate', 0x0B09, 1, 'mN', 'prop-thrust'],
-      ['Isp', 0x0B0A, 1, 's', null],
-      ['Leak rate', 0x0B16, 3, 'mg/s', null],
-      ['Latch A', 0x0B06, null, null, null],
-      ['Latch B', 0x0B07, null, null, null],
-      ['Flow-control valve', 0x0B08, null, null, null],
+      ['Reservoir temperature', 0x0B04, 1, '°C', 'prop-tank-p'],
+      ['Iodine vapour', 0x0B1C, 2, 'kPa', 'prop-vapour'],
+      ['Iodine', 0x0B02, 1, 'g', 'prop-tank-mass'],
+      ['Thrust estimate', 0x0B09, 2, 'mN', 'prop-thrust'],
+      ['Isp', 0x0B0A, 0, 's', 'prop-isp'],
+      ['Beam current', 0x0B20, 1, 'mA', null],
+      ['Grid voltage', 0x0B21, 0, 'V', null],
+      ['Neutraliser selected', 0x0B1D, -1, null, null],
+      ['Neutraliser A', 0x0B1E, null, null, null],
+      ['Neutraliser B', 0x0B1F, null, null, null],
     ];
     tbody.innerHTML = rows.map(([label, pid, dp, unit, elId]) => {
       let cell;
-      if (dp == null) {
+      if (dp === -1) {
         const v = param(pid);
-        cell = v == null ? '--' : (PROP_VALVE_STATES[v] || `STATE ${v}`);
+        cell = v == null ? '--' : (v === 1 ? 'B' : 'A');
+      } else if (dp == null) {
+        const v = param(pid);
+        cell = v == null ? '--' : (PROP_NEUT_STATES[v] || `STATE ${v}`);
       } else {
         cell = fmtUnit(param(pid), dp, unit);
       }
@@ -9344,13 +9340,13 @@ function updateProp() {
 
   // ── burn ──
   const dvCmd = param(0x0B0E), dvAch = param(0x0B0F);
-  setText('prop-dv-cmd', fmtUnit(dvCmd, 3, 'm/s'));
-  setText('prop-dv-ach', fmtUnit(dvAch, 3, 'm/s'));
+  setText('prop-dv-cmd', fmtUnit(dvCmd, 4, 'm/s'));
+  setText('prop-dv-ach', fmtUnit(dvAch, 4, 'm/s'));
   const errEl = document.getElementById('prop-dv-err');
   if (errEl) {
     if (dvCmd != null && dvAch != null && dvCmd !== 0) {
       const err = dvAch - dvCmd;
-      errEl.textContent = `${err >= 0 ? '+' : ''}${err.toFixed(3)} m/s `
+      errEl.textContent = `${err >= 0 ? '+' : ''}${err.toFixed(4)} m/s `
         + `(${(100 * err / dvCmd).toFixed(1)} %)`;
       errEl.style.color = Math.abs(err) > 0.05 * Math.abs(dvCmd)
         ? 'var(--status-warning)' : 'var(--status-nominal)';
@@ -9358,7 +9354,7 @@ function updateProp() {
   }
   const tCmd = param(0x0B10), tEl = param(0x0B11);
   setText('prop-burn-time', (tEl != null || tCmd != null)
-    ? `${tEl != null ? tEl.toFixed(1) : '--'} / ${tCmd != null ? tCmd.toFixed(1) : '--'} s`
+    ? `${tEl != null ? tEl.toFixed(0) : '--'} / ${tCmd != null ? tCmd.toFixed(0) : '--'} s`
     : '--');
   const bar = document.getElementById('prop-burn-bar');
   if (bar) {
@@ -9383,7 +9379,7 @@ function updateProp() {
                           : (pct < 40 ? 'var(--status-warning)' : 'var(--status-nominal)');
   }
   setText('prop-burn-count', param(0x0B12) != null ? param(0x0B12) : '--');
-  setText('prop-on-time', fmtUnit(param(0x0B13), 1, 's'));
+  setText('prop-on-time', param(0x0B13) != null ? (param(0x0B13) / 3600).toFixed(2) + ' h' : '--');
   setText('prop-mass', fmtUnit(param(0x0B18), 3, 'kg'));
   setText('prop-sma', fmtUnit(param(0x0B1A), 3, 'km'));
   setText('prop-epoch', param(0x0B19) != null ? `v${param(0x0B19)}` : '--');
@@ -9394,14 +9390,14 @@ function updateProp() {
     chartTimeCounter++;
     const t = chartTimeCounter;
     ensureChart('prop-chart-tank', [
-      {label: 'Tank P (bar)', borderColor: '#6BB3FF'},
-      {label: 'Propellant (%)', borderColor: '#00C896'},
-    ], 'bar / %');
+      {label: 'Reservoir (°C)', borderColor: '#6BB3FF'},
+      {label: 'Iodine (%)', borderColor: '#00C896'},
+    ], '°C / %');
     ensureChart('prop-chart-burn', [
       {label: 'Thrust (mN)', borderColor: '#F0B429'},
       {label: 'Att error (deg)', borderColor: '#FF6B6B'},
     ], 'mN / deg');
-    pushChartData('prop-chart-tank', t, [param(0x0B01) || 0, param(0x0B03) || 0]);
+    pushChartData('prop-chart-tank', t, [param(0x0B04) || 0, param(0x0B03) || 0]);
     pushChartData('prop-chart-burn', t, [param(0x0B09) || 0, param(0x0217) || 0]);
   }
 
@@ -9409,40 +9405,36 @@ function updateProp() {
 }
 
 function updatePropSVG() {
-  const p1 = param(0x0B01), mass = param(0x0B02), catbed = param(0x0B05);
-  setText('prop-svg-p', p1 != null ? p1.toFixed(2) + ' bar' : '-- bar');
-  setText('prop-svg-prop', mass != null ? mass.toFixed(0) + ' g' : '-- g');
-  setText('prop-svg-catbed', catbed != null ? catbed.toFixed(0) + ' C' : '-- C');
+  const res = param(0x0B04), mass = param(0x0B02), vap = param(0x0B1C);
+  setText('prop-svg-p', res != null ? res.toFixed(1) + ' C' : '-- C');
+  setText('prop-svg-prop', mass != null ? mass.toFixed(1) + ' g' : '-- g');
+  setText('prop-svg-vap', vap != null ? vap.toFixed(2) + ' kPa' : '-- kPa');
   const thrust = param(0x0B09);
-  const firing = param(0x0B00) === 2;
-  // 0x0B09 is the thrust the feed system COULD deliver; it is only physical
-  // while FIRING (see the parameter description), so do not draw it as live
-  // thrust when the valve is shut.
+  const st = param(0x0B00);
+  const firing = st === 2;
+  // 0x0B09 is the thrust the PPU locks to; it is only physical while FIRING.
   setText('prop-svg-thrust', thrust == null ? '-- mN'
-    : (firing ? thrust.toFixed(0) + ' mN' : thrust.toFixed(0) + ' mN capable'));
+    : (firing ? thrust.toFixed(2) + ' mN' : thrust.toFixed(2) + ' mN set'));
+  const beam = param(0x0B20), grid = param(0x0B21);
+  setText('prop-svg-beam', beam != null ? beam.toFixed(1) + ' mA' : '-- mA');
+  setText('prop-svg-grid', grid != null ? grid.toFixed(0) + ' V' : '-- V');
 
-  const valveClass = v => (v === 2 ? 'alarm' : (v === 1 ? 'nominal' : 'off'));
-  const la = param(0x0B06), lb = param(0x0B07), fcv = param(0x0B08);
-  setSvgBoxClass('prop-svg-latch-a', valveClass(la));
-  setSvgBoxClass('prop-svg-latch-b', valveClass(lb));
-  setSvgBoxClass('prop-svg-fcv', fcv === 1 ? 'nominal' : 'off');
-  setText('prop-svg-latch-a-lbl', la == null ? '--' : (PROP_VALVE_STATES[la] || la));
-  setText('prop-svg-latch-b-lbl', lb == null ? '--' : (PROP_VALVE_STATES[lb] || lb));
-  setText('prop-svg-fcv-lbl', fcv == null ? '--' : (PROP_VALVE_STATES[fcv] || fcv));
+  const neutClass = v => (v === 2 ? 'alarm' : (v === 1 ? 'nominal' : 'off'));
+  const na = param(0x0B1E), nb = param(0x0B1F), sel = param(0x0B1D);
+  setSvgBoxClass('prop-svg-latch-a', neutClass(na));
+  setSvgBoxClass('prop-svg-latch-b', neutClass(nb));
+  setText('prop-svg-latch-a-lbl', na == null ? '--' : (PROP_NEUT_STATES[na] || na) + (sel === 0 ? ' (sel)' : ''));
+  setText('prop-svg-latch-b-lbl', nb == null ? '--' : (PROP_NEUT_STATES[nb] || nb) + (sel === 1 ? ' (sel)' : ''));
+  setText('prop-svg-fcv-lbl', st === 4 ? 'IGNITION' : (firing ? 'BEAM ON' : 'BEAM OFF'));
 
-  let tankCls = 'nominal';
-  if (p1 != null) {
-    if (p1 < 4.0 || p1 > 26.0) tankCls = 'alarm';
-    else if (p1 < 6.0 || p1 > 24.0) tankCls = 'warning';
-  } else tankCls = 'off';
-  setSvgBoxClass('prop-svg-tank', tankCls);
-
-  let thrCls = 'off';
-  if (catbed != null) {
-    if (catbed > 350) thrCls = 'alarm';
-    else if (catbed >= 180) thrCls = firing ? 'nominal' : 'warning';
+  let tankCls = 'off';
+  if (res != null) {
+    if (res > 110.0) tankCls = 'alarm';
+    else if (res >= 80.0) tankCls = 'nominal';
+    else if (res >= 40.0) tankCls = 'warning';
   }
-  setSvgBoxClass('prop-svg-thruster', thrCls);
+  setSvgBoxClass('prop-svg-tank', tankCls);
+  setSvgBoxClass('prop-svg-thruster', firing ? 'nominal' : (st === 4 ? 'warning' : 'off'));
 }
 
 // ===== OBDH TAB =====

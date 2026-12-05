@@ -38,8 +38,8 @@ def dv_required(lines: dict[str, list[str]], policy: str) -> float:
 
 def eosat1_budget(file: str, key: str, review: str = "", policy: str = "") -> float:
     """A number from an EOSAT-1 example budget (examples/eosat1/budgets/<file>)."""
-    from c2o_core import eosat1
-    b = bud.load_budget(EXAMPLES / "budgets" / file, eosat1.load())
+    from .cases import _load_cfg
+    b = bud.load_budget(EXAMPLES / "budgets" / file, _load_cfg(None))
     for r in bud.evaluate_budget(b):
         if (not review or r["review"] == review) and (not policy or r["policy"] == policy):
             v = r
@@ -59,9 +59,9 @@ def eosat1_seed_coverage(kind: str = "upward") -> float:
 
 def eosat1_trace_value(requirement: str, folder: str = "requirements") -> float:
     """SI value of a requirement's first configuration trace on the live EOSAT-1 configuration."""
-    from c2o_core import eosat1
+    from .cases import _load_cfg
     reqs = [r for r in model.load_requirements(EXAMPLES / folder) if r.id == requirement]
-    return float(trace.evaluate_trace(reqs[0].config[0], eosat1.load(), requirement).value)
+    return float(trace.evaluate_trace(reqs[0].config[0], _load_cfg(None), requirement).value)
 
 
 def eosat1_vcd_closure(at: str = "AR") -> float:

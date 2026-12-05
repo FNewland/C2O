@@ -1,0 +1,46 @@
+name: "Propulsion Neutraliser Failure"
+difficulty: ADVANCED
+duration_s: 3600
+briefing: |
+  A drag make-up arc is planned this pass on the iodine thruster. At T+300s
+  the filament of neutraliser A (the selected one) goes open circuit:
+  PROP_NEUTRALISER_FAULT (0x080A) and 0x0B1E = 2 FAILED. Arming is refused
+  with bit 8 of 0x0B15 set until the crew selects neutraliser B. A crew
+  that arms anyway gets an S1(8) refusal; a crew that fires on B must also
+  recognise that the propulsion system is now single-string for the rest of
+  the mission (about 460 disposal arcs still to fly on one filament rated
+  3600 h). Bound the remaining capability and record the loss of
+  redundancy before the next arc.
+events:
+  - time_offset_s: 120
+    action: message
+    params:
+      text: "Plan of day: one 0.078 m/s prograde drag make-up arc this pass (NOM-004 approved). Execute per NOM-013."
+  - time_offset_s: 300
+    action: inject
+    params:
+      subsystem: prop
+      failure: neutraliser_failed
+      magnitude: 1.0
+      branch: 0
+
+expected_responses:
+  - category: detect
+    description: "Detect PROP_NEUTRALISER_FAULT and 0x0B1E = FAILED; read bit 8 (neutraliser) of 0x0B15"
+  - category: isolate
+    id: neut_b
+    description: "Select neutraliser B (CTG-028 neutraliser step) and confirm 0x0B1D = 1 and bit 8 clear"
+    tc: "PROP_NEUT_SELECT(branch=1)"
+    within_s: 900
+  - category: recover
+    description: "Fly the arc on B or defer it; record single-string status and its effect on the disposal plan (cycles and hours on one filament)"
+    tc: "PROP_SET_BURN"
+    within_s: 2400
+    after: "neut_b"
+
+# Commands that make things worse: each entry costs its penalty once
+# (percentage points) if sent after the fault (scenario_scoring.py).
+harmful_commands:
+  - tc: "PROP_INHIBIT_CLR"
+    reason: "Clears a protective inhibit without a ground investigation of the fault"
+    penalty: 10

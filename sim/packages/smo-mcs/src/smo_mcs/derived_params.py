@@ -4,7 +4,7 @@ The ground segment computes exactly three derived parameters before this
 module existed (``contact.current_gs`` 0x0800, ``contact.time_to_aos``
 0x0801, ``contact.in_contact`` 0x0802), so every operator "how long until…"
 question — SoC at eclipse exit, momentum to the desat threshold, buffer to
-full, data to fit, catbed to ready — was mental arithmetic over data the
+full, data to fit, reservoir to ready — was mental arithmetic over data the
 MCS already holds. This module is the one projection helper that closes
 that tier.
 
@@ -44,7 +44,7 @@ DERIVED_V2_IDS = {
     "aocs.time_to_mom_70pct": 0x0805,
     "obdh.time_to_buf_full": 0x0806,
     "ttc.pass_data_capacity_bytes": 0x0807,
-    "prop.catbed_ready_eta": 0x0808,
+    "prop.reservoir_ready_eta": 0x0808,
     "ttc.pass_fit_ratio": 0x0809,
     "obdh.time_offset_ms": 0x080A,
 }
@@ -238,7 +238,7 @@ class DerivedParamEngine:
         out.update(cap)
         out.update(self._ttc_pass_fit(cap["ttc.pass_data_capacity_bytes"],
                                       obdh, state))
-        out.update(self._prop_catbed_eta(prop, state))
+        out.update(self._prop_reservoir_eta(prop, state))
         out.update(self._obdh_time_offset(state))
         return out
 
@@ -398,21 +398,23 @@ class DerivedParamEngine:
         return {name: _entry(name, "ratio", value=backlog_bytes / cap,
                              valid=True)}
 
-    def _prop_catbed_eta(self, prop: dict, state: dict) -> dict:
-        name = "prop.catbed_ready_eta"
-        # prop.catbed_temp (0x0B05) mirrors tcs.temp_thruster (0x0409).
-        temp = prop.get("catbed_temp")
+    def _prop_reservoir_eta(self, prop: dict, state: dict) -> dict:
+        name = "prop.reservoir_ready_eta"
+        # prop.tank_temp (0x0B04) mirrors tcs.temp_thruster (0x0409), the
+        # iodine reservoir of the iodine thruster.
+        temp = prop.get("tank_temp")
         if temp is None:
             temp = (state.get("tcs") or {}).get("temp_thruster")
         if temp is None:
             return {name: _entry(
-                name, "s", reason="no catbed temperature telemetry received")}
-        threshold = self._catbed_min_c
+                name, "s",
+                reason="no reservoir temperature telemetry received")}
+        threshold = self._reservoir_min_c
         if threshold is None:
             return {name: _entry(
                 name, "s",
-                reason="catbed ready threshold not configured")}
-        slope, why = self._slope_per_s("prop.catbed_temp")
+                reason="reservoir ready threshold not configured")}
+        slope, why = self._slope_per_s("prop.tank_temp")
         if slope is None:
             slope, why = self._slope_per_s("tcs.temp_thruster")
         if slope is None:
@@ -424,10 +426,10 @@ class DerivedParamEngine:
         return {name: _entry(name, "s", value=eta, valid=True)}
 
     #: Set by the server from subsystems/prop.yaml at startup.
-    _catbed_min_c: Optional[float] = None
+    _reservoir_min_c: Optional[float] = None
 
-    def set_catbed_threshold(self, value: Optional[float]) -> None:
-        self._catbed_min_c = None if value is None else float(value)
+    def set_reservoir_threshold(self, value: Optional[float]) -> None:
+        self._reservoir_min_c = None if value is None else float(value)
 
     def _obdh_time_offset(self, state: dict) -> dict:
         name = "obdh.time_offset_ms"

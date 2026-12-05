@@ -144,7 +144,7 @@ configuration (`subsystems/eps.yaml`, `power_lines:`). The `line_index` argument
 | 5   | `htr_bat`      | Battery heater                         | Yes        | OFF              | `eps.pl_htr_bat` 0x0115 | `eps.line_current_5` 0x011D | 0.5 A |
 | 6   | `htr_obc`      | OBC heater                             | Yes        | OFF              | `eps.pl_htr_obc` 0x0116 | `eps.line_current_6` 0x011E | 0.3 A |
 | 7   | `aocs_wheels`  | Reaction wheels                        | Yes        | OFF              | `eps.pl_aocs_wheels` 0x0117 | `eps.line_current_7` 0x011F | 0.8 A |
-| 8   | `prop`         | Propulsion (catbed heater + valve drivers) | Yes    | OFF              | `eps.pl_prop` 0x014A | `eps.line_current_8` 0x014B | 0.8 A |
+| 8   | `prop`         | Propulsion (iodine thruster PPU + reservoir heater) | Yes    | OFF              | `eps.pl_prop` 0x014A | `eps.line_current_8` 0x014B | 4.0 A |
 
 #### Unswitchable Lines {#unswitchable-lines}
 
@@ -245,7 +245,7 @@ table is what was wrong, not the model.
 | FPA cooler         | 15 W          | Miniature Stirling-class cryocooler (Phase 4 reclassification), own power line. Authority is a *fraction of Carnot* (`fpa_cooler_carnot_fraction` = 0.23), so the achievable lift degrades as dT grows — the 15 W is the input power, not a fixed heat lift |
 | Battery heater     | 8 W           | Thermostat ON +5 C / OFF +10 C    |
 | OBC heater         | 4 W           | Manual control                    |
-| Propulsion         | 12 W catbed + 2 W valves, when armed | Line OFF outside manoeuvre preparation |
+| Propulsion         | 2 W PPU, 35 W ignition, 60 W firing, + 20 W reservoir heater | Line OFF outside manoeuvre arcs |
 
 **Standby must be below imaging.** Until 2026-08b this table and eps.yaml
 disagreed with each other and with physics: standby was billed at 6 W against

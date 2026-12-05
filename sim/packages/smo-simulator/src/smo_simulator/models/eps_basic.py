@@ -49,11 +49,12 @@ POWER_LINE_DEFS = [
     ("htr_bat", True, False, "Battery heater"),
     ("htr_obc", True, False, "OBC heater"),
     ("aocs_wheels", True, False, "Reaction wheels"),
-    # Phase D: propulsion line (catbed heater 12 W via the TCS thruster
-    # circuit + 2 W valve drivers while armed/firing). Index 8: line status
+    # Propulsion line (iodine thruster: PPU 2 W standby, 35 W ignition, 60 W
+    # firing, + the 20 W reservoir heater via the TCS thruster circuit).
+    # Index 8: line status
     # publishes at 0x014A and current at 0x014B — NOT 0x0110+8/0x0118+8,
     # which would collide with line_current_0 / the 0x0120 block.
-    ("prop", True, False, "Propulsion (catbed htr + valves)"),
+    ("prop", True, False, "Propulsion (iodine thruster PPU + reservoir htr)"),
 ]
 
 POWER_LINE_NAMES = [d[0] for d in POWER_LINE_DEFS]
@@ -76,7 +77,7 @@ _EXTRA_LINE_PARAM_IDS = {"prop": (0x014A, 0x014B)}
 OC_THRESHOLDS = {
     "obc": 2.0, "ttc_rx": 0.3, "ttc_tx": 1.0, "payload": 2.5,
     "fpa_cooler": 1.0, "htr_bat": 0.5, "htr_obc": 0.3, "aocs_wheels": 0.8,
-    "prop": 0.8,
+    "prop": 4.0,
 }
 OC_TRIP_TIME_S = 0.05  # 50ms trip time (simulated as immediate at 1Hz tick)
 
@@ -980,10 +981,9 @@ class EPSBasicModel(SubsystemModel):
             float(aocs_draw) if lines.get("aocs_wheels", True) else 0.0)
 
         # Propulsion billed from the ACTUAL live draw the prop model publishes
-        # at 0x0B1B (valve drivers while ARMED/FIRING + the 12 W catbed heater
-        # when the TCS thruster circuit 0x041B is energised) — Phase B
-        # convention: the actuator state, not the line switch, is the load.
-        # Quiescent propulsion (line on, nothing commanded) draws 0 W.
+        # at 0x0B1B (PPU 2 W with the line on, 35 W ignition, 60 W firing, +
+        # the 20 W reservoir heater when the TCS thruster circuit 0x041B is
+        # energised) — Phase B convention: the actuator state is the load.
         prop_draw = shared_params.get(0x0B1B)
         if prop_draw is None:
             prop_draw = self._line_power_w.get("prop", 0.0)

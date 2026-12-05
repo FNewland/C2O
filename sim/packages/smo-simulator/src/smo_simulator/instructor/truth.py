@@ -380,7 +380,7 @@ def overview(engine, rec, rows: list[dict]) -> dict[str, Any]:
              "downlink" if engine.downlink_active else "no downlink"),
         tile("payload", "Payload / storage", "storage", "Store", store, "%", 1,
              level(store, LIMITS["store"])),
-        tile("prop", "Propulsion", "power", "Tank", p.get(0x0B01), "bar", 2, "ok"),
+        tile("prop", "Propulsion", "power", "Iodine", p.get(0x0B02), "g", 1, "ok"),
     ]
     for t in tiles:
         if t["injected"] and t["state"] == "ok":

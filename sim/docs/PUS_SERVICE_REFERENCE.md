@@ -1051,9 +1051,9 @@ now fails on any misrouted rule. ea 1001 used to dispatch func 10
 | 6002 | FPA overtemp, high limit (param 0x0601) | Payload standby (`PAYLOAD_SET_MODE`, 1) | Thermal protection |
 | 6003 | Checksum errors (param 0x0609) | Image catalogue report (`PAYLOAD_GET_IMAGE_CATALOG`) | Data verification |
 | 8001 | Attitude error during a burn (param 0x0217) | Abort the burn (`PROP_ABORT`) | Propulsion safety |
-| 8002 | Tank pressure out of band (param 0x0B01) | Abort the burn (`PROP_ABORT`) | Propulsion safety |
-| 8003 | Catalyst bed overtemp (event 0x0809) | Abort the burn (`PROP_ABORT`) | Propulsion safety |
-| 8004 | Propellant leak (event 0x080B) | Close both latch-valve branches (`PROP_ISO_CLOSE`, 2) | Propulsion safety |
+| 8002 | Iodine reservoir out of band (param 0x0B04) | Abort the arc (`PROP_ABORT`) | Propulsion safety |
+| 8003 | Iodine reservoir hot (event 0x0807) | Reservoir heater off (`HEATER_THRUSTER`, 0) | Propulsion safety |
+| 8004 | Iodine loss outside firing (event 0x080B) | Set the propulsion inhibit (`PROP_INHIBIT_SET`, 1) | Propulsion safety |
 | 8005 | Safe-mode entry (event 0x0F0A) | Disarm propulsion (`PROP_DISARM`) | Propulsion safety |
 | 8006 | Battery SoC critical (event 0x0102) | Abort the burn (`PROP_ABORT`) | Power conservation |
 

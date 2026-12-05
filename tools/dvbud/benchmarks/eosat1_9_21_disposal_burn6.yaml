@@ -2,7 +2,7 @@ schema: c2o.benchmark/1
 id: eosat1_9_21_disposal_burn6
 title: "EOSAT-1 sixth 5.72 m/s disposal burn duration (blow-down)"
 method: c2o_dvbud.benchfns:eosat1_value
-inputs: {case: eosat1_blowdown.yaml, path: "sequence/5/t"}
+inputs: {case: s5_former_monoprop_blowdown.yaml, path: "sequence/5/t"}
 output_unit: "s"
 expected: 449.5
 tolerance: {abs: 0.05}

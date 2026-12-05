@@ -30,7 +30,7 @@ export const DYNAMIC_KEYS_2 = [
   "Pointing error", "Attitude knowledge error", "Body rate roll", "Body rate pitch", "Body rate yaw",
   "+X panel temperature", "−X panel temperature", "+Y panel temperature", "−Y panel temperature",
   "+Z panel temperature", "−Z panel (radiator) temperature", "OBC temperature", "Battery temperature",
-  "FPA temperature", "Catalyst bed temperature", "Battery state of charge", "Bus voltage", "Power generated",
+  "FPA temperature", "Iodine reservoir temperature", "Battery state of charge", "Bus voltage", "Power generated",
   "Spacecraft mode (sat.mode)", "OBC software mode (obdh.mode)", "On-board clock offset", "Payload store used",
   "Station in view", "ttc_tx power line on", "PA on", "Selected transponder alive", "S-band antenna deployed",
   "S-band radiating",
@@ -207,7 +207,7 @@ const TH_POS = {
 const TH_NAME = {
   panel_pz: "+Z panel", panel_my: "−Y panel", wing_my: "−Y wing", panel_py: "+Y panel", wing_py: "+Y wing",
   panel_mx: "−X panel", obc: "OBC", structure: "Structure", battery: "Battery", panel_px: "+X panel",
-  ttc: "TT&C", aocs: "AOCS", prop: "Propulsion", thruster: "Catalyst bed", panel_mz: "−Z radiator",
+  ttc: "TT&C", aocs: "AOCS", prop: "Propulsion", thruster: "Iodine reservoir", panel_mz: "−Z radiator",
   payload: "Payload", fpa: "FPA",
 };
 const TH_LIM = { obc: [-20, -10, 50, 60], battery: [0, 5, 35, 40], thruster: [-5, 5, 120, 150] };

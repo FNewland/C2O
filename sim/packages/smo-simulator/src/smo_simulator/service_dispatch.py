@@ -927,9 +927,12 @@ class ServiceDispatcher:
         """Phase D propulsion commands (S8 funcs 108-118).
 
         108 PROP_ARM(u16 code)   109 PROP_DISARM      110 PROP_SET_BURN
-        111 PROP_EXECUTE         112 PROP_ABORT       113 PROP_ISO_OPEN(u8)
-        114 PROP_ISO_CLOSE(u8)   115 PROP_SET_LIMITS  116 PROP_INHIBIT_SET(u8)
-        117 PROP_INHIBIT_CLR(u16 key)                 118 PROP_GET_STATUS
+        111 PROP_EXECUTE         112 PROP_ABORT       113 PROP_NEUT_SELECT(u8)
+        114 PROP_SET_THRUST_MODE(u8)                  115 PROP_SET_LIMITS
+        116 PROP_INHIBIT_SET(u8) 117 PROP_INHIBIT_CLR(u16 key)
+        118 PROP_GET_STATUS
+        (113/114 were the latch-valve commands of the retired monopropellant
+        module; the iodine thruster has no valves.)
         """
         prop = self._engine.subsystems.get("prop")
         if not prop:
@@ -954,28 +957,28 @@ class ServiceDispatcher:
             self._cmd(prop, {"command": "execute"})
         elif func_id == 112:  # PROP_ABORT
             self._cmd(prop, {"command": "abort"})
-        elif func_id == 113:  # PROP_ISO_OPEN: branch u8 (0=A,1=B,2=both)
-            branch = self._require_u8(data, "PROP_ISO_OPEN", "`branch`",
-                                      "0=A, 1=B, 2=both")
+        elif func_id == 113:  # PROP_NEUT_SELECT: neutraliser u8 (0=A, 1=B)
+            branch = self._require_u8(data, "PROP_NEUT_SELECT", "`branch`",
+                                      "0=neutraliser A, 1=neutraliser B")
             if branch is None:
                 return []
-            self._cmd(prop, {"command": "iso_open", "branch": branch})
-        elif func_id == 114:  # PROP_ISO_CLOSE: branch u8 (2=both, CTG-028)
-            branch = self._require_u8(data, "PROP_ISO_CLOSE", "`branch`",
-                                      "0=A, 1=B, 2=both")
-            if branch is None:
+            self._cmd(prop, {"command": "neut_select", "branch": branch})
+        elif func_id == 114:  # PROP_SET_THRUST_MODE: mode u8 (0=N1, 1=LOW)
+            mode = self._require_u8(data, "PROP_SET_THRUST_MODE", "`mode`",
+                                    "0=N1 0.8 mN, 1=LOW 0.35 mN")
+            if mode is None:
                 return []
-            self._cmd(prop, {"command": "iso_close", "branch": branch})
+            self._cmd(prop, {"command": "set_thrust_mode", "mode": mode})
         elif func_id == 115:  # PROP_SET_LIMITS: 4x f32
             if not self._require_bytes(
                     data, 16, "PROP_SET_LIMITS",
-                    "att_err_max_deg, p_min_bar, catbed_max_c, t_burn_max_s "
-                    "as 4x float32"):
+                    "att_err_max_deg, reservoir_min_c, reservoir_max_c, "
+                    "t_burn_max_s as 4x float32"):
                 return []
-            att, p_min, cb_max, t_max = struct.unpack('>ffff', data[:16])
+            att, r_min, r_max, t_max = struct.unpack('>ffff', data[:16])
             self._cmd(prop, {"command": "set_limits",
-                             "att_err_max_deg": att, "p_min_bar": p_min,
-                             "catbed_max_c": cb_max, "t_burn_max_s": t_max})
+                             "att_err_max_deg": att, "reservoir_min_c": r_min,
+                             "reservoir_max_c": r_max, "t_burn_max_s": t_max})
         elif func_id == 116:  # PROP_INHIBIT_SET: on u8
             on = self._require_u8(data, "PROP_INHIBIT_SET", "`on`",
                                   "0=clear ground inhibit, 1=set")
@@ -992,9 +995,9 @@ class ServiceDispatcher:
                 resp = struct.pack(
                     '>BffffHB',
                     int(st.get("state", 0)) & 0xFF,
-                    float(st.get("tank_p_bar", 0.0)),
-                    float(st.get("propellant_g", 0.0)),
-                    float(st.get("catbed_c", 0.0)),
+                    float(st.get("vapour_kpa", 0.0)),
+                    float(st.get("iodine_g", 0.0)),
+                    float(st.get("reservoir_c", 0.0)),
                     float(st.get("dv_remaining_m_s", 0.0)),
                     int(st.get("arm_inhibit_mask", 0)) & 0xFFFF,
                     int(st.get("abort_reason", 0)) & 0xFF,
@@ -1412,7 +1415,7 @@ class ServiceDispatcher:
     # through — and reported a clean S1.1 / S1.3 / S1.7 while doing it. The
     # operator saw success while the spacecraft did the opposite of what they
     # meant. Same shape on OBC_BOOT_INHIBIT (56), EPS_DEPLOY_WING (81),
-    # PROP_ISO_OPEN (113), AOCS_SET_DESAT_INHIBIT (96) and the rest.
+    # PROP_NEUT_SELECT (113), AOCS_SET_DESAT_INHIBIT (96) and the rest.
     #
     # The house rule is the one TTC_SET_TX_POWER (func 68) already follows:
     # REJECT with a stated reason, never clamp or default silently. These two

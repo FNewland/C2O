@@ -32,11 +32,11 @@ magnetorquers:
   margin: 2.0
 slews:
   - {name: "30 deg about Y (WE6.3)", angle: "30 deg", inertia: "0.150 kg m2", axis: Y, rate_max: "0.5 deg/s"}
-thrust:
-  thrust: {eosat1: prop.thrust_bol_n}
+thrust:                    # iodine thruster since 2026-12: one 20-min N1 arc
+  thrust: {eosat1: prop.thrust_n}
   offset: {eosat1: prop.thrust_offset_mm}
-  mass: "12.255 kg"
-  delta_v: "5.72 m/s"
+  mass: "12.378 kg"
+  delta_v: "0.078 m/s"
   axis: Y
   fraction: 0.7
 checks:

@@ -129,7 +129,13 @@ def test_finite_burn_closed_forms_against_cowell(dt):
 def test_eosat1_from_loader_matches_yaml(repo):
     from c2o_core import eosat1
     cfg = eosat1.load(repo / "sim" / "configs" / "eosat1")
-    s, prov = BlowdownSystem.from_eosat1(cfg)
+    # EOSAT-1 flies the iodine (constant-thrust) thruster since 2026-12.
+    from c2o_dvbud.electric import ElectricSystem
+    s, prov = ElectricSystem.from_eosat1(cfg)
     raw = yaml.safe_load((repo / "sim/configs/eosat1/subsystems/prop.yaml").read_text(encoding="utf-8"))
-    assert s == BlowdownSystem.from_prop_yaml(raw)
-    assert "prop.yaml" in prov["p_bol"]
+    assert s == ElectricSystem.from_prop_yaml(raw)
+    assert "prop.yaml" in prov["thrust"]
+    assert s.state(0.2) == (0.0, 1165.0, 0.0008)
+    # constant thrust: closed forms
+    b = s.burn(0.378, 0.078)
+    assert b.t == pytest.approx(1165.0 * 9.80665 * b.used / 0.0008, rel=1e-9)

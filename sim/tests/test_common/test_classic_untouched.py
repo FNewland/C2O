@@ -44,8 +44,11 @@ CLASSIC_PAGES = {
     # EOSAT-1 PUS service/subtype numbers with ECSS-E-ST-70-41C; the classic
     # page's sendPusCmd() calls and the FD -> FDYN label had to change.
     # See docs/CHANGES_2026-11_BOOK2_BASELINE.md.
+    # Re-pinned 2026-12-04: the iodine thruster replaced the monopropellant
+    # module (docs/compliance/EOSAT1_IODINE_BASELINE.md); the classic PROP tab
+    # lost the tank, latch-valve and catbed displays that no longer exist.
     "packages/smo-mcs/src/smo_mcs/static/index.html":
-        "999066e1709b18b6ddff9c0b3e516b276cd12288998dcdf505ccef8f2343e59e",
+        "7840704352beb51ce78ba8ef7282c71330e477f014c84ca99edab6c8ee7b88ab",
     "packages/smo-planner/src/smo_planner/static/index.html":
         "775196c579e52c4dffa04d082d02d13ad554e1d441b51e2ab3928f8c5fcf3b77",
     # rfsim radio page frozen 2026-08-18 (channel-model split: operator page

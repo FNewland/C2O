@@ -2,7 +2,7 @@ schema: c2o.benchmark/1
 id: eosat1_10_11_left_after_margins
 title: "EOSAT-1 propellant left after the disposal and its margin share"
 method: c2o_dvbud.benchfns:eosat1_value
-inputs: {case: eosat1_budget.yaml, path: "propellant_check/left_kg"}
+inputs: {case: s5_former_monoprop_budget.yaml, path: "propellant_check/left_kg"}
 output_unit: "kg"
 expected: 0.0103
 tolerance: {abs: 0.00005}

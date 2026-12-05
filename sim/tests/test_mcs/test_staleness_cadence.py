@@ -369,14 +369,14 @@ class TestDisabledSidState:
         assert out["points"] == 0
 
     def test_a_disabled_sid_does_not_masquerade_as_fresh_on_a_cell(self, tmp_path):
-        """0x0B01 (prop tank pressure) with SID 9 off and no value ever seen."""
+        """0x0B04 (iodine reservoir) with SID 9 off and no value ever seen."""
         out = run_js("""
             """ + client_config_prelude() + """
             state = { last_frame_age_s: 1.0, stale: false, in_contact: true,
                       hk_sid_age_s: { '1': 0.4 }, params_age: {} };
-            const d = paramFreshnessDetail(0x0B01);
+            const d = paramFreshnessDetail(0x0B04);
             return { v: d.verdict, dead: d.dead_sids,
-                     cell: paramCell(0x0B01, '--') };
+                     cell: paramCell(0x0B04, '--') };
         """, tmp_path)
         assert out["v"] == "disabled"
         assert out["dead"] == [9]

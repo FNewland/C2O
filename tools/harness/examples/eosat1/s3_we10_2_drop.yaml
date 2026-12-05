@@ -10,6 +10,8 @@ current_model: s3
 aocs_power: max_mode
 lengths: {obc: "0.15 m", ttc_rx: "0.25 m", ttc_tx: "0.25 m", payload: "0.35 m", fpa_cooler: "0.35 m",
           htr_bat: "0.20 m", htr_obc: "0.15 m", aocs_wheels: "0.30 m", prop: "0.40 m"}
+line_overrides:            # S3 Table 10.2 predates the iodine EP baseline (prop line now 82 W, 4.0 A)
+  prop: {power: "14 W", trip: "0.8 A", source: "books/S3 Table 10.2, former LMP-103S module (EOSAT1_IODINE_BASELINE.md)"}
 awg: [28, 26, 24]
 harness_temp: "60 degC"
 drop_allocation: "1 %"

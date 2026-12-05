@@ -202,7 +202,8 @@
         }
         ed.doc = j.data;
         ed.form = window.C2OForm.build(formHost, ed.doc, { T: T, keys: caseTypeOf(ed.doc).keys,
-          onChange: () => { ed.dirty = true; ed.formChanged = true; } });
+          onChange: () => { ed.dirty = true; ed.formChanged = true; if (window.C2OVizApp) window.C2OVizApp.preview(pForm, TOOL, ed.form.getDoc(), T); } });
+        if (window.C2OVizApp) window.C2OVizApp.preview(pForm, TOOL, ed.doc, T);
         ed.formChanged = false;
         problemsList(probs, j.problems);
         return true;
@@ -399,6 +400,8 @@
     if (st.state !== "done" && r.denied) sb.appendChild(h("p", {}, T("res.denied")));
     if (r.seconds) sb.appendChild(h("p", { class: "note" }, T("res.seconds", { s: r.seconds })));
     box.appendChild(sb);
+    // graphic view (static/viz): verdicts and pictures before the tables
+    const drewViz = !!(r.viz && window.C2OVizApp && window.C2OVizApp.result(box, r, T));
     // downloads
     const dl = h("p", { class: "buttons" });
     const z = h("a", { class: "button", href: API + "/runs/" + id + "/download" }, T("btn.download_zip"));
@@ -426,7 +429,7 @@
       tbl.appendChild(tb); wrap.appendChild(tbl); box.appendChild(wrap);
     }
     // custom view
-    if (r.view && r.view.charts && r.view.charts.length && window.C2OChart) {
+    if (!drewViz && r.view && r.view.charts && r.view.charts.length && window.C2OChart) {
       box.appendChild(h("h4", {}, T("res.view")));
       r.view.charts.forEach((c) => window.C2OChart.draw(box, c, T));
     }

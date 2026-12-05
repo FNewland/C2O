@@ -36,7 +36,7 @@ def engine(archive):
     limits = load_limits(CONFIG_DIR)
     now = {"t": 10_000.0}
     eng = DerivedParamEngine(archive, limits, None, lambda: now["t"])
-    eng.set_catbed_threshold(180.0)
+    eng.set_reservoir_threshold(80.0)
     eng._now = now  # test hook to move sim time
     return eng
 
@@ -154,21 +154,21 @@ class TestProjections:
         assert ent["valid"] is True
         assert ent["value"] == pytest.approx(1000.0, rel=0.05)
 
-    def test_catbed_eta(self, engine, archive):
-        _feed(archive, "prop.catbed_temp",
-              [(9_000 + i * 100, 20.0 + i * 10) for i in range(11)])  # 120@10k
-        out = engine.compute({"prop": {"catbed_temp": 120.0}})
-        ent = out["prop.catbed_ready_eta"]
+    def test_reservoir_eta(self, engine, archive):
+        _feed(archive, "prop.tank_temp",
+              [(9_000 + i * 100, 10.0 + i * 5) for i in range(11)])  # 60@10k
+        out = engine.compute({"prop": {"tank_temp": 60.0}})
+        ent = out["prop.reservoir_ready_eta"]
         assert ent["valid"] is True
-        # (180-120) / 0.1 C/s = 600 s
-        assert ent["value"] == pytest.approx(600.0, rel=0.05)
+        # (80-60) / 0.05 C/s = 400 s
+        assert ent["value"] == pytest.approx(400.0, rel=0.05)
 
-    def test_catbed_already_ready_is_zero(self, engine, archive):
-        _feed(archive, "prop.catbed_temp",
-              [(9_000 + i * 100, 150.0 + i * 10) for i in range(11)])
-        out = engine.compute({"prop": {"catbed_temp": 250.0}})
-        assert out["prop.catbed_ready_eta"]["value"] == 0.0
-        assert out["prop.catbed_ready_eta"]["valid"] is True
+    def test_reservoir_already_ready_is_zero(self, engine, archive):
+        _feed(archive, "prop.tank_temp",
+              [(9_000 + i * 100, 40.0 + i * 5) for i in range(11)])
+        out = engine.compute({"prop": {"tank_temp": 90.0}})
+        assert out["prop.reservoir_ready_eta"]["value"] == 0.0
+        assert out["prop.reservoir_ready_eta"]["valid"] is True
 
     def test_time_offset_ms_from_correlation(self, engine):
         out = engine.compute({"time_correlation": {"offset_s": -1.25}})

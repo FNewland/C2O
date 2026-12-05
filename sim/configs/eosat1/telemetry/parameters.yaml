@@ -337,15 +337,15 @@ parameters:
   - { id: 0x0406, name: tcs.temp_obc, subsystem: tcs, units: C }
   - { id: 0x0407, name: tcs.temp_battery, subsystem: tcs, units: C }
   - { id: 0x0408, name: tcs.temp_fpa, subsystem: tcs, units: C }
-  # Phase D: catalyst-bed temperature — the propulsion arm interlock
-  # (>= 180 C) and the 0x0B05 mirror read this.
-  - { id: 0x0409, name: tcs.temp_thruster, subsystem: tcs, units: C, description: "Thruster catalyst-bed temperature (propulsion arm interlock >= 180 C)", on_demand: true }
+  # Iodine reservoir temperature (thruster circuit node, 2026-12) — the
+  # propulsion arm interlock (>= 80 C) and the 0x0B04 mirror read this.
+  - { id: 0x0409, name: tcs.temp_thruster, subsystem: tcs, units: C, description: "Iodine reservoir temperature (propulsion arm interlock >= 80 C, limit 110 C)", on_demand: true }
   - { id: 0x040A, name: tcs.htr_battery, subsystem: tcs }
   - { id: 0x040B, name: tcs.htr_obc, subsystem: tcs }
   - { id: 0x040C, name: tcs.cooler_fpa, subsystem: tcs }
-  # Phase D: thruster (catbed) heater state. NOT 0x040D — that id belongs to
+  # Iodine reservoir heater state (thruster circuit). NOT 0x040D — that id belongs to
   # ttc.pa_backup_temp (the Phase B collision is not reintroduced).
-  - { id: 0x041B, name: tcs.htr_thruster, subsystem: tcs, description: "Thruster catalyst-bed heater state (12 W, EPS prop line, S8 func 42)", on_demand: true }
+  - { id: 0x041B, name: tcs.htr_thruster, subsystem: tcs, description: "Iodine reservoir heater state (20 W, EPS prop line, S8 func 42)", on_demand: true }
 
   # TCS Phase 4: Flight hardware realism
   - { id: 0x040E, name: tcs.htr_duty_battery, subsystem: tcs, units: "%", description: Battery heater duty cycle }
@@ -375,36 +375,40 @@ parameters:
   - { id: 0x0426, name: tcs.fpa_limits_valid, subsystem: tcs, description: "FPA limit validity: 1 = payload powered (mode >= 1) or FPA cooler / decontamination running, the FPA monitors are checked; 0 = unchecked (uncooled imager in survival)" }
 
   # ===== PROP (Phase D — block 0x0B00; 0x01=EPS … 0x0A=OBDH, 0x0B free) =====
-  # 1U green-monoprop blowdown module: debris avoidance, drag make-up and the
-  # end-of-life perigee-lowering burn (ruling Q3 amended; NOM-014).
-  - { id: 0x0B00, name: prop.state, subsystem: prop, description: "Propulsion state: 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT" }
-  - { id: 0x0B01, name: prop.tank_pressure, subsystem: prop, units: bar, description: "Tank/feed pressure (blowdown 22.00 -> 9.33 bar)" }
-  - { id: 0x0B02, name: prop.propellant_mass, subsystem: prop, units: g, description: "Propellant remaining (400 -> 0 g)" }
-  - { id: 0x0B03, name: prop.propellant_pct, subsystem: prop, units: "%", description: "Propellant remaining, percent of load" }
-  - { id: 0x0B04, name: prop.tank_temp, subsystem: prop, units: C, description: "Tank temperature" }
-  - { id: 0x0B05, name: prop.catbed_temp, subsystem: prop, units: C, description: "Catalyst-bed temperature (mirror of tcs.temp_thruster 0x0409)" }
-  - { id: 0x0B06, name: prop.latch_a_state, subsystem: prop, description: "Latch valve branch A: 0=closed, 1=open, 2=fault" }
-  - { id: 0x0B07, name: prop.latch_b_state, subsystem: prop, description: "Latch valve branch B: 0=closed, 1=open, 2=fault" }
-  - { id: 0x0B08, name: prop.fcv_state, subsystem: prop, description: "Flow-control (firing) valve: 0=closed, 1=open" }
-  - { id: 0x0B09, name: prop.thrust_est, subsystem: prop, units: mN, description: "Thrust estimate at current feed pressure incl. degradation (330 BOL -> 140 EOL); physical thrust only while FIRING" }
-  - { id: 0x0B0A, name: prop.isp_est, subsystem: prop, units: s, description: "Live specific impulse Isp(P) (220 BOL -> 196 EOL)" }
+  # Iodine gridded-ion thruster (NPT30-I2 class, 2026-12; replaced the
+  # LMP-103S blowdown module): debris avoidance, drag make-up and the
+  # end-of-life perigee lowering as 20-min arcs (ruling Q3 amended; NOM-014).
+  - { id: 0x0B00, name: prop.state, subsystem: prop, description: "Propulsion state: 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT, 4=IGNITION" }
+  # 0x0B01 prop.tank_pressure RETIRED 2026-12 (no pressurised tank on the iodine thruster)
+  - { id: 0x0B02, name: prop.propellant_mass, subsystem: prop, units: g, description: "Iodine remaining (378 g at BOL; 19 g unusable residual)" }
+  - { id: 0x0B03, name: prop.propellant_pct, subsystem: prop, units: "%", description: "Iodine remaining, percent of load" }
+  - { id: 0x0B04, name: prop.tank_temp, subsystem: prop, units: C, description: "Iodine reservoir temperature (mirror of tcs.temp_thruster 0x0409; arm >= 80 C, limit 110 C)" }
+  # 0x0B05 prop.catbed_temp and 0x0B06-0x0B08 latch/flow-control valves RETIRED 2026-12
+  - { id: 0x0B09, name: prop.thrust_est, subsystem: prop, units: mN, description: "Thrust the PPU locks to in the selected mode incl. degradation (N1 0.80, LOW 0.35 mN); physical thrust only while FIRING" }
+  - { id: 0x0B0A, name: prop.isp_est, subsystem: prop, units: s, description: "Specific impulse at the locked flow (1165 s design; falls with thrust degradation)" }
   - { id: 0x0B0B, name: prop.dv_accum, subsystem: prop, units: m/s, description: "Accumulated delta-V, lifetime (NOM-013 'dv vs plan')" }
-  - { id: 0x0B0C, name: prop.dv_remaining, subsystem: prop, units: m/s, description: "Tsiolkovsky remaining delta-V on live propellant (CTG-028 usable envelope)" }
-  - { id: 0x0B0D, name: prop.burn_status, subsystem: prop, description: "Burn status: 0=idle, 1=armed, 2=firing, 3=complete, 4=aborted" }
-  - { id: 0x0B0E, name: prop.burn_dv_cmd, subsystem: prop, units: m/s, description: "Commanded burn delta-V" }
-  - { id: 0x0B0F, name: prop.burn_dv_achieved, subsystem: prop, units: m/s, description: "Achieved delta-V, last burn (post-burn OD cross-check)" }
-  - { id: 0x0B10, name: prop.burn_time_cmd, subsystem: prop, units: s, description: "Predicted burn duration at current tank state" }
-  - { id: 0x0B11, name: prop.burn_time_elapsed, subsystem: prop, units: s, description: "Elapsed burn time" }
-  - { id: 0x0B12, name: prop.burn_count, subsystem: prop, description: "Completed/aborted burn count" }
-  - { id: 0x0B13, name: prop.total_on_time, subsystem: prop, units: s, description: "Cumulative thruster on-time" }
-  - { id: 0x0B14, name: prop.abort_reason, subsystem: prop, description: "Last abort: 0=none, 1=att_err, 2=low_P, 3=overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=valve" }
-  - { id: 0x0B15, name: prop.arm_inhibit_mask, subsystem: prop, description: "Bitmask of interlocks blocking arm: b0 catbed, b1 tank P, b2 propellant, b3 AOCS mode, b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 valves, b9 inhibit latched, b10 no burn loaded" }
-  - { id: 0x0B16, name: prop.leak_rate, subsystem: prop, units: mg/s, description: "Propellant leak rate (0 nominal; the 0x0B01 delta monitor sees a leak first)", visibility: instructor }  # set only by the leak injection; real signal is the 0x0B01 pressure trend
-  - { id: 0x0B17, name: prop.thrust_offset_torque, subsystem: prop, units: uNm, description: "Thrust-misalignment disturbance torque fed to AOCS (1650 uNm at BOL thrust)", on_demand: true, visibility: instructor }  # model coupling channel (torque fed to the AOCS model)
-  - { id: 0x0B18, name: prop.sc_mass, subsystem: prop, units: kg, description: "Spacecraft mass m_dry + m_prop (12.40 BOL -> 12.00 dry)" }
+  - { id: 0x0B0C, name: prop.dv_remaining, subsystem: prop, units: m/s, description: "Tsiolkovsky remaining delta-V on the usable iodine (CTG-028 usable envelope)" }
+  - { id: 0x0B0D, name: prop.burn_status, subsystem: prop, description: "Burn status: 0=idle, 1=armed, 2=igniting/firing, 3=complete, 4=aborted" }
+  - { id: 0x0B0E, name: prop.burn_dv_cmd, subsystem: prop, units: m/s, description: "Commanded arc delta-V" }
+  - { id: 0x0B0F, name: prop.burn_dv_achieved, subsystem: prop, units: m/s, description: "Achieved delta-V, last arc (post-burn OD cross-check)" }
+  - { id: 0x0B10, name: prop.burn_time_cmd, subsystem: prop, units: s, description: "Predicted firing duration of the loaded arc (excludes the 60 s ignition)" }
+  - { id: 0x0B11, name: prop.burn_time_elapsed, subsystem: prop, units: s, description: "Elapsed firing time of the current arc" }
+  - { id: 0x0B12, name: prop.burn_count, subsystem: prop, description: "Completed/aborted firing count" }
+  - { id: 0x0B13, name: prop.total_on_time, subsystem: prop, units: s, description: "Cumulative beam-on time (rated life about 1500 h)" }
+  - { id: 0x0B14, name: prop.abort_reason, subsystem: prop, description: "Last abort: 0=none, 1=att_err, 2=low_flow (reservoir cold / iodine depleted), 3=reservoir_overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=beam_fault (grid short / neutraliser)" }
+  - { id: 0x0B15, name: prop.arm_inhibit_mask, subsystem: prop, description: "Bitmask of interlocks blocking arm: b0 reservoir cold, b1 reservoir hot, b2 iodine, b3 AOCS mode, b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 neutraliser, b9 inhibit latched, b10 no burn loaded" }
+  - { id: 0x0B16, name: prop.leak_rate, subsystem: prop, units: mg/s, description: "Iodine lost outside firing: hot-reservoir vapour plus any injected loss (0 with a cold reservoir)", visibility: instructor }  # model truth; the ground sees it as the 0x0B02 trend
+  - { id: 0x0B17, name: prop.thrust_offset_torque, subsystem: prop, units: uNm, description: "Thrust-misalignment disturbance torque fed to AOCS (4.0 uNm in N1)", on_demand: true, visibility: instructor }  # model coupling channel (torque fed to the AOCS model)
+  - { id: 0x0B18, name: prop.sc_mass, subsystem: prop, units: kg, description: "Spacecraft mass m_dry + m_iodine (12.378 BOL -> 12.019 at the residual)" }
   - { id: 0x0B19, name: prop.orbit_epoch_version, subsystem: prop, description: "Orbit element-set version — increments per applied burn (planner/MCS cache key)", visibility: instructor }  # counter on the simulator's orbit propagator object
   - { id: 0x0B1A, name: prop.sma_km, subsystem: prop, units: km, description: "Semi-major axis from the active (post-burn) element set", visibility: ground_derived }  # semi-major axis - the archetypal ground orbit-determination product
-  - { id: 0x0B1B, name: prop.power_draw, subsystem: prop, units: W, description: "Live propulsion power draw (valves while armed/firing + catbed heater) — the EPS prop line bills this", on_demand: true }
+  - { id: 0x0B1B, name: prop.power_draw, subsystem: prop, units: W, description: "Live propulsion power draw (PPU 2 W standby, 35 W ignition, 60 W firing, + 20 W reservoir heater) — the EPS prop line bills this", on_demand: true }
+  - { id: 0x0B1C, name: prop.reservoir_vapour, subsystem: prop, units: kPa, description: "Iodine vapour pressure in the reservoir, from its temperature (about 2 kPa at 80 C, 6 kPa at 100 C)" }
+  - { id: 0x0B1D, name: prop.neut_select, subsystem: prop, description: "Neutraliser selected for the next ignition: 0=A, 1=B" }
+  - { id: 0x0B1E, name: prop.neut_a_state, subsystem: prop, description: "Neutraliser A: 0=off, 1=emitting, 2=failed" }
+  - { id: 0x0B1F, name: prop.neut_b_state, subsystem: prop, description: "Neutraliser B: 0=off, 1=emitting, 2=failed" }
+  - { id: 0x0B20, name: prop.beam_current, subsystem: prop, units: mA, description: "Ion beam current (about 12 mA while firing in N1; 0 otherwise)" }
+  - { id: 0x0B21, name: prop.grid_voltage, subsystem: prop, units: V, description: "Screen-grid high voltage (1100 V while firing; 0 otherwise)" }
 
   # ===== TTC =====
   - { id: 0x0500, name: ttc.mode, subsystem: ttc }

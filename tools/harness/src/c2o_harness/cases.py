@@ -285,7 +285,7 @@ def flatten(res: CaseResult) -> dict:
 # ================================================================== c2o.harness.lines/1
 LINES_KEYS = {"title", "note", "source", "lines", "current_model", "aocs_power", "bus", "lengths",
               "length", "awg", "harness_temp", "drop_allocation", "bundle", "checks", "expected",
-              "awg_diameter"}
+              "awg_diameter", "line_overrides"}
 
 
 def run_lines(path: str | Path, eosat1_root=None) -> CaseResult:
@@ -297,7 +297,11 @@ def run_lines(path: str | Path, eosat1_root=None) -> CaseResult:
     doc = _resolve(raw, cfg)
     model = doc.get("current_model", "d4")
     if use_cfg:
-        lns = lines.eosat1_lines(cfg, model, doc.get("aocs_power", "line"))
+        ovr = {}
+        for k, x in (doc.get("line_overrides") or {}).items():
+            ovr[k] = {"power_w": qty.opt(x, "power", "power"), "trip_A": qty.opt(x, "trip", "current"),
+                      "source": str(x.get("source", "case line_overrides"))}
+        lns = lines.eosat1_lines(cfg, model, doc.get("aocs_power", "line"), overrides=ovr)
         b = lines.bus(cfg)
         v_min = b.v_min
     else:

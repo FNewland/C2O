@@ -1,4 +1,6 @@
 schema: c2o.struct.modal/1
+# Propellant 0.400 kg is the LMP-103S load books/S1 was computed with (wet 12.4 kg). prop.yaml now
+# carries 0.378 kg of iodine (wet 12.378 kg, docs/compliance/EOSAT1_IODINE_BASELINE.md); S1 is not yet revised.
 title: "EOSAT-1 stowed, fixed at the rail ends, X (wing-normal) stick model (S1 WE 8.1-8.2; NUMBERS N8.5-N8.21)"
 note: "Box EI and GA from the S1-X5-01 frame (eosat1_beam_frame.yaml). Local frequencies are S1 inputs: wing on 12 hold-downs 127.97 Hz (N6.19, Ritz plate, not in this tool), imager 300 Hz (E-13), propulsion module on struts 462.5 Hz (N5.36). Masses from tcs.yaml and the E-10 layout; z from the geometric centre."
 extensions: [s1_extensions.yaml]
@@ -26,6 +28,6 @@ oscillators:
   - {name: wing +X, mass: {eosat1: tcs.network.nodes.wing_py.mass_kg}, f_local: "127.97 Hz", z: "0 mm"}
   - {name: wing -X, mass: {eosat1: tcs.network.nodes.wing_my.mass_kg}, f_local: "127.97 Hz", z: "0 mm"}
   - {name: imager, mass: {eosat1: tcs.network.nodes.payload.mass_kg}, f_local: "300 Hz", z: "-95 mm"}
-  - {name: propulsion module (wet), mass: ["1.15 kg", {eosat1: prop.propellant_mass_kg}], f_local: "462.5 Hz", z: "52 mm"}
+  - {name: propulsion module (wet), mass: ["1.15 kg", "0.400 kg"], f_local: "462.5 Hz", z: "52 mm"}
 n_modes: 5
 first_mode_min: {eosat1: s1.e07.first_mode_goal}

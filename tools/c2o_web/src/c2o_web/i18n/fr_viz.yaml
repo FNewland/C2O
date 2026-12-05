@@ -1,0 +1,440 @@
+# Graphiques et schémas des pages d'outils (static/viz, adapters/, toolpage.py).
+# Fusionné avec fr.yaml par i18n.catalogue ; mêmes clés que en_viz.yaml.
+viz.results: Ce que montrent les résultats
+viz.verdicts: Verdicts
+viz.pass: Réussi
+viz.fail: Non réussi
+viz.warn: À vérifier
+viz.info: Pour information
+viz.requirement: "Exigence {cmp} {v} {u}"
+viz.example_value: "Exemple EOSAT-1 : {v} {u}"
+viz.table: Afficher les données en tableau
+viz.sampled: "Un point sur {step} parmi {n} est listé."
+viz.keys_line: "Les flèches gauche et droite parcourent la courbe ; Maj avance plus vite ; Échap masque les valeurs."
+viz.draw_error: Cette image n'a pas pu être tracée ; les tableaux ci-dessous donnent les mêmes résultats.
+viz.desc.line: "Graphique de {n} séries ({names}). Axe horizontal {x} de {x0} à {x1} ; axe vertical {y} de {y0} à {y1}."
+viz.desc.bars: "Diagramme en barres, {n} lignes, valeurs en {x}."
+viz.desc.waterfall: "Cascade de {n} étapes, valeurs en {y}."
+viz.desc.stack: "Barres empilées, {n} lignes, valeurs en {x}."
+viz.desc.ranges: "Plages de {n} éléments face à leurs plages admissibles, en {x}."
+viz.desc.gantt: "Chronologie de {n} éléments, {x}."
+viz.desc.network: "Schéma de {n} nœuds thermiques placés comme sur le satellite, colorés selon la température."
+viz.desc.cubenet: "Les six faces du satellite dépliées, chacune avec sa valeur."
+viz.desc.orbit: "Schéma de l'orbite : altitude {alt} km, période {period} min, {ecl} % de l'orbite en éclipse, bêta {beta} degrés."
+viz.value: Valeur
+viz.item: Élément
+viz.limit: Limite
+viz.margin: Marge
+viz.status: État
+viz.example: Exemple EOSAT-1
+viz.mine: Mon cas
+viz.compare_note: "{mine} est tracé en couleur, {ex} en tirets gris."
+viz.band: Zone hachurée
+viz.allowed: Admissible
+viz.predicted: Prévu
+viz.uncertainty: Incertitude
+viz.range: Plage
+viz.mean: Moyenne
+viz.node: Nœud
+viz.face: Face
+viz.step: Étape
+viz.running_total: Cumul
+viz.total: Total
+viz.gain: Gain
+viz.loss: Perte
+viz.available: Disponible
+viz.start: Début
+viz.end: Fin
+viz.time: Temps
+viz.colder: plus froid
+viz.hotter: plus chaud
+viz.temp_scale: "gris autour de {mid} {u}, une teinte par {step} K"
+viz.eclipse: Éclipse
+viz.sun: Soleil
+viz.orbit: Orbite
+viz.orbit_path: Orbite
+viz.orbit_alt: "Altitude {alt} km"
+viz.orbit_period: "Période {p} min"
+viz.orbit_beta: "Bêta {b}°"
+viz.orbit_inc: "inclinaison {i}°"
+viz.orbit_ecl: "Éclipse {e} % de l'orbite ({m} min)"
+viz.preview_orbit: L'orbite de ce cas
+viz.preview_orbit_say: Tracée à partir de l'altitude et de l'angle bêta du formulaire ; elle suit vos modifications.
+viz.ax.time: Temps
+viz.ax.day: Jour de l'année
+viz.ax.soc: État de charge
+viz.ax.dod: Profondeur de décharge
+viz.ax.power: Puissance
+viz.ax.temp: Température
+viz.ax.freq: Fréquence
+viz.ax.asd: Densité spectrale d'accélération
+viz.ax.srs: Spectre de choc
+viz.ax.accel: Accélération
+viz.ax.elevation: Élévation
+viz.ax.margin: Marge de liaison
+viz.ax.orbits: Orbites
+viz.ax.momentum: Moment cinétique des roues
+viz.ax.altitude: Altitude
+viz.ax.density: Densité
+viz.ax.depth: Épaisseur de blindage
+viz.ax.dose: Dose
+viz.ax.years: Années
+viz.lifecycle: Place de cet outil dans le cycle de vie de la mission
+viz.this_stage: étape de cet outil
+viz.stage.design: Conception
+viz.stage.detailed: Conception détaillée
+viz.stage.build: Fabrication
+viz.stage.test: Essais
+viz.stage.launch: Lancement
+viz.stage.operate: Exploitation
+viz.stage.review: Revue
+viz.flow: Circulation des résultats vers et depuis cet outil
+viz.fed_by: Alimenté par
+viz.feeds: Alimente
+viz.this_tool: cet outil
+viz.none: aucun pour l'instant
+viz.what_you_get: Ce que vous obtenez
+viz.tool.se_trace: Exigences et traçabilité
+viz.tool.review_pack: Dossier de revue
+viz.tool.dependability: Sûreté de fonctionnement
+viz.tool.orbenv: Environnement orbital
+viz.tool.radenv: Environnement radiatif
+viz.tool.mmod: Météoroïdes et débris
+viz.tool.struct: Structure
+viz.tool.fe_bridge: Passerelle éléments finis
+viz.tool.thermnet: Réseau thermique
+viz.tool.powerbal: Bilan d'énergie
+viz.tool.adcsbud: Bilans d'attitude
+viz.tool.dvbud: Delta-V et ergols
+viz.tool.sclink: Liaison du satellite
+viz.tool.optpay: Charge utile optique
+viz.tool.gnc_lab: Laboratoire GNC
+viz.tool.pcb: Circuits imprimés
+viz.tool.harness: Harnais
+viz.tool.fpga_flow: Flot FPGA
+viz.tool.fsw_kit: Outils logiciel de vol
+viz.tool.fsw_sil: Logiciel dans la boucle
+viz.tool.mfg: Fabrication
+viz.tool.launch_if: Interface lanceur
+viz.tool.testlevels: Niveaux d'essai
+viz.tool.ait_kit: Outils AIT
+viz.tool.compliance: Conformité débris
+viz.get.powerbal: "État de charge de la batterie pendant l'éclipse, avec la limite de profondeur de décharge|Production sur l'année face à la consommation, jour le plus défavorable marqué|Surface de panneaux et énergie de batterie nécessaires face à l'installé"
+viz.get.thermnet: "Températures des nœuds sur une orbite, éclipse hachurée|Plage de chaque nœud face à sa plage admissible, avec la marge|Les nœuds placés comme sur le satellite, colorés selon la température"
+viz.get.sclink: "Bilan de liaison en cascade, de la puissance émise à la marge|Marge selon l'élévation pour chaque station et débit, avec le plancher imposé|Volume descendant par station"
+viz.get.adcsbud: "Erreur de pointage par indice face à son exigence|Moment cinétique des roues par perturbation au cours du calcul|Couple perturbateur par source"
+viz.get.dvbud: "Delta-V par manœuvre, cumulé jusqu'au total face à la capacité de la propulsion|Ergol consommé face à l'ergol chargé|Décroissance d'altitude jusqu'à la rentrée face à la règle de retrait"
+viz.get.testlevels: "Niveaux de vibration aléatoire en axes log-log avec leur g eff|Niveaux sinus et spectres de réponse au choc|Plages d'essai en vide thermique face aux limites des équipements"
+viz.get.struct: "Marge de sécurité par élément, la plus faible en premier|Fréquences propres face au minimum du lanceur|Réponse aléatoire face au niveau d'entrée"
+viz.get.radenv: "Dose selon l'épaisseur de blindage, avec l'épaisseur retenue et la tenue du composant|Taux d'effets singuliers par composant|Spectres de particules"
+viz.get.orbenv: "Densité atmosphérique selon l'altitude|Décroissance d'altitude jusqu'à la rentrée face à la règle de durée de vie|Fluence et érosion par l'oxygène atomique par matériau"
+viz.get.se_trace: "État de vérification par exigence et par méthode|Marges des bilans face à la politique|Exigences tracées vers la conception et les preuves"
+viz.pb.wings: Panneaux
+viz.pb.soc_min: État de charge le plus bas
+viz.pb.soc_min_say: "La charge descend à {soc} %, une variation de {dod} % sur le profil."
+viz.pb.v_min: Tension batterie la plus basse
+viz.pb.v_min_say: "Tension la plus basse {v} V, limite {lim} V."
+viz.pb.soc_title: État de charge de la batterie sur le profil
+viz.pb.soc_say: "Regardez le point le plus bas : {soc} %. Les zones hachurées sont celles où la batterie se décharge."
+viz.pb.discharging: Batterie en décharge
+viz.pb.ratio: Production sur consommation, jour le plus défavorable
+viz.pb.ratio_say: "Jour {day} : {gen} W produits pour une consommation de {load} W."
+viz.pb.dod: Décharge d'éclipse la plus profonde
+viz.pb.dod_say: "Profondeur de décharge {dod} %, limite {lim} %."
+viz.pb.cycle: Durée de vie en cycles sur le besoin de la mission
+viz.pb.cycle_say: "La batterie tient {r} fois le nombre de cycles nécessaire à la mission."
+viz.pb.gen_title: Production moyenne par orbite sur l'année (fin de vie)
+viz.pb.gen_say: "La production ne descend jamais sous {gen} W (jour {day}) ; la ligne pointillée est la consommation de {load} W."
+viz.pb.generation: Production
+viz.pb.load: Consommation
+viz.pb.worst_day: jour le plus défavorable
+viz.pb.dod_title: Profondeur de décharge après l'éclipse la plus longue de chaque jour
+viz.pb.dod_title_say: "Décharge la plus profonde {dod} % pour une limite de {lim} %."
+viz.pb.dod_series: Profondeur de décharge
+viz.pb.cases_title: Production des cas de dimensionnement face à la consommation
+viz.pb.cases_say: "Chaque barre doit dépasser la consommation de {load} W."
+viz.pb.gen_eol: Production en fin de vie
+viz.pb.area_ratio: Surface de panneaux installée sur nécessaire, charge d'imagerie
+viz.pb.area_ratio_say: "Les panneaux installés font {r} fois la surface nécessaire."
+viz.pb.area_needed: "Surface nécessaire {a} m²"
+viz.pb.wing_title: Surface de panneaux installée sur surface nécessaire
+viz.pb.wing_say: Chaque barre doit dépasser 1, la ligne où les panneaux installés couvrent juste la consommation.
+viz.pb.configured_over_required: Installé sur nécessaire
+viz.pb.batt_title: Énergie de batterie nécessaire selon chaque règle de dimensionnement
+viz.pb.batt_say: "La règle la plus exigeante demande {e} Wh."
+viz.pb.energy_needed: Énergie nécessaire
+viz.pb.gen_eol_worst: Production moyenne par orbite, fin de vie, bêta le plus défavorable
+viz.pb.gen_eol_worst_say: "Constante de panneau {k} W/m² en fin de vie, bêta {beta}°."
+viz.pb.array_title: Production moyenne par orbite par face et par panneau
+viz.pb.array_say: Les panneaux déployés fournissent l'essentiel de la puissance ; les faces du corps ajoutent le reste.
+viz.pb.orbit_avg: Puissance moyenne par orbite
+viz.pb.rf_worst: Facteur restant le plus bas après rayonnement
+viz.pb.rf_say: "Le paramètre de cellule le plus touché garde {f} de sa valeur neuve."
+viz.pb.rad_title: Facteur restant par paramètre de cellule après la dose de la mission
+viz.pb.rad_say: La ligne à 1 est une cellule neuve ; l'écart avec elle est la perte due au rayonnement.
+viz.pb.remaining: Facteur restant
+viz.pb.new_cell: Cellule neuve
+viz.cmp.converted: "exemple converti de {u} en {to}"
+viz.th.margin: Marge de température la plus faible
+viz.th.margin_say: "{node} : marge froide {cold} K, marge chaude {hot} K, après une incertitude de {u} K."
+viz.th.duty: Rapport cyclique de réchauffeur le plus élevé
+viz.th.duty_say: "Le réchauffeur {node} fonctionne {d} % de l'orbite."
+viz.th.converged: Solution périodique sur l'orbite
+viz.th.converged_say: "Les températures se répètent d'une orbite à l'autre ({detail}) ; les résultats décrivent l'orbite établie."
+viz.th.reached: Atteinte
+viz.th.not_reached: Non atteinte
+viz.th.low_limit: Limite basse
+viz.th.high_limit: Limite haute
+viz.th.orbit_title: "Températures des nœuds sur une orbite, cas {case}"
+viz.th.orbit_say: "{n} nœuds tracés sur {total}, ceux qui ont des limites en premier ; l'éclipse est hachurée."
+viz.th.ranges_title: Plage de température sur l'orbite face à la plage admissible
+viz.th.ranges_say: "{n} nœuds ont des limites : chaque barre bleue doit rester dans sa bande grise, moustaches d'incertitude comprises."
+viz.th.ranges_say_nolim: Aucun nœud de ce cas n'a de limites ; les barres montrent la variation de chaque nœud sur l'orbite.
+viz.th.orbit_range: Plage sur l'orbite
+viz.th.margins: "froid {cold} K · chaud {hot} K"
+viz.th.layout_title: "Où il fait chaud et froid, cas {case}"
+viz.th.layout_say: Température moyenne sur l'orbite, nœuds placés comme sur le satellite (panneaux du corps autour de la boîte, équipements à l'intérieur, panneaux déployés à l'extérieur).
+viz.th.layout_say_steady: Température stationnaire, nœuds placés comme sur le satellite (panneaux du corps autour de la boîte, équipements à l'intérieur, panneaux déployés à l'extérieur).
+viz.th.steady: Stationnaire
+viz.th.faces_title: Flux absorbé par face du corps, moyenne sur l'orbite
+viz.th.faces_say: Les six faces dépliées ; plus foncé signifie plus de flux absorbé.
+viz.th.vf_title: Facteur de forme par géométrie
+viz.th.vf_say: La part du rayonnement quittant la première surface qui atteint la seconde.
+viz.th.vf: Facteur de forme
+viz.sl.worst: Marge de liaison la plus faible
+viz.sl.worst_say: "{m} dB à {where} ; la politique demande au moins {p} dB."
+viz.sl.dct_title: "Bilan de liaison, {what}"
+viz.sl.dct_say: "De la puissance émise à la marge, ligne par ligne : le bilan finit à {m} dB pour une politique de {p} dB."
+viz.sl.level: Niveau
+viz.sl.policy: Marge imposée
+viz.sl.gain: Gain
+viz.sl.loss: Perte
+viz.sl.elev_title: Marge de liaison selon l'élévation, station la plus défavorable pour chaque débit
+viz.sl.elev_say: "Les faibles élévations sont le cas difficile (distance la plus longue, plus d'atmosphère). Station la plus défavorable : {st}."
+viz.sl.pattern_title: Marge avec le diagramme d'antenne selon l'élévation
+viz.sl.pattern_say: Le gain de l'antenne vers la station varie avec l'élévation ; la marge le suit.
+viz.sl.with_pattern: Marge avec le diagramme
+viz.sl.passes: Passages par jour
+viz.sl.passes_say: "{n} passages complets, {s} s chacun en moyenne."
+viz.sl.volume: Volume descendant, meilleure station
+viz.sl.volume_say: Données que la meilleure station seule peut recevoir en un jour.
+viz.sl.vol_title: Volume descendant par station
+viz.sl.vol_say: Les stations proches des pôles voient le satellite sur plus d'orbites.
+viz.sl.volume_axis: Volume
+viz.sl.n_passes: "{n} passages"
+viz.sl.stat: Marge moyenne moins 2 sigma
+viz.sl.stat_say: "{m} dB : la marge tient au niveau 2 sigma."
+viz.sl.stats_title: Marge de liaison sous tolérances
+viz.sl.stats_say: Chaque barre doit rester à droite de 0 dB ; le pire cas cumule toutes les tolérances défavorables.
+viz.sl.ant_title: Directivité des antennes
+viz.sl.ant_say: Une directivité plus élevée correspond à un faisceau plus étroit ; l'infobulle donne l'ouverture à mi-puissance.
+viz.sl.hpbw: "Ouverture à mi-puissance {b}°"
+viz.sl.directivity: Directivité
+viz.ad.gg: Gradient de gravité
+viz.ad.aero: Aérodynamique
+viz.ad.srp: Pression solaire
+viz.ad.mag: Magnétique
+viz.ad.gyro: Gyroscopique
+viz.ad.per_axis: "{v} {u} par axe"
+viz.ad.idx_say: "Marge de {m} % par rapport à l'exigence."
+viz.ad.pt_title: "Erreurs de pointage et de restitution, {b}"
+viz.ad.pt_say: "Erreur de ligne de visée par indice (3 sigma) ; une barre doit s'arrêter avant le repère de son exigence."
+viz.ad.los: Erreur de ligne de visée
+viz.ad.share_title: "Ce qui pèse sur l'erreur, {b}"
+viz.ad.share_say: Part de la variance par contributeur ; réduisez d'abord la barre la plus longue.
+viz.ad.share: Part de la variance
+viz.ad.dump: Orbites avant une désaturation
+viz.ad.orbits_u: orbites
+viz.ad.dump_say: "Les roues atteignent leur seuil de désaturation après {n} orbites."
+viz.ad.growth: Croissance du moment cinétique par orbite
+viz.ad.growth_say: La part séculaire que les magnétocoupleurs doivent retirer à chaque orbite.
+viz.ad.mom_title: Moment cinétique des roues par source de perturbation
+viz.ad.mom_say: Une source qui monte sans cesse est séculaire et fixe l'intervalle de désaturation ; une source qui revient est cyclique.
+viz.ad.total_torque: Couple perturbateur maximal, somme
+viz.ad.total_say: "RSS {rss} µN m ; la source principale est {dom}."
+viz.ad.dist_title: Couple perturbateur maximal par source
+viz.ad.dist_say: "{dom} domine à cette altitude."
+viz.ad.torque: Couple
+viz.mark: Plage marquée
+viz.tl.level: "Niveau {m}"
+viz.tl.level_say: "MPE plus {db} dB, {s} s par axe."
+viz.tl.psd_title: Niveaux de vibration aléatoire (densité spectrale d'accélération)
+viz.tl.psd_say: Le niveau d'essai dépasse le niveau de vol maximal prévu (MPE) de la marge d'essai sur toute la bande ; la légende donne le g eff de chaque niveau.
+viz.tl.sine_needed: Premier mode retenu pour la décision sinus
+viz.tl.sine_needed_say: "Premier mode à {f} Hz, sous {t} Hz : un essai sinus est nécessaire."
+viz.tl.sine_not_needed_say: "Premier mode à {f} Hz, au-dessus de {t} Hz : aucun essai sinus n'est nécessaire."
+viz.tl.sine_title: Niveaux d'essai sinus
+viz.tl.sine_say: En basse fréquence la course du pot vibrant limite le niveau (partie montante) ; au-delà du point de raccord le niveau est constant.
+viz.tl.random_equiv: Choc équivalent aléatoire
+viz.tl.srs_title: Spectre de réponse au choc
+viz.tl.srs_say: Réponse maximale d'un système à un degré de liberté pour chaque fréquence propre (Q = 10).
+viz.tl.shortfall: "hors limite : froid {c} K, chaud {h} K"
+viz.tl.campaign: Durée de la campagne de vide thermique
+viz.tl.days: jours
+viz.tl.campaign_say: "{n} cycles entre des paliers à {cold} °C et {hot} °C."
+viz.tl.tvac_title: Plage d'essai en vide thermique de protovol face aux limites des équipements
+viz.tl.tvac_say: La barre bleue est la plage d'essai, le trait foncé au-dessus la plage de vol prévue, la bande grise la plage admissible de l'équipement.
+viz.tl.pf_range: Plage d'essai de protovol
+viz.tl.predicted: Plage de vol prévue
+viz.table_of: "Afficher les données en tableau : {s}"
+viz.dv.subtotal: Sous-total déterministe
+viz.dv.margin_line: "{n} ({p} %)"
+viz.dv.total: Total avec marges
+viz.dv.margin: Marge de delta-V sur la capacité
+viz.dv.margin_say: "La propulsion peut fournir {cap} m/s ; le bilan demande {tot} m/s."
+viz.dv.left: Ergol restant en fin de bilan
+viz.dv.left_say: "{used} g consommés sur tout le bilan, marges comprises."
+viz.dv.budget_title: Bilan de delta-V, manœuvre par manœuvre
+viz.dv.budget_say: "Chaque ligne s'ajoute au cumul ; le total, {tot} m/s, doit rester à gauche de la ligne de capacité ({cap} m/s)."
+viz.dv.dv: Delta-V
+viz.dv.capability: Capacité
+viz.dv.need: Delta-V nécessaire
+viz.dv.propellant: Ergol
+viz.dv.loaded: Chargé
+viz.dv.prop_title: Ergol consommé par manœuvre face à l'ergol chargé
+viz.dv.prop_say: L'écart entre la fin de la barre et la ligne de chargement est ce qui reste.
+viz.dv.years: ans
+viz.dv.natural: Décroissance naturelle la plus longue
+viz.dv.natural_say: "Cas le plus lent : {m}."
+viz.dv.life_title: Durée de décroissance naturelle selon chaque modèle d'atmosphère
+viz.dv.life_say: "Chaque barre doit s'arrêter avant la règle des {t} ans."
+viz.dv.lifetime: Durée de vie orbitale
+viz.dv.lower: Delta-V pour abaisser le périgée
+viz.dv.lower_say: "Périgée à {p} km en {n} poussées."
+viz.dv.options_title: Options de retrait, cas d'atmosphère le plus lent
+viz.dv.options_say: La durée de vie la plus longue de chaque option sur tous les modèles d'atmosphère, face à la règle.
+viz.dv.lifetime_worst: Durée de vie la plus longue
+viz.oe.rho_at: "Densité le long de la trace, {f}"
+viz.oe.rho_say: "Altitude moyenne {h} km."
+viz.oe.density_title: Densité neutre selon l'altitude
+viz.oe.density_say: La densité est divisée par environ dix tous les 100 km et augmente de plusieurs fois du minimum solaire (F10.7 = 70) au maximum (200).
+viz.oe.mean_alt: Altitude moyenne
+viz.oe.life_worst: Durée de vie la plus longue parmi les scénarios
+viz.oe.life_worst_say: "Cas le plus lent : {s}."
+viz.oe.life_title: Durée de vie orbitale par scénario d'activité solaire
+viz.oe.life_say: "Chaque barre doit s'arrêter avant la règle des {t} ans."
+viz.oe.ero_worst: Érosion par l'oxygène atomique la plus profonde
+viz.oe.ero_say: "{m}, face la plus exposée, sur {y} ans."
+viz.oe.ero_title: Profondeur d'érosion par l'oxygène atomique par matériau, face la plus exposée
+viz.oe.ero_say_panel: Le repère de chaque ligne est la perte d'épaisseur admissible.
+viz.oe.erosion: Profondeur d'érosion
+viz.oe.flu_title: Fluence d'oxygène atomique par face (échelle logarithmique)
+viz.oe.flu_say: La face au vent reçoit presque tout ; la face sous le vent presque rien.
+viz.oe.fluence: Fluence
+viz.re.rdm: Marge de conception au rayonnement
+viz.re.dose_at: "Dose totale derrière {d} mm d'Al"
+viz.re.dose_say: "Cas {c}, méthode {m}, sphère pleine."
+viz.re.dose_title: Dose ionisante totale selon l'épaisseur de blindage
+viz.re.dose_title_say: L'aluminium arrête d'abord les électrons ; la courbe s'aplatit là où restent les protons et le rayonnement de freinage.
+viz.re.design_depth: Épaisseur retenue
+viz.re.sector_rad: Analyse sectorielle
+viz.re.walls_rad: Parois seules
+viz.re.sphere_min_rad: Sphère pleine au chemin le plus mince
+viz.re.sector_title: "Dose à l'OBC selon la méthode, {c}"
+viz.re.sector_say: L'analyse sectorielle compte chaque boîtier entre le composant et l'espace ; elle donne la dose la plus basse et la plus réaliste.
+viz.re.faces_title: Blindage équivalent aluminium par face
+viz.re.faces_say: Les six faces dépliées ; plus foncé signifie plus épais.
+viz.re.upsets: Basculements par jour, spectre le plus défavorable
+viz.re.per_day: par jour
+viz.re.upsets_say: "{s}."
+viz.re.see_title: Basculements par jour selon la source et le spectre
+viz.re.see_say: L'intervalle de rafraîchissement EDAC doit corriger les basculements plus vite qu'ils n'arrivent.
+viz.re.upsets_axis: Basculements
+viz.re.ddd_title: Facteur restant après dommages de déplacement
+viz.re.ddd_say: Le repère de chaque ligne est le facteur retenu par le bilan d'énergie.
+viz.re.configured: Retenu dans le bilan
+viz.re.spectra_title: Spectres de particules moyennés sur l'orbite
+viz.re.spectra_say: Flux intégral au-dessus de chaque énergie, pour les protons (AP8) et les électrons (AE8) piégés au minimum et au maximum solaire.
+viz.re.energy: Énergie
+viz.re.flux: Flux intégral
+viz.st.mos_min: Marge de sécurité la plus faible
+viz.st.mos_say: "{n}, la plus faible de {k} marges."
+viz.st.mos_title: Marge de sécurité par élément, la plus faible en premier
+viz.st.mos_panel_say: Une marge négative échoue ; la ligne pointillée est zéro.
+viz.st.mos: Marge de sécurité
+viz.st.mode_n: "Mode {n}"
+viz.st.meff: "{p} % de la masse participe"
+viz.st.f1: Première fréquence propre
+viz.st.f1_say: "{f} Hz pour un minimum de {req} Hz."
+viz.st.modes_title: Fréquences propres
+viz.st.modes_say: Le premier mode doit dépasser le minimum du lanceur (ligne pointillée) ; l'infobulle donne la masse effective de chaque mode.
+viz.st.plates_title: Premier mode de plaque par panneau
+viz.st.plates_say: Les conditions aux bords et la rigidité fixent le premier mode de chaque panneau.
+viz.st.resp_title: Réponse de chaque élément
+viz.st.resp_say: "Colonne utilisée : {c}."
+viz.se.closed: Lignes de vérification closes
+viz.se.closed_say: "{c} lignes closes sur {n} à la {at}."
+viz.se.status_title: Lignes de vérification par état de clôture
+viz.se.status_say: Les lignes ouvertes demandent des preuves avant la revue ; une ligne NCR attend une non-conformité.
+viz.se.lines: Lignes
+viz.se.vcd_title: Méthodes de vérification par exigence
+viz.se.vcd_say: "A analyse, T essai, I inspection, R revue de conception, D démonstration ; ✓ close, ! encore ouverte."
+viz.se.requirement: Exigence
+viz.se.m.A: A analyse
+viz.se.m.T: T essai
+viz.se.m.I: I inspection
+viz.se.m.R: R revue
+viz.se.m.D: D démonstration
+viz.se.key_closed: close
+viz.se.key_open: ouverte
+viz.se.margin_tile: "Marge {b} la plus faible"
+viz.se.margin_say: "À {w}."
+viz.se.margin_title: "Marge {b} à chaque revue, selon la politique"
+viz.se.margin_panel_say: Une barre à gauche de zéro signifie que le bilan dépasse son allocation à cette revue.
+viz.se.margin_pct: Marge
+viz.se.n_req: Exigences
+viz.se.levels: "{s}."
+viz.se.orphans: Orphelines (sans parent)
+viz.se.widows: Veuves (sans enfant)
+viz.se.none_found: Aucune.
+viz.se.up: Tracées vers un parent
+viz.se.down: Tracées vers un enfant
+viz.se.method: Avec une méthode de vérification
+viz.se.verif: Avec une étape de clôture
+viz.se.cov_title: Couverture de l'ensemble d'exigences
+viz.se.cov_say: Chaque barre devrait atteindre 100 %.
+viz.se.coverage: Couverture
+viz.se.levels_title: Exigences par niveau
+viz.se.levels_say: De la mission jusqu'aux sous-systèmes, interfaces et opérations.
+viz.se.count: Nombre
+viz.gen.limits_title: Part de chaque limite utilisée
+viz.gen.limits_say: "Chaque contrôle en part de sa propre limite (le repère à 100 %). Un contrôle à plafond doit s'arrêter avant le repère ; un contrôle à plancher doit le dépasser."
+viz.gen.share: Valeur en part de sa limite
+viz.gen.its_limit: Sa limite
+viz.gen.table_title: "{t} : {c}"
+viz.gen.table_say: Tiré du tableau de l'outil, donné en entier plus bas.
+viz.gen.steps_title: "Suite des étapes, {t}"
+viz.gen.steps_say: Les étapes dans l'ordre d'exécution ; chacune porte son résultat.
+viz.gen.step_no: Numéro d'étape
+viz.desc.stackup: "Coupe de {n} couches, {t} mm au total, couche supérieure en premier."
+viz.mm.faces_title: "Perforations attendues par face, paroi de {w} mm"
+viz.mm.faces_say: Les six faces dépliées ; la face avant (+X) rencontre le flux de débris et reçoit la plupart des impacts.
+viz.mm.factors_title: Facteur de flux de débris par face
+viz.mm.factors_say: La part du flux de débris vue par chaque face ; plus foncé signifie plus.
+viz.mm.flux_title: Flux cumulé selon la taille des particules
+viz.mm.flux_say: Les petites particules sont bien plus nombreuses ; chaque courbe donne les impacts par mètre carré et par an au-dessus d'une taille.
+viz.mm.size: Diamètre des particules
+viz.mm.flux: Flux cumulé
+viz.gn.detumble_title: Réduction des vitesses par la loi B-dot, vitesse angulaire selon le temps
+viz.gn.detumble_say: "Les magnétocoupleurs ramènent la vitesse en {t} minutes environ."
+viz.gn.rate: Vitesse angulaire
+viz.gn.allowed: Durée admise
+viz.gn.crossover: "Coupure à {w} rad/s"
+viz.gn.pm_title: Marge de phase par mode et par axe, retard de boucle compris
+viz.gn.pm_say: Chaque barre doit dépasser le repère de son exigence ; l'infobulle donne la fréquence de coupure.
+viz.gn.pm: Marge de phase
+viz.fk.util: Charge du processeur
+viz.fk.util_say: "{n} tâches ; l'exigence affichée est la borne de Liu et Layland, un test suffisant."
+viz.fk.rta_title: Temps de réponse le plus long par tâche face à son échéance
+viz.fk.rta_say: Une tâche est ordonnançable quand sa barre s'arrête avant le repère de son échéance.
+viz.fk.response: Temps de réponse
+viz.fk.deadline: Échéance
+viz.pc.stack_title: "Coupe de l'empilage, {n}"
+viz.pc.stack_say: "{n} couches de cuivre, {t} mm d'épaisseur ; à l'échelle, avec une hauteur minimale pour les couches minces."
+viz.pc.copper: cuivre
+viz.pc.dielectric: diélectrique
+viz.pc.layer: Couche
+viz.pc.kind: Type
+viz.pc.thickness: Épaisseur
+viz.pc.role: Rôle
+viz.preview_orbit_say_ref: Ce cas reprend l'altitude d'EOSAT-1 (513 km sont tracés) ; l'angle bêta suit le formulaire.

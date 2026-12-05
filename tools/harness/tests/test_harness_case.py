@@ -49,7 +49,9 @@ def test_drop_and_conductor_mass_by_hand(eosat1_run):
     for name in ("PWR_fpa_cooler", "PWR_prop", "PWR5_GPS"):
         cs = [c for c in h.conductors if c.net == name]
         rp = wire.resistance_per_m(cs[0].awg, 333.15)
-        assert a.nets[name].drop_V == pytest.approx(sum(c.current_A * rp * c.length_m for c in cs), rel=1e-12)
+        n_par = len(cs) / 2                                   # supply and return paralleled alike
+        assert a.nets[name].drop_V == pytest.approx(sum(c.current_A * rp * c.length_m for c in cs) / n_par,
+                                                    rel=1e-12)
     cu = sum(NIST[c.awg][2] * 1e-3 * 1.03 * c.length_m for c in h.conductors if not c.coax)
     assert a.mass["conductor_kg"] == pytest.approx(cu, rel=5e-3)      # NIST Table 12 kg/km route
 
@@ -160,7 +162,7 @@ def test_cli_commands(tmp_path, capsys):
     assert ait["schema"] == "c2o.harness.ait_tests/1"
     assert cli.main(["wirelist", "--input", str(EXAMPLES / "eosat1_harness.yaml"), "--csv",
                      str(tmp_path / "w.csv")]) == 1
-    assert len((tmp_path / "w.csv").read_text(encoding="utf-8").splitlines()) == 1 + 69
+    assert len((tmp_path / "w.csv").read_text(encoding="utf-8").splitlines()) == 1 + 73
     assert cli.main(["lines", "--input", str(EXAMPLES / "s3_we10_2_drop.yaml")]) == 0
 
 

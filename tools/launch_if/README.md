@@ -111,7 +111,7 @@ timers), each labelled `[EXTENSION]` by the loader. `tests/test_launch_if_book.p
 
 | V2 source | Numbers | Example |
 |---|---|---|
-| H1, Table 4.2 | wet mass 12.40 kg; margins -0.40 (CDS 6U), +1.60 (EXOpod 6U), +3.60 (6UXL), -5.60 (J-SSOD W6U), -4.42 kg (J-SSOD 6 x 1.33), and their % of limit | `eosat1_fit_exopod_6uxl.yaml` |
+| H1, Table 4.2 | wet mass 12.40 kg (dry 12.0 kg + the former 0.400 kg LMP-103S load held in `v2_extensions.yaml`; the iodine baseline in prop.yaml is 12.378 kg, which `eosat1_fit_cds_6u.yaml` and `eosat1_fit_lsp.yaml` read); margins -0.40 (CDS 6U), +1.60 (EXOpod 6U), +3.60 (6UXL), -5.60 (J-SSOD W6U), -4.42 kg (J-SSOD 6 x 1.33), and their % of limit | `eosat1_fit_exopod_6uxl.yaml` |
 | Ch. 4 envelope, CG | +25.5 mm over the 6U rail, +0.1 mm over 6UXL, -0.3 mm rail width, 6.4 mm standoff, wing 14.85 mm beyond the rail plane with 24.65 mm spare, CG box use (0.0, 11.3, 0.6) % | same |
 | Ch. 4 mass properties | battery move 1.45 mm and 14.6 %, box inertia (0.185, 0.144, 0.061), tip-off 30.2 deg/s, guided fraction 0.33, H 0.0314 N m s (0.8 of a wheel axis), 5 mm cases 29.6 / 35.5 deg/s and 0.34 / 0.28 | `eosat1_massprops.yaml` |
 | Ch. 5 ICD | 29 rows, 4 TBD, 6 TBC, 1 non-compliant, 1.67 items/month | `eosat1_icd.yaml` |

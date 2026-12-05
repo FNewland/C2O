@@ -486,8 +486,8 @@ class TestPropCommandsRF:
         expected = {
             "PROP_ARM": (108, 3), "PROP_DISARM": (109, 1),
             "PROP_SET_BURN": (110, 11), "PROP_EXECUTE": (111, 1),
-            "PROP_ABORT": (112, 1), "PROP_ISO_OPEN": (113, 2),
-            "PROP_ISO_CLOSE": (114, 2), "PROP_SET_LIMITS": (115, 17),
+            "PROP_ABORT": (112, 1), "PROP_NEUT_SELECT": (113, 2),
+            "PROP_SET_THRUST_MODE": (114, 2), "PROP_SET_LIMITS": (115, 17),
             "PROP_INHIBIT_SET": (116, 2), "PROP_INHIBIT_CLR": (117, 3),
             "PROP_GET_STATUS": (118, 1),
         }
@@ -506,19 +506,19 @@ class TestPropCommandsRF:
                    for p in r["responses"])
         assert s8_2, "No TM(8,2) propulsion status report"
 
-    def test_prop_iso_close_and_open_both(self, harness):
-        r = harness.send_s8(114, bytes([2]), "PROP_ISO_CLOSE_BOTH")
+    def test_prop_thrust_mode_and_neutraliser_select(self, harness):
+        r = harness.send_s8(114, bytes([1]), "PROP_SET_THRUST_MODE_LOW")
         assert r["ack_11"]
-        r = harness.send_s8(113, bytes([0]), "PROP_ISO_OPEN_A")
+        r = harness.send_s8(113, bytes([1]), "PROP_NEUT_SELECT_B")
         assert r["ack_11"]
 
     def test_prop_set_limits(self, harness):
-        data = struct.pack('>ffff', 2.0, 4.0, 350.0, 300.0)
+        data = struct.pack('>ffff', 2.0, 75.0, 110.0, 1800.0)
         r = harness.send_s8(115, data, "PROP_SET_LIMITS")
         assert r["ack_11"]
 
     def test_prop_set_burn_accepted(self, harness):
-        data = struct.pack('>fBBI', 0.2, 0, 1, 0)
+        data = struct.pack('>fBBI', 0.078, 0, 1, 0)
         r = harness.send_s8(110, data, "PROP_SET_BURN")
         assert r["ack_11"]
 

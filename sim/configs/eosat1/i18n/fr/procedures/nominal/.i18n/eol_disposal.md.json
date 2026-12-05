@@ -9,18 +9,18 @@
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering",
-   "en_hash": "9b35792c666efd3b",
-   "fr_hash": "6cd24147d1259165"
+   "en_hash": "eace8c2a8dddc9f7",
+   "fr_hash": "d1125f5ac1967a02"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/purpose",
-   "en_hash": "9c43e7c004dbad70",
-   "fr_hash": "fc1f67a929c374c4"
+   "en_hash": "523be49d54ee5552",
+   "fr_hash": "cd6fae34eb20cc8f"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/prerequisites",
-   "en_hash": "87a73c790b42beff",
-   "fr_hash": "0d45f5950734ee25"
+   "en_hash": "25aec49c388d2d2f",
+   "fr_hash": "dadeba3447f52fd1"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps",
@@ -29,59 +29,59 @@
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-1-fds-disposal-plan",
-   "en_hash": "e3f6227b10c5c679",
-   "fr_hash": "3de793d28ae1af87"
+   "en_hash": "e4c8722392565071",
+   "fr_hash": "5e0574d9b1bf89cd"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-2-propulsion-health-check",
-   "en_hash": "7fa082ab4114da68",
-   "fr_hash": "7736e08b5520cbd4"
+   "en_hash": "7943b8fbc2d10e2d",
+   "fr_hash": "dca7ba5caf5f9f43"
   },
   {
-   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-3-raise-the-burn-watchdog",
-   "en_hash": "6ee4968b4be4f69e",
-   "fr_hash": "61033481c505d29e"
+   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-3-confirm-the-firing-watchdog",
+   "en_hash": "4cffd65a5c964f06",
+   "fr_hash": "cef88c707ecb96ba"
   },
   {
-   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-4-power-preheat-and-valves-t-25-min",
-   "en_hash": "5ba5ff08def62f14",
-   "fr_hash": "e15e55a7e9d445e6"
+   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-4-power-and-reservoir-warm-up-t-15-min-every-arc",
+   "en_hash": "0120929babae83f3",
+   "fr_hash": "747e33fb02aa5dae"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-5-retrograde-attitude",
    "en_hash": "528934500c70c1a0",
-   "fr_hash": "def13c4c10846226"
+   "fr_hash": "bdd59351210d1ee4"
   },
   {
-   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-6-disposal-burn-repeat-for-each-of-the-six-burns",
-   "en_hash": "41419e3a4b1014b1",
-   "fr_hash": "060925947cdbe067"
+   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-6-disposal-arc-repeat-once-per-orbit",
+   "en_hash": "f52bfb8ebc9a56a7",
+   "fr_hash": "dec802987d7c70a9"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-7-confirm-the-disposal-orbit",
-   "en_hash": "7fe501c5cf3624d3",
-   "fr_hash": "e7f1481401bc6aef"
+   "en_hash": "5bbcdd7913c18f87",
+   "fr_hash": "fd25be6136702637"
   },
   {
-   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-8-propellant-depletion",
-   "en_hash": "a4f70afa437388e6",
-   "fr_hash": "3be0b371eed5ada8"
+   "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-8-iodine-left-on-board",
+   "en_hash": "27258e8b07f38965",
+   "fr_hash": "9a6f640e7b428058"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/procedure-steps/step-9-propulsion-safing",
-   "en_hash": "afc5f178ac0b2a74",
-   "fr_hash": "531ed9a371eb9afe"
+   "en_hash": "f59ba7ac8947afb2",
+   "fr_hash": "31f2aca8ed04f408"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/deviations",
-   "en_hash": "a6a0dca4cd93a471",
-   "fr_hash": "003713a65e1e69f9"
+   "en_hash": "652543bfda595a25",
+   "fr_hash": "cd252aaaf7f673f4"
   },
   {
    "id": "nom-014-end-of-life-disposal-burns-perigee-lowering/post-conditions",
-   "en_hash": "4de3562b61f9526e",
-   "fr_hash": "b57765817f602861"
+   "en_hash": "266698f07ab3eca3",
+   "fr_hash": "b8176a4bc8900708"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

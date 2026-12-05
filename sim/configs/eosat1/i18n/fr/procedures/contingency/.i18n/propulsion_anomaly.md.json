@@ -9,18 +9,18 @@
   },
   {
    "id": "ctg-028-propulsion-anomaly",
-   "en_hash": "6965dea870353c61",
-   "fr_hash": "93ae320bb3aef89d"
+   "en_hash": "6f0ab7c82532ba41",
+   "fr_hash": "f96c4ccf5ea9432b"
   },
   {
    "id": "ctg-028-propulsion-anomaly/purpose",
-   "en_hash": "828d28697aadcf7f",
-   "fr_hash": "975d62accd025362"
+   "en_hash": "df8020225e832152",
+   "fr_hash": "65f802ede0eb8d58"
   },
   {
    "id": "ctg-028-propulsion-anomaly/entry-criteria",
-   "en_hash": "43a74b8034fc8c49",
-   "fr_hash": "a80e0e476cf9f83e"
+   "en_hash": "c348fa331661c6ee",
+   "fr_hash": "315895a5b023dc39"
   },
   {
    "id": "ctg-028-propulsion-anomaly/procedure-steps",
@@ -29,34 +29,34 @@
   },
   {
    "id": "ctg-028-propulsion-anomaly/procedure-steps/step-1-read-full-propulsion-telemetry",
-   "en_hash": "d6900d648457ea28",
-   "fr_hash": "d689f501e7680f31"
+   "en_hash": "abf01494ef58c3bd",
+   "fr_hash": "4f372a858152b464"
   },
   {
-   "id": "ctg-028-propulsion-anomaly/procedure-steps/step-2-isolate",
-   "en_hash": "e435c67f8dd81ff0",
-   "fr_hash": "a41d80d6e23a8903"
+   "id": "ctg-028-propulsion-anomaly/procedure-steps/step-2-make-safe",
+   "en_hash": "44e877204a1a7dd7",
+   "fr_hash": "b94ce3e7e642358e"
   },
   {
-   "id": "ctg-028-propulsion-anomaly/procedure-steps/step-3-bound-the-remaining-usable-delta-v",
-   "en_hash": "cc3a0665220ee7a4",
-   "fr_hash": "32add5b10ee91d8d"
+   "id": "ctg-028-propulsion-anomaly/procedure-steps/step-3-bound-the-remaining-usable-delta-v-and-life",
+   "en_hash": "7071bf2e7343647a",
+   "fr_hash": "92f53e3e34e36e46"
   },
   {
    "id": "ctg-028-propulsion-anomaly/procedure-steps/step-4-inhibit-and-ticket",
-   "en_hash": "5df62d1cd62e15e2",
-   "fr_hash": "c115f776bc6293b0"
+   "en_hash": "5b3d4a67109da964",
+   "fr_hash": "5cb3312e376d47bb"
   },
   {
    "id": "ctg-028-propulsion-anomaly/procedure-steps/step-5-escalation",
-   "en_hash": "37cbfe7094bc916f",
-   "fr_hash": "151e8d9beeadbe57"
+   "en_hash": "f378c52d0ef7c0f7",
+   "fr_hash": "07c5ce11eb30ad15"
   },
   {
    "id": "ctg-028-propulsion-anomaly/exit-criteria",
-   "en_hash": "9c1ad6a880071ad4",
-   "fr_hash": "312a1bc199a17439"
+   "en_hash": "e6d391d90a475c65",
+   "fr_hash": "7baeb9fd2f2b7df9"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "5712007"
 }

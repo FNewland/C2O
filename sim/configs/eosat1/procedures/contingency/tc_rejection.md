@@ -28,7 +28,7 @@ The MCS decodes the codes from one shared vocabulary (`GET /api/failure-codes`).
 |--------|-------|-------------------|
 | S1.2 | acceptance | 0x0001 unknown service, 0x0002 unknown subtype, 0x0003 invalid parameter or data length, 0x0004 target subsystem unpowered, 0x0005 uplink not available, 0x0006 not in the bootloader command subset |
 | S1.4 | start of execution | S6 memory requests: illegal address, write-protected, bad argument, length over the limit |
-| S1.8 | execution | 0x0005 invalid in the current mode, 0x0007 not permitted in the current state, and the subsystem families: 0x0021-0x0028 payload, 0x0A01-0x0A08 gyro calibration, 0x0A20-0x0A22 AOCS mode entry, 0x0B01-0x0B13 propulsion, 0x0C01-0x0C04 mission phase |
+| S1.8 | execution | 0x0005 invalid in the current mode, 0x0007 not permitted in the current state, and the subsystem families: 0x0021-0x0028 payload, 0x0A01-0x0A08 gyro calibration, 0x0A20-0x0A22 AOCS mode entry, 0x0B01-0x0B14 propulsion, 0x0C01-0x0C04 mission phase |
 
 Two cases are not rejections:
 - **0x0005 at acceptance with no `COMMAND_REJECTED` event.** The uplink had no

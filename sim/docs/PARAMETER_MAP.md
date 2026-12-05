@@ -19,12 +19,12 @@ Columns:
 
 | | Count |
 |---|---:|
-| Catalogued parameters | 458 |
-| In at least one HK SID | 323 |
+| Catalogued parameters | 459 |
+| In at least one HK SID | 324 |
 | On-demand (S20-readable) | 129 |
 | Declared stubs (model does not compute) | 14 |
-| Ground limit bands | 49 |
-| S12 on-board monitors | 41 |
+| Ground limit bands | 48 |
+| S12 on-board monitors | 38 |
 | Ground-derived pseudo-parameters (`derived.yaml`) | 11 |
 
 ## Housekeeping structures
@@ -39,7 +39,7 @@ Columns:
 | 6 | TTC | 25 |
 | 7 | AOCS_DETERMINATION | 42 |
 | 8 | EPS Power Management | 15 |
-| 9 | PROP | 23 |
+| 9 | PROP | 24 |
 | 11 | Beacon | 7 |
 | 12 | GPS_NAV | 12 |
 
@@ -410,18 +410,13 @@ Columns:
 | ID | Name | Unit | HK SID | S20 | Ground limits (Y / R) | S12 | Stub |
 |---|---|---|---|:-:|---|---|:-:|
 | `0x0B00` | prop.state |  | 9 |  |  |  |  |
-| `0x0B01` | prop.tank_pressure | bar | 9 |  | 6…24 / 4…26 | PROP Tank Pressure Band (6.0…24.0, WARNING)<br>PROP Tank Pressure Out-of-Band (4.0…26.0, ALARM)<br>PROP Tank Pressure Rate (-0.2…0.2, ALARM) |  |
-| `0x0B02` | prop.propellant_mass | g | 9 |  | 20…401 / 5…401 | PROP Propellant Low (20.0…401.0, WARNING) |  |
+| `0x0B02` | prop.propellant_mass | g | 9 |  | 40…379 / 19…379 | PROP Iodine Low (40.0…379.0, WARNING) |  |
 | `0x0B03` | prop.propellant_pct | % | 9 |  |  |  |  |
-| `0x0B04` | prop.tank_temp | C | 9 |  |  |  |  |
-| `0x0B05` | prop.catbed_temp | C | 9 |  | -20…300 / -30…350 | PROP Catbed Temperature Band (-20.0…300.0, WARNING)<br>PROP Catbed Overtemp (-30.0…350.0, ALARM) |  |
-| `0x0B06` | prop.latch_a_state |  | 9 |  |  |  |  |
-| `0x0B07` | prop.latch_b_state |  | 9 |  |  |  |  |
-| `0x0B08` | prop.fcv_state |  | 9 |  |  |  |  |
-| `0x0B09` | prop.thrust_est | mN | 9 |  | 100…400 / 50…450 | PROP Low Thrust (100.0…400.0, WARNING) |  |
-| `0x0B0A` | prop.isp_est | s | 9 |  |  |  |  |
+| `0x0B04` | prop.tank_temp | C | 9 |  | -20…100 / -30…110 | PROP Reservoir Temperature Band (-20.0…100.0, WARNING)<br>PROP Reservoir Overtemp (-30.0…110.0, ALARM) |  |
+| `0x0B09` | prop.thrust_est | mN | 9 |  |  |  |  |
+| `0x0B0A` | prop.isp_est | s | 9 |  | 900…3000 / 600…3000 | PROP Low Isp (900.0…3000.0, WARNING) |  |
 | `0x0B0B` | prop.dv_accum | m/s | 9 |  |  |  |  |
-| `0x0B0C` | prop.dv_remaining | m/s | 9 |  | 5…100 / 1…100 | PROP dV Envelope Low (5.0…100.0, WARNING) |  |
+| `0x0B0C` | prop.dv_remaining | m/s | 9 |  | 40…400 / 10…400 | PROP dV Envelope Low (40.0…400.0, WARNING) |  |
 | `0x0B0D` | prop.burn_status |  | 9 |  |  |  |  |
 | `0x0B0E` | prop.burn_dv_cmd | m/s | 9 |  |  |  |  |
 | `0x0B0F` | prop.burn_dv_achieved | m/s | 9 |  |  |  |  |
@@ -437,6 +432,12 @@ Columns:
 | `0x0B19` | prop.orbit_epoch_version |  |  |  |  |  |  |
 | `0x0B1A` | prop.sma_km | km |  |  |  |  |  |
 | `0x0B1B` | prop.power_draw | W |  | yes |  |  |  |
+| `0x0B1C` | prop.reservoir_vapour | kPa | 9 |  |  |  |  |
+| `0x0B1D` | prop.neut_select |  | 9 |  |  |  |  |
+| `0x0B1E` | prop.neut_a_state |  | 9 |  |  |  |  |
+| `0x0B1F` | prop.neut_b_state |  | 9 |  |  |  |  |
+| `0x0B20` | prop.beam_current | mA | 9 |  |  |  |  |
+| `0x0B21` | prop.grid_voltage | V | 9 |  |  |  |  |
 
 ## spacecraft
 
@@ -565,7 +566,7 @@ Computed by the ground segment from the ephemeris and the station list. They are
 | aocs.time_to_mom_70pct | s | Time until aocs.momentum_saturation_pct reaches 70% (the fine_ready bit-4 / desat-planning threshold) at the current archive slope — AO4 |
 | obdh.time_to_buf_full | s | Worst-case time until an OBDH store (HK/event/alarm buffer fill) reaches 100% at the current archive slope — FS8 |
 | ttc.pass_data_capacity_bytes | bytes | Downlink capacity of the current pass remainder (in contact) or the next predicted pass: active TM tier rate x pass seconds — TC5 input |
-| prop.catbed_ready_eta | s | Time until catbed temperature reaches interlocks.catbed_min_c (subsystems/prop.yaml) at the current archive heat-up slope — PR3 |
+| prop.reservoir_ready_eta | s | Time until the iodine reservoir temperature reaches interlocks.reservoir_min_c (subsystems/prop.yaml) at the current archive warm-up slope — PR3 |
 | ttc.pass_fit_ratio | ratio | G3 verdict, one number: downlink backlog bytes / pass_data_capacity_bytes. >1.0 = will NOT fit in the pass at the active tier — TC5/PL5/FS8 |
 | obdh.time_offset_ms | ms | Measured on-board minus ground clock offset (spacecraft CUC vs sim time), in milliseconds — FS3 |
 

@@ -201,12 +201,12 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 - **Task:** Without commanding anything, read the propulsion state
   and name the interlock that is currently blocking an arm (PRP page,
   **Arm interlocks**). Background: manual 07 *Orbit Operations*, §6.
-- **State (`prop.state` 0x0B00; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT):** ____
-- **Tank pressure (`prop.tank_pressure` 0x0B01, bar):** ______
-  **Propellant (`prop.propellant_mass` 0x0B02, g):** ______ / 400
+- **State (`prop.state` 0x0B00; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT, 4 IGNITION):** ____
+- **Iodine reservoir temperature (`prop.tank_temp` 0x0B04, °C):** ______
+  **Iodine (`prop.propellant_mass` 0x0B02, g):** ______ / 378
 - **Arm interlock mask (`prop.arm_inhibit_mask` 0x0B15):** ______
-  **Bits set** (b0 catbed, b1 tank P, b2 propellant, b3 AOCS mode,
-  b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 valves, b9 inhibit
+  **Bits set** (b0 reservoir cold, b1 reservoir hot, b2 iodine, b3 AOCS mode,
+  b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 neutraliser, b9 inhibit
   latched, b10 no burn loaded): ______________________
 - **Gate blocking the arm, in words:** ______________________
 - **Insight:** _________________________________________________
@@ -866,7 +866,7 @@ duty-cycled in), on the **100 Wh** pack.
 | 2 | Sunlit profile — `HK_REQUEST(sid=3)` every 120 s for 30 min | `tcs.temp_obc` stable or rising slower than 1 °C/min; `tcs.temp_battery` stable | ☐ | |
 | 3 | Eclipse profile — `HK_REQUEST(sid=3)` at entry, mid-eclipse and exit | `tcs.temp_obc` above the OBC lower limit on the TCS page throughout; `tcs.temp_battery` > +5 °C throughout; drop rates recorded (OBC about 0.5 °C/min, battery buffered) | ☐ | |
 | 4 | Battery heater circuit, line first: record `eps.pl_htr_bat` (0x0115); `EPS_POWER_ON(line_index=5)` (S8.1 func 19); `HEATER_BATTERY(on=1)`, then `HEATER_BATTERY(on=0)` (func **40**); `HEATER_AUTO_MODE(circuit=0)` (func **45**) | `eps.pl_htr_bat` = 1 within 5 s; ON and OFF acknowledged; `tcs.temp_battery` (0x0407) rising or stable over 3 min; the line **stays ON** under thermostat control (ON below +5 °C, OFF above +10 °C) | ☐ | entry: ____ |
-| 5 | OBC heater circuit, line first: record `eps.pl_htr_obc` (0x0116); `EPS_POWER_ON(line_index=6)`; `HEATER_OBC(on=1)`, then `HEATER_OBC(on=0)` (func **41** — not 42, the thruster catbed heater); `HEATER_AUTO_MODE(circuit=1)` | `eps.pl_htr_obc` = 1 within 5 s; ON and OFF acknowledged; `tcs.temp_obc` (0x0406) stable or rising over 2 min; the line **stays ON** under its thermostat | ☐ | entry: ____ |
+| 5 | OBC heater circuit, line first: record `eps.pl_htr_obc` (0x0116); `EPS_POWER_ON(line_index=6)`; `HEATER_OBC(on=1)`, then `HEATER_OBC(on=0)` (func **41** — not 42, the iodine reservoir heater); `HEATER_AUTO_MODE(circuit=1)` | `eps.pl_htr_obc` = 1 within 5 s; ON and OFF acknowledged; `tcs.temp_obc` (0x0406) stable or rising over 2 min; the line **stays ON** under its thermostat | ☐ | entry: ____ |
 | 6 | Read the heater thermostat thresholds — `GET_PARAM(param_id=0x0330)`, `GET_PARAM(param_id=0x0331)` (S20.1) | battery ON at +5 °C (OFF at +10 °C), OBC ON at −10 °C (OFF at −5 °C); the card reads them, it does not change them | ☐ | |
 | 7 | FPA cooler interface before activation — `GET_PARAM(param_id=0x040C)`, `GET_PARAM(param_id=0x0114)` | `tcs.cooler_fpa` (0x040C) = 0; `eps.pl_fpa_cooler` (0x0114) = 0; `tcs.temp_fpa` (0x0408) at the uncooled equilibrium, about −5 to +7 °C — recorded for COM-010 | ☐ | T_fpa: ____ °C |
 | 8 | Compile the thermal baseline report: minimum, maximum and mean of each zone over one orbit, against the thermal model | within the model prediction ± 5 °C | ☐ | |

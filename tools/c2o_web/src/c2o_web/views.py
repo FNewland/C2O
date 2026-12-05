@@ -142,3 +142,43 @@ EXTRACTORS = {"thermnet": thermnet, "testlevels": testlevels, "powerbal": powerb
 def extract(tool: str, res):
     fn = EXTRACTORS.get(tool)
     return fn(res) if fn else None
+
+
+# ---------------------------------------------------------------------- comparison (worked example)
+def _overlay(mine_chart: dict, ex_chart: dict, mine_lbl: str, ex_lbl: str) -> dict:
+    out = dict(mine_chart)
+    out["series"] = ([dict(s, name=f"{s['name']} · {mine_lbl}") for s in mine_chart.get("series", [])]
+                     + [dict(s, name=f"{s['name']} · {ex_lbl}") for s in ex_chart.get("series", [])[:4]])
+    return out
+
+
+def _from_viz(p: dict) -> dict | None:
+    """A static/viz line panel in the chart.js format (titles and labels are catalogue keys)."""
+    if p.get("type") != "line" or not isinstance(p.get("title"), str):
+        return None
+    return {"id": p.get("id"), "title": p["title"],
+            "x": {"label": p.get("x", {}).get("label", ""), "scale": p.get("x", {}).get("scale", "linear")},
+            "y": {"label": p.get("y", {}).get("label", ""), "scale": p.get("y", {}).get("scale", "linear")},
+            "series": [{"name": s.get("name", ""), "x": s.get("x", []), "y": s.get("y", [])} for s in p.get("series", [])],
+            "bands": p.get("bands") or [], "bands_label": "view.eclipse",
+            "hlines": [{"name": "limit", "y": h["y"]} for h in p.get("hlines") or [] if h.get("y") is not None]}
+
+
+def compare_charts(tool: str, mine: dict, example: dict, lang: str):
+    """Charts of a user's run overlaid on the worked example's run, for the compare page.
+
+    ``mine`` and ``example`` are ``runner.read_run`` results. Charts with the same id in both
+    runs are overlaid, series named "<name> · My case" / "<name> · EOSAT-1 example" in the page's
+    language. Uses the runs' ``view`` charts, else the line panels of their ``viz`` spec.
+    None when nothing pairs (the page then shows each run's own charts)."""
+    from . import i18n
+    mine_lbl, ex_lbl = i18n.t("viz.mine", lang), i18n.t("viz.example", lang)
+
+    def charts(r):
+        out = list(((r or {}).get("view") or {}).get("charts") or [])
+        if not out:
+            out = [c for c in (_from_viz(p) for p in ((r or {}).get("viz") or {}).get("panels") or []) if c]
+        return {c.get("id"): c for c in out}
+    cm, ce = charts(mine), charts(example)
+    res = [_overlay(cm[k], ce[k], mine_lbl, ex_lbl) for k in cm if k in ce]
+    return res or None

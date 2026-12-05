@@ -1,0 +1,334 @@
+schema: c2o.thermnet.network/1
+title: EOSAT-1 16-node network as books/S2 was computed (former monopropellant module)
+note: 'The network: and heaters: blocks of sim/configs/eosat1/subsystems/tcs.yaml before commit 5cc6af0 (2026-12-04).
+  tcs.yaml now carries the iodine thruster: prop node 600 J/K (was 1830), reservoir node 200 J/K (was the 50 J/K
+  catalyst bed), prop to -X panel 1.0 W/K (was 0.3), reservoir link 0.057 W/K (was 0.0417), reservoir heater 20
+  W at 85/95 C (was 12 W at 190/230 C); see docs/compliance/EOSAT1_IODINE_BASELINE.md. The S2 cases of this folder
+  read this file so that they reproduce the printed S2 numbers until S2 is revised; ''network: eosat1'' reads the
+  live file.'
+source: sim/configs/eosat1/subsystems/tcs.yaml at 255ca00^ (books/S2 WE6.3, WE7.3, H4)
+network:
+  sensor_noise_k: 0.05
+  integration:
+    stability_fraction: 0.4
+    max_step_s: 20.0
+  nodes:
+  - name: structure
+    mass_kg: 3.2
+    cp_j_per_kg_k: 896
+    initial_c: 15
+  - name: panel_px
+    mass_kg: 0.42
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: panel_mx
+    mass_kg: 0.42
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: panel_py
+    mass_kg: 0.19
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: panel_my
+    mass_kg: 0.19
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: panel_pz
+    mass_kg: 0.12
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: panel_mz
+    mass_kg: 0.15
+    cp_j_per_kg_k: 900
+    initial_c: 15
+    note: 'nadir: radiator + imager aperture'
+  - name: wing_py
+    mass_kg: 1.07
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: wing_my
+    mass_kg: 1.07
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: obc
+    mass_kg: 0.35
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: battery
+    capacitance_j_per_k: 540
+    initial_c: 10
+  - name: ttc
+    mass_kg: 0.3
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: payload
+    mass_kg: 1.1
+    cp_j_per_kg_k: 900
+    initial_c: 12
+  - name: aocs
+    mass_kg: 0.9
+    cp_j_per_kg_k: 900
+    initial_c: 15
+  - name: prop
+    capacitance_j_per_k: 1830
+    initial_c: 10
+  - name: thruster
+    capacitance_j_per_k: 50
+    initial_c: 5
+  surfaces:
+  - node: panel_px
+    normal:
+    - 1
+    - 0
+    - 0
+    area_m2: 0.0827
+    array_face: px
+    coatings:
+    - fraction: 0.73
+      alpha: 0.91
+      epsilon: 0.85
+    - fraction: 0.27
+      alpha: 0.17
+      epsilon: 0.92
+  - node: panel_mx
+    normal:
+    - -1
+    - 0
+    - 0
+    area_m2: 0.0827
+    array_face: mx
+    coatings:
+    - fraction: 0.73
+      alpha: 0.91
+      epsilon: 0.85
+    - fraction: 0.27
+      alpha: 0.17
+      epsilon: 0.92
+  - node: panel_py
+    normal:
+    - 0
+    - 1
+    - 0
+    area_m2: 0.0366
+    array_face: py
+    coatings:
+    - fraction: 0.82
+      alpha: 0.91
+      epsilon: 0.85
+    - fraction: 0.18
+      alpha: 0.17
+      epsilon: 0.92
+  - node: panel_my
+    normal:
+    - 0
+    - -1
+    - 0
+    area_m2: 0.0366
+    array_face: my
+    coatings:
+    - fraction: 0.82
+      alpha: 0.91
+      epsilon: 0.85
+    - fraction: 0.18
+      alpha: 0.17
+      epsilon: 0.92
+  - node: panel_pz
+    normal:
+    - 0
+    - 0
+    - 1
+    area_m2: 0.0226
+    array_face: pz
+    coatings:
+    - fraction: 0.8
+      alpha: 0.91
+      epsilon: 0.85
+    - fraction: 0.2
+      alpha: 0.17
+      epsilon: 0.92
+  - node: panel_mz
+    normal:
+    - 0
+    - 0
+    - -1
+    area_m2: 0.0226
+    coatings:
+    - fraction: 0.85
+      alpha: 0.17
+      epsilon: 0.92
+    - fraction: 0.15
+      alpha: 0.9
+      epsilon: 0.88
+  - node: wing_py
+    wing: py
+    side: front
+    area_m2: 0.143
+    array_face: wing_py
+    coatings:
+    - fraction: 0.84
+      alpha: 0.91
+      epsilon: 0.85
+    - fraction: 0.16
+      alpha: 0.75
+      epsilon: 0.85
+  - node: wing_py
+    wing: py
+    side: back
+    area_m2: 0.143
+    alpha: 0.75
+    epsilon: 0.85
+  - node: wing_my
+    wing: my
+    side: front
+    area_m2: 0.143
+    array_face: wing_my
+    coatings:
+    - fraction: 0.84
+      alpha: 0.91
+      epsilon: 0.85
+    - fraction: 0.16
+      alpha: 0.75
+      epsilon: 0.85
+  - node: wing_my
+    wing: my
+    side: back
+    area_m2: 0.143
+    alpha: 0.75
+    epsilon: 0.85
+  conductors:
+  - a: panel_px
+    b: structure
+    g_w_per_k: 1.5
+  - a: panel_mx
+    b: structure
+    g_w_per_k: 1.5
+  - a: panel_py
+    b: structure
+    g_w_per_k: 1.0
+  - a: panel_my
+    b: structure
+    g_w_per_k: 1.0
+  - a: panel_pz
+    b: structure
+    g_w_per_k: 0.6
+  - a: panel_mz
+    b: structure
+    g_w_per_k: 0.04
+  - a: wing_py
+    b: panel_py
+    g_w_per_k: 0.05
+    note: hinges + HDRM
+  - a: wing_my
+    b: panel_my
+    g_w_per_k: 0.05
+  - a: obc
+    b: structure
+    g_w_per_k: 0.6
+  - a: battery
+    b: panel_py
+    g_w_per_k: 0.25
+  - a: battery
+    b: structure
+    g_w_per_k: 0.05
+  - a: ttc
+    b: structure
+    g_w_per_k: 0.8
+  - a: payload
+    b: panel_mz
+    g_w_per_k: 1.5
+  - a: payload
+    b: structure
+    g_w_per_k: 0.02
+  - a: aocs
+    b: structure
+    g_w_per_k: 1.0
+  - a: prop
+    b: structure
+    g_w_per_k: 0.4
+  - a: prop
+    b: panel_mx
+    g_w_per_k: 0.3
+    note: thruster on -X
+  - a: thruster
+    b: prop
+    g_w_per_k: 0.0417
+  radiative:
+  - a: panel_px
+    b: structure
+    ea_m2: 0.03
+  - a: panel_mx
+    b: structure
+    ea_m2: 0.03
+  - a: panel_py
+    b: structure
+    ea_m2: 0.015
+  - a: panel_my
+    b: structure
+    ea_m2: 0.015
+  - a: panel_pz
+    b: structure
+    ea_m2: 0.01
+  - a: panel_mz
+    b: structure
+    ea_m2: 0.003
+    note: low-e (VDA) back of the imager radiator
+  - a: obc
+    b: structure
+    ea_m2: 0.01
+  dissipation:
+    obc:
+      obc: 0.5
+      structure: 0.5
+    ttc_rx:
+      ttc: 1.0
+    ttc_tx:
+      ttc: 0.85
+    payload:
+      payload: 1.0
+    fpa_cooler:
+      structure: 1.0
+    aocs_wheels:
+      aocs: 1.0
+    prop:
+      prop: 1.0
+  residual_node: structure
+  heater_nodes:
+    battery: battery
+    obc: obc
+    thruster: thruster
+  battery_heat:
+    node: battery
+  fpa:
+    sink_node: payload
+  wing_panels:
+    wing_py: panel_py
+    wing_my: panel_my
+  stowed_wing_contact_w_per_k: 1.0
+  default_dissipation_w:
+    obc: 3.0
+    structure: 3.0
+    ttc: 1.5
+    aocs: 9.0
+    payload: 2.4
+  cold_soak:
+    conductance_w_per_k:
+      battery: 0.3
+      obc: 0.6
+      thruster: 0.0417
+    default_offset_c:
+      battery: -25.0
+      obc: -20.0
+      thruster: -25.0
+heaters:
+- name: battery
+  power_w: 8.0
+  on_temp_c: 5.0
+  off_temp_c: 10.0
+- name: obc
+  power_w: 4.0
+  on_temp_c: -10.0
+  off_temp_c: -5.0
+- name: thruster
+  power_w: 12.0
+  on_temp_c: 190.0
+  off_temp_c: 230.0

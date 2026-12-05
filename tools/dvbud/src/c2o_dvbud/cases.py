@@ -26,6 +26,7 @@ import yaml
 from . import TOOL, __version__
 from ._core import casefile, i18n, numbers, units
 from .blowdown import BlowdownSystem, adiabatic_end_temperature, gas_energy
+from .electric import ElectricSystem
 from .budget import Budget, Line, MarginStep
 from .lifetime import (YEAR, lifetime_circular, lifetime_eccentric, lifetime_spacecdf, model_from_spec,
                        perigee_for_lifetime, sail_area_for_lifetime)
@@ -177,7 +178,12 @@ def _system(doc: dict, cfg, polytropic_n: float = 1.0) -> tuple[BlowdownSystem, 
     if p == "eosat1":
         if cfg is None:
             raise CaseError("propulsion: eosat1 needs the EOSAT-1 configuration")
+        # Since 2026-12 EOSAT-1 flies an iodine (constant-thrust) thruster.
+        if "thrust_n" in (cfg.raw("subsystems/prop.yaml") or {}):
+            return ElectricSystem.from_eosat1(cfg, polytropic_n)
         return BlowdownSystem.from_eosat1(cfg, polytropic_n)
+    if isinstance(p, dict) and "thrust_n" in p:
+        return ElectricSystem.from_prop_yaml(p, polytropic_n), {"propulsion": "case file"}
     if isinstance(p, dict):
         return BlowdownSystem.from_prop_yaml(p, polytropic_n), {"propulsion": "case file"}
     raise CaseError("propulsion: give 'eosat1' or a mapping in the prop.yaml key convention")
@@ -394,6 +400,32 @@ def run_blowdown(path, eosat1_root=None) -> CaseResult:
     res.data["system"] = s
     res.data["provenance"] = prov
     inp = {"system": {k: v for k, v in s.items() if not isinstance(v, str)}}
+    if isinstance(system, ElectricSystem):
+        _electric_rows(res, s, inp, floor)
+    else:
+        _blowdown_rows(res, s, inp, floor, n_poly)
+    _blowdown_tail(res, case, raw, system, floor)
+    return res
+
+
+def _electric_rows(res, s, inp, floor):
+    """A constant-thrust electric system (prop.yaml since 2026-12): closed forms, no tank."""
+    for key, unit, label, chk in (
+            ("dv_mean_isp", "m/s", "dv capability, constant Isp", "Isp g0 ln(m_wet/m_dry)"),
+            ("dv_blowdown_floor", "m/s", "dv capability to the propellant floor", "Isp g0 ln((m_d+m_p)/(m_d+floor))"),
+            ("total_impulse_blowdown_Ns", "N s", "total impulse", "m_p Isp g0"),
+            ("firing_time_s", "s", "total firing time", "I / F")):
+        _row(res.rows, label, s[key], unit, inp, chk, kind="calculated", basis="")
+    tab = [["type", s["type"]],
+           ["thrust / Isp / firing power", f"{s['thrust_N'] * 1e3:.3f} mN / {s['isp_s']:.0f} s / {s['firing_power_W']:.0f} W"],
+           [M_("row.dv_floor", floor=f"{floor * 1e3:g}"), f"{s['dv_blowdown_floor']:.2f}"],
+           ["dv capability (m/s)", f"{s['dv_mean_isp']:.2f}"],
+           ["total impulse (N s)", f"{s['total_impulse_blowdown_Ns']:.0f}"],
+           ["firing time (h); firing energy (kWh)", f"{s['firing_time_h']:.1f}; {s['firing_energy_kWh']:.1f}"]]
+    res.tables.append(("system", ["item", "value"], tab))
+
+
+def _blowdown_rows(res, s, inp, floor, n_poly):
     for key, unit, label, chk in (
             ("dv_mean_isp", "m/s", "dv capability, mean Isp", "Isp (BOL+EOL)/2 in the rocket equation"),
             ("dv_bol_isp", "m/s", "dv capability, BOL Isp", "bound"),
@@ -417,6 +449,9 @@ def run_blowdown(path, eosat1_root=None) -> CaseResult:
            [M_("row.firing"), f"{s['firing_time_s']:.0f}; {s['mean_thrust_N']:.3f}"],
            [M_("row.isp_avg"), f"{s['mass_averaged_isp_s']:.1f}"]]
     res.tables.append(("system", ["item", "value"], tab))
+
+
+def _blowdown_tail(res, case, raw, system, floor):
     seq = case.get("sequence")
     if seq:
         rs = raw["sequence"]
@@ -468,6 +503,8 @@ def run_blowdown(path, eosat1_root=None) -> CaseResult:
                              f"{o['t_constant_mass_s']:.2f}", f"{o['t_rocket_s']:.2f}", f"{o['t_blowdown_s']:.2f}",
                              f"{o['propellant_g']:.3f}"] for o in out]))
     gas = case.get("gas")
+    if gas and isinstance(system, ElectricSystem):
+        raise CaseError("gas: the propulsion system is electric (no pressurant); remove the gas block")
     if gas:
         rg = raw["gas"]
         _check_keys(gas, {"gamma", "load_temperature", "molar_mass_kg_mol"}, "gas")
@@ -490,7 +527,8 @@ def run_blowdown(path, eosat1_root=None) -> CaseResult:
                             [M_("row.ad_p"), f"{g['p_end_adiabatic_bar']:.2f}"],
                             [M_("row.ad_t"), f"{g['t_end_adiabatic_C']:.1f}"],
                             [M_("row.ad_f"), f"{g['thrust_end_adiabatic_N']:.3f}"]]))
-    res.notes.append("dvbud.note.blowdown_estimate")
+    if not isinstance(system, ElectricSystem):
+        res.notes.append("dvbud.note.blowdown_estimate")
     return res
 
 

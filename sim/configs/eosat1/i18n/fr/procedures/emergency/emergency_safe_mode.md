@@ -167,14 +167,14 @@ réchauffeur : `HEATER_BATTERY(on=1)` (func_id 40) ; le rendre à `HEATER_AUT
 
 ### Orbite de rétablissement R+3 --- Rétablir le réchauffeur du propulseur et le contrôle thermique complet (SoC > 50 % requis)
 **LABEL:** `STEP-R3`
-**Note:** Le réchauffeur du lit catalytique (propulseur) est sur OFF en opérations nominales, et sa
+**Note:** Le réchauffeur du réservoir d'iode (propulseur) est sur OFF en opérations nominales, et sa
 ligne `prop` (8) aussi : il n'est alimenté que pour le préchauffage d'une manœuvre (NOM-013). N'envoyer
 les deux commandes ci-dessous que si une manœuvre est prévue ; sinon, il n'y a rien à rétablir et cette
 orbite ne fait que vérifier l'état thermique.
 **TC:** `EPS_POWER_ON(line_index=8)` (Service 8, Subtype 1, func_id 19) --- d'abord la ligne `prop` ; HEATER_THRUSTER est refusé tant qu'elle est hors tension
 **Verify:** `eps.pl_prop` (0x014A) = 1 sous 5 s
 **TC:** `HEATER_THRUSTER(on=1)` (Service 8, Subtype 1, func_id 42) --- rétablir le réchauffeur du propulseur.
-**Verify:** `eps.power_cons` (0x0106) dans le bilan nominal (< 30 W ; moyenne orbitale NOMINAL ≈ 22,9 W).
+**Verify:** `eps.power_cons` (0x0106) dans le bilan (< 50 W pendant la chauffe du réservoir : moyenne orbitale NOMINAL ≈ 22,9 W plus le réchauffeur de 20 W et la PPU de 2 W).
 **Verify:** toutes les températures dans les plages nominales.
 **GO/NO-GO:** Contrôle thermique complet rétabli, marge de puissance suffisante ; aucune nouvelle anomalie -> GO `STEP-R4` | NO-GO `STEP-7` (max 2)
 

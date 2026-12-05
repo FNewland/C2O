@@ -13,8 +13,8 @@ Le système de contrôle d'attitude et d'orbite (SCAO, position AOCS sur la cons
 contrôle d'attitude trois axes d'EOSAT-1. Il maintient le pointage nadir pendant les opérations nominales de prise de vue des océans,
 réalise l'amortissement des vitesses angulaires après la séparation et prend en charge les manœuvres de basculement pour l'acquisition de
 cibles hors nadir. L'OBC exécute le logiciel SCAO de restitution d'orbite (à l'aide du récepteur GPS
-de bord). Les manœuvres d'orbite (évitement de collision, compensation limitée de la traînée, poussée de retrait de service en fin de vie) utilisent le module
-propulsif 1U à monergol vert (S8, fonctions 108–118), l'AOCS maintenant l'attitude de poussée.
+de bord). Les manœuvres d'orbite (évitement de collision, compensation limitée de la traînée, retrait de service en fin de vie) utilisent le propulseur
+ionique à iode (S8, fonctions 108–118) en arcs de 20 min, l'AOCS maintenant l'attitude de l'arc.
 
 ## 2. Configuration matérielle {#2-hardware-configuration}
 

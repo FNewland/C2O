@@ -454,39 +454,42 @@ structures:
       - { param_id: 0x02CF, pack_format: B, scale: 1 }      # cal result
       - { param_id: 0x02D0, pack_format: H, scale: 1 }      # cal reject code
 
-  # SID 9 — Propulsion (Phase D). NOTE: brief 03 planned "SID 7", but Phase C
-  # took SID 7 for AOCS determination; SID 9 is the next free structure.
-  # ~26 parameters ≈ 45 bytes at 8 s ≈ 45 bps (+3 % of the 1351.5 bps HK
-  # total — safe at the LOW 16 kbps tier). Disabled at power-up like every
-  # subsystem SID (simulation.yaml default_enabled_sids: [1, 11]); commanded
-  # on with TC(3,5) HK_ENABLE sid=9 during commissioning / manoeuvre prep.
+  # SID 9 — Propulsion (Phase D; iodine thruster since 2026-12). NOTE: brief
+  # 03 planned "SID 7", but Phase C took SID 7 for AOCS determination; SID 9
+  # is the next free structure. 27 parameters, 49 bytes at 8 s ≈ 49 bps (+4 %
+  # of the 1351.5 bps HK total — safe at the LOW 16 kbps tier). Disabled at
+  # power-up like every subsystem SID (simulation.yaml default_enabled_sids:
+  # [1, 11]); commanded on with TC(3,5) HK_ENABLE sid=9 during commissioning
+  # / manoeuvre prep. Retired with the monopropellant module: 0x0B01 tank
+  # pressure, 0x0B05 catbed, 0x0B06-0x0B08 latch and flow-control valves.
   - sid: 9
     name: PROP
     interval_s: 8.0
     parameters:
       - { param_id: 0x0B00, pack_format: B, scale: 1 }      # state
-      - { param_id: 0x0B01, pack_format: H, scale: 100 }    # tank P (bar)
-      - { param_id: 0x0B02, pack_format: H, scale: 10 }     # propellant (g)
-      - { param_id: 0x0B03, pack_format: H, scale: 100 }    # propellant %
-      - { param_id: 0x0B04, pack_format: h, scale: 100 }    # tank temp
-      - { param_id: 0x0B05, pack_format: h, scale: 10 }     # catbed temp
-      - { param_id: 0x0B06, pack_format: B, scale: 1 }      # latch A
-      - { param_id: 0x0B07, pack_format: B, scale: 1 }      # latch B
-      - { param_id: 0x0B08, pack_format: B, scale: 1 }      # FCV
-      - { param_id: 0x0B09, pack_format: H, scale: 10 }     # thrust (mN)
-      - { param_id: 0x0B0A, pack_format: H, scale: 10 }     # Isp (s)
+      - { param_id: 0x0B02, pack_format: H, scale: 100 }    # iodine (g)
+      - { param_id: 0x0B03, pack_format: H, scale: 100 }    # iodine %
+      - { param_id: 0x0B04, pack_format: h, scale: 100 }    # reservoir temp (C)
+      - { param_id: 0x0B1C, pack_format: H, scale: 1000 }   # iodine vapour (kPa)
+      - { param_id: 0x0B09, pack_format: H, scale: 1000 }   # thrust (mN)
+      - { param_id: 0x0B0A, pack_format: H, scale: 1 }      # Isp (s)
       - { param_id: 0x0B0B, pack_format: H, scale: 100 }    # dv accum (m/s)
       - { param_id: 0x0B0C, pack_format: H, scale: 100 }    # dv remaining
       - { param_id: 0x0B0D, pack_format: B, scale: 1 }      # burn status
-      - { param_id: 0x0B0E, pack_format: H, scale: 100 }    # dv cmd
-      - { param_id: 0x0B0F, pack_format: H, scale: 100 }    # dv achieved
-      - { param_id: 0x0B10, pack_format: H, scale: 10 }     # t_burn cmd (s)
-      - { param_id: 0x0B11, pack_format: H, scale: 10 }     # t_burn elapsed
+      - { param_id: 0x0B0E, pack_format: H, scale: 10000 }  # dv cmd (m/s)
+      - { param_id: 0x0B0F, pack_format: H, scale: 10000 }  # dv achieved
+      - { param_id: 0x0B10, pack_format: H, scale: 1 }      # t_burn cmd (s)
+      - { param_id: 0x0B11, pack_format: H, scale: 1 }      # t_burn elapsed
       - { param_id: 0x0B12, pack_format: H, scale: 1 }      # burn count
-      - { param_id: 0x0B13, pack_format: H, scale: 10 }     # total on-time
+      - { param_id: 0x0B13, pack_format: I, scale: 1 }      # total on-time (s)
       - { param_id: 0x0B14, pack_format: B, scale: 1 }      # abort reason
       - { param_id: 0x0B15, pack_format: H, scale: 1 }      # arm inhibit mask
       - { param_id: 0x0B18, pack_format: H, scale: 1000 }   # sc mass (kg)
+      - { param_id: 0x0B1D, pack_format: B, scale: 1 }      # neutraliser selected
+      - { param_id: 0x0B1E, pack_format: B, scale: 1 }      # neutraliser A
+      - { param_id: 0x0B1F, pack_format: B, scale: 1 }      # neutraliser B
+      - { param_id: 0x0B20, pack_format: H, scale: 100 }    # beam current (mA)
+      - { param_id: 0x0B21, pack_format: H, scale: 1 }      # grid voltage (V)
 
   # SID 10 (BootLoader) removed — the bootloader emits only SID 11 (Beacon).
   # Per the flight-representative design, the bootloader has a single minimal

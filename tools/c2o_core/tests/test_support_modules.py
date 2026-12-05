@@ -161,10 +161,10 @@ def test_casefile(tmp_path, cfg):
     p.write_text("schema: c2o.demo.case/1\n"
                  "alt: 513 km\n"
                  "mass: {eosat1: aocs.mass_properties.mass_kg}\n"
-                 "isp: {eosat1: 'subsystems/prop.yaml:isp_bol_s'}\n")
+                 "isp: {eosat1: 'subsystems/prop.yaml:isp_s'}\n")
     c = casefile.load_case(p, "c2o.demo.case/1", allowed={"alt", "mass", "isp"},
                            dims={"alt": "length"}, eosat1=cfg)
-    assert c["alt"] == 513000.0 and c["mass"] == 12.0 and c["isp"] == 220.0
+    assert c["alt"] == 513000.0 and c["mass"] == 12.0 and c["isp"] == 1165.0
     assert "aocs.yaml" in c["_provenance"]["mass"]
     with pytest.raises(casefile.CaseError):
         casefile.load_case(p, "c2o.demo.case/2")

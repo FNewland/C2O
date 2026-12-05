@@ -14,13 +14,13 @@
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/purpose",
-   "en_hash": "8d5c1f747d38bcc7",
-   "fr_hash": "e44f40270f1e0270"
+   "en_hash": "a85d8655907abcb9",
+   "fr_hash": "5ce7a53b3097f82c"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/prerequisites",
-   "en_hash": "a323e3da65eeace1",
-   "fr_hash": "53a909160bf53b0c"
+   "en_hash": "3b3c4edff5095851",
+   "fr_hash": "38b960849fb9d340"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps",
@@ -28,45 +28,45 @@
    "fr_hash": "a4f67ad0422702cd"
   },
   {
-   "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-1-power-and-catbed-preheat-t-25-min",
-   "en_hash": "1aa907b413765d4f",
-   "fr_hash": "0c56d179be49993e"
+   "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-1-power-and-reservoir-warm-up-t-15-min",
+   "en_hash": "9273af5a4519cea4",
+   "fr_hash": "dc795dc66c969b76"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-2-attitude-for-burn",
    "en_hash": "c3299c9e45d27183",
-   "fr_hash": "ee148cd47c3cac76"
+   "fr_hash": "037a95820353c5b6"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-3-load-and-arm",
-   "en_hash": "12ebc169bc16b76e",
-   "fr_hash": "c68fd9bf89bf0095"
+   "en_hash": "10f9a13d820663e0",
+   "fr_hash": "b0822815d7e5b78f"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-4-execute-and-monitor",
-   "en_hash": "ba1b637b261849b1",
-   "fr_hash": "0e6b34dff4b8849d"
+   "en_hash": "da43c151d8fd301c",
+   "fr_hash": "4c11cedce3b99a5c"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-5-abort-criteria-standing-no-fd-call-required",
-   "en_hash": "d43416095f98cc98",
-   "fr_hash": "e224661ef6504141"
+   "en_hash": "9d1249843bcaff3e",
+   "fr_hash": "87a53820eba12a8c"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-6-post-burn-orbit-determination",
-   "en_hash": "8aad29fa08bbed82",
-   "fr_hash": "e79564e6786f5937"
+   "en_hash": "cb6ffe3a710885ee",
+   "fr_hash": "307ab1fb21aa303a"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/procedure-steps/step-7-safing-and-closeout",
-   "en_hash": "6ee1d83b5c2ea9d4",
-   "fr_hash": "d6033dd0915a7551"
+   "en_hash": "8fd4a826195b7c1b",
+   "fr_hash": "81ef01e947e83fb8"
   },
   {
    "id": "nom-013-orbit-maintenance-manoeuvre-execution/deviations",
-   "en_hash": "917b1bcb5f542cf7",
-   "fr_hash": "8436ce82d1a7a199"
+   "en_hash": "c9abc40c3b1beab4",
+   "fr_hash": "3eb89a13c734e3ec"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

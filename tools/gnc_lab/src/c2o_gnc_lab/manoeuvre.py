@@ -15,7 +15,9 @@ The hand-off file (schema ``c2o.gnc_lab.manoeuvre_handoff/1``) lists each burn w
 epoch offset, direction (RIC), Delta-v, 1-sigma and basis, in SI. ``dvbud_case`` also writes the
 same burns as a T9 ``dvbud`` blow-down case (``c2o.dvbud.blowdown/1``: ``sequence`` with the burns
 in order from the loaded propellant, and ``burn_times``), which ``c2o-dvbud run`` reads directly.
-Propellant, Isp, blow-down and burn durations are T9's job and are not computed here.
+Propellant, Isp and burn durations are T9's job and are not computed here. EOSAT-1's iodine
+thruster delivers at most 0.078 m/s per 20 min arc, so its cases pass ``max_burn`` and the plan
+becomes a train of arcs.
 """
 from __future__ import annotations
 
@@ -60,8 +62,15 @@ def sigma_a(x, P) -> float:
 
 
 def plan_sma_correction(x_est, P_est, target_mean_a: float, zonals: int = 2,
-                        first_burn_s: float = 0.0, name: str = "SMA correction") -> dict:
-    """Two-burn along-track plan from an OD solution to a target mean semi-major axis."""
+                        first_burn_s: float = 0.0, name: str = "SMA correction",
+                        max_burn_dv: float | None = None) -> dict:
+    """Along-track plan from an OD solution to a target mean semi-major axis.
+
+    Without ``max_burn_dv`` the plan is the two-burn small Hohmann transfer. With it (a low-thrust
+    system whose firing per orbit is bounded, e.g. EOSAT-1's 0.078 m/s iodine arc) the same total
+    is split into an even number of equal burns no larger than the limit, half an orbit apart,
+    so the eccentricity contributions of successive burns cancel in pairs.
+    """
     a_mean = od.mean_semi_major_axis(x_est, zonals)
     da = target_mean_a - a_mean
     dv = dv_for_da(a_mean, da)
@@ -69,14 +78,19 @@ def plan_sma_correction(x_est, P_est, target_mean_a: float, zonals: int = 2,
     s_dv = math.sqrt(od.MU / a_mean) * sa / (2 * a_mean)
     T = 2 * math.pi * math.sqrt(a_mean ** 3 / od.MU)
     direction = [0.0, 1.0 if dv >= 0 else -1.0, 0.0]
-    burns = [{"name": f"{name} burn 1", "type": "along_track", "epoch_offset_s": first_burn_s,
-              "delta_v_m_s": abs(dv) / 2, "direction_ric": direction,
-              "sigma_delta_v_m_s": s_dv / 2,
-              "basis": "Delta-a = 2 a Delta-v / v, half at each burn, half an orbit apart"},
-             {"name": f"{name} burn 2", "type": "along_track",
-              "epoch_offset_s": first_burn_s + T / 2, "delta_v_m_s": abs(dv) / 2,
-              "direction_ric": direction, "sigma_delta_v_m_s": s_dv / 2,
-              "basis": "second impulse of the small Hohmann transfer"}]
+    n = 2
+    if max_burn_dv is not None:
+        if max_burn_dv <= 0:
+            raise ValueError("max_burn_dv must be > 0")
+        n = max(2, math.ceil(abs(dv) / max_burn_dv - 1e-12))
+        n += n % 2
+    basis = ("Delta-a = 2 a Delta-v / v, half at each burn, half an orbit apart" if n == 2 else
+             f"Delta-a = 2 a Delta-v / v in {n} equal burns of at most {max_burn_dv:g} m/s, half an orbit apart")
+    burns = [{"name": f"{name} burn {k + 1}", "type": "along_track",
+              "epoch_offset_s": first_burn_s + k * T / 2, "delta_v_m_s": abs(dv) / n,
+              "direction_ric": direction, "sigma_delta_v_m_s": s_dv / n,
+              "basis": basis if k == 0 else ("second impulse of the small Hohmann transfer" if n == 2 else basis)}
+             for k in range(n)]
     h1, h2 = hohmann_dv(a_mean, a_mean + da) if abs(da) > 0 else (0.0, 0.0)
     return {"mean_a_m": a_mean, "target_mean_a_m": target_mean_a, "delta_a_m": da,
             "sigma_a_m": sa, "delta_v_total_m_s": abs(dv), "sigma_delta_v_m_s": s_dv,
@@ -94,14 +108,16 @@ def handoff_document(plan: dict, spacecraft: str = "EOSAT-1", epoch: datetime | 
             "target": {"mean_a_m": plan["target_mean_a_m"]},
             "manoeuvres": plan["burns"],
             "delta_v_total_m_s": plan["delta_v_total_m_s"],
-            "note": "Impulsive in-plane burns; propellant, Isp, blow-down and finite-burn losses "
-                    "are computed by dvbud. Directions are radial, in-track, cross-track unit "
-                    "vectors at each burn."}
+            "note": "In-plane burns planned as impulses at the arc midpoints; propellant, Isp, "
+                    "firing time and finite-burn (arc) losses are computed by dvbud for the "
+                    "propulsion system of prop.yaml. Directions are radial, in-track, cross-track "
+                    "unit vectors at each burn."}
 
 
 def dvbud_case(plan: dict, propulsion: str = "eosat1", start_propellant: str | None = None,
                title: str | None = None) -> dict:
-    """A T9 ``dvbud`` blow-down case for the planned burns (schema ``c2o.dvbud.blowdown/1``)."""
+    """A T9 ``dvbud`` case for the planned burns (schema ``c2o.dvbud.blowdown/1``, which also
+    runs the constant-thrust electric system prop.yaml carries since 2026-12)."""
     seq: dict = {"burns": [{"dv": f"{b['delta_v_m_s']:.6g} m/s"} for b in plan["burns"]]}
     if start_propellant:
         seq["start_propellant"] = start_propellant

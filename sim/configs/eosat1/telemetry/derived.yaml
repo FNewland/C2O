@@ -31,6 +31,6 @@ derived_parameters:
   - { id: 0x0805, name: aocs.time_to_mom_70pct, source: ground, units: s, description: "Time until aocs.momentum_saturation_pct reaches 70% (the fine_ready bit-4 / desat-planning threshold) at the current archive slope — AO4" }
   - { id: 0x0806, name: obdh.time_to_buf_full, source: ground, units: s, description: "Worst-case time until an OBDH store (HK/event/alarm buffer fill) reaches 100% at the current archive slope — FS8" }
   - { id: 0x0807, name: ttc.pass_data_capacity_bytes, source: ground, units: bytes, description: "Downlink capacity of the current pass remainder (in contact) or the next predicted pass: active TM tier rate x pass seconds — TC5 input" }
-  - { id: 0x0808, name: prop.catbed_ready_eta, source: ground, units: s, description: "Time until catbed temperature reaches interlocks.catbed_min_c (subsystems/prop.yaml) at the current archive heat-up slope — PR3" }
+  - { id: 0x0808, name: prop.reservoir_ready_eta, source: ground, units: s, description: "Time until the iodine reservoir temperature reaches interlocks.reservoir_min_c (subsystems/prop.yaml) at the current archive warm-up slope — PR3" }
   - { id: 0x0809, name: ttc.pass_fit_ratio, source: ground, units: ratio, description: "G3 verdict, one number: downlink backlog bytes / pass_data_capacity_bytes. >1.0 = will NOT fit in the pass at the active tier — TC5/PL5/FS8" }
   - { id: 0x080A, name: obdh.time_offset_ms, source: ground, units: ms, description: "Measured on-board minus ground clock offset (spacecraft CUC vs sim time), in milliseconds — FS3" }

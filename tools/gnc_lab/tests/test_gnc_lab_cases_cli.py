@@ -99,7 +99,8 @@ def test_od_examples(repo, tmp_path):
     assert r.passed
     assert r.data["manoeuvre"]["mean_a_m"] / 1e3 == pytest.approx(6868.9, abs=0.5)
     h = yaml.safe_load((tmp_path / "out" / "manoeuvre_handoff.yaml").read_text(encoding="utf-8"))
-    assert h["schema"] == "c2o.gnc_lab.manoeuvre_handoff/1" and len(h["manoeuvres"]) == 2
+    assert h["schema"] == "c2o.gnc_lab.manoeuvre_handoff/1" and len(h["manoeuvres"]) == 8      # 0.60 m/s in 0.078 m/s iodine arcs
+    assert max(b["delta_v_m_s"] for b in h["manoeuvres"]) <= 0.078
     assert h["delta_v_total_m_s"] == pytest.approx(r.data["manoeuvre"]["delta_v_total_m_s"])
     # T9 dvbud reads the generated blow-down case (when the dvbud package is present)
     dv_case = tmp_path / "out" / "dvbud_blowdown.yaml"
@@ -110,7 +111,9 @@ def test_od_examples(repo, tmp_path):
         sys.path.insert(0, str(dvb))
         dvc = pytest.importorskip("c2o_dvbud.cases")
         out = dvc.run_case(dv_case)
-        assert len(out.data["burn_times"]) == 2 and out.passed
+        assert len(out.data["burn_times"]) == 8 and out.passed
+        assert out.data["system"]["type"].startswith("electric")
+        assert out.data["burn_times"][0]["t_blowdown_s"] == pytest.approx(1167, rel=0.02)   # ~19.5 min per arc
     p2 = _variant(tmp_path, "eosat1_od_range.yaml", **{"measurements.duration": "6 h"})
     r2 = run_case(p2)
     assert r2.passed and r2.data["n_measurements"] > 100

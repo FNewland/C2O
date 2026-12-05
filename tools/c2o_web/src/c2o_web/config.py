@@ -25,6 +25,7 @@ C2O_WEB_USER_QUOTA_MB          case files + runs per person                50
 C2O_WEB_MAX_RUNS_KEPT          runs kept per person and tool               20
 C2O_WEB_TOOLS                  only these tool keys (space separated)      (all found)
 C2O_EOSAT1                     EOSAT-1 configuration root (read-only)      found by c2o_core
+C2O_WEB_MISSIONS               worked-example mission packages             tools/missions
 =============================  ==========================================  =========
 """
 from __future__ import annotations
@@ -67,6 +68,7 @@ class Config:
     numbers_file: str | None = None
     extra_sys_path: tuple[str, ...] = ()
     extra_read_roots: tuple[str, ...] = ()
+    missions_dir: Path | None = None
     iap_keys: dict | None = field(default=None, repr=False)   # tests inject a JWK set
 
     @classmethod
@@ -94,4 +96,5 @@ class Config:
             only_tools=frozenset(env.get("C2O_WEB_TOOLS", "").split()),
             eosat1_root=env.get("C2O_EOSAT1") or None,
             numbers_file=env.get("C2O_O1_NUMBERS") or None,
+            missions_dir=Path(env["C2O_WEB_MISSIONS"]) if env.get("C2O_WEB_MISSIONS") else None,
         )

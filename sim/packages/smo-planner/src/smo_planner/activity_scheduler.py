@@ -70,7 +70,7 @@ class ActivityScheduler:
             # instance so the conflict checker can see it.
             # `timing.sequence_min_duration_s` is how long the emitted command
             # sequence physically takes (FPA cooler settle, FINE settle, the
-            # dump dwell, the catbed preheat, the desat itself);
+            # dump dwell, the reservoir warm-up, the desat itself);
             # `timing.min_gap_after_s` is how long the NEXT activity has to
             # wait for the spacecraft to be usable again. Both used to live
             # only in prose, so a plan that booked 120 s for a 197 s imaging

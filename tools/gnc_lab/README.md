@@ -33,7 +33,7 @@ package then finds `tools/c2o_core/src` and `tools/adcsbud/src` by itself.
 | Monte Carlo | `montecarlo.campaign`, `child_seeds`, `summary` | one master seed, SeedSequence child seeds recorded per run; percentiles flagged when the sample is too small | support |
 | Verification | `verify.budget_with_mc`, `evaluate`, `empirical_check` | the S4 pointing budget of adcsbud with the Monte Carlo control line; empirical 99.73rd percentile | uses adcsbud (benchmarked summation) |
 | Orbit determination | `od.batch`, `ekf`, `covariance_analysis`, `propagate`, `gauss_newton` | two-body + J2..J4, variational STM, batch weighted least squares, EKF with state noise compensation, GNSS and two-way range | batch solver benchmarked (NIST StRD Misra1a); EKF engineering estimate |
-| Manoeuvre hand-off | `manoeuvre.plan_sma_correction`, `handoff_document`, `dvbud_case` | mean a by orbit averaging, Delta-a = 2 a Delta-v / v, two-burn split, sigma from the OD covariance; the burns also written as a T9 `dvbud` blow-down case (`c2o.dvbud.blowdown/1`) | engineering estimate |
+| Manoeuvre hand-off | `manoeuvre.plan_sma_correction`, `handoff_document`, `dvbud_case` | mean a by orbit averaging, Delta-a = 2 a Delta-v / v, two-burn split or, with `max_burn`, an even train of equal arcs half an orbit apart, sigma from the OD covariance; the burns also written as a T9 `dvbud` blow-down case (`c2o.dvbud.blowdown/1`) | engineering estimate |
 | Simulator export | `export.overlay_from_design`, `check_overlay`, `write` | `aocs.yaml` overlay in the simulator's keys, checked against its schema key list, merged file and config-directory copy | support |
 | Software in the loop | `sil.run_simulator_detumble`, `predict_detumble` | the simulator's AOCS model run in a separate process on the exported file; gnc_lab's prediction for the same case | engineering estimate |
 | Cases and CLI | `cases.run_case`, `c2o-gnc_lab` | YAML in; Markdown, JSON or YAML out; `NUMBERS.md` rows; exit status 1 when a check fails | |
@@ -102,7 +102,7 @@ Common options: `--format md|json|yaml`, `--lang en|fr`, `--eosat1 PATH`, `--out
 | `eosat1_magcal.yaml` | S4 WE5.1 one nadir orbit (Y 1 sigma 68 nT against 65 nT; body Y field RMS 1103 nT) |
 | `eosat1_control.yaml` | S4 Ch 10 gains and margins for every mode; H6 B-dot 2279 s (closed form) and 4086 s (rigid body); Ch 9 dump 1386 s |
 | `eosat1_fine_point.yaml` | FINE_POINT Monte Carlo (8 runs): control 10.5 arcsec, knowledge 4.2 arcsec per cross axis; S4 budget with this line: APE 108 arcsec against 360 arcsec (E2); empirical P99.73 0.010 deg |
-| `eosat1_od_gnss.yaml` | 6 h GNSS batch (formal 0.15 / 0.52 / 0.32 m RIC), EKF, NEES over 20 runs, mean a 6868.91 km (S5 P8.3: 6868.9 km), +1 km plan 0.603 m/s; writes `manoeuvre_handoff.yaml` and `dvbud_blowdown.yaml` (T9 `c2o-dvbud run` gives 11.4 s and 1.73 g per burn) |
+| `eosat1_od_gnss.yaml` | 6 h GNSS batch (formal 0.15 / 0.52 / 0.32 m RIC), EKF, NEES over 20 runs, mean a 6868.91 km (S5 P8.3: 6868.9 km), +1 km plan 0.603 m/s in 8 arcs of 0.075 m/s (`max_burn: 0.078 m/s`, the 20 min iodine arc); writes `manoeuvre_handoff.yaml` and `dvbud_blowdown.yaml` (T9 `c2o-dvbud run` runs it on the iodine system of prop.yaml: about 19.5 min of firing and 0.08 g of iodine per arc) |
 | `eosat1_od_range.yaml` | two-way range from the five `orbit.yaml` stations over 12 h |
 | `eosat1_export.yaml` | overlay for the simulator; SIL detumble: simulator 3764 s, gnc_lab 3774 s |
 

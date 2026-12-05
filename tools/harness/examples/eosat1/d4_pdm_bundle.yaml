@@ -5,11 +5,17 @@ note: >
   electronic loads at their load-shed level, heaters resistive with the worst case at the
   34.0 V over-voltage flag, AOCS line at 12 W (simulation.yaml line_power_w), one bundle of
   N = 18 conductors of 24 AWG, MSFC-STD-3012A derating, 0.5 m one-way run.
+  The prop line keeps the former monopropellant values (14 W, 0.8 A trip) that the table prints.
+  With the iodine EP line of simulation.yaml (82 W, 4.0 A trip) one 24 AWG wire carries 3.14 A,
+  drops 265 mV against the 240 mV allocation and exceeds the 200 C derated rating, so the PFM
+  case (eosat1_harness.yaml) runs that net on three paralleled 24 AWG pairs.
 source: eosat1
 lines: eosat1
 current_model: d4
 aocs_power: line
 length: "0.5 m"
+line_overrides:            # D4 Table 13.4 predates the iodine EP baseline; see the note below the table
+  prop: {power: "14 W", trip: "0.8 A", source: "books/D4 Table 13.4, former LMP-103S module (EOSAT1_IODINE_BASELINE.md)"}
 awg: [24]
 harness_temp: "20 degC"
 drop_allocation: "1 %"

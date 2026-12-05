@@ -6,8 +6,8 @@ unit: m/s
 policy: [eosat1_prop_rule, esa_sre_pa_2011_097]
 capability:
   derive: "rocket_dv(mean(isp_bol, isp_eol), dry + mp, dry)"
-  refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg",
-         isp_bol: "subsystems/prop.yaml:isp_bol_s", isp_eol: "subsystems/prop.yaml:isp_eol_s"}
+  refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "ext:d2.former_prop.propellant_mass_kg",
+         isp_bol: "ext:d2.former_prop.isp_bol_s", isp_eol: "ext:d2.former_prop.isp_eol_s"}
   source: "mean-Isp rocket equation on prop.yaml (Isp 220 -> 196 s, 208 s mean)"
 note: >-
   Lines are the prop.yaml comment block (dV budget re-derived at 513 km, 2026-10-30), as D2

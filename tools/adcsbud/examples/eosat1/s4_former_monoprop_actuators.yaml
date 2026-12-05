@@ -1,0 +1,47 @@
+# FORMER BASELINE (teaching case). Same as eosat1_actuators.yaml except the thrust block,
+# which carries the former 0.33 N monopropellant thruster inline so that S4 Ch. 4's printed
+# thrust-torque numbers (and finding S4-DR-05) stay reproducible until the S4 iodine pass.
+# EOSAT-1 flies an iodine thruster since 2026-12 (docs/compliance/EOSAT1_IODINE_BASELINE.md).
+schema: c2o.adcsbud.actuators/1
+title: EOSAT-1 wheels, magnetorquers, slew and thrust misalignment (books/S4 H4, H5, WE6.1-6.3, Ch. 4 S4-DR-05)
+note: >
+  Wheel data from aocs.yaml reaction_wheels (pyramid 45/135/225/315 deg azimuth, 30 deg elevation);
+  bias 1200 rpm with signs [+,-,+,-]; trigger = most-loaded wheel at 70 % (aocs_basic._h_env_frac).
+  Accumulation rates are books/S4 H4 (RSS bound 3.67, aerodynamic 1.30 mN m s per orbit).
+  Disposal burn: 12.255 kg at the start of disposal, 5.72 m/s per burn (books/S4 Ch. 4).
+period: "94.488 min"
+orbit_altitude: {eosat1: orbit.yaml:altitude_km}
+wheels:
+  geometry: pyramid
+  elevation: "30 deg"
+  azimuths: ["45 deg", "135 deg", "225 deg", "315 deg"]
+  rotor_inertia: {eosat1: aocs.reaction_wheels.rotor_inertia_kgm2}
+  max_speed: {eosat1: aocs.reaction_wheels.max_speed_rpm}
+  max_torque: {eosat1: aocs.reaction_wheels.max_torque_nm}
+  bias_speed: {eosat1: aocs.reaction_wheels.nominal_speed_rpm}
+  bias_signs: [1, -1, 1, -1]
+  trigger_fraction: 0.7
+accumulation:
+  - {name: "RSS bound (H4)", per_orbit: "3.675 mNms", direction: worst}
+  - {name: "RSS bound (H4)", per_orbit: "3.675 mNms", direction: Z}
+  - {name: "aerodynamic only (H4)", per_orbit: "1.30 mNms", direction: worst}
+magnetorquers:
+  max_dipole: {eosat1: aocs.magnetorquers.max_dipole_am2}
+  b0: "31.2 uT"
+  desat_gain_per_s: {eosat1: aocs.magnetorquers.desaturation.gain_per_s}
+  dump_momentum: "20 mNms"
+  dump_field: "30 uT"
+  disturbance_torque: "1.118e-6 N m"
+  sizing_field: "24.7 uT"
+  margin: 2.0
+slews:
+  - {name: "30 deg about Y (WE6.3)", angle: "30 deg", inertia: "0.150 kg m2", axis: Y, rate_max: "0.5 deg/s"}
+thrust:                    # FORMER LMP-103S module (S4 Ch. 4 printed numbers, S4-DR-05)
+  thrust: "0.33 N"
+  offset: {eosat1: prop.thrust_offset_mm}
+  mass: "12.255 kg"
+  delta_v: "5.72 m/s"
+  axis: Y
+  fraction: 0.7
+checks:
+  min_orbits_to_trigger: 1.0

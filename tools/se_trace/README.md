@@ -119,6 +119,18 @@ cached `sim/tools` run (key `exit_status`, 0 = pass).
 folder, no bytecode) and asserts that the tool gives their numbers; `tests/test_cli.py` runs every
 example through the command line with the exit status its content implies.
 
+### Propulsion values of the D2 cases
+
+books/D2 was computed with the LMP-103S blow-down module (0.400 kg, Isp 220 to 196 s, 66.9 m/s
+mean-Isp capability). `prop.yaml` carries the iodine electric thruster since 2026-12-04
+(0.378 kg, 0.80 mN, Isp 1165 s; `docs/compliance/EOSAT1_IODINE_BASELINE.md`) and has no
+`isp_bol_s` or `isp_eol_s` key. The D2 cases read the three former values and the former node
+capacitance from `examples/eosat1/d2_former_prop.yaml`, an extension overlay the tool loads
+with the configuration (`ext:d2.former_prop.*`, tagged `[EXTENSION]` in every source line).
+Five tests in `tests/test_book.py` run D2 analysis scripts that still read the removed keys;
+they are marked expected-to-fail until D2 is revised. A trace on the live thruster uses
+`subsystems/prop.yaml:isp_s` in place of the two former keys.
+
 ## How D2, V1 and D4 call it
 
 ```python

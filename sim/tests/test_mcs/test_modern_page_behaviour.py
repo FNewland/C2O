@@ -51,7 +51,8 @@ requires_node = pytest.mark.skipif(NODE is None, reason="node required")
 # Re-pinned 2026-10-30 (ruling Q33, heading anchors) — see test_classic_untouched.py.
 # Re-pinned 2026-11-28 (PUS-C renumbering, FDYN label); see
 # docs/CHANGES_2026-11_BOOK2_BASELINE.md.
-CLASSIC_SHA = "999066e1709b18b6ddff9c0b3e516b276cd12288998dcdf505ccef8f2343e59e"
+# Re-pinned 2026-12-04 (iodine thruster: classic PROP tab).
+CLASSIC_SHA = "7840704352beb51ce78ba8ef7282c71330e477f014c84ca99edab6c8ee7b88ab"
 
 
 def run_js(snippet: str, tmp_path: Path):
@@ -917,7 +918,7 @@ class TestBitmaskDecoders:
         assert [b["bit"] for b in out["fine"]] == list(range(7))
         assert [b["bit"] for b in out["inhib"]] == list(range(11))
         assert out["fine"][4]["label"].startswith("momentum")
-        assert out["inhib"][0]["label"] == "catbed"
+        assert out["inhib"][0]["label"] == "reservoir cold"
         # long teaching parenthetical stripped from the chip label
         assert "pyramid" not in out["fine"][1]["label"]
 

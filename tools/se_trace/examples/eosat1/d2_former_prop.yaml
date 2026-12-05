@@ -1,0 +1,27 @@
+schema: c2o.eosat1_extensions/1
+# The propulsion values books/D2 was computed with (LMP-103S blow-down module). prop.yaml
+# carries the iodine electric thruster since 2026-12-04 (docs/compliance/EOSAT1_IODINE_BASELINE.md:
+# 0.378 kg iodine, 0.80 mN, Isp 1165 s, capability 354 m/s against a 65.76 m/s budget), and the
+# keys isp_bol_s / isp_eol_s no longer exist there. The D2 cases of this folder read the former
+# values from here, tagged [EXTENSION], until D2 is revised. Nothing here changes a configured value.
+volume: D2
+extensions:
+  - key: d2.former_prop.propellant_mass_kg
+    value: 0.400
+    unit: kg
+    reason: "LMP-103S load of the former monopropellant module (D2 SR-DV-001, mass budget C-1..C-5)"
+    source: "prop.yaml before commit 5cc6af0 (propellant_mass_kg: 0.400); books/D2 NUMBERS.md"
+  - key: d2.former_prop.isp_bol_s
+    value: 220.0
+    unit: s
+    reason: "Beginning-of-life Isp of the former blow-down module (D2 dV capability 66.9 m/s)"
+    source: "prop.yaml before commit 5cc6af0 (isp_bol_s: 220.0)"
+  - key: d2.former_prop.isp_eol_s
+    value: 196.0
+    unit: s
+    reason: "End-of-life Isp of the former blow-down module"
+    source: "prop.yaml before commit 5cc6af0 (isp_eol_s: 196.0)"
+  - key: d2.former_prop.node_capacitance
+    value: 1830
+    reason: "Thermal capacitance (J/K) of the former propulsion node, from which D2 derives the 1.15 kg dry module mass; tcs.yaml now gives 600 J/K for the iodine unit"
+    source: "tcs.yaml before commit 5cc6af0 (network.nodes.prop.capacitance_j_per_k: 1830)"

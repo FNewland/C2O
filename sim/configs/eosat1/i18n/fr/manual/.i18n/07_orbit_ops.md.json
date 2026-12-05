@@ -84,8 +84,8 @@
   },
   {
    "id": "eosat-1-orbit-operations/6-orbit-maintenance",
-   "en_hash": "b43356d5ea55bb3f",
-   "fr_hash": "0cab082dd33433fe"
+   "en_hash": "6d35523412b48d43",
+   "fr_hash": "a147aed660f633d1"
   },
   {
    "id": "eosat-1-orbit-operations/7-imaging-target-planning-for-ocean-currents",
@@ -128,5 +128,5 @@
    "fr_hash": "b9378a4f9643d393"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "4e7294f"
 }

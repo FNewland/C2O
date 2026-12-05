@@ -49,8 +49,8 @@
   },
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-5-reduce-loads-to-match-degraded-power-budget",
-   "en_hash": "cb4fa4ffcb5d72f9",
-   "fr_hash": "e87c37a3b0bbb66b"
+   "en_hash": "34c24b976615b63d",
+   "fr_hash": "80b9b913ff7055be"
   },
   {
    "id": "ctg-009-solar-array-degradation/procedure-steps/step-6-optimise-attitude-for-solar-array-illumination",
@@ -73,5 +73,5 @@
    "fr_hash": "9fabaaead4810851"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

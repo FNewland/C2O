@@ -112,12 +112,12 @@ eps:
     # 0.8 + GPS 1.0 + MTQ/AOCS electronics 2.6) draws ~12 W. Phase C will
     # make this mode-dependent (4/9/15 W) — the budget is sized for 12 W.
     aocs_wheels: 12.0
-    # Phase D: fallback rating for the propulsion line (catbed 12 + valves 2).
-    # Normally UNUSED — EPS bills the live draw the prop model publishes at
-    # 0x0B1B (0 W quiescent, 2 W armed/firing, +12 W while the catbed heater
-    # runs); this constant only applies in reduced harnesses without a prop
-    # model.
-    prop: 14.0
+    # Fallback rating for the propulsion line (iodine thruster: 60 W firing
+    # + 20 W reservoir heater + 2 W PPU). Normally UNUSED — EPS bills the
+    # live draw the prop model publishes at 0x0B1B (2 W PPU with the line
+    # on, 35 W ignition, 60 W firing, +20 W while the reservoir heater runs);
+    # this constant only applies in reduced harnesses without a prop model.
+    prop: 82.0
 
   # Bill heater lines from the ACTUAL heater state published by TCS
   # (0x040A/0x040B) instead of 100 % duty whenever the line is ON — the
@@ -190,7 +190,7 @@ eps:
       htr_bat: 0.5
       htr_obc: 0.3
       aocs_wheels: 0.8
-      prop: 0.8
+      prop: 4.0                # iodine thruster: 82 W / 24 V = 3.4 A worst case
 
   event_thresholds:            # onboard S5 event trigger levels
     soc_low_pct: 20.0
@@ -216,11 +216,10 @@ tcs:
 
 # Phase D — propulsion sim behaviour (hardware sheet: subsystems/prop.yaml).
 prop:
-  # Time acceleration is clamped to this while a burn is FIRING (event
-  # 0x0811 PROP_SPEED_CLAMPED): at 1000x a whole burn fits inside one tick
-  # and the abort-on-attitude-error lesson would be unobservable. A 32 s
-  # burn at 10x is 3.2 s of wall time — fast enough to be usable, slow
-  # enough to be watched.
+  # Time acceleration is clamped to this during IGNITION and FIRING (event
+  # 0x0811 PROP_SPEED_CLAMPED): at 1000x a whole 20-min arc fits inside two
+  # ticks and the abort-on-attitude-error lesson would be unobservable. A
+  # 20-min arc at 10x is 2 min of wall time, slow enough to be watched.
   max_speed_during_burn: 10.0
   # Teaching override: scenarios may permit arming/burning in eclipse.
   allow_eclipse_burn: false

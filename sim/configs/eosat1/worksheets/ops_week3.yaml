@@ -1193,8 +1193,8 @@ worksheets:
   - id: q49
     kind: text
     text:
-      en: State (prop.state 0x0B00; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT)
-      fr: État (prop.state 0x0B00 ; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT)
+      en: State (prop.state 0x0B00; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT, 4 IGNITION)
+      fr: État (prop.state 0x0B00 ; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT, 4 IGNITION)
     section:
       en: 5.1.7 Propulsion
       fr: 5.1.7 Propulsion
@@ -1208,23 +1208,23 @@ worksheets:
   - id: q50
     kind: text
     text:
-      en: Tank pressure (prop.tank_pressure 0x0B01, bar)
-      fr: Pression du réservoir (prop.tank_pressure 0x0B01, bar)
+      en: Iodine reservoir temperature (prop.tank_temp 0x0B04, °C)
+      fr: Température du réservoir d'iode (prop.tank_temp 0x0B04, °C)
     section:
       en: 5.1.7 Propulsion
       fr: 5.1.7 Propulsion
     where:
     - tool: mcs
       page: prp
-      param: '0x0B01'
+      param: '0x0B04'
       label:
-        en: MCS › PRP › prop.tank_pressure (0x0B01)
-        fr: MCS › PRP › prop.tank_pressure (0x0B01)
+        en: MCS › PRP › prop.tank_temp (0x0B04)
+        fr: MCS › PRP › prop.tank_temp (0x0B04)
   - id: q51
     kind: text
     text:
-      en: Propellant (prop.propellant_mass 0x0B02, g)
-      fr: Ergol (prop.propellant_mass 0x0B02, g)
+      en: Iodine (prop.propellant_mass 0x0B02, g)
+      fr: Iode (prop.propellant_mass 0x0B02, g)
     section:
       en: 5.1.7 Propulsion
       fr: 5.1.7 Propulsion
@@ -1253,10 +1253,10 @@ worksheets:
   - id: q53
     kind: text
     text:
-      en: Bits set (b0 catbed, b1 tank P, b2 propellant, b3 AOCS mode, b4 att err, b5 SoC, b6 phase, b7
-        eclipse, b8 valves, b9 inhibit latched, b10 no burn loaded)
-      fr: Bits levés (b0 lit catalytique, b1 pression réservoir, b2 ergol, b3 mode SCAO, b4 erreur d'attitude,
-        b5 SoC, b6 phase, b7 éclipse, b8 vannes, b9 inhibition verrouillée, b10 aucune poussée chargée)
+      en: Bits set (b0 reservoir cold, b1 reservoir hot, b2 iodine, b3 AOCS mode, b4 att err, b5 SoC,
+        b6 phase, b7 eclipse, b8 neutraliser, b9 inhibit latched, b10 no burn loaded)
+      fr: Bits levés (b0 réservoir froid, b1 réservoir chaud, b2 iode, b3 mode SCAO, b4 erreur d'attitude,
+        b5 SoC, b6 phase, b7 éclipse, b8 neutraliseur, b9 inhibition verrouillée, b10 aucune poussée chargée)
     section:
       en: 5.1.7 Propulsion
       fr: 5.1.7 Propulsion
@@ -5043,10 +5043,10 @@ worksheets:
     kind: check
     text:
       en: '5. OBC heater circuit, line first: record eps.pl_htr_obc (0x0116); EPS_POWER_ON(line_index=6);
-        HEATER_OBC(on=1), then HEATER_OBC(on=0) (func 41 — not 42, the thruster catbed heater); HEATER_AUTO_MODE(circuit=1)'
+        HEATER_OBC(on=1), then HEATER_OBC(on=0) (func 41 — not 42, the iodine reservoir heater); HEATER_AUTO_MODE(circuit=1)'
       fr: '5. Circuit du réchauffeur OBC, ligne d''abord : consigner eps.pl_htr_obc (0x0116) ; EPS_POWER_ON(line_index=6)
-        ; HEATER_OBC(on=1), puis HEATER_OBC(on=0) (func 41 — et non 42, le réchauffeur du lit catalytique
-        du propulseur) ; HEATER_AUTO_MODE(circuit=1)'
+        ; HEATER_OBC(on=1), puis HEATER_OBC(on=0) (func 41 — et non 42, le réchauffeur du réservoir d''iode)
+        ; HEATER_AUTO_MODE(circuit=1)'
     hint:
       en: eps.pl_htr_obc = 1 within 5 s; ON and OFF acknowledged; tcs.temp_obc (0x0406) stable or rising
         over 2 min; the line stays ON under its thermostat

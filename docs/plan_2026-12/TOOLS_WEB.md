@@ -36,6 +36,7 @@ privacy and retention model this follows).
 |---|---|---|
 | `/` | Tool index along the chain | signed in |
 | `/<tool>` | One tool. `<tool>` is the name after `c2o-` (`thermnet`, `se_trace`, `ait_kit`, …). `/<tool>/` and `/<tool-with-hyphens>` redirect to it | signed in |
+| `/missions`, `/<tool>/example`, `/<tool>/compare` | The worked example: the thread, each tool's step, my case against the example's (`WORKED_EXAMPLE.md`) | signed in |
 | `/admin` | Instructors: usage counts, queue, limits | instructors |
 | `/healthz` | Load-balancer health check | none |
 | `/static/<file>` | The pages' CSS and JavaScript (four files, allowlisted) | none |

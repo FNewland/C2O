@@ -75,11 +75,11 @@ not the plan.
 **LABEL:** `STEP-5B`
 **Note:** Only if the margin is still insufficient after STANDBY.
 **TC:** `PAYLOAD_SET_MODE(mode=0)` (Service 8, Subtype 1, func_id 26) — full payload shutdown
-**Note:** The thruster catbed heater is `HEATER_THRUSTER` (func 42, argument
+**Note:** The iodine reservoir heater is `HEATER_THRUSTER` (func 42, argument
 `on` only — there is no `circuit` argument on this command). Send it only if
 no manoeuvre is planned; `HEATER_CONTROL` is an alias of HEATER_BATTERY and
 would have switched the wrong circuit.
-**TC:** `HEATER_THRUSTER(on=0)` (Service 8, Subtype 1, func_id 42) — catbed heater off
+**TC:** `HEATER_THRUSTER(on=0)` (Service 8, Subtype 1, func_id 42) — reservoir heater off
 **Verify:** `eps.power_cons` (0x0106) — recompute margin with reduced loads
 **GO/NO-GO:** Power margin is positive with at least 3W reserve — proceed
 

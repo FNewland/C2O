@@ -65,7 +65,7 @@ Notes.
 | 8 | Routed length | L-shaped trunk by hand; straight-line lower bound on 200 random pairs | exact / bound holds | `test_harness_routing.py::test_l_shaped_trunk_by_hand` |
 | 9 | S3 Table 10.2 | books/S3 analysis/ch10_harness.py imported read-only | rel. 1e-12 | `test_harness_lines.py::test_s3_example_reproduces_table_10_2` |
 | 10 | D4 Table 13.4 and derating | books/D4 analysis/ch13_harness.py imported read-only | rel. 1e-12, same lines over the rating | `test_harness_lines.py::test_d4_example_reproduces_table_13_4` |
-| 11 | Conductor count | count from the net list of the case file | equal (69) | `test_harness_case.py::test_conductor_count_from_the_net_list` |
+| 11 | Conductor count | count from the net list of the case file | equal (73) | `test_harness_case.py::test_conductor_count_from_the_net_list` |
 | 12 | Drop and conductor mass | I R' L summed by hand; NIST Table 12 kg/km x length | rel. 1e-12 / 5e-3 | `test_harness_case.py::test_drop_and_conductor_mass_by_hand` |
 | 13 | Total routed length | WireViz 0.4.1 BOM (external GPL program): quantity x wire count | within 0.01 m | `test_harness_case.py::test_wireviz_bom_is_a_second_route_for_lengths` |
 | 14 | AIT test counts and DWV level | formulas from NASA-STD-8739.4A 18.3 and V1-X19 | exact | `test_harness_case.py::test_ait_tables_counts_levels_and_continuity` |
@@ -82,11 +82,11 @@ Notes.
 | D4 T13.4 | Trip / I28 payload; trip / worst propulsion | 12.73; 1.49 | 12.73; 1.49 | same |
 | D4 T13.2 | 24 AWG, N = 18, 200 / 150 C wire | 2.35 / 1.53 A | 2.35 / 1.53 A | same |
 | V1 C8.7 | AWG 24 copper, rho 1.72e-8 | 84.0 mohm/m | 84.0 mohm/m | benchmarks/v1-c8-7-awg24.yaml |
-| new | EOSAT-1 harness: units / nets / conductors / shields / connectors | - | 15 / 26 / 69 / 19 / 22 | examples/eosat1/eosat1_harness.yaml |
-| new | Total routed conductor length; largest bundle | - | 20.85 m; N = 29 | same |
-| new | Harness mass (engineering estimate) | - | 0.154 kg | same |
+| new | EOSAT-1 harness: units / nets / conductors / shields / connectors | - | 15 / 26 / 73 / 19 / 22 | examples/eosat1/eosat1_harness.yaml |
+| new | Total routed conductor length; largest bundle | - | 22.00 m; N = 29 | same |
+| new | Harness mass (engineering estimate) | - | 0.158 kg | same |
 | new | Worst power drop / allocation | - | 0.34 | same |
-| new | Harness test rows: continuity / DWV / IR / bond / isolation | - | 88 / 88 / 88 / 16 / 15 | same |
+| new | Harness test rows: continuity / DWV / IR / bond / isolation | - | 92 / 92 / 92 / 16 / 15 | same |
 | new | DWV test level | - | 707 V dc [TO CONFIRM] | same |
 
 ## 4. Findings for the volume owners

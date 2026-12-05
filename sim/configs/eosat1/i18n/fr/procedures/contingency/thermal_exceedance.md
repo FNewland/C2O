@@ -56,7 +56,7 @@ dans les cas chauds) et surveille la tendance de température jusqu'au retour de
 **TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41)
 **TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 1) — `tcs.htr_obc` : le SID 3 n'est périodique que toutes les 60 s : lire la valeur que ce contrôle utilise
 **Verify:** `tcs.htr_obc` (0x040B) = 1 (ON) en 5 s
-**Verify:** `eps.power_cons` (0x0106) augmente de la consommation attendue du réchauffeur (8 / 4 / 12 W : batterie / OBC / lit catalytique du propulseur)
+**Verify:** `eps.power_cons` (0x0106) augmente de la consommation attendue du réchauffeur (8 / 4 / 20 W : batterie / OBC / réservoir d'iode)
 **GO/NO-GO:** Réchauffeur confirmé actif et bilan de puissance tenable — passer à la surveillance
 
 ### Étape 2B — Cas chaud : réduire la charge thermique de la zone concernée

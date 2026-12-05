@@ -13,7 +13,7 @@ Le sous-système de contrôle thermique (TCS) maintient tous les composants du s
 plages de température admissibles pendant toute la mission. EOSAT-1 recourt à un contrôle thermique
 passif (revêtements de surface, cellules solaires fixées sur la structure, radiateur nadir isolé pour l'imageur
 et emplacement de chaque équipement), complété par trois réchauffeurs régulés par thermostat : batterie (8 W), OBC
-(4 W) et lit catalytique du propulseur (12 W). La température de chaque équipement suit la puissance qu'il
+(4 W) et réservoir d'iode du propulseur (20 W). La température de chaque équipement suit la puissance qu'il
 dissipe ; le satellite se refroidit donc en mode survie et lors d'un délestage. Le refroidisseur du plan focal
 (FPA) est géré dans le cadre du sous-système charge utile.
 
@@ -73,8 +73,9 @@ commandes sol si les températures approchent des limites rouges.
 (`HEATER_OBC`, S8 fonction 41 ; état `htr_obc` 0x040B ; 4 W sur la ligne PDM 6 ; thermostat ON -10 °C /
 OFF -5 °C) est un réchauffeur de survie : la dissipation propre de l'OBC le maintient bien au-dessus de -10 °C en
 exploitation nominale et en mode survie, et le réchauffeur intervient lors d'un délestage prolongé ou d'une survie en
-saison froide. Il dispose d'environ 7 K d'autorité (4 W sur le support de 0,6 W/K de la pile électronique). Le réchauffeur du lit catalytique du propulseur (`HEATER_THRUSTER`, S8 fonction 42 ;
-état 0x041B ; 12 W sur la ligne `prop`) préchauffe le propulseur avant une manœuvre.
+saison froide. Il dispose d'environ 7 K d'autorité (4 W sur le support de 0,6 W/K de la pile électronique). Le réchauffeur du réservoir d'iode (`HEATER_THRUSTER`, S8 fonction 42 ;
+état 0x041B ; 20 W sur la ligne `prop`) porte le réservoir à 80 C (environ 12 min) avant un
+arc de manœuvre ; HEATER_AUTO_MODE circuit 2 maintient ensuite 85/95 C.
 
 ### 3.2 Orientation au service du contrôle thermique passif {#32-orientation-for-passive-thermal-control}
 

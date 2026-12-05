@@ -67,7 +67,7 @@ state through the reboot. The boot loader will apply safe defaults on restart.
 **TC:** `OBC_REBOOT` (Service 8, Subtype 1, func_id 52) --- command an OBC reboot
 **Note:** Was `FUNC_PERFORM func_id=42`. S8 func 42 is `HEATER_THRUSTER` — the
 "reboot the OBC" step of the OBC REBOOT emergency card would have toggled the
-thruster catbed heater and left the OBC running.
+iodine reservoir heater and left the OBC running.
 **Action:** The OBC will immediately halt the running application, reset the processor,
 and enter the boot loader. All volatile memory is cleared. The boot loader will perform
 a power-on self-test (POST) and then load the application image from the designated

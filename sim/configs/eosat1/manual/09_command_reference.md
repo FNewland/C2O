@@ -2,7 +2,7 @@
 
 **Document ID:** EOSAT1-UM-REF-010  
 **Issue:** 2.0  
-**Source revision:** `tc_catalog.yaml@ecb398e3af97`  
+**Source revision:** `tc_catalog.yaml@29cdb693912b`  
 **Classification:** UNCLASSIFIED — Mission Operations
 
 > **GENERATED FILE — DO NOT EDIT BY HAND.**  
@@ -199,9 +199,9 @@
 | `PROP_SET_BURN` | S8.1 | 110 (0x6E) | 11 | dv_m_s, direction, mode, t_start_cuc | critical |
 | `PROP_EXECUTE` | S8.1 | 111 (0x6F) | 1 | — | nominal |
 | `PROP_ABORT` | S8.1 | 112 (0x70) | 1 | — | nominal |
-| `PROP_ISO_OPEN` | S8.1 | 113 (0x71) | 2 | branch | nominal |
-| `PROP_ISO_CLOSE` | S8.1 | 114 (0x72) | 2 | branch | nominal |
-| `PROP_SET_LIMITS` | S8.1 | 115 (0x73) | 17 | att_err_max_deg, p_min_bar, catbed_max_c, t_burn_max_s | nominal |
+| `PROP_NEUT_SELECT` | S8.1 | 113 (0x71) | 2 | branch | nominal |
+| `PROP_SET_THRUST_MODE` | S8.1 | 114 (0x72) | 2 | mode | nominal |
+| `PROP_SET_LIMITS` | S8.1 | 115 (0x73) | 17 | att_err_max_deg, reservoir_min_c, reservoir_max_c, t_burn_max_s | nominal |
 | `PROP_INHIBIT_SET` | S8.1 | 116 (0x74) | 2 | on | nominal |
 | `PROP_INHIBIT_CLR` | S8.1 | 117 (0x75) | 3 | key | nominal |
 | `PROP_GET_STATUS` | S8.1 | 118 (0x76) | 1 | — | nominal |
@@ -1152,7 +1152,7 @@ Example: `29 00`  (on=0)
 
 **S8.1** · func_id **42** (0x2A) · 2 data byte(s)
 
-Thruster heater on/off
+Iodine reservoir heater on/off (20 W warm-up to >= 80 C, about 12 min; switch off after each arc)
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -1860,7 +1860,7 @@ Example: `6B`
 
 **S8.1** · func_id **108** (0x6C) · 3 data byte(s) · CRITICAL · position `propulsion` · readback prop.state (0x0B00)
 
-Arm the propulsion system (two-step: requires PROP_SET_BURN within 300 s and the arm code). Runs all interlocks — catbed >= 180 C, tank pressure band, propellant, AOCS mode/att error, SoC, phase, eclipse, valves; each failure returns a distinct S1(8) code and its bit in 0x0B15.
+Arm the propulsion system (two-step: requires PROP_SET_BURN within 300 s and the arm code). Runs all interlocks — iodine reservoir 80-110 C, usable iodine, AOCS mode/att error, SoC, phase, eclipse, neutraliser; each failure returns a distinct S1(8) code and its bit in 0x0B15.
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
@@ -1874,7 +1874,7 @@ Example: `6C A5 C3`  (arm_code=42435)
 
 **S8.1** · func_id **109** (0x6D) · 1 data byte(s) · position `propulsion`
 
-ARMED -> SAFED; closes the flow-control valve, leaves latch valves
+ARMED -> SAFED; during IGNITION or FIRING it aborts (reason 6)
 
 *No arguments.*
 
@@ -1884,11 +1884,11 @@ Example: `6D`
 
 **S8.1** · func_id **110** (0x6E) · 11 data byte(s) · CRITICAL · position `propulsion` · readback prop.burn_dv_cmd (0x0B0E)
 
-Load a manoeuvre: delta-V magnitude, direction and cut-off mode. The sim publishes the predicted burn duration (0x0B10) for FDS cross-check before arming. Must precede PROP_ARM by <= 300 s.
+Load a manoeuvre arc: delta-V magnitude, direction and cut-off mode. The sim publishes the predicted firing duration (0x0B10, excluding the 60 s ignition) for FDS cross-check before arming. One 20-min N1 arc is 0.078 m/s. Must precede PROP_ARM by <= 300 s.
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
-| `dv_m_s` | float32 | 1 | m/s | raw = eng | 0.01 … 20.0 | 0.85 |
+| `dv_m_s` | float32 | 1 | m/s | raw = eng | 0.001 … 0.5 | 0.078 |
 | `direction` | uint8 | 5 | — | enumerated | — | 0 |
 | `mode` | uint8 | 6 | — | enumerated | — | 1 |
 | `t_start_cuc` | uint32 | 7 | s(CUC) | raw = eng | — | 0 |
@@ -1907,18 +1907,18 @@ Load a manoeuvre: delta-V magnitude, direction and cut-off mode. The sim publish
 | 0 | `OPEN_LOOP` | Timed burn |
 | 1 | `DV_CUTOFF` | Closed-loop dv cut-off (accelerometer-integrated within this burn only) |
 
-- `dv_m_s` — Delta-V magnitude, m/s (0 < dv <= 20; checked against 0x0B0C remaining)
+- `dv_m_s` — Delta-V magnitude, m/s (0 < dv <= 0.5; checked against 0x0B0C remaining). 0.078 m/s = one 20-min N1 arc
 - `direction` — 0=prograde (+X body, nominal nadir attitude), 1=retrograde (requires 180-deg yaw / INERTIAL hold)
 - `mode` — 0=open-loop timed, 1=closed-loop dv cut-off (accelerometer-integrated within this burn only)
 - `t_start_cuc` — Burn start CUC (0 = fire on PROP_EXECUTE; normally S11 time-tagged per NOM-004)
 
-Example: `6E 3F 59 99 9A 00 01 00 00 00 00`  (dv_m_s=0.85, direction=0, mode=1, t_start_cuc=0)
+Example: `6E 3D 9F BE 77 00 01 00 00 00 00`  (dv_m_s=0.078, direction=0, mode=1, t_start_cuc=0)
 
 #### PROP_EXECUTE
 
 **S8.1** · func_id **111** (0x6F) · 1 data byte(s) · position `propulsion`
 
-ARMED -> FIRING. Rejected (S1.8) when not ARMED. Normally delivered by the S11 time-tagged schedule (NOM-004 step 3).
+ARMED -> IGNITION (60 s: neutraliser, RF discharge, grid HV) -> FIRING. Rejected (S1.8) when not ARMED. Normally delivered by the S11 time-tagged schedule (NOM-004 step 3).
 
 *No arguments.*
 
@@ -1928,21 +1928,21 @@ Example: `6F`
 
 **S8.1** · func_id **112** (0x70) · 1 data byte(s) · position `propulsion`
 
-FIRING -> SAFED immediately; closes the FCV and latches abort_reason (0x0B14). Partial delta-V already delivered still perturbs the orbit.
+IGNITION or FIRING -> SAFED immediately (beam and HV off) and latches abort_reason (0x0B14). Partial delta-V already delivered still perturbs the orbit.
 
 *No arguments.*
 
 Example: `70`
 
-#### PROP_ISO_OPEN
+#### PROP_NEUT_SELECT
 
-**S8.1** · func_id **113** (0x71) · 2 data byte(s) · position `propulsion` · readback prop.latch_a_state (0x0B06)
+**S8.1** · func_id **113** (0x71) · 2 data byte(s) · position `propulsion` · readback prop.neut_select (0x0B1D)
 
-Open latch-valve branch(es)
+Select the filament neutraliser used at the next ignition (refused while firing or if that neutraliser has failed) — CTG-028 neutraliser-fault step
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
-| `branch` | uint8 | 1 | — | enumerated | — | 2 |
+| `branch` | uint8 | 1 | — | enumerated | — | 0 |
 
 *`branch` values:*
 
@@ -1950,53 +1950,51 @@ Open latch-valve branch(es)
 |---|---|---|
 | 0 | `A` |  |
 | 1 | `B` |  |
-| 2 | `BOTH` |  |
 
-- `branch` — 0=A, 1=B, 2=both
+- `branch` — 0=neutraliser A, 1=neutraliser B
 
-Example: `71 02`  (branch=2)
+Example: `71 00`  (branch=0)
 
-#### PROP_ISO_CLOSE
+#### PROP_SET_THRUST_MODE
 
-**S8.1** · func_id **114** (0x72) · 2 data byte(s) · position `propulsion` · readback prop.latch_a_state (0x0B06)
+**S8.1** · func_id **114** (0x72) · 2 data byte(s) · position `propulsion` · readback prop.thrust_est (0x0B09)
 
-Close latch-valve branch(es) — CTG-028 step 2 isolates 'both branches' (branch=2)
+Thrust-locked operating point for the next arc: N1 0.8 mN at 60 W, or LOW 0.35 mN at 50 W (refused while firing)
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
-| `branch` | uint8 | 1 | — | enumerated | — | 2 |
+| `mode` | uint8 | 1 | — | enumerated | — | 0 |
 
-*`branch` values:*
+*`mode` values:*
 
 | Value | Label | Meaning |
 |---|---|---|
-| 0 | `A` |  |
-| 1 | `B` |  |
-| 2 | `BOTH` |  |
+| 0 | `N1` | 0.8 mN, 60 W |
+| 1 | `LOW` | 0.35 mN, 50 W |
 
-- `branch` — 0=A, 1=B, 2=both
+- `mode` — 0=N1 (0.8 mN, 60 W), 1=LOW (0.35 mN, 50 W)
 
-Example: `72 02`  (branch=2)
+Example: `72 00`  (mode=0)
 
 #### PROP_SET_LIMITS
 
 **S8.1** · func_id **115** (0x73) · 17 data byte(s) · position `propulsion`
 
-Reconfigure the on-board burn-abort thresholds (also the FDIR configuration hook)
+Reconfigure the on-board firing-abort thresholds (also the FDIR configuration hook)
 
 | Argument | Type | Offset | Unit | Raw ↔ engineering | Range | Default |
 |---|---|---|---|---|---|---|
 | `att_err_max_deg` | float32 | 1 | deg | raw = eng | 0.1 … 10.0 | 2.0 |
-| `p_min_bar` | float32 | 5 | bar | raw = eng | 1.0 … 22.0 | 4.0 |
-| `catbed_max_c` | float32 | 9 | degC | raw = eng | 200.0 … 500.0 | 350.0 |
-| `t_burn_max_s` | float32 | 13 | s | raw = eng | 10.0 … 600.0 | 300.0 |
+| `reservoir_min_c` | float32 | 5 | degC | raw = eng | 50.0 … 100.0 | 75.0 |
+| `reservoir_max_c` | float32 | 9 | degC | raw = eng | 90.0 … 113.0 | 110.0 |
+| `t_burn_max_s` | float32 | 13 | s | raw = eng | 60.0 … 7200.0 | 1800.0 |
 
-- `att_err_max_deg` — Abort when 0x0217 exceeds this during a burn (default 2.0)
-- `p_min_bar` — Abort below this feed pressure (default 4.0)
-- `catbed_max_c` — Abort above this catbed temperature (default 350)
-- `t_burn_max_s` — Burn watchdog timeout (default 300)
+- `att_err_max_deg` — Abort when 0x0217 exceeds this during ignition or firing (default 2.0)
+- `reservoir_min_c` — Abort below this iodine reservoir temperature: flow too low (default 75)
+- `reservoir_max_c` — Abort above this reservoir temperature; iodine melts at 113.7 C (default 110)
+- `t_burn_max_s` — Firing watchdog timeout (default 1800)
 
-Example: `73 40 00 00 00 40 80 00 00 43 AF 00 00 43 96 00 00`  (att_err_max_deg=2.0, p_min_bar=4.0, catbed_max_c=350.0, t_burn_max_s=300.0)
+Example: `73 40 00 00 00 42 96 00 00 42 DC 00 00 44 E1 00 00`  (att_err_max_deg=2.0, reservoir_min_c=75.0, reservoir_max_c=110.0, t_burn_max_s=1800.0)
 
 #### PROP_INHIBIT_SET
 
@@ -2037,7 +2035,7 @@ Example: `75 A5 C3`  (key=42435)
 
 **S8.1** · func_id **118** (0x76) · 1 data byte(s) · position `propulsion`
 
-On-demand propulsion status report -> TM(8,2): state, tank pressure, propellant, catbed, dv remaining, inhibit mask, abort reason
+On-demand propulsion status report -> TM(8,2): state, iodine vapour pressure (kPa), iodine (g), reservoir temperature (C), dv remaining, inhibit mask, abort reason
 
 *No arguments.*
 
@@ -3667,11 +3665,11 @@ The console's QUICK COMMANDS panel is generated from the same catalogue: each bu
 | PAYLOAD | Filter CLEAR | `PAYLOAD_SELECT_FILTER` | position=0 | `5C 00` |
 | PAYLOAD | Catalog Req | `PAYLOAD_GET_IMAGE_CATALOG` | — | `20` |
 | PAYLOAD | Xfer scene 1 | `PAYLOAD_INITIATE_TRANSFER` | scene_id=1 | `5E 00 01` |
-| PROPULSION | Catbed Preheat ON | `HEATER_THRUSTER` | on=1 | `2A 01` |
-| PROPULSION | Catbed Preheat OFF | `HEATER_THRUSTER` | on=0 | `2A 00` |
-| PROPULSION | Iso Valves OPEN | `PROP_ISO_OPEN` | branch=2 | `71 02` |
-| PROPULSION | Iso Valves CLOSE | `PROP_ISO_CLOSE` | branch=2 | `72 02` |
-| PROPULSION | Load Burn 0.85 m/s pro | `PROP_SET_BURN` | dv_m_s=0.85, direction=0, mode=1, t_start_cuc=0 | `6E 3F 59 99 9A 00 01 00 00 00 00` |
+| PROPULSION | Reservoir Warm-up ON | `HEATER_THRUSTER` | on=1 | `2A 01` |
+| PROPULSION | Reservoir Warm-up OFF | `HEATER_THRUSTER` | on=0 | `2A 00` |
+| PROPULSION | Neutraliser A | `PROP_NEUT_SELECT` | branch=0 | `71 00` |
+| PROPULSION | Neutraliser B | `PROP_NEUT_SELECT` | branch=1 | `71 01` |
+| PROPULSION | Load Arc 0.078 m/s pro | `PROP_SET_BURN` | dv_m_s=0.078, direction=0, mode=1, t_start_cuc=0 | `6E 3D 9F BE 77 00 01 00 00 00 00` |
 | PROPULSION | ARM (step 2 of 2) | `PROP_ARM` | arm_code=42435 | `6C A5 C3` |
 | PROPULSION | DISARM | `PROP_DISARM` | — | `6D` |
 | PROPULSION | EXECUTE BURN | `PROP_EXECUTE` | — | `6F` |

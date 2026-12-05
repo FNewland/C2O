@@ -34,7 +34,7 @@ ROUTES = [
      "test_harness_lines.py::test_s3_example_reproduces_table_10_2"),
     ("D4 Table 13.4 and derating", "books/D4 analysis/ch13_harness.py imported read-only", "rel. 1e-12, same lines over the rating",
      "test_harness_lines.py::test_d4_example_reproduces_table_13_4"),
-    ("Conductor count", "count from the net list of the case file", "equal (69)",
+    ("Conductor count", "count from the net list of the case file", "equal (73)",
      "test_harness_case.py::test_conductor_count_from_the_net_list"),
     ("Drop and conductor mass", "I R' L summed by hand; NIST Table 12 kg/km x length", "rel. 1e-12 / 5e-3",
      "test_harness_case.py::test_drop_and_conductor_mass_by_hand"),

@@ -103,8 +103,9 @@ EXPECTED_S8_FUNCS = {
     # (42) watched with PROP_GET_STATUS (118), the mode re-asserted at ARM
     # time (0), set burn / arm / execute / disarm (110/108/111/109), valves
     # closed (114), heater off (42).
-    "orbit_manoeuvre": [19, 0, 113, 42, 118, 118, 118, 118, 0,
-                        110, 108, 111, 109, 114, 42],
+    # Iodine thruster (2026-12): warm-up, thermostat hold, one arc.
+    "orbit_manoeuvre": [19, 0, 42, 118, 118, 45, 0,
+                        110, 108, 111, 118, 118, 118, 109, 42],
 }
 
 

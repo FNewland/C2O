@@ -56,7 +56,7 @@ for hot cases), and monitors the temperature trend until the zone returns within
 **TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41)
 **TC:** `GET_PARAM(param_id=0x040B)` (Service 20, Subtype 1) — `tcs.htr_obc`: SID 3 is periodic only every 60 s, so fetch the value this check reads
 **Verify:** `tcs.htr_obc` (0x040B) = 1 (ON) within 5s
-**Verify:** `eps.power_cons` (0x0106) increases by expected heater draw (8 / 4 / 12 W: battery / OBC / thruster catbed)
+**Verify:** `eps.power_cons` (0x0106) increases by expected heater draw (8 / 4 / 20 W: battery / OBC / iodine reservoir)
 **GO/NO-GO:** Heater confirmed active and power budget can sustain — proceed to monitoring
 
 ### Step 2B — Hot Case: Reduce Thermal Load in Affected Zone

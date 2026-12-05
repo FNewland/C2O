@@ -194,9 +194,11 @@ ground-planned burns of the propulsion module (see §6).
 
 ## 6. Orbit Maintenance {#6-orbit-maintenance}
 
-EOSAT-1 carries a 1U green-monopropellant blowdown module (0.400 kg LMP-103S, ~67 m/s total delta-V;
-S8 funcs 108–118) for debris-avoidance manoeuvres, limited drag make-up and the end-of-life
-disposal burn (ruling Q3 as amended, 2026-10-30).
+EOSAT-1 carries an NPT30-I2-class iodine gridded-ion thruster (0.378 kg of solid iodine,
+0.80 mN at 60 W, design Isp 1165 s, ~354 m/s total delta-V; S8 funcs 108–118) for
+debris-avoidance manoeuvres, limited drag make-up and the end-of-life disposal (ruling Q3 as
+amended, 2026-10-30). Every manoeuvre is flown as 20-min low-thrust arcs of 0.078 m/s, one
+per orbit, in sunlight.
 
 **Orbital Decay Characteristics:**
 
@@ -205,21 +207,22 @@ disposal burn (ruling Q3 as amended, 2026-10-30).
 | Drag Area             | ~0.07 m² (C_D = 2.2)         |
 | Ballistic Coefficient | 77.9 kg/m² (`subsystems/prop.yaml`) |
 | Natural Decay         | ~5 years (mean solar activity), ~14 years (solar minimum) from 513 km (`subsystems/prop.yaml`) |
-| Disposal              | Perigee-lowering burn to 390 km, 34.3 m/s in six retrograde burns (NOM-014); re-entry in ~1.5 years (mean) and ~4.2 years (solar minimum), inside the 5-year rule |
+| Disposal              | Perigee lowering to 390 km, 35.6 m/s in ~460 retrograde arcs over ~30 days (NOM-014); re-entry in ~1.5 years (mean) and ~4.2 years (solar minimum), inside the 5-year rule |
 
 Natural decay alone does not meet the 5-year disposal rule at solar minimum. The figures come
 from integrating the drag decay with the CIRA-72 exponential atmosphere (mean activity) and
 0.35 times it (solar minimum), the method and scaling of the original propulsion sizing; the
-earlier "1.7–4.8 years" was computed at the retired 450 km altitude. The disposal burn is part
-of the delta-V budget (64.1 m/s required against 66.9 m/s), so at least 38 m/s must stay in
-reserve for it.
+earlier "1.7–4.8 years" was computed at the retired 450 km altitude. The disposal is part of
+the delta-V budget (65.8 m/s required against ~354 m/s of iodine capability), so at least
+40 m/s, 170 h of firing life and 500 firing cycles must stay in reserve for it.
 
 **Operational Implications:**
 
 1. **Limited Orbit Correction Capability:** A single thruster supports drag make-up and the
-   disposal burn within the delta-V budget (`subsystems/prop.yaml`). Plane changes are out of scope.
+   disposal within the delta-V budget (`subsystems/prop.yaml`). The limits are power (60 W of
+   firing), firing life and cycles, not iodine. Plane changes are out of scope.
 2. **Altitude Monitoring:** Continuous GPS-based altitude tracking is essential for:
-   - Planning the end-of-life disposal burn and predicting re-entry
+   - Planning the end-of-life disposal arcs and predicting re-entry
    - Accurate ground track prediction (critical for imaging target planning)
    - Early warning of anomalous decay (potential sign of atmosphere disturbance event)
 3. **Mission Planning:** All payload scheduling, imaging window availability, and contact

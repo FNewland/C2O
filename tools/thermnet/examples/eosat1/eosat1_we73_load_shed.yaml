@@ -9,7 +9,7 @@ note: >
   to the next within 1e-3 K and the single-orbit duty alternates between 51.9 % and
   53.6 %. The book's 53.6 % is the 80th (last) orbit of such a run; this case reproduces it with the same
   stopping rule and also reports the duty averaged over the last 20 orbits.
-network: eosat1
+network: networks/s2_tcs_network.yaml      # the network S2 prints; 'eosat1' reads the live tcs.yaml (iodine thruster)
 orbit: {from: eosat1, beta: "-30.44 deg", n_phase: 720}
 environment: cold
 attitude: tumble

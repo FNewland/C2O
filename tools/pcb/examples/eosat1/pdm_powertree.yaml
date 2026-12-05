@@ -87,9 +87,13 @@ elements:
   - name: prop
     type: load
     from: L_PROP
-    power: {eosat1: "simulation.yaml:eps.line_power_w.prop", unit: W}
+    # D4 Tables 9.2 and 10.2 print the former monopropellant line (14 W, 0.8 A trip). simulation.yaml
+    # now carries the iodine EP line (82 W, 4.0 A; docs/compliance/EOSAT1_IODINE_BASELINE.md). With
+    # that line the all-on input is 5.95 A, 1.19 of the J1 rating against the 0.75 derating limit,
+    # so the PDM input connector is an open item of the iodine baseline until D4 is revised.
+    power: "14 W"
     on_above: {eosat1: "simulation.yaml:eps.load_shed.levels_v.prop", unit: V}
-    trip: {eosat1: "simulation.yaml:eps.overcurrent.thresholds_a.prop", unit: A}
+    trip: "0.8 A"
 checks:
   min_trip_ratio: 1.25          # trip at least 25 % above the worst steady current [ASSUMPTION A-PCB-3]
   max_current_ratio: 0.75       # series parts carry at most 75 % of their current rating (EEE-INST-002 S1 0.75)

@@ -74,7 +74,7 @@ loops:
       default: MON
       eps_tcs: TALK
       flight_director: TALK
-      propulsion: TALK          # catbed heater is a TCS circuit
+      propulsion: TALK          # reservoir heater is a TCS circuit
       instructor: TALK
       sim: TALK
     start:

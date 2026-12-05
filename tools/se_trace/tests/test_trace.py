@@ -65,7 +65,9 @@ def test_b2_dv_trace_passes_with_provenance(seed, cfg):
     r = next(x for x in seed if x.id == "SR-DV-001")
     tr = trace.evaluate_trace(r.config[0], cfg, r.id)
     assert tr.status == "PASS" and round(tr.value, 1) == 66.9 and round(tr.margin, 1) == 2.8
-    assert any("prop.yaml:propellant_mass_kg (blob" in s for s in tr.sources)
+    # the D2 values come from the former-propulsion overlay (prop.yaml now carries the iodine thruster)
+    assert any("d2.former_prop.propellant_mass_kg" in s for s in tr.sources)
+    assert any("prop.yaml:sc_dry_mass_kg (blob" in s for s in tr.sources)
     # second route: series expansion of ln(1 + x) (D2 ch13_verification.py 13E)
     x = 0.4 / 12.0
     assert tr.value == pytest.approx(208 * g0 * (x - x * x / 2 + x ** 3 / 3), abs=0.01)
@@ -74,15 +76,19 @@ def test_b2_dv_trace_passes_with_provenance(seed, cfg):
 
 
 def test_b3_dv_trace_fails_on_drift_in_a_temporary_copy(repo, tmp_path):
-    """A 20 g edit of propellant_mass_kg in a copy breaks SR-DV-001; the CLI exits 1."""
+    """A 20 g edit of the D2 propellant load in a copy of its source breaks SR-DV-001; the CLI exits 1.
+
+    D2's load lives in the former-propulsion overlay since prop.yaml moved to the iodine thruster,
+    so the copy that drifts is the overlay; the configuration copy is loaded beside it unchanged.
+    """
     src = repo / "sim" / "configs" / "eosat1"
     dst = tmp_path / "eosat1"
     shutil.copytree(src, dst)
-    p = dst / "subsystems" / "prop.yaml"
-    txt = p.read_text(encoding="utf-8")
-    assert "propellant_mass_kg: 0.400" in txt
-    p.write_text(txt.replace("propellant_mass_kg: 0.400", "propellant_mass_kg: 0.380"), encoding="utf-8")
-    pert = eosat1.load(dst, numbers=None)
+    ovl = tmp_path / "d2_former_prop.yaml"
+    txt = cases.FORMER_PROP.read_text(encoding="utf-8")
+    assert txt.count("value: 0.400") == 1
+    ovl.write_text(txt.replace("value: 0.400", "value: 0.380"), encoding="utf-8")
+    pert = eosat1.load(dst, numbers=None, extensions=[ovl])
     reqs = [r for r in model.load_requirements(EXAMPLES / "requirements") if r.id == "SR-DV-001"]
     tr = trace.evaluate_trace(reqs[0].config[0], pert, "SR-DV-001")
     assert tr.status == "FAIL" and round(tr.value, 1) == 63.6 and round(tr.margin, 1) == -0.5
@@ -90,7 +96,7 @@ def test_b3_dv_trace_fails_on_drift_in_a_temporary_copy(repo, tmp_path):
     assert 66.884 - tr.value == pytest.approx(0.020 * 208 * g0 / 12.39, rel=2e-3)
     res = cases.run_trace(EXAMPLES / "requirements", cfg=pert)
     assert not res.passed and "SR-DV-001" in res.data["failed"]
-    assert (src / "subsystems" / "prop.yaml").read_text(encoding="utf-8").count("propellant_mass_kg: 0.400") == 1
+    assert cases.FORMER_PROP.read_text(encoding="utf-8").count("value: 0.400") == 1
 
 
 def test_b4_b5_timers_and_flowdown(cfg):

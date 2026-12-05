@@ -28,7 +28,7 @@ Le MCS décode les codes à partir d'un vocabulaire unique partagé (`GET /api/f
 |--------|-------|-------------------|
 | S1.2 | acceptation | 0x0001 service inconnu, 0x0002 sous-type inconnu, 0x0003 paramètre ou longueur de données invalide, 0x0004 sous-système cible non alimenté, 0x0005 liaison montante indisponible, 0x0006 hors du sous-ensemble de commandes du chargeur d'amorçage |
 | S1.4 | début d'exécution | requêtes S6 mémoire : adresse illégale, zone protégée en écriture, argument erroné, longueur au-delà de la limite |
-| S1.8 | exécution | 0x0005 invalide dans le mode courant, 0x0007 non autorisée dans l'état courant, et les familles par sous-système : 0x0021-0x0028 charge utile, 0x0A01-0x0A08 étalonnage gyrométrique, 0x0A20-0x0A22 entrée en mode AOCS, 0x0B01-0x0B13 propulsion, 0x0C01-0x0C04 phase de mission |
+| S1.8 | exécution | 0x0005 invalide dans le mode courant, 0x0007 non autorisée dans l'état courant, et les familles par sous-système : 0x0021-0x0028 charge utile, 0x0A01-0x0A08 étalonnage gyrométrique, 0x0A20-0x0A22 entrée en mode AOCS, 0x0B01-0x0B14 propulsion, 0x0C01-0x0C04 phase de mission |
 
 Deux cas ne sont pas des rejets :
 - **0x0005 à l'acceptation sans événement `COMMAND_REJECTED`.** La liaison montante n'avait pas

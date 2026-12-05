@@ -86,10 +86,9 @@ alarm_procedures:
     0x0617: CTG-006   # detector_temp    → Payload Anomaly
 
     # ── Propulsion (Phase D) ──────────────────────────────────────────
-    0x0B01: CTG-028   # tank_pressure    → Propulsion Anomaly
+    0x0B04: CTG-028   # iodine reservoir → Propulsion Anomaly
     0x0B02: CTG-028
-    0x0B05: CTG-028
-    0x0B09: CTG-028
+    0x0B0A: CTG-028
     0x0B0C: CTG-028
 
   by_event:

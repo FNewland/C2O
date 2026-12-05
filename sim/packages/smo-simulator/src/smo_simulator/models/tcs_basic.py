@@ -7,11 +7,12 @@ Active thermal control (EOSAT-1):
   - Battery heater: thermostat-controlled
   - OBC heater: thermostat-controlled while its EPS line (6) is powered
     (manual override via HEATER_OBC, back to auto via HEATER_AUTO_MODE)
-  - Thruster (catalyst-bed) heater: REAL as of Phase D — 12 W catbed preheat
-    for the green-monoprop module, commanded via HEATER_THRUSTER (S8 func 42,
-    circuit 2), powered from the EPS `prop` line (0x014A), state published at
-    0x041B and the bed temperature at 0x0409 (the propulsion arm interlock).
-    Manual by default; HEATER_AUTO_MODE circuit=2 enables the thermostat hold.
+  - Thruster circuit = iodine reservoir heater (2026-12): 20 W warm-up of
+    the iodine thruster's reservoir, commanded via HEATER_THRUSTER (S8 func
+    42, circuit 2), powered from the EPS `prop` line (0x014A), state
+    published at 0x041B and the reservoir temperature at 0x0409 (the
+    propulsion arm interlock, >= 80 C). Manual by default; HEATER_AUTO_MODE
+    circuit=2 enables the 85/95 C thermostat hold.
   - Temperatures (2026-11): a lumped-parameter thermal network
     (models/thermal_network.py, configured in subsystems/tcs.yaml `network:`)
     replaces the fixed +10/+12 C sinks — sun / albedo / Earth IR on the
@@ -70,7 +71,7 @@ class TCSState:
     # Manual override flags (False = auto thermostat, True = manual control)
     htr_battery_manual: bool = False
     htr_obc_manual: bool = False
-    # Thruster (catbed) heater defaults to MANUAL: preheat is an explicit
+    # Thruster (iodine reservoir) heater defaults to MANUAL: warm-up is an explicit
     # NOM-013 step via HEATER_THRUSTER func 42, not an automatic thermostat.
     # HEATER_AUTO_MODE circuit=2 switches it to the thermostat hold.
     htr_thruster_manual: bool = True
@@ -108,10 +109,10 @@ class TCSState:
     htr_battery_setpoint_off_c: float = 10.0
     htr_obc_setpoint_on_c: float = -10.0
     htr_obc_setpoint_off_c: float = -5.0
-    # Phase D: catbed hold band (auto mode) — thermostat on below 190 C,
-    # off at 230 C; the propulsion arm interlock needs >= 180 C (prop.yaml).
-    htr_thruster_setpoint_on_c: float = 190.0
-    htr_thruster_setpoint_off_c: float = 230.0
+    # Iodine reservoir hold band (auto mode) — thermostat on below 85 C,
+    # off at 95 C; the propulsion arm interlock needs >= 80 C (prop.yaml).
+    htr_thruster_setpoint_on_c: float = 85.0
+    htr_thruster_setpoint_off_c: float = 95.0
     htr_battery_duty_limit_pct: float = 100.0
     htr_obc_duty_limit_pct: float = 100.0
     htr_thruster_duty_limit_pct: float = 100.0
@@ -162,12 +163,12 @@ class TCSBasicModel(SubsystemModel):
     # tcs.yaml (2026-11 consistency pass — battery used to fall back to 6 W
     # and ON 1 / OFF 5 C while every config said 8 W, ON 5 / OFF 10 C).
     # Thermostat tuples are (off_temp_c, on_temp_c).
-    _HEATER_POWER = {"battery": 8.0, "obc": 4.0, "thruster": 12.0}
+    _HEATER_POWER = {"battery": 8.0, "obc": 4.0, "thruster": 20.0}
     _THERMOSTAT = {"battery": (10.0, 5.0), "obc": (-5.0, -10.0),
-                   "thruster": (230.0, 190.0)}
-    # Phase D retires the last leg of defect #31: the thruster circuit now
-    # drives the REAL green-monoprop catalyst-bed heater (12 W, EPS `prop`
-    # line), so every heater circuit accepts setpoint/auto-mode commands.
+                   "thruster": (95.0, 85.0)}
+    # The thruster circuit drives the iodine reservoir heater (20 W, EPS
+    # `prop` line), so every heater circuit accepts setpoint/auto-mode
+    # commands (Phase D retired the last leg of defect #31).
     _NO_HEATER_CIRCUITS = frozenset()
     # Legacy zone constants. Only `fpa` is still used (the controlled FPA
     # node and the cooler's parasitic UA = C / tau); every other temperature
@@ -651,8 +652,8 @@ class TCSBasicModel(SubsystemModel):
                 w = float(p.get(pid, 0.0) or 0.0) * v
                 attributed += w
                 if line == "prop" and self._state.htr_thruster:
-                    # The catbed heater rides on the prop line; its heat is
-                    # applied to the thruster node below.
+                    # The reservoir heater rides on the prop line; its heat
+                    # is applied to the thruster node below.
                     w = max(0.0, w - self._HEATER_POWER["thruster"])
                 for node, share in self._dissipation.get(line, {}).items():
                     pw[net.index[node]] += w * share
@@ -895,8 +896,8 @@ class TCSBasicModel(SubsystemModel):
         else:
             s.htr_obc = False
 
-        # Thruster catbed (Phase D): gated on the EPS `prop` line (0x014A);
-        # manual by default, HEATER_AUTO_MODE circuit=2 runs the 190/230 C
+        # Iodine reservoir heater: gated on the EPS `prop` line (0x014A);
+        # manual by default, HEATER_AUTO_MODE circuit=2 runs the 85/95 C
         # hold.
         prop_line_on = bool(shared_params.get(0x014A, 0))
         if not prop_line_on:
@@ -940,9 +941,8 @@ class TCSBasicModel(SubsystemModel):
         # Failure: extra dissipation inside the OBC box.
         if "obc" in idx:
             power[idx["obc"]] += s.obc_internal_heat_w
-        # Catbed decomposition heat while FIRING (prop.state 0x0B00 == 2).
-        if "thruster" in idx and int(shared_params.get(0x0B00, 0)) == 2:
-            power[idx["thruster"]] += 30.0
+        # Discharge back-heating of the reservoir while firing is a share of
+        # the prop line in tcs.yaml `dissipation:` (no special case here).
         # Instructor cold soak: an extra heat leak G_soak x offset out of the
         # zone (offset < 0), i.e. the zone's mounting interface is `offset`
         # colder than the rest of the spacecraft. The thermostat sees the
@@ -1291,7 +1291,7 @@ class TCSBasicModel(SubsystemModel):
     # Declarative parameter specs — single source for the instructor form,
     # FailureManager validation and the scenario content gate.
     _HEATER_CIRCUITS = ["battery", "obc", "thruster"]
-    _HEATER_LABELS = ["Battery heater", "OBC heater", "Thruster catbed heater"]
+    _HEATER_LABELS = ["Battery heater", "OBC heater", "Iodine reservoir heater"]
     # Thermal zones = the `temp_<zone>` fields the model publishes.
     _ZONES = ["battery", "obc", "fpa", "thruster",
               "panel_px", "panel_mx", "panel_py", "panel_my",

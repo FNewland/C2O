@@ -1,0 +1,36 @@
+# FORMER BASELINE (kept as a teaching case). EOSAT-1 flew an LMP-103S/ADN
+# blowdown monopropellant module until 2026-12, when it was replaced by an
+# iodine gridded-ion thruster because the module would be a Canadian
+# controlled good if built (docs/compliance/CGP_EXPORT_REVIEW.md F1,
+# docs/compliance/EOSAT1_IODINE_BASELINE.md). This case reproduces the
+# numbers books/S5 printed for the former module; the values are inline so
+# that nothing is read from the current prop.yaml. Retire it, or keep it as
+# S5's chemical-propulsion worked example, when the S5 iodine pass lands.
+schema: c2o.dvbud.blowdown/1
+title: "Former EOSAT-1 monopropellant module (S5 teaching case) - blow-down module, disposal burn sequence and burn durations (books/S5 Ch 9, 12, 13)"
+propulsion:                                         # former EOSAT-1 module, S5 printed numbers
+  propellant: "LMP-103S/ADN (former baseline)"
+  sc_dry_mass_kg: 12.0
+  propellant_mass_kg: 0.400
+  propellant_density_kg_m3: 1240.0
+  tank_volume_cm3: 560.0
+  tank_pressure_bol_bar: 22.0
+  tank_pressure_eol_bar: 9.33
+  thrust_bol_n: 0.33
+  isp_bol_s: 220.0
+  isp_eol_s: 196.0
+polytropic_n: 1.0                                   # isothermal, as prop.yaml
+propellant_floor_g: 5                               # former prop.yaml interlocks.prop_min_g
+sequence:                                           # S5 ch09_finite_burn.py disposal burns
+  start_propellant: "0.255 kg"                      # 0.400 kg - 0.145 kg active phase (prop.yaml)
+  burns:
+    - {dv: "5.72 m/s", repeat: 6}
+burn_times:
+  - {name: "a + 1 km, single tangential burn", dv: "0.5517 m/s"}
+  - {name: "planner default burn", dv: "0.85 m/s"}
+  - {name: "collision avoidance, 500 m after one orbit", dv: "0.0294 m/s"}
+  - {name: "a + 1 km near depletion", dv: "0.5517 m/s", start_propellant: "0.010 kg"}
+gas:
+  gamma: 1.40                                       # N2 pressurant
+  load_temperature: "20 degC"                       # [ASSUMPTION] S5 X-ch13-1
+  molar_mass_kg_mol: 0.0280134

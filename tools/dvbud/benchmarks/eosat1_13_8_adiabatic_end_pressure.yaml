@@ -2,7 +2,7 @@ schema: c2o.benchmark/1
 id: eosat1_13_8_adiabatic_end_pressure
 title: "EOSAT-1 adiabatic blow-down end pressure, N2 gamma 1.40"
 method: c2o_dvbud.benchfns:eosat1_value
-inputs: {case: eosat1_blowdown.yaml, path: "gas/p_end_adiabatic_bar"}
+inputs: {case: s5_former_monoprop_blowdown.yaml, path: "gas/p_end_adiabatic_bar"}
 output_unit: ""
 expected: 6.62
 tolerance: {abs: 0.005}

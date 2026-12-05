@@ -28,7 +28,7 @@ const SUB_RANGE = { eps: [0x0100, 0x01FF], aocs: [0x0200, 0x02FF], obdh: [0x0300
   tcs: [0x0400, 0x04FF], ttc: [0x0500, 0x05FF], payload: [0x0600, 0x06FF], prop: [0x0B00, 0x0BFF] };
 /* the parameters whose freshness says whether a subsystem block is current */
 const SUB_KEY = { eps: ["0x0101", "0x0105"], aocs: ["0x020F", "0x02A0"], obdh: ["0x0302"],
-  tcs: ["0x0406", "0x0407"], ttc: ["0x0502"], payload: ["0x0601", "0x0604"], prop: ["0x0B01"] };
+  tcs: ["0x0406", "0x0407"], ttc: ["0x0502"], payload: ["0x0601", "0x0604"], prop: ["0x0B00"] };
 
 export async function init(ctx) {
   C = ctx;
@@ -129,7 +129,7 @@ function overviewModel(m) {
     tcs: { ...subState("tcs", s), rows: [
       row(t("battery"), U(s.get("0x0407"), "°C"), 1, "0x0407"), row(t("OBC"), U(s.get("0x0406"), "°C"), 1, "0x0406")] },
     prop: { ...subState("prop", s), rows: [
-      row(t("tank"), U(s.get("0x0B01"), "bar"), 1, "0x0B01"), row(t("ΔV left"), U(s.get("0x0B0C"), "m/s"), 1, "0x0B0C")] },
+      row(t("iodine"), U(s.get("0x0B02"), "g"), 1, "0x0B02"), row(t("ΔV left"), U(s.get("0x0B0C"), "m/s"), 1, "0x0B0C")] },
     payload: { ...subState("payload", s), rows: [
       row(t("FPA temperature"), U(s.get("0x0601"), "°C"), 1, "0x0601"),
       row(t("Storage"), U(sto.fill, "%"), 0, "0x0604", lim("0x0604") || { yellow_low: 0, red_low: 0, yellow_high: 80, red_high: 95 })],

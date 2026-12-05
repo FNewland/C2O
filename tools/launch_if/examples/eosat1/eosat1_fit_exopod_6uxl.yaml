@@ -18,7 +18,7 @@ spacecraft:
   name: EOSAT-1
   mass:
     - {eosat1: prop.sc_dry_mass_kg}
-    - {eosat1: prop.propellant_mass_kg}
+    - {eosat1: v2.former_prop.propellant_mass_kg}   # V2 Ch. 4 former LMP-103S load; prop.yaml now 0.378 kg iodine
   envelope: {eosat1: geometry.bus.size_m}
   envelope_schematic: true           # geometry.yaml describes itself as schematic (226 mm is rounded)
   axis_map: {x: y, y: x, z: z}

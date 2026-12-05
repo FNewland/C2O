@@ -30,7 +30,7 @@ Status column: **V** = source read on the date given; **V (inferred)** = read, w
 | EOSAT-1 S8 functions: 120 | 120 | 120 | ±0 | pass | books/S7 Appendix A Table A.1 and NUMBERS.md Ch. 1 (agrees with books/O1 Ch. 3) (consistency, 2026-12-04) |
 | EOSAT-1 telecommand services: 14 (15 with S1) | 14 | 14 | ±0 | pass | books/S7 Appendix A Table A.1 and NUMBERS.md Ch. 1 (agrees with books/O1 Ch. 3) (consistency, 2026-12-04) |
 | EOSAT-1 telecommands in the catalogue: 220 | 220 | 220 | ±0 | pass | books/S7 Appendix A Table A.1 and NUMBERS.md Ch. 1 (agrees with books/O1 Ch. 3) (consistency, 2026-12-04) |
-| EOSAT-1 event types catalogued: 155 | 155 | 155 | ±0 | pass | books/S7 NUMBERS.md inventory (155 event types) (consistency, 2026-12-04) |
+| EOSAT-1 event types catalogued: 156 | 156 | 156 | ±0 | pass | books/S7 NUMBERS.md inventory (155 event types) + PROP_BEAM_ON 0x0813 of the 2026-12 iodine thruster (consistency, 2026-12-04) |
 | EOSAT-1 E-3: breakdown factor 3.448 (harmonic set reaches U = 1) | 3.448 | 3.44828 | ±0.001 | pass | books/S7-flight-software NUMBERS.md Chapter 3 and Appendix C Table C.2 (3.448 on a 0.001 grid; exact 1/0.29 = 3.4483) (consistency, 2026-12-04) |
 | EOSAT-1 E-3: largest RG-A WCET keeping RG-1 schedulable = 440 ms | 440 | 440 | ±1e-09 | pass | books/S7-flight-software NUMBERS.md Chapter 3 and Appendix C Table C.2; closed form (1000 - 120)/2 = 440 (consistency, 2026-12-04) |
 | EOSAT-1 E-3 rate groups: RTA response of RG-S = 490 ms | 490 | 490 | ±1e-09 | pass | books/S7-flight-software NUMBERS.md Chapter 3 and Appendix C Table C.2 (70 / 190 / 490 ms) (consistency, 2026-12-04) |
@@ -40,8 +40,8 @@ Status column: **V** = source read on the date given; **V (inferred)** = read, w
 | S7 WE3.3: H response with priority inheritance = 9 ms | 9 | 9 | ±1e-09 | pass | books/S7 NUMBERS.md Ch. 3 and Table C.2 (consistency, 2026-12-04) |
 | EOSAT-1 catalogue against XTCE: 220 commands matched | 220 | 220 | ±0 | pass | books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (consistency, 2026-12-04) |
 | EOSAT-1 HK structures without an XTCE container: 4 (SIDs 7, 8, 9, 11; S7-DR-14) | 4 | 4 | ±0 | pass | books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (consistency, 2026-12-04) |
-| EOSAT-1 parameters against XTCE: 0 of 458 missing | 0 | 0 | ±0 | pass | books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (consistency, 2026-12-04) |
-| EOSAT-1 parameters against XTCE: 13 XTCE parameters not in parameters.yaml (header fields) | 13 | 13 | ±0 | pass | books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (471 - 458) (consistency, 2026-12-04) |
+| EOSAT-1 parameters against XTCE: 0 of 459 missing | 0 | 0 | ±0 | pass | books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (consistency, 2026-12-04) |
+| EOSAT-1 parameters against XTCE: 13 XTCE parameters not in parameters.yaml (header fields) | 13 | 13 | ±0 | pass | books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (472 - 459 since the 2026-12 iodine thruster; S7 printed 471 - 458) (consistency, 2026-12-04) |
 | Wikipedia RMS example 2: hyperbolic product of (3,16), (2,5), (2,10) <= 2 | 1.995 | 1.995 | ±0.0005 | pass | Wikipedia contributors, 'Rate-monotonic scheduling', Wikipedia (CC BY-SA 4.0), Examples section and Upper bounds (V, 2026-12-04) <https://en.wikipedia.org/wiki/Rate-monotonic_scheduling> |
 | Wikipedia RMS example 3: U of (7,32), (2,5), (2,10) = 0.81875 | 0.81875 | 0.81875 | ±1e-09 | pass | Wikipedia contributors, 'Rate-monotonic scheduling', Wikipedia (CC BY-SA 4.0), Examples section and Upper bounds (V, 2026-12-04) <https://en.wikipedia.org/wiki/Rate-monotonic_scheduling> |
 
@@ -114,7 +114,7 @@ A method marked *engineering estimate* carries that label in its output (`labels
 | Ch. 3 | P3.1 U / bound / RTA | 0.80 / 0.7568 / 4, 14, 47, 95 ms | 0.80 / 0.7568 / 4, 14, 47, 95 ms | examples/eosat1/s7_p3_1_four_tasks.yaml |
 | Ch. 3 / C.2 | Inversion H none / PIP / IPCP; M none / PIP | 34 / 9 / 9; 25 / 33 ms | 34 / 9 / 9; 25 / 33 ms | examples/eosat1/s7_we3_3_inversion.yaml |
 | Ch. 3 | P3.8 (M = 50 ms) H none / PIP | 59 / 9 ms | 59 / 9 ms | tests |
-| Ch. 6 WE6.3 | Commands catalogue / XTCE; parameters 458 in 471; SIDs without container | 220 / 220; 0 missing; 7, 8, 9, 11 | 220 / 220; 0 missing; 7, 8, 9, 11 | examples/eosat1/eosat1_dictdiff_xtce.yaml |
+| Ch. 6 WE6.3 | Commands catalogue / XTCE; parameters 459 in 472 (S7 printed 458 in 471 before the 2026-12 iodine thruster); SIDs without container | 220 / 220; 0 missing; 7, 8, 9, 11 | 220 / 220; 0 missing; 7, 8, 9, 11 | examples/eosat1/eosat1_dictdiff_xtce.yaml |
 | Ch. 1, App. A | TCs, TC services, configured services, S8 functions, S2 devices | 220, 14, 15, 120, 48 | 220, 14, 15, 120, 48 | examples/eosat1/eosat1_pus_coverage.yaml |
 | Ch. 1 | TCs per service | S2 49, S3 4, S5 2, S6 8, S8 120, S9 2, S11 6, S12 7, S13 4, S15 5, S17 1, S18 5, S19 5, S20 2 | same | same |
 | App. A | TC subtypes per service (Table A.1); criticality 5 / 15 / 1 / 199 | as printed | equal | same |

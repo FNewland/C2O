@@ -79,7 +79,7 @@ NUMBERS = [
     ("Ch. 3 / C.2", "Inversion H none / PIP / IPCP; M none / PIP", "34 / 9 / 9; 25 / 33 ms",
      "34 / 9 / 9; 25 / 33 ms", "examples/eosat1/s7_we3_3_inversion.yaml"),
     ("Ch. 3", "P3.8 (M = 50 ms) H none / PIP", "59 / 9 ms", "59 / 9 ms", "tests"),
-    ("Ch. 6 WE6.3", "Commands catalogue / XTCE; parameters 458 in 471; SIDs without container",
+    ("Ch. 6 WE6.3", "Commands catalogue / XTCE; parameters 459 in 472 (S7 printed 458 in 471 before the 2026-12 iodine thruster); SIDs without container",
      "220 / 220; 0 missing; 7, 8, 9, 11", "220 / 220; 0 missing; 7, 8, 9, 11",
      "examples/eosat1/eosat1_dictdiff_xtce.yaml"),
     ("Ch. 1, App. A", "TCs, TC services, configured services, S8 functions, S2 devices",

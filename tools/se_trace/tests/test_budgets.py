@@ -177,4 +177,5 @@ def test_appendix_c_input_forms(cfg):
     b = bud.budget_from_dict(doc, cfg)
     r = bud.evaluate_budget(b)[0]
     assert b.allocation == 12.0 and b.allocation_source.startswith("CDS")
-    assert r["total"] == pytest.approx((3.2 * 1.10 + 0.77 * 1.20) * 1.10 + 0.4 * 1.02)
+    mp = cfg.get("subsystems/prop.yaml:propellant_mass_kg").v      # live: 0.378 kg iodine since 2026-12
+    assert r["total"] == pytest.approx((3.2 * 1.10 + 0.77 * 1.20) * 1.10 + mp * 1.02)

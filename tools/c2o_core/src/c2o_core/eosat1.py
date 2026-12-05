@@ -270,16 +270,33 @@ class MassProps:
 
 @dataclass(frozen=True)
 class PropSpec:
+    """Typed view of ``subsystems/prop.yaml`` (SI). Since 2026-12 EOSAT-1
+    flies an iodine gridded-ion thruster (docs/compliance/
+    EOSAT1_IODINE_BASELINE.md): constant thrust and Isp per mode, no tank
+    pressure. ``isp_bol_s``/``isp_eol_s``/``thrust_bol_n`` remain as
+    read-only aliases (equal to the N1 values) for callers written for the
+    blowdown module."""
     propellant: str
     dry_mass_kg: float
     propellant_kg: float
     wet_mass_kg: float
-    isp_bol_s: float
-    isp_eol_s: float
-    thrust_bol_n: float
-    tank_pressure_bol_pa: float
-    tank_pressure_eol_pa: float
+    residual_kg: float
+    thrust_n: float
+    isp_s: float
+    firing_power_w: float
     sources: dict = field(default_factory=dict, compare=False, repr=False)
+
+    @property
+    def isp_bol_s(self) -> float:
+        return self.isp_s
+
+    @property
+    def isp_eol_s(self) -> float:
+        return self.isp_s
+
+    @property
+    def thrust_bol_n(self) -> float:
+        return self.thrust_n
 
 
 @dataclass(frozen=True)
@@ -679,19 +696,16 @@ class Eosat1Config:
     def prop(self) -> PropSpec:
         f = "subsystems/prop.yaml:"
         refs = {"dry_mass_kg": f + "sc_dry_mass_kg", "propellant_kg": f + "propellant_mass_kg",
-                "isp_bol_s": f + "isp_bol_s", "isp_eol_s": f + "isp_eol_s",
-                "thrust_bol_n": f + "thrust_bol_n",
-                "tank_pressure_bol_pa": f + "tank_pressure_bol_bar",
-                "tank_pressure_eol_pa": f + "tank_pressure_eol_bar",
+                "residual_kg": f + "residual_propellant_kg",
+                "thrust_n": f + "thrust_n", "isp_s": f + "isp_s",
+                "firing_power_w": f + "firing_power_w",
                 "propellant": f + "propellant"}
         g = {k: self.get(r).v for k, r in refs.items()}
         return PropSpec(propellant=g["propellant"], dry_mass_kg=g["dry_mass_kg"],
                         propellant_kg=g["propellant_kg"],
                         wet_mass_kg=g["dry_mass_kg"] + g["propellant_kg"],
-                        isp_bol_s=g["isp_bol_s"], isp_eol_s=g["isp_eol_s"],
-                        thrust_bol_n=g["thrust_bol_n"],
-                        tank_pressure_bol_pa=g["tank_pressure_bol_pa"],
-                        tank_pressure_eol_pa=g["tank_pressure_eol_pa"],
+                        residual_kg=g["residual_kg"], thrust_n=g["thrust_n"],
+                        isp_s=g["isp_s"], firing_power_w=g["firing_power_w"],
                         sources=self._sources(refs))
 
     @property

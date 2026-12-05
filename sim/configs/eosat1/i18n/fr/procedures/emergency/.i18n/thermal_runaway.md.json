@@ -39,8 +39,8 @@
   },
   {
    "id": "emg-006-thermal-runaway/procedure-steps/step-1-detect-temperature-rise-and-identify-affected-zone",
-   "en_hash": "b604d08f21ae268c",
-   "fr_hash": "d10c37aef051d8ce"
+   "en_hash": "8cc01d7bd222a50c",
+   "fr_hash": "12743ddfb04646fa"
   },
   {
    "id": "emg-006-thermal-runaway/procedure-steps/step-2-command-heater-off-via-normal-command",
@@ -78,5 +78,5 @@
    "fr_hash": "8466febf3f7551a6"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

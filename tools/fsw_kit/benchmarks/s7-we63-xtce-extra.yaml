@@ -9,6 +9,6 @@ output_unit: ''
 expected: 13
 tolerance:
   abs: 0
-citation: books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (471 - 458)
+citation: books/S7 Chapter 6 WE6.3 and NUMBERS.md 6-1, 6-13 (analysis/ch06_pus_core.json we63) (472 - 459 since the 2026-12 iodine thruster; S7 printed 471 - 458)
 date_checked: '2026-12-04'
 status: consistency

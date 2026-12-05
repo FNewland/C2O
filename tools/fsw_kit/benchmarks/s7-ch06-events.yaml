@@ -1,13 +1,13 @@
 schema: c2o.benchmark/1
 id: s7-ch06-events
-title: 'EOSAT-1 event types catalogued: 155'
+title: 'EOSAT-1 event types catalogued: 156'
 method: c2o_fsw_kit.benchfns:eosat1_count
 inputs:
   what: events
 output_unit: ''
-expected: 155
+expected: 156
 tolerance:
   abs: 0
-citation: books/S7 NUMBERS.md inventory (155 event types)
+citation: books/S7 NUMBERS.md inventory (155 event types) + PROP_BEAM_ON 0x0813 of the 2026-12 iodine thruster
 date_checked: '2026-12-04'
 status: consistency

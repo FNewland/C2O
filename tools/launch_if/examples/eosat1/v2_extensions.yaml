@@ -4,6 +4,11 @@ schema: c2o.eosat1_extensions/1
 # The loader labels them [EXTENSION]. Nothing here changes a configured value.
 volume: V2
 extensions:
+  - key: v2.former_prop.propellant_mass_kg
+    value: 0.400
+    unit: kg
+    reason: "LMP-103S load of the former monopropellant module, which V2 Ch. 4-5 (H1 wet mass 12.4 kg) and the S1 E-10 CG were computed with; prop.yaml now carries the iodine EP baseline (0.378 kg, docs/compliance/EOSAT1_IODINE_BASELINE.md)"
+    source: "books/V2 analysis/baseline_results.json H1.wet_mass; former prop.yaml propellant_mass_kg"
   - key: v2.s1e10.cg_wet_x
     value: 0.0
     unit: mm

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SpaceSystem xmlns="http://www.omg.org/spec/XTCE/20180204" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="EOSAT-1">
-  <Header version="1.0+fec7240fb8e6" classification="Unclassified — Simulation"/>
+  <Header version="1.0+5dff8b1d7521" classification="Unclassified — Simulation"/>
   <SpaceSystem name="CCSDS">
     <LongDescription>CCSDS Space Packet Protocol header definitions</LongDescription>
     <TelemetryMetaData>
@@ -3969,13 +3969,13 @@
         <Parameter name="tcs_temp_battery" parameterTypeRef="tcs_temp_battery_Type"/>
         <Parameter name="tcs_temp_fpa" parameterTypeRef="tcs_temp_fpa_Type"/>
         <Parameter name="tcs_temp_thruster" parameterTypeRef="tcs_temp_thruster_Type">
-          <LongDescription>Thruster catalyst-bed temperature (propulsion arm interlock &gt;= 180 C)</LongDescription>
+          <LongDescription>Iodine reservoir temperature (propulsion arm interlock &gt;= 80 C, limit 110 C)</LongDescription>
         </Parameter>
         <Parameter name="tcs_htr_battery" parameterTypeRef="tcs_htr_battery_Type"/>
         <Parameter name="tcs_htr_obc" parameterTypeRef="tcs_htr_obc_Type"/>
         <Parameter name="tcs_cooler_fpa" parameterTypeRef="tcs_cooler_fpa_Type"/>
         <Parameter name="tcs_htr_thruster" parameterTypeRef="tcs_htr_thruster_Type">
-          <LongDescription>Thruster catalyst-bed heater state (12 W, EPS prop line, S8 func 42)</LongDescription>
+          <LongDescription>Iodine reservoir heater state (20 W, EPS prop line, S8 func 42)</LongDescription>
         </Parameter>
         <Parameter name="tcs_htr_duty_battery" parameterTypeRef="tcs_htr_duty_battery_Type">
           <LongDescription>Battery heater duty cycle</LongDescription>
@@ -4130,7 +4130,7 @@
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="HEATER_THRUSTER">
-          <LongDescription>Thruster heater on/off</LongDescription>
+          <LongDescription>Iodine reservoir heater on/off (20 W warm-up to &gt;= 80 C, about 12 min; switch off after each arc)</LongDescription>
           <ArgumentList>
             <Argument name="on" argumentTypeRef="uint8_ArgType">
               <LongDescription>0=off, 1=on</LongDescription>
@@ -6506,7 +6506,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
         <IntegerParameterType name="prop_state_Type" signed="false">
           <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
         </IntegerParameterType>
-        <IntegerParameterType name="prop_tank_pressure_Type" signed="false">
+        <IntegerParameterType name="prop_propellant_mass_Type" signed="false">
           <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
             <DefaultCalibrator>
               <PolynomialCalibrator>
@@ -6515,30 +6515,11 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
             </DefaultCalibrator>
           </IntegerDataEncoding>
           <UnitSet>
-            <Unit>bar</Unit>
-          </UnitSet>
-          <DefaultAlarm>
-            <StaticAlarmRanges>
-              <WarningRange minInclusive="6.0" maxInclusive="24.0"/>
-              <CriticalRange minInclusive="4.0" maxInclusive="26.0"/>
-              <CriticalRange minInclusive="-0.2" maxInclusive="0.2"/>
-            </StaticAlarmRanges>
-          </DefaultAlarm>
-        </IntegerParameterType>
-        <IntegerParameterType name="prop_propellant_mass_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
-            <DefaultCalibrator>
-              <PolynomialCalibrator>
-                <Term coefficient="0.1" exponent="1"/>
-              </PolynomialCalibrator>
-            </DefaultCalibrator>
-          </IntegerDataEncoding>
-          <UnitSet>
             <Unit>g</Unit>
           </UnitSet>
           <DefaultAlarm>
             <StaticAlarmRanges>
-              <WarningRange minInclusive="20.0" maxInclusive="401.0"/>
+              <WarningRange minInclusive="40.0" maxInclusive="379.0"/>
             </StaticAlarmRanges>
           </DefaultAlarm>
         </IntegerParameterType>
@@ -6565,62 +6546,35 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           <UnitSet>
             <Unit>C</Unit>
           </UnitSet>
-        </IntegerParameterType>
-        <IntegerParameterType name="prop_catbed_temp_Type" signed="true">
-          <IntegerDataEncoding sizeInBits="16" encoding="twosComplement">
-            <DefaultCalibrator>
-              <PolynomialCalibrator>
-                <Term coefficient="0.1" exponent="1"/>
-              </PolynomialCalibrator>
-            </DefaultCalibrator>
-          </IntegerDataEncoding>
-          <UnitSet>
-            <Unit>C</Unit>
-          </UnitSet>
           <DefaultAlarm>
             <StaticAlarmRanges>
-              <WarningRange minInclusive="-20.0" maxInclusive="300.0"/>
-              <CriticalRange minInclusive="-30.0" maxInclusive="350.0"/>
+              <WarningRange minInclusive="-20.0" maxInclusive="105.0"/>
+              <CriticalRange minInclusive="-30.0" maxInclusive="110.0"/>
             </StaticAlarmRanges>
           </DefaultAlarm>
-        </IntegerParameterType>
-        <IntegerParameterType name="prop_latch_a_state_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
-        </IntegerParameterType>
-        <IntegerParameterType name="prop_latch_b_state_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
-        </IntegerParameterType>
-        <IntegerParameterType name="prop_fcv_state_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
         </IntegerParameterType>
         <IntegerParameterType name="prop_thrust_est_Type" signed="false">
           <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
             <DefaultCalibrator>
               <PolynomialCalibrator>
-                <Term coefficient="0.1" exponent="1"/>
+                <Term coefficient="0.001" exponent="1"/>
               </PolynomialCalibrator>
             </DefaultCalibrator>
           </IntegerDataEncoding>
           <UnitSet>
             <Unit>mN</Unit>
           </UnitSet>
-          <DefaultAlarm>
-            <StaticAlarmRanges>
-              <WarningRange minInclusive="100.0" maxInclusive="400.0"/>
-            </StaticAlarmRanges>
-          </DefaultAlarm>
         </IntegerParameterType>
         <IntegerParameterType name="prop_isp_est_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
-            <DefaultCalibrator>
-              <PolynomialCalibrator>
-                <Term coefficient="0.1" exponent="1"/>
-              </PolynomialCalibrator>
-            </DefaultCalibrator>
-          </IntegerDataEncoding>
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
           <UnitSet>
             <Unit>s</Unit>
           </UnitSet>
+          <DefaultAlarm>
+            <StaticAlarmRanges>
+              <WarningRange minInclusive="900.0" maxInclusive="3000.0"/>
+            </StaticAlarmRanges>
+          </DefaultAlarm>
         </IntegerParameterType>
         <IntegerParameterType name="prop_dv_accum_Type" signed="false">
           <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
@@ -6647,7 +6601,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </UnitSet>
           <DefaultAlarm>
             <StaticAlarmRanges>
-              <WarningRange minInclusive="5.0" maxInclusive="100.0"/>
+              <WarningRange minInclusive="40.0" maxInclusive="400.0"/>
             </StaticAlarmRanges>
           </DefaultAlarm>
         </IntegerParameterType>
@@ -6658,7 +6612,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
             <DefaultCalibrator>
               <PolynomialCalibrator>
-                <Term coefficient="0.01" exponent="1"/>
+                <Term coefficient="0.0001" exponent="1"/>
               </PolynomialCalibrator>
             </DefaultCalibrator>
           </IntegerDataEncoding>
@@ -6670,7 +6624,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
             <DefaultCalibrator>
               <PolynomialCalibrator>
-                <Term coefficient="0.01" exponent="1"/>
+                <Term coefficient="0.0001" exponent="1"/>
               </PolynomialCalibrator>
             </DefaultCalibrator>
           </IntegerDataEncoding>
@@ -6679,25 +6633,13 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </UnitSet>
         </IntegerParameterType>
         <IntegerParameterType name="prop_burn_time_cmd_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
-            <DefaultCalibrator>
-              <PolynomialCalibrator>
-                <Term coefficient="0.1" exponent="1"/>
-              </PolynomialCalibrator>
-            </DefaultCalibrator>
-          </IntegerDataEncoding>
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
           <UnitSet>
             <Unit>s</Unit>
           </UnitSet>
         </IntegerParameterType>
         <IntegerParameterType name="prop_burn_time_elapsed_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
-            <DefaultCalibrator>
-              <PolynomialCalibrator>
-                <Term coefficient="0.1" exponent="1"/>
-              </PolynomialCalibrator>
-            </DefaultCalibrator>
-          </IntegerDataEncoding>
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
           <UnitSet>
             <Unit>s</Unit>
           </UnitSet>
@@ -6706,13 +6648,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           <IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
         </IntegerParameterType>
         <IntegerParameterType name="prop_total_on_time_Type" signed="false">
-          <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
-            <DefaultCalibrator>
-              <PolynomialCalibrator>
-                <Term coefficient="0.1" exponent="1"/>
-              </PolynomialCalibrator>
-            </DefaultCalibrator>
-          </IntegerDataEncoding>
+          <IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
           <UnitSet>
             <Unit>s</Unit>
           </UnitSet>
@@ -6762,82 +6698,106 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
             <Unit>W</Unit>
           </UnitSet>
         </FloatParameterType>
+        <IntegerParameterType name="prop_reservoir_vapour_Type" signed="false">
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
+            <DefaultCalibrator>
+              <PolynomialCalibrator>
+                <Term coefficient="0.001" exponent="1"/>
+              </PolynomialCalibrator>
+            </DefaultCalibrator>
+          </IntegerDataEncoding>
+          <UnitSet>
+            <Unit>kPa</Unit>
+          </UnitSet>
+        </IntegerParameterType>
+        <IntegerParameterType name="prop_neut_select_Type" signed="false">
+          <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        </IntegerParameterType>
+        <IntegerParameterType name="prop_neut_a_state_Type" signed="false">
+          <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        </IntegerParameterType>
+        <IntegerParameterType name="prop_neut_b_state_Type" signed="false">
+          <IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        </IntegerParameterType>
+        <IntegerParameterType name="prop_beam_current_Type" signed="false">
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned">
+            <DefaultCalibrator>
+              <PolynomialCalibrator>
+                <Term coefficient="0.01" exponent="1"/>
+              </PolynomialCalibrator>
+            </DefaultCalibrator>
+          </IntegerDataEncoding>
+          <UnitSet>
+            <Unit>mA</Unit>
+          </UnitSet>
+        </IntegerParameterType>
+        <IntegerParameterType name="prop_grid_voltage_Type" signed="false">
+          <IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
+          <UnitSet>
+            <Unit>V</Unit>
+          </UnitSet>
+        </IntegerParameterType>
       </ParameterTypeSet>
       <ParameterSet>
         <Parameter name="prop_state" parameterTypeRef="prop_state_Type">
-          <LongDescription>Propulsion state: 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT</LongDescription>
-        </Parameter>
-        <Parameter name="prop_tank_pressure" parameterTypeRef="prop_tank_pressure_Type">
-          <LongDescription>Tank/feed pressure (blowdown 22.00 -&gt; 9.33 bar)</LongDescription>
+          <LongDescription>Propulsion state: 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT, 4=IGNITION</LongDescription>
         </Parameter>
         <Parameter name="prop_propellant_mass" parameterTypeRef="prop_propellant_mass_Type">
-          <LongDescription>Propellant remaining (400 -&gt; 0 g)</LongDescription>
+          <LongDescription>Iodine remaining (378 g at BOL; 19 g unusable residual)</LongDescription>
         </Parameter>
         <Parameter name="prop_propellant_pct" parameterTypeRef="prop_propellant_pct_Type">
-          <LongDescription>Propellant remaining, percent of load</LongDescription>
+          <LongDescription>Iodine remaining, percent of load</LongDescription>
         </Parameter>
         <Parameter name="prop_tank_temp" parameterTypeRef="prop_tank_temp_Type">
-          <LongDescription>Tank temperature</LongDescription>
-        </Parameter>
-        <Parameter name="prop_catbed_temp" parameterTypeRef="prop_catbed_temp_Type">
-          <LongDescription>Catalyst-bed temperature (mirror of tcs.temp_thruster 0x0409)</LongDescription>
-        </Parameter>
-        <Parameter name="prop_latch_a_state" parameterTypeRef="prop_latch_a_state_Type">
-          <LongDescription>Latch valve branch A: 0=closed, 1=open, 2=fault</LongDescription>
-        </Parameter>
-        <Parameter name="prop_latch_b_state" parameterTypeRef="prop_latch_b_state_Type">
-          <LongDescription>Latch valve branch B: 0=closed, 1=open, 2=fault</LongDescription>
-        </Parameter>
-        <Parameter name="prop_fcv_state" parameterTypeRef="prop_fcv_state_Type">
-          <LongDescription>Flow-control (firing) valve: 0=closed, 1=open</LongDescription>
+          <LongDescription>Iodine reservoir temperature (mirror of tcs.temp_thruster 0x0409; arm &gt;= 80 C, limit 110 C)</LongDescription>
         </Parameter>
         <Parameter name="prop_thrust_est" parameterTypeRef="prop_thrust_est_Type">
-          <LongDescription>Thrust estimate at current feed pressure incl. degradation (330 BOL -&gt; 140 EOL); physical thrust only while FIRING</LongDescription>
+          <LongDescription>Thrust the PPU locks to in the selected mode incl. degradation (N1 0.80, LOW 0.35 mN); physical thrust only while FIRING</LongDescription>
         </Parameter>
         <Parameter name="prop_isp_est" parameterTypeRef="prop_isp_est_Type">
-          <LongDescription>Live specific impulse Isp(P) (220 BOL -&gt; 196 EOL)</LongDescription>
+          <LongDescription>Specific impulse at the locked flow (1165 s design; falls with thrust degradation)</LongDescription>
         </Parameter>
         <Parameter name="prop_dv_accum" parameterTypeRef="prop_dv_accum_Type">
           <LongDescription>Accumulated delta-V, lifetime (NOM-013 'dv vs plan')</LongDescription>
         </Parameter>
         <Parameter name="prop_dv_remaining" parameterTypeRef="prop_dv_remaining_Type">
-          <LongDescription>Tsiolkovsky remaining delta-V on live propellant (CTG-028 usable envelope)</LongDescription>
+          <LongDescription>Tsiolkovsky remaining delta-V on the usable iodine (CTG-028 usable envelope)</LongDescription>
         </Parameter>
         <Parameter name="prop_burn_status" parameterTypeRef="prop_burn_status_Type">
-          <LongDescription>Burn status: 0=idle, 1=armed, 2=firing, 3=complete, 4=aborted</LongDescription>
+          <LongDescription>Burn status: 0=idle, 1=armed, 2=igniting/firing, 3=complete, 4=aborted</LongDescription>
         </Parameter>
         <Parameter name="prop_burn_dv_cmd" parameterTypeRef="prop_burn_dv_cmd_Type">
-          <LongDescription>Commanded burn delta-V</LongDescription>
+          <LongDescription>Commanded arc delta-V</LongDescription>
         </Parameter>
         <Parameter name="prop_burn_dv_achieved" parameterTypeRef="prop_burn_dv_achieved_Type">
-          <LongDescription>Achieved delta-V, last burn (post-burn OD cross-check)</LongDescription>
+          <LongDescription>Achieved delta-V, last arc (post-burn OD cross-check)</LongDescription>
         </Parameter>
         <Parameter name="prop_burn_time_cmd" parameterTypeRef="prop_burn_time_cmd_Type">
-          <LongDescription>Predicted burn duration at current tank state</LongDescription>
+          <LongDescription>Predicted firing duration of the loaded arc (excludes the 60 s ignition)</LongDescription>
         </Parameter>
         <Parameter name="prop_burn_time_elapsed" parameterTypeRef="prop_burn_time_elapsed_Type">
-          <LongDescription>Elapsed burn time</LongDescription>
+          <LongDescription>Elapsed firing time of the current arc</LongDescription>
         </Parameter>
         <Parameter name="prop_burn_count" parameterTypeRef="prop_burn_count_Type">
-          <LongDescription>Completed/aborted burn count</LongDescription>
+          <LongDescription>Completed/aborted firing count</LongDescription>
         </Parameter>
         <Parameter name="prop_total_on_time" parameterTypeRef="prop_total_on_time_Type">
-          <LongDescription>Cumulative thruster on-time</LongDescription>
+          <LongDescription>Cumulative beam-on time (rated life about 1500 h)</LongDescription>
         </Parameter>
         <Parameter name="prop_abort_reason" parameterTypeRef="prop_abort_reason_Type">
-          <LongDescription>Last abort: 0=none, 1=att_err, 2=low_P, 3=overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=valve</LongDescription>
+          <LongDescription>Last abort: 0=none, 1=att_err, 2=low_flow (reservoir cold / iodine depleted), 3=reservoir_overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=beam_fault (grid short / neutraliser)</LongDescription>
         </Parameter>
         <Parameter name="prop_arm_inhibit_mask" parameterTypeRef="prop_arm_inhibit_mask_Type">
-          <LongDescription>Bitmask of interlocks blocking arm: b0 catbed, b1 tank P, b2 propellant, b3 AOCS mode, b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 valves, b9 inhibit latched, b10 no burn loaded</LongDescription>
+          <LongDescription>Bitmask of interlocks blocking arm: b0 reservoir cold, b1 reservoir hot, b2 iodine, b3 AOCS mode, b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 neutraliser, b9 inhibit latched, b10 no burn loaded</LongDescription>
         </Parameter>
         <Parameter name="prop_leak_rate" parameterTypeRef="prop_leak_rate_Type">
-          <LongDescription>Propellant leak rate (0 nominal; the 0x0B01 delta monitor sees a leak first)</LongDescription>
+          <LongDescription>Iodine lost outside firing: hot-reservoir vapour plus any injected loss (0 with a cold reservoir)</LongDescription>
         </Parameter>
         <Parameter name="prop_thrust_offset_torque" parameterTypeRef="prop_thrust_offset_torque_Type">
-          <LongDescription>Thrust-misalignment disturbance torque fed to AOCS (1650 uNm at BOL thrust)</LongDescription>
+          <LongDescription>Thrust-misalignment disturbance torque fed to AOCS (4.0 uNm in N1)</LongDescription>
         </Parameter>
         <Parameter name="prop_sc_mass" parameterTypeRef="prop_sc_mass_Type">
-          <LongDescription>Spacecraft mass m_dry + m_prop (12.40 BOL -&gt; 12.00 dry)</LongDescription>
+          <LongDescription>Spacecraft mass m_dry + m_iodine (12.378 BOL -&gt; 12.019 at the residual)</LongDescription>
         </Parameter>
         <Parameter name="prop_orbit_epoch_version" parameterTypeRef="prop_orbit_epoch_version_Type">
           <LongDescription>Orbit element-set version — increments per applied burn (planner/MCS cache key)</LongDescription>
@@ -6846,7 +6806,25 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           <LongDescription>Semi-major axis from the active (post-burn) element set</LongDescription>
         </Parameter>
         <Parameter name="prop_power_draw" parameterTypeRef="prop_power_draw_Type">
-          <LongDescription>Live propulsion power draw (valves while armed/firing + catbed heater) — the EPS prop line bills this</LongDescription>
+          <LongDescription>Live propulsion power draw (PPU 2 W standby, 35 W ignition, 60 W firing, + 20 W reservoir heater) — the EPS prop line bills this</LongDescription>
+        </Parameter>
+        <Parameter name="prop_reservoir_vapour" parameterTypeRef="prop_reservoir_vapour_Type">
+          <LongDescription>Iodine vapour pressure in the reservoir, from its temperature (about 2 kPa at 80 C, 6 kPa at 100 C)</LongDescription>
+        </Parameter>
+        <Parameter name="prop_neut_select" parameterTypeRef="prop_neut_select_Type">
+          <LongDescription>Neutraliser selected for the next ignition: 0=A, 1=B</LongDescription>
+        </Parameter>
+        <Parameter name="prop_neut_a_state" parameterTypeRef="prop_neut_a_state_Type">
+          <LongDescription>Neutraliser A: 0=off, 1=emitting, 2=failed</LongDescription>
+        </Parameter>
+        <Parameter name="prop_neut_b_state" parameterTypeRef="prop_neut_b_state_Type">
+          <LongDescription>Neutraliser B: 0=off, 1=emitting, 2=failed</LongDescription>
+        </Parameter>
+        <Parameter name="prop_beam_current" parameterTypeRef="prop_beam_current_Type">
+          <LongDescription>Ion beam current (about 12 mA while firing in N1; 0 otherwise)</LongDescription>
+        </Parameter>
+        <Parameter name="prop_grid_voltage" parameterTypeRef="prop_grid_voltage_Type">
+          <LongDescription>Screen-grid high voltage (1100 V while firing; 0 otherwise)</LongDescription>
         </Parameter>
       </ParameterSet>
     </TelemetryMetaData>
@@ -6857,7 +6835,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
             <Unit>m/s</Unit>
           </UnitSet>
           <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst"/>
-          <ValidRange minInclusive="0.01" maxInclusive="20.0"/>
+          <ValidRange minInclusive="0.001" maxInclusive="0.5"/>
         </FloatArgumentType>
         <EnumeratedArgumentType name="PROP_SET_BURN_direction_ArgType">
           <IntegerDataEncoding sizeInBits="8" encoding="unsigned" byteOrder="mostSignificantByteFirst"/>
@@ -6882,20 +6860,18 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
         <IntegerArgumentType name="PROP_ARM_arm_code_ArgType" signed="false">
           <IntegerDataEncoding sizeInBits="16" encoding="unsigned" byteOrder="mostSignificantByteFirst"/>
         </IntegerArgumentType>
-        <EnumeratedArgumentType name="PROP_ISO_OPEN_branch_ArgType">
+        <EnumeratedArgumentType name="PROP_NEUT_SELECT_branch_ArgType">
           <IntegerDataEncoding sizeInBits="8" encoding="unsigned" byteOrder="mostSignificantByteFirst"/>
           <EnumerationList>
             <Enumeration value="0" label="A"/>
             <Enumeration value="1" label="B"/>
-            <Enumeration value="2" label="BOTH"/>
           </EnumerationList>
         </EnumeratedArgumentType>
-        <EnumeratedArgumentType name="PROP_ISO_CLOSE_branch_ArgType">
+        <EnumeratedArgumentType name="PROP_SET_THRUST_MODE_mode_ArgType">
           <IntegerDataEncoding sizeInBits="8" encoding="unsigned" byteOrder="mostSignificantByteFirst"/>
           <EnumerationList>
-            <Enumeration value="0" label="A"/>
-            <Enumeration value="1" label="B"/>
-            <Enumeration value="2" label="BOTH"/>
+            <Enumeration value="0" label="N1" shortDescription="0.8 mN, 60 W"/>
+            <Enumeration value="1" label="LOW" shortDescription="0.35 mN, 50 W"/>
           </EnumerationList>
         </EnumeratedArgumentType>
         <FloatArgumentType name="PROP_SET_LIMITS_att_err_max_deg_ArgType" sizeInBits="32">
@@ -6905,26 +6881,26 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst"/>
           <ValidRange minInclusive="0.1" maxInclusive="10.0"/>
         </FloatArgumentType>
-        <FloatArgumentType name="PROP_SET_LIMITS_p_min_bar_ArgType" sizeInBits="32">
-          <UnitSet>
-            <Unit>bar</Unit>
-          </UnitSet>
-          <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst"/>
-          <ValidRange minInclusive="1.0" maxInclusive="22.0"/>
-        </FloatArgumentType>
-        <FloatArgumentType name="PROP_SET_LIMITS_catbed_max_c_ArgType" sizeInBits="32">
+        <FloatArgumentType name="PROP_SET_LIMITS_reservoir_min_c_ArgType" sizeInBits="32">
           <UnitSet>
             <Unit>degC</Unit>
           </UnitSet>
           <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst"/>
-          <ValidRange minInclusive="200.0" maxInclusive="500.0"/>
+          <ValidRange minInclusive="50.0" maxInclusive="100.0"/>
+        </FloatArgumentType>
+        <FloatArgumentType name="PROP_SET_LIMITS_reservoir_max_c_ArgType" sizeInBits="32">
+          <UnitSet>
+            <Unit>degC</Unit>
+          </UnitSet>
+          <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst"/>
+          <ValidRange minInclusive="90.0" maxInclusive="113.0"/>
         </FloatArgumentType>
         <FloatArgumentType name="PROP_SET_LIMITS_t_burn_max_s_ArgType" sizeInBits="32">
           <UnitSet>
             <Unit>s</Unit>
           </UnitSet>
           <FloatDataEncoding sizeInBits="32" byteOrder="mostSignificantByteFirst"/>
-          <ValidRange minInclusive="10.0" maxInclusive="600.0"/>
+          <ValidRange minInclusive="60.0" maxInclusive="7200.0"/>
         </FloatArgumentType>
         <EnumeratedArgumentType name="PROP_INHIBIT_SET_on_ArgType">
           <IntegerDataEncoding sizeInBits="8" encoding="unsigned" byteOrder="mostSignificantByteFirst"/>
@@ -6939,11 +6915,11 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
       </ArgumentTypeSet>
       <MetaCommandSet>
         <MetaCommand name="PROP_SET_BURN">
-          <LongDescription>Load a manoeuvre: delta-V magnitude, direction and cut-off mode. The sim publishes the predicted burn duration (0x0B10) for FDS cross-check before arming. Must precede PROP_ARM by &lt;= 300 s.</LongDescription>
+          <LongDescription>Load a manoeuvre arc: delta-V magnitude, direction and cut-off mode. The sim publishes the predicted firing duration (0x0B10, excluding the 60 s ignition) for FDS cross-check before arming. One 20-min N1 arc is 0.078 m/s. Must precede PROP_ARM by &lt;= 300 s.</LongDescription>
           <DefaultSignificance consequenceLevel="critical"/>
           <ArgumentList>
-            <Argument name="dv_m_s" argumentTypeRef="PROP_SET_BURN_dv_m_s_ArgType" initialValue="0.85">
-              <LongDescription>Delta-V magnitude, m/s (0 &lt; dv &lt;= 20; checked against 0x0B0C remaining)</LongDescription>
+            <Argument name="dv_m_s" argumentTypeRef="PROP_SET_BURN_dv_m_s_ArgType" initialValue="0.078">
+              <LongDescription>Delta-V magnitude, m/s (0 &lt; dv &lt;= 0.5; checked against 0x0B0C remaining). 0.078 m/s = one 20-min N1 arc</LongDescription>
             </Argument>
             <Argument name="direction" argumentTypeRef="PROP_SET_BURN_direction_ArgType" initialValue="0">
               <LongDescription>0=prograde (+X body, nominal nadir attitude), 1=retrograde (requires 180-deg yaw / INERTIAL hold)</LongDescription>
@@ -6966,7 +6942,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="PROP_ARM">
-          <LongDescription>Arm the propulsion system (two-step: requires PROP_SET_BURN within 300 s and the arm code). Runs all interlocks — catbed &gt;= 180 C, tank pressure band, propellant, AOCS mode/att error, SoC, phase, eclipse, valves; each failure returns a distinct S1(8) code and its bit in 0x0B15.</LongDescription>
+          <LongDescription>Arm the propulsion system (two-step: requires PROP_SET_BURN within 300 s and the arm code). Runs all interlocks — iodine reservoir 80-110 C, usable iodine, AOCS mode/att error, SoC, phase, eclipse, neutraliser; each failure returns a distinct S1(8) code and its bit in 0x0B15.</LongDescription>
           <DefaultSignificance consequenceLevel="critical"/>
           <ArgumentList>
             <Argument name="arm_code" argumentTypeRef="PROP_ARM_arm_code_ArgType" initialValue="42435">
@@ -6981,7 +6957,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="PROP_DISARM">
-          <LongDescription>ARMED -&gt; SAFED; closes the flow-control valve, leaves latch valves</LongDescription>
+          <LongDescription>ARMED -&gt; SAFED; during IGNITION or FIRING it aborts (reason 6)</LongDescription>
           <CommandContainer name="PROP_DISARM_Container">
             <EntryList>
               <FixedValueEntry name="func_id" binaryValue="6D" sizeInBits="8"/>
@@ -6989,7 +6965,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="PROP_EXECUTE">
-          <LongDescription>ARMED -&gt; FIRING. Rejected (S1.8) when not ARMED. Normally delivered by the S11 time-tagged schedule (NOM-004 step 3).</LongDescription>
+          <LongDescription>ARMED -&gt; IGNITION (60 s: neutraliser, RF discharge, grid HV) -&gt; FIRING. Rejected (S1.8) when not ARMED. Normally delivered by the S11 time-tagged schedule (NOM-004 step 3).</LongDescription>
           <CommandContainer name="PROP_EXECUTE_Container">
             <EntryList>
               <FixedValueEntry name="func_id" binaryValue="6F" sizeInBits="8"/>
@@ -6997,63 +6973,63 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="PROP_ABORT">
-          <LongDescription>FIRING -&gt; SAFED immediately; closes the FCV and latches abort_reason (0x0B14). Partial delta-V already delivered still perturbs the orbit.</LongDescription>
+          <LongDescription>IGNITION or FIRING -&gt; SAFED immediately (beam and HV off) and latches abort_reason (0x0B14). Partial delta-V already delivered still perturbs the orbit.</LongDescription>
           <CommandContainer name="PROP_ABORT_Container">
             <EntryList>
               <FixedValueEntry name="func_id" binaryValue="70" sizeInBits="8"/>
             </EntryList>
           </CommandContainer>
         </MetaCommand>
-        <MetaCommand name="PROP_ISO_OPEN">
-          <LongDescription>Open latch-valve branch(es)</LongDescription>
+        <MetaCommand name="PROP_NEUT_SELECT">
+          <LongDescription>Select the filament neutraliser used at the next ignition (refused while firing or if that neutraliser has failed) — CTG-028 neutraliser-fault step</LongDescription>
           <ArgumentList>
-            <Argument name="branch" argumentTypeRef="PROP_ISO_OPEN_branch_ArgType" initialValue="2">
-              <LongDescription>0=A, 1=B, 2=both</LongDescription>
+            <Argument name="branch" argumentTypeRef="PROP_NEUT_SELECT_branch_ArgType" initialValue="0">
+              <LongDescription>0=neutraliser A, 1=neutraliser B</LongDescription>
             </Argument>
           </ArgumentList>
-          <CommandContainer name="PROP_ISO_OPEN_Container">
+          <CommandContainer name="PROP_NEUT_SELECT_Container">
             <EntryList>
               <FixedValueEntry name="func_id" binaryValue="71" sizeInBits="8"/>
               <ArgumentRefEntry argumentRef="branch"/>
             </EntryList>
           </CommandContainer>
         </MetaCommand>
-        <MetaCommand name="PROP_ISO_CLOSE">
-          <LongDescription>Close latch-valve branch(es) — CTG-028 step 2 isolates 'both branches' (branch=2)</LongDescription>
+        <MetaCommand name="PROP_SET_THRUST_MODE">
+          <LongDescription>Thrust-locked operating point for the next arc: N1 0.8 mN at 60 W, or LOW 0.35 mN at 50 W (refused while firing)</LongDescription>
           <ArgumentList>
-            <Argument name="branch" argumentTypeRef="PROP_ISO_CLOSE_branch_ArgType" initialValue="2">
-              <LongDescription>0=A, 1=B, 2=both</LongDescription>
+            <Argument name="mode" argumentTypeRef="PROP_SET_THRUST_MODE_mode_ArgType" initialValue="0">
+              <LongDescription>0=N1 (0.8 mN, 60 W), 1=LOW (0.35 mN, 50 W)</LongDescription>
             </Argument>
           </ArgumentList>
-          <CommandContainer name="PROP_ISO_CLOSE_Container">
+          <CommandContainer name="PROP_SET_THRUST_MODE_Container">
             <EntryList>
               <FixedValueEntry name="func_id" binaryValue="72" sizeInBits="8"/>
-              <ArgumentRefEntry argumentRef="branch"/>
+              <ArgumentRefEntry argumentRef="mode"/>
             </EntryList>
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="PROP_SET_LIMITS">
-          <LongDescription>Reconfigure the on-board burn-abort thresholds (also the FDIR configuration hook)</LongDescription>
+          <LongDescription>Reconfigure the on-board firing-abort thresholds (also the FDIR configuration hook)</LongDescription>
           <ArgumentList>
             <Argument name="att_err_max_deg" argumentTypeRef="PROP_SET_LIMITS_att_err_max_deg_ArgType" initialValue="2.0">
-              <LongDescription>Abort when 0x0217 exceeds this during a burn (default 2.0)</LongDescription>
+              <LongDescription>Abort when 0x0217 exceeds this during ignition or firing (default 2.0)</LongDescription>
             </Argument>
-            <Argument name="p_min_bar" argumentTypeRef="PROP_SET_LIMITS_p_min_bar_ArgType" initialValue="4.0">
-              <LongDescription>Abort below this feed pressure (default 4.0)</LongDescription>
+            <Argument name="reservoir_min_c" argumentTypeRef="PROP_SET_LIMITS_reservoir_min_c_ArgType" initialValue="75.0">
+              <LongDescription>Abort below this iodine reservoir temperature: flow too low (default 75)</LongDescription>
             </Argument>
-            <Argument name="catbed_max_c" argumentTypeRef="PROP_SET_LIMITS_catbed_max_c_ArgType" initialValue="350.0">
-              <LongDescription>Abort above this catbed temperature (default 350)</LongDescription>
+            <Argument name="reservoir_max_c" argumentTypeRef="PROP_SET_LIMITS_reservoir_max_c_ArgType" initialValue="110.0">
+              <LongDescription>Abort above this reservoir temperature; iodine melts at 113.7 C (default 110)</LongDescription>
             </Argument>
-            <Argument name="t_burn_max_s" argumentTypeRef="PROP_SET_LIMITS_t_burn_max_s_ArgType" initialValue="300.0">
-              <LongDescription>Burn watchdog timeout (default 300)</LongDescription>
+            <Argument name="t_burn_max_s" argumentTypeRef="PROP_SET_LIMITS_t_burn_max_s_ArgType" initialValue="1800.0">
+              <LongDescription>Firing watchdog timeout (default 1800)</LongDescription>
             </Argument>
           </ArgumentList>
           <CommandContainer name="PROP_SET_LIMITS_Container">
             <EntryList>
               <FixedValueEntry name="func_id" binaryValue="73" sizeInBits="8"/>
               <ArgumentRefEntry argumentRef="att_err_max_deg"/>
-              <ArgumentRefEntry argumentRef="p_min_bar"/>
-              <ArgumentRefEntry argumentRef="catbed_max_c"/>
+              <ArgumentRefEntry argumentRef="reservoir_min_c"/>
+              <ArgumentRefEntry argumentRef="reservoir_max_c"/>
               <ArgumentRefEntry argumentRef="t_burn_max_s"/>
             </EntryList>
           </CommandContainer>
@@ -7087,7 +7063,7 @@ Completion sets the per-band coefficients; 0x0646 cal_valid_mask marks the bands
           </CommandContainer>
         </MetaCommand>
         <MetaCommand name="PROP_GET_STATUS">
-          <LongDescription>On-demand propulsion status report -&gt; TM(8,2): state, tank pressure, propellant, catbed, dv remaining, inhibit mask, abort reason</LongDescription>
+          <LongDescription>On-demand propulsion status report -&gt; TM(8,2): state, iodine vapour pressure (kPa), iodine (g), reservoir temperature (C), dv remaining, inhibit mask, abort reason</LongDescription>
           <CommandContainer name="PROP_GET_STATUS_Container">
             <EntryList>
               <FixedValueEntry name="func_id" binaryValue="76" sizeInBits="8"/>

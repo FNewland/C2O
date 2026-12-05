@@ -160,26 +160,28 @@ events:
   - { id: 0x0702, name: OBCP_ABORTED, severity: MEDIUM, subsystem: obdh, description: "On-board control procedure aborted (TC(18,4), delete, or step failure)" }
   - { id: 0x0703, name: OBCP_STEP_FAILED, severity: MEDIUM, subsystem: obdh, description: "On-board control procedure step rejected or failed to dispatch" }
 
-  # Propulsion events (0x0800-0x0812) — Phase D
+  # Propulsion events (0x0800-0x0813) — Phase D; iodine thruster since 2026-12
+  # (0x0806-0x080A renamed from the retired monopropellant module's events)
   - { id: 0x0800, name: PROP_ARMED, severity: MEDIUM, subsystem: prop, description: "Propulsion armed (all interlocks passed)" }
   - { id: 0x0801, name: PROP_DISARMED, severity: INFO, subsystem: prop, description: "Propulsion disarmed (ground command, safing or line unpowered)" }
   - { id: 0x0802, name: PROP_ARM_REJECTED, severity: MEDIUM, subsystem: prop, description: "PROP_ARM refused — an interlock failed (see 0x0B15 arm_inhibit_mask)" }
-  - { id: 0x0803, name: PROP_BURN_START, severity: MEDIUM, subsystem: prop, description: "Burn started (PROP_EXECUTE or S11 time-tag)" }
+  - { id: 0x0803, name: PROP_BURN_START, severity: MEDIUM, subsystem: prop, description: "Arc started: ignition begins (PROP_EXECUTE or S11 time-tag)" }
   - { id: 0x0804, name: PROP_BURN_COMPLETE, severity: INFO, subsystem: prop, description: "Burn completed nominally (achieved dv in 0x0B0F)" }
-  - { id: 0x0805, name: PROP_BURN_ABORTED, severity: HIGH, subsystem: prop, description: "Burn aborted (reason in 0x0B14); partial dv still applied to the orbit" }
-  - { id: 0x0806, name: PROP_TANK_PRESSURE_LOW, severity: MEDIUM, subsystem: prop, description: "Tank pressure below the 6.0 bar operating floor" }
-  - { id: 0x0807, name: PROP_TANK_PRESSURE_HIGH, severity: HIGH, subsystem: prop, description: "Tank pressure above 24.0 bar (burst-disc margin eroding — CTG-028 escalation)" }
-  - { id: 0x0808, name: PROP_CATBED_UNDERTEMP, severity: MEDIUM, subsystem: prop, description: "Catalyst bed below minimum while armed/firing" }
-  - { id: 0x0809, name: PROP_CATBED_OVERTEMP, severity: HIGH, subsystem: prop, description: "Catalyst bed over temperature limit" }
-  - { id: 0x080A, name: PROP_VALVE_FAULT, severity: HIGH, subsystem: prop, description: "Latch valve fault (stuck) — CTG-028: isolate and bound remaining dv" }
-  - { id: 0x080B, name: PROP_LEAK_DETECTED, severity: HIGH, subsystem: prop, description: "Propellant leak detected (0x0B16 non-zero)" }
-  - { id: 0x080C, name: PROP_UNDERPERFORMANCE, severity: MEDIUM, subsystem: prop, description: "Thrust below prediction (catbed poisoning / feed restriction)" }
-  - { id: 0x080D, name: PROP_PROPELLANT_LOW, severity: MEDIUM, subsystem: prop, description: "Propellant below 20 g" }
-  - { id: 0x080E, name: PROP_PROPELLANT_DEPLETED, severity: HIGH, subsystem: prop, description: "Propellant depleted" }
+  - { id: 0x0805, name: PROP_BURN_ABORTED, severity: HIGH, subsystem: prop, description: "Arc aborted (reason in 0x0B14); partial dv still applied to the orbit" }
+  - { id: 0x0806, name: PROP_RESERVOIR_COLD, severity: MEDIUM, subsystem: prop, description: "Iodine reservoir below 80 C while armed, igniting or firing" }
+  - { id: 0x0807, name: PROP_RESERVOIR_HOT, severity: HIGH, subsystem: prop, description: "Iodine reservoir above 110 C (iodine melts at 113.7 C) — heater off, CTG-028" }
+  - { id: 0x0808, name: PROP_IGNITION_FAILED, severity: MEDIUM, subsystem: prop, description: "Ignition sequence ended without a beam (reason in the text and 0x0B14)" }
+  - { id: 0x0809, name: PROP_GRID_SHORT, severity: HIGH, subsystem: prop, description: "Grid high voltage tripped: screen-accelerator short (CTG-028)" }
+  - { id: 0x080A, name: PROP_NEUTRALISER_FAULT, severity: HIGH, subsystem: prop, description: "Neutraliser failed — CTG-028: select the other neutraliser" }
+  - { id: 0x080B, name: PROP_LEAK_DETECTED, severity: HIGH, subsystem: prop, description: "Iodine loss outside firing above the hot-reservoir figure (injected loss)" }
+  - { id: 0x080C, name: PROP_UNDERPERFORMANCE, severity: MEDIUM, subsystem: prop, description: "Thrust below the locked set point (grid erosion / low mass utilisation)" }
+  - { id: 0x080D, name: PROP_PROPELLANT_LOW, severity: MEDIUM, subsystem: prop, description: "Iodine below 40 g" }
+  - { id: 0x080E, name: PROP_PROPELLANT_DEPLETED, severity: HIGH, subsystem: prop, description: "Usable iodine depleted (at the 19 g residual)" }
   - { id: 0x080F, name: PROP_ORBIT_UPDATED, severity: INFO, subsystem: prop, description: "Burn delta-V applied to the orbit (carries da and epoch_version)" }
   - { id: 0x0810, name: PROP_INHIBIT_LATCHED, severity: HIGH, subsystem: prop, description: "Second abort — propulsion inhibit latched, cleared only by PROP_INHIBIT_CLR" }
-  - { id: 0x0811, name: PROP_SPEED_CLAMPED, severity: INFO, subsystem: prop, description: "Time acceleration clamped during burn (instructor-facing)" }
+  - { id: 0x0811, name: PROP_SPEED_CLAMPED, severity: INFO, subsystem: prop, description: "Time acceleration clamped during ignition and firing (instructor-facing)" }
   - { id: 0x0812, name: PROP_ORBIT_FIT_FAILED, severity: HIGH, subsystem: prop, description: "Post-burn element re-fit did not converge — orbit unchanged, FDS to investigate" }
+  - { id: 0x0813, name: PROP_BEAM_ON, severity: INFO, subsystem: prop, description: "Ignition complete: ion beam on, thrust delivered" }
 
   # Scenario / training events (0x0F20-0x0F2F)
   - { id: 0x0F20, name: SCENARIO_CONFIG_INVALID, severity: MEDIUM, subsystem: obdh, description: "Scenario definition rejected an event at load (unknown action or failure mode)" }

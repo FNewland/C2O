@@ -24,8 +24,8 @@
   },
   {
    "id": "eol-003-disposal-reporting-and-close-out/prerequisites",
-   "en_hash": "99ec34cc4887229a",
-   "fr_hash": "44aca19414c3e6ba"
+   "en_hash": "637ba45ceba7b251",
+   "fr_hash": "a27e1683386146d6"
   },
   {
    "id": "eol-003-disposal-reporting-and-close-out/procedure-steps",
@@ -49,8 +49,8 @@
   },
   {
    "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-4-final-debris-mitigation-report-to-ised",
-   "en_hash": "04267f85242b360b",
-   "fr_hash": "68e053a7bac8e3bf"
+   "en_hash": "c14e57d7064c4899",
+   "fr_hash": "952739148e6357b2"
   },
   {
    "id": "eol-003-disposal-reporting-and-close-out/procedure-steps/step-5-remote-sensing-licence-and-registry",
@@ -78,5 +78,5 @@
    "fr_hash": "12a5fb744104c27a"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

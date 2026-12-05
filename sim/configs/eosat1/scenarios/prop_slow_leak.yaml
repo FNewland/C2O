@@ -1,14 +1,16 @@
-name: "Propulsion Slow Leak"
+name: "Propulsion Slow Iodine Loss"
 difficulty: INTERMEDIATE
 duration_s: 5400
 briefing: |
-  A micrometeoroid strike on a feed line causes a very slow propellant leak
-  (2 mg/s) with a gradual onset over 10 minutes from T+600s. Nothing crosses
-  an absolute limit for hours: at this rate the tank loses ~0.1 bar per
-  half-orbit, buried in sensor noise on any single sample. Only trending
-  discipline — and the S12 delta monitor on prop.tank_pressure — catches it.
-  The exercise rewards the operator who plots 0x0B01 and 0x0B02 across
-  passes instead of watching instantaneous values.
+  A degraded reservoir seal lets iodine escape at about 0.2 mg/s with a
+  gradual onset over 10 minutes from T+600s, whatever the reservoir
+  temperature (a healthy cold reservoir loses almost nothing; a hot one
+  loses up to about 0.07 mg/s of vapour by design). On board, the loss is
+  flagged by PROP_LEAK_DETECTED and S19 rule 8004 sets the propulsion
+  inhibit. On the ground, only trending discipline bounds it: plot 0x0B02
+  across passes against the firing log (0x0B13) and the reservoir
+  temperature (0x0B04). At 0.2 mg/s the load loses about 17 g a day, so
+  the disposal reserve is at risk within weeks.
 events:
   - time_offset_s: 600
     action: inject
@@ -16,20 +18,20 @@ events:
       subsystem: prop
       failure: leak
       magnitude: 1.0
-      rate_mg_s: 2.0
+      rate_mg_s: 0.2
       onset: gradual
       onset_duration_s: 600
   - time_offset_s: 60
     action: message
     params:
-      text: "FDS note: next drag make-up burn planned in 3 days — verify propulsion trending is current."
+      text: "FDS note: next drag make-up arcs planned in 3 days — verify propulsion trending is current."
 
 expected_responses:
   - category: detect
-    description: "Detect the slow pressure/mass downtrend across passes (0x0B01/0x0B02 trending; delta monitor + PROP_LEAK_DETECTED)"
+    description: "Detect the iodine-mass downtrend with the reservoir cold and no firing (0x0B02 against 0x0B04 and 0x0B13); PROP_LEAK_DETECTED and the rule-8004 inhibit"
   - category: isolate
-    description: "Distinguish propellant leak (P and mass falling together) from pressurant leak; isolate branches per CTG-028"
-    tc: "PROP_ISO_CLOSE"
+    description: "Rule out the expected hot-reservoir vapour loss (reservoir heater state 0x041B off, 0x0B04 near ambient); confirm the heater is off per CTG-028"
+    tc: "HEATER_THRUSTER"
     within_s: 2400
   - category: recover
-    description: "Bound the remaining delta-V envelope at the measured leak rate and re-plan the manoeuvre schedule"
+    description: "Bound the remaining delta-V and the days to the disposal reserve at the measured rate; re-plan the arc schedule and keep the inhibit until the FD agrees"

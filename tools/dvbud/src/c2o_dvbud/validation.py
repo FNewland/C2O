@@ -27,7 +27,12 @@ def _p(path: str):
     return get
 
 
-B, BD, D, N = "eosat1_budget.yaml", "eosat1_blowdown.yaml", "eosat1_disposal.yaml", "eosat1_natural_decay.yaml"
+# The S5 rows reproduce the numbers S5 printed for the FORMER monopropellant module
+# (kept as a teaching case until the S5 iodine pass); the iodine baseline is
+# eosat1_budget.yaml, checked in tests/test_dvbud_eosat1_book.py.
+B, BD, D, N = ("s5_former_monoprop_budget.yaml", "s5_former_monoprop_blowdown.yaml",
+               "eosat1_disposal.yaml", "eosat1_natural_decay.yaml")
+DF = "s5_former_monoprop_disposal.yaml"
 
 #: (S5 number, quantity, value in the volume, unit, case, getter, tolerance)
 EOSAT1_ROWS = [
@@ -72,7 +77,7 @@ EOSAT1_ROWS = [
     ("13-8", "adiabatic end gas temperature", -65.2, "degC", BD, _p("gas/t_end_adiabatic_C"), 0.05),
     ("13-8", "adiabatic end thrust", 0.099, "N", BD, _p("gas/thrust_end_adiabatic_N"), 0.0005),
     ("H4a / 15-1", "disposal dv 513 -> 390 km perigee", 34.32, "m/s", D, _p("propulsive/dv_m_s"), 0.005),
-    ("15-1", "per burn (six)", 5.720, "m/s", D, _p("propulsive/per_burn_m_s"), 0.0005),
+    ("15-1", "per burn (six)", 5.720, "m/s", DF, _p("propulsive/per_burn_m_s"), 0.0005),
     ("15-1", "linearised", 33.94, "m/s", D, _p("propulsive/dv_linear_m_s"), 0.005),
     ("15-2", "direct re-entry (perigee 50 km)", 133.4, "m/s", D, _p("propulsive/dv_direct_reentry_50km_m_s"), 0.05),
     ("Ch 5 L1", "natural lifetime 513 km, exponential mean", 4.95, "yr", N, _p("natural/lifetime_yr/exp_mean"), 0.005),

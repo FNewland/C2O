@@ -22,8 +22,8 @@ models:
   cycle_weak: {model: msis, scenario: weak}
 propulsive:
   perigee: "390 km"
-  burns: 6
-  isp_s: 196                                         # EOL Isp, for the propellant column
+  burns: 460                                         # iodine thruster: ~460 arcs of 20 min (prop.yaml)
+  isp_s: 1165                                        # iodine design Isp, for the propellant column
   partial: true
 sail:
   area: "2.0 m2"

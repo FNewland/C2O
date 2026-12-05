@@ -1,0 +1,48 @@
+# FORMER BASELINE (kept as a teaching case). EOSAT-1 flew an LMP-103S/ADN
+# blowdown monopropellant module until 2026-12, when it was replaced by an
+# iodine gridded-ion thruster because the module would be a Canadian
+# controlled good if built (docs/compliance/CGP_EXPORT_REVIEW.md F1,
+# docs/compliance/EOSAT1_IODINE_BASELINE.md). This case reproduces the
+# numbers books/S5 printed for the former module; the values are inline so
+# that nothing is read from the current prop.yaml. Retire it, or keep it as
+# S5's chemical-propulsion worked example, when the S5 iodine pass lands.
+schema: c2o.dvbud.disposal/1
+title: "Former EOSAT-1 monopropellant module (S5 teaching case) - disposal options from 513 km at the end of the active phase (books/S5 Ch 15)"
+note: >-
+  Start 2028.63 (orbit.yaml epoch + 2 yr). Exponential = the configuration's CIRA-72 method
+  (mean, 0.35 x for solar minimum); msis = SpaceCDF's NRLMSIS 2.1 global-mean table, constant
+  F10.7 or along the NOAA cycle-25 prediction with a cycle-26 scenario. Sail = what-if
+  extension X7 (2.0 m2, 0.25 kg), not part of EOSAT-1.
+orbit:
+  altitude: {eosat1: orbit.yaml:altitude_km}
+spacecraft:
+  mass: {eosat1: subsystems/prop.yaml:sc_dry_mass_kg}
+  ballistic_coefficient_kg_m2: 77.9
+start_year: 2028.633812457221                       # 2026-08-20 epoch + 2 yr
+stop_altitude: "120 km"
+target_lifetime: "5 yr"
+models:
+  exp_mean: {model: exponential, scale: mean}
+  exp_min: {model: exponential, scale: solar_minimum}
+  msis_F140: {model: msis, f107: 140}
+  msis_F70: {model: msis, f107: 70}
+  cycle_nominal: {model: msis, scenario: nominal}
+  cycle_weak: {model: msis, scenario: weak}
+propulsive:
+  perigee: "390 km"
+  burns: 6
+  isp_s: 196                                         # EOL Isp, for the propellant column
+  partial: true
+sail:
+  area: "2.0 m2"
+  mass: "0.25 kg"
+  factor: [0.38, 0.5, 1.0]
+  body_area: "0.070 m2"
+  cd: 2.2
+  stop_altitude: "150 km"
+  size_for: [cycle_weak, msis_F70, exp_min]
+  size_factor: 0.5                                   # random tumbling flat plate
+checks:
+  rule_lifetime: "5 yr"                              # ISED 2026 / FCC 5-year rule
+  model: exp_min                                     # the configuration's sizing case
+  option: propulsive

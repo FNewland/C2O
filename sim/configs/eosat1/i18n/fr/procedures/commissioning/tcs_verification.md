@@ -80,7 +80,7 @@ piège dans lequel l'ancienne fiche était tombée.
 **Action:** Consigner l'état d'entrée de `eps.pl_htr_obc` (0x0116).
 **TC:** `EPS_POWER_ON(line_index=6)` (Service 8, Subtype 1, func_id 19) — alimenter la ligne htr_obc
 **Verify:** `eps.pl_htr_obc` (0x0116) = 1 sous 5s
-**TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41) — le circuit OBC (func 41, et non 42 — 42 est le réchauffeur du lit catalytique du PROPULSEUR, qui n'est pas touché en dehors de la préparation des manœuvres)
+**TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41) — le circuit OBC (func 41, et non 42 — 42 est le réchauffeur du réservoir d'iode du PROPULSEUR, qui n'est pas touché en dehors de la préparation des manœuvres)
 **Verify:** Mise sur ON du réchauffeur OBC acquittée sous 5s
 **Verify:** `tcs.temp_obc` (0x0406) stable ou en hausse sous 120s
 **TC:** `HEATER_OBC(on=0)` (Service 8, Subtype 1, func_id 41)

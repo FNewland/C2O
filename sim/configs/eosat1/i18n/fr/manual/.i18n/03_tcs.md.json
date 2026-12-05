@@ -14,8 +14,8 @@
   },
   {
    "id": "eosat-1-thermal-control-subsystem-tcs/1-overview",
-   "en_hash": "aa67d980e2d05b8c",
-   "fr_hash": "649396b155d24dcc"
+   "en_hash": "d01d2d374c42325b",
+   "fr_hash": "cbac3f11e3fad07b"
   },
   {
    "id": "eosat-1-thermal-control-subsystem-tcs/2-passive-thermal-control",
@@ -44,8 +44,8 @@
   },
   {
    "id": "eosat-1-thermal-control-subsystem-tcs/3-active-thermal-control/31-battery-heater-circuit",
-   "en_hash": "929121b4ee073680",
-   "fr_hash": "56e2f1f3c25a44d0"
+   "en_hash": "41282ba5412c5ffe",
+   "fr_hash": "1c10a379161358ad"
   },
   {
    "id": "eosat-1-thermal-control-subsystem-tcs/3-active-thermal-control/32-orientation-for-passive-thermal-control",
@@ -98,5 +98,5 @@
    "fr_hash": "76a13b86d567f68f"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

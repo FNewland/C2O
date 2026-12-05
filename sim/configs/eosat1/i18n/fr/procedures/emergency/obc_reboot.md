@@ -66,7 +66,7 @@ pendant le redémarrage. Le chargeur d'amorçage appliquera des valeurs par déf
 ### Étape 3 --- Envoyer le redémarrage commandé
 **TC:** `OBC_REBOOT` (Service 8, Subtype 1, func_id 52) --- commander un redémarrage de l'OBC
 **Note:** Était `FUNC_PERFORM func_id=42`. La fonction S8 42 est `HEATER_THRUSTER` — l'étape
-« redémarrer l'OBC » de la fiche d'urgence OBC REBOOT aurait basculé le réchauffeur du lit catalytique
+« redémarrer l'OBC » de la fiche d'urgence OBC REBOOT aurait basculé le réchauffeur du réservoir d'iode
 du propulseur et laissé l'OBC en fonctionnement.
 **Action:** L'OBC arrête immédiatement l'application en cours, réinitialise le processeur
 et entre dans le chargeur d'amorçage. Toute la mémoire volatile est effacée. Le chargeur d'amorçage effectue

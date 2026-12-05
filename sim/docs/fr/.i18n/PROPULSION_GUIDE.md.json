@@ -9,39 +9,39 @@
   },
   {
    "id": "eosat-1-propulsion-guide-phase-d",
-   "en_hash": "d0d29680ab9315c9",
-   "fr_hash": "697e7f31d49c44ef"
+   "en_hash": "897c15de9bc59980",
+   "fr_hash": "e27d3c543dd91633"
   },
   {
    "id": "eosat-1-propulsion-guide-phase-d/hardware",
-   "en_hash": "d14a58844614260c",
-   "fr_hash": "4816bbdd30fa6067"
+   "en_hash": "917b4bff0cc28215",
+   "fr_hash": "7ad82484a11ce24d"
   },
   {
    "id": "eosat-1-propulsion-guide-phase-d/state-machine-and-interlocks",
-   "en_hash": "fc6ffe60bb8f3b8c",
-   "fr_hash": "e8d55a51506d6bba"
+   "en_hash": "9b094f865b9757c0",
+   "fr_hash": "f0ec0d601bceb0c7"
   },
   {
    "id": "eosat-1-propulsion-guide-phase-d/orbit-integration-the-part-that-makes-it-real",
-   "en_hash": "90472a7e855a7878",
-   "fr_hash": "90b868079e7e6f21"
+   "en_hash": "a1c95743ea9f3b7d",
+   "fr_hash": "8632dc1a963600f2"
   },
   {
    "id": "eosat-1-propulsion-guide-phase-d/power-and-thermal",
-   "en_hash": "b241f4cf7cea69b3",
-   "fr_hash": "9f8b6ad04888bb1e"
+   "en_hash": "19821de9de29c3cc",
+   "fr_hash": "80dbcfc5bb709bab"
   },
   {
    "id": "eosat-1-propulsion-guide-phase-d/interfaces",
-   "en_hash": "fa581585de01f96d",
-   "fr_hash": "756b724094e93530"
+   "en_hash": "c45c510f69efe549",
+   "fr_hash": "6538ea11c8943b01"
   },
   {
    "id": "eosat-1-propulsion-guide-phase-d/model-limitations-taught-not-simulated",
-   "en_hash": "ad4f880a4b54302a",
-   "fr_hash": "4814c0ad35e8b30e"
+   "en_hash": "6786532721759a10",
+   "fr_hash": "ca7b53e2ce6bc781"
   }
  ],
- "en_commit": "c4a140a"
+ "en_commit": "5712007"
 }

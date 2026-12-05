@@ -4,8 +4,10 @@ note: >
   Truth: the orbit.yaml TLE state at its epoch propagated with two-body + J2..J4. Fixes every
   30 s for 6 h with 6 m per axis (the simulator's 5 m x PDOP at PDOP 1.2, books/S5 Ch 6). The
   batch uses the same force model (matched case, so the NEES test is meaningful); the EKF runs
-  with white-acceleration process noise. The plan raises the mean semi-major axis by 1 km and
-  writes the hand-off file for T9 dvbud with --out.
+  with white-acceleration process noise. The plan raises the mean semi-major axis by 1 km in
+  arcs of at most 0.078 m/s (20 min of the 0.80 mN iodine thruster, prop.yaml and
+  docs/compliance/EOSAT1_IODINE_BASELINE.md), half an orbit apart, and writes the hand-off file
+  for T9 dvbud with --out.
 orbit: {tle: eosat1}
 truth: {zonals: 4}
 measurements: {kind: gnss_pos, sigma: "6 m", step: "30 s", duration: "6 h"}
@@ -14,5 +16,5 @@ initial_error: {position: "200 m", velocity: "0.2 m/s"}
 batch: {zonals: 4}
 ekf: {sigma_a: "1e-6 m/s2", zonals: 4}
 monte_carlo: {runs: 20, seed: 1100}
-manoeuvre: {target_mean_a: "6870.0 km", first_burn: "2 h", name: "Mean SMA +1 km"}
+manoeuvre: {target_mean_a: "6870.0 km", first_burn: "2 h", max_burn: "0.078 m/s", name: "Mean SMA +1 km"}
 checks: {max_position_error: "3 m", max_nrms: 1.1}

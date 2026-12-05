@@ -4,7 +4,7 @@ note: >
   Hot environment 1414 / 0.35 / 261 (THERMAL_MODEL.md; S2 X4 proposes the TM-2001-211221
   sets), beta -30.44 deg, imager 5.5 W, FPA cooler 15 W rejected to the structure.
   Expected values: books/S2/analysis/ch06_network.json (N4, R1).
-network: eosat1
+network: networks/s2_tcs_network.yaml      # the network S2 prints; 'eosat1' reads the live tcs.yaml (iodine thruster)
 orbit: {from: eosat1, beta: "-30.44 deg", n_phase: 720}
 environment: hot
 array: eosat1

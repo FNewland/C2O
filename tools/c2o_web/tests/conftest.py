@@ -11,6 +11,9 @@ FAKE = HERE / "c2o_web_fake_tool"
 sys.path.insert(0, str(SRC))
 sys.path.insert(0, str(FAKE / "src"))
 sys.path.insert(0, str(HERE))
+CORE_SRC = HERE.parents[1] / "c2o_core" / "src"
+if CORE_SRC.is_dir() and str(CORE_SRC) not in sys.path:
+    sys.path.append(str(CORE_SRC))        # c2o_core.mission, when c2o_core is not installed
 
 from c2o_web import registry  # noqa: E402
 from c2o_web.config import Config  # noqa: E402

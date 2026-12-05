@@ -19,7 +19,8 @@ def repo():
 
 @pytest.fixture(scope="session")
 def cfg(repo):
-    return eosat1.load(repo / "sim" / "configs" / "eosat1")
+    from c2o_se_trace.cases import _load_cfg
+    return _load_cfg(repo / "sim" / "configs" / "eosat1")
 
 
 @pytest.fixture(scope="session")

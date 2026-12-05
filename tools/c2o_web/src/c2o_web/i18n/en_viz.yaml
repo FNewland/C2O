@@ -1,0 +1,440 @@
+# Charts and diagrams of the tool pages (static/viz, adapters/, toolpage.py).
+# Merged into en.yaml by i18n.catalogue; fr_viz.yaml holds the same keys.
+viz.results: What the results show
+viz.verdicts: Verdicts
+viz.pass: Passed
+viz.fail: Did not pass
+viz.warn: Check
+viz.info: For information
+viz.requirement: "Requirement {cmp} {v} {u}"
+viz.example_value: "EOSAT-1 example: {v} {u}"
+viz.table: Show the data as a table
+viz.sampled: "Every {step}th of {n} points is listed."
+viz.keys_line: "Left and right arrow keys move along the curve; Shift moves faster; Escape hides the values."
+viz.draw_error: This picture could not be drawn; the tables below hold the same results.
+viz.desc.line: "Line chart of {n} series ({names}). Horizontal axis {x} from {x0} to {x1}; vertical axis {y} from {y0} to {y1}."
+viz.desc.bars: "Bar chart, {n} rows, values in {x}."
+viz.desc.waterfall: "Waterfall of {n} steps, values in {y}."
+viz.desc.stack: "Stacked bars, {n} rows, values in {x}."
+viz.desc.ranges: "Ranges of {n} items against their allowed ranges, in {x}."
+viz.desc.gantt: "Timeline of {n} items, {x}."
+viz.desc.network: "Diagram of {n} thermal nodes placed as on the spacecraft, coloured by temperature."
+viz.desc.cubenet: "The six faces of the spacecraft unfolded, each with its value."
+viz.desc.orbit: "Orbit sketch: altitude {alt} km, period {period} min, {ecl} % of the orbit in eclipse, beta {beta} degrees."
+viz.value: Value
+viz.item: Item
+viz.limit: Limit
+viz.margin: Margin
+viz.status: Status
+viz.example: EOSAT-1 example
+viz.mine: My case
+viz.compare_note: "{mine} is drawn in colour, {ex} in grey dashes."
+viz.band: Shaded span
+viz.allowed: Allowed
+viz.predicted: Predicted
+viz.uncertainty: Uncertainty
+viz.range: Range
+viz.mean: Mean
+viz.node: Node
+viz.face: Face
+viz.step: Step
+viz.running_total: Running total
+viz.total: Total
+viz.gain: Gain
+viz.loss: Loss
+viz.available: Available
+viz.start: Start
+viz.end: End
+viz.time: Time
+viz.colder: colder
+viz.hotter: hotter
+viz.temp_scale: "grey around {mid} {u}, one shade per {step} K"
+viz.eclipse: Eclipse
+viz.sun: Sun
+viz.orbit: Orbit
+viz.orbit_path: Orbit
+viz.orbit_alt: "Altitude {alt} km"
+viz.orbit_period: "Period {p} min"
+viz.orbit_beta: "Beta {b}°"
+viz.orbit_inc: "inclination {i}°"
+viz.orbit_ecl: "Eclipse {e} % of the orbit ({m} min)"
+viz.preview_orbit: The orbit in this case
+viz.preview_orbit_say: Drawn from the altitude and beta angle in the form; it changes as you edit.
+viz.ax.time: Time
+viz.ax.day: Day of the year
+viz.ax.soc: State of charge
+viz.ax.dod: Depth of discharge
+viz.ax.power: Power
+viz.ax.temp: Temperature
+viz.ax.freq: Frequency
+viz.ax.asd: Acceleration spectral density
+viz.ax.srs: Shock response
+viz.ax.accel: Acceleration
+viz.ax.elevation: Elevation
+viz.ax.margin: Link margin
+viz.ax.orbits: Orbits
+viz.ax.momentum: Wheel momentum
+viz.ax.altitude: Altitude
+viz.ax.density: Density
+viz.ax.depth: Shield thickness
+viz.ax.dose: Dose
+viz.ax.years: Years
+viz.lifecycle: Where this tool sits in the mission lifecycle
+viz.this_stage: this tool's stage
+viz.stage.design: Design
+viz.stage.detailed: Detailed design
+viz.stage.build: Build
+viz.stage.test: Test
+viz.stage.launch: Launch
+viz.stage.operate: Operate
+viz.stage.review: Review
+viz.flow: How results flow to and from this tool
+viz.fed_by: Fed by
+viz.feeds: Feeds
+viz.this_tool: this tool
+viz.none: none yet
+viz.what_you_get: What you get
+viz.tool.se_trace: Requirements and traceability
+viz.tool.review_pack: Review data pack
+viz.tool.dependability: Dependability
+viz.tool.orbenv: Orbit environment
+viz.tool.radenv: Radiation environment
+viz.tool.mmod: Meteoroids and debris
+viz.tool.struct: Structure
+viz.tool.fe_bridge: Finite-element bridge
+viz.tool.thermnet: Thermal network
+viz.tool.powerbal: Power balance
+viz.tool.adcsbud: Attitude budgets
+viz.tool.dvbud: Delta-v and propellant
+viz.tool.sclink: Spacecraft link
+viz.tool.optpay: Optical payload
+viz.tool.gnc_lab: GNC lab
+viz.tool.pcb: Printed circuit boards
+viz.tool.harness: Harness
+viz.tool.fpga_flow: FPGA flow
+viz.tool.fsw_kit: Flight software kit
+viz.tool.fsw_sil: Software in the loop
+viz.tool.mfg: Manufacture
+viz.tool.launch_if: Launch interface
+viz.tool.testlevels: Test levels
+viz.tool.ait_kit: AIT kit
+viz.tool.compliance: Debris compliance
+viz.get.powerbal: "Battery state of charge through the eclipse, with the depth-of-discharge limit|Generation over the year against the load, worst day marked|Wing area and battery energy needed against what is fitted"
+viz.get.thermnet: "Node temperatures over one orbit, eclipse shaded|Each node's range against its allowed range, with the margin|The nodes placed as on the spacecraft, coloured by temperature"
+viz.get.sclink: "Link budget as a waterfall from transmit power to margin|Margin against elevation for each station and data rate, with the policy floor|Downlink volume per station"
+viz.get.adcsbud: "Pointing error per index against its requirement|Wheel momentum by disturbance over the run|Disturbance torque by source"
+viz.get.dvbud: "Delta-v by manoeuvre, added up to the total against what the propulsion can give|Propellant used against propellant loaded|Altitude decay to re-entry against the disposal rule"
+viz.get.testlevels: "Random-vibration levels on log-log axes with their g rms|Sine levels and shock response spectra|Thermal-vacuum test ranges against the unit limits"
+viz.get.struct: "Margin of safety per element, the smallest first|Modal frequencies against the launcher's minimum|Random response against the input level"
+viz.get.radenv: "Dose against shield thickness, with the design thickness and the part tolerance|Single-event rates per part|Particle spectra"
+viz.get.orbenv: "Atmospheric density against altitude|Altitude decay to re-entry against the lifetime rule|Atomic-oxygen fluence and erosion per material"
+viz.get.se_trace: "Verification status by requirement and method|Budget margins against policy|Requirements traced to design and evidence"
+viz.pb.wings: Wings
+viz.pb.soc_min: Lowest state of charge
+viz.pb.soc_min_say: "The charge falls to {soc} %, a swing of {dod} % through the profile."
+viz.pb.v_min: Lowest battery voltage
+viz.pb.v_min_say: "Lowest voltage {v} V, limit {lim} V."
+viz.pb.soc_title: Battery state of charge through the profile
+viz.pb.soc_say: "Look at the lowest point: {soc} %. The shaded spans are where the battery discharges."
+viz.pb.discharging: Battery discharging
+viz.pb.ratio: Generation over load, worst day
+viz.pb.ratio_say: "Worst day {day}: {gen} W generated for a {load} W load."
+viz.pb.dod: Deepest eclipse discharge
+viz.pb.dod_say: "Depth of discharge {dod} %, limit {lim} %."
+viz.pb.cycle: Cycle life over mission need
+viz.pb.cycle_say: "The battery lasts {r} times the cycles the mission needs."
+viz.pb.gen_title: Orbit-average generation over the year (end of life)
+viz.pb.gen_say: "Generation never falls below {gen} W (day {day}); the dashed line is the {load} W load."
+viz.pb.generation: Generation
+viz.pb.load: Load
+viz.pb.worst_day: worst day
+viz.pb.dod_title: Depth of discharge after each day's longest eclipse
+viz.pb.dod_title_say: "Deepest discharge {dod} % against a {lim} % limit."
+viz.pb.dod_series: Depth of discharge
+viz.pb.cases_title: Generation in the sizing cases against the load
+viz.pb.cases_say: "Each bar must reach past the {load} W load."
+viz.pb.gen_eol: Generation at end of life
+viz.pb.area_ratio: Wing area fitted over needed, imaging load
+viz.pb.area_ratio_say: "The wings fitted are {r} times the area needed."
+viz.pb.area_needed: "Area needed {a} m²"
+viz.pb.wing_title: Wing area fitted over wing area needed
+viz.pb.wing_say: Each bar must pass 1, the line where the fitted wings just meet the load.
+viz.pb.configured_over_required: Fitted over needed
+viz.pb.batt_title: Battery energy needed by each sizing rule
+viz.pb.batt_say: "The strictest rule needs {e} Wh."
+viz.pb.energy_needed: Energy needed
+viz.pb.gen_eol_worst: Orbit-average generation, end of life, worst beta
+viz.pb.gen_eol_worst_say: "Array constant {k} W/m² at end of life, beta {beta}°."
+viz.pb.array_title: Orbit-average generation by face and wings
+viz.pb.array_say: The wings carry most of the power; the body faces add the rest.
+viz.pb.orbit_avg: Orbit-average power
+viz.pb.rf_worst: Lowest remaining factor after radiation
+viz.pb.rf_say: "The weakest cell parameter keeps {f} of its new value."
+viz.pb.rad_title: Remaining factor per cell parameter after the mission dose
+viz.pb.rad_say: The line at 1 is a new cell; the gap to it is the radiation loss.
+viz.pb.remaining: Remaining factor
+viz.pb.new_cell: New cell
+viz.cmp.converted: "example converted from {u} to {to}"
+viz.th.margin: Smallest temperature margin
+viz.th.margin_say: "{node}: cold margin {cold} K, hot margin {hot} K, after a {u} K uncertainty."
+viz.th.duty: Highest heater duty
+viz.th.duty_say: "The {node} heater is on {d} % of the orbit."
+viz.th.converged: Orbit-periodic solution
+viz.th.converged_say: "The temperatures repeat from one orbit to the next ({detail}), so the results describe the steady orbit."
+viz.th.reached: Reached
+viz.th.not_reached: Not reached
+viz.th.low_limit: Low limit
+viz.th.high_limit: High limit
+viz.th.orbit_title: "Node temperatures over one orbit, {case} case"
+viz.th.orbit_say: "{n} of {total} nodes drawn, the nodes with limits first; eclipse is hatched."
+viz.th.ranges_title: Temperature range over the orbit against the allowed range
+viz.th.ranges_say: "{n} nodes have limits: each blue bar must sit inside its grey track, with the uncertainty whiskers inside too."
+viz.th.ranges_say_nolim: No node in this case has limits; the bars show each node's swing over the orbit.
+viz.th.orbit_range: Range over the orbit
+viz.th.margins: "cold {cold} K · hot {hot} K"
+viz.th.layout_title: "Where it is hot and cold, {case} case"
+viz.th.layout_say: Mean temperature over the orbit, nodes placed as on the spacecraft (body panels around the box, units inside, wings outside).
+viz.th.layout_say_steady: Steady temperature, nodes placed as on the spacecraft (body panels around the box, units inside, wings outside).
+viz.th.steady: Steady
+viz.th.faces_title: Absorbed heat per body face, orbit average
+viz.th.faces_say: The six faces unfolded; darker is more absorbed heat.
+viz.th.vf_title: Configuration factor per geometry
+viz.th.vf_say: The share of the radiation leaving the first surface that reaches the second.
+viz.th.vf: Configuration factor
+viz.sl.worst: Smallest link margin
+viz.sl.worst_say: "{m} dB at {where}; the policy asks for at least {p} dB."
+viz.sl.dct_title: "Link budget, {what}"
+viz.sl.dct_say: "From transmit power to margin, line by line: the budget ends at {m} dB against the {p} dB policy."
+viz.sl.level: Level
+viz.sl.policy: Policy margin
+viz.sl.gain: Gain
+viz.sl.loss: Loss
+viz.sl.elev_title: Link margin against elevation, worst station for each data rate
+viz.sl.elev_say: "Low elevations are the hard case (longest range, most atmosphere). Worst station: {st}."
+viz.sl.pattern_title: Margin with the antenna pattern against elevation
+viz.sl.pattern_say: The antenna's gain toward the station changes with elevation; the margin follows it.
+viz.sl.with_pattern: Margin with the pattern
+viz.sl.passes: Passes per day
+viz.sl.passes_say: "{n} complete passes, {s} s each on average."
+viz.sl.volume: Downlink volume, best station
+viz.sl.volume_say: Data the best single station can bring down in a day.
+viz.sl.vol_title: Downlink volume per station
+viz.sl.vol_say: Stations near the poles see the spacecraft on more orbits.
+viz.sl.volume_axis: Volume
+viz.sl.n_passes: "{n} passes"
+viz.sl.stat: Mean margin minus 2 sigma
+viz.sl.stat_say: "{m} dB: the margin holds at the 2-sigma level."
+viz.sl.stats_title: Link margin under tolerances
+viz.sl.stats_say: Every bar must stay right of 0 dB; the worst case stacks every adverse tolerance at once.
+viz.sl.ant_title: Antenna directivity
+viz.sl.ant_say: Higher directivity is a narrower beam; the tooltip gives the half-power beamwidth.
+viz.sl.hpbw: "Half-power beamwidth {b}°"
+viz.sl.directivity: Directivity
+viz.ad.gg: Gravity gradient
+viz.ad.aero: Aerodynamic
+viz.ad.srp: Solar pressure
+viz.ad.mag: Magnetic
+viz.ad.gyro: Gyroscopic
+viz.ad.per_axis: "{v} {u} per axis"
+viz.ad.idx_say: "Margin {m} % to the requirement."
+viz.ad.pt_title: "Pointing and knowledge errors, {b}"
+viz.ad.pt_say: "Line-of-sight error per index (3 sigma); a bar must stop before its requirement tick."
+viz.ad.los: Line-of-sight error
+viz.ad.share_title: "What drives the error, {b}"
+viz.ad.share_say: Share of the variance per contributor; shrink the longest bar first.
+viz.ad.share: Share of variance
+viz.ad.dump: Orbits before a momentum dump
+viz.ad.orbits_u: orbits
+viz.ad.dump_say: "The wheels reach their dump threshold after {n} orbits."
+viz.ad.growth: Momentum growth per orbit
+viz.ad.growth_say: The secular part the magnetorquers must remove each orbit.
+viz.ad.mom_title: Wheel momentum by disturbance source
+viz.ad.mom_say: A source that keeps climbing is secular and sets the dump interval; one that swings back is cyclic.
+viz.ad.total_torque: Worst-case disturbance torque, sum
+viz.ad.total_say: "RSS {rss} µN m; the largest source is {dom}."
+viz.ad.dist_title: Worst-case disturbance torque by source
+viz.ad.dist_say: "{dom} dominates at this altitude."
+viz.ad.torque: Torque
+viz.mark: Marked range
+viz.tl.level: "{m} level"
+viz.tl.level_say: "MPE plus {db} dB, {s} s per axis."
+viz.tl.psd_title: Random vibration levels (acceleration spectral density)
+viz.tl.psd_say: The test level sits above the maximum expected flight level (MPE) by the test margin across the band; the legend gives each level's g rms.
+viz.tl.sine_needed: First mode used for the sine decision
+viz.tl.sine_needed_say: "First mode {f} Hz is below {t} Hz, so a sine test is needed."
+viz.tl.sine_not_needed_say: "First mode {f} Hz is above {t} Hz, so no sine test is needed."
+viz.tl.sine_title: Sine test levels
+viz.tl.sine_say: At low frequency the shaker stroke limits the level (the rising part); above the crossover the level is flat.
+viz.tl.random_equiv: Random-equivalent shock
+viz.tl.srs_title: Shock response spectrum
+viz.tl.srs_say: Peak response of a single-degree-of-freedom system at each natural frequency (Q = 10).
+viz.tl.shortfall: "beyond limit: cold {c} K, hot {h} K"
+viz.tl.campaign: Thermal-vacuum campaign length
+viz.tl.days: days
+viz.tl.campaign_say: "{n} cycles between {cold} °C and {hot} °C plateaus."
+viz.tl.tvac_title: Protoflight thermal-vacuum range against the unit limits
+viz.tl.tvac_say: The blue bar is the test range, the dark line above it the predicted flight range, the grey track the unit's allowed range.
+viz.tl.pf_range: Protoflight test range
+viz.tl.predicted: Predicted flight range
+viz.table_of: "Show the data as a table: {s}"
+viz.dv.subtotal: Deterministic subtotal
+viz.dv.margin_line: "{n} ({p} %)"
+viz.dv.total: Total with margins
+viz.dv.margin: Delta-v margin to capability
+viz.dv.margin_say: "The propulsion can give {cap} m/s; the budget needs {tot} m/s."
+viz.dv.left: Propellant left at end of budget
+viz.dv.left_say: "{used} g used over the whole budget, margins included."
+viz.dv.budget_title: Delta-v budget, manoeuvre by manoeuvre
+viz.dv.budget_say: "Each line adds to the running total; the total, {tot} m/s, must stay left of the capability line ({cap} m/s)."
+viz.dv.dv: Delta-v
+viz.dv.capability: Capability
+viz.dv.need: Delta-v needed
+viz.dv.propellant: Propellant
+viz.dv.loaded: Loaded
+viz.dv.prop_title: Propellant used per manoeuvre against propellant loaded
+viz.dv.prop_say: The gap between the bar's end and the loaded line is what is left.
+viz.dv.years: years
+viz.dv.natural: Longest natural decay
+viz.dv.natural_say: "Slowest case: {m}."
+viz.dv.life_title: Natural decay time for each atmosphere model
+viz.dv.life_say: "Each bar must stop before the {t}-year rule."
+viz.dv.lifetime: Orbital lifetime
+viz.dv.lower: Delta-v to lower the perigee
+viz.dv.lower_say: "Perigee to {p} km in {n} burns."
+viz.dv.options_title: Disposal options, slowest atmosphere case
+viz.dv.options_say: Each option's longest lifetime over all the atmosphere models, against the rule.
+viz.dv.lifetime_worst: Longest lifetime
+viz.oe.rho_at: "Density along the track, {f}"
+viz.oe.rho_say: "Mean altitude {h} km."
+viz.oe.density_title: Neutral density against altitude
+viz.oe.density_say: Density falls by about ten for every 100 km and rises several times from solar minimum (F10.7 = 70) to solar maximum (200).
+viz.oe.mean_alt: Mean altitude
+viz.oe.life_worst: Longest lifetime among the scenarios
+viz.oe.life_worst_say: "Slowest case: {s}."
+viz.oe.life_title: Orbital lifetime by solar-activity scenario
+viz.oe.life_say: "Each bar must stop before the {t}-year rule."
+viz.oe.ero_worst: Deepest atomic-oxygen erosion
+viz.oe.ero_say: "{m}, worst face, over {y} years."
+viz.oe.ero_title: Atomic-oxygen erosion depth per material, worst face
+viz.oe.ero_say_panel: The tick on each row is the allowed loss of thickness.
+viz.oe.erosion: Erosion depth
+viz.oe.flu_title: Atomic-oxygen fluence per face (log scale)
+viz.oe.flu_say: The ram face takes almost all of it; the wake sees next to none.
+viz.oe.fluence: Fluence
+viz.re.rdm: Radiation design margin
+viz.re.dose_at: "Total dose behind {d} mm Al"
+viz.re.dose_say: "Case {c}, method {m}, solid sphere."
+viz.re.dose_title: Total ionising dose against shield thickness
+viz.re.dose_title_say: Thicker aluminum stops the electrons first; the curve flattens where protons and bremsstrahlung remain.
+viz.re.design_depth: Design depth
+viz.re.sector_rad: Sector analysis
+viz.re.walls_rad: Walls only
+viz.re.sphere_min_rad: Solid sphere at the thinnest path
+viz.re.sector_title: "Dose at the OBC by method, {c}"
+viz.re.sector_say: The sector analysis counts every box between the part and space, so it gives the lowest and most realistic dose.
+viz.re.faces_title: Aluminum-equivalent shielding per face
+viz.re.faces_say: The six faces unfolded; darker is thicker.
+viz.re.upsets: Upsets per day, worst spectrum
+viz.re.per_day: per day
+viz.re.upsets_say: "{s}."
+viz.re.see_title: Single-event upsets per day by source and spectrum
+viz.re.see_say: The EDAC scrub interval must clear upsets faster than they arrive.
+viz.re.upsets_axis: Upsets
+viz.re.ddd_title: Remaining factor after displacement damage
+viz.re.ddd_say: The tick on each row is the factor the power budget assumes.
+viz.re.configured: Assumed in the budget
+viz.re.spectra_title: Orbit-average particle spectra
+viz.re.spectra_say: Integral flux above each energy, for trapped protons (AP8) and electrons (AE8) at solar minimum and maximum.
+viz.re.energy: Energy
+viz.re.flux: Integral flux
+viz.st.mos_min: Smallest margin of safety
+viz.st.mos_say: "{n}, the smallest of {k} margins."
+viz.st.mos_title: Margin of safety per element, smallest first
+viz.st.mos_panel_say: A margin below zero fails; the dashed line is zero.
+viz.st.mos: Margin of safety
+viz.st.mode_n: "Mode {n}"
+viz.st.meff: "{p} % of the mass takes part"
+viz.st.f1: First natural frequency
+viz.st.f1_say: "{f} Hz against a minimum of {req} Hz."
+viz.st.modes_title: Natural frequencies
+viz.st.modes_say: The first mode must sit above the launcher's minimum (dashed line); the tooltip gives each mode's effective mass.
+viz.st.plates_title: First plate mode per panel
+viz.st.plates_say: Edge conditions and stiffness set the first mode of each panel.
+viz.st.resp_title: Response at each item
+viz.st.resp_say: "Column used: {c}."
+viz.se.closed: Verification lines closed
+viz.se.closed_say: "{c} of {n} lines closed at {at}."
+viz.se.status_title: Verification lines by close-out status
+viz.se.status_say: Open lines need evidence before the review; an NCR line waits on a nonconformance.
+viz.se.lines: Lines
+viz.se.vcd_title: Verification methods per requirement
+viz.se.vcd_say: "A analysis, T test, I inspection, R review of design, D demonstration; ✓ closed, ! still open."
+viz.se.requirement: Requirement
+viz.se.m.A: A analysis
+viz.se.m.T: T test
+viz.se.m.I: I inspection
+viz.se.m.R: R review
+viz.se.m.D: D demonstration
+viz.se.key_closed: closed
+viz.se.key_open: open
+viz.se.margin_tile: "Smallest {b} margin"
+viz.se.margin_say: "At {w}."
+viz.se.margin_title: "{b} margin at each review, per policy"
+viz.se.margin_panel_say: A bar left of zero means the budget is over its allocation at that review.
+viz.se.margin_pct: Margin
+viz.se.n_req: Requirements
+viz.se.levels: "{s}."
+viz.se.orphans: Orphans (no parent)
+viz.se.widows: Widows (no child)
+viz.se.none_found: None.
+viz.se.up: Traced up to a parent
+viz.se.down: Traced down to a child
+viz.se.method: With a verification method
+viz.se.verif: With a closure stage
+viz.se.cov_title: Coverage of the requirement set
+viz.se.cov_say: Every bar should reach 100 %.
+viz.se.coverage: Coverage
+viz.se.levels_title: Requirements per level
+viz.se.levels_say: From mission down to subsystem, interface and operations.
+viz.se.count: Count
+viz.gen.limits_title: How much of each limit is used
+viz.gen.limits_say: "Each check as a share of its own limit (the tick at 100 %). A check with a ceiling must stop before the tick; a check with a floor must pass it."
+viz.gen.share: Value as a share of its limit
+viz.gen.its_limit: Its limit
+viz.gen.table_title: "{t}: {c}"
+viz.gen.table_say: From the tool's own table, shown in full below.
+viz.gen.steps_title: "Step sequence, {t}"
+viz.gen.steps_say: The steps in the order they ran; each carries its outcome.
+viz.gen.step_no: Step number
+viz.desc.stackup: "Cross-section of {n} layers, {t} mm in total, top layer first."
+viz.mm.faces_title: "Expected penetrations per face, {w} mm wall"
+viz.mm.faces_say: The six faces unfolded; the ram face (+X) meets the debris stream, so it takes most hits.
+viz.mm.factors_title: Debris flux factor per face
+viz.mm.factors_say: The share of the debris stream each face sees; darker is more.
+viz.mm.flux_title: Cumulative flux against particle size
+viz.mm.flux_say: Small particles are far more common; each curve gives the impacts per square metre per year above a size.
+viz.mm.size: Particle diameter
+viz.mm.flux: Cumulative flux
+viz.gn.detumble_title: Detumble with the B-dot law, body rate against time
+viz.gn.detumble_say: "The magnetorquers bring the rate down in about {t} minutes."
+viz.gn.rate: Body rate
+viz.gn.allowed: Allowed time
+viz.gn.crossover: "Crossover {w} rad/s"
+viz.gn.pm_title: Phase margin per mode and axis, loop delay included
+viz.gn.pm_say: Each bar must pass its requirement tick; the tooltip gives the crossover frequency.
+viz.gn.pm: Phase margin
+viz.fk.util: Processor utilisation
+viz.fk.util_say: "{n} tasks; the requirement shown is the Liu and Layland bound, a sufficient test."
+viz.fk.rta_title: Worst-case response time per task against its deadline
+viz.fk.rta_say: A task is schedulable when its bar stops before its deadline tick.
+viz.fk.response: Response time
+viz.fk.deadline: Deadline
+viz.pc.stack_title: "Stack-up cross-section, {n}"
+viz.pc.stack_say: "{n} copper layers, {t} mm thick; drawn to scale, thin layers given a minimum height."
+viz.pc.copper: copper
+viz.pc.dielectric: dielectric
+viz.pc.layer: Layer
+viz.pc.kind: Kind
+viz.pc.thickness: Thickness
+viz.pc.role: Role
+viz.preview_orbit_say_ref: This case takes its altitude from EOSAT-1 (513 km is drawn); the beta angle follows the form.

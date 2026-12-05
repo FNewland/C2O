@@ -209,7 +209,7 @@ _TCS_ZONES = (
     ("panel_py", 0x0402, "+Y panel"), ("panel_my", 0x0403, "−Y panel"),
     ("panel_pz", 0x0404, "+Z panel"), ("panel_mz", 0x0405, "−Z panel (radiator)"),
     ("obc", 0x0406, "OBC"), ("battery", 0x0407, "Battery"),
-    ("fpa", 0x0408, "FPA"), ("thruster", 0x0409, "Catalyst bed"),
+    ("fpa", 0x0408, "FPA"), ("thruster", 0x0409, "Iodine reservoir"),
 )
 
 SC_MODE_NAMES = {0: "SAFE", 1: "NOMINAL", 2: "SCIENCE", 3: "EMERGENCY"}

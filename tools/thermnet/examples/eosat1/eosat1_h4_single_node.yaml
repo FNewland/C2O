@@ -4,7 +4,7 @@ note: >
   Every non-wing node lumped into one (C 9013 J/K, sum eps A 0.2470 m2), wings dropped,
   beta -31.2 deg, nominal environment, P_int 23.7 W (the simulator's nominal, cooler off).
   Explicit integration at 3600 steps per orbit as 00_baseline_check.py does.
-network: eosat1
+network: networks/s2_tcs_network.yaml      # the network S2 prints; 'eosat1' reads the live tcs.yaml (iodine thruster)
 lump:
   groups:
     body: [structure, panel_px, panel_mx, panel_py, panel_my, panel_pz, panel_mz, obc, battery, ttc,

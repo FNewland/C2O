@@ -55,9 +55,21 @@ def _row(res: Result, label, value, unit, inputs, check, kind="calculated", basi
                                       inputs_sha=numbers.inputs_sha(inputs), check=check, kind=kind, basis=basis))
 
 
-def _load_cfg(eosat1_root):
+FORMER_PROP = Path(__file__).resolve().parents[2] / "examples" / "eosat1" / "d2_former_prop.yaml"
+
+
+def _load_cfg(eosat1_root, extensions=None):
+    """The EOSAT-1 configuration with the D2 former-propulsion overlay (``ext:d2.former_prop.*``).
+
+    books/D2 was computed with the LMP-103S module; prop.yaml now carries the iodine thruster, so
+    the D2 cases read the three former values as tagged extensions and not from keys that are gone.
+    """
     from c2o_core import eosat1
-    return eosat1.load(eosat1_root) if eosat1_root else eosat1.load()
+    ext = list(extensions) if extensions is not None else ([FORMER_PROP] if FORMER_PROP.is_file() else [])
+    return eosat1.load(eosat1_root, extensions=ext) if eosat1_root else eosat1.load(extensions=ext)
+
+
+load_config = _load_cfg     # public name: T10 review_pack loads the T1 budget files with the same overlay
 
 
 def _reqs(path) -> tuple[list[model.Requirement], tuple[str, ...]]:
@@ -327,7 +339,7 @@ def run_history(path, budget: str = "mass", eosat1_root=None, lang: str | None =
             cfg = None
             txt = Path(b["file"]).read_text(encoding="utf-8")
             if "eosat1" in txt or "derive" in txt:
-                cfg = eosat1.load(eosat1_root) if eosat1_root else eosat1.load()
+                cfg = _load_cfg(eosat1_root)
             bb = bud.load_budget(b["file"], cfg)
             fig = bud.plot_history(bb, b["results"], Path(out_dir), lang)
             res.notes.append(t("msg.figure", lang, path=fig))

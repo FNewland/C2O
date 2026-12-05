@@ -39,8 +39,8 @@
   },
   {
    "id": "emg-003-obc-reboot/procedure-steps/step-3-send-commanded-reboot",
-   "en_hash": "59e8c2ecfd998471",
-   "fr_hash": "9668eb67222c3e9e"
+   "en_hash": "938a641dd87f61eb",
+   "fr_hash": "edb1036264da027a"
   },
   {
    "id": "emg-003-obc-reboot/procedure-steps/step-4-wait-for-boot-sequence",
@@ -98,5 +98,5 @@
    "fr_hash": "9ca482cfb160329b"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

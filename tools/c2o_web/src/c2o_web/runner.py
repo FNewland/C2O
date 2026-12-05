@@ -411,7 +411,7 @@ def read_run(run_dir: Path) -> dict:
         "checks": checks, "scalars": res.get("scalars") or {}, "markdown": md,
         "numbers": {"head": head, "rows": rows},
         "figures": [f for f in files if f.endswith(FIGURE_EXT)],
-        "files": files, "view": res.get("view"), "denied": bool(res.get("denied")),
+        "files": files, "view": res.get("view"), "viz": res.get("viz"), "denied": bool(res.get("denied")),
         "stderr": (res.get("stderr") or "")[-4000:] if res.get("exit_code") not in (0, 1) else "",
     })
     return out

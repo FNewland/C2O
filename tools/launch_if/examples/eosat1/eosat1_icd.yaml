@@ -1,13 +1,15 @@
 schema: c2o.launch_if.icd/1
 title: EOSAT-1 launch ICD parameter register, first issue (books/V2 Ch. 5 Table 5.3, analysis/ch05_icd.py)
+extensions: [v2_extensions.yaml]
 note: >
   The 29 rows of V2 Table 5.3 at the first ICD issue. Two values are read from the EOSAT-1 configs
-  (wet mass, deployables timer); the others are entered as V2 prints them, with V2's source column.
+  (dry mass, deployables timer) and the propellant load is the former 0.400 kg LMP-103S value V2
+  prints (v2_extensions.yaml); the others are entered as V2 prints them, with V2's source column.
   Burn-down: TBD + TBC closed in 6 months, from the first issue to the L-6 M range-safety submission
   (V2 Ch. 5 [ASSUMPTION]).
 burn_down_months: 6
 rows:
-  - {section: Mechanical, parameter: Launch (wet) mass, value: {sum: [{eosat1: prop.sc_dry_mass_kg}, {eosat1: prop.propellant_mass_kg}], fmt: '{:.2f}'}, unit: kg, source: prop.yaml sc_dry_mass_kg + propellant_mass_kg, owner: EOSAT-1 systems, status: value}
+  - {section: Mechanical, parameter: Launch (wet) mass, value: {sum: [{eosat1: prop.sc_dry_mass_kg}, {eosat1: v2.former_prop.propellant_mass_kg}], fmt: '{:.2f}'}, unit: kg, source: prop.yaml sc_dry_mass_kg + V2 former propellant load (v2_extensions.yaml), owner: EOSAT-1 systems, status: value}
   - {section: Mechanical, parameter: Mass allowance of slot (EXOpod Nova 6UXL), value: '16.0', unit: kg, source: '[EXONOVA] Table 1; X1', owner: Integrator, status: value}
   - {section: Mechanical, parameter: Envelope X x Y x Z (stowed), value: 100 x 226 x 366, unit: mm, source: geometry.yaml bus.size_m, owner: EOSAT-1 structures, status: value}
   - {section: Mechanical, parameter: 'Centre of gravity (stowed, wet)', value: TBD, unit: mm, source: not in configs; S1 / measured (Ch 11), owner: EOSAT-1 structures, status: TBD}

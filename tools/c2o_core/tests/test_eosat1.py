@@ -18,8 +18,11 @@ def test_required_values(cfg):
     assert math.degrees(o.inc_rad) == pytest.approx(97.39, abs=1e-12)
     p = cfg.prop
     assert p.dry_mass_kg == 12.0
-    assert p.propellant_kg == pytest.approx(0.400)
-    assert p.wet_mass_kg == pytest.approx(12.40)
+    # iodine thruster since 2026-12 (docs/compliance/EOSAT1_IODINE_BASELINE.md)
+    assert p.propellant_kg == pytest.approx(0.378)
+    assert p.wet_mass_kg == pytest.approx(12.378)
+    assert p.thrust_n == pytest.approx(0.8e-3) and p.isp_s == 1165.0
+    assert p.isp_bol_s == p.isp_eol_s == p.isp_s
     assert cfg.mass_properties.mass_kg == 12.0
 
 
@@ -76,7 +79,7 @@ def test_typed_views(cfg):
     assert len(net.nodes) == 16
     caps = {n.name: n.capacitance_j_per_k for n in net.nodes}
     assert caps["structure"] == pytest.approx(3.2 * 896)
-    assert caps["prop"] == 1830.0
+    assert caps["prop"] == 600.0      # iodine thruster body (2026-12)
     assert cfg.geometry.bus_size_m == (0.100, 0.226, 0.366)
     pl = cfg.payload
     assert pl.pixels_across_track == 8192 and pl.focal_length_m == pytest.approx(0.0845)

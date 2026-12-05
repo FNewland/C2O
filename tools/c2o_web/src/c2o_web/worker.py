@@ -201,7 +201,7 @@ def _run(spec: dict) -> dict:
     def wrap(fn):
         def inner(*a, **kw):
             r = fn(*a, **kw)
-            captured.append(r)
+            captured.append((a[0] if a else kw.get("path"), r))
             return r
         inner.__wrapped__ = fn
         return inner
@@ -231,7 +231,16 @@ def _run(spec: dict) -> dict:
             traceback.print_exc(file=stderr)
     for mod, fn in patched:
         mod.run_case = fn
-    res = captured[-1] if captured else None
+    # A tool may call run_case again inside its own run (struct's method status runs its
+    # benchmarks, which run other examples): keep the result of the case this run is for.
+    want = os.path.realpath(spec["case"])
+    def _same(path):
+        try:
+            return os.path.realpath(os.fspath(path)) == want
+        except TypeError:
+            return False
+    mine = [r for path, r in captured if _same(path)]
+    res = mine[0] if mine else (captured[0][1] if captured else None)
     out = {"exit_code": code, "error": error, "seconds": round(time.monotonic() - t0, 3),
            "stdout": stdout.getvalue()[-200_000:], "stderr": stderr.getvalue()[-20_000:]}
     if res is not None:
@@ -248,6 +257,12 @@ def _run(spec: dict) -> dict:
         except Exception as exc:  # noqa: BLE001  (a view is a bonus, never a failure)
             out["view"] = None
             out["view_error"] = f"{type(exc).__name__}: {exc}"
+        try:                                # the graphic view (adapters/, static/viz/)
+            from . import adapters
+            out["viz"] = adapters.adapt(spec["tool"], adapters.normalise(res, lang, spec["tool"]))
+        except Exception as exc:  # noqa: BLE001  (a picture is a bonus, never a failure)
+            out["viz"] = None
+            out["viz_error"] = f"{type(exc).__name__}: {exc}"
     return out
 
 
@@ -297,6 +312,8 @@ def main(argv=None) -> int:
     box = Sandbox([run_dir] + list(spec.get("allow_write", [])), read_roots)
     # Import what the result handling needs before the hook is in place.
     from . import views  # noqa: F401
+    from . import adapters
+    adapters.preload()
     install(box)
     mode = spec.get("mode", "run")
     try:

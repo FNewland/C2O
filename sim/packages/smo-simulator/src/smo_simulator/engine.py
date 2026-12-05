@@ -2327,7 +2327,8 @@ class SimulationEngine:
         burn is FIRING (event 0x0811). At 1000x one tick outlasts a whole
         burn and every mid-burn lesson would be unobservable."""
         try:
-            firing = int(getattr(prop._state, 'state', 0)) == 2
+            # FIRING (2) or IGNITION (4) of the iodine thruster
+            firing = int(getattr(prop._state, 'state', 0)) in (2, 4)
         except Exception:  # noqa: BLE001
             firing = False
         if not firing:
@@ -5035,9 +5036,9 @@ class SimulationEngine:
             },
             'prop': {
                 'state': int(p.get(0x0B00, 0)),
-                'tank_pressure_bar': round(p.get(0x0B01, 0), 2),
                 'propellant_g': round(p.get(0x0B02, 0), 1),
-                'catbed_temp_C': round(p.get(0x0B05, 0), 1),
+                'reservoir_temp_C': round(p.get(0x0B04, 0), 1),
+                'vapour_kpa': round(p.get(0x0B1C, 0), 3),
                 'dv_accum_m_s': round(p.get(0x0B0B, 0), 3),
                 'dv_remaining_m_s': round(p.get(0x0B0C, 0), 2),
                 'burn_status': int(p.get(0x0B0D, 0)),

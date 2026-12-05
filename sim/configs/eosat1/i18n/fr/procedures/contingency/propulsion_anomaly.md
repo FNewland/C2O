@@ -2,16 +2,16 @@
 
 **Sous-système :** Propulsion
 **Phase :** CONTINGENCY
-**Révision :** 1.0
+**Révision :** 2.0 --- 2026-12-04 (propulseur à iode : les étapes vannes et pression du réservoir sont remplacées par des étapes réservoir, neutraliseur et grilles)
 **Approuvé par :** directeur des opérations de vol
 
 ## Objet
-Traiter un déclenchement de la FDIR propulsion — poussée faible, défaut de vanne, fuite ou pression
-de réservoir hors plage — en isolant les ergols, en bornant le delta-V utilisable
-restant et en protégeant la réserve d'évitement des débris. Sur EOSAT-1, le
-système de propulsion existe POUR l'évitement de collision : l'objectif de la reprise n'est
-pas de « réparer le propulseur », mais de « savoir exactement quelle capacité de CAM subsiste
-et la préserver ».
+Traiter un déclenchement de la FDIR propulsion — Isp faible, panne de neutraliseur, court-circuit
+de grilles, échec d'allumage, perte d'iode ou réservoir hors plage — en mettant le propulseur en
+sécurité, en bornant le delta-V utilisable et la durée de fonctionnement restants, et en protégeant
+la réserve d'évitement des débris. Sur EOSAT-1, le système de propulsion existe POUR l'évitement de
+collision et le retrait de service : l'objectif de la reprise n'est pas de « réparer le propulseur »,
+mais de « savoir exactement quelle capacité de CAM et de retrait subsiste et la préserver ».
 
 > Remarque (rapprochement avec le livre) : le guide de l'animateur numérote cette fiche CTG-006
 > et son étape 1 indique « SID 5 / propulsion ». Dans le simulateur, CTG-006 est l'anomalie charge utile
@@ -19,67 +19,78 @@ et la préserver ».
 > de la propulsion est le SID 9.
 
 ## Critères d'entrée
-L'un quelconque des cas suivants :
-- alarme S12 sur `prop.tank_pressure` (0x0B01) — plage absolue ou surveillance DELTA
-  (vitesse de variation), qui est celle qui détecte une fuite lente ;
-- événement PROP_LEAK_DETECTED (0x080B), PROP_VALVE_FAULT (0x080A),
-  PROP_UNDERPERFORMANCE (0x080C), PROP_TANK_PRESSURE_HIGH (0x0807) ;
-- la restitution d'orbite après poussée montre un dV obtenu < 90 % du plan (d'après l'étape 6 de NOM-013).
+L'un des cas suivants :
+- Alarme S12 sur `prop.tank_temp` (0x0B04, réservoir d'iode) ou avertissement sur
+  `prop.isp_est` (0x0B0A, Isp faible)
+- Événement PROP_LEAK_DETECTED (0x080B), PROP_NEUTRALISER_FAULT (0x080A),
+  PROP_GRID_SHORT (0x0809), PROP_IGNITION_FAILED (0x0808),
+  PROP_UNDERPERFORMANCE (0x080C), PROP_RESERVOIR_HOT (0x0807)
+- La restitution d'orbite après poussée montre un dV obtenu < 90 % du plan (NOM-013, étape 6)
 
 ## Déroulement
 
 ### Étape 1 --- Lire l'ensemble de la télémesure de propulsion
 **TC:** `HK_ENABLE(sid=9)` (Service 3, Subtype 5) --- s'assurer que la structure PROP est active
-**TC:** `PROP_GET_STATUS` (Service 8, Subtype 1, func_id 118) --- rapport ponctuel de l'état de la propulsion
+**TC:** `PROP_GET_STATUS` (Service 8, Subtype 1, func_id 118) --- rapport d'état ponctuel de la propulsion
+**TC:** `GET_PARAM(param_id=0x041B)` (Service 20, Subtype 1) — `tcs.htr_thruster` (à la demande : aucun SID HK ne le transporte)
 **Verify:** Relever et consigner TOUS les paramètres suivants : `prop.state` (0x0B00),
-`prop.tank_pressure` (0x0B01) + tendance, `prop.propellant_mass` (0x0B02),
-`prop.tank_temp` (0x0B04), `prop.catbed_temp` (0x0B05), états des vannes
-(0x0B06/0x0B07/0x0B08), `prop.abort_reason` (0x0B14). Il n'y a pas de capteur
-de débit de fuite à bord : une fuite se voit comme une tendance de la pression
-réservoir, donc comparer 0x0B01 aux valeurs consignées lors des passages précédents,
-corrigées de la température avec 0x0B04.
-**Évaluer :** Pression en baisse avec masse d'ergols constante = fuite du gaz
-de pressurisation ; pression et masse en baisse ensemble = fuite d'ergols ; pression en hausse
-= cause thermique (contrôler 0x0B04 et l'état des réchauffeurs).
+`prop.propellant_mass` (0x0B02) et sa tendance, `prop.tank_temp` (0x0B04),
+`prop.reservoir_vapour` (0x0B1C), `prop.isp_est` (0x0B0A), états des neutraliseurs
+(0x0B1D/0x0B1E/0x0B1F), `prop.beam_current` (0x0B20), `prop.abort_reason`
+(0x0B14), `tcs.htr_thruster` (0x041B). Aucun capteur de débit de perte n'existe à
+bord : une perte d'iode se voit dans la tendance de la masse ; comparer donc 0x0B02 aux valeurs
+relevées lors des passages précédents et au journal des poussées (`prop.total_on_time` 0x0B13).
+**Évaluer :** Masse en baisse sans poussée avec un réservoir chaud = perte de vapeur (attendue,
+jusqu'à ~0,07 mg/s à 90 °C : couper le réchauffeur) ; masse en baisse avec le réservoir froid =
+perte réelle ; réservoir en hausse réchauffeur coupé = problème thermique (vérifier le TCS et les
+états des réchauffeurs).
 
-### Étape 2 --- Isoler
-**TC:** `PROP_ISO_CLOSE(branch=2)` (Service 8, Subtype 1) func_id = 114 --- fermer LES DEUX branches de vannes à verrouillage
-**Verify:** `prop.latch_a_state` (0x0B06) = 0 et `prop.latch_b_state`
-(0x0B07) = 0. Une branche qui indique 2 (défaut) ne s'est PAS fermée — elle est bloquée :
-fermer l'autre branche, noter que l'isolation est partielle et considérer les
-ergols situés en aval de la vanne bloquée comme perdus.
-**Verify:** la tendance de la pression réservoir 0x0B01 sur ce passage et les suivants
-après isolation, à température réservoir comparable (0x0B04) —
-une baisse qui continue signifie que la fuite se situe en amont des vannes à verrouillage (côté réservoir) :
-elle ne peut pas être isolée, seulement bornée.
-**Note:** La règle bord 8004 isole automatiquement sur un événement de fuite ; cette étape
-vérifie et achève ce que l'autonomie a commencé.
+### Étape 2 --- Mettre en sécurité
+**TC:** `HEATER_THRUSTER(on=0)` (Service 8, Subtype 1) func_id = 42 --- réchauffeur du réservoir coupé : un réservoir froid arrête le flux de vapeur
+**TC:** `GET_PARAM(param_id=0x041B)` (Service 20, Subtype 1) — `tcs.htr_thruster` (à la demande : aucun SID HK ne le transporte)
+**Verify:** `tcs.htr_thruster` (0x041B) = 0 ; `prop.tank_temp` (0x0B04) en baisse
+au cours des passages suivants.
+**Note:** Les règles de bord 8003 (réservoir chaud -> réchauffeur coupé) et 8004 (perte d'iode
+-> inhibition) ont peut-être déjà agi ; cette étape vérifie et achève ce que l'autonomie a commencé.
+**Évaluer :** Panne de neutraliseur : si le neutraliseur sélectionné indique 2 (FAILED),
+sélectionner l'autre.
+**TC:** `PROP_NEUT_SELECT(branch=1)` (Service 8, Subtype 1) func_id = 113 --- sélectionner le neutraliseur sain (branch=0 pour A, 1 pour B)
+**Verify:** `prop.neut_select` (0x0B1D) = le neutraliseur sain ; `prop.arm_inhibit_mask`
+(0x0B15) bit 8 à zéro. Le système n'a plus de redondance.
+**Évaluer :** Court-circuit de grilles ou échec d'allumage : une nouvelle tentative d'allumage est
+admise après accord du FD (un redémarrage peut éliminer une écaille) ; une seconde interruption
+verrouille l'inhibition par conception.
 
-### Étape 3 --- Borner le delta-V utilisable restant
-**Verify:** `prop.dv_remaining` (0x0B0C) — valeur de Tsiolkovski calculée à bord sur
-les ergols restants.
-**Évaluer :** La corriger selon le mode de défaillance : soustraire les ergols situés derrière une
-branche bloquée ouverte ; pour une fuite de réservoir non isolable, extrapoler la masse au taux de fuite
-courant jusqu'à l'époque de la prochaine conjonction crédible. **Consigner la réserve CAM bornée
-et la communiquer au directeur de vol** — en dessous de ~1 m/s, le satellite
-a de fait perdu sa capacité d'évitement des débris et la posture vis-à-vis des conjonctions
-change (seuils de criblage, décisions plus précoces).
+### Étape 3 --- Borner le delta-V utilisable et la durée de fonctionnement restants
+**Verify:** `prop.dv_remaining` (0x0B0C) — la valeur de Tsiolkovski calculée à bord sur
+l'iode utilisable.
+**Évaluer :** La corriger selon le mode de défaillance : pour une perte d'iode, extrapoler la masse
+au débit mesuré jusqu'à la prochaine conjonction plausible et jusqu'à la date du retrait de
+service ; pour une Isp faible, réduire la capacité restante et allonger les heures de poussée par arc
+du facteur de performance mesuré ; pour un neutraliseur perdu, noter que les arcs restants dépendent
+d'un seul filament. **Consigner la réserve de CAM et de retrait bornée et la communiquer au
+directeur de vol** — en dessous de ~40 m/s ou de ~170 h de durée de fonctionnement, le retrait de
+service est menacé et le plan de fin de vie change.
 
 ### Étape 4 --- Inhiber et ouvrir une fiche
 **TC:** `PROP_INHIBIT_SET(on=1)` (Service 8, Subtype 1) func_id = 116 --- verrouiller l'inhibition sol tant que l'anomalie est ouverte
-**Verify:** `prop.arm_inhibit_mask` (0x0B15) bit 9 positionné.
-**Consigner :** Fiche d'anomalie : déclencheur, relevé de télémesure, état d'isolation,
-dV borné. Une sous-performance (0x080C) avec une pression nominale indique une dégradation du lit catalytique
-— les poussées futures sont replanifiées avec le facteur de performance mesuré.
+**Verify:** `prop.arm_inhibit_mask` (0x0B15) bit 9 levé.
+**Consigner :** Fiche d'anomalie : déclencheur, relevé de télémesure, état de mise en sécurité,
+dV et durée de vie bornés. Une sous-performance (0x080C) avec un réservoir nominal indique une
+érosion des grilles ou un faible rendement d'utilisation de l'iode — les arcs futurs sont
+replanifiés avec le facteur de performance mesuré.
 
 ### Étape 5 --- Escalade
-**Évaluer :** Une pression de réservoir EN HAUSSE (0x0807) qui ne réagit pas à la mise en sécurité
-des réchauffeurs menace le disque de rupture : GO pour CTG-004 (Dépassement thermique) et
-préparer EMG-001 (mode survie) — le mode survie désarme la propulsion par la règle 8005.
+**Évaluer :** Un réservoir qui continue de MONTER (0x0807) alors que le réchauffeur est commandé
+à l'arrêt signale un réchauffeur bloqué : l'iode fond à 113,7 °C et une charge fondue peut
+s'écouler hors de la matrice. Couper la ligne de propulsion (`EPS_POWER_OFF`, ligne 8), exécuter
+CTG-004 (dépassement thermique) et préparer EMG-001 (mode survie) — le mode survie désarme la
+propulsion par la règle 8005.
 
 ## Critères de sortie
-- Ergols isolés (ou fuite explicitement bornée comme non isolable)
-- dV restant borné consigné et communiqué au FD
+- Propulseur en sécurité : réchauffeur coupé, neutraliseur sain sélectionné ou perte de
+  redondance consignée
+- dV utilisable et durée de fonctionnement restants bornés, consignés et communiqués au FD
 - Inhibition sol verrouillée ; sa levée (PROP_INHIBIT_CLR, func 117) exige une
   fiche d'anomalie close et l'autorisation du FD
 

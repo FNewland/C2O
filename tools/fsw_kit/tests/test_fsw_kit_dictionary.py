@@ -20,7 +20,7 @@ def xtce(cfg_root):
 
 
 def test_eosat1_reader(eos):
-    assert eos.counts() == {"commands": 220, "telemetry": 458, "events": 155, "parameters": 0, "hk_sids": 11}
+    assert eos.counts() == {"commands": 220, "telemetry": 459, "events": 156, "parameters": 0, "hk_sids": 11}
     c = eos.commands["AOCS_SLEW_TO"]
     assert (c.service, c.subtype, c.func_id) == (8, 1, 10)
     assert [a.type for a in c.args] == ["f32"] * 5
@@ -32,7 +32,7 @@ def test_we63_numbers(eos, xtce):
     d = dct.diff(eos, xtce, sections=("commands", "telemetry"))
     c, t = d.sections["commands"], d.sections["telemetry"]
     assert (len(c.matched), c.only_a, c.only_b, c.mismatches) == (220, [], [], [])
-    assert (len(t.matched), t.only_a, len(t.only_b), t.mismatches) == (458, [], 13, [])
+    assert (len(t.matched), t.only_a, len(t.only_b), t.mismatches) == (459, [], 13, [])
     assert all(n.startswith(("ccsds_", "pus_", "hk_")) for n in t.only_b)
     assert d.hk["without_container"] == [7, 8, 9, 11]             # S7-DR-14
     assert d.rule == "xtce" and not d.clean
@@ -47,7 +47,7 @@ def test_xtce_independent_count(cfg_root):
     cat = {c["name"] for c in yaml.safe_load((cfg_root / "commands/tc_catalog.yaml").read_text())["commands"]}
     pl = yaml.safe_load((cfg_root / "telemetry/parameters.yaml").read_text())["parameters"]
     assert len(mc) == len(cat) == 220 and mc == cat
-    assert len(pl) == 458 and len(pars) == 471
+    assert len(pl) == 459 and len(pars) == 472  # iodine thruster: -5 retired, +6 new (2026-12)
     assert {p["name"].replace(".", "_") for p in pl} <= pars
 
 

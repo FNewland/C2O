@@ -276,25 +276,25 @@ rows:
     detection: [{s12: 0x0408}, {s19: 3001}]
     compensation: Payload line off (ea 3001)
   - id: PROP-01
-    item: Propellant feed (latch valves)
-    mode: External leak
-    cause: Seat or seal degradation
+    item: Iodine reservoir (seal, flow restrictor)
+    mode: Iodine loss outside firing
+    cause: Seal degradation; reservoir left hot after an arc
     phase: Routine
     end_effect: Disposal delta-v lost
     severity: 3
     probability: {unit: thruster, fraction: 0.25}
-    detection: [{s12: 0x0B01}]
-    compensation: Series latch valves A and B
+    detection: [{s12: 0x0B04}, {s19: 8004}]
+    compensation: Reservoir heater off after each arc; inhibit on iodine loss (ea 8004)
   - id: PROP-02
-    item: Propellant tank
-    mode: Rupture
-    cause: Overpressure, flaw growth
+    item: Iodine reservoir heater
+    mode: Heater stuck on, reservoir above the iodine melting point (113.7 C)
+    cause: Heater switch failure
     phase: Ground, launch
-    end_effect: Fragments and toxic propellant release (hazard report, Ch. 8)
+    end_effect: Hot iodine vapour and liquid released (toxic, corrosive; hazard report, Ch. 8)
     severity: 1
     probability: {given: 1.0e-6, basis: "[ASSUMPTION] design for minimum risk, not quantified"}
-    detection: [{s12: 0x0B01}]
-    compensation: Design for minimum risk; proof test
+    detection: [{s12: 0x0B04}]
+    compensation: Design for minimum risk; heater off on reservoir hot (ea 8003); prop line off
 process_rows:            # D4 Chapter 5 process FMECA of a crimp step; scores are D4 [ASSUMPTION]s
   - {step: Wrong die or tool setting (under-crimp), sn: 3, pn: 2, dn: 3}
   - {step: Strands cut during stripping, sn: 2, pn: 3, dn: 3}

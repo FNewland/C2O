@@ -209,3 +209,146 @@ meta.baseline: Baseline
 meta.seeded_from: Seeded from
 meta.not_enforced: "The case's mission context and seed values are recorded as given; they are not yet checked against an approved baseline."
 index.skipped: "These tools are in the repository but failed to install on this server: {names}."
+
+# worked example (worked.py, worked.js)
+wx.worked_example: Worked example
+wx.missions_title: Worked examples
+wx.missions_lead: "A worked example is one mission taken through the tools in order, each tool's case started from the approved results of the tool before it. Open it in any tool, load a copy into your workspace, or compare your own case with it."
+wx.none: No worked example is installed on this server yet.
+wx.refused: Packages that failed their checks (instructors only)
+wx.thread_tools: "Tools in its thread:"
+wx.version: Package version
+wx.spacecraft: Spacecraft
+wx.built: Built
+wx.mission_help: "Every step below is read only. Each step's case was seeded from the steps before it and approved before the next step used it."
+wx.my_workspace: My workspace
+wx.ws_help_all: "Load copies of every step's cases into your workspace to start from the example, or clear your cases of every tool in the thread to start your own. The example itself never changes."
+wx.ws_help_tool: "Load a copy of the example's case into your workspace to work from it, or clear your cases of this tool to start your own. The example itself never changes."
+wx.load_tool: Load the example into my workspace
+wx.load_all: Load the whole example into my workspace
+wx.clear_tool: Clear my cases for this tool
+wx.clear_all: Clear my cases for every tool in the thread
+wx.compare: Compare my case with the example
+wx.compare_short: Compare
+wx.view: View
+wx.view_example: Open the worked example
+wx.tool_blurb: "See how this tool was used in the worked example, load it as a starting point, or compare your case with it:"
+wx.confirm_title: Delete your cases?
+wx.confirm_text_tool: "This deletes your own cases and runs of this tool. Download anything you want to keep first. The worked example stays as it is."
+wx.confirm_text_all: "This deletes your own cases and runs of every tool in the thread. Download anything you want to keep first. The worked example stays as it is."
+wx.confirm_counts: "Cases to delete: {cases}. Runs to delete: {runs}."
+wx.confirm_yes: Delete my cases
+wx.confirm_no: Cancel
+wx.replace_yes: Replace my cases
+wx.replace_no: Keep mine
+wx.noscript: "Loading and clearing need JavaScript. You can download the example's cases below and open them in the tool."
+wx.loaded: "{n} case files copied into your workspace."
+wx.loaded_none: Your workspace already holds these cases unchanged.
+wx.cleared: "Deleted {cases} cases and {runs} runs from your workspace."
+wx.kept: Nothing was changed. Your own cases stay as they are.
+wx.cancelled: Nothing was deleted.
+wx.working: Working…
+wx.phases: Phases
+wx.phase_empty: No step in this phase.
+wx.no_phase: "Steps with no phase given:"
+wx.phase_n: "Phase {n}"
+wx.phase.0: Mission analysis
+wx.phase.A: Feasibility
+wx.phase.B: Preliminary definition
+wx.phase.C: Detailed definition
+wx.phase.D: Qualification and production
+wx.phase.E: Utilisation
+wx.phase.F: Disposal
+wx.thread: The thread, step by step
+wx.thread_help: "Steps are in the order they were run. Each one names the results it was seeded from and the steps it feeds."
+wx.step_n: "Step {n}."
+wx.seeded_from: Seeded from
+wx.seed_none: Not seeded from another step.
+wx.seed_into: into
+wx.source.spacecdf: SpaceCDF concept design
+wx.source.eosat1: EOSAT-1 configuration
+wx.source.standard: a standard
+wx.source.author: the author's choice
+wx.source.None: an outside source
+wx.feeds: Feeds
+wx.feeds_none: No later step in this example.
+wx.approval: Approval
+wx.no_approval: No approval recorded.
+wx.decision.approved: Approved
+wx.decision.approved_with_changes: Approved with changes
+wx.decision.rejected: Rejected
+wx.decision.unknown: Decision not recognised
+wx.ap.decision: Decision
+wx.ap.id: Record
+wx.ap.ci: Configuration item
+wx.ap.baseline: Baseline
+wx.ap.version: Version
+wx.ap.phase: Phase
+wx.ap.element: Element
+wx.ap.decided_by: Decided by
+wx.ap.rationale: Rationale
+wx.ap.changes: Changes from the proposal
+wx.ap.evidence: Evidence
+wx.ap.content: Approved content
+wx.ap.content_ok: matches the case files
+wx.ap.file: Record file
+wx.cases: Case files
+wx.case_text: "Case file {name}"
+wx.file_changed: "{name} no longer matches the package manifest and is not shown."
+wx.example_title: "Worked example in {tool}"
+wx.example_lead: "This tool's step in the worked example"
+wx.read_only_help: "The cases and results on this page are read only. To work on a case, load a copy into your workspace."
+wx.back_tool: "Back to {tool}"
+wx.where_thread: Where this step sits
+wx.see_thread: See the whole thread
+wx.results: Approved results
+wx.no_runs: This step has no stored run.
+wx.result_of: "Result of {name}"
+wx.checks_count: "{n} of {total} checks passed."
+wx.run_id: "Run {id}"
+wx.run_lang: "run in {language}"
+wx.ctx.label: Mission context
+wx.ctx.mission: Worked example
+wx.ctx.mode: Access
+wx.ctx.read_only: "Read only, package version {v}"
+wx.ctx.phases: Phases covered
+wx.ctx.where: Tool
+wx.cmp.title: "Compare with the worked example in {tool}"
+wx.cmp.crumb: Compare
+wx.cmp.lead: "Your case next to the example's, field by field, then the outputs of your latest run next to the example's approved run."
+wx.cmp.pick_mine: My case
+wx.cmp.pick_example: Example case
+wx.cmp.only_diff: Show only the rows that differ
+wx.cmp.go: Compare
+wx.cmp.tolerance: "Numbers within {pct} % of each other count as the same within tolerance."
+wx.cmp.no_mine: "You have no case for this tool yet. Load the example to start from it, or write your own on the tool's page."
+wx.cmp.no_mine_short: No case chosen.
+wx.cmp.side: Side by side
+wx.cmp.mine_case: "My case: {name}"
+wx.cmp.example_case: "Example: {name}"
+wx.cmp.edit_mine: Edit my case on the tool's page
+wx.cmp.see_example: See the example's step
+wx.cmp.inputs: Inputs, field by field
+wx.cmp.outputs: Key outputs
+wx.cmp.field: Field
+wx.cmp.output: Output
+wx.cmp.mine: Mine
+wx.cmp.example: Example
+wx.cmp.delta: Difference
+wx.cmp.result: Result
+wx.cmp.absent: absent
+wx.cmp.no_diff: Every row is the same or within tolerance.
+wx.cmp.no_example_run: The example has no stored run for this case.
+wx.cmp.no_mine_run: "Run {name} to compare outputs."
+wx.cmp.go_run: Go to the tool's page to run it.
+wx.cmp.runs: "My run {mine}; example run {example}."
+wx.st.same: Same
+wx.st.close: Same within tolerance
+wx.st.differs: Differs
+wx.st.unit: Units differ
+wx.st.only_mine: Only in mine
+wx.st.only_example: Only in the example
+wx.err.no_mission: No such worked example.
+wx.err.no_step: This tool has no step in the worked example.
+wx.err.exists: "You already have cases with these names and different content: {names}."
+wx.err.confirm: The deletion was not confirmed.

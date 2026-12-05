@@ -43,17 +43,17 @@ def run_js(snippet: str, tmp_path: Path):
 
 PAGE = INDEX.read_text()
 
-# A propulsion spacecraft in a plausible pre-burn state: SAFED, tanks full,
-# catbed cold (interlock bit 0) and no burn loaded (bit 10).
+# A propulsion spacecraft in a plausible pre-arc state (iodine thruster):
+# SAFED, iodine full, reservoir cold (interlock bit 0) and no burn loaded (bit 10).
 PRE_ARM_STATE = """
     state = {
       last_frame_age_s: 1.0, stale: false, in_contact: true,
       hk_sid_age_s: {'1': 0.4, '9': 3.0},
       subsystem_staleness: {prop: 2.0, eps: 0.4, aocs: 1.0},
       params: {
-        '0x0B00': 0, '0x0B15': 0x0401, '0x0B01': 21.4, '0x0B02': 398.0,
-        '0x0B03': 99.5, '0x0B04': 18.0, '0x0B05': 12.0, '0x0B06': 0,
-        '0x0B07': 0, '0x0B08': 0, '0x0B09': 330.0, '0x0B0A': 220.0,
+        '0x0B00': 0, '0x0B15': 0x0401, '0x0B1C': 0.03, '0x0B02': 376.0,
+        '0x0B03': 99.5, '0x0B04': 18.0, '0x0B1D': 0, '0x0B1E': 0,
+        '0x0B1F': 0, '0x0B20': 0.0, '0x0B09': 0.8, '0x0B0A': 1165.0,
         '0x0B0B': 0.0, '0x0B0C': 42.1, '0x0B0D': 0, '0x0B12': 0,
         '0x0B13': 0.0, '0x0B14': 0, '0x0B16': 0.0, '0x0B18': 12.4,
         '0x0B19': 1, '0x0B1A': 6871.0, '0x0B1B': 0.0, '0x014A': 0,
@@ -109,9 +109,9 @@ class TestArmInterlockMask:
         assert [row[0] for row in out] == list(range(11))
         labels = [row[1] for row in out]
         # The names must match the parameter description of 0x0B15.
-        for expected in ("CATBED", "TANK P", "PROPELLANT", "AOCS MODE",
+        for expected in ("RESERVOIR COLD", "RESERVOIR HOT", "IODINE", "AOCS MODE",
                          "ATT ERROR", "BATTERY SoC", "MISSION PHASE",
-                         "ECLIPSE", "VALVES", "INHIBIT LATCHED",
+                         "ECLIPSE", "NEUTRALISER", "INHIBIT LATCHED",
                          "NO BURN LOADED"):
             assert expected in labels, f"{expected} missing from the interlock names"
 
@@ -133,7 +133,7 @@ class TestArmInterlockMask:
                     tag: document.getElementById('prop-mask-tag').textContent};
         """, tmp_path)
         assert "PROP_ARM REFUSED" in out["verdict"]
-        assert "CATBED" in out["verdict"] and "NO BURN LOADED" in out["verdict"]
+        assert "RESERVOIR COLD" in out["verdict"] and "NO BURN LOADED" in out["verdict"]
         # The hex is still there — as corroboration, not as the answer.
         assert "0x0401" in out["verdict"]
         # Exactly the two set bits carry the `set` class.
@@ -186,10 +186,10 @@ class TestPropPanels:
 
     def test_burn_progress_shows_commanded_versus_achieved(self, tmp_path):
         out = run_js(PRE_ARM_STATE + """
-            state.params['0x0B0E'] = 0.850;
-            state.params['0x0B0F'] = 0.804;
-            state.params['0x0B10'] = 32.0;
-            state.params['0x0B11'] = 30.3;
+            state.params['0x0B0E'] = 0.0780;
+            state.params['0x0B0F'] = 0.0734;
+            state.params['0x0B10'] = 1207.0;
+            state.params['0x0B11'] = 1136.0;
             updateProp();
             return {cmd: document.getElementById('prop-dv-cmd').textContent,
                     ach: document.getElementById('prop-dv-ach').textContent,
@@ -197,16 +197,16 @@ class TestPropPanels:
                     time: document.getElementById('prop-burn-time').textContent,
                     bar: document.getElementById('prop-burn-bar').style.width};
         """, tmp_path)
-        assert out["cmd"] == "0.850 m/s"
-        assert out["ach"] == "0.804 m/s"
-        assert out["err"].startswith("-0.046")
+        assert out["cmd"] == "0.0780 m/s"
+        assert out["ach"] == "0.0734 m/s"
+        assert out["err"].startswith("-0.0046")
         assert "%" in out["err"]
-        assert out["time"] == "30.3 / 32.0 s"
+        assert out["time"] == "1136 / 1207 s"
         assert out["bar"].startswith("94")
 
-    def test_dv_budget_and_valves(self, tmp_path):
+    def test_dv_budget_and_neutralisers(self, tmp_path):
         out = run_js(PRE_ARM_STATE + """
-            state.params['0x0B06'] = 1; state.params['0x0B07'] = 2;
+            state.params['0x0B1E'] = 1; state.params['0x0B1F'] = 2;
             updateProp();
             return {rem: document.getElementById('prop-dv-rem2').textContent,
                     mass: document.getElementById('prop-mass').textContent,
@@ -220,9 +220,9 @@ class TestPropPanels:
         assert out["mass"] == "12.400 kg"
         assert out["sma"] == "6871.000 km"
         assert out["epoch"] == "v1"
-        assert out["latchA"] == "OPEN"
-        assert out["latchB"] == "FAULT"      # a stuck valve is not "closed"
-        assert "0x0B01" in out["tank"] and "21.40 bar" in out["tank"]
+        assert out["latchA"].startswith("EMITTING")     # neutraliser A
+        assert out["latchB"] == "FAILED"                # neutraliser B
+        assert "0x0B04" in out["tank"] and "18.0 °C" in out["tank"]
 
     def test_the_disabled_sid_banner_replaces_a_silent_lie(self, tmp_path):
         """SID 9 is not enabled by default and that is CORRECT behaviour."""
@@ -255,11 +255,12 @@ class TestPropCommands:
         prop = [q for q in cat["quick_commands"] if q.get("group") == "PROPULSION"]
         by_cmd = {q["command"]: q for q in prop}
         for needed in ("PROP_SET_BURN", "PROP_ARM", "PROP_EXECUTE", "PROP_ABORT",
-                       "PROP_DISARM", "PROP_ISO_OPEN", "PROP_ISO_CLOSE",
+                       "PROP_DISARM", "PROP_NEUT_SELECT",
                        "PROP_INHIBIT_SET", "PROP_INHIBIT_CLR", "PROP_GET_STATUS"):
             assert needed in by_cmd, f"{needed} missing from the PROP console"
-        # The catbed must reach 180 C before ARM passes its interlocks, so the
-        # preheat belongs on this console even though it is a TCS circuit.
+        # The iodine reservoir must reach 80 C before ARM passes its
+        # interlocks, so the warm-up belongs on this console even though it is
+        # a TCS circuit.
         assert "HEATER_THRUSTER" in by_cmd
 
     def test_the_committing_commands_demand_a_confirmation(self):
@@ -345,7 +346,7 @@ class TestDisplaysYamlReconciled:
         params = {w.get("parameter") for w in widgets}
         # The things the tab is actually built around.
         for needed in ("prop.arm_inhibit_mask", "prop.state", "prop.burn_status",
-                       "prop.tank_pressure", "prop.dv_remaining",
+                       "prop.tank_temp", "prop.dv_remaining",
                        "prop.burn_dv_achieved"):
             assert needed in params, f"{needed} missing from displays.yaml"
         assert any(w["type"] == "event_log" for w in widgets)

@@ -684,6 +684,10 @@ class PayloadConfig(StrictModel):
     # cooler runs (brief 05 WP-1).
     detector_offset_c: float = -0.5
     fpa_cooler_power_w: float = 15.0
+    # Cooler technology (L1-DR-10, closed 2026-12-04): documentation of the hardware
+    # baseline; the thermal model does not read it. A mechanical cryocooler would be
+    # USML XV(e)(4) if of US origin (a controlled good in Canada).
+    fpa_cooler_type: Literal["thermoelectric", "stirling", "pulse_tube"] = "thermoelectric"
     image_size_mb: float = 4.0   # subsystems/payload.yaml is canonical (defect #82)
     total_storage_mb: float = 20000.0
     # Phase E WP-7: declared so the YAML value reaches the model (pydantic
@@ -706,30 +710,39 @@ class PayloadConfig(StrictModel):
     param_ids: dict[str, int] = Field(default_factory=dict)
 
 class PropConfig(StrictModel):
-    """subsystems/prop.yaml — 1U green-monoprop blowdown module (Phase D).
+    """subsystems/prop.yaml — iodine gridded-ion thruster, NPT30-I2 class (2026-12).
 
     Sized for debris-avoidance manoeuvres, limited orbit maintenance (drag
-    make-up) and the end-of-life perigee-lowering burn (ruling Q3 as amended:
-    513 -> 390 km perigee, 34.3 m/s, re-entry < 5 yr at solar minimum; see
-    the derivation in prop.yaml and procedure NOM-014).
+    make-up) and the end-of-life perigee lowering (ruling Q3 as amended:
+    513 -> 390 km perigee, re-entry < 5 yr at solar minimum), flown as
+    20-min low-thrust arcs. Design note:
+    docs/compliance/EOSAT1_IODINE_BASELINE.md.
     """
     model: str = "prop_basic"
-    propellant: str = "LMP-103S/ADN"
-    sc_dry_mass_kg: float = 12.0        # spacecraft dry mass incl. prop dry
-    propellant_mass_kg: float = 0.400
-    propellant_density_kg_m3: float = 1240.0
-    tank_volume_cm3: float = 560.0
-    tank_pressure_bol_bar: float = 22.0
-    tank_pressure_eol_bar: float = 9.33
-    thrust_bol_n: float = 0.33
-    isp_bol_s: float = 220.0
-    isp_eol_s: float = 196.0
+    propellant: str = "iodine (solid)"
+    sc_dry_mass_kg: float = 12.0        # spacecraft dry-mass allocation
+    propellant_mass_kg: float = 0.378
+    residual_propellant_kg: float = 0.019
+    thrust_n: float = 0.0008            # N1 thrust-locked mode
+    isp_s: float = 1165.0
+    firing_power_w: float = 60.0
+    thrust_low_n: float = 0.00035       # LOW mode
+    isp_low_s: float = 1165.0
+    firing_power_low_w: float = 50.0
     thrust_axis: list[float] = Field(default_factory=lambda: [1.0, 0.0, 0.0])
     thrust_offset_mm: float = 5.0       # cp offset -> disturbance torque
-    valve_power_w: float = 2.0          # latch/FCV drivers while armed/firing
-    catbed_heater_w: float = 12.0       # billed via TCS thruster circuit
+    ignition_time_s: float = 60.0
+    ignition_power_w: float = 35.0
+    ppu_standby_power_w: float = 2.0
+    grid_voltage_v: float = 1100.0
+    beam_current_ma: float = 12.0
+    vapour_a: float = 21.576            # ln(P/kPa) = A - B/T
+    vapour_b_k: float = 7383.0
+    vapour_nominal_kpa: float = 3.47
+    reservoir_heater_w: float = 20.0
     arm_code: int = 0xA5C3
     arm_window_s: float = 300.0         # PROP_SET_BURN -> PROP_ARM window
+    max_burn_dv_m_s: float = 0.5
     interlocks: dict[str, Any] = Field(default_factory=dict)
     abort: dict[str, Any] = Field(default_factory=dict)
     param_ids: dict[str, int] = Field(default_factory=dict)
@@ -1493,7 +1506,7 @@ class ActivityTypeConfig(StrictModel):
     #                            with must wait afterwards —
     #                            ActivityScheduler.check_separation;
     #   plus per-activity terms documented at their use site
-    #   (dump_dwell_s, catbed_preheat_s, daylight_required_at_offset_s,
+    #   (dump_dwell_s, reservoir_warmup_s, daylight_required_at_offset_s,
     #   on_board_timeout_s).
     timing: dict[str, Any] = Field(default_factory=dict)
 

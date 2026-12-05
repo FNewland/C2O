@@ -636,10 +636,10 @@ class MCSServer:
             import yaml as _yaml
             with open(self.config_dir / "subsystems" / "prop.yaml") as f:
                 _prop_cfg = _yaml.safe_load(f) or {}
-            self._derived_engine.set_catbed_threshold(
-                (_prop_cfg.get("interlocks") or {}).get("catbed_min_c"))
+            self._derived_engine.set_reservoir_threshold(
+                (_prop_cfg.get("interlocks") or {}).get("reservoir_min_c"))
         except Exception as e:  # noqa: BLE001 — absent config ⇒ honest invalid
-            logger.debug("prop.yaml catbed threshold unavailable: %s", e)
+            logger.debug("prop.yaml reservoir threshold unavailable: %s", e)
 
         # ── Predicted link chain (POSITION_NEEDS G5) ────────────────────
         # Ground prediction only: RF constants from config + the same orbit

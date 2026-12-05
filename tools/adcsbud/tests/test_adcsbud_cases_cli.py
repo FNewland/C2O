@@ -73,12 +73,14 @@ def test_actuators_example_and_exit_code(repo, tmp_path):
     sl = r.data["slews"][0]
     assert round(sl["peak_momentum_Nms"] * 1e3, 2) == 1.31 and round(sl["accel_time_s"], 2) == 0.27
     th = r.data["thrust"]
-    assert th["torque_Nm"] == pytest.approx(1.65e-3)
-    assert round(th["angular_impulse_Nms"] * 1e3) == 350 and round(th["ratio_to_envelope"], 2) == 4.78
-    assert round(th["saturation_time_s"], 1) == 44.5 and round(th["max_offset_m"] * 1e3, 2) == 0.73
-    # S4-DR-05: one disposal burn at the configured 5 mm offset overfills the Y envelope, so exit 1
-    assert not r.passed
-    assert cli.main(["actuators", "--input", str(EXAMPLES / "eosat1_actuators.yaml"), "--out", str(tmp_path)]) == 1
+    # Iodine thruster (2026-12): 0.8 mN at the 5 mm offset, one 0.078 m/s arc.
+    # S4-DR-05 (a 5.72 m/s chemical burn overfilled the Y envelope) no longer
+    # applies: the arc stores 4.8 mN m s, 6.6 % of the envelope.
+    assert th["torque_Nm"] == pytest.approx(4.0e-6)
+    assert round(th["angular_impulse_Nms"] * 1e3, 2) == 4.83 and round(th["ratio_to_envelope"], 3) == 0.066
+    assert round(th["burn_time_s"]) == 1207 and round(th["max_offset_m"] * 1e3, 1) == 53.2
+    assert r.passed
+    assert cli.main(["actuators", "--input", str(EXAMPLES / "eosat1_actuators.yaml"), "--out", str(tmp_path)]) == 0
     text = (tmp_path / "NUMBERS.md").read_text(encoding="utf-8")
     assert "c2o_adcsbud" in text and "wheel momentum envelope Z" in text
 

@@ -167,14 +167,14 @@ recovering, force the heater: `HEATER_BATTERY(on=1)` (func_id 40); return it to
 
 ### Recovery Orbit R+3 --- Restore Thruster Heater and Full Thermal (SoC > 50% Required)
 **LABEL:** `STEP-R3`
-**Note:** The catalyst-bed (thruster) heater is OFF in nominal operations and
-its `prop` line (8) with it: it is powered only for manoeuvre preheat (NOM-013).
+**Note:** The iodine reservoir (thruster) heater is OFF in nominal operations and
+its `prop` line (8) with it: it is powered only for manoeuvre warm-up (NOM-013).
 Send the two commands below only if a manoeuvre is planned; otherwise there is
 nothing to restore and this orbit verifies thermal state only.
 **TC:** `EPS_POWER_ON(line_index=8)` (Service 8, Subtype 1, func_id 19) --- the `prop` line first; HEATER_THRUSTER is refused while it is dark
 **Verify:** `eps.pl_prop` (0x014A) = 1 within 5s
-**TC:** `HEATER_THRUSTER(on=1)` (Service 8, Subtype 1, func_id 42) --- restore thruster heater.
-**Verify:** `eps.power_cons` (0x0106) within nominal budget (< 30 W; NOMINAL orbit-average ≈ 22.9 W).
+**TC:** `HEATER_THRUSTER(on=1)` (Service 8, Subtype 1, func_id 42) --- restore the iodine reservoir heater (manoeuvre warm-up only).
+**Verify:** `eps.power_cons` (0x0106) within budget (< 50 W while the reservoir warms: NOMINAL orbit-average ≈ 22.9 W plus the 20 W heater and the 2 W PPU).
 **Verify:** All temperatures within nominal ranges.
 **GO/NO-GO:** Full thermal control restored, power margin adequate; no new anomaly -> GO `STEP-R4` | NO-GO `STEP-7` (max 2)
 

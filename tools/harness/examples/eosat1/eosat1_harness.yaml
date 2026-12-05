@@ -140,4 +140,4 @@ checks:
 expected:
   PWR_fpa_cooler.worst_wire_A: {value: 0.540, tol: 0.0005, source: "books/D4 Table 13.4 (15 W at the 27.8 V shed level)"}
   PWR_htr_bat.worst_wire_A: {value: 0.328, tol: 0.0005, source: "books/D4 Table 13.4 (resistive at 34.0 V)"}
-  PWR_prop.worst_wire_A: {value: 0.536, tol: 0.0005, source: "books/D4 Table 13.4 (14 W at 26.1 V)"}
+  PWR_prop.worst_wire_A: {value: 1.047, tol: 0.0005, source: "simulation.yaml line_power_w.prop (82 W iodine EP at 26.1 V) on three paralleled 24 AWG wires; D4 Table 13.4 prints the former 14 W line"}

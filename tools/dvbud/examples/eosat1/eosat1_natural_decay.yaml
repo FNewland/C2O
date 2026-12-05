@@ -18,4 +18,4 @@ models:
   cycle_weak: {model: msis, scenario: weak}
 propulsive:
   perigee: "390 km"
-  burns: 6
+  burns: 460

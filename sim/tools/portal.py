@@ -761,6 +761,11 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
     learn_tiles = [_tile(tid="row-videos", href="/videos", icon="play",
                          name=T("Course videos"),
                          purpose=T("Short walkthroughs of each tool, with questions for your workbook."))]
+    # the worked example on the tools host: EOSAT-1 taken through every tool, read only
+    learn_tiles.append(_tile(
+        tid="row-worked-example", href=cfg.tool_link("missions", request_host), icon="tools",
+        name=T("Worked example"),
+        purpose=T("EOSAT-1 taken through every engineering tool in order. Load it into your workspace or compare your own case with it.")))
     if may_review:
         learn_tiles.append(_tile(
             tid="row-drafts", href="/drafts", icon="drafts", name=T("Drafts for review"),

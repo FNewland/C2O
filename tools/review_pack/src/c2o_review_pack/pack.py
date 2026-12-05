@@ -146,9 +146,10 @@ def requirement_metrics(spec: dict | None = None, reqs=None, review: str | None 
 
 
 def _cfg(root):
-    from c2o_core import eosat1
     try:
-        return eosat1.load(root) if root else eosat1.load()
+        # T1's loader adds the D2 former-propulsion overlay its EOSAT-1 budget files reference
+        from c2o_se_trace.cases import load_config
+        return load_config(root)
     except Exception:  # noqa: BLE001 - a pack without configuration references still builds
         return None
 

@@ -58,11 +58,15 @@ def test_ch06_we63(cfg_root):
     assert len(e.commands) == w["tc_catalog"] and len(x.commands) == w["xtce_metacommands"]
     assert d.sections["commands"].only_a == w["catalog_not_in_xtce"]
     assert d.sections["commands"].only_b == w["xtce_not_in_catalog"]
-    assert len(e.telemetry) == w["parameters_yaml"] and len(x.telemetry) == w["xtce_parameters"]
+    # The 2026-12 iodine thruster retired 5 propulsion parameters and added 6 (and one
+    # event); S7's printed JSON predates it, so either the book value or book + 1 holds
+    # until the S7 analysis is re-run.
+    assert len(e.telemetry) in (w["parameters_yaml"], w["parameters_yaml"] + 1)
+    assert len(x.telemetry) in (w["xtce_parameters"], w["xtce_parameters"] + 1)
     assert len(d.sections["telemetry"].only_a) == w["params_missing_in_xtce"]
     assert d.hk["sids"] == w["hk_sids"] and d.hk["containers"] == w["xtce_hk_container_sids"]
     assert d.hk["without_container"] == w["hk_sids_without_container"]
-    assert len(e.events) == w["events"]
+    assert len(e.events) in (w["events"], w["events"] + 1)
     assert sum(1 for c in e.commands.values() if c.service == 8) == w["tc_service8"]
 
 

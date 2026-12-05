@@ -155,5 +155,6 @@ def test_matches_book_prototypes(repo):
                             randvib.PSD.from_points(list(zip(c.WM_F, c.WM_P)))])
     assert float(env.value_at(300.0)) == pytest.approx(float(c.envelope([300.0])[0]), rel=1e-12)
     assert randvib.miles(env, 300, 10) == pytest.approx(c.miles(300, 10, float(c.envelope([300.0])[0])), rel=1e-12)
-    assert c.M_WET == pytest.approx(12.40) and c.J_Y == pytest.approx(1.65)
+    # S1's ch05_common.py reads prop.yaml live: 12.0 + 0.378 kg iodine since 2026-12-04 (S1 prints 12.40)
+    assert c.M_WET == pytest.approx(12.378) and c.J_Y == pytest.approx(1.65)
     assert not list((repo / "books/S1-spacecraft-structures/analysis").glob("__pycache__/_s1ch05c*"))

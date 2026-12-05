@@ -30,15 +30,16 @@ heaters:
     power_w: 4.0
     on_temp_c: -10.0
     off_temp_c: -5.0
-  # Catbed heater (Phase D): HEATER_THRUSTER (S8 func 42) makes this circuit
-  # load-bearing for the first time. MANUAL by default (preheat is an
-  # explicit NOM-013 step); HEATER_AUTO_MODE circuit=2 enables the 190/230 C
-  # thermostat hold. Powered from the EPS `prop` line; billed from actual
-  # heater state (0x041B) like every other heater.
+  # Iodine reservoir heater (2026-12, iodine thruster): HEATER_THRUSTER (S8
+  # func 42). MANUAL by default (warm-up is an explicit NOM-013 step);
+  # HEATER_AUTO_MODE circuit=2 enables the 85/95 C thermostat hold. Powered
+  # from the EPS `prop` line; billed from actual heater state (0x041B) like
+  # every other heater. power_w must equal prop.yaml reservoir_heater_w.
+  # Switch it off at the end of an arc: a hot reservoir leaks iodine vapour.
   - name: thruster
-    power_w: 12.0
-    on_temp_c: 190.0
-    off_temp_c: 230.0
+    power_w: 20.0
+    on_temp_c: 85.0
+    off_temp_c: 95.0
 
 fpa_cooler_target_c: -15.0
 # ABSOLUTE ceiling on the cooler's heat lift below the ambient sink (K).
@@ -63,6 +64,11 @@ fpa_cooler_target_c: -15.0
 #     10-25 % of Carnot that miniature Stirling / free-piston space coolers
 #     reach at near-ambient lifts — the class of machine cooled small-sat EO
 #     detectors actually fly. The model is that machine, at 23 % of Carnot.
+#   * 2026-12-04 (L1-DR-10 closed, P1-DR-15): the 0.833 W/K is a time-constant
+#     parameter, not a cold-stage conductance. With a physically isolated cold
+#     stage (about 0.05 W/K) a thermoelectric module holds -15 C on 4.81 W, so
+#     the HARDWARE baseline is thermoelectric (payload.yaml fpa_cooler_type);
+#     this law stays as the teaching abstraction of the cooler's authority.
 #
 # Measured on the fixed model (`_fpa_achievable_lift_k`):
 #   sink +12 C idle      32.35 K -> floor -20.35 C   (-20 C setpoint just holds)
@@ -79,7 +85,7 @@ fpa_cooler_max_lift_k: 40.0
 # declares all three and they are real configuration; the Carnot fraction is
 # the knob for a "the cooler is degrading" scenario.
 fpa_cooler_power_w: 15.0          # matches subsystems/payload.yaml
-fpa_cooler_carnot_fraction: 0.23  # miniature Stirling class, see below
+fpa_cooler_carnot_fraction: 0.23  # model authority (Stirling-class); hardware is thermoelectric, payload.yaml fpa_cooler_type
 fpa_imaging_load_w: 2.0           # detector/ROIC dissipation while IMAGING
 
 # ---------------------------------------------------------------------------
@@ -165,8 +171,9 @@ fpa_envelope:
 #     1999) -> 900 used.
 #   * Masses: the 12.0 kg dry budget (aocs.yaml / prop.yaml), split with the
 #     named parts already in the configs (TriScape100 1.1 kg, BPX 0.5 kg,
-#     Endurosat wing 1.07 kg each, S-band 0.25 kg, prop module 1.15 kg + 0.4 kg
-#     propellant).
+#     Endurosat wing 1.07 kg each, S-band 0.25 kg, iodine thruster 0.82 kg dry
+#     + 0.378 kg iodine; the 0.33 kg saved against the old monopropellant
+#     module is unallocated margin, not modelled thermally).
 #   * Geometry: 6U CDS envelope 100 x 226 x 366 mm (geometry.yaml): +-X faces
 #     0.0827 m2, +-Y 0.0366 m2, +-Z 0.0226 m2; cell fractions = eps.yaml cell
 #     areas / face areas.
@@ -204,12 +211,14 @@ network:
     - {name: payload, mass_kg: 1.1, cp_j_per_kg_k: 900, initial_c: 12}
     # AOCS suite: 4 wheels, star trackers, IMU, MTQ electronics (~0.9 kg).
     - {name: aocs, mass_kg: 0.9, cp_j_per_kg_k: 900, initial_c: 15}
-    # Propulsion module: 1.15 kg dry x 896 + 0.4 kg propellant x 2000
-    # (ADN/HAN green monoprop blends ~2 kJ/kg/K) = 1830 J/K.
-    - {name: prop, capacitance_j_per_k: 1830, initial_c: 10}
-    # Catalyst bed + heater blanket (Phase D): C 50 J/K; its 0.0417 W/K link
-    # to the module gives the 12 W heater ~288 K of authority (unchanged).
-    - {name: thruster, capacitance_j_per_k: 50, initial_c: 5}
+    # Iodine thruster body (PPU, discharge chamber, grids, housing):
+    # 0.67 kg x 896 = 600 J/K [ASSUMED split of the 0.82 kg unit dry mass].
+    - {name: prop, capacitance_j_per_k: 600, initial_c: 10}
+    # Iodine reservoir (0.378 kg iodine x 145 J/kg/K + 0.15 kg matrix, tank
+    # and heater block x 896) ~ 200 J/K; its 0.057 W/K link to the body gives
+    # the 20 W heater 351 K of authority: 15 -> 80 C in ~12 min, 4 W to hold
+    # 90 C (docs/compliance/EOSAT1_IODINE_BASELINE.md §7).
+    - {name: thruster, capacitance_j_per_k: 200, initial_c: 5}
 
   # External surfaces: each radiates eps A sigma T^4 to space and absorbs
   # sun (alpha), albedo (alpha) and Earth IR (eps) through the flat-plate
@@ -277,8 +286,8 @@ network:
     - {a: payload, b: structure, g_w_per_k: 0.02}
     - {a: aocs, b: structure, g_w_per_k: 1.0}
     - {a: prop, b: structure, g_w_per_k: 0.4}
-    - {a: prop, b: panel_mx, g_w_per_k: 0.3, note: "thruster on -X"}
-    - {a: thruster, b: prop, g_w_per_k: 0.0417}
+    - {a: prop, b: panel_mx, g_w_per_k: 1.0, note: "thruster on -X; flange doubler to the -X panel carries ~40 W of firing heat (0.3 W/K before the doubler took the unit to 57 C)"}
+    - {a: thruster, b: prop, g_w_per_k: 0.057}
 
   radiative:    # internal radiation, (eps A)_eff [m2]
     - {a: panel_px, b: structure, ea_m2: 0.03}
@@ -291,8 +300,8 @@ network:
 
   # Where each EPS line's power becomes heat (shares of I x V as EPS bills
   # it). Heater lines are NOT here: TCS applies its own heater state, so an
-  # open-circuit heater bills but does not heat. The catbed heater share of
-  # the prop line is likewise applied to `thruster` by TCS.
+  # open-circuit heater bills but does not heat. The reservoir heater share
+  # of the prop line is likewise applied to `thruster` by TCS.
   dissipation:
     obc: {obc: 0.5, structure: 0.5}   # OBC 3 W + PDU/EPS housekeeping 3 W (eps.yaml)
     ttc_rx: {ttc: 1.0}
@@ -300,7 +309,11 @@ network:
     payload: {payload: 1.0}
     fpa_cooler: {structure: 1.0}      # cooler rejects to the frame / heat-pipe saddle
     aocs_wheels: {aocs: 1.0}
-    prop: {prop: 1.0}                 # valve drivers (catbed heater -> thruster)
+    # Iodine thruster: ~27 % of the firing power leaves as the ion beam
+    # (0.8 mN x 40 km/s / 2 = 16 W of 60 W); 5 % back-heats the reservoir
+    # (3 W, about the 90 C hold loss; the paper reports "< 1 W extra heater
+    # power" in steady state).
+    prop: {prop: 0.68, thruster: 0.05}
   # Bus load not attributed to a line (measurement noise, an injected bus
   # short) is dissipated here.
   residual_node: structure
@@ -322,14 +335,14 @@ network:
   # below where it was and its heater recovers P_heater / G of it.
   # Defaults re-derived on this network (THERMAL_MODEL.md §5):
   cold_soak:
-    conductance_w_per_k: {battery: 0.30, obc: 0.6, thruster: 0.0417}
+    conductance_w_per_k: {battery: 0.30, obc: 0.6, thruster: 0.057}
     # OBC: the leak G x offset (12 W at -20 K) also drains the frame through
     # the OBC's mount, so the zone moves ~1.4 x the offset. From the nominal
     # OBC with the cooler off (~+15 C) -20 K lands it near -13 C passive
     # (yellow, below the -10 C heater ON point) and the 4 W heater brings it
     # back to the -10/-5 C thermostat band. -25 K (the old default) leaves it
     # yellow even with the heater on; -40 K is red either way. Battery and
-    # thruster keep -25 K: their heaters (27 K and 288 K of authority) win it
+    # thruster keep -25 K: their heaters (27 K and 351 K of authority) win it
     # back. Measured: OBC_THERMAL_ANALYSIS.md "After the thermal network".
     default_offset_c: {battery: -25.0, obc: -20.0, thruster: -25.0}
 
@@ -364,7 +377,7 @@ param_ids:
   temp_obc: 0x0406
   temp_battery: 0x0407
   temp_fpa: 0x0408
-  temp_thruster: 0x0409   # catalyst bed — the propulsion arm interlock reads this
+  temp_thruster: 0x0409   # iodine reservoir — the propulsion arm interlock reads this
   htr_battery: 0x040A
   htr_obc: 0x040B
   cooler_fpa: 0x040C

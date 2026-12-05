@@ -11,7 +11,7 @@ import numpy as np
 
 from . import analytic
 from .environment import ArrayModel, Environment, Orbit, orbit_from_eosat1, orbit_loads, preset
-from .network import K0, Link, Network, Surface, from_eosat1
+from .network import K0, Link, Network, Surface, s2_network
 from .solver import integrate, periodic, steady
 
 
@@ -116,7 +116,7 @@ def eosat1_body_q_abs(beta: float, n_phase: int = 3600) -> float:
     """Orbit-average absorbed heat on the six body faces (W), nominal environment, nadir,
     cells extracting (books/S2 NUMBERS H3)."""
     cfg = _cfg()
-    net = from_eosat1(cfg)
+    net = s2_network()      # the network S2 prints (former propulsion nodes)
     L = orbit_loads(net, orbit_from_eosat1(cfg, beta, n_phase), preset("nominal"),
                     array=ArrayModel.from_eosat1(cfg), wings=False)
     return float(L.mean.sum())
@@ -125,7 +125,7 @@ def eosat1_body_q_abs(beta: float, n_phase: int = 3600) -> float:
 def eosat1_body_t_eq(beta: float, P_int: float, env: str = "nominal") -> float:
     """Single-node body orbit-average equilibrium (K), books/S2 NUMBERS H4."""
     cfg = _cfg()
-    net = from_eosat1(cfg)
+    net = s2_network()      # the network S2 prints (former propulsion nodes)
     wings = [n for n in net.names if n.startswith("wing")]
     body = net.lump({"body": [n for n in net.names if n not in wings]}, drop=wings)
     L = orbit_loads(body, orbit_from_eosat1(cfg, beta, 3600), preset(env), array=ArrayModel.from_eosat1(cfg))
@@ -140,7 +140,7 @@ def eosat1_we63_mean(case_index: int, node_index: int) -> float:
     """books/S2 WE6.3 (ch06_network.py): periodic orbit-mean temperature (K) of a node.
     case_index 0 nominal (cooler off) / 1 hot; node_index into the tcs.yaml node list."""
     cfg = _cfg()
-    net = from_eosat1(cfg)
+    net = s2_network()      # the network S2 prints (former propulsion nodes)
     P, env = _WE63[("nominal", "hot")[int(case_index)]]
     L = orbit_loads(net, orbit_from_eosat1(cfg, math.radians(-30.44), 720), preset(env),
                     array=ArrayModel.from_eosat1(cfg))
@@ -152,7 +152,7 @@ def eosat1_we73_battery_duty() -> float:
     """books/S2 WE7.3 configured case: battery heater duty, cold environment, tumbling,
     beta -30.44 deg, load shed (OBC line 6 W, receiver 1.5 W), battery and OBC thermostats."""
     cfg = _cfg()
-    net = from_eosat1(cfg)
+    net = s2_network()      # the network S2 prints (former propulsion nodes)
     L = orbit_loads(net, orbit_from_eosat1(cfg, math.radians(-30.44), 720), preset("cold"),
                     attitude="tumble", array=ArrayModel.from_eosat1(cfg))
     r = periodic(net, L, net.vector({"obc": 3.0, "structure": 3.0, "ttc": 1.5}))
@@ -166,4 +166,4 @@ def eosat1_heater_authority(node: str, power: float) -> float:
     """Heater authority P/G (K) of an EOSAT-1 node, conduction plus linearised internal
     radiation at 15 C (books/S2 NUMBERS H5)."""
     from .heaters import authority
-    return float(authority(from_eosat1(_cfg()), node, power)["authority_K"])
+    return float(authority(s2_network(), node, power)["authority_K"])

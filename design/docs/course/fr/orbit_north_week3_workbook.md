@@ -200,12 +200,12 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 - **Tâche :** sans envoyer aucune commande, lire l'état de la propulsion et
   nommer le verrouillage qui empêche actuellement l'armement (page PRP,
   **Verrouillages d'armement**). Contexte : manuel 07 *Opérations orbitales*, §6.
-- **État (`prop.state` 0x0B00 ; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT) :** ____
-- **Pression du réservoir (`prop.tank_pressure` 0x0B01, bar) :** ______
-  **Ergol (`prop.propellant_mass` 0x0B02, g) :** ______ / 400
+- **État (`prop.state` 0x0B00 ; 0 SAFED, 1 ARMED, 2 FIRING, 3 INHIBIT, 4 IGNITION) :** ____
+- **Température du réservoir d'iode (`prop.tank_temp` 0x0B04, °C) :** ______
+  **Iode (`prop.propellant_mass` 0x0B02, g) :** ______ / 378
 - **Masque des verrouillages d'armement (`prop.arm_inhibit_mask` 0x0B15) :** ______
-  **Bits levés** (b0 lit catalytique, b1 pression réservoir, b2 ergol, b3 mode SCAO,
-  b4 erreur d'attitude, b5 SoC, b6 phase, b7 éclipse, b8 vannes, b9 inhibition
+  **Bits levés** (b0 réservoir froid, b1 réservoir chaud, b2 iode, b3 mode SCAO,
+  b4 erreur d'attitude, b5 SoC, b6 phase, b7 éclipse, b8 neutraliseur, b9 inhibition
   verrouillée, b10 aucune poussée chargée) : ______________________
 - **Verrouillage qui bloque l'armement, en clair :** ______________________
 - **Enseignement :** _________________________________________________
@@ -871,7 +871,7 @@ sur la batterie de **100 Wh**.
 | 2 | Profil en phase éclairée — `HK_REQUEST(sid=3)` toutes les 120 s pendant 30 min | `tcs.temp_obc` stable ou en hausse de moins de 1 °C/min ; `tcs.temp_battery` stable | ☐ | |
 | 3 | Profil en éclipse — `HK_REQUEST(sid=3)` à l'entrée, à mi-éclipse et à la sortie | `tcs.temp_obc` au-dessus de la limite basse OBC de la page TCS pendant toute l'éclipse ; `tcs.temp_battery` > +5 °C pendant toute l'éclipse ; vitesses de refroidissement consignées (OBC environ 0.5 °C/min, batterie tamponnée) | ☐ | |
 | 4 | Circuit du réchauffeur batterie, ligne d'abord : consigner `eps.pl_htr_bat` (0x0115) ; `EPS_POWER_ON(line_index=5)` (S8.1 func 19) ; `HEATER_BATTERY(on=1)`, puis `HEATER_BATTERY(on=0)` (func **40**) ; `HEATER_AUTO_MODE(circuit=0)` (func **45**) | `eps.pl_htr_bat` = 1 en 5 s ; ON et OFF acquittés ; `tcs.temp_battery` (0x0407) en hausse ou stable sur 3 min ; la ligne **reste sur ON** sous la régulation du thermostat (marche sous +5 °C, arrêt au-dessus de +10 °C) | ☐ | entrée : ____ |
-| 5 | Circuit du réchauffeur OBC, ligne d'abord : consigner `eps.pl_htr_obc` (0x0116) ; `EPS_POWER_ON(line_index=6)` ; `HEATER_OBC(on=1)`, puis `HEATER_OBC(on=0)` (func **41** — et non 42, le réchauffeur du lit catalytique du propulseur) ; `HEATER_AUTO_MODE(circuit=1)` | `eps.pl_htr_obc` = 1 en 5 s ; ON et OFF acquittés ; `tcs.temp_obc` (0x0406) stable ou en hausse sur 2 min ; la ligne **reste sur ON** sous son thermostat | ☐ | entrée : ____ |
+| 5 | Circuit du réchauffeur OBC, ligne d'abord : consigner `eps.pl_htr_obc` (0x0116) ; `EPS_POWER_ON(line_index=6)` ; `HEATER_OBC(on=1)`, puis `HEATER_OBC(on=0)` (func **41** — et non 42, le réchauffeur du réservoir d'iode) ; `HEATER_AUTO_MODE(circuit=1)` | `eps.pl_htr_obc` = 1 en 5 s ; ON et OFF acquittés ; `tcs.temp_obc` (0x0406) stable ou en hausse sur 2 min ; la ligne **reste sur ON** sous son thermostat | ☐ | entrée : ____ |
 | 6 | Lire les seuils des thermostats des réchauffeurs — `GET_PARAM(param_id=0x0330)`, `GET_PARAM(param_id=0x0331)` (S20.1) | batterie : marche à +5 °C (arrêt à +10 °C), OBC : marche à −10 °C (arrêt à −5 °C) ; la fiche les lit, elle ne les modifie pas | ☐ | |
 | 7 | Interface du refroidisseur du FPA avant activation — `GET_PARAM(param_id=0x040C)`, `GET_PARAM(param_id=0x0114)` | `tcs.cooler_fpa` (0x040C) = 0 ; `eps.pl_fpa_cooler` (0x0114) = 0 ; `tcs.temp_fpa` (0x0408) à l'équilibre non refroidi, d’environ −5 à +7 °C — consignée pour COM-010 | ☐ | T_fpa : ____ °C |
 | 8 | Établir le rapport thermique de référence : minimum, maximum et moyenne de chaque zone sur une orbite, comparés au modèle thermique | conforme à la prédiction du modèle à ± 5 °C | ☐ | |

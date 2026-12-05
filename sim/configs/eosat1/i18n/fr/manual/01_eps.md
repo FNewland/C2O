@@ -144,7 +144,7 @@ de la mission (`subsystems/eps.yaml`, `power_lines:`). L'argument `line_index` d
 | 5   | `htr_bat`      | Réchauffeur de batterie                | Oui        | OFF              | `eps.pl_htr_bat` 0x0115 | `eps.line_current_5` 0x011D | 0.5 A |
 | 6   | `htr_obc`      | Réchauffeur de l'OBC                   | Oui        | OFF              | `eps.pl_htr_obc` 0x0116 | `eps.line_current_6` 0x011E | 0.3 A |
 | 7   | `aocs_wheels`  | Roues de réaction                      | Oui        | OFF              | `eps.pl_aocs_wheels` 0x0117 | `eps.line_current_7` 0x011F | 0.8 A |
-| 8   | `prop`         | Propulsion (réchauffeur du lit catalytique + pilotes de vannes) | Oui | OFF | `eps.pl_prop` 0x014A | `eps.line_current_8` 0x014B | 0.8 A |
+| 8   | `prop`         | Propulsion (PPU du propulseur à iode + réchauffeur du réservoir) | Oui | OFF | `eps.pl_prop` 0x014A | `eps.line_current_8` 0x014B | 4.0 A |
 
 #### Lignes non commutables {#unswitchable-lines}
 
@@ -245,7 +245,7 @@ tableau qui était erroné, non le modèle.
 | Refroidisseur du FPA | 15 W        | Cryoréfrigérateur Stirling miniature (reclassement de la phase 4), ligne d'alimentation propre. Sa capacité est une *fraction de Carnot* (`fpa_cooler_carnot_fraction` = 0.23) : la puissance frigorifique atteignable diminue donc quand dT augmente — les 15 W sont la puissance absorbée, et non une puissance frigorifique fixe |
 | Réchauffeur de batterie | 8 W      | Thermostat ON +5 °C / OFF +10 °C  |
 | Réchauffeur de l'OBC | 4 W         | Commande manuelle                 |
-| Propulsion         | 12 W lit catalytique + 2 W vannes, lorsqu'elle est armée | Ligne à OFF en dehors de la préparation des manœuvres |
+| Propulsion         | 2 W PPU, 35 W allumage, 60 W en poussée, + 20 W réchauffeur du réservoir | Ligne à OFF en dehors des arcs de manœuvre |
 
 **La veille doit consommer moins que la prise de vue.** Jusqu'à 2026-08b, ce tableau et eps.yaml
 étaient en désaccord entre eux et avec la physique : la veille était comptabilisée à 6 W contre

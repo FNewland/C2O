@@ -811,8 +811,10 @@ commands:
   # Brief 03 planned 85-95, but Phase C's AOCS pointing block took 85-91 and
   # 100-107 are the legacy quick actions; 108-118 is the next clean
   # contiguous block (free after this allocation: 92-99, 119-127).
-  # Debris-avoidance + drag-make-up propulsion; catbed preheat reuses
-  # HEATER_THRUSTER (func 42, TCS circuit 2).
+  # Iodine gridded-ion thruster (2026-12): debris avoidance, drag make-up and
+  # disposal as ~20-min low-thrust arcs; reservoir warm-up reuses
+  # HEATER_THRUSTER (func 42, TCS circuit 2). Funcs 113/114 were the latch
+  # valves of the retired monopropellant module.
   - name: PROP_SET_BURN
     service: 8
     subtype: 1
@@ -820,10 +822,10 @@ commands:
     position: propulsion
     arg_schema_version: 1
     criticality: critical
-    description: "Load a manoeuvre: delta-V magnitude, direction and cut-off mode. The sim publishes the predicted burn duration (0x0B10) for FDS cross-check before arming. Must precede PROP_ARM by <= 300 s."
+    description: "Load a manoeuvre arc: delta-V magnitude, direction and cut-off mode. The sim publishes the predicted firing duration (0x0B10, excluding the 60 s ignition) for FDS cross-check before arming. One 20-min N1 arc is 0.078 m/s. Must precede PROP_ARM by <= 300 s."
     readback: { param_id: 0x0B0E, description: "prop.burn_dv_cmd" }
     fields:
-      - { name: dv_m_s, type: float32, offset: 1, unit: "m/s", range: { min: 0.01, max: 20.0 }, default: 0.85, description: "Delta-V magnitude, m/s (0 < dv <= 20; checked against 0x0B0C remaining)" }
+      - { name: dv_m_s, type: float32, offset: 1, unit: "m/s", range: { min: 0.001, max: 0.5 }, default: 0.078, description: "Delta-V magnitude, m/s (0 < dv <= 0.5; checked against 0x0B0C remaining). 0.078 m/s = one 20-min N1 arc" }
       - name: direction
         type: uint8
         offset: 5
@@ -853,7 +855,7 @@ commands:
     position: propulsion
     arg_schema_version: 1
     criticality: critical
-    description: "Arm the propulsion system (two-step: requires PROP_SET_BURN within 300 s and the arm code). Runs all interlocks — catbed >= 180 C, tank pressure band, propellant, AOCS mode/att error, SoC, phase, eclipse, valves; each failure returns a distinct S1(8) code and its bit in 0x0B15."
+    description: "Arm the propulsion system (two-step: requires PROP_SET_BURN within 300 s and the arm code). Runs all interlocks — iodine reservoir 80-110 C, usable iodine, AOCS mode/att error, SoC, phase, eclipse, neutraliser; each failure returns a distinct S1(8) code and its bit in 0x0B15."
     readback: { param_id: 0x0B00, description: "prop.state" }
     fields:
       - { name: arm_code, type: uint16, offset: 1, unit: "", calibration: { type: none }, default: 42435, description: "Fixed arm code 0xA5C3 (= 42435); any other value is rejected" }
@@ -863,7 +865,7 @@ commands:
     subtype: 1
     func_id: 109
     position: propulsion
-    description: "ARMED -> SAFED; closes the flow-control valve, leaves latch valves"
+    description: "ARMED -> SAFED; during IGNITION or FIRING it aborts (reason 6)"
     fields: []
 
   - name: PROP_EXECUTE
@@ -871,7 +873,7 @@ commands:
     subtype: 1
     func_id: 111
     position: propulsion
-    description: "ARMED -> FIRING. Rejected (S1.8) when not ARMED. Normally delivered by the S11 time-tagged schedule (NOM-004 step 3)."
+    description: "ARMED -> IGNITION (60 s: neutraliser, RF discharge, grid HV) -> FIRING. Rejected (S1.8) when not ARMED. Normally delivered by the S11 time-tagged schedule (NOM-004 step 3)."
     fields: []
 
   - name: PROP_ABORT
@@ -879,50 +881,48 @@ commands:
     subtype: 1
     func_id: 112
     position: propulsion
-    description: "FIRING -> SAFED immediately; closes the FCV and latches abort_reason (0x0B14). Partial delta-V already delivered still perturbs the orbit."
+    description: "IGNITION or FIRING -> SAFED immediately (beam and HV off) and latches abort_reason (0x0B14). Partial delta-V already delivered still perturbs the orbit."
     fields: []
 
-  - name: PROP_ISO_OPEN
+  - name: PROP_NEUT_SELECT
     service: 8
     subtype: 1
     func_id: 113
     position: propulsion
     arg_schema_version: 1
-    description: "Open latch-valve branch(es)"
-    readback: { param_id: 0x0B06, description: "prop.latch_a_state" }
+    description: "Select the filament neutraliser used at the next ignition (refused while firing or if that neutraliser has failed) — CTG-028 neutraliser-fault step"
+    readback: { param_id: 0x0B1D, description: "prop.neut_select" }
     fields:
       - name: branch
         type: uint8
         offset: 1
         unit: ""
         calibration: { type: enum }
-        default: 2
+        default: 0
         enum:
           - { value: 0, label: A }
           - { value: 1, label: B }
-          - { value: 2, label: BOTH }
-        description: "0=A, 1=B, 2=both"
+        description: "0=neutraliser A, 1=neutraliser B"
 
-  - name: PROP_ISO_CLOSE
+  - name: PROP_SET_THRUST_MODE
     service: 8
     subtype: 1
     func_id: 114
     position: propulsion
     arg_schema_version: 1
-    description: "Close latch-valve branch(es) — CTG-028 step 2 isolates 'both branches' (branch=2)"
-    readback: { param_id: 0x0B06, description: "prop.latch_a_state" }
+    description: "Thrust-locked operating point for the next arc: N1 0.8 mN at 60 W, or LOW 0.35 mN at 50 W (refused while firing)"
+    readback: { param_id: 0x0B09, description: "prop.thrust_est" }
     fields:
-      - name: branch
+      - name: mode
         type: uint8
         offset: 1
         unit: ""
         calibration: { type: enum }
-        default: 2
+        default: 0
         enum:
-          - { value: 0, label: A }
-          - { value: 1, label: B }
-          - { value: 2, label: BOTH }
-        description: "0=A, 1=B, 2=both"
+          - { value: 0, label: N1, description: "0.8 mN, 60 W" }
+          - { value: 1, label: LOW, description: "0.35 mN, 50 W" }
+        description: "0=N1 (0.8 mN, 60 W), 1=LOW (0.35 mN, 50 W)"
 
   - name: PROP_SET_LIMITS
     service: 8
@@ -930,12 +930,12 @@ commands:
     func_id: 115
     position: propulsion
     arg_schema_version: 1
-    description: "Reconfigure the on-board burn-abort thresholds (also the FDIR configuration hook)"
+    description: "Reconfigure the on-board firing-abort thresholds (also the FDIR configuration hook)"
     fields:
-      - { name: att_err_max_deg, type: float32, offset: 1,  unit: "deg", range: { min: 0.1, max: 10.0 },   default: 2.0,   description: "Abort when 0x0217 exceeds this during a burn (default 2.0)" }
-      - { name: p_min_bar,       type: float32, offset: 5,  unit: "bar", range: { min: 1.0, max: 22.0 },   default: 4.0,   description: "Abort below this feed pressure (default 4.0)" }
-      - { name: catbed_max_c,    type: float32, offset: 9,  unit: "degC", range: { min: 200.0, max: 500.0 }, default: 350.0, description: "Abort above this catbed temperature (default 350)" }
-      - { name: t_burn_max_s,    type: float32, offset: 13, unit: "s",   range: { min: 10.0, max: 600.0 }, default: 300.0, description: "Burn watchdog timeout (default 300)" }
+      - { name: att_err_max_deg, type: float32, offset: 1,  unit: "deg", range: { min: 0.1, max: 10.0 },   default: 2.0,   description: "Abort when 0x0217 exceeds this during ignition or firing (default 2.0)" }
+      - { name: reservoir_min_c, type: float32, offset: 5,  unit: "degC", range: { min: 50.0, max: 100.0 }, default: 75.0, description: "Abort below this iodine reservoir temperature: flow too low (default 75)" }
+      - { name: reservoir_max_c, type: float32, offset: 9,  unit: "degC", range: { min: 90.0, max: 113.0 }, default: 110.0, description: "Abort above this reservoir temperature; iodine melts at 113.7 C (default 110)" }
+      - { name: t_burn_max_s,    type: float32, offset: 13, unit: "s",   range: { min: 60.0, max: 7200.0 }, default: 1800.0, description: "Firing watchdog timeout (default 1800)" }
 
   - name: PROP_INHIBIT_SET
     service: 8
@@ -973,7 +973,7 @@ commands:
     subtype: 1
     func_id: 118
     position: propulsion
-    description: "On-demand propulsion status report -> TM(8,2): state, tank pressure, propellant, catbed, dv remaining, inhibit mask, abort reason"
+    description: "On-demand propulsion status report -> TM(8,2): state, iodine vapour pressure (kPa), iodine (g), reservoir temperature (C), dv remaining, inhibit mask, abort reason"
     fields: []
 
   # EPS commands (func_id 16-25)
@@ -1581,7 +1581,7 @@ commands:
     service: 8
     subtype: 1
     func_id: 42
-    description: "Thruster heater on/off"
+    description: "Iodine reservoir heater on/off (20 W warm-up to >= 80 C, about 12 min; switch off after each arc)"
     fields:
       - { name: "on", type: uint8, description: "0=off, 1=on" }
   - name: FPA_COOLER
@@ -2494,7 +2494,7 @@ quick_commands:
   - { group: "EPS POWER LINES", label: "OBC Htr Off",  command: EPS_POWER_OFF, name: EPS_LINE6_OFF, args: { line_index: 6 } }
   - { group: "EPS POWER LINES", label: "AOCS Whl On",  command: EPS_POWER_ON,  name: EPS_LINE7_ON,  args: { line_index: 7 } }
   - { group: "EPS POWER LINES", label: "AOCS Whl Off", command: EPS_POWER_OFF, name: EPS_LINE7_OFF, args: { line_index: 7 } }
-  # 2026-08c item 3: line 8 (propulsion — catbed heater + valve drivers) was
+  # 2026-08c item 3: line 8 (propulsion — iodine thruster PPU + reservoir heater) was
   # absent, so the prop line could only be switched from the raw builder and
   # looked unswitchable from the console. Status 0x014A, current 0x014B.
   - { group: "EPS POWER LINES", label: "Prop On",      command: EPS_POWER_ON,  name: EPS_LINE8_ON,  args: { line_index: 8 } }
@@ -2577,15 +2577,15 @@ quick_commands:
   # The two-step arm sequence in the order NOM-004 flies it: load the burn,
   # arm within 300 s, execute. SET_BURN / ARM / EXECUTE / ABORT carry
   # `critical: true` so the console demands a confirmation — they commit
-  # propellant, and the delta-V an aborted burn has already delivered still
-  # perturbs the orbit. The catbed must be >= 180 C before ARM passes its
-  # interlocks (0x0B15 bit 0), so the preheat (TCS func 42) is offered here
-  # too rather than only on the TCS tab.
-  - { group: "PROPULSION", label: "Catbed Preheat ON",  command: HEATER_THRUSTER, name: PROP_CATBED_ON,  args: { "on": 1 } }
-  - { group: "PROPULSION", label: "Catbed Preheat OFF", command: HEATER_THRUSTER, name: PROP_CATBED_OFF, args: { "on": 0 } }
-  - { group: "PROPULSION", label: "Iso Valves OPEN",  command: PROP_ISO_OPEN,  name: PROP_ISO_OPEN_BOTH,  args: { branch: 2 } }
-  - { group: "PROPULSION", label: "Iso Valves CLOSE", command: PROP_ISO_CLOSE, name: PROP_ISO_CLOSE_BOTH, args: { branch: 2 } }
-  - { group: "PROPULSION", label: "Load Burn 0.85 m/s pro", command: PROP_SET_BURN, name: PROP_BURN_085_PRO, args: { dv_m_s: 0.85, direction: 0, mode: 1, t_start_cuc: 0 }, critical: true }
+  # iodine, and the delta-V an aborted arc has already delivered still
+  # perturbs the orbit. The iodine reservoir must be >= 80 C before ARM
+  # passes its interlocks (0x0B15 bit 0), so the warm-up (TCS func 42) is
+  # offered here too rather than only on the TCS tab.
+  - { group: "PROPULSION", label: "Reservoir Warm-up ON",  command: HEATER_THRUSTER, name: PROP_WARMUP_ON,  args: { "on": 1 } }
+  - { group: "PROPULSION", label: "Reservoir Warm-up OFF", command: HEATER_THRUSTER, name: PROP_WARMUP_OFF, args: { "on": 0 } }
+  - { group: "PROPULSION", label: "Neutraliser A",  command: PROP_NEUT_SELECT, name: PROP_NEUT_A,  args: { branch: 0 } }
+  - { group: "PROPULSION", label: "Neutraliser B",  command: PROP_NEUT_SELECT, name: PROP_NEUT_B,  args: { branch: 1 } }
+  - { group: "PROPULSION", label: "Load Arc 0.078 m/s pro", command: PROP_SET_BURN, name: PROP_ARC_0078_PRO, args: { dv_m_s: 0.078, direction: 0, mode: 1, t_start_cuc: 0 }, critical: true }
   - { group: "PROPULSION", label: "ARM (step 2 of 2)", command: PROP_ARM, name: PROP_ARM_SEQ, args: { arm_code: 42435 }, critical: true }
   - { group: "PROPULSION", label: "DISARM", command: PROP_DISARM, name: PROP_DISARM_Q, args: {} }
   - { group: "PROPULSION", label: "EXECUTE BURN", command: PROP_EXECUTE, name: PROP_EXECUTE_Q, args: {}, critical: true }

@@ -616,6 +616,8 @@
   "Run an open finite-element model and bring its results back to the budgets.": "Exécuter un modèle d'éléments finis libre et reporter ses résultats dans les bilans.",
   "Run the flight software against the simulated spacecraft.": "Exécuter le logiciel de vol avec le satellite simulé.",
   "Short walkthroughs of each tool, with questions for your workbook.": "De courtes démonstrations de chaque outil, avec des questions pour votre cahier de travail.",
+  "Worked example": "Exemple traité",
+  "EOSAT-1 taken through every engineering tool in order. Load it into your workspace or compare your own case with it.": "EOSAT-1 mené à travers chaque outil d'ingénierie, dans l'ordre. Chargez-le dans votre espace de travail ou comparez-y votre propre cas.",
   "Show that the spacecraft fits its dispenser and is ready to hand over.": "Montrer que le satellite s'intègre à son déployeur et qu'il est prêt à être livré.",
   "Show, with test evidence, that the spacecraft meets its requirements.": "Montrer, preuves d'essais à l'appui, que le satellite satisfait à ses exigences.",
   "Sine, random, shock and thermal-vacuum test levels with their margins.": "Niveaux d'essais sinus, aléatoires, de choc et de vide thermique, avec leurs marges.",

@@ -14,6 +14,8 @@ surfaces radiate to a 0 K sink. All quantities SI (K, W, J/K, W/K, m^2).
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import math
 from dataclasses import dataclass, field, replace
 from typing import Iterable, Mapping
@@ -329,5 +331,20 @@ def from_eosat1(cfg=None, heaters: Iterable[str] | None = ("battery", "obc")) ->
     return from_spec(tcs["network"], heaters_from_tcs(tcs, heaters), source=src)
 
 
+S2_NETWORK_FILE = Path(__file__).resolve().parents[2] / "examples" / "eosat1" / "networks" / "s2_tcs_network.yaml"
+
+
+def s2_network(heaters: Iterable[str] | None = ("battery", "obc")) -> Network:
+    """The EOSAT-1 network books/S2 was computed with (tcs.yaml before the iodine thruster).
+
+    The live ``tcs.yaml`` changed its propulsion nodes and links on 2026-12-04; the S2 cases,
+    benchmarks and tests read this frozen copy until S2 is revised. :func:`from_eosat1` reads the
+    live file.
+    """
+    import yaml
+    doc = yaml.safe_load(S2_NETWORK_FILE.read_text(encoding="utf-8"))
+    return from_spec(doc["network"], heaters_from_tcs(doc, heaters), source=str(doc.get("source", S2_NETWORK_FILE)))
+
+
 __all__ = ["SIGMA", "K0", "Surface", "Link", "Heater", "Network", "NetworkError", "from_spec",
-           "heaters_from_tcs", "from_eosat1"]
+           "heaters_from_tcs", "from_eosat1", "s2_network"]

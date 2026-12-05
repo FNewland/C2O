@@ -14,8 +14,8 @@
   },
   {
    "id": "ctg-030-telecommand-rejection-and-verification-failure/purpose",
-   "en_hash": "9b57683a4d4aa1b4",
-   "fr_hash": "e324b464a7bbdcd7"
+   "en_hash": "5461f9e62f30decb",
+   "fr_hash": "cb471d22bd5ff53a"
   },
   {
    "id": "ctg-030-telecommand-rejection-and-verification-failure/prerequisites",
@@ -68,5 +68,5 @@
    "fr_hash": "f0d8fce0639ffa1a"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

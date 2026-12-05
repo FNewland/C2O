@@ -3,14 +3,14 @@ title: EOSAT-1 mass properties at the dispenser interface (books/V2 Ch. 4, analy
 extensions: [v2_extensions.yaml]
 mass:
   - {eosat1: prop.sc_dry_mass_kg}
-  - {eosat1: prop.propellant_mass_kg}
+  - {eosat1: v2.former_prop.propellant_mass_kg}   # V2 Ch. 4 former LMP-103S load; prop.yaml now 0.378 kg iodine
 cg:
   - {eosat1: v2.s1e10.cg_wet_x}
   - {eosat1: v2.s1e10.cg_wet_y}
   - {eosat1: v2.s1e10.cg_wet_z}
 remove:
   - name: propellant
-    mass: {eosat1: prop.propellant_mass_kg}
+    mass: {eosat1: v2.former_prop.propellant_mass_kg}
     position: ["0 mm", "0 mm", {eosat1: v2.s1e10.propellant_cg_z}]
 moves:
   - name: battery moved 30 mm in -Y (Problem 4.2)

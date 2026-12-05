@@ -107,11 +107,11 @@ Every row re-runs an example case in `examples/eosat1/`; `test_adcsbud_cases_cli
 | H5 MTQ torque, equator field | 3.96e-05 | 3.9581e-05 | N m | ±5e-08 | pass | `eosat1_actuators.yaml` |
 | WE6.3 slew momentum | 1.31 | 1.309 | mN m s | ±0.005 | pass | `eosat1_actuators.yaml` |
 | WE6.3 acceleration time | 0.27 | 0.2672 | s | ±0.005 | pass | `eosat1_actuators.yaml` |
-| Ch. 4 thrust torque BOL | 1.65 | 1.65 | mN m | ±0.0005 | pass | `eosat1_actuators.yaml` |
-| Ch. 4 angular impulse per burn | 350 | 350.49 | mN m s | ±0.5 | pass | `eosat1_actuators.yaml` |
-| Ch. 4 ratio to Y envelope | 4.78 | 4.7776 | - | ±0.005 | pass | `eosat1_actuators.yaml` |
-| Ch. 4 time to saturate at BOL | 44.5 | 44.462 | s | ±0.05 | pass | `eosat1_actuators.yaml` |
-| Ch. 4 max offset for one burn (70 % Y) | 0.73 | 0.73259 | mm | ±0.005 | pass | `eosat1_actuators.yaml` |
+| Ch. 4 thrust torque BOL | 1.65 | 1.65 | mN m | ±0.0005 | pass | `s4_former_monoprop_actuators.yaml` |
+| Ch. 4 angular impulse per burn | 350 | 350.49 | mN m s | ±0.5 | pass | `s4_former_monoprop_actuators.yaml` |
+| Ch. 4 ratio to Y envelope | 4.78 | 4.7776 | - | ±0.005 | pass | `s4_former_monoprop_actuators.yaml` |
+| Ch. 4 time to saturate at BOL | 44.5 | 44.462 | s | ±0.05 | pass | `s4_former_monoprop_actuators.yaml` |
+| Ch. 4 max offset for one burn (70 % Y) | 0.73 | 0.73259 | mm | ±0.005 | pass | `s4_former_monoprop_actuators.yaml` |
 | Ch. 11 AKE 1 sigma per axis | 22.6 | 22.602 | arcsec | ±0.005 | pass | `eosat1_pointing.yaml` |
 | Ch. 11 AKE 3 sigma per axis | 0.0188 | 0.018835 | deg | ±5e-05 | pass | `eosat1_pointing.yaml` |
 | Ch. 11 AKE radial 3 sigma | 0.0266 | 0.026637 | deg | ±5e-05 | pass | `eosat1_pointing.yaml` |

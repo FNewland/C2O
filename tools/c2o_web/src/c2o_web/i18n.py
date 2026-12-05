@@ -18,7 +18,12 @@ _DIR = Path(__file__).resolve().parent / "i18n"
 @lru_cache(maxsize=None)
 def catalogue(lang: str) -> dict[str, str]:
     p = _DIR / f"{lang}.yaml"
-    return yaml.safe_load(p.read_text(encoding="utf-8")) or {} if p.is_file() else {}
+    cat = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.is_file() else {}
+    # Part catalogues (``<lang>_<part>.yaml``, e.g. en_viz.yaml for the charts) are merged in,
+    # so separate pieces of work keep separate files.
+    for extra in sorted(_DIR.glob(f"{lang}_*.yaml")):
+        cat.update(yaml.safe_load(extra.read_text(encoding="utf-8")) or {})
+    return cat
 
 
 def t(key: str, lang: str = "en", **kw) -> str:

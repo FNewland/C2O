@@ -333,44 +333,48 @@ s19_rules:
   # below. ea 1004/1005 are retired: do not reuse the ids.
 
   # ===== Propulsion (Phase D) — ea_id 8001+ =====
-  # Autonomous burn protection. Funcs: 112 = PROP_ABORT, 114 = PROP_ISO_CLOSE,
-  # 109 = PROP_DISARM (Phase D block 108-118; brief 03's planned 85-95 was
-  # taken by the Phase C AOCS pointing commands).
+  # Autonomous firing protection. Funcs: 112 = PROP_ABORT, 109 = PROP_DISARM,
+  # 116 = PROP_INHIBIT_SET, 42 = HEATER_THRUSTER (Phase D block 108-118;
+  # brief 03's planned 85-95 was taken by the Phase C AOCS pointing
+  # commands). 2026-12: the iodine thruster replaced the monopropellant
+  # module; 8002-8004 were re-targeted from tank pressure, catbed and latch
+  # valves to the reservoir and iodine loss.
   - name: prop_burn_abort_on_attitude_error
     ea_id: 8001
     trigger:
       kind: param          # S12 monitor on 0x0217 aocs.att_error (> 1.0 deg)
       id: 0x0217
     action_func_id: 112  # PROP_ABORT — harmless no-op when not FIRING
-    description: "Attitude error out of limits during burn -> abort the burn (thrust off-axis; see CTG-002 for the AOCS recovery)"
+    description: "Attitude error out of limits during an arc -> abort the arc (thrust off-axis; see CTG-002 for the AOCS recovery)"
     enabled: true
 
-  - name: prop_abort_on_low_tank_pressure
+  - name: prop_abort_on_reservoir_out_of_band
     ea_id: 8002
     trigger:
-      kind: param          # S12 monitors on 0x0B01 prop.tank_pressure
-      id: 0x0B01
+      kind: param          # S12 monitors on 0x0B04 prop.tank_temp (iodine reservoir)
+      id: 0x0B04
     action_func_id: 112  # PROP_ABORT
-    description: "Tank pressure out of band -> abort the burn"
+    description: "Iodine reservoir out of band -> abort the arc"
     enabled: true
 
-  - name: prop_abort_on_catbed_overtemp
+  - name: prop_heater_off_on_reservoir_hot
     ea_id: 8003
     trigger:
-      kind: event          # 0x0809 PROP_CATBED_OVERTEMP
-      id: 0x0809
-    action_func_id: 112  # PROP_ABORT
-    description: "Catalyst bed over temperature -> abort the burn"
+      kind: event          # 0x0807 PROP_RESERVOIR_HOT
+      id: 0x0807
+    action_func_id: 42   # HEATER_THRUSTER
+    action_data: [0x00]  # off
+    description: "Iodine reservoir over 110 C -> reservoir heater off (iodine melts at 113.7 C)"
     enabled: true
 
-  - name: prop_isolate_on_leak
+  - name: prop_inhibit_on_iodine_loss
     ea_id: 8004
     trigger:
       kind: event          # 0x080B PROP_LEAK_DETECTED
       id: 0x080B
-    action_func_id: 114  # PROP_ISO_CLOSE
-    action_data: [0x02]  # both branches (CTG-028 step 2)
-    description: "Propellant leak -> isolate both latch-valve branches"
+    action_func_id: 116  # PROP_INHIBIT_SET
+    action_data: [0x01]  # set (CTG-028: ground investigates before the next arc)
+    description: "Iodine loss outside firing -> set the propulsion inhibit until the ground has bounded the loss"
     enabled: true
 
   - name: prop_disarm_on_safe_mode
@@ -388,7 +392,7 @@ s19_rules:
       kind: event          # 0x0102 BATTERY_SOC_CRITICAL
       id: 0x0102
     action_func_id: 112  # PROP_ABORT
-    description: "Battery SoC critical -> abort the burn (a manoeuvre is a power activity)"
+    description: "Battery SoC critical -> abort the arc (60 W of firing is the largest switchable load)"
     enabled: true
 
   # NOTE: the brief's rule 8007 ("inhibit after SECOND abort") needs a

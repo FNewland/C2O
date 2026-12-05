@@ -12,7 +12,7 @@ EOL-002 end state — spacecraft silent, loss of signal confirmed at two passes.
 
 ## Prerequisites
 - [ ] EOL-002 complete; time of last emission logged
-- [ ] NOM-014 disposal data to hand: orbit, delta-V used, residual propellant and tank pressure
+- [ ] NOM-014 disposal data to hand: orbit, delta-V used, arcs flown, beam-on hours and iodine left on board
 - [ ] EOL-001 and EOL-002 records to hand: final state of charge, wheels, lines, event-actions
 
 ## Procedure Steps
@@ -34,7 +34,7 @@ EOL-002 end state — spacecraft silent, loss of signal confirmed at two passes.
 
 ### Step 4 --- Final debris-mitigation report to ISED
 **Position:** Flight Director
-**Action:** Disposal manoeuvres, propellant residue, passivation state (battery, wheels, pressurant), end of emissions, predicted re-entry, any residual risk.
+**Action:** Disposal manoeuvres, propellant residue, passivation state (battery, wheels, iodine reservoir unpowered), end of emissions, predicted re-entry, any residual risk.
 **Verify:** Submitted within 60 calendar days of decommissioning; reference logged
 
 ### Step 5 --- Remote-sensing licence and registry

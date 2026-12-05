@@ -1,8 +1,9 @@
 schema: c2o.compliance.casualty/1
 title: "EOSAT-1 worked example 8.3: a titanium propellant tank survives (books/L2 Chapter 8)"
 note: >-
-  Ti-6Al-4V sphere of the configuration's tank volume (prop.yaml tank_volume_cm3 560, so
-  r = 51.133 mm) with a 1.0 mm wall [ASSUMPTION of L2 WE 8.3]: 4430 x 4 pi r^2 x 1 mm = 0.14555 kg.
+  Ti-6Al-4V sphere of the former monopropellant tank volume, 560 cm3 in prop.yaml until 2026-12-04
+  (r = 51.133 mm; the iodine thruster that replaced it has no pressure vessel),
+  with a 1.0 mm wall [ASSUMPTION of L2 WE 8.3]: 4430 x 4 pi r^2 x 1 mm = 0.14555 kg.
 inclination: {eosat1: "orbit.yaml:inclination_deg"}
 population: {model: world_mean}
 fragments:

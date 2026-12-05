@@ -783,25 +783,25 @@ activity_types:
     pre_conditions:
       - "fdir.level >= 2"
 
-  # Phase D: orbit-maintenance / debris-avoidance delta-V burn. Duration is
-  # dominated by the catbed preheat (12 W x ~20 min via HEATER_THRUSTER 42);
-  # the burn itself is 8-260 s depending on dv and tank pressure. Func ids
-  # from the Phase D block 108-118 (0x6C ARM, 0x6D DISARM, 0x6E SET_BURN,
-  # 0x6F EXECUTE) — verified against service_dispatch._route_prop_cmd.
+  # Phase D: orbit-maintenance / debris-avoidance delta-V arc on the iodine
+  # thruster (2026-12; it replaced the monopropellant module). One activity
+  # is one 20-min N1 arc (0.078 m/s): reservoir warm-up (20 W, ~12 min via
+  # HEATER_THRUSTER 42), thermostat hold (HEATER_AUTO_MODE 45), 60 s
+  # ignition, ~1200 s of firing. Disposal is ~460 of these on consecutive
+  # orbits. Func ids from the Phase D block 108-118 (0x6C ARM, 0x6D DISARM,
+  # 0x6E SET_BURN, 0x6F EXECUTE) — verified against
+  # service_dispatch._route_prop_cmd.
   - name: orbit_manoeuvre
-    description: "Orbit-maintenance / debris-avoidance delta-V burn (NOM-004 planning, NOM-013 execution)"
-    # 2026-08d PLAN-6: 1500 s could not cover its own command sequence —
-    # 1200 s of preheat + a 600 s catbed `wait_for` + a 120 s burn dwell is
-    # 1920 s before any margin. Measured end-to-end against a real
-    # SimulationEngine: 2620 s with the equality-comparison catbed wait,
-    # ~2050 s once it became a threshold.
-    duration_s: 2100          # 1200 s catbed preheat + settle + burn + margin
-    min_duration_s: 1500
-    max_duration_s: 3000
-    power_w: 14               # 12 W catbed heater + 2 W valve drivers
+    description: "Orbit-maintenance / debris-avoidance delta-V arc, one 20-min iodine-thruster firing (NOM-004 planning, NOM-013 execution)"
+    # 2285 s of explicit dwell (5 + 10 + 3 x 280 + 60 + 10 + 4 x 290 + 200)
+    # plus the reservoir and burn-status waits.
+    duration_s: 2700
+    min_duration_s: 2400
+    max_duration_s: 3600
+    power_w: 40               # orbit-average of 20 W warm-up, 35 W ignition, 60 W firing
     data_volume_mb: 0
     requires_attitude: nominal
-    requires_daylight: true   # power + eclipse arm-interlock
+    requires_daylight: true   # power + eclipse arm-interlock and eclipse abort
     requires_contact: true    # NOM-013: "typically over a ground station"
     requires_subsystems:
       - prop
@@ -810,23 +810,10 @@ activity_types:
       - tcs
     priority: high
     procedure_ref: NOM-004
-    # 2026-08d PLAN-6. Three defects in the shipped sequence, all of them
-    # things the ARM interlock mask (prop_basic._interlock_mask) rejects:
-    #
-    #  (a) NO LATCH VALVE. PROP_ARM refuses with INH_VALVES (0x0B09) unless
-    #      branch A or B is open, and nothing in the plan ever sent
-    #      PROP_ISO_OPEN (func 113). It is added below, and closed again in
-    #      the restoration.
-    #  (b) NO ATTITUDE MODE. INH_AOCS_MODE (0x0B04) demands NOMINAL /
-    #      FINE_POINT / INERTIAL. The plan declared `aocs.mode == 4` as a
-    #      pre-condition and then never commanded it; flown from anything
-    #      else — an eclipse demotion, a preceding desat — PROP_ARM was
-    #      refused 0x0B04. Measured: ARM 0x0B04 then EXECUTE 0x0B11
-    #      ("not ARMED"), i.e. no burn at all, on a real SimulationEngine.
-    #  (c) EQUALITY ON A TEMPERATURE. `wait_for prop.catbed_temp == 180` on
-    #      a continuously-varying float never matches: the bed passes 180 C
-    #      and settles near 230 C, so the step burned its full 600 s timeout
-    #      on every run. It is a threshold, so it takes `operator: ">="`.
+    # Lessons kept from 2026-08d PLAN-6 (monopropellant era): command the
+    # burn-capable AOCS mode instead of assuming it (INH_AOCS_MODE 0x0B04),
+    # and wait on a temperature with a threshold, never an equality. The
+    # latch-valve steps went with the valves.
     command_sequence:
       - service: 8
         subtype: 1
@@ -834,7 +821,6 @@ activity_types:
         params: [8]            # EPS_POWER_LINE_ON line 8 = prop
         description: "EPS_POWER_LINE_ON prop"
       - wait_s: 5
-      # (b) the burn-capable attitude mode the ARM interlock demands.
       - service: 8
         subtype: 1
         func_id: 0x00          # 0 = AOCS_SET_MODE
@@ -845,56 +831,41 @@ activity_types:
           parameter: aocs.mode
           value: 4
           timeout_s: 120
-      # (a) the propellant path.
-      - service: 8
-        subtype: 1
-        func_id: 0x71          # 113 = PROP_ISO_OPEN
-        params: [2]            # branch 2 = BOTH
-        description: "PROP_ISO_OPEN both"
-      - wait_s: 5
       - service: 8
         subtype: 1
         func_id: 0x2A
-        params: [1]            # HEATER_THRUSTER ON — catbed preheat
+        params: [1]            # HEATER_THRUSTER ON — iodine reservoir warm-up
         description: "HEATER_THRUSTER_ON"
-      # 1200 s of catbed preheat, watched with PROP_GET_STATUS (func 118 ->
-      # TM(8,2): state, tank P, propellant, catbed, dv remaining and the ARM
-      # inhibit mask) rather than flown blind. The 290 s legs also stay
-      # inside the simulator's 300 s auto-TX hold-down, which de-energises
-      # `ttc_tx` after 300 s with no accepted telecommand.
-      - wait_s: 290
+      # ~12 min of warm-up, watched with PROP_GET_STATUS (func 118 ->
+      # TM(8,2): state, vapour, iodine, reservoir, dv remaining and the ARM
+      # inhibit mask). The 280 s legs stay inside the simulator's 300 s
+      # auto-TX hold-down.
+      - wait_s: 280
       - service: 8
         subtype: 1
         func_id: 0x76          # 118 = PROP_GET_STATUS
-        description: "PROP_GET_STATUS (preheat progress)"
-      - wait_s: 290
+        description: "PROP_GET_STATUS (warm-up progress)"
+      - wait_s: 280
       - service: 8
         subtype: 1
         func_id: 0x76
-        description: "PROP_GET_STATUS (preheat progress)"
-      - wait_s: 290
-      - service: 8
-        subtype: 1
-        func_id: 0x76
-        description: "PROP_GET_STATUS (preheat progress)"
-      - wait_s: 290
-      - service: 8
-        subtype: 1
-        func_id: 0x76
-        description: "PROP_GET_STATUS (preheat progress)"
-      - wait_s: 40
+        description: "PROP_GET_STATUS (warm-up progress)"
+      - wait_s: 280
       - wait_for:
-          parameter: prop.catbed_temp
-          value: 180
-          operator: ">="       # (c) a threshold, not an equality
+          parameter: prop.tank_temp
+          value: 80
+          operator: ">="       # a threshold, not an equality
           timeout_s: 600
-      # The ARM interlock reads the mode AT ARM TIME, and 20 minutes of
-      # preheat is long enough for an eclipse entry to have demoted the AOCS
-      # to ECLIPSE (mode 8) since the lead-in. Re-assert the mode
-      # here so the interlock sees what the plan promised. Measured: without
-      # this, PROP_ARM returned 0x0B04 with inhibit mask 0x488 — AOCS mode
-      # AND eclipse — on a manoeuvre whose ACTIVITY start was in daylight but
-      # whose BURN was not. See timing.daylight_required_at_offset_s.
+      # Hand the heater to its 85/95 C thermostat: left in MANUAL ON, 20 W
+      # takes the reservoir past the 110 C abort limit within the arc.
+      - service: 8
+        subtype: 1
+        func_id: 0x2D          # 45 = HEATER_AUTO_MODE
+        params: [2]            # circuit 2 = thruster (iodine reservoir)
+        description: "HEATER_AUTO_MODE thruster"
+      - wait_s: 60
+      # Re-assert the mode: an eclipse demotion during the warm-up would
+      # leave the AOCS in ECLIPSE (mode 8) and ARM would refuse 0x0B04.
       - service: 8
         subtype: 1
         func_id: 0x00
@@ -908,8 +879,8 @@ activity_types:
       - service: 8
         subtype: 1
         func_id: 0x6E
-        params: [0x3F, 0x59, 0x99, 0x9A, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00]
-        description: "PROP_SET_BURN 0.85 m/s prograde, dv cut-off"
+        params: [0x3D, 0x9F, 0xBE, 0x77, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00]
+        description: "PROP_SET_BURN 0.078 m/s prograde, dv cut-off"
       - service: 8
         subtype: 1
         func_id: 0x6C
@@ -919,50 +890,58 @@ activity_types:
         subtype: 1
         func_id: 0x6F
         description: "PROP_EXECUTE"
-      - wait_s: 120
-      # The burn has ENDED, one way or the other: 3 = complete, 4 = aborted.
-      # Both are terminal and both lead to the same next steps (disarm, close
-      # the valves, then post-burn orbit determination — NOM-013 step 6 is
-      # mandatory after an abort too, because the partial delta-V has already
-      # changed the orbit). Waiting for 3 alone hangs the plan on a burn the
-      # on-board autonomy cut short; `prop.abort_reason` (0x0B14) says why.
+      - wait_s: 290
+      - service: 8
+        subtype: 1
+        func_id: 0x76
+        description: "PROP_GET_STATUS (firing progress)"
+      - wait_s: 290
+      - service: 8
+        subtype: 1
+        func_id: 0x76
+        description: "PROP_GET_STATUS (firing progress)"
+      - wait_s: 290
+      - service: 8
+        subtype: 1
+        func_id: 0x76
+        description: "PROP_GET_STATUS (firing progress)"
+      - wait_s: 290
+      # 4 x 290 + 200 = 1360 s after EXECUTE covers the 60 s ignition and the
+      # ~1200 s arc, so an S11-uploaded copy (which drops wait_for) does not
+      # disarm mid-arc.
+      - wait_s: 200
+      # The arc has ENDED, one way or the other: 3 = complete, 4 = aborted.
+      # Both lead to the same next steps (disarm, heater off, then post-burn
+      # orbit determination — NOM-013 step 6 is mandatory after an abort
+      # too, because the partial delta-V has already changed the orbit).
       - wait_for:
           parameter: prop.burn_status
           value: 3
           operator: ">="
-          timeout_s: 600
+          timeout_s: 900
       - service: 8
         subtype: 1
         func_id: 0x6D
         description: "PROP_DISARM"
-      # ── Restoration: no propellant path, no heater, left in NOMINAL ──
-      - service: 8
-        subtype: 1
-        func_id: 0x72          # 114 = PROP_ISO_CLOSE
-        params: [2]            # branch 2 = BOTH
-        description: "PROP_ISO_CLOSE both"
+      # ── Restoration: heater off (a hot reservoir leaks iodine), NOMINAL ──
       - service: 8
         subtype: 1
         func_id: 0x2A
         params: [0]
         description: "HEATER_THRUSTER_OFF"
-    # 5+10+5+1200+120 = 1340 s of explicit dwell, and the catbed `wait_for`
-    # can legitimately add up to another 600 s before the bed reaches
-    # 180 C — which is what duration_s has to cover.
     timing:
-      sequence_min_duration_s: 1350
-      lead_time_s: 1230        # everything up to PROP_SET_BURN
+      sequence_min_duration_s: 2285
+      lead_time_s: 1080        # everything up to PROP_SET_BURN
       restore_time_s: 5
-      catbed_preheat_s: 1200
+      reservoir_warmup_s: 840
       min_gap_after_s: 300
-      # `requires_daylight` is about the BURN, not the activity start. The
-      # ARM interlock refuses in eclipse (INH_ECLIPSE 0x0B08) and the AOCS
-      # demotes to ECLIPSE, so the sunlit arc has to still have
-      # this much of it left when the activity STARTS. EOSAT-1's sunlit arc
-      # is ~57 min, so a manoeuvre started less than ~21 min before umbra
-      # entry cannot fly — which is a plan the scheduler can now reject
-      # instead of discovering as an S1.8 at the thruster.
-      daylight_required_at_offset_s: 1230
+      # `requires_daylight` is about the ARC, not the activity start. The
+      # ARM interlock refuses in eclipse (INH_ECLIPSE 0x0B08) and an eclipse
+      # entry aborts a firing (reason 5), so the sunlit arc has to still
+      # have warm-up + ignition + firing left when the activity STARTS.
+      # EOSAT-1's sunlit arc is ~61 min, so an arc started less than ~39 min
+      # before umbra entry cannot fly.
+      daylight_required_at_offset_s: 2350
     conflicts_with:
       - imaging_pass
       - data_dump
@@ -972,5 +951,5 @@ activity_types:
       - "aocs.mode == 4"
       - "aocs.att_error < 2.0"
       - "eps.bat_soc > 45"
-      - "prop.tank_pressure > 6.0"
+      - "prop.propellant_mass > 19.0"
       - "prop.dv_remaining > 1.0"

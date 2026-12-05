@@ -1,9 +1,12 @@
 schema: c2o.dvbud.budget/1
-title: EOSAT-1 dv budget, 2-year active phase and end-of-life disposal (books/S5 Ch 10, prop.yaml)
+title: EOSAT-1 dv budget with the iodine gridded-ion thruster, 2-year active phase and end-of-life disposal
 note: >-
-  Lines and margin order as sim/configs/eosat1/subsystems/prop.yaml ("dV budget") and
-  books/S5 analysis/ch10_budget.py. The allocations (biasing, CAM, commissioning, eccentricity)
-  are given values of prop.yaml; drag make-up and disposal are computed.
+  Iodine thruster since 2026-12 (docs/compliance/EOSAT1_IODINE_BASELINE.md, prop.yaml "dV BUDGET").
+  Lines are impulsive values except eccentricity control, which carries its arc efficiency (1.5 / 0.928).
+  The disposal is flown as 460 tracked retrograde arcs: the tool adds the finite-burn (arc) loss of
+  each 20-min arc, (1 - sinc(n t/2))/2, in the propellant check, which reproduces the note's 0.964
+  efficiency (34.32 -> 35.60 m/s). Drag make-up is about 195 arcs; tangential thrust loses nothing to
+  arc length in semi-major axis. The former monopropellant case is s5_former_monoprop_budget.yaml.
 propulsion: eosat1
 propellant_floor_g: {eosat1: subsystems/prop.yaml:interlocks.prop_min_g}
 orbit:
@@ -13,16 +16,16 @@ drag:
   rho: "6.45e-13 kg/m3"                            # design case, F10.7 ~150 = 1.136 x CIRA-72 mean
   ballistic_coefficient_kg_m2: 77.9                # prop.yaml / manual 07
 lines:
-  - {name: "Drag make-up, 2 years", kind: drag_makeup, years: "2 yr"}
-  - {name: "SMA/LTAN biasing", kind: given, dv: "3.0 m/s"}
-  - {name: "Collision avoidance (6 events)", kind: given, dv: "0.1 m/s", events: 6}
-  - {name: "Commissioning and calibration", kind: given, dv: "1.0 m/s"}
-  - {name: "Eccentricity control", kind: given, dv: "1.5 m/s"}
+  - {name: "Drag make-up, 2 years", kind: drag_makeup, years: "2 yr", burns: 195}
+  - {name: "SMA/LTAN biasing", kind: given, dv: "3.0 m/s", burns: 39}
+  - {name: "Collision avoidance (6 events)", kind: given, dv: "0.1 m/s", events: 6, burns: 8}
+  - {name: "Commissioning and calibration", kind: given, dv: "1.0 m/s", burns: 13}
+  - {name: "Eccentricity control (1.5 / 0.928 arc efficiency)", kind: given, dv: "1.6165 m/s", burns: 21}
   - {name: "End-of-life disposal 513 -> 390 km perigee", kind: perigee_lowering, perigee: "390 km",
-     burns: 6, margin_inline: false}
+     burns: 460, margin_inline: false}
 margins:
   - {name: "ECSS Phase-C margin", pct: 5, base: subtotal}
   - {name: "ops / dispersion reserve", pct: 10, base: running}
 checks:
   basis: blowdown
-  min_margin_m_s: "0 m/s"
+  min_margin_m_s: "40 m/s"

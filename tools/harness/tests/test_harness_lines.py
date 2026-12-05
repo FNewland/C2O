@@ -26,13 +26,33 @@ def test_d4_example_reproduces_table_13_4(repo):
     assert res.passed
     d4 = load_book_module(repo / "books/D4-product-assurance-reliability/analysis/ch13_harness.py", "_d4ch13")
     flat = flatten(res)
+    import yaml
+    case = yaml.safe_load((EXAMPLES / "d4_pdm_bundle.yaml").read_text(encoding="utf-8"))
+    frozen = set(case.get("line_overrides") or {})      # printed values of a former baseline
     for r in d4.rows:
+        if r["line"] in frozen:
+            continue
         assert flat[f"{r['line']}.current_A"] == pytest.approx(r["i_worst"], rel=1e-12)
         assert flat[f"{r['line']}.trip_over_ref"] == pytest.approx(r["trip_over_nom"], rel=1e-12)
         assert flat[f"{r['line']}.trip_over_worst"] == pytest.approx(r["trip_over_worst"], rel=1e-12)
     assert res.data["bundle"]["derated_A_150C"] == pytest.approx(d4.I_der["150C"], rel=1e-12)
-    assert res.data["bundle"]["trips_above_150C"] == d4.over["150C"]
-    assert res.data["bundle"]["trips_above_200C"] == d4.over["200C"]
+    if not frozen:
+        assert res.data["bundle"]["trips_above_150C"] == d4.over["150C"]
+        assert res.data["bundle"]["trips_above_200C"] == d4.over["200C"]
+
+
+def test_line_overrides_and_live_prop_line(repo):
+    """The book cases freeze the former 14 W prop line; the live config carries the iodine line."""
+    from c2o_core import eosat1
+    cfg = eosat1.load(repo / "sim" / "configs" / "eosat1")
+    live = {ln.name: ln for ln in lines.eosat1_lines(cfg, "d4", "line")}
+    assert live["prop"].power_w == 82.0 and live["prop"].trip_A == 4.0
+    old = {ln.name: ln for ln in lines.eosat1_lines(cfg, "d4", "line",
+                                                     overrides={"prop": {"power_w": 14.0, "trip_A": 0.8}})}
+    assert old["prop"].trip_ratio_worst == pytest.approx(1.49, abs=0.005)
+    assert old["obc"].current_A == live["obc"].current_A
+    with pytest.raises(KeyError):
+        lines.eosat1_lines(cfg, "d4", "line", overrides={"thruster": {"power_w": 1.0}})
 
 
 def test_worst_case_conventions_by_hand(repo):

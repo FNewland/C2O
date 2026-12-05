@@ -121,7 +121,7 @@ requirements:
     owner: SYS
     config:
       - derive: "dry + mp"
-        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg"}
+        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "ext:d2.former_prop.propellant_mass_kg"}
         compare: "<="
         threshold: "12.00 kg"
 
@@ -198,7 +198,7 @@ requirements:
     owner: PROP
     config:
       - derive: "mean(isp_bol, isp_eol) * g0 * log((dry + mp) / dry)"
-        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg", isp_bol: "subsystems/prop.yaml:isp_bol_s", isp_eol: "subsystems/prop.yaml:isp_eol_s"}
+        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "ext:d2.former_prop.propellant_mass_kg", isp_bol: "ext:d2.former_prop.isp_bol_s", isp_eol: "ext:d2.former_prop.isp_eol_s"}
         compare: ">="
         threshold: "64.1 m/s"
 
@@ -395,7 +395,7 @@ requirements:
     method: [I]
     owner: PROP
     config:
-      - key: subsystems/prop.yaml:propellant_mass_kg
+      - key: ext:d2.former_prop.propellant_mass_kg
         compare: ">="
         threshold: "0.4 kg"
 
@@ -407,7 +407,7 @@ requirements:
     method: [T]
     owner: PROP
     config:
-      - key: subsystems/prop.yaml:isp_eol_s
+      - key: ext:d2.former_prop.isp_eol_s
         compare: ">="
         threshold: "196 s"
 

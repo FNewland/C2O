@@ -366,70 +366,48 @@ s12_definitions:
     description: "Payload checksum errors detected"
 
   # Signal-to-noise ratio monitoring
-  # ===== PROP (0x0B00-0x0B1B) — Phase D =====
-  # Tank pressure operating band (WARNING) and CTG-028 "out-of-band" (ALARM)
-  - param_id: 0x0B01  # prop.tank_pressure
-    name: "PROP Tank Pressure Band"
-    check_type: 0  # absolute
-    low_limit: 6.0
-    high_limit: 24.0
-    severity: WARNING
-    description: "Tank pressure outside the 6-24 bar operating band"
-
-  - param_id: 0x0B01  # prop.tank_pressure (alarm band)
-    name: "PROP Tank Pressure Out-of-Band"
-    check_type: 0  # absolute
-    low_limit: 4.0
-    high_limit: 26.0
-    severity: ALARM
-    description: "Tank pressure critically out of band (CTG-028)"
-
-  # Delta check — THE leak/burst-disc detector: a slow leak never crosses the
-  # absolute band quickly, but its pressure RATE is visible immediately.
-  - param_id: 0x0B01  # prop.tank_pressure (rate)
-    name: "PROP Tank Pressure Rate"
-    check_type: 1  # delta
-    low_limit: -0.20
-    high_limit: 0.20
-    severity: ALARM
-    description: "Tank pressure changing faster than 0.20 bar per check — leak or overpressure transient"
-
-  - param_id: 0x0B05  # prop.catbed_temp
-    name: "PROP Catbed Temperature Band"
+  # ===== PROP (0x0B00-0x0B21) — Phase D; iodine thruster since 2026-12 =====
+  # The tank-pressure band, tank-pressure rate and catbed monitors went with
+  # the monopropellant module (0x0B01, 0x0B05 retired). An iodine loss is
+  # seen in the 0x0B02 trend against the firing log, not by an S12 delta.
+  - param_id: 0x0B04  # prop.tank_temp (iodine reservoir)
+    name: "PROP Reservoir Temperature Band"
     check_type: 0  # absolute
     low_limit: -20.0
-    high_limit: 300.0
+    high_limit: 105.0
     severity: WARNING
-    description: "Catalyst bed outside -20..300 C"
+    description: "Iodine reservoir outside -20..105 C (warm-up holds 85-95 C; firing adds a few kelvin)"
 
-  - param_id: 0x0B05  # prop.catbed_temp (alarm)
-    name: "PROP Catbed Overtemp"
+  - param_id: 0x0B04  # prop.tank_temp (alarm)
+    name: "PROP Reservoir Overtemp"
     check_type: 0  # absolute
     low_limit: -30.0
-    high_limit: 350.0
+    high_limit: 110.0
     severity: ALARM
-    description: "Catalyst bed critically out of band (abort threshold)"
+    description: "Iodine reservoir above 110 C (abort threshold; iodine melts at 113.7 C)"
 
   - param_id: 0x0B02  # prop.propellant_mass
-    name: "PROP Propellant Low"
+    name: "PROP Iodine Low"
     check_type: 0  # absolute
-    low_limit: 20.0
-    high_limit: 401.0
+    low_limit: 40.0
+    high_limit: 379.0
     severity: WARNING
-    description: "Propellant below 20 g — plan remaining dV budget (debris-avoidance reserve)"
+    description: "Iodine below 40 g — plan the remaining dV budget (disposal reserve)"
 
-  - param_id: 0x0B09  # prop.thrust_est
-    name: "PROP Low Thrust"
+  # Mode-independent performance check: the PPU locks the flow, so lost
+  # thrust shows as lost Isp in both N1 and LOW.
+  - param_id: 0x0B0A  # prop.isp_est
+    name: "PROP Low Isp"
     check_type: 0  # absolute
-    low_limit: 100.0
-    high_limit: 400.0
+    low_limit: 900.0
+    high_limit: 3000.0
     severity: WARNING
-    description: "Thrust estimate below 100 mN while firing — the CTG-028 'low thrust' trigger"
+    description: "Isp estimate below 900 s (thrust below 77 % of the set point) — the CTG-028 'low thrust' trigger"
 
   - param_id: 0x0B0C  # prop.dv_remaining
     name: "PROP dV Envelope Low"
     check_type: 0  # absolute
-    low_limit: 5.0
-    high_limit: 100.0
+    low_limit: 40.0
+    high_limit: 400.0
     severity: WARNING
-    description: "Remaining delta-V below 5 m/s — collision-avoidance reserve at risk"
+    description: "Remaining delta-V below 40 m/s — the disposal reserve (35.6 m/s + 10 %) is at risk"

@@ -1,0 +1,87 @@
+/* c2o-web worked-example pages. MIT (tools/LICENSE). Loaded after app.css and
+   uses its colour variables; status is always a word and a symbol, colour is a
+   third cue only. */
+.wx-context { display: block; }
+.wx-context dl { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin: 0; }
+.wx-context dl > div { min-width: 0; }
+.wx-context dt { font-size: 0.8rem; color: var(--tx3); }
+.wx-context dd { margin: 0; font-size: 0.95rem; }
+
+.wx-cards { list-style: none; padding: 0; }
+.wx-card { background: var(--s1); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.25rem 1rem 0.75rem; margin-bottom: 0.75rem; }
+.wx-card h2 { border: 0; margin-top: 0.75rem; }
+
+.wx-actions { background: var(--s1); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.25rem 1rem; }
+.wx-confirm, .wx-replace { border: 2px solid var(--alarm); background: var(--alarm-wash); border-radius: var(--radius);
+  padding: 0.25rem 1rem; margin: 0.5rem 0; }
+.wx-confirm h3 { margin-top: 0.5rem; }
+.wx-confirm[hidden], .wx-replace[hidden] { display: none; }
+.wx-status:empty { display: none; }
+.wx-status { font-weight: 600; }
+
+/* phase rail: seven phases in a row, wrapping on narrow screens */
+ol.wx-rail { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; }
+.wx-phase { background: var(--s2); border: 1px dashed var(--line-2); border-radius: var(--radius); padding: 0.4rem 0.5rem; min-width: 0; }
+.wx-phase.has { background: var(--s1); border: 1px solid var(--line-2); border-top: 4px solid var(--accent); }
+.wx-phase ul { list-style: none; padding: 0; margin: 0.3rem 0 0; font-size: 0.9rem; }
+.wx-phase li + li { margin-top: 0.2rem; }
+.wx-phase p { margin: 0.3rem 0 0; font-size: 0.85rem; }
+.wx-ph { font: 600 1rem var(--mono); }
+.wx-ph-name { display: block; font-size: 0.85rem; color: var(--tx2); }
+
+/* the thread: numbered steps joined by a line */
+ol.wx-thread { list-style: none; padding: 0; margin: 0; }
+.wx-step { position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.5rem 1rem 0.5rem 3.25rem; margin: 0 0 1rem; }
+.wx-step + .wx-step::before { content: ""; position: absolute; left: 1.6rem; top: -1rem; height: 1rem; border-left: 2px solid var(--line-2); }
+.wx-n { position: absolute; left: 0.6rem; top: 0.6rem; width: 2rem; height: 2rem; border: 2px solid var(--accent);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 600 0.95rem var(--mono); color: var(--accent); }
+.wx-step h3 { margin: 0.3rem 0 0.1rem; }
+.wx-tags { color: var(--tx2); margin: 0 0 0.4rem; font-size: 0.95rem; }
+.wx-links { margin: 0.4rem 0 0; }
+dl.wx-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.4rem 0; }
+dl.wx-dl dt { font-weight: 600; }
+dl.wx-dl dd { margin: 0; min-width: 0; }
+dl.wx-dl ul { margin: 0; padding-left: 1.1rem; }
+ul.wx-seeds { margin: 0; padding-left: 1.1rem; }
+.wx-step-view { border-top: 1px solid var(--line-2); margin-top: 1.5rem; }
+pre.wx-yaml { max-height: 32rem; overflow: auto; white-space: pre; }
+
+/* compare */
+.wx-pick { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; align-items: flex-end; background: var(--s1);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 0.25rem 1rem; }
+.wx-pick p { margin: 0.5rem 0; }
+.wx-check { display: flex; align-items: center; gap: 0.4rem; }
+.wx-check input { width: 1.25rem; height: 1.25rem; }
+.wx-check label { margin: 0; font-weight: 400; }
+.wx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.wx-pair > section { min-width: 0; }
+ul.wx-counts-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.wx-st { white-space: nowrap; font-weight: 600; }
+.wx-st .icon { display: inline-block; min-width: 1.3em; text-align: center; font-family: var(--mono);
+  border: 2px solid currentColor; border-radius: var(--radius); line-height: 1.15; }
+.wx-st.same, .wx-st.close { color: var(--ok); }
+.wx-st.differs { color: var(--alarm); }
+.wx-st.unit, .wx-st.only_mine, .wx-st.only_example { color: var(--warn); }
+table.wx-diff { width: 100%; }
+table.wx-diff tbody th { min-width: 12rem; width: 22%; }
+table.wx-diff td { overflow-wrap: anywhere; }
+table.wx-diff td:nth-child(4) { white-space: nowrap; }
+table.wx-diff tr:has(.wx-st.differs) { background: var(--alarm-wash); }
+table.wx-diff tr:has(.wx-st.unit), table.wx-diff tr:has(.wx-st.only_mine), table.wx-diff tr:has(.wx-st.only_example) { background: var(--warn-wash); }
+
+@media (max-width: 52rem) {
+  ol.wx-rail { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .wx-pair { grid-template-columns: 1fr; }
+  dl.wx-dl { grid-template-columns: 1fr; }
+  dl.wx-dl dd { margin-bottom: 0.3rem; }
+  /* the diff tables stack: one card per row, each cell with its column name */
+  table.wx-diff, table.wx-diff tbody, table.wx-diff tr, table.wx-diff th, table.wx-diff td { display: block; width: 100%; }
+  table.wx-diff thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.wx-diff tr { border: 1px solid var(--line-2); border-radius: var(--radius); margin-bottom: 0.5rem; }
+  table.wx-diff th, table.wx-diff td { border: 0; border-bottom: 1px solid var(--line); }
+  table.wx-diff [data-label]::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 600; color: var(--tx3); }
+  .wx-step { padding-left: 2.9rem; }
+}

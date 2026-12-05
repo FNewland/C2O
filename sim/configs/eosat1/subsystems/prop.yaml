@@ -1,151 +1,152 @@
-# EOSAT-1 Propulsion — 1U green-monopropellant blowdown module (Phase D)
+# EOSAT-1 Propulsion — iodine gridded-ion thruster, NPT30-I2 class (2026-12)
 # =============================================================================
-# PURPOSE: debris-avoidance manoeuvres (CAM), LIMITED orbit maintenance (drag
-# make-up / SMA biasing) and — owner ruling Q3 as amended 2026-10-30 — the
-# END-OF-LIFE DISPOSAL BURN (NOM-014). The earlier "no deorbit capability"
-# ruling rested on decay figures derived at the retired 450 km declaration
-# (1.7 yr mean / 4.8 yr solar min); they do not hold at the TLE-true 513 km.
+# Design note: docs/compliance/EOSAT1_IODINE_BASELINE.md (arithmetic in
+# docs/compliance/eosat1_iodine_sizing.py). This baseline replaces the
+# LMP-103S/ADN monopropellant blowdown module, which would be a Canadian
+# controlled good if built (docs/compliance/CGP_EXPORT_REVIEW.md F1, option 2).
+# The unit is outside USML XV(e)(11)(iv): 1.1 mN maximum thrust against the
+# 300 mN threshold (its Isp, up to 2400 s, is above 1500 s; both must be
+# exceeded), 65 W against 15 kW.
 #
-# DECAY METHOD (the one brief 03 used at 450 km, re-run at 513 km):
-#   circular-orbit decay da/dt = -rho*v*a/B (equivalently -2*a_D*a/v with
-#   a_D = rho*v^2/(2B)), B = m/(C_D*A) = 77.9 kg/m2, integrated down to 120 km;
-#   for an eccentric disposal orbit the orbit-averaged Gauss equations for a
-#   and e under tangential drag. Density: Vallado's CIRA-72 exponential
-#   atmosphere (Fundamentals of Astrodynamics, Table 8-4) for MEAN solar
-#   activity, and 0.35 x that table for SOLAR MINIMUM — the scaling that
-#   reproduces brief 03's own 4.8 yr from 450 km (mean: 1.67 yr, as brief 03).
-# Natural decay from 513 km, B = 77.9 kg/m2:
-#   mean solar activity  5.0 yr      solar minimum  14.2 yr  (> 5-yr rule)
-# Cross-check, NRLMSIS 2.1 (pymsis), global-mean density: F10.7 = 140 gives
-# 4.7 yr; a SUSTAINED F10.7 = 70 gives 33 yr — an upper bound, since a solar
-# minimum does not last decades.
+# PURPOSE (owner ruling Q3 as amended 2026-10-30, unchanged): debris-avoidance
+# manoeuvres (CAM), limited orbit maintenance (drag make-up / SMA biasing)
+# and the END-OF-LIFE DISPOSAL (NOM-014), 513 km circular -> 513 x 390 km.
 #
-# DISPOSAL BURN (sized for re-entry < 5 yr at SOLAR MINIMUM, ~20 % margin):
-#   lower the perigee from 513 km to 390 km with retrograde burns at one
-#   orbital position (which becomes the apogee):
-#     dV = sqrt(mu/r1) - sqrt(mu*(2/r1 - 2/(r1+rp))),  r1 = R_E + 513 km,
-#     rp = R_E + 390 km, mu = 398600.4418 km3/s2   ->  dV = 34.3 m/s
-#   Residual lifetime from 513 x 390 km: 1.5 yr (mean), 4.2 yr (solar min).
-#   NRLMSIS 2.1 cross-check from the 390 km perigee with a SUSTAINED
-#   F10.7 = 70: 7.2 yr (outside the rule; quoted in the books as the model-
-#   uncertainty teaching point).
-#   (5.0 yr at solar min needs 405 km / 30.1 m/s; 360 km / 42.8 m/s would
-#   meet 5 yr even under the sustained-F10.7-70 bound but does not close.)
-#   Flown as six 5.72 m/s burns (PROP_SET_BURN caps dv at 20 m/s; each burn
-#   is 320-480 s at end-of-life thrust, inside a 600 s watchdog raised with
-#   PROP_SET_LIMITS); then propellant depletion and passivation (NOM-014).
+# DECAY METHOD (unchanged; dry-mass allocation held at 12.0 kg so B holds):
+#   circular-orbit decay da/dt = -rho*v*a/B, B = m/(C_D*A) = 77.9 kg/m2,
+#   integrated to 120 km; Vallado's CIRA-72 exponential atmosphere for MEAN
+#   activity, 0.35 x for SOLAR MINIMUM. Natural decay from 513 km: 5.0 yr
+#   mean, 14.2 yr solar minimum (> 5-yr rule). NRLMSIS 2.1 cross-check:
+#   F10.7 = 140 gives 4.7 yr; a SUSTAINED F10.7 = 70 gives 33 yr.
 #
-# Hardware sheet: LMP-103S/ADN-class monoprop, single thruster on the -X
-# face thrusting along +X body (= prograde in the nominal nadir attitude, so
-# a retrograde burn requires a deliberate 180-degree yaw — the AOCS coupling
-# is intentional). Blowdown 22.0 -> 9.33 bar (2.36:1), thrust 0.33 -> 0.14 N,
-# Isp 220 -> 196 s (208 s mean), 0.400 kg propellant = 66.9 m/s total dV
-# (mean-Isp rocket equation; integrating the blowdown Isp(P) curve gives
-# 65.8 m/s, quoted below as the conservative capability).
-# The catalyst bed preheats at 12 W for ~20 min via HEATER_THRUSTER (S8
-# func 42, TCS circuit 2) before arming is permitted.
+# HARDWARE SHEET (sources: ThrustMe NPT30-I2-1U brochure (c) 2021 and the
+# satsearch listing, read 2026-12-04 [DS]; Rafalskyi et al., Nature 599,
+# 411-415 (2021) [PAPER]):
+#   thrust 0.3-1.1 mN [DS]; N1 thrust-locked mode 0.8 mN at <= 60 W [PAPER];
+#   LOW mode 0.35 mN at <= 50 W [PAPER]; Isp up to 2400 s [DS]; total
+#   impulse up to 5500 N s [DS] (~1500 h of firing [PAPER]); 1.2 kg wet,
+#   96 x 96 x 113 mm [DS]; reservoir 80-100 C, iodine vapour 2-6 kPa;
+#   warm-up ~10 min, warm-up + ignition 10-20 min; ~12 mg lost before thrust
+#   on each start; two filament neutralisers, 3600 h each [PAPER].
+#   Design Isp 1165 s = 0.8 mN / (0.07 mg/s x g0), the paper's typical flow
+#   (conservative against "up to 2400 s"). Iodine load 0.378 kg =
+#   0.07 mg/s x 1500 h; unit dry mass 1.2 - 0.378 = 0.82 kg (estimates: the
+#   maker publishes neither).
+#   Single thruster on the -X face thrusting along +X body (= prograde in the
+#   nominal nadir attitude; a retrograde arc needs a deliberate 180-degree yaw).
 #
-# dV budget (2-yr active phase + disposal, re-derived at 513 km 2026-10-30):
-#   drag make-up at 513 km, design case (F10.7 ~150 = 1.136 x CIRA-72 mean,
-#     brief 03's own design scaling): rho = 6.45e-13 kg/m3, v = 7605 m/s,
-#     a_D = 2.40e-7 m/s2 -> 7.6 m/s/yr                     2 yr   15.1
-#     (was 42.6 m/s, computed at 450 km with rho = 1.8e-12)
-#   SMA/LTAN biasing 3.0 + CAM (6 events) 0.6 + commissioning/cal 1.0
-#     + eccentricity control 1.5                                    6.1
-#   END-OF-LIFE DISPOSAL, 513 -> 390 km perigee                    34.3
-#   deterministic subtotal                                         55.5
-#   ECSS Phase-C margin 5 %                                         2.8
-#   ops / dispersion reserve 10 %                                   5.8
-#   TOTAL REQUIRED                                                 64.1 m/s
-#   capability 66.9 m/s (mean Isp): margin +2.8 m/s (+4.4 %)
-#   capability 65.8 m/s (blowdown-integrated): margin +1.7 m/s (+2.6 %)
-# Propellant check (blowdown model, burns in mission order): the active-phase
-# lines with their margins use 0.145 kg (tank to 14.7 bar); the 34.3 m/s
-# disposal then uses 0.211 kg at 196-205 s Isp, leaving 0.044 kg (0.011 kg
-# after the disposal share of the margins). Tank: 560 cm3 holds the 0.400 kg
-# load (323 cm3) with 237 cm3 ullage at 22 bar — no change to tank or load.
-# The budget closes, but thinly: drag make-up above the design case erodes it
-# first. Policy: keep prop.dv_remaining (0x0B0C) >= 38 m/s (disposal + 10 %)
-# reserved from mid-mission; that reserve is not available for drag make-up.
+# dV BUDGET (2-yr active phase + disposal; low-thrust arcs of 20 min, one per
+# orbit; arc efficiency (1 + sinc(phi))/2 for apsis changes, sinc(phi) for
+# eccentricity, phi = 38.1 deg half-arc):
+#   drag make-up, 2 yr at the design density (7.56 m/s/yr)          15.11
+#   SMA/LTAN biasing 3.0 + CAM (6 x 0.1) 0.6 + commissioning 1.0      4.60
+#   eccentricity control 1.5 / 0.928                                  1.62
+#   END-OF-LIFE DISPOSAL, 513 -> 390 km perigee, 34.32 / 0.964       35.60
+#   deterministic subtotal                                           56.93
+#   ECSS Phase-C margin 5 %                                           2.85
+#   ops / dispersion reserve 10 %                                     5.98
+#   TOTAL REQUIRED                                                   65.76 m/s
+#   capability, 0.378 kg at 1165 s from 12.378 kg                     354 m/s
+#   (328 m/s after a 5 % residual and 848 x 12 mg start-up losses)
+# Propellant no longer limits. The scarce items are firing time (283 h of a
+# 1500 h rating), firing CYCLES (~848 against 109 in the published ground
+# qualification: a life test to 1270 cycles is a verification requirement)
+# and orbit-average power (17.2 W per 20 min arc per orbit; gen/load 1.13 at
+# EOL worst beta). Disposal: ~460 retrograde arcs over ~30 days, burn centre
+# tracking the apogee (J2 apsidal drift -3.49 deg/day).
+# Policy: from mid-mission keep dv_remaining (0x0B0C) >= 40 m/s AND 170 h of
+# firing life AND 500 cycles in reserve for disposal.
 #
 # Burn convention: finite burn integrated at <= 1 s sub-steps while FIRING;
-# the resulting dV is applied to the SGP4 orbit as a SINGLE IMPULSE at the
-# burn MID-POINT (finite-burn gravity loss for a 32 s burn on this orbit is
-# 0.005 % — negligible), via a TLE differential-correction re-fit that bumps
-# orbit epoch_version (0x0B19) so planner/MCS caches invalidate.
+# the dV is applied to the SGP4 orbit as a SINGLE IMPULSE at the burn
+# mid-point via a TLE differential-correction re-fit that bumps
+# orbit_epoch_version (0x0B19). For a 20-min arc the impulsive placement
+# loses 1 - 0.964 of an apsis change (taught in S5 ch 9); the simulator does
+# not model that loss.
 #
-# OUT OF SCOPE (model limitations, taught not simulated): multi-thruster /
-# thrust-vector control; pressurant venting at passivation; plane changes / direct
-# inclination-LTAN control; orbit raising / phasing / rendezvous; closed-loop
-# autonomous orbit control; real conjunction screening (CAM is a scripted
-# scenario input); combustion/feed transients; non-isothermal blowdown;
-# slosh / CG migration; inertia-tensor coupling (published as TM only);
-# propellant servicing / pyro / burst-disc actuation (S12 alarm only);
-# redundant thruster (two latch-valve BRANCHES, one thruster behind them).
+# OUT OF SCOPE (taught, not simulated): plasma physics of the discharge;
+# grid erosion as a function of time (taught as thrust_degraded); thrust
+# vector steering; plume back-flow and iodine deposition; EMC of the RF
+# discharge; closed-loop autonomous orbit control; real conjunction
+# screening (CAM is a scripted scenario input); propellant servicing.
 
 model: prop_basic
-propellant: "LMP-103S/ADN"
+propellant: "iodine (solid)"
 
-# Masses. sc_dry_mass_kg is the whole-spacecraft dry mass INCLUDING the
-# 1.15 kg propulsion dry mass; wet = 12.40 kg at BOL.
+# Masses. sc_dry_mass_kg is the 12.0 kg dry ALLOCATION (as-built 11.67 kg;
+# the 0.33 kg saved against the old module is held as unallocated margin).
+# Wet = 12.378 kg at BOL.
 sc_dry_mass_kg: 12.0
-propellant_mass_kg: 0.400
-propellant_density_kg_m3: 1240.0
+propellant_mass_kg: 0.378
+# Unusable iodine left in the porous matrix [ASSUMED 5 % of the load].
+residual_propellant_kg: 0.019
 
-# Tank / blowdown (isothermal, P*V_ull = const): 560 cm3 tank, 237 cm3
-# initial ullage, 22.0 bar BOL -> 22*237.4/560 = 9.33 bar at depletion.
-tank_volume_cm3: 560.0
-tank_pressure_bol_bar: 22.0
-tank_pressure_eol_bar: 9.33
-
-# Thruster: F = F0 * P/P0 (blowdown), Isp linear in P between BOL and EOL.
-thrust_bol_n: 0.33
-isp_bol_s: 220.0
-isp_eol_s: 196.0
+# Thruster operating points (thrust_mode 0 = N1, 1 = LOW).
+thrust_n: 0.0008                 # N1, thrust-locked [PAPER]
+isp_s: 1165.0                    # design Isp [CALC]
+firing_power_w: 60.0             # N1 power cap [PAPER]
+thrust_low_n: 0.00035            # LOW mode [PAPER]
+isp_low_s: 1165.0                # [ASSUMED] same design Isp
+firing_power_low_w: 50.0         # LOW mode cap [PAPER]
 thrust_axis: [1.0, 0.0, 0.0]     # +X body; retrograde needs a 180-deg yaw
-thrust_offset_mm: 5.0            # -> 1.65 mN*m disturbance torque at BOL
-
-# Power: valve drivers/electronics while ARMED or FIRING (billed on the EPS
-# `prop` line from actual state); the 12 W catbed heater is the TCS thruster
-# circuit (HEATER_THRUSTER func 42) on the same line.
-valve_power_w: 2.0
-catbed_heater_w: 12.0
+thrust_offset_mm: 5.0            # -> 4.0 uN*m disturbance torque in N1
+# Ignition: neutraliser filament heat-up, RF discharge start, grid HV on.
+ignition_time_s: 60.0            # [ASSUMED] inside the 10-20 min start-up
+ignition_power_w: 35.0           # [ASSUMED] datasheet lower bound
+# PPU housekeeping while the EPS prop line is on and the thruster is idle.
+ppu_standby_power_w: 2.0         # [ASSUMED]
+# Grid voltage and beam current while firing (N1) [PAPER: 900-1300 V net].
+grid_voltage_v: 1100.0           # [ASSUMED] mid-range
+beam_current_ma: 12.0            # [ASSUMED] ~16 W beam at 1.1-1.3 kV
+# Iodine vapour pressure fit ln(P/kPa) = A - B/T (25 C and triple-point
+# anchors; reproduces the paper's 2-6 kPa at 80-100 C).
+vapour_a: 21.576
+vapour_b_k: 7383.0
+# Iodine that escapes a HOT reservoir without a discharge: the nominal mass
+# flow scaled by P_vap / P_nominal (P_nominal = 3.47 kPa at 90 C). The
+# reservoir heater is switched off at the end of every arc for this reason.
+vapour_nominal_kpa: 3.47
+# Reservoir warm-up heater: the TCS thruster circuit (tcs.yaml heaters:
+# thruster power_w, HEATER_THRUSTER S8 func 42). Billed here on the prop line
+# while 0x041B is on; a test keeps the two files equal.
+reservoir_heater_w: 20.0
+# The ~12 mg lost before thrust on each start [PAPER] is not a parameter: the
+# hot-reservoir vapour law above produces it during warm-up and ignition.
+# Discharge back-heating of the reservoir while firing and the beam power
+# that leaves the spacecraft are shares of the prop line in tcs.yaml
+# network.dissipation (0.06 and 0.27).
 
 # Two-step arming: PROP_SET_BURN must precede PROP_ARM (code 0xA5C3) by no
 # more than arm_window_s.
 arm_code: 0xA5C3
 arm_window_s: 300.0
+# Largest dV one PROP_SET_BURN may load (one 20-min arc is 0.078 m/s).
+max_burn_dv_m_s: 0.5
 
 # Arm interlocks — ALL must hold; each failure returns a distinct S1(8) code
 # and sets its bit in prop.arm_inhibit_mask (0x0B15).
 interlocks:
-  catbed_min_c: 180.0            # tcs.temp_thruster (0x0409)
-  tank_p_min_bar: 6.0
-  tank_p_max_bar: 24.0
-  prop_min_g: 5.0
+  reservoir_min_c: 80.0          # tcs.temp_thruster (0x0409) — ~2 kPa iodine
+  reservoir_max_c: 110.0         # iodine melts at 113.7 C
+  prop_min_g: 19.0               # the unusable residual
   aocs_modes: [4, 5, 9]          # NOMINAL / FINE_POINT / INERTIAL (yaw hold)
   att_err_max_deg: 2.0           # aocs.att_error (0x0217)
   soc_min_pct: 45.0              # eps.bat_soc (0x0101)
   min_phase: 6                   # spacecraft phase >= NOMINAL
   allow_eclipse_burn: false      # scenario override in simulation.yaml prop:
 
-# On-board burn-abort thresholds (PROP_SET_LIMITS reconfigures in flight).
+# On-board firing-abort thresholds (PROP_SET_LIMITS reconfigures in flight).
 abort:
   att_err_max_deg: 2.0
-  p_min_bar: 4.0
-  catbed_max_c: 350.0
-  t_burn_max_s: 300.0
+  reservoir_min_c: 75.0          # flow too low to hold the discharge
+  reservoir_max_c: 110.0
+  t_burn_max_s: 1800.0           # watchdog: a 20-min arc plus margin
 
 param_ids:
   state: 0x0B00
-  tank_pressure: 0x0B01
   propellant_mass: 0x0B02
   propellant_pct: 0x0B03
   tank_temp: 0x0B04
-  catbed_temp: 0x0B05
-  latch_a_state: 0x0B06
-  latch_b_state: 0x0B07
-  fcv_state: 0x0B08
   thrust_est: 0x0B09
   isp_est: 0x0B0A
   dv_accum: 0x0B0B
@@ -165,3 +166,9 @@ param_ids:
   orbit_epoch_version: 0x0B19
   sma_km: 0x0B1A
   power_draw: 0x0B1B
+  reservoir_vapour: 0x0B1C
+  neut_select: 0x0B1D
+  neut_a_state: 0x0B1E
+  neut_b_state: 0x0B1F
+  beam_current: 0x0B20
+  grid_voltage: 0x0B21

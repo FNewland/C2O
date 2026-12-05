@@ -171,9 +171,9 @@ power_lines:
   htr_bat: false     # switchable, default OFF
   htr_obc: false     # switchable, default OFF
   aocs_wheels: false # switchable, default OFF — AOCS commissioned in LEOP
-  prop: false        # switchable, default OFF — Phase D propulsion line
-                     # (catbed heater + valve drivers), powered for manoeuvre
-                     # preparation only; LAST in the load-shed order
+  prop: false        # switchable, default OFF — propulsion line (iodine
+                     # thruster PPU + reservoir heater), powered for
+                     # manoeuvre arcs only; LAST in the load-shed order
 
 param_ids:
   bat_voltage: 0x0100

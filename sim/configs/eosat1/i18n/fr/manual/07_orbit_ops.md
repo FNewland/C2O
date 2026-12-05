@@ -194,9 +194,11 @@ aux poussées du module de propulsion, planifiées au sol (voir §6).
 
 ## 6. Maintien de l'orbite {#6-orbit-maintenance}
 
-EOSAT-1 embarque un module de propulsion 1U à monergol vert en mode blowdown (0,400 kg de LMP-103S, delta-V total d'environ 67 m/s ;
-S8 fonctions 108–118) pour les manœuvres d'évitement de débris, une compensation limitée de la traînée et la poussée
-de retrait de service en fin de vie (décision Q3 modifiée, 2026-10-30).
+EOSAT-1 embarque un propulseur ionique à grilles à iode de classe NPT30-I2 (0,378 kg d'iode solide,
+0,80 mN pour 60 W, Isp de dimensionnement 1165 s, delta-V total d'environ 354 m/s ; S8 fonctions 108–118)
+pour les manœuvres d'évitement de débris, une compensation limitée de la traînée et le retrait de service
+en fin de vie (décision Q3 modifiée, 2026-10-30). Chaque manœuvre est réalisée en arcs de faible poussée
+de 20 min (0,078 m/s), un par orbite, au soleil.
 
 **Caractéristiques du déclin orbital :**
 
@@ -205,21 +207,22 @@ de retrait de service en fin de vie (décision Q3 modifiée, 2026-10-30).
 | Surface de traînée    | ~0,07 m² (C_D = 2,2)         |
 | Coefficient balistique | 77,9 kg/m² (`subsystems/prop.yaml`) |
 | Décroissance naturelle | ~5 ans (activité solaire moyenne), ~14 ans (minimum solaire) depuis 513 km (`subsystems/prop.yaml`) |
-| Élimination           | Poussée d'abaissement du périgée à 390 km, 34,3 m/s en six poussées rétrogrades (NOM-014) ; rentrée en ~1,5 an (moyenne) et ~4,2 ans (minimum solaire), dans la règle des 5 ans |
+| Élimination           | Abaissement du périgée à 390 km, 35,6 m/s en ~460 arcs rétrogrades sur ~30 jours (NOM-014) ; rentrée en ~1,5 an (moyenne) et ~4,2 ans (minimum solaire), dans la règle des 5 ans |
 
 Le déclin d'orbite naturel seul ne respecte pas la règle des 5 ans au minimum solaire. Ces valeurs proviennent
 de l'intégration de la décroissance due à la traînée avec l'atmosphère exponentielle CIRA-72 (activité moyenne) et
 0,35 fois celle-ci (minimum solaire), la méthode et le facteur d'échelle du dimensionnement initial de la propulsion ;
-l'ancien « 1,7–4,8 ans » avait été calculé à l'altitude abandonnée de 450 km. La poussée de retrait de service fait partie
-du bilan de delta-V (64,1 m/s nécessaires pour 66,9 m/s disponibles) : au moins 38 m/s doivent donc rester
-en réserve pour elle.
+l'ancien « 1,7–4,8 ans » avait été calculé à l'altitude abandonnée de 450 km. Le retrait de service fait partie
+du bilan de delta-V (65,8 m/s nécessaires pour ~354 m/s de capacité en iode) : au moins 40 m/s, 170 h de durée
+de fonctionnement et 500 cycles d'allumage doivent donc rester en réserve pour lui.
 
 **Conséquences opérationnelles :**
 
-1. **Capacité de correction d'orbite limitée :** un propulseur unique permet de compenser la traînée et d'effectuer la
-   poussée de retrait de service dans la limite du budget de delta-V (`subsystems/prop.yaml`). Les changements de plan sont hors périmètre.
+1. **Capacité de correction d'orbite limitée :** un propulseur unique permet de compenser la traînée et d'effectuer le
+   retrait de service dans la limite du budget de delta-V (`subsystems/prop.yaml`). Les limites sont la puissance
+   (60 W en poussée), la durée de vie et le nombre d'allumages, pas l'iode. Les changements de plan sont hors périmètre.
 2. **Surveillance de l'altitude :** le suivi continu de l'altitude par GPS est indispensable pour :
-   - planifier la poussée de retrait de service en fin de vie et prévoir la rentrée ;
+   - planifier les arcs de retrait de service en fin de vie et prévoir la rentrée ;
    - prédire avec précision la trace au sol (essentiel pour la planification des cibles de prise de vue) ;
    - détecter au plus tôt un déclin anormal (signe possible d'une perturbation atmosphérique).
 3. **Planification de mission :** toute la programmation de la charge utile, la disponibilité des fenêtres de prise de vue et la géométrie

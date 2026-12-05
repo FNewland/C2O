@@ -2,7 +2,7 @@ schema: c2o.benchmark/1
 id: eosat1_h5a_total_required
 title: "EOSAT-1 dv required, 2 years + disposal, +5 % then +10 %"
 method: c2o_dvbud.benchfns:eosat1_value
-inputs: {case: eosat1_budget.yaml, path: "total_m_s"}
+inputs: {case: s5_former_monoprop_budget.yaml, path: "total_m_s"}
 output_unit: "m/s"
 expected: 64.14
 tolerance: {abs: 0.005}

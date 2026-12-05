@@ -64,11 +64,20 @@ Phase A inputs (Hohmann, deorbit, plane change, Tsiolkovsky, station keeping, de
 * **NUMBERS rows** keep English labels (like identifiers); the Markdown report, notes, checks
   and table headings follow `--lang`.
 
+### EOSAT-1 propulsion (2026-12)
+
+EOSAT-1 flies an iodine gridded-ion thruster (`sim/configs/eosat1/subsystems/prop.yaml`,
+`docs/compliance/EOSAT1_IODINE_BASELINE.md`). `propulsion: eosat1` now builds an
+`electric.ElectricSystem` (constant thrust and Isp; the blow-down API with P = 0), and the
+finite-burn loss of each 20-min arc comes from `finite_burn` as for any burn. The S5 numbers for
+the former LMP-103S blow-down module are reproduced by the `s5_former_monoprop_*.yaml` cases,
+which carry the former values inline and read nothing removed from `prop.yaml`.
+
 ## Command line
 
 ```
 c2o-dvbud budget   --input examples/eosat1/eosat1_budget.yaml [--out DIR] [--plot]
-c2o-dvbud blowdown --input examples/eosat1/eosat1_blowdown.yaml
+c2o-dvbud blowdown --input examples/eosat1/s5_former_monoprop_blowdown.yaml   # former LMP-103S module (S5 teaching case)
 c2o-dvbud disposal --input examples/eosat1/eosat1_disposal.yaml
 c2o-dvbud run      --input <any case>                      # dispatch on the schema line
 c2o-dvbud rocket   --m0 "12.4 kg" --isp 208 --dv "34.32 m/s" --thrust "0.33 N"

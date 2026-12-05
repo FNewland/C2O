@@ -81,7 +81,7 @@ trap the old card fell into.
 **Action:** Record the entry state of `eps.pl_htr_obc` (0x0116).
 **TC:** `EPS_POWER_ON(line_index=6)` (Service 8, Subtype 1, func_id 19) — energise the htr_obc line
 **Verify:** `eps.pl_htr_obc` (0x0116) = 1 within 5s
-**TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41) — the OBC circuit (func 41, not 42 — 42 is the THRUSTER catbed heater and stays untouched outside manoeuvre prep)
+**TC:** `HEATER_OBC(on=1)` (Service 8, Subtype 1, func_id 41) — the OBC circuit (func 41, not 42 — 42 is the iodine reservoir heater and stays untouched outside manoeuvre prep)
 **Verify:** OBC heater ON acknowledged within 5s
 **Verify:** `tcs.temp_obc` (0x0406) stable or increasing within 120s
 **TC:** `HEATER_OBC(on=0)` (Service 8, Subtype 1, func_id 41)

@@ -100,7 +100,7 @@ def test_c2o_core_read_case_and_quantities(tmp_path, cfg):
     assert case.refs["items[1]"].source.file == "subsystems/prop.yaml"
     assert "items[1]" in case.provenance
     assert case.q("mass", "mass") == 12.0
-    assert case.q("items", "mass") == pytest.approx(1.5 + 0.4 + 0.25)   # list summed
+    assert case.q("items", "mass") == pytest.approx(1.5 + 0.378 + 0.25)  # list summed (iodine load)
     assert case.q("article.temp", "temperature") == pytest.approx(258.15)
     assert case.q("cd", "dimensionless") == 2.2
     assert case.q("missing", "mass", default=None) is None

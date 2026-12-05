@@ -7,6 +7,9 @@ Paths served (every one behind IAP on c2o.live; see docs/plan_2026-12/TOOLS_WEB.
     /                       every installed tool, in the design-to-operations chain
     /<tool>                 one tool: case types, EOSAT-1 examples, my cases, editor, results
     /admin                  instructors: usage counts (never case text)
+    /missions[/<id>]        the worked example(s) as a thread of tool steps (worked.py)
+    /<tool>/example         the worked example's step for one tool, read only
+    /<tool>/compare         my case next to the example's
     /healthz                load-balancer health check (no identity needed)
     /static/<file>          the page's own CSS and JavaScript
     /api/...                JSON used by the pages (listed in make_app)
@@ -31,14 +34,15 @@ from pathlib import Path
 import yaml
 from aiohttp import web
 
-from . import __version__, chain, i18n, mdrender, registry, runner as runner_mod, workspace as ws_mod
+from . import __version__, chain, i18n, mdrender, registry, runner as runner_mod, worked, workspace as ws_mod
+from . import toolpage
 from .auth import COOKIE, AuthError, Identity, Person
 from .config import Config
 
 log = logging.getLogger("c2o_web")
 STATIC = Path(__file__).resolve().parent / "static"
 STATIC_FILES = {"app.css": "text/css", "app.js": "text/javascript", "form.js": "text/javascript",
-                "chart.js": "text/javascript"}
+                "chart.js": "text/javascript", "worked.js": "text/javascript", "worked.css": "text/css"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
        "connect-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
 CSRF_HEADER = "X-C2O-Tools"
@@ -192,7 +196,11 @@ def page(request, title: str, body: str, who: Person | None, tool: str = "", ext
 def context_bar(request) -> str:
     """The one slot every page has for the coming shared mission context (phase and review
     gate, product-tree breadcrumb, baseline). Empty and hidden until that design lands;
-    fill it here only, never per page (docs/plan_2026-12/TOOLS_WEB.md, "Hooks")."""
+    fill it here only, never per page (docs/plan_2026-12/TOOLS_WEB.md, "Hooks").
+    The worked-example pages put their read-only mission context in
+    ``request["context_html"]`` (worked.context_html)."""
+    if request.get("context_html"):
+        return request["context_html"]
     return '<div id="context-bar" class="context-bar" data-slot="mission-context" hidden></div>'
 
 
@@ -320,7 +328,8 @@ async def tool_page(request):
 <h1{"" if tl == lang else f" lang={tl}"}>{e(title)} <span class="cli">c2o-{e(key)} {e(t.version)}</span></h1>
 <p class="lead"{"" if bl == lang else f" lang={bl}"}>{e(blurb)}</p>
 {('<p class="summary" lang="en">' + e(t.summary) + "</p>") if t.summary and t.summary != blurb else ""}
-{rel}
+{toolpage.header(request, key, [_tool_link(request, k) for k in fed], [_tool_link(request, k) for k in feeds]) or rel}
+{worked.tool_section(request, key)}
 <noscript><p class="notice">{e(_t(request, "tool.noscript"))}</p></noscript>
 <section aria-labelledby="h-start"><h2 id="h-start">{e(_t(request, "tool.start"))}</h2>
 <p>{e(_t(request, "tool.start_help"))}</p>
@@ -336,6 +345,7 @@ async def tool_page(request):
 """
     head = ('<script src="/static/chart.js?v=%s" defer></script><script src="/static/form.js?v=%s" defer></script>'
             '<script src="/static/app.js?v=%s" defer></script>') % (__version__, __version__, __version__)
+    head += toolpage.head_html()
     return web.Response(text=page(request, title, body, p, tool=key, extra_head=head), content_type="text/html")
 
 
@@ -668,6 +678,7 @@ def make_app(cfg: Config | None = None, tools: dict | None = None) -> web.Applic
     r.add_get("/", index)
     r.add_get("/healthz", healthz)
     r.add_get("/static/{name}", static)
+    r.add_get("/static/viz/{name}", toolpage.static_viz)
     r.add_get("/admin", admin)
     r.add_get("/api/i18n", api_i18n)
     r.add_get("/api/me", api_me)
@@ -690,6 +701,7 @@ def make_app(cfg: Config | None = None, tools: dict | None = None) -> web.Applic
     r.add_delete("/api/tools/{tool}/runs/{run}", api_run_delete)
     r.add_get("/api/tools/{tool}/runs/{run}/files/{name}", api_run_file)
     r.add_get("/api/tools/{tool}/runs/{run}/download", api_run_download)
+    worked.add_routes(app)                   # /missions, /<tool>/example, /<tool>/compare, /api/missions
     r.add_get("/{tool}", tool_page)
     r.add_get("/{tool}/", _slash)
     return app

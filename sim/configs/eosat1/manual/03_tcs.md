@@ -13,7 +13,7 @@ The Thermal Control Subsystem (TCS) maintains all spacecraft components within t
 allowable temperature ranges throughout the mission. EOSAT-1 uses passive thermal control
 (surface coatings, the body-mounted cells, an isolated nadir radiator for the imager, and
 where each unit is mounted) with three thermostat-controlled heaters: battery (8 W), OBC
-(4 W) and thruster catalyst bed (12 W). Every unit's temperature follows the power it
+(4 W) and the iodine thruster's reservoir (20 W). Every unit's temperature follows the power it
 dissipates, so the spacecraft cools in safe mode and in a load shed. The focal plane array
 (FPA) cooler is managed as part of the payload subsystem.
 
@@ -73,8 +73,9 @@ ground commands if temperatures approach red limits.
 (`HEATER_OBC`, S8 func 41; status `htr_obc` 0x040B; 4 W on PDM line 6; thermostat ON -10 C /
 OFF -5 C) is a survival heater: the OBC's own dissipation keeps it well above -10 C in
 nominal and safe operations, and the heater works in a long load shed or cold-season
-survival. It has about 7 K of authority (4 W across the stack's 0.6 W/K mount). The thruster catalyst-bed heater (`HEATER_THRUSTER`, S8 func 42;
-status 0x041B; 12 W from the `prop` line) preheats the thruster before a manoeuvre.
+survival. It has about 7 K of authority (4 W across the stack's 0.6 W/K mount). The iodine reservoir heater (`HEATER_THRUSTER`, S8 func 42;
+status 0x041B; 20 W from the `prop` line) warms the reservoir to 80 C (about 12 min) before a
+manoeuvre arc; HEATER_AUTO_MODE circuit 2 then holds 85/95 C.
 
 ### 3.2 Orientation for Passive Thermal Control {#32-orientation-for-passive-thermal-control}
 

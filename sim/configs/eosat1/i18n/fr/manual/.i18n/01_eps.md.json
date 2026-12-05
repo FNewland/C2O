@@ -39,8 +39,8 @@
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/23-power-distribution-module-pdm",
-   "en_hash": "1e12013ecf33653a",
-   "fr_hash": "f5c7054a122806d1"
+   "en_hash": "a69336f3703b43b4",
+   "fr_hash": "a3b5bd9f858c2e45"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/2-architecture/23-power-distribution-module-pdm/unswitchable-lines",
@@ -79,8 +79,8 @@
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/3-power-modes/31-power-budget-breakdown-nominal-subsystem-consumption",
-   "en_hash": "65f7e1af054ba053",
-   "fr_hash": "0f99384a66977f65"
+   "en_hash": "0e9374f0bf0df1bb",
+   "fr_hash": "2c87df47a2607242"
   },
   {
    "id": "eosat-1-electrical-power-subsystem-eps/3-power-modes/32-orbit-average-budget-worst-beta-eol",
@@ -133,5 +133,5 @@
    "fr_hash": "f54ea3536fd72f46"
   }
  ],
- "en_commit": "94106f9"
+ "en_commit": "4e7294f"
 }

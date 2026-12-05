@@ -127,14 +127,14 @@ positions:
     subsystems: [prop]
     allowed_subsystems: [prop, tcs]
     allowed_services: [1, 3, 5, 8, 11, 17, 20]
-    # Prop funcs 108-118 + HEATER_THRUSTER 42 (catbed preheat)
+    # Prop funcs 108-118 + HEATER_THRUSTER 42 (iodine reservoir warm-up)
     allowed_func_ids: [42, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118]
     # `prop` added 2026-08b. The propulsion subsystem shipped with 28
     # parameters, 11 commands, HK SID 9, 19 events, 8 S12 monitors and a full
     # model, and the console showed exactly ONE thing for it: an entry in the
     # TRENDS dropdown. The Propulsion Engineer could command a burn from the
     # generic command panel but had nowhere to watch it happen. `tcs` is
-    # visible too because the catbed heater (func 42) is a TCS circuit and the
+    # visible too because the reservoir heater (func 42) is a TCS circuit and the
     # arm interlock reads its temperature.
     visible_tabs: [overview, prop, tcs, commanding, procedures, trends, manual]
     overview_subsystems: [prop]

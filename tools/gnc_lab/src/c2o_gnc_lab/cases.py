@@ -827,11 +827,12 @@ def run_od(path, eosat1_root=None, lang: str | None = None, out_dir: str | Path 
         from . import manoeuvre as MN
         _status(res, "manoeuvre")
         mn = c["manoeuvre"]
-        keys(mn, {"target_mean_a", "target_altitude", "first_burn", "name"}, "manoeuvre")
+        keys(mn, {"target_mean_a", "target_altitude", "first_burn", "name", "max_burn"}, "manoeuvre")
         tgt = q(mn["target_mean_a"], "length", "target_mean_a") if "target_mean_a" in mn else \
             OD.R_E + q(mn["target_altitude"], "length", "target_altitude")
         plan = MN.plan_sma_correction(best[0], best[1], tgt, 2, opt(mn, "first_burn", "time", 0.0),
-                                      mn.get("name", "SMA correction"))
+                                      mn.get("name", "SMA correction"),
+                                      opt(mn, "max_burn", "velocity", None))
         d["manoeuvre"] = {k: v for k, v in plan.items() if k != "burns"}
         d["manoeuvre"]["burns"] = plan["burns"]
         _row(res, _t("n.dv"), plan["delta_v_total_m_s"], "m/s", [tgt, best[0].tolist()], "v da / 2a; Hohmann check",

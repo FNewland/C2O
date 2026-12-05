@@ -85,7 +85,7 @@
   <g class="ds-node" id="ovr-node-prp" data-nav="prp">
     <rect class="bx" x="516" y="232" width="116" height="80" rx="3"/>
     <text x="530" y="254" class="nm">PRP</text>
-    <g data-param="0x0B01" data-units="bar"><text x="530" y="282" class="vl">—</text><text x="530" y="300" class="sm"><tspan data-i18n>tank</tspan></text></g>
+    <g data-param="0x0B02" data-units="g"><text x="530" y="282" class="vl">—</text><text x="530" y="300" class="sm"><tspan data-i18n>iodine</tspan></text></g>
   </g>
 </symbol>
 
@@ -206,23 +206,21 @@
   <g data-param="0x062E" data-units="%"><text x="640" y="160" class="sm" data-i18n>TRANSFER <tspan class="vl">—</tspan></text></g>
 </symbol>
 
-<!-- ═══════════════ PROP L2 - FEED SYSTEM (traced from #prop-diagram) ═══════ -->
+<!-- ═══════════════ PROP L2 - IODINE THRUSTER (2026-12; replaced the blowdown feed) ═══════ -->
 <symbol id="sch-prp" viewBox="0 0 880 220">
-  <g class="ds-node" data-param="0x0B01" data-units="bar"><rect class="bx" x="40" y="30" width="170" height="80" rx="3"/><text x="52" y="54" class="sm" data-i18n>TANK PRESSURE</text><text x="52" y="84" class="vl">—</text></g>
-  <g data-param="0x0B04" data-units="°C"><text x="52" y="132" class="sm" data-i18n>TANK TEMP <tspan class="vl">—</tspan></text></g>
+  <g class="ds-node" data-param="0x0B04" data-units="°C"><rect class="bx" x="40" y="30" width="170" height="80" rx="3"/><text x="52" y="54" class="sm" data-i18n>IODINE RESERVOIR</text><text x="52" y="84" class="vl">—</text></g>
+  <g data-param="0x0B1C" data-units="kPa"><text x="52" y="132" class="sm" data-i18n>VAPOUR <tspan class="vl">—</tspan></text></g>
   <path class="wire flow" d="M210 70 H260"/>
-  <g class="ds-node" data-param="0x0B06"><rect class="bx" x="260" y="40" width="120" height="60" rx="3"/><text x="270" y="62" class="sm" data-i18n>LATCH A</text><text x="270" y="86" class="vl">—</text></g>
-  <path class="wire flow" d="M380 70 H430"/>
-  <g class="ds-node" data-param="0x0B07"><rect class="bx" x="430" y="40" width="120" height="60" rx="3"/><text x="440" y="62" class="sm" data-i18n>LATCH B</text><text x="440" y="86" class="vl">—</text></g>
-  <path class="wire flow" d="M550 70 H600"/>
-  <g class="ds-node" data-param="0x0B08"><rect class="bx" x="600" y="40" width="120" height="60" rx="3"/><text x="610" y="62" class="sm">FCV</text><text x="610" y="86" class="vl">—</text></g>
-  <path class="wire flow" d="M720 70 H770"/>
-  <g class="ds-node" data-param="0x0B05" data-units="°C"><rect class="bx" x="770" y="30" width="100" height="80" rx="3"/><text x="778" y="54" class="sm" data-i18n>CATBED</text><text x="778" y="84" class="vl">—</text></g>
-  <g data-param="0x0B15"><text x="260" y="150" class="sm">ARM INHIBIT 0x0B15 <tspan class="vl">—</tspan></text></g>
-  <g data-param="0x0B03" data-units="%"><text x="470" y="150" class="sm" data-i18n>PROPELLANT <tspan class="vl">—</tspan></text></g>
+  <g class="ds-node" data-param="0x0B20" data-units="mA"><rect class="bx" x="260" y="30" width="170" height="80" rx="3"/><text x="272" y="54" class="sm" data-i18n>BEAM CURRENT</text><text x="272" y="84" class="vl">—</text></g>
+  <g data-param="0x0B21" data-units="V"><text x="272" y="132" class="sm" data-i18n>GRID <tspan class="vl">—</tspan></text></g>
+  <path class="wire flow" d="M430 70 H480"/>
+  <g class="ds-node" data-param="0x0B1E"><rect class="bx" x="480" y="40" width="130" height="60" rx="3"/><text x="490" y="62" class="sm" data-i18n>NEUTRALISER A</text><text x="490" y="86" class="vl">—</text></g>
+  <g class="ds-node" data-param="0x0B1F"><rect class="bx" x="630" y="40" width="130" height="60" rx="3"/><text x="640" y="62" class="sm" data-i18n>NEUTRALISER B</text><text x="640" y="86" class="vl">—</text></g>
+  <g data-param="0x0B15"><text x="40" y="180" class="sm">ARM INHIBIT 0x0B15 <tspan class="vl">—</tspan></text></g>
+  <g data-param="0x0B03" data-units="%"><text x="470" y="150" class="sm" data-i18n>IODINE <tspan class="vl">—</tspan></text></g>
   <g data-param="0x0B0C" data-units="m/s"><text x="640" y="150" class="sm" data-i18n>dV REMAINING <tspan class="vl">—</tspan></text></g>
   <g data-param="0x0B0D"><text x="260" y="180" class="sm" data-i18n>BURN STATUS <tspan class="vl">—</tspan></text></g>
-  <g data-param="0x0B02" data-units="g"><text x="470" y="180" class="sm" data-i18n>PROP MASS <tspan class="vl">—</tspan></text></g>
+  <g data-param="0x0B02" data-units="g"><text x="470" y="180" class="sm" data-i18n>IODINE MASS <tspan class="vl">—</tspan></text></g>
 </symbol>
 
 <!-- ═══════════════ OBDH L2 - OBC ARCHITECTURE (traced from #obdh-diagram) ══ -->

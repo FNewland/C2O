@@ -39,13 +39,15 @@ def test_d4_table_10_2_by_hand(repo):
     power = {"obc": eps["obc_power_w"], "ttc_rx": eps["transponder_rx_power_w"],
              "ttc_tx": eps["transponder_hi_power_w"], "payload": eps["payload_power_w"],
              "fpa_cooler": eps["fpa_cooler_power_w"], **sim["line_power_w"]}
+    trips = dict(sim["overcurrent"]["thresholds_a"])
+    power["prop"], trips["prop"] = 14.0, 0.8      # D4 prints the former monopropellant line (case file note)
     for ln, p in power.items():
         if ln.startswith("htr"):
             i = p / eps["battery"]["voltage_nom"] ** 2 * vmax
         else:
             i = p / shed.get(ln, eps["battery"]["soc_0_v"])
         assert loads[ln]["current_a"] == pytest.approx(i, abs=1e-3), ln
-        assert loads[ln]["trip_a"] == sim["overcurrent"]["thresholds_a"][ln]
+        assert loads[ln]["trip_a"] == trips[ln]
     assert min(d["trip_ratio"] for d in loads.values()) == pytest.approx(1.49, abs=0.005)   # prop, D4
 
 

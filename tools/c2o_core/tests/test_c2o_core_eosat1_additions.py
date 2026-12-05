@@ -90,7 +90,7 @@ def test_c2o_core_tcs_heaters_and_coatings(cfg):
     hs = {h.name: h for h in net.heater_specs}
     assert hs["battery"].power_w == 8.0 and hs["battery"].node == "battery"
     assert hs["battery"].on_k == pytest.approx(278.15) and hs["battery"].off_k == pytest.approx(283.15)
-    assert hs["obc"].on_k == pytest.approx(263.15) and hs["thruster"].off_k == pytest.approx(503.15)
+    assert hs["obc"].on_k == pytest.approx(263.15) and hs["thruster"].off_k == pytest.approx(368.15)  # iodine reservoir 95 C
     assert len(net.surface_specs) == len(net.surfaces) == 10
     px = net.surface_specs[0]
     assert px.node == "panel_px" and px.normal == (1.0, 0.0, 0.0) and px.array_face == "px"

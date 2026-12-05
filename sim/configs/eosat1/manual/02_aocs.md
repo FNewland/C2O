@@ -13,8 +13,8 @@ The Attitude and Orbit Control System (AOCS) provides three-axis attitude determ
 control for EOSAT-1. It maintains nadir-pointing during nominal ocean imaging operations,
 performs detumble after separation, and supports slew manoeuvres for off-nadir target
 acquisition. The OBC runs ADCS software for orbit determination (using the onboard GPS
-receiver). Orbit manoeuvres (collision avoidance, limited drag make-up, the end-of-life disposal burn) use the 1U
-green-monopropellant propulsion module (S8 funcs 108–118), with the AOCS holding the burn attitude.
+receiver). Orbit manoeuvres (collision avoidance, limited drag make-up, the end-of-life disposal) use the
+iodine gridded-ion thruster (S8 funcs 108–118) in 20-min arcs, with the AOCS holding the arc attitude.
 
 ## 2. Hardware Configuration {#2-hardware-configuration}
 

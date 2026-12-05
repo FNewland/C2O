@@ -235,15 +235,21 @@ COMMANDING_DUTY = {
 AOCS_MODE_POWER_W = {"coarse": 4.0, "nominal": 9.0, "fine": 15.0,
                      "slew": 12.0, "desat": 6.0, "eclipse": 7.0}
 
-# Propulsion draw (prop_basic): valve/electronics while ARMED or FIRING, plus
-# the 12 W catalyst-bed heater while the TCS thruster circuit is energised.
-# Quiescent propulsion draws 0 W — the line being on is not a load.
-PROP_VALVE_W = 2.0
-PROP_CATBED_W = 12.0
-#: One drag-make-up manoeuvre per orbit in the `manoeuvre` profile: 20 min of
-#: catbed preheat (NOM-013) then a 32 s burn.
-PROP_PREHEAT_S = 1200.0
-PROP_BURN_S = 32.0
+# Propulsion draw (prop_basic, iodine thruster since 2026-12): PPU 2 W while
+# the line is on, the 20 W reservoir heater during warm-up, 35 W ignition,
+# 60 W firing (prop.yaml). One drag-make-up arc per orbit in the `manoeuvre`
+# profile, started PROP_SUN_DELAY_S after eclipse exit so that warm-up,
+# ignition and firing all fall in sunlight (NOM-013); the line stays on for
+# PROP_LINE_ON_S per orbit. Design note: docs/compliance/EOSAT1_IODINE_BASELINE.md.
+PROP_PPU_W = 2.0
+PROP_HEATER_W = 20.0
+PROP_IGNITION_W = 35.0
+PROP_FIRING_W = 60.0
+PROP_WARMUP_S = 720.0
+PROP_IGNITION_S = 60.0
+PROP_ARC_S = 1200.0
+PROP_LINE_ON_S = 2700.0
+PROP_SUN_DELAY_S = 120.0
 
 
 def _make_models(cfg: dict, eol: bool) -> tuple[EPSBasicModel, TCSBasicModel]:
@@ -354,6 +360,8 @@ def run_profile(cfg: dict, profile: str, epoch: datetime, orbits: int,
     htr_energy_tcs = 0.0
     cons_int = 0.0
 
+    prev_eclipse = False
+    seq_t0 = None
     for i in range(steps):
         t = i * dt
         st = prop.advance(dt)
@@ -378,10 +386,18 @@ def run_profile(cfg: dict, profile: str, epoch: datetime, orbits: int,
         # payload profile
         t_orb = t % period
         in_capture = False
-        # Manoeuvre timeline within the orbit: preheat, then burn.
-        burn_start = PROP_PREHEAT_S
-        preheat_now = manoeuvring and t_orb < PROP_PREHEAT_S
-        burn_now = manoeuvring and burn_start <= t_orb < burn_start + PROP_BURN_S
+        # Manoeuvre timeline: the arc sequence starts PROP_SUN_DELAY_S after
+        # each eclipse exit (warm-up, ignition, firing, then PPU only).
+        if manoeuvring:
+            if prev_eclipse and not st.in_eclipse:
+                seq_t0 = t + PROP_SUN_DELAY_S
+            prev_eclipse = bool(st.in_eclipse)
+        ts = (t - seq_t0) if (manoeuvring and seq_t0 is not None) else -1.0
+        preheat_now = manoeuvring and 0.0 <= ts < PROP_WARMUP_S
+        ign_now = manoeuvring and PROP_WARMUP_S <= ts < PROP_WARMUP_S + PROP_IGNITION_S
+        burn_now = manoeuvring and (PROP_WARMUP_S + PROP_IGNITION_S <= ts
+                                    < PROP_WARMUP_S + PROP_IGNITION_S + PROP_ARC_S)
+        line_now = manoeuvring and 0.0 <= ts < PROP_LINE_ON_S
         if imaging:
             in_capture = any(abs(t_orb - c) < 60.0 for c in (900.0, 1500.0, 2100.0))
             if imaging_through_eclipse:
@@ -412,12 +428,14 @@ def run_profile(cfg: dict, profile: str, epoch: datetime, orbits: int,
             aocs_mode = "nominal"
         params[0x02C8] = AOCS_MODE_POWER_W[aocs_mode]
 
-        # Propulsion: 20 min of catbed preheat then a 32 s burn, once per
-        # orbit. Quiescent propulsion draws nothing.
+        # Propulsion: one iodine arc per orbit (see the constants above).
         if manoeuvring:
-            params[0x0B1B] = ((PROP_CATBED_W if preheat_now else 0.0)
-                              + (PROP_VALVE_W if (preheat_now or burn_now)
-                                 else 0.0))
+            s.power_lines["prop"] = line_now
+            params[0x0B1B] = (
+                (PROP_FIRING_W if burn_now else
+                 PROP_IGNITION_W if ign_now else
+                 PROP_PPU_W if line_now else 0.0)
+                + (PROP_HEATER_W if preheat_now else 0.0))
         else:
             params[0x0B1B] = 0.0
 

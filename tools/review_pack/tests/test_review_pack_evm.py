@@ -7,11 +7,18 @@ from review_pack_testutil import EXAMPLES, book_json, run_baseline
 from c2o_review_pack import evm
 
 
+D2_PROP_PENDING = pytest.mark.xfail(
+    strict=False,
+    reason="books/D2 analysis/00_baseline_check.py reads prop.yaml isp_bol_s, removed with the iodine "
+           "baseline of 2026-12-04 (docs/compliance/EOSAT1_IODINE_BASELINE.md). Remove when D2 is revised.")
+
+
 @pytest.fixture(scope="module")
 def eosat():
     return evm.evaluate(evm.load_evm(EXAMPLES / "evm_month15.yaml"))
 
 
+@D2_PROP_PENDING
 def test_d1_to_d5_against_the_baseline_script(eosat, tmp_path):
     """The tool and 00_baseline_check.py (H5, run as a separate process) agree to round-off."""
     h5 = run_baseline(tmp_path)["H5"]

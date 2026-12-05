@@ -66,7 +66,7 @@ AGREEMENT_TABLE: list[tuple[str, dict]] = [
     ("AOCS_SET_MOM_MGMT", {"enable": 1, "entry_pct": 70, "exit_pct": 20}),
     ("AOCS_SET_TARGET_GEO", {"lat": 45.5, "lon": -73.6, "alt_m": 0.0}),
     ("EPS_SOLAR_ARRAY_DRIVE", {"angle_deg": -4500}),
-    ("PROP_SET_BURN", {"dv_m_s": 0.85, "direction": 0, "mode": 1,
+    ("PROP_SET_BURN", {"dv_m_s": 0.078, "direction": 0, "mode": 1,
                        "t_start_cuc": 0}),
     ("PROP_ARM", {"arm_code": 0xA5C3}),
     ("HEATER_SET_SETPOINT", {"circuit": 0, "on_temp": 5.0, "off_temp": 10.0}),

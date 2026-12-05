@@ -121,6 +121,16 @@ The example cases in `examples/eosat1/` carry `expect` blocks with the book's va
 2. No other disagreement: every S2 number checked above is reproduced to round-off by an independent
    implementation (the tool imports no book or simulator code; the tests read the books' JSON).
 
+### The network these cases read
+
+books/S2 was computed with the propulsion nodes of the former monopropellant module. On
+2026-12-04 `tcs.yaml` took the iodine thruster (prop node 600 J/K on a 1.0 W/K doubler to the
+-X panel, reservoir node 200 J/K on 0.057 W/K, reservoir heater 20 W at 85/95 C;
+`docs/compliance/EOSAT1_IODINE_BASELINE.md`). The S2 cases, benchmarks and tests read the frozen
+copy `examples/eosat1/networks/s2_tcs_network.yaml` (`network.s2_network()` in code), so the
+table above still holds; `network: eosat1` and `c2o-thermnet network` without `--input` read
+the live file, where the stiffness ratio is 100 against 111 for the S2 network.
+
 ## How S2 (and V1, S3, S6) call it
 
 ```python

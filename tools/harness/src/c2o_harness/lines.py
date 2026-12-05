@@ -63,7 +63,15 @@ def bus(cfg) -> Bus:
                {k: str(v.source) for k, v in vals.items()})
 
 
-def eosat1_lines(cfg, model: str = "d4", aocs_power: str = "line") -> list[Line]:
+def eosat1_lines(cfg, model: str = "d4", aocs_power: str = "line",
+                 overrides: dict | None = None) -> list[Line]:
+    """PDM lines from the EOSAT-1 configs. ``overrides`` maps a line name to ``power_w`` and/or
+    ``trip_A`` (with a ``source``) for a case that reproduces a printed table from an earlier
+    baseline, e.g. the S3 Table 10.2 prop line of the former monopropellant module."""
+    overrides = overrides or {}
+    unknown = set(overrides) - set(cfg.raw(data.load("eosat1_map.yaml")["bus"]["lines"]))
+    if unknown:
+        raise KeyError(f"line_overrides name unknown PDM lines: {sorted(unknown)}")
     if model not in ("s3", "d4"):
         raise ValueError("current model must be 's3' or 'd4'")
     if aocs_power not in ("line", "max_mode"):
@@ -89,6 +97,12 @@ def eosat1_lines(cfg, model: str = "d4", aocs_power: str = "line") -> list[Line]
         kind = spec["type"]
         shed = float(sheds[name]) if name in sheds else None
         trip = float(trips[name]) if name in trips else None
+        o = overrides.get(name) or {}
+        if o.get("power_w") is not None:
+            p = float(o["power_w"])
+            src["power"] = o.get("source", "case line_overrides")
+        if o.get("trip_A") is not None:
+            trip = float(o["trip_A"])
         if model == "s3":
             v = b.v_min
             i = p / v
@@ -102,7 +116,8 @@ def eosat1_lines(cfg, model: str = "d4", aocs_power: str = "line") -> list[Line]
             v = shed if shed is not None else b.v_min
             i = p / v
             i_ref = p / REF_V
-        src.update({"trip": f"{mp['bus']['trips']}.{name}", "bus": b.sources["v_min"]})
+        src.update({"trip": f"{mp['bus']['trips']}.{name}" if o.get("trip_A") is None
+                    else o.get("source", "case line_overrides"), "bus": b.sources["v_min"]})
         out.append(Line(name, kind, p, bool(spec.get("switchable", True)), trip, shed, v, i,
                         i_ref, model, src))
     return out

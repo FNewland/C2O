@@ -107,6 +107,9 @@ def test_manoeuvre_plan():
     assert plan["delta_a_m"] == pytest.approx(1000.0, abs=1e-6)
     assert sum(b["delta_v_m_s"] for b in plan["burns"]) == pytest.approx(plan["delta_v_total_m_s"])
     assert plan["burns"][1]["epoch_offset_s"] - plan["burns"][0]["epoch_offset_s"] == pytest.approx(plan["period_s"] / 2)
+    arcs = MN.plan_sma_correction(X0, P, OD.mean_semi_major_axis(X0) + 1000.0, max_burn_dv=0.078)
+    assert len(arcs["burns"]) % 2 == 0 and all(b["delta_v_m_s"] <= 0.078 for b in arcs["burns"])
+    assert sum(b["delta_v_m_s"] for b in arcs["burns"]) == pytest.approx(plan["delta_v_total_m_s"])
     doc = MN.handoff_document(plan)
     assert doc["schema"] == "c2o.gnc_lab.manoeuvre_handoff/1" and doc["consumer"].startswith("dvbud")
 
